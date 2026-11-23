@@ -1215,10 +1215,29 @@ async def _get_status(user_id: str):
     data            = result.data
 
     # Self-heal for a paid-but-still-Free account (missed/unmatched webhook —
-    # see app/services/subscription_sync.py). Only for users who already have a
-    # Stripe customer (i.e. have opened checkout), and throttled per user so a
-    # free user's status polling can't turn into a Stripe call every request.
-    if data.get("subscription_tier") == "free" and data.get("stripe_customer_id"):
+    # see app/services/subscription_sync.py), OR a row that's still
+    # tier='premium' in the DB but whose stored premium_until has already
+    # passed (2026-10-26 incident: a renewal webhook never arrived/matched,
+    # so premium_until stayed pinned to the OLD period end — the ORIGINAL
+    # version of this gate only fired once subscription_tier had already
+    # flipped to 'free', which this case never does on its own, so a real
+    # paying user sat showing Free below with nothing ever re-asking Stripe
+    # until an admin manually hit /admin/resync-subscription). Only for
+    # users who already have a Stripe customer (i.e. have opened checkout)
+    # and aren't manually comp'd, and throttled per user so status polling
+    # can't turn into a Stripe call every request.
+    _premium_until_raw = data.get("premium_until")
+    _premium_until_expired = False
+    if _premium_until_raw:
+        try:
+            _premium_until_expired = datetime.fromisoformat(_premium_until_raw.replace("Z", "+00:00")) <= datetime.now(timezone.utc)
+        except Exception:
+            pass
+    _needs_heal = (
+        data.get("subscription_tier") == "free"
+        or (data.get("subscription_tier") == "premium" and _premium_until_expired and data.get("subscription_source") != "manual_comp")
+    )
+    if _needs_heal and data.get("stripe_customer_id"):
         from app.core.cache import cache_get, cache_set
         heal_key = f"sub_heal:{user_id}"
         if not cache_get(heal_key):
@@ -1227,6 +1246,26 @@ async def _get_status(user_id: str):
                 from app.services.subscription_sync import sync_subscription
                 healed = await sync_subscription(db, user_id, None)
                 if healed.get("premium"):
+                    result = await run_query(_query())
+                    data = result.data or data
+                elif data.get("subscription_tier") == "premium":
+                    # Stripe confirms no active/trialing subscription — the
+                    # lapsed premium_until was correct, not stale. Flip the
+                    # DB row to match what every other gate in the app
+                    # already reads (is_premium_active ignores premium_until
+                    # unless the caller passes it, so without this the raw
+                    # tier='premium' row silently grants access everywhere
+                    # else in the app forever).
+                    await run_query(
+                        db.table("user_profiles").update({"subscription_tier": "free"}).eq("user_id", user_id)
+                    )
+                    cache_delete(f"profile:{user_id}")
+                    cache_delete(f"sync:all:{user_id}")
+                    from app.services.subscription_audit import log_subscription_change
+                    log_subscription_change(
+                        user_id, "billing_status_self_heal", tier="free",
+                        reason="premium_until vencido y Stripe confirma sin suscripción activa",
+                    )
                     result = await run_query(_query())
                     data = result.data or data
             except Exception as e:

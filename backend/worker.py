@@ -2311,6 +2311,20 @@ async def job_apply_stock_splits():
         logger.error("job_apply_stock_splits failed: %s", e)
 
 
+async def job_expire_stale_premium():
+    """6:45 AM ET daily — makes `premium_until` actually mean something
+    app-wide: downgrades manual Premium grants exactly when their chosen
+    duration (30d/60d/90d/120d/1y) runs out, and re-verifies with Stripe
+    (never blindly downgrades) any real subscriber whose premium_until
+    lapsed without a renewal webhook ever refreshing it. See
+    app/services/subscription_expiry.py for why this exists."""
+    from app.services import subscription_expiry
+    try:
+        await subscription_expiry.expire_stale_premium()
+    except Exception as e:
+        logger.error("job_expire_stale_premium failed: %s", e)
+
+
 async def job_bill_usage_overage():
     """00:30 UTC on the 1st — charge last month's uso extra (Diego,
     2026-09-29). One Stripe invoice per opted-in user who went past the
@@ -7449,6 +7463,7 @@ async def main():
     scheduler.add_job(job_monthly_report_notify_available, "cron", day=1, hour=8, minute=50, timezone="America/New_York")
     scheduler.add_job(job_bill_usage_overage, "cron", day=1, hour=0, minute=30, timezone="UTC")
     scheduler.add_job(job_apply_stock_splits, "cron", hour=7, minute=5, timezone="America/New_York")
+    scheduler.add_job(job_expire_stale_premium, "cron", hour=6, minute=45, timezone="America/New_York")
     scheduler.add_job(job_sync_connected_brokers, "cron", hour=8, minute=10, timezone="America/New_York")
     # Dec 15, 9:00am ET — same moment job_wrapped_notify_available pushes its
     # opt-in users, but this email reaches every user (see docstring).
