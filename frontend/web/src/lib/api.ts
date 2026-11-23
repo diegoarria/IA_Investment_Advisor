@@ -790,6 +790,10 @@ export const qualitativeContentApi = {
   // backend's "Invalid token format").
   review: (ticker: string, version: number) => api.post("/api/qualitative-content/review", { ticker, version }),
   publish: (ticker: string, version: number) => api.post("/api/qualitative-content/publish", { ticker, version }),
+  // Admin-only: the latest version for a ticker regardless of status (draft/
+  // reviewed/published) — lets /admin/qualitative-review show the real
+  // content before approving it. Never cached, never published+current-only.
+  adminLatest: (ticker: string) => api.get(`/api/qualitative-content/${encodeURIComponent(ticker)}/admin-latest`),
 };
 
 // Nuvos Radar 2.0, Fase 7 "Mi tesis" — private, authenticated persistence
@@ -951,15 +955,19 @@ export const voiceCallsApi = {
   getTicket: () => api.post("/api/voice/call/ticket"),
 };
 
+// Every adminApi call gets an explicit timeout — this panel hits a
+// possibly stale Railway process (see the Oct 21-22 incident) and, for
+// resync, Stripe itself on top of that, so a hung request used to spin
+// buttons/spinners forever with no error ever shown.
 export const adminApi = {
-  getUserSnapshot: (email: string) => api.get("/api/admin/user-snapshot", { params: { email } }),
+  getUserSnapshot: (email: string) => api.get("/api/admin/user-snapshot", { params: { email }, timeout: 30000 }),
   setPremium: (email: string, enabled: boolean, duration: string = "none") =>
-    api.post("/api/admin/set-premium", { email, enabled, duration }),
-  usersList: () => api.get("/api/admin/users-list"),
+    api.post("/api/admin/set-premium", { email, enabled, duration }, { timeout: 30000 }),
+  usersList: () => api.get("/api/admin/users-list", { timeout: 30000 }),
   resyncSubscription: (email: string) =>
-    api.post("/api/admin/resync-subscription", { email }),
+    api.post("/api/admin/resync-subscription", { email }, { timeout: 30000 }),
   subscriptionAuditLog: (email?: string, limit: number = 200) =>
-    api.get("/api/admin/subscription-audit-log", { params: { email, limit } }),
+    api.get("/api/admin/subscription-audit-log", { params: { email, limit }, timeout: 30000 }),
   systemHealth: () => api.get("/api/admin/system-health"),
   testMarketOpen: () => api.post("/api/admin/test-market-open"),
   testPriceAlertWhy: (ticker: string, pct: number) =>
