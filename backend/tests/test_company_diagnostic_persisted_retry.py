@@ -37,7 +37,7 @@ def _patch_common(monkeypatch, *, cached=None, persisted_sequence=(None,), funda
     calls = {"n": 0}
 
     import app.services.company_valuation_service as cvs
-    async def _get_persisted(ticker):
+    async def _get_persisted(ticker, force_fresh=False):
         idx = min(calls["n"], len(persisted_sequence) - 1)
         calls["n"] += 1
         return persisted_sequence[idx]
@@ -67,11 +67,11 @@ _CHTR_ROW = {
     "validation_status": "under_review", "error_detail": "intrinsic/price ratio 10.613x fuera del rango esperado",
     "assumptions": {"bear": 576.75, "bull": 1870.03},
     "diagnostic_snapshot": {
-        "_schema_version": screener._DIAGNOSTIC_SCHEMA_VERSION,
+        "_schema_version": screener._DIAGNOSTIC_SHAPE_VERSION,
         "ticker": "CHTR", "companyName": "Charter Communications", "score": 66,
         "valuation": {"baseFairValue": 1156.84},
     },
-    "snapshot_schema_version": screener._DIAGNOSTIC_SCHEMA_VERSION,
+    "snapshot_schema_version": screener._DIAGNOSTIC_SHAPE_VERSION,
 }
 
 

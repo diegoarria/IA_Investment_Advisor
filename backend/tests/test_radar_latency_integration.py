@@ -29,7 +29,7 @@ def _patch_common(monkeypatch, *, persisted=None):
     monkeypatch.setattr(screener, "_latest_reported_earnings_period", lambda ticker: "2026-Q3")
 
     import app.services.company_valuation_service as cvs
-    async def _get_persisted(ticker):
+    async def _get_persisted(ticker, force_fresh=False):
         return persisted
     monkeypatch.setattr(cvs, "get_persisted_valuation", _get_persisted)
 

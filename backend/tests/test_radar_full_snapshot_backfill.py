@@ -23,6 +23,16 @@ def _clear_cache():
     cache_mod._mem.clear()
 
 
+def test_schema_version_parity():
+    """The two mirrored constants (company_valuation_service.py's comment
+    on _DIAGNOSTIC_SHAPE_VERSION_FOR_BACKFILL says they MUST move in
+    lockstep) must never drift — a backfill-written snapshot stamped with
+    one value would otherwise be silently treated as stale by the read
+    path checking the other."""
+    import app.api.routes.screener as screener
+    assert screener._DIAGNOSTIC_SHAPE_VERSION == cvs._DIAGNOSTIC_SHAPE_VERSION_FOR_BACKFILL
+
+
 # ── compute_full_diagnostic_valuation ──────────────────────────────────────
 
 class TestComputeFullDiagnosticValuation:
@@ -40,7 +50,7 @@ class TestComputeFullDiagnosticValuation:
             result = cvs.compute_full_diagnostic_valuation("ACME")
         assert result["validation_status"] == "valid"
         assert result["diagnostic_snapshot"]["companyName"] == "Acme"
-        assert result["snapshot_schema_version"] == cvs._DIAGNOSTIC_SCHEMA_VERSION_FOR_BACKFILL
+        assert result["snapshot_schema_version"] == cvs._DIAGNOSTIC_SHAPE_VERSION_FOR_BACKFILL
         # Never-fabricated narrative — the AI step must not have run.
         assert result["diagnostic_snapshot"]["investmentThesis"] is None
         assert result["diagnostic_snapshot"]["noiseVsReality"] is None
@@ -150,7 +160,7 @@ class TestGetPendingTickersFullSnapshotMode:
             "id": str(uuid.uuid4()), "ticker": "MSFT", "validation_status": "valid",
             "model_version": cvs.MODEL_VERSION, "next_retry_at": None, "is_current": True,
             "diagnostic_snapshot": {"companyName": "Microsoft"},
-            "snapshot_schema_version": cvs._DIAGNOSTIC_SCHEMA_VERSION_FOR_BACKFILL,
+            "snapshot_schema_version": cvs._DIAGNOSTIC_SHAPE_VERSION_FOR_BACKFILL,
         })
         buckets = _run(cvs.get_pending_tickers(["MSFT"], full_snapshot=True))
         assert buckets["already_valid"] == ["MSFT"]
@@ -220,7 +230,7 @@ class TestRefreshIfNeededFullSnapshotUpgrade:
             "validation_status": "valid", "intrinsic_value_usd": 264.6, "currency": "USD",
             "methodology": "gqv", "model_version": cvs.MODEL_VERSION, "financial_report_period": "2026-Q3",
             "assumptions": {}, "diagnostic_snapshot": {"companyName": "Apple"},
-            "snapshot_schema_version": cvs._DIAGNOSTIC_SCHEMA_VERSION_FOR_BACKFILL,
+            "snapshot_schema_version": cvs._DIAGNOSTIC_SHAPE_VERSION_FOR_BACKFILL,
         }
         with patch("app.api.routes.screener._latest_reported_earnings_period", return_value="2026-Q3"), \
              patch.object(cvs, "compute_full_diagnostic_valuation", return_value=fake_full) as mock_compute:
@@ -261,7 +271,7 @@ class TestRefreshIfNeededFullSnapshotUpgrade:
             "model_version": "v0-stale", "financial_report_period": "2026-Q2",
             "computed_at": "2026-10-01T00:00:00+00:00", "attempt_count": 0,
             "is_current": True, "diagnostic_snapshot": {"companyName": "Apple"},
-            "snapshot_schema_version": cvs._DIAGNOSTIC_SCHEMA_VERSION_FOR_BACKFILL,
+            "snapshot_schema_version": cvs._DIAGNOSTIC_SHAPE_VERSION_FOR_BACKFILL,
         })
         fake_numeric = {
             "validation_status": "valid", "intrinsic_value_usd": 264.6, "currency": "USD",
@@ -295,7 +305,7 @@ class TestSnapshotReadNeverRecomputes:
                 "companyName": "Omnicom", "ticker": "OMC", "score": 70,
                 "valuation": {"currentPrice": 65.0, "baseFairValue": 70.0},
             },
-            "snapshot_schema_version": scr._DIAGNOSTIC_SCHEMA_VERSION,
+            "snapshot_schema_version": scr._DIAGNOSTIC_SHAPE_VERSION,
             "computed_at": "2026-10-29T00:00:00+00:00",
         }
 
@@ -331,7 +341,7 @@ class TestSnapshotUpgradeIndependentOfValidationStatus:
             "methodology": "gqv", "model_version": cvs.MODEL_VERSION, "financial_report_period": "2026-Q3",
             "error_detail": "operating_margin_anchor unreliable", "assumptions": {},
             "diagnostic_snapshot": {"companyName": "Axon"},
-            "snapshot_schema_version": cvs._DIAGNOSTIC_SCHEMA_VERSION_FOR_BACKFILL,
+            "snapshot_schema_version": cvs._DIAGNOSTIC_SHAPE_VERSION_FOR_BACKFILL,
         }
         with patch("app.api.routes.screener._latest_reported_earnings_period", return_value="2026-Q3"), \
              patch.object(cvs, "compute_full_diagnostic_valuation", return_value=fake_full) as mock_compute:
@@ -354,7 +364,7 @@ class TestSnapshotUpgradeIndependentOfValidationStatus:
         fake_full = {
             "validation_status": "insufficient_data", "error_detail": "no dcf block",
             "diagnostic_snapshot": {"companyName": "ZZZ Corp", "score": None},
-            "snapshot_schema_version": cvs._DIAGNOSTIC_SCHEMA_VERSION_FOR_BACKFILL,
+            "snapshot_schema_version": cvs._DIAGNOSTIC_SHAPE_VERSION_FOR_BACKFILL,
         }
         with patch("app.api.routes.screener._latest_reported_earnings_period", return_value=None), \
              patch.object(cvs, "compute_full_diagnostic_valuation", return_value=fake_full) as mock_compute:
@@ -376,7 +386,7 @@ class TestSnapshotUpgradeIndependentOfValidationStatus:
             "model_version": cvs.MODEL_VERSION, "financial_report_period": "2026-Q3",
             "computed_at": "2026-10-30T00:00:00+00:00", "attempt_count": 0,
             "is_current": True, "diagnostic_snapshot": {"companyName": "Charter"},
-            "snapshot_schema_version": cvs._DIAGNOSTIC_SCHEMA_VERSION_FOR_BACKFILL,
+            "snapshot_schema_version": cvs._DIAGNOSTIC_SHAPE_VERSION_FOR_BACKFILL,
         })
         with patch("app.api.routes.screener._latest_reported_earnings_period", return_value="2026-Q3"), \
              patch.object(cvs, "compute_full_diagnostic_valuation") as mock_compute:
@@ -393,13 +403,13 @@ class TestSnapshotUpgradeIndependentOfValidationStatus:
             "model_version": cvs.MODEL_VERSION, "financial_report_period": "2026-Q3",
             "computed_at": "2026-10-30T00:00:00+00:00", "attempt_count": 0,
             "is_current": True, "diagnostic_snapshot": {"companyName": "Coca-Cola (old shape)"},
-            "snapshot_schema_version": cvs._DIAGNOSTIC_SCHEMA_VERSION_FOR_BACKFILL - 1,
+            "snapshot_schema_version": cvs._DIAGNOSTIC_SHAPE_VERSION_FOR_BACKFILL - 1,
         })
         fake_full = {
             "validation_status": "valid", "intrinsic_value_usd": 80.0, "currency": "USD",
             "methodology": "gqv", "model_version": cvs.MODEL_VERSION, "financial_report_period": "2026-Q3",
             "assumptions": {}, "diagnostic_snapshot": {"companyName": "Coca-Cola"},
-            "snapshot_schema_version": cvs._DIAGNOSTIC_SCHEMA_VERSION_FOR_BACKFILL,
+            "snapshot_schema_version": cvs._DIAGNOSTIC_SHAPE_VERSION_FOR_BACKFILL,
         }
         with patch("app.api.routes.screener._latest_reported_earnings_period", return_value="2026-Q3"), \
              patch.object(cvs, "compute_full_diagnostic_valuation", return_value=fake_full) as mock_compute:
@@ -425,7 +435,7 @@ class TestSnapshotUpgradeIndependentOfValidationStatus:
             "methodology": "gqv", "model_version": cvs.MODEL_VERSION, "financial_report_period": "2026-Q3",
             "error_detail": "operating_margin_anchor unreliable", "assumptions": {},
             "diagnostic_snapshot": {"companyName": "Axon"},
-            "snapshot_schema_version": cvs._DIAGNOSTIC_SCHEMA_VERSION_FOR_BACKFILL,
+            "snapshot_schema_version": cvs._DIAGNOSTIC_SHAPE_VERSION_FOR_BACKFILL,
         }
         with patch("app.api.routes.screener._latest_reported_earnings_period", return_value="2026-Q3"), \
              patch.object(cvs, "compute_full_diagnostic_valuation", return_value=fake_full) as mock_compute:
@@ -462,7 +472,7 @@ class TestSnapshotUpgradeNeverPromotesOutOfHumanReview:
             "financial_report_period": "2026-Q3", "error_detail": None,
             "assumptions": {"discount_rate_pct": 8.50},
             "diagnostic_snapshot": {"companyName": "Ford Motor Co"},
-            "snapshot_schema_version": cvs._DIAGNOSTIC_SCHEMA_VERSION_FOR_BACKFILL,
+            "snapshot_schema_version": cvs._DIAGNOSTIC_SHAPE_VERSION_FOR_BACKFILL,
         }
         with patch("app.api.routes.screener._latest_reported_earnings_period", return_value="2026-Q3"), \
              patch.object(cvs, "compute_full_diagnostic_valuation", return_value=fake_full_clears_band) as mock_compute:
@@ -510,7 +520,7 @@ class TestSnapshotUpgradeNeverPromotesOutOfHumanReview:
             "error_detail": "intrinsic/price ratio 9.995x fuera del rango esperado",
             "assumptions": {"discount_rate_pct": 5.02},
             "is_current": True, "diagnostic_snapshot": old_snapshot,
-            "snapshot_schema_version": cvs._DIAGNOSTIC_SCHEMA_VERSION_FOR_BACKFILL,
+            "snapshot_schema_version": cvs._DIAGNOSTIC_SHAPE_VERSION_FOR_BACKFILL,
         })
         fake_full_clears_band = {
             "validation_status": "valid", "intrinsic_value_usd": 39.87, "currency": "USD",
@@ -521,7 +531,7 @@ class TestSnapshotUpgradeNeverPromotesOutOfHumanReview:
                 "companyName": "Ford Motor Co",
                 "valuation": {"validationStatus": "valid", "baseFairValue": 39.87},
             },
-            "snapshot_schema_version": cvs._DIAGNOSTIC_SCHEMA_VERSION_FOR_BACKFILL,
+            "snapshot_schema_version": cvs._DIAGNOSTIC_SHAPE_VERSION_FOR_BACKFILL,
         }
         # existing_has_complete_snapshot is already True here, so this
         # exercises the freshness-shortcut branch, not needs_snapshot_
@@ -557,7 +567,7 @@ class TestSnapshotUpgradeNeverPromotesOutOfHumanReview:
             "methodology": "gqv", "model_version": cvs.MODEL_VERSION, "financial_report_period": "2026-Q3",
             "error_detail": "operating_margin_anchor unreliable", "assumptions": {},
             "diagnostic_snapshot": {"companyName": "Axon"},
-            "snapshot_schema_version": cvs._DIAGNOSTIC_SCHEMA_VERSION_FOR_BACKFILL,
+            "snapshot_schema_version": cvs._DIAGNOSTIC_SHAPE_VERSION_FOR_BACKFILL,
         }
         with patch("app.api.routes.screener._latest_reported_earnings_period", return_value="2026-Q3"), \
              patch.object(cvs, "compute_full_diagnostic_valuation", return_value=fake_full):

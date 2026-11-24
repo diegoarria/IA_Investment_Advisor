@@ -10,7 +10,7 @@ from app.api.deps import get_current_user_id
 from app.services import ai_service
 from app.services import nif_service
 from app.api.routes.market import _get_user_profile
-from app.core.cache import cache_get, cache_set, acquire_lock, release_lock
+from app.core.cache import cache_get, cache_set, cache_set_if_newer, acquire_lock, release_lock
 from app.core.database import get_supabase, run_query
 from app.core.finnhub import fh_quote, fh_metrics, fh_search
 from app.core.limiter import limiter
@@ -1627,6 +1627,180 @@ def _apply_live_quote_diagnostic(cached: dict, quote: dict | None, lang: str = "
     return cached
 
 
+# 2026-11-24 hardening pass — fields inside `diagnostic["valuation"]` that
+# describe/derive from THIS SPECIFIC row's bear/base/bull (methodology,
+# scenario math, charts) — must never be left behind mismatched once
+# baseFairValue/conservative/optimistic have been overlaid from a
+# DIFFERENT row. Sourced from the persisted row's own `diagnostic_
+# snapshot.valuation` (migration 117 — the full rendered diagnostic THAT
+# row's own live build produced) when available, since that is the only
+# place these breakdowns exist for an arbitrary persisted row; blanked to
+# None otherwise rather than left showing a mismatched old breakdown.
+# Deliberately excludes peCurrent/peForward/peHistoricalAvg/evFcf/
+# analystTarget/currentPrice — independent of which valuation row is
+# current (live price/EPS or third-party Wall Street consensus, not
+# derived from our own intrinsic value).
+_VALUATION_DEPENDENT_SUBFIELDS = (
+    "scenarioBreakdown", "fairValueChart", "fairPeBreakdown", "waccDetails",
+    "fcfAssumptions", "dualTrack", "classification", "upsidePotentialPercent",
+    "validationStatus", "reviewReason",
+)
+
+
+def _apply_authoritative_valuation_diagnostic(cached: dict, persisted: dict | None, lang: str = "es") -> dict:
+    """2026-11-24 P0 — Redis/Supabase divergence incident (AAPL: Redis
+    served $264.60/$197.78/$296.52 for weeks while Supabase's current row
+    held $271.50/$103.49/$334.45; root cause was `_attempt_build`
+    committing `cache_set` BEFORE its own Supabase write-through was even
+    attempted, combined with a timestamp-only reconciliation check that
+    trusted any entry missing `_valuation_computed_at` forever). Supabase
+    is now the ONLY source of truth for `baseFairValue`/`conservative`/
+    `optimistic` and every field in `_VALUATION_DEPENDENT_SUBFIELDS` above
+    — this function is the single place that enforces it, called on every
+    `company_diagnostic:v10:*` cache hit AND right after a fresh persist,
+    so there is exactly one overlay path, not two slightly different ones
+    to keep in sync. Sets `valuationVerified=True` on success — the
+    hardening pass's explicit, checkable counterpart to
+    `_blank_unverified_valuation_diagnostic`'s `False`.
+
+    Identity-based, NOT timestamp-based (Diego: "no utilices únicamente
+    timestamps para garantizar identidad") — `cached`'s own
+    `_source_valuation_id` must equal `persisted["id"]` (the REAL current
+    row's id) or this overlay fires regardless of any wall-clock stamp.
+    An entry with no `_source_valuation_id` at all (every entry cached
+    before this fix, including AAPL's 4 stale keys) always mismatches and
+    always gets reconciled — no grandfathered "trust it, it's probably
+    fine" case like the old `_valuation_computed_at` check had.
+
+    Recomputes every mos-derived field (score/pillarScores/scoreLabel/
+    badges) from the overlaid baseFairValue — same discipline as
+    `_apply_live_quote_diagnostic` above, so the response can never pair
+    a freshly-corrected valuation with derived fields computed from the
+    stale one (Diego's requirement 5). Never fabricates a valuation:
+    no-ops if `persisted` is None/has no id, or itself has no numeric
+    `base_fair_value` (e.g. a 'failed' row) — the caller decides what to
+    show when there's genuinely nothing authoritative on file."""
+    if not persisted or not persisted.get("id"):
+        return cached
+    persisted_id = persisted["id"]
+    if cached.get("_source_valuation_id") == persisted_id:
+        return cached  # already authoritative — nothing to reconcile
+
+    # `company_valuations` has no `base_fair_value`/`conservative`/
+    # `optimistic` columns (confirmed against migrations 114/115/116/117 —
+    # no such ALTER TABLE exists). The base scenario is `intrinsic_value_
+    # usd`; bear/bull live nested inside the `assumptions` JSONB column
+    # (see scenarios_from_fetched_data's own return shape) — NOT as
+    # top-level fields. Reading the wrong key names here would silently
+    # no-op this entire overlay on every real row.
+    base_fv = persisted.get("intrinsic_value_usd")
+    if base_fv is None:
+        return cached  # nothing numeric to overlay — leave the cached shape as-is
+    assumptions = persisted.get("assumptions") or {}
+
+    from app.services.company_diagnostic_service import _score_label, _BADGE_CATALOG_ES, _BADGE_CATALOG_EN
+    from app.services.valuation.numeric_helpers import calc_margin_of_safety
+
+    cached = dict(cached)
+    valuation = dict(cached.get("valuation") or {})
+    valuation["baseFairValue"] = base_fv
+    valuation["conservative"] = assumptions.get("bear")
+    valuation["optimistic"] = assumptions.get("bull")
+
+    # Full-coherence overlay: scenarioBreakdown/fairValueChart/etc. must
+    # describe THIS same row, never a mismatched old one. The persisted
+    # row's own `diagnostic_snapshot` is the full rendered diagnostic ITS
+    # OWN live build produced — when present, its `valuation` sub-dict is
+    # the only authoritative source for these; absent it, there is nothing
+    # trustworthy to show, so they're blanked rather than left stale.
+    snapshot_valuation = ((persisted.get("diagnostic_snapshot") or {}).get("valuation") or {})
+    for field in _VALUATION_DEPENDENT_SUBFIELDS:
+        valuation[field] = snapshot_valuation.get(field)
+
+    price = valuation.get("currentPrice")
+    mos = calc_margin_of_safety(base_fv, price) if price is not None else None
+    if mos is not None:
+        valuation["marginOfSafetyPercent"] = mos
+    cached["valuation"] = valuation
+    cached["_source_valuation_id"] = persisted_id
+    cached["valuationAsOf"] = persisted.get("computed_at")
+    cached["valuationVerified"] = True
+    cached["valuationUnavailableReason"] = None
+
+    # 2026-11-24 hardening: previously gated on `pillar_scores.get("value")
+    # is not None`, so a cached shape with no pre-existing "value" pillar
+    # at all silently kept score/scoreLabel/badges stale even though
+    # baseFairValue itself had just been corrected. Only requires the
+    # pillarScores dict to exist at all — the "value" key is now always
+    # (re)written below, not merely updated if it already happened to be there.
+    pillar_scores = dict(cached.get("pillarScores") or {})
+    if mos is not None and pillar_scores:
+        pillar_scores["value"] = round(min(100, max(0, 50 + mos)))
+        cached["pillarScores"] = pillar_scores
+        overall_score = round(sum(pillar_scores.values()) / len(pillar_scores))
+        cached["score"] = overall_score
+        cached["scoreLabel"] = _score_label(overall_score, mos, lang)
+
+        discount_label = (_BADGE_CATALOG_EN if lang == "en" else _BADGE_CATALOG_ES)["discount"]
+        badges = list(cached.get("badges") or [])
+        has_discount = discount_label in badges
+        if mos >= 25 and not has_discount and len(badges) < 3:
+            badges.append(discount_label)
+            cached["badges"] = badges
+        elif mos < 25 and has_discount:
+            cached["badges"] = [b for b in badges if b != discount_label]
+
+    return cached
+
+
+def _blank_unverified_valuation_diagnostic(cached: dict, lang: str = "es", reason: str = "reconciliation_failed") -> dict:
+    """2026-11-24 hardening pass (Diego: "nunca se presenten valores
+    financieros no verificados como si fueran actuales"). Called ONLY when
+    `_apply_authoritative_valuation_diagnostic` could not even attempt its
+    check — i.e. the Supabase read itself raised (an outage, not merely
+    "no row") — so there is no way to know whether this cache entry's
+    numbers are still correct. Rather than silently serving them (the
+    exact failure mode of the original incident, now narrowed to this one
+    outage window instead of happening by default), every valuation-
+    dependent field is explicitly blanked and `valuationVerified=False` +
+    `valuationUnavailableReason` are set so the frontend can show an
+    honest "no se pudo verificar" state instead of a number.
+
+    Deliberately narrow: only touches `valuation.*` fields, `score`,
+    `scoreLabel`, `pillarScores["value"]`, and the discount badge — never
+    `companyName`/`sector`/`moatPoints`/`competitorComparison`/
+    `financialHealth`/`oneLinerPitch`/`investmentThesis`/`noiseVsReality`/
+    `actionPlan`/etc., none of which represent a number this outage makes
+    unverifiable. Those keep rendering normally (Diego: "el contenido
+    educativo independiente de la valuación pueda seguir disponible")."""
+    from app.services.company_diagnostic_service import _BADGE_CATALOG_ES, _BADGE_CATALOG_EN
+
+    cached = dict(cached)
+    valuation = dict(cached.get("valuation") or {})
+    for field in ("baseFairValue", "conservative", "optimistic", "marginOfSafetyPercent"):
+        valuation[field] = None
+    for field in _VALUATION_DEPENDENT_SUBFIELDS:
+        valuation[field] = None
+    cached["valuation"] = valuation
+    cached["valuationVerified"] = False
+    cached["valuationUnavailableReason"] = reason
+    cached["valuationAsOf"] = None
+
+    pillar_scores = dict(cached.get("pillarScores") or {})
+    if "value" in pillar_scores:
+        pillar_scores["value"] = None
+        cached["pillarScores"] = pillar_scores
+    cached["score"] = None
+    cached["scoreLabel"] = None
+
+    discount_label = (_BADGE_CATALOG_EN if lang == "en" else _BADGE_CATALOG_ES)["discount"]
+    badges = cached.get("badges")
+    if badges:
+        cached["badges"] = [b for b in badges if b != discount_label]
+
+    return cached
+
+
 def _with_live_price_diagnostic(cached: dict, ticker: str, lang: str = "es") -> dict:
     """Fetch-then-overlay convenience wrapper around
     _apply_live_quote_diagnostic, for callers that don't already need the
@@ -2871,7 +3045,40 @@ _COMPANY_DIAGNOSTIC_CACHE_TTL = 2 * 365 * 24 * 3600  # 2 years
 # cache entries structurally can't have — a mismatch below is treated as a
 # cache miss (selective, lazy invalidation on next read; never a bulk
 # Redis flush) rather than trusted as-is.
-_DIAGNOSTIC_SCHEMA_VERSION = 2
+#
+# 2026-11-24 — bumped 2->3: `financialTrends` (company_diagnostic_service.py,
+# added 2026-11-15/16) was introduced as additive without bumping this
+# constant, so pre-11-16 snapshots were being served as "fresh" despite
+# genuinely lacking the field. This bump makes that gap a normal lazy,
+# selective cache miss like any other schema change — not a bulk flush.
+#
+# 2026-11-24 — RENAMED from _DIAGNOSTIC_SCHEMA_VERSION (Diego, Nuvos Radar
+# P1 D.1 follow-up): this constant governs ONLY the shape of the rendered
+# diagnostic (narrative, badges, financialTrends, competitor/sector
+# comparison formatting — everything company_diagnostic_service.py
+# produces that is NOT the intrinsic value itself). It must NEVER be read
+# as "is the persisted valuation itself stale" — that is a completely
+# separate concern, already tracked independently via MODEL_VERSION /
+# the `model_version` column (company_valuation_service.py, compared at
+# get_pending_tickers and refresh_if_needed) and the row's own
+# validation_status/computed_at. A mismatch here may only trigger a
+# diagnostic-only refresh (see _diagnostic_only_refresh below) — it must
+# NEVER by itself call persist_valuation / set_current_company_valuation,
+# which is exactly the bug this rename and the guard below fix: a naive
+# full rebuild triggered purely by a shape mismatch was silently
+# recomputing AND republishing a fresh intrinsic value with live market
+# inputs, with zero formula change, on every first visit after a
+# shape-only bump. Diego: "no quiero desplegar ese comportamiento."
+_DIAGNOSTIC_SHAPE_VERSION = 3
+
+# Fields considered purely presentational/diagnostic: safe to refresh from
+# a freshly-run live build WITHOUT touching the persisted valuation this
+# ticker's company_valuations row carries. Reviewed one by one — a field
+# only belongs here if it is never read from `dcf`/valuation.* and never
+# feeds into intrinsic_value_usd, assumptions, methodology, model_version,
+# validation_status, or any score/label derived from margin-of-safety.
+# Adding a field here is a deliberate review decision, not a default.
+_DIAGNOSTIC_ONLY_FIELDS = ("financialTrends",)
 
 # 2026-10-27 P0 latency fix: a hard per-attempt cap on the live rebuild
 # path (get_fundamental_analysis + build_company_diagnostic). Diego:
@@ -2977,7 +3184,7 @@ async def _degraded_diagnostic(ticker: str, lang: str, persisted: dict | None) -
     # written by the backfill job rather than a real user visit) falls
     # through to the pre-existing behavior unchanged.
     snapshot = persisted.get("diagnostic_snapshot") if persisted else None
-    if snapshot and persisted.get("snapshot_schema_version") == _DIAGNOSTIC_SCHEMA_VERSION:
+    if snapshot and persisted.get("snapshot_schema_version") == _DIAGNOSTIC_SHAPE_VERSION:
         try:
             quote = await asyncio.to_thread(fh_quote, ticker)
         except Exception:
@@ -3081,40 +3288,80 @@ async def _company_diagnostic_result(query: str, lang: str | None, user_id: str 
     # — Diego, 2026-09-07: sub-1s cache-hit loads.
     quote_task = asyncio.create_task(asyncio.to_thread(fh_quote, ticker))
     cached = cache_get(cache_key)
-    if cached and cached.get("_schema_version") != _DIAGNOSTIC_SCHEMA_VERSION:
-        logger.info("company_diagnostic(%s): cached entry predates schema v%s — treating as miss", ticker, _DIAGNOSTIC_SCHEMA_VERSION)
+    if cached and cached.get("_schema_version") != _DIAGNOSTIC_SHAPE_VERSION:
+        logger.info("company_diagnostic(%s): cached entry predates shape v%s — treating as miss", ticker, _DIAGNOSTIC_SHAPE_VERSION)
         cached = None
     if cached:
-        # 2026-10-30 P0 (CHTR stale-cache incident) reconciliation backstop:
-        # the earnings-period check below only catches a NEW REPORT, not a
-        # recompute of the SAME period (e.g. a methodology/WACC fix
-        # republished through a backfill/recompute script rather than this
-        # live route) — that's exactly what let CHTR's cache outlive its
-        # own Supabase update (persist_valuation's own direct invalidation,
-        # _invalidate_public_diagnostic_cache, is the primary fix for that;
-        # this is the backstop for whenever it didn't run or Redis dropped
-        # it). `get_persisted_valuation` is Redis-fast-pathed (a separate,
-        # ~1h-TTL key — company_valuation_service.py's _READ_CACHE_KEY),
-        # so this is a cheap check, not a Supabase round trip on every hit.
-        # Entries cached before this fix have no `_valuation_computed_at`
-        # stamp yet — treated as "unknown, trust the cache" rather than a
-        # forced miss, so this doesn't mass-invalidate everything already
-        # cached; it only protects entries written from this point on,
-        # same lazy-invalidation discipline as the schema-version check above.
-        cached_stamp = cached.get("_valuation_computed_at")
-        if cached_stamp:
-            try:
-                from app.services.company_valuation_service import get_persisted_valuation as _get_pv
-                _persisted_check = await _get_pv(ticker)
-            except Exception:
-                _persisted_check = None
-            if _persisted_check and _persisted_check.get("computed_at"):
-                if str(_persisted_check["computed_at"]) > str(cached_stamp):
-                    logger.info(
-                        "company_diagnostic(%s): persisted valuation (%s) is newer than cached entry (%s) — treating as miss",
-                        ticker, _persisted_check["computed_at"], cached_stamp,
-                    )
-                    cached = None
+        # 2026-11-24 P0 (Redis/Supabase divergence incident, AAPL) —
+        # REPLACES the old 2026-10-30 `_valuation_computed_at` wall-clock
+        # backstop entirely: that check only compared WRITE ORDER
+        # ("is Supabase's computed_at newer than my own stamp"), which a
+        # live rebuild that wrote to Redis but whose own Supabase write-
+        # through then failed/was skipped would still pass — its own
+        # stamp is newer than Supabase's last real publish by construction,
+        # even though its numbers never got confirmed. It also silently
+        # "trusted forever" any entry with no stamp at all — confirmed
+        # live as the actual cause: AAPL's 4 stale Redis keys had none.
+        # Diego: "no utilices únicamente timestamps para garantizar
+        # identidad" — this now checks IDENTITY (the persisted row's own
+        # `id`) on every hit, via `force_fresh=True` so this decision
+        # never itself depends on `get_persisted_valuation`'s own 1h
+        # read-through cache lagging a just-confirmed write.
+        try:
+            from app.services.company_valuation_service import get_persisted_valuation as _get_pv
+            _authoritative = await _get_pv(ticker, force_fresh=True)
+        except Exception:
+            # 2026-11-24 hardening pass (Diego: "no se convierta una caída
+            # de Supabase en una publicación silenciosa de números
+            # antiguos"). The ORIGINAL behavior here (`_authoritative =
+            # None`, falling through to `_apply_authoritative_valuation_
+            # diagnostic`'s own no-op-on-None branch) looked safe but
+            # wasn't: it returned the cached entry's financial fields
+            # completely UNVERIFIED, indistinguishable from a normal,
+            # successfully-reconciled response. During an actual Supabase
+            # outage that's exactly the original incident's failure mode,
+            # just newly scoped to "only while Supabase is down" instead of
+            # happening unconditionally. Now explicitly blanks every
+            # valuation-dependent field and marks `valuationVerified:
+            # False` instead of ever presenting an unverified number as
+            # current — non-numeric/educational content is untouched (see
+            # the function's own docstring) and still renders normally.
+            logger.exception("company_diagnostic(%s): authoritative-valuation reconciliation read failed — blanking unverified financial fields rather than serving them", ticker)
+            cached = _blank_unverified_valuation_diagnostic(cached, lang, reason="supabase_unreachable")
+        else:
+            if not _authoritative or not _authoritative.get("id"):
+                # 2026-11-24 follow-up fix (adversarial audit finding,
+                # critical): `get_persisted_valuation` returning None/no-id
+                # WITHOUT raising — e.g. this ticker was never actually
+                # persisted, or (per Diego) a `_source_valuation_id` this
+                # cache entry previously carried no longer has a vigente
+                # row at all — is NOT "nothing to check, trust the cache".
+                # The except-branch above only ever covered a Supabase
+                # EXCEPTION; this covers Supabase answering normally with
+                # "no vigente row", which the ORIGINAL code let fall
+                # through `_apply_authoritative_valuation_diagnostic`'s own
+                # no-op-on-None guard — serving every pre-this-fix Redis
+                # entry (i.e. every entry already in production today)
+                # completely unverified, forever, for exactly the tickers
+                # this whole hardening pass exists to protect. Same
+                # fail-closed treatment as a real outage, distinct reason
+                # code so the two causes stay distinguishable.
+                logger.warning("company_diagnostic(%s): reconciliation found no vigente valuation (was _source_valuation_id=%s) — blanking unverified financial fields rather than serving them", ticker, cached.get("_source_valuation_id"))
+                cached = _blank_unverified_valuation_diagnostic(cached, lang, reason="no_persisted_valuation")
+            else:
+                previously_verified_id = cached.get("_source_valuation_id")
+                cached = _apply_authoritative_valuation_diagnostic(cached, _authoritative, lang)
+                # 2026-11-24 hardening pass, requirement 4 (self-correction):
+                # a mismatch just got fixed in THIS response — persist that fix
+                # back to Redis so the NEXT visit doesn't have to pay for the
+                # same force_fresh Supabase round trip again. `cache_set_if_
+                # newer` (not plain `cache_set`) so a slower concurrent
+                # self-heal can never clobber a newer publish that landed in
+                # between (requirement 3) — version is the AUTHORITATIVE row's
+                # own `computed_at`, never wall-clock, so it's comparable
+                # across processes regardless of clock skew between them.
+                if _authoritative["id"] != previously_verified_id:
+                    cache_set_if_newer(cache_key, cached, _COMPANY_DIAGNOSTIC_CACHE_TTL, version=str(_authoritative.get("computed_at") or ""))
     if cached:
         # 2026-11-10 P0 latency fix: this used to call
         # _latest_reported_earnings_period (a Finnhub round trip, up to 8s
@@ -3206,7 +3453,7 @@ async def _company_diagnostic_result(query: str, lang: str | None, user_id: str 
     # interactive open.
     _usable_snapshot = (
         persisted.get("diagnostic_snapshot")
-        if persisted and persisted.get("snapshot_schema_version") == _DIAGNOSTIC_SCHEMA_VERSION
+        if persisted and persisted.get("snapshot_schema_version") == _DIAGNOSTIC_SHAPE_VERSION
         else None
     )
     if _usable_snapshot:
@@ -3254,6 +3501,88 @@ async def _company_diagnostic_result(query: str, lang: str | None, user_id: str 
             logger.exception("company_diagnostic(%s): build_company_diagnostic raised", ticker)
             return d, None
         return d, diag
+
+    async def _diagnostic_only_refresh() -> dict:
+        """2026-11-24, Nuvos Radar P1 D.1 follow-up (Diego: "no quiero
+        desplegar ese comportamiento"). Reached only when `persisted`
+        already carries a presentable valuation (valid/under_review/
+        insufficient_data) but its snapshot's SHAPE is stale (e.g. a
+        pre-financialTrends row) — never when there's no valuation on
+        file at all (that case falls through to the real _attempt_build
+        + persist_from_fetched_data path below, unchanged).
+
+        Still runs the normal live-rebuild pipeline (get_fundamental_
+        analysis + build_company_diagnostic) to obtain a fresh value for
+        _DIAGNOSTIC_ONLY_FIELDS — but its freshly computed valuation.*,
+        score, pillarScores, badges, competitorComparison,
+        sectorComparison, and every other DCF/GQV-derived field are
+        DISCARDED, never shown and never persisted. The vigente
+        `persisted` row (intrinsic_value_usd, assumptions, methodology,
+        model_version, financial_report_period, validation_status) is the
+        ONLY source of truth for all of that — this function must never
+        call persist_valuation / set_current_company_valuation."""
+        from app.services.company_valuation_service import (
+            persist_diagnostic_snapshot_only, get_persisted_valuation as _get_pv_fresh,
+        )
+
+        old_snapshot = persisted.get("diagnostic_snapshot")
+        _, fresh_diagnostic = await _attempt_build()
+
+        if old_snapshot:
+            merged = dict(old_snapshot)
+            if fresh_diagnostic:
+                for field in _DIAGNOSTIC_ONLY_FIELDS:
+                    if field in fresh_diagnostic:
+                        merged[field] = fresh_diagnostic[field]
+                row_id = persisted.get("id")
+                if row_id:
+                    updated = await persist_diagnostic_snapshot_only(ticker, merged, _DIAGNOSTIC_SHAPE_VERSION, expected_row_id=row_id)
+                    if not updated:
+                        # The vigente row changed concurrently (a real
+                        # valuation republish superseded it while this
+                        # request's live rebuild was in flight) — this
+                        # merge is based on state that's no longer current.
+                        # Never overwrite whatever just landed: re-read and
+                        # serve THAT, discarding this merge entirely.
+                        logger.info(
+                            "company_diagnostic(%s): diagnostic-only refresh lost a race to a concurrent valuation "
+                            "republish — re-reading and serving the newer row instead of persisting a stale merge",
+                            ticker,
+                        )
+                        fresher = await _get_pv_fresh(ticker)
+                        return await _degraded_diagnostic(ticker, lang, fresher)
+            try:
+                quote = await asyncio.to_thread(fh_quote, ticker)
+            except Exception:
+                quote = None
+            result = _apply_live_quote_diagnostic(merged, quote, lang)
+            result["valuationAsOf"] = persisted.get("computed_at")
+            result["validationStatus"] = persisted.get("validation_status")
+            result["reviewReason"] = persisted.get("error_detail")
+            return result
+
+        # No rich snapshot to protect/merge onto (a numeric-only or
+        # pre-migration-117 row) — the existing cut-down reconstruction
+        # already sources its valuation purely from `persisted`'s numeric
+        # columns, never from a live DCF run, so it's already safe as-is.
+        # Deliberately NOT persisted here (a cut-down shape stamped with
+        # the current _DIAGNOSTIC_SHAPE_VERSION would wrongly make a
+        # future visit's _usable_snapshot check treat it as a complete
+        # rendered ficha and skip ever building a real one).
+        result = await _degraded_diagnostic(ticker, lang, persisted)
+        if fresh_diagnostic:
+            for field in _DIAGNOSTIC_ONLY_FIELDS:
+                if field in fresh_diagnostic:
+                    result[field] = fresh_diagnostic[field]
+        return result
+
+    if persisted and persisted.get("validation_status") in ("valid", "under_review", "insufficient_data"):
+        logger.info(
+            "company_diagnostic(%s): shape v%s stale but a presentable valuation (status=%s) is already on file — "
+            "diagnostic-only refresh, valuation stays untouched",
+            ticker, _DIAGNOSTIC_SHAPE_VERSION, persisted.get("validation_status"),
+        )
+        return await _diagnostic_only_refresh()
 
     data, diagnostic = await _attempt_build()
     if not diagnostic:
@@ -3372,31 +3701,72 @@ async def _company_diagnostic_result(query: str, lang: str | None, user_id: str 
         diagnostic["actionPlan"] = None
 
     diagnostic["_earnings_period"] = await asyncio.to_thread(_latest_reported_earnings_period, ticker)
-    diagnostic["_schema_version"] = _DIAGNOSTIC_SCHEMA_VERSION
-    # 2026-10-30 P0 (CHTR stale-cache incident): a direct `computed_at`
-    # stamp of what this cache entry is based on, checked against
-    # company_valuations on every cache HIT below — the reconciliation
-    # backstop for whenever the primary mechanism (persist_valuation's
-    # own _invalidate_public_diagnostic_cache, called on every publish)
-    # didn't run or failed to reach Redis. Wall-clock "now", not the
-    # ticker's own valuationAsOf, so it only needs comparing against a
-    # LATER publish — anything persisted after this moment, by any path.
-    diagnostic["_valuation_computed_at"] = datetime.now(timezone.utc).isoformat()
-    cache_set(cache_key, diagnostic, _COMPANY_DIAGNOSTIC_CACHE_TTL)
+    diagnostic["_schema_version"] = _DIAGNOSTIC_SHAPE_VERSION
 
-    # Write-through to the durable company_valuations table (2026-10-20) —
-    # fire-and-forget: `data` was already fetched above for this exact
-    # request, so this is just a cheap Supabase write, no second fetch, and
-    # must never delay or fail the user's own response.
-    from app.services.company_valuation_service import persist_from_fetched_data
-    # migration 117: persist the full rendered diagnostic too (not just the
-    # numeric valuation), so a future read that can't recompute live (a
-    # cold-cache open for a thin-provider-coverage ticker, a provider
-    # outage) can still serve the real ficha instead of the cut-down
-    # fallback in _degraded_diagnostic below.
-    asyncio.create_task(persist_from_fetched_data(ticker, data, diagnostic=diagnostic, snapshot_schema_version=_DIAGNOSTIC_SCHEMA_VERSION))
+    # 2026-11-24 P0 (Redis/Supabase divergence incident, AAPL) — REPLACES
+    # the old fire-and-forget write-through entirely. This used to be
+    # `cache_set` (committing the just-computed numbers to a 2-year TTL
+    # key) immediately followed by `asyncio.create_task(persist_from_
+    # fetched_data(...))` — never awaited, errors swallowed. That let a
+    # valuation Redis already served to users outlive its own failed (or
+    # simply never-attempted-for-this-status) Supabase confirmation
+    # indefinitely; the AAPL incident's 4 stale keys are the live proof.
+    # Diego: "la respuesta HTTP del request original tampoco debe exponer
+    # una valoración no persistida" — so this is now AWAITED, and the
+    # ORIGINAL request's own response is gated on its result, not just
+    # future cache reads. `persist_from_fetched_data` reuses THIS
+    # diagnostic's own `valuation` numbers (via scenarios_override) rather
+    # than recomputing them a second time — see its docstring.
+    from app.services.company_valuation_service import persist_from_fetched_data, get_persisted_valuation as _get_pv_confirm
+    confirmed_row = await persist_from_fetched_data(
+        ticker, data, diagnostic=diagnostic, snapshot_schema_version=_DIAGNOSTIC_SHAPE_VERSION,
+    )
+    if confirmed_row and confirmed_row.get("id"):
+        # Persistence confirmed — this row IS now the vigente valuation,
+        # so its own numbers (which should already be identical to
+        # `diagnostic["valuation"]`'s, thanks to scenarios_override) become
+        # authoritative, and this cache entry is marked with its real id.
+        diagnostic = _apply_authoritative_valuation_diagnostic(diagnostic, confirmed_row, lang)
+        # 2026-11-24 hardening pass, requirement 3 (distributed concurrency)
+        # — REPLACES the previous manual "one more force_fresh re-check"
+        # (which only narrowed a cross-process race window, never closed
+        # it: nothing stopped an OS-scheduling delay between that check and
+        # this cache_set from still letting an older result win). This is
+        # now an atomic Redis compare-and-swap (`cache_set_if_newer`,
+        # app/core/cache.py) keyed on the AUTHORITATIVE row's own
+        # `computed_at` — not wall-clock, so it's comparable across
+        # processes regardless of clock skew — so whichever worker's write
+        # actually reaches Redis LAST with an OLDER version is the one that
+        # loses, unconditionally, with no timing gap left to race through.
+        # No lock, no blocking: each worker's write either lands or doesn't
+        # in one round trip, and a crashed worker can never hold anything
+        # open — there is nothing TO hold, only a single atomic Lua check.
+        version = str(confirmed_row.get("computed_at") or "")
+        wrote = cache_set_if_newer(cache_key, diagnostic, _COMPANY_DIAGNOSTIC_CACHE_TTL, version=version)
+        if not wrote:
+            # Someone else's publish already won in Redis — read it back so
+            # THIS request's own HTTP response reflects the real vigente
+            # value too, not its own now-superseded one (Redis correctness
+            # alone isn't enough; the response must match it).
+            really_current = await _get_pv_confirm(ticker, force_fresh=True)
+            if really_current and really_current.get("id") and really_current["id"] != confirmed_row["id"]:
+                logger.info("company_diagnostic(%s): a newer valuation (%s) won the race over this request's own (%s) — deferring to it", ticker, really_current["id"], confirmed_row["id"])
+                diagnostic["_source_valuation_id"] = None  # force the overlay below to re-apply even if ids happened to collide
+                diagnostic = _apply_authoritative_valuation_diagnostic(diagnostic, really_current, lang)
+        return diagnostic
 
-    return diagnostic
+    # Persistence failed, or this build's result was never eligible to
+    # become the new vigente row (e.g. under_review/insufficient_data —
+    # persist_from_fetched_data's own, pre-existing "valid only" gate).
+    # Either way, Supabase's CURRENT row — whatever it actually is right
+    # now — is the only thing honest to show; the numbers just computed
+    # are explicitly NOT cached and NOT returned, however complete/costly
+    # the rest of this diagnostic (AI narrative included) turned out to
+    # be. `force_fresh=True` for the same reason as the cache-hit
+    # reconciliation above: this decision can't depend on a 1h-stale read.
+    logger.warning("company_diagnostic(%s): live rebuild succeeded but its own persist did not confirm — falling back to the real vigente row instead of serving unconfirmed numbers", ticker)
+    fallback_persisted = await _get_pv_confirm(ticker, force_fresh=True)
+    return await _degraded_diagnostic(ticker, lang, fallback_persisted)
 
 
 @router.get("/company-diagnostic")

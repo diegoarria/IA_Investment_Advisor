@@ -33,7 +33,7 @@ def _patch_common(monkeypatch, *, cached=None, persisted=None, fundamental_data=
     monkeypatch.setattr(screener, "_latest_reported_earnings_period", lambda ticker: earnings_period)
 
     import app.services.company_valuation_service as cvs
-    async def _get_persisted(ticker):
+    async def _get_persisted(ticker, force_fresh=False):
         return persisted
     monkeypatch.setattr(cvs, "get_persisted_valuation", _get_persisted)
 
@@ -125,9 +125,11 @@ async def test_cache_hit_with_stale_earnings_period_is_served_immediately_not_re
     cached = {
         "ticker": "AMZN", "companyName": "Amazon", "score": 82, "scoreLabel": "Sólida",
         "_earnings_period": "2026-Q2",  # deliberately mismatched vs earnings_period="2026-Q3" below
-        "_schema_version": screener._DIAGNOSTIC_SCHEMA_VERSION,
+        "_schema_version": screener._DIAGNOSTIC_SHAPE_VERSION,
     }
     persisted = {
+        "id": "amzn-vigente-1",  # a real persisted row always has one — required since the
+        # 2026-11-24 follow-up fix blanks any reconciliation result missing an `id`
         "intrinsic_value_usd": 215.90, "computed_at": "2026-10-21T05:24:44+00:00",
         "validation_status": "valid", "assumptions": {},
     }
@@ -152,38 +154,51 @@ async def test_cache_hit_with_stale_earnings_period_is_served_immediately_not_re
 
 
 @pytest.mark.asyncio
-async def test_computed_at_reconciliation_still_forces_a_real_miss(monkeypatch):
-    """The OTHER staleness mechanism — the _valuation_computed_at
-    reconciliation backstop (2026-10-30, CHTR stale-cache incident) — is
-    untouched by the earnings-period relocation above and must still force
-    a genuine cache miss (not an immediate return) when Supabase has a
-    newer publish than the cached entry's stamp. This is also the case
-    PASO 5 calls "publicación de valoración nueva durante un período de
-    degradación": even if the live rebuild itself can't complete (no
-    provider), the miss still reaches the persisted-valuation fallback with
-    the NEW number, never silently re-serving the pre-publish cache."""
+async def test_identity_reconciliation_overlays_authoritative_valuation_on_cache_hit(monkeypatch):
+    """REPLACES the retired 2026-10-30 `_valuation_computed_at` timestamp
+    backstop test. 2026-11-24 (Redis/Supabase divergence incident, AAPL):
+    that mechanism compared WRITE ORDER, so a Redis entry whose own
+    Supabase write-through silently failed could still out-rank a real,
+    older-but-confirmed persisted row — and any entry with no stamp at
+    all (exactly AAPL's real 4 stale keys) was trusted unconditionally.
+    This is its replacement, `_apply_authoritative_valuation_diagnostic`:
+    IDENTITY-based (`_source_valuation_id` vs. the persisted row's own
+    `id`), fires on EVERY cache hit, including — deliberately — one with
+    no `_source_valuation_id` at all. Reconciles the rich cached shape IN
+    PLACE (keeps the narrative/competitor data) rather than discarding it
+    for a cut-down `valuation_only` fallback, and recomputes every
+    mos-derived field from the corrected number (Diego's requirement 5)."""
     cached = {
         "ticker": "AMZN", "companyName": "Amazon", "score": 60, "scoreLabel": "Mixta",
-        "_earnings_period": "2026-Q3",  # matches below — proves reconciliation, not earnings period, drives the miss
-        "_schema_version": screener._DIAGNOSTIC_SCHEMA_VERSION,
-        "_valuation_computed_at": "2026-11-01T00:00:00+00:00",
+        "pillarScores": {"value": 40, "growth": 70}, "badges": [],
+        "valuation": {
+            "baseFairValue": 264.60, "conservative": 197.78, "optimistic": 296.52,
+            "currentPrice": 215.0,
+        },
+        "_earnings_period": "2026-Q3", "_schema_version": screener._DIAGNOSTIC_SHAPE_VERSION,
+        # deliberately NO _source_valuation_id — this is AAPL's real incident shape
     }
     persisted = {
-        "intrinsic_value_usd": 300.0, "computed_at": "2026-11-05T00:00:00+00:00",  # newer than the cache's stamp
-        "validation_status": "valid", "assumptions": {},
+        "id": "vigente-row-99", "intrinsic_value_usd": 271.50,
+        "computed_at": "2026-11-10T20:40:25+00:00", "validation_status": "valid",
+        "assumptions": {"bear": 103.49, "bull": 334.45},
     }
     _patch_common(monkeypatch, cached=cached, persisted=persisted, earnings_period="2026-Q3")
 
-    import app.services.fundamental_analysis_service as fas
-    monkeypatch.setattr(fas, "get_fundamental_analysis", lambda ticker: None)
-
     result = await screener._company_diagnostic_result("AMZN", "es", "user1", use_ai=True)
 
-    # A real miss reached the persisted-valuation fallback with the NEW
-    # number ($300), not the stale cached score (60) — the cache being
-    # "fresh-looking" on earnings period alone didn't save it.
-    assert result["dataAvailability"] == "valuation_only"
-    assert result["valuation"]["baseFairValue"] == 300.0
+    assert result["valuation"]["baseFairValue"] == 271.50
+    assert result["valuation"]["conservative"] == 103.49
+    assert result["valuation"]["optimistic"] == 334.45
+    assert result["_source_valuation_id"] == "vigente-row-99"
+
+    from app.services.valuation.numeric_helpers import calc_margin_of_safety
+    expected_mos = calc_margin_of_safety(271.50, 215.0)
+    assert result["valuation"]["marginOfSafetyPercent"] == expected_mos
+    expected_value_pillar = round(min(100, max(0, 50 + expected_mos)))
+    assert result["pillarScores"]["value"] == expected_value_pillar
+    expected_overall = round((expected_value_pillar + 70) / 2)
+    assert result["score"] == expected_overall
 
 
 @pytest.mark.asyncio
@@ -208,7 +223,7 @@ async def test_cold_redis_with_persisted_snapshot_serves_fast_without_dcf(monkey
             "companyName": "Omnicom", "ticker": "AMZN", "score": 70,
             "valuation": {"currentPrice": 65.0, "baseFairValue": 70.0},
         },
-        "snapshot_schema_version": screener._DIAGNOSTIC_SCHEMA_VERSION,
+        "snapshot_schema_version": screener._DIAGNOSTIC_SHAPE_VERSION,
     }
     _patch_common(monkeypatch, cached=None, persisted=persisted, earnings_period="2026-Q3")
 
@@ -233,15 +248,25 @@ async def test_cold_redis_with_persisted_snapshot_serves_fast_without_dcf(monkey
 
 @pytest.mark.asyncio
 async def test_old_schema_snapshot_still_attempts_live_build(monkeypatch):
-    """The short-circuit only applies to a CURRENT-schema snapshot — a row
-    whose snapshot predates _DIAGNOSTIC_SCHEMA_VERSION (or has none at all)
-    must still attempt a live build as before; there's nothing fast and
-    complete to serve instead."""
+    """The fast short-circuit (serving `diagnostic_snapshot` with ZERO live
+    attempt) only applies to a CURRENT-shape snapshot — a row whose
+    snapshot predates _DIAGNOSTIC_SHAPE_VERSION must still attempt a live
+    rebuild once (to fetch any purely-diagnostic field the new shape adds).
+
+    2026-11-24 (Nuvos Radar P1 D.1 critical follow-up): this no longer
+    falls all the way to the numeric-only `valuation_only` reconstruction
+    — a presentable persisted valuation already on file (`validation_
+    status="valid"` here) routes through `_diagnostic_only_refresh`
+    instead, which serves the OLD rich snapshot (merged with any fresh
+    diagnostic-only field) rather than discarding it. The vigente
+    valuation itself is never touched regardless of which of these two
+    paths is taken — see test_financial_trends_schema_bump.py for the
+    dedicated isolation tests."""
     persisted = {
         "intrinsic_value_usd": 70.0, "computed_at": "2026-01-01T00:00:00+00:00",
         "validation_status": "valid", "assumptions": {},
         "diagnostic_snapshot": {"companyName": "Old Co", "ticker": "AMZN", "score": 40},
-        "snapshot_schema_version": screener._DIAGNOSTIC_SCHEMA_VERSION - 1,  # stale shape
+        "snapshot_schema_version": screener._DIAGNOSTIC_SHAPE_VERSION - 1,  # stale shape
     }
     _patch_common(monkeypatch, cached=None, persisted=persisted, earnings_period="2026-Q3")
 
@@ -254,8 +279,12 @@ async def test_old_schema_snapshot_still_attempts_live_build(monkeypatch):
 
     result = await screener._company_diagnostic_result("AMZN", "es", "user1", use_ai=True)
 
-    assert attempts["n"] == 1, "an old-schema snapshot is not usable and must not short-circuit the live build"
-    assert result["dataAvailability"] == "valuation_only"  # falls back to the numeric-only path, not the stale snapshot
+    assert attempts["n"] == 1, "an old-shape snapshot is not usable as a zero-attempt short-circuit"
+    # Served the OLD rich snapshot (companyName carried through), not the
+    # cut-down numeric-only reconstruction — the live attempt above failed
+    # (provider returns None), so there was nothing new to merge in either.
+    assert result["companyName"] == "Old Co"
+    assert "dataAvailability" not in result
 
 
 @pytest.mark.asyncio
@@ -273,7 +302,7 @@ async def test_usable_snapshot_short_circuit_still_respects_fresh_republish(monk
             "companyName": "Charter Communications", "ticker": "CHTR", "score": 55,
             "valuation": {"currentPrice": 300.0, "baseFairValue": 1156.84},
         },
-        "snapshot_schema_version": screener._DIAGNOSTIC_SCHEMA_VERSION,
+        "snapshot_schema_version": screener._DIAGNOSTIC_SHAPE_VERSION,
     }
     monkeypatch.setattr(screener, "_resolve_quick_ticker", lambda q: "CHTR")
     monkeypatch.setattr(screener, "cache_get", lambda key: None)
@@ -281,7 +310,7 @@ async def test_usable_snapshot_short_circuit_still_respects_fresh_republish(monk
     monkeypatch.setattr(screener, "fh_quote", lambda ticker: {"price": 305.0})
 
     import app.services.company_valuation_service as cvs
-    async def _get_persisted(ticker):
+    async def _get_persisted(ticker, force_fresh=False):
         return persisted
     monkeypatch.setattr(cvs, "get_persisted_valuation", _get_persisted)
 

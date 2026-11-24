@@ -25,7 +25,7 @@ def _patch_common(monkeypatch, *, cached):
 
 def _cached_payload(price: float) -> dict:
     return {
-        "_schema_version": screener._DIAGNOSTIC_SCHEMA_VERSION,
+        "_schema_version": screener._DIAGNOSTIC_SHAPE_VERSION,
         "_earnings_period": "2026-Q3",
         "ticker": "NVDA", "companyName": "NVIDIA Corp", "sector": "Technology",
         "score": 80, "scoreLabel": "Precio Justo",

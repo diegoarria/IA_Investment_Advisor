@@ -94,7 +94,7 @@ def test_snapshot_served_without_recomputation(monkeypatch):
     persisted = {
         "intrinsic_value_usd": 263.70, "computed_at": "2026-10-29T10:00:00+00:00",
         "validation_status": "valid", "assumptions": {},
-        "diagnostic_snapshot": _full_snapshot(), "snapshot_schema_version": screener._DIAGNOSTIC_SCHEMA_VERSION,
+        "diagnostic_snapshot": _full_snapshot(), "snapshot_schema_version": screener._DIAGNOSTIC_SHAPE_VERSION,
     }
     monkeypatch.setattr(screener, "fh_quote", lambda ticker: {"price": 339.50})
 
@@ -120,7 +120,7 @@ def test_snapshot_ignored_when_schema_version_stale(monkeypatch):
     persisted = {
         "intrinsic_value_usd": 263.70, "computed_at": "2026-10-20T22:11:33+00:00",
         "validation_status": "valid", "assumptions": {"bear": 197.16, "bull": 295.46},
-        "diagnostic_snapshot": _full_snapshot(), "snapshot_schema_version": screener._DIAGNOSTIC_SCHEMA_VERSION - 1,
+        "diagnostic_snapshot": _full_snapshot(), "snapshot_schema_version": screener._DIAGNOSTIC_SHAPE_VERSION - 1,
     }
     monkeypatch.setattr(screener, "fh_quote", lambda ticker: {"price": 339.50})
 
@@ -155,7 +155,7 @@ def test_snapshot_reports_current_review_status_even_if_snapshot_was_valid(monke
         "intrinsic_value_usd": 36.30, "computed_at": "2026-10-29T10:00:00+00:00",
         "validation_status": "under_review", "error_detail": "thin mixed-regime operating-margin anchor",
         "assumptions": {},
-        "diagnostic_snapshot": _full_snapshot(), "snapshot_schema_version": screener._DIAGNOSTIC_SCHEMA_VERSION,
+        "diagnostic_snapshot": _full_snapshot(), "snapshot_schema_version": screener._DIAGNOSTIC_SHAPE_VERSION,
     }
     monkeypatch.setattr(screener, "fh_quote", lambda ticker: {"price": 425.87})
 

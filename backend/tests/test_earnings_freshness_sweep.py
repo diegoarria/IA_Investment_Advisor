@@ -30,7 +30,7 @@ def test_disabled_by_default_does_nothing(monkeypatch):
     must never start just because this deploys; Diego opts in explicitly."""
     import app.services.company_valuation_service as cvs
     called = {"n": 0}
-    async def _get_persisted(ticker):
+    async def _get_persisted(ticker, force_fresh=False):
         called["n"] += 1
         return {"intrinsic_value_usd": 1.0}
     monkeypatch.setattr(cvs, "get_persisted_valuation", _get_persisted)
@@ -47,7 +47,7 @@ def test_invalidates_only_the_stale_ticker_not_the_whole_cache(monkeypatch):
     import app.api.routes.screener as screener
     import app.services.company_valuation_service as cvs
 
-    async def _get_persisted(ticker):
+    async def _get_persisted(ticker, force_fresh=False):
         return {"intrinsic_value_usd": 100.0, "validation_status": "valid"}
     monkeypatch.setattr(cvs, "get_persisted_valuation", _get_persisted)
 
@@ -91,7 +91,7 @@ def test_tickers_with_no_persisted_valuation_are_skipped(monkeypatch):
     monkeypatch.setenv("EARNINGS_FRESHNESS_SWEEP_TICKER_ALLOWLIST", "AAPL")
 
     import app.services.company_valuation_service as cvs
-    async def _get_persisted(ticker):
+    async def _get_persisted(ticker, force_fresh=False):
         return None  # AAPL has no current persisted valuation in this scenario
     monkeypatch.setattr(cvs, "get_persisted_valuation", _get_persisted)
 
@@ -113,7 +113,7 @@ def test_batch_size_bounds_how_many_tickers_are_checked_per_tick(monkeypatch):
     monkeypatch.setenv("EARNINGS_FRESHNESS_SWEEP_BATCH_SIZE", "1")
 
     import app.services.company_valuation_service as cvs
-    async def _get_persisted(ticker):
+    async def _get_persisted(ticker, force_fresh=False):
         return {"intrinsic_value_usd": 1.0}
     monkeypatch.setattr(cvs, "get_persisted_valuation", _get_persisted)
 

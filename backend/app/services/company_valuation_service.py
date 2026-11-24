@@ -44,6 +44,18 @@ logger = logging.getLogger(__name__)
 # changes materially (same discipline as screener.py's company_diagnostic
 # cache-key version, e.g. "v10") — a stored row from an older version is
 # recognizably stale even though its number isn't literally wrong.
+#
+# 2026-11-24 (Nuvos Radar P1 D.1 follow-up): this IS the system's
+# "valuation schema version" — it governs intrinsic_value_usd/assumptions/
+# methodology/validation_status staleness (compared independently at
+# get_pending_tickers' "stale" bucket and refresh_if_needed's freshness
+# shortcut below), and is completely separate from screener.py's
+# _DIAGNOSTIC_SHAPE_VERSION / this module's _DIAGNOSTIC_SHAPE_VERSION_
+# FOR_BACKFILL (which govern only the rendered diagnostic's presentational
+# shape — financialTrends, narrative, badges — via the snapshot_schema_
+# version column). Only bump THIS constant when a real formula/WACC/
+# growth/scenario change makes an old persisted number genuinely wrong —
+# never for a purely diagnostic/presentational addition.
 MODEL_VERSION = "v1"
 
 
@@ -198,7 +210,7 @@ async def get_pending_tickers(universe_tickers: list[str], full_snapshot: bool =
             if full_snapshot:
                 has_complete_snapshot = (
                     row.get("diagnostic_snapshot") is not None
-                    and row.get("snapshot_schema_version") == _DIAGNOSTIC_SCHEMA_VERSION_FOR_BACKFILL
+                    and row.get("snapshot_schema_version") == _DIAGNOSTIC_SHAPE_VERSION_FOR_BACKFILL
                 )
                 buckets["missing_snapshot" if not has_complete_snapshot else "already_valid"].append(ticker)
             else:
@@ -442,7 +454,7 @@ def compute_full_diagnostic_valuation(ticker: str) -> dict:
         diagnostic["actionPlan"] = None
         diagnostic["_backfilled"] = True  # distinguishes a backfill-sourced snapshot from a live-visit one, for observability only — never read by the serving path
         numeric["diagnostic_snapshot"] = diagnostic
-        numeric["snapshot_schema_version"] = _DIAGNOSTIC_SCHEMA_VERSION_FOR_BACKFILL
+        numeric["snapshot_schema_version"] = _DIAGNOSTIC_SHAPE_VERSION_FOR_BACKFILL
     else:
         numeric["diagnostic_snapshot"] = None
         numeric["snapshot_schema_version"] = None
@@ -450,7 +462,7 @@ def compute_full_diagnostic_valuation(ticker: str) -> dict:
     return numeric
 
 
-# Mirrors screener.py's _DIAGNOSTIC_SCHEMA_VERSION (currently 2) — kept as
+# Mirrors screener.py's _DIAGNOSTIC_SHAPE_VERSION (currently 3) — kept as
 # its own constant for the same lazy-import/circular-import reason as
 # _FULL_SNAPSHOT_BUILD_TIMEOUT_S above. MUST be bumped in lockstep with
 # screener.py's constant whenever the rendered diagnostic shape changes,
@@ -458,16 +470,39 @@ def compute_full_diagnostic_valuation(ticker: str) -> dict:
 # read path's version check (safe failure mode — falls back to cut-down
 # reconstruction — but defeats the point of this feature). Covered by
 # test_radar_full_snapshot_backfill.py's version-parity test.
-_DIAGNOSTIC_SCHEMA_VERSION_FOR_BACKFILL = 2
+#
+# 2026-11-24 — bumped 2->3 in lockstep with screener.py: see that file's
+# comment on _DIAGNOSTIC_SHAPE_VERSION (financialTrends backfill gap).
+# Renamed from _DIAGNOSTIC_SCHEMA_VERSION_FOR_BACKFILL the same day to make
+# explicit this governs ONLY presentational shape, never intrinsic-value
+# staleness — see MODEL_VERSION's own comment above for that separate,
+# independently-compared concern.
+_DIAGNOSTIC_SHAPE_VERSION_FOR_BACKFILL = 3
 
 
-def scenarios_from_fetched_data(ticker: str, data: dict) -> dict:
+def scenarios_from_fetched_data(ticker: str, data: dict, scenarios_override: dict | None = None) -> dict:
     """Same result shape as compute_numeric_valuation, but takes a `data`
     dict the caller ALREADY fetched via get_fundamental_analysis — used by
     the live /company-diagnostic route (screener.py) to persist a write-
     through valuation from its own existing fetch, instead of this module
     re-fetching the same ticker a second time (2026-10-20, "sin recalcular
-    innecesariamente los estados financieros")."""
+    innecesariamente los estados financieros").
+
+    `scenarios_override` (2026-11-24, Redis/Supabase divergence fix): the
+    live /company-diagnostic route's `build_company_diagnostic` already
+    computes bear/base/bull/current_price from this same `dcf` block
+    (company_diagnostic_service.py's own `_primary_scenarios`/
+    `_fallback_relative_scenarios` calls) before this function ever runs.
+    Passing that result back in here — screener.py reconstructs it from
+    the diagnostic's own `valuation.{conservative,baseFairValue,
+    optimistic,currentPrice}` — skips a second, independent recomputation
+    of the exact same numbers from the exact same inputs. Two separate
+    calls to the same scenario functions can diverge (different fallback
+    branch taken, subtle float/rounding path) even when neither is wrong
+    on its own; this makes "what gets shown" and "what gets persisted as
+    vigente" structurally the same computation, not two. Omit (or pass
+    None) to recompute from `dcf` as before — e.g. the backfill path,
+    which has no live-built diagnostic to reuse."""
     from app.services.company_diagnostic_service import _primary_scenarios, _fallback_relative_scenarios
     from app.api.routes.screener import _latest_reported_earnings_period
 
@@ -475,9 +510,12 @@ def scenarios_from_fetched_data(ticker: str, data: dict) -> dict:
     if not dcf:
         return {"validation_status": "insufficient_data", "error_detail": "no dcf block on fundamental_analysis result"}
 
-    scenarios = _primary_scenarios(dcf)
-    if not scenarios or scenarios.get("current_price") is None:
-        scenarios = _fallback_relative_scenarios(dcf, data)
+    if scenarios_override is not None and scenarios_override.get("base") is not None:
+        scenarios = scenarios_override
+    else:
+        scenarios = _primary_scenarios(dcf)
+        if not scenarios or scenarios.get("current_price") is None:
+            scenarios = _fallback_relative_scenarios(dcf, data)
     if not scenarios or scenarios.get("base") is None:
         return {
             "validation_status": "insufficient_data",
@@ -599,16 +637,27 @@ def _anomaly_review_reason(scenarios: dict, dcf: dict, ticker: str | None = None
     return None
 
 
-async def get_persisted_valuation(ticker: str) -> Optional[dict]:
+async def get_persisted_valuation(ticker: str, *, force_fresh: bool = False) -> Optional[dict]:
     """The current (is_current=true) row for `ticker`, or None if it has
     never been computed. Redis fast-path in front of Supabase, same role
     Redis already plays everywhere in this codebase — Supabase stays the
-    source of truth; a cache miss or expiry always falls through to it."""
+    source of truth; a cache miss or expiry always falls through to it.
+
+    `force_fresh` (2026-11-24, Redis/Supabase divergence fix): skips this
+    1h read-through cache entirely and reads Supabase directly — used by
+    screener.py whenever this call is deciding WHICH valuation is
+    authoritative (reconciling a `company_diagnostic:v10:*` cache hit, or
+    deciding what to fall back to after a failed persist). That decision
+    must never depend on a cache that can itself lag a just-confirmed
+    write by up to an hour; every normal "do we have a valuation at all"
+    read keeps using the fast path unchanged. Still refreshes the 1h
+    cache afterward so other, non-identity-critical callers benefit."""
     ticker = normalize_ticker_symbol(ticker)
     cache_key = _READ_CACHE_KEY.format(ticker=ticker)
-    cached = cache_get(cache_key)
-    if cached is not None:
-        return cached or None  # a cached explicit "no row" is stored as {} below
+    if not force_fresh:
+        cached = cache_get(cache_key)
+        if cached is not None:
+            return cached or None  # a cached explicit "no row" is stored as {} below
 
     db = get_supabase()
     try:
@@ -827,6 +876,56 @@ async def persist_valuation(
     return row
 
 
+async def persist_diagnostic_snapshot_only(
+    ticker: str, diagnostic_snapshot: dict, shape_version: int, expected_row_id: str,
+) -> bool:
+    """2026-11-24 (Nuvos Radar P1 D.1 follow-up). A narrow write path for
+    screener.py's `_diagnostic_only_refresh`: updates ONLY `diagnostic_
+    snapshot` and `snapshot_schema_version` on the ticker's current row —
+    never `intrinsic_value_usd`, `assumptions`, `methodology`,
+    `model_version`, `financial_report_period`, or `validation_status`,
+    and never through `set_current_company_valuation` (that RPC always
+    INSERTs a brand-new current row, which is exactly the "republish a
+    valuation" behavior this function exists to avoid). Callers MUST NOT
+    use this as a substitute for persist_valuation when a real valuation
+    needs to change.
+
+    Concurrency: `expected_row_id` is the id of the row the caller read
+    BEFORE running its (possibly slow, provider-bound) live rebuild. The
+    UPDATE is scoped to `.eq("id", expected_row_id).eq("is_current", True)`
+    — if a real valuation republish (persist_valuation/set_current_company_
+    valuation) landed concurrently, that row's id changed and/or is_current
+    flipped, so this UPDATE matches zero rows. Returns False in that case
+    — the caller must re-read get_persisted_valuation and serve THAT,
+    never retry blindly, since retrying would risk clobbering the newer
+    valuation's own diagnostic_snapshot with this stale merge."""
+    db = get_supabase()
+    try:
+        result = await run_query(
+            db.table("company_valuations")
+            .update({"diagnostic_snapshot": diagnostic_snapshot, "snapshot_schema_version": shape_version})
+            .eq("id", expected_row_id).eq("is_current", True)
+        )
+    except Exception as e:
+        logger.warning("persist_diagnostic_snapshot_only(%s): Supabase write failed, non-fatal: %s", ticker, e)
+        return False
+
+    updated = bool(result.data)
+    if not updated:
+        logger.info(
+            "persist_diagnostic_snapshot_only(%s): row id=%s is no longer the current row (concurrent valuation "
+            "republish) — skipped, nothing written", ticker, expected_row_id,
+        )
+        return False
+
+    await _invalidate_read_cache(ticker)
+    try:
+        _invalidate_public_diagnostic_cache(ticker)
+    except Exception as e:
+        logger.warning("persist_diagnostic_snapshot_only(%s): public cache invalidation raised, write already committed: %s", ticker, e)
+    return True
+
+
 async def refresh_if_needed(ticker: str, force: bool = False, full_snapshot: bool = False) -> dict:
     """The one entry point both the initial backfill and the future
     per-ticker refresh use. Idempotent: if the persisted row already
@@ -875,7 +974,7 @@ async def refresh_if_needed(ticker: str, force: bool = False, full_snapshot: boo
         existing = await get_persisted_valuation(ticker)
         existing_has_complete_snapshot = bool(existing) and (
             existing.get("diagnostic_snapshot") is not None
-            and existing.get("snapshot_schema_version") == _DIAGNOSTIC_SCHEMA_VERSION_FOR_BACKFILL
+            and existing.get("snapshot_schema_version") == _DIAGNOSTIC_SHAPE_VERSION_FOR_BACKFILL
         )
         # Independent of validation_status: a valid, under_review, or
         # insufficient_data row is equally eligible for a snapshot upgrade
@@ -1195,34 +1294,52 @@ async def backfill_universe(
 
 async def persist_from_fetched_data(
     ticker: str, data: dict, diagnostic: dict | None = None, snapshot_schema_version: int | None = None,
-) -> None:
+) -> Optional[dict]:
     """Write-through save for the live /company-diagnostic route (2026-10-
     20): once a real, successful card build already has `data` in hand,
     persist its numeric valuation too — no second fetch (uses
     scenarios_from_fetched_data, not compute_numeric_valuation), so this
-    costs one cheap Supabase write, nothing more. Meant to be fired via
-    asyncio.create_task — never awaited inline, since a slow/failed
-    Supabase write must never delay or fail the user's own response.
-    Swallows its own errors for the same reason; logs instead of raising.
+    costs one cheap Supabase write, nothing more.
+
+    2026-11-24 (Redis/Supabase divergence fix): now returns the confirmed
+    persisted row (or None on any failure/skip) instead of nothing —
+    screener.py AWAITS this call and uses that row's own `id` as
+    `_source_valuation_id` before deciding what to cache or serve, so a
+    valuation the user's own request is about to show is never one that
+    silently failed to persist. Still swallows its own errors (logs
+    instead of raising) for the caller's sake: a Supabase failure here
+    must never crash the request — the caller's job is to fall back to
+    whatever IS currently persisted, not to propagate this exception.
 
     `diagnostic` (migration 117, 2026-10-29): the FULL rendered diagnostic
     dict the route already built for this request (score, competitor
     comparison, sector comparison, fair-PE breakdown — everything
     CompanyDiagnosticCard.tsx renders), passed through unchanged so a
     future fallback/read can serve the exact same rich ficha with zero
-    recomputation. Optional and additive — omitting it just means no
-    snapshot gets persisted this time, same as before this migration."""
+    recomputation. Also (2026-11-24) the source of `scenarios_override` —
+    see `scenarios_from_fetched_data`'s own docstring for why this must
+    reuse those exact numbers rather than recomputing them a second time.
+    Optional and additive — omitting it just means no snapshot gets
+    persisted this time and scenarios recompute from `data` as before."""
     try:
-        computed = scenarios_from_fetched_data(ticker, data)
+        scenarios_override = None
+        if diagnostic and diagnostic.get("valuation", {}).get("baseFairValue") is not None:
+            v = diagnostic["valuation"]
+            scenarios_override = {
+                "bear": v.get("conservative"), "base": v.get("baseFairValue"),
+                "bull": v.get("optimistic"), "current_price": v.get("currentPrice"),
+            }
+        computed = scenarios_from_fetched_data(ticker, data, scenarios_override=scenarios_override)
         if computed["validation_status"] != "valid":
-            return  # don't persist insufficient_data here — that's a genuine
-            # "couldn't build a diagnostic at all" case the route already
-            # handles separately; this path only fires after a successful
-            # card build, so a non-valid result here would be surprising
-            # and isn't the case this write-through exists for.
-        await persist_valuation(
+            return None  # don't persist insufficient_data here — that's a
+            # genuine "couldn't build a diagnostic at all" case the route
+            # already handles separately; this path only fires after a
+            # successful card build, so a non-valid result here would be
+            # surprising and isn't the case this write-through exists for.
+        return await persist_valuation(
             ticker, computed,
             diagnostic_snapshot=diagnostic, snapshot_schema_version=snapshot_schema_version,
         )
     except Exception as e:
         logger.info("persist_from_fetched_data(%s): skipped, non-fatal: %s", ticker, e)
+        return None

@@ -107,7 +107,7 @@ class TestDiagnosticCacheSchemaVersion:
 
         async def _check():
             cached = screener.cache_get("whatever")
-            if cached and cached.get("_schema_version") != screener._DIAGNOSTIC_SCHEMA_VERSION:
+            if cached and cached.get("_schema_version") != screener._DIAGNOSTIC_SHAPE_VERSION:
                 cached = None
             return cached
 
@@ -116,8 +116,8 @@ class TestDiagnosticCacheSchemaVersion:
     def test_current_shape_cache_entry_is_accepted(self):
         import app.api.routes.screener as screener
 
-        fresh = {"ticker": "ADBE", "_schema_version": screener._DIAGNOSTIC_SCHEMA_VERSION}
-        assert fresh.get("_schema_version") == screener._DIAGNOSTIC_SCHEMA_VERSION
+        fresh = {"ticker": "ADBE", "_schema_version": screener._DIAGNOSTIC_SHAPE_VERSION}
+        assert fresh.get("_schema_version") == screener._DIAGNOSTIC_SHAPE_VERSION
 
 
 # ── 6/7. Unaffected tickers ──────────────────────────────────────────────

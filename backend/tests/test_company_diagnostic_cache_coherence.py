@@ -272,13 +272,13 @@ def test_cache_reconciliation_detects_status_change_without_new_period(monkeypat
     cache entry as a miss."""
     from app.api.routes import screener as screener_mod
 
-    async def _fake_get_persisted(ticker):
+    async def _fake_get_persisted(ticker, force_fresh=False):
         return {"computed_at": "2026-10-30T05:00:00+00:00", "validation_status": "under_review"}
 
     monkeypatch.setattr(cvs, "get_persisted_valuation", _fake_get_persisted)
 
     cached = {
-        "_schema_version": screener_mod._DIAGNOSTIC_SCHEMA_VERSION,
+        "_schema_version": screener_mod._DIAGNOSTIC_SHAPE_VERSION,
         "_earnings_period": "2026-Q3",
         "_valuation_computed_at": "2026-10-29T20:00:00+00:00",  # older than the persisted row above
         "score": "stale",
@@ -293,7 +293,7 @@ def test_cache_reconciliation_detects_status_change_without_new_period(monkeypat
 
 
 def test_cache_reconciliation_trusts_fresh_cache(monkeypatch):
-    async def _fake_get_persisted(ticker):
+    async def _fake_get_persisted(ticker, force_fresh=False):
         return {"computed_at": "2026-10-29T10:00:00+00:00"}  # OLDER than the cache entry
 
     monkeypatch.setattr(cvs, "get_persisted_valuation", _fake_get_persisted)
@@ -335,7 +335,7 @@ def test_fresh_cache_with_no_newer_persisted_row_is_still_served(monkeypatch):
     """The common, overwhelmingly frequent case — nothing was republished
     since this entry was cached — must still be a fast cache hit, not a
     forced Supabase round trip disguised as "reconciliation"."""
-    async def _fake_get_persisted(ticker):
+    async def _fake_get_persisted(ticker, force_fresh=False):
         return {"computed_at": "2026-10-28T00:00:00+00:00"}  # older than cache
 
     monkeypatch.setattr(cvs, "get_persisted_valuation", _fake_get_persisted)
@@ -371,7 +371,7 @@ def test_republish_converges_via_backstop_even_if_direct_invalidation_fails(monk
 
     key = screener_mod._company_diagnostic_cache_key("CHTR", "es", tier="free")
     cache_mod.cache_set(key, {
-        "_schema_version": screener_mod._DIAGNOSTIC_SCHEMA_VERSION,
+        "_schema_version": screener_mod._DIAGNOSTIC_SHAPE_VERSION,
         "_earnings_period": "2026-Q3",
         "_valuation_computed_at": "2026-10-29T20:05:00+00:00",  # after the old row's computed_at
         "valuation": {"baseFairValue": 3025.33},

@@ -102,6 +102,58 @@ def cache_set(key: str, value: Any, ttl: int) -> None:
             _mem.pop(k, None)
 
 
+_SET_IF_NEWER_LUA = """
+local current_version = redis.call("get", KEYS[2])
+if current_version and current_version > ARGV[2] then
+  return 0
+end
+redis.call("setex", KEYS[1], ARGV[3], ARGV[1])
+redis.call("setex", KEYS[2], ARGV[3], ARGV[2])
+return 1
+"""
+
+_mem_versions: dict[str, str] = {}  # key -> version string — in-memory fallback for cache_set_if_newer
+
+
+def cache_set_if_newer(key: str, value: Any, ttl: int, version: str) -> bool:
+    """Atomic compare-and-swap write (2026-11-24, Nuvos Radar Redis/Supabase
+    divergence hardening): writes `key` ONLY if `version` is not older than
+    whatever version is already stored for it — a plain lexicographic
+    string comparison, so an ISO-8601 `computed_at` timestamp works
+    directly (sorts chronologically as a string). Returns True if the
+    write happened, False if a newer version already won — the caller's
+    own value is safe to discard in that case, someone else's publish for
+    the same key already took precedence.
+
+    Purpose: `release_lock`'s own GET-then-DEL above is single-key
+    compare-and-delete; this is the equivalent compare-and-SET for two
+    independent worker processes racing to publish the same cache key —
+    whichever call reaches Redis LAST with the OLDER version loses, never
+    the other way around, regardless of which process's own code happened
+    to resume first/last on its side. Version is stored in a companion key
+    (`key + ":__version__"`), not parsed out of `value`'s own JSON, so this
+    never needs to know or assume anything about `value`'s shape.
+
+    The in-memory fallback only dedupes within a single process (same
+    caveat as `acquire_lock`'s own docstring) — not a real guarantee across
+    multiple workers without Redis, but strictly better than the plain
+    last-write-wins `cache_set` it replaces for this exact race."""
+    r = _get_redis()
+    version_key = key + ":__version__"
+    if r:
+        try:
+            result = r.eval(_SET_IF_NEWER_LUA, 2, key, version_key, json.dumps(value, default=str), version, ttl)
+            return bool(result)
+        except Exception as exc:
+            logger.warning("cache_set_if_newer(%s): Redis error, falling back to in-memory (weaker guarantee): %s", key, exc)
+    existing_version = _mem_versions.get(key)
+    if existing_version and existing_version > version:
+        return False
+    _mem[key] = (value, time.time() + ttl)
+    _mem_versions[key] = version
+    return True
+
+
 def cache_delete(key: str) -> None:
     r = _get_redis()
     if r:
