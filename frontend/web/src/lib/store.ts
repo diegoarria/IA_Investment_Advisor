@@ -902,21 +902,31 @@ export function msgsRemaining(store: { tier: SubscriptionTier; isTrialPremium?: 
 
 interface ThemeState {
   theme: "dark" | "light";
+  themeSetAt: number;
   toggleTheme: () => void;
   setTheme: (t: "dark" | "light") => void;
   loadThemeFromServer: () => Promise<void>;
 }
 
+// Same multi-worker cache race as LANGUAGE_SYNC_GRACE_MS above: give a local
+// toggle this long to actually land on every gunicorn worker before trusting
+// a server read again. This replaces the old "never override a user-selected
+// light theme" guard, which only protected against the race one-way (dark ->
+// light was still vulnerable) and also permanently blocked legitimate
+// cross-device sync once a user had ever picked light.
+const THEME_SYNC_GRACE_MS = 60_000;
+
 export const useThemeStore = create<ThemeState>()(
   persist(
     (set, get) => ({
       theme: "dark",
+      themeSetAt: 0,
       toggleTheme: () => {
         const next = get().theme === "dark" ? "light" : "dark";
         if (typeof document !== "undefined") {
           document.documentElement.setAttribute("data-theme", next);
         }
-        set({ theme: next });
+        set({ theme: next, themeSetAt: Date.now() });
         syncApi.pushTheme(next).catch(() => {});
       },
       setTheme: (t) => {
@@ -927,8 +937,7 @@ export const useThemeStore = create<ThemeState>()(
       },
       loadThemeFromServer: async () => {
         try {
-          // Never override a user-selected light theme — only apply server value if still on default dark
-          if (get().theme === "light") return;
+          if (Date.now() - get().themeSetAt < THEME_SYNC_GRACE_MS) return;
           const res = await syncApi.getAll();
           const serverTheme: "dark" | "light" | undefined = res.data?.theme;
           if (serverTheme === "dark" || serverTheme === "light") {
@@ -943,16 +952,26 @@ export const useThemeStore = create<ThemeState>()(
 
 interface LanguageState {
   language: "es" | "en";
+  languageSetAt: number;
   setLanguage: (l: "es" | "en") => void;
   loadLanguageFromServer: () => Promise<void>;
 }
+
+// The backend runs multiple gunicorn workers without a shared Redis cache,
+// so GET /api/sync/all can serve a different worker's stale cached language
+// for up to its ~20s TTL after a POST /api/sync/language write. Give any
+// local change this much time to actually land everywhere before trusting a
+// server read again — otherwise a stale read both flips the UI back AND
+// re-pushes the stale value, stomping the user's real choice.
+const LANGUAGE_SYNC_GRACE_MS = 60_000;
 
 export const useLanguageStore = create<LanguageState>()(
   persist(
     (set, get) => ({
       language: "es",
+      languageSetAt: 0,
       setLanguage: (l) => {
-        set({ language: l });
+        set({ language: l, languageSetAt: Date.now() });
         if (typeof window !== "undefined") {
           import("@/i18n").then(({ default: i18n }) => i18n.changeLanguage(l));
         }
@@ -965,6 +984,7 @@ export const useLanguageStore = create<LanguageState>()(
           // "only apply if still on default es" guard meant a tab that had
           // ever been on "en" would never pick up a later change to "es"
           // made elsewhere (e.g. on mobile), silently diverging forever.
+          if (Date.now() - get().languageSetAt < LANGUAGE_SYNC_GRACE_MS) return;
           const res = await syncApi.getAll();
           const serverLanguage: "es" | "en" | undefined = res.data?.language;
           if ((serverLanguage === "es" || serverLanguage === "en") && serverLanguage !== get().language) {
