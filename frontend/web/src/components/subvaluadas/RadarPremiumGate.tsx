@@ -16,10 +16,59 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Loader2 } from "lucide-react";
+import { Loader2, Search } from "lucide-react";
 import AppSidebar from "@/components/AppSidebar";
 import MarketTickerBar from "@/components/MarketTickerBar";
 import { useSubscriptionStore, useAuthStore, hasPremiumAccess } from "@/lib/store";
+
+const GOLD = "#D4A24C";
+
+// Direct-entry search — jumps back to the real /subvaluadas screen, which
+// already knows how to handle any ticker: redirects straight back into a
+// 7-phase journey if it qualifies (Premium + published content), otherwise
+// shows the normal financial-diagnostic screen. Without this, a Premium
+// user inside one company's journey had no way to look at another company
+// except leaving the journey first — this keeps them one search away from
+// "whatever company I want" the whole time, same intent as the full
+// autocomplete search already on /subvaluadas itself, just the lightweight
+// direct-entry form (no suggestions dropdown) to keep this wrapper simple.
+function RadarTickerSearchBar() {
+  const router = useRouter();
+  const [value, setValue] = useState("");
+
+  const go = () => {
+    const query = value.trim();
+    if (!query) return;
+    router.push(`/subvaluadas?ticker=${encodeURIComponent(query.toUpperCase())}`);
+  };
+
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        go();
+      }}
+      className="flex items-center gap-2 rounded-full pl-3 pr-1.5 py-1.5 w-fit"
+      style={{ background: "var(--raised)", border: "1px solid var(--border)" }}
+    >
+      <Search className="w-3.5 h-3.5 shrink-0" style={{ color: "var(--sub)" }} />
+      <input
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        placeholder="Buscar otra empresa o ticker…"
+        className="text-[12.5px] bg-transparent outline-none w-44 sm:w-56"
+        style={{ color: "var(--text)" }}
+      />
+      <button
+        type="submit"
+        className="text-[11px] font-bold rounded-full px-3 py-1 shrink-0"
+        style={{ background: "rgba(212,162,76,0.15)", color: GOLD }}
+      >
+        Ir
+      </button>
+    </form>
+  );
+}
 
 // Every /subvaluadas/radar/[ticker]/* page wraps its content in this gate,
 // so this is also the one place that gives the whole 7-phase journey the
@@ -50,7 +99,10 @@ export function RadarPremiumGate({ ticker, children }: { ticker: string; childre
               <Loader2 className="w-6 h-6 animate-spin" style={{ color: "var(--muted)" }} />
             </div>
           ) : (
-            children
+            <>
+              <div className="px-4 pt-4"><RadarTickerSearchBar /></div>
+              {children}
+            </>
           )}
         </div>
       </div>
