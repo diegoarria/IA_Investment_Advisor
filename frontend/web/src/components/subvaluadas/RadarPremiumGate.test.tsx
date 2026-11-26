@@ -3,13 +3,20 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 
 const replaceMock = vi.fn();
-vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: replaceMock }), usePathname: () => "/subvaluadas/radar/MCD" }));
+const pushMock = vi.fn();
+vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: replaceMock, push: pushMock }), usePathname: () => "/subvaluadas/radar/MCD" }));
 
 // The gate renders the app's real chrome (sidebar + ticker bar) around its
 // content — stand in for both here so this test stays about the gating
 // logic, not about re-mocking everything AppSidebar/MarketTickerBar pull in.
 vi.mock("@/components/AppSidebar", () => ({ default: () => <div data-testid="app-sidebar" /> }));
 vi.mock("@/components/MarketTickerBar", () => ({ default: () => <div data-testid="market-ticker-bar" /> }));
+
+// The in-journey search bar's name/ticker type-ahead reuses this same
+// endpoint as /subvaluadas's own search — stubbed here so these tests never
+// make a real network call (the debounce only fires once a test actually
+// focuses + types into the search box, which none of the gating tests do).
+vi.mock("@/lib/api", () => ({ market: { searchTickers: vi.fn().mockResolvedValue({ data: { results: [] } }) } }));
 
 let mockTier: "free" | "premium" = "free";
 let mockAuthRestoring = false;
