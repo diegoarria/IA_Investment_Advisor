@@ -3,7 +3,13 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 
 const replaceMock = vi.fn();
-vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: replaceMock }) }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: replaceMock }), usePathname: () => "/subvaluadas/radar/MCD" }));
+
+// The gate renders the app's real chrome (sidebar + ticker bar) around its
+// content — stand in for both here so this test stays about the gating
+// logic, not about re-mocking everything AppSidebar/MarketTickerBar pull in.
+vi.mock("@/components/AppSidebar", () => ({ default: () => <div data-testid="app-sidebar" /> }));
+vi.mock("@/components/MarketTickerBar", () => ({ default: () => <div data-testid="market-ticker-bar" /> }));
 
 let mockTier: "free" | "premium" = "free";
 let mockAuthRestoring = false;
@@ -29,6 +35,8 @@ describe("RadarPremiumGate", () => {
     render(<RadarPremiumGate ticker="MCD"><p>Phase content</p></RadarPremiumGate>);
     await waitFor(() => expect(screen.getByText("Phase content")).toBeInTheDocument());
     expect(replaceMock).not.toHaveBeenCalled();
+    // The journey must never strand the user outside the rest of Nuvos.
+    expect(screen.getByTestId("app-sidebar")).toBeInTheDocument();
   });
 
   it("never renders phase content and redirects a non-Premium user back to the diagnostic screen", async () => {

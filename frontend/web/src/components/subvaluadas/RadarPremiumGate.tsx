@@ -14,29 +14,46 @@
 // diagnostic screen for the same ticker — never shown a blank/broken page,
 // never silently rendered the Premium content.
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
+import AppSidebar from "@/components/AppSidebar";
+import MarketTickerBar from "@/components/MarketTickerBar";
 import { useSubscriptionStore, useAuthStore, hasPremiumAccess } from "@/lib/store";
 
+// Every /subvaluadas/radar/[ticker]/* page wraps its content in this gate,
+// so this is also the one place that gives the whole 7-phase journey the
+// app's normal chrome (sidebar + ticker bar) — without it, these pages
+// render as a standalone full-screen view with no way back into the rest
+// of Nuvos, since they were adapted from the dev-only /resumen-preview/
+// prototype that never had this chrome. Diego, 2026-11-26.
 export function RadarPremiumGate({ ticker, children }: { ticker: string; children: React.ReactNode }) {
   const sub = useSubscriptionStore();
   const isPremium = hasPremiumAccess(sub);
   const authRestoring = useAuthStore((s) => s.authRestoring);
   const router = useRouter();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
     if (authRestoring) return;
     if (!isPremium) router.replace(`/subvaluadas?ticker=${encodeURIComponent(ticker)}`);
   }, [authRestoring, isPremium, ticker, router]);
 
-  if (authRestoring || !isPremium) {
-    return (
-      <div className="flex justify-center py-20" style={{ background: "var(--bg)" }}>
-        <Loader2 className="w-6 h-6 animate-spin" style={{ color: "var(--muted)" }} />
+  return (
+    <div className="flex h-screen overflow-hidden" style={{ background: "var(--bg)" }}>
+      <AppSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} onOpen={() => setSidebarOpen(true)} />
+      <div className="flex-1 flex flex-col overflow-hidden">
+        <MarketTickerBar />
+        <div className="flex-1 overflow-y-auto">
+          {authRestoring || !isPremium ? (
+            <div className="flex justify-center py-20">
+              <Loader2 className="w-6 h-6 animate-spin" style={{ color: "var(--muted)" }} />
+            </div>
+          ) : (
+            children
+          )}
+        </div>
       </div>
-    );
-  }
-
-  return <>{children}</>;
+    </div>
+  );
 }

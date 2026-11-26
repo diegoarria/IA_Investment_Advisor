@@ -75,7 +75,7 @@ export default function RadarResumenPage({ params }: { params: Promise<{ ticker:
 
   return (
     <RadarPremiumGate ticker={ticker}>
-      <div className="h-screen overflow-y-auto px-4 py-8" style={{ background: "var(--bg)" }}>
+      <div className="px-4 py-8">
         {error && <p className="text-center text-sm" style={{ color: "#ef4444" }}>{error}</p>}
         {!data && !error && (
           <div className="flex justify-center py-20">
