@@ -1,0 +1,77 @@
+{
+  "ticker": "VST",
+  "competitors": [
+    {
+      "segment": "Generación competitiva/merchant en Texas (ERCOT) y otros mercados desregulados de Estados Unidos",
+      "rivals": ["NRG Energy", "Constellation Energy", "Calpine (adquirida por Vistra competidores regionales pueden variar)"],
+      "note": "NRG Energy y Constellation Energy son los comparables más comúnmente citados de Vistra como generadores competitivos de gran escala en mercados desregulados de EE. UU., y NRG también tiene un negocio minorista relevante similar al de TXU Energy. No se verificó en esta ronda una comparación cuantitativa directa y actualizada de capacidad instalada o participación de mercado entre estas empresas usando documentos primarios de cada una.",
+      "source_name": "Conocimiento general de la industria de generación competitiva en EE. UU. (no verificado con una fuente primaria específica de Vistra en esta ronda de investigación)",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Venta minorista de electricidad en Texas (mercado desregulado)",
+      "rivals": ["Reliant Energy (NRG)", "Direct Energy"],
+      "note": "Estos son minoristas de electricidad comúnmente mencionados en el mercado desregulado de Texas junto a TXU Energy (marca minorista de Vistra). No se identificó en esta ronda una cifra verificada y actualizada de participación de mercado minorista específica de cada uno.",
+      "source_name": "Conocimiento general del mercado minorista de electricidad en Texas (no verificado con una fuente primaria en esta ronda de investigación)",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de demanda eléctrica en ERCOT (Texas) impulsado por centros de datos",
+        "finding": "Vistra mantuvo su proyección de crecimiento anual de demanda eléctrica en ERCOT de entre 4% y 6% hacia 2030, un ritmo de crecimiento que la empresa y analistas vinculan en buena parte a la demanda de centros de datos para inteligencia artificial. Vistra respaldó esta tendencia firmando contratos de compra de energía (PPA) de 20 años con Meta y Amazon Web Services (AWS) vinculados a plantas nucleares específicas.",
+        "figure_note": "La cifra de crecimiento de demanda de 4%-6% proviene de la guía reiterada por la administración de Vistra en su reporte del tercer trimestre de 2026, según cobertura secundaria del comunicado de resultados; no se leyó el comunicado original de forma completa en esta ronda.",
+        "source_document_date": "2026-11-06",
+        "source_accessed_at": "2026-11-19",
+        "confidence": "media"
+      },
+      {
+        "label": "Precios forward de electricidad en ERCOT",
+        "finding": "Según cobertura del reporte del tercer trimestre de 2026, los precios forward de electricidad en el mercado de Texas (ERCOT) venían mostrando una tendencia a la baja, y la administración de Vistra señaló que la empresa está menos cubierta (hedged) para 2028 en ERCOT específicamente que su posición general de cobertura para 2028 (78%) en el conjunto de sus operaciones.",
+        "figure_note": "Esta información proviene de cobertura secundaria (Finviz) del comunicado de resultados del tercer trimestre de 2026 de Vistra; no se verificó directamente contra el comunicado original o el 10-Q correspondiente en esta ronda.",
+        "source_document_date": "2026-11-06",
+        "source_accessed_at": "2026-11-19",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "NRG Energy",
+      "evidence": "NRG Energy es, junto con Vistra, uno de los pocos generadores competitivos de gran escala en EE. UU. que también opera un negocio minorista de electricidad relevante (a través de marcas como Reliant Energy), un modelo de negocio combinado similar al de Vistra con TXU Energy.",
+      "caveat": "No se verificó en esta ronda una comparación cuantitativa directa (capacidad de generación total, número de clientes minoristas, EBITDA por segmento) entre NRG Energy y Vistra usando los documentos primarios más recientes de ambas empresas; esta es una comparación cualitativa de modelo de negocio, no una medición financiera verificada lado a lado.",
+      "source_name": "Conocimiento general de la industria de generación y venta minorista competitiva de electricidad en EE. UU. (no verificado con una fuente primaria específica en esta ronda)",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Constellation Energy",
+      "evidence": "Constellation Energy opera la mayor flota nuclear de Estados Unidos y, como Vistra, ha firmado contratos de energía de largo plazo con clientes de centros de datos (por ejemplo, un acuerdo ampliamente reportado con Microsoft para reactivar la planta de Three Mile Island), lo que la convierte en un comparable relevante en la tendencia de contratos nucleares vinculados a demanda de inteligencia artificial.",
+      "caveat": "No se verificó en esta ronda una comparación directa de capacidad nuclear total, términos de precio de los PPA, o rentabilidad entre Constellation Energy y Vistra usando documentos primarios de ambas empresas.",
+      "source_name": "Conocimiento general de la industria sobre acuerdos de energía nuclear con centros de datos (no verificado con una fuente primaria específica en esta ronda)",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La demanda de electricidad en Estados Unidos, y en particular en ERCOT (Texas), está creciendo a un ritmo que la propia Vistra describe como de los más rápidos en décadas, impulsada de forma significativa por las necesidades de energía de los centros de datos de inteligencia artificial.",
+      "what_it_means": "Un crecimiento de demanda más rápido que la oferta de generación nueva puede sostener o elevar los precios mayoristas de electricidad en mercados competitivos como ERCOT, lo que beneficiaría a generadores existentes como Vistra, pero también puede generar presión regulatoria o de infraestructura (como estrés en la red durante eventos climáticos extremos).",
+      "effect_on_company": "Vistra ha capturado parte de esta tendencia a través de contratos de largo plazo con Meta y AWS vinculados a sus plantas nucleares, y mantiene una proyección de crecimiento de demanda de 4%-6% anual en ERCOT hacia 2030, aunque la empresa misma reconoce que los precios forward de electricidad en Texas han mostrado una tendencia reciente a la baja, lo que introduce incertidumbre sobre cuánto de ese crecimiento de demanda se traduce en precios más altos.",
+      "is_prediction": true,
+      "source_name": "Vistra Reports Fourth Quarter and Full-Year 2025 Results (comunicado oficial, 26 de febrero de 2026): https://investor.vistracorp.com/2026-02-26-Vistra-Reports-Fourth-Quarter-and-Full-Year-2025-Results",
+      "confidence": "media"
+    },
+    {
+      "change": "Los generadores competitivos en EE. UU., incluido Vistra, están ampliando su inversión en baterías de almacenamiento de energía y solar como complemento a la generación tradicional (gas, nuclear, carbón), tanto para gestionar la intermitencia de renovables como para aprovechar sitios de plantas de carbón retiradas.",
+      "what_it_means": "La incorporación de baterías y solar permite a Vistra diversificar su mezcla de generación y, en algunos casos, reutilizar terrenos de plantas de carbón cerradas (como su iniciativa de conversión de carbón a solar), lo que podría reducir costos de desarrollo de nuevos sitios.",
+      "effect_on_company": "Vistra puso en operación el proyecto solar Oak Hill (200 MW) sobre un sitio minero de carbón reclamado, y tenía en construcción los proyectos solares Pulaski y Newton en Illinois, según su reporte de resultados de 2025; también trasladó su batería Moss Landing (100 MW) al segmento de cierre de activos (Asset Closure), lo que sugiere que ese activo específico está en proceso de retiro o reestructuración, no de expansión.",
+      "is_prediction": false,
+      "source_name": "Vistra Reports Fourth Quarter and Full-Year 2025 Results (comunicado oficial, 26 de febrero de 2026): https://investor.vistracorp.com/2026-02-26-Vistra-Reports-Fourth-Quarter-and-Full-Year-2025-Results",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Si el crecimiento de demanda eléctrica proyectado en ERCOT (4%-6% anual hacia 2030) se traduce efectivamente en precios mayoristas de electricidad más altos y sostenidos, dado que los precios forward en Texas venían mostrando una tendencia reciente a la baja según el reporte del tercer trimestre de 2026.",
+    "Cómo evoluciona la posición de Vistra frente a NRG Energy y Constellation Energy en la captura de nuevos contratos de largo plazo con clientes de centros de datos de inteligencia artificial."
+  ]
+}

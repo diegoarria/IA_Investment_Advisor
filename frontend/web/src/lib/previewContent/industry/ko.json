@@ -1,0 +1,78 @@
+{
+  "ticker": "KO",
+  "competitors": [
+    {
+      "segment": "Bebidas carbonatadas (refrescos/soda) en Estados Unidos",
+      "rivals": ["PepsiCo (Pepsi)", "Keurig Dr Pepper (Dr Pepper)"],
+      "note": "A nivel de marca individual, Coca-Cola (Coca-Cola Classic) sigue siendo la marca líder de refrescos carbonatados en EE.UU., con estimaciones de participación de mercado que varían según la fuente y el periodo citado: un reporte basado en datos de Beverage Digest ubicó a Coca-Cola Classic en 18.5% en 2025 con Dr Pepper en segundo lugar (8.8%), mientras otra fuente (Visual Capitalist, citada por Yahoo Finance) ubicó a Coca-Cola en 19.2%, Dr Pepper en 8.3% y Pepsi en 8.0% y en declive. Estas cifras no coinciden exactamente entre sí porque usan metodologías y periodos distintos, así que se presentan como aproximaciones, no como un dato único y preciso.",
+      "source_name": "Reportes periodísticos especializados que citan datos de Beverage Digest y Visual Capitalist (vía AJC.com y Yahoo Finance), 2025-2026",
+      "confidence": "media"
+    },
+    {
+      "segment": "Mercado de bebidas no alcohólicas en general (todas las categorías: carbonatadas, agua, deportivas, energéticas, café/té) en Estados Unidos",
+      "rivals": ["PepsiCo", "Keurig Dr Pepper"],
+      "note": "Cuando se mide el mercado de bebidas en su conjunto (no solo refrescos carbonatados), PepsiCo es descrito en varias coberturas como el líder en participación de mercado en EE.UU. gracias a un portafolio más amplio que incluye bebidas carbonatadas, agua embotellada, bebidas deportivas (Gatorade) y jugos. Keurig Dr Pepper, por su parte, ha ganado terreno recientemente en bebidas energéticas (más de 1,000 millones de dólares de ventas anualizadas y 7% del mercado de energéticas de 26,000 millones de dólares, según una fuente). No se encontró en esta investigación una cifra consolidada y verificada de participación de mercado global entre las tres compañías para el mismo periodo exacto.",
+      "source_name": "Reportes periodísticos y de analistas especializados (Nasdaq/Zacks, Statista), 2025-2026 — no verificado contra una fuente primaria (10-K de competidores) en esta investigación acotada",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Giro hacia bebidas sin azúcar, agua, café y proteína por el auge de medicamentos GLP-1 para bajar de peso",
+        "finding": "Según declaraciones del entonces CEO James Quincey reportadas por prensa especializada en octubre de 2025, los consumidores que usan medicamentos tipo GLP-1 tienden a reducir el consumo de bebidas azucaradas tradicionales pero aumentan el de versiones sin azúcar, agua/hidratación, café y bebidas con proteína. Datos de PwC citados en esa misma cobertura estiman que cerca del 20% de los hogares de EE.UU. ya tienen al menos un usuario de estos medicamentos. Coca-Cola respondió invirtiendo 650 millones de dólares en una planta en Webster, Nueva York, para aumentar 30% la capacidad de Fairlife (su marca de lácteos con proteína) en 2026.",
+        "figure_note": "Aproximadamente 20% de los hogares de EE.UU. con al menos un usuario de GLP-1 (estimación de PwC citada por prensa, no verificada directamente contra el estudio original); inversión de 650 millones de dólares en la planta de Fairlife en Webster, NY (reportada en prensa especializada).",
+        "source_document_date": "2025-10-21",
+        "source_accessed_at": "2026-11-23",
+        "confidence": "media"
+      },
+      {
+        "label": "Mezcla de ingresos entre concentrado y producto terminado se mantiene estable",
+        "finding": "La proporción de ingresos operativos netos de Coca-Cola entre 'operaciones de concentrado' (59%) y 'operaciones de producto terminado' (41%) se mantuvo igual en 2025 y 2024, según el 10-K FY2025, lo que sugiere que el modelo de negocio basado en embotelladores no ha cambiado de forma estructural en el periodo más reciente, incluso con las ventas de participaciones en embotelladores.",
+        "figure_note": "59% concentrado / 41% producto terminado, idéntico en 2025 y 2024 (10-K FY2025).",
+        "source_document_date": "2026-02-20",
+        "source_accessed_at": "2026-11-23",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "PepsiCo",
+      "evidence": "En refrescos carbonatados puros, Coca-Cola mantiene una ventaja de marca medible frente a Pepsi en EE.UU. (estimaciones de 18.5%-19.2% de participación para Coca-Cola Classic frente a 8.0% para Pepsi, según distintas fuentes de prensa especializada citando datos de Beverage Digest y Visual Capitalist). Sin embargo, cuando se mide el mercado total de bebidas (no solo carbonatadas), coberturas periodísticas describen a PepsiCo como líder de participación de mercado en EE.UU. gracias a un portafolio más diversificado (agua, deportivas, jugos, snacks relacionados).",
+      "caveat": "Estas cifras provienen de reportes periodísticos y de analistas, no de los 10-K de ambas compañías comparados directamente en esta investigación; los periodos y metodologías de medición no son idénticos entre las distintas fuentes citadas.",
+      "source_name": "Reportes periodísticos especializados (AJC.com, Yahoo Finance/Visual Capitalist, Nasdaq/Zacks), 2025-2026",
+      "confidence": "media"
+    },
+    {
+      "rival": "Keurig Dr Pepper",
+      "evidence": "Keurig Dr Pepper ha ganado participación constante en refrescos carbonatados en EE.UU. (Dr Pepper superó a Pepsi como segunda marca más vendida desde 2023, según una fuente) y ha crecido con fuerza en bebidas energéticas, alcanzando más de 1,000 millones de dólares de ventas anualizadas y 7% del mercado energético de 26,000 millones de dólares. Coca-Cola, en esa misma categoría de hidratación/deportivas, acaba de reconocer un segundo cargo de impairment de 960 millones de dólares sobre su marca BodyArmor por proyecciones de crecimiento más bajas, lo que sugiere una posición relativamente más débil de Coca-Cola en esa subcategoría específica frente al avance de KDP en energéticas.",
+      "caveat": "La comparación mezcla categorías distintas (refrescos carbonatados, bebidas deportivas, energéticas) y no proviene de un análisis directo y verificado lado a lado de ambas compañías en los mismos términos; se presenta como una observación direccional, no una medición exacta.",
+      "source_name": "Reportes periodísticos especializados (Nasdaq/Zacks sobre Keurig Dr Pepper; cobertura del impairment de BodyArmor vía Just Drinks/Hargreaves Lansdown/Food Business MEA), 2025-2026",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Los medicamentos para bajar de peso tipo GLP-1 están reduciendo el consumo de bebidas azucaradas tradicionales entre sus usuarios y aumentando el de opciones sin azúcar, agua, café y bebidas con proteína.",
+      "what_it_means": "Si la adopción de estos medicamentos sigue creciendo (ya cerca del 20% de hogares de EE.UU. con al menos un usuario, según una estimación citada en prensa), toda la industria de bebidas azucaradas podría enfrentar una presión estructural de largo plazo sobre el volumen de sus productos tradicionales, no solo una caída temporal.",
+      "effect_on_company": "Coca-Cola ya está respondiendo invirtiendo en su línea de bebidas sin azúcar/zero (que representan una porción de dígito medio-alto de su volumen total, según declaraciones de la compañía citadas en prensa) y expandiendo Fairlife (proteína) con una inversión de 650 millones de dólares en una planta en Webster, Nueva York, para 2026. El propio entonces CEO James Quincey reconoció que 'todavía es temprano para conocer el ciclo completo' de este efecto.",
+      "is_prediction": true,
+      "source_name": "FoodNavigator-USA - cobertura de declaraciones de James Quincey sobre el efecto de GLP-1 en el consumo de bebidas",
+      "confidence": "media"
+    },
+    {
+      "change": "Las grandes compañías de bebidas con modelo de embotellado por franquicia (incluida Coca-Cola) continúan reduciendo sus participaciones de capital directas en embotelladores grandes, moviéndose hacia un modelo todavía más ligero en capital.",
+      "what_it_means": "Esto libera capital que antes estaba invertido en negocios de embotellado (que tienen márgenes más bajos y requieren más inversión física) para que la compañía matriz lo use en marketing, adquisiciones de marcas, o devolución de capital a accionistas (dividendos/recompras), a cambio de depender más plenamente de socios embotelladores independientes.",
+      "effect_on_company": "Coca-Cola vendió por completo su participación restante en Coca-Cola Consolidated el 7 de noviembre de 2025 (ganancia de 1,952 millones de dólares) y vendió una porción de su participación en Coca-Cola Europacific Partners durante 2025 (ganancia de 331 millones de dólares), ambas reportadas en el 10-K FY2025. Esto confirma que la tendencia ya se está materializando en la propia Coca-Cola, no solo en la industria en general.",
+      "is_prediction": false,
+      "source_name": "The Coca-Cola Company - Form 10-K fiscal año 2025 (SEC EDGAR, CIK 0000021344, accession 0001628280-26-010047)",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Si la adopción de medicamentos GLP-1 sigue creciendo y su efecto medible en el volumen de bebidas azucaradas tradicionales de Coca-Cola y sus competidores en próximos trimestres.",
+    "Si Coca-Cola realiza más ventas de participaciones de capital en embotelladores grandes (como el resto de su posición en CCEP) tras haber vendido por completo su posición en Coca-Cola Consolidated.",
+    "El desempeño de Keurig Dr Pepper en bebidas energéticas y de BodyArmor/hidratación de Coca-Cola tras el segundo cargo de impairment sobre esa marca."
+  ]
+}

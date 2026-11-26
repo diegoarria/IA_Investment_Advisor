@@ -1,0 +1,49 @@
+{
+  "ticker": "RTX",
+  "ceo": {
+    "name": "Christopher T. Calio (Chris Calio)",
+    "role_explanation": "Chris Calio es Presidente, director ejecutivo (CEO) y, desde abril de 2025, también presidente del directorio (Chairman) de RTX. Antes de ser CEO fue presidente y director de operaciones (COO) de la compañía, lo que significa que llegó al puesto más alto conociendo de primera mano las operaciones de los tres segmentos (Collins Aerospace, Pratt & Whitney y Raytheon), incluyendo el manejo del problema de calidad del motor GTF.",
+    "since": "Mayo de 2024 (CEO); Chairman desde abril de 2025",
+    "source_name": "RTX Corporation DEF 14A 2026 (proxy statement, SEC EDGAR, presentado 2026-03-09): https://www.sec.gov/Archives/edgar/data/101829/000130817926000036/rtx014050-def14a.htm",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025",
+    "source_name": "RTX Corporation DEF 14A 2026 (SEC EDGAR, presentado 2026-03-09): https://www.sec.gov/Archives/edgar/data/101829/000130817926000036/rtx014050-def14a.htm",
+    "note": "En 2025, RTX aumentó su dividendo trimestral de $0.63 a $0.68 por acción (un alza de 7.9%) y devolvió aproximadamente $3,600 millones a los inversionistas (el proxy no desglosa cuánto de ese monto fue dividendo frente a recompra de acciones). La compañía invirtió más de $2,600 millones en gasto de capital (capex), orientado a expandir capacidad de manufactura y mejorar eficiencia, y gastó $7,700 millones en investigación y desarrollo (financiado tanto por la propia compañía como por clientes) — un nivel de inversión alto que refleja lo que cuesta mantener motores y sistemas de defensa de última generación. El flujo de caja operativo fue de $10,600 millones y el flujo de caja libre de $7,900 millones. Durante el año, RTX también vendió el negocio de actuación y controles de vuelo de Collins Aerospace y el negocio Simmonds Precision Products, lo que sugiere una estrategia de enfocar el portafolio en lugar de mantener todos los negocios heredados de la fusión UTC-Raytheon. No se encontró en las fuentes consultadas un desglose explícito de cuánto del capex o del flujo de caja se destina específicamente a cubrir costos del problema del motor GTF (powder metal matter); se omite esa cifra en lugar de inventarla."
+  },
+  "decisions": [
+    {
+      "decision": "Gestión continua del problema de calidad del metal en polvo en los motores GTF de Pratt & Whitney, con inspecciones aceleradas de la flota PW1100G-JM que, según el 10-K FY2024, seguirán generando visitas a taller significativas hasta fines de 2026.",
+      "outcome": "La compañía ha mantenido sus operaciones de Pratt & Whitney funcionando y ha seguido reportando crecimiento de ventas y backlog en 2025, pero el problema en sí todavía no está resuelto según la propia descripción de la compañía.",
+      "uncertainty": "No se pudo confirmar en las fuentes primarias revisadas un cargo financiero total actualizado y verificado para este problema, ni una fecha de resolución definitiva más allá de 'fines de 2026' para las inspecciones.",
+      "source_name": "RTX Corporation 10-K FY2024 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/101829/000010182925000005/rtx-20241231.htm"
+    },
+    {
+      "decision": "Desinversión de dos negocios de Collins Aerospace durante 2025: el negocio de actuación y controles de vuelo, y Simmonds Precision Products.",
+      "outcome": "Según el proxy 2026, estas operaciones buscaron enfocar el portafolio de la compañía, aunque el documento no detalla el monto de las transacciones ni el comprador en los extractos revisados.",
+      "uncertainty": "No se identificaron los montos de venta ni un análisis de si estas desinversiones mejoraron o no la rentabilidad consolidada de la compañía en el corto plazo.",
+      "source_name": "RTX Corporation DEF 14A 2026 (SEC EDGAR, presentado 2026-03-09): https://www.sec.gov/Archives/edgar/data/101829/000130817926000036/rtx014050-def14a.htm"
+    },
+    {
+      "decision": "Aumento del dividendo trimestral de $0.63 a $0.68 por acción durante el segundo trimestre de 2025.",
+      "outcome": "Representa un incremento de 7.9% en el pago por acción, señalando que la dirección sostiene su política de retorno de capital a los accionistas incluso mientras gestiona el problema del motor GTF.",
+      "uncertainty": "No aplica evaluación adicional: el aumento ya está confirmado en la fuente primaria.",
+      "source_name": "RTX Corporation DEF 14A 2026 (SEC EDGAR, presentado 2026-03-09): https://www.sec.gov/Archives/edgar/data/101829/000130817926000036/rtx014050-def14a.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Según el proxy 2026 de RTX, el incentivo anual (Annual Incentive Plan) de los ejecutivos corporativos se calcula 50% en función de la utilidad neta ajustada y 50% en función del flujo de caja libre de la compañía; para los ejecutivos de unidades de negocio, se agrega una ponderación adicional al desempeño de su propio segmento. Para 2025, el factor de desempeño de RTX bajo este plan fue de 164% (es decir, por encima del objetivo). Las unidades de acciones por desempeño (PSUs) otorgadas en 2023, que vencieron en el ciclo 2023-2025, se midieron en EPS ajustado (35%), retorno sobre el capital invertido o ROIC (35%), y retorno total para el accionista (TSR) relativo contra el S&P 500 (15%) y contra un grupo de pares de aeroespacial y defensa (15%); el factor final de consolidación fue 146%. Para las PSUs otorgadas en 2026, la ponderación de TSR relativo aumentó de 30% a 40% del total, reduciendo el peso de EPS ajustado y ROIC a 30% cada uno. En conjunto, esto significa que una parte importante de la paga de Calio depende de métricas financieras de toda la compañía (utilidad, flujo de caja, retorno sobre capital) y de cómo le fue a la acción de RTX frente a competidores directos, no solo de métricas internas que la propia dirección pudiera influir más fácilmente.",
+    "compensation_verified": true,
+    "compensation_amount_usd": 24846826,
+    "compensation_period": "Año fiscal 2025 (compensación total real reportada en la Tabla de Compensación Resumida / Summary Compensation Table)",
+    "source_name": "RTX Corporation DEF 14A 2026 (Summary Compensation Table, SEC EDGAR, presentado 2026-03-09): https://www.sec.gov/Archives/edgar/data/101829/000130817926000036/rtx014050-def14a.htm",
+    "source_document_date": "2026-03-09",
+    "source_accessed_at": "2026-11-19"
+  },
+  "watch": [
+    "Avance de las inspecciones del motor GTF (PW1100G-JM) hacia la meta de 'fines de 2026' mencionada en el 10-K, y si se confirma o no que otros modelos de motor de Pratt & Whitney están afectados por el mismo problema de metal en polvo.",
+    "Evolución del backlog total de RTX (en $251,000 millones al cierre del tercer trimestre de 2025) y si el crecimiento de ventas reportado se mantiene en próximos trimestres.",
+    "Cualquier cambio en el presupuesto de defensa de EE.UU. (del cual depende el 40% de las ventas de RTX) derivado del proceso presupuestario federal."
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "ticker": "TSLA",
+  "competitors": [
+    {
+      "segment": "Fabricantes de vehículos eléctricos (puros)",
+      "rivals": ["BYD", "Rivian", "Li Auto"],
+      "note": "BYD, con sede en China, superó a Tesla en volumen global de ventas de autos eléctricos de batería durante 2024, según cobertura periodística especializada ampliamente documentada (InsideEVs, Electrive), y ha mantenido esa ventaja de volumen desde entonces. Rivian y Li Auto son fabricantes más pequeños y especializados (camionetas/SUV eléctricos en el caso de Rivian; vehículos eléctricos de extensión de rango en el caso de Li Auto) que compiten en segmentos específicos del mercado de autos eléctricos.",
+      "source_name": "Cobertura periodística especializada sobre entregas globales de autos eléctricos 2024-2025 (InsideEVs, Electrive) — no se verificó una cifra exacta de participación de mercado directamente contra un reporte primario de BYD en esta investigación acotada",
+      "confidence": "media"
+    },
+    {
+      "segment": "Fabricantes tradicionales en transición hacia vehículos eléctricos",
+      "rivals": ["General Motors", "Ford", "Volkswagen"],
+      "note": "El propio 10-K de Tesla para el año fiscal 2025 advierte que 'un número significativo y creciente de fabricantes de automóviles establecidos y nuevos' han entrado o planean entrar al mercado de vehículos eléctricos y de combustibles alternativos, y que esos competidores podrían lograr eficiencias de costo adicionales por ubicación geográfica o beneficiarse más de incentivos gubernamentales orientados a fabricantes nacionales.",
+      "source_name": "Tesla, Inc. - Form 10-K para el año fiscal terminado el 31 de diciembre de 2025, presentado ante la SEC el 2026-01-29: https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Servicios de viajes sin conductor (Robotaxi / manejo autónomo comercial)",
+      "rivals": ["Waymo (Alphabet)", "Zoox (Amazon)"],
+      "note": "Según cobertura periodística especializada, Waymo y Zoox ya operan servicios de viajes compartidos sin conductor de seguridad a bordo en varias ciudades de EE.UU. (incluidas Las Vegas, San Francisco y otras), mientras que el servicio Robotaxi de Tesla, lanzado en junio de 2025, operaba hacia 2026 con flotas mucho más pequeñas y, en algunas ciudades, todavía con un monitor de seguridad humano en el vehículo; esa misma cobertura indica que Tesla no cuenta con los permisos para operar un servicio sin conductor en California, a diferencia de Waymo y Zoox. Esta comparación proviene de cobertura periodística, no de reportes oficiales comparables entre las tres compañías.",
+      "source_name": "Cobertura periodística especializada sobre el estado de los servicios de Robotaxi de Waymo, Zoox y Tesla en 2026 (Electrek, InsideEVs, Automotive World, entre otros) — no verificada con un reporte oficial comparativo entre las tres compañías en esta investigación acotada",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Caída en entregas e ingresos automotrices de Tesla en 2025, con BYD ganando volumen",
+        "finding": "Tesla entregó aproximadamente 1,636,129 vehículos en 2025, 8.6% menos que los aproximadamente 1,789,226 de 2024 (segundo año consecutivo de caída de entregas), mientras los ingresos automotrices totales del año fiscal 2025 fueron de aproximadamente 69,500 millones de dólares, una baja frente a 2024. En paralelo, BYD superó a Tesla en volumen global de ventas de autos eléctricos de batería desde 2024, lo que indica que el crecimiento del mercado global de autos eléctricos se está repartiendo de forma distinta, con competidores chinos ganando terreno frente a Tesla específicamente, más que una desaceleración de todo el mercado de autos eléctricos en su conjunto.",
+        "figure_note": "1,636,129 vehículos entregados en 2025 vs. 1,789,226 en 2024 (cifras de entregas trimestrales de Tesla citadas en cobertura especializada); cifra de producción 2025 de aproximadamente 1.66 millones confirmada directamente en el 10-K de Tesla para el año fiscal 2025.",
+        "source_document_date": "2026-01-29",
+        "source_accessed_at": "2026-11-23",
+        "confidence": "alta"
+      },
+      {
+        "label": "El segmento de energía (almacenamiento de baterías tipo Megapack/Powerwall y solar) crece mientras el automotriz se contrae",
+        "finding": "Según cobertura basada en el 10-K de 2025, los ingresos del segmento de energía generación y almacenamiento de Tesla fueron de aproximadamente 12,770 millones de dólares en 2025, un alza de cerca de 27% frente a 2024, impulsada por un aumento de 49% en las entregas de almacenamiento de energía (46.7 gigavatio-hora en el año). Esto muestra que, mientras el negocio automotriz enfrenta más competencia y presión de precios, el negocio de energía de Tesla está creciendo con fuerza, aunque sigue siendo mucho más pequeño en tamaño absoluto que el automotriz.",
+        "figure_note": "Cifras de ingresos y crecimiento de energía provienen de cobertura periodística basada en el 10-K de 2025 (Yahoo Finance, Electrive); no se verificó el desglose exacto línea por línea directamente en el texto completo del 10-K en esta investigación acotada.",
+        "source_document_date": "2026-01-29",
+        "source_accessed_at": "2026-11-23",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "BYD",
+      "evidence": "BYD superó a Tesla en volumen global de ventas de autos eléctricos de batería durante 2024 y ha mantenido esa ventaja desde entonces, según cobertura periodística especializada. En respuesta, Tesla ha recortado el precio de Model 3 y Model Y en varios mercados (incluyendo China, EE.UU. y, hacia 2026, Australia) desde 2023, lo que ha presionado su margen bruto automotriz.",
+      "caveat": "Las cifras de volumen de BYD provienen de cobertura periodística especializada, no de una comparación directa verificada en los propios reportes de Tesla; Tesla no se refiere a BYD por nombre en el texto del 10-K revisado en esta investigación.",
+      "source_name": "Cobertura periodística especializada sobre volúmenes globales de ventas de autos eléctricos de batería 2024-2026 (InsideEVs, Fortune, CNBC) — no verificada con una fuente primaria de Tesla sobre comparación directa con BYD",
+      "confidence": "media"
+    },
+    {
+      "rival": "Waymo (Alphabet) / Zoox (Amazon)",
+      "evidence": "Según cobertura periodística especializada, Waymo y Zoox ya operan servicios de viajes sin conductor de seguridad a bordo en varias ciudades de EE.UU., mientras que el Robotaxi de Tesla, lanzado en junio de 2025, operaba hacia 2026 con flotas mucho más pequeñas y, en algunas ciudades, con un monitor de seguridad humano en el vehículo; esa misma cobertura indica que Tesla carece de permisos para operar sin conductor de seguridad en California.",
+      "caveat": "Esta es una comparación basada en cobertura periodística, no en un reporte oficial comparable y auditado entre las tres compañías; el tamaño exacto de cada flota cambia con frecuencia y no se verificó con una fuente primaria de ninguna de las tres empresas en esta investigación.",
+      "source_name": "Cobertura periodística especializada sobre el estado de los servicios de Robotaxi de Waymo, Zoox y Tesla en 2026 (Electrek, InsideEVs, Automotive World) — no verificada con reportes oficiales comparables entre las tres compañías",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Guerra de precios en vehículos eléctricos, impulsada por fabricantes chinos (especialmente BYD) y por fabricantes tradicionales entrando con fuerza al segmento eléctrico.",
+      "what_it_means": "Cuando más fabricantes compiten por los mismos compradores de autos eléctricos, los precios tienden a bajar y los márgenes de ganancia por auto vendido se reducen para toda la industria, no solo para una empresa.",
+      "effect_on_company": "Tesla ha recortado el precio de Model 3 y Model Y en varios mercados desde 2023 para sostener volumen de ventas frente a esta competencia; en los hechos, sus entregas cayeron 8.6% en 2025 (segundo año consecutivo de caída) y sus ingresos automotrices bajaron frente a 2024, según el 10-K de Tesla para el año fiscal 2025 y cobertura periodística especializada sobre entregas.",
+      "is_prediction": false,
+      "source_name": "Tesla, Inc. - Form 10-K para el año fiscal terminado el 31 de diciembre de 2025, presentado ante la SEC el 2026-01-29: https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Carrera de la industria (Tesla, Waymo, Zoox y otros) por comercializar servicios de manejo autónomo (Robotaxi) y, en el caso de Tesla, también robots humanoides (Optimus), aunque ninguna de estas iniciativas genera hoy ingresos materiales reportados por separado para Tesla.",
+      "what_it_means": "Varias compañías de tecnología y automotrices están invirtiendo fuertemente para ser las primeras en operar servicios de manejo autónomo a gran escala de forma rentable, pero esto sigue siendo, según los propios reportes de las compañías involucradas, una etapa temprana de la industria con incertidumbre regulatoria y operativa real, no un negocio maduro todavía.",
+      "effect_on_company": "El propio 10-K de Tesla para el año fiscal 2025 declara que la compañía 'aún no ha comercializado' los Bots (Optimus) y describe esa industria como 'incipiente'; sobre Robotaxi, no reporta una línea de ingresos separada y material. Cualquier proyección sobre qué tan grande podría llegar a ser este negocio en el futuro (incluyendo declaraciones públicas de Elon Musk sobre escalamiento de Robotaxi o producción de Optimus) es una expectativa, no un resultado financiero actual reportado por la compañía.",
+      "is_prediction": false,
+      "source_name": "Tesla, Inc. - Form 10-K para el año fiscal terminado el 31 de diciembre de 2025, presentado ante la SEC el 2026-01-29: https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Si Tesla logra estabilizar o revertir la caída de entregas (8.6% en 2025) en los próximos trimestres, y cómo evoluciona su margen bruto automotriz excluyendo créditos regulatorios frente a BYD y otros competidores chinos.",
+    "Si Tesla obtiene permisos regulatorios específicos para operar Robotaxi sin conductor de seguridad en más jurisdicciones (incluyendo California), y si llega a reportar una línea de ingresos separada y material para ese servicio o para Optimus en futuros 10-K/10-Q."
+  ]
+}

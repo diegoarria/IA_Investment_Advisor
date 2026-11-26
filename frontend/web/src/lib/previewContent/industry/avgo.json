@@ -1,0 +1,78 @@
+{
+  "ticker": "AVGO",
+  "competitors": [
+    {
+      "segment": "Chips de IA a la medida (ASICs/XPUs) y redes de centros de datos",
+      "rivals": ["Marvell Technology", "Nvidia"],
+      "note": "Marvell Technology compite directamente con Broadcom en el diseño de chips de IA a la medida para clientes de la nube; Marvell trabaja con Amazon (Trainium) y Microsoft (Maia). Nvidia compite de forma distinta: no diseña chips a la medida para un solo cliente, sino que vende GPUs de propósito más general (como su línea Spectrum para redes) que algunos clientes eligen en lugar de un diseño personalizado. El propio 10-K de Broadcom reconoce de forma genérica el riesgo de 'clientes que desarrollan productos competidores' y de proveedores de nube pública, sin nombrar competidores específicos.",
+      "source_name": "Reportes de prensa especializada en semiconductores (The Register, Fool.com, Nasdaq), 2026; 10-K año fiscal 2025 de Broadcom para el riesgo genérico de competidores (sin nombrar rivales específicos)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Software de infraestructura empresarial / virtualización y nube privada",
+      "rivals": ["Nutanix", "Red Hat", "Microsoft"],
+      "note": "VMware (bajo Broadcom) sigue liderando en base instalada de virtualización de servidores, pero enfrenta competencia creciente de clientes que buscan alternativas tras la transición a licenciamiento por suscripción. Nutanix afirma (cifra de la propia empresa, no verificada de forma independiente) haber recibido migraciones de unos 30,000 clientes de VMware. Red Hat ha ganado más de 680 millones de dólares en órdenes de virtualización según The Register, y es descrito como el competidor más fuerte en cuentas grandes. Microsoft compite más indirectamente, a través de su nube Azure y de ofertas de virtualización propias, más que como un reemplazo directo de VMware en el centro de datos local.",
+      "source_name": "The Register - cobertura sobre la 'balcanización' del mercado de virtualización tras la adquisición de VMware por Broadcom, 2026: https://theregister.com/virtualization/2026/08/31/balkanization-virtualization-vmware/5292488",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos de semiconductores de IA",
+        "finding": "Los ingresos de semiconductores de IA de Broadcom crecieron 74% interanual en el cuarto trimestre del año fiscal 2025 (terminado el 2 de noviembre de 2025), alcanzando 6,500 millones de dólares en ese trimestre. Broadcom ha señalado un 'backlog' (pedidos pendientes de entregar) de IA de 73,000 millones de dólares, que espera entregar en los próximos dieciocho meses a partir de ese momento.",
+        "figure_note": "6,500 millones de dólares en el cuarto trimestre del año fiscal 2025, +74% interanual; backlog de 73,000 millones de dólares con una ventana de entrega esperada de 18 meses, según guía de la propia compañía (no es una cifra de ingresos ya reconocidos, sino de pedidos comprometidos a futuro).",
+        "source_document_date": "2025-12-11",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "media"
+      },
+      {
+        "label": "Crecimiento de ingresos de software de infraestructura (impulsado por VMware)",
+        "finding": "Los ingresos de software de infraestructura de Broadcom crecieron aproximadamente 26% en el año fiscal 2025 completo, llegando a cerca de 27,000 millones de dólares, impulsados por la adopción de VMware Cloud Foundation (VCF). En el cuarto trimestre específicamente, los ingresos de este segmento fueron de 6,943 millones de dólares, un 19% más que el año anterior, con un valor total de contratos reservados en el trimestre superior a 10,400 millones de dólares frente a 8,200 millones de dólares un año antes.",
+        "figure_note": "Cifras del comunicado de resultados del cuarto trimestre y año fiscal 2025 de Broadcom (11 de diciembre de 2025); no se verificaron de forma independiente línea por línea contra el 10-K completo en esta investigación acotada.",
+        "source_document_date": "2025-12-11",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Marvell Technology",
+      "evidence": "Ambas compañías diseñan chips de IA a la medida para grandes clientes de la nube, pero reportes de prensa especializada describen a Broadcom como el jugador dominante en ingresos de este nicho, mientras Marvell es descrito como el 'retador' más pequeño, con clientes propios (Amazon Trainium, Microsoft Maia) y una ventaja declarada en tecnología de interconexión óptica. No se encontró en esta investigación una comparación directa y verificada (en documentos primarios de ambas empresas) de participación de mercado o márgenes entre las dos compañías para este periodo específico.",
+      "caveat": "Esta es una observación direccional basada en cobertura de prensa y analistas externos (Counterpoint Research, Fool.com), no una comparación cuantitativa verificada con los documentos primarios de ambas compañías.",
+      "source_name": "Reportes de prensa especializada en semiconductores (Fool.com, Nasdaq), 2026",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Nutanix / Red Hat (software de infraestructura)",
+      "evidence": "Ambos competidores se han posicionado activamente para capturar clientes de VMware descontentos con el cambio de licenciamiento. Broadcom, por su parte, declara (según cobertura de prensa que cita a ejecutivos de la compañía) que el 87% de sus 10,000 clientes más grandes de VMware ya se inscribieron en VMware Cloud Foundation, lo que sugeriría que la migración masiva hacia esos competidores no se ha dado en la base de clientes más grande, aunque esa cifra proviene de la propia Broadcom y no de una fuente independiente.",
+      "caveat": "Las cifras de clientes migrados (de Nutanix) y de clientes retenidos (de Broadcom) provienen de las propias compañías interesadas, no de un analista independiente verificado en esta investigación.",
+      "source_name": "The Register - cobertura sobre la 'balcanización' del mercado de virtualización, 2026: https://theregister.com/virtualization/2026/08/31/balkanization-virtualization-vmware/5292488",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Las grandes empresas de nube (hyperscalers) están diversificando entre comprar GPUs genéricas de Nvidia y encargar chips de IA diseñados a la medida (a Broadcom o Marvell) o desarrollados internamente (como las TPU de Google o los chips MTIA de Meta).",
+      "what_it_means": "Esto significa que ningún proveedor de chips de IA, incluyendo Broadcom, tiene una posición completamente garantizada: los mismos clientes que hoy encargan diseños a Broadcom podrían, con el tiempo, internalizar más ese diseño o repartir sus compras entre varios proveedores para no depender de uno solo.",
+      "effect_on_company": "Broadcom ha capturado una posición de diseñador preferido para varios de los clientes de nube más grandes (Google, Meta, y según reportes de 2026, también Anthropic y OpenAI), lo que ha impulsado el fuerte crecimiento reciente de sus ingresos de semiconductores de IA, pero el propio 10-K de la compañía advierte explícitamente sobre el riesgo de que esos mismos clientes desarrollen productos competidores.",
+      "is_prediction": false,
+      "source_name": "Broadcom Inc. - 10-K año fiscal 2025 (SEC EDGAR) para el riesgo descrito; reportes de prensa especializada (The Register, TrendForce) de 2026 para los clientes nombrados",
+      "confidence": "media"
+    },
+    {
+      "change": "La industria del software de virtualización empresarial está pasando de modelos de licencia perpetua (pago único) a modelos de suscripción (pago recurrente), un cambio que Broadcom aceleró de forma agresiva tras comprar VMware.",
+      "what_it_means": "Para las empresas de software, un modelo de suscripción genera ingresos más predecibles y recurrentes a largo plazo, pero en el corto plazo puede generar fricción fuerte con clientes acostumbrados a pagar una sola vez, como ha ocurrido con VMware.",
+      "effect_on_company": "Broadcom ha reportado un crecimiento fuerte en ingresos de infraestructura de software (26% en el año fiscal 2025) gracias a esta transición, pero también ha absorbido un costo reputacional medible: quejas extendidas de clientes, al menos una demanda (AT&T, 2024) y escrutinio de la Unión Europea sobre sus prácticas de licenciamiento.",
+      "is_prediction": false,
+      "source_name": "Cobertura periodística especializada (ITPro, The Register, Constellation Research), 2024-2026, sobre la transición de licenciamiento de VMware",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si el backlog de pedidos de chips de IA de Broadcom (73,000 millones de dólares, según guía de la propia compañía a diciembre de 2025) se convierte efectivamente en ingresos reconocidos en los próximos 18 meses, o si algún cliente grande reduce o cancela compromisos.",
+    "Si la cuota de mercado de Marvell Technology en chips de IA a la medida sigue creciendo frente a la de Broadcom, dado que ambas compañías dependen de ganar el diseño de los mismos clientes de nube grandes.",
+    "Si la adopción de VMware Cloud Foundation (87% de los 10,000 clientes más grandes según Broadcom) se mantiene estable o si la migración hacia Nutanix y Red Hat se acelera, especialmente conforme se acerca la fecha límite de soporte de VCF 8 (octubre de 2027)."
+  ]
+}

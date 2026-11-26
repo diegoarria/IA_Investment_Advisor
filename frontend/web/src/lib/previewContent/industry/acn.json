@@ -1,0 +1,71 @@
+{
+  "ticker": "ACN",
+  "competitors": [
+    {
+      "segment": "Grandes firmas de consultoría e integración tecnológica de servicio completo",
+      "rivals": ["IBM Consulting", "Deloitte"],
+      "note": "El propio Form 10-K de Accenture para el año fiscal 2026 describe entre sus competidores a 'firmas contables' (que incluyen las prácticas de consultoría de las grandes firmas de auditoría como Deloitte) y a competidores tecnológicos de gran escala como IBM. Estas firmas compiten por los mismos contratos grandes de transformación digital y modernización tecnológica en clientes corporativos y de gobierno.",
+      "source_name": "Accenture plc - Form 10-K año fiscal 2026, presentado el 16 de octubre de 2026 (CIK 0001467373): https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Proveedores de servicios de TI de bajo costo (offshore)",
+      "rivals": ["Tata Consultancy Services (TCS)", "Infosys", "Cognizant"],
+      "note": "El 10-K de Accenture menciona explícitamente a los 'proveedores offshore' como una categoría de competidores. Firmas con sede o gran parte de su fuerza laboral en India (como TCS, Infosys y Cognizant) son ampliamente conocidas en la industria como los competidores típicos en esa categoría de menor costo, aunque esta investigación no verificó una comparación directa y específica entre Accenture y cada una de estas firmas con una fuente primaria.",
+      "source_name": "Clasificación de competidores ampliamente documentada en la industria de servicios de TI (la categoría 'proveedores offshore' sí está confirmada en el 10-K de Accenture; los nombres específicos de empresas no se verificaron con una fuente primaria adicional en esta investigación acotada)",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos y de nuevos contratos (bookings) año fiscal 2026",
+        "finding": "Los ingresos de Accenture crecieron de 51,760 millones de dólares (año fiscal 2025) a 74,200 millones de dólares (año fiscal 2026) según las cifras verificadas en los comunicados de resultados de cada año; el crecimiento del año fiscal 2026 fue de 6% en dólares estadounidenses y 5% en moneda local. Los nuevos contratos firmados ('new bookings') subieron de 80,600 millones de dólares (año fiscal 2025) a 84,500 millones de dólares (año fiscal 2026).",
+        "figure_note": "6% de crecimiento de ingresos en dólares (año fiscal 2026); nuevos contratos de 84,500 millones de dólares con una relación 'book-to-bill' de 1.1 (más contratos nuevos firmados que ingresos reconocidos en el periodo).",
+        "source_document_date": "2026-10-01",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "alta"
+      },
+      {
+        "label": "Mejora de utilización y reducción de rotación de personal como motor de márgenes",
+        "finding": "La utilización de personal de Accenture subió de 92% (año fiscal 2025) a 93% (año fiscal 2026) y la rotación voluntaria de empleados bajó de 14% a 13% en el mismo periodo, lo que coincidió con una expansión del margen operativo GAAP de 14.7% a 15.4%.",
+        "figure_note": "Utilización 93% (FY2026) vs. 92% (FY2025); rotación voluntaria 13% (FY2026) vs. 14% (FY2025).",
+        "source_document_date": "2026-10-16",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "IBM Consulting / Deloitte / grandes firmas de consultoría",
+      "evidence": "Accenture reportó una utilización de personal de 93% y un margen operativo GAAP de 15.4% en el año fiscal 2026, cifras que la propia compañía destaca como mejoras año contra año. No se encontró en esta investigación una comparación directa y verificada de utilización o margen operativo entre Accenture y competidores específicos como IBM Consulting o Deloitte, ya que estas firmas no siempre reportan esas métricas de forma pública y comparable.",
+      "caveat": "Esta es una observación sobre el desempeño de Accenture en aislamiento, no una comparación cuantitativa verificada frente a competidores específicos.",
+      "source_name": "Accenture plc - Form 10-K año fiscal 2026, 16 de octubre de 2026: https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La inteligencia artificial generativa puede reducir la demanda de ciertos servicios tradicionales de consultoría (por ejemplo, tareas que antes requerían muchas horas de consultores junior) y bajar la utilización del personal.",
+      "what_it_means": "Si una herramienta de IA puede hacer en minutos una tarea que antes tomaba muchas horas facturables de un consultor, el cliente puede necesitar pagar por menos horas, lo que presiona los ingresos de un modelo de negocio basado en vender tiempo humano.",
+      "effect_on_company": "El propio Form 10-K de Accenture para el año fiscal 2026 identifica explícitamente este riesgo: dice que la IA puede reducir la demanda de algunos de sus servicios y bajar la utilización, y que enfrenta competencia tanto de empresas 'nativas de IA' como de los propios departamentos internos de sus clientes que ahora pueden usar IA para hacer trabajo que antes contrataban afuera.",
+      "is_prediction": true,
+      "source_name": "Accenture plc - Form 10-K año fiscal 2026, presentado el 16 de octubre de 2026: https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "La industria de consultoría tecnológica se está moviendo hacia contratos de 'servicios administrados' (managed services) de varios años, con cargos por cancelación anticipada, en lugar de depender solo de proyectos de consultoría de corto plazo (muchos de menos de 12 meses, cancelables con cerca de 30 días de aviso).",
+      "what_it_means": "Los contratos de servicios administrados dan ingresos más predecibles y recurrentes a la empresa de consultoría, pero también atan más al cliente a un solo proveedor durante más tiempo (un costo de cambio real), mientras que los contratos cortos son más flexibles para el cliente pero más volátiles para el ingreso de la consultora.",
+      "effect_on_company": "Accenture describe explícitamente en su 10-K esta diferencia entre sus contratos de consultoría de corto plazo y sus contratos de servicios administrados de mayor duración, lo que sugiere que una parte de su estrategia de estabilidad de ingresos depende de seguir creciendo la porción de servicios administrados.",
+      "is_prediction": false,
+      "source_name": "Accenture plc - Form 10-K año fiscal 2026, presentado el 16 de octubre de 2026: https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si la utilización de personal y la rotación de empleados siguen mejorando o se revierten en los próximos trimestres, dado que explican directamente la expansión reciente de márgenes.",
+    "Si la proporción de ingresos de 'servicios administrados' (managed services, de mayor duración) sigue creciendo frente a los proyectos de consultoría de corto plazo.",
+    "Cómo evoluciona el riesgo que el propio 10-K reconoce sobre la IA generativa reduciendo la demanda de ciertos servicios de consultoría tradicionales."
+  ]
+}

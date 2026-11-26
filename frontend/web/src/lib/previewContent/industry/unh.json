@@ -1,0 +1,93 @@
+{
+  "ticker": "UNH",
+  "competitors": [
+    {
+      "segment": "Seguro de salud administrado (Medicare Advantage y comercial)",
+      "rivals": ["Humana", "Elevance Health", "CVS Health (Aetna)", "Cigna", "Centene"],
+      "note": "UnitedHealthcare es la mayor aseguradora de Medicare Advantage de Estados Unidos. Según datos de inscripción de febrero de 2025 citados por KFF y medios especializados en salud (Becker's Payer Issues, Fierce Healthcare), UnitedHealthcare tenía aproximadamente 9.9 millones de miembros en Medicare Advantage (~29% del total nacional), seguida por Humana (~5.8 millones) y Aetna/CVS (~4.1-4.2 millones). Elevance Health creció más rápido en términos porcentuales (cerca de 11.8% interanual) aunque desde una base menor. Cigna está en proceso de vender su negocio de Medicare Advantage a HCSC, según reportes de prensa.",
+      "source_name": "Reportes de KFF, Becker's Payer Issues y Fierce Healthcare sobre inscripción en Medicare Advantage, datos de febrero de 2025",
+      "confidence": "media"
+    },
+    {
+      "segment": "Administración de beneficios farmacéuticos (PBM)",
+      "rivals": ["CVS Caremark", "Express Scripts (Cigna)"],
+      "note": "Optum Rx compite con Caremark (CVS) y Express Scripts (Cigna) como uno de los tres grandes PBM de Estados Unidos, que en conjunto administran la mayoría de las transacciones de beneficios farmacéuticos del país. No verificamos dentro del alcance de esta investigación cifras actualizadas de participación de mercado específica por PBM para 2025.",
+      "source_name": null,
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Inscripción en Medicare Advantage proyectada a la baja para 2026",
+        "finding": "CMS proyectó que la inscripción en Medicare Advantage bajaría de 34.9 millones en 2025 a 34 millones en 2026 (aproximadamente 48% de los elegibles de Medicare), basándose en las propuestas de los propios planes. Otras fuentes (KFF) reportan una participación distinta (55% de elegibles), por lo que la cifra exacta de penetración de mercado varía según la fuente y no pudimos reconciliarla de forma definitiva dentro de este alcance.",
+        "figure_note": "Fuente oficial: comunicado de CMS del 26 de septiembre de 2025 sobre estabilidad esperada de Medicare Advantage y Parte D para 2026.",
+        "source_document_date": "2025-09-26",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "media"
+      },
+      {
+        "label": "Tendencia de costo médico más alta de lo previsto en el sector",
+        "finding": "UnitedHealth reportó una razón de costo médico de 89.9% en el tercer trimestre de 2025, un alza de 470 puntos base interanual, atribuida a mayor utilización de servicios de salud, recortes de financiamiento de Medicare de años anteriores y cambios regulatorios en la Parte D bajo la Inflation Reduction Act. Esta tendencia de costos elevados ha afectado a otras aseguradoras del sector en 2025, aunque esta investigación se limitó a verificar el caso de UnitedHealth directamente.",
+        "figure_note": "Dato verificado directamente en el comunicado de resultados del tercer trimestre de 2025 de UnitedHealth Group.",
+        "source_document_date": "2025-10-28",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "alta"
+      },
+      {
+        "label": "Insumos de la estrategia de precios frente a crecimiento de membresía",
+        "finding": "Reportes de prensa especializada (TD Cowen, citado por Fierce Healthcare) indican que las aseguradoras, incluyendo UnitedHealthcare, están priorizando la recuperación de márgenes sobre el crecimiento de membresía para 2026; UnitedHealth proyecta perder entre 1.3 y 1.4 millones de miembros de Medicare Advantage en 2026 como parte de esa estrategia.",
+        "figure_note": "Esta es una proyección de la propia compañía y de analistas externos, no un hecho consumado; debe tratarse como estimación, no como resultado garantizado.",
+        "source_document_date": "2025-10-28",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Humana",
+      "evidence": "Humana es el segundo mayor operador de Medicare Advantage con aproximadamente 5.8 millones de miembros en febrero de 2025, frente a los 9.9 millones de UnitedHealthcare, pero Humana perdió más miembros que cualquier otra aseguradora grande durante la inscripción abierta de ese periodo (de 6.2 a 5.8 millones).",
+      "caveat": "No comparamos directamente la razón de costo médico (medical care ratio) de Humana con la de UnitedHealth dentro de esta investigación; la comparación de membresía no equivale a una comparación de rentabilidad.",
+      "source_name": "Reportes de Becker's Payer Issues y Healthcare Dive sobre inscripción en Medicare Advantage, febrero de 2025",
+      "confidence": "media"
+    },
+    {
+      "rival": "Elevance Health",
+      "evidence": "Elevance Health registró el crecimiento porcentual de membresía más alto entre las grandes aseguradoras de Medicare Advantage en el periodo analizado (cerca de 11.8% interanual, sumando aproximadamente 249,000 inscritos según KFF), aunque desde una base considerablemente menor que UnitedHealthcare.",
+      "caveat": "El crecimiento porcentual alto parte de una base pequeña; no implica que Elevance esté cerca de alcanzar la escala de UnitedHealthcare en este segmento.",
+      "source_name": "Reporte de KFF sobre inscripción en Medicare Advantage, febrero de 2025",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Ajustes anuales de CMS a las tasas de reembolso de Medicare Advantage y Parte D para el año de beneficios 2026, con un incremento final mayor al propuesto inicialmente en el Advance Notice.",
+      "what_it_means": "Las aseguradoras dependen en gran medida de estas tasas fijadas por el gobierno federal para la rentabilidad de sus planes de Medicare Advantage; un ajuste favorable mejora márgenes, uno desfavorable los comprime.",
+      "effect_on_company": "Un ajuste final más favorable de lo propuesto inicialmente podría ayudar a UnitedHealthcare a recuperar parte del margen perdido en 2025, aunque la compañía ya está reduciendo deliberadamente membresía para priorizar rentabilidad sobre crecimiento.",
+      "is_prediction": true,
+      "source_name": "Comunicado de CMS 'Fact Sheet 2026 Medicare Advantage and Part D Rate Announcement', 7 de abril de 2025",
+      "confidence": "media"
+    },
+    {
+      "change": "Escrutinio regulatorio creciente sobre las prácticas de administradores de beneficios farmacéuticos (PBM), incluyendo reembolsos (rebates) y precios con margen (spread pricing).",
+      "what_it_means": "Es una presión regulatoria a nivel sectorial (FTC, fiscalías estatales) sobre el modelo de negocio de los PBM más grandes del país, de los cuales Optum Rx es uno de los tres principales junto con Caremark (CVS) y Express Scripts (Cigna).",
+      "effect_on_company": "Un cambio estructural en la regulación de PBM podría afectar la rentabilidad de Optum Rx, que representó $39,700 millones en ingresos en el tercer trimestre de 2025 (16% más que el año anterior), aunque no identificamos dentro de esta investigación una acción regulatoria específica y reciente contra Optum Rx en particular.",
+      "is_prediction": true,
+      "source_name": null,
+      "confidence": "baja"
+    },
+    {
+      "change": "Investigación del Departamento de Justicia sobre prácticas de facturación de Medicare Advantage de UnitedHealth, reportada por el Wall Street Journal en 2025.",
+      "what_it_means": "Una investigación de esta naturaleza, si concluye con cargos formales o sanciones, podría afectar tanto la reputación como las prácticas operativas de codificación de diagnósticos de toda la industria de Medicare Advantage, no solo de UnitedHealth.",
+      "effect_on_company": "La compañía confirmó estar cooperando con el DOJ, pero la investigación no ha concluido públicamente ni ha derivado en cargos formales conocidos; el efecto final sobre UnitedHealth es incierto.",
+      "is_prediction": false,
+      "source_name": "Reportes de NBC News y Bloomberg Law sobre la investigación del DOJ a UnitedHealth, 2025",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Resultado final o cualquier acción formal derivada de la investigación del DOJ sobre prácticas de facturación en Medicare Advantage.",
+    "Si la pérdida planeada de 1.3 a 1.4 millones de miembros de Medicare Advantage en 2026 efectivamente mejora la razón de costo médico de la compañía."
+  ]
+}

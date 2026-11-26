@@ -1,0 +1,77 @@
+{
+  "ticker": "MRNA",
+  "competitors": [
+    {
+      "segment": "Vacunas de ARNm / COVID-19",
+      "rivals": ["Pfizer/BioNTech"],
+      "note": "Pfizer y BioNTech comercializan Comirnaty, la otra vacuna de ARNm contra COVID-19 aprobada y ampliamente distribuida, y compiten directamente con Spikevax/mNEXSPIKE de Moderna en el mismo mercado de actualización anual de vacunas COVID-19.",
+      "source_name": "Moderna 10-K FY2025 (descripción cualitativa de competencia intensa, sin nombrar rivales específicos en el texto revisado) complementado con conocimiento general de la industria",
+      "confidence": "media"
+    },
+    {
+      "segment": "Vacunas de RSV (virus respiratorio sincitial)",
+      "rivals": ["GSK", "Pfizer"],
+      "note": "GSK (Arexvy) y Pfizer (Abrysvo) comercializan vacunas de RSV de tecnología de proteína/subunidad que llegaron al mercado antes que mRESVIA de Moderna, que es la vacuna de RSV basada en ARNm.",
+      "source_name": "Conocimiento general de la industria; no verificado como nombre explícito dentro del 10-K de Moderna revisado en esta investigación",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Oncología de ARNm (terapias individualizadas contra el cáncer)",
+      "rivals": ["BioNTech"],
+      "note": "BioNTech también desarrolla terapias de ARNm individualizadas contra el cáncer en fase de ensayos clínicos, en un segmento donde Moderna avanza junto con Merck (socio, no rival) con intismeran autogene.",
+      "source_name": "Conocimiento general de la industria; no verificado como nombre explícito dentro del 10-K de Moderna revisado en esta investigación",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Normalización de la demanda de vacunas COVID-19",
+        "finding": "La demanda de vacunas de refuerzo contra COVID-19 se redujo de forma sostenida desde el pico de la pandemia, lo que se refleja en la caída de ingresos de Moderna de aproximadamente 40% entre 2024 y 2025 (de un negocio dependiente casi en su totalidad de esta vacuna).",
+        "figure_note": "Ingresos totales 2025: ~$1.9 mil millones, frente a ~$3.2 mil millones estimados en 2024 según la misma caída porcentual reportada.",
+        "source_document_date": "2026-02-13",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "alta"
+      },
+      {
+        "label": "Recuperación puntual de ventas internacionales en 2026",
+        "finding": "En el tercer trimestre de 2026, Moderna reportó un repunte de ingresos (+29% interanual) atribuido principalmente a ventas internacionales de la vacuna COVID-19 a gobiernos del Reino Unido, Canadá y Australia, y elevó su guía de crecimiento de ingresos para 2026 completo a un rango de 15%-25%.",
+        "figure_note": "Ingresos del tercer trimestre de 2026: $1,313 millones, de los cuales $780 millones fueron en EE.UU. y $533 millones en mercados internacionales según fuentes que citan el comunicado de resultados.",
+        "source_document_date": "2026-11-06",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Pfizer/BioNTech",
+      "evidence": "Ambas compañías compiten en el mismo mercado de vacunas de ARNm contra COVID-19 con productos aprobados y de actualización anual; Moderna no reveló en los documentos revisados una cifra de participación de mercado directa frente a Pfizer/BioNTech.",
+      "caveat": "No se verificó una cifra de market share específica en los documentos primarios revisados; esta comparación se basa en la descripción cualitativa de competencia del 10-K y en conocimiento general de la industria.",
+      "source_name": "Moderna 10-K FY2025 (SEC EDGAR)",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Caída sostenida de la demanda de vacunas de refuerzo contra COVID-19 desde el pico de la pandemia.",
+      "what_it_means": "El mercado de vacunas COVID-19 pasó de una demanda excepcional y de corto plazo a un mercado más pequeño, estacional y competitivo.",
+      "effect_on_company": "Caída de aproximadamente 40% en los ingresos totales de Moderna entre 2024 y 2025, y necesidad de diversificar hacia RSV, influenza y oncología para sostener el negocio.",
+      "is_prediction": false,
+      "source_name": "Moderna 10-K FY2025 y comunicado de resultados Q4/FY2025 (SEC EDGAR)",
+      "confidence": "alta"
+    },
+    {
+      "change": "Carrera por desarrollar terapias oncológicas individualizadas basadas en ARNm (Moderna/Merck con intismeran autogene, BioNTech con programas propios).",
+      "what_it_means": "El ARNm se está probando como plataforma más allá de las vacunas infecciosas, en terapias de cáncer personalizadas combinadas con inmunoterapias existentes.",
+      "effect_on_company": "Si intismeran autogene logra aprobación regulatoria, representaría una fuente de ingresos nueva y diversificada para Moderna; de no lograrlo, la compañía seguiría dependiendo principalmente de su negocio de vacunas.",
+      "is_prediction": true,
+      "source_name": "Moderna 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1682852/000168285226000033/mrna-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Resultado de la revisión regulatoria de la vacuna de influenza de Moderna frente a los productos ya establecidos de Sanofi y GSK en ese mercado.",
+    "Evolución de la participación de mercado de mRESVIA frente a las vacunas de RSV de GSK y Pfizer, que llegaron antes al mercado."
+  ]
+}

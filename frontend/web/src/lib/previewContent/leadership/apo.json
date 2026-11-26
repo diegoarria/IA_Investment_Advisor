@@ -1,0 +1,43 @@
+{
+  "ticker": "APO",
+  "ceo": {
+    "name": "Marc Rowan",
+    "role_explanation": "Es el director ejecutivo (CEO) y presidente (Chair) de la junta directiva de Apollo Global Management. Rowan es cofundador de Apollo (la firma se fundó en 1990) y asumió el rol de CEO en reemplazo de Leon Black, otro cofundador que renunció en marzo de 2021 tras revelarse sus vínculos con Jeffrey Epstein. Como cofundador y accionista grande de la firma, buena parte del interés económico de Rowan en Apollo viene de su participación accionaria y de intereses en las ganancias de los fondos (carried interest/equity), no solo de un salario o bono anual.",
+    "since": "2021-03-22",
+    "source_name": "Apollo Global Management - comunicado de prensa 'Marc Rowan Assumes Role of CEO of Apollo' (22 de marzo de 2021): https://www.apollo.com/insights-news/pressreleases/2021/03/marc-rowan-assumes-role-of-ceo-of-apollo-110105826",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "Tercer trimestre de 2026 (con contexto del año fiscal 2025)",
+    "source_name": "Apollo Global Management - Comunicado de resultados tercer trimestre 2026 (8-K, SEC EDGAR, 2026-11-03): https://www.sec.gov/Archives/edgar/data/0001858681/000185868126000063/agmearningsrelease3q2026.htm",
+    "note": "En el tercer trimestre de 2026, la junta de Apollo declaró un dividendo en efectivo de 0.5625 dólares por acción común, pagadero el 30 de noviembre de 2026, y la compañía recompró 143 millones de dólares de sus propias acciones durante el trimestre (verificado con el comunicado de resultados del 3 de noviembre de 2026). Esto muestra que Apollo reparte capital a los accionistas tanto por dividendo como por recompras, pero en este análisis acotado no se verificó la política formal de asignación de capital de la compañía (por ejemplo, metas de payout ratio o prioridades entre reinversión en el negocio, dividendos y recompras) descrita en el 10-K o en presentaciones a inversionistas; tampoco se verificaron cifras anuales completas de 2025 para dividendos/recompras en esta pasada."
+  },
+  "decisions": [
+    {
+      "decision": "Completar la fusión total entre Apollo y Athene el 1 de enero de 2022, en una transacción 100% en acciones (los accionistas de Athene recibieron 1.149 acciones de Apollo por cada acción de Athene), consolidando bajo una sola compañía el negocio de gestión de activos y el negocio asegurador.",
+      "outcome": "La fusión creó una compañía combinada con una sola clase de acciones con derecho a voto, lo que la hizo elegible para ser incluida en el índice S&P 500 según análisis legal de la operación; Apollo ahora reporta dos segmentos de negocio distintos (Asset Management y Retirement Services) bajo una sola acción.",
+      "uncertainty": "No se verificaron en esta investigación los detalles exactos de la estructura de gobierno corporativo resultante (por ejemplo, cómo se reparten los asientos de la junta directiva entre ambas compañías originales) más allá de lo confirmado sobre la estructura accionaria de la fusión.",
+      "source_name": "Apollo Global Management, Inc. - Form 10-K año fiscal 2022 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1858681/000185868123000007/apo-20221231.htm"
+    },
+    {
+      "decision": "Expandir agresivamente el negocio de originación de crédito privado: en el tercer trimestre de 2026 Apollo reportó un récord de 114,000 millones de dólares en originación, y anunció un compromiso de 6,500 millones de dólares por una participación del 50% en el proyecto de energía eólica marina Hornsea 3 de Ørsted.",
+      "outcome": "Las entradas netas de capital (inflows) del trimestre fueron de 53,000 millones de dólares (35,000 millones de gestión de activos y 19,000 millones de servicios de retiro), y el AUM total alcanzó aproximadamente 1.07 billones de dólares, un crecimiento del 18% interanual, según el propio comunicado de resultados.",
+      "uncertainty": "No se verificó en esta investigación el desempeño de retorno real (no solo el volumen originado) de estas inversiones de crédito privado en el mediano/largo plazo, ni los términos financieros completos del acuerdo con Ørsted.",
+      "source_name": "Apollo Global Management - Comunicado de resultados tercer trimestre 2026 (8-K, SEC EDGAR, 2026-11-03): https://www.sec.gov/Archives/edgar/data/0001858681/000185868126000063/agmearningsrelease3q2026.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Se verificó directamente en la tabla de compensación resumida (Summary Compensation Table) de la circular de poder (DEF 14A) de Apollo, presentada el 24 de abril de 2026, que la compensación total de Marc Rowan para el año fiscal 2025 fue de 913,367 dólares: 100,000 dólares de salario, sin bono ni otorgamiento de acciones reportado en esa tabla, y 813,367 dólares de 'otra compensación' (donde el documento detalla que aproximadamente 790,352 dólares corresponden al uso personal de automóviles y chofer proporcionados por la compañía por motivos de seguridad reforzada). Esta cifra es notablemente baja comparada con otros CEOs de compañías de su tamaño; esto es consistente con el hecho públicamente conocido de que Rowan es cofundador y gran accionista de Apollo, por lo que su incentivo económico principal viene de su participación accionaria y de intereses en las ganancias de los fondos (carried interest), no de un salario o bono anual fijado por la junta. No se verificó en esta investigación el valor total de la participación accionaria de Rowan en Apollo ni el detalle de sus intereses económicos en los fondos que administra la firma, lo cual excede el alcance de esta tabla de compensación.",
+    "compensation_verified": true,
+    "compensation_amount_usd": 913367,
+    "compensation_period": "Año fiscal 2025 (1 de enero de 2025 al 31 de diciembre de 2025)",
+    "source_name": "Apollo Global Management, Inc. - Circular de poder (DEF 14A), presentada el 24 de abril de 2026, Summary Compensation Table: https://www.sec.gov/Archives/edgar/data/0001858681/000119312526177321/d948913ddef14a.htm",
+    "source_document_date": "2026-04-24",
+    "source_accessed_at": "2026-11-20"
+  },
+  "watch": [
+    "Si la brecha entre el resultado neto GAAP (que incluye pérdidas no realizadas de valuación en la cartera de Athene) y el ingreso neto ajustado que la compañía prefiere resaltar se mantiene, se amplía o se revierte en los próximos trimestres, especialmente si las tasas de interés siguen moviéndose.",
+    "La evolución del Fee-Related Earnings (gestión de activos de terceros) frente al Spread-Related Earnings (Athene) como fuentes separadas de ingreso, para entender si Apollo se está volviendo más o menos dependiente de un solo negocio.",
+    "El resultado de la próxima circular de poder para confirmar si la estructura de compensación de Rowan (salario simbólico, sin bono en la tabla resumida) se mantiene igual o cambia."
+  ]
+}

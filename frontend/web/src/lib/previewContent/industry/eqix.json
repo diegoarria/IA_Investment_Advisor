@@ -1,0 +1,71 @@
+{
+  "ticker": "EQIX",
+  "competitors": [
+    {
+      "segment": "REITs de centros de datos neutrales en cuanto a operador de red (colocation + interconexión)",
+      "rivals": ["Digital Realty Trust"],
+      "note": "Digital Realty Trust (DLR) es el competidor público más comparable a Equinix: también es un REIT especializado en centros de datos de colocación. Según coberturas periodísticas y materiales de inversión de ambas compañías, Digital Realty operaba alrededor de 300-311 instalaciones en más de 25 países hacia finales de 2025, un número de instalaciones similar o algo mayor al de Equinix (280), pero en menos países (25+ frente a 36). Digital Realty se describe a sí misma como enfocada más en colocación a gran escala para proveedores de nube e IT, mientras que Equinix pone más énfasis relativo en interconexión.",
+      "source_name": "Cobertura periodística y materiales de inversión de Digital Realty Trust y Equinix (comparación de footprint, finales de 2025 / resultados de febrero de 2026); no se verificó con el 10-K completo de Digital Realty en esta investigación acotada.",
+      "confidence": "media"
+    },
+    {
+      "segment": "Proveedores de nube pública (hyperscalers) que también construyen infraestructura propia",
+      "rivals": ["Amazon Web Services", "Google Cloud", "Microsoft Azure"],
+      "note": "El propio 10-K de Equinix identifica a los proveedores de nube pública y privada como una categoría de competidor, al mismo tiempo que estos son socios de integración y clientes importantes de productos como Fabric One. Esta doble relación (cliente y competidor potencial de largo plazo) es una característica distintiva de la industria de centros de datos que no aplica de la misma forma a un REIT industrial tradicional.",
+      "source_name": "Equinix, Inc. - Form 10-K año fiscal 2025, SEC EDGAR: https://www.sec.gov/Archives/edgar/data/1101239/000110123926000032/eqix-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Reservas (bookings) récord y crecimiento de interconexión",
+        "finding": "Equinix reportó reservas brutas anualizadas récord de 533 millones de dólares en el tercer trimestre de 2026, un incremento de 35% interanual, junto con ingresos de interconexión de 465 millones de dólares (+10% interanual) e ingresos de Fabric (+24% interanual). La compañía elevó su guía de ingresos para todo 2026 por tercer trimestre consecutivo, a un rango de 10,325 a 10,365 millones de dólares.",
+        "figure_note": "533 millones de dólares de reservas brutas anualizadas (+35% interanual); guía de ingresos 2026 de 10,325-10,365 millones de dólares (cifra de guía, no resultado final del año).",
+        "source_document_date": "2026-10-28",
+        "source_accessed_at": "2026-11-23",
+        "confidence": "alta"
+      },
+      {
+        "label": "Mercado fragmentado con más de 2,400 competidores",
+        "finding": "El propio 10-K de Equinix describe el mercado global de centros de datos multi-inquilino como 'altamente fragmentado', con más de 2,400 empresas ofreciendo este tipo de servicios, lo que indica que a pesar de la escala global de Equinix, la industria en su conjunto no está dominada por un puñado de jugadores.",
+        "figure_note": "Más de 2,400 competidores identificados por la propia Equinix en su 10-K de 2025.",
+        "source_document_date": "2026-02-11",
+        "source_accessed_at": "2026-11-23",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Digital Realty Trust",
+      "evidence": "Hacia finales de 2025, Digital Realty operaba un número similar o algo mayor de instalaciones que Equinix (aproximadamente 300-311 frente a 280), pero en menos países (25+ frente a 36 de Equinix). Digital Realty reportó en su comunicado de resultados del cuarto trimestre de 2025 unas reservas de interconexión de aproximadamente 18.9 millones de dólares, una fracción pequeña de sus reservas totales (155.8 millones de dólares a su participación), lo que sugiere que la interconexión es un negocio proporcionalmente más pequeño para Digital Realty que para Equinix.",
+      "caveat": "Esta comparación proviene de coberturas periodísticas y materiales de inversión de ambas compañías, no de un análisis línea por línea de los 10-K completos de ambas empresas en esta investigación acotada; las definiciones de 'instalación' y 'reserva' pueden no ser exactamente comparables entre ambas compañías.",
+      "source_name": "Cobertura periodística y comunicado de resultados del cuarto trimestre de 2025 de Digital Realty Trust (publicado en febrero de 2026); comparación cruzada con el 10-K FY2025 de Equinix.",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La energía eléctrica se está convirtiendo en un factor limitante para el crecimiento de los centros de datos en toda la industria, impulsada en parte por la mayor densidad de potencia que requiere el cómputo de inteligencia artificial frente al cómputo tradicional.",
+      "what_it_means": "Los operadores de centros de datos ya no solo compiten por clientes y ubicaciones, sino también por conseguir suficiente capacidad eléctrica contratada con las compañías de energía, lo que puede frenar el ritmo de expansión incluso si la demanda de los clientes sigue creciendo.",
+      "effect_on_company": "El propio 10-K de 2025 de Equinix reconoce que la energía se ha vuelto un factor limitante en muchos de sus centros de datos (IBX); la empresa ha respondido con acuerdos específicos de suministro eléctrico, como un compromiso a 20 años en Georgia (EE.UU.) mencionado en el comunicado de resultados del tercer trimestre de 2026, y con más de 1,472 MW de nueva capacidad eólica y solar contratada mediante 29 acuerdos de compra de energía (PPAs) en 12 países, según el propio 10-K.",
+      "is_prediction": false,
+      "source_name": "Equinix, Inc. - Form 10-K año fiscal 2025, SEC EDGAR: https://www.sec.gov/Archives/edgar/data/1101239/000110123926000032/eqix-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Los grandes proveedores de nube (hyperscalers) están, al mismo tiempo, siendo clientes importantes de los operadores de centros de datos neutrales como Equinix y construyendo cada vez más su propia infraestructura de centros de datos para sus necesidades de mayor escala.",
+      "what_it_means": "Si esta tendencia se profundiza, los hyperscalers podrían depender menos de rentar espacio a terceros como Equinix para sus cargas de trabajo más grandes y estandarizadas, reservando el uso de centros de datos neutrales sobre todo para casos donde valoran la interconexión con muchos otros socios (como sus propios productos de nube híbrida).",
+      "effect_on_company": "Equinix ha respondido posicionándose como el lugar donde los hyperscalers se conectan con otras empresas (por ejemplo, Fabric One con AWS y Google Cloud como socios de integración principales, anunciado en el tercer trimestre de 2026), en lugar de competir directamente por alojar toda la infraestructura masiva de cómputo de los hyperscalers.",
+      "is_prediction": true,
+      "source_name": "Equinix, Inc. - Comunicado de resultados tercer trimestre 2026 (Exhibit 99.1, Form 8-K) y Form 10-K año fiscal 2025, SEC EDGAR.",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si la disponibilidad y el costo de energía eléctrica se convierten en un limitante de crecimiento más severo para Equinix que para sus competidores directos en mercados específicos.",
+    "Si los grandes proveedores de nube (hyperscalers) reducen su dependencia de espacio rentado en centros de datos neutrales a medida que construyen más infraestructura propia.",
+    "La evolución de las reservas (bookings) y el crecimiento de ingresos de interconexión y Fabric trimestre a trimestre, como indicador de si la demanda ligada a inteligencia artificial se sigue traduciendo en ingresos concretos para Equinix frente a Digital Realty y otros competidores."
+  ]
+}

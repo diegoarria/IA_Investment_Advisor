@@ -1,0 +1,73 @@
+{
+  "ticker": "APO",
+  "competitors": [
+    {
+      "segment": "Gestión de activos alternativos (capital privado y crédito privado) para inversionistas institucionales",
+      "rivals": ["Blackstone", "KKR", "Carlyle", "Brookfield", "Ares Management", "Blue Owl Capital"],
+      "note": "Según un análisis sectorial de Morningstar (datos a septiembre de 2025), Apollo, Blackstone, KKR, Brookfield, Ares, Carlyle y Blue Owl son las siete mayores gestoras de activos alternativos y concentran más de tres cuartas partes del AUM que genera comisiones en ese segmento. Apollo se distingue por enfocarse más que sus pares en estrategias de crédito privado, mientras que Blackstone es la más diversificada del grupo.",
+      "source_name": "Morningstar - 'Alternative Asset Managers: Trends to Watch in 2026' (análisis sectorial, datos a septiembre de 2025)",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento del AUM total de Apollo",
+        "finding": "El total de activos bajo gestión (AUM) de Apollo alcanzó aproximadamente 1.07 billones (trillion) de dólares al 30 de septiembre de 2026, un crecimiento del 18% frente al mismo periodo del año anterior, con entradas netas de capital de 53,000 millones de dólares solo en el tercer trimestre de 2026 (35,000 millones de gestión de activos y 19,000 millones de servicios de retiro/Athene).",
+        "figure_note": "18% de crecimiento interanual en AUM total; cifra de la propia compañía, no de un tercero independiente.",
+        "source_document_date": "2026-11-03",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "alta"
+      },
+      {
+        "label": "Concentración y consolidación en la industria de gestión de activos alternativos",
+        "finding": "Las siete mayores gestoras de activos alternativos (incluida Apollo) concentraban más de tres cuartas partes del AUM que genera comisiones en el segmento, según Morningstar con datos a septiembre de 2025; la industria también ha visto consolidación reciente, como la adquisición de HPS por BlackRock, que le permitió a esa firma superar a Ares Management en AUM que genera comisiones.",
+        "figure_note": "Más del 75% del AUM del segmento concentrado en siete firmas (Morningstar, datos a septiembre de 2025).",
+        "source_document_date": null,
+        "source_accessed_at": "2026-11-20",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Blackstone, KKR, Carlyle, Brookfield, Ares Management, Blue Owl Capital",
+      "evidence": "Morningstar identifica a Apollo como la gestora de este grupo de siete más enfocada en estrategias de crédito privado, mientras que Blackstone es la más diversificada. El reporte de Morningstar también señala que en la primera mitad de 2026 las acciones de la mayoría de las gestoras alternativas (incluidas estas) cayeron más de 25%, en parte por un desajuste entre los activos ilíquidos de los fondos y un aumento en las solicitudes de rescate de los inversionistas en el mercado de crédito privado.",
+      "caveat": "Esta es una observación direccional de un análisis sectorial de un tercero (Morningstar), no una comparación cuantitativa punto por punto de retornos o márgenes operativos entre Apollo y cada competidor específico, verificada de forma independiente en esta investigación.",
+      "source_name": "Morningstar - 'Alternative Asset Managers: Trends to Watch in 2026' (análisis sectorial)",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Crecimiento sostenido del crédito privado como alternativa a los préstamos bancarios tradicionales para financiar empresas, con las grandes gestoras alternativas (incluida Apollo) originando montos récord de nuevos créditos.",
+      "what_it_means": "Cada vez más empresas obtienen financiamiento de fondos gestionados por firmas como Apollo en lugar de bancos tradicionales, lo que ha hecho crecer rápidamente el tamaño de este mercado y la cantidad de capital que estas gestoras pueden cobrar comisiones por administrar (Fee-Related Earnings).",
+      "effect_on_company": "Apollo reportó un récord de 114,000 millones de dólares en originación de crédito en el tercer trimestre de 2026, lo cual la propia compañía destacó como un resultado positivo para su negocio de gestión de activos.",
+      "is_prediction": false,
+      "source_name": "Apollo Global Management - Comunicado de resultados tercer trimestre 2026 (8-K, SEC EDGAR, 2026-11-03): https://www.sec.gov/Archives/edgar/data/0001858681/000185868126000063/agmearningsrelease3q2026.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Mayor escrutinio y potencial consolidación regulatoria sobre el modelo de aseguradoras de rentas vitalicias respaldadas por crédito privado (como Athene), dado que varias gestoras alternativas grandes han adoptado un modelo similar al de Apollo-Athene.",
+      "what_it_means": "Si los reguladores de seguros (en EE.UU. o en jurisdicciones de reaseguro como Bermudas) endurecen las reglas sobre qué tipo de activos pueden respaldar las reservas de las pólizas de anualidades, esto podría limitar cuánto pueden ganar estas aseguradoras del 'spread' entre lo que invierten y lo que deben pagar a los asegurados.",
+      "effect_on_company": "El propio 10-K de Apollo para el año fiscal 2025 identifica explícitamente como riesgo 'el enfoque regulatorio creciente sobre nuestros negocios y cambios legislativos o regulatorios', lo que confirma que la compañía misma reconoce esta posibilidad como relevante, aunque no se identificó en esta investigación un cambio regulatorio específico ya en vigor que esté afectando a Athene de forma material.",
+      "is_prediction": true,
+      "source_name": "Apollo Global Management, Inc. - Form 10-K año fiscal 2025 (SEC EDGAR, presentado 2026-02-25): https://www.sec.gov/Archives/edgar/data/1858681/000185868126000013/apo-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "change": "Sensibilidad del sector de gestión alternativa a movimientos de tasas de interés, reflejada en que varias firmas del sector vieron caídas de más de 25% en sus acciones durante la primera mitad de 2026, según Morningstar, por un desajuste entre activos ilíquidos de los fondos y solicitudes de rescate de inversionistas en crédito privado.",
+      "what_it_means": "Cuando las condiciones de mercado o de tasas cambian rápido, los inversionistas en fondos de crédito privado (que son menos líquidos que acciones o bonos cotizados) pueden querer retirar su dinero más rápido de lo que esos fondos pueden vender sus activos subyacentes, generando tensión en todo el sector.",
+      "effect_on_company": "Apollo reportó una pérdida neta GAAP de 1,057 millones de dólares en el tercer trimestre de 2026 atribuida principalmente a pérdidas de valuación a mercado por la subida de tasas de interés en la cartera de inversión de Athene, lo que es consistente con esta sensibilidad sectorial más amplia descrita por Morningstar, aunque no se confirmó una relación de causa específica entre ambos hechos en esta investigación.",
+      "is_prediction": false,
+      "source_name": "Apollo Global Management - Comunicado de resultados tercer trimestre 2026 (8-K, SEC EDGAR, 2026-11-03); Morningstar - 'Alternative Asset Managers: Trends to Watch in 2026'",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Quiénes son los competidores directos verificados de Athene (negocio de rentas vitalicias/anualidades de Apollo) frente a otras grandes aseguradoras tradicionales — no se identificaron nombres específicos con una fuente primaria en esta investigación acotada.",
+    "Si la originación récord de crédito privado de Apollo se traduce en retornos reales sostenibles para los fondos que gestiona, o si el crecimiento rápido del sector genera una relajación de estándares de crédito que podría generar pérdidas más adelante.",
+    "Cambios regulatorios específicos sobre aseguradoras de rentas vitalicias respaldadas por crédito privado, que podrían afectar directamente el modelo de negocio de Athene.",
+    "La evolución de la relación entre resultado neto GAAP y 'ingreso neto ajustado' de Apollo en los próximos trimestres, para distinguir entre volatilidad contable por tasas de interés y problemas de crédito reales."
+  ]
+}

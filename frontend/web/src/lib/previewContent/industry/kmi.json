@@ -1,0 +1,63 @@
+{
+  "ticker": "KMI",
+  "competitors": [
+    {
+      "segment": "Transporte y almacenamiento de gas natural y líquidos (midstream) en EE.UU.",
+      "rivals": ["Williams Companies", "Energy Transfer", "Enterprise Products Partners", "ONEOK", "Enbridge"],
+      "note": "Estas son las grandes compañías de infraestructura energética ('midstream') de Norteamérica que, como Kinder Morgan, son dueñas de tuberías, terminales y/o instalaciones de almacenamiento y cobran tarifas por transportar y guardar petróleo, gas natural y líquidos. Compiten por contratos de transporte con productores de gas y petróleo, por clientes industriales y de generación eléctrica, y por nuevos proyectos de expansión (incluyendo los ligados a exportación de gas natural licuado y a demanda de centros de datos).",
+      "source_name": "No disponible — lista de competidores ampliamente documentada en coberturas financieras e industriales del sector midstream de EE.UU.; no se verificó contra la sección de 'Competencia' del Item 1 del 10-K de Kinder Morgan en esta investigación acotada, ya que esa sección específica no pudo recuperarse de forma completa",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento acelerado de la cartera de proyectos de expansión ligada a demanda de gas natural para generación eléctrica",
+        "finding": "Kinder Morgan reportó que su cartera de proyectos de expansión aprobados ('backlog') pasó de 9,600 millones de dólares en el segundo trimestre de 2026 a un récord de 14,400 millones de dólares en el tercer trimestre de 2026, de los cuales 13,200 millones corresponden a proyectos de gas natural. Más del 75% de esa cartera está asociada a demanda de generación eléctrica y de compañías distribuidoras locales de gas (LDC), según la propia compañía.",
+        "figure_note": "14,400 millones de dólares de cartera total al tercer trimestre de 2026, frente a 9,600 millones de dólares en el trimestre anterior; cifra verificada directamente en el comunicado de resultados.",
+        "source_document_date": "2026-10-21",
+        "source_accessed_at": "2026-11-23",
+        "confidence": "alta"
+      },
+      {
+        "label": "Conexión con demanda de centros de datos e inteligencia artificial",
+        "finding": "Dentro de esa cartera de proyectos, Kinder Morgan identificó específicamente el proyecto Permian Link como un contrato de transporte de gas de largo plazo para servir nueva generación eléctrica de un cliente 'hyperscaler' (operador de centros de datos a gran escala) con calificación de crédito A, y el proyecto Creekside Lateral como vinculado a clientes de centros de datos e industriales. Esta conexión aparece de forma explícita en el comunicado de resultados del tercer trimestre de 2026, pero NO aparece cuantificada como motor de demanda dentro del 10-K del año fiscal 2025, donde la inteligencia artificial generativa se menciona únicamente como un riesgo tecnológico en desarrollo, no como un driver de ingresos.",
+        "figure_note": "No se encontró en los documentos primarios revisados una cifra consolidada en dólares o en pies cúbicos por día que mida específicamente la demanda de 'IA/centros de datos' dentro del backlog total; la cifra de 75% corresponde a la categoría más amplia de 'generación eléctrica y LDC'.",
+        "source_document_date": "2026-10-21",
+        "source_accessed_at": "2026-11-23",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Williams Companies / Energy Transfer / Enterprise Products Partners",
+      "evidence": "Las grandes compañías midstream de EE.UU. han señalado de forma similar a Kinder Morgan un crecimiento en sus carteras de proyectos ligados a demanda de gas natural para generación eléctrica y exportación de LNG. No se encontró en esta investigación una comparación directa y verificada (por ejemplo, de tamaño de cartera de proyectos, apalancamiento o rentabilidad) entre Kinder Morgan y estos competidores específicos para el mismo periodo.",
+      "caveat": "Esta es una observación direccional de la industria, no una comparación cuantitativa verificada entre Kinder Morgan y sus competidores específicos en este ciclo.",
+      "source_name": "No disponible — no se verificó una comparación directa con una fuente primaria específica en esta investigación acotada",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Las grandes compañías de infraestructura de gas natural en EE.UU. están ampliando sus carteras de proyectos de expansión, impulsadas en parte por la demanda de gas natural para generar electricidad (incluyendo la que necesitan los centros de datos) y por la exportación de gas natural licuado (LNG).",
+      "what_it_means": "Cuando una empresa midstream firma un contrato de transporte de largo plazo con un cliente (por ejemplo, una planta eléctrica nueva o un exportador de LNG), ese contrato entra a su 'cartera de proyectos' (backlog) y representa ingresos futuros relativamente predecibles, siempre que el proyecto se construya y el cliente cumpla su compromiso contractual.",
+      "effect_on_company": "Kinder Morgan mostró esta tendencia de forma concreta y verificada: su cartera de proyectos de expansión saltó de 9,600 a 14,400 millones de dólares entre el segundo y el tercer trimestre de 2026, con más del 75% asociado a generación eléctrica y distribuidoras locales de gas, incluyendo un contrato específico para servir a un cliente de centros de datos con calificación de crédito A.",
+      "is_prediction": false,
+      "source_name": "Kinder Morgan, Inc. - Comunicado de resultados tercer trimestre 2026 (Exhibit 99.1, 8-K), SEC EDGAR: https://www.sec.gov/Archives/edgar/data/1506307/000150630726000130/kmi2026q38-kex991.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Persistencia de la exposición a precios de materias primas en partes específicas del negocio midstream (gathering and processing con contratos percent-of-proceeds/keep-whole, y negocios de CO2/recuperación mejorada de petróleo), incluso en compañías cuyo negocio principal se describe como 'basado en tarifas'.",
+      "what_it_means": "No toda la industria midstream está completamente aislada de los precios del petróleo y el gas; algunas líneas de negocio específicas sí dependen de esos precios, aunque representen una porción menor del total frente a los contratos de transporte de tarifa fija o reservación de capacidad.",
+      "effect_on_company": "El propio 10-K de Kinder Morgan documenta esta exposición en su segmento de gathering and processing (contratos percent-of-proceeds/keep-whole) y en su segmento CO2 (ventas a terceros ligadas a la producción de petróleo y gas), por lo que una caída sostenida en los precios de esas materias primas sí podría afectar partes específicas de sus resultados.",
+      "is_prediction": false,
+      "source_name": "Kinder Morgan, Inc. - Formulario 10-K año fiscal 2025, SEC EDGAR: https://www.sec.gov/Archives/edgar/data/1506307/000150630726000011/kmi-20251231.htm",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Si el crecimiento de la cartera de proyectos ligada a centros de datos/generación eléctrica se mantiene en los próximos trimestres o si, como advirtió la propia CEO sobre 2026, el ritmo de crecimiento es difícil de repetir.",
+    "Si otras compañías midstream (Williams, Energy Transfer, Enterprise Products, Enbridge, ONEOK) reportan carteras de proyectos comparables ligadas a la misma demanda de generación eléctrica, lo que ayudaría a verificar si esta es una tendencia de toda la industria y no solo de Kinder Morgan."
+  ]
+}

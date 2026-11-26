@@ -1,0 +1,85 @@
+{
+  "ticker": "ICE",
+  "competitors": [
+    {
+      "segment": "Bolsas de derivados, futuros y datos de mercado (Exchanges / Fixed Income and Data Services)",
+      "rivals": ["CME Group", "Nasdaq, Inc.", "London Stock Exchange Group (LSEG)"],
+      "note": "CME Group es el competidor más directo de ICE en bolsas de futuros y derivados en EE.UU. (aunque con especialización distinta: CME es más fuerte en tasas de interés y agricultura, ICE en energía y, vía NYSE, en acciones). Nasdaq y LSEG compiten en datos de mercado, listados bursátiles e índices. Esta clasificación es ampliamente reconocida en la cobertura de la industria de infraestructura de mercados financieros, pero no se verificó en esta investigación con cifras exactas y comparables de cuota de mercado por producto.",
+      "source_name": "No disponible — clasificación de industria ampliamente conocida, no verificada con una fuente primaria específica de cuota de mercado en esta investigación acotada",
+      "confidence": "media"
+    },
+    {
+      "segment": "Tecnología de renta fija electrónica (Fixed Income and Data Services)",
+      "rivals": ["MarketAxess Holdings", "Tradeweb Markets"],
+      "note": "MarketAxess y Tradeweb operan plataformas de trading electrónico de bonos, un área donde ICE también compite a través de ICE Bonds. De hecho, ICE anunció en julio de 2026 la adquisición de MarketAxess (valuada en aproximadamente 5,700-6,000 millones de dólares, cierre esperado en el primer trimestre de 2027) precisamente para fortalecer su posición en este segmento — es decir, ICE está respondiendo a la competencia comprando a uno de sus rivales, no porque ya domine el mercado de forma indiscutible.",
+      "source_name": "Intercontinental Exchange - comunicado de prensa sobre la adquisición de MarketAxess (julio de 2026, ir.theice.com/press)",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Tecnología hipotecaria (Mortgage Technology): originación y servicing de hipotecas en EE.UU.",
+      "rivals": ["Fiserv (Lending Solutions)", "Finastra"],
+      "note": "En software de originación (Encompass) y servicing (MSP, heredado de Black Knight), ICE compite con otros proveedores de tecnología financiera para el mercado hipotecario de EE.UU. No se verificó en esta investigación una comparación directa de cuota de mercado entre ICE Mortgage Technology y estos rivales específicos.",
+      "source_name": "No disponible — no se verificó con una fuente primaria específica en esta investigación acotada",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos consolidados de ICE",
+        "finding": "Los ingresos netos consolidados de ICE crecieron 15% interanual en el tercer trimestre de 2026, llegando a 2,800 millones de dólares, impulsados sobre todo por el segmento de Exchanges (bolsas), que creció 22% en el trimestre.",
+        "figure_note": "2,800 millones de dólares de ingresos netos en el tercer trimestre de 2026, frente a aproximadamente 2,400 millones un año antes (variación interanual de 15% reportada por la compañía).",
+        "source_document_date": "2026-10-29",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento más lento del segmento de Mortgage Technology frente a los otros dos segmentos",
+        "finding": "Mientras el segmento de Exchanges creció 22% y el de Fixed Income and Data Services 9% en el tercer trimestre de 2026, el segmento de Mortgage Technology creció solo 4% en el mismo periodo, lo que sugiere que el mercado hipotecario de EE.UU. (ligado a tasas de interés y actividad de refinanciamiento) se mantiene como el segmento de crecimiento más lento de los tres dentro de ICE.",
+        "figure_note": "Crecimiento interanual por segmento en el tercer trimestre de 2026: Exchanges +22%, Fixed Income and Data Services +9%, Mortgage Technology +4%.",
+        "source_document_date": "2026-10-29",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "CME Group",
+      "evidence": "CME Group es ampliamente reconocido como el competidor más grande de ICE en bolsas de derivados en EE.UU, con fortaleza particular en futuros de tasas de interés y agrícolas, mientras que ICE es más fuerte en energía y, a través de NYSE, en acciones y listados. No se encontró en esta investigación una comparación directa y verificada de ingresos, volumen de contratos o márgenes entre ambas compañías para el periodo más reciente.",
+      "caveat": "Esta es una observación direccional ampliamente aceptada en la cobertura de la industria, no una comparación cuantitativa verificada entre ICE y CME Group en este ciclo específico.",
+      "source_name": "No disponible — no se verificó una comparación cuantitativa directa con una fuente primaria específica en esta investigación acotada",
+      "confidence": "baja"
+    },
+    {
+      "rival": "MarketAxess Holdings",
+      "evidence": "En lugar de competir indefinidamente, ICE decidió adquirir a MarketAxess (anuncio de julio de 2026, cierre esperado en el primer trimestre de 2027) para combinar ambos negocios de renta fija electrónica. ICE pagó una prima de 33% sobre el precio de cierre de MarketAxess del 29 de julio de 2026, lo que sugiere que ICE valoraba significativamente la posición competitiva que ya tenía MarketAxess en ese nicho.",
+      "caveat": "El hecho de pagar una prima no es, por sí mismo, evidencia de que MarketAxess fuera más fuerte que ICE en términos absolutos; puede reflejar simplemente el valor estratégico de combinar ambos negocios y las sinergias esperadas (100 millones de dólares anuales, según el comunicado de ICE).",
+      "source_name": "Intercontinental Exchange - comunicado de prensa sobre la adquisición de MarketAxess (julio de 2026, ir.theice.com/press)",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Consolidación continua en la industria de infraestructura de mercados financieros: operadores grandes de bolsas y datos siguen comprando competidores o negocios complementarios en lugar de competir solo orgánicamente (ICE comprando NYSE Euronext en 2013, Black Knight en 2023, y ahora MarketAxess, anunciado en julio de 2026).",
+      "what_it_means": "Cuando los operadores de infraestructura de mercado se consolidan, quedan menos jugadores grandes e independientes en cada nicho, lo que puede dar a los sobrevivientes más poder para fijar precios de sus servicios (cuotas de trading, suscripciones de datos), pero también atrae más escrutinio de los reguladores antimonopolio.",
+      "effect_on_company": "ICE ha sido uno de los consolidadores más activos del sector durante más de dos décadas; su adquisición de MarketAxess ya recibió terminación anticipada del periodo de espera antimonopolio en EE.UU. el 21 de octubre de 2026, pero la operación todavía no ha cerrado (se espera para el primer trimestre de 2027) y depende de aprobaciones adicionales.",
+      "is_prediction": false,
+      "source_name": "Intercontinental Exchange - comunicado de prensa sobre la adquisición de MarketAxess (julio de 2026) y comunicado de resultados del tercer trimestre de 2026 (29 de octubre de 2026)",
+      "confidence": "alta"
+    },
+    {
+      "change": "La actividad del mercado hipotecario de EE.UU. (originación de hipotecas nuevas, refinanciamientos, servicing) sigue siendo sensible al nivel de las tasas de interés hipotecarias, y ese mercado no ha vuelto a los niveles de actividad de años con tasas más bajas.",
+      "what_it_means": "Mientras las tasas hipotecarias se mantengan relativamente altas comparadas con el periodo previo a 2022, es probable que haya menos originación de hipotecas nuevas y menos refinanciamientos, lo que limita el crecimiento de cualquier proveedor de tecnología hipotecaria, incluyendo a ICE Mortgage Technology.",
+      "effect_on_company": "El segmento de Mortgage Technology de ICE creció solo 4% interanual en el tercer trimestre de 2026, el crecimiento más lento de los tres segmentos de la compañía, lo que es consistente con un mercado hipotecario todavía no acelerado por completo.",
+      "is_prediction": true,
+      "source_name": "Intercontinental Exchange - comunicado de resultados del tercer trimestre de 2026 (29 de octubre de 2026); la relación causal entre tasas hipotecarias y crecimiento del segmento es una interpretación razonable pero no una cifra de elasticidad confirmada por ICE en esta investigación",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El cierre efectivo de la adquisición de MarketAxess (esperado en el primer trimestre de 2027) y si cambia de forma medible la posición competitiva de ICE en renta fija electrónica frente a Tradeweb y otros.",
+    "Si las tasas hipotecarias en EE.UU. bajan de forma sostenida, lo que podría acelerar el crecimiento del segmento de Mortgage Technology de ICE, actualmente el más lento de los tres segmentos de la compañía.",
+    "Cualquier señal de mayor escrutinio antimonopolio hacia ICE dado su historial de adquisiciones consecutivas de competidores y negocios complementarios en el sector de infraestructura de mercados financieros."
+  ]
+}

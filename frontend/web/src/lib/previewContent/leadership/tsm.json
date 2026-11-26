@@ -1,0 +1,36 @@
+{
+  "ticker": "TSM",
+  "ceo": {
+    "name": "Dr. C.C. Wei (魏哲家)",
+    "role_explanation": "C.C. Wei es Presidente del Consejo (Chairman) y Director Ejecutivo (CEO) de TSMC. Fue elegido para ambos cargos por el consejo de administración tras la junta de accionistas del 4 de junio de 2024, cuando el entonces presidente Mark Liu se retiró. Wei había sido CEO y Vicepresidente desde junio de 2018, y antes Presidente y Co-CEO desde noviembre de 2013. Es la primera persona en la historia de TSMC en ocupar simultáneamente los cargos de Chairman y CEO.",
+    "since": "Junio de 2024 (como Chairman y CEO conjuntamente); CEO desde junio de 2018",
+    "source_name": "TSMC, Reporte Anual 2024 (página de ejecutivos/consejo): https://investor.tsmc.com/static/annualReports/2024/english/ebook/files/basic-html/page28.html",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025",
+    "source_name": "TSMC, 'TSMC Intends to Expand Its Investment in the United States to US$165 Billion to Power the Future of AI' (4 de marzo de 2025): https://pr.tsmc.com/english/news/3210",
+    "note": "TSMC reporta en nuevos dólares taiwaneses (NT$/TWD); las cifras en USD citadas aquí son las que la propia empresa divulga en inglés como referencia. La asignación de capital de TSMC está dominada por gasto de capital (capex) para construir y equipar fábricas de punta: la guía de capex para 2025 fue de US$38,000 a US$42,000 millones, y en marzo de 2025 la empresa anunció una inversión total en EE.UU. de hasta US$165,000 millones (tres nuevas fábricas, dos plantas de empaquetado avanzado y un centro de I+D), que se suma a sus expansiones en Taiwán y Japón (Kumamoto). TSMC también mantiene una política de dividendo trimestral en efectivo, pero el capex para nueva capacidad de manufactura absorbe la mayor parte del flujo de caja operativo."
+  },
+  "decisions": [
+    {
+      "decision": "Expansión de la inversión total en Estados Unidos a US$165,000 millones, anunciada el 4 de marzo de 2025 (tres nuevas fábricas, dos plantas de empaquetado avanzado y un centro de I+D en Arizona, adicionales a la inversión de US$65,000 millones ya en curso en Phoenix).",
+      "outcome": "La primera fábrica de Arizona ya estaba en producción de volumen desde finales de 2024 según el propio comunicado de TSMC; las instalaciones adicionales anunciadas en marzo de 2025 todavía estaban en construcción o planeación al momento de esta investigación (noviembre de 2026), por lo que no se pudo verificar su estado de avance actual con una fuente primaria más reciente.",
+      "uncertainty": "No se encontró un comunicado posterior que confirme fechas de producción de volumen para las fábricas anunciadas en marzo de 2025; el ritmo real de construcción puede diferir del plan original.",
+      "source_name": "TSMC, 'TSMC Intends to Expand Its Investment in the United States to US$165 Billion to Power the Future of AI': https://pr.tsmc.com/english/news/3210"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "TSMC, como emisor privado extranjero taiwanés, no divulga la compensación ejecutiva individual con el mismo detalle que exige la SEC a empresas estadounidenses. Su Reporte Anual sí divulga la compensación agregada de directores y una tabla de compensación de CEO/Vicepresidentes (salario, bono trimestral en efectivo, participación en utilidades y acciones restringidas para empleados), aprobada por el Comité de Compensación y Desarrollo de Personal del consejo. El monto total de compensación de directores para el ejercicio 2024 fue aprobado por el consejo el 12 de febrero de 2025 y figura en la agenda de la junta de accionistas de 2025.",
+    "compensation_verified": true,
+    "compensation_period": "Ejercicio fiscal 2024",
+    "source_name": "TSMC, Agenda de la Junta General Ordinaria de Accionistas 2025 (3 de junio de 2025): https://investor.tsmc.com/sites/ir/shareholders-meeting/2025-06-03/2025AGM_Agenda_wmn_1.pdf",
+    "source_document_date": "2025-06-03",
+    "source_accessed_at": "2026-11-18"
+  },
+  "watch": [
+    "No se encontró el monto individual de compensación de C.C. Wei como CEO en los resultados de esta investigación; TSMC divulga compensación de directores en conjunto (NT$358,989,109 para el ejercicio 2024, según la agenda de la junta 2025) y una tabla separada de compensación de CEO/Vicepresidentes en el Reporte Anual, pero la cifra individual exacta de Wei no se pudo verificar en esta pasada de investigación acotada.",
+    "Dado que la compensación se divulga en TWD (nuevos dólares taiwaneses) y no se encontró una conversión oficial a USD para el monto agregado de directores, se omite deliberadamente un 'compensation_amount_usd' para no inventar una cifra convertida.",
+    "Verificar en próximas revisiones si el consejo mantiene la combinación de los cargos de Chairman y CEO en C.C. Wei, dado que TSMC señaló esta estructura como una decisión reciente (2024) y no histórica."
+  ]
+}

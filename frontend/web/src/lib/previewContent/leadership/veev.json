@@ -1,0 +1,43 @@
+{
+  "ticker": "VEEV",
+  "ceo": {
+    "name": "Peter Gassner",
+    "role_explanation": "Cofundador y director ejecutivo (CEO) de Veeva Systems desde la fundación de la compañía. La biografía en el proxy de 2026 lo lista como '2007–presente: Cofundador y CEO, Veeva Systems Inc.'",
+    "since": "2007",
+    "source_name": "Veeva Systems DEF 14A (proxy statement) 2026: https://www.sec.gov/Archives/edgar/data/1393052/000114036126018796/ny20062821x1_def14a.htm",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "Año fiscal 2026 (terminado el 31 de enero de 2026)",
+    "source_name": "Veeva Systems 10-K FY2026 y DEF 14A 2026: https://www.sec.gov/Archives/edgar/data/1393052/000139305226000014/veev-20260131.htm ; https://www.sec.gov/Archives/edgar/data/1393052/000114036126018796/ny20062821x1_def14a.htm",
+    "note": "Veeva anunció en el año fiscal 2026 un programa de recompra de acciones de $2,000 millones de dólares para devolver capital a los accionistas, consistente con el perfil de una empresa de software madura con fuerte generación de caja. En las fuentes primarias revisadas no se encontró evidencia de pago de dividendos; la asignación de capital documentada se concentra en recompras de acciones y, de forma implícita por el tamaño de la plantilla y gasto operativo reportado, en inversión continua en I+D y en la migración de producto (Vault CRM) y adquisiciones puntuales (por ejemplo, Copli en el segundo trimestre del año fiscal 2027)."
+  },
+  "decisions": [
+    {
+      "decision": "Migrar a los clientes de Veeva CRM (construido sobre la plataforma de Salesforce) hacia Vault CRM, la plataforma propia de Veeva, con soporte a Veeva CRM legado garantizado hasta el 31 de diciembre de 2029.",
+      "outcome": "Veeva reportó en su comunicado de resultados del segundo trimestre del año fiscal 2027 (agosto de 2026) que Vault CRM tuvo 'su mejor trimestre' según la compañía. Sin embargo, el 10-K del año fiscal 2026 revela que varios clientes grandes han informado a Veeva su intención de moverse a los productos de CRM de Salesforce en lugar de migrar a Vault CRM.",
+      "uncertainty": "No existen cifras públicas verificadas sobre qué porcentaje de la base total de clientes de CRM ya migró a Vault CRM, ni sobre cuántos clientes grandes finalmente optarán por Salesforce. Es una decisión estratégica en curso, no un hecho cerrado.",
+      "source_name": "Veeva Systems 10-K FY2026 y comunicado de resultados Q2 FY2027: https://www.sec.gov/Archives/edgar/data/1393052/000139305226000014/veev-20260131.htm ; https://www.veeva.com/resources/veeva-announces-fiscal-2027-second-quarter-results/"
+    },
+    {
+      "decision": "Adquisición de Copli y lanzamiento de Veeva Falcon MLR (herramienta de automatización de revisión de contenido con inteligencia artificial) durante el segundo trimestre del año fiscal 2027.",
+      "outcome": "La compañía reportó que el producto Veeva Falcon 'aceleró rápidamente' en ese trimestre, según su propio comunicado de resultados.",
+      "uncertainty": "El comunicado de resultados no cuantifica el impacto financiero específico de la adquisición de Copli ni desglosa los ingresos atribuibles a Falcon por separado del resto del negocio.",
+      "source_name": "Veeva Systems, comunicado de resultados Q2 fiscal 2027 (agosto 2026): https://www.veeva.com/resources/veeva-announces-fiscal-2027-second-quarter-results/"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "La estructura de compensación de Peter Gassner es inusual: no participa en un programa de incentivo anual (bono) y, fuera de un salario base muy por debajo del mercado, prácticamente no ha recibido compensación en efectivo desde la salida a bolsa de Veeva. Su compensación de largo plazo depende casi en su totalidad de un otorgamiento único de opciones con precio de ejercicio premium (2,650,000 acciones, otorgadas en junio de 2024) que el comité de compensación concibió para cubrir el período hasta 2030. Por reglas contables, ese otorgamiento se reportó íntegramente como compensación del año fiscal 2025 (aproximadamente $171.99 millones en valor razonable de opciones, para un total reportado de $172,436,133 ese año), mientras que en el año fiscal 2026 su compensación total reportada fue de solo $470,833 (salario, sin bonos ni nuevas opciones). Las firmas asesoras de voto ISS y Glass Lewis calificaron el otorgamiento de 2024 como 'desproporcionado' (outsized), y el propio comité de compensación declaró en el proxy de 2026 que está evaluando rediseñar el programa de compensación del CEO para el período posterior a 2030.",
+    "compensation_verified": true,
+    "compensation_amount_usd": 470833,
+    "compensation_period": "Año fiscal 2026 (terminado 31 de enero de 2026) — compensación total reportada en la Tabla Resumen de Compensación; no incluye el otorgamiento de opciones de 2024, que se reportó en el año fiscal 2025 por un valor razonable de aproximadamente $171,990,300",
+    "source_name": "Veeva Systems DEF 14A (proxy statement) 2026, Tabla Resumen de Compensación: https://www.sec.gov/Archives/edgar/data/1393052/000114036126018796/ny20062821x1_def14a.htm",
+    "source_document_date": "2026-05-04",
+    "source_accessed_at": "2026-11-18"
+  },
+  "watch": [
+    "Avance real de la migración de clientes de Veeva CRM a Vault CRM, en particular entre los clientes grandes que Salesforce dice haber retenido para su propio producto de CRM.",
+    "Diseño del nuevo programa de compensación del CEO para el período posterior a 2030, dado que el comité de compensación ya anunció que lo está reevaluando.",
+    "Ejecución y ritmo del programa de recompra de acciones de $2,000 millones autorizado en el año fiscal 2026, y si la compañía inicia en algún momento un pago de dividendos (no reportado hasta la fecha de esta revisión)."
+  ]
+}

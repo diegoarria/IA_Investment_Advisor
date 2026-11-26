@@ -30,6 +30,7 @@ import { screenerApi, watchlist, market } from "@/lib/api";
 import { clearTombstone } from "@/lib/watchlistTombstones";
 import { useSubscriptionStore, useThemeStore, useAuthStore, useWatchlistStore, isGuestUser, getGuestId, hasPremiumAccess } from "@/lib/store";
 import { captureFirstRadarCompleted, saveOnboardingGoal } from "@/lib/onboardingAnalytics";
+import { useRadarJourneyQualifies } from "@/lib/useRadarJourneyQualifies";
 
 // Whether to call the no-auth /public routes instead of the authenticated
 // ones. isGuestUser() alone isn't enough — that flag is only ever set by
@@ -244,12 +245,27 @@ function SubvaluadasPageInner() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [paywallOpen, setPaywallOpen] = useState(false);
 
+  // 2026-11-26: real "Nuvos Radar" 7-phase journey — replaces this single
+  // diagnostic screen for Premium users on tickers with published editorial
+  // content (Diego's decision). Live check, not a static allowlist — see
+  // useRadarJourneyQualifies's own doc comment. Redirect happens below,
+  // after `ticker` is declared.
+
   // Marks the home checklist's "view 1 opportunity" step done — landing here
   // at all counts, since this screen's whole purpose is showing an opportunity.
   useEffect(() => { localStorage.setItem("nuvos_opportunity_viewed", "1"); }, []);
 
   const [query, setQuery] = useState("");
   const [ticker, setTicker] = useState(() => (searchParams.get("ticker") || DEFAULT_TICKER).toUpperCase());
+
+  // See the comment above `paywallOpen` — qualifies iff Premium AND this
+  // ticker has published, complete editorial content. A non-qualifying
+  // ticker (or a non-Premium user) simply never redirects, falling through
+  // to the rest of this screen exactly as before.
+  const qualifiesForRadarJourney = useRadarJourneyQualifies(ticker);
+  useEffect(() => {
+    if (qualifiesForRadarJourney) router.replace(`/subvaluadas/radar/${encodeURIComponent(ticker)}`);
+  }, [qualifiesForRadarJourney, ticker, router]);
   const [data, setData] = useState<QuickAnalysisResult | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

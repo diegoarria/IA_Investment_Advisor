@@ -1,0 +1,44 @@
+{
+  "ticker": "OXY",
+  "ceo": {
+    "name": "Vicki Hollub",
+    "role_explanation": "Vicki Hollub es Presidenta y Directora Ejecutiva (CEO) de Occidental Petroleum y ha liderado las decisiones más importantes de asignación de capital de la empresa en la última década, incluyendo la adquisición de Anadarko (2019), la adquisición de CrownRock (2024) y, más recientemente, la venta de OxyChem a Berkshire Hathaway (anunciada en octubre de 2025).",
+    "since": "2016 (aproximado)",
+    "source_name": "Cobertura corporativa ampliamente documentada sobre el liderazgo de Occidental; la fecha exacta de inicio como CEO no se verificó directamente contra el proxy statement (DEF 14A) en esta ronda de investigación",
+    "source_document_date": null,
+    "source_accessed_at": "2026-11-18",
+    "confidence": "media"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (tercer trimestre, reportado el 10 de noviembre de 2025)",
+    "source_name": "Occidental Announces 3rd Quarter 2025 Results: https://www.oxy.com/news/news-releases/occidental-announces-3rd-quarter-2025-results/",
+    "note": "En el tercer trimestre de 2025, la prioridad declarada de asignación de capital de Occidental fue el pago de deuda: la empresa repagó $1,300 millones de deuda en el trimestre, llevando su deuda principal a $20,800 millones, y gastó $1,800 millones en capex (inversión en producción). Tras anunciar la venta de OxyChem a Berkshire Hathaway por $9,700 millones (octubre de 2025, cerrada en enero de 2026), la empresa comunicó que usaría $6,500 millones de esos ingresos para bajar la deuda por debajo de $15,000 millones, y que buscaría acelerar el retorno de capital a accionistas (dividendos y/o recompras) una vez fortalecido el balance — sin que el comunicado del tercer trimestre especifique montos concretos de dividendos o recompras para ese periodo. Esa falta de detalle no se completó en esta ronda de investigación por tratarse de un dato que requeriría revisar el 10-Q completo."
+  },
+  "decisions": [
+    {
+      "decision": "Vender OxyChem (el negocio de químicos industriales de Occidental) a Berkshire Hathaway por $9,700 millones de dólares en efectivo, anunciado el 2 de octubre de 2025.",
+      "outcome": "La transacción se completó el 2 de enero de 2026. Occidental retuvo ciertos pasivos legales y ambientales históricos de OxyChem (a través de su subsidiaria Environmental Resource Holdings, con Glenn Springs Holdings a cargo de la remediación), pero transfirió el 100% de los activos operativos y la fuerza laboral de OxyChem, incluyendo su participación del 50% en la jointventure Ingleside Ethylene LLC. La empresa planeó usar $6,500 millones de los ingresos para reducir su deuda principal por debajo de $15,000 millones.",
+      "uncertainty": "No se verificó en esta ronda si el objetivo de deuda por debajo de $15,000 millones ya se cumplió tras el cierre de la transacción (2 de enero de 2026), ya que ocurrió fuera de la ventana de los documentos primarios revisados (10-Q y comunicado de resultados del tercer trimestre de 2025, previos al cierre).",
+      "source_name": "Occidental Completes Sale of OxyChem (comunicado oficial, enero de 2026) y Occidental Announces 3rd Quarter 2025 Results: https://www.oxy.com/news/news-releases/occidental-announces-3rd-quarter-2025-results/"
+    },
+    {
+      "decision": "Adquirir CrownRock (activos en la Cuenca Pérmica), transacción cerrada en 2024, financiada en parte con deuda adicional.",
+      "outcome": "La adquisición expandió la posición de Occidental en la Cuenca Pérmica, pero elevó significativamente su carga de deuda — deuda que la empresa ha estado pagando activamente desde entonces (incluyendo los $1,300 millones repagados solo en el tercer trimestre de 2025) y que fue una de las razones citadas para la posterior venta de OxyChem.",
+      "uncertainty": "Esta adquisición no se verificó directamente contra un documento primario (10-K o 8-K del cierre de la transacción) en esta ronda de investigación; la relación entre CrownRock y el aumento de deuda se tomó de cobertura periodística secundaria (Reuters, vía resultados de búsqueda), no de un filing de la SEC leído directamente.",
+      "source_name": "Cobertura periodística secundaria (Reuters, vía búsqueda web) sobre el anuncio de la venta de OxyChem a Berkshire Hathaway, que menciona la adquisición de CrownRock como causa del aumento de deuda — no verificado contra un filing primario de la SEC en esta ronda"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Una fuente secundaria (Panabee, basada presuntamente en la tabla de compensación resumida del proxy statement DEF 14A) reporta que la compensación total de Vicki Hollub en el año fiscal 2024 fue de aproximadamente $18,535,061 (salario base ~$1,564,959, más incentivo en efectivo no basado en acciones de ~$3,402,000, el resto en premios de acciones y otros componentes). No se confirmó esta cifra directamente contra la tabla de compensación resumida ('Summary Compensation Table') del DEF 14A en SEC EDGAR en esta ronda de investigación, por lo que se marca como no verificada.",
+    "compensation_verified": false,
+    "compensation_period": "Año fiscal 2024",
+    "source_name": "Fuente secundaria (Panabee) que cita presuntamente el proxy statement DEF 14A de Occidental de marzo de 2025 — no se abrió el documento SEC directamente en esta ronda",
+    "source_document_date": null,
+    "source_accessed_at": "2026-11-18"
+  },
+  "watch": [
+    "Si Occidental efectivamente reduce su deuda principal por debajo de $15,000 millones tras aplicar los ingresos de la venta de OxyChem, completada el 2 de enero de 2026.",
+    "Si la empresa anuncia un aumento concreto de dividendos o recompras de acciones una vez fortalecido el balance, como insinuó en el comunicado del tercer trimestre de 2025.",
+    "Evolución de la participación accionaria de Berkshire Hathaway en Occidental (reportada en aproximadamente 264.9 millones de acciones a febrero de 2025, cifra no confirmada de forma más reciente en esta ronda) y si ejerce o no sus warrants vinculados al financiamiento de la adquisición de Anadarko de 2019."
+  ]
+}

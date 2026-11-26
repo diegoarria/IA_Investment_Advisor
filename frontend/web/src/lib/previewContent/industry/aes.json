@@ -1,0 +1,81 @@
+{
+  "ticker": "AES",
+  "competitors": [
+    {
+      "segment": "Generación independiente y desarrollo de renovables en EE.UU.",
+      "rivals": ["NRG Energy", "Vistra Corp", "Constellation Energy", "Clearway Energy"],
+      "note": "Estas compañías compiten con AES por contratos de compra de energía (PPA) de largo plazo con compradores corporativos y, cada vez más, con operadores de centros de datos vinculados a demanda de inteligencia artificial. No se verificaron cifras financieras directas de estas compañías en esta investigación; la comparación es cualitativa, basada en que todas participan en el mismo mercado de generación competitiva/contratada de EE.UU.",
+      "confidence": "media"
+    },
+    {
+      "segment": "Utilities reguladas en EE.UU. (comparables por tamaño y modelo regulatorio, no necesariamente competidores directos por territorio)",
+      "rivals": ["Duke Energy", "American Electric Power (AEP)", "CenterPoint Energy"],
+      "note": "AES Indiana y AES Ohio operan como monopolios regionales regulados, por lo que no compiten directamente por clientes con otras utilities en su propio territorio; se listan como comparables de modelo de negocio (retorno regulado) y escala.",
+      "confidence": "media"
+    },
+    {
+      "segment": "Generación y distribución eléctrica internacional (Centroamérica, El Salvador y otros países donde AES opera fuera de EE.UU.)",
+      "rivals": [],
+      "note": "No fue posible identificar con confianza competidores directos específicos en cada uno de los países internacionales donde opera AES (Chile, Argentina, Colombia, Panamá, República Dominicana, México, Bulgaria, Jordania, El Salvador) dentro del alcance acotado de esta investigación; se deja explícitamente sin listar en lugar de inventar nombres.",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Backlog de contratos renovables de AES",
+        "finding": "AES reportó un backlog de contratos de compra de energía (PPA) renovables de 11.1 GW al tercer trimestre de 2025, de los cuales 5 GW estaban en construcción; en lo que va de 2025 la compañía completó 2.9 GW y firmó o le fueron adjudicados 2.2 GW de nuevos PPA de largo plazo.",
+        "figure_note": "Cifras del comunicado de resultados del tercer trimestre de 2025 de AES; no se verificaron de forma independiente contra el 10-K.",
+        "source_document_date": "2025-11-04",
+        "source_accessed_at": "2026-11-19",
+        "confidence": "alta"
+      },
+      {
+        "label": "Demanda de electricidad de centros de datos de IA como impulsor de contratos",
+        "finding": "Del backlog total de 11.1 GW, 4 GW corresponden a clientes hyperscale (centros de datos); de los 2.2 GW de nuevos PPA firmados o adjudicados en 2025, 1.6 GW son con centros de datos, según declaraciones del CEO en el comunicado de resultados del tercer trimestre de 2025.",
+        "figure_note": "El comunicado no identifica las contrapartes específicas de estos contratos.",
+        "source_document_date": "2025-11-04",
+        "source_accessed_at": "2026-11-19",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "NRG Energy",
+      "evidence": "Como AES, NRG combina generación competitiva/comercial con otras actividades en EE.UU.; a diferencia de AES, la huella internacional de NRG es mucho menor, mientras AES mantiene operaciones de generación o utilities en Chile, Argentina, Colombia, Panamá, República Dominicana, México, Bulgaria, Jordania y El Salvador, lo que le da a AES una exposición cambiaria y a riesgo país que NRG no tiene en la misma magnitud.",
+      "caveat": "Esta es una comparación cualitativa de huella geográfica y modelo de negocio; no se verificaron cifras financieras directas de NRG Energy en esta investigación.",
+      "source_name": "AES Corp Form 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/874761/000087476126000063/aes-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "rival": "Vistra Corp",
+      "evidence": "Vistra es principalmente un generador y comercializador competitivo centrado en EE.UU., sin la exposición cambiaria e internacional que tiene AES por sus operaciones en múltiples países fuera de EE.UU.; ambas compañías compiten, sin embargo, por contratos renovables con grandes compradores corporativos y centros de datos en EE.UU.",
+      "caveat": "Comparación cualitativa; no se verificaron cifras financieras directas de Vistra en esta investigación.",
+      "source_name": "AES Corp Form 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/874761/000087476126000063/aes-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Crecimiento acelerado de la demanda eléctrica de centros de datos de inteligencia artificial en EE.UU.",
+      "what_it_means": "Grandes operadores de centros de datos (hyperscalers) están firmando contratos de compra de energía (PPA) de largo plazo con desarrolladores de generación, incluyendo renovables, para asegurar suministro eléctrico creciente.",
+      "effect_on_company": "AES reporta que 4 GW de su backlog total de 11.1 GW corresponden a clientes hyperscale; si esos proyectos llegan a operación según lo planeado, esto podría acelerar el crecimiento de ingresos contratados de AES, aunque el resultado depende de que la construcción y el financiamiento de esos proyectos se ejecuten sin retrasos significativos.",
+      "is_prediction": true,
+      "source_name": "AES Reports Third Quarter 2025 Results (aes.com newsroom): https://www.aes.com/newsroom/aes-reports-third-quarter-2025-results",
+      "confidence": "media"
+    },
+    {
+      "change": "Adquisición pendiente de AES por un consorcio liderado por Global Infrastructure Partners y EQT (anunciada el 2 de marzo de 2026; aprobada por los accionistas el 26 de junio de 2026)",
+      "what_it_means": "De cerrar, AES dejaría de ser una empresa pública que cotiza en bolsa y pasaría a ser controlada por un grupo de inversionistas de infraestructura privados (Global Infrastructure Partners/BlackRock, EQT, con CalPERS y la Autoridad de Inversión de Qatar como coinversionistas).",
+      "effect_on_company": "El cierre definitivo todavía depende de aprobaciones regulatorias pendientes (incluyendo la FERC y reguladores estatales); a la fecha de este análisis (19 de noviembre de 2026) no se confirmó públicamente que la transacción ya haya cerrado, por lo que su efecto final sobre la estructura de propiedad, el dividendo y la divulgación pública de AES sigue siendo incierto.",
+      "is_prediction": true,
+      "source_name": "AES Stockholders Approve Acquisition by Global Infrastructure Partners and EQT-Led Consortium (aes.com): https://www.aes.com/es/node/81646",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Si la adquisición de AES por el consorcio liderado por Global Infrastructure Partners y EQT efectivamente cierra, y en qué fecha, tras obtener las aprobaciones regulatorias pendientes",
+    "Evolución de la demanda de centros de datos de inteligencia artificial como impulsor del backlog de contratos renovables de AES (actualmente 11.1 GW, con 4 GW ligados a clientes hyperscale)"
+  ]
+}

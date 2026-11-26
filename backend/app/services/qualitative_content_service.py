@@ -345,6 +345,32 @@ async def get_published_qualitative_content(ticker: str) -> dict | None:
         return None
 
 
+async def get_latest_version_for_admin(ticker: str) -> dict | None:
+    """Admin-only read: the single latest version (by version number) for
+    one ticker, REGARDLESS of review_status — unlike
+    get_published_qualitative_content, this deliberately surfaces draft/
+    reviewed content too, so an admin reviewing `/review` can actually see
+    what they're about to approve. Never call this from a public/unauthenticated
+    path; the route wrapping this must gate on _require_admin first, same as
+    create_draft/mark_reviewed/publish_version. Uses get_fresh_supabase()
+    for the same session-contamination reason documented in mark_reviewed()."""
+    if not ticker or not ticker.strip():
+        return None
+    ticker = ticker.strip().upper()
+    db = get_fresh_supabase()
+    result = await run_query(
+        db.table("company_qualitative_content")
+        .select("ticker,version,review_status,is_current,business_model_summary,moat,risks,leadership,industry,last_updated_at,updated_by")
+        .eq("ticker", ticker)
+        .order("version", desc=True)
+        .limit(1)
+    )
+    rows = result.data or []
+    if not rows:
+        return None
+    return rows[0]
+
+
 async def create_draft(
     ticker: str,
     business_model_summary: str,

@@ -1,0 +1,79 @@
+{
+  "ticker": "ORCL",
+  "competitors": [
+    {
+      "segment": "Infraestructura en la nube (IaaS) para cómputo general y de inteligencia artificial",
+      "rivals": ["Amazon Web Services (AWS)", "Microsoft Azure", "Google Cloud"],
+      "note": "Este es el mercado de 'rentar' poder de cómputo en centros de datos a través de internet. Oracle Cloud Infrastructure (OCI) compite aquí contra los tres grandes proveedores de nube (los llamados 'hiperescaladores'), que son mucho más grandes en participación de mercado total, aunque OCI está creciendo rápido en términos porcentuales (ingresos de IaaS +121% interanual en el primer trimestre del año fiscal 2027 de Oracle).",
+      "source_name": "Comunicado de resultados de Oracle del 10 de septiembre de 2026 (crecimiento de IaaS); comparación de tamaño relativo de mercado según investigación de mercado de terceros (Synergy Research Group) reportada por prensa especializada, no verificada directamente contra la fuente original en esta investigación",
+      "confidence": "media"
+    },
+    {
+      "segment": "Software empresarial en la nube (SaaS) y aplicaciones de planificación de recursos (ERP/CRM)",
+      "rivals": ["SAP", "Salesforce", "Workday"],
+      "note": "Este es el mercado de aplicaciones de software que las empresas usan para administrar finanzas, recursos humanos, ventas y relación con clientes. Oracle compite aquí con su línea de aplicaciones en la nube (Oracle Fusion Cloud, NetSuite) contra proveedores especializados como SAP (ERP), Salesforce (gestión de relación con clientes) y Workday (recursos humanos y finanzas).",
+      "source_name": "No disponible — no se verificó con una fuente primaria específica (10-K o comunicado oficial) en esta investigación acotada; identificación de competidores basada en conocimiento general de la industria de software empresarial",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de las Obligaciones de Desempeño Remanentes (RPO) de Oracle",
+        "finding": "El RPO de Oracle -el valor de contratos ya firmados con clientes que todavía no se han facturado ni reconocido como ingreso- creció de $553,000 millones de dólares al cierre del tercer trimestre del año fiscal 2026 a $638,000 millones de dólares al cierre del año fiscal 2026 completo, y luego a $664,000 millones de dólares al cierre del primer trimestre del año fiscal 2027 (un alza de $209,000 millones de dólares interanual). Esto indica una demanda contractual muy fuerte por capacidad de nube, especialmente de IA, aunque el RPO no es ingreso ya reconocido: es contrato firmado pendiente de facturar y reconocer con el tiempo.",
+        "figure_note": "$638,000 millones de dólares (10 de junio de 2026, cierre del año fiscal 2026) y $664,000 millones de dólares (10 de septiembre de 2026, cierre del primer trimestre del año fiscal 2027); cifras literales de los comunicados de resultados de Oracle, no estimaciones de prensa.",
+        "source_document_date": "2026-09-10",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "alta"
+      },
+      {
+        "label": "Tamaño relativo de Oracle en el mercado de infraestructura en la nube (IaaS)",
+        "finding": "Según investigación de mercado de terceros (Synergy Research Group, reportada por cobertura de prensa especializada en tecnología, no un documento primario de Oracle ni verificado directamente contra la fuente original), Amazon Web Services, Microsoft Azure y Google Cloud concentraban en conjunto alrededor de dos tercios del mercado global de infraestructura en la nube hacia 2026, mientras que la participación de Oracle se estimaba en un rango de aproximadamente 3% a 4%. Esto sugiere que, aunque Oracle crece rápido en términos porcentuales, parte desde una base mucho más pequeña que sus rivales principales.",
+        "figure_note": "Aproximadamente 3%-4% de participación de mercado para Oracle según estimaciones de terceros citadas por prensa; las cifras exactas varían algo entre las fuentes secundarias consultadas en esta investigación.",
+        "source_document_date": null,
+        "source_accessed_at": "2026-11-20",
+        "confidence": "baja"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Amazon Web Services (AWS), Microsoft Azure y Google Cloud",
+      "evidence": "Oracle reportó que sus ingresos de infraestructura en la nube (IaaS) crecieron 121% interanual en el primer trimestre del año fiscal 2027 y que su RPO total alcanzó $664,000 millones de dólares, cifras que muestran un crecimiento porcentual muy alto. Sin embargo, según investigación de mercado de terceros reportada por prensa (no verificada de forma independiente en esta investigación), Oracle seguía teniendo una participación de mercado mucho menor (aproximadamente 3%-4%) que los tres proveedores líderes de nube, que en conjunto concentraban alrededor de dos tercios del mercado.",
+      "caveat": "Las cifras de crecimiento porcentual de Oracle son de una fuente primaria (comunicados de resultados de la propia compañía), pero las cifras de participación de mercado comparativa provienen de una fuente secundaria no verificada directamente en esta investigación; además, un crecimiento porcentual alto desde una base pequeña no es directamente comparable con el crecimiento en dólares absolutos de competidores mucho más grandes.",
+      "source_name": "Comunicado de resultados de Oracle del 10 de septiembre de 2026 (cifras de Oracle); investigación de mercado de terceros (Synergy Research Group) reportada por prensa especializada (cifras comparativas de participación de mercado)",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La industria del software empresarial, y Oracle en particular, sigue migrando de licencias de software perpetuas (pagar una vez por el software instalado localmente) hacia modelos de suscripción en la nube (pagar de forma recurrente por acceso vía internet).",
+      "what_it_means": "Los ingresos recurrentes por suscripción suelen ser más predecibles trimestre a trimestre que las ventas puntuales de licencias, pero también significan que la empresa depende de retener clientes de forma continua en vez de cobrar todo el valor por adelantado.",
+      "effect_on_company": "En el año fiscal 2026, el 87% de los ingresos totales de Oracle vino de software y nube combinados, y específicamente la nube representó 51% de los ingresos totales, frente a 43% el año fiscal anterior -un avance verificado y medible de esta tendencia dentro de la propia compañía-.",
+      "is_prediction": false,
+      "source_name": "Oracle Corporation - Form 10-K año fiscal 2026, SEC EDGAR: https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Los proveedores de nube, incluyendo Oracle, están firmando contratos cada vez más grandes y de más largo plazo relacionados con capacidad de cómputo para inteligencia artificial, muchos de ellos financiados en parte con pagos anticipados o hardware proporcionado por el propio cliente.",
+      "what_it_means": "Esto crea una métrica -el RPO, u Obligaciones de Desempeño Remanentes- que mide contratos firmados pendientes de facturar, distinta de los ingresos ya reconocidos; un RPO grande indica demanda futura contratada, pero no garantiza que ese valor se convierta en ingresos al ritmo o en el monto exacto esperado.",
+      "effect_on_company": "El RPO de Oracle creció de $638,000 millones de dólares (cierre del año fiscal 2026) a $664,000 millones de dólares (cierre del primer trimestre del año fiscal 2027), impulsado en parte por contratos grandes de IA con prepago o hardware suministrado por el cliente, según el propio comunicado de resultados de Oracle. Reportes de prensa (no confirmados por Oracle en los documentos primarios revisados en esta investigación) asocian parte de este crecimiento con un contrato de cómputo con OpenAI de aproximadamente $300,000 millones de dólares a lo largo de unos 5 años.",
+      "is_prediction": false,
+      "source_name": "Oracle Corporation - Comunicados de resultados del 10 de junio de 2026 y 10 de septiembre de 2026, investor.oracle.com",
+      "confidence": "alta"
+    },
+    {
+      "change": "Analistas externos proyectan que la participación de Oracle en el mercado de infraestructura en la nube podría crecer significativamente en los próximos años si el ritmo actual de inversión y contratación de capacidad de IA se mantiene.",
+      "what_it_means": "Esta es una proyección de analistas de mercado, no un hecho verificado ni una meta anunciada formalmente por Oracle; las proyecciones de participación de mercado a varios años son inherentemente incertas y dependen de que la demanda de cómputo de IA se mantenga y de que Oracle siga ejecutando su construcción de capacidad sin contratiempos.",
+      "effect_on_company": "Si se cumpliera, una mayor participación de mercado reforzaría la posición competitiva de Oracle frente a AWS, Microsoft Azure y Google Cloud, pero esta investigación no encontró una meta oficial de participación de mercado publicada por la propia Oracle en los documentos primarios revisados.",
+      "is_prediction": true,
+      "source_name": "Proyección de analistas de mercado (firma de research externa) reportada por cobertura de prensa financiera; no es un documento primario de Oracle",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "Si el RPO de Oracle sigue creciendo al mismo ritmo o se desacelera en los próximos comunicados de resultados, y qué porción de ese RPO se convierte efectivamente en ingresos reconocidos cada trimestre.",
+    "Si firmas de investigación de mercado independientes (Synergy Research, Gartner, IDC) publican cifras actualizadas y verificables de participación de mercado de infraestructura en la nube que permitan confirmar o corregir las estimaciones citadas en esta ficha.",
+    "Si Oracle confirma directamente en un documento primario (10-K, 10-Q o comunicado oficial) los términos de sus contratos de capacidad de IA con clientes grandes, incluyendo cualquier mención específica a OpenAI."
+  ]
+}

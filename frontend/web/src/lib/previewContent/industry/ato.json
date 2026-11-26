@@ -1,0 +1,63 @@
+{
+  "ticker": "ATO",
+  "competitors": [
+    {
+      "segment": "Distribución de gas natural regulada (utilities de gas puro, sin electricidad)",
+      "rivals": ["Spire Inc.", "Southwest Gas Holdings", "New Jersey Resources", "Northwest Natural Holding Company", "ONE Gas"],
+      "note": "Estas son utilities de distribución de gas natural comparables por modelo de negocio (gas puro, sin generación eléctrica) y por estar reguladas por comisiones estatales de servicios públicos. No se verificó cada una con una fuente primaria propia en esta investigación — se listan como comparables de sector ampliamente reconocidos; los detalles específicos de cada una no fueron confirmados de forma independiente.",
+      "source_name": "Conocimiento general del sector de utilities de gas en EE.UU.; no proviene de un documento primario de Atmos Energy",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Plan de inversión plurianual en modernización de infraestructura",
+        "finding": "Atmos proyecta un gasto de capital de aproximadamente $26,000 millones durante el periodo fiscal 2026-2030, con más del 80% dirigido a seguridad y confiabilidad del sistema (reemplazo de ductos). Esto refleja una tendencia sectorial amplia: las utilities de gas en EE.UU. están aumentando el gasto en modernización de infraestructura envejecida, impulsadas por regulación federal de seguridad de ductos (PHMSA) y programas estatales que permiten recuperación acelerada de esa inversión vía tarifas.",
+        "figure_note": "El 10-K FY2025 de Atmos indica que, bajo sus mecanismos de recuperación de infraestructura, la compañía recupera aproximadamente el 95% del capital de esos programas dentro de seis meses del gasto.",
+        "source_document_date": "2025-11-14",
+        "source_accessed_at": "2026-11-19",
+        "confidence": "alta"
+      },
+      {
+        "label": "Entorno de política pública sobre electrificación y prohibiciones de gas",
+        "finding": "A nivel nacional, existe un debate activo y no resuelto sobre políticas de electrificación de edificios: algunos tribunales han confirmado prohibiciones locales de nuevas conexiones de gas (p. ej. en Nueva York), mientras que numerosos estados han aprobado leyes que impiden a gobiernos locales prohibir el gas. Ninguno de los ocho estados donde opera Atmos (Texas, Kentucky, Tennessee, Virginia, Louisiana, Mississippi, Colorado, Kansas) fue identificado en esta investigación como un mercado con prohibiciones activas de nuevas conexiones de gas.",
+        "figure_note": "Basado en cobertura de prensa especializada (S&P Global Market Intelligence) y análisis de NARUC sobre leyes estatales de preferencia de combustible ('fuel choice'), no en un documento primario específico de Atmos.",
+        "source_document_date": null,
+        "source_accessed_at": "2026-11-19",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Spire Inc.",
+      "evidence": "Spire es, igual que Atmos, una utility de distribución de gas natural sin operaciones eléctricas, lo que la hace un comparable de modelo de negocio relevante. No se verificaron cifras financieras específicas de Spire con una fuente primaria en esta investigación (no estaba dentro del alcance acotado de este trabajo, enfocado en Atmos).",
+      "caveat": "Comparación cualitativa únicamente; no se confirmaron cifras de tamaño, huella geográfica ni retorno autorizado de Spire de forma independiente.",
+      "source_name": "No verificado con fuente primaria en esta investigación",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Regulación federal de seguridad de ductos (PHMSA) y programas estatales de modernización acelerada están impulsando a las utilities de gas, incluyendo Atmos, a incrementar fuertemente el gasto de capital en reemplazo de infraestructura.",
+      "what_it_means": "Las utilities de gas están desplazando una proporción creciente de su capex hacia reemplazo de ductos existentes en lugar de crecimiento de la red hacia nuevos clientes.",
+      "effect_on_company": "Atmos dirigió 87% de su capex de FY2025 ($3,600 millones) a seguridad y confiabilidad, y proyecta mantener esa proporción (>80%) en su plan quinquenal de ~$26,000 millones.",
+      "is_prediction": false,
+      "source_name": "Atmos Energy 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/731802/000073180225000056/ato-20250930.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Debate de política pública sobre electrificación de edificios y posibles restricciones a nuevas conexiones de gas natural en ciertas jurisdicciones de EE.UU.",
+      "what_it_means": "Si estas políticas se expandieran a los estados donde opera Atmos, podrían reducir el crecimiento de clientes nuevos de gas a largo plazo, aunque no afectarían directamente la base de clientes existente ni los ingresos ligados a infraestructura ya instalada.",
+      "effect_on_company": "No se identificó evidencia de que alguno de los ocho estados donde opera Atmos haya adoptado restricciones de este tipo; el efecto sobre Atmos específicamente es incierto y especulativo en este momento.",
+      "is_prediction": true,
+      "source_name": "S&P Global Market Intelligence, cobertura sobre políticas de electrificación de edificios (2025-2026); contexto complementado por el 10-K FY2025 de Atmos, que identifica la electrificación/cambio de combustible como factor de riesgo genérico",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si algún estado donde opera Atmos (Texas, Kentucky, Tennessee, Virginia, Louisiana, Mississippi, Colorado, Kansas) adopta o bloquea restricciones a nuevas conexiones de gas natural.",
+    "Comparación de retorno autorizado (ROE) y resultados de rate cases de Atmos frente a utilities de gas comparables (Spire, Southwest Gas, New Jersey Resources, Northwest Natural, ONE Gas) en próximas revisiones."
+  ]
+}

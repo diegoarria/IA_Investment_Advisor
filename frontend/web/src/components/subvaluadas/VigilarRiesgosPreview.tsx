@@ -26,6 +26,7 @@
 import type { ReactNode } from "react";
 import { AlertTriangle, Scale, Cpu, Coins, Landmark, UserCheck, Factory, Settings2, Users, ShieldQuestion } from "lucide-react";
 import { GlowCard, IconSquare, GOLD } from "@/components/subvaluadas/radarUi";
+import StockAvatar from "@/components/StockAvatar";
 import { fmtPrice } from "@/lib/types/stock";
 import {
   ExpandRow,
@@ -200,27 +201,32 @@ function RiesgosAVigilar({ ticker, risks }: { ticker: string; risks: Qualitative
 }
 
 export function VigilarRiesgosPreview({
-  data, editorial,
-}: { data: FullCompanyDiagnosticData; editorial: QualitativeContentDraft | null }) {
+  data, editorial, basePath = "/subvaluadas/resumen-preview",
+}: { data: FullCompanyDiagnosticData; editorial: QualitativeContentDraft | null; basePath?: string }) {
   const risks = editorial?.risks ?? [];
+  const isDevPreview = basePath === "/subvaluadas/resumen-preview";
 
   return (
-    <div className="max-w-[760px] mx-auto pb-10">
-      <div
-        className="rounded-xl px-3.5 py-2.5 mb-4 text-[15px] font-bold text-center"
-        style={{ background: "rgba(212,162,76,0.12)", border: "1px dashed rgba(212,162,76,0.5)", color: "#D4A24C" }}
-      >
-        Prototipo interno — Radar 2.0, Fase 6 de 7, no visible para usuarios reales.
-      </div>
+    <div className="max-w-[1180px] mx-auto pb-10">
+      {isDevPreview && (
+        <div
+          className="rounded-xl px-3.5 py-2.5 mb-4 text-[15px] font-bold text-center"
+          style={{ background: "rgba(212,162,76,0.12)", border: "1px dashed rgba(212,162,76,0.5)", color: "#D4A24C" }}
+        >
+          Prototipo interno — Radar 2.0, Fase 6 de 7, no visible para usuarios reales.
+        </div>
+      )}
 
       <div className="flex items-center justify-between gap-4 mb-2">
-        <a href={`/subvaluadas/resumen-preview/${data.ticker}/entender-valuacion`} className="text-[16.5px] font-bold" style={{ color: "var(--sub)" }}>
+        <a href={`${basePath}/${data.ticker}/entender-valuacion`} className="text-[16.5px] font-bold" style={{ color: "var(--sub)" }}>
           ← Entender la valuación
         </a>
-        <PhaseJumpMenu ticker={data.ticker} phase={6} />
+        <PhaseJumpMenu ticker={data.ticker} phase={6} basePath={basePath} />
       </div>
       <div className="flex items-center gap-3.5 mb-8">
-        <IconSquare size={48}><span className="text-lg font-black" style={{ color: "var(--text)" }}>{data.ticker.slice(0, 2)}</span></IconSquare>
+        <div className="p-1 rounded-2xl shrink-0" style={{ background: "#f59e0b2e", border: "1px solid #f59e0b55" }}>
+          <StockAvatar ticker={data.ticker} px={48} />
+        </div>
         <div className="min-w-0">
           <p className="text-[28px] font-black tracking-tight" style={{ color: "var(--text)" }}>Riesgos a vigilar</p>
           <p className="text-[16.5px]" style={{ color: "var(--sub)" }}>
@@ -234,21 +240,12 @@ export function VigilarRiesgosPreview({
         <RiesgosAVigilar ticker={data.ticker} risks={risks} />
       </div>
 
-      <div className="mt-6 text-center">
-        <a
-          href={`/subvaluadas/resumen-preview/${data.ticker}/construir-tesis`}
-          className="inline-block text-[16.5px] font-bold"
-          style={{ color: GOLD }}
-        >
-          → Fase 7: Mi tesis
-        </a>
-      </div>
-      <p className="text-[13.5px] text-center mt-3" style={{ color: "var(--sub)" }}>
+      <p className="text-[13.5px] text-center mt-6" style={{ color: "var(--sub)" }}>
         <AlertTriangle className="inline w-3 h-3 mr-1 -mt-0.5" />
         Esta información es educativa y no constituye una recomendación de compra o venta.
       </p>
 
-      <JourneyBottomNav ticker={data.ticker} phase={6} />
+      <JourneyBottomNav ticker={data.ticker} phase={6} basePath={basePath} />
     </div>
   );
 }

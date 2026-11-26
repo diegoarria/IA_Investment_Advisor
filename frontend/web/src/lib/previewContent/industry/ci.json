@@ -1,0 +1,93 @@
+{
+  "ticker": "CI",
+  "competitors": [
+    {
+      "segment": "PBM (gestión de beneficios farmacéuticos) — Evernorth/Express Scripts",
+      "rivals": ["CVS Caremark (CVS Health)", "Optum Rx (UnitedHealth Group)", "Humana Pharmacy Solutions", "Prime Therapeutics"],
+      "note": "El mercado de PBM en Estados Unidos está dominado por tres jugadores integrados verticalmente con una aseguradora o cadena de farmacias propia: Express Scripts (Cigna), CVS Caremark (vinculado a la aseguradora Aetna y las farmacias CVS) y Optum Rx (vinculado a UnitedHealth, la aseguradora más grande del país). Juntos procesan aproximadamente 80% de las recetas médicas del país.",
+      "source_name": "Becker's Hospital Review: Top PBMs by 2025 market share (citando Drug Channels Institute) — https://www.beckershospitalreview.com/pharmacy/top-pbms-by-2025-market-share/",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Seguro médico comercial y Medicare — Cigna Healthcare",
+      "rivals": ["UnitedHealthcare (UnitedHealth Group)", "Elevance Health", "Centene", "Humana", "Aetna (CVS Health)"],
+      "note": "Cigna Healthcare compite en seguros de salud para empleadores, individuos y, en menor medida tras la venta de su negocio de Medicare Advantage a HCSC en marzo de 2025, en mercados internacionales. Su segmento de seguro ($47,200 millones de ingresos ajustados en 2025) es considerablemente más pequeño que el de rivales como UnitedHealthcare.",
+      "source_name": "The Cigna Group, comunicado de resultados Q4/FY2025 — https://newsroom.thecignagroup.com/2026-02-05-The-Cigna-Group-Reports-Strong-Fourth-Quarter-and-Full-Year-2025-Results,-Establishes-2026-Outlook-and-Increases-Dividend",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Concentración del mercado de PBM",
+        "finding": "El mercado de gestión de beneficios farmacéuticos en Estados Unidos se mantiene altamente concentrado: los tres PBM más grandes (Express Scripts, CVS Caremark y Optum Rx) procesaron en conjunto aproximadamente 80% de las recetas equivalentes del país en 2025, una proporción que según Drug Channels Institute se ha mantenido estable durante varios años.",
+        "figure_note": "Participación de mercado medida por recetas procesadas (claims), no por vidas cubiertas; existe doble conteo relevante al evaluar vidas cubiertas por agregación de rebates.",
+        "source_document_date": "2026-03-30",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento de Evernorth frente a Cigna Healthcare",
+        "finding": "El negocio de Evernorth (PBM + farmacia especializada + behavioral health) creció sus ingresos ajustados 16% en 2025 hasta aproximadamente $235,000 millones, mientras que Cigna Healthcare (el seguro tradicional) decreció 11% en ingresos ajustados (aunque crecería 7% excluyendo los negocios de Medicare vendidos a HCSC). Esto confirma que el centro de gravedad del negocio de Cigna sigue desplazándose hacia los servicios de farmacia/PBM y no hacia el seguro tradicional.",
+        "figure_note": "Cifras de ingresos ajustados, no GAAP, según definición propia de la compañía.",
+        "source_document_date": "2026-02-05",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "alta"
+      },
+      {
+        "label": "Transición regulatoria hacia modelos de PBM sin rebates",
+        "finding": "Tras el acuerdo de Express Scripts con la FTC en febrero de 2026 y nueva legislación federal que desvincula la compensación de los PBM de los rebates negociados en Medicare Part D, la industria de PBM está en transición hacia modelos de tarifas administrativas fijas por receta, en lugar de compensación ligada al tamaño de los descuentos negociados con farmacéuticas.",
+        "figure_note": "Cigna proyecta implementación completa en su libro fully insured para 2027 y en al menos 50% de Evernorth para fines de 2028; esta es una proyección de la administración, no un resultado verificado.",
+        "source_document_date": "2026-02-05",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "CVS Health (Caremark + Aetna)",
+      "evidence": "CVS Caremark tuvo 26% de participación del mercado de recetas procesadas en 2025, frente al 31% de Express Scripts (Cigna); la cuota de CVS Caremark cayó respecto a años anteriores, atribuido por Drug Channels Institute a pérdidas de volumen por transiciones de clientes grandes, mientras que la de Express Scripts subió desde 30% en 2024.",
+      "caveat": "CVS Health tiene una ventaja estructural distinta a Cigna: posee además la cadena de farmacias retail CVS, un canal de distribución que Cigna/Evernorth no tiene de forma comparable; esta comparación se basa solo en participación de mercado de PBM, no en una comparación financiera o de rentabilidad completa entre ambas compañías.",
+      "source_name": "Becker's Hospital Review: Top PBMs by 2025 market share (citando Drug Channels Institute) — https://www.beckershospitalreview.com/pharmacy/top-pbms-by-2025-market-share/",
+      "confidence": "alta"
+    },
+    {
+      "rival": "UnitedHealth Group (Optum Rx + UnitedHealthcare)",
+      "evidence": "Optum Rx mantuvo 23% de participación del mercado de PBM en 2025 (igual que en 2024), y UnitedHealth Group es además la aseguradora de salud más grande de Estados Unidos, lo que le da una escala combinada de seguro + PBM mayor a la de Cigna en el lado asegurador.",
+      "caveat": "No fue posible obtener en esta investigación una comparación financiera directa y verificada entre los ingresos o rentabilidad combinados de UnitedHealth frente a Cigna; la comparación aquí se limita a participación de mercado de PBM reportada por una fuente secundaria especializada.",
+      "source_name": "Becker's Hospital Review: Top PBMs by 2025 market share (citando Drug Channels Institute) — https://www.beckershospitalreview.com/pharmacy/top-pbms-by-2025-market-share/",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Acuerdo de Express Scripts con la FTC (febrero de 2026) por prácticas de rebates en precios de insulina, que obliga a un modelo de PBM 'libre de rebates' con tarifas administrativas fijas.",
+      "what_it_means": "El modelo tradicional de negocio de los PBM, en el que la compensación está ligada al tamaño de los descuentos (rebates) negociados con las farmacéuticas, enfrenta presión regulatoria para volverse más transparente y desligarse de esos incentivos.",
+      "effect_on_company": "Cigna/Evernorth debe rediseñar su modelo de ingresos de Pharmacy Benefit Services durante 2027-2028; la administración proyecta rentabilidad comparable, pero esto es una proyección, no un resultado confirmado.",
+      "is_prediction": true,
+      "source_name": "Healthcare Dive: Cigna Q4 2025, Express Scripts FTC settlement impact — https://www.healthcaredive.com/news/cigna-q4-2025-express-scripts-ftc-settlement-impact/811438/",
+      "confidence": "media"
+    },
+    {
+      "change": "Legislación federal reciente de reforma de PBM que introduce nuevos requisitos de divulgación y desvincula la compensación de Medicare Part D de los rebates negociados.",
+      "what_it_means": "Mayor escrutinio regulatorio sobre todo el sector de PBM, no solo sobre Cigna, lo que podría nivelar el terreno competitivo entre Express Scripts, CVS Caremark y Optum Rx si todos deben adoptar modelos similares de transparencia.",
+      "effect_on_company": "Según declaraciones de la administración de Cigna reportadas en la llamada de resultados, esta legislación no debería perjudicar la rentabilidad de Express Scripts, pero no fue posible verificar de forma independiente el texto completo de la legislación citada.",
+      "is_prediction": true,
+      "source_name": "FierceHealthcare: Cigna reports Evernorth growth, FTC settlement alignment — https://www.fiercehealthcare.com/payers/cigna-reports-12b-profit-evernorth-continues-grow",
+      "confidence": "baja"
+    },
+    {
+      "change": "Salida de Cigna del negocio de Medicare Advantage y Medicare Part D individual tras la venta a HCSC (completada el 19 de marzo de 2025).",
+      "what_it_means": "Cigna reduce su exposición directa al negocio de seguro de Medicare, un segmento que ha enfrentado presión regulatoria de tasas de reembolso de CMS y mayor costo médico en la industria en general.",
+      "effect_on_company": "Los ingresos ajustados de Cigna Healthcare cayeron 11% en 2025 por esta venta (aunque habrían crecido 7% excluyendo el efecto), y la base de clientes de Medicare Part D de la compañía bajó a cero.",
+      "is_prediction": false,
+      "source_name": "The Cigna Group, comunicado de resultados Q4/FY2025 — https://newsroom.thecignagroup.com/2026-02-05-The-Cigna-Group-Reports-Strong-Fourth-Quarter-and-Full-Year-2025-Results,-Establishes-2026-Outlook-and-Increases-Dividend",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Participación de mercado de Express Scripts frente a CVS Caremark y Optum Rx en los próximos reportes de Drug Channels Institute.",
+    "Rentabilidad de Evernorth durante la transición al modelo de PBM libre de rebates (guía 2026: al menos $6,900 millones de ingreso operativo ajustado, por debajo de los $7,200 millones de 2025)."
+  ]
+}

@@ -4,14 +4,15 @@
 // Fase 4 ("Entender la industria"). NOT linked from any real navigation,
 // NOT a production route. Diego, 2026-11-15.
 //
-// Diego, 2026-11-17: all 5 pilots (GOOGL/COST/JPM/NVDA/MCD) are now
-// published+is_current in Supabase (migration 126 added a nullable
-// `industry` column to company_qualitative_content, 2026-11-16) — the
-// earlier local-fixture special case for exactly those 5 was removed.
-// Every ticker now goes through the real public editorial endpoint, which
-// only ever returns published+current content or null. Local fixtures
-// remain in previewContent/industry/*.json for tests/explicit dev use
-// only — never auto-loaded by this routing logic anymore.
+// Industry content: tries the real public published-only endpoint first,
+// falls back to this ticker's local `previewContent/industry/` fixture
+// (if any) only when the real endpoint has nothing yet.
+//
+// Diego, 2026-11-18 (security pass): the local fixture is now fetched
+// from the admin-gated `/api/radar-preview-content` route instead of
+// being loaded directly in this client component. This whole segment is
+// also gated by layout.tsx (UX only; the route is what protects the
+// data, re-verifying admin on every call).
 
 import { use, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -20,21 +21,7 @@ import { screenerApi, qualitativeContentApi } from "@/lib/api";
 import { isFullDiagnostic, type CompanyDiagnosticData } from "@/lib/types/companyDiagnostic";
 import { EntenderIndustriaPreview } from "@/components/subvaluadas/EntenderIndustriaPreview";
 import { DegradedTickerCard } from "@/components/subvaluadas/DegradedTickerCard";
-
-import msftIndustry from "@/lib/previewContent/industry/msft.json";
-import amznIndustry from "@/lib/previewContent/industry/amzn.json";
-import vIndustry from "@/lib/previewContent/industry/v.json";
-import metaIndustry from "@/lib/previewContent/industry/meta.json";
-import meliIndustry from "@/lib/previewContent/industry/meli.json";
-
-const COHORTE_2_INDUSTRY: Record<string, unknown> = {
-  MSFT: msftIndustry,
-  AMZN: amznIndustry,
-  V: vIndustry,
-  META: metaIndustry,
-  MELI: meliIndustry,
-};
-
+import { fetchLocalPreviewContent } from "@/lib/radarPreviewClient";
 
 export default function EntenderIndustriaPreviewPage({ params }: { params: Promise<{ ticker: string }> }) {
   const { ticker: rawTicker } = use(params);
@@ -59,21 +46,25 @@ export default function EntenderIndustriaPreviewPage({ params }: { params: Promi
         if (!cancelled) setError(`No se pudo cargar el diagnóstico financiero real de ${ticker}.`);
       });
 
-    const local = COHORTE_2_INDUSTRY[ticker];
-    if (local) {
-      setIndustry(local);
-    } else {
-      qualitativeContentApi
-        .get(ticker)
-        .then((res) => {
-          if (cancelled) return;
-          const body = res.data as { industry?: unknown } | null;
-          if (body?.industry) setIndustry(body.industry);
-        })
-        .catch(() => {
-          /* No industry research yet for this ticker — honest empty state, never a blocker. */
-        });
-    }
+    const loadLocalFallback = async () => {
+      const local = await fetchLocalPreviewContent(ticker, "industry");
+      if (!cancelled && local) setIndustry(local);
+    };
+
+    qualitativeContentApi
+      .get(ticker)
+      .then((res) => {
+        if (cancelled) return;
+        const body = res.data as { industry?: unknown } | null;
+        if (body?.industry) {
+          setIndustry(body.industry);
+        } else {
+          void loadLocalFallback();
+        }
+      })
+      .catch(() => {
+        void loadLocalFallback();
+      });
 
     return () => {
       cancelled = true;

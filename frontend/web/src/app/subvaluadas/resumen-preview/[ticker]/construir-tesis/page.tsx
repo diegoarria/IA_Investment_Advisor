@@ -5,11 +5,22 @@
 // production route. Distinct from the existing main "Mi tesis" tab's own
 // route (`/mi-tesis`), which stays untouched.
 //
-// Diego, 2026-11-17: all 5 pilots are now published+is_current in
-// Supabase, so the earlier local-fixture special case was removed. Every
-// ticker goes through the real public editorial endpoint, which only ever
-// returns published+current content or null. Local fixtures remain in
-// previewContent/*.json for tests/explicit dev use only.
+// Diego, 2026-11-18 (security pass): this route is a REAL personalized
+// feature for normal users ("Mi tesis" guiada) and must stay open to
+// everyone — it is deliberately NOT behind any admin gate, unlike the
+// other 4 phases + Resumen. It previously statically imported 5 tickers'
+// draft JSON directly into this client component, which bundled their
+// real content (names, real figures) into a public, unauthenticated JS
+// chunk — the same bug found and fixed on those other routes, just
+// missed here in that pass. Fixed the same way: the local-fixture
+// fallback now goes through `fetchLocalPreviewContent()`, which calls
+// the admin-gated `/api/radar-preview-content` route. A normal user's
+// call to that route is denied server-side (401/403) and the helper
+// returns null — indistinguishable, from this component's point of
+// view, from "nothing published yet" (the honest empty state below
+// handles both the same way). Only an authenticated admin actually gets
+// real draft content back. No UI check decides this — the server route
+// does, on every call.
 
 import { use, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -19,20 +30,9 @@ import { isFullDiagnostic, type CompanyDiagnosticData } from "@/lib/types/compan
 import { ConstruirTesisPreview } from "@/components/subvaluadas/ConstruirTesisPreview";
 import { type QualitativeContentDraft } from "@/components/subvaluadas/ResumenPreview";
 import { DegradedTickerCard } from "@/components/subvaluadas/DegradedTickerCard";
+import { fetchLocalPreviewContent } from "@/lib/radarPreviewClient";
 
-import msftDraft from "@/lib/previewContent/msft.json";
-import amznDraft from "@/lib/previewContent/amzn.json";
-import vDraft from "@/lib/previewContent/v.json";
-import metaDraft from "@/lib/previewContent/meta.json";
-import meliDraft from "@/lib/previewContent/meli.json";
-
-const COHORTE_2_LOCAL: Record<string, { business_model_summary?: string; moat?: unknown[]; risks?: unknown[] }> = {
-  MSFT: msftDraft,
-  AMZN: amznDraft,
-  V: vDraft,
-  META: metaDraft,
-  MELI: meliDraft,
-};
+type LocalBusiness = { business_model_summary?: string; moat?: unknown[]; risks?: unknown[] };
 
 
 export default function ConstruirTesisPreviewPage({ params }: { params: Promise<{ ticker: string }> }) {
@@ -58,41 +58,44 @@ export default function ConstruirTesisPreviewPage({ params }: { params: Promise<
         if (!cancelled) setError(`No se pudo cargar el diagnóstico financiero real de ${ticker}.`);
       });
 
-    const local = COHORTE_2_LOCAL[ticker];
-    if (local) {
+    const loadLocalFallback = async () => {
+      // Non-admins are denied server-side (401/403) and get null back —
+      // identical, from here, to "nothing published yet". Only an
+      // authenticated admin actually receives real draft content.
+      const local = await fetchLocalPreviewContent(ticker, "business");
+      if (cancelled || !local) return;
+      const l = local as LocalBusiness;
       setEditorial({
         ticker,
         review_status: "draft",
         is_current: false,
-        business_model_summary: local.business_model_summary ?? "",
-        moat: (local.moat ?? []) as QualitativeContentDraft["moat"],
-        risks: (local.risks ?? []) as QualitativeContentDraft["risks"],
+        business_model_summary: l.business_model_summary ?? "",
+        moat: (l.moat ?? []) as QualitativeContentDraft["moat"],
+        risks: (l.risks ?? []) as QualitativeContentDraft["risks"],
       });
-    } else {
-      qualitativeContentApi
-        .get(ticker)
-        .then((res) => {
-          if (cancelled) return;
-          const body = res.data;
-          if (body) {
-            setEditorial({
-              ticker,
-              review_status: "published",
-              is_current: true,
-              business_model_summary: body.business_model_summary ?? "",
-              moat: body.moat ?? [],
-              risks: body.risks ?? [],
-            });
-          }
-        })
-        .catch(() => {
-          /* Editorial read failure never blocks the financial ficha — the
-             real-world normal case for any ticker without a published
-             editorial version yet (no longer special-cased: every ticker,
-             including the 5 pilots, now goes through this same real public
-             endpoint, 2026-11-17). */
-        });
-    }
+    };
+
+    qualitativeContentApi
+      .get(ticker)
+      .then((res) => {
+        if (cancelled) return;
+        const body = res.data;
+        if (body) {
+          setEditorial({
+            ticker,
+            review_status: "published",
+            is_current: true,
+            business_model_summary: body.business_model_summary ?? "",
+            moat: body.moat ?? [],
+            risks: body.risks ?? [],
+          });
+        } else {
+          void loadLocalFallback();
+        }
+      })
+      .catch(() => {
+        void loadLocalFallback();
+      });
 
     return () => {
       cancelled = true;

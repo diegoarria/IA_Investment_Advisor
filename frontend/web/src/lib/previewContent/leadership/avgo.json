@@ -1,0 +1,43 @@
+{
+  "ticker": "AVGO",
+  "ceo": {
+    "name": "Hock E. Tan",
+    "role_explanation": "Es el presidente y director ejecutivo (CEO) de Broadcom, el puesto de mayor responsabilidad en la compañía. Ha liderado la transformación de Broadcom de una empresa centrada casi exclusivamente en chips semiconductores a una compañía con dos negocios (chips e infraestructura de software), principalmente a través de una serie de adquisiciones grandes, la más reciente y significativa siendo VMware en noviembre de 2023.",
+    "since": "2006-03-01",
+    "source_name": "Broadcom Inc. - Circular de poder (DEF 14A) presentada el 2026-03-02, SEC EDGAR: https://www.sec.gov/Archives/edgar/data/1730168/000119312526085691/d49254ddef14a.htm",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año fiscal terminado el 2 de noviembre de 2025)",
+    "source_name": "Broadcom Inc. - 10-K año fiscal 2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm",
+    "note": "En el año fiscal 2025, Broadcom generó 27,537 millones de dólares de efectivo de operaciones. De ese flujo de caja, pagó 11,142 millones de dólares en dividendos en efectivo y recompró 2,450 millones de dólares en acciones propias — es decir, devolvió una porción considerable, pero no la totalidad, de su efectivo operativo a los accionistas. El resto del flujo de caja, junto con deuda y acciones emitidas, se ha usado históricamente para financiar adquisiciones grandes: la compra de VMware en noviembre de 2023 se pagó con aproximadamente 30,788 millones de dólares en efectivo y 544 millones de acciones de Broadcom (cuyo valor razonable al momento de la adquisición se reportó en el 10-K), además de asumir 8,250 millones de dólares en notas senior no garantizadas que ya tenía VMware. Broadcom terminó el año fiscal 2025 con una deuda agregada de 67,120 millones de dólares. Para el año fiscal 2026, Broadcom anunció un aumento del 10% en su dividendo trimestral, a 0.65 dólares por acción, lo que indica que la compañía sigue priorizando el crecimiento del dividendo como parte de su política de capital, incluso mientras invierte fuertemente en capacidad para atender la demanda de chips de IA."
+  },
+  "decisions": [
+    {
+      "decision": "Adquirir VMware en noviembre de 2023 por una combinación de efectivo, acciones propias y deuda asumida, para convertir a Broadcom en un proveedor importante de software de infraestructura empresarial, no solo de chips.",
+      "outcome": "Los ingresos de software de infraestructura (impulsados principalmente por VMware) crecieron aproximadamente 26% en el año fiscal 2025 a cerca de 27,000 millones de dólares, según el comunicado de resultados de diciembre de 2025. Sin embargo, la transición de VMware hacia un modelo de licenciamiento por suscripción generó una ola de quejas de clientes por aumentos de precio y una demanda de AT&T contra Broadcom en 2024 (ver sección de riesgos en la ficha principal).",
+      "uncertainty": "No se verificó en esta investigación el retorno financiero exacto de la adquisición frente a su costo total, ni cuánto del crecimiento de ingresos de software se debe a aumentos de precio por cliente existente versus clientes verdaderamente nuevos.",
+      "source_name": "Broadcom Inc. - 10-K año fiscal 2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm"
+    },
+    {
+      "decision": "El Consejo de Administración otorgó a Hock Tan en septiembre de 2025 un nuevo premio de unidades de acciones sujetas a desempeño (PSU) de gran tamaño, diseñado para extender su liderazgo de Broadcom hasta el año fiscal 2030.",
+      "outcome": "Esta decisión resultó en que la compensación total reportada de Tan para el año fiscal 2025 en la tabla de compensación resumida de la circular de poder fuera de 205,278,006 dólares, de los cuales 202,351,080 dólares corresponden al valor en la fecha de otorgamiento de ese premio de acciones (a su valor objetivo; el valor máximo posible del mismo premio se reporta en la circular en 607,053,241 dólares). Esta cifra no representa un pago en efectivo recibido ese año, sino el valor contable del premio de acciones otorgado, que se consolida a lo largo de varios años y depende del desempeño futuro de la acción.",
+      "uncertainty": "No se verificó en esta investigación el detalle completo de las métricas de desempeño (precio de la acción, metas financieras) que determinan cuánto de ese premio máximo eventualmente se consolidará.",
+      "source_name": "Broadcom Inc. - Circular de poder (DEF 14A) presentada el 2026-03-02, SEC EDGAR: https://www.sec.gov/Archives/edgar/data/1730168/000119312526085691/d49254ddef14a.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Según la tabla de compensación resumida (Summary Compensation Table) de la circular de poder de Broadcom presentada el 2 de marzo de 2026, la compensación total de Hock Tan para el año fiscal 2025 fue de 205,278,006 dólares. Esta cifra se compone de: salario de 1,200,000 dólares, premios de acciones (stock awards) por 202,351,080 dólares, y otra compensación por 1,726,926 dólares; la tabla no incluye columnas de bono, premios de opciones ni compensación por incentivo no basado en acciones para este renglón. La enorme porción en premios de acciones corresponde, según la propia circular, al nuevo premio PSU de 2025 que extiende el liderazgo de Tan hasta el año fiscal 2030 (reportado a su valor objetivo en la fecha de otorgamiento, con un valor máximo posible de 607,053,241 dólares según nota al pie de la tabla) — es decir, es un premio excepcional y de varios años, no una cifra de compensación anual recurrente típica. Esta cifra se toma literalmente de la tabla y no se construyó sumando componentes de forma independiente.",
+    "compensation_verified": true,
+    "compensation_amount_usd": 205278006,
+    "compensation_period": "año fiscal 2025 (terminado el 2 de noviembre de 2025)",
+    "source_name": "Broadcom Inc. - Circular de poder (DEF 14A) presentada el 2026-03-02, SEC EDGAR: https://www.sec.gov/Archives/edgar/data/1730168/000119312526085691/d49254ddef14a.htm",
+    "source_document_date": "2026-03-02",
+    "source_accessed_at": "2026-11-20"
+  },
+  "watch": [
+    "Qué porción del premio PSU de 2025 de Hock Tan (valor máximo de 607,053,241 dólares) termina consolidándose, lo cual dependerá del desempeño futuro de la acción y de metas financieras no detalladas por completo en esta investigación.",
+    "Si la transición de licenciamiento de VMware hacia suscripciones sigue generando pérdida de clientes hacia competidores (Nutanix, Red Hat, Microsoft) o si la adopción de VMware Cloud Foundation se estabiliza como dice Broadcom (87% de los 10,000 clientes más grandes inscritos, cifra de la propia compañía).",
+    "El nivel de deuda total de Broadcom (67,120 millones de dólares al cierre del año fiscal 2025) y si la compañía continúa reduciéndolo o si vuelve a aumentar vía nuevas adquisiciones grandes."
+  ]
+}

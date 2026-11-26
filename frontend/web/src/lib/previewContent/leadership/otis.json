@@ -1,0 +1,42 @@
+{
+  "ticker": "OTIS",
+  "ceo": {
+    "name": "Judy Marks",
+    "role_explanation": "Judy Marks es Presidenta Ejecutiva (CEO) de Otis desde abril de 2019 (antes de que la empresa se separara de United Technologies en abril de 2020), Presidenta de la compañía desde 2017, y también Presidenta del Consejo (Chair) desde febrero de 2022. En septiembre de 2026, Otis anunció que Marks se retirará de los tres cargos una vez que se nombre a su sucesor, con fecha límite el 31 de julio de 2027, como parte de un plan de sucesión que el Consejo describe como de largo plazo.",
+    "since": "2019",
+    "source_name": "Otis Worldwide Corp DEF 14A (proxy statement) 2026 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1781335/000114036126015389/ny20061782x1_def14a.htm",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025",
+    "source_name": "Otis Worldwide Corp Form 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1781335/000178133526000011/otis-20251231.htm",
+    "note": "Otis genera la mayor parte de su ganancia operativa del negocio de Servicio (91% de la ganancia operativa por segmento en 2025, frente a solo 9% del segmento de Nuevo Equipo), por lo que una parte central de su asignación de capital busca hacer crecer y retener esa base de contratos de mantenimiento — por ejemplo, mediante la compra en octubre de 2025 de la totalidad de las acciones del socio minoritario en su joint venture Otis Electric en China. El resto del capital se destina de forma típica en esta industria a dividendos a los accionistas y recompra de acciones, aunque esta investigación acotada no incluyó el desglose completo en dólares de dividendos/recompras de 2025, que aparece en el estado de flujo de efectivo del 10-K y no se verificó línea por línea en este análisis."
+  },
+  "decisions": [
+    {
+      "decision": "En octubre de 2025, Otis compró la totalidad de las acciones del socio minoritario (noncontrolling shareholder) de su joint venture Otis Electric en China.",
+      "outcome": "Otis pasa a tener control total de esa operación china, en un momento en que el propio 10-K de la empresa reconoce que las condiciones de mercado y de crédito en China han afectado recientemente las ventas de Nuevo Equipo del país.",
+      "uncertainty": "El 10-K no detalla el monto pagado por esta compra ni proyecciones específicas de su impacto financiero futuro.",
+      "source_name": "Otis Worldwide Corp Form 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1781335/000178133526000011/otis-20251231.htm"
+    },
+    {
+      "decision": "Plan de sucesión de CEO anunciado en septiembre de 2026: Judy Marks dejará sus cargos de Chair, CEO y Presidenta cuando se nombre un sucesor (interno o externo), a más tardar el 31 de julio de 2027, con un comité de sucesión encabezado por el director independiente Christopher J. Kearney y apoyo de la firma de búsqueda de ejecutivos Spencer Stuart.",
+      "outcome": "Transición de liderazgo planeada con anticipación, en vez de una salida repentina; Marks permanecerá como asesora sin compensación en efectivo si su sucesor se nombra antes de julio de 2027.",
+      "uncertainty": "A la fecha de este análisis no se ha nombrado un sucesor específico, por lo que no se puede evaluar si la nueva dirección mantendrá la misma estrategia centrada en crecer el negocio de Servicio.",
+      "source_name": "Otis Worldwide: comunicado de sucesión de CEO, septiembre de 2026 (vía PR Newswire/Finviz): https://finviz.com/news/392016/otis-implements-long-standing-ceo-succession-plan"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Según el proxy statement de 2026, la compensación de riesgo ('at-risk compensation') representa aproximadamente 91.6% de la oportunidad de compensación objetivo de la CEO, y no menos de 77% para cada uno de los demás ejecutivos nombrados, lo que en teoría liga la mayor parte de su paga a resultados de la empresa en vez de a un salario fijo. El Comité de Compensación supervisa las métricas de desempeño de los planes de incentivos ejecutivos, incluyendo factores ambientales/sociales. Esta investigación acotada no pudo extraer completamente la Tabla de Compensación Resumida (Summary Compensation Table, ubicada hacia la página 74 del documento) ni el desglose exacto de las métricas de los planes de incentivo de corto y largo plazo (Apéndice B), por lo que no se reporta aquí una cifra de compensación total verificada para Judy Marks ni el detalle de esas métricas específicas.",
+    "compensation_verified": false,
+    "compensation_period": "2025",
+    "source_name": "Otis Worldwide Corp DEF 14A (proxy statement) 2026 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1781335/000114036126015389/ny20061782x1_def14a.htm",
+    "source_document_date": "2026-04-17",
+    "source_accessed_at": "2026-11-19"
+  },
+  "watch": [
+    "Quién es nombrado sucesor de Judy Marks como CEO y si mantiene la estrategia de priorizar el crecimiento del negocio de Servicio sobre Nuevo Equipo.",
+    "Si las ventas de Nuevo Equipo en China se estabilizan o siguen cayendo tras la compra total de Otis Electric en octubre de 2025.",
+    "La tasa de retención de contratos de mantenimiento ('maintenance retention rate') que Otis reporta cada trimestre, como indicador de si está perdiendo o ganando terreno frente a proveedores independientes de servicio."
+  ]
+}

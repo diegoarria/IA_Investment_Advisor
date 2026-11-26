@@ -13,7 +13,10 @@
       "source_name": "Comunicado de resultados Q4/año completo 2025 de Meta: https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Fourth-Quarter-and-Full-Year-2025-Results/",
       "source_document_date": "2026-01-29",
       "source_accessed_at": "2026-11-17",
-      "confidence": "alta"
+      "confidence": "alta",
+      "explanation_en": "Billions of people use Facebook, Instagram, or WhatsApp to stay connected with the same people who are already there — the more friends and family use one of these apps, the more valuable it becomes for each individual user, which makes it extremely difficult for a new competitor to replicate that social network from scratch.",
+      "evidence_en": "Meta reported $200,970 million in revenue in 2025, generated overwhelmingly from advertising within its family of apps.",
+      "weakening_factors_en": "Platforms like TikTok compete directly for users' attention (though not necessarily for the same 'staying connected with real friends' function), which could erode the total time people spend on Meta's apps."
     }
   ],
   "risks": [
@@ -27,7 +30,11 @@
       "source_name": "Cobertura financiera de resultados FY2025 de Meta (cifras de Reality Labs no verificadas directamente contra el 10-K)",
       "source_document_date": "2026-01-29",
       "source_accessed_at": "2026-11-17",
-      "confidence": "media"
+      "confidence": "media",
+      "explanation_en": "Reality Labs, Meta's virtual- and augmented-reality segment, continues to generate very large operating losses — approximately $19,190 million in 2025 — with the segment still nowhere near profitability.",
+      "evidence_en": "Meta's full-year 2025 earnings report documents this Reality Labs operating loss, funded entirely by the profitability of the Family of Apps advertising business.",
+      "watch_indicator_en": "Whether Reality Labs' operating loss narrows, stays flat, or keeps growing in coming years, and whether the company signals any path toward profitability for the segment.",
+      "uncertainty_en": "The exact Reality Labs revenue figure (approximately $2,210 million) and its operating loss come from secondary financial coverage, not verified directly against the 10-K in this round."
     },
     {
       "category": "rentabilidad",
@@ -39,7 +46,11 @@
       "source_name": "Cobertura financiera de la guía de capex 2026 de Meta",
       "source_document_date": "2026-01-29",
       "source_accessed_at": "2026-11-17",
-      "confidence": "media"
+      "confidence": "media",
+      "explanation_en": "Meta is sharply increasing its capital expenditures (capex) for AI infrastructure — approximately $72,200 million in 2025 (+84% year over year), with 2026 guidance of between $115,000 and $135,000 million.",
+      "evidence_en": "Meta explicitly cited 'Meta Superintelligence Labs' and core infrastructure as the reasons behind this 2026 capex guidance.",
+      "watch_indicator_en": "Whether advertising revenue growth justifies this level of investment, and how the company's consolidated operating margin evolves as depreciation from this infrastructure rises.",
+      "uncertainty_en": "The exact 2025 capex figure comes from secondary financial coverage, not verified directly against the 10-K in this round."
     },
     {
       "category": "regulacion",
@@ -51,7 +62,18 @@
       "source_name": "Hecho público ampliamente conocido sobre el entorno regulatorio de Meta — estado procesal actual no verificado en esta ronda",
       "source_document_date": null,
       "source_accessed_at": "2026-11-17",
-      "confidence": "baja"
+      "confidence": "baja",
+      "explanation_en": "Meta faces active regulatory scrutiny in the European Union (under the Digital Markets Act) and has faced antitrust litigation in the United States related to its past acquisitions of Instagram and WhatsApp.",
+      "evidence_en": "These are well-known public facts about Meta's regulatory environment — the most recent procedural status of any specific case, or a resolution date, was not verified in this round.",
+      "watch_indicator_en": "Any new resolution, penalty, or regulatory change coming from the EU or U.S. regulators.",
+      "uncertainty_en": "The exact procedural status (as of November 2026) of any specific litigation was not confirmed in this round of research."
     }
-  ]
+  ],
+  "sells_summary": "Meta Platforms gana dinero casi en su totalidad vendiendo espacio publicitario en Facebook, Instagram, WhatsApp y Messenger (Family of Apps). Un segmento separado, Reality Labs, desarrolla hardware y software de realidad virtual como los cascos Meta Quest, y reporta pérdidas operativas consistentes como apuesta de largo plazo.",
+  "customers_summary": "Anunciantes son quienes realmente le pagan, mientras miles de millones de personas usan Facebook, Instagram y WhatsApp de forma gratuita.",
+  "moat_summary": "Miles de millones de personas usan Facebook, Instagram o WhatsApp para mantenerse conectadas con las mismas personas que ya están ahí: cuantos más amigos y familiares usan una app, más valiosa se vuelve para cada usuario nuevo, difícil de replicar desde cero para un competidor. TikTok compite por el tiempo de atención, pero no reemplaza la función de mantenerse conectado con contactos reales. Meta generó $200,970 millones en ingresos en 2025, casi todos por publicidad.",
+  "sells_summary_en": "Meta Platforms makes almost all its money selling advertising space on Facebook, Instagram, WhatsApp, and Messenger (Family of Apps). A separate segment, Reality Labs, develops virtual-reality hardware and software like the Meta Quest headsets, and consistently reports operating losses as a long-term bet.",
+  "customers_summary_en": "Advertisers are the ones who actually pay, while billions of people use Facebook, Instagram, and WhatsApp for free.",
+  "moat_summary_en": "Billions of people use Facebook, Instagram, or WhatsApp to stay connected with the same people already there: the more friends and family use an app, the more valuable it becomes for each new user, hard for a competitor to replicate from scratch. TikTok competes for attention, but doesn't replace the function of staying connected with real contacts. Meta generated $200,970 million in revenue in 2025, almost all of it from advertising.",
+  "business_model_summary_en": "Meta Platforms makes almost all of its money by selling advertising space across its apps (Facebook, Instagram, WhatsApp, and Messenger — grouped together as the 'Family of Apps'). A separate segment, Reality Labs, develops virtual- and augmented-reality hardware and software (such as the Meta Quest headsets), and consistently reports large operating losses — it's a long-term bet, not yet a profitable business. In 2025 (calendar year), total revenue was approximately $200,970 million (+22% year over year)."
 }

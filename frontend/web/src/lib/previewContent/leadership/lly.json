@@ -1,0 +1,43 @@
+{
+  "ticker": "LLY",
+  "ceo": {
+    "name": "David A. Ricks",
+    "role_explanation": "David Ricks es presidente ejecutivo (CEO) de Eli Lilly desde enero de 2017 y además preside la junta directiva (Chair) desde junio de 2017, concentrando ambos roles de liderazgo de la compañía.",
+    "since": "2017-01",
+    "source_name": "Eli Lilly — página de liderazgo corporativo: https://www.lilly.com/about/leadership/david-ricks",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025",
+    "source_name": "Eli Lilly — Lilly reports third-quarter 2025 financial results y comunicados de expansión de manufactura en Indiana: https://investor.lilly.com/news-releases/news-release-details/lilly-reports-third-quarter-2025-financial-results-highlights-rd",
+    "note": "La asignación de capital de Lilly en este periodo está dominada por una expansión de manufactura sin precedentes: más de 50,000 millones de dólares comprometidos en plantas estadounidenses desde 2020, incluyendo más de 21,000 millones solo en su complejo de Lebanon, Indiana, para producir tirzepatida (Mounjaro/Zepbound). Esto representa una apuesta de capital muy concentrada en un solo mecanismo de acción molecular. Lilly también mantiene el pago de dividendos y gasto en I+D (3,470 millones de dólares en el tercer trimestre de 2025, 19.7% de los ingresos), pero esta investigación no verificó cifras consolidadas de recompra de acciones o de capex total anual desde un documento primario único."
+  },
+  "decisions": [
+    {
+      "decision": "Compromiso adicional de 4,500 millones de dólares en los sitios de Lebanon, Indiana, para ampliar la capacidad de producción del ingrediente activo de tirzepatida, elevando el total invertido en Indiana desde 2020 a más de 21,000 millones de dólares.",
+      "outcome": "La ampliación busca resolver las restricciones de oferta que han limitado el crecimiento de Mounjaro y Zepbound; el sitio relevante de Lebanon no entraría en operación plena hasta 2027, por lo que el beneficio en ingresos es futuro, no inmediato.",
+      "uncertainty": "No se verificó si la capacidad planeada será suficiente para la demanda proyectada de 2027 en adelante, ni el retorno financiero esperado de esta inversión específica.",
+      "source_name": "Eli Lilly — comunicado sobre expansión de manufactura en Indiana: https://investor.lilly.com/news-releases/news-release-details/lilly-commits-additional-45-billion-across-indiana-manufacturing"
+    },
+    {
+      "decision": "Acuerdo de precios con el gobierno de Estados Unidos (administración Trump) para medicamentos de pérdida de peso, anunciado el 6 de noviembre de 2025, que reduce precios de Zepbound para Medicare y para venta directa al consumidor a cambio de tres años de alivio arancelario y protección frente a nuevos mandatos de precios.",
+      "outcome": "Reduce el precio de lista de Zepbound en EE.UU. (299 a 449 dólares mensuales en venta directa, hasta 50 dólares mensuales para beneficiarios elegibles de Medicare a partir de abril de 2026 según lo anunciado), lo que podría presionar el ingreso por unidad a cambio de mayor volumen y protección regulatoria temporal.",
+      "uncertainty": "El acuerdo formal con HHS se firmó el 17 de febrero de 2026, varios meses después del anuncio; esta investigación no verificó si los términos definitivos coinciden exactamente con los anunciados en noviembre de 2025.",
+      "source_name": "Eli Lilly — comunicado sobre acuerdo de precios con el gobierno de EE.UU.: https://investor.lilly.com/node/53251"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Según cobertura de prensa especializada sobre el proxy statement de Lilly, la compensación total de David Ricks para el año fiscal 2025 fue de aproximadamente 36.7 millones de dólares, un incremento frente a 29.2 millones en 2024, impulsado en parte por el desempeño de la franquicia GLP-1. La misma cobertura indica que Lilly elevó el objetivo de bono anual de Ricks de 150% a 175% de su salario base 'para mantener competitividad de mercado', mientras los objetivos de bono de otros ejecutivos de alto nivel se mantuvieron en 100%. Esta investigación no leyó directamente la tabla de compensación del proxy statement (DEF 14A) de 2026 de Lilly, por lo que la cifra proviene de una fuente secundaria especializada en cobertura de gobierno corporativo, no de una lectura primaria de la tabla 'Summary Compensation' del documento.",
+    "compensation_verified": false,
+    "compensation_amount_usd": 36700000,
+    "compensation_period": "año fiscal 2025",
+    "source_name": "Fierce Pharma — Lilly rewards CEO David Ricks with $36.7M pay package for 2025, fueled by GLP-1 success: https://www.fiercepharma.com/pharma/lilly-rewards-ceo-ricks-367m-pay-package-2025",
+    "source_document_date": null,
+    "source_accessed_at": "2026-11-18"
+  },
+  "watch": [
+    "Lectura directa de la tabla de compensación 'Summary Compensation Table' en el DEF 14A de 2026 de Lilly para confirmar de forma primaria la cifra de 36.7 millones de dólares reportada por prensa especializada.",
+    "Si la capacidad de manufactura planeada (Lebanon, Indiana y otras plantas) efectivamente entra en operación en los plazos anunciados (2027 en adelante) y resuelve las restricciones de oferta.",
+    "Implementación real de los precios de Medicare/TrumpRx para Zepbound a partir de abril de 2026 frente a lo anunciado en noviembre de 2025."
+  ]
+}

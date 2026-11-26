@@ -1,0 +1,70 @@
+{
+  "ticker": "LIN",
+  "competitors": [
+    {
+      "segment": "Gases industriales (global)",
+      "rivals": ["L'Air Liquide S.A.", "Air Products and Chemicals, Inc.", "Messer Group GmbH", "Taiyo Nippon Sanso Corporation (Mitsubishi Chemical Holdings)"],
+      "note": "El 10-K de Linde identifica estos como sus competidores globales y regionales directos en gases industriales, junto con numerosas empresas pequeñas y medianas independientes que compiten a nivel local.",
+      "source_name": "Linde plc Form 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1707925/000162828026011430/lin-20251231.htm",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento por electrónica, química y energía",
+        "finding": "En el tercer trimestre de 2026, Linde reportó un aumento de ventas de 9% interanual, impulsado en parte por mayor volumen en electrónica, química y energía, y manufactura — sectores que la empresa identifica como drivers de demanda actuales de gases industriales.",
+        "figure_note": "Ventas del tercer trimestre de 2026: 9,404 millones de dólares, +9% interanual (aproximadamente 3 puntos de precio y 2 puntos de volumen).",
+        "source_document_date": "2026-10-29",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "alta"
+      },
+      {
+        "label": "Hidrógeno bajo en carbono y descarbonización",
+        "finding": "Linde describe en su 10-K un portafolio de tecnologías para producir hidrógeno bajo en carbono a partir de combustibles fósiles, además de hidrógeno 'verde' (renovable) por electrólisis. Su negocio de Ingeniería cubre toda la cadena de valor de producción, licuefacción y almacenamiento de hidrógeno, posicionándose como proveedor para la transición energética.",
+        "figure_note": "No se reporta en el 10-K una cifra única de mercado potencial para hidrógeno; se describe como área de crecimiento cualitativo.",
+        "source_document_date": "2026-02-25",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Air Products and Chemicals, Inc.",
+      "evidence": "Ambas empresas compiten como los dos mayores productores de gases industriales a nivel global y ambas han anunciado grandes proyectos de hidrógeno de bajo carbono como área de inversión de capital.",
+      "caveat": "Esta investigación no incluyó los reportes financieros de Air Products, por lo que no se puede comparar directamente márgenes o backlog de proyectos entre ambas empresas con una fuente primaria verificada de Air Products.",
+      "source_name": "Linde plc Form 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1707925/000162828026011430/lin-20251231.htm",
+      "confidence": "baja"
+    },
+    {
+      "rival": "L'Air Liquide S.A.",
+      "evidence": "Air Liquide es, junto con Linde, una de las dos empresas de gases industriales con verdadera escala global; el 10-K de Linde la cita como competidor directo en todos sus segmentos geográficos principales.",
+      "caveat": "No se consultaron los reportes financieros de Air Liquide (empresa francesa que reporta bajo normas distintas a SEC) en esta investigación acotada, por lo que no hay comparación cuantitativa directa de márgenes.",
+      "source_name": "Linde plc Form 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1707925/000162828026011430/lin-20251231.htm",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Inversión creciente en la economía del hidrógeno y descarbonización industrial",
+      "what_it_means": "Gobiernos e industrias pesadas (energía, química, metales) están impulsando proyectos de hidrógeno bajo en carbono y captura de carbono como parte de estrategias de descarbonización.",
+      "effect_on_company": "Linde reporta un backlog de grandes proyectos en construcción de aproximadamente 7,300 millones de dólares al cierre de 2025, parte del cual está ligado a estos proyectos; esto puede sostener crecimiento de capex e ingresos futuros si los proyectos se completan a tiempo y en presupuesto.",
+      "is_prediction": true,
+      "source_name": "Linde plc Form 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1707925/000162828026011430/lin-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "change": "Regulación de emisiones de gases de efecto invernadero cada vez más incierta",
+      "what_it_means": "Nuevas leyes climáticas en distintas jurisdicciones podrían aumentar costos de cumplimiento para toda la industria de gases industriales, pero también podrían crear demanda adicional de tecnologías de captura de carbono e hidrógeno limpio que Linde ya ofrece.",
+      "effect_on_company": "Linde reconoce en su propio 10-K que enfrenta un entorno regulatorio climático 'altamente incierto' y que no puede predecir completamente cómo afectará a sus mercados.",
+      "is_prediction": true,
+      "source_name": "Linde plc Form 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1707925/000162828026011430/lin-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Evolución del backlog de grandes proyectos (hidrógeno, descarbonización) y si se completan dentro de presupuesto y plazo.",
+    "Si la regulación climática en EE.UU./UE termina siendo un viento de cola (más demanda de tecnología limpia) o un viento en contra (más costos de cumplimiento) para Linde."
+  ]
+}

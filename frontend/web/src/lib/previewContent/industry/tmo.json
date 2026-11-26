@@ -1,0 +1,77 @@
+{
+  "ticker": "TMO",
+  "competitors": [
+    {
+      "segment": "Instrumentos analíticos y de ciencias de la vida",
+      "rivals": ["Danaher Corporation", "Agilent Technologies, Inc.", "Waters Corporation"],
+      "note": "El 10-K FY2024 de Thermo Fisher describe el entorno competitivo de forma general ('agresiva y capaz competencia' de fabricantes, distribuidores y proveedores de servicios) sin nombrar competidores específicos en el texto revisado en esta investigación. Danaher, Agilent y Waters son competidores ampliamente reconocidos en instrumentos de ciencias de la vida y cromatografía/espectrometría, con reportes públicos propios ante la SEC, pero esta lista se basa en conocimiento general de la industria y no en una enumeración textual del 10-K de Thermo Fisher.",
+      "source_name": "Thermo Fisher Scientific Inc. Form 10-K FY2024 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/97745/000009774525000010/tmo-20241231.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Manufactura y desarrollo por contrato (CDMO/CRO)",
+      "rivals": ["Lonza Group AG", "Catalent (adquirida por Novo Holdings en 2024)", "ICON plc", "IQVIA Holdings Inc."],
+      "note": "El negocio de Laboratory Products and Biopharma Services de Thermo Fisher (marcas Patheon y PPD) compite con otras CDMO/CRO grandes. Esta lista también se basa en conocimiento general de la industria, no en una enumeración explícita del 10-K revisado.",
+      "source_name": "Thermo Fisher Scientific Inc. Form 10-K FY2024 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/97745/000009774525000010/tmo-20241231.htm",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Recuperación moderada del crecimiento orgánico en 2025",
+        "finding": "Los ingresos del tercer trimestre de 2025 de Thermo Fisher crecieron 5% interanual a 11,120 millones de dólares, con un crecimiento orgánico de 3%, tras varios años de crecimiento orgánico más débil asociado a la normalización pos-pandemia del gasto en biotecnología y farmacéutica.",
+        "figure_note": "Ingresos Q3 2025: 11,120 millones de dólares (vs. 10,600 millones en Q3 2024); margen operativo ajustado de 23.3% (vs. 22.3% en Q3 2024).",
+        "source_document_date": "2025-10-22",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "alta"
+      },
+      {
+        "label": "Margen por segmento como indicador de demanda diferenciada",
+        "finding": "En el tercer trimestre de 2025, el segmento de Life Sciences Solutions (reactivos e instrumentos para investigación biológica) creció cerca de 8% con expansión de margen (37.4% vs. 35.4% un año antes), mientras que Analytical Instruments mostró crecimiento más moderado (~5%) con contracción de margen (22.6% vs. 24.9%), lo que sugiere una recuperación desigual entre segmentos dentro de la misma empresa.",
+        "figure_note": "Cifras de segmento tomadas directamente del comunicado de resultados Q3 2025.",
+        "source_document_date": "2025-10-22",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Danaher Corporation",
+      "evidence": "Ambas empresas compiten en instrumentos y consumibles de ciencias de la vida y diagnóstico, y ambas han crecido históricamente mediante adquisiciones frecuentes en el sector.",
+      "caveat": "Esta investigación acotada no incluyó los reportes financieros de Danaher, por lo que no se puede comparar directamente ingresos, márgenes o cuota de mercado entre ambas empresas con una fuente primaria verificada de Danaher.",
+      "source_name": "Thermo Fisher Scientific Inc. Form 10-K FY2024 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/97745/000009774525000010/tmo-20241231.htm",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Agilent Technologies, Inc.",
+      "evidence": "Agilent compite directamente en cromatografía y espectrometría de masas, un área central del segmento Analytical Instruments de Thermo Fisher.",
+      "caveat": "No se consultaron los reportes financieros de Agilent en esta investigación, por lo que no hay comparación cuantitativa directa de márgenes o cuota de mercado en este análisis.",
+      "source_name": "Thermo Fisher Scientific Inc. Form 10-K FY2024 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/97745/000009774525000010/tmo-20241231.htm",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Normalización pos-pandemia del gasto en investigación biotecnológica y farmacéutica tras el auge de 2020-2022, con señales de recuperación moderada durante 2025.",
+      "what_it_means": "Tras años de crecimiento débil o plano en ingresos orgánicos (2023-2024) asociados a menor financiamiento de biotecnología y a la normalización de la demanda relacionada con COVID-19, Thermo Fisher reportó una mejora secuencial de su crecimiento orgánico a 3% en el tercer trimestre de 2025.",
+      "effect_on_company": "Si la tendencia de recuperación se mantiene, podría sostener el crecimiento de ingresos de los segmentos más ligados a investigación biofarmacéutica (Life Sciences Solutions y Laboratory Products and Biopharma Services); si se revierte, el crecimiento orgánico podría volver a desacelerarse.",
+      "is_prediction": true,
+      "source_name": "Thermo Fisher Scientific Inc. Form 8-K / comunicado de resultados Q3 2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/97745/000009774525000150/q32025earnings8kex99_1.htm",
+      "confidence": "media"
+    },
+    {
+      "change": "Tensión comercial y regulatoria entre EE.UU. y China (aranceles, controles de exportación, posibles requisitos de preferencia por proveedores locales chinos).",
+      "what_it_means": "El 10-K FY2024 de Thermo Fisher reconoce como riesgo general los aranceles de EE.UU. sobre importaciones chinas, aranceles chinos sobre bienes estadounidenses, y cambios en licencias de importación/exportación, sin cuantificar en el texto revisado qué porcentaje de ingresos proviene de China.",
+      "effect_on_company": "Un endurecimiento de estas políticas comerciales podría afectar tanto las ventas de Thermo Fisher en China como su cadena de suministro; no se encontró en esta investigación una cifra verificada y actual de exposición a ingresos en China, por lo que el efecto cuantitativo específico es incierto y no debe presentarse como un hecho numérico.",
+      "is_prediction": true,
+      "source_name": "Thermo Fisher Scientific Inc. Form 10-K FY2024 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/97745/000009774525000010/tmo-20241231.htm",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "Si el crecimiento orgánico de ingresos continúa recuperándose o si la mejora del Q3 2025 fue temporal.",
+    "Evolución de la política comercial EE.UU.-China y si Thermo Fisher divulga en el futuro una cifra explícita de exposición de ingresos a China."
+  ]
+}

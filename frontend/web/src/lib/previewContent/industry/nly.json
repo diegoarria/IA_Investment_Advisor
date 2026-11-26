@@ -1,0 +1,70 @@
+{
+  "ticker": "NLY",
+  "competitors": [
+    {
+      "segment": "REIT hipotecarios enfocados en Agency MBS",
+      "rivals": ["AGNC Investment Corp", "Dynex Capital", "ARMOUR Residential REIT"],
+      "note": "Son los competidores más directos y comparables: todos financian carteras de bonos hipotecarios garantizados por agencias (Fannie Mae/Freddie Mac/Ginnie Mae) con repos de corto plazo, cubiertos con derivados. No proviene de una lista explícita del propio 10-K de Annaly (que no suele nombrar competidores individuales como lo haría una empresa operativa), sino de que son los REIT hipotecarios de Agency MBS más grandes y seguidos por el mercado.",
+      "source_name": "Comunicados de resultados Q3 2026 de AGNC Investment Corp y Dynex Capital (fuentes secundarias de cobertura de resultados, no 10-K de Annaly): https://www.quiverquant.com/news/AGNC+Posts+%241.36+Billion+Third-Quarter+Net+Loss+as+Book+Value+Falls",
+      "confidence": "media"
+    },
+    {
+      "segment": "Crédito residencial y MSR (segmentos más pequeños de Annaly)",
+      "rivals": ["Two Harbors Investment Corp", "PennyMac Mortgage Investment Trust"],
+      "note": "Competidores parciales en los segmentos de crédito residencial no garantizado y derechos de servicio hipotecario (MSR), que en Annaly son más pequeños que el segmento de Agency MBS. No se verificó en esta investigación una comparación financiera directa con estos nombres para 2026.",
+      "source_name": "No verificado contra un documento primario específico — presentado como contexto sectorial de baja confianza.",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Entorno de tasas y oferta de MBS de agencia en 2026",
+        "finding": "El sector de REIT hipotecarios de agencia operó en 2026 en un entorno de alta volatilidad de tasas de interés: la Reserva Federal recortó tasas en septiembre, octubre y diciembre de 2025, y las expectativas de recortes adicionales en 2026 fluctuaron durante el año (llegando a considerarse incluso una posible subida de tasas en algún punto). Según comentario sectorial de AGNC, la oferta neta esperada de MBS de agencia para 2026 era de aproximadamente $200 mil millones, y con la reducción del balance de la Reserva Federal, el sector privado tendría que absorber cerca de $400 mil millones de MBS de agencia en el año.",
+        "figure_note": "Cifras de comentario de mercado de un competidor (AGNC), no de un documento primario de Annaly; la información más reciente encontrada data de abril de 2026, por lo que puede estar desactualizada frente a la situación en noviembre de 2026.",
+        "source_document_date": "2026-04-01",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "media"
+      },
+      {
+        "label": "Volatilidad de spreads de MBS de agencia frente al Tesoro",
+        "finding": "Los spreads de los MBS de agencia frente al bono del Tesoro a 10 años terminaron 2025 en aproximadamente 89 puntos base, se ensancharon en marzo de 2026 por un aumento de la volatilidad de tasas, y luego se comprimieron de nuevo en abril al bajar esa volatilidad. Este spread es, en esencia, el 'margen bruto' que capturan los REIT hipotecarios de agencia como Annaly antes de costos de financiamiento y cobertura.",
+        "figure_note": "No se encontró en esta investigación un nivel de spread verificado y fechado posterior a abril de 2026.",
+        "source_document_date": "2026-04-01",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "AGNC Investment Corp",
+      "evidence": "En el tercer trimestre de 2026, ambas empresas sufrieron caídas significativas de valor en libros por acción: Annaly cayó de $20.15 a $17.86 (~-11%), mientras que el valor en libros tangible de AGNC cayó de $8.58 a $7.13 (-16.9%), con un retorno económico sobre capital tangible de -12.7% ese trimestre. El apalancamiento de ambas también subió de forma similar: el de Annaly (GAAP) de 7.4x a 8.0x, y el de AGNC (at-risk) de 7.4x a 7.9x.",
+      "caveat": "Annaly y AGNC usan métricas de apalancamiento y valor en libros definidas de forma distinta (GAAP vs. 'tangible at-risk'), por lo que la comparación numérica directa tiene limitaciones; además ambas cifras provienen de comunicados de resultados de cada empresa, no de un análisis comparativo de terceros que normalice las métricas.",
+      "source_name": "Comunicado de resultados Q3 2026 de Annaly: https://www.sec.gov/Archives/edgar/data/0001043219/000104321926000077/a2026q3nlyex991.htm ; Comunicado de resultados Q3 2026 de AGNC Investment Corp (cobertura secundaria): https://www.quiverquant.com/news/AGNC+Posts+%241.36+Billion+Third-Quarter+Net+Loss+as+Book+Value+Falls",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Volatilidad persistente en la trayectoria de tasas de interés de la Reserva Federal durante 2026, con expectativas de recortes que subieron y bajaron varias veces en el año.",
+      "what_it_means": "Para un REIT hipotecario como Annaly, cuyo valor en libros depende directamente de las tasas de interés y cuyo costo de financiamiento es de muy corto plazo, esta volatilidad se traduce en fluctuaciones más marcadas del valor en libros por acción trimestre a trimestre, incluso si la estrategia de inversión no cambia.",
+      "effect_on_company": "Annaly reportó una caída de 11% en su valor en libros por acción en el tercer trimestre de 2026, que su propio CEO atribuyó explícitamente a 'un período desafiante para los mercados de renta fija'.",
+      "is_prediction": false,
+      "source_name": "Comunicado de resultados Q3 2026 de Annaly: https://www.sec.gov/Archives/edgar/data/0001043219/000104321926000077/a2026q3nlyex991.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "La Reserva Federal continúa reduciendo su propio balance de MBS de agencia ('runoff'), obligando al sector privado (REIT hipotecarios, bancos, inversionistas institucionales) a absorber más oferta neta de estos bonos.",
+      "what_it_means": "Más oferta de MBS de agencia disponible para que el sector privado compre puede, en teoría, mantener los spreads más atractivos (más rendimiento disponible) para compradores como Annaly, pero también depende de que haya suficiente demanda privada para absorberla sin que los precios se deterioren.",
+      "effect_on_company": "No se verificó en esta investigación un efecto específico y cuantificado de este fenómeno sobre los resultados de Annaly en 2026 más allá del comentario sectorial general; se presenta como un factor estructural a vigilar, no como un resultado ya confirmado para la empresa.",
+      "is_prediction": true,
+      "source_name": "Comentario sectorial de AGNC Investment Corp ('Monthly Macro Monitor', abril 2026): https://agnc.com/monthly-macro-monitor-april-2026/",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "La evolución de las tasas de interés y de la política de la Reserva Federal, que afecta directamente el valor en libros y el costo de financiamiento de Annaly.",
+    "Los spreads de los MBS de agencia frente al Tesoro, como indicador del margen bruto disponible para todo el sector de REIT hipotecarios."
+  ]
+}

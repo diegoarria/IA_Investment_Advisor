@@ -39,6 +39,7 @@ import type { ReactNode } from "react";
 import { Fragment } from "react";
 import { Swords, BarChart3, Shield, Sparkles, Eye } from "lucide-react";
 import { GlowCard, IconSquare, GOLD } from "@/components/subvaluadas/radarUi";
+import StockAvatar from "@/components/StockAvatar";
 import { ExpandRow, SourceLinks } from "@/components/subvaluadas/ResumenPreview";
 import { PhaseJumpMenu, JourneyBottomNav } from "@/components/subvaluadas/JourneyNav";
 import { fmtPrice } from "@/lib/types/stock";
@@ -72,10 +73,25 @@ interface IndustryContent {
     cloud?: { finding: string; figure_note: string; source_document_date: string | null; source_accessed_at: string; confidence: "alta" | "media" | "baja" };
     advertising?: { finding: string; figure_note: string; source_document_date: string | null; source_accessed_at: string; confidence: "alta" | "media" | "baja" };
     note?: string;
-    distinction_note: string;
+    // Optional, 2026-11-18: the real Cohorte-2 research (MSFT/AMZN/V/META/
+    // MELI) never produced this field, and it also uses a THIRD real shape
+    // — a single, ticker-specific category key (`payments`, `latam_ecommerce`,
+    // etc., not just `cloud`/`advertising`) — normalized generically at
+    // render time below instead of hardcoding more named keys.
+    distinction_note?: string;
+    // Index signature so the generic single-category fallback (any key
+    // other than findings/note/distinction_note) type-checks without
+    // widening every other field to `unknown`.
+    [category: string]: unknown;
   };
   competitive_strength: {
-    rival: string;
+    // `rival` is the Cohorte-1/GOOGL field name; the real Cohorte-2
+    // research (MSFT/AMZN/V/META/MELI) used `vs` for the exact same real
+    // fact instead — normalized at render time (`mainRival.rival ?? vs`),
+    // 2026-11-18. Before this fix, every Cohorte-2 ticker literally
+    // rendered the text "Frente a undefined".
+    rival?: string;
+    vs?: string;
     evidence: string;
     caveat: string;
     source_name: string;
@@ -186,8 +202,8 @@ function RivalEvidenceBox({ rival, evidence, caveat }: { rival: string; evidence
 }
 
 export function EntenderIndustriaPreview({
-  data, industry,
-}: { data: FullCompanyDiagnosticData; industry: IndustryContent | null }) {
+  data, industry, basePath = "/subvaluadas/resumen-preview",
+}: { data: FullCompanyDiagnosticData; industry: IndustryContent | null; basePath?: string }) {
   if (!industry) {
     return (
       <GlowCard>
@@ -199,27 +215,34 @@ export function EntenderIndustriaPreview({
     );
   }
 
-  const mainRival = industry.competitive_strength[0];
-  const secondRival = industry.competitive_strength[1];
+  const mainRivalRaw = industry.competitive_strength[0];
+  const secondRivalRaw = industry.competitive_strength[1];
+  const mainRival = mainRivalRaw ? { ...mainRivalRaw, rival: mainRivalRaw.rival ?? mainRivalRaw.vs ?? "" } : null;
+  const secondRival = secondRivalRaw ? { ...secondRivalRaw, rival: secondRivalRaw.rival ?? secondRivalRaw.vs ?? "" } : null;
   const shift = industry.industry_shifts[0];
 
+  const isDevPreview = basePath === "/subvaluadas/resumen-preview";
   return (
-    <div className="max-w-[760px] mx-auto pb-10">
-      <div
-        className="rounded-xl px-3.5 py-2.5 mb-4 text-[13.5px] font-bold text-center"
-        style={{ background: "rgba(212,162,76,0.12)", border: "1px dashed rgba(212,162,76,0.5)", color: "#D4A24C" }}
-      >
-        Prototipo interno — Radar 2.0, Fase 4 de 7, no visible para usuarios reales.
-      </div>
+    <div className="max-w-[1180px] mx-auto pb-10">
+      {isDevPreview && (
+        <div
+          className="rounded-xl px-3.5 py-2.5 mb-4 text-[13.5px] font-bold text-center"
+          style={{ background: "rgba(212,162,76,0.12)", border: "1px dashed rgba(212,162,76,0.5)", color: "#D4A24C" }}
+        >
+          Prototipo interno — Radar 2.0, Fase 4 de 7, no visible para usuarios reales.
+        </div>
+      )}
 
       <div className="flex items-center justify-between gap-4 mb-2">
-        <a href={`/subvaluadas/resumen-preview/${data.ticker}/conocer-liderazgo`} className="text-[14.5px] font-bold" style={{ color: "var(--sub)" }}>
+        <a href={`${basePath}/${data.ticker}/conocer-liderazgo`} className="text-[14.5px] font-bold" style={{ color: "var(--sub)" }}>
           ← Conocer a quienes dirigen
         </a>
-        <PhaseJumpMenu ticker={data.ticker} phase={4} />
+        <PhaseJumpMenu ticker={data.ticker} phase={4} basePath={basePath} />
       </div>
       <div className="flex items-center gap-3.5 mb-8">
-        <IconSquare size={48}><span className="text-lg font-black" style={{ color: "var(--text)" }}>{data.ticker.slice(0, 2)}</span></IconSquare>
+        <div className="p-1 rounded-2xl shrink-0" style={{ background: "#C97B632e", border: "1px solid #C97B6355" }}>
+          <StockAvatar ticker={data.ticker} px={48} />
+        </div>
         <div className="min-w-0">
           <p className="text-[26px] font-black tracking-tight" style={{ color: "var(--text)" }}>Entender la industria</p>
           <p className="text-[14.5px]" style={{ color: "var(--sub)" }}>
@@ -230,7 +253,7 @@ export function EntenderIndustriaPreview({
       </div>
 
       <div className="space-y-6">
-        <div className="grid gap-6 md:grid-cols-2 items-stretch">
+        <div className="grid gap-6 md:grid-cols-2 items-start">
           {/* A. ¿Contra quién compite? */}
           <Nivel1Block
             icon={<Swords className="w-4 h-4" style={{ color: GOLD }} />}
@@ -256,11 +279,23 @@ export function EntenderIndustriaPreview({
              so the render never special-cases a ticker. */}
           {(() => {
             const mg = industry.market_growth;
+            const KNOWN_META_KEYS = new Set(["findings", "cloud", "advertising", "note", "distinction_note"]);
+            // Generic fallback, 2026-11-18: the real Cohorte-2 research
+            // (MSFT/AMZN/V/META/MELI) uses a THIRD shape — one single,
+            // ticker-specific category key (`payments`, `latam_ecommerce`,
+            // etc.) instead of the fixed `cloud`/`advertising` pair. Any
+            // object-valued key with a real `finding` string is treated as
+            // one more category, labeled from its own key name — never a
+            // fabricated label.
+            const genericCategories = Object.entries(mg)
+              .filter(([key, val]) => !KNOWN_META_KEYS.has(key) && val && typeof val === "object" && "finding" in (val as Record<string, unknown>))
+              .map(([key, val]) => ({ label: key.replace(/_/g, " "), ...(val as { finding: string; figure_note: string }) }));
             const findings =
               mg.findings ??
               [
                 mg.cloud ? { label: "Mercado de nube", ...mg.cloud } : null,
                 mg.advertising ? { label: "Mercado publicitario", ...mg.advertising } : null,
+                ...genericCategories,
               ].filter((f): f is NonNullable<typeof f> => f != null);
             const lead = findings[0];
             if (!lead) return null;
@@ -271,10 +306,12 @@ export function EntenderIndustriaPreview({
                 title="¿Está creciendo su mercado?"
                 idea={lead.finding}
                 visual={
-                  <div className="rounded-2xl p-3.5" style={{ background: "rgba(91,155,213,0.08)", border: "1px solid rgba(91,155,213,0.3)" }}>
-                    <p className="text-[12px] font-black uppercase tracking-wide mb-1" style={{ color: BLOCK_BLUE }}>Importante</p>
-                    <p className="text-[12.5px] leading-5" style={{ color: "var(--text)" }}>{mg.distinction_note}</p>
-                  </div>
+                  mg.distinction_note ? (
+                    <div className="rounded-2xl p-3.5" style={{ background: "rgba(91,155,213,0.08)", border: "1px solid rgba(91,155,213,0.3)" }}>
+                      <p className="text-[12px] font-black uppercase tracking-wide mb-1" style={{ color: BLOCK_BLUE }}>Importante</p>
+                      <p className="text-[12.5px] leading-5" style={{ color: "var(--text)" }}>{mg.distinction_note}</p>
+                    </div>
+                  ) : undefined
                 }
                 expand={
                   <div className="space-y-3">
@@ -292,7 +329,7 @@ export function EntenderIndustriaPreview({
           })()}
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 items-stretch">
+        <div className="grid gap-6 md:grid-cols-2 items-start">
           {/* C. ¿Qué tan fuerte es frente a sus competidores? */}
           {mainRival && (
             <Nivel1Block
@@ -361,17 +398,7 @@ export function EntenderIndustriaPreview({
         )}
       </div>
 
-      <div className="mt-6 text-center">
-        <p className="text-[14.5px]" style={{ color: "var(--sub)" }}>
-          →{" "}
-          <a href={`/subvaluadas/resumen-preview/${data.ticker}/entender-valuacion`} className="font-bold" style={{ color: GOLD }}>
-            Fase 5: Entender la valuación
-          </a>
-          . Fases 6-7 (riesgos a vigilar, mi tesis) todavía no están integradas a este recorrido guiado.
-        </p>
-      </div>
-
-      <JourneyBottomNav ticker={data.ticker} phase={4} />
+      <JourneyBottomNav ticker={data.ticker} phase={4} basePath={basePath} />
     </div>
   );
 }

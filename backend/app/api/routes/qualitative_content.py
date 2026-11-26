@@ -71,6 +71,32 @@ async def get_qualitative_content(ticker: str):
     return content
 
 
+@router.get("/{ticker}/admin-latest")
+async def get_latest_for_admin(ticker: str, user: dict = Depends(get_current_user)):
+    """Admin-only read of the latest version (draft/reviewed/published,
+    whatever it is) for one ticker — lets an admin actually see the
+    content they're about to approve in /admin/qualitative-review before
+    clicking. Unlike the public GET above, this is never cached and never
+    filtered to published+current."""
+    _require_admin(user)
+    row = await qcs.get_latest_version_for_admin(ticker)
+    if row is None:
+        return None
+    return {
+        "ticker": row.get("ticker"),
+        "version": row.get("version"),
+        "review_status": row.get("review_status"),
+        "is_current": row.get("is_current"),
+        "business_model_summary": row.get("business_model_summary"),
+        "moat": row.get("moat") or [],
+        "risks": row.get("risks") or [],
+        "leadership": row.get("leadership"),
+        "industry": row.get("industry"),
+        "last_updated_at": row.get("last_updated_at"),
+        "updated_by": row.get("updated_by"),
+    }
+
+
 @router.post("/draft")
 async def create_draft(payload: DraftRequest, user: dict = Depends(get_current_user)):
     _require_admin(user)

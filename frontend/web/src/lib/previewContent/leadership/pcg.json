@@ -1,0 +1,42 @@
+{
+  "ticker": "PCG",
+  "ceo": {
+    "name": "Patti Poppe",
+    "role_explanation": "Patti Poppe es presidenta y directora ejecutiva (CEO) de PG&E Corporation, la matriz de la utility. Se incorporó a la compañía en enero de 2021, tras la salida de PG&E de su proceso de bancarrota, con el mandato explícito de reconstruir la seguridad y la confianza de la empresa tras los incendios forestales. Efectivo el 1 de enero de 2026, PG&E separó el rol operativo: Sumeet Singh pasó a ser director ejecutivo de la subsidiaria operativa Pacific Gas and Electric Company, mientras Poppe mantiene la supervisión del equipo de liderazgo más amplio y su rol como CEO de la matriz PG&E Corporation.",
+    "since": "2021-01-01",
+    "source_name": "PG&E Corporation, comunicado 'Announce Changes in Team Structures Part of Positioning Company to Better Serve Customers and Hometowns' y cobertura relacionada: https://www.barchart.com/story/news/36667019/pge-corporation-utility-subsidiary-pacific-gas-and-electric-company-announce-changes-in-team-structures-part-of-positioning-company-to-better-serve-customers-and-hometowns",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025-2030 (plan de 5 años) / 2026 (guía de EPS reafirmada)",
+    "source_name": "PG&E Corporation, comunicados de resultados y llamadas de resultados 2025-2026: https://www.barchart.com/story/news/177253/pge-corporation-reports-solid-2025-results-tightens-2026-earnings-guidance ; https://www.fool.com/earnings/call-transcripts/2026/04/23/pge-pcg-q1-2026-earnings-call-transcript/",
+    "note": "PG&E destina una proporción muy alta de su capital a dos prioridades ligadas entre sí: (1) el programa de endurecimiento de la red contra incendios forestales (soterramiento de líneas, postes reforzados, cables cubiertos), con meta de superar 1,900 millas soterradas y 2,000 millas de postes reforzados/cables cubiertos para fines de 2027, y planes de solicitar 5,000 millas adicionales de endurecimiento para 2028-2037; y (2) inversión general en la red regulada, dentro de un plan de capital de 73,000 millones de USD a cinco años (hasta 2030) que la compañía dice puede financiar sin emitir nuevas acciones. Es importante entender el contexto: PG&E suspendió por completo su dividendo común en diciembre de 2017 debido a la creciente responsabilidad por incendios forestales, y no lo reinstauró hasta noviembre de 2023 (en apenas 1 centavo por acción, subiendo gradualmente a 0.05 USD por acción para 2026) — un nivel muy por debajo de lo que pagaba antes de la crisis. Durante la bancarrota y los años posteriores, la compañía también emitió grandes cantidades de acciones nuevas para financiar tanto el gasto de capital como los costos derivados de la responsabilidad por incendios (incluyendo el pago en acciones al Fire Victim Trust como parte del acuerdo de salida del Capítulo 11 en 2020). En conjunto, esto refleja una asignación de capital condicionada todavía por el legado de la crisis de incendios, más que una utility con un historial de dividendos estable y creciente desde hace décadas."
+  },
+  "decisions": [
+    {
+      "decision": "Separación del rol de CEO entre la matriz (PG&E Corporation, bajo Patti Poppe) y la subsidiaria operativa (Pacific Gas and Electric Company, bajo Sumeet Singh), efectiva el 1 de enero de 2026, como parte de un reposicionamiento de la estructura de liderazgo para 'servir mejor a los clientes y comunidades'.",
+      "outcome": "Singh asumió como CEO de la utility operativa; Poppe mantiene la supervisión del equipo de liderazgo ampliado y continúa como CEO de PG&E Corporation.",
+      "uncertainty": "No se verificó en esta investigación el detalle completo de cómo se dividen las responsabilidades operativas y estratégicas entre ambos roles hacia adelante.",
+      "source_name": "PG&E Corporation, comunicado sobre cambios en la estructura de liderazgo: https://www.tdworld.com/utility-business/news/55339940/pge-announces-leadership-changes-to-strengthen-local-focus-and-energy-delivery"
+    },
+    {
+      "decision": "Compromiso público de mantener las tarifas residenciales combinadas (bundled) planas en 2027 frente a 2025, y de haber reducido en 23% las tarifas residenciales combinadas desde 2024 para los clientes más vulnerables, según reportes de resultados de 2026.",
+      "outcome": "Guía de utilidad por acción (EPS) no-GAAP ajustada reafirmada para 2026 en un rango de 1.64 a 1.66 USD por acción, según los comunicados del segundo trimestre de 2026.",
+      "uncertainty": "Son metas y guía declaradas por la propia administración; su cumplimiento final depende de decisiones regulatorias de la CPUC y de la ejecución del plan de inversión.",
+      "source_name": "PG&E Corporation, comunicado de resultados del primer trimestre de 2026: https://finviz.com/news/346960/pge-corporation-reports-first-quarter-2026-results-on-track-to-deliver-solid-2026-bundled-residential-electric-rates-now-down-23-since-2024-for-most-vulnerable-customers"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Según cobertura del proxy statement conjunto 2026 de PG&E Corporation y Pacific Gas and Electric Company (DEF 14A, con fecha de reunión de accionistas del 21 de mayo de 2026), la compañía describe su programa de compensación ejecutiva como fuertemente ponderado hacia métricas de seguridad y resultados para el cliente, tanto en el incentivo de corto plazo como en el de largo plazo. Una fuente agregadora (no verificada directamente contra el texto completo del proxy) reporta que el pago del incentivo de corto plazo fue 139% del objetivo con base en métricas certificadas. Dado el historial de incendios forestales de la compañía, que la seguridad sea un componente explícito de la compensación ejecutiva es un detalle relevante para evaluar el alineamiento de incentivos, pero esta investigación no pudo confirmar el desglose exacto de ponderaciones (qué porcentaje depende de métricas de seguridad/incendios específicamente) directamente del texto del proxy.",
+    "compensation_verified": false,
+    "compensation_period": "Año fiscal 2025",
+    "source_name": "PG&E Corporation / Pacific Gas and Electric Company, Proxy Statement conjunto 2026 (DEF 14A): https://s21.q4cdn.com/673114418/files/doc_financials/2026/ar/2026-PGE-Proxy-Statement.pdf",
+    "source_document_date": "2026-04-09",
+    "source_accessed_at": "2026-11-19"
+  },
+  "watch": [
+    "Resultado y términos de decisiones pendientes de la CPUC sobre casos de tarifa de PG&E.",
+    "Avance real (millas soterradas/reforzadas) del programa de endurecimiento de la red frente a las metas declaradas para 2027 y 2028-2037.",
+    "Cualquier nuevo incidente de incendio atribuido a equipo de PG&E y su efecto sobre la certificación de seguridad bajo AB 1054/SB 254."
+  ]
+}

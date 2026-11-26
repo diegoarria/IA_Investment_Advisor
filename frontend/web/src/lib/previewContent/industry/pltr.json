@@ -1,0 +1,78 @@
+{
+  "ticker": "PLTR",
+  "competitors": [
+    {
+      "segment": "Plataformas de datos e inteligencia artificial para empresas (sector comercial)",
+      "rivals": ["Snowflake", "Databricks", "Microsoft Fabric"],
+      "note": "Snowflake y Databricks compiten sobre todo en la capa de almacenamiento y procesamiento de datos, y ambas han lanzado herramientas de IA generativa propias (por ejemplo, Snowflake lanzó 'Cortex' como respuesta directa a AIP de Palantir) para conectar modelos de lenguaje con los datos de sus clientes. Microsoft compite con Fabric, su propia plataforma de datos integrada a su ecosistema de nube (Azure). La diferencia que señalan varias coberturas de la industria es que Palantir se enfoca más en flujos de trabajo operativos de misión crítica (la 'Ontología' conectada a decisiones reales), mientras que estos rivales suelen competir más en flexibilidad de precios y facilidad de integración con la infraestructura tecnológica ya existente del cliente.",
+      "source_name": "Coberturas periodísticas y de análisis de la industria tecnológica sobre competidores de Palantir, consultadas en esta investigación (no son documentos primarios de las empresas involucradas; calidad de fuente variable)",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Software e inteligencia artificial para gobierno, defensa e inteligencia de EE.UU.",
+      "rivals": ["C3.ai", "Microsoft (nube de gobierno / contrato JWCC)", "IBM (watsonx)"],
+      "note": "C3.ai es señalado por varias coberturas como el competidor más directo en el nicho de defensa, aunque con un modelo distinto: vende aplicaciones de IA ya construidas para un problema específico (por ejemplo, predicción de fallas de aeronaves para la Fuerza Aérea de EE.UU.) en lugar de una plataforma configurable como Foundry u Gotham. Microsoft compite por su participación en el contrato conjunto de nube de guerra (Joint Warfighting Cloud Capability, JWCC) del Departamento de Defensa de EE.UU., e IBM con su plataforma de IA watsonx. Contratistas tradicionales como Booz Allen y SAIC también compiten por trabajo federal de IA, a veces implementando herramientas de otros proveedores en lugar de tecnología propia.",
+      "source_name": "Coberturas periodísticas y de análisis de la industria tecnológica sobre competidores de Palantir, consultadas en esta investigación (no son documentos primarios de las empresas involucradas; calidad de fuente variable)",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento acelerado de los ingresos comerciales de EE.UU. frente al de gobierno",
+        "finding": "En el tercer trimestre de 2026, el ingreso comercial de EE.UU. de Palantir creció 148% interanual (a $984 millones de dólares) y superó por primera vez en la historia de la empresa al ingreso de gobierno de EE.UU., que creció 96% interanual (a $953 millones de dólares) en el mismo trimestre. Esto sugiere que la demanda del sector privado por este tipo de plataformas de datos e IA está creciendo más rápido que la del sector de gobierno, al menos en el caso específico de Palantir.",
+        "figure_note": "148% (comercial EE.UU.) vs. 96% (gobierno EE.UU.), ambos interanual, tercer trimestre de 2026 frente al tercer trimestre de 2025.",
+        "source_document_date": "2026-11-02",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento del valor restante de contratos comerciales de EE.UU. (RDV)",
+        "finding": "El valor restante de contratos (remaining deal value, una medida de contratos firmados pero cuyo ingreso aún no se ha reconocido) del segmento comercial de EE.UU. creció 79% interanual, alcanzando $6,517 millones de dólares al cierre del tercer trimestre de 2026. Esto es una señal de que la demanda comercial no solo creció en el trimestre reportado, sino que ya está comprometida contractualmente para trimestres futuros.",
+        "figure_note": "$6,517 millones de dólares, +79% interanual, al 30 de septiembre de 2026.",
+        "source_document_date": "2026-11-02",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Snowflake",
+      "evidence": "Snowflake lanzó 'Cortex', una herramienta de IA generativa totalmente administrada que conecta modelos de IA directamente con los datos ya almacenados en Snowflake, en lo que varias coberturas de la industria describen como una respuesta directa a AIP de Palantir. Esto sugiere que Snowflake ve a Palantir como un competidor relevante en el espacio de IA aplicada a datos empresariales.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa (participación de mercado, tasa de adopción, o cifras de ingresos específicas de cada producto) entre AIP y Cortex; la evidencia es cualitativa y proviene de coberturas periodísticas, no de los documentos primarios de ambas empresas.",
+      "source_name": "Coberturas periodísticas y de análisis de la industria tecnológica, consultadas en esta investigación (fuente secundaria, no primaria)",
+      "confidence": "baja"
+    },
+    {
+      "rival": "C3.ai",
+      "evidence": "C3.ai es descrito por varias coberturas como el competidor más cercano de Palantir en el nicho específico de aplicaciones de IA para defensa, con contratos reportados para predecir fallas de aeronaves para la Fuerza Aérea de EE.UU. Sin embargo, esas mismas coberturas señalan que los ingresos de C3.ai cayeron de forma importante en un periodo reciente, lo que podría indicar una posición competitiva más débil frente a Palantir en ese nicho, aunque no se verificó esto de forma independiente con los reportes financieros de C3.ai en esta investigación.",
+      "caveat": "Esta evidencia proviene de coberturas de la industria, no de una comparación directa y verificada entre los estados financieros de ambas empresas; se recomienda verificar los resultados financieros de C3.ai directamente antes de sacar conclusiones sobre su posición competitiva relativa.",
+      "source_name": "Coberturas periodísticas y de análisis de la industria tecnológica, consultadas en esta investigación (fuente secundaria, no primaria)",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Las certificaciones de seguridad de gobierno (FedRAMP, y los niveles de autorización de impacto IL2 a IL6) se están volviendo un requisito cada vez más central para vender software de IA a agencias de gobierno de EE.UU.",
+      "what_it_means": "Las empresas de software que quieran vender a gobierno necesitan invertir años y recursos significativos en obtener y mantener estas certificaciones, lo que eleva la barrera de entrada para competidores nuevos en ese segmento específico.",
+      "effect_on_company": "Palantir ya cuenta con estas autorizaciones según su propio 10-K de 2025, lo que le permite seguir vendiendo a clientes de gobierno sin tener que obtenerlas desde cero, aunque el mismo documento advierte que mantenerlas no está garantizado de forma permanente.",
+      "is_prediction": false,
+      "source_name": "Palantir Technologies Inc. - Form 10-K FY2025: https://www.sec.gov/Archives/edgar/data/1321655/000132165526000011/pltr-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Adopción creciente de plataformas de IA 'agéntica' (agentes de IA que ejecutan tareas dentro de los flujos de trabajo de una organización, no solo chatbots de preguntas y respuestas) por parte de empresas privadas, más allá del uso inicial de IA generativa para generar texto o resúmenes.",
+      "what_it_means": "Si esta tendencia se mantiene, las empresas de software que puedan conectar modelos de IA directamente con los datos y las operaciones reales de sus clientes (en lugar de ofrecer solo una interfaz de chat aislada) podrían captar una porción mayor del gasto empresarial en IA.",
+      "effect_on_company": "El crecimiento de 148% interanual en ingresos comerciales de EE.UU. de Palantir en el tercer trimestre de 2026 es consistente con esta tendencia, aunque no se puede atribuir ese crecimiento únicamente a la adopción de IA agéntica frente a otros factores (como la expansión general del negocio de Foundry) con la información revisada en esta investigación.",
+      "is_prediction": true,
+      "source_name": "Interpretación basada en los resultados trimestrales de Palantir y en coberturas de la industria sobre tendencias de adopción de IA empresarial (fuente secundaria, no un pronóstico oficial de un tercero específico verificado en esta investigación)",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si el ingreso comercial de EE.UU. sigue creciendo más rápido que el de gobierno en los próximos trimestres, lo que confirmaría un cambio estructural en la mezcla de ingresos de Palantir.",
+    "Cualquier cambio regulatorio o presupuestario del gobierno de EE.UU. (cierres de gobierno, resoluciones continuas, cambios de prioridades de defensa) que afecte el segmento de gobierno, que sigue representando más de la mitad de los ingresos anuales de la empresa.",
+    "Si competidores como Snowflake, Databricks o Microsoft logran ganar tracción medible frente a Foundry/AIP en el segmento comercial, algo que esta investigación no pudo cuantificar con fuentes primarias."
+  ]
+}

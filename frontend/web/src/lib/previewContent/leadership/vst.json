@@ -1,0 +1,48 @@
+{
+  "ticker": "VST",
+  "ceo": {
+    "name": "James A. (Jim) Burke",
+    "role_explanation": "Jim Burke es Presidente y Director Ejecutivo (CEO) de Vistra desde el 1 de agosto de 2022. Previamente fue Presidente y Director Financiero (CFO) desde diciembre de 2020 y Vicepresidente Ejecutivo y Director de Operaciones (COO) desde octubre de 2016. Antes de Vistra, fue Vicepresidente Ejecutivo de Energy Future Holdings Corp. desde febrero de 2013 y Presidente y CEO de TXU Energy desde agosto de 2005, por lo que acumula aproximadamente 20 años en distintos puestos de liderazgo senior relacionados con la empresa y sus predecesoras.",
+    "since": "2022-08-01",
+    "source_name": "Vistra Corp. 2026 Definitive Proxy Statement (DEF 14A), presentado el 18 de marzo de 2026: https://www.sec.gov/Archives/edgar/data/1692819/000119312525057930/d880503ddef14a.htm",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025",
+    "source_name": "Vistra Reports Fourth Quarter and Full-Year 2025 Results (comunicado oficial, 26 de febrero de 2026): https://investor.vistracorp.com/2026-02-26-Vistra-Reports-Fourth-Quarter-and-Full-Year-2025-Results",
+    "note": "En 2025, Vistra destinó capital a tres frentes principales: (1) recompra de acciones, con $1,028 millones recomprados durante el año y aproximadamente $5,900 millones recomprados de forma acumulada desde noviembre de 2021 — la empresa indicó que le quedaban cerca de $1,800 millones de autorización pendiente, que espera completar hacia finales de 2027; (2) dividendos, con $306 millones pagados a accionistas comunes y $192 millones a accionistas preferentes en 2025; y (3) crecimiento vía adquisiciones e inversión en generación, incluyendo la adquisición de un portafolio de gas de 2,600 MW de Lotus Infrastructure Partners (cerrada en noviembre de 2025, con un pago neto en efectivo de $1,140 millones) y el anuncio de la adquisición de Cogentrix Energy (~5,500 MW de gas, cerrada el 30 de octubre de 2026, ya fuera del año fiscal 2025). La empresa también sigue invirtiendo en baterías de almacenamiento y solar (por ejemplo, el proyecto solar Oak Hill de 200 MW) como parte de su diversificación de generación. En enero de 2026, Vistra Operations emitió $2,250 millones en notas senior garantizadas, en parte para refinanciar deuda y financiar estas inversiones."
+  },
+  "decisions": [
+    {
+      "decision": "Adquisición de Cogentrix Energy, anunciada y cerrada el 30 de octubre de 2026, que añade aproximadamente 5,500 MW de generación a gas natural, incluyendo activos en ERCOT, PJM e ISO New England.",
+      "outcome": "El precio neto de compra fue de aproximadamente $4,000 millones. La empresa incorporó esta capacidad a su guía inicial de EBITDA ajustado para 2027 (entre $7,700 millones y $8,500 millones), junto con el contrato de energía nuclear con Meta en la planta Perry.",
+      "uncertainty": "Al momento de esta investigación la adquisición acababa de cerrar (30 de octubre de 2026), por lo que no hay todavía resultados operativos reportados que muestren el desempeño real de estos activos bajo la administración de Vistra.",
+      "source_name": "Cobertura de resultados del tercer trimestre de 2026 de Vistra (comunicado del 6 de noviembre de 2026, vía cobertura secundaria de Finviz/FourWeekMBA) y Form 10-Q de Vistra para el periodo terminado el 30 de septiembre de 2026: https://www.sec.gov/Archives/edgar/data/0001692819/000169281926000025/vistra-20260930.htm"
+    },
+    {
+      "decision": "Firma de contratos de compra de energía (PPA) de 20 años con clientes de centros de datos: con Meta (más de 2,600 MW vinculados a plantas nucleares de Vistra en PJM) y con Amazon Web Services (hasta 1,200 MW en la planta nuclear Comanche Peak, más un PPA separado para el proyecto solar Oak Hill de 200 MW).",
+      "outcome": "Estos contratos de largo plazo buscan asegurar ingresos más estables y vinculados al crecimiento de la demanda eléctrica de centros de datos de inteligencia artificial, en contraste con la volatilidad típica de la venta de electricidad en el mercado mayorista.",
+      "uncertainty": "No se verificó en esta ronda qué porcentaje de los ingresos o del EBITDA total de Vistra representan actualmente estos contratos, ni los términos de precio específicos (que suelen ser confidenciales en este tipo de acuerdos).",
+      "source_name": "Vistra Reports Fourth Quarter and Full-Year 2025 Results (comunicado oficial, 26 de febrero de 2026): https://investor.vistracorp.com/2026-02-26-Vistra-Reports-Fourth-Quarter-and-Full-Year-2025-Results"
+    },
+    {
+      "decision": "Continuación del programa de recompra de acciones, con aproximadamente $5,900 millones recomprados de forma acumulada desde noviembre de 2021 hasta finales de 2025, reduciendo las acciones en circulación en aproximadamente 30% frente al nivel de noviembre de 2021.",
+      "outcome": "Las acciones en circulación eran de aproximadamente 337 millones al 18 de febrero de 2026. La empresa indicó que esperaba completar la autorización de recompra restante (~$1,800 millones) hacia finales de 2027.",
+      "uncertainty": "Un programa de recompras de esta magnitud reduce la caja disponible para otros usos (como pago de deuda o inversión adicional en generación); no se evaluó en esta ronda si este nivel de recompra es sostenible si los precios de electricidad en ERCOT bajan de forma prolongada.",
+      "source_name": "Vistra Reports Fourth Quarter and Full-Year 2025 Results (comunicado oficial, 26 de febrero de 2026): https://investor.vistracorp.com/2026-02-26-Vistra-Reports-Fourth-Quarter-and-Full-Year-2025-Results"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Según el proxy statement (DEF 14A) de 2026, que describe la compensación correspondiente al año fiscal 2024, el incentivo anual en efectivo de Jim Burke (Executive Annual Incentive Plan) se calcula con una tarjeta de puntuación (scorecard) ponderada así: EBITDA ajustado (25%), Flujo de caja libre ajustado antes de crecimiento/Adjusted FCFbG (25%), Costo total (10%), Índice de operación de generación (20%), Índice de operación minorista (10%) e Índice ESG (10%, evaluado de forma cualitativa, incluyendo reducción de emisiones y avances frente a metas basadas en ciencia). Para 2024, el objetivo de este incentivo fue de $1,857,602 (140% del salario base) y el monto efectivamente otorgado fue de $3,159,039, tras un payout corporativo de 154.6% antes de modificadores individuales. El incentivo de largo plazo (LTI) de 2024 tuvo un valor objetivo de $7,000,000, compuesto en 65% por unidades de acciones por desempeño (PSU) — ligadas 100% al Flujo de caja libre ajustado por acción acumulado 2024-2026, con un modificador de TSR relativo de entre 0.75x y 1.25x, tope de pago de 200% del objetivo, y tope de 100% si el TSR absoluto es negativo — y 35% por unidades de acciones restringidas (RSU). La empresa también aplica una política de recuperación (clawback) sobre los incentivos basados en desempeño. No se identificó un componente de compensación ligado explícitamente a métricas de seguridad operativa dentro del scorecard revisado en esta ronda.",
+    "compensation_verified": false,
+    "compensation_period": "Año fiscal 2024 (datos del incentivo anual y de largo plazo); el monto total de la tabla de compensación resumida (Summary Compensation Table) del proxy no se leyó de forma completa en esta ronda",
+    "source_name": "Vistra Corp. 2026 Definitive Proxy Statement (DEF 14A), presentado el 18 de marzo de 2026: https://www.sec.gov/Archives/edgar/data/1692819/000119312525057930/d880503ddef14a.htm",
+    "source_document_date": "2026-03-18",
+    "source_accessed_at": "2026-11-19"
+  },
+  "watch": [
+    "Si Vistra divulga en futuros reportes qué porcentaje de sus ingresos o EBITDA proviene de los contratos de largo plazo con clientes de centros de datos (Meta, AWS), y si firma acuerdos similares con clientes adicionales.",
+    "Evolución de la deuda total y el gasto por intereses de Vistra tras la integración de la adquisición de Cogentrix Energy (cerrada el 30 de octubre de 2026) y la emisión de $2,250 millones en notas senior de enero de 2026.",
+    "Si el ritmo de recompra de acciones (aproximadamente $1,028 millones en 2025) se mantiene sin afectar la capacidad de la empresa para pagar deuda o invertir en nueva generación, especialmente si los precios de electricidad en ERCOT bajan."
+  ]
+}

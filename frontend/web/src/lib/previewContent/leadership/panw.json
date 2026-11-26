@@ -1,0 +1,49 @@
+{
+  "ticker": "PANW",
+  "ceo": {
+    "name": "Nikesh Arora",
+    "role_explanation": "Es el presidente del consejo de administración (Chairman) y director ejecutivo (CEO) de Palo Alto Networks, el puesto de mayor responsabilidad ejecutiva de la compañía. Antes de llegar a Palo Alto Networks, Arora fue director de operaciones (COO) de SoftBank Group y, previamente, ocupó cargos directivos en Google, incluyendo el de director de negocios (Chief Business Officer).",
+    "since": "2018-06",
+    "source_name": "Palo Alto Networks - Circular de poder (DEF 14A) para la junta de accionistas del 8 de diciembre de 2026, presentada ante la SEC el 27 de octubre de 2026 (biografía del CEO, página 51)",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (año fiscal terminado el 31 de julio de 2026)",
+    "source_name": "Palo Alto Networks - Formulario 10-K para el año fiscal terminado el 31 de julio de 2026, presentado ante la SEC el 10 de septiembre de 2026",
+    "note": "Palo Alto Networks no paga dividendos a sus accionistas; el 10-K indica explícitamente que la compañía no espera pagar dividendos en el futuro previsible. En lugar de dividendos, la compañía destina parte de su efectivo a recomprar acciones propias: en febrero de 2019 su consejo de administración autorizó un programa de recompra de 1,000 millones de dólares, que se ha ampliado con el tiempo hasta una autorización total de 5,100 millones de dólares. Durante el año fiscal 2026, la compañía recompró 7 millones de acciones por un total de 1,000 millones de dólares (a un precio promedio ponderado de 147.70 dólares por acción); al cierre del año fiscal 2026 quedaban 1,000 millones de dólares disponibles bajo la autorización vigente, cuya fecha de vencimiento se extendió hasta el 31 de diciembre de 2026. La decisión de capital más grande del año fue el cierre de la adquisición de CyberArk (seguridad de identidad), anunciada el 30 de julio de 2025, que la compañía describió como la mayor adquisición de su historia y que añadió aproximadamente 4,223 empleados. No se verificó en esta investigación el monto exacto en dólares pagado por la adquisición de CyberArk."
+  },
+  "decisions": [
+    {
+      "decision": "Anuncio y cierre de la adquisición de CyberArk Software Ltd. (seguridad de identidad), anunciada el 30 de julio de 2025 y descrita por la compañía como la mayor adquisición en su historia.",
+      "outcome": "La adquisición incorporó aproximadamente 4,223 empleados a Palo Alto Networks, elevando el total de personal de 16,068 (cierre del año fiscal 2025) a 21,921 (cierre del año fiscal 2026). La compañía señala la integración de identidad como parte de su estrategia de platformization, pero no se verificó en esta investigación el impacto financiero específico y aislado de CyberArk dentro de los resultados consolidados.",
+      "uncertainty": "No se verificó el monto exacto de la transacción ni un desglose financiero separado del negocio de CyberArk dentro de los resultados consolidados del año fiscal 2026.",
+      "source_name": "Palo Alto Networks - Formulario 10-K para el año fiscal terminado el 31 de julio de 2026, presentado ante la SEC el 10 de septiembre de 2026"
+    },
+    {
+      "decision": "Anuncio de la intención de adquirir Applied Compute, una compañía de post-entrenamiento e inferencia de modelos de IA de pesos abiertos, en un acuerdo pagado en acciones, anunciado el 18 de noviembre de 2026 (dos días antes de esta investigación).",
+      "outcome": "Transacción recién anunciada, no cerrada al momento de esta investigación; no hay resultado verificable todavía. La compañía espera que la adquisición acelere la adopción de IA empresarial segura por parte de sus clientes.",
+      "uncertainty": "Alta: no se verificó el valor exacto del acuerdo (una cifra de aproximadamente 4,500 millones de dólares aparece solo en cobertura periodística secundaria, no en un documento primario de la SEC revisado en esta investigación) ni la fecha de cierre esperada más allá de la guía general de 'tercer trimestre fiscal' reportada por prensa especializada.",
+      "source_name": "Palo Alto Networks - Comunicado de resultados del primer trimestre fiscal 2027, presentado ante la SEC como anexo 99.1 de un Formulario 8-K el 18 de noviembre de 2026"
+    },
+    {
+      "decision": "Rediseño del programa de compensación de incentivos de largo plazo (PSUs) del CEO para el año fiscal 2026, tras una votación de 'say-on-pay' de los accionistas en la que solo el 46% apoyó el paquete de compensación del año anterior.",
+      "outcome": "El consejo de administración (a través de su Comité de Compensación y Personas) aumentó el umbral de desempeño relativo de retorno accionario (rTSR) requerido y aumentó las metas de desempeño de NGS ARR necesarias para alcanzar el pago máximo; la compensación total reportada del CEO para el año fiscal 2026 bajó a 80,270,519 dólares desde 99,736,336 dólares en el año fiscal 2025, una reducción de aproximadamente 19.5%.",
+      "uncertainty": "No se verificó en esta investigación el detalle completo de todos los cambios al programa de incentivos más allá de lo citado en la sección de Compensación Ejecutiva del proxy; los recortes responden a presión de accionistas, pero la compensación sigue siendo muy alta en términos absolutos.",
+      "source_name": "Palo Alto Networks - Circular de poder (DEF 14A) para la junta de accionistas del 8 de diciembre de 2026, presentada ante la SEC el 27 de octubre de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "La Tabla de Compensación Resumida (Summary Compensation Table) del proxy de 2026 muestra que el salario base de Nikesh Arora se mantuvo fijo en 1,000,000 de dólares en los años fiscales 2024, 2025 y 2026, mientras que la gran mayoría de su compensación total viene de premios en acciones (Stock Awards), que representaron 75,937,806 dólares de los 80,270,519 dólares totales reportados para el año fiscal 2026 (es decir, más del 94% del total). El proxy explica que una parte considerable de esa cifra de 'Stock Awards' no refleja un aumento real en la cantidad de acciones otorgadas ese año, sino un efecto contable: bajo las reglas de contabilidad (ASC Topic 718), el valor de ciertas unidades de acciones con desempeño (PSUs) otorgadas en años anteriores (2024 y 2025) debe reconocerse en el año en que el consejo aprueba las metas de desempeño correspondientes, y como el precio de la acción de Palo Alto Networks subió mucho desde que esos premios se otorgaron originalmente, el valor contable reportado en 2026 resultó varias veces mayor al valor de otorgamiento original. El pago en efectivo ligado a desempeño (Non-Equity Incentive Plan Compensation) fue de 1,000,000 de dólares en el año fiscal 2026, frente a una meta ('target') de 1,000,000 de dólares según la tabla de otorgamientos basados en planes (Grants of Plan-Based Awards), lo que indica un cumplimiento de metas en el nivel objetivo, ni por encima ni por debajo. La compañía redujo la compensación total del CEO en el año fiscal 2026 tras una votación de 'say-on-pay' en la que solo 46% de los accionistas apoyó el paquete del año anterior.",
+    "compensation_verified": true,
+    "compensation_amount_usd": 80270519,
+    "compensation_period": "Año fiscal 2026 (terminado el 31 de julio de 2026) — cifra literal de la columna 'Total' de la Fiscal 2026 Summary Compensation Table para Nikesh Arora, Chief Executive Officer",
+    "source_name": "Palo Alto Networks - Circular de poder (DEF 14A) para la junta de accionistas del 8 de diciembre de 2026, presentada ante la SEC el 27 de octubre de 2026 (sección 'Fiscal 2026 Summary Compensation Table', página 106)",
+    "source_document_date": "2026-10-27",
+    "source_accessed_at": "2026-11-20"
+  },
+  "watch": [
+    "Si la integración de CyberArk sigue generando sinergias visibles en el ARR de seguridad de identidad, o si surgen problemas de integración no anticipados.",
+    "El avance y cierre (o no) de la adquisición anunciada de Applied Compute, y el detalle exacto de sus términos una vez que se publique un Formulario 8-K más detallado o el acuerdo de fusión.",
+    "Si el nuevo diseño del programa de incentivos de largo plazo del CEO (con metas de desempeño más exigentes) logra elevar el apoyo de los accionistas en la próxima votación de 'say-on-pay', dado que el apoyo cayó a 46% en el ciclo anterior."
+  ]
+}

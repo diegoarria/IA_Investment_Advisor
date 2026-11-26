@@ -1,0 +1,63 @@
+{
+  "ticker": "SO",
+  "competitors": [
+    {
+      "segment": "Utilities eléctricas reguladas de gran escala en el sureste/sur de EE.UU.",
+      "rivals": ["Duke Energy", "Dominion Energy", "NextEra Energy (vía Florida Power & Light)"],
+      "note": "Estas empresas operan modelos similares: holdings con varias utilities eléctricas reguladas estado por estado, expuestas a riesgos regulatorios comparables y, en los últimos años, a la misma ola de demanda adicional por centros de datos en sus respectivas regiones. No compiten directamente por los mismos clientes dentro del territorio de servicio de Southern Company (son monopolios regionales, no rivales por cliente final), pero sí compiten por capital de inversores y, en el caso de NextEra, también tiene un negocio de energías renovables competitivo comparable a Southern Power.",
+      "source_name": "Comparación basada en la estructura corporativa pública conocida de cada holding (Duke Energy, Dominion Energy, NextEra Energy) — no se abrió un documento primario específico de cada competidor en esta ronda.",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de demanda eléctrica en Georgia impulsado por centros de datos",
+        "finding": "Georgia Power presentó ante el regulador estatal un Plan Integrado de Recursos (IRP) 2025 que proyecta un crecimiento de carga muy superior al de planes anteriores — del orden de varios miles de megavatios adicionales hacia finales de esta década — y atribuye aproximadamente el 80% de ese crecimiento esperado a nuevos centros de datos. La propia compañía ha señalado compromisos de compra de energía con decenas de instalaciones de centros de datos.",
+        "figure_note": "La cifra de '80% del crecimiento atribuible a centros de datos' y los rangos de megavatios proyectados provienen de cobertura periodística sobre el IRP 2025 (Renewable Energy World, AJC, WABE), no de una lectura directa del propio filing del IRP ante la Comisión de Servicios Públicos de Georgia.",
+        "source_document_date": null,
+        "source_accessed_at": "2026-11-19",
+        "confidence": "media"
+      },
+      {
+        "label": "El propio regulador cuestiona la magnitud del pronóstico",
+        "finding": "El personal de la Comisión de Servicios Públicos de Georgia (PSC staff) y consultores externos han cuestionado públicamente si el pronóstico de crecimiento de demanda de Georgia Power está sesgado hacia mostrar una realización de carga más temprana y en mayor cantidad de la que probablemente ocurrirá, aunque el propio personal regulador también proyecta un crecimiento significativo, solo de menor magnitud.",
+        "figure_note": "Esto indica que el crecimiento de demanda por centros de datos es una tendencia real y reconocida por ambas partes, pero su magnitud exacta sigue siendo disputada entre la empresa y su regulador — debe tratarse como proyección en disputa, no como hecho consumado.",
+        "source_document_date": null,
+        "source_accessed_at": "2026-11-19",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Duke Energy",
+      "evidence": "Ambas son holdings de utilities reguladas de gran escala concentradas en el sureste de EE.UU., enfrentan presiones similares de inversión de capital por el envejecimiento de infraestructura y el crecimiento de demanda ligado a centros de datos, y ambas dependen de la aprobación de múltiples reguladores estatales para recuperar sus inversiones.",
+      "caveat": "No se realizó en esta ronda una comparación cuantitativa directa (ROE regulatorio, costo de capital, tamaño de la base de activos) entre Southern Company y Duke Energy; la comparación aquí es estructural/cualitativa, no financiera.",
+      "source_name": "Comparación cualitativa basada en la estructura corporativa pública de ambas empresas — no se abrió un documento primario de Duke Energy en esta ronda.",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La demanda eléctrica en EE.UU., y en particular en el sureste, está creciendo a un ritmo que no se veía en décadas, impulsada significativamente por el consumo de energía de centros de datos para inteligencia artificial.",
+      "what_it_means": "Las utilities reguladas como las filiales de Southern Company podrían necesitar invertir más capital en nueva generación y en la red de transmisión/distribución para atender esa demanda, lo cual —si es aprobado por el regulador— puede traducirse en una base de activos regulada más grande sobre la cual gana su retorno.",
+      "effect_on_company": "Un crecimiento de demanda real y sostenido beneficiaría a Georgia Power en particular, pero el riesgo es que parte del pronóstico no se materialice como proyecta la empresa (ver el cuestionamiento del propio regulador), dejando inversión hecha sobre una demanda que no llegó al ritmo esperado.",
+      "is_prediction": true,
+      "source_name": "Cobertura de Renewable Energy World / AJC / WABE sobre el IRP 2025 de Georgia Power",
+      "confidence": "media"
+    },
+    {
+      "change": "La experiencia de Vogtle —sobrecostos y retrasos masivos frente al presupuesto y cronograma original— se ha convertido en un caso de referencia nacional sobre los riesgos de construir nueva capacidad nuclear en EE.UU.",
+      "what_it_means": "Esto no es una predicción sino un hecho ya ocurrido: la industria nuclear estadounidense y los reguladores estatales ahora evalúan cualquier futuro proyecto nuclear nuevo con mucha mayor cautela, dado el precedente de Vogtle.",
+      "effect_on_company": "Para Southern Company, significa que es poco probable que la empresa o sus reguladores aprueben fácilmente otro proyecto nuclear nuevo de gran escala en el corto/mediano plazo, incluso si la demanda de electricidad libre de carbono sigue creciendo.",
+      "is_prediction": false,
+      "source_name": "Associated Press vía Fox News/Barchart, cobertura de la finalización de Vogtle Unit 4 (abril 2024)",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Si los próximos filings del IRP de Georgia Power ante el regulador estatal confirman o reducen la magnitud del crecimiento de demanda atribuido a centros de datos.",
+    "Si Southern Power logra renovar o reemplazar sus contratos mayoristas de largo plazo en términos similares a medida que vencen, dado que ese segmento no tiene la protección de tarifa regulada."
+  ]
+}

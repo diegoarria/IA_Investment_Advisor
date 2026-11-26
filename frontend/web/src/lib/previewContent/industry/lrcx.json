@@ -1,0 +1,70 @@
+{
+  "ticker": "LRCX",
+  "competitors": [
+    {
+      "segment": "Equipo de deposition, etch y clean para fabricación de semiconductores",
+      "rivals": ["Applied Materials", "Tokyo Electron", "Hitachi", "ASM International"],
+      "note": "Lam Research y estos competidores fabrican equipo que realiza funciones similares (depositar capas delgadas de material, grabar patrones, limpiar residuos) para los mismos clientes finales (fabricantes de memoria y foundries). Cada uno tiende a tener fortalezas relativas en distintas aplicaciones o nodos tecnológicos específicos, y una vez que un cliente califica el equipo de un proveedor para una aplicación concreta, normalmente se queda con ese proveedor para esa aplicación por un tiempo largo.",
+      "source_name": "Lam Research Corporation - Form 10-K fiscal 2026, Item 1 (Competencia), SEC EDGAR: https://www.sec.gov/Archives/edgar/data/0000707549/000070754926000037/lrcx-20260628.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Equipo de deposition/etch para clientes asiáticos específicos (regional)",
+      "rivals": ["Wonik IPS", "Screen Holdings", "Semes"],
+      "note": "Estos competidores, nombrados explícitamente en el 10-K de Lam junto a los anteriores, tienen presencia relevante sobre todo en mercados asiáticos (Corea, Japón) donde también operan clientes grandes de Lam como Samsung y SK hynix.",
+      "source_name": "Lam Research Corporation - Form 10-K fiscal 2026, Item 1 (Competencia), SEC EDGAR: https://www.sec.gov/Archives/edgar/data/0000707549/000070754926000037/lrcx-20260628.htm",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos impulsado por demanda de inteligencia artificial",
+        "finding": "Los ingresos de Lam Research crecieron 26.0% en el año fiscal 2026 (de 18,435.6 a 23,232.7 millones de dólares) y aproximadamente 54% interanual en el primer trimestre del año fiscal 2027 (terminado el 27 de septiembre de 2026, con ingresos de 8,219.4 millones de dólares frente a cerca de 5.3 mil millones en el mismo trimestre del año anterior). La compañía atribuye este crecimiento principalmente a la mayor inversión de sus clientes en capacidad para producir chips de memoria y de cómputo usados en infraestructura de inteligencia artificial.",
+        "figure_note": "Ingresos FY2026: 23,232.7 millones de dólares (+26.0% interanual). Ingresos primer trimestre FY2027: 8,219.4 millones de dólares (+~54% interanual, cálculo propio a partir de cifras reportadas).",
+        "source_document_date": "2026-10-21",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "alta"
+      },
+      {
+        "label": "Concentración geográfica cambiante de la demanda de equipo",
+        "finding": "La proporción de ingresos de Lam proveniente de clientes en China ha variado de forma importante: 42% en el año fiscal 2024, 34% en el año fiscal 2025, 34% en el año fiscal 2026 (cifras anuales), y subió a 35% en el trimestre más reciente reportado (terminado el 27 de septiembre de 2026), con la propia compañía anticipando una caída marcada de esa proporción en el trimestre siguiente debido a clientes domésticos chinos. Esto ilustra cómo la demanda de equipo de fabricación de semiconductores (a diferencia de la demanda final de chips) puede moverse de forma abrupta entre regiones según decisiones de inversión de capital de cada fabricante, no según cuántos chips se venden en esa región.",
+        "figure_note": "China: 42% (FY2024) → 34% (FY2025) → 34% (FY2026) → 35% (trimestre terminado 27-sep-2026, con caída esperada en el trimestre siguiente).",
+        "source_document_date": "2026-08-07",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Applied Materials / Tokyo Electron",
+      "evidence": "El 10-K de Lam describe que la compañía cree estar 'en una posición fuerte' por su liderazgo y experiencia en los mercados de deposition, etch y clean, apoyada en su base instalada amplia y su inversión en I+D (2,375.9 millones de dólares en el año fiscal 2026). No se encontró en esta investigación una comparación cuantitativa directa de participación de mercado o márgenes entre Lam y Applied Materials o Tokyo Electron específicamente.",
+      "caveat": "Esta es la propia descripción de Lam sobre su posición competitiva, tomada de su 10-K; no es una comparación independiente verificada contra los resultados financieros o de participación de mercado de sus competidores en esta pasada de investigación acotada.",
+      "source_name": "Lam Research Corporation - Form 10-K fiscal 2026, SEC EDGAR: https://www.sec.gov/Archives/edgar/data/0000707549/000070754926000037/lrcx-20260628.htm",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La demanda de equipo de fabricación de semiconductores se ha vuelto cada vez más dependiente de la construcción de infraestructura para inteligencia artificial (chips de memoria avanzada y de cómputo), en lugar de depender principalmente de la demanda tradicional de electrónicos de consumo (celulares, laptops, autos).",
+      "what_it_means": "Cuando las empresas que construyen centros de datos de IA deciden invertir más (o menos) en nueva capacidad de producción de chips, eso se traduce rápidamente en más (o menos) pedidos de máquinas a empresas como Lam Research, incluso antes de que se sepa cuántos chips finales de IA se van a vender o usar.",
+      "effect_on_company": "Lam Research reportó su crecimiento de ingresos más fuerte en años recientes (26% en el año fiscal 2026, ~54% interanual en el primer trimestre del año fiscal 2027) y lo atribuyó explícitamente a esta demanda relacionada con IA.",
+      "is_prediction": false,
+      "source_name": "Lam Research Corporation - comunicado de resultados del trimestre terminado el 27 de septiembre de 2026 (21 de octubre de 2026)",
+      "confidence": "alta"
+    },
+    {
+      "change": "Los controles de exportación de Estados Unidos hacia China han limitado qué equipo y repuestos puede vender Lam Research a ciertos clientes chinos, mientras que la proporción de ingresos de Lam proveniente de China ha fluctuado fuertemente entre trimestres y años.",
+      "what_it_means": "Las reglas de exportación no solo afectan si Lam puede vender a un cliente específico en China, sino que según el propio 10-K de la compañía, pueden dar ventaja a competidores no estadounidenses que no están sujetos a las mismas restricciones, cambiando el mapa competitivo regional de la industria con el tiempo.",
+      "effect_on_company": "La proporción de ingresos de Lam proveniente de China pasó de 42% en el año fiscal 2024 a 34%-35% en los periodos más recientes reportados, y la compañía misma anticipa una caída adicional marcada en el trimestre que termina en diciembre de 2026, impulsada por clientes domésticos chinos.",
+      "is_prediction": true,
+      "source_name": "Lam Research Corporation - Form 10-K fiscal 2026, SEC EDGAR: https://www.sec.gov/Archives/edgar/data/0000707549/000070754926000037/lrcx-20260628.htm; comunicado de resultados del trimestre terminado el 27 de septiembre de 2026 (21 de octubre de 2026)",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Si el crecimiento de ingresos ligado a IA se mantiene en los próximos trimestres o si los fabricantes de chips moderan su gasto de capital una vez que consideren tener suficiente capacidad instalada.",
+    "La evolución de la proporción de ingresos proveniente de China, dado que la propia compañía anticipa una caída marcada en el corto plazo, y cualquier cambio adicional en controles de exportación de EE.UU. o de China."
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "ticker": "COF",
+  "competitors": [
+    {
+      "segment": "Emisores grandes de tarjetas de crédito en EE.UU.",
+      "rivals": ["JPMorgan Chase", "American Express", "Citigroup", "Synchrony Financial"],
+      "note": "Capital One compite con otros grandes bancos y emisores especializados por clientes de tarjeta de crédito, usando marketing agresivo, programas de recompensas y modelos de análisis de datos para decidir a quién prestar. A diferencia de Capital One (que tradicionalmente dependía de Visa/Mastercard), American Express siempre ha operado su propia red de pagos, lo cual es el modelo que Capital One busca replicar parcialmente ahora con Discover.",
+      "source_name": "Clasificación de la industria ampliamente documentada en coberturas financieras del sector de tarjetas de crédito de EE.UU. (no se profundizó con una fuente primaria específica en esta investigación acotada)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Redes de pago (card networks)",
+      "rivals": ["Visa", "Mastercard", "American Express"],
+      "note": "Tras cerrar la compra de Discover el 18 de mayo de 2025, Capital One pasó de ser solo cliente de las redes Visa y Mastercard (pagándoles comisión por procesar transacciones) a ser también dueña de una red propia, Discover Network, compitiendo directamente -aunque todavía con mucho menor aceptación entre comercios- contra esas tres redes establecidas.",
+      "source_name": "Capital One Financial Corp - Form 10-K fiscal 2025 (SEC EDGAR, CIK 0000927628): https://www.sec.gov/Archives/edgar/data/927628/000092762826000024/cof-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Banca de consumo tradicional (depósitos, préstamos de auto)",
+      "rivals": ["Bank of America", "Wells Fargo", "Ally Financial"],
+      "note": "En su negocio de banca de consumo (depósitos y préstamos de auto, segmento 'Consumer Banking'), Capital One compite con bancos tradicionales grandes y con prestamistas de auto especializados; este segmento generó 10,400 millones de dólares de ingresos en 2025, considerablemente menor que el negocio de tarjetas de crédito.",
+      "source_name": "Capital One Financial Corp - Comunicado de resultados cuarto trimestre 2025: https://investor.capitalone.com/news-releases/news-release-details/capital-one-reports-fourth-quarter-2025-net-income-21-billion-or",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos tras la adquisición de Discover",
+        "finding": "Los ingresos netos totales de Capital One subieron 37% en 2025, a 53,400 millones de dólares, impulsados en gran parte por la incorporación de los ingresos de Discover desde el cierre de la adquisición el 18 de mayo de 2025; el segmento de tarjetas de crédito (Credit Card) por sí solo generó 39,600 millones de dólares de ingresos en el año.",
+        "figure_note": "El crecimiento de 37% refleja en gran medida la consolidación de Discover a mitad de año, no necesariamente crecimiento orgánico comparable del negocio original de Capital One.",
+        "source_document_date": "2026-01-20",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "alta"
+      },
+      {
+        "label": "Migración de tarjetas de débito a la red Discover",
+        "finding": "Desde mediados de 2025, Capital One ha estado reemplazando más de 25 millones de tarjetas de débito que antes operaban en la red Mastercard para que operen en la red Discover, con finalización esperada durante 2026, según cobertura de prensa especializada en pagos.",
+        "figure_note": "La cifra de 25 millones de tarjetas y el plazo de finalización provienen de cobertura periodística (cardrates.com, bankingdive.com), no de un comunicado oficial de Capital One con cronograma exacto.",
+        "source_document_date": "2026-11-01",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "American Express",
+      "evidence": "American Express ha operado su propia red de pagos durante décadas, lo que le ha permitido capturar tanto los ingresos de intereses de sus tarjetahabientes como las comisiones de red que Capital One históricamente pagaba a Visa/Mastercard. Capital One busca ahora replicar ese modelo con Discover Network, pero inicia desde una posición de aceptación de comercios mucho menor a la de American Express, que lleva años construida.",
+      "caveat": "Esta es una comparación direccional de modelos de negocio, no una comparación cuantitativa verificada de participación de mercado o aceptación de comercios entre Discover Network y la red de American Express en este periodo específico.",
+      "source_name": "No disponible — no se verificó una comparación cuantitativa directa con una fuente primaria específica en esta investigación acotada",
+      "confidence": "baja"
+    },
+    {
+      "rival": "JPMorgan Chase / Citigroup (grandes emisores de tarjeta)",
+      "evidence": "Los grandes bancos emisores de tarjetas de crédito en EE.UU. compiten entre sí principalmente por volumen de originación y calidad de cartera, no por posesión de red de pagos (ya que todos dependen de Visa/Mastercard). La compra de Discover le da a Capital One una palanca estructural distinta -el ahorro potencial en comisiones de red y el acceso a ingresos de red que sus pares no tienen- pero esa ventaja depende de que la integración operativa tenga éxito, lo cual no está garantizado todavía.",
+      "caveat": "No se encontró en esta investigación una comparación directa y verificada de márgenes operativos o tasas de incobrabilidad entre Capital One y estos competidores específicos para el mismo periodo.",
+      "source_name": "No disponible — no se verificó una comparación directa con una fuente primaria específica en esta investigación acotada",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Consolidación entre grandes emisores de tarjetas de crédito y propietarios de redes de pago, ejemplificada por la fusión Capital One-Discover, cerrada el 18 de mayo de 2025.",
+      "what_it_means": "Hasta ahora, la mayoría de los bancos emisores de tarjetas (salvo American Express) dependían completamente de redes externas (Visa, Mastercard) para procesar pagos, pagándoles una comisión. Que un emisor grande como Capital One compre una red completa (Discover) es un movimiento poco común en la industria y podría animar a otros bancos grandes a buscar estrategias similares si resulta exitoso.",
+      "effect_on_company": "Capital One pasó de ser solo cliente de Visa/Mastercard a ser también dueña de una red de pagos propia, lo que en teoría le permite retener comisiones que antes pagaba a terceros y acceder a ingresos de licenciamiento de red; sin embargo, la integración operativa sigue en curso a noviembre de 2026 y el propio 10-K de la empresa advierte sobre riesgos de ejecución.",
+      "is_prediction": false,
+      "source_name": "Capital One Financial Corp - comunicado de cierre de la adquisición de Discover (vía Nasdaq): https://www.nasdaq.com/press-release/capital-one-completes-acquisition-discover-2025-05-18",
+      "confidence": "alta"
+    },
+    {
+      "change": "Las tarjetas de débito emitidas sobre la red Discover no están sujetas al límite de comisiones de la Enmienda Durbin, que sí aplica a redes como Visa/Mastercard para bancos grandes.",
+      "what_it_means": "La Enmienda Durbin limita por ley cuánto puede cobrar un banco grande por comisión de interchange en tarjetas de débito que operan sobre las redes tradicionales. Si Discover Network está exenta de ese límite, Capital One podría generar más ingresos por cada transacción de débito migrada a esa red, siempre que los comercios acepten la red Discover sin fricción.",
+      "effect_on_company": "Es la razón económica central por la que Capital One está migrando más de 25 millones de tarjetas de débito a la red Discover desde mediados de 2025; sin embargo, cobertura periodística reciente reporta problemas de aceptación de esas tarjetas en ciertos casos de uso, lo que podría limitar el beneficio esperado si no se resuelve.",
+      "is_prediction": true,
+      "source_name": "Cobertura especializada en pagos sobre la migración de tarjetas de débito de Capital One a la red Discover (cardrates.com, Stripe support documentation)",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si la aceptación de comercios para Discover Network mejora de forma medible a medida que avanza la migración de tarjetas de débito y, eventualmente, de crédito.",
+    "Si otros bancos grandes de EE.UU. anuncian movimientos similares de consolidación con redes de pago tras observar los resultados de la integración Capital One-Discover.",
+    "Cambios regulatorios a la Enmienda Durbin o a las exenciones de red que podrían afectar el beneficio económico esperado de poseer Discover Network."
+  ]
+}

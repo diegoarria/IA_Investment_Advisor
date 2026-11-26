@@ -1,0 +1,70 @@
+{
+  "ticker": "ISRG",
+  "competitors": [
+    {
+      "segment": "Cirugía robótica de tejido blando (urología, cirugía general, ginecología)",
+      "rivals": ["Medtronic (sistema Hugo)", "Johnson & Johnson (sistema Ottava)"],
+      "note": "Intuitive ha dominado históricamente este segmento con sus sistemas da Vinci e Ion, pero ambos competidores grandes están avanzando en autorizaciones regulatorias de la FDA para entrar a procedimientos específicos. No se verificó en esta investigación la existencia comercial activa de CMR Surgical (Versius) en el mercado estadounidense; se marca como no confirmado.",
+      "source_name": "Comunicados de Medtronic (news.medtronic.com, dic. 2025 y jun. 2026) y cobertura de MedTech Dive/FierceBiotech",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de procedimientos da Vinci e Ion",
+        "finding": "Los procedimientos realizados con sistemas da Vinci e Ion de Intuitive siguen creciendo de forma sostenida a nivel mundial. En el tercer trimestre de 2026, los procedimientos da Vinci crecieron aproximadamente 14% y los de Ion aproximadamente 31% interanual; en conjunto, el crecimiento combinado fue de alrededor de 15%.",
+        "figure_note": "Cifras de crecimiento porcentual interanual reportadas por la propia compañía en su comunicado de resultados del tercer trimestre de 2026; no incluyen cifras absolutas de volumen total de procedimientos para ese trimestre específico más allá de los ~906,000 procedimientos da Vinci mencionados en cobertura secundaria.",
+        "source_document_date": "2026-10-20",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento de la base instalada de sistemas",
+        "finding": "La base instalada de sistemas da Vinci alcanzó 12,094 unidades a nivel mundial (alza de 12% interanual) y la de Ion llegó a 1,152 unidades (alza de 21% interanual) al cierre del tercer trimestre de 2026, lo que indica que la expansión de la base de clientes de Intuitive continúa, aunque a un ritmo de crecimiento porcentual moderado comparado con años anteriores de mayor base más pequeña.",
+        "figure_note": "Cifras de base instalada reportadas directamente por la compañía en su comunicado de resultados.",
+        "source_document_date": "2026-10-20",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Hugo de Medtronic",
+      "evidence": "Hugo recibió autorización de la FDA en diciembre de 2025 para procedimientos urológicos (prostatectomía, nefrectomía, cistectomía), que Medtronic estima representan unas 230,000 cirugías al año en EE.UU. En junio de 2026, Medtronic presentó solicitudes 510(k) adicionales para expandir Hugo a cirugía general (incluyendo reparación de hernia) y ginecología. Esto lo sitúa aún en una etapa de expansión regulatoria gradual, procedimiento por procedimiento, frente a la cobertura mucho más amplia que ya tiene da Vinci tras más de dos décadas en el mercado.",
+      "caveat": "No se verificó en esta investigación el tamaño real de la base instalada comercial de Hugo (cuántos hospitales lo han adquirido o lo usan activamente), ni datos de volumen de procedimientos reales realizados con Hugo a nivel comercial amplio.",
+      "source_name": "Medtronic news releases (news.medtronic.com, dic. 2025 y jun. 2026)",
+      "confidence": "media"
+    },
+    {
+      "rival": "Ottava de Johnson & Johnson",
+      "evidence": "Ottava usa un diseño distinto: los brazos robóticos están integrados en la mesa de operaciones, en vez de ser brazos separados como en da Vinci. J&J sometió el sistema a revisión de la FDA a inicios de 2026, tras realizar sus primeros casos clínicos en EE.UU. en 2025 (por ejemplo, un bypass gástrico en abril de 2025).",
+      "caveat": "No se confirmó públicamente, en las fuentes consultadas en esta investigación, que la FDA ya haya emitido una decisión sobre la autorización de Ottava; su estado regulatorio actual permanece pendiente según la información disponible al momento de esta investigación.",
+      "source_name": "Cobertura de MedTech Dive / FierceBiotech sobre el sistema Ottava",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Entrada gradual de competidores grandes (Medtronic, Johnson & Johnson) en segmentos específicos de cirugía robótica de tejido blando, tras años en que Intuitive operaba con escasa competencia directa de escala comparable.",
+      "what_it_means": "El mercado de cirugía robótica está pasando de una posición casi monopólica de Intuitive a una etapa de competencia naciente, procedimiento por procedimiento, conforme los rivales obtienen autorizaciones regulatorias específicas en lugar de una aprobación general inmediata.",
+      "effect_on_company": "Hasta ahora, Intuitive sigue mostrando crecimiento de doble dígito en procedimientos y base instalada, pero el 10-K FY2025 de la propia compañía reconoce explícitamente que 'el panorama comercial es altamente competitivo', lo que sugiere que la dirección considera esta presión como un factor relevante hacia adelante, no solo histórico.",
+      "is_prediction": false,
+      "source_name": "Intuitive Surgical 10-K FY2025 (SEC): https://www.sec.gov/Archives/edgar/data/1035267/000103526726000010/isrg-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Resolución de litigio antimonopolio relacionado con la posición de mercado histórica de Intuitive en instrumentos y accesorios (acuerdo de 450 millones de dólares anunciado en el tercer trimestre de 2026, sujeto a aprobación judicial).",
+      "what_it_means": "Este tipo de litigio sugiere que la posición dominante de Intuitive en el ecosistema de instrumentos desechables para sus propios robots ha sido objeto de escrutinio legal por parte de clientes o competidores, más allá de la competencia directa de nuevos sistemas robóticos.",
+      "effect_on_company": "Es posible que, como parte de las medidas de conducta acordadas en el acuerdo (no cuantificadas públicamente en las fuentes consultadas), Intuitive deba ajustar algunas prácticas comerciales relacionadas con instrumentos o accesorios; no se verificó el contenido específico de esas medidas en esta investigación.",
+      "is_prediction": true,
+      "source_name": "Intuitive Announces Third Quarter Earnings (8-K, SEC, 2026-10-20): https://www.sec.gov/Archives/edgar/data/0001035267/000103526726000067/q326ex-991earningsrelease.htm",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "Si la FDA otorga autorizaciones adicionales a Hugo (cirugía general/ginecología) u Ottava, y qué tan rápido los hospitales comienzan a adoptarlos comercialmente de forma medible.",
+    "Si el acuerdo antimonopolio de 450 millones de dólares obtiene aprobación final de la corte y si incluye cambios de conducta comercial que afecten el modelo de ingresos recurrentes de Intuitive."
+  ]
+}

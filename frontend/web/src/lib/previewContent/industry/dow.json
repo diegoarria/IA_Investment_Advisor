@@ -1,0 +1,106 @@
+{
+  "ticker": "DOW",
+  "competitors": [
+    {
+      "segment": "Hidrocarburos y energía (etileno, propileno, benceno y otros monómeros básicos) — Packaging & Specialty Plastics",
+      "rivals": ["Chevron Phillips Chemical", "ExxonMobil", "INEOS", "LyondellBasell", "SABIC", "Shell", "Sinopec"],
+      "note": "Este es el negocio más 'commodity puro' de Dow: produce los bloques básicos (etileno, propileno) que luego se convierten en plásticos. Compite casi exclusivamente en costo, porque el producto en sí es prácticamente idéntico entre productores.",
+      "source_name": "Dow Inc. - Formulario 10-K, año fiscal 2025, presentado el 3 de febrero de 2026 ante la SEC, tabla de 'Key Competitors' por negocio: https://www.sec.gov/Archives/edgar/data/29915/000175178826000018/dow-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Empaques y plásticos de especialidad (polietileno, elastómeros poliolefínicos, EPDM, EVA) — Packaging & Specialty Plastics",
+      "rivals": ["Borealis", "CNPC", "ExxonMobil", "INEOS", "Lanxess", "LyondellBasell", "Nova", "SABIC", "Sinopec"],
+      "note": "Este es el negocio más grande de Dow por ingresos: plásticos usados en empaques flexibles, bolsas, y materiales de especialidad.",
+      "source_name": "Dow Inc. - Formulario 10-K, año fiscal 2025: https://www.sec.gov/Archives/edgar/data/29915/000175178826000018/dow-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Soluciones industriales (óxido de etileno, aminas, solventes, glicoles, surfactantes) — Industrial Intermediates & Infrastructure",
+      "rivals": ["BASF", "Eastman", "Hexion", "Huntsman", "INEOS", "LyondellBasell", "SABIC", "Sasol", "Shell"],
+      "note": "Insumos industriales usados en limpiadores, agricultura y otros procesos químicos intermedios.",
+      "source_name": "Dow Inc. - Formulario 10-K, año fiscal 2025: https://www.sec.gov/Archives/edgar/data/29915/000175178826000018/dow-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Poliuretanos y químicos de construcción (óxido de propileno, polioles, isocianatos, cloro-álcali) — Industrial Intermediates & Infrastructure",
+      "rivals": ["Arkema", "Ashland", "BASF", "Covestro", "Eastman", "Huntsman", "INEOS", "LyondellBasell", "Wanhua"],
+      "note": "Este es el negocio donde Dow registró un deterioro de plusvalía de 690 millones de dólares en 2025, y donde participan activos europeos afectados por los cierres anunciados en 2025.",
+      "source_name": "Dow Inc. - Formulario 10-K, año fiscal 2025: https://www.sec.gov/Archives/edgar/data/29915/000175178826000018/dow-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Recubrimientos y monómeros de desempeño (aglutinantes acrílicos, aditivos para pinturas) — Performance Materials & Coatings",
+      "rivals": ["Arkema", "BASF", "Celanese", "Evonik", "LyondellBasell", "Wacker Chemie"],
+      "note": "Negocio de mayor diferenciación relativa, usado en pinturas y recubrimientos industriales.",
+      "source_name": "Dow Inc. - Formulario 10-K, año fiscal 2025: https://www.sec.gov/Archives/edgar/data/29915/000175178826000018/dow-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Soluciones de consumo (siliconas, intermedios de silicona, silicio metálico) — Performance Materials & Coatings",
+      "rivals": ["Elkem", "Momentive", "Shin-Etsu", "Wacker Chemie"],
+      "note": "Siliconas usadas en productos de cuidado personal, electrónica y aplicaciones industriales.",
+      "source_name": "Dow Inc. - Formulario 10-K, año fiscal 2025: https://www.sec.gov/Archives/edgar/data/29915/000175178826000018/dow-20251231.htm",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Exceso de capacidad global y baja del ciclo químico",
+        "finding": "La industria química global (no solo Dow) atraviesa una baja de ciclo prolongada: nueva capacidad de producción 'world-scale' construida en años recientes generó exceso de oferta, lo que presionó los precios a la baja y redujo las tasas de utilización de planta, particularmente en Europa, Medio Oriente, África e India (EMEAI) y en Asia Pacífico, según describe el propio 10-K de Dow.",
+        "figure_note": "Dow reportó una caída de ventas netas de 42,964 millones de dólares en 2024 a 39,968 millones de dólares en 2025, y una caída de EBIT operativo de 2,600 millones a solo 422 millones de dólares en el mismo periodo, consistente con una industria en baja de ciclo.",
+        "source_document_date": "2026-02-03",
+        "source_accessed_at": "2026-11-23",
+        "confidence": "alta"
+      },
+      {
+        "label": "Reestructuración de capacidad en Europa en toda la industria",
+        "finding": "Dow no es la única empresa química reestructurando activos europeos: la decisión de Dow de cerrar un cracker de etileno en Böhlen y activos de cloro-álcali/vinilo en Schkopau refleja un problema estructural más amplio de la industria química europea (altos costos de energía, demanda débil) que ha llevado a análisis sectoriales y coberturas de prensa especializada (Argus Media, Chemanager) a describir un 'estudio del cierre de crackers alemanes y de cloro-vinilo' como una decisión bajo revisión activa en 2025.",
+        "figure_note": "Cargos de reestructuración esperados por Dow de entre 630 y 790 millones de dólares para estas acciones específicas.",
+        "source_document_date": "2025-07-07",
+        "source_accessed_at": "2026-11-23",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "LyondellBasell",
+      "evidence": "LyondellBasell aparece como competidor directo de Dow en prácticamente todos los negocios reportados en el 10-K (hidrocarburos, polietileno, soluciones industriales, poliuretanos y recubrimientos), lo que lo convierte en el rival más transversal de Dow según la propia compañía. No se encontró en esta investigación una comparación cuantitativa verificada de márgenes o costos entre ambas empresas para el periodo más reciente.",
+      "caveat": "Esta es una observación de amplitud de competencia (en cuántos negocios compiten), no una comparación directa de rentabilidad o cuota de mercado entre Dow y LyondellBasell.",
+      "source_name": "Dow Inc. - Formulario 10-K, año fiscal 2025: https://www.sec.gov/Archives/edgar/data/29915/000175178826000018/dow-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "rival": "SABIC / ExxonMobil Chemical / INEOS",
+      "evidence": "Estos competidores aparecen listados por Dow como rivales directos en sus negocios de hidrocarburos y plásticos básicos. SABIC y los productores de Medio Oriente, en particular, suelen tener acceso a gas natural y etano a menor costo que muchas plantas de Dow fuera de EE.UU., lo que puede darles una ventaja de costo estructural en ciertas regiones; esto no se cuantificó con una fuente primaria específica en esta investigación.",
+      "caveat": "La ventaja de costo de productores de Medio Oriente en gas de bajo costo es ampliamente discutida en análisis de la industria petroquímica, pero no se verificó con una cifra exacta y específica a Dow en esta pasada de investigación acotada.",
+      "source_name": "Dow Inc. - Formulario 10-K, año fiscal 2025: https://www.sec.gov/Archives/edgar/data/29915/000175178826000018/dow-20251231.htm",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Reducción y reestructuración de capacidad petroquímica en Europa por parte de múltiples productores grandes (incluyendo Dow), debido a altos costos de energía y demanda débil en la región.",
+      "what_it_means": "La región europea se ha vuelto menos competitiva para producir químicos básicos frente a EE.UU. (con gas de esquisto de bajo costo) y Medio Oriente/Asia (con petroquímicos subsidiados o de bajo costo), lo que está empujando a productores occidentales a cerrar plantas antiguas o de alto costo en Europa en lugar de seguir operándolas con pérdidas.",
+      "effect_on_company": "Dow anunció en julio de 2025 el cierre de tres activos europeos (cracker de etileno en Böhlen, activos de cloro-álcali/vinilo en Schkopau, planta de siloxanos en Barry), con cargos de entre 630 y 790 millones de dólares y un impacto esperado en aproximadamente 800 empleados; esto confirma que Dow está ejecutando esta tendencia de forma concreta, no solo observándola.",
+      "is_prediction": false,
+      "source_name": "Dow Inc. - Comunicado de prensa, julio de 2025: https://corporate.dow.com/en-us/news/press-releases/dow-will-shut-down-three-upstream-european-assets-in-response-to.html",
+      "confidence": "alta"
+    },
+    {
+      "change": "Posible recuperación del ciclo petroquímico global si el exceso de capacidad actual se absorbe con el tiempo (menos plantas nuevas entrando, demanda recuperándose).",
+      "what_it_means": "Los ciclos de la industria química históricamente han durado varios años en cada dirección (bajas y alzas); si la ola actual de exceso de capacidad se desacelera -por ejemplo, si menos competidores anuncian plantas nuevas- los márgenes de toda la industria, incluyendo Dow, podrían recuperarse con el tiempo. Esto es una posibilidad, no un hecho confirmado.",
+      "effect_on_company": "Si se materializara, podría mejorar el EBIT operativo de Dow desde los niveles deprimidos de 2025 (422 millones de dólares); pero esta investigación no encontró una proyección verificada y específica de cuándo o si esto ocurrirá.",
+      "is_prediction": true,
+      "source_name": "No disponible — este es un escenario hipotético basado en el comportamiento histórico de ciclos de la industria química, no una proyección verificada de una fuente primaria específica en esta investigación acotada",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "Si otros productores grandes (LyondellBasell, SABIC, ExxonMobil Chemical, BASF, INEOS) anuncian cierres de capacidad similares a los de Dow, lo que indicaría que el exceso de oferta global se está corrigiendo.",
+    "Las tasas de utilización de planta que Dow reporte por segmento en próximos trimestres, como indicador directo de si el ciclo está mejorando o empeorando.",
+    "El avance de los cierres de plantas europeas de Dow (Böhlen, Schkopau, Barry) frente al cronograma y presupuesto de costos anunciado (630-790 millones de dólares)."
+  ]
+}

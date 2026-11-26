@@ -29,14 +29,19 @@ export const JOURNEY_PHASES = [
   { n: 7, slug: "construir-tesis", label: "Mi tesis" },
 ] as const;
 
-function journeyHref(ticker: string, slug: string): string {
-  return `/subvaluadas/resumen-preview/${ticker}/${slug}`;
+const DEFAULT_BASE_PATH = "/subvaluadas/resumen-preview";
+
+function journeyHref(ticker: string, slug: string, basePath: string): string {
+  return `${basePath}/${ticker}/${slug}`;
 }
 
 /** Drop-in replacement for the plain "Fase X de 7 · El recorrido completo"
  * <p> every phase already renders — same text/classes at rest, but now a
- * button that opens a compact list of all 7 phases to jump to directly. */
-export function PhaseJumpMenu({ ticker, phase }: { ticker: string; phase: number }) {
+ * button that opens a compact list of all 7 phases to jump to directly.
+ * `basePath` defaults to the dev-only preview route (unchanged behavior
+ * for every existing caller); production wrapper pages pass their own
+ * real route prefix instead (e.g. "/subvaluadas/radar"). */
+export function PhaseJumpMenu({ ticker, phase, basePath = DEFAULT_BASE_PATH }: { ticker: string; phase: number; basePath?: string }) {
   const [open, setOpen] = useState(false);
   return (
     <div className="relative">
@@ -59,7 +64,7 @@ export function PhaseJumpMenu({ ticker, phase }: { ticker: string; phase: number
             {JOURNEY_PHASES.map((p) => (
               <a
                 key={p.slug}
-                href={journeyHref(ticker, p.slug)}
+                href={journeyHref(ticker, p.slug, basePath)}
                 className="block rounded-lg px-3 py-2 text-[12.5px] font-bold text-left"
                 style={{
                   color: p.n === phase ? GOLD : "var(--text)",
@@ -78,26 +83,38 @@ export function PhaseJumpMenu({ ticker, phase }: { ticker: string; phase: number
 
 /** Anterior/Siguiente bar — appended at the bottom of each phase, below
  * whatever closing note that phase already has. Purely additive. */
-export function JourneyBottomNav({ ticker, phase }: { ticker: string; phase: number }) {
+export function JourneyBottomNav({ ticker, phase, basePath = DEFAULT_BASE_PATH }: { ticker: string; phase: number; basePath?: string }) {
   const prev = JOURNEY_PHASES.find((p) => p.n === phase - 1);
   const next = JOURNEY_PHASES.find((p) => p.n === phase + 1);
   return (
     <div className="mt-5 pt-4 flex items-center justify-between gap-3 flex-wrap" style={{ borderTop: "1px solid var(--border)" }}>
       {prev ? (
-        <a href={journeyHref(ticker, prev.slug)} className="text-[13.5px] font-bold" style={{ color: "var(--sub)" }}>
+        <a
+          href={journeyHref(ticker, prev.slug, basePath)}
+          className="rounded-full px-3.5 py-2 text-[13.5px] font-bold"
+          style={{ color: "var(--sub)", background: "var(--raised)", border: "1px solid var(--border)" }}
+        >
           ← Fase {prev.n}: {prev.label}
         </a>
       ) : (
-        <a href={`/subvaluadas/resumen-preview/${ticker}`} className="text-[13.5px] font-bold" style={{ color: "var(--sub)" }}>
+        <a
+          href={`${basePath}/${ticker}`}
+          className="rounded-full px-3.5 py-2 text-[13.5px] font-bold"
+          style={{ color: "var(--sub)", background: "var(--raised)", border: "1px solid var(--border)" }}
+        >
           ← Volver a Resumen
         </a>
       )}
       {next ? (
-        <a href={journeyHref(ticker, next.slug)} className="text-[13.5px] font-bold" style={{ color: GOLD }}>
+        <a
+          href={journeyHref(ticker, next.slug, basePath)}
+          className="rounded-full px-3.5 py-2 text-[13.5px] font-bold"
+          style={{ color: GOLD, background: "rgba(212,162,76,0.12)", border: "1px solid rgba(212,162,76,0.4)" }}
+        >
           Siguiente: Fase {next.n} {next.label} →
         </a>
       ) : (
-        <span className="text-[13px] font-bold" style={{ color: "var(--sub)" }}>
+        <span className="rounded-full px-3.5 py-2 text-[13px] font-bold" style={{ color: "var(--sub)", background: "var(--raised)" }}>
           Has llegado al final del recorrido guiado.
         </span>
       )}

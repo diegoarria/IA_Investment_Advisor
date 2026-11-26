@@ -1,0 +1,71 @@
+{
+  "ticker": "VZ",
+  "competitors": [
+    {
+      "segment": "Servicio inalámbrico (móvil) nacional en EE.UU.",
+      "rivals": ["AT&T", "T-Mobile US"],
+      "note": "Verizon, AT&T y T-Mobile son los tres operadores móviles nacionales más grandes de EE.UU. Compiten en cobertura de red, velocidad (incluyendo despliegue de 5G), precio de los planes y subsidios/financiamiento de equipos. El 10-K de Verizon identifica explícitamente a AT&T Inc. y T-Mobile US, Inc. como competidores principales, además de varios proveedores regionales más pequeños.",
+      "source_name": "Verizon Communications Inc. - Form 10-K (año fiscal 2025), SEC EDGAR: https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Banda ancha fija residencial (fibra, cable e internet de casa)",
+      "rivals": ["Comcast", "Charter Communications"],
+      "note": "Comcast y Charter son grandes compañías de cable que compiten directamente con la fibra óptica (Fios) y la banda ancha inalámbrica fija (FWA) de Verizon en el mercado de internet residencial. El propio 10-K de Verizon señala además que estas compañías de cable compran servicio inalámbrico al mayoreo a Verizon y lo revenden a sus propios clientes, lo que las convierte simultáneamente en competidoras y en clientes mayoristas.",
+      "source_name": "Verizon Communications Inc. - Form 10-K (año fiscal 2025), SEC EDGAR: https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Mejora en la cancelación de clientes (churn) de pospago de teléfonos",
+        "finding": "Verizon reportó que el churn de clientes de pospago de teléfonos mejoró a 0.94% en el tercer trimestre de 2026, desde 0.98% un año antes, y que logró 406,000 adiciones netas de clientes de pospago de teléfonos en ese mismo trimestre, descrito por la compañía como su mejor desempeño de tercer trimestre en cinco años.",
+        "figure_note": "0.94% de churn en el tercer trimestre de 2026, frente a 0.98% en el tercer trimestre de 2025 (mejora de 4 puntos base, según la propia compañía).",
+        "source_document_date": "2026-10-26",
+        "source_accessed_at": "2026-11-23",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento de conexiones de banda ancha fija (fibra y banda ancha inalámbrica fija)",
+        "finding": "Verizon reportó 314,000 adiciones netas de banda ancha en el tercer trimestre de 2026, divididas entre 159,000 de banda ancha inalámbrica fija (FWA) y 155,000 de fibra óptica. Una cobertura periodística especializada (Telecomlead) señaló que el crecimiento reportado de suscriptores de fibra de 44.2% interanual incluye expansión relacionada con adquisiciones, por lo que no debe interpretarse como crecimiento puramente orgánico.",
+        "figure_note": "314,000 adiciones netas de banda ancha total en el tercer trimestre de 2026 (159,000 FWA + 155,000 fibra); el crecimiento porcentual de fibra reportado (44.2%) incluye efecto de adquisiciones según análisis de terceros, no solo crecimiento orgánico.",
+        "source_document_date": "2026-10-26",
+        "source_accessed_at": "2026-11-23",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "AT&T / T-Mobile US",
+      "evidence": "Verizon reportó 406,000 adiciones netas de clientes de pospago de teléfonos en el tercer trimestre de 2026, un incremento interanual que la propia compañía describió como superior al 820% y como su mejor desempeño de tercer trimestre en cinco años, en un contexto de lo que la empresa llama un 'turnaround' bajo el nuevo CEO.",
+      "caveat": "Esta cifra proviene del propio comunicado de resultados de Verizon, no de una comparación independiente y verificada de participación de mercado frente a AT&T y T-Mobile en el mismo periodo; no se encontró en esta investigación una cifra equivalente y directamente comparable de adiciones netas de los dos rivales para el mismo trimestre.",
+      "source_name": "Verizon Communications - Comunicado de resultados del tercer trimestre de 2026: https://verizon.com/about/news/verizon-delivers-another-record-breaking-quarter",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Las tres grandes operadoras móviles (Verizon, AT&T, T-Mobile) están usando banda ancha inalámbrica fija (FWA, internet de casa entregado por la red móvil 5G/4G en lugar de un cable físico) para competir con las compañías de cable en el mercado de internet residencial.",
+      "what_it_means": "Esto les permite a las operadoras móviles vender internet de casa aprovechando capacidad ya existente en su red móvil, sin tener que tender un cable físico nuevo hasta cada hogar, lo que intensifica la competencia frente a compañías de cable como Comcast y Charter en zonas donde antes esas compañías no tenían competencia directa de internet fijo.",
+      "effect_on_company": "Verizon reportó 159,000 adiciones netas de banda ancha inalámbrica fija (FWA) en el tercer trimestre de 2026, como parte de sus 314,000 adiciones netas de banda ancha totales en ese trimestre.",
+      "is_prediction": false,
+      "source_name": "Verizon Communications - Comunicado de resultados del tercer trimestre de 2026: https://verizon.com/about/news/verizon-delivers-another-record-breaking-quarter",
+      "confidence": "alta"
+    },
+    {
+      "change": "Expansión de la huella de fibra óptica de Verizon impulsada en parte por adquisiciones, no solo por crecimiento orgánico de clientes nuevos sobre infraestructura ya existente.",
+      "what_it_means": "Cuando una empresa de telecomunicaciones crece principalmente comprando infraestructura o clientes de otra compañía (en lugar de solo ganar clientes nuevos sobre su red existente), las cifras de crecimiento porcentual pueden verse más grandes de lo que refleja el desempeño comercial subyacente, por lo que conviene distinguir ambos componentes al evaluar el crecimiento de la industria.",
+      "effect_on_company": "Una cobertura periodística especializada (Telecomlead) señaló que el crecimiento de suscriptores de fibra de Verizon de 44.2% interanual reportado en el tercer trimestre de 2026 incluye expansión relacionada con adquisiciones, y advirtió explícitamente no interpretarlo como crecimiento enteramente orgánico.",
+      "is_prediction": false,
+      "source_name": "Telecomlead - cobertura de los resultados del tercer trimestre de 2026 de Verizon: https://telecomlead.com/5g/verizon-q3-2026-results-revenue-hits-34-3-billion-fiber-subscribers-jump-44-capex-at-16-16-5-billion-128387",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si la mejora en churn y las adiciones netas de pospago reportadas en 2025-2026 se sostienen en los próximos trimestres bajo el nuevo liderazgo, o si fueron un efecto temporal.",
+    "Qué proporción del crecimiento de fibra de Verizon sigue siendo impulsada por adquisiciones versus crecimiento orgánico de clientes nuevos.",
+    "Cómo responden AT&T y T-Mobile en precio y promociones ante las mejoras operativas reportadas por Verizon."
+  ]
+}

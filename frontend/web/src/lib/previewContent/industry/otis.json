@@ -1,0 +1,77 @@
+{
+  "ticker": "OTIS",
+  "competitors": [
+    {
+      "segment": "Elevadores y escaleras eléctricas, nuevo equipo y servicio de mantenimiento",
+      "rivals": ["KONE Oyj", "Schindler Group", "TK Elevator"],
+      "note": "El 10-K de Otis identifica a KONE, Schindler y TK Elevator como sus principales competidores globales tanto en Nuevo Equipo como en Servicio, además de competidores adicionales en Asia-Pacífico y numerosos proveedores independientes de servicio más pequeños a nivel local.",
+      "source_name": "Otis Worldwide Corp Form 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1781335/000178133526000011/otis-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Servicio de mantenimiento — proveedores independientes",
+      "rivals": ["Proveedores independientes de servicio y operadores pequeños locales"],
+      "note": "El 10-K de Otis dice que estos proveedores independientes tienen en conjunto aproximadamente 50% de las unidades de servicio del mercado, aunque representan una porción menor del negocio medido en valor (dólares de ingreso).",
+      "source_name": "Otis Worldwide Corp Form 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1781335/000178133526000011/otis-20251231.htm",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "China: debilidad en el mercado de Nuevo Equipo",
+        "finding": "El 10-K de Otis señala que China es el mercado más grande del mundo para venta de elevadores nuevos, pero que cambios recientes en las condiciones de crédito y del mercado chino han afectado la capacidad de Otis de mantener sus ventas de Nuevo Equipo en ese país a los niveles previos.",
+        "figure_note": "Las ventas orgánicas del segmento Nuevo Equipo de Otis cayeron 7% en el año fiscal 2025 a nivel global, mientras que las ventas orgánicas de Servicio subieron 5% en el mismo periodo.",
+        "source_document_date": "2026-02-10",
+        "source_accessed_at": "2026-11-19",
+        "confidence": "alta"
+      },
+      {
+        "label": "Urbanización en mercados emergentes",
+        "finding": "Otis identifica una posible desaceleración de la urbanización en países emergentes como China o India como un factor que ha afectado y podría seguir afectando su desempeño financiero, ya que menos construcción de edificios nuevos significa menos demanda de elevadores nuevos.",
+        "figure_note": "No se reporta en el 10-K una cifra única de sensibilidad entre urbanización y ventas; se describe como riesgo cualitativo.",
+        "source_document_date": "2026-02-10",
+        "source_accessed_at": "2026-11-19",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "KONE Oyj",
+      "evidence": "KONE es, junto con Schindler y TK Elevator, uno de los tres competidores globales que el propio 10-K de Otis nombra explícitamente en ambos negocios (Nuevo Equipo y Servicio).",
+      "caveat": "Esta investigación acotada no incluyó los reportes financieros de KONE (empresa finlandesa que reporta bajo normas distintas a las de la SEC), por lo que no hay una comparación cuantitativa verificada de márgenes, tamaño de base instalada o mezcla de ingresos Servicio/Nuevo Equipo entre ambas empresas.",
+      "source_name": "Otis Worldwide Corp Form 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1781335/000178133526000011/otis-20251231.htm",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Schindler Group",
+      "evidence": "Schindler es otro de los tres competidores globales nombrados directamente por Otis en su 10-K, y como Otis, combina negocio de Nuevo Equipo con una base de mantenimiento grande.",
+      "caveat": "No se consultaron los reportes financieros de Schindler (empresa suiza) en esta investigación acotada, por lo que no se puede comparar directamente su mezcla de ingresos Servicio/Nuevo Equipo o márgenes frente a los de Otis con una fuente primaria verificada de Schindler.",
+      "source_name": "Otis Worldwide Corp Form 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1781335/000178133526000011/otis-20251231.htm",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Debilidad sostenida del mercado de construcción e inmobiliario en China",
+      "what_it_means": "El mercado de Nuevo Equipo más grande de la industria (China) ha tenido condiciones de crédito y de mercado más débiles recientemente, lo que reduce la demanda de elevadores nuevos en ese país para toda la industria, no solo para Otis.",
+      "effect_on_company": "El segmento Nuevo Equipo de Otis cayó 7% en ventas orgánicas en 2025; dado que Nuevo Equipo ya es el segmento de menor margen de Otis (9% de la ganancia operativa de segmento en 2025 contra 35% de las ventas), esta debilidad golpea más el crecimiento total de ventas que la rentabilidad total de la empresa.",
+      "is_prediction": false,
+      "source_name": "Otis Worldwide Corp Form 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1781335/000178133526000011/otis-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Consolidación de la propiedad de operaciones conjuntas en China",
+      "what_it_means": "En octubre de 2025 Otis compró la totalidad de las acciones del socio minoritario de su joint venture Otis Electric en China, pasando a tener control total de esa operación en un momento de debilidad del mercado chino.",
+      "effect_on_company": "Es una decisión ya tomada (no una predicción), pero el 10-K no detalla públicamente qué impacto financiero específico tendrá esta consolidación en los resultados futuros de Otis.",
+      "is_prediction": true,
+      "source_name": "Otis Worldwide Corp Form 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1781335/000178133526000011/otis-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si las ventas orgánicas de Nuevo Equipo en China se estabilizan o siguen cayendo en los próximos reportes trimestrales de Otis.",
+    "Si Otis sigue ganando o perdiendo terreno frente a proveedores independientes de servicio, medido por su tasa de retención de contratos de mantenimiento."
+  ]
+}

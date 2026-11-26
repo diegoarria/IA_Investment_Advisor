@@ -1,0 +1,43 @@
+{
+  "ticker": "KMI",
+  "ceo": {
+    "name": "Kim Dang (Kimberly A. Dang)",
+    "role_explanation": "Es la directora ejecutiva (CEO) de Kinder Morgan, el puesto de mayor responsabilidad en la compañía. Se unió a Kinder Morgan en 2001 como directora de Relaciones con Inversionistas, y después fue vicepresidenta de Relaciones con Inversionistas, Tesorera y Directora Financiera (CFO) antes de convertirse en presidenta de la compañía en 2018 y finalmente CEO.",
+    "since": "2023-08-01",
+    "source_name": "Kinder Morgan, Inc. - Circular de poder (DEF 14A), presentada el 2 de abril de 2026, vía SEC EDGAR: https://www.sec.gov/Archives/edgar/data/1506307/000150630726000024/kmi-20260401.htm",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año completo, con guía para 2026)",
+    "source_name": "Kinder Morgan, Inc. - Comunicado de resultados cuarto trimestre y año completo 2025, presentado ante la SEC alrededor del 21 de enero de 2026, y Formulario 10-K año fiscal 2025 (presentado el 13 de febrero de 2026): https://www.sec.gov/Archives/edgar/data/1506307/000150630726000011/kmi-20251231.htm",
+    "note": "En el año completo 2025, Kinder Morgan reportó utilidad neta atribuible a la compañía de 3,050 millones de dólares (un alza de 17% frente a 2,610 millones de dólares en 2024) y EBITDA ajustado de 8,390 millones de dólares (alza de 6% frente a 7,930 millones de dólares en 2024). La compañía terminó el año con una razón de deuda neta a EBITDA ajustado de 3.8 veces, dentro de su rango objetivo declarado de 3.5 a 4.5 veces. El consejo aprobó un dividendo del cuarto trimestre de 2025 de 0.2925 dólares por acción (1.17 dólares anualizado), un aumento de 2% frente al mismo trimestre de 2024 y el octavo año consecutivo de incremento del dividendo, según cobertura basada en el comunicado de resultados de la compañía. Para 2026, Kinder Morgan presupuestó EBITDA ajustado de 8,600 millones de dólares y utilidad por acción ajustada de 1.36 dólares, con gasto de capital de crecimiento de al menos 3,000 millones de dólares anuales (financiado con flujo de caja de operaciones), impulsado principalmente por su cartera de proyectos aprobados. Para el tercer trimestre de 2026 específicamente (verificado directamente con el comunicado de resultados, presentado como Exhibit 99.1 del 8-K del 21 de octubre de 2026), la compañía declaró un dividendo de 0.2975 dólares por acción pagadero el 16 de noviembre de 2026, y reportó que su deuda neta a EBITDA ajustado bajó a 3.5 veces al 30 de septiembre de 2026 (deuda neta de 32,229 millones de dólares), frente a 3.8 veces al cierre de 2025. No se encontró en los documentos primarios revisados en esta investigación acotada evidencia de un programa activo de recompra de acciones para este periodo específico; esta pasada se concentró en dividendos, deuda y gasto de capital."
+  },
+  "decisions": [
+    {
+      "decision": "Priorizar el pago de deuda y mantener la razón de deuda neta a EBITDA ajustado dentro de un rango objetivo de 3.5 a 4.5 veces, en lugar de un apalancamiento más agresivo para financiar crecimiento.",
+      "outcome": "La compañía redujo su razón de deuda neta a EBITDA ajustado de 3.8 veces al cierre de 2025 a 3.5 veces al 30 de septiembre de 2026, mientras seguía aumentando su gasto de capital de crecimiento.",
+      "uncertainty": "No se verificaron en esta investigación los detalles exactos de la política de apalancamiento de largo plazo más allá del rango de 3.5x-4.5x mencionado por la propia compañía.",
+      "source_name": "Kinder Morgan, Inc. - Comunicado de resultados tercer trimestre 2026 (Exhibit 99.1, 8-K), SEC EDGAR: https://www.sec.gov/Archives/edgar/data/1506307/000150630726000130/kmi2026q38-kex991.htm"
+    },
+    {
+      "decision": "Aumentar de forma sostenida el gasto de capital de crecimiento (growth capex) hacia nuevos proyectos de gas natural ligados a demanda de generación eléctrica, gas natural licuado (LNG) y, según el comunicado de resultados más reciente, clientes de centros de datos, llevando la cartera de proyectos de expansión a un récord de 14,400 millones de dólares en el tercer trimestre de 2026.",
+      "outcome": "La cartera de proyectos creció de 9,600 millones de dólares en el segundo trimestre de 2026 a 14,400 millones de dólares en el tercer trimestre de 2026, con más del 75% de esa cartera asociada a demanda de generación eléctrica y distribuidoras locales de gas, según la propia compañía.",
+      "uncertainty": "No se verificó en esta investigación el historial de ejecución de Kinder Morgan en proyectos de este tamaño (si se completan a tiempo y dentro de presupuesto), ni si la demanda proyectada de centros de datos se materializará en el plazo esperado.",
+      "source_name": "Kinder Morgan, Inc. - Comunicado de resultados tercer trimestre 2026 (Exhibit 99.1, 8-K), SEC EDGAR: https://www.sec.gov/Archives/edgar/data/1506307/000150630726000130/kmi2026q38-kex991.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Se verificó directamente contra la Tabla de Compensación Resumida (Summary Compensation Table) del DEF 14A más reciente de Kinder Morgan (presentado el 2 de abril de 2026) la cifra total de compensación de Kim Dang para el año fiscal 2025. La tabla muestra: salario de 523,077 dólares, sin bono discrecional (la ejecutiva renunció a participar en el programa anual de bonos en efectivo), premios en acciones (stock awards) por 11,750,027 dólares, cambio en el valor de pensión de 40,962 dólares, y otra compensación de 17,500 dólares. La suma literal de esas columnas, tal como aparece en la fila 'Total' de la tabla para 2025, es 12,331,566 dólares. Esta cifra es la que se reporta aquí, exactamente como aparece en el documento primario, sin que esta investigación la haya recalculado ni ajustado.",
+    "compensation_verified": true,
+    "compensation_amount_usd": 12331566,
+    "compensation_period": "Año fiscal 2025 (fila 'Total' de la Summary Compensation Table)",
+    "source_name": "Kinder Morgan, Inc. - Circular de poder (DEF 14A), presentada el 2 de abril de 2026, vía SEC EDGAR: https://www.sec.gov/Archives/edgar/data/1506307/000150630726000024/kmi-20260401.htm",
+    "source_document_date": "2026-04-02",
+    "source_accessed_at": "2026-11-23"
+  },
+  "watch": [
+    "Si la cartera récord de proyectos de expansión (14,400 millones de dólares al tercer trimestre de 2026) se traduce efectivamente en proyectos construidos y en servicio, o si enfrenta retrasos, sobrecostos o cancelaciones de clientes.",
+    "Si la razón de deuda neta a EBITDA ajustado se mantiene dentro del rango objetivo de 3.5 a 4.5 veces a medida que crece el gasto de capital.",
+    "La próxima circular de poder (DEF 14A) para confirmar si la estructura de compensación de Kim Dang (sin bono discrecional, con compensación concentrada en acciones) se mantiene igual."
+  ]
+}

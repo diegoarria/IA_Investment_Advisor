@@ -1,0 +1,48 @@
+{
+  "ticker": "NVO",
+  "ceo": {
+    "name": "Maziar Mike Doustdar",
+    "role_explanation": "Maziar 'Mike' Doustdar es presidente y director ejecutivo (President & CEO) de Novo Nordisk desde el 7 de agosto de 2025. Antes de este nombramiento era vicepresidente ejecutivo de Operaciones Internacionales de la empresa (el negocio fuera de EE.UU.). Se unió a Novo Nordisk en 1992 en un puesto administrativo en Viena, Austria, por lo que es un ejecutivo interno con más de 30 años en la compañía. Su nombramiento ocurrió en un contexto de salida abrupta del CEO anterior y de presión sobre el precio de la acción por la pérdida de participación de mercado frente a Eli Lilly.",
+    "since": "2025-08-07",
+    "source_name": "Novo Nordisk — comunicado de nombramiento de Maziar Mike Doustdar como presidente y CEO: https://www.novonordisk.com/content/nncorp/global/en/news-and-media/news-and-ir-materials/news-details.html?id=916408",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025",
+    "source_name": "Novo Nordisk — Reporte financiero 1 enero-30 septiembre 2025 (Company announcement No 31/2025, Form 6-K): https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916445",
+    "note": "Todas las cifras de esta sección están en coronas danesas (DKK), la moneda de reporte de Novo Nordisk, no en dólares. En los primeros nueve meses de 2025, el flujo de caja libre de la empresa cayó 11% a DKK 63,900 millones, y según reportes de prensa financiera basados en el mismo periodo, Novo Nordisk devolvió una cifra reportada de DKK 51,800 millones a accionistas entre dividendos y recompras de acciones (no se pudo confirmar con precisión si esa cifra corresponde solo al tercer trimestre o a los nueve meses, por lo que debe tomarse con cautela). Además de retornar efectivo a accionistas, la empresa está destinando una porción significativa de capital a expandir su capacidad de manufactura de productos GLP-1 inyectables (insulina, Ozempic, Wegovy), incluyendo la compra de tres plantas de llenado y empaque de Catalent por un pago inicial de 11,000 millones de dólares (financiado principalmente con deuda), anunciada en 2024 y con cierre en diciembre de ese año."
+  },
+  "decisions": [
+    {
+      "decision": "El consejo de Novo Nordisk, junto con la Fundación Novo Nordisk (accionista controlador a través de Novo Holdings), removió a Lars Fruergaard Jørgensen como presidente y CEO en mayo de 2025, en medio de una caída fuerte del precio de la acción y de la pérdida de participación de mercado frente a Eli Lilly. Jørgensen dejó formalmente el cargo el 7 de agosto de 2025, cuando Maziar Mike Doustdar —ejecutivo interno a cargo de Operaciones Internacionales— asumió como presidente y CEO.",
+      "outcome": "Cambio de liderazgo ejecutado en medio de una crisis de confianza del mercado hacia la empresa; Doustdar heredó una guía de crecimiento ya recortada y una competencia más fuerte de Eli Lilly.",
+      "uncertainty": "No es posible, con las fuentes primarias usadas en esta investigación, evaluar si el cambio de CEO por sí mismo mejorará la ejecución comercial; es una decisión de gobierno corporativo reciente sin resultados de largo plazo todavía observables.",
+      "source_name": "Novo Nordisk — comunicado de nombramiento de Maziar Mike Doustdar como presidente y CEO: https://www.novonordisk.com/content/nncorp/global/en/news-and-media/news-and-ir-materials/news-details.html?id=916408"
+    },
+    {
+      "decision": "Compra de tres plantas de llenado y empaque ('fill-finish') de Catalent —en Anagni (Italia), Bruselas (Bélgica) y Bloomington, Indiana (EE.UU.)— por un pago inicial de 11,000 millones de dólares, como parte de la adquisición mayor de Catalent por Novo Holdings. La operación busca aumentar la capacidad de llenado de productos inyectables (como Wegovy) de forma gradual a partir de 2026.",
+      "outcome": "Mayor capacidad de manufactura planeada para los próximos años, financiada principalmente con deuda; la propia empresa estimó un impacto negativo de un solo dígito bajo en el crecimiento de la utilidad operativa en 2024 y 2025 por esta operación.",
+      "uncertainty": "No se verificó en esta investigación si la capacidad adicional ya está operando a plena escala en 2025/2026 ni el ritmo exacto de ramp-up de cada planta.",
+      "source_name": "Novo Nordisk — comunicado sobre adquisición de plantas de Catalent: https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=167017"
+    },
+    {
+      "decision": "Transformación estratégica con recorte de aproximadamente 9,000 posiciones a nivel global, con el objetivo de generar ahorros anuales de DKK 8,000 millones hacia 2026, generando cargos únicos de reestructuración de aproximadamente DKK 9,000 millones en los primeros nueve meses de 2025.",
+      "outcome": "Reducción de costos estructurales a cambio de cargos únicos que redujeron la utilidad operativa reportada de 2025.",
+      "uncertainty": "No se confirmó de forma independiente si los ahorros proyectados de DKK 8,000 millones se están materializando según lo planeado.",
+      "source_name": "Novo Nordisk — Reporte financiero 1 enero-30 septiembre 2025 (Company announcement No 31/2025, Form 6-K): https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916445"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Novo Nordisk, como emisor privado extranjero danés, publica un Reporte de Remuneración separado (exhibit del Form 20-F) bajo el marco de gobierno corporativo danés/UE, sujeto a aprobación de la asamblea general de accionistas. Según reportes basados en el Reporte de Remuneración 2025, la compensación de Maziar Mike Doustdar como CEO durante 2025 (periodo parcial, desde agosto) fue de aproximadamente DKK 20.7 millones (47% fijo, 53% variable), equivalente a unos DKK 34.6 millones en términos anualizados. La compensación del CEO anterior, Lars Fruergaard Jørgensen, por su periodo como CEO en 2025 habría sido de aproximadamente DKK 22.2 millones, más montos adicionales de indemnización, periodo de preaviso y compensación por no competencia reportados por separado. No se pudo verificar estas cifras leyendo directamente el texto del PDF del reporte de remuneración (el archivo no pudo extraerse como texto en esta investigación), por lo que se presentan con cautela, basadas en reportes periodísticos/financieros que citan el documento.",
+    "compensation_verified": false,
+    "compensation_period": "2025 (parcial, desde el 7 de agosto de 2025 cuando Doustdar asumió como CEO)",
+    "source_name": "Novo Nordisk Remuneration Report 2025: https://annualreport.novonordisk.com/2025/_assets/downloads/novo-nordisk-remuneration-report-2025.pdf",
+    "source_document_date": null,
+    "source_accessed_at": "2026-11-18"
+  },
+  "watch": [
+    "Si Doustdar logra estabilizar o recuperar participación de mercado de Wegovy/Ozempic frente a Zepbound/Mounjaro de Eli Lilly en los próximos trimestres.",
+    "El avance y ramp-up real de la capacidad de manufactura adicional de las plantas ex-Catalent a partir de 2026.",
+    "El impacto real del acuerdo de precios de semaglutida con el gobierno de EE.UU. en los resultados de 2026, frente al impacto negativo de un dígito bajo estimado por la propia empresa."
+  ]
+}

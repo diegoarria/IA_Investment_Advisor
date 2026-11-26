@@ -1,0 +1,42 @@
+{
+  "ticker": "ACN",
+  "ceo": {
+    "name": "Julie Sweet (Julie Spellman Sweet)",
+    "role_explanation": "Es la directora ejecutiva (CEO) y presidenta del consejo (Chair) de Accenture, el puesto de mayor responsabilidad en la compañía. Es abogada de formación y antes de ser CEO fue directora general de Accenture Norteamérica y directora jurídica (General Counsel) de la empresa.",
+    "since": "Septiembre de 2019 (CEO); septiembre de 2021 (también Chair del consejo) — mes confirmado con la biografía oficial en el proxy statement; el día exacto no se verificó en esta investigación.",
+    "source_name": "Accenture plc - Proxy Statement (DEF 14A), presentado el 12 de diciembre de 2025, vía SEC EDGAR (CIK 0001467373): https://www.sec.gov/Archives/edgar/data/1467373/000130817925000651/acn-20251210.htm",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (año completo, terminado el 31 de agosto de 2026, con guía para el año fiscal 2027)",
+    "source_name": "Accenture plc - Comunicado de resultados del cuarto trimestre y año fiscal completo 2026 (Exhibit 99.1 del Form 8-K), presentado el 1 de octubre de 2026: https://www.sec.gov/Archives/edgar/data/1467373/000146737326000037/q4fy26earnings8-kexhibit.htm",
+    "note": "En el año fiscal 2026, Accenture devolvió 11,500 millones de dólares a los accionistas, divididos en 7,500 millones de dólares en recompras de acciones y 4,000 millones de dólares en dividendos en efectivo (verificado con el comunicado de resultados). El flujo de caja libre del año fue de 11,600 millones de dólares. Para el año fiscal 2027, la compañía guio a un retorno de capital de al menos 9,500 millones de dólares. Según el proxy statement de diciembre de 2025 (que cubre el año fiscal 2025), Accenture también usa una parte de su caja para adquisiciones estratégicas pequeñas y frecuentes ('bolt-on M&A') en lugar de pocas adquisiciones grandes: invirtió 1,500 millones de dólares en 23 adquisiciones estratégicas en el año fiscal 2025, y el dividendo por acción de ese año fue de 5.92 dólares, un incremento de 15% frente al año anterior."
+  },
+  "decisions": [
+    {
+      "decision": "Aumentar de forma sostenida el retorno de capital a accionistas (recompras + dividendo creciente) mientras se mantiene una política de adquisiciones pequeñas y frecuentes en lugar de operaciones grandes y riesgosas.",
+      "outcome": "11,500 millones de dólares devueltos a accionistas en el año fiscal 2026 (7,500M en recompras + 4,000M en dividendos), con guía de al menos 9,500 millones de dólares para el año fiscal 2027; en el año fiscal 2025 la empresa también invirtió 1,500 millones de dólares en 23 adquisiciones estratégicas.",
+      "uncertainty": "No se verificaron en esta investigación los criterios exactos que usa la compañía para decidir el tamaño de cada adquisición o el ritmo de las recompras trimestre a trimestre.",
+      "source_name": "Accenture plc - Comunicado de resultados Q4 y año fiscal 2026, 1 de octubre de 2026: https://www.sec.gov/Archives/edgar/data/1467373/000146737326000037/q4fy26earnings8-kexhibit.htm"
+    },
+    {
+      "decision": "Guiar públicamente metas de margen operativo crecientes año tras año (meta de 15.9% a 16.1% GAAP para el año fiscal 2027, frente a 15.4% logrado en el año fiscal 2026) en un negocio donde el costo principal es la nómina.",
+      "outcome": "El margen operativo GAAP subió de 14.7% (año fiscal 2025) a 15.4% (año fiscal 2026), apoyado en una utilización de personal más alta (93% vs. 92%) y menor rotación voluntaria (13% vs. 14%).",
+      "uncertainty": "No se verificó en esta investigación qué parte exacta de la mejora de margen vino de productividad/IA interna versus de simple disciplina de contratación; el propio 10-K no desagrega esa causa con precisión en el extracto revisado.",
+      "source_name": "Accenture plc - Form 10-K año fiscal 2026, presentado el 16 de octubre de 2026 (CIK 0001467373): https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se pudo verificar en esta investigación acotada el detalle completo de la Tabla de Compensación Resumida (Summary Compensation Table) del proxy statement de diciembre de 2025, que es donde debería estar la cifra TOTAL literal de compensación de Julie Sweet para el año fiscal 2025 — la herramienta de consulta usada en esta pasada no logró extraer esa sección específica del documento (muy extenso) pese a varios intentos. El documento sí confirma, fuera de esa tabla, que el bono anual global de Sweet para el año fiscal 2025 (pagadero en el año fiscal 2026) fue de 4,500,000 dólares, con un bono objetivo de 250% de su salario base, y que su salario base vigente al 1 de diciembre de 2025 era de 1,550,000 dólares — pero estas cifras son componentes individuales, no la suma total verificada de la tabla oficial, y sumarlos manualmente violaría la regla de no calcular compensación total por cuenta propia. Por eso se omite cualquier cifra de compensación total.",
+    "compensation_verified": false,
+    "compensation_period": "No disponible — no se pudo extraer la Tabla de Compensación Resumida del documento primario en esta pasada de investigación",
+    "source_name": "Accenture plc - Proxy Statement (DEF 14A), presentado el 12 de diciembre de 2025, vía SEC EDGAR (CIK 0001467373): https://www.sec.gov/Archives/edgar/data/1467373/000130817925000651/acn-20251210.htm",
+    "source_document_date": "2025-12-12",
+    "source_accessed_at": "2026-11-20"
+  },
+  "watch": [
+    "Si la Tabla de Compensación Resumida del próximo proxy confirma con una cifra total literal la compensación de Julie Sweet, y si esa compensación está mayormente ligada a métricas de desempeño (bono) o a equity de largo plazo.",
+    "Si la utilización de personal (93% en el año fiscal 2026) y la rotación voluntaria (13%) siguen mejorando o se revierten, dado que ambas explican directamente la expansión de margen reciente.",
+    "Si Accenture mantiene el ritmo de adquisiciones pequeñas y frecuentes o cambia hacia operaciones de mayor tamaño."
+  ]
+}

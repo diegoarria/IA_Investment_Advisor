@@ -1,0 +1,78 @@
+{
+  "ticker": "SPG",
+  "competitors": [
+    {
+      "segment": "REITs de centros comerciales regionales (regional malls) en EE.UU.",
+      "rivals": ["Macerich"],
+      "note": "Macerich es un REIT que, como Simon, posee y opera centros comerciales regionales en EE.UU. La propia circular de poder de Simon usa a Macerich como parte de su grupo de comparación (peer group) al evaluar el desempeño de la compañía, por ejemplo al comparar márgenes operativos.",
+      "source_name": "Simon Property Group - Circular de poder (DEF 14A), SEC EDGAR, presentada 2026-04-01",
+      "confidence": "alta"
+    },
+    {
+      "segment": "REITs de centros de outlet (outlet centers) en EE.UU.",
+      "rivals": ["Tanger"],
+      "note": "Tanger es un REIT especializado en centros de outlet, el formato que compite más directamente con la línea de negocio Premium Outlets de Simon. También aparece en el grupo de comparación de pares citado en la circular de poder de Simon.",
+      "source_name": "Simon Property Group - Circular de poder (DEF 14A), SEC EDGAR, presentada 2026-04-01",
+      "confidence": "alta"
+    },
+    {
+      "segment": "REITs de centros comerciales de formato más pequeño (shopping centers/strip centers) en EE.UU.",
+      "rivals": ["Regency Centers", "Federal Realty", "Kimco Realty"],
+      "note": "Estos tres REITs operan principalmente centros comerciales más pequeños anclados en supermercados o tiendas de conveniencia (un formato distinto al de los malls regionales y Premium Outlets de Simon), pero compiten de forma más amplia por capital de inversión y, en algunos mercados, por los mismos inquilinos minoristas. Simon los incluye en su grupo de comparación de pares del sector inmobiliario comercial al evaluar métricas como el margen operativo.",
+      "source_name": "Simon Property Group - Circular de poder (DEF 14A), SEC EDGAR, presentada 2026-04-01",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de la renta mínima base por pie cuadrado en el portafolio de EE.UU.",
+        "finding": "La renta mínima base promedio en el portafolio total de malls y Premium Outlets de EE.UU. de Simon subió de 58.26 dólares por pie cuadrado en 2024 a 60.97 dólares por pie cuadrado en 2025, un incremento de 4.7%, mientras la ocupación se mantuvo estable en niveles altos (96.4%-96.5%). Esto sugiere que la demanda de espacio físico de calidad en los formatos que opera Simon se ha mantenido firme, permitiendo subidas de renta sin pérdida relevante de ocupación.",
+        "figure_note": "60.97 USD/pie² (2025) vs. 58.26 USD/pie² (2024); cifras del portafolio total (consolidado + no consolidado) de malls y Premium Outlets en EE.UU.",
+        "source_document_date": "2026-02-25",
+        "source_accessed_at": "2026-11-23",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento de ingresos totales de Simon",
+        "finding": "Los ingresos totales de Simon crecieron de 5,964 millones de dólares en 2024 a 6,365 millones de dólares en 2025, un aumento de 6.7%, impulsado principalmente por el crecimiento de ingresos por renta ('lease income', de 5,390 a 5,839 millones de dólares).",
+        "figure_note": "6,365 millones USD (2025) vs. 5,964 millones USD (2024), ingresos totales consolidados.",
+        "source_document_date": "2026-02-25",
+        "source_accessed_at": "2026-11-23",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Macerich, Tanger, Regency Centers, Federal Realty, Kimco Realty",
+      "evidence": "La circular de poder de 2026 de Simon afirma que la compañía mantuvo el margen de utilidad operativa más alto (72%) en comparación con estos cinco pares del sector inmobiliario comercial ('Maintained highest operating profit margin (72%) compared to peers (Regency, Federal, Kimco, Tanger, and Macerich)'), como parte de los logros destacados para justificar la compensación de incentivos del entonces CEO David Simon en 2025.",
+      "caveat": "Esta cifra proviene de un documento de la propia compañía (la circular de poder, usada para justificar compensación de ejecutivos), por lo que puede estar presentada de forma favorable; no se verificó de forma independiente con los reportes financieros de cada competidor en esta investigación acotada.",
+      "source_name": "Simon Property Group - Circular de poder (DEF 14A), SEC EDGAR, presentada 2026-04-01",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Los REIT de centros comerciales de mayor calidad y mejor ubicación (como los Premium Outlets y malls clase A de Simon) han mostrado estabilidad o incluso crecimiento de ocupación y renta, mientras la narrativa general de 'muerte del centro comercial' (impulsada por el comercio electrónico) parece aplicar de forma más desigual según la calidad del activo que de manera uniforme a toda la industria.",
+      "what_it_means": "No todos los centros comerciales son iguales: los de mejor ubicación y mezcla de inquilinos han podido subir rentas y mantener ocupación alta, mientras que centros comerciales de menor calidad (fuera del portafolio principal de Simon) han enfrentado más dificultades, según ha sido ampliamente reportado en la cobertura del sector inmobiliario comercial en años recientes.",
+      "effect_on_company": "Simon reportó ocupación de 96.4% y crecimiento de renta de 4.7% en su portafolio de EE.UU. en 2025, cifras consistentes con la idea de que su cartera se concentra en activos de mejor calidad relativa dentro de la industria, aunque esto no es garantía de que esa tendencia continúe.",
+      "is_prediction": false,
+      "source_name": "Simon Property Group - Form 10-K año fiscal 2025, SEC EDGAR, presentado 2026-02-25",
+      "confidence": "media"
+    },
+    {
+      "change": "Consolidación dentro de la industria de REITs de centros comerciales: Simon completó en octubre de 2025 la adquisición del 100% de The Taubman Realty Group, tras haber adquirido previamente una participación mayoritaria (88%) en esa cartera de centros comerciales de alta gama.",
+      "what_it_means": "Las empresas más grandes del sector han buscado consolidar propiedades de alta calidad bajo una sola estructura de gestión, lo que puede aumentar aún más la escala y el poder de negociación de los REIT líderes frente a inquilinos minoristas, aunque también concentra el riesgo operativo en menos administradores.",
+      "effect_on_company": "La adquisición del 100% de TRG amplió directamente la cartera de propiedades que Simon controla por completo, y generó una ganancia contable única de 2,887 millones de dólares en 2025 por la revaluación de la participación previa, lo cual es un evento no recurrente que no debe confundirse con una mejora estructural y permanente de la rentabilidad.",
+      "is_prediction": false,
+      "source_name": "Simon Property Group - Form 10-K año fiscal 2025, SEC EDGAR, presentado 2026-02-25",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Si la brecha de desempeño entre centros comerciales de alta calidad (como la cartera de Simon) y el resto de la industria se mantiene o se reduce en los próximos años.",
+    "Cómo evoluciona el margen operativo de Simon frente a sus pares (Macerich, Tanger, Regency, Federal Realty, Kimco) en reportes futuros, idealmente verificado con fuentes independientes a la propia compañía.",
+    "El efecto de la transición de liderazgo (David Simon a Eli Simon, marzo de 2026) en la estrategia competitiva y de adquisiciones de la compañía."
+  ]
+}

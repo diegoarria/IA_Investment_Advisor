@@ -1,0 +1,45 @@
+{
+  "ticker": "HON",
+  "ceo": {
+    "name": "Vimal Kapur",
+    "role_explanation": "Vimal Kapur es Presidente de la Junta (Chairman) y Director Ejecutivo (CEO) de Honeywell Technologies — la empresa de automatización pura que quedó bajo el símbolo HON después de que Honeywell completara, en octubre de 2025 y junio de 2026, la separación de sus negocios de materiales avanzados (Solstice) y aeroespacial (Honeywell Aerospace) en compañías independientes. Kapur siguió al frente de la compañía que se quedó con el ticker HON durante y después de ambas separaciones.",
+    "since": "CEO de Honeywell desde 1-jun-2023; continúa como Chairman y CEO de Honeywell Technologies tras completarse la separación en 2025-2026",
+    "source_name": "Página de liderazgo corporativo de Honeywell Technologies: https://www.honeywell.com/us/en/company/leadership",
+    "source_document_date": null,
+    "source_accessed_at": "2026-11-19",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año fiscal terminado 31-dic-2025, antes de completarse la separación de Aerospace) y tercer trimestre de 2026 (ya como Honeywell Technologies, empresa de automatización pura)",
+    "source_name": "Honeywell, Form 10-K para el año fiscal 2025 (presentado 17-feb-2026); comunicado de resultados del tercer trimestre de 2026 (22-oct-2026)",
+    "note": "Durante 2025, antes de completar la separación, Honeywell (todavía con Aerospace y materiales avanzados) ejecutó dos transacciones de separación grandes: distribuyó acciones de Solstice Advanced Materials a sus accionistas (30-oct-2025, 1 acción SOLS por cada 4 de HON) sin recibir efectivo a cambio — es una distribución, no una venta. Después, al completar la separación de Aerospace el 29-jun-2026, distribuyó 1 acción de Honeywell Aerospace por cada 2 acciones de Honeywell Technologies y aplicó un split inverso 1-por-2 sobre las acciones restantes de Honeywell Technologies, reduciendo las acciones en circulación de aproximadamente 634 millones a 317 millones. Estas separaciones tienen costos de ejecución (legal, contable, de sistemas separados) que reducen temporalmente la utilidad reportada, pero no implican que Honeywell haya vendido activos por efectivo — son distribuciones a los propios accionistas. Honeywell Technologies, ya como empresa de automatización independiente, elevó su guía de ingresos para todo 2026 a $20,000-$20,100 millones tras el tercer trimestre. No se verificó en esta ronda el monto específico de dividendos en efectivo o recompras de acciones de Honeywell Technologies ya bajo la nueva estructura — requiere revisión directa del 10-Q más reciente.",
+    "historical_dividend_buyback_note": "No disponible en esta ronda de investigación con el nivel de verificación exigido — se recomienda confirmar directamente contra el 10-Q del tercer trimestre de 2026 antes de publicar una cifra específica."
+  },
+  "decisions": [
+    {
+      "decision": "Completar la separación de Honeywell Aerospace como compañía independiente (símbolo HONA), el paso final del plan de tres compañías anunciado el 6-feb-2025.",
+      "outcome": "La transacción se completó el 29-jun-2026: los accionistas de Honeywell recibieron 1 acción de Honeywell Aerospace por cada 2 acciones que tenían al 15-jun-2026 (fecha de registro), y la empresa que se quedó con el ticker HON (ahora llamada Honeywell Technologies) aplicó un split inverso 1-por-2 el mismo día. Honeywell Aerospace comenzó a cotizar en Nasdaq bajo HONA.",
+      "uncertainty": "No se verificó en esta ronda cómo le ha ido a Honeywell Aerospace como empresa independiente desde junio de 2026, ni si hubo costos de separación no recurrentes significativos adicionales a los ya reportados en el 10-K de 2025.",
+      "source_name": "Honeywell / cobertura de Barchart sobre el comunicado de finalización: 'Honeywell Technologies Launches as Independent Pure-Play Automation Company Following Completion of Honeywell Aerospace Spin-Off' (29-jun-2026); Honeywell, Reverse Stock Split investor page: https://honeywell.gcs-web.com/reverse-stock-split"
+    },
+    {
+      "decision": "Clasificar dos negocios dentro de Automatización Industrial (Productivity Solutions and Services y Warehouse and Workflow Solutions) como 'activos en venta' en el cuarto trimestre de 2025.",
+      "outcome": "Al momento del 10-K de 2025 (presentado 17-feb-2026), la venta aún no se había anunciado formalmente; la empresa esperaba anunciarla en la primera mitad de 2026. No se confirmó en esta ronda si la venta ya se cerró a la fecha de hoy.",
+      "uncertainty": "Estado actual de esta venta (cerrada, pendiente, o descartada) no verificado en esta ronda — revisar el 10-Q más reciente de Honeywell Technologies.",
+      "source_name": "Honeywell, Form 10-K para el año fiscal 2025 (presentado 17-feb-2026)"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Según materiales de inversionistas de la propia Honeywell para la junta anual de accionistas de 2026 (realizada el 22-may-2026), el incentivo anual de los ejecutivos se determina 80% de forma formulaica contra métricas financieras preestablecidas, 15% por evaluación de desempeño individual, y 5% por indicadores de responsabilidad corporativa. Los incentivos de largo plazo para funcionarios ejecutivos se dividen en aproximadamente 25% en acciones restringidas (RSU) y el resto en acciones de desempeño (PSU) y opciones — es decir, la mayor parte de la compensación de largo plazo está ligada a cumplir metas, no solo al paso del tiempo. No se pudo verificar con certeza suficiente la cifra EXACTA del total de compensación de Vimal Kapur en la Tabla de Compensación Resumida (Summary Compensation Table) del proxy statement: distintas fuentes secundarias (agregadores financieros) reportan cifras que no coinciden entre sí (aproximadamente $20.4 millones según un agregador, ~$19.6 millones según otro) y no se abrió directamente la tabla oficial del documento DEF 14A para confirmar cuál es correcta. Por disciplina de la casa, se omite la cifra numérica hasta confirmarla contra el documento primario.",
+    "compensation_verified": false,
+    "compensation_period": "Año fiscal 2025 (según proxy statement DEF 14A con fecha 10-abr-2026, para la junta anual del 22-may-2026)",
+    "source_name": "Honeywell, materiales de inversionistas para la junta anual 2026 y 8-K posterior a la junta (resultados de votación, incluyendo aprobación no vinculante de la compensación de ejecutivos): https://www.boardroomalpha.com/meetings/hon-2026-annual-meeting",
+    "source_document_date": "2026-04-10",
+    "source_accessed_at": "2026-11-19"
+  },
+  "watch": [
+    "Si Honeywell Technologies confirma el cierre de la venta de los negocios Productivity Solutions and Services y Warehouse and Workflow Solutions, y a qué precio.",
+    "Cómo evoluciona el margen por segmento (Automatización de Edificios, Automatización Industrial, Automatización y Tecnología de Procesos) ahora que ya no hay ingresos de aeroespacial que compensen variaciones.",
+    "Confirmar la cifra exacta de compensación total de Vimal Kapur directamente en la Tabla de Compensación Resumida del proxy statement DEF 14A, dado que las fuentes secundarias consultadas no coinciden entre sí."
+  ]
+}

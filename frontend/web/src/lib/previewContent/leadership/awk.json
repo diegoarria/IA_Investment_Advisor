@@ -1,0 +1,48 @@
+{
+  "ticker": "AWK",
+  "ceo": {
+    "name": "John C. Griffith",
+    "role_explanation": "Griffith se unió a American Water como Vicepresidente Ejecutivo y Director Financiero (CFO) en mayo de 2022, fue nombrado Presidente de la compañía a partir del 1 de agosto de 2024, y asumió como Director Ejecutivo (CEO) el 14 de mayo de 2025, sucediendo a M. Susan Hardwick, quien se retiró de ese cargo en esa misma fecha.",
+    "since": "2025-05-14",
+    "source_name": "American Water Works Company, Inc. — Form DEF 14A (proxy 2026), SEC EDGAR: https://www.sec.gov/Archives/edgar/data/1410636/000119312526120668/d21438ddef14a.htm",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 / plan 2026-2030",
+    "source_name": "American Water Reports Strong 2025 Results — ir.amwater.com: https://ir.amwater.com/news-and-events/financial-releases/financial-release-details/2026/AMERICAN-WATER-REPORTS-STRONG-2025-RESULTS-AFFIRMS-2026-EPS-GUIDANCE-AND-LONG-TERM-TARGETS/default.aspx",
+    "note": "American Water asigna capital principalmente a tres frentes: (1) inversión de capex regulado — 3,200 millones de dólares en 2025 — destinada a reemplazo de infraestructura envejecida y cumplimiento de calidad del agua (incluida la regulación de PFAS); (2) adquisiciones de sistemas de agua más pequeños, frecuentemente municipales — 18 adquisiciones por 83 millones de dólares en 2025, más el acuerdo para comprar sistemas de Nexus Water Group en ocho estados anunciado el 19 de mayo de 2025 por aproximadamente 315 millones de dólares (según fuentes secundarias, no verificado contra un comunicado primario de cierre de esa compra); y (3) un historial sostenido de crecimiento de dividendo — 8.2% de crecimiento en 2025 — junto con una meta de largo plazo de 7% a 9% anual tanto para utilidad por acción como para dividendo. La compañía ha mencionado públicamente (según síntesis de terceros de materiales de resultados, no verificado letra por letra) un plan de capex de aproximadamente 19,000 a 20,000 millones de dólares para el periodo 2026-2030; esta cifra se reporta con confianza media por no haberse confirmado directamente contra el texto primario completo."
+  },
+  "decisions": [
+    {
+      "decision": "Fusión totalmente en acciones con Essential Utilities (Aqua America), anunciada el 27 de octubre de 2025, para crear la mayor utility de agua/aguas residuales regulada de EE.UU.",
+      "outcome": "Los accionistas de ambas compañías aprobaron las propuestas relacionadas con la fusión el 10 de febrero de 2026. El cierre se espera para el primer trimestre de 2027, con Griffith como CEO de la compañía combinada y Christopher Franklin (actual CEO de Essential) como vicepresidente ejecutivo de la junta.",
+      "uncertainty": "La operación aún no ha cerrado y está sujeta a condiciones habituales, incluidas aprobaciones regulatorias estatales pendientes.",
+      "source_name": "American Water and Essential Utilities to Merge — Businesswire / Nasdaq: https://www.nasdaq.com/press-release/american-water-and-essential-utilities-merge-leading-regulated-us-water-and"
+    },
+    {
+      "decision": "Sucesión de CEO: transición de M. Susan Hardwick a John C. Griffith, efectiva el 14 de mayo de 2025.",
+      "outcome": "Griffith, que ya ocupaba el cargo de Presidente desde agosto de 2024 y el de CFO desde 2022, asumió como CEO; Hardwick recibió una compensación de transición de liderazgo de 800,000 dólares según la tabla de compensación divulgada en el proxy 2026.",
+      "uncertainty": "Ninguna relevante — la transición está confirmada en la fuente primaria.",
+      "source_name": "American Water Works Company, Inc. — Form DEF 14A (proxy 2026), SEC EDGAR: https://www.sec.gov/Archives/edgar/data/1410636/000119312526120668/d21438ddef14a.htm"
+    },
+    {
+      "decision": "Acuerdo para adquirir sistemas de agua y aguas residuales de Nexus Water Group en ocho estados, anunciado el 19 de mayo de 2025.",
+      "outcome": "Según fuentes secundarias, la operación habría sido completada posteriormente; no se verificó un comunicado primario de cierre de esta compra en esta investigación acotada, por lo que el estado final (completada vs. pendiente de aprobaciones estatales) debe tratarse con cautela.",
+      "uncertainty": "Estado de cierre no confirmado contra fuente primaria; monto de la operación (aproximadamente 315 millones de dólares) proviene de síntesis de terceros.",
+      "source_name": "American Water Agrees to Purchase Nexus Water Group Systems — newsroom.amwater.com: https://newsroom.amwater.com/2025-05-19-American-Water-Agrees-to-Purchase-Nexus-Water-Group-Systems-in-Eight-States"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "La compensación del CEO combina un salario base fijo, un incentivo anual en efectivo (Annual Performance Plan, APP) ligado a métricas operativas/financieras del año, y un Plan de Desempeño de Largo Plazo (LTPP) 'ponderado significativamente hacia unidades de acciones por desempeño' (performance stock units), cuyo pago depende en parte del retorno total para el accionista (TSR) relativo frente a un grupo de empresas comparables. Esta estructura liga una parte material de la paga ejecutiva a resultados de varios años, no solo al desempeño anual. No se pudo confirmar el monto total exacto de la Tabla Resumen de Compensación (Summary Compensation Table) de Griffith para 2025 a partir del texto primario completo del proxy dentro del alcance de esta investigación; los componentes individuales sí se verificaron directamente en el documento: salario base de 1,050,000 dólares (vigente desde el 14 de mayo de 2025), premio APP 2025 de 1,635,585 dólares, y valor de mercado objetivo agregado de los premios LTPP 2025 (prorrateado) de 4,093,733 dólares. Una fuente de terceros reporta una compensación total de aproximadamente 7,055,667 dólares para 2025, pero esa suma no se verificó letra por letra contra la tabla oficial dentro del alcance de esta investigación, por lo que se omite como cifra confirmada.",
+    "compensation_verified": false,
+    "compensation_period": "FY2025",
+    "source_name": "American Water Works Company, Inc. — Form DEF 14A (proxy 2026), SEC EDGAR: https://www.sec.gov/Archives/edgar/data/1410636/000119312526120668/d21438ddef14a.htm",
+    "source_document_date": "2026-03-24",
+    "source_accessed_at": "2026-11-19"
+  },
+  "watch": [
+    "Aprobaciones regulatorias estatales pendientes y fecha efectiva de cierre de la fusión con Essential Utilities (esperado 1T 2027)",
+    "Resultados de casos de tarifa (rate cases) pendientes en los 14 estados regulados donde opera la compañía",
+    "Evolución del plan de capex 2026-2030 y del gasto específico de cumplimiento con la regla PFAS de la EPA"
+  ]
+}

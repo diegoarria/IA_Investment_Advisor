@@ -1,0 +1,93 @@
+{
+  "ticker": "BLK",
+  "competitors": [
+    {
+      "segment": "ETFs (fondos cotizados en bolsa) en EE.UU.",
+      "rivals": ["Vanguard", "State Street (SPDR)"],
+      "note": "iShares (BlackRock), Vanguard y State Street son los tres mayores emisores de ETFs en EE.UU. y juntos concentran aproximadamente 70-72% del total de activos de ETF del mercado estadounidense, según distintas fuentes de datos de 2026. Vanguard ha venido cerrando la brecha de activos con iShares de forma consistente en los últimos años.",
+      "source_name": "ETFGI y Funds Society (vía cobertura de prensa financiera, 2026)",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Gestión de activos institucional tradicional (fondos mutuos, mandatos de pensiones)",
+      "rivals": ["Fidelity Investments", "PIMCO (Pacific Investment Management Company)"],
+      "note": "Fidelity y PIMCO compiten con BlackRock por mandatos de gestión de fondos de pensiones, aseguradoras y otros grandes inversionistas institucionales, sobre todo en renta fija (PIMCO) y en fondos mutuos tradicionales (Fidelity).",
+      "source_name": "No disponible — clasificación de la industria ampliamente conocida; no se verificó con una fuente primaria específica en esta investigación acotada",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Mercados privados / activos alternativos (infraestructura, crédito privado, capital privado)",
+      "rivals": ["Blackstone", "Apollo Global Management", "KKR"],
+      "note": "Con sus adquisiciones recientes de Global Infrastructure Partners (infraestructura) y HPS Investment Partners (crédito privado), BlackRock entró a competir de forma más directa con gestores de alternativos ya establecidos como Blackstone, Apollo y KKR, un segmento donde BlackRock históricamente tenía menos presencia que en fondos indexados públicos.",
+      "source_name": "BlackRock - Formulario 10-K del año fiscal 2025 (descripción de las adquisiciones de GIP y HPS)",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento del AUM total y de los activos de ETF (iShares)",
+        "finding": "El AUM total de BlackRock creció de aproximadamente 13.46 billones de dólares (tercer trimestre de 2025) a aproximadamente 15.49 billones de dólares (tercer trimestre de 2026), un alza de 15% interanual, impulsada tanto por entradas netas de nuevo dinero (205,000 millones de dólares solo en ese trimestre) como por la apreciación de los mercados. Los ETFs de iShares representaban aproximadamente 6.36 billones de dólares, cerca de 41% del AUM total, al cierre de ese trimestre.",
+        "figure_note": "15.49 billones de dólares de AUM total (tercer trimestre de 2026); 6.36 billones de dólares en ETFs de iShares (aproximadamente 41% del total).",
+        "source_document_date": "2026-10-14",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "alta"
+      },
+      {
+        "label": "Expansión del negocio hacia mercados privados/alternativos",
+        "finding": "A través de tres adquisiciones (GIP, Preqin, HPS) cerradas entre octubre de 2024 y julio de 2025, BlackRock construyó una plataforma de mercados privados con aproximadamente 323,000 millones de dólares de AUM al cierre de 2025 (infraestructura, crédito privado, bienes raíces, capital privado y multi-alternativos), con una meta declarada por la propia compañía de alcanzar 400,000 millones de dólares para 2030.",
+        "figure_note": "323,000 millones de dólares de AUM en mercados privados al cierre de 2025; meta declarada de 400,000 millones de dólares para 2030 (esta meta es una proyección de la propia compañía, no un hecho ya ocurrido).",
+        "source_document_date": "2026-02-25",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Vanguard",
+      "evidence": "Datos de distintos proveedores en 2026 muestran a iShares y Vanguard prácticamente empatados en activos de ETF en EE.UU.: por ejemplo, al 31 de marzo de 2026 una fuente reportó a iShares con aproximadamente 4.03 billones de dólares (29.53% de participación) frente a 3.89 billones de dólares de Vanguard; para finales de julio de 2026, otra fuente (ETFGI) reportó a iShares con 4.53 billones de dólares (28.8%) frente a 4.51 billones de dólares de Vanguard (28.7%), una diferencia de apenas 20,000 millones de dólares.",
+      "caveat": "Las cifras de participación de mercado varían según el proveedor de datos y la fecha de corte, por lo que no deben mezclarse directamente entre fuentes distintas; la tendencia (Vanguard cerrando la brecha) es consistente, pero el margen exacto de ventaja de iShares depende de qué fuente se use.",
+      "source_name": "ETFGI y otras fuentes de datos de mercado citadas en cobertura de prensa financiera (2026)",
+      "confidence": "media"
+    },
+    {
+      "rival": "Blackstone / Apollo / KKR (mercados privados)",
+      "evidence": "No se encontró en esta investigación una comparación cuantitativa directa y verificada entre el AUM de mercados privados de BlackRock (aproximadamente 323,000 millones de dólares) y el de gestores de alternativos puros como Blackstone (que administra bien más de 1 billón de dólares en activos alternativos según cifras públicas ampliamente conocidas, no verificadas a fondo en esta pasada).",
+      "caveat": "Esta es una observación direccional (BlackRock sigue siendo un jugador relativamente nuevo y más pequeño en mercados privados puros frente a especialistas establecidos), no una comparación cuantitativa verificada punto por punto en esta investigación acotada.",
+      "source_name": "No disponible — no se verificó una comparación directa con una fuente primaria específica en esta investigación acotada",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Los tres mayores emisores de ETF (BlackRock/iShares, Vanguard, State Street) están perdiendo participación combinada en los FLUJOS NUEVOS de la industria (de aproximadamente 80% a aproximadamente 55% según cobertura de prensa de 2026), aunque siguen dominando el AUM total acumulado.",
+      "what_it_means": "Emisores más pequeños y especializados están ganando terreno sobre todo en ETFs activos (gestionados, no solo indexados) y temáticos, lo que indica que la competencia dentro de la industria de ETFs se está intensificando más allá de los tres grandes nombres históricos.",
+      "effect_on_company": "Para BlackRock, esto significa que mantener su posición de liderazgo en ETFs ya no depende solo de competir con Vanguard y State Street, sino también de defender su participación frente a un número creciente de competidores más pequeños y ágiles en nichos específicos (ETFs activos, temáticos).",
+      "is_prediction": false,
+      "source_name": "Cobertura de prensa financiera citando datos de proveedores de mercado sobre flujos de ETF (2026)",
+      "confidence": "media"
+    },
+    {
+      "change": "Los grandes gestores de activos tradicionales (indexados/públicos) están expandiéndose hacia mercados privados y activos alternativos, un movimiento que BlackRock ha ejecutado de forma concreta con tres adquisiciones grandes (GIP, Preqin, HPS) entre 2024 y 2025.",
+      "what_it_means": "La línea que separaba a los gestores de activos públicos (como BlackRock tradicionalmente) de los gestores de alternativos puros (como Blackstone o KKR) se está volviendo menos clara en toda la industria, a medida que los primeros buscan nuevas fuentes de comisiones más altas que las de los fondos indexados de bajo costo.",
+      "effect_on_company": "BlackRock ya ejecutó este giro de forma concreta y verificada: su AUM de mercados privados alcanzó aproximadamente 323,000 millones de dólares al cierre de 2025, con una meta declarada de 400,000 millones de dólares para 2030. Esto diversifica sus fuentes de ingresos pero también introduce un tipo de riesgo de integración y de balance distinto al negocio tradicional de ETFs indexados.",
+      "is_prediction": false,
+      "source_name": "BlackRock - Formulario 10-K del año fiscal 2025, presentado el 25 de febrero de 2026 (SEC EDGAR, CIK 2012383)",
+      "confidence": "alta"
+    },
+    {
+      "change": "La gestión de activos, y BlackRock en particular, ha quedado expuesta a presión política relacionada con criterios ambientales, sociales y de gobernanza (ESG), con algunos estados de EE.UU. retirando o amenazando con retirar mandatos públicos por esta razón, y en algunos casos revirtiendo esa postura después.",
+      "what_it_means": "Los grandes administradores de activos ya no solo compiten por desempeño de inversión y costos bajos, sino que también deben gestionar riesgo reputacional y político frente a distintos gobiernos estatales y federales, cuyas posturas sobre ESG pueden cambiar con el tiempo.",
+      "effect_on_company": "BlackRock perdió 8,500 millones de dólares en contratos con el Fondo Escolar Permanente de Texas en marzo de 2024 por este motivo, y fue removida de la lista de boicot de Texas en junio de 2025 después de alejarse de ciertas iniciativas climáticas, mostrando que este riesgo puede materializarse y luego revertirse.",
+      "is_prediction": false,
+      "source_name": "Cobertura de prensa (Dallas News, Texas Tribune) sobre el caso específico de Texas y BlackRock",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si Vanguard termina superando a iShares en activos totales de ETF en EE.UU., dado que la brecha se ha reducido de forma consistente en los últimos años.",
+    "El ritmo de crecimiento del AUM de mercados privados de BlackRock (323,000 millones de dólares al cierre de 2025) frente a su meta declarada de 400,000 millones de dólares para 2030.",
+    "Nuevos desarrollos de presión política/regulatoria (ESG u otros temas) en distintos estados de EE.UU. que puedan afectar mandatos de gestión públicos de BlackRock."
+  ]
+}

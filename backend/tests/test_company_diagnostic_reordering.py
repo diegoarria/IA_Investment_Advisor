@@ -22,12 +22,34 @@ def _run(coro):
     return asyncio.run(coro)
 
 
+async def _drain_background_tasks(tasks_before):
+    """2026-11-25 (Fase 1, activación de las 53 empresas): when `persisted`
+    carries an old_snapshot, `_diagnostic_only_refresh` now serves it
+    immediately and runs its rebuild+merge+persist in the background
+    (asyncio.create_task) instead of blocking the request on it — see
+    screener.py's _diagnostic_only_refresh docstring. Tests that want to
+    assert on that background work's side effects (a persist call, a
+    provider fetch count) must let it finish first; this awaits whatever
+    task(s) got created during the call, which `tasks_before` (an
+    `asyncio.all_tasks()` snapshot taken right before the call) excludes."""
+    pending = asyncio.all_tasks() - tasks_before - {asyncio.current_task()}
+    if pending:
+        await asyncio.gather(*pending, return_exceptions=True)
+
+
 def _patch_common(monkeypatch, *, cached=None, persisted=None, fundamental_data="FAIL", earnings_period="2026-Q3"):
     """fundamental_data="FAIL" means get_fundamental_analysis returns None
     (the live build fails); any other value is returned as-is and
     build_company_diagnostic succeeds with it."""
     monkeypatch.setattr(screener, "_resolve_quick_ticker", lambda q: "AMZN")
-    monkeypatch.setattr(screener, "cache_get", lambda key: cached)
+    # Key-aware, not a blanket "any key returns `cached`" stub: real Redis
+    # obviously distinguishes keys, and the 2026-11-25 reconciliation-
+    # marker fix (see _RECONCILE_MARKER_TTL in screener.py) added a SECOND
+    # cache_get call per request (the marker key) that must come back
+    # empty here — these tests exist specifically to exercise the
+    # reconciliation path on every call, never to have it skipped because
+    # a marker "happened to" look present.
+    monkeypatch.setattr(screener, "cache_get", lambda key: None if key.startswith("company_diagnostic_reconciled:") else cached)
     monkeypatch.setattr(screener, "cache_set", lambda *a, **k: None)
     monkeypatch.setattr(screener, "fh_quote", lambda ticker: {"price": 215.0})
     monkeypatch.setattr(screener, "_latest_reported_earnings_period", lambda ticker: earnings_period)
@@ -277,14 +299,22 @@ async def test_old_schema_snapshot_still_attempts_live_build(monkeypatch):
         return None
     monkeypatch.setattr(fas, "get_fundamental_analysis", _counting_fundamental)
 
+    # 2026-11-25 (Fase 1, activación de las 53 empresas): the old_snapshot
+    # is now served IMMEDIATELY (never blocked on the live attempt) — the
+    # live attempt this test counts moved to a background task. Whether it
+    # has already progressed by the time control returns here is a race
+    # (not asserted on); `result`'s content is deterministic regardless —
+    # it's built from `old_snapshot`, captured before the background task
+    # was even created.
+    tasks_before = asyncio.all_tasks()
     result = await screener._company_diagnostic_result("AMZN", "es", "user1", use_ai=True)
 
-    assert attempts["n"] == 1, "an old-shape snapshot is not usable as a zero-attempt short-circuit"
-    # Served the OLD rich snapshot (companyName carried through), not the
-    # cut-down numeric-only reconstruction — the live attempt above failed
-    # (provider returns None), so there was nothing new to merge in either.
     assert result["companyName"] == "Old Co"
+    assert result["stale"] is True
     assert "dataAvailability" not in result
+
+    await _drain_background_tasks(tasks_before)
+    assert attempts["n"] == 1, "an old-shape snapshot is not usable as a zero-attempt short-circuit — it still triggers one background attempt"
 
 
 @pytest.mark.asyncio

@@ -1,0 +1,62 @@
+{
+  "ticker": "OXY",
+  "competitors": [
+    {
+      "segment": "Exploración y producción (E&P) en la Cuenca Pérmica",
+      "rivals": ["ConocoPhillips", "Devon Energy", "Diamondback Energy", "EOG Resources"],
+      "note": "Estas son las empresas más comúnmente citadas como comparables directos de Occidental en la Cuenca Pérmica, la región de esquisto de menor costo de Estados Unidos. No se verificó en esta ronda una cifra específica de participación de mercado relativa entre estas empresas — se trata de conocimiento general de la industria, no de un dato tomado de un documento primario de Occidental.",
+      "source_name": "Conocimiento general de la industria de E&P en la Cuenca Pérmica (no verificado con una fuente primaria específica de Occidental en esta ronda de investigación)",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Captura de carbono / tecnología de captura directa de aire (DAC)",
+      "rivals": ["Climeworks", "Carbon Engineering (parte del ecosistema de 1PointFive)"],
+      "note": "El negocio de captura directa de aire es todavía muy incipiente a nivel industria, con pocos operadores a escala comercial; no se identificó en esta ronda una comparación financiera directa y verificada entre 1PointFive y otros desarrolladores de DAC.",
+      "source_name": "Conocimiento general de la industria de captura de carbono (no verificado con una fuente primaria en esta ronda de investigación)",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Entorno de precios del petróleo y gas (Q3 2025)",
+        "finding": "Durante el tercer trimestre de 2025, los precios de referencia del petróleo se mantuvieron en niveles relativamente moderados: el WTI promedió $64.93 por barril y el Brent $68.14 por barril — niveles que limitaron la utilidad del segmento de petróleo y gas de Occidental frente a ciclos de precios más altos.",
+        "figure_note": "Cifra tomada directamente del comunicado oficial de resultados del tercer trimestre de 2025 de Occidental; no es una proyección ni una cifra de consenso de analistas.",
+        "source_document_date": "2025-11-10",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "ConocoPhillips",
+      "evidence": "ConocoPhillips es frecuentemente citada como un operador de la Cuenca Pérmica con un balance financiero históricamente más conservador (menor apalancamiento) que Occidental, cuya deuda principal era de $20,800 millones al cierre del tercer trimestre de 2025, en parte heredada de las adquisiciones de Anadarko (2019) y CrownRock (2024).",
+      "caveat": "No se verificó en esta ronda una comparación directa y actualizada de métricas como costo por barril extraído o nivel de apalancamiento (deuda/EBITDA) entre ambas empresas usando sus documentos primarios más recientes — esta es una comparación cualitativa general, no una medición financiera verificada lado a lado.",
+      "source_name": "Occidental Announces 3rd Quarter 2025 Results (para la cifra de deuda de Occidental): https://www.oxy.com/news/news-releases/occidental-announces-3rd-quarter-2025-results/ ; comparación cualitativa con ConocoPhillips no verificada contra un documento primario de esa empresa en esta ronda",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Las decisiones de oferta de la OPEP+ (y de productores no-OPEP como Estados Unidos) siguen siendo uno de los principales determinantes del precio global del petróleo, más que cualquier decisión individual de ejecución de Occidental.",
+      "what_it_means": "El precio del petróleo que recibe Occidental por su producción depende de un balance de oferta y demanda global que la empresa no controla, y que puede cambiar por decisiones políticas de otros países productores.",
+      "effect_on_company": "Un precio de WTI/Brent más bajo (como el observado en el tercer trimestre de 2025, con WTI en $64.93/bbl) reduce directamente la utilidad del segmento de petróleo y gas de Occidental, independientemente de qué tan eficiente sea su operación.",
+      "is_prediction": false,
+      "source_name": "Occidental Announces 3rd Quarter 2025 Results: https://www.oxy.com/news/news-releases/occidental-announces-3rd-quarter-2025-results/",
+      "confidence": "alta"
+    },
+    {
+      "change": "La transición energética y las políticas de incentivos a tecnologías de bajo carbono (como créditos fiscales para captura directa de aire) podrían convertirse en un motor de ingresos adicional para Occidental a través de 1PointFive, pero también representan una dependencia regulatoria nueva que la empresa no tenía en su negocio tradicional de petróleo y gas.",
+      "what_it_means": "Si los incentivos fiscales se mantienen o se amplían, el negocio de captura de carbono de Occidental podría crecer en relevancia; si se reducen o eliminan, ese negocio incipiente podría volverse menos atractivo económicamente.",
+      "effect_on_company": "Occidental ya reporta gastos crecientes de Oxy Low Carbon Ventures dentro de su segmento de midstream y marketing, lo que confirma que la empresa está invirtiendo activamente en esta transición, aunque sin una cifra pública de rentabilidad independiente verificada en esta ronda.",
+      "is_prediction": true,
+      "source_name": "Occidental Announces 3rd Quarter 2025 Results: https://www.oxy.com/news/news-releases/occidental-announces-3rd-quarter-2025-results/",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Evolución del precio del WTI y el Brent trimestre a trimestre, como principal determinante de la utilidad del segmento de petróleo y gas de Occidental.",
+    "Si Occidental reporta en el futuro cifras de ingresos o rentabilidad específicas y verificables para su negocio de captura de carbono (1PointFive), separadas del segmento de midstream y marketing."
+  ]
+}

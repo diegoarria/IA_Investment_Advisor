@@ -494,3 +494,59 @@ def test_published_content_leadership_industry_null_for_rows_predating_migration
     assert result is not None
     assert result["leadership"] is None
     assert result["industry"] is None
+
+
+# ── admin-latest read path (/admin/qualitative-review's content preview) ──
+
+def test_admin_latest_returns_draft_content_invisible_to_public_read(monkeypatch):
+    """get_latest_version_for_admin must surface draft content (unlike the
+    public read path), so an admin reviewing it can see what they're about
+    to approve."""
+    db = _FakeDB()
+    db.rows.append({
+        "ticker": "MSFT", "version": 1, "review_status": "draft", "is_current": False,
+        "business_model_summary": "x", "moat": VALID_MOAT, "risks": VALID_RISKS,
+        "last_updated_at": "2026-11-18T00:00:00Z", "updated_by": "ai_draft:claude-sonnet-5",
+    })
+    monkeypatch.setattr(qcs, "get_supabase", lambda: db)
+    monkeypatch.setattr(qcs, "get_fresh_supabase", lambda: db)
+    _clear_cache()
+
+    assert _run(qcs.get_published_qualitative_content("MSFT")) is None  # public: still invisible
+
+    result = _run(qcs.get_latest_version_for_admin("MSFT"))
+    assert result is not None
+    assert result["review_status"] == "draft"
+    assert result["version"] == 1
+    assert result["business_model_summary"] == "x"
+
+
+def test_admin_latest_returns_highest_version_when_several_exist(monkeypatch):
+    db = _FakeDB()
+    db.rows.append({
+        "ticker": "GOOGL", "version": 3, "review_status": "draft", "is_current": False,
+        "business_model_summary": "old", "moat": VALID_MOAT, "risks": VALID_RISKS,
+        "last_updated_at": "2026-11-12T00:00:00Z",
+    })
+    db.rows.append({
+        "ticker": "GOOGL", "version": 5, "review_status": "published", "is_current": True,
+        "business_model_summary": "new", "moat": VALID_MOAT, "risks": VALID_RISKS,
+        "last_updated_at": "2026-11-17T00:00:00Z",
+    })
+    monkeypatch.setattr(qcs, "get_supabase", lambda: db)
+    monkeypatch.setattr(qcs, "get_fresh_supabase", lambda: db)
+    _clear_cache()
+
+    result = _run(qcs.get_latest_version_for_admin("GOOGL"))
+    assert result is not None
+    assert result["version"] == 5
+    assert result["business_model_summary"] == "new"
+
+
+def test_admin_latest_returns_none_for_unknown_ticker(monkeypatch):
+    db = _FakeDB()
+    monkeypatch.setattr(qcs, "get_supabase", lambda: db)
+    monkeypatch.setattr(qcs, "get_fresh_supabase", lambda: db)
+    _clear_cache()
+
+    assert _run(qcs.get_latest_version_for_admin("ZZZZ")) is None

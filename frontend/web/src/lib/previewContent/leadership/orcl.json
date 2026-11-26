@@ -1,0 +1,49 @@
+{
+  "ticker": "ORCL",
+  "ceo": {
+    "name": "Clayton M. Magouyrk y Michael D. Sicilia (co-CEOs)",
+    "role_explanation": "Desde el 22 de septiembre de 2025, Oracle es dirigida por dos directores ejecutivos (co-CEOs) en vez de uno solo, un modelo poco común entre empresas grandes. Clayton Magouyrk venía de ser presidente de Oracle Cloud Infrastructure (la parte de infraestructura en la nube) y antes trabajó en Amazon Web Services desde 2014. Michael Sicilia venía de ser presidente de Oracle Industries (la parte de aplicaciones de software por industria) y llegó a Oracle en 2008 junto con la adquisición de Primavera Systems. La ex-CEO, Safra Catz, pasó a ser Vicepresidenta Ejecutiva de la Junta directiva (Executive Vice Chair) en la misma fecha, y Larry Ellison -fundador de Oracle- sigue como Presidente Ejecutivo de la Junta (Executive Chair) y Director de Tecnología (CTO), cargo que ocupa desde 2014.",
+    "since": "2025-09-22",
+    "source_name": "Oracle Corporation - Definitive Proxy Statement (DEF 14A), presentado el 25 de septiembre de 2026, SEC EDGAR (CIK 0001341439, accession 0001193125-26-402816): https://www.sec.gov/Archives/edgar/data/1341439/000119312526402816/orcl-20260925.htm",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (año fiscal terminado el 31 de mayo de 2026), con datos adicionales del primer trimestre del año fiscal 2027 (terminado el 31 de agosto de 2026)",
+    "source_name": "Oracle Corporation - Comunicados de resultados del cuarto trimestre/año fiscal 2026 (10 de junio de 2026) y del primer trimestre del año fiscal 2027 (10 de septiembre de 2026), más Form 10-K del año fiscal 2026 (SEC EDGAR)",
+    "note": "La prioridad de asignación de capital de Oracle en este periodo ha sido, de forma clara y verificable, financiar la construcción de centros de datos para cómputo de inteligencia artificial, no repartir dividendos grandes ni recomprar acciones de forma agresiva. En el año fiscal 2026, Oracle invirtió $55,663 millones de dólares en gasto de capital (capex), financiado en parte con $43,000 millones de dólares de nueva deuda y $5,000 millones de dólares de financiamiento de capital (cifras literales del comunicado de resultados). En el primer trimestre del año fiscal 2027, Oracle vendió $20,000 millones de dólares adicionales en acciones comunes a través de un programa de venta en el mercado abierto (ATM). Esta investigación no verificó con una fuente primaria la cifra exacta de dividendos pagados en el año fiscal 2026, por lo que se omite esa cifra en vez de estimarla."
+  },
+  "decisions": [
+    {
+      "decision": "Comprometer un gasto de capital (capex) muy elevado -$55,663 millones de dólares en el año fiscal 2026- para expandir la capacidad de Oracle Cloud Infrastructure (OCI), incluyendo capacidad orientada a cargas de trabajo de inteligencia artificial.",
+      "outcome": "Los ingresos de nube de infraestructura (IaaS) crecieron 121% interanual en el primer trimestre del año fiscal 2027 y el total de Obligaciones de Desempeño Remanentes (RPO) alcanzó $664,000 millones de dólares, pero el flujo de caja libre fue negativo en $23,686 millones de dólares en el año fiscal 2026 y en aproximadamente $5,000 millones de dólares en el primer trimestre del año fiscal 2027.",
+      "uncertainty": "No se verificó en esta investigación si este ritmo de inversión es sostenible sin que Oracle necesite emitir más deuda o más acciones en los próximos años.",
+      "source_name": "Oracle Corporation - Comunicados de resultados del 10 de junio de 2026 y 10 de septiembre de 2026, investor.oracle.com"
+    },
+    {
+      "decision": "Pasar de un modelo de un solo CEO (Safra Catz) a un modelo de dos co-CEOs (Clayton Magouyrk y Michael Sicilia) a partir del 22 de septiembre de 2025, con Catz moviéndose a Vicepresidenta Ejecutiva de la Junta.",
+      "outcome": "El cambio de liderazgo se completó formalmente en esa fecha según el proxy statement de 2026; esta investigación no encontró evidencia de un impacto financiero medible atribuible específicamente a este cambio de liderazgo hasta la fecha de esta investigación.",
+      "uncertainty": "La división exacta de responsabilidades operativas entre los dos co-CEOs no se confirmó de forma exhaustiva con una fuente primaria en esta investigación acotada; análisis externos sugieren que Magouyrk se enfoca en infraestructura/base de datos y Sicilia en aplicaciones/industrias, pero esto no es una afirmación oficial textual de Oracle verificada en esta pasada.",
+      "source_name": "Oracle Corporation - Definitive Proxy Statement (DEF 14A), presentado el 25 de septiembre de 2026, SEC EDGAR"
+    },
+    {
+      "decision": "Financiar la expansión de infraestructura de nube/IA con una combinación de deuda y capital en vez de depender solo de flujo de caja operativo, llevando la deuda total a $129,500 millones de dólares al 31 de mayo de 2026.",
+      "outcome": "Oracle mantuvo su guía de ingresos para el año fiscal 2027 en al menos $90,000 millones de dólares (comunicado del 10 de septiembre de 2026), pero la deuda total y el flujo de caja libre negativo representan un compromiso financiero de largo plazo que depende de que esos contratos de nube se sigan convirtiendo en ingresos reconocidos.",
+      "uncertainty": "No se verificó en esta investigación el calendario detallado de vencimientos de deuda ni si Oracle planea emitir deuda adicional durante el resto del año calendario 2026.",
+      "source_name": "Oracle Corporation - Form 10-K año fiscal 2026 (Item 1A Risk Factors) y comunicado de resultados del 10 de septiembre de 2026, SEC EDGAR / investor.oracle.com"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se pudo verificar en esta investigación acotada la cifra exacta de compensación total de los co-CEOs según la Tabla de Compensación Resumida (Summary Compensation Table) del proxy statement (DEF 14A) más reciente de Oracle, presentado el 25 de septiembre de 2026. El documento confirma que esa tabla existe (referenciada en el índice como 'Fiscal 2026 Summary Compensation Table', página 62) y que, en conexión con su nombramiento como co-CEOs en septiembre de 2025, Magouyrk y Sicilia recibieron paquetes de opciones sobre acciones con vesting basado en tiempo y en desempeño, pero la herramienta de investigación usada en esta pasada no pudo extraer el contenido literal de esa tabla (solo el índice y secciones biográficas). Reportes de prensa (no verificados contra la tabla oficial) mencionan cifras de compensación total de cientos de millones de dólares para ambos co-CEOs en el año fiscal 2026, principalmente por el valor de esas opciones; esa cifra de prensa NO se incluye aquí como verificada porque no es la cifra literal de la tabla oficial.",
+    "compensation_verified": false,
+    "compensation_amount_usd": null,
+    "compensation_period": "no disponible — no se confirmó contra la Tabla de Compensación Resumida oficial en esta investigación",
+    "source_name": "Oracle Corporation - Definitive Proxy Statement (DEF 14A), presentado el 25 de septiembre de 2026, SEC EDGAR (CIK 0001341439, accession 0001193125-26-402816): https://www.sec.gov/Archives/edgar/data/1341439/000119312526402816/orcl-20260925.htm",
+    "source_document_date": "2026-09-25",
+    "source_accessed_at": "2026-11-20"
+  },
+  "watch": [
+    "Si una revisión futura logra extraer la Tabla de Compensación Resumida completa del DEF 14A 2026 para confirmar o corregir las cifras de compensación de los co-CEOs reportadas por la prensa.",
+    "Si el modelo de dos co-CEOs se mantiene sin cambios adicionales de liderazgo en los próximos trimestres.",
+    "Si el nivel de deuda total ($129,500 millones de dólares al cierre del año fiscal 2026) sigue creciendo al mismo ritmo que el capex, y si el flujo de caja libre vuelve a terreno positivo."
+  ]
+}

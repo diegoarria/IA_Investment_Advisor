@@ -1,0 +1,42 @@
+{
+  "ticker": "TMO",
+  "ceo": {
+    "name": "Marc N. Casper",
+    "role_explanation": "Marc N. Casper es presidente del consejo (Chairman), presidente (President) y director ejecutivo (CEO) de Thermo Fisher Scientific. Ha sido presidente y CEO desde 2009, y desde 2020 el consejo combinó también el rol de Chairman bajo su liderazgo, concentrando en una sola persona la presidencia del consejo y la dirección ejecutiva.",
+    "since": "2009",
+    "source_name": "Thermo Fisher Scientific Inc. DEF 14A (proxy statement) 2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/97745/000119312525075101/d864455ddef14a.htm",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2024",
+    "source_name": "Thermo Fisher Scientific Inc. DEF 14A (proxy statement) 2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/97745/000119312525075101/d864455ddef14a.htm",
+    "note": "Según la carta del CEO en el proxy de 2025, en el año fiscal 2024 Thermo Fisher desplegó 7,700 millones de dólares de capital: 3,100 millones de dólares en fusiones y adquisiciones (la adquisición de Olink fue la nombrada específicamente) y 4,600 millones de dólares devueltos a accionistas vía recompras de acciones y dividendos, incluyendo 4,000 millones de dólares en recompras de acciones durante 2024. Thermo Fisher tiene un historial largo de crecimiento vía adquisiciones (ejemplos verificados: PPD en 2021, Olink en 2024, y en 2025 la compra del negocio de Filtración y Separación de Solventum y de un sitio de manufactura estéril de Sanofi en Ridgefield, Nueva Jersey), además de un programa de dividendos y recompras. El Comité de Estrategia y Finanzas del consejo supervisa el marco de asignación de capital."
+  },
+  "decisions": [
+    {
+      "decision": "Adquisición de Olink Holding AB, completada en julio de 2024, por 3,100 millones de dólares como parte del gasto total de M&A del año.",
+      "outcome": "Expansión de capacidades en proteómica dentro del segmento de ciencias de la vida; no se evaluó en esta investigación acotada el desempeño financiero post-adquisición frente a lo proyectado.",
+      "uncertainty": "El proxy no detalla métricas de retorno específicas de la adquisición de Olink al momento de esta revisión.",
+      "source_name": "Thermo Fisher Scientific Inc. DEF 14A (proxy statement) 2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/97745/000119312525075101/d864455ddef14a.htm"
+    },
+    {
+      "decision": "Compra del negocio de Filtración y Separación de Solventum y de un sitio de manufactura estéril de Sanofi en Ridgefield, Nueva Jersey, ambas completadas en 2025, junto con un gasto neto en adquisiciones de 4,040 millones de dólares en los primeros nueve meses de 2025.",
+      "outcome": "Ampliación de capacidad de bioproducción y de manufactura de productos farmacéuticos estériles en EE.UU., según la propia empresa.",
+      "uncertainty": "No se dispone en esta investigación de una evaluación independiente del retorno financiero de estas adquisiciones recientes; son decisiones muy nuevas al momento de este análisis.",
+      "source_name": "Thermo Fisher Scientific Inc. Form 8-K / comunicado de resultados Q3 2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/97745/000009774525000150/q32025earnings8kex99_1.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "La compensación de Marc Casper combina un salario base fijo con incentivos variables ligados a desempeño. Para el año fiscal 2024: salario base de 1,740,000 dólares (sin cambios respecto a 2023); incentivo anual con un objetivo de 210% del salario base (3,654,000 dólares), pagado finalmente en 5,506,578 dólares tras un puntaje de desempeño general de 150.7% (70% basado en medidas financieras —crecimiento orgánico de ingresos, utilidad neta ajustada y flujo de caja libre— y 30% en medidas no financieras); y otorgamientos de largo plazo en acciones con un valor contable en la fecha de otorgamiento de 16,312,628 dólares (opciones sobre acciones por 8,117,862 dólares y RSUs ligadas a desempeño por 8,194,766 dólares), más un otorgamiento separado de opciones ligadas a desempeño con valor de 6,352,907 dólares que solo se consolidan si el retorno total a accionistas (TSR) de Thermo Fisher queda en el tercio superior de su grupo de empresas comparables entre 2024 y 2026. La suma de estos componentes divulgados (sin incluir compensación adicional menor) es de aproximadamente 29.9 millones de dólares, pero esta cifra es un cálculo propio a partir de componentes individuales del proxy, no la línea literal de 'Total' de la Tabla de Compensación Resumida, que no se pudo extraer completamente en esta investigación acotada.",
+    "compensation_verified": true,
+    "compensation_period": "Año fiscal 2024",
+    "source_name": "Thermo Fisher Scientific Inc. DEF 14A (proxy statement) 2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/97745/000119312525075101/d864455ddef14a.htm",
+    "source_document_date": "2025-04-08",
+    "source_accessed_at": "2026-11-18"
+  },
+  "watch": [
+    "Si el ritmo de adquisiciones (M&A) se mantiene alto y cómo se integran las compras recientes de 2025 (Solventum, sitio de Sanofi) sin generar cargos por deterioro de goodwill.",
+    "Si el crecimiento orgánico de ingresos se recupera de forma sostenida tras los años de desaceleración pos-pandemia en gasto de biotecnología/farmacéutico (3% orgánico en Q3 2025).",
+    "Evolución del entorno comercial con China (aranceles, controles de exportación) y su efecto en los segmentos de instrumentos y consumibles."
+  ]
+}

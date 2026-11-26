@@ -1,0 +1,49 @@
+{
+  "ticker": "AAPL",
+  "ceo": {
+    "name": "John Ternus",
+    "role_explanation": "Es el director ejecutivo (CEO) de Apple, el puesto de mayor responsabilidad en la compañía. Antes de este cargo era vicepresidente senior de Ingeniería de Hardware, responsable del diseño de productos como el iPhone, la Mac, el iPad y el Apple Watch; se unió al equipo de diseño de producto de Apple en 2001 y al equipo ejecutivo en 2021. Es importante notar que este es un cambio reciente: Ternus sustituyó a Tim Cook, quien fue CEO de Apple durante 15 años. Cook dejó el cargo de CEO el 31 de agosto de 2026 y pasó a ser presidente ejecutivo (executive chairman) de la junta directiva, un rol distinto enfocado en relación con reguladores y gobiernos, no en la operación diaria de la empresa.",
+    "since": "2026-09-01",
+    "source_name": "Apple Newsroom - comunicado oficial de transición de liderazgo: https://www.apple.com/newsroom/2026/04/tim-cook-to-become-apple-executive-chairman-john-ternus-to-become-apple-ceo/",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (año fiscal terminado el 26 de septiembre de 2026)",
+    "source_name": "Apple Inc. - Form 10-K año fiscal 2026 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/0000320193/000032019326000026/aapl-20260926.htm",
+    "note": "Apple sigue devolviendo la gran mayoría de su efectivo generado a los accionistas, en lugar de acumularlo o usarlo para adquisiciones grandes. En el año fiscal 2026, Apple pagó 15,721 millones de dólares en dividendos y recompró 86,390 millones de dólares de sus propias acciones (cifras verificadas en el estado de flujos de efectivo del 10-K). Al cierre del año fiscal 2026, Apple tenía 136,935 millones de dólares en efectivo e inversiones líquidas y 78,114 millones de dólares de deuda a plazo (term debt), sin contar papel comercial de corto plazo. La compañía también aumentó fuertemente su inversión en investigación y desarrollo: 45,765 millones de dólares en el año fiscal 2026, un 32% más que el año anterior, impulsado principalmente por infraestructura (incluyendo inteligencia artificial) y contratación de personal -una señal de que la asignación de capital se está inclinando más hacia inversión interna en IA que en años anteriores-."
+  },
+  "decisions": [
+    {
+      "decision": "Transición planificada de CEO de Tim Cook a John Ternus, efectiva el 1 de septiembre de 2026.",
+      "outcome": "Demasiado reciente para evaluar resultados atribuibles específicamente al nuevo CEO.",
+      "uncertainty": "No se ha verificado ningún cambio de estrategia específico todavía atribuible a John Ternus.",
+      "source_name": "Apple Newsroom - comunicado oficial de transición de liderazgo, abril de 2026: https://www.apple.com/newsroom/2026/04/tim-cook-to-become-apple-executive-chairman-john-ternus-to-become-apple-ceo/"
+    },
+    {
+      "decision": "Aumento de 32% en el gasto de investigación y desarrollo en el año fiscal 2026, hasta 45,765 millones de dólares, impulsado por infraestructura de inteligencia artificial.",
+      "outcome": "Coincidió con un año de ingresos récord (478,834 millones de dólares) y margen bruto estable o en mejora (48.8%), sin que se pueda establecer causalidad directa con la información disponible.",
+      "uncertainty": "No se desglosó qué parte del gasto corresponde específicamente a proyectos de inteligencia artificial generativa.",
+      "source_name": "Apple Inc. - Form 10-K año fiscal 2026 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/0000320193/000032019326000026/aapl-20260926.htm"
+    },
+    {
+      "decision": "Continuar devolviendo capital a accionistas principalmente vía recompras de acciones (86,390 millones de dólares en el año fiscal 2026) por encima de dividendos (15,721 millones de dólares), manteniendo el patrón de años anteriores.",
+      "outcome": "Apple mantuvo una posición de liquidez amplia (136,935 millones de dólares en efectivo e inversiones) incluso después de estas devoluciones de capital, lo que sugiere que la compañía considera que puede sostener este nivel de recompras sin comprometer su flexibilidad financiera; esta es una interpretación, no una declaración textual de la compañía sobre su razonamiento interno.",
+      "uncertainty": "No se verificó en esta investigación si existe una meta explícita de nivel de efectivo mínimo o de apalancamiento que guíe estas decisiones, más allá de lo que se infiere de las cifras reportadas.",
+      "source_name": "Apple Inc. - Form 10-K año fiscal 2026 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/0000320193/000032019326000026/aapl-20260926.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "John Ternus se convirtió en CEO apenas el 1 de septiembre de 2026, 26 días antes del cierre del año fiscal 2026. A la fecha de esta investigación (2026-11-20) no existe todavía una circular de poder (DEF 14A) que reporte su compensación como CEO en la Tabla Resumen de Compensación (Summary Compensation Table) -ese documento se publicaría normalmente a inicios de enero del año siguiente, como ocurrió con la circular anterior-. Por lo tanto, NO se incluye ninguna cifra de compensación para John Ternus como CEO en esta ficha, para evitar presentar una cifra no verificada o inventada. Como referencia histórica distinta (no debe confundirse con la compensación de Ternus): la circular de poder (DEF 14A) de Apple presentada el 8 de enero de 2026 reporta en su Tabla Resumen de Compensación que Timothy D. Cook -entonces CEO- recibió una compensación total de 74,294,811 dólares por el año fiscal 2025 (salario de 3,000,000 dólares, premios en acciones de 57,535,293 dólares, compensación de incentivo no basada en acciones de 12,000,000 dólares, y otra compensación de 1,759,518 dólares). Esa cifra corresponde a Tim Cook como CEO de un año fiscal distinto y anterior, bajo un rol que ya no ocupa.",
+    "compensation_verified": false,
+    "compensation_period": "no disponible para John Ternus como CEO actual — la próxima circular de poder (DEF 14A), esperada a inicios de 2027, debería cubrir una porción del año fiscal 2026 bajo su liderazgo",
+    "source_name": "Apple Inc. - Circular de poder (DEF 14A), presentada el 8 de enero de 2026, vía SEC EDGAR (CIK 0000320193) — cubre la compensación de Tim Cook como CEO durante el año fiscal 2025, no la de John Ternus",
+    "source_document_date": "2026-01-08",
+    "source_accessed_at": "2026-11-20"
+  },
+  "watch": [
+    "La próxima circular de poder (DEF 14A) de Apple, esperada a inicios de 2027, para confirmar con una fuente primaria la compensación real de John Ternus como CEO.",
+    "Si John Ternus mantiene el mismo ritmo de devolución de capital a accionistas (dividendos y recompras) y el mismo patrón de inversión creciente en inteligencia artificial que se observó en el año fiscal 2026.",
+    "Cómo se resuelve el acuerdo de licencia de búsqueda con Google tras las apelaciones del caso antimonopolio, dado que es un ingreso relevante de Servicios que depende de decisiones regulatorias fuera del control de Apple.",
+    "El rol efectivo de Tim Cook como presidente ejecutivo de la junta y si mantiene influencia significativa sobre decisiones estratégicas pese a ya no ser CEO."
+  ]
+}

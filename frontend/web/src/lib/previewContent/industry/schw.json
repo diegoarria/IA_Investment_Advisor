@@ -1,0 +1,70 @@
+{
+  "ticker": "SCHW",
+  "competitors": [
+    {
+      "segment": "Corredores de bolsa y custodios minoristas de servicio completo en EE.UU.",
+      "rivals": ["Fidelity Investments", "Vanguard"],
+      "note": "Fidelity y Vanguard son los competidores más directos de Schwab en corretaje minorista, fondos de bajo costo y custodia de activos para asesores financieros independientes (RIAs). A diferencia de Schwab, Fidelity y Vanguard son firmas de propiedad privada/mutua y no cotizan en bolsa, por lo que no se puede comparar su rentabilidad financiera con la misma profundidad que con competidores públicos.",
+      "source_name": "No disponible — comparación direccional de la industria; no se verificó con una fuente primaria específica de Fidelity o Vanguard en esta investigación acotada",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Corretaje digital / de bajo costo y banca ligada a inversión",
+      "rivals": ["Interactive Brokers", "Morgan Stanley (incluye E*Trade)", "Robinhood"],
+      "note": "Interactive Brokers compite por clientes más activos y sofisticados; Morgan Stanley compite por el mismo segmento de gestión patrimonial y custodia tras adquirir E*Trade; Robinhood compite principalmente por inversionistas minoristas más jóvenes con una app orientada a móvil. Todos presionan sobre tarifas y experiencia digital.",
+      "source_name": "No disponible — comparación direccional de la industria; no se verificó con una fuente primaria específica en esta investigación acotada",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de activos nuevos de clientes (net new assets)",
+        "finding": "Schwab reportó activos netos nuevos ('core net new assets') de 190,400 millones de dólares en el tercer trimestre de 2026, un récord para la compañía y un alza de 38% frente al año anterior, lo que sugiere que la industria de custodia y asesoría independiente sigue captando una porción creciente del ahorro de los inversionistas en EE.UU.",
+        "figure_note": "190,400 millones de dólares en el tercer trimestre de 2026 (cifra trimestral, no anual).",
+        "source_document_date": "2026-10-15",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento del ingreso neto por intereses y del margen de interés neto",
+        "finding": "El ingreso neto por intereses de Schwab creció 14% interanual en el tercer trimestre de 2026, con el margen de interés neto (net interest margin) expandiéndose a 3.04% desde 2.88% un año antes, lo que indica que el entorno de tasas de interés y la recuperación de depósitos han sido favorables para este negocio recientemente.",
+        "figure_note": "Margen de interés neto de 3.04% en el tercer trimestre de 2026 vs. 2.88% en el tercer trimestre de 2025.",
+        "source_document_date": "2026-10-15",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Fidelity Investments",
+      "evidence": "Ambas firmas son las dos custodias dominantes para asesores financieros independientes (RIAs) en EE.UU., y Schwab ha señalado una base de clientes y activos muy grande (13.33 billones de dólares en activos totales de clientes al tercer trimestre de 2026). No se encontró en esta investigación una cifra comparativa directa y verificada de participación de mercado entre Schwab y Fidelity específicamente en custodia de RIAs.",
+      "caveat": "Fidelity es una empresa privada que no reporta públicamente sus resultados financieros con el mismo detalle que Schwab, por lo que una comparación cuantitativa precisa no fue posible en esta investigación acotada.",
+      "source_name": "The Charles Schwab Corporation - Comunicado de resultados tercer trimestre 2026 (vía finviz/Business Wire): https://finviz.com/news/402905/schwab-delivers-record-net-new-assets-earnings",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La industria de corretaje minorista en EE.UU. eliminó casi por completo las comisiones por operación de acciones desde 2019, obligando a los corredores a depender de otras fuentes de ingreso (ingresos netos por intereses, tarifas de gestión de activos, pago por flujo de órdenes).",
+      "what_it_means": "El negocio de 'vender operaciones' dejó de ser rentable por sí mismo para los grandes corredores; ahora la rentabilidad depende de qué tan bien cada firma monetiza el efectivo no invertido de sus clientes (negocio parecido al bancario) y de cuántos activos administra bajo tarifas de gestión.",
+      "effect_on_company": "Schwab ya depende de forma muy limitada de los ingresos por trading (3,921 millones de dólares en 2025, solo 16% de su ingreso neto total), y en cambio depende fuertemente del ingreso neto por intereses (49% del ingreso neto en 2025), lo que la hace más sensible a las tasas de interés y al comportamiento del efectivo de sus clientes que a cuántas operaciones se realizan.",
+      "is_prediction": false,
+      "source_name": "The Charles Schwab Corporation - Form 10-K (año fiscal 2025), SEC EDGAR: https://www.sec.gov/Archives/edgar/data/316709/000031670926000009/schw-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Reguladores bancarios de EE.UU. han propuesto cambiar el tratamiento de AOCI (otros resultados integrales acumulados, que incluye las pérdidas o ganancias no realizadas en bonos) dentro del cálculo de capital regulatorio para organizaciones bancarias de Categoría III, como Schwab.",
+      "what_it_means": "Si la regla propuesta se aprueba, bancos y firmas similares a Schwab que tienen carteras grandes de bonos de largo plazo tendrían que reflejar las fluctuaciones de esos bonos de forma más directa en sus índices de capital regulatorio, en lugar de poder excluir la mayoría de esas fluctuaciones como ocurre hoy bajo las reglas actuales.",
+      "effect_on_company": "Schwab ha señalado en su propio 10-K que no espera un impacto material de este cambio propuesto, pero esa es una estimación de la propia compañía y no un hecho consumado, ya que la regla no ha sido finalizada según la información disponible en el documento consultado (febrero de 2026).",
+      "is_prediction": true,
+      "source_name": "The Charles Schwab Corporation - Form 10-K (año fiscal 2025), SEC EDGAR: https://www.sec.gov/Archives/edgar/data/316709/000031670926000009/schw-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si el crecimiento de activos nuevos de clientes (net new assets) y el margen de interés neto se mantienen en los niveles récord reportados en el tercer trimestre de 2026 o se desaceleran.",
+    "El desenlace final de la propuesta regulatoria sobre el tratamiento de AOCI en el capital bancario, y si afecta a Schwab de forma distinta a sus competidores con estructura de banco."
+  ]
+}

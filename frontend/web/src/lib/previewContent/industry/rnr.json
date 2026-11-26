@@ -1,0 +1,71 @@
+{
+  "ticker": "RNR",
+  "competitors": [
+    {
+      "segment": "Reaseguro global de catástrofes de propiedad y especialidad (grandes reaseguradores que compiten con RenaissanceRe)",
+      "rivals": ["Everest Group", "Arch Capital Group"],
+      "note": "Everest Group y Arch Capital Group son mencionados de forma recurrente en análisis del sector como competidores directos de RenaissanceRe en reaseguro de propiedad-catástrofe y líneas de especialidad, compitiendo por el mismo tipo de negocio y, en algunos casos, por participación de mercado en Norteamérica. No se verificó en esta investigación una comparación cuantitativa directa (participación de mercado exacta o márgenes comparados) entre RenaissanceRe y estos rivales con una fuente primaria.",
+      "source_name": "Análisis de la industria citado por fuentes secundarias (no se verificó con un documento primario específico en esta investigación acotada)",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Grandes reaseguradores globales diversificados (fuera de EE.UU., con presencia en catástrofes y especialidad)",
+      "rivals": ["Swiss Re", "Munich Re"],
+      "note": "Swiss Re y Munich Re son los dos reaseguradores globales más grandes del mundo y compiten en líneas de catástrofe de propiedad y especialidad, aunque con modelos de negocio más diversificados (incluyen seguro de vida y salud, entre otros) que el de RenaissanceRe, que está más concentrado en propiedad-catástrofe y especialidad/responsabilidad civil. No se encontró en esta investigación una cifra verificada y actual de participación de mercado relativa entre estas compañías y RenaissanceRe.",
+      "source_name": "No disponible — no se verificó con una fuente primaria específica en esta investigación acotada",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Ablandamiento (softening) de las tarifas de reaseguro de catástrofes de propiedad en 2026",
+        "finding": "Tras un reajuste fuerte de precios y términos en 2023, las tarifas de reaseguro de catástrofes de propiedad cayeron en las renovaciones de mediados de 2026, en un rango alto de un dígito según el propio CEO de RenaissanceRe; esto se refleja también en una caída de 14.3% en las primas brutas suscritas del segmento Property de RenaissanceRe en el tercer trimestre de 2026 frente al año anterior.",
+        "figure_note": "Caída de tarifas 'high teens' (rango alto de un dígito, cercano a 20%) en renovaciones de mediados de 2026, según comentario del CEO; caída de 14.3% en primas brutas suscritas de Property en el tercer trimestre de 2026, reportada por la propia compañía.",
+        "source_document_date": "2026-10-27",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento del negocio de capital de terceros (ILS / 'alternative capital') administrado por RenaissanceRe",
+        "finding": "RenaissanceRe ha expandido su franquicia de administración de capital de terceros a través de vehículos como DaVinci, Fontana, Vermeer, Upsilon y Medici, generando ingresos por comisiones (fee income) que, según una fuente de prensa especializada en reaseguro, alcanzaron 326.8 millones de dólares en 2024 (un 38% más que el año anterior). En el tercer trimestre de 2026, el ingreso por comisiones reportado directamente por la compañía fue de 81.7 millones de dólares, aunque en descenso frente al año anterior por menores comisiones de gestión en algunos vehículos.",
+        "figure_note": "326.8 millones de dólares de ingresos por comisiones en 2024 (fuente secundaria especializada, no un documento primario de la SEC revisado directamente en esta investigación); 81.7 millones de dólares de ingreso por comisiones en el tercer trimestre de 2026 (fuente primaria: comunicado de resultados).",
+        "source_document_date": "2026-10-27",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Everest Group / Arch Capital Group",
+      "evidence": "Ambas compañías, igual que RenaissanceRe, participan activamente en el mercado de reaseguro de catástrofes de propiedad y en estructuras de capital alternativo/de terceros (ILS). No se encontró en esta investigación una comparación directa y verificada de participación de mercado, márgenes de suscripción o índices combinados entre RenaissanceRe y estos competidores específicos para el mismo periodo.",
+      "caveat": "Esta es una observación direccional sobre la estructura de la industria, no una comparación cuantitativa verificada entre RenaissanceRe y sus competidores específicos en este ciclo de mercado.",
+      "source_name": "No disponible — no se verificó una comparación directa con una fuente primaria específica en esta investigación acotada",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El mercado de reaseguro de catástrofes de propiedad está pasando de un período de tarifas altas (tras el reajuste fuerte de 2023) a un período de ablandamiento gradual de tarifas durante 2025-2026.",
+      "what_it_means": "En reaseguro, los precios suben rápido tras años de pérdidas grandes (porque los reaseguradores exigen más prima por el mismo riesgo) y bajan gradualmente cuando pasan varios años sin pérdidas excepcionales, porque más competidores quieren escribir el mismo negocio. Esto no es una predicción puntual de RenaissanceRe, sino un patrón cíclico de toda la industria que la propia compañía describe en sus comunicaciones.",
+      "effect_on_company": "RenaissanceRe reportó una caída de 14.3% en primas brutas suscritas del segmento Property en el tercer trimestre de 2026 frente al año anterior, atribuida explícitamente a reducciones de tarifas; el CEO ha dicho que, en este entorno, la estrategia de la compañía es priorizar retener negocio rentable en lugar de crecer en volumen.",
+      "is_prediction": false,
+      "source_name": "RenaissanceRe Holdings Ltd. - Comunicado de resultados tercer trimestre 2026 (anexo a Formulario 8-K), vía SEC EDGAR: https://www.sec.gov/Archives/edgar/data/0000913144/000091314426000096/rnrearningsrelease2026q3.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Crecimiento sostenido del capital 'alternativo' o de terceros (fondos de pensiones e inversionistas institucionales) que participa en el mercado de reaseguro de catástrofes a través de vehículos administrados por reaseguradores como RenaissanceRe.",
+      "what_it_means": "Cada vez más del riesgo catastrófico que antes asumían solo las reaseguradoras tradicionales con su propio capital ahora lo asumen inversionistas institucionales externos (a través de bonos catastróficos y fondos especializados), y las reaseguradoras como RenaissanceRe actúan también como administradoras de ese capital, cobrando comisiones por ello. Esto podría, con el tiempo, aumentar la oferta total de capacidad de reaseguro disponible en el mercado y presionar más las tarifas a la baja en los años con pocas pérdidas grandes.",
+      "effect_on_company": "RenaissanceRe ha construido varios vehículos propios para este fin (DaVinci, Fontana, Vermeer, Upsilon, Medici), generando ingresos por comisiones que la compañía reportó en 81.7 millones de dólares en el tercer trimestre de 2026, una fuente de ingresos adicional a la suscripción con capital propio.",
+      "is_prediction": true,
+      "source_name": "RenaissanceRe Holdings Ltd. - Formulario 10-Q, trimestre terminado 30 de septiembre de 2026, vía SEC EDGAR: https://www.sec.gov/Archives/edgar/data/0000913144/000091314426000098/rnr-20260930.htm",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si el ablandamiento de tarifas de reaseguro de catástrofes de propiedad se profundiza en las renovaciones de 2027, o si un evento catastrófico grande revierte la tendencia (como ocurrió en 2023, según el propio CEO).",
+    "El crecimiento o contracción del capital de terceros administrado por RenaissanceRe (DaVinci, Fontana, Vermeer, Upsilon, Medici) y su impacto en los ingresos por comisiones trimestre a trimestre.",
+    "Comparaciones futuras de participación de mercado e índices combinados entre RenaissanceRe y sus competidores directos (Everest Group, Arch Capital Group), que no se verificaron a profundidad en esta investigación acotada."
+  ]
+}

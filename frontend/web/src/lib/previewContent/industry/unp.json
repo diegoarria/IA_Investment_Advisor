@@ -1,0 +1,84 @@
+{
+  "ticker": "UNP",
+  "competitors": [
+    {
+      "segment": "Ferrocarriles de carga de Clase I en EE.UU. (red del oeste/centro-sur)",
+      "rivals": ["BNSF Railway"],
+      "note": "BNSF es el competidor ferroviario directo de Union Pacific en el oeste de EE.UU.: ambas redes cubren territorio superpuesto y compiten por los mismos clientes de carga a granel, industrial e intermodal. El 10-K FY2025 de Union Pacific identifica explícitamente a BNSF como su principal competidor ferroviario.",
+      "source_name": "Union Pacific 10-K FY2025 (SEC EDGAR, presentado 2026-02-06): https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Ferrocarriles de carga de Clase I en EE.UU. (red del este, relevante por la fusión propuesta)",
+      "rivals": ["Norfolk Southern", "CSX"],
+      "note": "Norfolk Southern es hoy un ferrocarril independiente del este de EE.UU. y, a la vez, la contraparte de la fusión que Union Pacific busca cerrar (acuerdo firmado el 28 de julio de 2025, pendiente de aprobación del STB). CSX es el otro gran ferrocarril del este y compite con Norfolk Southern por tráfico interline; esta mención de CSX proviene de cobertura periodística especializada (Railway Age), no se verificó directamente dentro del 10-K de Union Pacific.",
+      "source_name": "Union Pacific 10-K FY2025 (SEC EDGAR, presentado 2026-02-06): https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm ; cobertura de Railway Age sobre la fusión UP-NS: https://www.railwayage.com/intermodal/justification-for-up-ns-merger-real-or-not/",
+      "confidence": "media"
+    },
+    {
+      "segment": "Transporte de carga no ferroviario (sustitutos para distancias más cortas o cargas específicas)",
+      "rivals": ["Transportistas de camión de larga distancia", "Barcazas", "Ductos"],
+      "note": "El 10-K FY2025 identifica al transporte motorizado, por barcaza y por ducto como competencia adicional según el tipo de mercancía, especialmente para distancias más cortas donde el ferrocarril pierde ventaja de costo.",
+      "source_name": "Union Pacific 10-K FY2025 (SEC EDGAR, presentado 2026-02-06): https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Ingresos por flete estables con leve crecimiento en 2025",
+        "finding": "Union Pacific generó $23,200 millones en ingresos por flete en 2025, con un 'operating ratio' (gasto operativo como porcentaje del ingreso) de 59.8%, una mejora de 10 puntos base frente a 2024; la carta del CEO en el 10-K describe un crecimiento de ingresos operativos de 1% en el año.",
+        "figure_note": "Los aranceles vigentes durante 2025 redujeron la demanda y elevaron costos según el propio 10-K, lo que sugiere que el crecimiento de volumen fue limitado por factores de política comercial, no solo por demanda orgánica.",
+        "source_document_date": "2025-12-31",
+        "source_accessed_at": "2026-11-19",
+        "confidence": "alta"
+      },
+      {
+        "label": "Resultados financieros 2025 'récord' según la compañía",
+        "finding": "Union Pacific reportó utilidad neta de $7,100 millones y utilidad por acción diluida de $11.98 para el año completo 2025 (frente a $11.09 en 2024), con flujo de caja operativo de $9,300 millones.",
+        "figure_note": "Cifras provenientes del comunicado de resultados del cuarto trimestre/año completo 2025; la compañía proyecta un crecimiento de utilidad por acción de alrededor de 5% para 2026, una proyección (predicción), no un hecho verificado.",
+        "source_document_date": "2026-01-27",
+        "source_accessed_at": "2026-11-19",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "BNSF Railway",
+      "evidence": "Ambas compañías operan redes de Clase I de escala comparable en el oeste de EE.UU.; Union Pacific reporta 32,889 millas de ruta propias. No se encontró en esta investigación una cifra equivalente y verificada de millas de ruta de BNSF ni una comparación directa de 'operating ratio' entre ambas compañías dentro de las fuentes primarias consultadas.",
+      "caveat": "BNSF es una subsidiaria de Berkshire Hathaway y no publica un 10-K independiente ante la SEC con el mismo nivel de detalle que Union Pacific, lo que dificulta una comparación directa y verificada punto por punto.",
+      "source_name": "Union Pacific 10-K FY2025 (SEC EDGAR, presentado 2026-02-06): https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "rival": "Norfolk Southern",
+      "evidence": "Norfolk Southern es la contraparte del acuerdo de fusión firmado el 28 de julio de 2025; de concretarse, la combinación crearía el primer ferrocarril transcontinental de EE.UU., operando en el oeste (red actual de Union Pacific) y el este (red actual de Norfolk Southern) sin solapamiento directo de vías entre ambas compañías hoy.",
+      "caveat": "La fusión no está cerrada ni aprobada por el STB al momento de esta nota (ver riesgos); cualquier evaluación de la 'fuerza competitiva combinada' es, por ahora, hipotética hasta que el regulador decida.",
+      "source_name": "Union Pacific 10-K FY2025 (SEC EDGAR, presentado 2026-02-06): https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm ; STB Docket FD 36873: https://www.stb.gov/upns-eis-fd36873/",
+      "confidence": "alta"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Intento de consolidación transcontinental en la industria ferroviaria de carga de EE.UU.: Union Pacific firmó el 28 de julio de 2025 un acuerdo para fusionarse con Norfolk Southern, actualmente en revisión por el Surface Transportation Board (STB) bajo el expediente FD 36873, sin decisión final a la fecha de esta nota.",
+      "what_it_means": "Si el STB aprueba la fusión, surgiría el primer ferrocarril de EE.UU. que opera una red continua de costa a costa, cambiando cómo se mueve la carga interline entre el este y el oeste del país; si el STB la rechaza o impone condiciones significativas, la estructura actual de la industria (varios ferrocarriles de Clase I regionales que deben conectar entre sí) se mantendría.",
+      "effect_on_company": "Mientras el proceso regulatorio continúa, Union Pacific ha pausado sus recompras de acciones y mantiene incertidumbre sobre el calendario de cierre; el resultado final (aprobación, rechazo o condiciones) todavía no se puede verificar.",
+      "is_prediction": false,
+      "source_name": "Union Pacific 10-K FY2025 (SEC EDGAR, presentado 2026-02-06): https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm ; STB Docket FD 36873: https://www.stb.gov/upns-eis-fd36873/",
+      "confidence": "alta"
+    },
+    {
+      "change": "El STB está revisando activamente reglas de 'reciprocal switching' que podrían obligar a los ferrocarriles de Clase I a compartir ciertos tramos de infraestructura con competidores bajo condiciones específicas.",
+      "what_it_means": "Si estas reglas avanzan, podrían reducir parcialmente la exclusividad que hoy tiene cada ferrocarril sobre su propia red en determinados tramos, aumentando la competencia efectiva incluso sin que se construyan vías nuevas.",
+      "effect_on_company": "Podría presionar tarifas o reducir el control exclusivo de Union Pacific sobre segmentos específicos de su red, aunque el 10-K no detalla el alcance final de estas reglas ni una fecha de resolución.",
+      "is_prediction": true,
+      "source_name": "Union Pacific 10-K FY2025 (SEC EDGAR, presentado 2026-02-06): https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Próximas decisiones del STB en el expediente FD 36873 (revisión de méritos y evaluación de impacto ambiental de la fusión UP-Norfolk Southern).",
+    "Avance o no de nuevas reglas de 'reciprocal switching' u otras medidas regulatorias del STB que afecten la exclusividad de la red."
+  ]
+}

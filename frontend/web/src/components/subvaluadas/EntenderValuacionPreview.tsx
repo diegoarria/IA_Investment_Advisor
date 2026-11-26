@@ -30,6 +30,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Target, Layers, LineChart as LineChartIcon } from "lucide-react";
 import { GlowCard, IconSquare, GOLD } from "@/components/subvaluadas/radarUi";
+import StockAvatar from "@/components/StockAvatar";
 import { fmtPrice } from "@/lib/types/stock";
 import { _valuationStatus, _VERDICT_COLOR } from "@/components/subvaluadas/shared";
 import { ExpandRow } from "@/components/subvaluadas/ResumenPreview";
@@ -85,6 +86,44 @@ const _SCENARIO_META: Record<ScenarioKey, string> = {
   base: "Base",
   optimistic: "Optimista",
 };
+
+/** Same range-bar device introduced in ResumenPreview's Valuación hero tile
+ * (`ValuationRangeBar`) — duplicated locally per this session's established
+ * convention (never imported across phase files). Real Cons/Base/Optim
+ * values + real current price, nothing recomputed. */
+function RangeBar({
+  conservative, base, optimistic, price,
+}: { conservative: number | null; base: number | null; optimistic: number | null; price: number | null }) {
+  if (conservative == null || base == null || optimistic == null || price == null || price <= 0) return null;
+  const rawMin = Math.min(conservative, base, optimistic);
+  const rawMax = Math.max(conservative, base, optimistic);
+  const pad = (rawMax - rawMin) * 0.15 || rawMax * 0.1 || 1;
+  const min = rawMin - pad;
+  const max = rawMax + pad;
+  const span = max - min || 1;
+  const pctOf = (v: number) => Math.min(100, Math.max(0, ((v - min) / span) * 100));
+  const markers: { label: string; value: number }[] = [
+    { label: "Cons.", value: conservative }, { label: "Base", value: base }, { label: "Optim.", value: optimistic },
+  ];
+  return (
+    <div className="mt-6 mb-8 relative">
+      <div className="h-2.5 rounded-full" style={{ background: "linear-gradient(90deg, #DD6E63, #D4A24C, #4FA695)" }} />
+      {markers.map((m) => (
+        <div key={m.label} className="absolute top-0 -translate-x-1/2 flex flex-col items-center" style={{ left: `${pctOf(m.value)}%` }}>
+          <div className="w-0.5 h-2.5 rounded-full" style={{ background: "rgba(10,15,26,0.4)" }} />
+          <p className="text-[10px] font-bold whitespace-nowrap mt-1" style={{ color: "var(--sub)" }}>{m.label}</p>
+          <p className="text-[11px] font-black tabular-nums whitespace-nowrap" style={{ color: "var(--text)" }}>{fmtPrice(m.value)}</p>
+        </div>
+      ))}
+      <div className="absolute -top-6 -translate-x-1/2 flex flex-col items-center" style={{ left: `${pctOf(price)}%` }}>
+        <span className="text-[10px] font-black tabular-nums rounded-full px-2 py-0.5 whitespace-nowrap" style={{ background: "var(--text)", color: "var(--card)" }}>
+          Hoy {fmtPrice(price)}
+        </span>
+        <div className="w-0.5 h-3" style={{ background: "var(--text)" }} />
+      </div>
+    </div>
+  );
+}
 
 /** A. ¿Cuánto cuesta y cuánto podría valer? — price, estimated value and the
  * 3 real interactive scenarios, visible immediately, no expand required to
@@ -155,6 +194,7 @@ function PriceVsValue({
           );
         })}
       </div>
+      <RangeBar conservative={conservative} base={baseFairValue} optimistic={optimistic} price={currentPrice} />
     </div>
   );
 }
@@ -263,30 +303,35 @@ function HistoricalChartSection({ data, t, lang }: { data: FullCompanyDiagnostic
 }
 
 export function EntenderValuacionPreview({
-  data,
-}: { data: FullCompanyDiagnosticData }) {
+  data, basePath = "/subvaluadas/resumen-preview",
+}: { data: FullCompanyDiagnosticData; basePath?: string }) {
   const { t, i18n } = useTranslation();
   const [selected, setSelected] = useState<ScenarioKey>("base");
   const { validationStatus, reviewReason } = data.valuation;
   const underReview = validationStatus === "under_review";
+  const isDevPreview = basePath === "/subvaluadas/resumen-preview";
 
   return (
-    <div className="max-w-[760px] mx-auto pb-10">
-      <div
-        className="rounded-xl px-3.5 py-2.5 mb-4 text-[13.5px] font-bold text-center"
-        style={{ background: "rgba(212,162,76,0.12)", border: "1px dashed rgba(212,162,76,0.5)", color: "#D4A24C" }}
-      >
-        Prototipo interno — Radar 2.0, Fase 5 de 7, no visible para usuarios reales.
-      </div>
+    <div className="max-w-[1180px] mx-auto pb-10">
+      {isDevPreview && (
+        <div
+          className="rounded-xl px-3.5 py-2.5 mb-4 text-[13.5px] font-bold text-center"
+          style={{ background: "rgba(212,162,76,0.12)", border: "1px dashed rgba(212,162,76,0.5)", color: "#D4A24C" }}
+        >
+          Prototipo interno — Radar 2.0, Fase 5 de 7, no visible para usuarios reales.
+        </div>
+      )}
 
       <div className="flex items-center justify-between gap-4 mb-2">
-        <a href={`/subvaluadas/resumen-preview/${data.ticker}/entender-industria`} className="text-[14.5px] font-bold" style={{ color: "var(--sub)" }}>
+        <a href={`${basePath}/${data.ticker}/entender-industria`} className="text-[14.5px] font-bold" style={{ color: "var(--sub)" }}>
           ← Entender la industria
         </a>
-        <PhaseJumpMenu ticker={data.ticker} phase={5} />
+        <PhaseJumpMenu ticker={data.ticker} phase={5} basePath={basePath} />
       </div>
       <div className="flex items-center gap-3.5 mb-8">
-        <IconSquare size={48}><span className="text-lg font-black" style={{ color: "var(--text)" }}>{data.ticker.slice(0, 2)}</span></IconSquare>
+        <div className="p-1 rounded-2xl shrink-0" style={{ background: `${GOLD}2e`, border: `1px solid ${GOLD}55` }}>
+          <StockAvatar ticker={data.ticker} px={48} />
+        </div>
         <div className="min-w-0">
           <p className="text-[26px] font-black tracking-tight" style={{ color: "var(--text)" }}>Entender la valuación</p>
           <p className="text-[14.5px]" style={{ color: "var(--sub)" }}>
@@ -322,20 +367,12 @@ export function EntenderValuacionPreview({
         <HistoricalChartSection data={data} t={t} lang={i18n.language} />
       </div>
 
-      <div className="mt-6 text-center">
-        <a href={`/subvaluadas/resumen-preview/${data.ticker}/riesgos-a-vigilar`} className="text-[14.5px] font-bold" style={{ color: GOLD }}>
-          → Fase 6: Riesgos a vigilar
-        </a>
-        <p className="text-[14.5px] mt-1" style={{ color: "var(--sub)" }}>
-          Fase 7 (mi tesis) todavía no está integrada a este recorrido guiado.
-        </p>
-      </div>
-      <p className="text-[10.5px] text-center mt-3" style={{ color: "var(--sub)" }}>
+      <p className="text-[10.5px] text-center mt-6" style={{ color: "var(--sub)" }}>
         <LineChartIcon className="inline w-3 h-3 mr-1 -mt-0.5" />
         Esta información es educativa y no constituye una recomendación de compra o venta.
       </p>
 
-      <JourneyBottomNav ticker={data.ticker} phase={5} />
+      <JourneyBottomNav ticker={data.ticker} phase={5} basePath={basePath} />
     </div>
   );
 }

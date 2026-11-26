@@ -1,0 +1,43 @@
+{
+  "ticker": "PLD",
+  "ceo": {
+    "name": "Daniel S. Letter (Dan Letter)",
+    "role_explanation": "Es el director ejecutivo (CEO) de Prologis, el puesto de mayor responsabilidad en la compañía. Lleva más de 20 años en Prologis (se unió en 2004) y antes de ser CEO fue presidente de la compañía (enero 2023 a diciembre 2025), donde supervisó la mayoría de las líneas de negocio: operaciones inmobiliarias globales, despliegue de capital, Capital Estratégico, Essentials y Energy Solutions. Antes fue jefe global de despliegue de capital. Se unió al consejo de administración en febrero de 2025. Reemplazó a Hamid Moghadam, cofundador de la compañía (vía la fusión de AMB Property Corp. con ProLogis en 2011), quien pasó a ser presidente ejecutivo del consejo (executive chairman) a partir de la misma fecha.",
+    "since": "2026-01-01",
+    "source_name": "Prologis - Comunicado 'Prologis Announces Leadership Transition' (19 de febrero de 2025) y circular de poder (DEF 14A) presentada el 19 de marzo de 2026: https://ir.prologis.com/press-releases/detail/1006/prologis-announces-leadership-transition",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año completo), con guía para 2026",
+    "source_name": "Prologis - Comunicado de resultados cuarto trimestre y año completo 2025 (21 de enero de 2026) y comunicado de resultados tercer trimestre 2026 (15 de octubre de 2026)",
+    "note": "El capital de Prologis se destina principalmente a: (1) desarrollar bodegas nuevas (en 2025 inició 3,100 millones de dólares en nuevos desarrollos, 61% de ellos contratados a la medida de un cliente específico -'build-to-suit'-, y para todo 2026 la guía más reciente apunta a entre 5,000 y 5,750 millones de dólares); (2) comprar propiedades existentes y vender otras para reciclar capital (para 2026 la guía apunta a adquisiciones de entre 2,100 y 2,300 millones de dólares y disposiciones/aportaciones de entre 1,750 y 2,500 millones de dólares); y (3) pagar un dividendo trimestral en efectivo, que fue de 1.07 dólares por acción en el tercer trimestre de 2026 (frente a 1.01 dólares un año antes). La compañía reportó una relación deuda/EBITDA ajustado de 4.5 veces y liquidez disponible de aproximadamente 8,800 millones de dólares al tercer trimestre de 2026, lo que sugiere capacidad para seguir financiando crecimiento sin depender únicamente de emitir más deuda de forma inmediata. No se verificó en esta investigación si Prologis realizó recompras de acciones en este periodo."
+  },
+  "decisions": [
+    {
+      "decision": "Transición planeada de CEO: Hamid Moghadam (cofundador) anunció en febrero de 2025 su retiro como CEO efectivo el 1 de enero de 2026, pasando a presidente ejecutivo del consejo, con Dan Letter (presidente desde 2023) como su sucesor.",
+      "outcome": "La transición se completó en la fecha anunciada. La circular de poder de 2026 (presentada el 19 de marzo de 2026) ya refleja a Dan Letter como CEO y a Hamid Moghadam como presidente ejecutivo del consejo.",
+      "uncertainty": "No se investigó en esta pasada si hay planes de cambios adicionales en el equipo directivo más allá de esta transición ya anunciada y completada.",
+      "source_name": "Prologis - Comunicado 'Prologis Announces Leadership Transition' (19 de febrero de 2025): https://ir.prologis.com/press-releases/detail/1006/prologis-announces-leadership-transition"
+    },
+    {
+      "decision": "Acuerdo para adquirir SEGRO plc, un REIT logístico del Reino Unido, tras varias rondas de propuestas rechazadas entre junio y julio de 2026, llegando a una 'mejor y última propuesta' aceptada en agosto de 2026 por aproximadamente 14,000 millones de libras esterlinas (efectivo y acciones).",
+      "outcome": "El consejo de SEGRO recomendó la oferta mejorada en agosto de 2026. No se verificó en esta investigación si la operación ya cerró o si sigue pendiente de aprobaciones regulatorias.",
+      "uncertainty": "El valor final por acción depende de cuánto efectivo elijan los accionistas de SEGRO frente a acciones de Prologis, y no se confirmó el estado regulatorio actual de la operación.",
+      "source_name": "Prologis - Comunicado 'Best and Final Proposal and Request for PUSU Deadline Extension' (4 de agosto de 2026): https://ir.prologis.com/news-events/press-releases/detail/1047/best-and-final-proposal-and-request-for-pusu-deadline-extension"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "La tabla de compensación resumida (Summary Compensation Table) de la circular de poder presentada el 19 de marzo de 2026 muestra la compensación del año fiscal 2025, periodo en el que Hamid Moghadam todavía era CEO (hasta el 31 de diciembre de 2025) y Dan Letter era presidente (no CEO; asumió el puesto de CEO hasta el 1 de enero de 2026). Por lo tanto, la cifra de compensación de Dan Letter que aparece abajo corresponde a su rol como presidente durante 2025, NO a compensación como CEO, porque todavía no ocupaba ese puesto. La cifra de Hamid Moghadam sí corresponde a su último año completo como CEO. La tabla omite explícitamente las columnas de 'Option Awards' y 'Non-Equity Incentive Plan Compensation' por no ser aplicables, según una nota al pie del propio documento.",
+    "compensation_verified": true,
+    "compensation_amount_usd": 15190625,
+    "compensation_period": "Año fiscal 2025, cifra de Dan Letter (entonces presidente, no CEO; asumió el puesto de CEO el 1 de enero de 2026) según la Summary Compensation Table de la circular de poder presentada el 19 de marzo de 2026. Desagregado en esa tabla: salario 795,385 dólares, bono 1,870,000 dólares, acciones otorgadas 12,500,990 dólares, otra compensación 24,250 dólares, total 15,190,625 dólares. Para referencia, la cifra equivalente de Hamid Moghadam (como CEO durante todo el año fiscal 2025) fue de 24,999,873 dólares en esa misma tabla.",
+    "source_name": "Prologis - Circular de poder (DEF 14A), presentada el 19 de marzo de 2026, vía SEC EDGAR (CIK 0001045609): https://ir.prologis.com/financials/sec-filings/content/0001193125-26-115132/d36709ddef14a.htm",
+    "source_document_date": "2026-03-19",
+    "source_accessed_at": "2026-11-23"
+  },
+  "watch": [
+    "Si Dan Letter, en su primer año completo como CEO (2026), mantiene la misma disciplina de capital (prioridad de desarrollo build-to-suit, reciclaje de capital vía disposiciones) que caracterizó a la era de Hamid Moghadam.",
+    "El avance o fracaso de la adquisición de SEGRO hacia su cierre, y su efecto en el apalancamiento y la escala internacional de Prologis.",
+    "La próxima circular de poder (para el año fiscal 2026) para ver la primera cifra de compensación de Dan Letter ya como CEO durante un año completo, y así poder comparar estructuras de incentivos de forma consistente."
+  ]
+}

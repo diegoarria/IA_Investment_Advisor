@@ -1,0 +1,41 @@
+{
+  "ticker": "LIN",
+  "ceo": {
+    "name": "Sanjiv Lamba",
+    "role_explanation": "Sanjiv Lamba es director ejecutivo (CEO) de Linde desde el 1 de marzo de 2022, tras haber sido director de operaciones (COO) de enero de 2021 a febrero de 2022. Desde el 31 de enero de 2026 también ocupa el cargo de presidente del consejo (Chairman), tras el retiro de Stephen Angel de ese rol, lo que une en una sola persona la presidencia del consejo y la dirección ejecutiva.",
+    "since": "2022-03-01",
+    "source_name": "Linde plc DEF 14A (proxy statement) 2026: https://www.sec.gov/Archives/edgar/data/1707925/000119312526192209/lin-20260429.htm",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025",
+    "source_name": "Linde plc DEF 14A (proxy statement) 2026: https://www.sec.gov/Archives/edgar/data/1707925/000119312526192209/lin-20260429.htm",
+    "note": "Según el proxy statement de 2026, en el año fiscal 2025 Linde invirtió 5,300 millones de dólares en gastos de capital (construcción de nuevas plantas, muchas ligadas a contratos de suministro ya firmados con clientes) y devolvió 7,400 millones de dólares a los accionistas entre dividendos y recompras de acciones. El consejo, a través del comité de auditoría, revisa y recomienda la estrategia de asignación de capital, incluyendo adquisiciones estratégicas y proyectos grandes. El dividendo subió 8% en 2025 y 7% en 2026, marcando el 33er incremento anual consecutivo."
+  },
+  "decisions": [
+    {
+      "decision": "Aumento del dividendo por 33er año consecutivo (8% en 2025, 7% en 2026) y continuación del programa de recompra de acciones de 15,000 millones de dólares, con recompras netas de 4,600 millones de dólares en 2025.",
+      "outcome": "Devolución total a accionistas de 7,400 millones de dólares en 2025 entre dividendos y recompras, manteniendo un historial largo y consistente de retorno de capital.",
+      "uncertainty": "El proxy no detalla si el ritmo de recompras se mantendrá igual si el flujo de caja operativo se desacelera por un ciclo industrial más débil.",
+      "source_name": "Linde plc DEF 14A (proxy statement) 2026: https://www.sec.gov/Archives/edgar/data/1707925/000119312526192209/lin-20260429.htm"
+    },
+    {
+      "decision": "Más de 400 millones de dólares invertidos en más de 20 adquisiciones 'bolt-on' (pequeñas, complementarias al negocio existente) a nivel global durante 2025.",
+      "outcome": "Expansión incremental de capacidad y presencia geográfica sin una adquisición transformacional grande.",
+      "uncertainty": "No se identificó un desglose público de qué adquisiciones específicas fueron, ni su retorno individual.",
+      "source_name": "Linde plc DEF 14A (proxy statement) 2026: https://www.sec.gov/Archives/edgar/data/1707925/000119312526192209/lin-20260429.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "La compensación variable anual en efectivo se divide 75% en métricas financieras (ventas, utilidad neta, flujo de caja operativo) y 25% en métricas no financieras (valores corporativos, posicionamiento estratégico relativo, y emisiones de gases de efecto invernadero). Los premios de acciones se dividen en unidades de desempeño (50%, ligadas a Retorno sobre Capital y retorno accionario relativo a tres años), opciones sobre acciones (30%, con vesting en tres años) y unidades restringidas (20%, vesting a tres años). No se pudo confirmar en esta investigación la cifra exacta de compensación total de Sanjiv Lamba para el año fiscal 2025 en la Tabla de Compensación Resumida del proxy (esa sección específica no se pudo extraer completamente); estimaciones de terceros no verificadas ubican su compensación anual alrededor de 20-22 millones de dólares, pero esa cifra no proviene directamente de la fuente primaria y no debe tratarse como confirmada.",
+    "compensation_verified": false,
+    "source_name": "Linde plc DEF 14A (proxy statement) 2026: https://www.sec.gov/Archives/edgar/data/1707925/000119312526192209/lin-20260429.htm",
+    "source_document_date": "2026-04-29",
+    "source_accessed_at": "2026-11-18"
+  },
+  "watch": [
+    "Si la recompra de acciones se mantiene al mismo ritmo si el crecimiento de ventas se desacelera.",
+    "Cómo evoluciona el pipeline de proyectos de hidrógeno y descarbonización bajo el liderazgo combinado de Chairman/CEO.",
+    "Si el aumento anual del dividendo (33 años consecutivos) continúa en un entorno de mayor gasto de capital (guía de capex 2026 de 5,500 a 6,000 millones de dólares)."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "ticker": "DAL",
+  "ceo": {
+    "name": "Ed Bastian (Edward H. Bastian)",
+    "role_explanation": "Es el director ejecutivo (CEO) de Delta Air Lines, el puesto de mayor responsabilidad en la compañía. Lleva casi 30 años en Delta: entró en 1998, fue director financiero (CFO) desde 2005 y presidente desde 2007, antes de convertirse en CEO. Fue la primera vez desde 1987 que Delta eligió a alguien de dentro de la empresa para ese puesto.",
+    "since": "2016-05-02",
+    "source_name": "Delta Air Lines - biografía oficial del CEO: https://news.delta.com/leader-bio-ed-bastian-chief-executive-officer",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2024 (año completo, con guía para 2025)",
+    "source_name": "Delta Air Lines - Comunicado de resultados diciembre 2024: https://www.sec.gov/Archives/edgar/data/27904/000168316825000182/delta_ex9901.htm",
+    "note": "Delta usa primero su flujo de caja para pagar deuda, no para repartir grandes dividendos ni recomprar acciones de forma agresiva, dado el nivel de apalancamiento típico de una aerolínea. En 2024 reinvirtió casi 5,000 millones de dólares en el negocio (aviones, mantenimiento), pagó 4,000 millones de dólares de deuda y obligaciones de arrendamiento financiero en el año, y terminó con 6,100 millones de dólares de liquidez. La empresa sí paga un dividendo en efectivo, pero modesto (96 millones de dólares pagados en el cuarto trimestre de 2024, verificado); no se encontró evidencia en esta investigación de recompras de acciones activas en ese periodo. Para 2025, Delta dijo que esperaba un flujo de caja libre superior a 4,000 millones de dólares, usado para seguir reduciendo deuda hacia una meta de apalancamiento de 1x en el largo plazo."
+  },
+  "decisions": [
+    {
+      "decision": "Expansión y renovación de la asociación de tarjeta de crédito co-marca con American Express, con la remuneración de Amex creciendo de forma sostenida (se espera superar los 9,000 millones de dólares en todo 2026).",
+      "outcome": "Esta asociación se ha convertido en una fuente de ingresos cada vez más grande y menos dependiente de la venta directa de boletos, lo cual la compañía ha señalado como parte de su estrategia de diversificación de ingresos.",
+      "uncertainty": "No se verificaron en esta investigación los términos contractuales exactos del acuerdo con American Express (duración, exclusividad, condiciones de renovación).",
+      "source_name": "Delta Air Lines - Comunicado de resultados tercer trimestre 2026: https://finviz.com/news/400750/delta-air-lines-announces-september-quarter-2026-financial-results"
+    },
+    {
+      "decision": "Priorizar el pago de deuda y la recuperación del grado de inversión crediticio en lugar de dividendos grandes o recompras agresivas de acciones.",
+      "outcome": "Delta logró recuperar el grado de inversión en las tres principales agencias calificadoras de crédito durante 2024 y redujo su deuda total de 20,100 a 16,200 millones de dólares en el año.",
+      "uncertainty": "No se investigó en esta pasada si esta prioridad se mantiene sin cambios durante 2026, aunque la guía de 2025 citada en el comunicado de resultados apunta en la misma dirección.",
+      "source_name": "Delta Air Lines - Comunicado de resultados diciembre 2024: https://www.sec.gov/Archives/edgar/data/27904/000168316825000182/delta_ex9901.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se pudo verificar en esta investigación acotada el detalle exacto de cómo está estructurada la compensación de incentivos del CEO (qué porcentaje es salario fijo versus bonos ligados a metas financieras u operativas), porque el documento primario (la circular de poder / DEF 14A de 2026, presentada el 24 de abril de 2026) se obtuvo como archivo PDF que no pudo procesarse como texto en esta pasada de investigación. Una fuente secundaria (un blog especializado en aviación) reportó una cifra de compensación total para 2025 de aproximadamente 19.2 millones de dólares, pero esa cifra NO se pudo confirmar contra la tabla de compensación resumida (Summary Compensation Table) del documento oficial, por lo que no se incluye como verificada.",
+    "compensation_verified": false,
+    "compensation_period": "no disponible — no se confirmó contra la fuente primaria en esta investigación",
+    "source_name": "Delta Air Lines - Circular de poder (DEF 14A), presentada el 24 de abril de 2026, vía SEC EDGAR (CIK 0000027904) — documento consultado pero no procesable como texto en esta pasada",
+    "source_document_date": "2026-04-24",
+    "source_accessed_at": "2026-11-19"
+  },
+  "watch": [
+    "Si la remuneración de American Express y los ingresos de lealtad siguen creciendo al ritmo reportado (más de 9,000 millones de dólares esperados en 2026), o si esa dependencia se vuelve un riesgo de concentración.",
+    "Si Delta mantiene su meta de reducir apalancamiento a 1x en el largo plazo o si retoma dividendos/recompras más grandes una vez alcanzada esa meta.",
+    "Los resultados de la próxima circular de poder (DEF 14A) para confirmar con una fuente primaria legible la compensación exacta del CEO y la estructura de incentivos."
+  ]
+}

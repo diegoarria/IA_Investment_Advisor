@@ -1,0 +1,78 @@
+{
+  "ticker": "RCL",
+  "competitors": [
+    {
+      "segment": "Grandes operadores globales de cruceros",
+      "rivals": ["Carnival Corporation", "Norwegian Cruise Line Holdings"],
+      "note": "Carnival, Royal Caribbean Group y Norwegian Cruise Line Holdings son los tres grandes operadores de cruceros que cotizan en bolsa en EE.UU. (junto con MSC Cruceros, que no cotiza públicamente). Compiten por los mismos pasajeros en itinerarios similares (Caribe, Mediterráneo, Alaska) y, cada vez más, por destinos privados exclusivos y barcos de mayor escala y amenidades.",
+      "source_name": "Análisis de participación de mercado de la industria de cruceros, Cruise Industry News, julio de 2026",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Participación de mercado por capacidad de pasajeros a nivel global",
+        "finding": "Según un análisis de julio de 2026, Carnival Corporation tiene aproximadamente 32.2% de participación del mercado global de cruceros por capacidad de pasajeros, Royal Caribbean Group aproximadamente 25.9%, y Norwegian Cruise Line Holdings aproximadamente 9%. Los cuatro operadores más grandes (Carnival, Royal Caribbean, MSC y Norwegian) concentran en conjunto cerca de 78.9% de la capacidad desplegada de la flota mundial.",
+        "figure_note": "Cifras de participación de mercado varían según la métrica usada (capacidad de pasajeros, capacidad desplegada, ingresos); estas provienen de análisis de terceros especializados en la industria, no de un documento primario de Royal Caribbean revisado directamente en esta investigación.",
+        "source_document_date": "2026-07-01",
+        "source_accessed_at": "2026-11-23",
+        "confidence": "media"
+      },
+      {
+        "label": "Crecimiento de capacidad proyectado de Royal Caribbean para los próximos años",
+        "finding": "La propia compañía proyecta un crecimiento de capacidad (medido en APCD, camarotes-pasajero disponibles por día) de 6.6% para 2026, aproximadamente 4.5% para 2027, aproximadamente 6.0% para 2028 y aproximadamente 6.5% para 2029, impulsado por nuevos barcos en construcción.",
+        "figure_note": "Guía de la propia compañía (proyección), no un resultado ya ocurrido.",
+        "source_document_date": "2026-10-27",
+        "source_accessed_at": "2026-11-23",
+        "confidence": "alta"
+      },
+      {
+        "label": "Ocupación (load factor) reciente de la industria",
+        "finding": "Royal Caribbean reportó un load factor de 112.4% en el tercer trimestre de 2026 (112.1% un año antes), y Norwegian Cruise Line Holdings proyecta que su ocupación en 2026 regrese e incluso supere los niveles de 2024, alcanzando al menos 105%. Esto sugiere demanda fuerte en el sector en este periodo reciente, aunque el 'load factor' de cada compañía se calcula sobre su propia base de camarotes y no es directamente comparable sin ajustar metodología.",
+        "figure_note": "El load factor puede superar 100% porque cuenta pasajeros adicionales por camarote (por ejemplo, un tercer o cuarto pasajero en un camarote diseñado para dos), no porque haya más camarotes que capacidad física del barco.",
+        "source_document_date": "2026-10-27",
+        "source_accessed_at": "2026-11-23",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Carnival Corporation",
+      "evidence": "Carnival mantiene una participación de mercado mayor que Royal Caribbean en varias métricas (aproximadamente 32.2% vs. 25.9% por capacidad de pasajeros a nivel global, según un análisis de julio de 2026), y en el Caribe específicamente Royal Caribbean International lidera con 30% de participación de capacidad de huéspedes frente a 25% de Carnival Cruise Line. Un análisis de la industria (Zacks) sugiere que Carnival está dispuesta a tolerar una ocupación modestamente menor para proteger el precio, mientras Royal Caribbean y Norwegian se apoyan más en capacidad y ocupación como palancas de crecimiento.",
+      "caveat": "Estas son observaciones direccionales de analistas de la industria, no una comparación financiera exhaustiva y verificada línea por línea entre ambas compañías en esta investigación acotada; las cifras de participación de mercado varían según la fuente y la métrica.",
+      "source_name": "Cruise Industry News (julio de 2026); Zacks Investment Research - análisis de estrategia de ocupación en la industria de cruceros",
+      "confidence": "media"
+    },
+    {
+      "rival": "Norwegian Cruise Line Holdings",
+      "evidence": "Norwegian es considerablemente más pequeña que Royal Caribbean por participación de mercado (aproximadamente 9% frente a 25.9% de Royal Caribbean por capacidad de pasajeros), lo que le da a Royal Caribbean mayor escala para negociar con astilleros y proveedores y para financiar destinos privados propios.",
+      "caveat": "No se verificó en esta investigación una comparación directa de márgenes operativos o rentabilidad por pasajero entre ambas compañías para el periodo más reciente.",
+      "source_name": "Cruise Industry News - análisis de participación de mercado, julio de 2026",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Los operadores grandes de cruceros (Carnival, Royal Caribbean, Norwegian) están invirtiendo fuertemente en destinos privados exclusivos (islas o secciones de playa a las que solo se puede llegar comprando un crucero de esa marca) como forma de diferenciación y de capturar más gasto a bordo.",
+      "what_it_means": "En lugar de competir solo por el precio del boleto del crucero, las compañías compiten también por ofrecer una experiencia de destino que no se puede replicar comprando un crucero de otra marca, lo que puede ayudar a defender precios y aumentar el gasto total por pasajero.",
+      "effect_on_company": "Royal Caribbean ha expandido su destino insignia, Perfect Day at CocoCay, y anunció planes de nuevos destinos privados (incluyendo Royal Beach Club Paradise Island); la compañía proyecta (cifra propia, no verificada de forma independiente) que el porcentaje de pasajeros que visitan un destino privado en itinerarios relevantes de la marca Royal Caribbean suba de más de 70% actualmente a 90% en 2027.",
+      "is_prediction": true,
+      "source_name": "Royal Caribbean Group / Royal Caribbean International - material corporativo sobre destinos privados, enero de 2025",
+      "confidence": "media"
+    },
+    {
+      "change": "Los tres grandes operadores de cruceros que cotizan en EE.UU. recuperaron el grado de inversión crediticio de las principales agencias calificadoras durante 2025, tras haber caído a calificación 'junk' (grado especulativo) durante la pandemia de 2020-2022.",
+      "what_it_means": "Esto refleja una recuperación financiera generalizada de la industria tras la fuerte caída de demanda de la pandemia, con menores costos de financiamiento futuro para las compañías que logran mantener ese grado de inversión.",
+      "effect_on_company": "Royal Caribbean específicamente recuperó el grado de inversión de las tres agencias (S&P en febrero de 2025, Fitch en septiembre de 2025, Moody's durante 2025) y reportó liquidez de 7,400 millones de dólares al 30 de septiembre de 2026, lo que le ha permitido retomar dividendos y recompras de acciones de forma más activa.",
+      "is_prediction": false,
+      "source_name": "Bloomberg - acciones de calificación crediticia de Royal Caribbean, 2025; Royal Caribbean Group - Comunicado de resultados del tercer trimestre de 2026",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Si la ocupación (load factor) y los 'net yields' de Royal Caribbean y sus competidores se mantienen altos a medida que entra nueva capacidad de barcos al mercado en los próximos años (2026-2029).",
+    "Si la estrategia de destinos privados sigue siendo un diferenciador defendible o si los competidores (Carnival, Norwegian) cierran la brecha con sus propios proyectos similares."
+  ]
+}

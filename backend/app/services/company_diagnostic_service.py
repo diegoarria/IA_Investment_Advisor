@@ -27,6 +27,7 @@ import logging
 import statistics
 import time
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 from typing import Optional
 
 from app.services.fundamental_analysis_service import get_fundamental_analysis
@@ -657,6 +658,40 @@ def _sector_comparison(ticker: str, data: dict, dcf: dict, sector: Optional[str]
     }
 
 
+def build_financial_trends(data: dict) -> Optional[dict]:
+    """Radar 2.0 Fase 2 ("Entender las finanzas"), 2026-11-15: real per-year
+    arrays (oldest->newest, same index convention as every *_trend field on
+    `data`) — additive, new field, nothing existing reads it. Reuses trends
+    already computed by get_fundamental_analysis for its own DCF math; no
+    new provider call, no financial-engine change. `None` (never a
+    fabricated/padded series) when the underlying trend is genuinely empty
+    for this ticker (e.g. too few years of real statements).
+
+    Extracted as its own module-level function (2026-11-24) so company_
+    valuation_service.py's diagnostic-only persistence path can reuse this
+    EXACT logic without duplicating it."""
+    if not data.get("revenue_trend"):
+        return None
+    return {
+        "years": data.get("years") or [],
+        "revenue": data.get("revenue_trend") or [],
+        "netIncome": data.get("net_income_trend") or [],
+        "operatingMargin": data.get("operating_margin_trend") or [],
+        "netMargin": data.get("net_margin_trend") or [],
+        "operatingCashFlow": data.get("ocf_trend") or [],
+        "capex": data.get("capex_trend") or [],
+        "fcfReported": data.get("fcf_trend") or [],
+        "fcfNormalized": data.get("fcf_normalized_trend") or [],
+        "totalDebt": data.get("total_debt"),
+        "netCash": data.get("net_cash"),
+        # Lets a caller judge THIS field's own freshness independent of
+        # the persisted row's `computed_at` (which tracks the valuation,
+        # not this diagnostic-only field) — see persist_diagnostic_
+        # snapshot_only's docstring in company_valuation_service.py.
+        "computedAt": datetime.now(timezone.utc).isoformat(),
+    }
+
+
 def build_company_diagnostic(ticker: str, data: dict, lang: str = "es") -> Optional[dict]:
     """Single entry point. `data` is an already-fetched `get_fundamental_
     analysis(ticker)` result — the CALLER fetches it once (the route also
@@ -734,30 +769,7 @@ def build_company_diagnostic(ticker: str, data: dict, lang: str = "es") -> Optio
         "netMargin": _fmt_pct((data.get("net_margin_trend") or [None])[-1] if data.get("net_margin_trend") else None, lang),
         "operatingCashFlow": _fmt_money((data.get("fcf_trend") or [None])[-1] if data.get("fcf_trend") else None, lang),
     }
-    # Radar 2.0 Fase 2 ("Entender las finanzas"), 2026-11-15: real per-year
-    # arrays (oldest->newest, same index convention as every *_trend field
-    # on `data`) — additive, new field, nothing existing reads it. Reuses
-    # trends already computed by get_fundamental_analysis for its own DCF
-    # math; no new provider call, no financial-engine change. `None` (never
-    # a fabricated/padded series) when the underlying trend is genuinely
-    # empty for this ticker (e.g. too few years of real statements).
-    financial_trends = (
-        {
-            "years": data.get("years") or [],
-            "revenue": data.get("revenue_trend") or [],
-            "netIncome": data.get("net_income_trend") or [],
-            "operatingMargin": data.get("operating_margin_trend") or [],
-            "netMargin": data.get("net_margin_trend") or [],
-            "operatingCashFlow": data.get("ocf_trend") or [],
-            "capex": data.get("capex_trend") or [],
-            "fcfReported": data.get("fcf_trend") or [],
-            "fcfNormalized": data.get("fcf_normalized_trend") or [],
-            "totalDebt": data.get("total_debt"),
-            "netCash": data.get("net_cash"),
-        }
-        if data.get("revenue_trend")
-        else None
-    )
+    financial_trends = build_financial_trends(data)
     # Methodology audit round 3 (see /Users/diegoarria/.claude/plans/
     # cosmic-munching-crown.md) — True when at least one year's ROIC used
     # the operating-invested-capital fallback (buyback-compressed equity

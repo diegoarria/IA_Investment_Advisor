@@ -153,3 +153,46 @@ export function TintSubCard({ icon, title, tint, children }: { icon: ReactNode; 
     </div>
   );
 }
+
+// 2026-11-25 (financialTrends freshness note, shared by EntenderFinanzasPreview
+// and ResumenPreview so both say exactly the same thing for the same data).
+// `_earningsPeriodAsOf` is an internal backend signal (screener.py's own
+// recomputation-skip check) — never trust it blindly here: only a real,
+// canonical "YYYY-MM-DD" string that round-trips through Date parsing counts
+// as confirmed. `null`, the key being entirely absent (legacy rows), and any
+// malformed value are all treated identically as "not verified" — never
+// shown as if confirmed.
+function parseStrictIsoDate(value: string): Date | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) return null;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const dt = new Date(Date.UTC(year, month - 1, day));
+  if (dt.getUTCFullYear() !== year || dt.getUTCMonth() !== month - 1 || dt.getUTCDate() !== day) return null;
+  return dt;
+}
+
+export function financialTrendsFreshnessLabel(period: string | null | undefined): string {
+  if (typeof period === "string") {
+    const parsed = parseStrictIsoDate(period);
+    // A future-dated "reported" period is a contradiction — nothing can
+    // have been reported yet for a quarter that hasn't closed. Treated
+    // identically to a malformed/null value: never shown as confirmed.
+    if (parsed && parsed.getTime() <= Date.now()) {
+      const formatted = parsed.toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+      return `Último periodo de resultados reportado: ${formatted}`;
+    }
+  }
+  return "No se ha podido verificar si estas tendencias incluyen el último periodo de resultados reportado.";
+}
+
+/** Small, discreet freshness note — secondary to whatever chart/teaser it
+ * accompanies, never a banner/alert. Render only alongside real trends. */
+export function FinancialTrendsFreshnessNote({ period, className = "" }: { period: string | null | undefined; className?: string }) {
+  return (
+    <p className={`text-[12px] ${className}`} style={{ color: "var(--muted)" }}>
+      {financialTrendsFreshnessLabel(period)}
+    </p>
+  );
+}

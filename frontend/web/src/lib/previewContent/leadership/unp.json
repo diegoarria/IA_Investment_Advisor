@@ -1,0 +1,42 @@
+{
+  "ticker": "UNP",
+  "ceo": {
+    "name": "V. James Vena (conocido como Jim Vena)",
+    "role_explanation": "Jim Vena es presidente y director general (CEO) de Union Pacific Corporation y de Union Pacific Railroad Company. Llegó al cargo con un mandato centrado en mejorar la eficiencia operativa del ferrocarril (medida principalmente por el 'operating ratio', es decir, qué porcentaje de cada dólar de ingreso se consume en gastos operativos). Hoy también lidera el intento de la compañía de fusionarse con Norfolk Southern; según el proxy 2026, si la fusión se concreta, se ha comprometido a liderar la compañía combinada por al menos cinco años.",
+    "since": "2023",
+    "source_name": "Union Pacific DEF 14A 2026 (SEC EDGAR, presentado 2026-03-25): https://www.sec.gov/Archives/edgar/data/100885/000010088526000098/unp-20260324.htm",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025",
+    "source_name": "Union Pacific 10-K FY2025 (SEC EDGAR, presentado 2026-02-06): https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm ; Comunicado de resultados del cuarto trimestre y año completo 2025 (2026-01-27): https://www.up.com/press-releases/financial/4q25-earnings-announcement-260127",
+    "note": "Union Pacific destina su efectivo generado por la operación a tres cosas principales: mantener y mejorar su red física (vías, puentes, patios de maniobra), pagar dividendos a sus accionistas, y recomprar acciones. En el año completo 2025, la compañía reportó haber devuelto $5,900 millones a los accionistas entre dividendos y recompras, un 25% más que en 2024. Sin embargo, el comunicado de resultados indica que la recompra de acciones se pausó durante 2025, explícitamente vinculada a la fusión pendiente con Norfolk Southern y a un vencimiento de deuda de largo plazo de aproximadamente $1,500 millones esperado en la primera mitad de 2026; es decir, la compañía está priorizando liquidez y flexibilidad financiera mientras la fusión sigue en revisión regulatoria. No se encontró en las fuentes consultadas una cifra específica de gasto de capital (capex) para 2025, por lo que se omite en lugar de inventarla."
+  },
+  "decisions": [
+    {
+      "decision": "Firma del acuerdo de fusión con Norfolk Southern el 28 de julio de 2025, para crear el primer ferrocarril transcontinental de EE.UU.",
+      "outcome": "Los accionistas de Union Pacific aprobaron la operación en una junta especial el 14 de noviembre de 2025 con 99.5% de los votos a favor, pero la fusión todavía depende de la aprobación del Surface Transportation Board (STB), que en enero de 2026 rechazó la primera solicitud por incompleta y mantuvo el proceso en pausa entre mayo y agosto de 2026 pidiendo información adicional.",
+      "uncertainty": "No se puede confirmar si el STB aprobará la fusión, bajo qué condiciones, ni la fecha final de cierre; el acuerdo permite cancelarla si no se completa antes del 28 de enero de 2028.",
+      "source_name": "Union Pacific 10-K FY2025 (SEC EDGAR, presentado 2026-02-06): https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm ; Union Pacific DEF 14A 2026 (SEC EDGAR, presentado 2026-03-25): https://www.sec.gov/Archives/edgar/data/100885/000010088526000098/unp-20260324.htm ; STB Docket FD 36873: https://www.stb.gov/upns-eis-fd36873/"
+    },
+    {
+      "decision": "Pausa de las recompras de acciones durante 2025, manteniendo el pago de dividendos.",
+      "outcome": "La compañía reporta haber devuelto igualmente $5,900 millones a los accionistas en el año (vía dividendos, principalmente), un alza de 25% frente a 2024, pese a frenar las recompras.",
+      "uncertainty": "No se encontró en las fuentes consultadas una fecha anunciada para reanudar las recompras; la propia compañía la vincula al desenlace de la fusión con Norfolk Southern y al vencimiento de deuda de 2026.",
+      "source_name": "Comunicado de resultados del cuarto trimestre y año completo 2025 (2026-01-27): https://www.up.com/press-releases/financial/4q25-earnings-announcement-260127"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Según el proxy 2026, en 2025 aproximadamente 92% de la compensación de Jim Vena fue variable (ligada a desempeño), y cerca de 79% de su compensación objetivo fue incentivo de largo plazo en acciones. El incentivo anual se calcula 70% sobre metas financieras (ingreso operativo y 'operating ratio'), 20% sobre objetivos estratégicos, 5% sobre la tasa de lesiones personales y 5% sobre la tasa de descarrilamientos — es decir, una parte explícita de su bono depende de indicadores de seguridad, no solo de resultados financieros. Los incentivos de largo plazo otorgados en 2025 se dividieron 60% en unidades de acciones por desempeño (ligadas dos tercios al retorno sobre capital invertido a tres años y un tercio al crecimiento del ingreso operativo frente al S&P 100 Industrials y otros ferrocarriles de Clase I) y 40% en opciones sobre acciones. Para 2025, su salario base fue de $1,500,000 (vigente desde el 1 de marzo de 2025) y su bono anual pagado fue de $3,437,250 (138% de una meta de $2,500,000); el objetivo de incentivo de largo plazo fue de aproximadamente $15,000,000. No fue posible localizar en los extractos consultados la Tabla de Compensación Resumida (Summary Compensation Table) con el total exacto de compensación de 2025, por lo que ese total no se reporta aquí para evitar inventar una cifra; fuentes secundarias (no primarias) estiman el total 2025 en un rango cercano a $20 millones, pero esa cifra no fue verificada directamente contra la tabla oficial del proxy.",
+    "compensation_verified": false,
+    "compensation_period": "2025 (componentes verificados: salario base y bono anual; total de la Summary Compensation Table no confirmado en esta investigación)",
+    "source_name": "Union Pacific DEF 14A 2026 (SEC EDGAR, presentado 2026-03-25): https://www.sec.gov/Archives/edgar/data/100885/000010088526000098/unp-20260324.htm",
+    "source_document_date": "2026-03-25",
+    "source_accessed_at": "2026-11-19"
+  },
+  "watch": [
+    "Decisiones del Surface Transportation Board en el expediente FD 36873 sobre la fusión con Norfolk Southern (calendario de revisión de méritos, resultado de la evaluación ambiental, decisión final).",
+    "Reanudación o no de las recompras de acciones, condicionada por la compañía al desenlace de la fusión y al vencimiento de deuda de 2026.",
+    "Evolución del 'operating ratio' (59.8% en 2025) como medida central del desempeño operativo que impacta directamente el incentivo anual del CEO."
+  ]
+}

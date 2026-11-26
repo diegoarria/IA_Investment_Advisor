@@ -1,0 +1,43 @@
+{
+  "ticker": "COIN",
+  "ceo": {
+    "name": "Brian Armstrong",
+    "role_explanation": "Es el director ejecutivo (CEO) y presidente del Consejo de Administración (Chairman) de Coinbase, el puesto de mayor responsabilidad en la compañía. Es cofundador de Coinbase y la ha dirigido como CEO desde su fundación en mayo de 2012; es Chairman del consejo desde febrero de 2021. A través de una estructura de acciones de doble clase, Armstrong mantiene aproximadamente 49.6% del poder de voto total de la compañía, según cobertura periodística especializada basada en el proxy 2026 (no verificado línea por línea contra el documento primario en esta investigación).",
+    "since": "2012-05",
+    "source_name": "Coinbase Global Inc. - Circular de poder (DEF 14A), presentada el 24 de abril de 2026, SEC EDGAR: https://www.sec.gov/Archives/edgar/data/1679788/000167978826000045/coin-20260424.htm",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año completo)",
+    "source_name": "Coinbase Global Inc. - Circular de poder (DEF 14A), presentada el 24 de abril de 2026, SEC EDGAR: https://www.sec.gov/Archives/edgar/data/1679788/000167978826000045/coin-20260424.htm",
+    "note": "No se investigó a fondo en esta pasada acotada la política formal de asignación de capital de Coinbase (recompras de acciones, dividendos, reinversión en el negocio) con cifras exactas de flujo de caja. Lo que sí se verificó es que la compensación del CEO está diseñada de forma inusual: el salario base de Brian Armstrong fue de 1,000,000 de dólares en 2025, sin bono, sin nuevas acciones ni opciones otorgadas ese año según la Tabla de Compensación Resumida del proxy, y la gran mayoría de su compensación reportada (8,713,000 de dólares de 'otra compensación') correspondió a gastos de seguridad personal (7,643,834 dólares) y viajes aéreos personales (1,069,166 dólares), no a bonos ligados a desempeño financiero de ese año. Según cobertura periodística especializada (no verificada directamente contra el texto completo del proxy en esta investigación), la mayor parte del valor histórico de su compensación como CEO proviene de un premio de desempeño en acciones otorgado en 2020, ligado a metas de precio de la acción de largo plazo, y no de otorgamientos anuales nuevos."
+  },
+  "decisions": [
+    {
+      "decision": "Expansión del negocio institucional y de derivados mediante la adquisición de Deribit, que el 10-K de Coinbase describe como 'el líder global en trading de opciones de cripto por volumen e interés abierto'.",
+      "outcome": "Deribit se suma a la oferta institucional de Coinbase (junto con Coinbase Prime) y amplía su presencia en derivados de cripto, un segmento que en el tercer trimestre de 2026 representó la mayor parte del volumen total de trading reportado por la compañía (963,000 millones de dólares de volumen en derivados de cripto frente a 134,500 millones en spot).",
+      "uncertainty": "No se verificaron en esta investigación los términos financieros exactos de la adquisición de Deribit (precio pagado, fecha de cierre) ni su contribución específica a ingresos en el periodo reportado.",
+      "source_name": "Coinbase Global Inc. - Formulario 10-K (año fiscal 2025) y resultados del tercer trimestre de 2026 (Formulario 8-K), SEC EDGAR: https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm"
+    },
+    {
+      "decision": "Expansión hacia nuevos productos regulados en 2025-2026 (acciones tokenizadas, futuros, mercados de predicción), según lo describe el propio 10-K de la compañía.",
+      "outcome": "La compañía reconoce explícitamente en su 10-K que esta expansión 'incrementa su exposición regulatoria', es decir, que crecer hacia estos nuevos productos también significa quedar sujeto a más reglas y posible escrutinio de distintos reguladores en EE.UU.",
+      "uncertainty": "No se cuantificó en esta investigación qué porción de ingresos actuales o futuros depende de estos productos nuevos específicamente.",
+      "source_name": "Coinbase Global Inc. - Formulario 10-K (año fiscal 2025), SEC EDGAR: https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "La compensación de Brian Armstrong para el año fiscal 2025, según la cifra literal de la Tabla de Compensación Resumida (Summary Compensation Table) de la circular de poder (DEF 14A) presentada el 24 de abril de 2026, fue de 9,713,000 dólares en total: 1,000,000 de dólares de salario base y 8,713,000 dólares de 'otra compensación' (sin bono, sin nuevas acciones ni opciones otorgadas ese año en esta tabla). La propia nota al pie del proxy detalla que esos 8,713,000 dólares corresponden a 7,643,834 dólares de gastos de seguridad personal y 1,069,166 dólares de viajes aéreos personales -es decir, no son un bono por desempeño financiero de 2025, sino gastos de seguridad y transporte cubiertos por la empresa. Esto es relevante porque, a diferencia de un CEO cuya compensación depende de bonos ligados a metas anuales, la tabla no muestra ese tipo de otorgamiento para 2025; cobertura periodística especializada (no verificada a fondo en esta investigación) indica que el grueso del valor histórico de su compensación como fundador-CEO proviene de un premio de acciones de 2020 ligado a metas de precio de largo plazo, otorgado en un año anterior y no reflejado en la tabla de 2025.",
+    "compensation_verified": true,
+    "compensation_amount_usd": 9713000,
+    "compensation_period": "Año fiscal 2025 (año terminado el 31 de diciembre de 2025)",
+    "source_name": "Coinbase Global Inc. - Circular de poder (DEF 14A), presentada el 24 de abril de 2026, Tabla de Compensación Resumida, SEC EDGAR: https://www.sec.gov/Archives/edgar/data/1679788/000167978826000045/coin-20260424.htm",
+    "source_document_date": "2026-04-24",
+    "source_accessed_at": "2026-11-20"
+  },
+  "watch": [
+    "Si la compensación futura de Armstrong vuelve a incluir otorgamientos nuevos de acciones u opciones, y en qué términos, en próximas circulares de poder.",
+    "El avance (o no) de la legislación de estructura de mercado para criptoactivos en EE.UU. (como el CLARITY Act), dado que la propia compañía reconoce que su expansión reciente de productos aumenta su exposición regulatoria.",
+    "La contribución futura de Deribit y del negocio institucional/derivados a los ingresos totales de Coinbase, en próximos reportes trimestrales."
+  ]
+}

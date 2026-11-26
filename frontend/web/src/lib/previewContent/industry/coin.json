@@ -1,0 +1,71 @@
+{
+  "ticker": "COIN",
+  "competitors": [
+    {
+      "segment": "Plataformas globales de trading de criptoactivos (incluyendo las menos reguladas)",
+      "rivals": ["Binance"],
+      "note": "Binance es, por volumen, la plataforma de trading de criptoactivos más grande del mundo a nivel global, muy por delante de Coinbase. Según una comparación de participación de mercado de 2025 citada en cobertura periodística especializada, Binance concentraba aproximadamente 38% del volumen spot centralizado global, mientras Coinbase se ubicaba por debajo del 7% (aproximadamente 6.1% según una clasificación de CoinGecko), siendo la única plataforma con base en EE.UU. entre las 10 principales listadas. Es importante no asumir que Coinbase funciona como una bolsa tradicional dominante en su mercado: en volumen global, no lo es.",
+      "source_name": "Cobertura periodística especializada en cripto (clasificación de participación de mercado spot centralizado, 2025) — no verificado contra una fuente primaria en esta investigación",
+      "confidence": "media"
+    },
+    {
+      "segment": "Plataformas de trading de criptoactivos reguladas en EE.UU.",
+      "rivals": ["Kraken", "Robinhood (negocio de cripto)"],
+      "note": "Kraken y Robinhood compiten con Coinbase por usuarios estadounidenses que quieren operar criptomonedas dentro del marco regulatorio de EE.UU. Robinhood, en particular, también ofrece trading de acciones tradicionales además de cripto, lo que le da una base de usuarios distinta.",
+      "source_name": "No disponible — no se verificó con una fuente primaria específica en esta investigación acotada",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Caída de la volatilidad del mercado cripto y su efecto en el volumen de trading",
+        "finding": "En el tercer trimestre de 2026, Coinbase reportó que la volatilidad de precios de criptoactivos cayó 15% frente al trimestre anterior y llegó a 'mínimos de varios años', lo que redujo la actividad de trading en toda la industria: el volumen total de trading del mercado cripto cayó aproximadamente 10% trimestre a trimestre (spot -6%, derivados -11%). Esto confirma de forma concreta, con cifras de la propia empresa, que el volumen -y por lo tanto el ingreso por transacción de plataformas como Coinbase- depende directamente de qué tan activo esté el mercado, no solo de cuántos usuarios tiene la plataforma.",
+        "figure_note": "Volatilidad de precios cripto -15% trimestre a trimestre; volumen total de trading del mercado cripto -10% trimestre a trimestre (tercer trimestre de 2026 vs. segundo trimestre de 2026).",
+        "source_document_date": "2026-10-29",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "alta"
+      },
+      {
+        "label": "Legislación de estructura de mercado para criptoactivos en EE.UU. (CLARITY Act) estancada",
+        "finding": "El CLARITY Act, una ley propuesta para dar reglas más claras sobre cómo se regula el trading de criptoactivos en EE.UU., pasó la Cámara de Representantes en julio de 2025, pero no logró los 60 votos necesarios para avanzar en el Senado en una votación reportada el 21 de septiembre de 2026. Esto deja a toda la industria -incluyendo a Coinbase- sin la claridad regulatoria adicional que esta ley buscaba dar, al menos hasta ese momento.",
+        "figure_note": "Votación en el Senado el 21 de septiembre de 2026, sin alcanzar los 60 votos necesarios para avanzar.",
+        "source_document_date": "2026-09-21",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Binance",
+      "evidence": "Binance opera con mayor volumen global y, al estar domiciliada fuera de EE.UU., enfrenta un marco regulatorio distinto (en general percibido como menos estricto en ciertas jurisdicciones) al que enfrenta Coinbase como plataforma registrada y supervisada en EE.UU. Coinbase compensa esto posicionándose como la opción confiable y regulada para usuarios e instituciones de EE.UU., pero no compite de igual a igual en volumen global.",
+      "caveat": "Esta es una comparación direccional basada en cifras de participación de mercado de fuentes secundarias (2025), no una comparación financiera o regulatoria verificada directamente contra reportes primarios de ambas empresas en esta investigación.",
+      "source_name": "Cobertura periodística especializada en cripto (clasificación de participación de mercado spot centralizado, 2025) — no verificado contra una fuente primaria en esta investigación",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Avance (parcial) de un marco regulatorio federal para stablecoins en EE.UU. mediante el GENIUS Act, que según cobertura especializada pasó en julio de 2025.",
+      "what_it_means": "Por primera vez existe un marco legal federal específico para regular stablecoins (monedas digitales diseñadas para mantener su valor igual, por ejemplo, a 1 dólar) en EE.UU. Esto podría dar más legitimidad y claridad legal a este tipo de producto, aunque según la misma cobertura el marco aún no estaba completamente implementado.",
+      "effect_on_company": "Coinbase depende de forma importante de los ingresos relacionados con la stablecoin USDC (307 millones de dólares en el tercer trimestre de 2026 solo de ingresos por stablecoin, la mayor línea dentro de sus ingresos por suscripciones y servicios), por lo que un marco regulatorio más claro para stablecoins podría ser relevante para ese negocio, aunque esta investigación no profundizó en el efecto específico y verificado del GENIUS Act sobre los ingresos de Coinbase.",
+      "is_prediction": true,
+      "source_name": "Cobertura periodística especializada en cripto sobre el GENIUS Act (2025) — no verificado contra el texto de la ley en esta investigación; cifra de ingresos por stablecoin verificada con el reporte de resultados del tercer trimestre de 2026 de Coinbase",
+      "confidence": "media"
+    },
+    {
+      "change": "La industria de plataformas de cripto en EE.UU. sigue intentando -sin éxito definitivo hasta la fecha más reciente encontrada en esta investigación (21 de septiembre de 2026)- que el Congreso apruebe una ley de estructura de mercado (CLARITY Act) que defina con más claridad qué reglas aplican al trading de criptoactivos.",
+      "what_it_means": "Mientras no haya una ley de este tipo, persiste la incertidumbre sobre temas como si ciertos criptoactivos o transacciones podrían considerarse 'valores' bajo la ley de EE.UU., lo cual afecta a toda la industria, no solo a Coinbase.",
+      "effect_on_company": "El propio 10-K de Coinbase describe el panorama regulatorio como 'extenso, en evolución constante e incierto', y el estancamiento del CLARITY Act en el Senado en septiembre de 2026 coincidió con una caída reportada de entre 5% y 10% en las acciones de Coinbase, Circle y Strategy el mismo día, según cobertura periodística especializada.",
+      "is_prediction": false,
+      "source_name": "Coinbase Global Inc. - Formulario 10-K (año fiscal 2025), SEC EDGAR: https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm; cobertura periodística especializada sobre la votación del Senado del 21 de septiembre de 2026",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El avance o estancamiento del CLARITY Act y otra legislación de estructura de mercado para criptoactivos en el Congreso de EE.UU.",
+    "La evolución de la participación de mercado de Coinbase frente a Binance y otras plataformas globales, y si el negocio institucional (Coinbase Prime, Deribit) le permite ganar terreno pese a no liderar en volumen spot global.",
+    "Si la volatilidad y el volumen del mercado cripto se recuperan o se mantienen en niveles bajos en los próximos trimestres, dado el efecto directo que esto tiene sobre el ingreso por transacción de toda la industria."
+  ]
+}

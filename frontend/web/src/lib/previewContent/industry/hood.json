@@ -1,0 +1,77 @@
+{
+  "ticker": "HOOD",
+  "competitors": [
+    {
+      "segment": "Corretaje minorista de acciones y opciones",
+      "rivals": ["Charles Schwab", "Interactive Brokers", "Fidelity (privada, sin ticker público)", "E*TRADE (Morgan Stanley)"],
+      "note": "Todos estos competidores también ofrecen operaciones de acciones sin comisión, lo que hace que la diferenciación de Robinhood dependa más de experiencia de usuario, producto (opciones, cripto, Gold) y marca que de precio.",
+      "source_name": "Robinhood Markets, Inc. 10-K FY2024 (SEC EDGAR, sección de negocio/competencia): https://www.sec.gov/Archives/edgar/data/1783879/000178387925000049/hood-20241231.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Trading de criptomonedas",
+      "rivals": ["Coinbase", "Bitstamp (ahora propiedad de Robinhood, pero compite con otros exchanges)"],
+      "note": "En cripto, Robinhood compite tanto por volumen de trading minorista como, tras adquirir Bitstamp, por infraestructura institucional de intercambio.",
+      "source_name": "Robinhood Reports Third Quarter 2025 Results (comunicado de resultados, 2025-11-05): https://www.nasdaq.com/press-release/robinhood-reports-third-quarter-2025-results-2025-11-05",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de activos en plataforma",
+        "finding": "Los activos totales en la plataforma de Robinhood (Total Platform Assets) crecieron 119% interanual a aproximadamente $333 mil millones al cierre del tercer trimestre de 2025, lo que refleja tanto nuevos depósitos de clientes como la apreciación de los activos ya existentes (incluyendo cripto).",
+        "figure_note": "Esta cifra combina efecto de mercado (subida de precios de activos) y flujo neto real de dinero nuevo (depósitos netos); no se puede separar con precisión cuánto del crecimiento viene de cada factor solo con el comunicado de resultados.",
+        "source_document_date": "2025-09-30",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento de suscriptores Gold",
+        "finding": "Los suscriptores de Robinhood Gold (el plan premium de pago) llegaron a un récord de 3.9 millones al cierre del tercer trimestre de 2025, un aumento de 1.7 millones (77%) interanual, lo que sugiere que una porción creciente de la base de usuarios está dispuesta a pagar por funciones adicionales más allá del modelo gratuito.",
+        "figure_note": "No se encontró en las fuentes consultadas qué porcentaje de ingresos totales representa específicamente la suscripción Gold.",
+        "source_document_date": "2025-09-30",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Charles Schwab",
+      "evidence": "Schwab opera a una escala de activos de clientes mucho mayor (varios billones de dólares) que Robinhood, y su modelo de ingresos depende en gran medida de ingreso neto por intereses sobre una base de depósitos mucho más grande y estable, en lugar de PFOF y volumen de trading especulativo como Robinhood.",
+      "caveat": "No se verificó en esta investigación una cifra comparativa exacta y actualizada de activos de clientes de Schwab frente a los $333 mil millones de Robinhood; la comparación es cualitativa, basada en la diferencia conocida de escala entre ambas firmas.",
+      "source_name": "Robinhood Reports Third Quarter 2025 Results (comunicado de resultados, 2025-11-05): https://www.nasdaq.com/press-release/robinhood-reports-third-quarter-2025-results-2025-11-05",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Coinbase",
+      "evidence": "Robinhood compite con Coinbase en trading de criptomonedas; Robinhood reportó $268 millones de ingreso por cripto en el tercer trimestre de 2025, y tras adquirir Bitstamp suma volumen institucional (~$40 mil millones nocional en el trimestre) a su oferta de cripto.",
+      "caveat": "No se comparó directamente el ingreso o volumen de cripto de Coinbase en el mismo período; esta investigación no incluyó los reportes financieros de Coinbase, por lo que la comparación de fuerza competitiva es parcial, solo con los datos propios de Robinhood.",
+      "source_name": "Robinhood Reports Third Quarter 2025 Results (comunicado de resultados, 2025-11-05): https://www.nasdaq.com/press-release/robinhood-reports-third-quarter-2025-results-2025-11-05",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La adopción generalizada de trading de acciones sin comisión (zero-commission trading) en toda la industria, iniciada en parte por Robinhood y luego replicada por la mayoría de brokers grandes.",
+      "what_it_means": "Eliminó la comisión como forma de diferenciación de precio entre brokers, trasladando la competencia hacia experiencia de producto, velocidad, acceso a cripto/opciones y servicios premium de pago (como Gold).",
+      "effect_on_company": "Robinhood fue pionera en este modelo pero ahora enfrenta el mismo terreno de juego nivelado que ayudó a crear, lo que reduce su ventaja original de precio frente a competidores grandes.",
+      "is_prediction": false,
+      "source_name": "Robinhood Markets, Inc. 10-K FY2024 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1783879/000178387925000049/hood-20241231.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Expansión de la actividad minorista hacia nuevas categorías de producto: mercados de predicción y una base de criptomonedas más institucionalizada (vía adquisiciones como Bitstamp).",
+      "what_it_means": "La industria de trading minorista se está ampliando más allá de acciones/opciones tradicionales hacia instrumentos nuevos, algunos con marcos regulatorios todavía en desarrollo (especialmente mercados de predicción en EE.UU.).",
+      "effect_on_company": "Robinhood está entre los movers más visibles en esta expansión, lo que le da potencial de ingreso adicional, pero también la expone a incertidumbre regulatoria en categorías nuevas que aún no tienen reglas completamente establecidas.",
+      "is_prediction": true,
+      "source_name": "Robinhood Reports Third Quarter 2025 Results (comunicado de resultados, 2025-11-05): https://www.nasdaq.com/press-release/robinhood-reports-third-quarter-2025-results-2025-11-05",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Cualquier acción regulatoria de la SEC o FINRA sobre pago por flujo de órdenes (PFOF) que afecte a toda la industria de corretaje minorista, no solo a Robinhood.",
+    "El tratamiento regulatorio de los mercados de predicción en EE.UU., una categoría de producto nueva para Robinhood y la industria en general."
+  ]
+}

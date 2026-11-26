@@ -1,0 +1,43 @@
+{
+  "ticker": "HCA",
+  "ceo": {
+    "name": "Samuel N. Hazen (Sam Hazen)",
+    "role_explanation": "Sam Hazen es el Director Ejecutivo (CEO) de HCA Healthcare desde el 1 de enero de 2019, luego de 36 años en la empresa en distintos puestos operativos, incluyendo presidente y director de operaciones (COO) desde 2016 y presidente de operaciones de 2011 a 2015. También forma parte del consejo de administración desde septiembre de 2018.",
+    "since": "2019-01-01",
+    "source_name": "Reportes de prensa especializada en salud (Becker's Hospital Review, American Hospital Association) sobre el nombramiento de Hazen; no se verificó contra el texto exacto del 10-K/proxy más reciente de HCA en esta investigación.",
+    "confidence": "media"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año fiscal terminado 2025-12-31) y tercer trimestre de 2025",
+    "source_name": "HCA Healthcare Q3 2025 Earnings Release (8-K Exhibit 99.1, SEC EDGAR): https://www.sec.gov/Archives/edgar/data/860730/000119312525249345/hca-ex99_1.htm",
+    "note": "HCA destina una parte significativa de su flujo de caja operativo a la recompra de acciones propias: en el tercer trimestre de 2025 recompró 6.514 millones de acciones por $2,498 millones, y su consejo autorizó un nuevo programa de recompra de hasta $10,000 millones adicionales (según cobertura del comunicado de resultados del cuarto trimestre de 2025). La inversión de capital (capex) se destina principalmente a la expansión y renovación de instalaciones hospitalarias y ambulatorias, con un estimado de aproximadamente $5,000 millones para el año completo 2025. El flujo de caja de operaciones en el tercer trimestre de 2025 fue de $4,416 millones. No se verificó en esta investigación si HCA paga un dividendo regular en efectivo a los accionistas; este punto queda marcado como no confirmado."
+  },
+  "decisions": [
+    {
+      "decision": "Autorización de un nuevo programa de recompra de acciones de hasta $10,000 millones, anunciado junto con los resultados del cuarto trimestre de 2025.",
+      "outcome": "Continúa la estrategia histórica de HCA de devolver capital a accionistas principalmente vía recompras en lugar de expansión agresiva de dividendos o adquisiciones grandes.",
+      "uncertainty": "No se verificó la fecha exacta de aprobación por el consejo ni el calendario de ejecución; la cifra proviene de resultados de búsqueda sobre el comunicado del cuarto trimestre de 2025, no de una lectura directa y completa del documento primario.",
+      "source_name": "HCA Healthcare Reports Fourth Quarter 2025 Results and Provides 2026 Guidance (investor.hcahealthcare.com / Barchart, citando el comunicado oficial)"
+    },
+    {
+      "decision": "Elevación de la guía de resultados para el año completo 2025 tras resultados del tercer trimestre, impulsada en parte por el crecimiento de admisiones y pagos suplementarios de Medicaid.",
+      "outcome": "Refleja una gestión que ajusta expectativas de utilidades conforme avanza el año, pero depende de factores regulatorios (aprobación de programas Medicaid) que no están garantizados hacia adelante.",
+      "uncertainty": "Las cifras exactas de guía ($75,000-$76,500 millones de ingresos, $15,250-$15,650 millones de EBITDA ajustado) provienen de un resumen de transcripción de la llamada de resultados, no de una verificación directa línea por línea del comunicado oficial.",
+      "source_name": "HCA Healthcare Reports Third Quarter 2025 Results (investor.hcahealthcare.com / SEC 8-K Exhibit 99.1): https://www.sec.gov/Archives/edgar/data/860730/000119312525249345/hca-ex99_1.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "La compensación del CEO Sam Hazen está compuesta mayoritariamente por acciones y opciones sobre acciones (aproximadamente 64% del total entre premios de acciones y de opciones según cobertura de prensa especializada sobre el proxy statement más reciente), más un componente de incentivo no basado en acciones ligado a metas de EBITDA. Esta estructura vincula una parte sustancial de su compensación al desempeño de las acciones y a metas financieras de la empresa, aunque no se verificó el texto completo y exacto de la sección de Compensation Discussion and Analysis del proxy statement (DEF 14A) directamente en esta investigación — la cifra proviene de cobertura periodística sobre dicho documento.",
+    "compensation_verified": false,
+    "compensation_amount_usd": 26456606,
+    "compensation_period": "Año fiscal 2025 (compensación total reportada en el proxy statement filed 2026-03-13)",
+    "source_name": "Becker's Hospital Review, 'HCA's highest-earning executives in 2025' — citando el DEF 14A de HCA Healthcare filed 2026-03-13 ante la SEC. No se leyó el documento DEF 14A original directamente; la cifra no está verificada contra el texto primario.",
+    "source_document_date": "2026-03-13",
+    "source_accessed_at": "2026-11-18"
+  },
+  "watch": [
+    "Confirmar directamente en el DEF 14A (proxy statement) más reciente de HCA en SEC EDGAR el desglose exacto de la compensación del CEO y la estructura de metas de incentivo, ya que esta investigación se basó en cobertura periodística secundaria, no en el documento primario leído completo.",
+    "Dar seguimiento a si el consejo de administración mantiene la preferencia por recompras de acciones (vs. dividendos o adquisiciones) como mecanismo principal de retorno de capital.",
+    "Monitorear si los objetivos de incentivo de corto plazo (EBITDA ajustado) crean presión para decisiones que prioricen rentabilidad trimestral sobre inversión de largo plazo en personal o instalaciones."
+  ]
+}

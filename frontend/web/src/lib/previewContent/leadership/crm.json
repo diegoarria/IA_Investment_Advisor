@@ -1,0 +1,49 @@
+{
+  "ticker": "CRM",
+  "ceo": {
+    "name": "Marc Benioff (Marc R. Benioff)",
+    "role_explanation": "Es el director ejecutivo (CEO) de Salesforce, el puesto de mayor responsabilidad en la compañía, y también ocupa el cargo de Presidente del Consejo de Administración (Chair of the Board) al mismo tiempo. Además es cofundador de la empresa: la fundó en 1999, tras trece años trabajando en Oracle Corporation. Que una misma persona sea fundador, CEO y presidente del consejo le da mucho poder de decisión concentrado en una sola persona, lo cual puede ser una ventaja (visión de largo plazo sin presión de corto plazo) o un riesgo de gobernanza (menos contrapesos internos), dependiendo de cómo se mire.",
+    "since": "1999 (CEO desde la fundación de la compañía; no se verificó una fecha exacta de día/mes en esta investigación)",
+    "source_name": "Salesforce - biografía oficial de liderazgo de Marc Benioff: https://www.salesforce.com/company/marc-benioff-bio/",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (año fiscal terminado el 31 de enero de 2026)",
+    "source_name": "Salesforce, Inc. - Comunicado de resultados del cuarto trimestre y año fiscal 2026, 25 de febrero de 2026: https://www.salesforce.com/news/press-releases/2026/02/25/fy26-q4-earnings/",
+    "note": "En el año fiscal 2026, Salesforce generó 15,000 millones de dólares de flujo de caja operativo (+15% interanual) y 14,400 millones de dólares de flujo de caja libre (+16% interanual), verificado con el comunicado de resultados de febrero de 2026. De ese flujo de caja libre, la compañía devolvió 14,300 millones de dólares a los accionistas en el año: 12,700 millones de dólares en recompras de acciones y 1,600 millones de dólares en dividendos en efectivo, lo que según la propia compañía representa aproximadamente 99% de su flujo de caja libre del año. El consejo también declaró un dividendo trimestral de 0.44 dólares por acción (un incremento de 5.8% interanual) y aprobó una nueva autorización de recompra de acciones de 50,000 millones de dólares, que reemplaza autorizaciones previas no utilizadas. Al mismo tiempo, la compañía usó deuda -no solo caja- para financiar crecimiento inorgánico: tomó prestados 6,000 millones de dólares completos bajo los 'Informatica Credit Agreements' en noviembre de 2025 para financiar la adquisición de Informatica, completada en el cuarto trimestre fiscal 2026. En conjunto, esto muestra una asignación de capital con dos frentes simultáneos: devolver efectivo de forma agresiva a los accionistas (recompras + dividendo) mientras también se usa deuda nueva para adquisiciones, lo cual aumenta el apalancamiento total de la compañía."
+  },
+  "decisions": [
+    {
+      "decision": "Adquisición de Informatica, completada en el cuarto trimestre del año fiscal 2026, financiada en parte con 6,000 millones de dólares de deuda nueva tomada en noviembre de 2025 bajo los 'Informatica Credit Agreements'.",
+      "outcome": "Informatica aportó 399 millones de dólares de ingresos en el cuarto trimestre fiscal 2026 (una porción pequeña del total de ese trimestre); el efecto completo de la integración en ingresos, costos y sinergias aún no es observable con una serie de tiempo larga.",
+      "uncertainty": "No se verificó en esta investigación el precio total de compra de Informatica, los términos completos del acuerdo de deuda más allá del monto de 6,000 millones de dólares, ni los objetivos de sinergias declarados por la compañía.",
+      "source_name": "Salesforce, Inc. - Formulario 10-K para el año fiscal terminado el 31 de enero de 2026, presentado ante la SEC el 2 de marzo de 2026: https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm"
+    },
+    {
+      "decision": "Retorno agresivo de capital a accionistas: 12,700 millones de dólares en recompras de acciones y 1,600 millones de dólares en dividendos en efectivo durante el año fiscal 2026 (14,300 millones de dólares en total, ~99% del flujo de caja libre del año), más una nueva dividendo trimestral de 0.44 dólares por acción y una autorización de recompra de 50,000 millones de dólares.",
+      "outcome": "La compañía devolvió la gran mayoría de su flujo de caja libre generado en el año a los accionistas, en lugar de retener ese efectivo o usarlo exclusivamente para reducir deuda o financiar más adquisiciones con caja propia.",
+      "uncertainty": "No se verificó si este ritmo de recompras y dividendos se mantendrá igual en el año fiscal 2027; la guía de la compañía da cifras de ingresos y margen operativo para 2027 pero no se verificó una guía específica de recompras/dividendos en esta investigación.",
+      "source_name": "Salesforce, Inc. - Comunicado de resultados del cuarto trimestre y año fiscal 2026, 25 de febrero de 2026: https://www.salesforce.com/news/press-releases/2026/02/25/fy26-q4-earnings/"
+    },
+    {
+      "decision": "Rediseño de la compensación de largo plazo del CEO y otros ejecutivos para el año fiscal 2027, haciendo que el 100% del paquete de acciones del CEO sea basado en desempeño (sin RSUs de valor fijo), e introduciendo dos nuevas métricas de desempeño ligadas directamente a la estrategia de inteligencia artificial de la compañía: 'Agentic Work Units' (tareas discretas ejecutadas por agentes de IA en la plataforma de Salesforce) y 'Agentforce & Data 360 ARR' (ingresos recurrentes anuales de esos productos específicos).",
+      "outcome": "La compensación de largo plazo de los ejecutivos quedó formalmente atada a que la apuesta de IA agencial de Salesforce (Agentforce) realmente se adopte y genere ingresos medibles, no solo a que el precio de la acción suba por razones generales del mercado.",
+      "uncertainty": "Esta decisión se aprobó en marzo de 2026 para el año fiscal 2027; no hay todavía resultados reales de desempeño bajo este nuevo esquema que se puedan verificar en esta investigación.",
+      "source_name": "Salesforce, Inc. - Circular de poder (DEF 14A), presentada el 16 de abril de 2026, vía SEC EDGAR (CIK 0001108524): https://www.sec.gov/Archives/edgar/data/1108524/000110852426000085/crm-20260416.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Según la Tabla de Compensación Resumida ('Fiscal 2026 Summary Compensation Table') del proxy FY2026 (DEF 14A, presentado el 16 de abril de 2026, página 73 del documento), la compensación total de Marc Benioff en el año fiscal 2026 fue de 49,379,252 dólares, compuesta -tal y como aparece literalmente en la tabla- por: salario de 1,550,000 dólares, bono de 833 dólares, premios en acciones (stock awards) de 27,265,360 dólares, premios en opciones (option awards) de 10,743,097 dólares, compensación de incentivo no basada en acciones (non-equity incentive plan compensation) de 3,602,588 dólares, y otra compensación (all other compensation, que incluye su programa de seguridad personal y uso de aviones corporativos) de 6,217,374 dólares. Esta cifra total es la que reporta literalmente la tabla, sin que esta investigación haya sumado o recalculado los componentes. Para el año fiscal 2027, el proxy indica que el 100% del paquete de acciones de largo plazo del CEO (48,000,000 de dólares de valor objetivo) será basado en desempeño (PRSUs y opciones de desempeño, sin RSUs de valor fijo), con nuevas métricas ligadas a la adopción de Agentforce, lo que en teoría alinea más su compensación futura con resultados de negocio específicos en IA, no solo con el paso del tiempo o el precio general de la acción.",
+    "compensation_verified": true,
+    "compensation_amount_usd": 49379252,
+    "compensation_period": "año fiscal 2026 (terminado el 31 de enero de 2026)",
+    "source_name": "Salesforce, Inc. - Circular de poder (DEF 14A), presentada el 16 de abril de 2026, Tabla de Compensación Resumida ('Fiscal 2026 Summary Compensation Table'), página 73: https://www.sec.gov/Archives/edgar/data/1108524/000110852426000085/crm-20260416.htm",
+    "source_document_date": "2026-04-16",
+    "source_accessed_at": "2026-11-20"
+  },
+  "watch": [
+    "Si la contribución de ingresos de Informatica crece de forma consistente en los próximos trimestres y si se reportan cargos de integración o deterioro de valor relacionados con esa adquisición.",
+    "Si el ritmo de recompras de acciones y dividendos se mantiene cerca del 99% del flujo de caja libre, o si la compañía empieza a priorizar el pago de deuda dado el nuevo apalancamiento de la adquisición de Informatica.",
+    "Los resultados reales del año fiscal 2027 bajo el nuevo esquema de compensación ligado a 'Agentic Work Units' y a los ingresos recurrentes de Agentforce/Data 360, para ver si esas métricas realmente se traducen en crecimiento de negocio."
+  ]
+}

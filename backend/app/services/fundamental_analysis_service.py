@@ -843,6 +843,253 @@ def _apply_dual_track_blend_to_scenarios(scenarios: dict, blended: Optional[floa
         scenarios["margin_of_safety_pct"] = calc_margin_of_safety(blended, price)
 
 
+def _compute_per_year_trend_arrays(income: list[dict], balance: list[dict], cashflow: list[dict], n: int) -> dict:
+    """2026-11-24 (historical-only extraction follow-up). Pure extract of
+    `get_fundamental_analysis`'s original per-year loop — identical logic,
+    moved here verbatim so `get_historical_financials_only` below can reuse
+    it without duplicating it (Diego: "reutilizando exactamente la lógica y
+    las fuentes históricas actuales"). Zero provider calls here — `income`/
+    `balance`/`cashflow` are already-fetched statement lists. `get_fundamental_
+    analysis`'s own call site unpacks every key of the returned dict into the
+    exact same local variable names it always used — this changes nothing
+    about its behavior for any existing caller."""
+    revenue_trend, fcf_trend, net_income_trend = [], [], []
+    ocf_trend: list[Optional[float]] = []
+    capex_trend: list[Optional[float]] = []
+    fcf_normalized_trend: list[Optional[float]] = []
+    maintenance_capex_trend: list[Optional[float]] = []
+    growth_capex_trend: list[Optional[float]] = []
+    gross_margin_trend, operating_margin_trend, net_margin_trend = [], [], []
+    roic_trend, roe_trend, roa_trend = [], [], []
+    roic_adjusted_trend: list[bool] = []
+    owner_earnings_trend = []
+    fcf_per_share_trend, implied_shares_trend = [], []
+    reinvestment_rate_trend = []
+    dividends_paid_trend: list[Optional[float]] = []
+    nopat_trend, invested_capital_trend = [], []
+    total_assets_trend, current_assets_trend, current_liabilities_trend, inventory_trend = [], [], [], []
+    prev_working_capital: Optional[float] = None
+    eps_trend: list[Optional[float]] = []
+    book_value_trend: list[Optional[float]] = []
+
+    for i in range(n):
+        inc, bal, cf = income[i], balance[i], cashflow[i]
+
+        rev = _num(inc.get("Total Revenue"))
+        gp  = _num(inc.get("Gross Profit"))
+        oi  = _num(inc.get("Operating Income"))
+        ni  = _num(inc.get("Net Income"))
+        revenue_trend.append(rev)
+        net_income_trend.append(ni)
+        gross_margin_trend.append(round(gp / rev * 100, 1) if rev and gp is not None else None)
+        operating_margin_trend.append(round(oi / rev * 100, 1) if rev and oi is not None else None)
+        net_margin_trend.append(round(ni / rev * 100, 1) if rev and ni is not None else None)
+
+        ocf   = _num(cf.get("Operating Cash Flow"))
+        capex = _num(cf.get("Capital Expenditure"))
+        fcf_i = ocf - abs(capex) if ocf is not None and capex is not None else None
+        fcf_trend.append(fcf_i)
+        ocf_trend.append(ocf)
+        capex_trend.append(abs(capex) if capex is not None else None)
+
+        da_i = _num(cf.get("Depreciation And Amortization")) or _num(inc.get("Depreciation And Amortization"))
+        maintenance_capex_i, growth_capex_i = split_maintenance_growth_capex(capex, da_i)
+        fcf_normalized_i = ocf - maintenance_capex_i if (ocf is not None and maintenance_capex_i is not None) else None
+        fcf_normalized_trend.append(fcf_normalized_i)
+        maintenance_capex_trend.append(maintenance_capex_i)
+        growth_capex_trend.append(growth_capex_i)
+
+        div_paid = _num(cf.get("Dividends Paid"))
+        dividends_paid_trend.append(abs(div_paid) if div_paid is not None else None)
+
+        diluted_eps = _num(inc.get("Diluted EPS"))
+        implied_shares = ni / diluted_eps if ni is not None and diluted_eps else None
+        implied_shares_trend.append(implied_shares)
+        fcf_per_share_trend.append(fcf_i / implied_shares if fcf_i is not None and implied_shares and implied_shares > 0 else None)
+
+        da = da_i
+        working_capital = _num(bal.get("Working Capital"))
+        delta_wc = (working_capital - prev_working_capital) if (working_capital is not None and prev_working_capital is not None) else None
+        if ni is not None and da is not None and capex is not None:
+            oe = ni + da - abs(capex) - (delta_wc or 0)
+            owner_earnings_trend.append(round(oe, 0))
+        else:
+            owner_earnings_trend.append(None)
+        prev_working_capital = working_capital if working_capital is not None else prev_working_capital
+
+        pretax  = _num(inc.get("Pretax Income"))
+        tax     = _num(inc.get("Tax Provision"))
+        equity  = _num(bal.get("Stockholders Equity"))
+        assets  = _num(bal.get("Total Assets"))
+        lt_debt = _num(bal.get("Long Term Debt")) or 0
+        st_debt = _num(bal.get("Short Term Debt")) or 0
+        cash = combine_cash_and_long_term_investments(
+            _num(bal.get("Cash And Short Term Investments")) or _num(bal.get("Cash And Cash Equivalents")),
+            _num(bal.get("Long Term Investments")),
+        )
+
+        if pretax and pretax > 0 and tax is not None and tax >= 0:
+            tax_rate = min(max(tax / pretax, 0.0), 0.40)
+        else:
+            tax_rate = 0.21
+        if oi is not None and equity is not None:
+            nopat = oi * (1 - tax_rate)
+            inv_cap = equity + lt_debt + st_debt - cash
+            roic_i, roic_adjusted_i = compute_roic_with_fallback(
+                nopat, inv_cap, assets, _num(bal.get("Current Liabilities")),
+            )
+            roic_trend.append(roic_i)
+            roic_adjusted_trend.append(roic_adjusted_i)
+            nopat_trend.append(round(nopat, 0))
+            invested_capital_trend.append(round(inv_cap, 0) if inv_cap > 0 else None)
+        else:
+            roic_trend.append(None)
+            roic_adjusted_trend.append(False)
+            nopat_trend.append(None)
+            invested_capital_trend.append(None)
+        roe_trend.append(round(ni / equity * 100, 1) if ni is not None and equity else None)
+        roa_trend.append(round(ni / assets * 100, 1) if ni is not None and assets else None)
+        eps_trend.append(diluted_eps if diluted_eps is not None else _num(inc.get("Basic EPS")))
+        book_value_trend.append(equity)
+
+        total_assets_trend.append(assets)
+        current_assets_trend.append(_num(bal.get("Current Assets")))
+        current_liabilities_trend.append(_num(bal.get("Current Liabilities")))
+        inventory_trend.append(_num(bal.get("Inventory")))
+
+        if oi is not None:
+            nopat_i = oi * (1 - tax_rate)
+            if nopat_i > 0 and da is not None and capex is not None:
+                reinvestment_i = abs(capex) + (delta_wc or 0) - da
+                reinvestment_rate_trend.append(reinvestment_i / nopat_i)
+            else:
+                reinvestment_rate_trend.append(None)
+        else:
+            reinvestment_rate_trend.append(None)
+
+    return {
+        "revenue_trend": revenue_trend, "fcf_trend": fcf_trend, "net_income_trend": net_income_trend,
+        "ocf_trend": ocf_trend, "capex_trend": capex_trend, "fcf_normalized_trend": fcf_normalized_trend,
+        "maintenance_capex_trend": maintenance_capex_trend, "growth_capex_trend": growth_capex_trend,
+        "gross_margin_trend": gross_margin_trend, "operating_margin_trend": operating_margin_trend,
+        "net_margin_trend": net_margin_trend, "roic_trend": roic_trend, "roe_trend": roe_trend,
+        "roa_trend": roa_trend, "roic_adjusted_trend": roic_adjusted_trend,
+        "owner_earnings_trend": owner_earnings_trend, "fcf_per_share_trend": fcf_per_share_trend,
+        "implied_shares_trend": implied_shares_trend, "reinvestment_rate_trend": reinvestment_rate_trend,
+        "dividends_paid_trend": dividends_paid_trend, "nopat_trend": nopat_trend,
+        "invested_capital_trend": invested_capital_trend, "total_assets_trend": total_assets_trend,
+        "current_assets_trend": current_assets_trend, "current_liabilities_trend": current_liabilities_trend,
+        "inventory_trend": inventory_trend, "eps_trend": eps_trend, "book_value_trend": book_value_trend,
+        # Latest (final-iteration) tax rate — `get_fundamental_analysis`
+        # uses this standalone scalar extensively downstream (WACC, cost-
+        # of-capital, reinvestment-rate math) as "the current effective tax
+        # rate," relying on the inline loop's natural variable leakage
+        # after its last iteration. Preserved explicitly here since this
+        # extraction gives the loop its own function scope.
+        "tax_rate": tax_rate,
+    }
+
+
+def _compute_latest_debt_cash(balance: list[dict]) -> tuple[float, float, float, bool]:
+    """2026-11-24 — pure extract of `get_fundamental_analysis`'s original
+    latest-year debt/cash computation (uses only `balance[-1]`, independent
+    of the per-year loop above). Returns (total_debt, cash_latest, net_cash,
+    debt_cash_missing)."""
+    latest_bal = balance[-1]
+    _long_debt_raw = _num(latest_bal.get("Long Term Debt"))
+    _short_debt_raw = _num(latest_bal.get("Short Term Debt"))
+    _cash_raw = _num(latest_bal.get("Cash And Short Term Investments")) or _num(latest_bal.get("Cash And Cash Equivalents"))
+    _lt_investments_raw = _num(latest_bal.get("Long Term Investments"))
+    total_debt = (_long_debt_raw or 0) + (_short_debt_raw or 0)
+    cash_latest = combine_cash_and_long_term_investments(_cash_raw, _lt_investments_raw)
+    net_cash = cash_latest - total_debt
+    debt_cash_missing = _long_debt_raw is None and _short_debt_raw is None and _cash_raw is None
+    return total_debt, cash_latest, net_cash, debt_cash_missing
+
+
+def get_historical_financials_only(ticker: str) -> Optional[dict]:
+    """2026-11-24 (Diego: "crear una ruta de cálculo exclusiva para
+    financialTrends, reutilizando exactamente la lógica y las fuentes
+    históricas actuales... evitar consultas a Yahoo, comparables, DCF y
+    enriquecimientos que no sean necesarios"). A narrow sibling of
+    `get_fundamental_analysis` — NOT a mode/kwarg on it, so that function's
+    signature, return shape, and behavior stay 100% identical for every
+    existing caller (chat.py, screener.py, company_diagnostic_service.py,
+    nif_service.py, the quality/relative-valuation/research engines,
+    undervalued_screener_service.py, valuation/confidence_engine.py,
+    valuation/financial_engine.py).
+
+    Calls ONLY `get_financials` (FMP/Fiscal.ai/yfinance fallback chain,
+    unchanged — same provider, same cache, same dedup-claim mechanism as
+    the full function) and the two pure-computation helpers above. Does
+    NOT call: Finnhub quote/profile, the liquidity gate, analyst price
+    target, segment revenue, EITHER `get_analyst_estimates` (Yahoo) call
+    site, the sector-specific DCF/Fair-Value dispatch, or the peer-
+    enrichment block (which would otherwise recursively re-invoke this
+    same module's functions for up to ~10 comparable tickers). Verified by
+    reading `get_fundamental_analysis` end to end: no sector-conditional
+    logic anywhere modifies `revenue_trend`/`net_income_trend`/margins/
+    `fcf_*`/`total_debt`/`net_cash` after their initial computation in the
+    two helpers above — those fields are pure, sector-independent
+    arithmetic over the raw statements, so this narrower path produces
+    numbers byte-identical to what the full function's own `data` dict
+    would carry for the same ticker/inputs.
+
+    Residual risk, disclosed rather than hidden: `get_financials` itself
+    retains its own ~60s worst-case dedup/claim wait under concurrent-fetch
+    contention, and its own provider-fallback chain can still reach
+    `YFinanceProvider` (Yahoo-backed statements, not the separate Yahoo
+    analyst-estimates call this path otherwise avoids entirely) if both FMP
+    and Fiscal.ai fail for this ticker — this path does not and cannot
+    change that, since it deliberately reuses `get_financials` unchanged
+    rather than forking a parallel fetch path. What it DOES remove
+    entirely versus the full function: both Yahoo analyst-estimates call
+    sites, the full DCF/Fair-Value-Engine computation, and the ~10x peer-
+    enrichment fan-out (each of which would otherwise make its own full
+    set of these same calls)."""
+    ticker = ticker.upper().strip()
+    from app.services.asset_classification import classify_asset, ETF
+    if classify_asset(ticker) == ETF:
+        return None  # no equity-shaped historical trends for an ETF
+
+    try:
+        fin = get_financials(ticker, limit=10)
+    except Exception as e:
+        logger.warning("get_historical_financials_only(%s): get_financials failed: %s", ticker, e)
+        return None
+
+    income   = fin.get("incomeStatement", {}).get("annual", [])
+    balance  = fin.get("balanceSheet", {}).get("annual", [])
+    cashflow = fin.get("cashFlow", {}).get("annual", [])
+    n = min(len(income), len(balance), len(cashflow))
+    if n < _MIN_YEARS:
+        logger.warning(
+            "get_historical_financials_only(%s): only %d years of statements (need %d) — income=%d balance=%d cashflow=%d",
+            ticker, n, _MIN_YEARS, len(income), len(balance), len(cashflow),
+        )
+        return None
+
+    income, balance, cashflow = income[-n:], balance[-n:], cashflow[-n:]
+    years = [str(row.get("period", ""))[:4] for row in income]
+
+    trend_arrays = _compute_per_year_trend_arrays(income, balance, cashflow, n)
+    total_debt, cash_latest, net_cash, _debt_cash_missing = _compute_latest_debt_cash(balance)
+
+    return {
+        "years": years,
+        "revenue_trend": trend_arrays["revenue_trend"],
+        "net_income_trend": trend_arrays["net_income_trend"],
+        "operating_margin_trend": trend_arrays["operating_margin_trend"],
+        "net_margin_trend": trend_arrays["net_margin_trend"],
+        "ocf_trend": trend_arrays["ocf_trend"],
+        "capex_trend": trend_arrays["capex_trend"],
+        "fcf_trend": trend_arrays["fcf_trend"],
+        "fcf_normalized_trend": trend_arrays["fcf_normalized_trend"],
+        "total_debt": total_debt,
+        "net_cash": net_cash,
+    }
+
+
 def get_fundamental_analysis(ticker: str, _compute_peer_dependent_data: bool = True) -> Optional[dict]:
     """Returns a fully computed fundamental-analysis dict for `ticker`, or
     None if there isn't enough real financial data to compute one reliably
@@ -1038,171 +1285,42 @@ def get_fundamental_analysis(ticker: str, _compute_peer_dependent_data: bool = T
             })
 
     # ── Per-year trends: revenue, FCF, net income, margins, ROIC/ROE/ROA ──
-    revenue_trend, fcf_trend, net_income_trend = [], [], []
-    # Radar 2.0 Fase 2 ("Entender las finanzas"), 2026-11-15: the raw real
-    # reported Operating Cash Flow and CapEx, kept SEPARATE from the already-
-    # netted `fcf_trend` above — needed so Fase 2's "efectivo de operaciones
-    # -> inversiones de capital -> efectivo restante" visual can show the two
-    # real reported inputs, not just their pre-computed difference. Purely
-    # additive: same two local values already computed below, just also
-    # appended here instead of discarded after computing fcf_i.
-    ocf_trend: list[Optional[float]] = []
-    capex_trend: list[Optional[float]] = []
-    # FCF normalized for maintenance-vs-growth CapEx (methodology audit,
-    # see /Users/diegoarria/.claude/plans/cosmic-munching-crown.md).
-    # `fcf_trend` above is kept as-is ("FCF Reported") — this is the
-    # separate, additive "FCF Normalized" series used where a CapEx-heavy
-    # growth ramp shouldn't be read as deteriorating cash economics.
-    fcf_normalized_trend: list[Optional[float]] = []
-    maintenance_capex_trend: list[Optional[float]] = []
-    growth_capex_trend: list[Optional[float]] = []
-    gross_margin_trend, operating_margin_trend, net_margin_trend = [], [], []
-    roic_trend, roe_trend, roa_trend = [], [], []
-    roic_adjusted_trend: list[bool] = []  # methodology audit round 3 — see roic_i comment below
-    owner_earnings_trend = []
-    fcf_per_share_trend, implied_shares_trend = [], []
-    reinvestment_rate_trend = []
-    dividends_paid_trend: list[Optional[float]] = []  # Fase 2, Incremento 4 (Capital Allocation Engine)
-    # Fase 2, Incremento 2 (Quality Engine — see
-    # /Users/diegoarria/.claude/plans/stateful-painting-flurry.md): these
-    # four are NEW trend arrays, additive, feeding ROCE/Incremental ROIC/
-    # Current Ratio/Quick Ratio — nothing existing reads or depends on them.
-    nopat_trend, invested_capital_trend = [], []
-    total_assets_trend, current_assets_trend, current_liabilities_trend, inventory_trend = [], [], [], []
-    prev_working_capital: Optional[float] = None
-    # Financial-sector engine inputs (valuation.financial_engine) — real
-    # per-year EPS and book value (Stockholders Equity), oldest->newest,
-    # same convention as every other trend array here. Cheap to build
-    # alongside the rest of this loop; only ever read for financial-sector
-    # companies (see the dispatch below), harmless otherwise.
-    eps_trend: list[Optional[float]] = []
-    book_value_trend: list[Optional[float]] = []
-
-    for i in range(n):
-        inc, bal, cf = income[i], balance[i], cashflow[i]
-
-        rev = _num(inc.get("Total Revenue"))
-        gp  = _num(inc.get("Gross Profit"))
-        oi  = _num(inc.get("Operating Income"))
-        ni  = _num(inc.get("Net Income"))
-        revenue_trend.append(rev)
-        net_income_trend.append(ni)
-        gross_margin_trend.append(round(gp / rev * 100, 1) if rev and gp is not None else None)
-        operating_margin_trend.append(round(oi / rev * 100, 1) if rev and oi is not None else None)
-        net_margin_trend.append(round(ni / rev * 100, 1) if rev and ni is not None else None)
-
-        ocf   = _num(cf.get("Operating Cash Flow"))
-        capex = _num(cf.get("Capital Expenditure"))
-        fcf_i = ocf - abs(capex) if ocf is not None and capex is not None else None
-        fcf_trend.append(fcf_i)
-        ocf_trend.append(ocf)
-        capex_trend.append(abs(capex) if capex is not None else None)
-
-        # Maintenance-vs-growth CapEx split (methodology audit — see
-        # /Users/diegoarria/.claude/plans/cosmic-munching-crown.md).
-        # Computed here (before Owner Earnings below) since both need D&A.
-        da_i = _num(cf.get("Depreciation And Amortization")) or _num(inc.get("Depreciation And Amortization"))
-        maintenance_capex_i, growth_capex_i = split_maintenance_growth_capex(capex, da_i)
-        fcf_normalized_i = ocf - maintenance_capex_i if (ocf is not None and maintenance_capex_i is not None) else None
-        fcf_normalized_trend.append(fcf_normalized_i)
-        maintenance_capex_trend.append(maintenance_capex_i)
-        growth_capex_trend.append(growth_capex_i)
-
-        div_paid = _num(cf.get("Dividends Paid"))
-        dividends_paid_trend.append(abs(div_paid) if div_paid is not None else None)
-
-        # Implied diluted share count for this year (Net Income / Diluted
-        # EPS) — real per-year buybacks aren't a clean field on any
-        # provider, but this backs it out from two numbers we do have.
-        # Lets FCF-per-share growth diverge from total-FCF growth exactly
-        # when buybacks are shrinking the share count — the concrete,
-        # computable version of "management is returning capital well."
-        diluted_eps = _num(inc.get("Diluted EPS"))
-        implied_shares = ni / diluted_eps if ni is not None and diluted_eps else None
-        implied_shares_trend.append(implied_shares)
-        fcf_per_share_trend.append(fcf_i / implied_shares if fcf_i is not None and implied_shares and implied_shares > 0 else None)
-
-        # Owner Earnings (Buffett's definition): Net Income + D&A - CapEx -
-        # Δ Working Capital. CapEx here is treated as maintenance capex (no
-        # growth/maintenance split is available from any provider) — a
-        # standard simplification, disclosed as such in the prompt. (`da`
-        # reuses `da_i`, computed above alongside the maintenance/growth
-        # CapEx split — same value, no need to refetch it twice.)
-        da = da_i
-        working_capital = _num(bal.get("Working Capital"))
-        delta_wc = (working_capital - prev_working_capital) if (working_capital is not None and prev_working_capital is not None) else None
-        if ni is not None and da is not None and capex is not None:
-            oe = ni + da - abs(capex) - (delta_wc or 0)
-            owner_earnings_trend.append(round(oe, 0))
-        else:
-            owner_earnings_trend.append(None)
-        prev_working_capital = working_capital if working_capital is not None else prev_working_capital
-
-        pretax  = _num(inc.get("Pretax Income"))
-        tax     = _num(inc.get("Tax Provision"))
-        equity  = _num(bal.get("Stockholders Equity"))
-        assets  = _num(bal.get("Total Assets"))
-        lt_debt = _num(bal.get("Long Term Debt")) or 0
-        st_debt = _num(bal.get("Short Term Debt")) or 0
-        # Includes Long Term Investments (methodology audit, see /Users/
-        # diegoarria/.claude/plans/cosmic-munching-crown.md) — a company
-        # like Apple holds a large share of its cash-like liquidity in
-        # longer-duration marketable securities, which FMP reports as a
-        # SEPARATE non-current balance-sheet line from "Cash And Short Term
-        # Investments." Omitting it understated real liquidity/invested
-        # capital for exactly these companies. The field was already
-        # fetched/mapped (financial_data_service.py) but never read here.
-        cash = combine_cash_and_long_term_investments(
-            _num(bal.get("Cash And Short Term Investments")) or _num(bal.get("Cash And Cash Equivalents")),
-            _num(bal.get("Long Term Investments")),
-        )
-
-        if pretax and pretax > 0 and tax is not None and tax >= 0:
-            tax_rate = min(max(tax / pretax, 0.0), 0.40)
-        else:
-            tax_rate = 0.21  # US statutory-ish fallback when pretax/tax data is missing
-        if oi is not None and equity is not None:
-            nopat = oi * (1 - tax_rate)
-            inv_cap = equity + lt_debt + st_debt - cash
-            roic_i, roic_adjusted_i = compute_roic_with_fallback(
-                nopat, inv_cap, assets, _num(bal.get("Current Liabilities")),
-            )
-            roic_trend.append(roic_i)
-            roic_adjusted_trend.append(roic_adjusted_i)
-            nopat_trend.append(round(nopat, 0))
-            invested_capital_trend.append(round(inv_cap, 0) if inv_cap > 0 else None)
-        else:
-            roic_trend.append(None)
-            roic_adjusted_trend.append(False)
-            nopat_trend.append(None)
-            invested_capital_trend.append(None)
-        roe_trend.append(round(ni / equity * 100, 1) if ni is not None and equity else None)
-        roa_trend.append(round(ni / assets * 100, 1) if ni is not None and assets else None)
-        eps_trend.append(diluted_eps if diluted_eps is not None else _num(inc.get("Basic EPS")))
-        book_value_trend.append(equity)
-
-        # Fase 2, Incremento 2 (Quality Engine): balance-sheet liquidity
-        # fields, real per-year (not derived) — feed Current Ratio, Quick
-        # Ratio, and ROCE (Total Assets - Current Liabilities).
-        total_assets_trend.append(assets)
-        current_assets_trend.append(_num(bal.get("Current Assets")))
-        current_liabilities_trend.append(_num(bal.get("Current Liabilities")))
-        inventory_trend.append(_num(bal.get("Inventory")))
-
-        # Net reinvestment rate for this year — (CapEx + ΔWC − D&A) / NOPAT —
-        # feeds the driver-based DCF's reinvestment-rate anchor (see
-        # valuation.dcf_engine.project_driver_based_dcf). Computed
-        # independently of the ROIC branch above since it only needs
-        # Operating Income and the tax rate, not Stockholders Equity.
-        if oi is not None:
-            nopat_i = oi * (1 - tax_rate)
-            if nopat_i > 0 and da is not None and capex is not None:
-                reinvestment_i = abs(capex) + (delta_wc or 0) - da
-                reinvestment_rate_trend.append(reinvestment_i / nopat_i)
-            else:
-                reinvestment_rate_trend.append(None)
-        else:
-            reinvestment_rate_trend.append(None)
+    # 2026-11-24: this used to be an inline loop here — extracted verbatim
+    # into `_compute_per_year_trend_arrays` (module-level, defined above)
+    # so `get_historical_financials_only` can reuse the EXACT same
+    # computation without duplicating it. Every local variable below is
+    # unpacked from that call, identically to what the inline loop used to
+    # assign directly — no behavior change for this function.
+    _trend_arrays = _compute_per_year_trend_arrays(income, balance, cashflow, n)
+    revenue_trend = _trend_arrays["revenue_trend"]
+    fcf_trend = _trend_arrays["fcf_trend"]
+    net_income_trend = _trend_arrays["net_income_trend"]
+    ocf_trend = _trend_arrays["ocf_trend"]
+    capex_trend = _trend_arrays["capex_trend"]
+    fcf_normalized_trend = _trend_arrays["fcf_normalized_trend"]
+    maintenance_capex_trend = _trend_arrays["maintenance_capex_trend"]
+    growth_capex_trend = _trend_arrays["growth_capex_trend"]
+    gross_margin_trend = _trend_arrays["gross_margin_trend"]
+    operating_margin_trend = _trend_arrays["operating_margin_trend"]
+    net_margin_trend = _trend_arrays["net_margin_trend"]
+    roic_trend = _trend_arrays["roic_trend"]
+    roe_trend = _trend_arrays["roe_trend"]
+    roa_trend = _trend_arrays["roa_trend"]
+    roic_adjusted_trend = _trend_arrays["roic_adjusted_trend"]
+    owner_earnings_trend = _trend_arrays["owner_earnings_trend"]
+    fcf_per_share_trend = _trend_arrays["fcf_per_share_trend"]
+    implied_shares_trend = _trend_arrays["implied_shares_trend"]
+    reinvestment_rate_trend = _trend_arrays["reinvestment_rate_trend"]
+    dividends_paid_trend = _trend_arrays["dividends_paid_trend"]
+    nopat_trend = _trend_arrays["nopat_trend"]
+    invested_capital_trend = _trend_arrays["invested_capital_trend"]
+    total_assets_trend = _trend_arrays["total_assets_trend"]
+    current_assets_trend = _trend_arrays["current_assets_trend"]
+    current_liabilities_trend = _trend_arrays["current_liabilities_trend"]
+    inventory_trend = _trend_arrays["inventory_trend"]
+    eps_trend = _trend_arrays["eps_trend"]
+    book_value_trend = _trend_arrays["book_value_trend"]
+    tax_rate = _trend_arrays["tax_rate"]
 
     rev_valid = [v for v in revenue_trend if v is not None]
     fcf_valid = [v for v in fcf_trend if v is not None]
@@ -1365,27 +1483,10 @@ def get_fundamental_analysis(ticker: str, _compute_peer_dependent_data: bool = T
         deterioration_result=growth_engine_deterioration,
     )
 
-    latest_bal  = balance[-1]
-    _long_debt_raw  = _num(latest_bal.get("Long Term Debt"))
-    _short_debt_raw = _num(latest_bal.get("Short Term Debt"))
-    _cash_raw       = _num(latest_bal.get("Cash And Short Term Investments")) or _num(latest_bal.get("Cash And Cash Equivalents"))
-    # Long Term Investments (methodology audit, see /Users/diegoarria/
-    # .claude/plans/cosmic-munching-crown.md) — see the identical comment on
-    # the per-year loop's `cash` above for why this matters (Apple-style
-    # long-duration marketable securities living in a separate balance-
-    # sheet line). Added to the headline "Caja Neta" figure, not just the
-    # per-year trend.
-    _lt_investments_raw = _num(latest_bal.get("Long Term Investments"))
-    total_debt  = (_long_debt_raw or 0) + (_short_debt_raw or 0)
-    cash_latest = combine_cash_and_long_term_investments(_cash_raw, _lt_investments_raw)
-    net_cash    = cash_latest - total_debt
-    # Real "the field is genuinely zero" and "the provider didn't send this
-    # field at all" look identical after the `or 0` above — but silently
-    # treating a MISSING balance-sheet field as real zero debt/cash biases
-    # the equity value every time, not randomly. Track it so the caller can
-    # refuse to publish a candidate with real inputs quietly swapped for
-    # false zeros (see undervalued_screener_service._scan's quality gate).
-    debt_cash_missing = _long_debt_raw is None and _short_debt_raw is None and _cash_raw is None
+    # 2026-11-24: extracted into `_compute_latest_debt_cash` (module-level,
+    # defined above) — identical computation, reused by
+    # `get_historical_financials_only`. No behavior change here.
+    total_debt, cash_latest, net_cash, debt_cash_missing = _compute_latest_debt_cash(balance)
 
     # ── Deterministic 2-stage DCF, 3 scenarios (pessimistic/base/optimistic) ──
     # Both FCF and revenue in every scenario grow at the SAME rate (revenue

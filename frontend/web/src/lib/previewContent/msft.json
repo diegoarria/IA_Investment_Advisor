@@ -13,7 +13,10 @@
       "source_name": "Comunicado de resultados Q4 FY2025 de Microsoft: https://www.microsoft.com/en-us/Investor/earnings/FY-2025-Q4/press-release-webcast",
       "source_document_date": "2025-07-30",
       "source_accessed_at": "2026-11-17",
-      "confidence": "alta"
+      "confidence": "alta",
+      "explanation_en": "Large companies sign multi-year enterprise agreements with Microsoft 365 and Windows that integrate email, documents, identity, and security into a single ecosystem — switching providers means migrating the entire organization's workflows, not just one program.",
+      "evidence_en": "Microsoft reported $281,700 million in revenue in fiscal year 2025 (ended June 30, 2025), driven in part by renewals of these long-term enterprise agreements.",
+      "weakening_factors_en": "Alternatives like Google Workspace exist and compete for new enterprise contracts, especially at younger companies or those with less historical dependence on Microsoft."
     },
     {
       "type": "scale",
@@ -23,7 +26,10 @@
       "source_name": "Microsoft Investor Relations, FY2025 Q4 performance: https://www.microsoft.com/en-us/investor/earnings/fy-2025-q4/performance",
       "source_document_date": "2025-07-30",
       "source_accessed_at": "2026-11-17",
-      "confidence": "alta"
+      "confidence": "alta",
+      "explanation_en": "Azure is the second-largest cloud infrastructure provider by revenue (behind AWS), and its growth is accelerating due to demand for AI computing, further boosted by Microsoft's strategic partnership with OpenAI, which integrates OpenAI's models into Azure and into products like Copilot.",
+      "evidence_en": "Azure and other cloud services grew 34% year over year in fiscal year 2025, with reported revenue of approximately $75,000 million.",
+      "weakening_factors_en": "The capital spending needed to sustain this growth is enormous and has already been reconciled: the fiscal year 2025 cash flow statement (ended June 30, 2025) reports $64,551 million under \"Additions to property and equipment\" (cash capex). The higher figure reported by financial media (~$88,200 million) corresponds to the TOTAL capex Microsoft itself communicates on its earnings calls, which also adds assets acquired via finance leases (a non-cash addition that doesn't flow through the cash flow statement but is part of the total capex the CFO reports) — for example, in Q4 FY2025 CFO Amy Hood broke down $24,200 million of total quarterly capex, of which approximately $5,000 million was finance leases. Both figures are real and correct — they simply measure different things. This is not an unresolved discrepancy; it's an already-documented difference in definition."
     }
   ],
   "risks": [
@@ -37,7 +43,11 @@
       "source_name": "10-K de Microsoft FY2025, estado de flujos de efectivo (capex en efectivo: $64,551M); llamada de resultados Q4 FY2025, comentarios de la CFO Amy Hood sobre arrendamientos financieros: https://www.microsoft.com/en-us/Investor/earnings/FY-2025-Q4/press-release-webcast",
       "source_document_date": "2025-07-30",
       "source_accessed_at": "2026-11-17",
-      "confidence": "alta"
+      "confidence": "alta",
+      "explanation_en": "Microsoft is investing extraordinarily high amounts of capital (capex) in cloud and AI infrastructure. Cash capex for fiscal year 2025 (ended June 30, 2025) was $64,551 million per the cash flow statement; the TOTAL capex the company communicates in its results (which includes finance leases, a non-cash addition) is approximately $88,200 million — both figures represent a very large jump from the prior year.",
+      "evidence_en": "FY2025 10-K cash flow statement: $64,551M under \"Additions to property and equipment\" (vs. $44,477M in FY2024). CFO Amy Hood explained on the Q4 FY2025 earnings call that the quarter included approximately $5,000 million of finance leases in addition to the quarter's cash capex ($24,200M total), consistent with the gap between both annual figures.",
+      "watch_indicator_en": "Whether Azure's revenue growth stays high enough to justify this level of investment, and whether Intelligent Cloud's operating margin remains stable as depreciation from this infrastructure rises.",
+      "uncertainty_en": "The exact total FY2025 capex figure (including finance leases) for the full year was not directly confirmed against a 10-K table with the complete annual breakdown — it was reconstructed from the cash flow statement (cash capex, a solid figure) plus the quarterly pattern the CFO described (finance leases, an approximate figure)."
     },
     {
       "category": "competencia",
@@ -49,7 +59,11 @@
       "source_name": "Interpretación propia basada en los reportes de resultados trimestrales comparados de los 3 proveedores principales de nube",
       "source_document_date": null,
       "source_accessed_at": "2026-11-17",
-      "confidence": "media"
+      "confidence": "media",
+      "explanation_en": "Azure competes directly against Amazon Web Services (the current market leader) and Google Cloud for the same cloud computing and AI infrastructure demand — if either of these competitors gains ground on a sustained basis, it could pressure Azure's growth.",
+      "evidence_en": "All three providers (AWS, Azure, Google Cloud) report high double-digit or greater growth in their respective cloud segments, which indicates the total market keeps growing, but doesn't settle who is gaining relative share.",
+      "watch_indicator_en": "Quarterly comparison of Azure's year-over-year growth against AWS's and Google Cloud's in their respective earnings reports.",
+      "uncertainty_en": "This is an interpretation about competitive dynamics, not a direct measurement of market share — none of the three companies publishes an official, comparable 'cloud market share' figure."
     },
     {
       "category": "regulacion",
@@ -61,7 +75,18 @@
       "source_name": "No verificado con una fuente primaria específica en esta ronda de investigación",
       "source_document_date": null,
       "source_accessed_at": "2026-11-17",
-      "confidence": "baja"
+      "confidence": "baja",
+      "explanation_en": "Microsoft, like the other big tech companies, faces recurring regulatory and antitrust scrutiny in the United States and the European Union over its product-bundling practices (for example, Teams included with Office) and its dominant position in enterprise software.",
+      "evidence_en": "This research did not identify a recent, material ruling or penalty against Microsoft comparable to Alphabet's active cases — this risk is flagged as a structural possibility for the sector, not as an active lawsuit with a confirmed date in this round of research.",
+      "watch_indicator_en": "Any announcement of a new formal investigation or penalty from U.S. or EU regulators.",
+      "uncertainty_en": "This round did not verify whether any active, material antitrust litigation against Microsoft exists with a specific date and outcome — that would require a dedicated round of research before being published as fact."
     }
-  ]
+  ],
+  "sells_summary": "Microsoft gana dinero de tres formas: software y servicios empresariales por suscripción (Microsoft 365, LinkedIn, Dynamics 365), servicios en la nube (Azure y otros, 'Nube Inteligente'), y productos para consumidores (Windows, Xbox, Surface). En su año fiscal 2025 reportó 281,700 millones de dólares de ingresos.",
+  "customers_summary": "Empresas que pagan suscripción por su software (Microsoft 365, LinkedIn, Dynamics 365) y cómputo en la nube (Azure), y consumidores que compran Windows, Xbox y Surface.",
+  "moat_summary": "Las grandes empresas firman acuerdos de varios años con Microsoft 365 y Windows que integran correo, documentos, identidad y seguridad en un mismo ecosistema: cambiar de proveedor implica migrar procesos de toda la organización ($281,700 millones en ingresos en el año fiscal 2025). Azure es además el segundo proveedor de nube por ingresos, acelerado por la demanda de IA y la asociación estratégica con OpenAI, aunque sostener ese crecimiento exige un gasto de capital enorme.",
+  "sells_summary_en": "Microsoft makes money three ways: enterprise software and services by subscription (Microsoft 365, LinkedIn, Dynamics 365), cloud services (Azure and others, \"Intelligent Cloud\"), and consumer products (Windows, Xbox, Surface). In fiscal year 2025 it reported $281.7 billion in revenue.",
+  "customers_summary_en": "Companies that pay subscriptions for its software (Microsoft 365, LinkedIn, Dynamics 365) and cloud computing (Azure), and consumers who buy Windows, Xbox, and Surface.",
+  "moat_summary_en": "Large companies sign multi-year agreements with Microsoft 365 and Windows that integrate mail, documents, identity, and security into one ecosystem: switching providers means migrating processes across the whole organization ($281.7 billion in revenue in fiscal year 2025). Azure is also the second-largest cloud provider by revenue, accelerated by AI demand and its strategic partnership with OpenAI, though sustaining that growth requires enormous capital spending.",
+  "business_model_summary_en": "Microsoft makes money mainly in three ways: subscription-based enterprise software and services (Microsoft 365/Office, LinkedIn, Dynamics 365 — grouped as 'Productivity and Business Processes'), cloud services (Azure and other cloud services — 'Intelligent Cloud'), and consumer products (Windows, Xbox, Surface — 'More Personal Computing'). In fiscal year 2025 (which ends June 30, not in December — Microsoft uses a fiscal year that differs from the calendar year), it reported revenue of $281,700 million (+15% year over year)."
 }

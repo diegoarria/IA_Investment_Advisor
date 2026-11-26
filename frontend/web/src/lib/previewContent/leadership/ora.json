@@ -1,0 +1,48 @@
+{
+  "ticker": "ORA",
+  "ceo": {
+    "name": "Doron Blachar",
+    "role_explanation": "Doron Blachar es el director ejecutivo (CEO) de Ormat Technologies. Firmó la carta a los accionistas en la circular de poder (proxy statement) de 2026 junto con el presidente del directorio, Isaac Angel. No forma parte del directorio de la compañía.",
+    "since": "No disponible — la fuente revisada confirma que Isaac Angel fue CEO de 2014 a julio de 2020 y que Doron Blachar es el CEO actual, pero no se pudo verificar la fecha exacta en que Blachar asumió el cargo dentro del alcance de esta investigación.",
+    "source_name": "Ormat Technologies DEF 14A 2026 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/0001296445/000119312526166752/ora-20260420.htm",
+    "confidence": "media"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 / 2026 (año fiscal en curso)",
+    "source_name": "Ormat Technologies 10-K FY2025 y Q3 2026 Earnings Release (SEC EDGAR)",
+    "note": "Ormat destina capital principalmente a la construcción de nuevas plantas geotérmicas y proyectos de almacenamiento de energía en baterías, financiados en parte con deuda de proyecto (incluyendo una oferta ampliada de bonos convertibles senior por 1,000 millones de dólares cerrada en marzo de 2026, según el proxy 2026). La empresa también paga un dividendo trimestral modesto y estable de 0.12 dólares por acción (0.48 dólares anuales en 2025), sujeto a la discreción del directorio. Su meta declarada es crecer la capacidad eléctrica instalada de aproximadamente 1,340 MW a un rango de 1.65–1.75 GW para 2028, lo que implica inversión de capital sostenida en nuevos proyectos geotérmicos y de almacenamiento."
+  },
+  "decisions": [
+    {
+      "decision": "Decisión de avanzar con el proyecto de almacenamiento de energía Denali (100 MW / 400 MWh) en California, con finalización esperada para fines de 2028.",
+      "outcome": "El proyecto operará bajo un acuerdo de tolling a 20 años con Clean Power Alliance, lo que da ingresos contractuales de largo plazo si se completa según lo planeado.",
+      "uncertainty": "El proyecto aún está en construcción; su finalización en 2028 y el cumplimiento de los términos del acuerdo de tolling no están garantizados.",
+      "source_name": "Ormat Technologies Q3 2026 Earnings Release (Exhibit 99.1, SEC 8-K): https://www.sec.gov/Archives/edgar/data/1296445/000143774926034968/ex_1038582.htm"
+    },
+    {
+      "decision": "Inicio de operación comercial de la planta geotérmica de 10 MW en Dominica en julio de 2026.",
+      "outcome": "Agrega capacidad geotérmica internacional, aunque de escala pequeña comparada con los proyectos en EE.UU.",
+      "uncertainty": "No hay información sobre el desempeño operativo de la planta más allá del inicio de operaciones.",
+      "source_name": "Ormat Technologies Q3 2026 Earnings Release (Exhibit 99.1, SEC 8-K): https://www.sec.gov/Archives/edgar/data/1296445/000143774926034968/ex_1038582.htm"
+    },
+    {
+      "decision": "Avance de dos programas piloto de geotermia mejorada (EGS) con SLB y Sage, con perforación esperada a iniciar a fines de 2026 o principios de 2027, y negociación de un PPA para el proyecto EGS comercial de Dixie Valley.",
+      "outcome": "Aún no se han finalizado contratos de compra de energía (PPA) para estos proyectos EGS según la fuente revisada.",
+      "uncertainty": "El éxito técnico y comercial de la geotermia mejorada es incierto; la empresa está en etapa de negociación, no de contrato firmado.",
+      "source_name": "Ormat Technologies Q3 2026 Earnings Release (Exhibit 99.1, SEC 8-K): https://www.sec.gov/Archives/edgar/data/1296445/000143774926034968/ex_1038582.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Según la circular de poder (proxy) de 2026, el programa de compensación ejecutiva de Ormat tiene tres componentes: salario anual, bono anual basado en desempeño (que combina métricas de la compañía como ingresos y EBITDA ajustado, métricas financieras y operativas individuales, y metas cualitativas del CEO), y premios de capital a largo plazo. De estos, el 60% son unidades de acciones por desempeño (PSU) con un período de medición de tres años, evaluadas 50% según retorno total al accionista relativo (TSR) y 50% según metas de capacidad instalada baja en carbono (MW); el 40% restante son unidades de acciones restringidas (RSU) con vesting a tres años. El proxy describe esto como un énfasis en compensación 'en riesgo' y de largo plazo. No se pudo verificar el monto exacto total de compensación del CEO en la Tabla de Compensación Resumida (Summary Compensation Table) dentro del alcance de esta investigación — fuentes de terceros (no primarias) citan una cifra aproximada de 3.62 millones de dólares, pero esa cifra no se verificó directamente contra el documento primario y por lo tanto se omite.",
+    "compensation_verified": false,
+    "compensation_period": "Año fiscal 2025 (referenciado en el proxy 2026)",
+    "source_name": "Ormat Technologies DEF 14A 2026 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/0001296445/000119312526166752/ora-20260420.htm",
+    "source_document_date": "2026-04-21",
+    "source_accessed_at": "2026-11-19"
+  },
+  "watch": [
+    "Resultados de los programas piloto de geotermia mejorada (EGS) con SLB y Sage, y si se logra firmar un PPA para Dixie Valley.",
+    "Avance de la meta de capacidad de 1.65–1.75 GW para 2028 y su financiamiento (incluida la emisión de bonos convertibles de 1,000 millones de dólares cerrada en marzo de 2026).",
+    "Sostenibilidad del dividendo trimestral de 0.12 dólares por acción frente a las necesidades de inversión en nuevos proyectos."
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "ticker": "CEG",
+  "ceo": {
+    "name": "Joseph Dominguez",
+    "role_explanation": "Joseph Dominguez es presidente y director ejecutivo (CEO) de Constellation Energy desde la separación de la compañía de Exelon, que se completó el 1 de febrero de 2022 (las acciones de Constellation comenzaron a cotizar el 2 de febrero de 2022 bajo el símbolo CEG). Antes de liderar Constellation, fue CEO de ComEd (la utility de Exelon en Illinois) desde 2018, y previamente ocupó el cargo de vicepresidente ejecutivo de asuntos gubernamentales y regulatorios en Exelon.",
+    "since": "2022-02-01",
+    "source_name": "Exelon/Constellation, comunicados de separación (2021-2022): https://www.constellationenergy.com/news/2022/new-constellation-board-of-directors-named.html ; biografía oficial: https://www.constellationenergy.com/about/leadership/joseph-dominguez.html",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2024",
+    "source_name": "Constellation Energy Corp, Form 10-K FY2024 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1868275/000186827525000023/ceg-20241231.htm",
+    "note": "Constellation asigna capital principalmente hacia: (1) mantenimiento y mejoras de su flota nuclear existente (la más grande de Estados Unidos), incluyendo recargas de combustible y actualizaciones regulatorias exigidas por la NRC; (2) un dividendo a los accionistas; (3) proyectos de crecimiento de gran escala, el más relevante identificado en esta investigación siendo la reactivación de la Crane Clean Energy Center (antigua Three Mile Island Unit 1), un proyecto de capex significativo respaldado por un PPA de 20 años con Microsoft y, según reportes de prensa, un préstamo del Departamento de Energía de EE. UU. de aproximadamente $1,000 millones; y (4) adquisiciones estratégicas, la más grande siendo la compra de Calpine Corporation (cerrada en enero de 2026, valor de capital de aproximadamente $16,400 millones, pagada en acciones, efectivo y asunción de deuda), que diversifica la flota hacia gas natural, geotérmica, baterías y solar. No se verificó en esta ronda de investigación el monto exacto de recompras de acciones ni el monto anual completo de capex, ya que esos detalles requerirían revisar directamente el estado de flujo de efectivo del 10-K línea por línea, lo cual quedó fuera del alcance acotado de esta investigación.",
+    "source_document_date": "2025-02-18"
+  },
+  "decisions": [
+    {
+      "decision": "Firma de un power purchase agreement (PPA) de 20 años con Microsoft, anunciado en septiembre de 2024, para reactivar la Unidad 1 de Three Mile Island (rebautizada Crane Clean Energy Center) y suministrar energía libre de carbono a los centros de datos de Microsoft.",
+      "outcome": "Según reportes de prensa especializada en energía nuclear de 2026, el proyecto avanzaba a mediados de 2026 con un calendario adelantado (puesta en marcha estimada en 2027 en lugar de 2028), aunque la aprobación final de licencia de la NRC no estaba confirmada como completa al momento de esta investigación (noviembre de 2026).",
+      "uncertainty": "No se pudo confirmar la fecha exacta de aprobación final de la NRC ni si una solicitud paralela ante la FERC sobre derechos de interconexión ya fue resuelta; los reportes más recientes disponibles en esta investigación datan de mediados de 2026.",
+      "source_name": "Constellation Energy Corp, Form 10-K FY2024 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1868275/000186827525000023/ceg-20241231.htm ; World Nuclear News, 'Crane Clean Energy Centre on track for ahead-of-schedule restart': https://world-nuclear-news.org/articles/crane-clean-energy-centre-on-line-for-ahead-of-schedule-restart"
+    },
+    {
+      "decision": "Adquisición de Calpine Corporation, anunciada en enero de 2025 y cerrada en enero de 2026, por un valor de capital de aproximadamente $16,400 millones (pagado en acciones y efectivo, más asunción de deuda), ampliando la flota de Constellation más allá de la nuclear hacia gas natural, geotérmica, baterías y solar.",
+      "outcome": "La transacción recibió las aprobaciones regulatorias necesarias (incluyendo FERC en julio de 2025 y reguladores estatales de Texas y Nueva York a mediados de 2025) y se completó en enero de 2026, según reportes de prensa especializada.",
+      "uncertainty": "No se verificó en esta ronda si las desinversiones de activos mencionadas por la dirección en la llamada de resultados del tercer trimestre de 2025 (requeridas para satisfacer a reguladores) ya se completaron, ni el impacto financiero final de la integración.",
+      "source_name": "Power Technology, 'Constellation acquires Calpine for $16.4bn': https://power-technology.com/news/constellation-acquires-calpine-16-4bn ; Financier Worldwide, 'Calpine sold to Constellation Energy for $16.4bn': https://financierworldwide.com/calpine-sold-to-constellation-energy-for-164bn"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Según el proxy statement (DEF 14A) de 2025, una parte significativa de la compensación del CEO está en riesgo y ligada al desempeño: el Annual Incentive Plan (AIP) se basa en utilidad operativa neta (70% del peso), satisfacción del cliente (10%), factor de capacidad de la flota (10%), 'dispatch match' (7%) y captura de energía renovable (3%) — en 2024 este plan pagó 168.85% de la meta. El Long-Term Incentive Plan (en acciones de desempeño, 'PShares') se basa en flujo de caja libre antes de crecimiento y en el retorno total a accionistas (TSR) relativo frente a un grupo de comparables, con un modificador negativo si las calificaciones de crédito de Moody's o S&P se deterioran. El proxy no establece un pago mínimo garantizado en ninguno de los dos planes.",
+    "compensation_verified": true,
+    "compensation_amount_usd": 16216964,
+    "compensation_period": "Año fiscal 2024 (salario $1,363,333; premios en acciones $10,500,172; compensación de incentivo no basada en acciones $3,462,826; cambio en valor de pensión $519,424; otra compensación $371,209)",
+    "source_name": "Constellation Energy Corp, Form DEF 14A 2025 (SEC EDGAR), Summary Compensation Table: https://www.sec.gov/Archives/edgar/data/1868275/000155278125000090/e25015_ceg-def14a.htm",
+    "source_document_date": "2025-03-19",
+    "source_accessed_at": "2026-11-19"
+  },
+  "watch": [
+    "Resultado final de la aprobación de licencia de la NRC para la reactivación de la Crane Clean Energy Center y si la puesta en marcha ocurre en 2027 como se ha reportado recientemente o se retrasa.",
+    "Nivel de deuda consolidada y avance de la integración de Calpine en los próximos reportes trimestrales tras el cierre de la adquisición en enero de 2026.",
+    "Si Constellation firma y divulga públicamente nuevos contratos de suministro de gran escala con operadores de centros de datos más allá del acuerdo ya existente con Microsoft, y qué porcentaje de ingresos representarían."
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "ticker": "DAL",
+  "competitors": [
+    {
+      "segment": "Aerolíneas de red (servicio completo) en EE.UU.",
+      "rivals": ["American Airlines", "United Airlines"],
+      "note": "Delta, American y United son las tres grandes aerolíneas de red de EE.UU., cada una con sus propios hubs, programas de lealtad y tarjetas de crédito co-marca. Compiten sobre todo en rutas nacionales e internacionales de larga distancia y en captar viajeros de negocios y de clase premium.",
+      "source_name": "Clasificación de la industria ampliamente documentada en coberturas financieras del sector de aerolíneas de EE.UU. (no se profundizó con una fuente primaria específica en esta investigación acotada)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Aerolíneas de bajo costo / punto a punto en EE.UU.",
+      "rivals": ["Southwest Airlines", "Alaska Airlines"],
+      "note": "Compiten principalmente en precio y en rutas específicas, con una estructura de costos y modelo de lealtad distinto al de Delta; su presión competitiva es más fuerte en rutas domésticas de corta a mediana distancia.",
+      "source_name": "No disponible — no se verificó con una fuente primaria específica en esta investigación acotada",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos premium y de lealtad como porción del total",
+        "finding": "Delta ha reportado que los ingresos considerados 'diversos' (premium, lealtad/tarjeta de crédito, carga, mantenimiento a terceros) pasaron de representar 57% de los ingresos ajustados en 2024 a 61% de los ingresos totales en el tercer trimestre de 2026, lo que indica que la industria -y Delta en particular- depende cada vez menos de la venta pura de boletos económicos.",
+        "figure_note": "57% (2024, ingresos ajustados) vs. 61% (tercer trimestre de 2026, ingresos totales); las bases de cálculo no son idénticas entre ambos periodos, por lo que la comparación es indicativa, no exacta.",
+        "source_document_date": "2026-10-09",
+        "source_accessed_at": "2026-11-19",
+        "confidence": "media"
+      },
+      {
+        "label": "Crecimiento de la remuneración de American Express",
+        "finding": "La remuneración que Delta recibe de American Express por su programa de tarjeta co-marca creció 15% en el tercer trimestre de 2026 frente al año anterior, con la compañía esperando superar los 9,000 millones de dólares en todo el año, frente a casi 2,000 millones de dólares solo en ese trimestre.",
+        "figure_note": "Más de 9,000 mil millones de dólares esperados en todo 2026 (guía de la compañía, no resultado final del año).",
+        "source_document_date": "2026-10-09",
+        "source_accessed_at": "2026-11-19",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "American Airlines / United Airlines",
+      "evidence": "Las tres grandes aerolíneas de red (Delta, American, United) han señalado de forma similar un giro estratégico hacia ingresos premium y de lealtad como diferenciador frente a las aerolíneas de bajo costo. No se encontró en esta investigación una comparación directa y verificada de márgenes operativos o puntualidad entre Delta y sus pares para este periodo específico.",
+      "caveat": "Esta es una observación direccional de la industria, no una comparación cuantitativa verificada entre Delta y sus competidores específicos en este ciclo.",
+      "source_name": "No disponible — no se verificó una comparación directa con una fuente primaria específica en esta investigación acotada",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Creciente importancia de los ingresos de tarjetas de crédito co-marca y programas de lealtad frente a la venta tradicional de boletos, en toda la industria de aerolíneas de red de EE.UU.",
+      "what_it_means": "Las aerolíneas grandes están monetizando cada vez más su base de clientes y sus programas de millas (a través de pagos de bancos emisores de tarjetas de crédito) en lugar de depender solo de vender asientos. Esto puede hacer sus ingresos un poco menos volátiles frente al ciclo económico de los viajes, aunque los sigue afectando.",
+      "effect_on_company": "Delta ha mostrado esta tendencia de forma concreta y verificada: su remuneración de American Express crece a doble dígito y se espera que supere los 9,000 millones de dólares en 2026, una cifra grande en relación con sus ingresos totales anuales (que fueron de 61,600 millones de dólares en 2024).",
+      "is_prediction": false,
+      "source_name": "Delta Air Lines - Comunicado de resultados tercer trimestre 2026: https://finviz.com/news/400750/delta-air-lines-announces-september-quarter-2026-financial-results",
+      "confidence": "alta"
+    },
+    {
+      "change": "Volatilidad en el precio del combustible (jet fuel) sigue siendo un factor determinante de los márgenes de toda la industria.",
+      "what_it_means": "Cuando el petróleo sube, los costos de todas las aerolíneas suben casi al mismo tiempo, lo que puede comprimir márgenes en toda la industria salvo que las aerolíneas puedan subir tarifas o tengan coberturas de combustible.",
+      "effect_on_company": "Delta ha reportado que el crecimiento de la demanda y de ingresos premium compensó mayores costos de combustible en resultados recientes, pero esto no elimina la exposición estructural al precio del combustible.",
+      "is_prediction": false,
+      "source_name": "Delta Air Lines - Comunicado de resultados tercer trimestre 2026: https://pulse2.com/delta-air-lines-reports-record-q3-revenue-as-demand-strength-and-premium-growth-offset-higher-fuel-costs/",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si el crecimiento de ingresos de lealtad/Amex se mantiene o se desacelera en los próximos trimestres, dado su peso creciente en los resultados de Delta.",
+    "Movimientos en el precio del combustible (jet fuel) y su efecto en los márgenes de toda la industria, no solo de Delta."
+  ]
+}

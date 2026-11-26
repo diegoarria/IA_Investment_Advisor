@@ -1,0 +1,43 @@
+{
+  "ticker": "ANET",
+  "ceo": {
+    "name": "Jayshree Ullal",
+    "role_explanation": "Es la directora ejecutiva (CEO) de Arista Networks, el puesto de mayor responsabilidad en la compañía, y también es Chairperson (presidenta) de su consejo de administración. Antes de fundar su carrera en Arista, pasó casi 15 años (de 1993 a 2008) en Cisco Systems, llegando a ser vicepresidenta senior del grupo de centros de datos, switching y servicios -es decir, dirigió justamente el tipo de negocio que hoy compite contra Arista-. También es miembro del consejo de administración de Snowflake Inc. desde junio de 2020, donde preside el comité de compensación.",
+    "since": "2008-10",
+    "source_name": "Arista Networks, Inc. - Proxy Statement (DEF 14A) 2026, presentado el 16 de abril de 2026 ante la SEC (CIK 0001596532, accession 0001193125-26-158942): https://www.sec.gov/Archives/edgar/data/1596532/000119312526158942/d66465ddef14a.htm",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año completo, terminado el 31 de diciembre de 2025)",
+    "source_name": "Arista Networks, Inc. - Form 10-K fiscal 2025 (SEC EDGAR, CIK 0001596532, accession 0001596532-26-000013): https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm",
+    "note": "Arista no paga dividendos; su forma principal de devolver capital a los accionistas, además de reinvertir en el negocio, son las recompras de acciones. Durante 2025 la compañía reportó haber recomprado 921.0 millones de dólares de acciones propias bajo su programa de recompra anterior ('Prior Repurchase Program') y 682.1 millones de dólares adicionales bajo un nuevo programa ('New Repurchase Program') autorizado por hasta 1,500 millones de dólares; al 31 de diciembre de 2025 quedaban aproximadamente 817.9 millones de dólares disponibles para recomprar bajo ese nuevo programa. La compañía reportó ingresos totales de 9,005.7 millones de dólares y una utilidad neta GAAP de 3,511 millones de dólares en el año fiscal 2025 (este último dato de utilidad neta verificado con el comunicado de resultados del cuarto trimestre de 2025, no directamente leído del texto completo del 10-K en esta investigación acotada)."
+  },
+  "decisions": [
+    {
+      "decision": "Reestructuración de los roles de liderazgo en 2025 bajo lo que la compañía llama su estrategia 'Arista 2.0': se creó el puesto de Presidente y Director de Operaciones (Todd Nightingale, quien se incorporó a la compañía en este nuevo rol) para supervisar centros de datos empresariales, redes de campus y manufactura, mientras que Kenneth Duda pasó de Director de Tecnología y Vicepresidente Senior de Ingeniería de Software a Presidente y Director de Tecnología, enfocado en investigación, desarrollo e innovación tecnológica.",
+      "outcome": "Según la propia compañía, el objetivo fue dividir responsabilidades entre Nightingale y Duda para aprovechar su experiencia respectiva en la siguiente etapa de crecimiento; no se verificó en esta investigación un resultado financiero específico atribuible directamente a este cambio organizacional.",
+      "uncertainty": "No se evaluó en esta investigación si esta reestructuración ya mostró resultados medibles (por ejemplo, en márgenes o en velocidad de lanzamiento de productos) más allá de lo que la propia compañía describe en su proxy statement.",
+      "source_name": "Arista Networks, Inc. - Proxy Statement (DEF 14A) 2026, presentado el 16 de abril de 2026: https://www.sec.gov/Archives/edgar/data/1596532/000119312526158942/d66465ddef14a.htm"
+    },
+    {
+      "decision": "Priorizar recompras de acciones (más de 1,600 millones de dólares combinados entre los dos programas de recompra en 2025) sobre el pago de dividendos, mientras la compañía sigue invirtiendo en el desarrollo de nuevos productos de redes de IA.",
+      "outcome": "Arista mantiene una posición sin deuda relevante reportada y ha seguido financiando su crecimiento (incluyendo I+D y expansión de producto) con flujo de caja operativo, de acuerdo con lo descrito en su 10-K de 2025; no se verificó en esta investigación el nivel exacto de caja y equivalentes de efectivo al cierre de 2025 por no haberse revisado el balance general completo.",
+      "uncertainty": "No se verificó el balance de efectivo, inversiones y deuda total al cierre de 2025 en esta investigación acotada (no se revisó esa sección específica del 10-K).",
+      "source_name": "Arista Networks, Inc. - Form 10-K fiscal 2025 (SEC EDGAR, CIK 0001596532, accession 0001596532-26-000013): https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "La Tabla Resumen de Compensación ('Fiscal 2025 Summary Compensation Table') del proxy statement (DEF 14A) de 2026 de Arista, presentado el 16 de abril de 2026, muestra para Jayshree Ullal en el año fiscal 2025: salario de 300,000 dólares, bono discrecional de 0 dólares, premios de acciones (stock awards) por 2,262,785 dólares, compensación de incentivo no basada en acciones (non-equity incentive plan compensation) de 300,000 dólares, y otra compensación de 9,360 dólares. La cifra LITERAL de la columna 'Total' de esa tabla es 2,872,145 dólares para el año fiscal 2025. El propio proxy confirma esta cifra de forma independiente en la sección de proporción de pago (pay ratio), donde indica textualmente que 'la compensación total anual de nuestro CEO, según se reporta en la Tabla Resumen de Compensación del Año Fiscal 2025... fue de $2,872,145'.",
+    "compensation_verified": true,
+    "compensation_amount_usd": 2872145,
+    "compensation_period": "Año fiscal 2025 (año terminado el 31 de diciembre de 2025)",
+    "source_name": "Arista Networks, Inc. - Proxy Statement (DEF 14A) 2026, presentado el 16 de abril de 2026 ante la SEC (CIK 0001596532, accession 0001193125-26-158942), sección 'Fiscal 2025 Summary Compensation Table': https://www.sec.gov/Archives/edgar/data/1596532/000119312526158942/d66465ddef14a.htm",
+    "source_document_date": "2026-04-16",
+    "source_accessed_at": "2026-11-20"
+  },
+  "watch": [
+    "Si la reestructuración de liderazgo de 2025 (separación de los roles de Director de Operaciones y Director de Tecnología) se traduce en resultados medibles en próximos reportes trimestrales o anuales.",
+    "El ritmo de las recompras de acciones frente al crecimiento de la inversión en investigación y desarrollo, y si la compañía mantiene su política de no pagar dividendos.",
+    "Si la concentración de ingresos en dos clientes grandes (ver ficha de negocio/riesgos) se refleja de alguna forma en futuras decisiones de asignación de capital o en la estrategia de diversificación de clientes que comunique la administración."
+  ]
+}

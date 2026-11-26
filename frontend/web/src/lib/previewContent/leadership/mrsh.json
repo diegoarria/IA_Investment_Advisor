@@ -1,0 +1,49 @@
+{
+  "ticker": "MRSH",
+  "ceo": {
+    "name": "John Q. Doyle",
+    "role_explanation": "Es el presidente y director ejecutivo (CEO) de Marsh (antes Marsh McLennan), el puesto de mayor responsabilidad en la compañía. Antes de ser CEO fue presidente del grupo y director de operaciones (COO) desde enero de 2022, y antes de eso dirigió el negocio de correduría de seguros (Marsh, la unidad más grande de la empresa). Sucedió a Daniel S. Glaser, quien se retiró al cierre de 2022.",
+    "since": "2023-01-01",
+    "source_name": "Marsh & McLennan Companies - comunicado 'Marsh McLennan Announces John Q. Doyle to Succeed Daniel S. Glaser as President and Chief Executive Officer' (septiembre 2022): https://www.businesswire.com/news/home/20220926005439/en/5291787/Marsh-McLennan-Announces-John-Q.-Doyle-to-Succeed-Daniel-S.-Glaser-as-President-and-Chief-Executive-Officer",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año completo, con guía para 2026)",
+    "source_name": "Marsh - Comunicado de resultados del cuarto trimestre y año completo 2025: https://www.barchart.com/story/news/37293296/marsh-reports-solid-fourth-quarter-and-full-year-2025-results",
+    "note": "En el año fiscal 2025, Marsh generó 5,000 millones de dólares de flujo de caja libre (un crecimiento de 25% frente a 2024), con un margen de flujo de caja libre de 19% sobre ingresos. La empresa recompró acciones por 2,000 millones de dólares (10.1 millones de acciones), la cifra anual más alta en su historia, y aumentó su dividendo trimestral en 10%. Terminó el año con una deuda total de 19,600 millones de dólares (próximo vencimiento: 600 millones de dólares en notas senior en 2026) y una posición de caja de 2,700 millones de dólares. Para 2026, la empresa dijo que espera desplegar aproximadamente 5,000 millones de dólares de capital entre dividendos, adquisiciones y recompras de acciones, un patrón similar al de 2025 (dato de guía, no resultado verificado todavía)."
+  },
+  "decisions": [
+    {
+      "decision": "Cambio de marca de 'Marsh McLennan' a 'Marsh' y del símbolo bursátil de NYSE de 'MMC' a 'MRSH', efectivo el 14 de enero de 2026, junto con la renombración de la unidad Oliver Wyman Group como 'Marsh Management Consulting'.",
+      "outcome": "El nombre legal de la entidad (Marsh & McLennan Companies, Inc.) y su identificación ante el regulador no cambiaron; sí cambiaron la marca comercial, el símbolo bursátil y los nombres de algunas unidades internas. Mercer y Guy Carpenter mantienen sus marcas actuales durante un periodo de transición.",
+      "uncertainty": "No se verificó en esta investigación la razón estratégica detallada que dio la compañía para este cambio de marca más allá de lo comunicado en el anuncio público.",
+      "source_name": "Marsh McLennan - comunicado 'Marsh McLennan to Change Its NYSE Symbol to \"MRSH\" on January 14' (29 de diciembre de 2025): https://www.businesswire.com/news/home/20251229129065/en/Marsh-McLennan-to-Change-Its-NYSE-Symbol-to-%E2%80%9CMRSH%E2%80%9D-on-January-14-Hosts-Fourth-Quarter-Earnings-Investor-Call-on-January-29"
+    },
+    {
+      "decision": "Priorizar un ritmo histórico de recompra de acciones (2,000 millones de dólares en 2025, la cifra anual más alta registrada por la empresa) junto con un aumento de 10% en el dividendo trimestral, en vez de, por ejemplo, reducir deuda de forma más agresiva.",
+      "outcome": "La empresa cerró 2025 con una deuda total de 19,600 millones de dólares y mantuvo una posición de caja de 2,700 millones de dólares; para 2026 planea mantener un ritmo similar de despliegue de capital (~5,000 millones de dólares entre dividendos, adquisiciones y recompras).",
+      "uncertainty": "No se verificó en esta investigación si la empresa tiene una meta explícita de apalancamiento (deuda/EBITDA) publicada, a diferencia de otras compañías que sí comunican una meta numérica concreta.",
+      "source_name": "Marsh - Comunicado de resultados del cuarto trimestre y año completo 2025: https://www.barchart.com/story/news/37293296/marsh-reports-solid-fourth-quarter-and-full-year-2025-results"
+    },
+    {
+      "decision": "Registrar en el primer trimestre de 2026 un cargo de 425 millones de dólares para reflejar el pasivo estimado y los costos legales asociados a litigios relacionados con el colapso de Greensill Capital (2021), en lugar de seguir litigando sin reservar capital para ello.",
+      "outcome": "La utilidad operativa GAAP del primer trimestre de 2026 cayó 12% interanual por este cargo, aunque la utilidad operativa ajustada (que lo excluye) subió 8%, lo que sugiere que el negocio subyacente sigue creciendo aparte de este tema legal puntual.",
+      "uncertainty": "No se encontró en esta investigación si este cargo representa la exposición total y final del litigio o si podrían venir cargos adicionales.",
+      "source_name": "Marsh - Comunicado de resultados del primer trimestre 2026: https://www.businesswire.com/news/home/20260415291324/en/Marsh-Reports-Strong-First-Quarter-2026-Results"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Verificado directamente contra la 'Tabla de Compensación Resumida 2025' (2025 Summary Compensation Table) de la circular de poder (DEF 14A) más reciente, presentada el 31 de marzo de 2026. Para el año fiscal 2025, el desglose de John Q. Doyle fue: salario 1,500,000 dólares; sin bono discrecional separado reportado (columna 'Bonus' en cero/sin dato); premios en acciones (stock awards) 9,209,469 dólares; premios en opciones (option awards) 8,375,020 dólares; compensación de incentivo no basado en acciones (bono anual ligado a metas, 'Non-Equity Incentive Plan Compensation') 5,550,000 dólares; sin cambio reportado en valor de pensión; otra compensación 416,562 dólares. La gran mayoría de la compensación total (más de 17.5 millones de dólares de los 25.05 millones, es decir, cerca de 70%) viene de acciones y opciones, lo cual liga el pago del CEO al desempeño futuro de la acción y no solo al resultado de un año específico — esto es una interpretación razonable a partir de la tabla, no un dato que la empresa etiquete explícitamente así en la tabla misma.",
+    "compensation_verified": true,
+    "compensation_amount_usd": 25051051,
+    "compensation_period": "Año fiscal 2025 (columna 'Total' de la fila 2025 en la 2025 Summary Compensation Table)",
+    "source_name": "Marsh & McLennan Companies, Inc. - Circular de poder (DEF 14A), presentada el 31 de marzo de 2026, vía SEC EDGAR (CIK 0000062709), documento d94896ddef14a.htm",
+    "source_document_date": "2026-03-31",
+    "source_accessed_at": "2026-11-20"
+  },
+  "watch": [
+    "Si el ritmo histórico de recompras de acciones (2,000 millones de dólares en 2025) y el aumento de dividendo se mantienen en 2026 según la guía de la empresa (~5,000 millones de dólares de despliegue total de capital).",
+    "El desarrollo del litigio relacionado con Greensill Capital: si el cargo de 425 millones de dólares registrado en el primer trimestre de 2026 resulta ser el monto final o si hay cargos adicionales en reportes trimestrales (10-Q) futuros.",
+    "Si la desaceleración del crecimiento de ingresos 'subyacente' (de 7% en 2024 a 4% en 2025), ligada en parte a precios más bajos de seguros comerciales, continúa o se revierte en los próximos trimestres."
+  ]
+}

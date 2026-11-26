@@ -320,6 +320,11 @@ export interface CompanyDiagnosticData {
     fcfNormalized: (number | null)[];
     totalDebt: number | null;
     netCash: number | null;
+    // Internal backend freshness signal (screener.py's recomputation-skip
+    // check) — a real "YYYY-MM-DD" when Finnhub confirmed this is the
+    // latest reported fiscal period, `null` when it couldn't, absent on
+    // legacy rows predating this field. Never assume confirmed without it.
+    _earningsPeriodAsOf?: string | null;
   } | null;
   // Methodology audit round 3 (see /Users/diegoarria/.claude/plans/cosmic-
   // munching-crown.md) — true when buybacks compressed Stockholders Equity

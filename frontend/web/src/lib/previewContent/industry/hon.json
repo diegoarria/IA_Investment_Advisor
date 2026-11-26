@@ -1,0 +1,84 @@
+{
+  "ticker": "HON",
+  "competitors": [
+    {
+      "segment": "Automatización de Edificios (controles, climatización, seguridad y sistemas contra incendios para edificios comerciales)",
+      "rivals": ["Johnson Controls", "Siemens Smart Infrastructure", "Schneider Electric", "Carrier Global"],
+      "note": "Johnson Controls nombra explícitamente a Honeywell, Siemens y Schneider Electric entre sus 'competidores más grandes' en su Form 10-K más reciente (año fiscal 2026), lo que confirma desde la perspectiva de un rival directo que estas empresas compiten en el mismo espacio.",
+      "source_name": "Johnson Controls International plc, Form 10-K FY2026: https://www.sec.gov/Archives/edgar/data/0000833444/000083344426000108/jci-20260930.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Automatización Industrial (sensores, código de barras, robótica de bodegas y software de manufactura/cadena de suministro)",
+      "rivals": ["Rockwell Automation", "Siemens", "ABB", "Schneider Electric", "Emerson Electric", "Mitsubishi Electric"],
+      "note": "Rockwell Automation nombra explícitamente a 'Honeywell Technologies' entre sus competidores principales en su propio Form 10-K más reciente (año fiscal 2026) — confirmación directa desde la perspectiva de un rival.",
+      "source_name": "Rockwell Automation Inc, Form 10-K FY2026: https://www.sec.gov/Archives/edgar/data/0001024478/000102447826000048/rok-20260930.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Automatización y Tecnología de Procesos (sistemas de control que operan plantas químicas, de petróleo y gas de forma continua)",
+      "rivals": ["Emerson Electric (DeltaV)", "Yokogawa (CENTUM VP)", "Siemens (PCS 7)", "ABB", "Schneider Electric"],
+      "note": "Este listado proviene de firmas de investigación de mercado (MarketsAndMarkets, entre otras) y de análisis de producto de terceros sobre el mercado de sistemas de control distribuido (DCS), no de un 10-K de un rival directo verificado en esta ronda — se marca confianza media por esa razón.",
+      "source_name": "MarketsAndMarkets, análisis de mercado de sistemas de control distribuido (DCS) — fuente secundaria de investigación de mercado, no primaria",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento reportado por segmento, tercer trimestre de 2026",
+        "finding": "En su primer trimestre completo reportado ya como empresa de automatización pura (tras completar la separación de Aerospace el 29-jun-2026), Honeywell Technologies reportó: Automatización de Edificios ~$2,020 millones (+8% interanual), Automatización Industrial ~$1,120 millones (ventas reportadas a la baja por desinversiones en curso, pero +4% en términos orgánicos), y Automatización y Tecnología de Procesos ~$1,860 millones (+16% interanual, el crecimiento reportado más fuerte de los tres).",
+        "figure_note": "Cifras tomadas del comunicado de resultados del tercer trimestre de 2026; algunas cifras de margen por segmento provienen de análisis de terceros sobre ese comunicado y no se verificaron línea por línea contra el 10-Q oficial.",
+        "source_document_date": "2026-10-22",
+        "source_accessed_at": "2026-11-19",
+        "confidence": "media"
+      },
+      {
+        "label": "Guía de ingresos para todo el año 2026",
+        "finding": "Honeywell Technologies elevó su guía de ingresos para el año completo 2026 a un rango de $20,000-$20,100 millones tras los resultados del tercer trimestre, ya reflejando la estructura de tres segmentos sin aeroespacial ni materiales avanzados.",
+        "figure_note": "Guía de la propia empresa, no una proyección de terceros — pero toda guía es, por definición, una estimación de la administración, no un hecho consumado.",
+        "source_document_date": "2026-10-22",
+        "source_accessed_at": "2026-11-19",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Rockwell Automation",
+      "evidence": "Rockwell es un competidor especializado y de tamaño comparable específicamente en automatización industrial de fábricas — a diferencia de Honeywell Technologies, que reparte sus ingresos entre tres segmentos distintos (edificios, industria, procesos), Rockwell concentra su negocio casi completamente en automatización de manufactura.",
+      "caveat": "No se comparó en esta ronda el tamaño de ingresos ni el margen operativo específico de Rockwell contra el segmento de Automatización Industrial de Honeywell — sería necesario revisar el 10-K de Rockwell en detalle para una comparación cuantitativa real.",
+      "source_name": "Rockwell Automation Inc, Form 10-K FY2026",
+      "confidence": "media"
+    },
+    {
+      "rival": "Johnson Controls",
+      "evidence": "Johnson Controls es, según su propio 10-K, un competidor directo de Honeywell en automatización de edificios, con un negocio que además incluye climatización, seguridad contra incendios y servicios de ciclo de vida — un portafolio de alcance similar al segmento de Automatización de Edificios de Honeywell Technologies.",
+      "caveat": "Johnson Controls describe el mercado de servicios para edificios como 'altamente fragmentado' con muchos competidores adicionales (API Group, Carrier, Daikin, Trane, Vertiv) — Honeywell no es el único rival relevante de Johnson Controls, ni viceversa.",
+      "source_name": "Johnson Controls International plc, Form 10-K FY2026",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Tendencia de los grandes conglomerados industriales estadounidenses a dividirse en empresas independientes más enfocadas — General Electric lo hizo primero (separándose en GE Aerospace, GE Vernova y GE HealthCare entre 2023 y 2024), y Honeywell completó su propia versión de esta estrategia entre octubre de 2025 (Solstice Advanced Materials) y junio de 2026 (Honeywell Aerospace).",
+      "what_it_means": "La idea detrás de estas separaciones es que inversionistas y administradores puedan evaluar y dirigir cada negocio por separado, sin que el desempeño de un segmento (ej. aeroespacial, típicamente de márgenes altos) oculte o subsidie las debilidades de otro.",
+      "effect_on_company": "Honeywell Technologies (el ticker HON que hoy se analiza) ya no se beneficia de los ingresos ni los márgenes del negocio aeroespacial, que ahora pertenecen por completo a la empresa independiente Honeywell Aerospace (HONA). El desempeño de HON depende exclusivamente de sus tres segmentos de automatización.",
+      "is_prediction": false,
+      "source_name": "Honeywell, comunicados de finalización de los spin-offs de Solstice (30-oct-2025) y Honeywell Aerospace (29-jun-2026)",
+      "confidence": "alta"
+    },
+    {
+      "change": "Interés creciente de los operadores industriales en inteligencia artificial aplicada a operaciones físicas ('physical AI') para ayudar a manejar sistemas de automatización que, según el propio CEO de Honeywell Technologies, se han vuelto demasiado complejos para que los humanos los supervisen manualmente.",
+      "what_it_means": "Si esta tendencia se mantiene, podría representar una fuente de crecimiento adicional para proveedores de automatización industrial que ya tienen una base instalada grande de sensores y sistemas de control, porque esos datos operativos existentes son el insumo que la IA necesita para ser útil.",
+      "effect_on_company": "Es una oportunidad potencial para los tres segmentos de Honeywell Technologies, pero a la fecha de esta investigación se trata de comentarios del CEO en un foro de innovación, no de un producto o línea de ingresos ya cuantificada en los resultados financieros reportados.",
+      "is_prediction": true,
+      "source_name": "Fortune, cobertura de comentarios de Vimal Kapur en el Fortune 500 Innovation Forum, Detroit (16-nov-2026): https://fortune.com/2026/11/16/honeywell-ceo-vimal-kapur-physical-ai-automation-too-complex-humans/",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si los tres segmentos de Honeywell Technologies (ya sin el respaldo de aeroespacial) sostienen el crecimiento orgánico reportado en el tercer trimestre de 2026 en los próximos trimestres.",
+    "El cierre efectivo de la venta de los negocios Productivity Solutions and Services y Warehouse and Workflow Solutions dentro de Automatización Industrial."
+  ]
+}

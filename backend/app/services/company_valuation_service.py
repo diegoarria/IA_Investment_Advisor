@@ -926,6 +926,173 @@ async def persist_diagnostic_snapshot_only(
     return True
 
 
+async def persist_financial_trends_only(ticker: str) -> dict:
+    """2026-11-24 (Diego: "no autorizo ejecutar compute_full_diagnostic_
+    valuation para la carga inicial de las 80 empresas... el objetivo es
+    completar los datos diagnósticos sin republicar ni modificar los
+    valores de las empresas"). A narrower sibling of screener.py's
+    `_diagnostic_only_refresh` for exactly ONE field: `financialTrends`.
+
+    Structurally CANNOT touch `intrinsic_value_usd`, `assumptions`,
+    `validation_status`, `error_detail`, `model_version`,
+    `financial_report_period`, or which row `is_current` points at — it
+    never imports or calls `persist_valuation`, `set_current_company_
+    valuation`, or `compute_full_diagnostic_valuation`; its only write is
+    `persist_diagnostic_snapshot_only`, whose own column list is just
+    `diagnostic_snapshot`/`snapshot_schema_version` (see that function's
+    docstring above). Never creates a row — a ticker with no persisted
+    valuation is skipped outright, never seeded with one here (that
+    decision belongs to an explicit, separately-authorized backfill).
+
+    Deliberately passes the row's EXISTING `snapshot_schema_version`
+    through unchanged — never bumps it to `_DIAGNOSTIC_SHAPE_VERSION_FOR_
+    BACKFILL`/3 itself, even though company_diagnostic_service.py's
+    `build_financial_trends` is the same v3-introducing field. This
+    function only verifies `financialTrends` itself; the rest of the v3
+    contract (narrative/badges/competitor-sector formatting) is NOT
+    recomputed here, so claiming full v3 compliance would be dishonest —
+    that labeling decision is left to the existing `_diagnostic_only_
+    refresh` path (screener.py), which actually rebuilds the whole
+    diagnostic before stamping v3.
+
+    2026-11-24, AAPL-canary follow-up: calls `get_historical_financials_
+    only` (fundamental_analysis_service.py), NOT the full `get_fundamental_
+    analysis` — the full function has a single return point at its very
+    end, so a transient slowdown in ANYTHING after the historical section
+    (both Yahoo `get_analyst_estimates` call sites, the DCF/Fair-Value-
+    Engine computation, or the ~10x peer-enrichment fan-out) discarded the
+    already-computed historical data too, which is exactly what happened
+    in the real AAPL canary (confirmed timeout, root-caused to Yahoo
+    rate-limiting amplified by peer fan-out — see that investigation's own
+    report). `get_historical_financials_only` reuses the IDENTICAL
+    historical-computation logic (verified: no sector-conditional code
+    anywhere modifies revenue/margin/FCF/debt trends after their initial
+    computation) while skipping Yahoo/DCF/peers entirely — see its own
+    docstring for exactly what it does and does not call, and for the one
+    disclosed residual risk it does NOT remove (get_financials' own
+    dedup-claim wait and YFinance-provider fallback)."""
+    from app.services.fundamental_analysis_service import get_historical_financials_only
+    from app.services.company_diagnostic_service import build_financial_trends
+
+    # Canonical form used end-to-end below (persisted-row lookup, provider
+    # call, earnings-period cache key, snapshot write, and this function's
+    # own returned/logged `ticker`) — without this, a caller passing an
+    # alternate spelling (e.g. "brk.b") would still resolve the right row
+    # via get_persisted_valuation (which normalizes internally), but every
+    # OTHER call below would key off the raw, unnormalized string instead,
+    # silently diverging from the canonical identity the live route
+    # (_company_diagnostic_result, which normalizes before ever reaching
+    # _diagnostic_only_refresh) always uses for the same ticker.
+    ticker = normalize_ticker_symbol(ticker)
+
+    persisted = await get_persisted_valuation(ticker, force_fresh=True)
+    if not persisted or not persisted.get("id"):
+        return {"ticker": ticker, "outcome": "skipped_no_row"}
+
+    row_id = persisted["id"]
+    existing_snapshot = persisted.get("diagnostic_snapshot") or {}
+    existing_schema_version = persisted.get("snapshot_schema_version")
+
+    # NOT the 8.0s `_LIVE_BUILD_TIMEOUT_S` used by the full live-rebuild
+    # path — that budget was sized for the FULL get_fundamental_analysis
+    # (Yahoo + DCF + ~10x peer fan-out), which this path no longer runs.
+    # `get_historical_financials_only` makes exactly one real provider
+    # call: `get_financials` (financial_data_service.py), which fetches 6
+    # statement types in parallel, each individually bounded at a 14s
+    # `requests` timeout (financial_data_service.py: FMPProvider's income/
+    # balance/cashflow calls) — so 15.0s (14s + a small buffer) is the
+    # genuine, justified ceiling for the NORMAL case, not an arbitrary
+    # round number and not the old number quietly raised to hide the
+    # problem. Disclosed, not hidden: `get_financials` itself still has a
+    # ~60s worst-case dedup/claim wait under concurrent-fetch contention,
+    # and can still fall back to `YFinanceProvider` if both FMP and
+    # Fiscal.ai fail — this path cannot remove that, since it deliberately
+    # reuses `get_financials` unchanged rather than forking a parallel
+    # fetch path (see get_historical_financials_only's own docstring). On
+    # timeout here, nothing is written — same failure-preservation
+    # behavior as always.
+    _HISTORICAL_ONLY_TIMEOUT_S = 15.0
+
+    try:
+        data = await asyncio.wait_for(
+            asyncio.to_thread(get_historical_financials_only, ticker), timeout=_HISTORICAL_ONLY_TIMEOUT_S,
+        )
+    except asyncio.TimeoutError:
+        logger.warning(
+            "persist_financial_trends_only(%s): get_historical_financials_only exceeded %ss cap — "
+            "preserving existing financialTrends untouched, nothing written", ticker, _HISTORICAL_ONLY_TIMEOUT_S,
+        )
+        return {"ticker": ticker, "outcome": "failed_preserved_existing", "reason": "timeout"}
+    except Exception as e:
+        logger.warning(
+            "persist_financial_trends_only(%s): get_historical_financials_only raised — "
+            "preserving existing financialTrends untouched, nothing written: %s", ticker, e,
+        )
+        return {"ticker": ticker, "outcome": "failed_preserved_existing", "reason": str(e)}
+
+    if not data:
+        return {"ticker": ticker, "outcome": "failed_preserved_existing", "reason": "empty result"}
+
+    trends = build_financial_trends(data)
+    if trends is None:
+        return {"ticker": ticker, "outcome": "no_trend_data"}
+
+    # 2026-11-25 (PCG incident, write-ordering fix): the freshness stamp
+    # used to be fetched AFTER already persisting `trends` — a Finnhub
+    # miss (no validly reported period) still left `financialTrends`
+    # written with `_earningsPeriodAsOf: None`, real data but permanently
+    # unstampable until some LATER run got lucky with Finnhub. Now this is
+    # a gate: nothing is written at all — not `financialTrends`, not
+    # `computedAt`, not Redis — unless a real reported period is obtained
+    # first. A ticker with no valid period today is retried on its next
+    # scheduled run, same as a provider failure, rather than leaving a
+    # stamped-but-unstamped row to reconcile later. Reuses the existing
+    # earnings-period signal already used elsewhere in screener.py to
+    # invalidate the quick-analysis cache ("a NEW reported earnings
+    # period") — not an arbitrary TTL — so _diagnostic_only_refresh can
+    # later tell "fresh" from "stale" without re-running get_fundamental_
+    # analysis just to find out.
+    from app.api.routes.screener import _latest_reported_earnings_period
+    earnings_period = await asyncio.to_thread(_latest_reported_earnings_period, ticker)
+    if earnings_period is None:
+        return {"ticker": ticker, "outcome": "skipped_no_reported_period"}
+    trends["_earningsPeriodAsOf"] = earnings_period
+
+    merged_snapshot = dict(existing_snapshot)
+    merged_snapshot["financialTrends"] = trends
+    wrote = await persist_diagnostic_snapshot_only(
+        ticker, merged_snapshot, existing_schema_version, expected_row_id=row_id,
+    )
+    if not wrote:
+        return {"ticker": ticker, "outcome": "lost_race_skipped"}
+
+    return {"ticker": ticker, "outcome": "updated", "computedAt": trends.get("computedAt")}
+
+
+async def persist_financial_trends_only_batch(tickers: list[str], delay_s: float = 1.0) -> list[dict]:
+    """Sequential, per-ticker-isolated wrapper around `persist_financial_
+    trends_only` — one ticker's failure (any `outcome` other than
+    "updated") never aborts the rest of the list. Not wired to any HTTP
+    endpoint; a deliberate, separately-authorized decision for later."""
+    results = []
+    for i, raw_ticker in enumerate(tickers):
+        # Normalized here too (persist_financial_trends_only normalizes
+        # internally as well, redundant but harmless) so this loop's OWN
+        # exception-fallback dict below always matches the same canonical
+        # identity the per-ticker call logs/returns — never the caller's
+        # raw spelling diverging from it.
+        ticker = normalize_ticker_symbol(raw_ticker)
+        if i > 0:
+            await asyncio.sleep(delay_s)
+        try:
+            result = await persist_financial_trends_only(ticker)
+        except Exception as e:
+            logger.warning("persist_financial_trends_only_batch(%s): unexpected error, continuing: %s", ticker, e)
+            result = {"ticker": ticker, "outcome": "failed_preserved_existing", "reason": str(e)}
+        results.append(result)
+    return results
+
+
 async def refresh_if_needed(ticker: str, force: bool = False, full_snapshot: bool = False) -> dict:
     """The one entry point both the initial backfill and the future
     per-ticker refresh use. Idempotent: if the persisted row already

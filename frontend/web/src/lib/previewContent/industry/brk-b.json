@@ -1,0 +1,99 @@
+{
+  "ticker": "BRK-B",
+  "competitors": [
+    {
+      "segment": "Seguro de autos (GEICO)",
+      "rivals": ["Progressive", "State Farm"],
+      "note": "En el tercer trimestre de 2026, el índice combinado de GEICO (una medida de rentabilidad de suscripción, donde menos es mejor) empeoró a 91.4% desde 84.3% interanual, mientras que Progressive mejoró a 88.7% desde 89.5%. State Farm es la aseguradora de autos más grande de EE.UU. por participación de mercado, pero no se verificó una cifra comparable de índice combinado para esta ronda de investigación.",
+      "source_name": "Insurance Business Magazine, resultados Q3 2026 de Progressive: https://www.insurancebusinessmag.com/us/news/breaking-news/progressives-q3-profit-slips-3-despite-better-underwriting-margin-593580.aspx",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Ferrocarriles de carga (BNSF)",
+      "rivals": ["Union Pacific"],
+      "note": "BNSF y Union Pacific son los dos grandes ferrocarriles de carga de clase I que cubren gran parte del oeste de EE.UU., compitiendo en las mismas rutas y tipos de carga (contenedores, granos, carbón, químicos, automóviles).",
+      "source_name": "Blog de gettransport.com, 'BNSF's 2025 performance in hard numbers': https://blog.gettransport.com/news/bnsf-2025-performance-operating-margin/",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Energía y utilities (Berkshire Hathaway Energy / PacifiCorp)",
+      "rivals": ["NextEra Energy", "Duke Energy"],
+      "note": "Son otras grandes utilities/holdings de energía de EE.UU. que operan generación, transmisión y distribución eléctrica a gran escala. No se verificó en esta ronda de investigación una comparación financiera directa y actual entre BHE y estos competidores.",
+      "source_name": "No verificado con una fuente primaria específica de 2025-2026 en esta ronda de investigación",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Reaseguro",
+      "rivals": ["Swiss Re", "Munich Re"],
+      "note": "Berkshire Hathaway Reinsurance Group compite globalmente con estas reaseguradoras europeas por contratos de grandes riesgos y catástrofes. No se verificó en esta ronda una comparación de cifras actuales entre ellas.",
+      "source_name": "No verificado con una fuente primaria específica de 2025-2026 en esta ronda de investigación",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Float de seguros",
+        "finding": "El float de seguros de Berkshire (el dinero disponible entre el cobro de primas y el pago de siniestros) creció de aproximadamente $171,000 millones a fines de 2024, a $176,000 millones a fines de 2025, y a $178,500 millones al cierre del tercer trimestre de 2026.",
+        "figure_note": "Cifras provenientes del propio reporte de resultados trimestral de Berkshire; crecimiento constante aunque a un ritmo más lento que en años anteriores.",
+        "source_document_date": "2026-11-07",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "alta"
+      },
+      {
+        "label": "Cartera de acciones públicas",
+        "finding": "El valor de las inversiones de Berkshire en acciones de empresas públicas (como Apple, Coca-Cola y American Express) creció de $297,778 millones al 31-dic-2025 a $335,515 millones al 30-sep-2026.",
+        "figure_note": "Esta cifra refleja tanto cambios en el valor de mercado de las posiciones existentes como posibles compras o ventas netas; el 10-Q consultado no desagregó ambos efectos en el fragmento revisado en esta investigación.",
+        "source_document_date": "2026-11-07",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "alta"
+      },
+      {
+        "label": "Efectivo y letras del Tesoro",
+        "finding": "La reserva combinada de efectivo y letras del Tesoro de EE.UU. de Berkshire alcanzó un récord de aproximadamente $373,000 millones hacia el tercer trimestre de 2026.",
+        "figure_note": "Esta reserva ha sido un tema recurrente de discusión entre analistas, especialmente en el contexto de la transición de liderazgo a Greg Abel y cómo decidirá desplegarla.",
+        "source_document_date": "2026-11-07",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Progressive",
+      "evidence": "En el tercer trimestre de 2026, Progressive reportó un índice combinado de 88.7% (mejor y en mejora interanual), frente al 91.4% de GEICO (peor y en deterioro interanual) — una diferencia de 2.7 puntos a favor de Progressive en ese trimestre.",
+      "caveat": "El índice combinado no captura diferencias en la mezcla de canal de distribución (GEICO vende más directo al consumidor, Progressive combina agentes y venta directa) ni en el crecimiento de primas; tampoco equivale a una medición de participación de mercado.",
+      "source_name": "Insurance Business Magazine: https://www.insurancebusinessmag.com/us/news/breaking-news/progressives-q3-profit-slips-3-despite-better-underwriting-margin-593580.aspx",
+      "confidence": "alta"
+    },
+    {
+      "rival": "Union Pacific",
+      "evidence": "BNSF reportó un índice operativo (operating ratio) de 65.5% en 2025, frente al 59.8% de Union Pacific — una brecha de 5.7 puntos porcentuales que el propio CEO de Berkshire, Greg Abel, reconoció en su primera carta a accionistas como un área a cerrar.",
+      "caveat": "El índice operativo no ajusta por diferencias de mezcla de carga o de geografía de red entre ambos ferrocarriles, por lo que parte de la brecha podría no ser puramente atribuible a eficiencia de gestión.",
+      "source_name": "Blog de gettransport.com, 'BNSF's 2025 performance in hard numbers': https://blog.gettransport.com/news/bnsf-2025-performance-operating-margin/",
+      "confidence": "alta"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Berkshire completó su primera transición de CEO en la historia moderna de la compañía: Greg Abel asumió el cargo el 1 de enero de 2026, sucediendo a Warren Buffett, quien permanece como Presidente del Directorio.",
+      "what_it_means": "El mercado y los analistas están observando de cerca si Abel mantiene el mismo estilo de asignación de capital de largo plazo que caracterizó a Buffett, o si introduce cambios notables en la estrategia de inversión y adquisiciones del grupo.",
+      "effect_on_company": "Las primeras decisiones visibles de Abel incluyen reorganización de liderazgo interno (nombramiento de Adam Johnson a cargo de consumo/servicios/retail) y continuidad en el ritmo de recompras de acciones; todavía no hay un historial largo de decisiones de asignación de capital bajo su única autoridad.",
+      "is_prediction": true,
+      "source_name": "Irish Times: https://www.irishtimes.com/business/2026/01/01/warren-buffett-hands-over-berkshire-hathaways-reins-to-greg-abel/",
+      "confidence": "media"
+    },
+    {
+      "change": "Los litigios por incendios forestales en el oeste de EE.UU. están redefiniendo qué tan responsables financieramente pueden ser consideradas las utilities eléctricas por daños vinculados a su infraestructura, incluso cuando niegan responsabilidad al acordar pagos.",
+      "what_it_means": "Las utilities del sector, incluida PacifiCorp (filial de Berkshire Hathaway Energy), enfrentan exposición financiera creciente y mayor escrutinio regulatorio y legislativo sobre estándares de prevención de incendios.",
+      "effect_on_company": "PacifiCorp ya acordó pagar $575 millones para resolver reclamos federales y acumulaba cerca de $2,200 millones en acuerdos hacia fines de marzo de 2026; una corte de apelaciones de Oregon falló parcialmente a su favor en abril de 2026, pero el caso continúa en instancias inferiores.",
+      "is_prediction": false,
+      "source_name": "Insurance Journal: https://www.insurancejournal.com/magazines/mag-features/2026/03/09/860626.htm",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Evolución del índice combinado de GEICO frente a Progressive en los próximos trimestres.",
+    "Resolución de los litigios de incendios forestales de PacifiCorp y su impacto financiero final."
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "ticker": "PGR",
+  "competitors": [
+    {
+      "segment": "Grandes aseguradoras nacionales de auto personal en EE.UU.",
+      "rivals": ["State Farm", "GEICO (Berkshire Hathaway)", "Allstate"],
+      "note": "Estas cuatro compañías (State Farm, Progressive, GEICO y Allstate) concentran la mayor parte del mercado de seguro de auto personal de EE.UU. State Farm y Progressive están prácticamente empatadas en el primer lugar según datos de 2025, seguidas por GEICO y Allstate con participaciones de mercado considerablemente menores pero aún grandes.",
+      "source_name": "Datos de la Asociación Nacional de Comisionados de Seguros (NAIC) para 2025, publicados en marzo de 2026, vía Repairer Driven News: https://www.repairerdrivennews.com/2026/03/31/state-farm-progressive-hold-37-of-auto-insurance-market-share-naic-data-shows/",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Aseguradoras regionales y de nicho / agencias independientes",
+      "rivals": ["USAA", "Farmers Insurance Group", "Liberty Mutual Group"],
+      "note": "Estas aseguradoras tienen participaciones de mercado individuales mucho menores (entre 2% y 6% aproximadamente según datos de 2025) pero en conjunto compiten por una porción relevante del mercado, muchas veces con un enfoque en segmentos específicos (como USAA, enfocada en militares y sus familias).",
+      "source_name": "Datos de la NAIC para 2025, vía Repairer Driven News: https://www.repairerdrivennews.com/2026/03/31/state-farm-progressive-hold-37-of-auto-insurance-market-share-naic-data-shows/",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Carrera por el primer lugar en participación de mercado de seguro de auto personal en EE.UU.",
+        "finding": "Según datos de la NAIC para 2025 (publicados en marzo de 2026), State Farm tenía 18.64% de participación de mercado y Progressive 18.60%, una diferencia de apenas 4 puntos base. Una estimación posterior de S&P Global Market Intelligence, usando datos de los últimos 12 meses al 31 de marzo de 2026, calculó que Progressive ya había superado a State Farm como la aseguradora de auto personal más grande de EE.UU. por primera vez desde 1942.",
+        "figure_note": "18.64% (State Farm) vs. 18.60% (Progressive) en datos anuales de la NAIC para 2025; la estimación de S&P Global que sitúa a Progressive en primer lugar usa una ventana de 12 meses distinta (terminada el 2026-03-31), por lo que no es directamente comparable con el dato anual de la NAIC.",
+        "source_document_date": "2026-05-28",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento más rápido del canal de venta directa (sin agentes) frente al canal de agencia",
+        "finding": "En 2025, las primas netas emitidas de Progressive por el canal directo (venta en línea o telefónica sin agente) crecieron 19%, frente a un crecimiento de 11% en el canal de agencia (venta a través de agentes independientes). Esto sugiere que, al menos para Progressive, la adquisición de clientes sin intermediarios está creciendo más rápido que la venta tradicional por agentes.",
+        "figure_note": "19% (canal directo) vs. 11% (canal de agencia), ambos en primas netas emitidas, año completo 2025 frente a 2024.",
+        "source_document_date": "2026-01-28",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "State Farm",
+      "evidence": "State Farm fue la aseguradora de auto personal más grande de EE.UU. de forma ininterrumpida desde 1942 hasta que, según una estimación de S&P Global Market Intelligence basada en los últimos 12 meses (cerrados el 2026-03-31), Progressive la habría superado. En los datos anuales de la NAIC para 2025 publicados en marzo de 2026, ambas compañías estaban prácticamente empatadas (18.64% State Farm vs. 18.60% Progressive).",
+      "caveat": "La estimación de que Progressive ya superó a State Farm proviene de una metodología específica de S&P Global (ventana de 12 meses, no año calendario completo) y no fue confirmada de forma independiente en esta investigación con el reporte anual siguiente de la NAIC; distintas fuentes usan metodologías ligeramente distintas (por ejemplo, si incluyen subsidiarias específicas de Progressive en Nueva Jersey), lo que puede cambiar el resultado exacto.",
+      "source_name": "S&P Global Market Intelligence: https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/05/progressive-now-no-1-us-private-auto-insurer-for-full-12-months-estimates-show",
+      "confidence": "media"
+    },
+    {
+      "rival": "GEICO (Berkshire Hathaway)",
+      "evidence": "Según AM Best, Progressive superó a la unidad de seguros de Berkshire Hathaway (que incluye a GEICO) en primas netas emitidas totales de propiedad y accidentes (P&C) para el año 2025, con 83,150 millones de dólares, quedando en segundo lugar general del mercado de P&C de EE.UU. detrás de State Farm.",
+      "caveat": "Esta comparación es de primas netas emitidas de TODO el negocio de P&C de cada aseguradora (no solo auto personal), por lo que mide algo distinto a la comparación de participación de mercado de auto personal específicamente citada arriba para State Farm.",
+      "source_name": "AM Best, vía Repairer Driven News: https://www.repairerdrivennews.com/2026/07/10/am-best-state-farm-continues-to-lead-p-progressive-moves-to-no-2/",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Adopción creciente de programas de telemática / seguro basado en uso (usage-based insurance) en toda la industria de seguro de auto de EE.UU., no solo en Progressive.",
+      "what_it_means": "Cada vez más aseguradoras grandes (Progressive con Snapshot, Allstate con Drivewise, State Farm con Drive Safe & Save, entre otras) ofrecen descuentos o ajustes de precio basados en datos reales de manejo (frenazos, aceleración, horario) en lugar de depender solo de variables demográficas tradicionales (edad, género, código postal, historial de crédito en los estados donde se permite usarlo).",
+      "effect_on_company": "Progressive fue una de las pioneras en este tipo de programas con Snapshot, lo que en teoría le da ventaja de experiencia y volumen de datos acumulados, pero la adopción generalizada por parte de competidores reduce qué tan diferenciador es este factor hoy en día frente a hace una década.",
+      "is_prediction": false,
+      "source_name": "Reportes de comparadores de seguros sobre programas de telemática de las principales aseguradoras de EE.UU. (Insurify, ValuePenguin, entre otros) — no verificado a profundidad con una fuente primaria específica de cada competidor en esta investigación acotada",
+      "confidence": "baja"
+    },
+    {
+      "change": "Concentración creciente del mercado de seguro de auto personal de EE.UU. entre pocas aseguradoras muy grandes.",
+      "what_it_means": "Según cobertura especializada de la industria, el seguro de auto personal se ha convertido en una de las líneas de negocio de seguros de daños y accidentes más concentradas de EE.UU., con las cuatro aseguradoras más grandes (State Farm, Progressive, GEICO, Allstate) controlando una porción muy significativa del mercado total. Esto hace más difícil que aseguradoras nuevas o pequeñas ganen participación de mercado relevante.",
+      "effect_on_company": "Progressive se beneficia directamente de esta dinámica porque es una de las aseguradoras que está ganando participación de mercado dentro de ese grupo concentrado (pasando cerca de o por encima de State Farm según distintas mediciones de 2025-2026), pero también significa que su crecimiento futuro depende en gran medida de seguir quitándole clientes a esos mismos pocos rivales grandes, no de un mercado con muchos competidores pequeños fáciles de superar.",
+      "is_prediction": false,
+      "source_name": "Insurance Business Magazine - análisis de concentración del mercado de auto personal de EE.UU.: https://www.insurancebusinessmag.com/us/news/auto-motor/insurance-business-analysis-finds-private-auto-is-now-the-most-concentrated-major-line-in-us-pandc-595798.aspx",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si los próximos reportes anuales de la NAIC (año completo, no solo estimaciones de 12 meses) confirman que Progressive superó a State Farm de forma sostenida en participación de mercado de auto personal.",
+    "Si el crecimiento más rápido del canal directo frente al canal de agencia se mantiene, y qué efecto tiene en los costos de adquisición de clientes y en el índice combinado de Progressive."
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "ticker": "CARR",
+  "competitors": [
+    {
+      "segment": "Calefacción, ventilación y aire acondicionado (HVAC) residencial y comercial",
+      "rivals": ["Trane Technologies", "Daikin Industries", "Lennox International", "Johnson Controls", "Mitsubishi Electric"],
+      "note": "Esta lista de competidores directos en HVAC es ampliamente conocida en la industria (son los grandes fabricantes globales de equipos de climatización que compiten con Carrier en mercados residenciales y comerciales), pero esta investigación no verificó cada nombre línea por línea dentro del propio 10-K de Carrier, que solo describe la competencia de forma general ('competencia significativa de un número de compañías en todo el mundo') sin nombrar rivales específicos. Por eso se marca con confianza media pese a ser información ampliamente conocida.",
+      "source_name": "Carrier Global 10-K FY2025 (SEC EDGAR, descripción general de competencia, sin nombres específicos de rivales): https://www.sec.gov/Archives/edgar/data/1783180/000178318026000008/carr-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Refrigeración para transporte (camiones, remolques, contenedores marítimos)",
+      "rivals": ["Thermo King (Trane Technologies)", "Daikin (vía adquisiciones en refrigeración de transporte)"],
+      "note": "Carrier Transicold, dentro del segmento Climate Solutions Transportation, compite principalmente con Thermo King, la marca de refrigeración de transporte de Trane Technologies; esta identificación se basa en conocimiento general de la industria y no fue verificada directamente dentro del 10-K de Carrier en esta investigación.",
+      "source_name": "No verificado directamente en una fuente primaria de Carrier en esta investigación; identificación basada en conocimiento general de la industria de refrigeración de transporte.",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Adopción de bombas de calor en Europa como motor de crecimiento declarado",
+        "finding": "Carrier integró Viessmann Climate Solutions (cerrada el 2 de enero de 2024) específicamente para ampliar su presencia en climatización residencial europea, un mercado donde la adopción de bombas de calor eléctricas ha sido impulsada por políticas de electrificación y menor dependencia de combustibles fósiles para calefacción.",
+        "figure_note": "El 10-K FY2025 no incluye, en el extracto consultado, una cifra de tasa de crecimiento del mercado europeo de bombas de calor; esta investigación no verificó una cifra numérica específica de crecimiento de ese mercado y se limita a describir la lógica estratégica declarada de la adquisición.",
+        "source_document_date": "2025-12-31",
+        "source_accessed_at": "2026-11-19",
+        "confidence": "media"
+      },
+      {
+        "label": "Deterioro de goodwill en Climate Solutions Europe sugiere que el crecimiento europeo fue menor al proyectado",
+        "finding": "El cargo de $3,100 millones por deterioro de goodwill en Climate Solutions Europe, registrado en el tercer trimestre de 2026, es evidencia directa de que el valor razonable de ese negocio europeo —que depende en gran parte de las expectativas de crecimiento del mercado de climatización residencial en Europa— resultó menor al valor en libros asumido al momento de comprar Viessmann.",
+        "figure_note": "El 10-Q Q3 2026 confirma el monto del cargo y la unidad afectada, pero no desagrega en el extracto consultado cuánto del deterioro se debe a menor crecimiento de mercado frente a otros factores (por ejemplo, tipo de cambio o tasas de descuento más altas).",
+        "source_document_date": "2026-09-30",
+        "source_accessed_at": "2026-11-19",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Trane Technologies",
+      "evidence": "Trane Technologies es, junto con Carrier, uno de los dos grandes fabricantes de HVAC comercial y residencial con alcance global comparable (ambos cotizan en bolsa y compiten directamente en los mismos segmentos de climatización), lo que lo convierte en el comparable más cercano para evaluar el desempeño relativo de Carrier.",
+      "caveat": "Esta investigación no comparó cifras financieras específicas (márgenes, crecimiento de ventas) entre Carrier y Trane Technologies dentro del alcance acotado de esta tarea; la comparación aquí es cualitativa (posicionamiento competitivo), no una comparación numérica verificada.",
+      "source_name": "No se realizó una comparación financiera directa con fuentes primarias de Trane Technologies en esta investigación; identificación basada en conocimiento general de la industria.",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Transición regulatoria hacia refrigerantes de menor potencial de calentamiento global, bajo marcos como la Enmienda de Kigali y el Acta AIM de 2020 en EE.UU.",
+      "what_it_means": "Los fabricantes de HVAC y refrigeración deben rediseñar y certificar sus equipos para usar refrigerantes con menor impacto climático, lo que implica inversión en ingeniería y riesgo de que productos actuales queden obsoletos si la transición no se ejecuta a tiempo.",
+      "effect_on_company": "Carrier reconoce explícitamente este riesgo en su 10-K FY2025, advirtiendo que estos requisitos 'pueden volver nuestra tecnología existente no conforme u obsoleta'; no se cuantificó en las fuentes consultadas el costo exacto de esta transición para la compañía.",
+      "is_prediction": false,
+      "source_name": "Carrier Global 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1783180/000178318026000008/carr-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Consolidación de Carrier alrededor de climatización pura, tras salir por completo del negocio de Fire & Security entre 2023 y 2024 y expandirse en climatización europea vía Viessmann.",
+      "what_it_means": "La industria de climatización y la de seguridad/protección contra incendios, que antes convivían dentro de una misma compañía diversificada como Carrier, ahora se tratan como negocios separados con lógicas de inversión distintas; Carrier decidió apostar todo su capital a climatización y refrigeración.",
+      "effect_on_company": "Simplifica la historia de inversión de Carrier (es ahora una compañía de climatización pura), pero también concentra todo su riesgo de ejecución y de ciclo de construcción en un solo tipo de negocio, sin la diversificación que antes ofrecía Fire & Security.",
+      "is_prediction": false,
+      "source_name": "Carrier Global 10-K FY2024 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1783180/000178318025000008/carr-20241231.htm ; Carrier Global 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1783180/000178318026000008/carr-20251231.htm",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Si la demanda de bombas de calor y climatización residencial en Europa se recupera o sigue débil tras el deterioro de goodwill de $3,100 millones en Climate Solutions Europe reportado en el tercer trimestre de 2026.",
+    "Avances de competidores (Trane Technologies, Daikin, Lennox, Johnson Controls, Mitsubishi Electric) en la transición hacia refrigerantes de menor potencial de calentamiento global, que podrían adelantarse o quedarse atrás frente a Carrier."
+  ]
+}

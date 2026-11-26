@@ -1,0 +1,77 @@
+{
+  "ticker": "BA",
+  "competitors": [
+    {
+      "segment": "Aviones comerciales de fuselaje angosto y fuselaje ancho",
+      "rivals": ["Airbus"],
+      "note": "En aviones comerciales grandes, Boeing y Airbus forman un duopolio global; el fabricante chino COMAC (con el C919) busca entrar a este segmento pero, hasta donde se verificó en esta investigación, todavía no cuenta con certificación amplia fuera de China, por lo que su efecto competitivo real es limitado por ahora.",
+      "source_name": "Airbus and Boeing Report December 2025 Commercial Aircraft Orders and Deliveries (Forecast International): https://flightplan.forecastinternational.com/2026/01/15/airbus-and-boeing-report-december-2025-commercial-aircraft-orders-and-deliveries/",
+      "confidence": "media"
+    },
+    {
+      "segment": "Defensa, espacio y seguridad",
+      "rivals": ["Lockheed Martin", "Northrop Grumman", "RTX (Raytheon)", "L3Harris"],
+      "note": "BDS compite con estos contratistas de defensa establecidos por programas del gobierno de EE.UU., tanto en contratos de precio fijo como de costo más margen; esta lista de competidores no se verificó línea por línea dentro del 10-K FY2025 en los extractos revisados, por lo que se marca con confianza media pese a ser ampliamente conocida en la industria.",
+      "source_name": "No verificado directamente en el 10-K FY2025 de Boeing en los extractos consultados; identificación basada en conocimiento general de la industria de defensa de EE.UU.",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Servicios globales / mantenimiento, reparación y operaciones (MRO)",
+      "rivals": ["Airbus Services", "GE Aerospace", "Safran", "Lufthansa Technik"],
+      "note": "Boeing Global Services compite en repuestos, mantenimiento y modificaciones tanto con el brazo de servicios de Airbus como con proveedores independientes de MRO y fabricantes de motores/componentes.",
+      "source_name": "No verificado directamente en una fuente primaria de Boeing en esta investigación; identificación basada en conocimiento general de la industria MRO aeroespacial.",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Backlog total récord",
+        "finding": "El backlog total de Boeing alcanzó un récord de $745,000 millones al cierre del tercer trimestre de 2026, impulsado principalmente por pedidos de aviones comerciales, lo que indica una demanda de aviación comercial que sigue creciendo más rápido que la capacidad de entrega actual de la compañía.",
+        "figure_note": "Cifra reportada en el comunicado de resultados del tercer trimestre de 2026; no se desagregó en esta investigación cuánto de ese backlog corresponde a Aviones Comerciales frente a Defensa.",
+        "source_document_date": "2026-10-27",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "alta"
+      },
+      {
+        "label": "Pedidos netos 2025 superan a Airbus por primera vez desde 2018",
+        "finding": "Boeing registró 1,173 pedidos netos de aviones comerciales en 2025, superando a Airbus (889 pedidos netos) por primera vez desde 2018, aunque Airbus entregó más aviones en total (793 frente a 600 de Boeing) ese mismo año.",
+        "figure_note": "Cifras provenientes de reportes de entregas y pedidos de diciembre de 2025 de ambos fabricantes, recopiladas por medios especializados de la industria; Boeing y Airbus usan metodologías de conteo de backlog distintas, por lo que la comparación exacta de unidades pendientes es aproximada.",
+        "source_document_date": "2026-01-15",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Airbus",
+      "evidence": "En 2025, Airbus entregó 793 aviones frente a 600 de Boeing (aproximadamente 32% más), manteniendo un ritmo de producción más alto y una flota instalada mayor; sin embargo, Boeing superó a Airbus en pedidos netos (1,173 frente a 889) por primera vez desde 2018, lo que sugiere que las aerolíneas siguen comprometiendo capital en aviones Boeing a futuro pese a las limitaciones de entrega actuales.",
+      "caveat": "Airbus y Boeing cuentan su backlog con metodologías distintas (por ejemplo, Boeing ajusta su cifra de pedidos no cumplidos bajo normas contables de EE.UU.), por lo que cualquier comparación directa de participación de mercado por unidades pendientes es aproximada, no exacta.",
+      "source_name": "Airbus and Boeing Report December 2025 Commercial Aircraft Orders and Deliveries (Forecast International): https://flightplan.forecastinternational.com/2026/01/15/airbus-and-boeing-report-december-2025-commercial-aircraft-orders-and-deliveries/",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Supervisión regulatoria reforzada de la FAA sobre las tasas de producción del 737, vigente desde el incidente del tapón de puerta del 737-9 en enero de 2024.",
+      "what_it_means": "Boeing ya no puede decidir unilateralmente cuánto acelerar su producción: cada aumento de tasa o nueva línea de producción requiere la conformidad explícita de la FAA, lo que convierte la relación regulatoria en un factor determinante del ritmo de recuperación financiera de la compañía.",
+      "effect_on_company": "Limita qué tan rápido Boeing puede convertir su backlog récord en ingresos y utilidades reales, incluso con fuerte demanda de aerolíneas.",
+      "is_prediction": false,
+      "source_name": "Boeing 10-K FY2025 (SEC EDGAR, presentado 2026-01-30): https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Consolidación vertical en la cadena de suministro aeroespacial: Boeing completó en 2025 la adquisición de Spirit AeroSystems, uno de sus principales proveedores de estructuras de fuselaje.",
+      "what_it_means": "Boeing busca tener control directo sobre una parte clave de su cadena de suministro que antes dependía de un proveedor externo, en un intento de reducir defectos de calidad que se originaban antes de que las piezas llegaran a sus propias líneas de ensamblaje.",
+      "effect_on_company": "Añade deuda e integración operativa en el corto plazo, con el objetivo declarado de mejorar el control de calidad en el mediano plazo; el resultado real de esa integración todavía no se puede evaluar con las fuentes consultadas.",
+      "is_prediction": false,
+      "source_name": "Boeing DEF 14A 2026 (SEC EDGAR, presentado 2026-03-06): https://www.sec.gov/Archives/edgar/data/12927/000119312526096787/d39411ddef14a.htm",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Ritmo de aprobación de la FAA para elevar la producción del 737 hacia 47 unidades por mes y del 787.",
+    "Evolución de la brecha de entregas entre Boeing y Airbus en los próximos reportes anuales de ambos fabricantes."
+  ]
+}

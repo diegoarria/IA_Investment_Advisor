@@ -1,0 +1,44 @@
+{
+  "ticker": "VZ",
+  "ceo": {
+    "name": "Daniel Schulman",
+    "role_explanation": "Es el director ejecutivo (CEO) de Verizon Communications, el puesto de mayor responsabilidad ejecutiva de la compañía. Asumió el cargo el 4 de octubre de 2025, cuando Hans Vestberg dejó el puesto de presidente del consejo y CEO. Antes de ser CEO, Schulman era director de Verizon desde 2018 y había sido director principal (Lead Director) del consejo hasta esa fecha. Previamente fue presidente y CEO de PayPal Holdings (2015-2023), donde lideró su transformación en una plataforma global de pagos; también ocupó cargos directivos en American Express, Sprint Nextel, fue CEO fundador de Virgin Mobile USA, y pasó casi 20 años en el consejo de NortonLifeLock (Symantec), incluyendo seis años como presidente independiente.",
+    "since": "2025-10-04",
+    "source_name": "Verizon Communications Inc. - Proxy Statement (DEF 14A) 2026, SEC EDGAR: https://www.sec.gov/Archives/edgar/data/732712/000130817926000210/vz014688_def14a.htm",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año completo) y prioridades para 2026-2028 descritas en la carta del consejo/CEO del proxy 2026",
+    "source_name": "Verizon Communications Inc. - Proxy Statement (DEF 14A) 2026, SEC EDGAR: https://www.sec.gov/Archives/edgar/data/732712/000130817926000210/vz014688_def14a.htm",
+    "note": "Verizon describe cuatro prioridades de asignación de capital en la carta del CEO y el consejo incluida en el proxy 2026: (1) invertir en la red para mantener la calidad que esperan los clientes (la compañía gastó 17,000 millones de dólares en capex en el año fiscal 2025, según el 10-K del mismo año); (2) seguir aumentando el dividendo, que la compañía dice haber incrementado durante 20 años consecutivos; (3) mantener la fortaleza del balance, incluyendo un compromiso explícito de seguir pagando deuda; y (4) devolver efectivo a los accionistas, para lo cual el consejo autorizó un programa de recompra de acciones de hasta 25,000 millones de dólares, con al menos 3,000 millones de dólares esperados en 2026. En conjunto con el dividendo, la compañía dice esperar devolver aproximadamente 55,000 millones de dólares a los accionistas hasta finales de 2028. Esto NO es una recomendación de inversión; se describe aquí únicamente como lo que la propia compañía declaró sobre su estrategia de asignación de capital."
+  },
+  "decisions": [
+    {
+      "decision": "Cambio de director ejecutivo: Daniel Schulman asumió como CEO el 4 de octubre de 2025, sucediendo a Hans Vestberg, en lo que la compañía ha enmarcado como el inicio de un 'turnaround' (cambio de rumbo) estratégico.",
+      "outcome": "En los trimestres siguientes al cambio de liderazgo, Verizon reportó mejoras operativas: en el cuarto trimestre de 2025 la compañía señaló sus mayores adiciones netas trimestrales de clientes desde 2019, y en el tercer trimestre de 2026 reportó 406,000 adiciones netas de clientes de pospago de teléfonos (un incremento interanual reportado por la compañía de más del 820%) junto con una mejora en el churn de pospago a 0.94% desde 0.98% un año antes.",
+      "uncertainty": "No se verificó en esta investigación en qué medida estas mejoras operativas son atribuibles directamente a decisiones específicas del nuevo CEO versus otros factores de mercado o de la industria; la compañía las presenta como parte de su narrativa de 'turnaround', lo cual es la interpretación de la propia empresa, no un hecho verificado de forma independiente en esta investigación.",
+      "source_name": "Verizon Communications - Comunicado de resultados del tercer trimestre de 2026: https://verizon.com/about/news/verizon-delivers-another-record-breaking-quarter"
+    },
+    {
+      "decision": "El consejo autorizó un programa de recompra de acciones de hasta 25,000 millones de dólares, con al menos 3,000 millones de dólares esperados en 2026, manteniendo al mismo tiempo el compromiso de seguir aumentando el dividendo y de pagar deuda.",
+      "outcome": "Verizon declaró en el proxy 2026 que, junto con el dividendo, espera devolver aproximadamente 55,000 millones de dólares a los accionistas hasta finales de 2028.",
+      "uncertainty": "No se verificó en esta investigación si este programa de recompras ya se ha ejecutado parcialmente en 2026, ni el ritmo trimestral exacto de ejecución.",
+      "source_name": "Verizon Communications Inc. - Proxy Statement (DEF 14A) 2026, SEC EDGAR: https://www.sec.gov/Archives/edgar/data/732712/000130817926000210/vz014688_def14a.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "La Tabla Resumen de Compensación (Summary Compensation Table) del proxy 2026 de Verizon reporta la compensación de Daniel Schulman para el año fiscal 2025, periodo que corresponde solo a una parte del año dado que asumió como CEO el 4 de octubre de 2025. Las cifras literales reportadas son: salario de 375,000 dólares, bono de 0 dólares, premios en acciones (stock awards) de 32,774,795 dólares, premios en opciones (option awards) de 0 dólares, compensación de incentivo no basada en acciones (non-equity incentive plan compensation) de 937,500 dólares, y otra compensación (all other compensation) de 223,721 dólares, para un total reportado de 34,311,016 dólares. Esta cifra total es la que aparece literalmente en la tabla del documento oficial; no fue calculada ni sumada de forma independiente en esta investigación. No se pudo verificar en esta pasada el detalle completo de las métricas específicas que determinan la parte de incentivo no basado en acciones (qué porcentaje depende de metas financieras versus operativas), por lo que esa estructura detallada no se incluye como verificada.",
+    "compensation_verified": true,
+    "compensation_amount_usd": 34311016,
+    "compensation_period": "Año fiscal 2025 (compensación total reportada para Daniel Schulman en su rol de CEO, cargo que inició el 4 de octubre de 2025)",
+    "source_name": "Verizon Communications Inc. - Proxy Statement (DEF 14A) 2026, Summary Compensation Table, SEC EDGAR: https://www.sec.gov/Archives/edgar/data/732712/000130817926000210/vz014688_def14a.htm",
+    "source_document_date": "2026-04-06",
+    "source_accessed_at": "2026-11-23"
+  },
+  "watch": [
+    "Si las mejoras operativas reportadas (adiciones netas de clientes, churn) se mantienen en los próximos trimestres bajo el liderazgo de Daniel Schulman, o si fueron un efecto de corto plazo.",
+    "El ritmo real de ejecución del programa de recompra de acciones de hasta 25,000 millones de dólares y si se mantiene el compromiso de reducción de deuda en paralelo.",
+    "La compensación de Daniel Schulman en el próximo proxy (año fiscal 2026 completo), que permitirá comparar un año completo como CEO contra el periodo parcial de 2025 reportado aquí.",
+    "El nivel de capex reportado cada año y si se mantiene en línea con las necesidades de actualización de la red (5G, fibra) frente a AT&T y T-Mobile."
+  ]
+}

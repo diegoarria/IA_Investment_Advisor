@@ -1,0 +1,50 @@
+{
+  "ticker": "KO",
+  "ceo": {
+    "name": "Henrique Braun (Henrique Gnani Braun)",
+    "role_explanation": "Es el director ejecutivo (CEO) de The Coca-Cola Company desde el 31 de marzo de 2026, cuando sucedió a James Quincey. Braun es brasileño y lleva en la compañía desde 1996, con roles previos como presidente de la unidad de negocio de Coca-Cola Brasil (2016-2020), presidente para China y Corea (2013-2016), presidente de Desarrollo Internacional, y vicepresidente ejecutivo y director de operaciones (Chief Operating Officer) durante 2025, justo antes de convertirse en CEO. James Quincey, el CEO anterior, pasó a ser Presidente Ejecutivo del Consejo (Executive Chairman) a partir de la misma fecha.",
+    "since": "2026-03-31",
+    "source_name": "The Coca-Cola Company - Proxy Statement (DEF 14A) presentado el 16 de marzo de 2026, SEC EDGAR (CIK 0000021344, accession 0001104659-26-028215), y página oficial de liderazgo de la compañía",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año completo, resultados reportados el 10 de febrero de 2026)",
+    "source_name": "The Coca-Cola Company - Comunicado de resultados cuarto trimestre y año completo 2025",
+    "note": "En 2025, Coca-Cola reportó flujo de caja operativo de 7,400 millones de dólares y flujo de caja libre (FCF, métrica no-GAAP) de 5,300 millones de dólares; esa cifra de FCF incluye un pago de 6,100 millones de dólares hecho en el primer trimestre de 2025 por una obligación contingente relacionada con la adquisición de Fairlife (2020) — excluyendo ese pago puntual, la compañía reportó un FCF de 11,400 millones de dólares. La compañía ha aumentado su dividendo en efectivo por 64 años consecutivos, según su propio comunicado, aunque esta investigación no verificó el monto total en dólares pagado en dividendos durante 2025 ni el monto exacto gastado en recompra de acciones, por lo que esas dos cifras específicas se omiten. La política declarada de la compañía es recomprar acciones principalmente para compensar la dilución que generan los planes de opciones sobre acciones para empleados, no como un programa agresivo de recompra. Durante 2025 la compañía también continuó reduciendo participaciones de capital en embotelladores (ver decisiones abajo), lo cual libera capital que en el pasado estuvo invertido en esos negocios de embotellado."
+  },
+  "decisions": [
+    {
+      "decision": "Sucesión planeada de CEO: James Quincey entregó el puesto de CEO a Henrique Braun, efectivo el 31 de marzo de 2026, y Quincey permaneció como Presidente Ejecutivo del Consejo (Executive Chairman).",
+      "outcome": "La transición se presentó como planeada y ordenada, con Braun promovido internamente tras casi 30 años en la compañía y haber sido director de operaciones durante 2025. No se verificó en esta investigación el desempeño de la compañía bajo el liderazgo de Braun más allá de unos meses, dado que asumió el puesto en marzo de 2026 y hoy es noviembre de 2026.",
+      "uncertainty": "No se investigó en esta pasada si hay cambios de estrategia anunciados por Braun desde que asumió el cargo, más allá de un comentario reportado por prensa sobre 'innovación más rápida' en su primera llamada con analistas como CEO electo.",
+      "source_name": "The Coca-Cola Company - Proxy Statement (DEF 14A) presentado el 16 de marzo de 2026, SEC EDGAR (CIK 0000021344, accession 0001104659-26-028215)"
+    },
+    {
+      "decision": "Venta completa de la participación de capital restante en Coca-Cola Consolidated, Inc. (embotellador independiente en EE.UU.), el 7 de noviembre de 2025: 18.8 millones de acciones recompradas por la propia Coca-Cola Consolidated a 127 dólares por acción, con Coca-Cola Co. renunciando también a su asiento en el consejo de esa empresa.",
+      "outcome": "Esta venta generó una ganancia de 1,952 millones de dólares reportada en el 10-K de 2025, y es parte de un patrón de varios años en el que Coca-Cola ha reducido participaciones directas de capital en embotelladores grandes tras haberlas usado como inversiones temporales o estratégicas.",
+      "uncertainty": "No se verificó en esta investigación la razón estratégica específica que dio la compañía para esta venta puntual, más allá de que forma parte de su enfoque general de reducir participaciones de capital en operaciones de embotellado.",
+      "source_name": "The Coca-Cola Company - Form 10-K fiscal año 2025 (SEC EDGAR, CIK 0000021344, accession 0001628280-26-010047) y cobertura periodística (AJC.com, noviembre 2025)"
+    },
+    {
+      "decision": "Venta de una porción de la participación de capital en Coca-Cola Europacific Partners (CCEP) durante 2025.",
+      "outcome": "Esta venta parcial generó una ganancia de 331 millones de dólares reportada en el 10-K de 2025. Según una presentación ante la SEC (Schedule 13G/A) con fecha de evento del 31 de marzo de 2025, la participación de Coca-Cola en CCEP era de aproximadamente 17.1% en ese momento; no se encontró en esta investigación una cifra más reciente y verificada de esa participación tras la venta parcial, por lo que el porcentaje actual exacto queda sin confirmar.",
+      "uncertainty": "No se verificó el porcentaje de participación resultante después de esta venta parcial, ni si hubo ventas adicionales de la participación en CCEP posteriores a la fecha de esa presentación ante la SEC.",
+      "source_name": "The Coca-Cola Company - Form 10-K fiscal año 2025 (SEC EDGAR, CIK 0000021344, accession 0001628280-26-010047)"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "La cifra verificada de compensación corresponde a James Quincey, quien fue Presidente del Consejo y Director Ejecutivo (CEO) durante todo el año fiscal 2025 (31 de diciembre de 2025 era su título según la tabla de compensación resumida del proxy). Henrique Braun, el CEO actual desde el 31 de marzo de 2026, aparece en esa misma tabla pero con el cargo de Vicepresidente Ejecutivo y Director de Operaciones (COO) durante 2025, con una compensación total reportada de 11,642,602 dólares para ese año en ese puesto distinto — esa cifra de Braun se incluye aquí solo como referencia de contexto, no como la compensación del CEO, porque durante el año fiscal reportado (2025) él no ocupaba el puesto de CEO. La próxima circular de poder (DEF 14A), que cubrirá el año fiscal 2026, debería mostrar la compensación de Braun ya como CEO.",
+    "compensation_verified": true,
+    "compensation_amount_usd": 31208165,
+    "compensation_period": "Año fiscal 2025 (1 de enero al 31 de diciembre de 2025), bajo el cargo de Presidente del Consejo y Director Ejecutivo (CEO), ocupado por James Quincey durante ese periodo. Componentes reportados en la Tabla de Compensación Resumida (Summary Compensation Table): Salario 1,675,000 dólares; Bono 0 dólares; Premios en acciones (Stock Awards) 12,516,109 dólares; Premios en opciones (Option Awards) 10,352,255 dólares; Compensación de incentivo no basada en acciones (Non-Equity Incentive Plan Compensation) 5,025,000 dólares; Cambio en valor de pensión y compensación diferida no calificada 1,108,486 dólares; Otra compensación 531,315 dólares; Total 31,208,165 dólares — cifra literal de la tabla, sin cálculos propios.",
+    "source_name": "The Coca-Cola Company - Proxy Statement (DEF 14A) presentado el 16 de marzo de 2026, SEC EDGAR (CIK 0000021344, accession 0001104659-26-028215), Tabla de Compensación Resumida",
+    "source_document_date": "2026-03-16",
+    "source_accessed_at": "2026-11-23"
+  },
+  "watch": [
+    "Si Henrique Braun mantiene la misma disciplina de reducir participaciones de capital en embotelladores (refranchising) y la prioridad de flujo de caja libre que tenía la administración de Quincey.",
+    "La próxima circular de poder (DEF 14A), que debería mostrar por primera vez la compensación de Braun ya como CEO, para confirmar si su estructura de incentivos cambia frente a la de Quincey.",
+    "Si Coca-Cola realiza ventas adicionales de su participación restante en Coca-Cola Europacific Partners (CCEP), dado que ya vendió por completo su participación en Coca-Cola Consolidated en noviembre de 2025.",
+    "El desempeño futuro de la marca BodyArmor tras dos cargos de impairment (960 millones de dólares en 2025 y aproximadamente 760 millones de dólares aproximadamente dos años antes), que podría indicar si la administración considera una venta, reestructuración o nueva estrategia para ese activo."
+  ]
+}

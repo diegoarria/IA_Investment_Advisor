@@ -1,0 +1,49 @@
+{
+  "ticker": "PGR",
+  "ceo": {
+    "name": "Susan Patricia \"Tricia\" Griffith",
+    "role_explanation": "Es la directora ejecutiva (CEO) y presidenta de Progressive, el puesto de mayor responsabilidad en la compañía. Entró a Progressive en 1988 como representante de reclamos (claims representative), es decir, en uno de los puestos más operativos del negocio de seguros (la persona que atiende y resuelve los siniestros de los clientes), y ascendió internamente durante casi tres décadas antes de convertirse en CEO.",
+    "since": "2016-07",
+    "source_name": "Progressive Corporation - biografía de liderazgo oficial: https://www.progressive.com/about/leadership/ ; Fortune Most Powerful Women 2026: https://fortune.com/ranking/most-powerful-women/2026/tricia-griffith/",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año completo)",
+    "source_name": "Progressive Corporation - carta a accionistas incluida en el 10-K del año fiscal 2025, presentado el 2026-03-02 (CIK 80661, accession 0000080661-26-000086)",
+    "note": "Progressive distribuye capital a sus accionistas principalmente con una combinación de dividendo trimestral regular (pequeño y estable) y un dividendo anual 'variable' más grande que depende directamente de las utilidades del año, en lugar de un dividendo trimestral creciente tradicional. En 2025 la compañía declaró un total de 13.90 dólares por acción en dividendos combinados, por un monto total declarado de 8,100 millones de dólares. Adicionalmente, recompró 0.7 millones de acciones comunes a un costo promedio de 237.44 dólares por acción, por un total de aproximadamente 200 millones de dólares — una cifra de recompra relativamente pequeña comparada con el tamaño del dividendo variable, lo que sugiere que la compañía prioriza devolver capital vía ese dividendo variable ligado a utilidades por encima de la recompra de acciones. Progressive terminó 2025 con una razón de deuda a capital total de 18.5% y 37,200 millones de dólares de capital total, un nivel de apalancamiento bajo para una aseguradora de su tamaño, lo que en teoría le da margen financiero para seguir invirtiendo en el crecimiento del negocio (más agentes, más publicidad, tecnología) sin depender de más deuda."
+  },
+  "decisions": [
+    {
+      "decision": "Priorizar el crecimiento agresivo de pólizas y participación de mercado (en especial en el canal directo, que creció 19% en primas netas emitidas en 2025 frente a 11% del canal de agencia) mientras se mantiene un índice combinado objetivo de 96% o menos a nivel de toda la empresa.",
+      "outcome": "Progressive creció sus primas netas emitidas 12% en 2025 a 83,200 millones de dólares y sus pólizas vigentes 10% a 38.619 millones, superando el crecimiento reportado por varios competidores grandes; según datos de la NAIC y una estimación posterior de S&P Global Market Intelligence, Progressive se acercó a State Farm en participación de mercado durante 2025 y la habría superado en una base de 12 meses hacia marzo de 2026.",
+      "uncertainty": "No se verificó en esta investigación si este ritmo de crecimiento es sostenible sin deteriorar el índice combinado en el mediano plazo, ni los detalles exactos de la estrategia de precios y marketing detrás de ese crecimiento.",
+      "source_name": "Progressive Corporation - carta a accionistas, 10-K año fiscal 2025, presentado 2026-03-02"
+    },
+    {
+      "decision": "Mantener la política de dividendo 'variable' anual ligado a las utilidades del año (en lugar de un dividendo trimestral fijo y creciente), combinado con recompras de acciones relativamente modestas.",
+      "outcome": "En 2025 esto resultó en 13.90 dólares por acción en dividendos totales declarados (8,100 millones de dólares) y solo 0.7 millones de acciones recompradas (unos 200 millones de dólares), reflejando que la mayor parte del capital devuelto a accionistas en ese año vino del dividendo variable, no de recompras.",
+      "uncertainty": "No se investigó en esta pasada la fórmula exacta que determina el monto del dividendo variable anual, ni si la compañía tiene planes de cambiar esta política de asignación de capital.",
+      "source_name": "Progressive Corporation - carta a accionistas, 10-K año fiscal 2025, presentado 2026-03-02"
+    },
+    {
+      "decision": "Renovar liderazgo en puestos clave durante 2026: retiro del CFO John Sauerland y del presidente de Líneas Personales Pat Callahan, ambos reemplazados con ejecutivos promovidos internamente (incluyendo a Lori Niederst en un nuevo puesto de Chief Personal Lines Officer).",
+      "outcome": "No se verificó en esta investigación el impacto medible de estos cambios en los resultados financieros; se trata de una transición de liderazgo anunciada en 2026 cuyo efecto completo aún no se puede evaluar con la información disponible en esta pasada de investigación.",
+      "uncertainty": "Las fuentes secundarias consultadas mostraron inconsistencias menores sobre fechas exactas de efectividad de estos cambios, lo cual se señala explícitamente como no resuelto.",
+      "source_name": "Progressive Announces Management Changes (comunicado de junio de 2026): https://www.nasdaq.com/press-release/progressive-announces-management-changes-2026-06-17"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Se verificó la cifra literal de compensación total de Tricia Griffith para el año fiscal 2025 directamente contra la Tabla de Compensación Resumida (Summary Compensation Table) de la circular de poder (DEF 14A) presentada el 2026-03-18 ante la SEC (CIK 80661, accession 0000080661-26-000099). Esa tabla reporta, para 2025: salario de 1,094,231 dólares, premios de acciones (stock awards) de 11,000,278 dólares, compensación de incentivo no basada en acciones (non-equity incentive plan compensation, es decir, el bono en efectivo 'Gainshare' de la compañía) de 5,443,799 dólares, y otra compensación de 167,616 dólares (que incluye una aportación patronal de 12,000 dólares a su plan 401(k) y 155,616 dólares en prestaciones, principalmente uso personal del avión de la compañía). La tabla no incluye columnas de bono discrecional ni de premios de opciones. El documento también describe que el bono en efectivo anual ('Gainshare') de Griffith tuvo un objetivo de 2.50 veces su salario, con un factor Gainshare de la compañía de 1.99 sobre un máximo posible de 2.00 para 2025, lo que indica que una porción grande de su compensación variable depende de métricas de desempeño de toda la compañía, no solo de su desempeño individual; sin embargo, no se investigó en esta pasada el detalle exacto de qué métricas componen ese factor Gainshare (por ejemplo, qué peso tiene el índice combinado o el crecimiento de pólizas).",
+    "compensation_verified": true,
+    "compensation_amount_usd": 17705924,
+    "compensation_period": "año fiscal 2025 (Summary Compensation Table del DEF 14A presentado el 2026-03-18)",
+    "source_name": "Progressive Corporation - DEF 14A (circular de poder), presentada el 2026-03-18 ante la SEC (CIK 80661, accession 0000080661-26-000099): https://www.sec.gov/Archives/edgar/data/80661/000008066126000099/pgr-20260318.htm",
+    "source_document_date": "2026-03-18",
+    "source_accessed_at": "2026-11-20"
+  },
+  "watch": [
+    "Si el crecimiento de pólizas y primas de Progressive se mantiene al ritmo reciente (12% en primas netas emitidas en 2025) sin que el índice combinado se deteriore por encima de la meta declarada de 96% o menos.",
+    "Cómo se resuelve la transición de liderazgo de 2026 (nuevo CFO, nuevo Chief Personal Lines Officer) y si afecta la ejecución de la estrategia de crecimiento.",
+    "Si la ventaja reciente de Progressive sobre State Farm en participación de mercado (según estimaciones de S&P Global basadas en los últimos 12 meses) se mantiene en reportes futuros de la NAIC."
+  ]
+}

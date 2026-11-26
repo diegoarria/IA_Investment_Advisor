@@ -1,0 +1,78 @@
+{
+  "ticker": "MRSH",
+  "competitors": [
+    {
+      "segment": "Correduría de seguros y reaseguros a gran escala (global)",
+      "rivals": ["Aon plc (AON)", "Arthur J. Gallagher & Co. (AJG)"],
+      "note": "Aon y Arthur J. Gallagher compiten directamente con Marsh Risk y Guy Carpenter por clientes corporativos grandes y medianos que necesitan asesoría y colocación de seguros y reaseguros. Gallagher, en particular, ha crecido de forma muy agresiva mediante adquisiciones en años recientes, según cobertura ampliamente documentada de la industria.",
+      "source_name": "Clasificación de la industria ampliamente documentada por Business Insurance en su ranking anual de los mayores corredores de seguros del mundo (no se profundizó con una fuente primaria específica de cada competidor en esta investigación acotada)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Consultoría de recursos humanos, beneficios y gestión de riesgo (segmento Consulting: Mercer y Marsh Management Consulting)",
+      "rivals": ["Willis Towers Watson (WTW)", "Aon plc (AON)"],
+      "note": "Mercer compite con Willis Towers Watson y con la división de capital humano de Aon en asesoría de beneficios, pensiones y recursos humanos para grandes empleadores. Marsh Management Consulting (antes Oliver Wyman) compite en consultoría de estrategia y gestión con firmas como McKinsey, BCG y Bain, un segmento distinto y más fragmentado.",
+      "source_name": "No disponible — no se verificó con una fuente primaria específica de cada competidor en esta investigación acotada",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Desaceleración del crecimiento 'subyacente' de ingresos por un ciclo de precios más blando en seguros comerciales",
+        "finding": "El crecimiento de ingresos 'subyacente' (underlying revenue growth, que excluye el efecto de adquisiciones y tipo de cambio) de Marsh pasó de 7% en 2024 a 4% en 2025. La propia empresa atribuyó parte de esta desaceleración a que los precios de los seguros comerciales están bajando en la mayoría de las líneas de negocio, con la excepción de responsabilidad civil excedente (excess casualty) en EE.UU.",
+        "figure_note": "7% (2024) vs. 4% (2025), según la propia compañía en su comunicado de resultados del cuarto trimestre y año completo 2025.",
+        "source_document_date": "2026-01-29",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento del flujo de caja libre y del retorno de capital a accionistas en 2025",
+        "finding": "A pesar de la desaceleración en el crecimiento de ingresos, el flujo de caja libre de Marsh creció 25% en 2025 hasta 5,000 millones de dólares, y la empresa realizó su mayor recompra de acciones anual en su historia (2,000 millones de dólares), lo que indica que la rentabilidad y la generación de caja del negocio no se desaceleraron al mismo ritmo que los ingresos.",
+        "figure_note": "Flujo de caja libre: 5,000 millones de dólares en 2025 (+25% interanual); recompras: 2,000 millones de dólares (10.1 millones de acciones).",
+        "source_document_date": "2026-01-29",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Aon plc / Arthur J. Gallagher & Co. / Willis Towers Watson",
+      "evidence": "Según el ranking anual de la publicación especializada Business Insurance, Marsh mantuvo en 2025 su posición como el corredor de seguros más grande del mundo por ingresos, por delante de Aon, Willis Towers Watson y Arthur J. Gallagher.",
+      "caveat": "Esta es una clasificación por tamaño de ingresos, no una comparación directa y verificada de márgenes operativos, calidad de servicio o satisfacción de clientes entre Marsh y sus competidores específicos.",
+      "source_name": "Business Insurance - 'Top insurance brokers, No. 1: Marsh' (2025): https://www.businessinsurance.com/top-insurance-brokers-no-1-marsh/",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Ciclo de precios de seguros comerciales pasando de 'duro' (precios subiendo) a más 'blando' (precios bajando o estables) en la mayoría de las líneas de negocio, salvo en responsabilidad civil excedente en EE.UU.",
+      "what_it_means": "Cuando las aseguradoras compiten más agresivamente por negocio, bajan los precios de las pólizas. Como los corredores como Marsh generalmente cobran un porcentaje de la prima (comisión), un ciclo de precios blando tiende a frenar el crecimiento de sus ingresos, incluso si el número de clientes y pólizas colocadas se mantiene estable o crece.",
+      "effect_on_company": "Marsh reportó que su crecimiento de ingresos 'subyacente' se desaceleró de 7% en 2024 a 4% en 2025, y relacionó esto en parte con la caída de precios en seguros comerciales en la mayoría de las líneas.",
+      "is_prediction": false,
+      "source_name": "Marsh - Comunicado de resultados del cuarto trimestre y año completo 2025: https://www.barchart.com/story/news/37293296/marsh-reports-solid-fourth-quarter-and-full-year-2025-results",
+      "confidence": "alta"
+    },
+    {
+      "change": "Consolidación y renombración de marcas dentro de los grandes grupos de correduría y consultoría (en el caso de Marsh: Oliver Wyman Group pasó a llamarse Marsh Management Consulting, y la propia empresa cambió de 'Marsh McLennan' a 'Marsh' como marca corporativa, efectivo el 14 de enero de 2026).",
+      "what_it_means": "Los grandes grupos de servicios profesionales en seguros y consultoría buscan presentar una marca más unificada y reconocible ante los clientes, en lugar de operar como una colección de marcas independientes históricamente adquiridas por separado.",
+      "effect_on_company": "El cambio de marca de Marsh (y el cambio de símbolo bursátil de MMC a MRSH) es un hecho verificado y ya ocurrido, pero su efecto de negocio de largo plazo (si ayuda o no a captar más clientes) no se puede evaluar todavía con datos financieros, porque es demasiado reciente.",
+      "is_prediction": false,
+      "source_name": "Marsh McLennan - comunicado 'Marsh McLennan to Change Its NYSE Symbol to \"MRSH\" on January 14' (29 de diciembre de 2025): https://www.businesswire.com/news/home/20251229129065/en/Marsh-McLennan-to-Change-Its-NYSE-Symbol-to-%E2%80%9CMRSH%E2%80%9D-on-January-14-Hosts-Fourth-Quarter-Earnings-Investor-Call-on-January-29",
+      "confidence": "alta"
+    },
+    {
+      "change": "Mayor inversión en inteligencia artificial por parte de los grandes corredores y consultoras para automatizar partes del trabajo de asesoría, análisis de riesgo y procesamiento de datos de clientes.",
+      "what_it_means": "Si la tendencia se mantiene, la IA podría cambiar cómo los corredores generan valor para sus clientes (por ejemplo, análisis de riesgo más rápido o personalizado), pero también podría presionar a la baja las tarifas si parte del trabajo se vuelve más eficiente o automatizable.",
+      "effect_on_company": "Cobertura de resultados del primer trimestre de 2026 menciona inversión de la empresa en IA como parte de su explicación de la expansión de márgenes, pero no se verificó en esta investigación una cifra concreta de inversión ni un desglose de impacto financiero específico atribuible a la IA.",
+      "is_prediction": true,
+      "source_name": "Barchart - 'MRSH Q1 Deep Dive: AI Investments, Margin Expansion, and New Talent Fuel Growth Amid Market Pressures': https://www.barchart.com/story/news/1360797/mrsh-q1-deep-dive-ai-investments-margin-expansion-and-new-talent-fuel-growth-amid-market-pressures",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "Si el ciclo de precios de seguros comerciales sigue 'ablandándose' (bajando) y qué efecto tiene en el crecimiento 'subyacente' de ingresos de Marsh en los próximos trimestres.",
+    "Si Aon, Willis Towers Watson o Arthur J. Gallagher ganan participación de mercado frente a Marsh, según futuros rankings de la industria (por ejemplo, el próximo ranking de Business Insurance)."
+  ]
+}

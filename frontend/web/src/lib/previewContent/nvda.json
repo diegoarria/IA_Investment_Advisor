@@ -53,5 +53,8 @@
       "source_accessed_at": "2026-11-16",
       "confidence": "media"
     }
-  ]
+  ],
+  "sells_summary": "NVIDIA diseña y vende chips (GPUs) especializados para procesamiento gráfico e inteligencia artificial, junto con el software que permite usarlos. La mayor parte de su crecimiento reciente viene de vender estos chips a empresas de computación en la nube y centros de datos que entrenan y corren modelos de IA.",
+  "customers_summary": "Principalmente empresas de computación en la nube y centros de datos que compran sus chips para entrenar y correr modelos de IA.",
+  "moat_summary": "CUDA es la plataforma de software propietaria de NVIDIA para programar sus chips en aplicaciones de inteligencia artificial. Miles de aplicaciones y equipos de investigación construyeron su código específicamente sobre CUDA durante más de una década, lo que hace costoso en tiempo de ingeniería migrar a un competidor, incluso si su hardware fuera técnicamente competitivo. Alternativas abiertas como ROCm de AMD podrían erosionar esta ventaja si logran un rendimiento suficientemente competitivo."
 }

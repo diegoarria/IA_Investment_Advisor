@@ -1,0 +1,51 @@
+{
+  "ticker": "D",
+  "ceo": {
+    "name": "Robert M. \"Bob\" Blue",
+    "role_explanation": "Robert Blue dirige Dominion Energy y encabeza decisiones de capital clave, incluyendo la ejecución de la construcción del proyecto eólico marino CVOW y, más recientemente, la negociación del acuerdo de fusión anunciado con NextEra Energy en mayo de 2026.",
+    "since": "Presidente y CEO desde octubre de 2020; Presidente del Consejo (Chair) desde abril de 2021",
+    "source_name": "Dominion Energy, 2026 Proxy Statement (DEF 14A), sección de gobernanza: https://www.sec.gov/Archives/edgar/data/715957/000119312526115180/d-20260319.htm",
+    "source_document_date": "2026-03-19",
+    "source_accessed_at": "2026-11-19",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025-2026",
+    "source_name": "Dominion Energy, 2025 Annual Report / 10-K y comunicados de prensa sobre desinversiones y financiamiento de CVOW: https://s2.q4cdn.com/510812146/files/doc_downloads/2026/03/17/Dominion-Energy-2025-Annual-Report.pdf",
+    "note": "La asignación de capital de Dominion en los últimos años se ha centrado en tres frentes: (1) desinversión de activos no esenciales — venta de la distribución de gas de Ohio, Utah/Wyoming/Idaho y Carolina del Norte a Enbridge (2024, ~$14,000 millones en conjunto), venta de la participación en Cove Point LNG a Berkshire Hathaway Energy (2023, ~$3,300-3,500 millones) y venta del 50% de CVOW a Stonepeak (2024, $2,600 millones) — usando la mayoría de esos ingresos para reducir deuda a nivel matriz (la compañía reporta ~$21,000 millones de reducción de deuda acumulada vía este programa); (2) financiamiento de un programa de capex muy grande en infraestructura regulada y en CVOW, impulsado en parte por el crecimiento de demanda de centros de datos en Virginia; y (3) un dividendo que la compañía redujo su tasa de crecimiento (reset de política de dividendo) alrededor de 2020, en el marco de su revisión estratégica (\"business review\") de ese momento — no se verificó en esta ronda la política de dividendo vigente exacta para 2025-2026 contra el 10-K más reciente, por lo que esa cifra actual debe confirmarse antes de presentarse como hecho. Todo esto ocurre en paralelo al acuerdo de fusión pendiente con NextEra Energy anunciado en mayo de 2026, que de concretarse redefiniría la estructura de capital de la compañía combinada.",
+    "confidence_note": "La política de dividendo vigente y el capex total exacto de 2025/2026 no se verificaron directamente contra el 10-K o la guía de resultados más reciente en esta ronda; se describen de forma honesta como no confirmados en detalle."
+  },
+  "decisions": [
+    {
+      "decision": "Cerrar la venta de las tres utilities de distribución de gas natural (East Ohio Gas, Questar Gas/Wexpro, y Public Service Company of North Carolina) a Enbridge, en transacciones anunciadas en septiembre de 2023 y cerradas por etapas en 2024.",
+      "outcome": "Las tres transacciones cerraron: East Ohio el 7 de marzo de 2024, Questar Gas/Wexpro el 3 de junio de 2024, y PSNC el 1 de octubre de 2024, por un valor combinado reportado de aproximadamente $14,000 millones. Dominion ya no opera ninguna de estas tres utilities de gas.",
+      "uncertainty": "No se verificó en esta ronda el uso exacto y completo de los ingresos de estas tres ventas más allá de la reducción de deuda general reportada por la compañía.",
+      "source_name": "Dominion Energy, comunicados de cierre: https://news.dominionenergy.com/2024-03-07-Dominion-Energy-Announces-Closing-of-Sale-of-Ohio-Natural-Gas-Distribution-Company ; https://investors.dominionenergy.com/news/press-release-details/2024/Dominion-Energy-Announces-Closing-of-Sale-of-Western-Natural-Gas-Distribution-Assets-Questar-Gas,-Wexpro/default.aspx ; https://www.prnewswire.com/news-releases/dominion-energy-announces-closing-of-sale-of-public-service-company-of-north-carolina-302263832.html"
+    },
+    {
+      "decision": "Vender una participación no controladora del 50% en el proyecto Coastal Virginia Offshore Wind (CVOW) a Stonepeak.",
+      "outcome": "La transacción cerró el 22 de octubre de 2024; Dominion recibió $2,600 millones como reembolso de aproximadamente la mitad del gasto del proyecto hasta esa fecha, dinero que la compañía dijo usaría para reducir deuda a nivel matriz. Dominion retiene control operativo total de la construcción y operación del proyecto; Stonepeak financia el 50% de los costos restantes del proyecto conforme se incurren, sujeto a ciertas condiciones.",
+      "uncertainty": "No se verificó en esta ronda si las condiciones de financiamiento de Stonepeak ('subject to certain conditions') podrían limitarse si los sobrecostos de CVOW continúan aumentando.",
+      "source_name": "Dominion Energy / Stonepeak, comunicado de cierre (22-oct-2024): https://s205.q4cdn.com/611413639/files/doc_news/Dominion-Energy-Stonepeak-Announce-Closing-of-Sale-of-Noncontrolling-Equity-Interest-In-Coastal-Virginia-Offshore-Wind-Commercial-Pro-4LXA0.pdf"
+    },
+    {
+      "decision": "Acordar una fusión totalmente en acciones con NextEra Energy, anunciada el 18-19 de mayo de 2026, en la que NextEra adquiriría a Dominion en una transacción valorada en aproximadamente $66,800-67,000 millones.",
+      "outcome": "Acuerdo definitivo anunciado pero no cerrado al momento de esta investigación (noviembre de 2026). Según cobertura periodística, incluye una propuesta de $2,250 millones en créditos a facturas para clientes de Dominion en Virginia, Carolina del Norte y Carolina del Sur durante los dos años posteriores al cierre, y Robert Blue lideraría el negocio de utilities reguladas de la empresa combinada bajo el liderazgo general de John Ketchum (CEO de NextEra).",
+      "uncertainty": "Es una transacción pendiente sujeta a aprobaciones de accionistas de ambas empresas y de reguladores federales (FERC, NRC, antimonopolio); podría modificarse, retrasarse o no concretarse. No se accedió en esta ronda al comunicado de prensa original ni al 8-K correspondiente.",
+      "source_name": "Bloomberg (18-may-2026): https://www.bloomberg.com/news/articles/2026-05-18/nextera-to-buy-dominion-for-67-billion-to-form-utility-colossus ; S&P Global Market Intelligence (18-may-2026): https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/5/update-dominion-nextera-to-merge-in-massive-all-stock-deal-101811279"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Según el resumen del proxy statement 2026 de Dominion (sección 'Item 2' / resumen de compensación), el incentivo de largo plazo del CEO para 2025 fue 100% basado en desempeño, con un 93% del pago final ligado al retorno total a accionistas relativo (TSR relativo) y el resto a utilidad por acción operativa acumulada; el umbral para un pago objetivo en TSR relativo requiere desempeño en el percentil 65. La compañía describe su filosofía de compensación como orientada a 'colocar una porción sustancial de la compensación de los ejecutivos en riesgo y ligada a la creación de valor para el accionista', e incluye una política de reembolso ('clawback'). No se encontró en esta ronda de investigación la Tabla Resumen de Compensación (Summary Compensation Table) con el desglose literal de salario/bono/acciones/otros del CEO para el año fiscal 2025 — fuentes secundarias (agregadores financieros) ofrecen cifras contradictorias de compensación total (aproximadamente $16.0 millones según una fuente, aproximadamente $25.1 millones según otra), por lo que, siguiendo el protocolo de no inventar ni sumar cifras no verificadas directamente del filing, se omite un monto específico.",
+    "compensation_verified": false,
+    "compensation_period": "Año fiscal 2025",
+    "source_name": "Dominion Energy, 2026 Proxy Statement (DEF 14A), resumen de 'Item 2' sobre estructura de incentivos de largo plazo: https://www.sec.gov/Archives/edgar/data/715957/000119312526115180/d-20260319.htm",
+    "source_document_date": "2026-03-19",
+    "source_accessed_at": "2026-11-19"
+  },
+  "watch": [
+    "Si se confirma y en qué términos finales avanza o se modifica la fusión propuesta con NextEra Energy, incluyendo cualquier condición regulatoria impuesta por FERC, NRC o los reguladores estatales de Virginia/Carolina del Norte/Carolina del Sur.",
+    "Si el presupuesto y cronograma de CVOW (actualmente ~85% completo, finalización de la última turbina esperada para finales de 2027) sufren nuevos retrasos o sobrecostos.",
+    "La cifra exacta de compensación total del CEO reportada en la Tabla Resumen de Compensación del proxy 2026, una vez verificada directamente contra el documento primario."
+  ]
+}

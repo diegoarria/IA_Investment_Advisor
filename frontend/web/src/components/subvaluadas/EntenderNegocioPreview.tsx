@@ -19,22 +19,10 @@
 
 import type { ReactNode } from "react";
 import { Fragment } from "react";
+import { useTranslation } from "react-i18next";
 import { Package, DollarSign, Users, Server, Shield } from "lucide-react";
 import { GlowCard, IconSquare, GOLD } from "@/components/subvaluadas/radarUi";
-
-/** Extracts just the first real sentence from a longer field (e.g.
- * `weakening_factors`, which can be a dense multi-paragraph legal narrative)
- * for Level-1 display — never a fabricated summary, only the text's own
- * first sentence up to a real sentence-ending period (one followed by a
- * space+uppercase letter or end of string, so abbreviations like "EE.UU."
- * never trigger a false cut). The rest goes to `rest`, for the expand. */
-function firstSentence(text: string): { lead: string; rest: string | null } {
-  const match = text.match(/^[\s\S]*?[.;](?=\s+[A-ZÁÉÍÓÚÑ]|$)/);
-  if (!match || match[0].length >= text.length) return { lead: text, rest: null };
-  const lead = match[0];
-  const rest = text.slice(lead.length).trim();
-  return { lead, rest: rest.length > 0 ? rest : null };
-}
+import StockAvatar from "@/components/StockAvatar";
 
 // Diego, 2026-11-15 ("más iconos, gráficos... que se vea bonito y
 // organizado"): a touch of per-block color variety on top of the base
@@ -70,10 +58,15 @@ function splitOpener(raw: string): { opener: string; detail: string | null } {
  * with the exact label Diego asked for. Nothing else is visible by default.
  * `iconColor` only tints the icon badge + card background faintly (same
  * mechanism GlowCard/IconSquare already use) — purely decorative variety,
- * never a data signal. `h-full flex flex-col` + `mt-auto` on the expand row
- * is what makes two blocks placed side by side in a grid line up their
- * "Quiero entenderlo mejor" control at the same height, regardless of how
- * long each block's idea sentence is. */
+ * never a data signal.
+ *
+ * 2026-11-25 (compact editorial redesign): DELIBERATELY no `h-full`/`flex-1
+ * justify-center` here anymore — that combination used to force every card
+ * to stretch to match its grid row's tallest sibling, then center its own
+ * content inside that too-tall box, which is exactly what produced the big
+ * dead space Diego flagged. A card's height is now its own content's height,
+ * full stop; the two-column layout below achieves independent per-column
+ * heights structurally (two separate flex columns), not by stretching. */
 function Nivel1Block({
   icon, iconColor = GOLD, title, idea, visual, expand,
 }: {
@@ -82,18 +75,14 @@ function Nivel1Block({
   return (
     <GlowCard
       tint={iconColor}
-      className="h-full flex flex-col transition-shadow duration-300 hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.55)]"
+      className="transition-shadow duration-300 hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.55)]"
       style={{ boxShadow: "0 14px 32px -20px rgba(0,0,0,0.5)" }}
     >
-      <div className="flex items-center gap-3 mb-1">
+      <div className="flex items-center gap-3 mb-3">
         <IconSquare color={iconColor} size={38}>{icon}</IconSquare>
         <p className="text-[19px] font-black tracking-tight" style={{ color: "var(--text)" }}>{title}</p>
       </div>
-      {/* `flex-1 justify-center` is what gives a visually light block (e.g. a
-         3-step flow, a single stat) the same intentional, centered weight as
-         a denser sibling card of equal height — instead of top-aligning the
-         content and leaving a dead empty void below it. */}
-      <div className="flex-1 flex flex-col justify-center gap-4 py-3">
+      <div className="flex flex-col gap-3.5">
         <p className="text-[16px] leading-6 font-semibold" style={{ color: "var(--text)" }}>{idea}</p>
         {visual}
       </div>
@@ -131,16 +120,32 @@ function SimpleFlow3({ steps }: { steps: string[] }) {
 }
 
 /** One real revenue fact highlighted as the visual itself — for tickers
- * whose business isn't the GOOGL ad model. No full bar list at Level 1. */
+ * whose business isn't the GOOGL ad model. A proportional bar under the
+ * headline stat, plus the OTHER real segment names (no percentages, just
+ * names — keeps it compact) so the card isn't just one isolated number with
+ * nothing else until the expand. Still no full labeled-bar breakdown here —
+ * that stays in the expand via RevenueBars. */
 function TopRevenueFact({ rows }: { rows: { category: string; percentage: number }[] }) {
   if (rows.length === 0) return null;
-  const top = [...rows].sort((a, b) => b.percentage - a.percentage)[0];
+  const sorted = [...rows].sort((a, b) => b.percentage - a.percentage);
+  const top = sorted[0];
+  const others = sorted.slice(1);
   return (
-    <div className="flex items-baseline gap-2.5">
-      <span className="text-[32px] font-black tracking-tight" style={{ color: GOLD }}>{top.percentage.toFixed(0)}%</span>
-      <span className="text-[14.5px] leading-5" style={{ color: "var(--sub)" }}>
-        del ingreso viene de <strong style={{ color: "var(--text)" }}>{top.category}</strong>
-      </span>
+    <div>
+      <div className="flex items-baseline gap-2.5">
+        <span className="text-[32px] font-black tracking-tight" style={{ color: GOLD }}>{top.percentage.toFixed(0)}%</span>
+        <span className="text-[14.5px] leading-5" style={{ color: "var(--sub)" }}>
+          del ingreso viene de <strong style={{ color: "var(--text)" }}>{top.category}</strong>
+        </span>
+      </div>
+      <div className="h-2 rounded-full overflow-hidden mt-2.5" style={{ background: "rgba(127,127,127,0.14)" }}>
+        <div className="h-full rounded-full" style={{ width: `${Math.min(top.percentage, 100)}%`, background: GOLD }} />
+      </div>
+      {others.length > 0 && (
+        <p className="text-[13px] leading-5 mt-2.5" style={{ color: "var(--sub)" }}>
+          También genera ingresos con {others.map((r) => r.category).join(", ")}.
+        </p>
+      )}
     </div>
   );
 }
@@ -208,13 +213,26 @@ function AdModelDetail() {
 }
 
 export function EntenderNegocioPreview({
-  data, editorial,
-}: { data: FullCompanyDiagnosticData; editorial: QualitativeContentDraft | null }) {
-  const { opener, detail } = editorial ? splitOpener(editorial.business_model_summary) : { opener: "", detail: null };
+  data, editorial, basePath = "/subvaluadas/resumen-preview",
+}: { data: FullCompanyDiagnosticData; editorial: QualitativeContentDraft | null; basePath?: string }) {
+  // 2026-11-25 (EN translation): `i18n.language` picks the `_en` sibling
+  // field when the viewer is in English AND a real translation exists for
+  // this ticker — GOOGL/Cohorte-1 (real published backend content) and any
+  // ticker not yet translated simply fall back to the Spanish field, same
+  // honest-fallback discipline as everywhere else in this file (never a
+  // blank card over a missing translation).
+  const { i18n } = useTranslation();
+  const isEnglish = i18n.language?.startsWith("en") ?? false;
+  const { opener, detail } = editorial
+    ? splitOpener((isEnglish && editorial.business_model_summary_en) || editorial.business_model_summary)
+    : { opener: "", detail: null };
   const moat = editorial?.moat ?? [];
   const topMoat = moat[0];
   const otherMoats = moat.slice(1);
   const isGoogleAdModel = data.ticker === "GOOGL";
+  const sellsSummary = (isEnglish && editorial?.sells_summary_en) || editorial?.sells_summary;
+  const customersSummary = (isEnglish && editorial?.customers_summary_en) || editorial?.customers_summary;
+  const moatSummary = (isEnglish && editorial?.moat_summary_en) || editorial?.moat_summary;
   // Real capex guidance, lifted verbatim from the (already fact-checked)
   // rentabilidad risk entry — used only for "qué necesita para operar",
   // never re-explained in the depth Riesgos already covers. Only rendered
@@ -232,24 +250,29 @@ export function EntenderNegocioPreview({
     );
   }
 
+  const isDevPreview = basePath === "/subvaluadas/resumen-preview";
   return (
-    <div className="max-w-[760px] mx-auto pb-10">
-      <div
-        className="rounded-xl px-3.5 py-2.5 mb-4 text-[13.5px] font-bold text-center"
-        style={{ background: "rgba(212,162,76,0.12)", border: "1px dashed rgba(212,162,76,0.5)", color: "#D4A24C" }}
-      >
-        Prototipo interno — Radar 2.0, Fase 1 de 7 ({editorial.review_status === "published" ? "contenido publicado" : `borrador, ${editorial.review_status}`}), no visible para usuarios reales.
-      </div>
+    <div className="max-w-[1180px] mx-auto pb-10">
+      {isDevPreview && (
+        <div
+          className="rounded-xl px-3.5 py-2.5 mb-4 text-[13.5px] font-bold text-center"
+          style={{ background: "rgba(212,162,76,0.12)", border: "1px dashed rgba(212,162,76,0.5)", color: "#D4A24C" }}
+        >
+          Prototipo interno — Radar 2.0, Fase 1 de 7 ({editorial?.review_status === "published" ? "contenido publicado" : `borrador, ${editorial?.review_status}`}), no visible para usuarios reales.
+        </div>
+      )}
 
       {/* Encabezado */}
       <div className="flex items-center justify-between gap-4 mb-2">
-        <a href={`/subvaluadas/resumen-preview/${data.ticker}`} className="text-[14.5px] font-bold" style={{ color: "var(--sub)" }}>
+        <a href={`${basePath}/${data.ticker}`} className="text-[14.5px] font-bold" style={{ color: "var(--sub)" }}>
           ← Volver a Resumen
         </a>
-        <PhaseJumpMenu ticker={data.ticker} phase={1} />
+        <PhaseJumpMenu ticker={data.ticker} phase={1} basePath={basePath} />
       </div>
       <div className="flex items-center gap-3.5 mb-8">
-        <IconSquare size={48}><span className="text-lg font-black" style={{ color: "var(--text)" }}>{data.ticker.slice(0, 2)}</span></IconSquare>
+        <div className="p-1 rounded-2xl shrink-0" style={{ background: `${GOLD}2e`, border: `1px solid ${GOLD}55` }}>
+          <StockAvatar ticker={data.ticker} px={48} />
+        </div>
         <div className="min-w-0">
           <p className="text-[26px] font-black tracking-tight" style={{ color: "var(--text)" }}>Entender el negocio</p>
           <p className="text-[14.5px]" style={{ color: "var(--sub)" }}>
@@ -259,49 +282,73 @@ export function EntenderNegocioPreview({
         </div>
       </div>
 
-      {/* Diego, 2026-11-15: 2 cajas a la misma altura por fila — Qué vende /
-         Cómo gana dinero, luego Quiénes son sus clientes / Por qué la eligen
-         (o solo "Por qué la eligen" a lo ancho si el bloque C no aplica para
-         este ticker). Grid colapsa a 1 columna en mobile como en el resto de
-         las pantallas de esta sesión. `items-stretch` + `h-full flex flex-col`
-         en cada tarjeta es lo que las empareja en altura. */}
+      {/* 2026-11-25 rediseño editorial de dos columnas (Diego, comparando
+         contra una referencia visual): el problema real del espacio vacío
+         no era el grid en sí, sino Nivel1Block forzando h-full + centrado
+         vertical. Ahora cada tarjeta mide su propio contenido. Para que las
+         DOS COLUMNAS tengan alturas verdaderamente independientes (la
+         columna izquierda no debe estirarse para igualar a la derecha ni
+         viceversa) se renderizan como dos `flex flex-col` separados — un
+         `grid` compartido no sirve para esto, porque todas las columnas de
+         una misma fila de grid comparten la altura de la fila. En mobile se
+         necesita un orden específico distinto al de las columnas (A, B, C,
+         D en ese orden) — como el orden de columnas y el orden mobile no
+         coinciden, se arman las 4 tarjetas una sola vez como variables y se
+         renderizan dos veces (desktop oculto en mobile, mobile oculto en
+         desktop) en vez de forzar un único árbol a servir ambos layouts. */}
       <div className="space-y-6">
-        <div className="grid gap-6 md:grid-cols-2 items-stretch">
-          {/* A. Qué vende */}
-          <Nivel1Block
-            icon={<Package className="w-4 h-4" style={{ color: GOLD }} />}
-            title="¿Qué vende?"
-            idea={opener}
-            visual={<ProductChips rows={data.revenueBreakdown} />}
-            expand={data.revenueBreakdown.length > 0 ? <RevenueBars rows={data.revenueBreakdown} /> : undefined}
-          />
-
-          {/* B. Cómo gana dinero */}
-          <Nivel1Block
-            icon={<DollarSign className="w-4 h-4" style={{ color: GOLD }} />}
-            title={isGoogleAdModel ? "¿Cómo gana dinero Google?" : "¿Cómo gana dinero?"}
-            idea={isGoogleAdModel ? "Su principal negocio es la publicidad." : opener}
-            visual={
-              isGoogleAdModel
-                ? <SimpleFlow3 steps={["Personas usan Google", "Empresas anuncian", "Google cobra"]} />
-                : <TopRevenueFact rows={data.revenueBreakdown} />
-            }
-            expand={
-              <div className="space-y-3">
-                {isGoogleAdModel && <AdModelDetail />}
-                {detail && <p className="text-[16px] leading-5 whitespace-pre-line" style={{ color: "var(--sub)" }}>{detail}</p>}
-              </div>
-            }
-          />
-        </div>
-
-        <div className={isGoogleAdModel ? "grid gap-6 md:grid-cols-2 items-stretch" : undefined}>
-          {/* C. Quiénes son sus clientes — solo para el modelo publicitario de
-             GOOGL, donde la distinción usuario-gratis vs. cliente-que-paga es
-             real y material; para el resto, esa distinción ya quedó cubierta
-             en el bloque B con su propio texto real, no se fuerza aquí. */}
-          {isGoogleAdModel && (
+        {(() => {
+          const blockQueVende = (
             <Nivel1Block
+              key="que-vende"
+              icon={<Package className="w-4 h-4" style={{ color: GOLD }} />}
+              title="¿Qué vende?"
+              idea={sellsSummary || opener}
+              visual={<ProductChips rows={data.revenueBreakdown} />}
+              expand={
+                <div className="space-y-3">
+                  {data.revenueBreakdown.length > 0 && <RevenueBars rows={data.revenueBreakdown} />}
+                  {opener && <p className="text-[16px] leading-5 whitespace-pre-line" style={{ color: "var(--sub)" }}>{opener}</p>}
+                </div>
+              }
+            />
+          );
+
+          const blockComoGana = (
+            <Nivel1Block
+              key="como-gana"
+              icon={<DollarSign className="w-4 h-4" style={{ color: GOLD }} />}
+              title={isGoogleAdModel ? "¿Cómo gana dinero Google?" : "¿Cómo gana dinero?"}
+              idea={isGoogleAdModel ? "Su principal negocio es la publicidad." : "Cobra directamente a sus clientes, línea de negocio por línea de negocio."}
+              visual={
+                isGoogleAdModel
+                  ? <SimpleFlow3 steps={["Personas usan Google", "Empresas anuncian", "Google cobra"]} />
+                  : <TopRevenueFact rows={data.revenueBreakdown} />
+              }
+              expand={
+                <div className="space-y-3">
+                  {isGoogleAdModel && <AdModelDetail />}
+                  {detail && <p className="text-[16px] leading-5 whitespace-pre-line" style={{ color: "var(--sub)" }}>{detail}</p>}
+                </div>
+              }
+            />
+          );
+
+          // C. Quiénes son sus clientes. GOOGL keeps its own real, two-sided
+          // ad-model breakdown (free users vs. paying advertisers/Cloud/
+          // subscribers — a genuine, material distinction for that
+          // business). Every other ticker gets a real, editorial-sourced
+          // description of who its actual customers are
+          // (`editorial.customers_summary`, never fabricated, omitted
+          // entirely — not a blank/templated card — when that ticker has no
+          // such content yet). A bulleted "perfiles principales" breakdown
+          // (like a visual reference mockup may show) would need its OWN
+          // structured per-ticker field, which doesn't exist today — this
+          // deliberately shows the real sentence as-is rather than
+          // inventing bullet points by splitting it.
+          const blockClientes = isGoogleAdModel ? (
+            <Nivel1Block
+              key="clientes"
               icon={<Users className="w-4 h-4" style={{ color: BLOCK_BLUE }} />}
               iconColor={BLOCK_BLUE}
               title="¿Quiénes son sus clientes?"
@@ -319,60 +366,120 @@ export function EntenderNegocioPreview({
                 </div>
               }
             />
-          )}
-
-          {/* D. Por qué la eligen — una sola ventaja principal visible; el
-             resto y la evidencia viven en el expand. */}
-          {topMoat ? (
+          ) : customersSummary ? (
             <Nivel1Block
+              key="clientes"
+              icon={<Users className="w-4 h-4" style={{ color: BLOCK_BLUE }} />}
+              iconColor={BLOCK_BLUE}
+              title="¿Quiénes son sus clientes?"
+              idea={customersSummary}
+            />
+          ) : null;
+
+          // D. Por qué la eligen — 2026-11-25 (Diego, tras ver la tarjeta
+          // real: "máximo entre 350 y 500 caracteres... todo el detalle
+          // puede ir en Quiero entenderlo mejor"): la idea visible ahora es
+          // `editorial.moat_summary`, un párrafo corto que condensa TODAS
+          // las ventajas reales (no solo la primera) — nunca inventa una
+          // ventaja nueva, solo resume las que ya existen en `moat`. Si ese
+          // campo no existe todavía para este ticker (p. ej. GOOGL y el
+          // resto del contenido ya publicado vía el backend real, que no
+          // tiene este campo), se conserva el comportamiento anterior
+          // (la explicación completa de la ventaja principal) como
+          // respaldo — mismo patrón ya usado para sells_summary/
+          // customers_summary. El texto completo original (explicación de
+          // cada ventaja, por qué no es fácil de copiar, evidencia) vive
+          // íntegro en el expand, nunca se pierde.
+          // Picks each moat entry's English text when the viewer is in
+          // English AND a real translation exists for THAT specific field —
+          // falls back per-field to Spanish otherwise (a ticker could have
+          // e.g. a translated `explanation` but no `weakening_factors_en`
+          // yet, so each field is checked independently, never all-or-
+          // nothing for the whole entry).
+          const moatText = (m: typeof topMoat) => ({
+            explanation: (isEnglish && m.explanation_en) || m.explanation,
+            weakening_factors: (isEnglish && m.weakening_factors_en) || m.weakening_factors,
+            evidence: (isEnglish && m.evidence_en) || m.evidence,
+          });
+          const topMoatText = moatText(topMoat);
+
+          const blockPorQue = topMoat ? (
+            <Nivel1Block
+              key="por-que"
               icon={<Shield className="w-4 h-4" style={{ color: BLOCK_GREEN }} />}
               iconColor={BLOCK_GREEN}
               title="¿Por qué la eligen?"
-              idea={topMoat.explanation}
-              visual={
-                topMoat.weakening_factors ? (
-                  <div className="rounded-2xl p-3.5" style={{ background: "rgba(127,127,127,0.05)", border: "1px solid var(--border)" }}>
-                    <p className="text-[12px] font-black uppercase tracking-wide mb-1" style={{ color: "var(--sub)" }}>Por qué no es fácil de copiar</p>
-                    <p className="text-[14.5px] leading-5" style={{ color: "var(--sub)" }}>
-                      {firstSentence(topMoat.weakening_factors).lead}
-                    </p>
-                  </div>
-                ) : undefined
-              }
+              idea={moatSummary || topMoatText.explanation}
               expand={
                 <div className="space-y-3">
-                  {topMoat.weakening_factors && firstSentence(topMoat.weakening_factors).rest && (
-                    <div>
-                      <p className="text-[13px] font-bold mb-1" style={{ color: "var(--sub)" }}>Por qué no es fácil de copiar (completo)</p>
-                      <p className="text-[16px] leading-5" style={{ color: "var(--sub)" }}>
-                        {firstSentence(topMoat.weakening_factors).rest}
-                      </p>
-                    </div>
-                  )}
                   <div>
-                    <p className="text-[13px] font-bold mb-1" style={{ color: "var(--sub)" }}>Evidencia</p>
-                    <p className="text-[16px] leading-5" style={{ color: "var(--sub)" }}>{topMoat.evidence}</p>
+                    {moatSummary && (
+                      <p className="text-[16px] leading-5" style={{ color: "var(--text)" }}>{topMoatText.explanation}</p>
+                    )}
+                    {topMoatText.weakening_factors && (
+                      <div className="mt-2">
+                        <p className="text-[13px] font-bold mb-1" style={{ color: "var(--sub)" }}>Por qué no es fácil de copiar</p>
+                        <p className="text-[16px] leading-5" style={{ color: "var(--sub)" }}>{topMoatText.weakening_factors}</p>
+                      </div>
+                    )}
+                    <p className="text-[13px] font-bold mb-1 mt-2" style={{ color: "var(--sub)" }}>Evidencia</p>
+                    <p className="text-[16px] leading-5" style={{ color: "var(--sub)" }}>{topMoatText.evidence}</p>
                     <SourceLinks raw={topMoat.source_name} />
                   </div>
-                  {otherMoats.map((m, i) => (
-                    <div key={i} className="pt-3" style={{ borderTop: "1px solid var(--border)" }}>
-                      <p className="text-[14.5px] leading-5 font-semibold" style={{ color: "var(--text)" }}>{m.explanation}</p>
-                      {m.weakening_factors && <p className="text-[16px] leading-5 mt-1" style={{ color: "var(--sub)" }}>{m.weakening_factors}</p>}
-                      <SourceLinks raw={m.source_name} />
-                    </div>
-                  ))}
+                  {otherMoats.map((m, i) => {
+                    const mt = moatText(m);
+                    return (
+                      <div key={i} className="pt-3" style={{ borderTop: "1px solid var(--border)" }}>
+                        <p className="text-[14.5px] leading-5 font-semibold" style={{ color: "var(--text)" }}>{mt.explanation}</p>
+                        {mt.weakening_factors && (
+                          <div className="mt-2">
+                            <p className="text-[13px] font-bold mb-1" style={{ color: "var(--sub)" }}>Por qué no es fácil de copiar</p>
+                            <p className="text-[16px] leading-5" style={{ color: "var(--sub)" }}>{mt.weakening_factors}</p>
+                          </div>
+                        )}
+                        <p className="text-[13px] font-bold mb-1 mt-2" style={{ color: "var(--sub)" }}>Evidencia</p>
+                        <p className="text-[16px] leading-5" style={{ color: "var(--sub)" }}>{mt.evidence}</p>
+                        <SourceLinks raw={m.source_name} />
+                      </div>
+                    );
+                  })}
                 </div>
               }
             />
           ) : (
             <Nivel1Block
+              key="por-que"
               icon={<Shield className="w-4 h-4" style={{ color: BLOCK_GREEN }} />}
               iconColor={BLOCK_GREEN}
               title="¿Por qué la eligen?"
               idea="Ventajas competitivas no disponibles todavía para esta empresa."
             />
-          )}
-        </div>
+          );
+
+          return (
+            <>
+              {/* Desktop/tablet: dos columnas con flujo vertical propio */}
+              <div className="hidden md:flex gap-6 items-start">
+                <div className="flex-1 min-w-0 flex flex-col gap-6">
+                  {blockQueVende}
+                  {blockClientes}
+                </div>
+                <div className="flex-1 min-w-0 flex flex-col gap-6">
+                  {blockComoGana}
+                  {blockPorQue}
+                </div>
+              </div>
+              {/* Mobile: una sola columna, orden Qué vende → Cómo gana
+                 dinero → Quiénes son sus clientes → Por qué la eligen. */}
+              <div className="flex md:hidden flex-col gap-6">
+                {blockQueVende}
+                {blockComoGana}
+                {blockClientes}
+                {blockPorQue}
+              </div>
+            </>
+          );
+        })()}
 
         {/* E. Qué necesita para operar — solo si existe un hecho real
            coincidente para este ticker; nunca una plantilla genérica. A lo
@@ -398,16 +505,7 @@ export function EntenderNegocioPreview({
         )}
       </div>
 
-      <div className="mt-6 text-center">
-        <a href={`/subvaluadas/resumen-preview/${data.ticker}/entender-finanzas`} className="text-[14.5px] font-bold" style={{ color: GOLD }}>
-          → Fase 2: Entender las finanzas
-        </a>
-        <p className="text-[14.5px] mt-1" style={{ color: "var(--sub)" }}>
-          Fases 3-7 (liderazgo, industria, valuación, riesgos a vigilar, mi tesis) todavía no están construidas en este prototipo.
-        </p>
-      </div>
-
-      <JourneyBottomNav ticker={data.ticker} phase={1} />
+      <JourneyBottomNav ticker={data.ticker} phase={1} basePath={basePath} />
     </div>
   );
 }

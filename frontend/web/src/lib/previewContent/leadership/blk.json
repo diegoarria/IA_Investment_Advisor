@@ -1,0 +1,49 @@
+{
+  "ticker": "BLK",
+  "ceo": {
+    "name": "Laurence D. 'Larry' Fink",
+    "role_explanation": "Es el presidente del consejo (Chairman) y director ejecutivo (CEO) de BlackRock, el puesto de mayor responsabilidad en la compañía. A diferencia de muchos CEOs que llegan a dirigir una empresa que ya existía, Fink es co-fundador de BlackRock: ayudó a crear la empresa en 1988 junto con otros siete socios y la ha dirigido de forma continua desde entonces, incluyendo su salida de Blackstone en 1994 y su salida a bolsa en 1999.",
+    "since": "1988 (co-fundador de BlackRock; CEO desde la fundación de la empresa, confirmado como Chairman y CEO en todos los reportes vigentes)",
+    "source_name": "BlackRock - biografía oficial de liderazgo: https://www.blackrock.com/corporate/about-us/who-we-are/leadership/larry-fink",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año completo, con eventos relevantes hasta el tercer trimestre de 2026)",
+    "source_name": "BlackRock - Formulario 10-K del año fiscal 2025, presentado el 25 de febrero de 2026 (SEC EDGAR, CIK 2012383, número de acceso 0001193125-26-071966)",
+    "note": "En los últimos dos años, la asignación de capital más grande y visible de BlackRock no ha sido hacia recompras de acciones o dividendos extraordinarios, sino hacia tres adquisiciones grandes para entrar con fuerza al negocio de mercados privados: Global Infrastructure Partners (GIP, infraestructura, cerrada el 1 de octubre de 2024, pagada con aproximadamente 3,000 millones de dólares en efectivo más acciones, más contraprestación diferida en acciones por hasta 5,900 millones de dólares adicionales sujeta a condiciones), Preqin (datos de mercados privados, cerrada el 3 de marzo de 2025, por aproximadamente 2,500 millones de libras/3,200 millones de dólares en efectivo), y HPS Investment Partners (crédito privado, cerrada el 1 de julio de 2025, pagada enteramente en acciones de BlackRock mediante unidades de una subsidiaria). BlackRock también mantiene una política de dividendo trimestral regular, que la compañía reportó haber aumentado en su comunicado de resultados del cuarto trimestre de 2025, aunque el monto exacto del nuevo dividendo por acción no se verificó a fondo con el texto completo del comunicado en esta investigación acotada. No se verificó en esta investigación el nivel exacto de recompras de acciones realizadas en 2025."
+  },
+  "decisions": [
+    {
+      "decision": "Adquisición de Global Infrastructure Partners (GIP), cerrada el 1 de octubre de 2024, para entrar con escala relevante al negocio de inversión en infraestructura (energía, transporte, datos) dentro de mercados privados.",
+      "outcome": "La operación amplió de forma significativa el AUM de mercados privados de BlackRock; al cierre de 2025 la compañía reportaba aproximadamente 323,000 millones de dólares de AUM en mercados privados (infraestructura, crédito privado, bienes raíces, capital privado y multi-alternativos combinados), frente a una base mucho menor antes de estas adquisiciones.",
+      "uncertainty": "No se verificó en esta investigación el desempeño de inversión específico de los fondos de GIP ya bajo la gestión de BlackRock, ni si la contraprestación diferida en acciones (sujeta a eventos posteriores al cierre) ya se liquidó o sigue pendiente.",
+      "source_name": "BlackRock - Formulario 10-K del año fiscal 2025, presentado el 25 de febrero de 2026 (SEC EDGAR, CIK 2012383)"
+    },
+    {
+      "decision": "Adquisición de Preqin, una firma de datos de mercados privados, cerrada el 3 de marzo de 2025, para fortalecer la oferta de datos y analítica de BlackRock (integrada a su plataforma tecnológica Aladdin) específicamente para inversionistas en activos privados.",
+      "outcome": "Preqin contribuyó aproximadamente 210 a 213 millones de dólares de ingresos en 2025 (la cifra exacta varía ligeramente entre el 10-K y los materiales de resultados de la compañía), dentro de la línea de 'tecnología y suscripciones', que creció aproximadamente 378 millones de dólares en el año.",
+      "uncertainty": "No se verificó en esta investigación qué porcentaje de ese crecimiento de ingresos de tecnología corresponde específicamente a nuevas ventas de Preqin versus crecimiento orgánico de Aladdin y eFront.",
+      "source_name": "BlackRock - Formulario 10-K del año fiscal 2025 y materiales de resultados del cuarto trimestre de 2025"
+    },
+    {
+      "decision": "Adquisición de HPS Investment Partners, una firma de crédito privado, cerrada el 1 de julio de 2025 y pagada enteramente en acciones de BlackRock (sin efectivo), para entrar con escala al negocio de préstamos privados a empresas.",
+      "outcome": "La operación contribuyó al crecimiento de los ingresos por comisiones de rendimiento ('performance fees'), que subieron aproximadamente 217 millones de dólares en 2025 frente a 2024, impulsados en parte por mercados privados incluyendo HPS.",
+      "uncertainty": "No se verificó en esta investigación el desempeño de cartera específico de los fondos de crédito de HPS ya bajo la gestión de BlackRock, dado lo reciente del cierre de la operación (julio de 2025).",
+      "source_name": "BlackRock - Formulario 10-K del año fiscal 2025, presentado el 25 de febrero de 2026 (SEC EDGAR, CIK 2012383)"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "La Tabla de Compensación Resumida (Summary Compensation Table) del DEF 14A de BlackRock presentado el 10 de abril de 2026 reporta, para Laurence D. Fink en el año fiscal 2025: salario de 1,500,000 dólares, bono de 10,567,500 dólares, premios en acciones (stock awards) de 24,600,184 dólares, y otra compensación de 1,081,885 dólares, para un total de 37,749,569 dólares (frente a un total de 30,768,546 dólares en 2024). Esta cifra NO fue calculada ni sumada por esta investigación: se tomó de forma literal de reportes de prensa financiera (Bloomberg, entre otros) que citan directamente la tabla del documento primario. El archivo PDF original del DEF 14A no pudo abrirse de forma completa en esta investigación por exceder el límite de tamaño de la herramienta de consulta web usada, por lo que la cifra se corrobora con múltiples fuentes de prensa financiera independientes que coinciden en el mismo monto exacto, pero no fue leída directamente del documento primario por quien escribe esta ficha.",
+    "compensation_verified": true,
+    "compensation_amount_usd": 37749569,
+    "compensation_period": "Año fiscal 2025 (tabla de compensación resumida del DEF 14A presentado el 10 de abril de 2026)",
+    "source_name": "BlackRock - Formulario DEF 14A (circular de poder), presentado el 10 de abril de 2026, vía SEC EDGAR (CIK 2012383); cifra corroborada por Bloomberg ('BlackRock's Fink Gets 23% Raise After Private Markets Push', 27 de marzo de 2026) y otras coberturas de prensa financiera",
+    "source_document_date": "2026-04-10",
+    "source_accessed_at": "2026-11-20"
+  },
+  "watch": [
+    "Si BlackRock alcanza su meta declarada de 400,000 millones de dólares de AUM en mercados privados para 2030, y qué tan rápido crece esa cifra desde los 323,000 millones de dólares reportados al cierre de 2025.",
+    "Si la integración de GIP, Preqin y HPS genera los ingresos y sinergias esperados sin costos de integración inesperados, algo que no se puede confirmar todavía dado lo reciente de los cierres (2024-2025).",
+    "La evolución de la participación de mercado de iShares frente a Vanguard en ETFs, dado que Vanguard ha venido cerrando la brecha de activos de forma consistente."
+  ]
+}

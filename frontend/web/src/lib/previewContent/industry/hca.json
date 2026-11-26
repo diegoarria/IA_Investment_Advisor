@@ -1,0 +1,77 @@
+{
+  "ticker": "HCA",
+  "competitors": [
+    {
+      "segment": "Operadores de hospitales con fines de lucro en EE.UU.",
+      "rivals": ["Universal Health Services", "Tenet Healthcare", "Community Health Systems"],
+      "note": "Estos nombres aparecen de forma recurrente como comparables de HCA en datos de mercado y cobertura de prensa financiera especializada en salud (por ejemplo, comparaciones de compensación ejecutiva entre HCA, Tenet, UHS y CHS). No se confirmó que el propio 10-K FY2025 de HCA nombre explícitamente a estos competidores en su sección de Negocio/Competencia — el 10-K y el comunicado de resultados revisados describen la competencia de forma genérica ('la naturaleza altamente competitiva del negocio de atención médica') sin listar rivales por nombre.",
+      "source_name": "CSIMarket, tabla de comparables de HCA (datos de mercado de terceros, no disclosure directo de HCA); Becker's Hospital Review, comparaciones de compensación ejecutiva entre HCA, Tenet, UHS y CHS.",
+      "confidence": "media"
+    },
+    {
+      "segment": "Proveedores de atención ambulatoria y centros de cirugía (fuera del hospital tradicional)",
+      "rivals": [],
+      "note": "La atención médica en EE.UU. se ha desplazado hacia entornos ambulatorios (cirugía ambulatoria, clínicas urgentes, telemedicina), donde compiten operadores independientes de centros de cirugía ambulatoria y cadenas de clínicas. No se identificaron nombres específicos de rivales en esta categoría dentro de los documentos primarios revisados.",
+      "source_name": "No disponible — no se verificó una lista específica de competidores ambulatorios en los documentos primarios revisados (10-K FY2025, comunicado Q3 2025).",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de admisiones mismo-hospital",
+        "finding": "Las admisiones equivalentes en los mismos hospitales (same-facility equivalent admissions) de HCA crecieron 2.4% en el tercer trimestre de 2025 frente al mismo periodo del año anterior, y las admisiones mismo-hospital (sin ajuste por equivalencia) crecieron 2.1%. En los nueve meses del año, el crecimiento acumulado de admisiones mismo-hospital fue de 2.2%.",
+        "figure_note": "Esta es una cifra específica de HCA (volumen propio de la empresa), no necesariamente representativa de la tendencia de toda la industria hospitalaria de EE.UU.",
+        "source_document_date": "2025-10-24",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "alta"
+      },
+      {
+        "label": "Ingreso por admisión y pagos de Medicaid",
+        "finding": "El ingreso neto por admisión equivalente mismo-hospital de HCA creció 6.6% en el tercer trimestre de 2025; según análisis de prensa financiera sobre el comunicado de resultados, aproximadamente la mitad de ese incremento provino de programas estatales de pagos suplementarios de Medicaid, no de crecimiento orgánico de precios o volumen comercial.",
+        "figure_note": "La atribución de 'la mitad del incremento' a Medicaid proviene de cobertura periodística (Barchart) sobre el comunicado, no de una cita textual confirmada en el documento primario de HCA revisado en esta investigación.",
+        "source_document_date": "2025-10-24",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Universal Health Services",
+      "evidence": "UHS aparece de forma recurrente como comparable directo de HCA en análisis de mercado y de compensación ejecutiva de la industria hospitalaria con fines de lucro en EE.UU.",
+      "caveat": "No se obtuvo en esta investigación una comparación verificada y actualizada de cifras financieras específicas (número de instalaciones, márgenes, ingresos) entre HCA y UHS para el periodo más reciente; esta entrada se limita a confirmar que son comparables reconocidos del sector, sin datos cuantitativos verificados de ambas partes.",
+      "source_name": "CSIMarket, tabla de comparables de HCA (datos de terceros).",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Tenet Healthcare",
+      "evidence": "Tenet Healthcare es otro operador hospitalario con fines de lucro de escala comparable, frecuentemente agrupado junto con HCA en análisis de la industria y de compensación ejecutiva.",
+      "caveat": "No se verificaron cifras financieras directas y actualizadas de Tenet frente a HCA en esta investigación; esta entrada no debe tomarse como una comparación cuantitativa confirmada.",
+      "source_name": "Becker's Hospital Review, comparaciones de compensación ejecutiva entre HCA, Tenet, UHS y CHS.",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Desplazamiento continuo de la atención médica de EE.UU. hacia entornos ambulatorios (fuera del hospital): cirugía ambulatoria, clínicas urgentes y atención en el hogar, en lugar de hospitalización tradicional.",
+      "what_it_means": "Los procedimientos que antes requerían una hospitalización completa cada vez se realizan más en centros ambulatorios de menor costo, lo que puede reducir el volumen de admisiones hospitalarias tradicionales con el tiempo.",
+      "effect_on_company": "HCA ha respondido expandiendo su red de aproximadamente 2,500 sitios ambulatorios (al cierre de 2025), lo que sugiere una estrategia deliberada de participar en ese desplazamiento en lugar de depender solo de camas hospitalarias; no se verificó qué porcentaje de los ingresos de HCA proviene ya de estos sitios ambulatorios frente a hospitales tradicionales.",
+      "is_prediction": false,
+      "source_name": "HCA Healthcare Q3 2025 Earnings Release (8-K Exhibit 99.1, SEC EDGAR): https://www.sec.gov/Archives/edgar/data/860730/000119312525249345/hca-ex99_1.htm",
+      "confidence": "media"
+    },
+    {
+      "change": "Dependencia creciente de programas estatales de pagos suplementarios y dirigidos de Medicaid como fuente de ingresos incremental, cuya aprobación depende de decisiones regulatorias estatales y federales (CMS) que pueden cambiar.",
+      "what_it_means": "Una parte del crecimiento reciente de ingresos de HCA no proviene de un aumento genuino de volumen o de tarifas comerciales negociadas, sino de programas gubernamentales que podrían no renovarse o podrían modificarse en el futuro.",
+      "effect_on_company": "Si estos programas se reducen o no se renuevan, el crecimiento de ingreso por admisión de HCA podría desacelerarse de forma material; la propia empresa ya excluye aprobaciones futuras de estos programas de su guía, lo cual es un reconocimiento explícito de esta incertidumbre.",
+      "is_prediction": true,
+      "source_name": "HCA Healthcare Q3 2025 Earnings Release (8-K Exhibit 99.1, SEC EDGAR): https://www.sec.gov/Archives/edgar/data/860730/000119312525249345/hca-ex99_1.htm",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Verificar directamente en el texto completo del Item 1 (Negocio) y la sección de Competencia del 10-K FY2025 de HCA si la empresa nombra explícitamente a competidores específicos, en lugar de depender de agrupaciones de comparables de terceros.",
+    "Dar seguimiento trimestral a si los programas de pagos suplementarios de Medicaid que impulsan parte del crecimiento de ingresos se mantienen, se amplían o se reducen en los estados donde opera HCA."
+  ]
+}

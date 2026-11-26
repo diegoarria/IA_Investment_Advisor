@@ -1,0 +1,69 @@
+{
+  "ticker": "ANET",
+  "competitors": [
+    {
+      "segment": "Switches y redes para centros de datos (incluyendo redes de inteligencia artificial)",
+      "rivals": ["Cisco Systems", "Nvidia (redes de IA: InfiniBand y NVLink)", "proveedores de hardware genérico ('white box')"],
+      "note": "Este es el segmento principal donde opera Arista. Cisco es, según el propio 10-K de Arista, la empresa que 'ha dominado históricamente' las redes de centro de datos; Nvidia compite de forma más específica en la conexión de los chips de inteligencia artificial entre sí (lo que la industria llama redes de 'back-end' de IA) con sus propias tecnologías InfiniBand y NVLink, en vez de usar switches tipo Ethernet como los de Arista. Los proveedores de hardware genérico ('white box') ofrecen switches sin marca que algunos clientes grandes combinan con software propio en lugar de comprar el paquete completo de Arista.",
+      "source_name": "Arista Networks, Inc. - Form 10-K fiscal 2025 (SEC EDGAR, CIK 0001596532, accession 0001596532-26-000013): https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Redes empresariales y de campus (oficinas, universidades, hospitales, etc., no solo centros de datos)",
+      "rivals": ["Hewlett Packard Enterprise (tras adquirir Juniper Networks)", "Huawei", "Extreme Networks", "Dell/EMC"],
+      "note": "En este segmento, más orientado a empresas comunes (no hiperescaladores), Arista compite contra proveedores con redes de distribución y relaciones comerciales ya establecidas desde hace años. La adquisición de Juniper Networks por parte de Hewlett Packard Enterprise, citada explícitamente en el 10-K de Arista como ejemplo de consolidación de la industria, podría crear un competidor combinado con mayor escala en este segmento.",
+      "source_name": "Arista Networks, Inc. - Form 10-K fiscal 2025 (SEC EDGAR, CIK 0001596532, accession 0001596532-26-000013): https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos de Arista impulsado por infraestructura de IA",
+        "finding": "Los ingresos totales de Arista crecieron 28.6% en el año fiscal 2025 (9,005.7 millones de dólares, frente a 7,003.1 millones en 2024), después de crecer 19.5% en 2024, 33.8% en 2023 y 48.6% en 2022, según el propio 10-K de 2025. La aceleración más reciente es aún mayor: en el tercer trimestre de 2026 (reportado el 3 de noviembre de 2026) los ingresos crecieron 58.5% interanual, hasta 3,657.6 millones de dólares, el ritmo de crecimiento trimestral más alto desde la salida a bolsa de la compañía, según el comunicado de resultados.",
+        "figure_note": "28.6% (año fiscal 2025) vs. 58.5% (tercer trimestre de 2026); son periodos distintos (año completo vs. un solo trimestre) y no deben compararse como si fueran la misma medida.",
+        "source_document_date": "2026-11-03",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Cisco Systems",
+      "evidence": "El 10-K de Arista reconoce textualmente que Cisco 'ha dominado históricamente' el mercado de redes de centro de datos y campus, lo que implica que Cisco mantiene una base instalada y relaciones comerciales más grandes y antiguas que las de Arista en varios segmentos.",
+      "caveat": "El 10-K no incluye una comparación cuantitativa de participación de mercado actual entre Arista y Cisco; esta es una afirmación cualitativa de la propia Arista sobre la posición histórica de su competidor, no una medición independiente verificada en esta investigación.",
+      "source_name": "Arista Networks, Inc. - Form 10-K fiscal 2025 (SEC EDGAR, CIK 0001596532, accession 0001596532-26-000013): https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "rival": "Nvidia",
+      "evidence": "El 10-K de Arista señala que Nvidia 'ha hecho inversiones significativas en varios AI Neoclouds y compite con InfiniBand y NVLink' por las redes de back-end de inteligencia artificial, es decir, la parte de la red que conecta directamente los chips de IA entre sí dentro de un mismo clúster de cómputo.",
+      "caveat": "Nvidia y Arista no son competidores en todo: Nvidia fabrica los chips de IA que después se conectan usando equipo de Arista en otras partes de la red (como las redes de 'front-end'), por lo que también existe una relación de complementariedad, no solo de competencia directa. El 10-K no cuantifica qué porción del mercado de redes de IA está hoy en manos de cada una.",
+      "source_name": "Arista Networks, Inc. - Form 10-K fiscal 2025 (SEC EDGAR, CIK 0001596532, accession 0001596532-26-000013): https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La construcción masiva de centros de datos de inteligencia artificial por parte de un número reducido de empresas de nube e IA muy grandes ('hiperescaladores') se ha convertido en el principal motor de demanda de switches de red de alta velocidad.",
+      "what_it_means": "Cuando estas pocas empresas gigantes deciden construir más capacidad de cómputo de IA, necesitan comprar muchísimo más equipo de red para conectar esos centros de datos, lo que beneficia a proveedores como Arista; pero también significa que la industria entera depende de las decisiones de inversión de un grupo pequeño de compradores.",
+      "effect_on_company": "Este cambio ya se refleja de forma medible en los resultados de Arista: su crecimiento de ingresos se aceleró de 19.5% en 2024 a 28.6% en todo 2025, y a 58.5% en el tercer trimestre de 2026, con la propia compañía atribuyendo este salto a la demanda de infraestructura de IA.",
+      "is_prediction": false,
+      "source_name": "Arista Networks, Inc. - Form 8-K / comunicado de resultados del tercer trimestre de 2026 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/0001596532/000159653226000252/ex991q326-earningsrelease.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Posible desaceleración o pausa en el gasto de infraestructura de IA por parte de los hiperescaladores, si en algún momento estas empresas consideran que no están viendo el retorno esperado de esa inversión.",
+      "what_it_means": "A diferencia del punto anterior (que ya ocurrió y es verificable), este es un escenario hipotético que la propia Arista reconoce como un riesgo en su 10-K: la demanda de infraestructura de IA podría no seguir creciendo al mismo ritmo, o incluso contraerse, si las grandes empresas de nube deciden ser más cautelosas con su gasto de capital.",
+      "effect_on_company": "Si este escenario se materializara, afectaría a Arista de forma más que proporcional frente a una empresa con una base de clientes más diversificada, dado que sus dos clientes más grandes representaron 42% de sus ingresos totales en 2025 (ver ficha de riesgos de concentración de clientes).",
+      "is_prediction": true,
+      "source_name": "Arista Networks, Inc. - Form 10-K fiscal 2025 (SEC EDGAR, CIK 0001596532, accession 0001596532-26-000013): https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si el crecimiento de ingresos de Arista se mantiene, se acelera o se desacelera en los próximos trimestres, como indicador directo de la fortaleza del gasto de infraestructura de IA de sus clientes más grandes.",
+    "Avances de Nvidia (InfiniBand/NVLink) dentro de clientes que hoy usan equipo Ethernet de Arista para redes de IA, y el progreso de la integración entre Hewlett Packard Enterprise y Juniper Networks como competidor combinado."
+  ]
+}

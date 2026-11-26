@@ -1,0 +1,85 @@
+{
+  "ticker": "WY",
+  "competitors": [
+    {
+      "segment": "Timber REITs / propiedad y manejo de tierras forestales",
+      "rivals": ["Rayonier", "PotlatchDeltic (en proceso de fusión con Rayonier, anunciada octubre 2025)"],
+      "note": "Weyerhaeuser es, por mucho, el mayor propietario/administrador de tierras forestales en Norteamérica (~10.4 millones de acres en EE.UU. más 14.1 millones de acres licenciados en Canadá), frente a Rayonier (~2 millones de acres pre-fusión) y PotlatchDeltic (~2.1 millones de acres pre-fusión). La fusión anunciada entre ambas crearía el segundo mayor REIT de madera de EE.UU., con aproximadamente 4.1-4.2 millones de acres combinados, reduciendo la ventaja relativa de escala de Weyerhaeuser frente al segundo lugar, aunque sin acercarse a su tamaño.",
+      "source_name": "Weyerhaeuser 2024 Form 10-K; cobertura de Reuters/Bloomberg sobre la fusión Rayonier-PotlatchDeltic (2025-10-14)",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Wood Products / manufactura de madera aserrada y OSB",
+      "rivals": ["Canfor", "West Fraser Timber", "Louisiana-Pacific (LP Building Solutions)"],
+      "note": "En el negocio de manufactura (madera aserrada, OSB), Weyerhaeuser compite con productores canadienses y estadounidenses de gran escala cuyos costos dependen de la disponibilidad de madera en pie local y, para los productores canadienses, de aranceles de importación a EE.UU. No se profundizó en una comparación cuantitativa de participación de mercado por falta de una fuente primaria consolidada dentro del alcance de esta investigación.",
+      "source_name": "No disponible — identificación basada en conocimiento sectorial general, no verificada contra una fuente primaria específica dentro del alcance de este análisis",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Debilidad de la demanda de productos de madera en 2025",
+        "finding": "Los resultados del tercer trimestre de 2025 de Weyerhaeuser muestran utilidades reducidas frente a periodos anteriores, con la compañía señalando expectativas de un cuarto trimestre de 2025 más débil para el segmento Timberlands (EBITDA ajustado esperado ~$30 millones menor que el tercer trimestre), lo que es consistente con un entorno de construcción de vivienda e inicios de obra todavía débil en EE.UU. en 2025.",
+        "figure_note": "Utilidad neta del tercer trimestre de 2025: $80 millones ($0.11 por acción diluida); utilidad ajustada por partidas especiales: $40 millones ($0.06 por acción); EBITDA ajustado: $217 millones.",
+        "source_document_date": "2025-10-30",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "alta"
+      },
+      {
+        "label": "Consolidación del sector de timber REITs",
+        "finding": "La fusión anunciada entre Rayonier y PotlatchDeltic en octubre de 2025 sugiere que el sector está buscando ganar escala para competir mejor en costos y acceso a capital frente a Weyerhaeuser, lo que podría intensificar la competencia por adquisiciones de tierra forestal disponible en el mercado en los próximos años.",
+        "figure_note": "Valor combinado de la fusión reportado entre $7.1 y $8.2 mil millones según la fuente, con aproximadamente 4.1-4.2 millones de acres combinados.",
+        "source_document_date": "2025-10-14",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Rayonier (pre-fusión)",
+      "evidence": "Rayonier posee/administra aproximadamente 2 millones de acres (1.74 millones en el sur de EE.UU. y 307 mil en el Pacífico noroeste), una fracción de los ~10.4 millones de acres de Weyerhaeuser en EE.UU., lo que implica una base de costos de tierra mucho más reciente (y probablemente más alta) para Rayonier frente a la base histórica de Weyerhaeuser.",
+      "caveat": "No se verificó en este análisis el costo contable por acre de cada compañía ni su rentabilidad relativa por acre; la comparación se limita a escala de acreaje reportada en coberturas de la fusión, no a estados financieros auditados de Rayonier.",
+      "source_name": "Cobertura de Reuters/Bloomberg sobre la fusión Rayonier-PotlatchDeltic (2025-10-14)",
+      "confidence": "media"
+    },
+    {
+      "rival": "PotlatchDeltic (pre-fusión)",
+      "evidence": "PotlatchDeltic poseía aproximadamente 2.1 millones de acres de timberland concentrados en Alabama, Arkansas, Georgia, Idaho, Luisiana, Misisipi y Carolina del Sur, frente a la huella mucho mayor y geográficamente más diversa de Weyerhaeuser (incluyendo el Pacífico noroeste y Canadá).",
+      "caveat": "No se comparó el mix de especies de madera ni la calidad de suelo entre ambas carteras, factores que afectan directamente el valor por acre y que están fuera del alcance de esta investigación acotada.",
+      "source_name": "Cobertura de Reuters/Bloomberg sobre la fusión Rayonier-PotlatchDeltic (2025-10-14)",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Consolidación del sector de timber REITs mediante la fusión anunciada entre Rayonier y PotlatchDeltic (octubre 2025), que crearía el segundo mayor REIT de madera de EE.UU.",
+      "what_it_means": "El sector de REITs forestales, tradicionalmente fragmentado fuera de Weyerhaeuser, se está consolidando para ganar escala, lo que podría llevar a más competencia por adquisiciones de tierra disponible y a comparaciones más directas de eficiencia operativa entre los REITs grandes.",
+      "effect_on_company": "No se puede cuantificar un efecto directo sobre Weyerhaeuser en este análisis; la empresa seguiría siendo el actor dominante en acreaje aun después de la fusión, pero podría enfrentar un competidor más capitalizado al negociar adquisiciones de tierra.",
+      "is_prediction": true,
+      "source_name": "Cobertura de Reuters/Bloomberg sobre la fusión Rayonier-PotlatchDeltic (2025-10-14)",
+      "confidence": "media"
+    },
+    {
+      "change": "Posible monetización de créditos de carbono y servicios de mitigación ambiental sobre tierras forestales (carbon credits / mitigation banking) como fuente adicional de ingresos para grandes propietarios de timberland.",
+      "what_it_means": "Los REITs forestales de gran escala, incluyendo Weyerhaeuser, han explorado ingresos no tradicionales derivados de sus tierras (créditos de carbono, servicios de ecosistema, usos de energía renovable) como diversificación frente a la ciclicidad de la madera aserrada.",
+      "effect_on_company": "No se encontró en las fuentes primarias revisadas en este análisis acotado una cifra específica y reciente de ingresos de Weyerhaeuser por créditos de carbono para 2024-2025, por lo que este punto se marca con confianza baja y se señala como un área a verificar en una investigación más profunda.",
+      "is_prediction": true,
+      "source_name": "No disponible — mencionado de forma genérica en el segmento Real Estate, Energy & Natural Resources de los reportes de la compañía, sin cifra verificada dentro del alcance de este análisis",
+      "confidence": "baja"
+    },
+    {
+      "change": "Debilidad persistente de la demanda de vivienda nueva en EE.UU. durante 2025, reflejada en los resultados trimestrales de Weyerhaeuser.",
+      "what_it_means": "Tasas hipotecarias elevadas y menor asequibilidad de vivienda han reducido la actividad de construcción nueva, el principal motor de demanda del segmento Wood Products.",
+      "effect_on_company": "Presión directa sobre los ingresos y márgenes del segmento Wood Products, visible en la guía de la compañía de un cuarto trimestre de 2025 más débil para Timberlands también.",
+      "is_prediction": false,
+      "source_name": "Weyerhaeuser Reports Third Quarter 2025 Results (SEC 8-K, exhibit 99.1, 2025-10-30)",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Cierre efectivo y términos finales de la fusión Rayonier-PotlatchDeltic, y su efecto sobre la dinámica competitiva de adquisición de tierra forestal.",
+    "Evolución de inicios de construcción de vivienda en EE.UU. y precios de madera aserrada/OSB como principal indicador adelantado del segmento Wood Products de Weyerhaeuser."
+  ]
+}

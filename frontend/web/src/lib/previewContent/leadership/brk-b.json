@@ -1,0 +1,43 @@
+{
+  "ticker": "BRK-B",
+  "ceo": {
+    "name": "Greg Abel (CEO desde el 1 de enero de 2026; Warren Buffett permanece como Presidente del Directorio / Chairman, tras anunciar la sucesión en mayo de 2025)",
+    "role_explanation": "Greg Abel es ahora quien toma las decisiones ejecutivas del día a día y de asignación de capital de todo el grupo Berkshire — qué negocios comprar o vender, cómo invertir el efectivo disponible, y cómo coordinar a los gerentes de las distintas unidades (seguros, BNSF, energía, manufactura/servicios/retail). Warren Buffett, como Presidente del Directorio, mantiene un rol de supervisión y continúa siendo una figura pública central de la compañía, pero ya no es el CEO ejecutivo.",
+    "since": "1 de enero de 2026 (anunciado en mayo de 2025 en la reunión anual de accionistas)",
+    "source_name": "Irish Times, traspaso de liderazgo: https://www.irishtimes.com/business/2026/01/01/warren-buffett-hands-over-berkshire-hathaways-reins-to-greg-abel/",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (datos del tercer trimestre, terminado 30-sep-2026, y del año fiscal 2025 completo)",
+    "source_name": "Formulario 10-Q de Berkshire Hathaway para el trimestre terminado el 30-sep-2026 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/0001067983/000119312526452412/brka-20260930.htm",
+    "note": "Berkshire NO paga dividendo a sus accionistas — esto es una política deliberada y de larga data de la compañía, no un dato faltante. En su lugar, asigna capital de tres formas principales: (1) comprar negocios completos o aumentar participaciones en acciones públicas, (2) recomprar sus propias acciones cuando Buffett (y ahora Abel) las consideran atractivamente valuadas, y (3) acumular una reserva de efectivo y letras del Tesoro de EE.UU. que alcanzó un récord de aproximadamente $373,000 millones hacia el tercer trimestre de 2026. Durante los primeros nueve meses de 2026, el valor de las acciones propias en tesorería subió de $78,939 millones a $93,348 millones (un aumento de aproximadamente $14,400 millones), y la cartera de acciones públicas (Apple, Coca-Cola, American Express, entre otras) creció de $297,778 millones a $335,515 millones en el mismo período, según el propio 10-Q."
+  },
+  "decisions": [
+    {
+      "decision": "Continuar y acelerar la recompra de acciones propias durante 2026 pese a la caída de las ganancias operativas trimestrales.",
+      "outcome": "El saldo de acciones propias en tesorería subió de $78,939 millones (31-dic-2025) a $93,348 millones (30-sep-2026) según el 10-Q del tercer trimestre; cobertura de prensa especializada describió un ritmo de recompras más acelerado en el tercer trimestre de 2026.",
+      "uncertainty": "El 10-Q no desagrega públicamente, en el fragmento consultado en esta investigación, el monto exacto de recompras realizado solo durante el tercer trimestre (distinto del acumulado de nueve meses).",
+      "source_name": "Business Insurance, 'Berkshire Hathaway speeds up stock buybacks, though profit falls': https://www.businessinsurance.com/berkshire-hathaway-speeds-up-stock-buybacks-though-profit-falls/"
+    },
+    {
+      "decision": "Greg Abel reorganizó el liderazgo de los negocios de consumo, servicios y retail de Berkshire al nombrar a Adam Johnson, CEO de NetJets, como responsable de coordinar todas esas unidades.",
+      "outcome": "Es uno de los primeros cambios estructurales visibles de la era Abel como CEO, antes de que se conozcan decisiones mayores de asignación de capital (adquisiciones grandes o uso del exceso de efectivo).",
+      "uncertainty": "No se verificó en esta ronda qué otros cambios de liderazgo o reorganizaciones internas adicionales ha hecho Abel desde enero de 2026, ni el impacto operativo medible de este cambio específico todavía.",
+      "source_name": "Fox Business, 'Who is Greg Abel, Warren Buffett's successor at Berkshire Hathaway?': https://www.foxbusiness.com/markets/who-greg-abel-warren-buffetts-successor-berkshire-hathaway"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "La estructura de compensación de Berkshire sigue siendo muy inusual frente al resto de las empresas del S&P 500. Warren Buffett cobró un salario base de $100,000 anuales durante más de 40 años, sin bono en efectivo ni opciones o premios en acciones; su compensación total de 2025 (reportada por Reuters, citando el proxy de marzo de 2026) fue de $389,488, compuesta por ese salario de $100,000 más gastos personales y de seguridad. Con la transición a Greg Abel como CEO, la compañía sí introdujo una estructura de pago más convencional para él: Reuters reportó que Berkshire otorgó a Abel una compensación de aproximadamente $22 millones correspondiente a 2025 (divulgada en el proxy de marzo de 2026 para la reunión anual de mayo de 2026), y medios especializados reportaron que su salario base anual para 2026 se elevó a $25 millones (un aumento de 19% frente al período anterior). Esto representa un quiebre claro con el estilo de compensación histórico de Buffett, aunque Berkshire sigue sin usar los paquetes de opciones sobre acciones o bonos atados a métricas de corto plazo que son comunes en otras grandes empresas.",
+    "compensation_verified": true,
+    "compensation_amount_usd": 22000000,
+    "compensation_period": "Año fiscal 2025 (compensación de Greg Abel como CEO, divulgada en el proxy de marzo de 2026)",
+    "source_name": "Reportes de Reuters sobre el proxy 2026 de Berkshire, vía wsau.com: https://wsau.com/2026/03/13/berkshire-opposes-shareholder-proposal-on-workforce-oversight-reports-buffetts-pay/ ; thestar.com.my sobre el salario 2026 de Abel: https://www.thestar.com.my/business/business-news/2026/01/07/berkshire-hathaway-raises-new-ceo-abel039s-salary-to-us25mil",
+    "source_document_date": "2026-03-13",
+    "source_accessed_at": "2026-11-18"
+  },
+  "watch": [
+    "Cómo despliega Greg Abel la reserva de efectivo y letras del Tesoro de aproximadamente $373,000 millones en los próximos trimestres — si prioriza adquisiciones grandes, recompras, o mantener la reserva.",
+    "Si la rentabilidad de suscripción de GEICO (índice combinado) se recupera o sigue deteriorándose bajo el nuevo liderazgo.",
+    "Resultado de los litigios de incendios forestales de PacifiCorp y su eventual impacto en el capital disponible del grupo."
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "ticker": "ROK",
+  "competitors": [
+    {
+      "segment": "Automatización industrial (hardware y software de control de fábrica)",
+      "rivals": ["Siemens AG", "ABB Ltd", "Schneider Electric SA", "Emerson Electric Co.", "Mitsubishi Electric Corp.", "Honeywell International Inc."],
+      "note": "Estos son los competidores nombrados explícitamente por Rockwell en su propio 10-K del año fiscal 2025 como rivales en automatización industrial. El 10-K no da participaciones de mercado específicas para cada uno.",
+      "source_name": "Rockwell Automation 10-K FY2025 (SEC): https://www.sec.gov/Archives/edgar/data/1024478/000102447825000116/rok-20250930.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Software industrial / gemelos digitales e información (parte de Software & Control)",
+      "rivals": ["Dassault Systèmes"],
+      "note": "Dassault Systèmes aparece nombrada en el 10-K como competidor, principalmente relevante en software de simulación y gemelos digitales, un área más específica que la automatización de hardware tradicional.",
+      "source_name": "Rockwell Automation 10-K FY2025 (SEC): https://www.sec.gov/Archives/edgar/data/1024478/000102447825000116/rok-20250930.htm",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Actividad manufacturera en contracción en EE.UU. durante el cierre del año fiscal 2025",
+        "finding": "El Índice de Gerentes de Compra (PMI) manufacturero de Estados Unidos se mantuvo por debajo de 50 (zona de contracción, según la definición estándar del indicador) en los tres meses del cuarto trimestre fiscal 2025 de Rockwell (julio-septiembre 2025). El Índice de Producción Industrial manufacturera se mantuvo prácticamente plano, cerca de 100.",
+        "figure_note": "PMI < 50 en los 3 meses de julio a septiembre de 2025, según cita directa del 10-K de Rockwell.",
+        "source_document_date": "2025-11-06",
+        "source_accessed_at": "2026-11-19",
+        "confidence": "alta"
+      },
+      {
+        "label": "Caída del backlog (pedidos pendientes) total de Rockwell entre FY2024 y FY2025",
+        "finding": "El backlog total de Rockwell cayó de 3,091 millones de dólares (30-sep-2024) a 2,878 millones (30-sep-2025), con la mayor caída en Lifecycle Services (de 1,701 a 1,520 millones). Esto es un indicador honesto de que la demanda de proyectos de automatización se enfrió en el año, en línea con el PMI manufacturero débil.",
+        "figure_note": "Backlog total: 3,091 millones (FY2024) vs. 2,878 millones (FY2025).",
+        "source_document_date": "2025-11-06",
+        "source_accessed_at": "2026-11-19",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Siemens AG",
+      "evidence": "Siemens es, junto con ABB y Schneider Electric, uno de los pocos competidores de escala global comparable o mayor a Rockwell en automatización industrial, con una oferta de hardware y software de control similar.",
+      "caveat": "No se encontró en las fuentes primarias revisadas (10-K, comunicado de resultados, proxy statement de Rockwell) una comparación directa y verificable de participación de mercado o márgenes entre Rockwell y Siemens específicamente; Siemens no reporta sus cifras bajo los mismos segmentos que usa Rockwell, lo que dificulta una comparación financiera directa con fuentes de un solo lado.",
+      "source_name": "Rockwell Automation 10-K FY2025 (SEC): https://www.sec.gov/Archives/edgar/data/1024478/000102447825000116/rok-20250930.htm",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Schneider Electric SA",
+      "evidence": "Schneider Electric compite de forma amplia con Rockwell en equipos industriales y software de gestión de energía/automatización, y es mencionado explícitamente como competidor en el 10-K de Rockwell.",
+      "caveat": "Al igual que con Siemens, no se dispone de una comparación financiera directa y verificable segmento por segmento entre ambas empresas a partir únicamente de los documentos primarios de Rockwell revisados en esta investigación.",
+      "source_name": "Rockwell Automation 10-K FY2025 (SEC): https://www.sec.gov/Archives/edgar/data/1024478/000102447825000116/rok-20250930.htm",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Adopción de inteligencia artificial en el software de automatización industrial.",
+      "what_it_means": "Las fábricas buscan cada vez más que el software de control no solo ejecute instrucciones fijas, sino que use IA para detectar patrones, anticipar fallas de equipo y optimizar procesos de forma más autónoma.",
+      "effect_on_company": "Rockwell necesita incorporar capacidades de IA en su segmento Software & Control para seguir siendo competitiva, y su propio 10-K reconoce el riesgo de no anticipar correctamente las preferencias cambiantes de los clientes relacionadas con IA, así como el riesgo de que la IA produzca decisiones sesgadas o inexactas si se integra mal.",
+      "is_prediction": false,
+      "source_name": "Rockwell Automation 10-K FY2025 (SEC): https://www.sec.gov/Archives/edgar/data/1024478/000102447825000116/rok-20250930.htm",
+      "confidence": "media"
+    },
+    {
+      "change": "Ciclo de enfriamiento en la inversión de capital de manufactura, reflejado en un PMI manufacturero de EE.UU. en contracción y una caída del backlog de pedidos de Rockwell en el año fiscal 2025.",
+      "what_it_means": "Cuando las fábricas y sus clientes finales (industria básica, materiales, manufactura en general) ven incertidumbre económica o exceso de inventario, retrasan decisiones de inversión en nuevas líneas automatizadas o su modernización.",
+      "effect_on_company": "Esto se refleja directamente en los ingresos de Rockwell: el backlog total cayó de 3,091 a 2,878 millones de dólares entre FY2024 y FY2025, y el volumen de ventas restó unos 2 puntos porcentuales al crecimiento total del año, concentrado en el segmento Intelligent Devices.",
+      "is_prediction": false,
+      "source_name": "Rockwell Automation 10-K FY2025 (SEC): https://www.sec.gov/Archives/edgar/data/1024478/000102447825000116/rok-20250930.htm",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Si el PMI manufacturero de EE.UU. vuelve a superar el umbral de 50 (expansión) en los próximos trimestres, lo que históricamente coincide con mayor gasto de capital en automatización.",
+    "Si el backlog de pedidos de Rockwell se estabiliza o sigue cayendo en los próximos reportes trimestrales, especialmente en Lifecycle Services, el segmento donde cayó más en FY2025."
+  ]
+}

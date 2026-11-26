@@ -1,0 +1,43 @@
+{
+  "ticker": "JNJ",
+  "ceo": {
+    "name": "Joaquin Duato",
+    "role_explanation": "Joaquin Duato es presidente del consejo (Chairman) y director ejecutivo (CEO) de Johnson & Johnson. Asumió el rol de CEO en enero de 2022, y lideró la ejecución de la separación del negocio de Consumer Health (Kenvue) en 2023, dejando a la empresa enfocada en Innovative Medicine y MedTech.",
+    "since": "2022-01",
+    "source_name": "Johnson & Johnson — 2026 Proxy Statement (DEF 14A), presentado ante la SEC el 11 de marzo de 2026: https://www.jnj.com/download/johnson-johnson-2026-proxy.pdf",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (datos de los primeros tres trimestres; año fiscal completo aún no cerrado)",
+    "source_name": "Johnson & Johnson — Comunicado de resultados del tercer trimestre de 2025: https://www.jnj.com/media-center/press-releases/johnson-johnson-reports-q3-2025-results-raises-2025-sales-outlook",
+    "note": "Johnson & Johnson tiene uno de los historiales de crecimiento de dividendo en efectivo más largos entre las empresas que cotizan en bolsa en Estados Unidos, lo cual la empresa y analistas externos describen habitualmente como de varias décadas consecutivas de incrementos anuales; no se verificó el número exacto de años consecutivos dentro del alcance acotado de esta investigación, por lo que se omite esa cifra específica para no arriesgar un dato impreciso. Además de dividendos, la empresa usa recompras de acciones y adquisiciones (M&A) como vías de asignación de capital, y en 2025 anunció la separación planeada de su negocio de Ortopedia (DePuy Synthes), una decisión estructural de asignación de capital y enfoque de cartera, no una operación de M&A o recompra tradicional."
+  },
+  "decisions": [
+    {
+      "decision": "Anuncio de la intención de separar el negocio de Ortopedia de MedTech como una entidad independiente (DePuy Synthes), anunciado junto con los resultados del tercer trimestre de 2025.",
+      "outcome": "Johnson & Johnson busca que la separación sea un spin-off libre de impuestos; la empresa estima que el proceso completo tomaría aproximadamente 18 a 24 meses, sujeto a aprobaciones regulatorias y del directorio.",
+      "uncertainty": "Al momento de esta investigación (noviembre 2026) la separación es una intención anunciada, no una transacción completada; la estructura final y el calendario podrían cambiar.",
+      "source_name": "Johnson & Johnson — 'Johnson & Johnson announces intent to separate its Orthopaedics business' (2025-10-14): https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-intent-to-separate-its-orthopaedics-business"
+    },
+    {
+      "decision": "Bajo el liderazgo de Duato, la empresa completó en 2023 la separación total del negocio de Consumer Health (Kenvue), concentrando a Johnson & Johnson exclusivamente en Innovative Medicine y MedTech.",
+      "outcome": "Kenvue opera hoy como compañía independiente y cotizada en bolsa; Johnson & Johnson ya no tiene participación operativa en marcas de consumo como Tylenol o Band-Aid.",
+      "uncertainty": "Ninguna relevante; esta separación ya está completada y es un hecho consumado, no un escenario futuro.",
+      "source_name": "Johnson & Johnson — 2024 Annual Report / 2025 10-K (describe la estructura de dos segmentos tras la separación de Consumer Health): https://www.sec.gov/Archives/edgar/data/200406/000020040625000038/jnj-20241229.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "La compensación del CEO Joaquin Duato incluye salario base, bonos de incentivo no-equity y una porción significativa en acciones/opciones de largo plazo, siguiendo la estructura típica de una empresa grande del S&P 500. No se pudo renderizar y verificar directamente, dentro del alcance acotado de esta investigación, el desglose línea por línea de la tabla de compensación resumida (Summary Compensation Table) del documento primario (proxy 2026, páginas citadas en su índice como ~82-85); la cifra total reportada aquí proviene de un reporte periodístico secundario (Becker's Spine) que cita esa tabla, no de una lectura directa del PDF.",
+    "compensation_verified": false,
+    "compensation_amount_usd": 32700000,
+    "compensation_period": "Año fiscal 2025 (compensación total reportada en el proxy de 2026)",
+    "source_name": "Reporte secundario citando el proxy de Johnson & Johnson de 2026 (DEF 14A, presentado 2026-03-11): Becker's Spine — 'Johnson & Johnson's 5 highest-earning executives in 2025': https://www.beckersspine.com/orthopedic/johnson-johnsons-5-highest-earning-executives-in-2025/ ; documento primario no verificado directamente: https://www.jnj.com/download/johnson-johnson-2026-proxy.pdf",
+    "source_document_date": "2026-03-11",
+    "source_accessed_at": "2026-11-18"
+  },
+  "watch": [
+    "Resultado final (o continuación indefinida) del litigio de talco: si surge algún nuevo intento de acuerdo global, cambia la reserva contable, o se resuelven juicios individuales de forma material.",
+    "Avance y estructura final de la separación del negocio de Ortopedia (DePuy Synthes) de MedTech, incluyendo aprobaciones regulatorias y calendario real frente al estimado de 18-24 meses.",
+    "Ritmo al que los nuevos productos de oncología e inmunología (Darzalex, Carvykti, Rybrevant/Lazcluze) logran compensar la caída de productos que pierden exclusividad de patente, como Stelara."
+  ]
+}

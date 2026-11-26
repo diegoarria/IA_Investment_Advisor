@@ -1,0 +1,49 @@
+{
+  "ticker": "WY",
+  "ceo": {
+    "name": "Devin W. Stockfish",
+    "role_explanation": "Stockfish es Presidente y CEO de Weyerhaeuser desde el 1 de enero de 2019, cuando sucedió a Doyle R. Simons tras un plan de sucesión anunciado con anticipación por la compañía. Antes de ser CEO lideraba el negocio de Timberlands, por lo que llegó al puesto con experiencia directa en el core de negocio forestal de la empresa, no desde finanzas o manufactura. Es el único miembro no independiente del consejo de administración.",
+    "since": "2019-01-01",
+    "source_name": "Weyerhaeuser 8-K sobre nombramiento de CEO (2018) y DEF 14A 2025 (SEC EDGAR, accession 0001140361-25-010318)",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025",
+    "source_name": "Weyerhaeuser investor relations — comunicados de dividendos 2025 y DEF 14A 2025 (SEC EDGAR, accession 0001140361-25-010318)",
+    "note": "Desde el cuarto trimestre de 2020, Weyerhaeuser usa un marco de 'dividendo base más suplemento variable': paga un dividendo base trimestral fijo y busca complementar con efectivo adicional —vía dividendo suplementario, recompra de acciones, o ambos— para alcanzar un retorno total a accionistas de entre 75% y 80% del Fondo Disponible para Distribución Ajustado (Adjusted FAD) anual, una medida no-GAAP basada en flujo de caja operativo menos capex. Esto refleja en parte la obligación fiscal de REIT de distribuir la mayor parte del ingreso imponible del negocio de timberland. Fuera del dividendo, la compañía también asigna capital a adquisiciones de tierra forestal (por ejemplo, ~84 mil acres en Alabama por $244 millones completados en 2024, parte de una meta de crecer el portafolio de timberland en $1,000 millones) y a inversión en manufactura (anuncio de $500 millones para una planta de TimberStrand en Arkansas). El 8 de mayo de 2025 el consejo autorizó un nuevo programa de recompra de acciones de hasta $1,000 millones tras completar el programa anterior.",
+    "dividend_per_share_quarterly": "$0.21 (dividendo base trimestral declarado en mayo, agosto y noviembre de 2025)"
+  },
+  "decisions": [
+    {
+      "decision": "Adquisición de aproximadamente 84 mil acres de timberland en Alabama por $244 millones, completada en 2024, dentro de una meta plurianual de crecer el portafolio de tierras forestales en $1,000 millones.",
+      "outcome": "Avance reportado de aproximadamente $775 millones hacia la meta de $1,000 millones de crecimiento del portafolio de timberland, según el DEF 14A 2025.",
+      "uncertainty": "No se verificó en este análisis si la meta de $1,000 millones se completó después de 2024, ni el desempeño financiero específico de esta adquisición por separado del resto del portafolio.",
+      "source_name": "Weyerhaeuser DEF 14A 2025 (SEC EDGAR, accession 0001140361-25-010318)"
+    },
+    {
+      "decision": "Autorización de un nuevo programa de recompra de acciones de hasta $1,000 millones, anunciado el 8 de mayo de 2025 tras completar el programa de recompra anterior.",
+      "outcome": "Programa vigente al momento de este análisis (según el último comunicado de dividendos revisado); no se verificó el monto efectivamente recomprado a la fecha.",
+      "uncertainty": "El ritmo y monto real de ejecución de la recompra no fue confirmado con una fuente primaria posterior en este análisis.",
+      "source_name": "Weyerhaeuser Company Declares Dividend on Common Shares, Completes Existing Share Repurchase Program and Authorizes New $1 Billion Share Repurchase Program (investor.weyerhaeuser.com, 2025-05-08)"
+    },
+    {
+      "decision": "Venta del aserradero de Princeton, Columbia Británica, por $85 millones, completada en septiembre de 2025, junto con dos adquisiciones por un total de $459 millones durante el tercer trimestre de 2025.",
+      "outcome": "Movimiento de portafolio reportado en los resultados del tercer trimestre de 2025; no se detallan en la fuente revisada los activos específicos adquiridos en las dos operaciones de $459 millones.",
+      "uncertainty": "No se identificó en las fuentes primarias revisadas la naturaleza exacta (ubicación, tipo de activo) de las dos adquisiciones de $459 millones mencionadas junto con la venta del aserradero.",
+      "source_name": "Weyerhaeuser Reports Third Quarter 2025 Results (SEC 8-K, exhibit 99.1, 2025-10-30)"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Según el DEF 14A 2025, la compensación del CEO y otros ejecutivos combina salario base, un Plan de Incentivo Anual (AIP) ligado a métricas financieras del año —Adjusted EBITDA para Timberlands y para Real Estate, Energy & Natural Resources, y RONA (retorno sobre activos netos) para Wood Products— más métricas de negocio controlables, y un componente de largo plazo basado en unidades de acciones por desempeño (performance share units) atadas al retorno total a accionistas relativo a 3 años frente a un grupo de comparación. La compañía declara que no tiene contratos de empleo ni bonos garantizados, que el comité de compensación puede usar discreción negativa para reducir el pago de incentivos en efectivo, y que exige al CEO mantener acciones por un valor de al menos 6 veces su salario base (3 veces para otros ejecutivos). No se encontró en las fuentes primarias revisadas el monto exacto en dólares de la compensación total del CEO para 2024 o 2025; fuentes secundarias (agregadores no primarios) mencionan cifras que no se pudieron verificar directamente contra la tabla de compensación resumida del proxy, por lo que se omiten aquí.",
+    "compensation_verified": false,
+    "compensation_period": "Año fiscal 2024 (estructura descrita en el DEF 14A presentado el 2025-03-26)",
+    "source_name": "Weyerhaeuser DEF 14A 2025 (SEC EDGAR, accession 0001140361-25-010318)",
+    "source_document_date": "2025-03-26",
+    "source_accessed_at": "2026-11-18"
+  },
+  "watch": [
+    "Si la meta plurianual de crecer el portafolio de timberland en $1,000 millones se completó o se amplió después de 2024.",
+    "Ritmo de ejecución del nuevo programa de recompra de acciones de hasta $1,000 millones autorizado en mayo de 2025.",
+    "Si se declara un dividendo suplementario variable en 2025-2026 bajo el marco 'base más variable', lo que indicaría un año de generación de caja más fuerte de lo típico."
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "ticker": "PCG",
+  "competitors": [
+    {
+      "segment": "Utilities eléctricas/gas reguladas de California",
+      "rivals": ["Edison International (matriz de Southern California Edison, SCE)", "Sempra (matriz de San Diego Gas & Electric, SDG&E)"],
+      "note": "Son las otras dos grandes utilities eléctricas reguladas de California, cada una con su propio territorio geográfico exclusivo autorizado por la CPUC; no compiten directamente por los mismos clientes que PG&E porque los territorios no se superponen, pero sí son comparables para evaluar riesgo regulatorio y de incendios forestales del sector en California.",
+      "source_name": "Conocimiento general del sector de utilities reguladas de California, no verificado contra un filing específico en esta investigación",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Gasto de endurecimiento de red / mitigación de incendios forestales en California",
+        "finding": "Las utilities eléctricas de California, incluyendo PG&E, han incrementado de forma sostenida su gasto de capital en programas de mitigación de riesgo de incendios forestales (soterramiento de líneas, postes reforzados, cables cubiertos, apagones preventivos) desde la creación del Wildfire Fund bajo AB 1054 en 2019, reforzado más recientemente por SB 254 en 2025.",
+        "figure_note": "PG&E reportó haber completado 334 millas de líneas soterradas y 207 millas de postes reforzados/cables cubiertos durante 2025, con más de 1,210 millas acumuladas de soterramiento desde 2021, y una meta de superar 1,900 millas soterradas y 2,000 millas de postes reforzados/cables cubiertos para fines de 2027.",
+        "source_document_date": "2026-04-23",
+        "source_accessed_at": "2026-11-19",
+        "confidence": "media"
+      }
+    ],
+    "distinction_note": "El gasto de endurecimiento de red es una respuesta regulatoria/de seguridad obligatoria, no necesariamente una señal de crecimiento del mercado de electricidad en sí; esta investigación no cuantificó por separado el crecimiento de la demanda eléctrica subyacente en California (por ejemplo, por centros de datos de IA) frente al gasto específico de mitigación de incendios."
+  },
+  "competitive_strength": [
+    {
+      "rival": "Edison International (Southern California Edison)",
+      "evidence": "Ambas compañías son utilities reguladas de California sujetas al mismo marco de responsabilidad por incendios forestales (AB 1054 / Wildfire Fund / SB 254) y ambas han enfrentado litigios relacionados con incendios atribuidos a su equipo (por ejemplo, SCE con los incendios de Los Ángeles de enero de 2025, según cobertura periodística ampliamente difundida). PG&E tiene el historial de responsabilidad civil más severo y documentado del grupo, al haber sido la única de las tres en declararse en bancarrota por esta causa (enero de 2019-2020).",
+      "caveat": "Esta investigación no comparó en detalle las cifras de gasto de mitigación de incendios, calificación crediticia relativa, ni el estado de litigios actuales de Edison International; se señala la comparación cualitativa de historial, no una cuantificación financiera directa.",
+      "source_name": "No verificado con un filing específico de Edison International en esta investigación; basado en conocimiento general de cobertura periodística del sector",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Creación y evolución del marco legal de responsabilidad por incendios forestales en California: la ley AB 1054 (2019) creó el Wildfire Fund que ayuda a cubrir parte de la responsabilidad civil de las utilities participantes a cambio de certificaciones de seguridad y planes de mitigación; la ley SB 254 (2025) añadió una 'Continuation Account' al fondo y nuevos requisitos de financiamiento (incluyendo emisión de deuda por parte de las utilities para mitigación de incendios).",
+      "what_it_means": "Este marco busca dar más previsibilidad financiera a las utilities de California frente a reclamos por incendios catastróficos, pero no elimina el riesgo de responsabilidad: el límite de desaprobación de costos (disallowance cap) deja de aplicar en casos de 'desprecio consciente o deliberado' o certificación de seguridad vencida, según el propio 10-K de PG&E.",
+      "effect_on_company": "PG&E participa en el Wildfire Fund y depende de mantener su certificación de seguridad vigente; la compañía declara públicamente que busca una 'solución duradera' sobre este marco regulatorio, lo que sugiere que considera el esquema actual insuficiente o sujeto a cambio.",
+      "is_prediction": false,
+      "source_name": "PG&E Corporation / Pacific Gas and Electric Company, Form 10-K año fiscal 2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1004980/000100498026000009/pcg-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Aumento de la demanda eléctrica proyectada en California vinculado a centros de datos de inteligencia artificial, mencionado públicamente por la propia CEO de PG&E como un factor que podría presionar a la baja los precios de la red si se gestiona bien, pero que compite por capital con las necesidades de mitigación de incendios.",
+      "what_it_means": "Si la demanda de centros de datos crece como se proyecta, podría ayudar a distribuir costos fijos de la red entre más consumo, pero la propia Poppe advirtió públicamente que la falta de una reforma duradera de responsabilidad por incendios complica la capacidad de la utility de financiar la infraestructura necesaria para ese crecimiento.",
+      "effect_on_company": "Es una oportunidad de crecimiento de demanda condicionada a que se resuelva favorablemente la incertidumbre regulatoria sobre responsabilidad por incendios; no es un resultado garantizado.",
+      "is_prediction": true,
+      "source_name": "Bloomberg / Stocktwits, cobertura de comentarios de Patti Poppe sobre demanda de centros de datos de IA y reforma de responsabilidad por incendios: https://stocktwits.com/news-articles/Markets/Equity/pg-and-e-ceo-says-ai-data-centers-are-boosting-california-s-power-demand-but-wildfire-liability-reform-remains-a-real-challenge/cZMF9ELRBhw",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Evolución de litigios por incendios forestales contra Edison International (SCE) y comparación con el historial de PG&E.",
+    "Implementación práctica de SB 254 y cualquier cambio adicional al marco de responsabilidad por incendios en California."
+  ]
+}

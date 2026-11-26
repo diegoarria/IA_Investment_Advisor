@@ -1,0 +1,41 @@
+{
+  "ticker": "HOOD",
+  "ceo": {
+    "name": "Vladimir Tenev",
+    "role_explanation": "Vladimir (Vlad) Tenev es cofundador, presidente del directorio (Chair) y director general (CEO) de Robinhood Markets. Dirige la estrategia general de la compañía, incluyendo la expansión hacia nuevos negocios como criptomonedas, mercados de predicción y servicios financieros internacionales.",
+    "since": "Cofundador en 2013; ha sido director desde 2013 y es Chair y CEO según el proxy statement (DEF 14A) más reciente, presentado el 22 de abril de 2026.",
+    "source_name": "Robinhood Markets, Inc. Proxy Statement 2026 (DEF 14A, SEC EDGAR, presentado 2026-04-22): https://www.sec.gov/Archives/edgar/data/0001783879/000178387926000053/hood-20260422.htm",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025",
+    "source_name": "Robinhood Markets, Inc. Proxy Statement 2026 (DEF 14A, SEC EDGAR, presentado 2026-04-22): https://www.sec.gov/Archives/edgar/data/0001783879/000178387926000053/hood-20260422.htm ; Robinhood Reports Third Quarter 2025 Results (comunicado de resultados, 2025-11-05): https://www.nasdaq.com/press-release/robinhood-reports-third-quarter-2025-results-2025-11-05",
+    "note": "Robinhood no paga dividendo. La compañía ha priorizado reinvertir capital en el crecimiento del negocio (desarrollo de producto, expansión internacional, nuevas líneas de negocio) y en adquisiciones: en 2025 completó la compra del exchange de criptomonedas Bitstamp y, según el comunicado de resultados del tercer trimestre de 2025, tenía pendiente la adquisición de WonderFi (otra plataforma relacionada con criptomonedas), además de haber lanzado mercados de predicción como nueva línea de negocio. No se encontró en las fuentes consultadas un programa de recompra de acciones específico para 2025 con montos verificados, por lo que ese dato se omite en lugar de asumirlo."
+  },
+  "decisions": [
+    {
+      "decision": "Adquisición del exchange de criptomonedas Bitstamp, integrada como línea de negocio propia durante 2025.",
+      "outcome": "Según el comunicado de resultados del tercer trimestre de 2025, Bitstamp generó aproximadamente $40 mil millones en volumen nocional de operaciones de cripto en el trimestre, y la compañía estima que el negocio genera ingreso anualizado de $100 millones o más.",
+      "uncertainty": "No se verificó en esta investigación el precio de adquisición pagado por Bitstamp ni el retorno financiero neto de la operación frente a ese costo; solo se confirmó la cifra de volumen e ingreso anualizado reportada por la propia compañía.",
+      "source_name": "Robinhood Reports Third Quarter 2025 Results (comunicado de resultados, 2025-11-05): https://www.nasdaq.com/press-release/robinhood-reports-third-quarter-2025-results-2025-11-05"
+    },
+    {
+      "decision": "Transición planeada en el liderazgo financiero: el CFO Jason Warnick anunció su retiro, dejará el cargo de CFO en el primer trimestre de 2026 (permaneciendo como asesor estratégico hasta el 1 de septiembre de 2026), y la compañía indicó que nombrará a Shiv Verma, ejecutivo de finanzas de larga trayectoria en Robinhood, como su sucesor.",
+      "outcome": "Es un cambio anunciado pero todavía no completado al momento de esta investigación (noviembre de 2026); no hay resultado posterior a la transición que evaluar todavía.",
+      "uncertainty": "No se puede evaluar el desempeño del nuevo CFO en el cargo porque la transición formal ocurre en 2026, posterior o simultánea a la fecha de esta investigación.",
+      "source_name": "Robinhood Reports Third Quarter 2025 Results (comunicado de resultados, 2025-11-05): https://www.nasdaq.com/press-release/robinhood-reports-third-quarter-2025-results-2025-11-05"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Según el proxy statement (DEF 14A) presentado el 22 de abril de 2026, Tenev mantuvo un 'salario base modesto' sin cambios y no recibió nuevas concesiones de acciones (equity grants) durante 2025. El documento indica que el comité de compensación no asigna un peso fijo a cada elemento de la remuneración, y que Tenev, a diferencia de otros ejecutivos, no participa en el programa de incentivo en efectivo anual (cuyas métricas para otros ejecutivos incluyen ingresos netos totales, ingreso neto ajustado, depósitos netos, crecimiento de suscriptores Gold y cuentas internacionales netas financiadas). No fue posible extraer de las secciones consultadas del documento la Tabla de Compensación Resumida (Summary Compensation Table) con el monto total en dólares de la compensación de Tenev para 2025, ni la razón de pago del CEO (CEO Pay Ratio); esas cifras específicas se omiten en lugar de inventarse.",
+    "compensation_verified": false,
+    "source_name": "Robinhood Markets, Inc. Proxy Statement 2026 (DEF 14A, SEC EDGAR, presentado 2026-04-22): https://www.sec.gov/Archives/edgar/data/0001783879/000178387926000053/hood-20260422.htm",
+    "source_document_date": "2026-04-22",
+    "source_accessed_at": "2026-11-18"
+  },
+  "watch": [
+    "Finalización de la transición de CFO (salida de Jason Warnick y asunción de Shiv Verma) durante 2026.",
+    "Si Tenev vuelve a recibir nuevas concesiones de acciones (equity grants) en futuros proxy statements, tras no recibir ninguna en 2025.",
+    "Avance de la adquisición pendiente de WonderFi y su integración junto con Bitstamp dentro del negocio de criptomonedas."
+  ]
+}

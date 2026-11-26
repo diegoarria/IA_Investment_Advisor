@@ -13,7 +13,10 @@
       "source_name": "Comunicado de resultados Q4/año completo 2025 de Amazon (5-feb-2026); cifras de AWS vía cobertura secundaria, no verificadas directamente contra el 10-K",
       "source_document_date": "2026-02-05",
       "source_accessed_at": "2026-11-17",
-      "confidence": "media"
+      "confidence": "media",
+      "explanation_en": "AWS is the leading cloud-infrastructure provider by revenue — its scale lets it offer a broader catalog of services and maintain long-duration agreements with large enterprise customers, which creates real switching costs for those customers.",
+      "evidence_en": "AWS revenue grew 20% year-over-year in 2025, reaching $128,700 million, with a reported operating margin of approximately 35.4% — substantially higher than the retail business's margin.",
+      "weakening_factors_en": "Amazon announced a $200,000 million capex plan for 2026, mostly directed at AWS, which pressures near-term margin and cash flow while that infrastructure is being built."
     },
     {
       "type": "network_effect",
@@ -23,7 +26,10 @@
       "source_name": "Interpretación propia basada en la estructura de segmentos reportada por Amazon (Norteamérica/Internacional/AWS)",
       "source_document_date": "2026-02-05",
       "source_accessed_at": "2026-11-17",
-      "confidence": "media"
+      "confidence": "media",
+      "explanation_en": "Amazon's network of distribution and logistics centers, combined with Prime membership, creates a self-reinforcing loop: more Prime members generate more order volume, which justifies more investment in logistics infrastructure, which in turn makes delivery faster and more attractive to new members.",
+      "evidence_en": "Amazon maintains a dominant e-commerce presence in the United States, sustained by a proprietary logistics network built over more than a decade.",
+      "weakening_factors_en": "The retail business itself maintains structurally low margins — the company's profitability depends heavily on AWS and, to a lesser extent, on the advertising business, not on e-commerce on its own."
     }
   ],
   "risks": [
@@ -37,7 +43,11 @@
       "source_name": "Comunicado de resultados Q4/año completo 2025 de Amazon (5-feb-2026): guía de capex 2026 de ~$200,000 millones comunicada en la llamada de resultados — vía cobertura secundaria convergente (Futurum Group, MarketBeat, Global Data Center Hub), no verificada directamente contra el documento SEC",
       "source_document_date": "2026-02-05",
       "source_accessed_at": "2026-11-17",
-      "confidence": "media"
+      "confidence": "media",
+      "explanation_en": "Amazon announced a capital-expenditure (capex) plan of approximately $200,000 million for 2026, directed mainly at AWS, which financial coverage itself describes as a real near-term pressure on margin and cash flow.",
+      "evidence_en": "The announcement of the $200,000 million 2026 capex plan caused a real 11% drop in Amazon's stock after the announcement, per financial coverage at the time.",
+      "watch_indicator_en": "Whether AWS revenue growth in 2026 keeps pace with this investment, and how the company's consolidated operating margin evolves during the year.",
+      "uncertainty_en": "This round did not verify the full detail of the capex plan against a primary source (official release or 10-K) — it relies on secondary financial coverage of the announcement."
     },
     {
       "category": "regulacion",
@@ -49,7 +59,11 @@
       "source_name": "Demanda FTC v. Amazon.com, presentada el 26-sep-2023 en el Distrito Oeste de Washington (hecho público, expediente judicial) — estado procesal actual no verificado en esta ronda",
       "source_document_date": "2023-09-26",
       "source_accessed_at": "2026-11-17",
-      "confidence": "media"
+      "confidence": "media",
+      "explanation_en": "Amazon faces an active antitrust lawsuit from the U.S. Federal Trade Commission (FTC), filed in 2023, alleging that the company uses its dominant position to harm third-party sellers and consumers.",
+      "evidence_en": "The FTC's lawsuit against Amazon is a public, widely documented fact since it was filed in 2023 — this round of research did not verify the case's most recent procedural status (whether it remains active, was resolved, or has a trial date).",
+      "watch_indicator_en": "Any procedural update on the FTC's case against Amazon — trial date, resolution, or appeal.",
+      "uncertainty_en": "This round did not confirm the exact current status of the litigation (November 2026) — it requires further verification before being presented in more detail."
     },
     {
       "category": "ejecucion_operativa",
@@ -61,7 +75,18 @@
       "source_name": "Cobertura pública ampliamente documentada de esfuerzos de sindicalización en centros de Amazon (no verificada con una fuente primaria específica en esta ronda)",
       "source_document_date": null,
       "source_accessed_at": "2026-11-17",
-      "confidence": "baja"
+      "confidence": "baja",
+      "explanation_en": "Amazon has faced real unionization efforts at several of its U.S. distribution centers in recent years, representing a potential risk of higher labor costs or operational disruptions if these efforts expand.",
+      "evidence_en": "Unionization efforts at Amazon distribution centers (for example, in Staten Island) are public facts widely documented in recent years.",
+      "watch_indicator_en": "Expansion or outcome of new unionization efforts at additional distribution centers.",
+      "uncertainty_en": "This round did not quantify the actual financial impact (if any) of these efforts on Amazon's operating costs."
     }
-  ]
+  ],
+  "sells_summary": "Amazon gana dinero en tres segmentos: venta minorista en Norteamérica, venta minorista internacional, y Amazon Web Services (AWS), su negocio de cómputo en la nube. El retail genera la mayoría de los ingresos, pero AWS es consistentemente el segmento más rentable, con márgenes operativos mucho más altos que el comercio electrónico.",
+  "customers_summary": "Compradores minoristas en línea en Norteamérica e internacionalmente, y empresas que pagan por cómputo en la nube a través de AWS.",
+  "moat_summary": "AWS es el líder de infraestructura en la nube por ingresos (creció 20% a $128,700 millones en 2025, con 35.4% de margen operativo), con acuerdos de larga duración que generan costos reales de cambio para clientes empresariales. Por separado, la red logística de Amazon y la membresía Prime se refuerzan mutuamente: más miembros generan más volumen, lo que justifica más inversión en entregas rápidas, atrayendo más miembros.",
+  "sells_summary_en": "Amazon makes money across three segments: North America retail, international retail, and Amazon Web Services (AWS), its cloud-computing business. Retail generates most of the revenue, but AWS is consistently the most profitable segment, with much higher operating margins than e-commerce.",
+  "customers_summary_en": "Online retail shoppers in North America and internationally, and businesses that pay for cloud computing through AWS.",
+  "moat_summary_en": "AWS is the revenue leader in cloud infrastructure (grew 20% to $128.7 billion in 2025, with a 35.4% operating margin), with long-duration agreements that create real switching costs for enterprise customers. Separately, Amazon's logistics network and Prime membership reinforce each other: more members generate more volume, which justifies more investment in fast delivery, attracting more members.",
+  "business_model_summary_en": "Amazon makes money in three main ways, reported as separate segments: North America retail, International retail, and Amazon Web Services (AWS) — its cloud-computing business. Although retail generates most of total revenue, AWS is consistently the most profitable segment, with much higher operating margins than retail. In calendar year 2025 (Amazon doesn’t use a separate fiscal year), total net sales grew 12% to $716,900 million, with net income of $77,700 million."
 }

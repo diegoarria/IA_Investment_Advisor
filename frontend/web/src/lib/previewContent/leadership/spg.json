@@ -1,0 +1,42 @@
+{
+  "ticker": "SPG",
+  "ceo": {
+    "name": "Eli Simon",
+    "role_explanation": "Es el director ejecutivo (CEO) y presidente de Simon Property Group, el puesto de mayor responsabilidad en la compañía, y además continúa como director de operaciones (COO), cargo que ya ocupaba antes de convertirse en CEO. Fue nombrado CEO por el Consejo de Administración el 23 de marzo de 2026, un día después del fallecimiento de su padre, David Simon, quien había sido CEO de la compañía desde 1995 (la empresa salió a bolsa en 1993) hasta su muerte el 22 de marzo de 2026. Antes de ser COO (cargo al que fue elevado el 6 de agosto de 2025), Eli Simon se desempeñaba como director de inversiones (Chief Investment Officer) de la compañía.",
+    "since": "2026-03-23",
+    "source_name": "Simon Property Group - Circular de poder (DEF 14A), SEC EDGAR, presentada 2026-04-01",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año completo, bajo el liderazgo de David Simon, CEO durante todo el año fiscal)",
+    "source_name": "Simon Property Group - Circular de poder (DEF 14A), SEC EDGAR, presentada 2026-04-01",
+    "note": "En el año fiscal 2025, Simon devolvió 3,500 millones de dólares a los accionistas, de los cuales 3,230 millones de dólares fueron dividendos en efectivo y 227 millones de dólares fueron recompras de acciones (verificado con la circular de poder de 2026, que cita estos logros como parte de la evaluación de desempeño del entonces CEO David Simon). La empresa generó 4,812 millones de dólares de Real Estate FFO (12.73 dólares por acción diluida), un aumento de 4.0% frente a 2024. Por su naturaleza de REIT, Simon está obligada por ley a distribuir al menos el 90% de su ingreso gravable como dividendos para mantener su estatus fiscal especial, lo que explica por qué el dividendo es la forma principal en que devuelve capital, muy por encima de las recompras de acciones en magnitud. El Consejo de Administración autorizó además, el 5 de febrero de 2026, un nuevo programa de recompra de acciones de hasta 2,000 millones de dólares vigente hasta el 29 de febrero de 2028, que sustituyó a un programa anterior de también 2,000 millones de dólares. No se investigó en esta pasada si las prioridades de asignación de capital han cambiado desde que Eli Simon asumió como CEO en marzo de 2026, dado que los datos financieros más recientes y detallados disponibles (circular de poder y 10-K) corresponden al año fiscal 2025, anterior al cambio de CEO."
+  },
+  "decisions": [
+    {
+      "decision": "Completar, el 31 de octubre de 2025, la adquisición del 12% restante de The Taubman Realty Group (TRG) que Simon no poseía previamente, quedándose con el 100% de esa cartera de centros comerciales de alta gama tras haber mantenido una participación del 88% desde una adquisición anterior.",
+      "outcome": "Esta operación generó una ganancia contable única de 2,887 millones de dólares relacionada con la revaluación de la participación previamente mantenida, lo que infló la utilidad neta contable de 2025 (5,364 millones de dólares) muy por encima del Real Estate FFO del mismo año (4,812 millones de dólares); es importante no confundir esa ganancia única con una mejora recurrente de la rentabilidad del negocio.",
+      "uncertainty": "No se investigó en esta pasada el precio exacto pagado por ese 12% restante ni los términos financieros detallados de la operación.",
+      "source_name": "Simon Property Group - Form 10-K año fiscal 2025, SEC EDGAR, presentado 2026-02-25"
+    },
+    {
+      "decision": "Mantener el salario base del CEO sin cambios desde 2011 (1,250,000 dólares anuales para David Simon en 2025) mientras se otorgaban incrementos moderados a otros ejecutivos (por ejemplo, un aumento de 25,000 dólares al CFO Brian McDade en marzo de 2025), y vincular la mayor parte de la compensación de incentivos a métricas objetivas de desempeño como el Real Estate FFO por acción.",
+      "outcome": "El Comité de Compensación otorgó en 2025 solo el 49.63% del fondo disponible del programa de incentivo anual en efectivo (ACI), por debajo del máximo posible, lo que la compañía describe como una práctica conservadora de asignación de bonos vinculada a resultados medibles.",
+      "uncertainty": "No se verificó en esta investigación el detalle completo de la fórmula de cálculo del fondo de incentivos ni los umbrales exactos de FFO establecidos para 2025.",
+      "source_name": "Simon Property Group - Circular de poder (DEF 14A), SEC EDGAR, presentada 2026-04-01"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "La cifra de compensación total verificable de forma literal en la Tabla de Compensación Resumida (Summary Compensation Table) más reciente corresponde a David Simon, quien fue CEO durante todo el año fiscal 2025 (falleció el 22 de marzo de 2026, después del cierre de ese año fiscal). La circular de poder de 2026 indica textualmente: 'The total annual compensation of our CEO during 2025, as reported in the Total column of the 2025 Summary Compensation Table, was $11,663,678.' Esta cifra corresponde a David Simon como CEO durante el año fiscal 2025, NO al CEO actual, Eli Simon, quien asumió el cargo el 23 de marzo de 2026 y cuya compensación como CEO todavía no ha sido reportada en una Tabla de Compensación Resumida (la próxima circular de poder, esperada en 2027, debería cubrir su primer año completo como CEO). Por esta razón se marca como no verificada la compensación del CEO actual.",
+    "compensation_verified": false,
+    "compensation_period": "no disponible — la cifra literal encontrada ($11,663,678) corresponde al CEO anterior (David Simon) por el año fiscal 2025, no al CEO actual (Eli Simon)",
+    "source_name": "Simon Property Group - Circular de poder (DEF 14A), SEC EDGAR, presentada 2026-04-01",
+    "source_document_date": "2026-04-01",
+    "source_accessed_at": "2026-11-23"
+  },
+  "watch": [
+    "Si la estrategia de asignación de capital (priorizar el dividendo obligatorio del REIT, deuda y recompras moderadas) se mantiene sin cambios bajo el liderazgo de Eli Simon.",
+    "La próxima circular de poder (DEF 14A), esperada en 2027, para confirmar con una fuente primaria la compensación exacta de Eli Simon como CEO durante su primer año completo en el cargo.",
+    "Posibles cambios adicionales en el equipo directivo tras la transición de liderazgo de marzo de 2026."
+  ]
+}

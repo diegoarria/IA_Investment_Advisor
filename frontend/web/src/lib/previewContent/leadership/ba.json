@@ -1,0 +1,49 @@
+{
+  "ticker": "BA",
+  "ceo": {
+    "name": "Kelly Ortberg",
+    "role_explanation": "Robert 'Kelly' Ortberg es presidente y director general (CEO) de Boeing. Llegó al puesto en un momento de crisis de calidad y producción para la compañía (tras el incidente del tapón de puerta del 737-9 de enero de 2024) con el mandato declarado de estabilizar la calidad, la producción y la relación con la FAA.",
+    "since": "Agosto de 2024",
+    "source_name": "Boeing DEF 14A 2026 (proxy statement, SEC EDGAR, presentado 2026-03-06): https://www.sec.gov/Archives/edgar/data/12927/000119312526096787/d39411ddef14a.htm",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025",
+    "source_name": "Boeing DEF 14A 2026 (SEC EDGAR, presentado 2026-03-06): https://www.sec.gov/Archives/edgar/data/12927/000119312526096787/d39411ddef14a.htm ; Boeing 10-K FY2025 (SEC EDGAR, presentado 2026-01-30): https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+    "note": "Boeing no ha pagado un dividendo sobre sus acciones comunes desde marzo de 2020, y mantiene una obligación de dividendo preferente (acción Serie A, 6.00%, aproximadamente $345 millones al año cuando se declara) que debe cubrirse antes de cualquier dividendo común. El proxy 2026 describe la prioridad de asignación de capital durante 2025 como 'salvaguardar la liquidez y la calificación crediticia de grado de inversión de la compañía', lo que incluyó un aumento de capital accionario de $24,300 millones (mencionado en el proxy como supervisado por el Comité de Finanzas), la venta de partes del negocio de soluciones de aviación digital para fortalecer el balance, y el pago de parte de la deuda de Spirit AeroSystems al cerrar su adquisición. El gasto de capital (capex) se orienta a recuperar las tasas de producción del 737 y el 787 bajo la supervisión de la FAA, antes que a expansión no esencial; no se encontró en las fuentes consultadas un monto específico de capex para 2025, por lo que se omite en lugar de inventarse."
+  },
+  "decisions": [
+    {
+      "decision": "Finalización de la adquisición de Spirit AeroSystems (proveedor estructural de fuselajes) durante 2025.",
+      "outcome": "Boeing reinternalizó la fabricación de estructuras de fuselaje con el objetivo declarado de mejorar el control de calidad, y pagó parte de la deuda de Spirit al cierre de la operación.",
+      "uncertainty": "Los extractos del proxy 2026 revisados no detallan el monto total pagado por la adquisición ni los resultados de integración obtenidos hasta ahora; esa evaluación de resultado operativo queda pendiente de verificación en fuentes futuras.",
+      "source_name": "Boeing DEF 14A 2026 (SEC EDGAR, presentado 2026-03-06): https://www.sec.gov/Archives/edgar/data/12927/000119312526096787/d39411ddef14a.htm"
+    },
+    {
+      "decision": "Venta de partes del negocio de soluciones de aviación digital (que incluye activos relacionados con Jeppesen) durante 2025.",
+      "outcome": "Según el proxy 2026, la venta buscó 'fortalecer el balance y priorizar la calificación crediticia de grado de inversión' de la compañía.",
+      "uncertainty": "No se identificó en los extractos consultados el monto de la transacción ni el comprador específico; se omite esa cifra en lugar de inventarla.",
+      "source_name": "Boeing DEF 14A 2026 (SEC EDGAR, presentado 2026-03-06): https://www.sec.gov/Archives/edgar/data/12927/000119312526096787/d39411ddef14a.htm"
+    },
+    {
+      "decision": "Venta de HRL Laboratories, reportada dentro de los resultados del tercer trimestre de 2026 del segmento de Defensa, Espacio y Seguridad.",
+      "outcome": "La operación generó una ganancia de $252 millones reconocida en los resultados operativos de ese segmento en el trimestre.",
+      "uncertainty": "No aplica evaluación adicional de resultado: la ganancia ya está confirmada en el comunicado de resultados; no se verificaron los términos completos de la venta más allá de la cifra de ganancia reportada.",
+      "source_name": "Boeing Reports Third Quarter Results (comunicado de resultados, 2026-10-27): https://investors.boeing.com/investors/news/press-release-details/2026/Boeing-Reports-Third-Quarter-Results/default.aspx"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Boeing introdujo en 2025 un único 'One Company Score' (puntaje empresarial único) que determina el pago del incentivo anual tanto para ejecutivos como para más de 100,000 empleados, con el objetivo declarado de alinear a toda la organización alrededor de las mismas prioridades. El proxy 2026 indica que la compensación ejecutiva está 'directamente vinculada' a los compromisos de la compañía con seguridad, calidad, integridad y sostenibilidad, e 'incorpora métricas específicas y medibles relacionadas con seguridad y calidad', definidas con participación conjunta del Comité de Seguridad Aeroespacial y el Comité de Compensación del directorio. La política de recuperación de compensación (clawback) cubre explícitamente conductas que 'hayan comprometido la seguridad de los productos o servicios' de la compañía. Para 2025, el objetivo total de compensación (target) de Ortberg fue de $22,000,000 (salario base de $1,500,000; incentivo anual objetivo de $3,000,000, equivalente a 200% del salario; e incentivo de largo plazo objetivo de $17,500,000), con aproximadamente 93% de su paga objetivo clasificada como variable. Cobertura periodística de ese mismo proxy (Reuters, vía republicación de tuoitre.vn) reporta que la compensación real pagada a Ortberg por 2025 fue de aproximadamente $9,400,000 (salario de $1.5 millones, incentivo de $3.9 millones y acciones consolidadas por $3.9 millones, más $650,000 en otros beneficios), una cifra menor al objetivo de $22 millones; esta investigación no confirmó esos montos reales directamente contra la Tabla de Compensación Resumida (Summary Compensation Table) del proxy, por lo que se marca con confianza media y se distingue explícitamente de las cifras objetivo, que sí se verificaron en la fuente primaria.",
+    "compensation_verified": true,
+    "compensation_amount_usd": 22000000,
+    "compensation_period": "2025 (compensación OBJETIVO, no real pagada): salario + incentivo anual objetivo + incentivo de largo plazo objetivo",
+    "source_name": "Boeing DEF 14A 2026 (SEC EDGAR, presentado 2026-03-06): https://www.sec.gov/Archives/edgar/data/12927/000119312526096787/d39411ddef14a.htm",
+    "source_document_date": "2026-03-06",
+    "source_accessed_at": "2026-11-18"
+  },
+  "watch": [
+    "Resultados de integración de Spirit AeroSystems en los próximos trimestres, incluyendo si mejoran los indicadores de calidad citados como motivo de la adquisición.",
+    "Progreso de la tasa de producción del 737 hacia 47 unidades por mes bajo aprobación continua de la FAA.",
+    "Evolución de la deuda total (~$54,100 millones a diciembre de 2025) y de la calificación crediticia de grado de inversión."
+  ]
+}

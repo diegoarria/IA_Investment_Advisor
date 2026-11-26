@@ -1,0 +1,43 @@
+{
+  "ticker": "UPS",
+  "ceo": {
+    "name": "Carol B. Tomé",
+    "role_explanation": "Es la directora ejecutiva (CEO) de UPS. Es responsable de la estrategia general de la empresa, incluyendo las decisiones de reestructuración de la red, los cierres de instalaciones y la decisión declarada por la propia UPS de reducir el volumen de paquetes de su cliente más grande para mejorar la rentabilidad.",
+    "since": "2020-10",
+    "source_name": "UPS DEF 14A 2026 Proxy Statement (SEC): https://www.sec.gov/Archives/edgar/data/1090727/000162828026019856/ups-20260319.htm",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2024",
+    "source_name": "UPS Releases 4Q 2024 Earnings (Exhibit 99.1, SEC Form 8-K): https://sec.gov/Archives/edgar/data/0001090727/000109072725000004/exhibit991-earningspressre.htm",
+    "note": "UPS reparte parte de sus ganancias a los accionistas mediante un dividendo en efectivo y recompras de acciones, mientras también invierte en automatización de sus centros de clasificación y en su red de transporte. Al mismo tiempo, en 2024 y 2025 la empresa destinó dinero a costos de reestructuración (indemnizaciones, cierre de edificios, servicios profesionales) relacionados con los programas 'Fit to Serve' y 'Efficiency Reimagined', lo cual reduce temporalmente la ganancia disponible mientras la empresa busca ser más eficiente. No se verificó en esta investigación la cifra exacta de recompras de acciones o dividendos pagados en el año más reciente; esa cifra específica no fue confirmada con una fuente primaria dentro del alcance de esta revisión."
+  },
+  "decisions": [
+    {
+      "decision": "Acuerdo preliminar anunciado en enero de 2025 para reducir en más de 50% el volumen de paquetes de su cliente más grande (identificado en reportes de prensa como Amazon) para la segunda mitad de 2026, explicado por la propia empresa como una forma de dejar de entregar volumen de bajo margen que diluía la rentabilidad del negocio doméstico en EE.UU.",
+      "outcome": "En el tercer trimestre de 2025, el volumen de ese cliente ya había caído 21.2% año contra año, y UPS reportó un margen de ingreso por pieza en EE.UU. 9.8% más alto, que la empresa atribuyó a sus esfuerzos de 'calidad de ingresos' (priorizar envíos más rentables sobre el volumen total).",
+      "uncertainty": "Todavía no se ha llegado a la fecha límite de la meta (segunda mitad de 2026), por lo que no se puede confirmar si el objetivo de reducción de más de 50% se cumplirá como fue anunciado, ni si la rentabilidad mejorará en la magnitud que la empresa espera.",
+      "source_name": "UPS Releases 4Q 2024 Earnings (Exhibit 99.1, SEC Form 8-K): https://sec.gov/Archives/edgar/data/0001090727/000109072725000004/exhibit991-earningspressre.htm"
+    },
+    {
+      "decision": "Programa de reestructuración 'Fit to Serve' (2024), que redujo aproximadamente 12,000 puestos de trabajo gerenciales y de contratistas durante el año.",
+      "outcome": "UPS incorporó este programa como parte de su esfuerzo de reducción de costos; el comunicado de resultados no detalla el ahorro específico atribuible solo a este programa frente al programa más amplio 'Efficiency Reimagined'.",
+      "uncertainty": "No se verificó el ahorro en dólares específico de este programa en particular, separado de otras iniciativas de eficiencia anunciadas en el mismo periodo.",
+      "source_name": "UPS Releases 4Q 2024 Earnings (Exhibit 99.1, SEC Form 8-K): https://sec.gov/Archives/edgar/data/0001090727/000109072725000004/exhibit991-earningspressre.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "La compensación de Carol Tomé está mayormente ligada a resultados financieros de la empresa, no a un salario fijo. Según la propia UPS, el 94% de su compensación objetivo está 'en riesgo', es decir, depende de que la empresa cumpla metas específicas. El bono anual (MIP) se basa en tres métricas: ingresos consolidados, ganancia operativa ajustada (no-GAAP) y porcentaje de servicio comprometido cumplido a tiempo; en 2025 se pagó al 75% de la meta porque UPS no alcanzó del todo sus objetivos de ingresos y ganancia operativa. Los premios de largo plazo en acciones (LTIP) dependen del crecimiento de ingresos ajustados a tres años y del retorno sobre el capital invertido (ROIC) ajustado, con un ajuste adicional según qué tan bien se compare el rendimiento de la acción de UPS frente al S&P 500.",
+    "compensation_verified": true,
+    "compensation_amount_usd": 22878788,
+    "compensation_period": "Año fiscal 2025",
+    "source_name": "UPS DEF 14A 2026 Proxy Statement, Summary Compensation Table (SEC): https://www.sec.gov/Archives/edgar/data/1090727/000162828026019856/ups-20260319.htm",
+    "source_document_date": "2026-03-19",
+    "source_accessed_at": "2026-11-19"
+  },
+  "watch": [
+    "Si el volumen del cliente más grande de UPS (reducción iniciada en 2024-2025) realmente llega a caer más de 50% para la segunda mitad de 2026 como fue anunciado, y qué efecto tiene eso en los ingresos totales.",
+    "Si los programas de reestructuración ('Fit to Serve' y 'Efficiency Reimagined') logran el ahorro anual de aproximadamente 1,000 millones de dólares que la empresa se propuso.",
+    "El estado del contrato laboral con los Teamsters, vigente hasta julio de 2028, y cualquier señal temprana de tensión antes de su renegociación."
+  ]
+}

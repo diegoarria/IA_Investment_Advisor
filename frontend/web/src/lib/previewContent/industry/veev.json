@@ -1,0 +1,69 @@
+{
+  "ticker": "VEEV",
+  "competitors": [
+    {
+      "segment": "Software CRM (gestión de relación con médicos y fuerza de ventas) para ciencias de la vida",
+      "rivals": ["Salesforce (CRM propio para ciencias de la vida)", "IQVIA (licenció un producto CRM a Salesforce)"],
+      "note": "Veeva CRM se construyó históricamente sobre la plataforma de Salesforce; ahora Veeva migra a su propia plataforma Vault CRM mientras Salesforce compite directamente ofreciendo su propio producto CRM a las mismas farmacéuticas. El 10-K de Veeva confirma que varios clientes grandes han optado por quedarse con Salesforce en lugar de migrar.",
+      "source_name": "Veeva Systems 10-K FY2026: https://www.sec.gov/Archives/edgar/data/1393052/000139305226000014/veev-20260131.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Software de gestión clínica, regulatoria y de calidad para ciencias de la vida",
+      "rivals": ["Oracle (Oracle Health Sciences)", "IQVIA", "Dassault Systèmes", "OpenText", "Honeywell"],
+      "note": "El 10-K de Veeva nombra a estas empresas como competidores en distintas líneas de su Development Cloud y Quality Cloud; no se detalla la cuota de mercado relativa de cada una.",
+      "source_name": "Veeva Systems 10-K FY2026: https://www.sec.gov/Archives/edgar/data/1393052/000139305226000014/veev-20260131.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Datos y analítica comercial para ciencias de la vida",
+      "rivals": ["IQVIA", "Ipsos", "Definitive Health"],
+      "note": "Mencionados en el 10-K como competidores en el área de Veeva Data Cloud (datos de proveedores de salud y mercado).",
+      "source_name": "Veeva Systems 10-K FY2026: https://www.sec.gov/Archives/edgar/data/1393052/000139305226000014/veev-20260131.htm",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos de suscripción de Veeva (proxy de demanda de software en la nube para ciencias de la vida)",
+        "finding": "Los ingresos totales de Veeva crecieron 16% en el año fiscal 2026 (a $3,195.3 millones) y los de suscripción 17% (a $2,684.2 millones). En el segundo trimestre del año fiscal 2027, los ingresos totales crecieron 18% interanual ($928.0 millones) y Veeva elevó su guía de ingresos para todo el año fiscal 2027 a un rango de $3,682–$3,687 millones.",
+        "figure_note": "Esta es una medida del propio crecimiento de Veeva, no un estudio independiente del tamaño total del mercado de software para ciencias de la vida; se usa como proxy indirecto de la demanda del sector dado el alcance acotado de esta investigación.",
+        "source_document_date": "2026-08-26",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Salesforce (oferta propia de CRM para ciencias de la vida)",
+      "evidence": "El 10-K de Veeva (FY2026) declara textualmente que 'Salesforce, nuestro principal competidor de CRM, ha anunciado' que ciertos clientes grandes de Veeva CRM se comprometieron con los productos CRM de Salesforce, y que 'varios de nuestros clientes nos han informado de su intención de moverse a Salesforce' en lugar de migrar a Vault CRM.",
+      "caveat": "Esta evidencia proviene de la propia revelación de riesgo de Veeva, orientada a advertir a inversionistas, no de un estudio de participación de mercado independiente; no se cuantifica cuántos clientes o qué porcentaje de ingresos está en juego.",
+      "source_name": "Veeva Systems 10-K FY2026: https://www.sec.gov/Archives/edgar/data/1393052/000139305226000014/veev-20260131.htm",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Adopción de automatización con inteligencia artificial en procesos regulados de ciencias de la vida (por ejemplo, revisión de contenido promocional/MLR).",
+      "what_it_means": "Veeva lanzó Veeva Falcon MLR, una herramienta de IA para automatizar revisiones de contenido (medical-legal-regulatory), y reportó que el producto Falcon 'aceleró rápidamente' en el segundo trimestre del año fiscal 2027; también adquirió la empresa Copli ese mismo trimestre.",
+      "effect_on_company": "Si la adopción de este tipo de herramientas de IA se expande entre clientes farmacéuticos, podría representar una fuente adicional de ingresos de suscripción para Veeva más allá de su negocio central de CRM y gestión clínica/regulatoria.",
+      "is_prediction": false,
+      "source_name": "Veeva Systems, comunicado de resultados Q2 fiscal 2027 (agosto 2026): https://www.veeva.com/resources/veeva-announces-fiscal-2027-second-quarter-results/",
+      "confidence": "media"
+    },
+    {
+      "change": "Posible generalización de la adopción de IA en software regulado de ciencias de la vida más allá de los productos actuales de Veeva.",
+      "what_it_means": "Es razonable esperar que otros proveedores (Salesforce, Oracle, IQVIA) también incorporen funciones de IA en sus productos para el mismo sector, intensificando la competencia en esa dimensión.",
+      "effect_on_company": "Podría erosionar cualquier ventaja temprana de Veeva en automatización con IA si los competidores alcanzan paridad de producto.",
+      "is_prediction": true,
+      "source_name": "Interpretación basada en el comunicado de resultados Q2 fiscal 2027 de Veeva y en la lista de competidores del 10-K FY2026; no hay una fuente primaria que confirme planes específicos de IA de los competidores.",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "Resultado de la migración de clientes grandes de Veeva CRM entre Vault CRM y los productos de CRM de Salesforce.",
+    "Ritmo de adopción de Veeva Falcon (automatización con IA) y si se convierte en una línea de ingresos material y reportada por separado."
+  ]
+}

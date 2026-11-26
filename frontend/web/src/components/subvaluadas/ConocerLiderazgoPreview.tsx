@@ -32,6 +32,7 @@ import type { ReactNode } from "react";
 import { Fragment } from "react";
 import { UserCircle, Wallet, TrendingUp, Scale, Eye } from "lucide-react";
 import { GlowCard, IconSquare, GOLD } from "@/components/subvaluadas/radarUi";
+import StockAvatar from "@/components/StockAvatar";
 import { ExpandRow, SourceLinks } from "@/components/subvaluadas/ResumenPreview";
 import { PhaseJumpMenu, JourneyBottomNav } from "@/components/subvaluadas/JourneyNav";
 import { fmtPrice } from "@/lib/types/stock";
@@ -62,12 +63,17 @@ interface LeadershipContent {
   };
   capital_allocation: {
     fiscal_year: string;
-    // Only the fields a sector genuinely has are required (fiscal_year/
-    // note/source_name); everything else is optional so a bank (JPM) is
-    // never forced into an industrial capex/debt-reduction frame it
-    // doesn't fit — Diego, 2026-11-16: "No forzar métricas de empresas
-    // industriales sobre JPMorgan." When `capex` is absent, the render
-    // shows `sector_note`'s own framing instead of the 4-box flow.
+    // Only `fiscal_year`/`source_name` are required; everything else is
+    // optional so a bank (JPM) is never forced into an industrial capex/
+    // debt-reduction frame it doesn't fit — Diego, 2026-11-16: "No forzar
+    // métricas de empresas industriales sobre JPMorgan." When `capex` is
+    // absent, the render shows `sector_note`'s own framing instead of the
+    // 4-box flow. `note`/`summary` ALSO made optional, 2026-11-18: the
+    // real Cohorte-2 research (MSFT/AMZN/V/META/MELI) never produced the
+    // deep structured shape Cohorte-1's `note` assumed — MELI's real
+    // fixture uses `summary` instead of `note`, and this crashed Fase 3
+    // for every Cohorte-2 ticker before this fix (see render-time
+    // normalization below).
     operating_cash_flow?: number;
     capex?: number;
     capex_prior_year?: number;
@@ -82,7 +88,8 @@ interface LeadershipContent {
     debt_direction?: string;
     acquisition_note?: string;
     sector_note?: string;
-    note: string;
+    note?: string;
+    summary?: string;
     source_name: string;
   };
   decisions: {
@@ -92,22 +99,38 @@ interface LeadershipContent {
     source_name: string;
   }[];
   incentive_alignment: {
-    last_confirmed_total_compensation: {
+    // Deep, structured shape — what every real Cohorte-1 ticker
+    // (GOOGL/COST/JPM/NVDA/MCD) actually has. Optional now, 2026-11-18:
+    // the real Cohorte-2 research (MSFT/AMZN/V/META/MELI) never produced
+    // this depth, only a flat shape (see below) — reading this
+    // unconditionally crashed Fase 3 for all 5 of those tickers
+    // ("Cannot read properties of undefined"). Normalized at render time,
+    // never fabricated — a Cohorte-2 ticker simply doesn't show a
+    // base-salary line, pay ratio, etc. it has no real figure for.
+    last_confirmed_total_compensation?: {
       fiscal_year: string;
       amount_usd: number;
       base_salary_usd: number;
       note: string;
       source_name: string;
     };
-    compensation_2025_verified: boolean;
+    compensation_2025_verified?: boolean;
     compensation_2025_note?: string;
     pay_ratio?: { ceo_to_median_employee: string; median_employee_pay_usd: number; source_name: string };
     pay_structure_note?: string;
     psu_award?: { description: string; source_name: string };
     // null/absent when direct ownership genuinely couldn't be confirmed
     // this round — never a fabricated placeholder percentage.
-    direct_ownership: { shares_class_c: number; shares_class_a: number; total_shares_outstanding_approx: number; ownership_pct_approx: number; note: string; source_name: string } | null;
+    direct_ownership?: { shares_class_c: number; shares_class_a: number; total_shares_outstanding_approx: number; ownership_pct_approx: number; note: string; source_name: string } | null;
     direct_ownership_note?: string;
+    // Flat shape — the real Cohorte-2 research's own fields, same facts
+    // (a confirmed total-compensation figure + a plain-language note),
+    // just never broken down into base salary/fiscal year/etc.
+    note?: string;
+    compensation_verified?: boolean;
+    compensation_amount_usd?: number;
+    compensation_period?: string;
+    source_name?: string;
   };
   watch: string[];
 }
@@ -225,8 +248,8 @@ function OwnershipBox({ pct, note }: { pct: number; note: string }) {
 }
 
 export function ConocerLiderazgoPreview({
-  data, leadership,
-}: { data: FullCompanyDiagnosticData; leadership: LeadershipContent | null }) {
+  data, leadership, basePath = "/subvaluadas/resumen-preview",
+}: { data: FullCompanyDiagnosticData; leadership: LeadershipContent | null; basePath?: string }) {
   if (!leadership) {
     return (
       <GlowCard>
@@ -244,26 +267,50 @@ export function ConocerLiderazgoPreview({
     ca.capex != null && ca.capex_prior_year ? ((ca.capex - ca.capex_prior_year) / ca.capex_prior_year) * 100 : null;
   const buybacksDirection =
     ca.buybacks != null && ca.buybacks_prior_year != null ? (ca.buybacks > ca.buybacks_prior_year ? "subieron" : "bajaron") : null;
-  const ownership = leadership.incentive_alignment.direct_ownership;
+  // Real prose fallback when the structured 4-box flow's numeric fields
+  // aren't present (every real Cohorte-2 ticker) — `summary` is MELI's
+  // own real field name, `note` everyone else's. Never both undefined AND
+  // silently replaced by a generic placeholder when real content exists.
+  const caNote = ca.note ?? ca.summary ?? null;
+  const ownership = leadership.incentive_alignment.direct_ownership ?? null;
   const ownershipShares = ownership ? ownership.shares_class_c + ownership.shares_class_a : null;
 
+  // Normalized compensation view — reads whichever of the two real shapes
+  // this ticker's research actually produced (see the interface's own
+  // 2026-11-18 note). `comp` is undefined for every Cohorte-2 ticker;
+  // every field below falls back to the flat shape's own real field,
+  // never to a fabricated number.
+  const incentive = leadership.incentive_alignment;
+  const comp = incentive.last_confirmed_total_compensation;
+  const compAmount = comp?.amount_usd ?? incentive.compensation_amount_usd ?? null;
+  const compPeriod = comp?.fiscal_year ?? incentive.compensation_period ?? null;
+  const compBaseSalary = comp?.base_salary_usd ?? null; // the flat shape never has this — no line shown for those tickers
+  const compSourceName = comp?.source_name ?? incentive.source_name ?? null;
+  const compNote = comp?.note ?? incentive.note ?? null;
+  const compVerified = incentive.compensation_2025_verified ?? incentive.compensation_verified ?? null;
+
+  const isDevPreview = basePath === "/subvaluadas/resumen-preview";
   return (
-    <div className="max-w-[760px] mx-auto pb-10">
-      <div
-        className="rounded-xl px-3.5 py-2.5 mb-4 text-[13.5px] font-bold text-center"
-        style={{ background: "rgba(212,162,76,0.12)", border: "1px dashed rgba(212,162,76,0.5)", color: "#D4A24C" }}
-      >
-        Prototipo interno — Radar 2.0, Fase 3 de 7, no visible para usuarios reales.
-      </div>
+    <div className="max-w-[1180px] mx-auto pb-10">
+      {isDevPreview && (
+        <div
+          className="rounded-xl px-3.5 py-2.5 mb-4 text-[13.5px] font-bold text-center"
+          style={{ background: "rgba(212,162,76,0.12)", border: "1px dashed rgba(212,162,76,0.5)", color: "#D4A24C" }}
+        >
+          Prototipo interno — Radar 2.0, Fase 3 de 7, no visible para usuarios reales.
+        </div>
+      )}
 
       <div className="flex items-center justify-between gap-4 mb-2">
-        <a href={`/subvaluadas/resumen-preview/${data.ticker}/entender-finanzas`} className="text-[14.5px] font-bold" style={{ color: "var(--sub)" }}>
+        <a href={`${basePath}/${data.ticker}/entender-finanzas`} className="text-[14.5px] font-bold" style={{ color: "var(--sub)" }}>
           ← Entender las finanzas
         </a>
-        <PhaseJumpMenu ticker={data.ticker} phase={3} />
+        <PhaseJumpMenu ticker={data.ticker} phase={3} basePath={basePath} />
       </div>
       <div className="flex items-center gap-3.5 mb-8">
-        <IconSquare size={48}><span className="text-lg font-black" style={{ color: "var(--text)" }}>{data.ticker.slice(0, 2)}</span></IconSquare>
+        <div className="p-1 rounded-2xl shrink-0" style={{ background: "#8C97AD2e", border: "1px solid #8C97AD55" }}>
+          <StockAvatar ticker={data.ticker} px={48} />
+        </div>
         <div className="min-w-0">
           <p className="text-[26px] font-black tracking-tight" style={{ color: "var(--text)" }}>Conocer a quienes dirigen</p>
           <p className="text-[14.5px]" style={{ color: "var(--sub)" }}>
@@ -274,17 +321,25 @@ export function ConocerLiderazgoPreview({
       </div>
 
       <div className="space-y-6">
-        <div className="grid gap-6 md:grid-cols-2 items-stretch">
+        <div className="grid gap-6 md:grid-cols-2 items-start">
           {/* A. ¿Quién dirige la empresa? */}
           <Nivel1Block
             icon={<UserCircle className="w-4 h-4" style={{ color: GOLD }} />}
             title="¿Quién dirige la empresa?"
             idea={leadership.ceo.role_explanation}
             visual={
-              <div className="rounded-2xl p-3.5" style={{ background: "rgba(212,162,76,0.1)", border: "1px solid rgba(212,162,76,0.4)" }}>
-                <p className="text-[12px] font-black uppercase tracking-wide mb-1" style={{ color: GOLD }}>CEO actual</p>
-                <p className="text-[17px] font-black" style={{ color: "var(--text)" }}>{leadership.ceo.name}</p>
-                <p className="text-[12.5px] mt-0.5" style={{ color: "var(--sub)" }}>Desde {leadership.ceo.since}</p>
+              <div className="rounded-2xl p-3.5 flex items-center gap-3" style={{ background: "rgba(212,162,76,0.1)", border: "1px solid rgba(212,162,76,0.4)" }}>
+                <div
+                  className="w-11 h-11 rounded-full flex items-center justify-center shrink-0 text-[14px] font-black"
+                  style={{ background: "rgba(212,162,76,0.2)", color: GOLD, border: "1px solid rgba(212,162,76,0.45)" }}
+                >
+                  {leadership.ceo.name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase()}
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[10.5px] font-black uppercase tracking-wide mb-0.5" style={{ color: GOLD }}>CEO actual</p>
+                  <p className="text-[17px] font-black leading-tight" style={{ color: "var(--text)" }}>{leadership.ceo.name}</p>
+                  <p className="text-[12.5px] mt-0.5" style={{ color: "var(--sub)" }}>Desde {leadership.ceo.since}</p>
+                </div>
               </div>
             }
             expand={
@@ -309,7 +364,7 @@ export function ConocerLiderazgoPreview({
             idea={
               hasCapexFlow
                 ? `En el año fiscal ${ca.fiscal_year}, reinvirtió en el negocio, recompró acciones y pagó dividendos${ca.debt_direction ? ` — pero su deuda de largo plazo ${ca.debt_direction}, no bajó` : ""}.`
-                : ca.sector_note ?? "Esta empresa asigna su capital de forma distinta a una empresa industrial — ver detalle."
+                : ca.sector_note ?? caNote ?? "Esta empresa asigna su capital de forma distinta a una empresa industrial — ver detalle."
             }
             visual={
               hasCapexFlow ? (
@@ -351,14 +406,14 @@ export function ConocerLiderazgoPreview({
                     )}
                   </>
                 )}
-                <p className="text-[13px] leading-5" style={{ color: "var(--sub)" }}>{ca.note}</p>
+                {caNote && <p className="text-[13px] leading-5" style={{ color: "var(--sub)" }}>{caNote}</p>}
                 <SourceLinks raw={ca.source_name} />
               </div>
             }
           />
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 items-stretch">
+        <div className="grid gap-6 md:grid-cols-2 items-start">
           {/* C. ¿Sus decisiones han funcionado? */}
           {leadership.decisions[0] && (
             <Nivel1Block
@@ -408,36 +463,41 @@ export function ConocerLiderazgoPreview({
             }
             expand={
               <div className="space-y-2">
-                <p className="text-[14.5px] leading-5" style={{ color: "var(--sub)" }}>
-                  Última compensación total confirmada: {fmtMoney(leadership.incentive_alignment.last_confirmed_total_compensation.amount_usd)}{" "}
-                  en {leadership.incentive_alignment.last_confirmed_total_compensation.fiscal_year} (salario base{" "}
-                  {fmtMoney(leadership.incentive_alignment.last_confirmed_total_compensation.base_salary_usd)}).
-                </p>
-                {!leadership.incentive_alignment.compensation_2025_verified && leadership.incentive_alignment.compensation_2025_note && (
+                {compAmount != null && (
+                  <p className="text-[14.5px] leading-5" style={{ color: "var(--sub)" }}>
+                    Última compensación total confirmada: {fmtMoney(compAmount)}
+                    {compPeriod && <> en {compPeriod}</>}
+                    {compBaseSalary != null && <> (salario base {fmtMoney(compBaseSalary)})</>}.
+                  </p>
+                )}
+                {compVerified === false && incentive.compensation_2025_note && (
                   <p className="text-[13px] leading-5 italic" style={{ color: "var(--sub)" }}>
-                    {leadership.incentive_alignment.compensation_2025_note}
+                    {incentive.compensation_2025_note}
                   </p>
                 )}
-                {leadership.incentive_alignment.pay_structure_note && (
+                {compNote && (
+                  <p className="text-[14.5px] leading-5" style={{ color: "var(--sub)" }}>{compNote}</p>
+                )}
+                {incentive.pay_structure_note && (
                   <p className="text-[14.5px] leading-5" style={{ color: "var(--sub)" }}>
-                    {leadership.incentive_alignment.pay_structure_note}
+                    {incentive.pay_structure_note}
                   </p>
                 )}
-                {leadership.incentive_alignment.psu_award && (
+                {incentive.psu_award && (
                   <p className="text-[14.5px] leading-5" style={{ color: "var(--sub)" }}>
-                    {leadership.incentive_alignment.psu_award.description}
+                    {incentive.psu_award.description}
                   </p>
                 )}
-                {leadership.incentive_alignment.pay_ratio && (
+                {incentive.pay_ratio && (
                   <p className="text-[13px] leading-5" style={{ color: "var(--sub)" }}>
-                    Proporción CEO-empleado mediano: {leadership.incentive_alignment.pay_ratio.ceo_to_median_employee}.
+                    Proporción CEO-empleado mediano: {incentive.pay_ratio.ceo_to_median_employee}.
                   </p>
                 )}
                 <p className="text-[13px] leading-5" style={{ color: "var(--sub)" }}>
-                  {ownership ? ownership.note : leadership.incentive_alignment.direct_ownership_note}
+                  {ownership ? ownership.note : incentive.direct_ownership_note}
                 </p>
-                <SourceLinks raw={leadership.incentive_alignment.last_confirmed_total_compensation.source_name} />
-                {leadership.incentive_alignment.psu_award && <SourceLinks raw={leadership.incentive_alignment.psu_award.source_name} />}
+                {compSourceName && <SourceLinks raw={compSourceName} />}
+                {incentive.psu_award && <SourceLinks raw={incentive.psu_award.source_name} />}
                 {ownership && <SourceLinks raw={ownership.source_name} />}
               </div>
             }
@@ -464,16 +524,7 @@ export function ConocerLiderazgoPreview({
         )}
       </div>
 
-      <div className="mt-6 text-center">
-        <a href={`/subvaluadas/resumen-preview/${data.ticker}/entender-industria`} className="text-[14.5px] font-bold" style={{ color: GOLD }}>
-          → Fase 4: Entender la industria
-        </a>
-        <p className="text-[14.5px] mt-1" style={{ color: "var(--sub)" }}>
-          Fases 5-7 (valuación, riesgos a vigilar, mi tesis) todavía no están construidas en este prototipo.
-        </p>
-      </div>
-
-      <JourneyBottomNav ticker={data.ticker} phase={3} />
+      <JourneyBottomNav ticker={data.ticker} phase={3} basePath={basePath} />
     </div>
   );
 }

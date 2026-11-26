@@ -52,6 +52,7 @@ import {
   ArrowLeft, ArrowRight, Pencil, ClipboardList, Save, Check, Loader2, LogIn,
 } from "lucide-react";
 import { GlowCard, IconSquare, GOLD } from "@/components/subvaluadas/radarUi";
+import StockAvatar from "@/components/StockAvatar";
 import { fmtPrice } from "@/lib/types/stock";
 import type { QualitativeContentDraft } from "@/components/subvaluadas/ResumenPreview";
 import { PhaseJumpMenu, JourneyBottomNav } from "@/components/subvaluadas/JourneyNav";
@@ -151,8 +152,8 @@ function toggleInList(list: string[], value: string): string[] {
 }
 
 export function ConstruirTesisPreview({
-  data, editorial,
-}: { data: FullCompanyDiagnosticData; editorial: QualitativeContentDraft | null }) {
+  data, editorial, basePath = "/subvaluadas/resumen-preview",
+}: { data: FullCompanyDiagnosticData; editorial: QualitativeContentDraft | null; basePath?: string }) {
   const [step, setStep] = useState(0); // 0-5 = preguntas, 6 = resumen
   const [a, setA] = useState<ThesisAnswers>(EMPTY_ANSWERS);
 
@@ -234,23 +235,28 @@ export function ConstruirTesisPreview({
     setStep(s);
   }
 
+  const isDevPreview = basePath === "/subvaluadas/resumen-preview";
   return (
-    <div className="max-w-[760px] mx-auto pb-10">
-      <div
-        className="rounded-xl px-3.5 py-2.5 mb-4 text-[15px] font-bold text-center"
-        style={{ background: "rgba(212,162,76,0.12)", border: "1px dashed rgba(212,162,76,0.5)", color: "#D4A24C" }}
-      >
-        Prototipo interno — Radar 2.0, Fase 7 de 7, no visible para usuarios reales.
-      </div>
+    <div className="max-w-[1180px] mx-auto pb-10">
+      {isDevPreview && (
+        <div
+          className="rounded-xl px-3.5 py-2.5 mb-4 text-[15px] font-bold text-center"
+          style={{ background: "rgba(212,162,76,0.12)", border: "1px dashed rgba(212,162,76,0.5)", color: "#D4A24C" }}
+        >
+          Prototipo interno — Radar 2.0, Fase 7 de 7, no visible para usuarios reales.
+        </div>
+      )}
 
       <div className="flex items-center justify-between gap-4 mb-2">
-        <a href={`/subvaluadas/resumen-preview/${data.ticker}/riesgos-a-vigilar`} className="text-[16.5px] font-bold" style={{ color: "var(--sub)" }}>
+        <a href={`${basePath}/${data.ticker}/riesgos-a-vigilar`} className="text-[16.5px] font-bold" style={{ color: "var(--sub)" }}>
           ← Riesgos a vigilar
         </a>
-        <PhaseJumpMenu ticker={data.ticker} phase={7} />
+        <PhaseJumpMenu ticker={data.ticker} phase={7} basePath={basePath} />
       </div>
       <div className="flex items-center gap-3.5 mb-8">
-        <IconSquare size={48}><span className="text-lg font-black" style={{ color: "var(--text)" }}>{data.ticker.slice(0, 2)}</span></IconSquare>
+        <div className="p-1 rounded-2xl shrink-0" style={{ background: `${GOLD}2e`, border: `1px solid ${GOLD}55` }}>
+          <StockAvatar ticker={data.ticker} px={48} />
+        </div>
         <div className="min-w-0">
           <p className="text-[28px] font-black tracking-tight" style={{ color: "var(--text)" }}>Mi tesis</p>
           <p className="text-[16.5px]" style={{ color: "var(--sub)" }}>
@@ -302,7 +308,7 @@ export function ConstruirTesisPreview({
           {concernedAboutCompetition && (
             <p className="mt-3 text-[13.5px]" style={{ color: "var(--sub)" }}>
               Puedes volver a revisar cómo compite {data.companyName} y qué podría cambiar su industria en{" "}
-              <a href={`/subvaluadas/resumen-preview/${data.ticker}/entender-industria`} className="font-bold" style={{ color: GOLD }}>
+              <a href={`${basePath}/${data.ticker}/entender-industria`} className="font-bold" style={{ color: GOLD }}>
                 Fase 4: Entender la industria →
               </a>
             </p>
@@ -329,7 +335,7 @@ export function ConstruirTesisPreview({
           {unsureAboutValuation && (
             <p className="mt-3 text-[13.5px]" style={{ color: "var(--sub)" }}>
               Puedes revisar cómo llegamos a este valor en{" "}
-              <a href={`/subvaluadas/resumen-preview/${data.ticker}/entender-valuacion`} className="font-bold" style={{ color: GOLD }}>
+              <a href={`${basePath}/${data.ticker}/entender-valuacion`} className="font-bold" style={{ color: GOLD }}>
                 Fase 5: Entender la valuación →
               </a>
             </p>
@@ -443,7 +449,7 @@ export function ConstruirTesisPreview({
         Esta información es educativa y no constituye una recomendación de compra o venta.
       </p>
 
-      <JourneyBottomNav ticker={data.ticker} phase={7} />
+      <JourneyBottomNav ticker={data.ticker} phase={7} basePath={basePath} />
     </div>
   );
 }

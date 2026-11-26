@@ -1,0 +1,44 @@
+{
+  "ticker": "SO",
+  "ceo": {
+    "name": "Christopher C. Womack",
+    "role_explanation": "Chris Womack es Presidente del Consejo, Presidente y Director Ejecutivo (Chairman, President and CEO) de Southern Company. Antes de este rol lideró Georgia Power (la filial regulada más grande del grupo) como su Presidente y luego su CEO, lo que le da experiencia directa en el negocio regulado antes de asumir el liderazgo de todo el grupo, incluyendo Southern Power y Southern Company Gas.",
+    "since": "Presidente de Southern Company desde marzo de 2023; CEO desde mayo de 2023; Presidente del Consejo desde diciembre de 2023 (sucedió a Tom Fanning, quien pasó a ser Presidente Ejecutivo del Consejo).",
+    "source_name": "Southern Company, proxy statement DEF 14A (vía SEC EDGAR, filing de 2024): https://www.sec.gov/Archives/edgar/data/92122/000130817924000515/so_courtesy-pdf.pdf ; Southern Company, página institucional de liderazgo: https://www.southerncompany.com/about/leadership/chris-womack.html",
+    "source_document_date": null,
+    "source_accessed_at": "2026-11-19",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025",
+    "source_name": "Southern Company, comunicado 'Southern Company increases dividend for 24th consecutive year; annualized rate rises to $2.96 per share': https://southerncompany.mediaroom.com/2025-04-21-Southern-Company-increases-dividend-for-24th-consecutive-year-annualized-rate-rises-to-2-96-per-share",
+    "note": "Southern Company tiene una historia larga de crecimiento de dividendo: en abril de 2025 elevó su dividendo anualizado a $2.96 por acción, el 24º aumento anual consecutivo, y la propia empresa reportó 77 trimestres consecutivos pagando un dividendo igual o mayor al del trimestre anterior. Esto convive con un programa de inversión de capital (capex) muy grande — financiando tanto el mantenimiento y expansión de la red regulada como el crecimiento de Southern Power — en un contexto donde la demanda eléctrica del sureste de EE.UU. está creciendo con fuerza por centros de datos. Cobertura secundaria (24/7 Wall St, no verificada contra un filing primario en esta ronda) menciona un plan de capital de cinco años del orden de $81,000 millones de dólares, lo que generaría flujo de caja libre negativo en el corto plazo aunque cubierto por el flujo de caja operativo; esta cifra específica del plan de capital no se confirmó de forma independiente contra el 10-K o la presentación de resultados más reciente y debe tratarse como estimación de prensa, no como dato verificado."
+  },
+  "decisions": [
+    {
+      "decision": "Finalización del proyecto nuclear Vogtle Unidades 3 y 4 (operación comercial en julio de 2023 y abril de 2024, respectivamente), tras más de una década de construcción y sobrecostos frente al presupuesto original de 2009.",
+      "outcome": "Las cuatro unidades de Plant Vogtle ya están operando, agregando generación libre de carbono de gran escala a la red de Georgia Power, pero a un costo total muy superior al aprobado originalmente, parte del cual fue absorbido por Southern Company/Georgia Power y parte trasladado a tarifas tras negociación con el regulador de Georgia.",
+      "uncertainty": "No se verificó en esta ronda el desglose final y definitivo, tal como aparece en el 10-K más reciente, de cuánto del sobrecosto total terminó siendo absorbido por accionistas versus trasladado a clientes.",
+      "source_name": "Georgia Power/Southern Company, 'Vogtle Unit 4 enters commercial operation' (29-abr-2024): https://southerncompany.mediaroom.com/2024-04-29-Vogtle-Unit-4-enters-commercial-operation"
+    },
+    {
+      "decision": "Georgia Power presentó ante la Comisión de Servicios Públicos de Georgia un Plan Integrado de Recursos (IRP) 2025 con pronósticos de crecimiento de demanda eléctrica muy superiores a planes anteriores, atribuidos en gran parte a nuevos centros de datos.",
+      "outcome": "El pronóstico de crecimiento de carga aumentó frente al plan de 2023, con la compañía estimando que una proporción muy alta del crecimiento de demanda de la próxima década proviene de centros de datos; esto implica más inversión de capital futura en generación y transmisión.",
+      "uncertainty": "El propio personal del regulador de Georgia (PSC staff) y consultores externos cuestionaron públicamente si el pronóstico de Georgia Power sobrestima la magnitud y velocidad real de ese crecimiento de demanda — es una proyección de la empresa, no un hecho consumado, y existe desacuerdo documentado entre la empresa y el regulador sobre su magnitud.",
+      "source_name": "Cobertura de Renewable Energy World / AJC sobre el IRP 2025 de Georgia Power: https://www.renewableenergyworld.com/news/georgia-utility-projects-extraordinary-load-growth-in-newest-plan-to-satisfy-data-centers/"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Según rastreadores externos de compensación ejecutiva (no se abrió y confirmó directamente la Summary Compensation Table del proxy primario en esta ronda), la compensación total de Chris Womack habría incluido salario base, premios en acciones e incentivo en efectivo no basado en acciones, con una proporción relevante de la compensación en forma de equity atada a desempeño — un patrón típico en utilities grandes de EE.UU. No se pudo verificar la cifra total exacta contra el texto literal de la tabla de compensación del proxy statement (DEF 14A) más reciente en esta ronda, por lo que se omite cualquier monto específico de compensación para evitar presentar una cifra no verificada como hecho.",
+    "compensation_verified": false,
+    "compensation_period": "Año fiscal 2025",
+    "source_name": "Southern Company, proxy statement DEF 14A más reciente (SEC EDGAR, CIK 0000092122) — la Summary Compensation Table específica no se abrió directamente en esta ronda de investigación",
+    "source_document_date": null,
+    "source_accessed_at": "2026-11-19"
+  },
+  "watch": [
+    "Si el 10-K y el proxy statement (DEF 14A) más recientes confirman el desglose final de costos de Vogtle y su división entre accionistas y clientes.",
+    "Si el crecimiento de demanda eléctrica proyectado para Georgia por centros de datos se materializa tal como lo pronostica Georgia Power, o si termina siendo menor como advierten el personal regulador y consultores externos.",
+    "Evolución del plan de capital de varios años de Southern Company (incluyendo Southern Power) frente a su capacidad de seguir aumentando el dividendo sin deteriorar su balance."
+  ]
+}

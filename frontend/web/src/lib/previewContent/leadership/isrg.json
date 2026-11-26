@@ -1,0 +1,42 @@
+{
+  "ticker": "ISRG",
+  "ceo": {
+    "name": "Dave Rosa",
+    "role_explanation": "Dave Rosa es el director ejecutivo (CEO) de Intuitive Surgical desde el 1 de julio de 2025, tras una transición planificada por la junta directiva. Se unió a la compañía en 1996 como su noveno empleado, fue nombrado presidente en 2023 y se incorporó a la junta directiva en 2024 antes de asumir el cargo de CEO. Gary Guthart, CEO durante los 15 años anteriores, pasó al rol de presidente ejecutivo de la junta (Executive Chair) y permanece como asesor senior de la compañía.",
+    "since": "2025-07-01",
+    "source_name": "Intuitive Announces CEO Transition Effective July 1, 2025 (comunicado oficial de la compañía): https://investor.intuitivesurgical.com/news-releases/news-release-details/intuitive-announces-ceo-transition-effective-july-1-2025/",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025-2026 (últimos trimestres reportados)",
+    "source_name": "Intuitive Announces Third Quarter Earnings (8-K, SEC, 2026-10-20): https://www.sec.gov/Archives/edgar/data/0001035267/000103526726000067/q326ex-991earningsrelease.htm",
+    "note": "Intuitive Surgical históricamente no ha pagado dividendos a sus accionistas; no se encontró evidencia en los documentos primarios revisados de que esto haya cambiado. En vez de dividendos, la compañía destina capital principalmente a tres cosas: inversión continua en investigación y desarrollo de nuevos sistemas (como el lanzamiento de da Vinci 5), expansión de la base instalada de sistemas, y recompras de acciones — en el tercer trimestre de 2026 la compañía recompró 7.8 millones de acciones por 2,940 millones de dólares, y en el tercer trimestre de 2025 había recomprado 4.0 millones de acciones por 1,920 millones de dólares. No se verificó en esta investigación acotada un desglose formal y oficial de la política de asignación de capital como tal (ese tipo de declaración explícita no apareció en los documentos primarios revisados); esta nota se basa en los montos de recompra reportados en los comunicados de resultados."
+  },
+  "decisions": [
+    {
+      "decision": "Despliegue continuo del sistema da Vinci 5, la generación más reciente del robot quirúrgico, con colocaciones crecientes trimestre a trimestre.",
+      "outcome": "En el tercer trimestre de 2026 la compañía colocó 546 sistemas da Vinci, de los cuales 315 fueron da Vinci 5 (frente a 240 de 315 un año antes, en el tercer trimestre de 2025), lo que indica una adopción creciente de la nueva generación dentro del total de colocaciones.",
+      "uncertainty": "No se verificó en esta investigación el margen de utilidad o el ritmo de rentabilidad específico del da Vinci 5 frente a generaciones anteriores.",
+      "source_name": "Intuitive Announces Third Quarter Earnings (8-K, SEC, 2026-10-20): https://www.sec.gov/Archives/edgar/data/0001035267/000103526726000067/q326ex-991earningsrelease.htm"
+    },
+    {
+      "decision": "Acuerdo para resolver la demanda antimonopolio colectiva 'In re: da Vinci Surgical Robot Antitrust Litigation' mediante un pago único de 450 millones de dólares más medidas de conducta acordadas, sin admitir responsabilidad.",
+      "outcome": "El acuerdo generó un cargo de 450 millones de dólares a gastos SG&A en el tercer trimestre de 2026 (347 millones después de impuestos, o 0.99 USD por acción diluida), reduciendo la utilidad neta GAAP reportada ese trimestre, aunque la utilidad no-GAAP creció frente al año anterior.",
+      "uncertainty": "El acuerdo está sujeto a aprobación preliminar y final de la corte, la cual no está garantizada según el propio comunicado de la compañía.",
+      "source_name": "Intuitive Announces Third Quarter Earnings (8-K, SEC, 2026-10-20): https://www.sec.gov/Archives/edgar/data/0001035267/000103526726000067/q326ex-991earningsrelease.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Al momento de asumir como CEO (1 de julio de 2025), el salario base anual de Dave Rosa subió de 825,000 a 925,000 dólares, y su oportunidad de bono (incentivo variable) para el año fiscal 2025 aumentó de 125% a 150% del salario base anualizado, según el comunicado oficial de transición de la compañía. Esta investigación acotada no pudo verificar de forma independiente la cifra total de compensación ejecutiva (que normalmente incluye salario, bono y otorgamiento de acciones/opciones) reportada en la tabla de compensación resumida del proxy statement (DEF 14A) más reciente de la compañía, fechado el 13 de marzo de 2026, porque el documento completo no pudo ser consultado directamente en esta sesión (el sitio de relación con inversionistas de la compañía bloqueó el acceso). Por tanto, el monto total de compensación ejecutiva se marca como no verificado.",
+    "compensation_verified": false,
+    "compensation_period": "Año fiscal 2025 (salario base y bono objetivo únicamente; no se verificó el total de compensación ejecutiva completo)",
+    "source_name": "Intuitive Announces CEO Transition Effective July 1, 2025 (comunicado oficial de la compañía): https://investor.intuitivesurgical.com/news-releases/news-release-details/intuitive-announces-ceo-transition-effective-july-1-2025/",
+    "source_document_date": "2025-05-15",
+    "source_accessed_at": "2026-11-18"
+  },
+  "watch": [
+    "Si el acuerdo de 450 millones de dólares por la demanda antimonopolio recibe aprobación final de la corte, y si surgen litigios adicionales relacionados con la posición de mercado de la compañía.",
+    "Ritmo de adopción del da Vinci 5 dentro de las colocaciones totales de sistemas, como indicador de éxito del ciclo de renovación de producto bajo el nuevo CEO.",
+    "Continuidad o cambios en la estrategia de asignación de capital (recompras de acciones vs. inversión en I+D) bajo el liderazgo de Dave Rosa frente al de Gary Guthart."
+  ]
+}

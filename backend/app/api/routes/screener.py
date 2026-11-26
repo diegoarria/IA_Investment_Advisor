@@ -3,7 +3,7 @@ import logging
 import random
 import re
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone, timedelta
+from datetime import date, datetime, timezone, timedelta
 from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from app.api.deps import get_current_user_id
@@ -1490,7 +1490,49 @@ def _latest_reported_earnings_period(ticker: str) -> str | None:
         if not items or not isinstance(items, list):
             cache_set(ck, "", ttl=3600 * 12)
             return None
-        periods = [i.get("period") for i in items if i.get("period")]
+        # 2026-11-25 (NVDA incident): Finnhub's /stock/earnings response
+        # mixes already-reported quarters with upcoming SCHEDULED/estimated
+        # ones in the same list — a forward period has a real "period" date
+        # but `epsActual` is None (not yet reported). The old `max(periods)`
+        # over every item, with no filter at all, could pick a future,
+        # never-reported period as if it were "the latest reported earnings"
+        # — confirmed live for NVDA, where Finnhub returned 4 entries, ALL
+        # with epsActual=None (including one ~5 weeks in the future),
+        # so this function returned a date nobody has actually reported yet.
+        # `is not None` (never truthiness) because a real EPS of exactly
+        # 0 must count as reported, not be treated as "missing". `period` is
+        # parsed with `date.fromisoformat` (strict, real-calendar-date
+        # validation) rather than compared as a raw string — a malformed or
+        # non-string value from the provider is skipped, never raises and
+        # never takes down the whole response's worth of otherwise-valid
+        # periods with it.
+        today = datetime.now(timezone.utc).date()
+
+        def _valid_reported_period(item) -> str | None:
+            if not isinstance(item, dict):
+                return None
+            period = item.get("period")
+            if not isinstance(period, str):
+                return None
+            try:
+                parsed = date.fromisoformat(period)
+            except (ValueError, TypeError):
+                return None
+            # Python 3.11+'s `date.fromisoformat` also accepts non-canonical
+            # ISO 8601 variants (basic "20260930", week dates like
+            # "2026-W40-3") — round-tripping through `.isoformat()` and
+            # requiring an exact match rejects anything that isn't plain
+            # "YYYY-MM-DD", the only shape this provider's own field is
+            # documented/expected to send.
+            if parsed.isoformat() != period:
+                return None
+            if item.get("epsActual") is None:
+                return None
+            if parsed > today:
+                return None
+            return period
+
+        periods = [p for p in (_valid_reported_period(i) for i in items) if p]
         latest = max(periods) if periods else None
         cache_set(ck, latest or "", ttl=3600 * 12)
         return latest
@@ -2867,31 +2909,53 @@ async def _quick_analysis_result(ticker: str, lang: str, use_ai: bool = True) ->
     "poisons" the cache with a template a Premium searcher of the same
     ticker would then see.
 
-    On a cache hit, the earnings-freshness check and the live-quote fetch
-    used to run back to back (two sequential Finnhub round trips) — Diego,
-    2026-09-07: sub-1s cache-hit loads. They're independent (the quote
-    doesn't need the freshness check's answer), so the quote fetch is fired
-    as its own task up front and only awaited once we already know which
-    result (cached or freshly rebuilt) it needs to be overlaid onto — by
-    then it has usually already finished."""
+    2026-11-25 P0 latency fix (Fase 1, activación de las 53 empresas):
+    this used to also call _latest_reported_earnings_period (a Finnhub
+    round trip, up to 8s on its own 12h-cold cache) on EVERY cache hit —
+    the exact same pattern already removed from company-diagnostic on
+    2026-11-10 for causing 9-11s opens there. A cache hit now trusts its
+    cached data unconditionally and returns immediately; new-earnings-
+    report detection moved to the same scheduled sweep that already
+    covers company-diagnostic (job_refresh_company_diagnostic_earnings_
+    freshness in worker.py, extended below to also invalidate
+    quick-analysis's own cache keys) — a new report still eventually
+    triggers a rebuild, just off the interactive request's budget instead
+    of on it.
+
+    On a cache hit, the live-quote fetch is fired as its own task up
+    front (independent of anything else) so it's usually already
+    finished by the time it's awaited below."""
     tier = "premium" if use_ai else "free"
     cache_key = _quick_analysis_cache_key(ticker, lang, tier=tier)
     quote_task = asyncio.create_task(asyncio.to_thread(fh_quote, ticker))
     cached = cache_get(cache_key)
     if cached:
-        current_period = await asyncio.to_thread(_latest_reported_earnings_period, ticker)
-        cached_period = cached.get("_earnings_period")
-        # Only recompute when we positively KNOW a new period was reported —
-        # if the live check fails (rate-limited, Finnhub hiccup) we fall back
-        # to the cache rather than pay for a full recompute on a false alarm.
-        if not current_period or current_period == cached_period:
-            return _apply_live_quote(cached, await quote_task)
+        return _apply_live_quote(cached, await quote_task)
 
     result = await _build_quick_analysis(ticker, lang, use_ai=use_ai)
     # Only successful, complete results are cached — never a 404/503, so a
     # transient provider hiccup doesn't get "stuck" wrong for 3 months.
     cache_set(cache_key, result, _QUICK_ANALYSIS_CACHE_TTL)
     return _apply_live_quote(result, await quote_task)
+
+
+def _invalidate_public_quick_analysis_cache(ticker: str) -> None:
+    """2026-11-25 (Fase 1, activación de las 53 empresas) — sibling of
+    company_valuation_service's _invalidate_public_diagnostic_cache,
+    for quick-analysis's own cache entries. Needed now that cache hits
+    here no longer self-check earnings freshness inline (see
+    _quick_analysis_result's docstring): the scheduled sweep that detects
+    a new reported period calls this to clear just the affected ticker's
+    4 keys, instead of nothing clearing them until the 3-month TTL ceiling."""
+    from app.core.cache import cache_delete
+    from app.services.company_valuation_service import normalize_ticker_symbol
+    ticker = normalize_ticker_symbol(ticker)
+    for lang in ("es", "en"):
+        for tier in ("free", "premium"):
+            try:
+                cache_delete(_quick_analysis_cache_key(ticker, lang, tier=tier))
+            except Exception as e:
+                logger.warning("_invalidate_public_quick_analysis_cache(%s): cache_delete raised for lang=%s tier=%s: %s", ticker, lang, tier, e)
 
 
 @router.get("/quick-analysis/public")
@@ -3035,6 +3099,10 @@ async def nif_dashboard(query: str, lang: str | None = None, user_id: str = Depe
 # still-good diagnostic survives as a last-resort fallback once nobody's
 # looked at it in a while; a long ceiling here costs storage, not correctness.
 _COMPANY_DIAGNOSTIC_CACHE_TTL = 2 * 365 * 24 * 3600  # 2 years
+# 2026-11-25 (Fase 1, activación de las 53 empresas) — see the cache-hit
+# reconciliation block below for the full reasoning: bounds, rather than
+# eliminates, the force_fresh Supabase identity check's staleness window.
+_RECONCILE_MARKER_TTL = 60  # seconds
 
 # 2026-10-27 (AXON backfill-pilot audit) — this cache's 2-year TTL means a
 # diagnostic cached before the live-rebuild path started applying the
@@ -3195,6 +3263,18 @@ async def _degraded_diagnostic(ticker: str, lang: str, persisted: dict | None) -
         result["reviewReason"] = persisted.get("error_detail")
         return result
 
+    # 2026-11-24 (diagnostic-only financialTrends persistence): this cut-down
+    # reconstruction used to ignore `diagnostic_snapshot` entirely whenever
+    # the row wasn't an exact `_DIAGNOSTIC_SHAPE_VERSION` match (the branch
+    # above). But financialTrends can be persisted independently of the
+    # whole-snapshot shape version (company_valuation_service.py's
+    # persist_financial_trends_only deliberately never bumps schema_version,
+    # to avoid claiming full v3 compliance it hasn't verified) — so read it
+    # straight from whatever snapshot is on file, regardless of version.
+    # Purely additive: never affects dataAvailability/validationStatus/
+    # reviewReason or any economic field below.
+    _financial_trends = ((persisted or {}).get("diagnostic_snapshot") or {}).get("financialTrends")
+
     base = {
         "ticker": ticker, "companyName": company_name, "sector": sector, "exchange": "",
         "score": None, "scoreLabel": None, "pillarScores": None, "badges": None,
@@ -3202,6 +3282,7 @@ async def _degraded_diagnostic(ticker: str, lang: str, persisted: dict | None) -
         "moatPoints": None, "competitorComparison": None, "sectorComparison": None,
         "financialHealth": None, "roicAdjustedForBuybacks": None, "sectorModelNote": None,
         "noiseVsReality": None, "actionPlan": None, "_earnings_period": None,
+        "financialTrends": _financial_trends,
     }
 
     if not is_presentable:
@@ -3291,7 +3372,30 @@ async def _company_diagnostic_result(query: str, lang: str | None, user_id: str 
     if cached and cached.get("_schema_version") != _DIAGNOSTIC_SHAPE_VERSION:
         logger.info("company_diagnostic(%s): cached entry predates shape v%s — treating as miss", ticker, _DIAGNOSTIC_SHAPE_VERSION)
         cached = None
-    if cached:
+    # 2026-11-25 (Fase 1, activación de las 53 empresas): the force_fresh
+    # Supabase reconciliation below is a real, correct fix for the
+    # 2026-11-24 divergence incident, but paying its round trip on EVERY
+    # single cache hit — even the 50th hit on the same hot ticker within
+    # the same second — is real added latency the original incident never
+    # required (that bug was about an entry going UNCHECKED forever, not
+    # about needing a check on every individual request). This short-TTL
+    # marker bounds staleness instead of eliminating the check: once a
+    # cache_key has been reconciled against Supabase, repeated hits skip
+    # the round trip for _RECONCILE_MARKER_TTL seconds rather than forever.
+    # This does NOT reopen the original hole: a real publish still deletes
+    # this cache_key outright (_invalidate_public_diagnostic_cache), which
+    # forces a cache MISS — not a hit — on the next request regardless of
+    # this marker, so the only case this marker actually widens is the
+    # narrower divergence case (a write that reached Redis without its
+    # Supabase write-through confirming), whose exposure window changes
+    # from "until someone happens to force_fresh-check it" (unbounded pre-
+    # 2026-11-24) to "at most _RECONCILE_MARKER_TTL seconds" — a real,
+    # explicit trade-off, not a silent one; flagged for Diego's review
+    # before this ships.
+    reconcile_marker_key = f"company_diagnostic_reconciled:v1:{cache_key}"
+    if cached and cache_get(reconcile_marker_key):
+        pass  # reconciled recently enough — skip straight to serving it below
+    elif cached:
         # 2026-11-24 P0 (Redis/Supabase divergence incident, AAPL) —
         # REPLACES the old 2026-10-30 `_valuation_computed_at` wall-clock
         # backstop entirely: that check only compared WRITE ORDER
@@ -3362,6 +3466,13 @@ async def _company_diagnostic_result(query: str, lang: str | None, user_id: str 
                 # across processes regardless of clock skew between them.
                 if _authoritative["id"] != previously_verified_id:
                     cache_set_if_newer(cache_key, cached, _COMPANY_DIAGNOSTIC_CACHE_TTL, version=str(_authoritative.get("computed_at") or ""))
+                # Reconciled successfully (matched or just self-corrected)
+                # — mark it so the next hits within the window skip the
+                # round trip. Deliberately NOT set on the two fail-closed
+                # branches above (Supabase unreachable / no vigente row):
+                # those cases should keep retrying on every hit, not get
+                # "stuck" skipping the check while blanked.
+                cache_set(reconcile_marker_key, True, _RECONCILE_MARKER_TTL)
     if cached:
         # 2026-11-10 P0 latency fix: this used to call
         # _latest_reported_earnings_period (a Finnhub round trip, up to 8s
@@ -3521,44 +3632,204 @@ async def _company_diagnostic_result(query: str, lang: str | None, user_id: str 
         model_version, financial_report_period, validation_status) is the
         ONLY source of truth for all of that — this function must never
         call persist_valuation / set_current_company_valuation."""
+        nonlocal persisted
         from app.services.company_valuation_service import (
             persist_diagnostic_snapshot_only, get_persisted_valuation as _get_pv_fresh,
         )
 
         old_snapshot = persisted.get("diagnostic_snapshot")
-        _, fresh_diagnostic = await _attempt_build()
 
-        if old_snapshot:
+        # 2026-11-24 recomputation-skip follow-up (Diego: "evitar repetir
+        # innecesariamente el cálculo" once financialTrends is already
+        # persisted and current). Before paying for a full _attempt_build
+        # (get_fundamental_analysis + build_company_diagnostic — FMP,
+        # Finnhub, Yahoo analyst estimates, the DCF/peer-enrichment
+        # machinery), check whether `old_snapshot` already carries a
+        # financialTrends stamped with the ticker's CURRENT latest reported
+        # fiscal period (same real-world invalidation signal used
+        # elsewhere in this file for the quick-analysis cache — never an
+        # arbitrary TTL). If so, nothing about these trend arrays could
+        # have changed since they were computed — v2's only gap vs v3 is
+        # this one field (see _DIAGNOSTIC_SHAPE_VERSION's bump comment
+        # above), so old_snapshot is already functionally complete and can
+        # be served as-is, with zero reconstruction and zero new write.
+        _existing_trends = (old_snapshot or {}).get("financialTrends")
+        _current_period = None
+        if old_snapshot and _existing_trends and _existing_trends.get("_earningsPeriodAsOf"):
+            _current_period = await asyncio.to_thread(_latest_reported_earnings_period, ticker)
+            if _current_period and _current_period == _existing_trends.get("_earningsPeriodAsOf"):
+                try:
+                    quote = await asyncio.to_thread(fh_quote, ticker)
+                except Exception:
+                    quote = None
+                result = _apply_live_quote_diagnostic(dict(old_snapshot), quote, lang)
+                result["valuationAsOf"] = persisted.get("computed_at")
+                result["validationStatus"] = persisted.get("validation_status")
+                result["reviewReason"] = persisted.get("error_detail")
+                return result
+
+        async def _rebuild_and_merge(current_period_hint: str | None) -> dict | None:
+            """The actual live rebuild + merge + self-correcting persist —
+            unchanged from before this fix, just factored out so it can
+            run either inline (no old_snapshot to fall back on) or in the
+            background (old_snapshot exists, see below). Returns the
+            merged result on success, or None if there's nothing to merge
+            (fresh_diagnostic came back empty) or a concurrent republish
+            was detected (logged, nothing more to do — the NEXT request
+            will see that newer row via the normal persisted-read path)."""
+            _, fresh_diagnostic = await _attempt_build()
+            if not old_snapshot:
+                return fresh_diagnostic  # caller handles the no-snapshot shape itself
+            if not fresh_diagnostic:
+                return None
             merged = dict(old_snapshot)
-            if fresh_diagnostic:
-                for field in _DIAGNOSTIC_ONLY_FIELDS:
-                    if field in fresh_diagnostic:
-                        merged[field] = fresh_diagnostic[field]
-                row_id = persisted.get("id")
-                if row_id:
-                    updated = await persist_diagnostic_snapshot_only(ticker, merged, _DIAGNOSTIC_SHAPE_VERSION, expected_row_id=row_id)
-                    if not updated:
-                        # The vigente row changed concurrently (a real
-                        # valuation republish superseded it while this
-                        # request's live rebuild was in flight) — this
-                        # merge is based on state that's no longer current.
-                        # Never overwrite whatever just landed: re-read and
-                        # serve THAT, discarding this merge entirely.
-                        logger.info(
-                            "company_diagnostic(%s): diagnostic-only refresh lost a race to a concurrent valuation "
-                            "republish — re-reading and serving the newer row instead of persisting a stale merge",
-                            ticker,
-                        )
-                        fresher = await _get_pv_fresh(ticker)
-                        return await _degraded_diagnostic(ticker, lang, fresher)
+            for field in _DIAGNOSTIC_ONLY_FIELDS:
+                if field in fresh_diagnostic:
+                    merged[field] = fresh_diagnostic[field]
+            period_hint = current_period_hint
+            if "financialTrends" in merged and merged["financialTrends"]:
+                if period_hint is None:
+                    period_hint = await asyncio.to_thread(_latest_reported_earnings_period, ticker)
+                merged["financialTrends"] = dict(merged["financialTrends"])
+                merged["financialTrends"]["_earningsPeriodAsOf"] = period_hint
+            row_id = persisted.get("id")
+            if row_id:
+                updated = await persist_diagnostic_snapshot_only(ticker, merged, _DIAGNOSTIC_SHAPE_VERSION, expected_row_id=row_id)
+                if not updated:
+                    logger.info(
+                        "company_diagnostic(%s): diagnostic-only refresh lost a race to a concurrent valuation "
+                        "republish — discarding this merge, a later request will see the newer row",
+                        ticker,
+                    )
+                    return None
+            return merged
+
+        # 2026-11-25 (Fase 1.2 follow-up fix — Diego: freshness-ambiguous
+        # case must stay synchronous): the Fix 3 background-refresh
+        # shortcut below is only safe when either (a) there's no prior
+        # `financialTrends` block to protect at all (pure v2-shape gap,
+        # nothing the user could notice as "wrong"), or (b) the freshness
+        # check above POSITIVELY CONFIRMED staleness — i.e. the live
+        # `_latest_reported_earnings_period` lookup actually succeeded and
+        # returned a period that genuinely differs from the stored stamp
+        # (the only way `_current_period` is truthy at this point, since a
+        # truthy match against a truthy stamp already returned above).
+        # When a `financialTrends` block exists but freshness could NOT be
+        # confirmed either way (no stamp to compare, or the live lookup
+        # itself failed/returned None/""), treat it exactly as the
+        # pre-Fix-3 code did (2026-11-24 edge-case tests, test_8/9/10 in
+        # test_financial_trends_freshness_edge_cases.py): never silently
+        # serve old data as if the ambiguity were resolved — do the real
+        # synchronous rebuild and serve its result directly.
+        _ambiguous_freshness = bool(old_snapshot and _existing_trends and not _current_period)
+
+        if old_snapshot and _ambiguous_freshness:
+            fresh_merged = await _rebuild_and_merge(_current_period)
+            if fresh_merged:
+                try:
+                    quote = await asyncio.to_thread(fh_quote, ticker)
+                except Exception:
+                    quote = None
+                result = _apply_live_quote_diagnostic(dict(fresh_merged), quote, lang)
+                result["valuationAsOf"] = persisted.get("computed_at")
+                result["validationStatus"] = persisted.get("validation_status")
+                result["reviewReason"] = persisted.get("error_detail")
+                return result
+            # Rebuild came back empty or lost a concurrent-republish race —
+            # fall back to serving old_snapshot, same degraded shape as the
+            # generic stale path below (never worse than before this fix).
             try:
                 quote = await asyncio.to_thread(fh_quote, ticker)
             except Exception:
                 quote = None
-            result = _apply_live_quote_diagnostic(merged, quote, lang)
+            result = _apply_live_quote_diagnostic(dict(old_snapshot), quote, lang)
             result["valuationAsOf"] = persisted.get("computed_at")
             result["validationStatus"] = persisted.get("validation_status")
             result["reviewReason"] = persisted.get("error_detail")
+            result["stale"] = True
+            result["staleAsOf"] = (old_snapshot.get("financialTrends") or {}).get("_earningsPeriodAsOf")
+            return result
+
+        if old_snapshot:
+            # 2026-11-25 (Fase 1, activación de las 53 empresas): previously
+            # this always awaited the full live rebuild (get_fundamental_
+            # analysis + build_company_diagnostic, up to _LIVE_BUILD_TIMEOUT_S
+            # ≈ 8s) before returning ANYTHING — even though old_snapshot is
+            # itself a real, presentable, merely schema-stale answer. Found
+            # live: 50 of the 53 launch-candidate tickers are schema v2, so
+            # their first post-launch open would each pay this ~8s wait for
+            # no visible benefit (the diagnostic-only fields it fetches —
+            # financialTrends, competitor/sector comparison — are a nice-to-
+            # have refresh, not something the user is missing today).
+            # old_snapshot is now served immediately; the rebuild+merge+
+            # persist above runs in the background instead — the NEXT visit
+            # (served by the fast _usable_snapshot path once the background
+            # task's persist lands) picks up the refreshed fields, same end
+            # result as before, just off the interactive request's budget.
+            # This mirrors the exact shape of the 2026-11-10 company-
+            # diagnostic earnings-freshness fix and the quick-analysis one
+            # above — move a real but non-urgent recompute off the request
+            # that's currently blocking on it.
+            #
+            # 2026-11-25 race-condition fix (test_H): `persisted` above was
+            # read once, before this branch decided to trust it as "the"
+            # answer. If a real republish (e.g. a human correction) lands in
+            # the gap between that read and now, blindly serving the OLD
+            # row here would show stale numbers for the rest of this
+            # request's response AND let the background refresh below
+            # persist a merge built on top of that stale row. Re-reading
+            # get_persisted_valuation here is cheap — it's the same
+            # Redis/Supabase-backed read as the original one, never a live
+            # FMP/Finnhub rebuild — so it doesn't reintroduce the ~18s
+            # problem this fix exists to avoid; it only changes behavior
+            # when a different row id is actually found — i.e. when a
+            # concurrent republish has already landed. Checked by row
+            # identity, exactly like the existing persist_diagnostic_
+            # snapshot_only(expected_row_id=...) guard above, not a
+            # timestamp comparison, per
+            # Diego: "no utilices únicamente timestamps para garantizar
+            # identidad".
+            _recheck = await get_persisted_valuation(ticker)
+            if _recheck and _recheck.get("id") != persisted.get("id"):
+                logger.info(
+                    "company_diagnostic(%s): a newer valuation (id=%s) was published while this request was in flight — serving it instead of the snapshot captured at id=%s",
+                    ticker, _recheck.get("id"), persisted.get("id"),
+                )
+                persisted = _recheck
+                old_snapshot = persisted.get("diagnostic_snapshot")
+                if not old_snapshot:
+                    return await _degraded_diagnostic(ticker, lang, persisted)
+                if persisted.get("snapshot_schema_version") == _DIAGNOSTIC_SHAPE_VERSION:
+                    # The republish already carries the current shape —
+                    # exactly the fast _usable_snapshot path at the top of
+                    # this function would have taken had this newer row
+                    # been the one read there. No background refresh
+                    # needed: this row is already complete.
+                    return await _degraded_diagnostic(ticker, lang, persisted)
+                # Still schema-stale even after the re-read (rare: the
+                # republish itself predates the shape bump) — fall through
+                # to the exact same background-refresh handling below,
+                # just anchored on the fresher row instead of the stale one.
+
+            background_period_hint = _current_period
+
+            async def _background_refresh() -> None:
+                try:
+                    await _rebuild_and_merge(background_period_hint)
+                except Exception:
+                    logger.exception("company_diagnostic(%s): background diagnostic-only refresh failed — old_snapshot already served, next visit will retry", ticker)
+
+            asyncio.create_task(_background_refresh())
+            try:
+                quote = await asyncio.to_thread(fh_quote, ticker)
+            except Exception:
+                quote = None
+            result = _apply_live_quote_diagnostic(dict(old_snapshot), quote, lang)
+            result["valuationAsOf"] = persisted.get("computed_at")
+            result["validationStatus"] = persisted.get("validation_status")
+            result["reviewReason"] = persisted.get("error_detail")
+            result["stale"] = True
+            result["staleAsOf"] = (old_snapshot.get("financialTrends") or {}).get("_earningsPeriodAsOf")
             return result
 
         # No rich snapshot to protect/merge onto (a numeric-only or
@@ -3568,7 +3839,10 @@ async def _company_diagnostic_result(query: str, lang: str | None, user_id: str 
         # Deliberately NOT persisted here (a cut-down shape stamped with
         # the current _DIAGNOSTIC_SHAPE_VERSION would wrongly make a
         # future visit's _usable_snapshot check treat it as a complete
-        # rendered ficha and skip ever building a real one).
+        # rendered ficha and skip ever building a real one). Nothing to
+        # fall back on while a rebuild runs, so this case still blocks on
+        # it inline — unchanged from before this fix.
+        fresh_diagnostic = await _rebuild_and_merge(_current_period)
         result = await _degraded_diagnostic(ticker, lang, persisted)
         if fresh_diagnostic:
             for field in _DIAGNOSTIC_ONLY_FIELDS:

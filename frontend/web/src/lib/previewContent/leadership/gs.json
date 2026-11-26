@@ -1,0 +1,48 @@
+{
+  "ticker": "GS",
+  "ceo": {
+    "name": "David M. Solomon",
+    "role_explanation": "Es el director ejecutivo (CEO) y presidente del consejo (Chairman) de Goldman Sachs, el puesto de mayor responsabilidad en la firma. Entró a Goldman Sachs en 1999 como socio (partner) proveniente de Bear Stearns, fue co-director de la división de Banca de Inversión entre 2006 y 2016, y luego presidente y director de operaciones (COO) antes de convertirse en CEO.",
+    "since": "2018-10-01",
+    "source_name": "Goldman Sachs - biografía oficial de David Solomon: https://www.goldmansachs.com/our-firm/our-people-and-leadership/leadership/executive-officers/david-solomon",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año completo)",
+    "source_name": "Goldman Sachs - presentación de resultados del cuarto trimestre de 2025 y comunicado sobre resultados de la prueba de estrés CCAR 2026, goldmansachs.com",
+    "note": "En 2025 Goldman devolvió aproximadamente 16,780 millones de dólares a sus accionistas: cerca de 12,360 millones de dólares en recompras de acciones y 4,420 millones de dólares en dividendos (cifras reportadas por coberturas financieras especializadas con base en los resultados del cuarto trimestre de 2025; no se verificó esta cifra exacta contra el propio comunicado de resultados línea por línea en esta investigación, por lo que se marca con confianza media). El 14 de enero de 2026 el consejo subió el dividendo trimestral de 4.00 a 4.50 dólares por acción, y en el comunicado sobre los resultados de la prueba de estrés (CCAR) de 2026 la empresa anunció la intención de subirlo de nuevo, a 5.00 dólares por acción, a partir del 1 de julio de 2026. Esto se apoya en que Goldman terminó 2025 con un ratio de capital CET1 estandarizado de 14.4%, por encima del mínimo regulatorio de 11.4% (verificado con la presentación de resultados del cuarto trimestre de 2025)."
+  },
+  "decisions": [
+    {
+      "decision": "Salida casi completa del negocio de tarjetas de crédito de consumo: venta del programa de tarjeta GM en 2025 y acuerdo en diciembre de 2025 para transferir el programa de la tarjeta Apple Card a otro emisor en un proceso de aproximadamente 24 meses.",
+      "outcome": "Esto revierte la expansión hacia banca de consumo masivo que Goldman había intentado en años anteriores (Marcus, tarjetas co-marca); el segmento Platform Solutions, donde vivía ese negocio, mostró ingresos muy reducidos y volátiles en 2026 por ajustes contables relacionados con la cartera de Apple Card.",
+      "uncertainty": "No se verificó en esta investigación el costo financiero final y definitivo de la salida de Apple Card, ni los términos exactos del acuerdo de transición con el nuevo emisor.",
+      "source_name": "Goldman Sachs - Formulario 10-K, año fiscal 2025, SEC EDGAR"
+    },
+    {
+      "decision": "Priorizar el retorno de capital a accionistas (dividendos y recompras de acciones) apoyándose en una mejora del colchón de capital de estrés tras la prueba CCAR 2026, con un alza de dividendo ya ejecutada (a 4.50 dólares por acción desde enero de 2026) y otra anunciada (a 5.00 dólares desde julio de 2026).",
+      "outcome": "Refleja una estrategia de asignar capital hacia negocios menos intensivos en capital regulatorio (como asesoría y gestión de activos) y liberar capital para devolver a accionistas, en lugar de expandir agresivamente el balance de trading o de consumo.",
+      "uncertainty": "No se investigó en esta pasada si este ritmo de retorno de capital se mantiene sin cambios si las condiciones de mercado o regulatorias cambian durante 2026-2027.",
+      "source_name": "Goldman Sachs - comunicado sobre resultados de la prueba de estrés CCAR 2026, goldmansachs.com"
+    },
+    {
+      "decision": "Mantener y reforzar la inversión en el negocio de asesoría de fusiones y adquisiciones (M&A) y banca de inversión como diferenciador central de la firma frente a sus competidores.",
+      "outcome": "Goldman terminó 2025 como el banco número uno del mundo en asesoría de M&A por valor de transacciones (cerca de 1.48 billones de dólares asesorados, 32% de participación de mercado según datos de LSEG), aunque JPMorgan lo superó en fees totales de banca de inversión (incluyendo mercados de capital de deuda y acciones).",
+      "uncertainty": "Esta es una observación sobre el resultado de la franquicia, no una confirmación de una decisión estratégica explícita y documentada de la gerencia en esta investigación; se trata en parte de una interpretación razonable a partir del resultado observado.",
+      "source_name": "Datos de LSEG/Reuters sobre ranking global de M&A 2025, reportados por medios financieros en enero de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Goldman anunció en enero de 2026 (vía 8-K y en la sección de 'Compensation Highlights' de su circular de poder DEF 14A, presentada el 20 de marzo de 2026) que el consejo fijó la 'compensación anual total' de David Solomon para el año fiscal 2025 en 47 millones de dólares, un alza de 21% frente a los 39 millones de dólares de 2024. IMPORTANTE: Goldman mismo distingue esta cifra de 'compensación anual total' (determinada por el consejo, compuesta según reportes de prensa por 2.0 millones de dólares de salario base, 31.5 millones en unidades de acciones restringidas por desempeño, 3.4 millones de un programa de co-inversión, y 10.1 millones en efectivo) de la tabla oficial de compensación resumida exigida por la SEC (la '2025 Summary Compensation Table', ubicada en la página 57 de la circular de poder según su índice). Se intentó acceder al texto exacto de esa tabla en SEC EDGAR, pero la herramienta de lectura disponible en esta investigación no pudo recuperar el contenido de esa sección específica del documento (el archivo es de aproximadamente 4.4 MB y la sección de compensación ejecutiva queda fuera del fragmento accesible). Por esta razón, siguiendo la regla de usar solo la cifra literal de la Summary Compensation Table, el campo de compensación verificada se omite.",
+    "compensation_verified": false,
+    "compensation_period": "no disponible — no se confirmó la cifra de la Summary Compensation Table (SCT) de la SEC contra la fuente primaria en esta investigación; los 47 millones de dólares reportados en prensa corresponden a la 'compensación anual total' que el propio Goldman distingue de la tabla SCT",
+    "source_name": "Goldman Sachs - Circular de poder (DEF 14A), presentada el 20 de marzo de 2026, vía SEC EDGAR (CIK 0000886982, accession 0001193125-26-117433), sección '2025 Summary Compensation Table' (página 57 según el índice del documento) — no se pudo leer el contenido completo de esa sección en esta pasada",
+    "source_document_date": "2026-03-20",
+    "source_accessed_at": "2026-11-20"
+  },
+  "watch": [
+    "El avance y el costo final de la transición de Apple Card al nuevo emisor durante los próximos trimestres, y si Platform Solutions deja de generar pérdidas inesperadas una vez completada la salida.",
+    "Si Goldman cumple el alza de dividendo anunciada (a 5.00 dólares por acción desde julio de 2026) y si mantiene su ritmo de recompras de acciones.",
+    "Confirmar en una futura revisión la cifra exacta de la Summary Compensation Table de la SEC para el CEO, leyendo directamente la sección de compensación ejecutiva del DEF 14A (página 57) en lugar de depender de la cifra de 'compensación anual total' que divulga el propio Goldman."
+  ]
+}

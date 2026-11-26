@@ -1,0 +1,43 @@
+{
+  "ticker": "ICE",
+  "ceo": {
+    "name": "Jeffrey C. Sprecher",
+    "role_explanation": "Es el fundador, presidente de la junta directiva (Chair) y director ejecutivo (CEO) de Intercontinental Exchange. Fundó la compañía en el año 2000 en Atlanta como una plataforma electrónica para operar contratos de energía, y la ha dirigido desde entonces mientras la ha transformado, a través de decenas de adquisiciones, en una empresa que posee bolsas de valores, cámaras de compensación, proveedores de datos financieros y tecnología hipotecaria.",
+    "since": "2000",
+    "source_name": "Intercontinental Exchange - sitio de relaciones con inversionistas y biografía corporativa de Jeffrey Sprecher (ir.theice.com/governance/management); corroborado con cobertura biográfica ampliamente documentada (incluyendo Wikipedia y FIA Hall of Fame)",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (datos trimestrales acumulados a través del tercer trimestre de 2026)",
+    "source_name": "Intercontinental Exchange - comunicado de resultados del tercer trimestre de 2026 (presentado como 8-K el 29 de octubre de 2026, SEC EDGAR CIK 0001571949)",
+    "note": "ICE reparte capital a sus accionistas de dos formas principales: dividendos en efectivo y recompras de acciones. En lo que va de 2026 (hasta el tercer trimestre), la compañía pagó 884 millones de dólares en dividendos y recompró 1,600 millones de dólares de sus propias acciones, para un total de 2,500 millones de dólares devueltos a los accionistas. Al mismo tiempo, ICE sigue usando deuda nueva para financiar adquisiciones grandes: la deuda pendiente era de 23,300 millones de dólares al 30 de septiembre de 2026, y la compañía anunció que planea financiar completamente con deuda nueva (bonos, un préstamo a plazo y papel comercial) la adquisición pendiente de MarketAxess (anunciada en julio de 2026, valuada en aproximadamente 5,700-6,000 millones de dólares). ICE dijo además que planea elevar su monto base de recompras de 350 a 400 millones de dólares por trimestre, y que después del cierre de la adquisición de MarketAxess (esperado en el primer trimestre de 2027) perseguirá un plan de reducción de deuda (desapalancamiento). En otras palabras: la administración combina crecimiento vía adquisiciones financiadas con deuda, con un retorno de capital constante pero no agresivo a los accionistas."
+  },
+  "decisions": [
+    {
+      "decision": "Adquisición de Black Knight, Inc. (negocio de tecnología hipotecaria), con cierre confirmado en septiembre de 2023.",
+      "outcome": "Se convirtió en la base del segmento Mortgage Technology de ICE, que generó 2,100 millones de dólares de ingresos en el año fiscal 2025 (21% del total de la compañía). Sin embargo, tres años después del cierre, ese segmento todavía reportó en el tercer trimestre de 2026 un margen operativo GAAP de solo 2% (frente a un margen ajustado de 40%), con la diferencia explicada por amortización de intangibles y costos de integración, lo que indica que la integración sigue teniendo costos contables visibles y no es un proceso ya completamente absorbido.",
+      "uncertainty": "No se verificó de forma independiente en esta investigación si la meta original de sinergias y ahorro de costos planteada al anunciar la compra de Black Knight se ha cumplido en su totalidad; la afirmación de que la integración va 'por encima de lo planeado' proviene de declaraciones de ejecutivos de ICE en su propia llamada de resultados, no de una fuente independiente.",
+      "source_name": "Intercontinental Exchange - Form 10-K año fiscal 2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1571949/000157194926000004/ice-20251231.htm"
+    },
+    {
+      "decision": "Anuncio (julio de 2026) de la adquisición de MarketAxess Holdings por aproximadamente 5,700-6,000 millones de dólares en efectivo, financiada completamente con deuda nueva, para fusionar su negocio de renta fija con el de MarketAxess.",
+      "outcome": "Al 20 de noviembre de 2026 (fecha de esta investigación), la operación todavía no ha cerrado. Ambas juntas directivas la aprobaron por unanimidad, y el 21 de octubre de 2026 los reguladores antimonopolio de EE.UU. otorgaron la terminación anticipada del periodo de espera bajo la ley HSR, pero la transacción todavía requiere otras condiciones de cierre y aprobaciones regulatorias adicionales. ICE espera que cierre en el primer trimestre de 2027.",
+      "uncertainty": "Esta es una decisión reciente cuyo resultado final (si cierra como está planeado, en qué fecha exacta, y si entrega las sinergias anuales esperadas de 100 millones de dólares dentro de tres años) todavía no se puede verificar: es un hecho sobre una decisión anunciada, no sobre un resultado ya logrado.",
+      "source_name": "Intercontinental Exchange - comunicado de prensa sobre la adquisición de MarketAxess (julio de 2026, ir.theice.com/press) y comunicado de resultados del tercer trimestre de 2026 (29 de octubre de 2026)"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se pudo verificar en esta investigación acotada la cifra literal de la columna 'Total' de la Tabla de Compensación Resumida (Summary Compensation Table) del proxy statement (DEF 14A) más reciente de ICE, presentado el 31 de marzo de 2026, porque la herramienta de lectura usada no logró acceder a esa sección específica del documento (es un archivo HTML de 4.28 MB y la tabla se encuentra más adelante de lo que se pudo extraer en esta pasada). Sí se encontraron, dentro de la sección de Análisis y Discusión de Compensación (CD&A) del mismo documento, cifras de compensación OBJETIVO (target) para el año 2025 del CEO Jeffrey Sprecher: salario base de 1,500,000 dólares (vigente desde el 1 de junio de 2025, elevado desde 1,250,000 dólares), un bono anual 2025 de 4,050,000 dólares (108% de la meta, pagado en efectivo en febrero de 2026), compensación objetivo en acciones de 14,875,000 dólares, y compensación total objetivo de 20,125,000 dólares. Estas son cifras OBJETIVO/planeadas citadas en el propio proxy, no la cifra literal ya consolidada de la Tabla de Compensación Resumida, que puede diferir (por ejemplo, el valor de otorgamiento de acciones en la tabla se calcula con metodología contable distinta a la cifra objetivo). Por esta razón, siguiendo la regla de no sumar componentes ni usar cifras no confirmadas contra la tabla oficial, se marca como no verificada.",
+    "compensation_verified": false,
+    "compensation_amount_usd": null,
+    "compensation_period": "no disponible — no se confirmó contra la Summary Compensation Table del DEF 14A en esta investigación",
+    "source_name": "Intercontinental Exchange - Proxy Statement (DEF 14A), presentado el 31 de marzo de 2026, vía SEC EDGAR (CIK 0001571949): https://www.sec.gov/Archives/edgar/data/1571949/000119312526134700/ice-20260330.htm",
+    "source_document_date": "2026-03-31",
+    "source_accessed_at": "2026-11-20"
+  },
+  "watch": [
+    "Si la Tabla de Compensación Resumida del proxy de 2026 confirma o difiere de las cifras objetivo de compensación del CEO citadas en el CD&A (salario de 1,500,000 dólares, bono de 4,050,000 dólares, compensación objetivo total de 20,125,000 dólares para 2025).",
+    "El avance y cierre efectivo de la adquisición de MarketAxess (esperado en el primer trimestre de 2027) y si ICE efectivamente reduce su deuda (23,300 millones de dólares al tercer trimestre de 2026) después de ese cierre, como ha prometido.",
+    "Si el margen operativo GAAP del segmento de Mortgage Technology se acerca al margen ajustado (40% en el tercer trimestre de 2026) en los próximos trimestres, como señal de que los costos de integración de Black Knight finalmente se están reduciendo."
+  ]
+}

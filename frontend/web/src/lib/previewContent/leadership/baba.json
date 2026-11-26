@@ -1,0 +1,43 @@
+{
+  "ticker": "BABA",
+  "ceo": {
+    "name": "Eddie Yongming Wu",
+    "role_explanation": "Eddie Wu es cofundador de Alibaba y se desempeñó originalmente como director de tecnología (CTO) de la empresa en 1999. Fue nombrado CEO del grupo Alibaba a partir del 10 de septiembre de 2023, en un relevo de liderazgo anunciado en junio de 2023 que también llevó a Joseph (Joe) Tsai a la presidencia (chairman) del grupo. Desde diciembre de 2023, Wu también lidera directamente Taobao y Tmall Group, además de su rol como CEO del grupo.",
+    "since": "2023-09-10",
+    "source_name": "Alibaba Names Eddie Yongming Wu as CEO, Joseph C. Tsai as Group Chairman (anuncio de la empresa, junio 2023)",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "Trimestre fiscal terminado el 30 de junio de 2026 (reportado el 20 de agosto de 2026)",
+    "source_name": "Alibaba Group Announces June Quarter 2026 Results (6-K, Exhibit 99.1): https://www.sec.gov/Archives/edgar/data/0001577552/000110465926099220/tm2623667d1_ex99-1.htm",
+    "note": "Todas las cifras originales de Alibaba están en renminbi (RMB/CNY); las conversiones a dólares usan el tipo de cambio de cada fecha de reporte. En el trimestre de junio de 2026, Alibaba recompró 13.4 millones de acciones ordinarias (aproximadamente 1.7 millones de ADS) por US$162 millones en el mercado estadounidense, continuando un programa de recompra de acciones que la empresa ha mantenido en años recientes. Por separado, según un 6-K de mayo de 2026, Alibaba declaró un dividendo ordinario final de US$0.13125 por acción ordinaria (equivalente a aproximadamente US$1.05 por ADS, dado que cada ADS representa 8 acciones ordinarias) correspondiente al año fiscal terminado el 31 de marzo de 2026, con fecha ex-dividendo el 10 de junio de 2026. No se pudo verificar con certeza en esta investigación si este fue el primer dividendo de la historia de la empresa o la continuación de un programa iniciado antes; fuentes de terceros sugieren que también hubo un pago similar en 2025, pero esto no se confirmó contra el texto original del 6-K correspondiente. El gasto de capital de la empresa está fuertemente orientado a infraestructura de nube e inteligencia artificial: RMB67,678 millones (US$9,975 millones) en ese mismo trimestre, un aumento de 75% interanual, que la empresa atribuye a mayor capacidad de cómputo y tiempos de ciclo de adquisición de chips.",
+    "verification_note": "El monto y la naturaleza exacta del dividendo (si es recurrente o fue el primero) no se verificó directamente contra el texto completo del 6-K de mayo de 2026; se reporta con base en el resumen de esa fuente."
+  },
+  "decisions": [
+    {
+      "decision": "Reorganización de segmentos de reporte: a partir del trimestre de junio de 2026, Alibaba pasó a reportar sus resultados en cuatro segmentos: Alibaba E-commerce Group, AI Cloud and Compute Services, AI Labs and Applications, y All Others.",
+      "outcome": "La nueva estructura separa con mayor claridad el comercio electrónico central (Taobao/Tmall, quick commerce, comercio internacional, Global Wholesale) de la nube/IA, lo que facilita ver que el crecimiento de la empresa hoy viene principalmente del segmento de nube e IA (ingresos +45% interanual) mientras el comercio central chino se contrajo (-8% en Taobao/Tmall).",
+      "uncertainty": "Es una decisión reciente (un solo trimestre de datos bajo el nuevo esquema al momento de este reporte); todavía no hay suficiente historial para evaluar si la reorganización refleja solo un cambio de presentación contable o también un cambio real en la asignación de recursos internos.",
+      "source_name": "Alibaba Group Announces June Quarter 2026 Results (6-K, Exhibit 99.1): https://www.sec.gov/Archives/edgar/data/0001577552/000110465926099220/tm2623667d1_ex99-1.htm"
+    },
+    {
+      "decision": "Aumento agresivo del gasto de capital (capex) en infraestructura de nube e inteligencia artificial, incluso a costa de flujo de caja libre negativo en el corto plazo.",
+      "outcome": "El capex subió 75% interanual a RMB67,678 millones en el trimestre de junio de 2026, lo que generó una salida de flujo de caja libre de RMB44,670 millones (más del doble que un año antes); a cambio, los ingresos de nube/IA crecieron 45% interanual y los ingresos relacionados con productos de IA mantuvieron crecimiento de tres dígitos por doceavo trimestre consecutivo.",
+      "uncertainty": "No es posible, con la información disponible en este reporte, determinar si este nivel de inversión generará un retorno adecuado a mediano plazo; depende de si la demanda de cómputo de IA se sostiene y de la intensidad de la competencia en infraestructura de nube en China.",
+      "source_name": "Alibaba Group Announces June Quarter 2026 Results (6-K, Exhibit 99.1): https://www.sec.gov/Archives/edgar/data/0001577552/000110465926099220/tm2623667d1_ex99-1.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Alibaba es un 'emisor privado extranjero' (foreign private issuer) ante la SEC, lo que le permite revelar menos detalle sobre compensación ejecutiva individual que una empresa estadounidense típica. A diferencia de un proxy statement (DEF 14A) de EE.UU., que desglosa el salario, bonos y acciones de cada ejecutivo con nombre y apellido, el Form 20-F de Alibaba organiza esta información bajo el Item 6 ('Directors, Senior Management and Employees') y, de acuerdo con la práctica habitual de emisores privados extranjeros, tiende a reportar la compensación de directores y altos ejecutivos de forma agregada (como grupo), no individualizada. En esta investigación no se pudo acceder al texto completo del Item 6 del Form 20-F FY2026 para extraer la cifra agregada exacta ni confirmar si Alibaba revela montos individuales; por lo tanto, este reporte no incluye una cifra verificada de compensación y lo marca honestamente como no disponible en esta instancia de investigación.",
+    "compensation_verified": false,
+    "compensation_period": "No disponible — no se pudo verificar en esta investigación",
+    "source_name": "Alibaba Group Holding Ltd — Form 20-F FY2026, Item 6 (Directors, Senior Management and Employees): https://www.sec.gov/Archives/edgar/data/0001577552/000119312526231755/baba-20260331.htm",
+    "source_document_date": "2026-05-20",
+    "source_accessed_at": "2026-11-18"
+  },
+  "watch": [
+    "Si el aumento de gasto de capital en nube/IA se traduce en los próximos trimestres en ingresos y márgenes de nube suficientes para justificar la salida de flujo de caja libre actual.",
+    "Evolución de los ingresos de Taobao/Tmall frente a Pinduoduo y Douyin, para ver si la caída de 8% interanual en el segmento chino es un bache puntual o una tendencia sostenida.",
+    "Cualquier cambio regulatorio chino o estadounidense que afecte la validez de la estructura VIE o la cotización de Alibaba en bolsas de EE.UU."
+  ]
+}

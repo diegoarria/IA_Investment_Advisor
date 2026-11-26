@@ -1,0 +1,84 @@
+{
+  "ticker": "RTX",
+  "competitors": [
+    {
+      "segment": "Motores de avión comercial (Pratt & Whitney)",
+      "rivals": ["GE Aerospace", "Rolls-Royce", "Safran (vía CFM International, joint venture con GE)"],
+      "note": "En motores comerciales de pasillo único y fuselaje ancho, Pratt & Whitney compite principalmente con GE Aerospace (directamente y a través de su joint venture CFM International con Safran) y con Rolls-Royce en aviones de fuselaje ancho. El propio problema de calidad del motor GTF le ha dado, en los últimos años, una ventaja operativa relativa a GE/CFM en el segmento A320neo, donde CFM es la alternativa de motor.",
+      "source_name": "No verificado línea por línea dentro del 10-K FY2024 de RTX en los extractos revisados en esta investigación; identificación de competidores basada en conocimiento general y ampliamente documentado de la industria de motores aeroespaciales.",
+      "confidence": "media"
+    },
+    {
+      "segment": "Defensa / misiles y sistemas de defensa aérea (Raytheon)",
+      "rivals": ["Lockheed Martin", "Northrop Grumman", "Boeing (Defensa, Espacio y Seguridad)", "L3Harris"],
+      "note": "El segmento Raytheon compite con estos contratistas de defensa establecidos por programas del gobierno de EE.UU. y de aliados, tanto como contratista principal como subcontratista en distintos programas.",
+      "source_name": "No verificado línea por línea dentro del 10-K FY2024 de RTX en los extractos revisados en esta investigación; identificación de competidores basada en conocimiento general de la industria de defensa de EE.UU.",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Componentes y sistemas aeroespaciales / aftermarket (Collins Aerospace)",
+      "rivals": ["Honeywell Aerospace", "Safran", "GE Aerospace (en sistemas específicos)"],
+      "note": "Collins Aerospace compite con otros grandes proveedores de sistemas (aviónica, controles de vuelo, interiores, sistemas eléctricos) tanto en equipo original como en repuestos y mantenimiento.",
+      "source_name": "No verificado línea por línea dentro del 10-K FY2024 de RTX en los extractos revisados en esta investigación; identificación de competidores basada en conocimiento general de la industria de componentes aeroespaciales.",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Backlog total en máximos y en crecimiento",
+        "finding": "El backlog total de RTX pasó de $196,000 millones a fines de 2023 a $218,000 millones a fines de 2024 (según el 10-K FY2024), y subió nuevamente a $251,000 millones al cierre del tercer trimestre de 2025 ($148,000 millones comercial y $103,000 millones de defensa), lo que indica una demanda sostenida tanto en aviación comercial como en defensa.",
+        "figure_note": "Cifras provenientes directamente de los reportes oficiales de RTX (10-K FY2024 y comunicado de resultados del tercer trimestre de 2025); no se desagregó en esta investigación cuánto del crecimiento viene de nuevos pedidos frente a ajustes de precio en contratos existentes.",
+        "source_document_date": "2025-10-21",
+        "source_accessed_at": "2026-11-19",
+        "confidence": "alta"
+      },
+      {
+        "label": "Guía de ventas elevada para 2025",
+        "finding": "RTX elevó su guía de ventas ajustadas para todo el año 2025 de un rango de $84,750-$85,500 millones a un rango de $86,500-$87,000 millones, y su guía de crecimiento orgánico de ventas de 6-7% a 8-9%, tras reportar ventas de $22,478 millones en el tercer trimestre (+12% interanual).",
+        "figure_note": "Cifra de guía (proyección de la propia compañía, no un hecho consumado) reportada en el comunicado de resultados del 21 de octubre de 2025.",
+        "source_document_date": "2025-10-21",
+        "source_accessed_at": "2026-11-19",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "GE Aerospace",
+      "evidence": "Tanto RTX (a través de Pratt & Whitney) como GE Aerospace son proveedores clave de motores para la familia A320neo de Airbus (Pratt & Whitney con el GTF, GE/CFM con el LEAP), lo que los pone en competencia directa por cada pedido de aerolínea para ese modelo de avión. El problema de calidad del motor GTF de Pratt & Whitney, que obliga a inspecciones aceleradas hasta fines de 2026 según el propio 10-K de RTX, representa en principio una oportunidad relativa para que GE/CFM gane participación en nuevos pedidos de A320neo mientras el problema no se resuelve del todo.",
+      "caveat": "Esta investigación no comparó cifras financieras directas entre los dos negocios de motores (ingresos, márgenes, participación de mercado por entregas) usando fuentes primarias de ambas compañías, por lo que la comparación se limita a la dinámica competitiva conocida, no a datos financieros verificados lado a lado.",
+      "source_name": "RTX Corporation 10-K FY2024 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/101829/000010182925000005/rtx-20241231.htm",
+      "confidence": "media"
+    },
+    {
+      "rival": "Lockheed Martin",
+      "evidence": "Ambas compañías dependen fuertemente del gobierno de EE.UU. como cliente principal en sus negocios de defensa (en el caso de RTX, 40% de las ventas totales de la compañía en 2024 según el 10-K FY2024), compitiendo por muchos de los mismos programas y presupuestos militares.",
+      "caveat": "No se comparó en esta investigación el backlog ni las ventas de defensa de Lockheed Martin directamente contra las de RTX usando una fuente primaria de Lockheed Martin, por lo que no se incluye una cifra de comparación directa para evitar una afirmación no verificada.",
+      "source_name": "RTX Corporation 10-K FY2024 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/101829/000010182925000005/rtx-20241231.htm",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Problema de calidad persistente en el motor GTF de Pratt & Whitney (metal en polvo), con inspecciones aceleradas de la flota PW1100G-JM que, según el 10-K FY2024 de RTX, seguirán generando visitas a taller significativas hasta fines de 2026.",
+      "what_it_means": "Un fabricante de motores no solo compite por vender motores nuevos: también compite por mantener la confianza de las aerolíneas en la disponibilidad y confiabilidad de los motores ya instalados. Mientras este problema no se resuelva del todo, Pratt & Whitney enfrenta más costos de mantenimiento no planeado y más presión competitiva frente a GE/CFM en el segmento A320neo.",
+      "effect_on_company": "Limita cuántos motores y repuestos puede entregar Pratt & Whitney en el corto plazo, incluso con alta demanda de aerolíneas, y representa un riesgo de reputación frente a clientes que deciden qué motor elegir para futuros pedidos de aviones.",
+      "is_prediction": false,
+      "source_name": "RTX Corporation 10-K FY2024 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/101829/000010182925000005/rtx-20241231.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Crecimiento sostenido del backlog de defensa y comercial de RTX, con una guía de ventas elevada en 2025.",
+      "what_it_means": "La demanda tanto de aviación comercial (recuperación de aerolíneas, renovación de flotas) como de defensa (presupuestos militares de EE.UU. y aliados) se mantiene fuerte según los propios reportes de la compañía.",
+      "effect_on_company": "Si la compañía logra ejecutar y entregar contra ese backlog, podría traducirse en más ingresos futuros; pero el ritmo de conversión del backlog en ventas reales depende de resolver limitaciones operativas como el problema del motor GTF y de la disponibilidad de la cadena de suministro.",
+      "is_prediction": true,
+      "source_name": "RTX Reports Third Quarter 2025 Results (comunicado de resultados / anexo 99.1 del Form 8-K, SEC EDGAR, 2025-10-21): https://www.sec.gov/Archives/edgar/data/101829/000010182925000040/a2025-10x218xkerexhibit99.htm",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si RTX confirma que el problema de metal en polvo se extiende a otros modelos de motor de Pratt & Whitney más allá del PW1100G-JM.",
+    "Evolución del presupuesto de defensa de EE.UU. y de las resoluciones continuas del gobierno, dado que el 40% de las ventas de RTX dependen del gobierno de EE.UU."
+  ]
+}

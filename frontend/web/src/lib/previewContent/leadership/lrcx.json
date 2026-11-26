@@ -1,0 +1,43 @@
+{
+  "ticker": "LRCX",
+  "ceo": {
+    "name": "Timothy M. Archer",
+    "role_explanation": "Es el presidente y director ejecutivo (CEO) de Lam Research, el puesto de mayor responsabilidad en la compañía. Se unió a Lam en 2012 (tras la adquisición de Novellus, donde trabajaba) como vicepresidente ejecutivo y director de operaciones (COO), fue promovido a presidente en enero de 2018 y asumió como CEO en diciembre de 2018, tras la salida del CEO anterior, Martin Anstice.",
+    "since": "2018-12-05",
+    "source_name": "Lam Research Corporation - Form DEF 14A (circular de poder) fiscal 2026, SEC EDGAR: https://www.sec.gov/Archives/edgar/data/0000707549/000070754926000047/lrcx-20260924.htm; fecha exacta de inicio como CEO (5 de diciembre de 2018) corroborada con cobertura de prensa especializada sobre el cambio de liderazgo de 2018, no leída línea por línea en el documento primario en esta pasada",
+    "confidence": "media"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (año fiscal terminado el 28 de junio de 2026)",
+    "source_name": "Lam Research Corporation - Form 10-K fiscal 2026, SEC EDGAR: https://www.sec.gov/Archives/edgar/data/0000707549/000070754926000037/lrcx-20260628.htm",
+    "note": "En el año fiscal 2026, Lam Research generó un ingreso neto de 7,265.4 millones de dólares sobre ingresos de 23,232.7 millones de dólares, con una utilidad operativa de 8,199.8 millones de dólares. La compañía pagó un dividendo trimestral de 0.26 dólares por acción, con un total de 1,270.6 millones de dólares pagados en dividendos durante el año. Además, recompró acciones de forma significativa: las compras de acciones propias (treasury stock, incluyendo liquidación neta de compensación basada en acciones a empleados) en el estado de flujos de efectivo fueron de 3,851.3 millones de dólares en el año. Lam ha declarado dividendos trimestrales de forma ininterrumpida desde abril de 2014, según su propio 10-K, y describe su intención de devolver una porción de su flujo de caja libre a los accionistas a través de dividendos y recompras de acciones."
+  },
+  "decisions": [
+    {
+      "decision": "Mantener y ampliar la inversión en investigación y desarrollo (I+D) en lugar de priorizar únicamente recompras o dividendos, incluso durante los años de menor crecimiento cíclico.",
+      "outcome": "El gasto en I+D subió de 2,096.4 millones de dólares en el año fiscal 2025 a 2,375.9 millones de dólares en el año fiscal 2026, un aumento de aproximadamente 13%, en un año donde los ingresos totales crecieron 26%. La compañía describe explícitamente en su 10-K que planea seguir invirtiendo de forma significativa en I+D.",
+      "uncertainty": "No se verificó en esta investigación el desglose exacto de ese gasto de I+D por línea de producto (deposition, etch, clean) ni una comparación directa con el gasto de I+D de competidores específicos.",
+      "source_name": "Lam Research Corporation - Form 10-K fiscal 2026, SEC EDGAR: https://www.sec.gov/Archives/edgar/data/0000707549/000070754926000037/lrcx-20260628.htm"
+    },
+    {
+      "decision": "Continuar devolviendo capital a los accionistas a través de dividendos trimestrales y recompras de acciones, incluyendo acuerdos de recompra acelerada de acciones (accelerated share repurchase), incluso en un año de fuerte crecimiento de ingresos.",
+      "outcome": "Lam pagó 1,270.6 millones de dólares en dividendos y recompró 3,851.3 millones de dólares en acciones propias durante el año fiscal 2026, con un acuerdo de recompra acelerada mencionado con fecha de marzo de 2026 en el 10-K.",
+      "uncertainty": "No se verificó en esta investigación el monto exacto y los términos completos del acuerdo de recompra acelerada de marzo de 2026 ni el tamaño total autorizado del programa de recompra vigente.",
+      "source_name": "Lam Research Corporation - Form 10-K fiscal 2026, SEC EDGAR: https://www.sec.gov/Archives/edgar/data/0000707549/000070754926000037/lrcx-20260628.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Se verificó la cifra literal de compensación total del CEO directamente de la Tabla de Compensación Resumida (Summary Compensation Table) del proxy statement (DEF 14A) más reciente de Lam Research, correspondiente al año fiscal 2026. La tabla muestra: salario de 1,316,625 dólares, bono de 0 dólares, premios en acciones (stock awards) de 33,539,410 dólares, premios en opciones (option awards) de 0 dólares, compensación de incentivo no basada en acciones (non-equity incentive plan compensation) de 5,442,278 dólares, y otra compensación de 56,162 dólares. Esta cifra NO fue sumada ni calculada por esta investigación: es el total literal que aparece en la tabla del documento primario. La gran mayoría de la compensación (más del 95%) está ligada a premios en acciones y a incentivos de desempeño no basados en salario fijo, lo que sugiere, sin profundizar más en el diseño exacto de las métricas de desempeño del plan de incentivos a largo plazo (LTIP), una estructura orientada a resultados de largo plazo más que a salario garantizado.",
+    "compensation_verified": true,
+    "compensation_amount_usd": 40354475,
+    "compensation_period": "Año fiscal 2026 (terminado el 28 de junio de 2026)",
+    "source_name": "Lam Research Corporation - Form DEF 14A (circular de poder) fiscal 2026, Summary Compensation Table, SEC EDGAR: https://www.sec.gov/Archives/edgar/data/0000707549/000070754926000047/lrcx-20260924.htm",
+    "source_document_date": "2026-09-24",
+    "source_accessed_at": "2026-11-20"
+  },
+  "watch": [
+    "Si el gasto en I+D sigue creciendo en proporción a los ingresos, o si una eventual desaceleración cíclica del negocio lleva a la compañía a recortarlo.",
+    "El tamaño y ritmo de las recompras de acciones y dividendos en los próximos trimestres, especialmente si el crecimiento impulsado por IA se modera.",
+    "Cambios en la estructura de incentivos del CEO en la próxima circular de poder (DEF 14A), y si la proporción de compensación ligada a desempeño de largo plazo se mantiene."
+  ]
+}

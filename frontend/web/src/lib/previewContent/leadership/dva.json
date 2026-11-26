@@ -1,0 +1,43 @@
+{
+  "ticker": "DVA",
+  "ceo": {
+    "name": "Javier J. Rodriguez",
+    "role_explanation": "Javier Rodriguez es el Director Ejecutivo (CEO) de DaVita Inc. desde junio de 2019. Antes de ser CEO, dirigió el negocio de diálisis en EE.UU. de la empresa. También forma parte del consejo de administración de DaVita, siendo el único miembro del consejo que no es considerado independiente (por ser al mismo tiempo ejecutivo de la empresa), según el proxy statement (DEF 14A) de 2026.",
+    "since": "2019-06",
+    "source_name": "DaVita Inc. Notice of 2026 Annual Meeting and Proxy Statement (DEF 14A, SEC EDGAR): https://www.sec.gov/Archives/edgar/data/927066/000092706626000053/dva-20260422.htm",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año fiscal completo) y tercer trimestre de 2026",
+    "source_name": "DaVita Inc. 3rd Quarter 2026 Results (8-K Exhibit 99.1, SEC EDGAR): https://www.sec.gov/Archives/edgar/data/0000927066/000092706626000132/dva93026ex991.htm; DaVita Inc. 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/927066/000092706626000012/dva-20251231.htm",
+    "note": "DaVita no paga dividendos en efectivo: el propio 10-K FY2025 declara textualmente que 'no tenemos planes actuales de pagar dividendos en efectivo' y que sus contratos de crédito senior garantizados limitan esa posibilidad. En cambio, la empresa destina una parte significativa de su flujo de caja a la recompra de acciones propias de forma recurrente: durante el tercer trimestre de 2026 recompró aproximadamente 0.6 millones de acciones por $111 millones (precio promedio $186.21), y entre el cierre del trimestre y el 27 de octubre de 2026 recompró 0.5 millones de acciones adicionales por $87 millones (precio promedio $180.57), según el comunicado de resultados del tercer trimestre de 2026. En 2024 la empresa había recomprado 9.8 millones de acciones a un precio promedio de $140.06, según el 10-K FY2024. Parte de estas recompras se ha financiado históricamente con deuda adicional: la deuda total alcanzó $10,832 millones al 30 de septiembre de 2026. DaVita también mantiene un acuerdo de recompra de acciones a Berkshire Hathaway para mantener su participación accionaria en torno al 45%, según cobertura de prensa financiera no verificada directamente en los documentos primarios revisados."
+  },
+  "decisions": [
+    {
+      "decision": "Continuación del programa de recompra de acciones durante el tercer trimestre de 2026 y las semanas posteriores, en lugar de iniciar un pago de dividendos.",
+      "outcome": "Mantiene la política histórica de DaVita de devolver capital a accionistas exclusivamente vía recompras, concentrando el retorno de capital en el precio por acción en lugar de un flujo de ingreso en efectivo para los accionistas.",
+      "uncertainty": "No se verificó si el consejo de administración aprobó una nueva autorización de recompra durante este periodo específico, ni el monto total remanente disponible bajo autorizaciones previas.",
+      "source_name": "DaVita Inc. 3rd Quarter 2026 Results (8-K Exhibit 99.1, SEC EDGAR): https://www.sec.gov/Archives/edgar/data/0000927066/000092706626000132/dva93026ex991.htm"
+    },
+    {
+      "decision": "Elevación del límite inferior de la guía de resultados para el año completo 2026 (ingreso operativo ajustado y utilidad por acción diluida ajustada) tras los resultados del tercer trimestre de 2026.",
+      "outcome": "La nueva guía de ingreso operativo ajustado es de $2,175-$2,250 millones (antes $2,150-$2,250 millones) y de utilidad por acción diluida ajustada de $14.30-$15.20 (antes $14.10-$15.20); la guía de flujo de caja libre se mantuvo sin cambios en $1,000-$1,250 millones.",
+      "uncertainty": "Esta es guía prospectiva de la propia empresa, no un resultado garantizado; está sujeta a los riesgos de reembolso de Medicare, costos laborales y otros factores descritos en el 10-K.",
+      "source_name": "DaVita Inc. 3rd Quarter 2026 Results (8-K Exhibit 99.1, SEC EDGAR): https://www.sec.gov/Archives/edgar/data/0000927066/000092706626000132/dva93026ex991.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "La compensación del CEO Javier Rodriguez para el año fiscal 2025 fue de $18,210,597 en total, compuesta por: salario base de $1,500,000; premios de acciones (RSUs y PSUs) de $11,442,481; premios de opciones (SSARs) de $2,699,982; incentivo anual no basado en acciones (bono) de $2,089,491; y otra compensación de $478,643 (incluyendo $460,615 por uso de aeronave personal y $13,798 por costos relacionados con seguridad). El bono anual 2025 (objetivo de $2,250,000, o 150% del salario, con pago entre 0% y 200% del objetivo) se calculó 70% sobre métricas financieras (Ingreso Operativo Ajustado 50%, Flujo de Caja Libre Ajustado 20%) y 30% sobre objetivos estratégicos (penetración de modalidades de diálisis en el hogar 7.5%, un índice compuesto de contacto con pacientes de atención renal integrada 7.5%, compromiso de empleados 3%, ahorro de agua 3%, y metas personalizadas 9%). Los incentivos de largo plazo otorgados en 2025 se dividieron en 60% PSUs (75% ligado a utilidad por acción ajustada acumulada 2025-2027 y 25% a rendimiento total relativo al accionista frente al índice S&P Health Care Services Select Industry), 20% RSUs y 20% SSARs (opciones), ambos con un periodo de consolidación (vesting) de varios años. Esta estructura vincula una parte importante de la compensación del CEO al desempeño financiero de mediano plazo y a objetivos operativos específicos, no únicamente al precio de la acción en el corto plazo.",
+    "compensation_verified": true,
+    "compensation_amount_usd": 18210597,
+    "compensation_period": "Año fiscal 2025",
+    "source_name": "DaVita Inc. Notice of 2026 Annual Meeting and Proxy Statement (DEF 14A, SEC EDGAR): https://www.sec.gov/Archives/edgar/data/927066/000092706626000053/dva-20260422.htm",
+    "source_document_date": "2026-04-22",
+    "source_accessed_at": "2026-11-18"
+  },
+  "watch": [
+    "Dar seguimiento a si Berkshire Hathaway (Warren Buffett), que según el proxy statement de 2026 poseía el 45.5% de las acciones en circulación al 31 de marzo de 2026, mantiene, reduce o aumenta su participación en futuras divulgaciones de propiedad beneficiaria — este es un dato factual de propiedad accionaria, no una señal de desempeño futuro de la acción.",
+    "Confirmar en futuros comunicados si DaVita mantiene su política de no pagar dividendos y continúa financiando recompras con deuda adicional, dado el nivel de endeudamiento ya elevado ($10,832 millones al 30 de septiembre de 2026).",
+    "Verificar si los objetivos estratégicos ligados al bono del CEO (como penetración de diálisis en el hogar) se traducen en cambios medibles en la mezcla de modalidades de tratamiento reportada por la empresa."
+  ]
+}

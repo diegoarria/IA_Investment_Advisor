@@ -1,0 +1,89 @@
+{
+  "ticker": "PLD",
+  "competitors": [
+    {
+      "segment": "REITs industriales/logísticos de EE.UU. (propiedad diversificada en varios mercados)",
+      "rivals": ["Rexford Industrial Realty", "First Industrial Realty Trust", "EastGroup Properties", "STAG Industrial"],
+      "note": "Estos son REITs que, como Prologis, son dueños de bodegas y centros de distribución en EE.UU. y rentan ese espacio a empresas, pero con estrategias de mercado distintas: Rexford se concentra solo en el sur de California (uno de los mercados logísticos más caros y con menos terreno disponible de EE.UU.), EastGroup se enfoca en mercados del 'Sunbelt' (sur de EE.UU.), y STAG se especializa en mercados secundarios (ciudades más pequeñas, fuera de los grandes centros logísticos). Prologis, en cambio, tiene presencia diversificada en mercados grandes y pequeños, y en 20 países, no solo en EE.UU.",
+      "source_name": "Cobertura especializada de REITs industriales (Motley Fool, REIT.com) — no se profundizó con una comparación cuantitativa directa en una fuente primaria específica en esta investigación acotada",
+      "confidence": "media"
+    },
+    {
+      "segment": "REITs logísticos internacionales (fuera de EE.UU.)",
+      "rivals": ["SEGRO plc", "Goodman Group"],
+      "note": "SEGRO es el REIT logístico más grande del Reino Unido/Europa continental, y Goodman Group es un gestor y propietario de bodegas logísticas con sede en Australia y presencia global. Es relevante señalar que en agosto de 2026 Prologis acordó adquirir a SEGRO (no solo competir con ella), lo que muestra que la frontera entre 'competidor' y 'objetivo de consolidación' en esta industria puede cambiar rápido.",
+      "source_name": "Prologis - Comunicado 'Best and Final Proposal and Request for PUSU Deadline Extension' (4 de agosto de 2026): https://ir.prologis.com/news-events/press-releases/detail/1047/best-and-final-proposal-and-request-for-pusu-deadline-extension",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Ocupación y crecimiento de renta en el portafolio de Prologis",
+        "finding": "Prologis reportó una ocupación promedio de 95.1% en el tercer trimestre de 2026 (30 puntos base más que un año antes) y un crecimiento de NOI mismas tiendas (same-store) en efectivo de 5.9% en el mismo periodo. El cambio de renta al renovar o volver a arrendar espacio (rollover) fue de 38.0% en términos netos efectivos y 23.4% en efectivo, lo que indica que la compañía sigue pudiendo subir rentas de forma significativa al renovar contratos antiguos firmados a precios más bajos.",
+        "figure_note": "Cifras del tercer trimestre de 2026 (trimestre terminado el 30 de septiembre de 2026); la guía de la compañía para el crecimiento de NOI mismas tiendas en efectivo de todo el año 2026 es de 7.00% a 7.50%.",
+        "source_document_date": "2026-10-15",
+        "source_accessed_at": "2026-11-23",
+        "confidence": "alta"
+      },
+      {
+        "label": "Tendencia histórica del comercio electrónico como impulsor de demanda logística",
+        "finding": "El crecimiento del comercio electrónico en las últimas dos décadas ha impulsado una mayor necesidad de espacio de bodega por cada dólar de ventas, porque las ventas en línea típicamente requieren más metros cuadrados de almacenamiento e inventario distribuido que las ventas en tiendas físicas. Esto es una tendencia histórica ampliamente documentada por la industria y confirmada por la propia Prologis.",
+        "figure_note": "No se cuantificó en esta investigación un múltiplo exacto y verificado de 'pies cuadrados de bodega por dólar de venta en línea vs. venta física'; se presenta la dirección de la tendencia, no una cifra precisa.",
+        "source_document_date": "2026-10-15",
+        "source_accessed_at": "2026-11-23",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Rexford Industrial Realty",
+      "evidence": "Rexford se especializa únicamente en el mercado industrial del sur de California, uno de los mercados con menos terreno disponible para construir bodegas nuevas en EE.UU., lo que en teoría le da ventajas de escasez de oferta en ese mercado específico frente al portafolio más diversificado de Prologis.",
+      "caveat": "Esta es una observación direccional sobre estrategia de mercado, no una comparación cuantitativa verificada de ocupación, renta o retorno entre Prologis y Rexford en el mismo periodo.",
+      "source_name": "No disponible — no se verificó una comparación directa con una fuente primaria específica en esta investigación acotada",
+      "confidence": "baja"
+    },
+    {
+      "rival": "SEGRO plc",
+      "evidence": "SEGRO era, antes del acuerdo de adquisición de agosto de 2026, el mayor REIT logístico cotizado de Europa, con presencia fuerte en el Reino Unido y Europa continental, un mercado donde Prologis también compite. El hecho de que Prologis haya decidido adquirirla (tras varias propuestas rechazadas) en lugar de seguir compitiendo con ella sugiere que Prologis valoraba más ganar esa escala europea que seguir disputándole mercado de forma orgánica.",
+      "caveat": "No se verificó en esta investigación si la operación ya cerró completamente ni sus términos regulatorios finales; el valor de la operación cambió varias veces entre junio y agosto de 2026 según las distintas propuestas.",
+      "source_name": "Prologis - Comunicado 'Best and Final Proposal and Request for PUSU Deadline Extension' (4 de agosto de 2026): https://ir.prologis.com/news-events/press-releases/detail/1047/best-and-final-proposal-and-request-for-pusu-deadline-extension",
+      "source_document_date": "2026-08-04",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Consolidación entre REITs logísticos grandes: Prologis acordó adquirir a SEGRO (el mayor REIT logístico de Europa) en agosto de 2026 por aproximadamente 14,000 millones de libras esterlinas, tras varias propuestas rechazadas desde junio de ese año.",
+      "what_it_means": "Cuando las empresas más grandes de una industria se combinan entre sí, la industria tiende a quedar menos fragmentada, lo que puede dar a los REITs resultantes más poder de negociación con clientes grandes y más eficiencia de escala, pero también reduce el número de opciones independientes para los inversionistas que quieran exposición diversificada al sector.",
+      "effect_on_company": "Si la operación se completa, Prologis ganaría una presencia mucho más grande en el mercado logístico europeo, sumándose a su posición ya dominante en EE.UU. Esto aumentaría su escala total pero también su exposición a un mercado (Europa) con su propia dinámica económica y regulatoria, distinta a la de EE.UU.",
+      "is_prediction": false,
+      "source_name": "Prologis - Comunicado 'Best and Final Proposal and Request for PUSU Deadline Extension' (4 de agosto de 2026): https://ir.prologis.com/news-events/press-releases/detail/1047/best-and-final-proposal-and-request-for-pusu-deadline-extension",
+      "confidence": "alta"
+    },
+    {
+      "change": "Los clientes de bodegas industriales dicen estar operando con niveles de inventario más bajos ('lean') y la capacidad excedente de espacio que se acumuló en años anteriores ya se absorbió en gran parte, según el propio CEO de Prologis.",
+      "what_it_means": "Durante 2021-2023 muchas empresas alquilaron más espacio de bodega del que necesitaban de inmediato, como colchón ante problemas de cadena de suministro. Si esa capacidad excedente ya se absorbió, como dice la compañía, eso podría significar que la demanda de espacio nuevo vuelve a depender más de crecimiento real del negocio de los clientes que de 'exceso de precaución' post-pandemia.",
+      "effect_on_company": "Esto podría ayudar a estabilizar el crecimiento de renta de Prologis si la demanda real sigue firme, pero también significa que, sin ese colchón de exceso de espacio ya alquilado, la compañía es más sensible a lo que pase con el crecimiento económico real de sus clientes hacia adelante.",
+      "is_prediction": true,
+      "source_name": "Prologis - Comunicado de resultados tercer trimestre 2026 (vía Finviz), cita del CEO Daniel Letter: https://finviz.com/news/402919/prologis-reports-third-quarter-2026-results",
+      "source_document_date": "2026-10-15",
+      "confidence": "media"
+    },
+    {
+      "change": "Nuevos impulsores de demanda de espacio más allá del comercio electrónico tradicional: manufactura avanzada y la construcción de infraestructura de centros de datos, según palabras del propio CEO de Prologis.",
+      "what_it_means": "La demanda de bienes raíces logísticos e industriales ya no depende solo de comercio electrónico y distribución minorista; la expansión de la inteligencia artificial y la computación en la nube está generando demanda de terrenos y, en algunos casos, de energía para centros de datos, un uso distinto al de bodega tradicional pero relacionado con el tipo de terrenos que Prologis ya posee.",
+      "effect_on_company": "Si esta tendencia se mantiene, podría darle a Prologis una fuente de demanda adicional a la logística tradicional (vía su negocio de Energy Solutions y terrenos para centros de datos), pero que tan grande llegue a ser esa oportunidad frente al negocio principal de bodegas es todavía una proyección de la compañía, no un resultado financiero ya materializado y desglosado en esta investigación.",
+      "is_prediction": true,
+      "source_name": "Prologis - Comunicado de resultados tercer trimestre 2026 (vía Finviz), cita del CEO Daniel Letter: https://finviz.com/news/402919/prologis-reports-third-quarter-2026-results",
+      "source_document_date": "2026-10-15",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El estado regulatorio y la fecha de cierre de la adquisición de SEGRO, y cómo cambia el apalancamiento y la escala geográfica de Prologis si se completa.",
+    "Si la demanda derivada de centros de datos y manufactura avanzada se convierte en una fuente de ingresos medible y reportada por separado, o sigue siendo una narrativa cualitativa de la compañía.",
+    "Si la tasa de retención de clientes (75.9% en el tercer trimestre de 2026, por debajo del 77.2% del año anterior) sigue bajando, lo que podría ser una señal temprana de mayor competencia o de clientes reduciendo espacio."
+  ]
+}

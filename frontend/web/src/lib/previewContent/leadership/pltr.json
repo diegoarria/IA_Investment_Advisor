@@ -1,0 +1,49 @@
+{
+  "ticker": "PLTR",
+  "ceo": {
+    "name": "Alexander C. Karp (Alex Karp)",
+    "role_explanation": "Es el director ejecutivo (CEO) y uno de los tres cofundadores de Palantir (junto con Peter Thiel y Stephen Cohen). Según la circular de poder (DEF 14A) de 2026 de la propia empresa, Karp 'ha servido en varios puestos con nosotros desde que cofundó Palantir', ha sido CEO desde 2005 y miembro del Consejo de Administración desde 2003 (el año en que se fundó la empresa). A diferencia de muchos CEOs de empresas tecnológicas grandes, Karp no tiene formación tradicional en ingeniería de software: tiene un título en derecho de Stanford y un doctorado en filosofía social de la Universidad de Frankfurt.",
+    "since": "2005",
+    "source_name": "Palantir Technologies Inc. - Proxy Statement (DEF 14A) para la asamblea anual de 2026, presentado el 24 de abril de 2026: https://www.sec.gov/Archives/edgar/data/1321655/000132165526000019/pltr-20260423.htm",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año fiscal completo, terminado el 31 de diciembre de 2025)",
+    "source_name": "Palantir Technologies Inc. - Form 10-K FY2025: https://www.sec.gov/Archives/edgar/data/1321655/000132165526000011/pltr-20251231.htm",
+    "note": "Palantir no paga dividendos. En 2025 generó $2,134.5 millones de dólares de flujo de caja de operaciones y terminó el año con $7.2 mil millones de dólares en efectivo, equivalentes y valores del Tesoro de EE.UU. de corto plazo, además de una línea de crédito revolvente de $500 millones de dólares totalmente sin utilizar (vence en marzo de 2027). En lugar de repartir ese efectivo a los accionistas de forma agresiva, la empresa: (1) recompró una cantidad relativamente pequeña de acciones ($75.0 millones de dólares en 2025, frente a $64.2 millones en 2023 y ninguna recompra reportada en 2024), y (2) acumuló la mayor parte del efectivo en el balance. Al mismo tiempo, pagó una porción muy grande de la compensación de sus empleados en acciones nuevas: el gasto de compensación basada en acciones fue de $685.3 millones de dólares en 2025 (verificado en el estado de cambios en el capital contable del 10-K), una cifra que supera por mucho los $75.0 millones recomprados. El resultado neto es que las acciones en circulación subieron de 2,338.8 millones a 2,391.2 millones durante el año (+2.2%), y las acciones diluidas promedio usadas para calcular la utilidad por acción subieron 4.7% interanual (de 2,450.8 a 2,565.2 millones). En otras palabras: la recompra de acciones no fue suficiente para compensar la dilución generada por la compensación en acciones a empleados."
+  },
+  "decisions": [
+    {
+      "decision": "No otorgar nuevos premios de acciones u opciones al CEO Karp en 2025 (su compensación en acciones reportada para 2025 fue de $0, igual que en 2024 y 2023), dado que ya mantiene una participación accionaria grande como cofundador.",
+      "outcome": "La compensación total reportada de Karp para 2025 fue de $8,623,000, compuesta por un salario de $1,101,637 (igual que en años anteriores) y $7,521,363 de 'otra compensación' (que según las notas de la Tabla de Compensación Resumida incluye, entre otros conceptos, servicios de asesoría fiscal personal por $363,000, seguro de responsabilidad civil adicional por $103,402 y cobertura de servicios de salud por $160,000, sin que se desglose en el extracto consultado el resto del monto). Esto es más del doble de los $4,360,170 reportados para 2024 según la Tabla de Compensación Resumida.",
+      "uncertainty": "El extracto consultado de la nota al pie de la Tabla de Compensación Resumida no desglosa el 100% de los $7,521,363 de 'otra compensación' de 2025; no se pudo confirmar si incluye costos de seguridad personal, que suelen ser el componente más grande para este tipo de ejecutivos en otras empresas, por lo que esta pieza específica queda sin verificar.",
+      "source_name": "Palantir Technologies Inc. - Proxy Statement (DEF 14A) 2026, Fiscal 2025 Summary Compensation Table: https://www.sec.gov/Archives/edgar/data/1321655/000132165526000019/pltr-20260423.htm"
+    },
+    {
+      "decision": "Otorgar en 2025 premios de acciones de largo plazo (RSUs y SARs) a dos ejecutivos clave distintos del CEO -David Glazer (CFO) y Ryan Taylor (Director de Ingresos y Director Legal)- para retenerlos, luego de que sus premios de equity anteriores ya estuvieran completamente adquiridos (vested).",
+      "outcome": "La compensación total reportada de Glazer y Taylor para 2025 fue de aproximadamente $28.0 millones cada uno, dominada por el valor de esos nuevos premios de acciones y opciones, frente a aproximadamente $11.8 millones cada uno en 2024.",
+      "uncertainty": "No se evaluó en esta investigación si este nivel de compensación a ejecutivos distintos del CEO es comparable al de otras empresas de software de tamaño similar.",
+      "source_name": "Palantir Technologies Inc. - Proxy Statement (DEF 14A) 2026, Fiscal 2025 Summary Compensation Table: https://www.sec.gov/Archives/edgar/data/1321655/000132165526000019/pltr-20260423.htm"
+    },
+    {
+      "decision": "Mantener una política de no pagar dividendos y de recompras de acciones modestas ($75.0 millones en 2025) frente a una acumulación de efectivo mucho mayor ($7.2 mil millones en caja y Tesoros de corto plazo al cierre de 2025) y un gasto en compensación basada en acciones mucho más grande ($685.3 millones en 2025).",
+      "outcome": "La empresa terminó 2025 con una posición de liquidez muy amplia y sin necesidad de financiamiento externo (línea de crédito de $500 millones totalmente sin utilizar), pero con una dilución neta a accionistas existentes del 2.2% en acciones en circulación durante el año.",
+      "uncertainty": "No se investigó en esta pasada si la empresa tiene planes anunciados de aumentar las recompras de acciones o iniciar un dividendo en el futuro.",
+      "source_name": "Palantir Technologies Inc. - Form 10-K FY2025: https://www.sec.gov/Archives/edgar/data/1321655/000132165526000011/pltr-20251231.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "La estructura de compensación de Karp es inusual comparada con la de CEOs de otras empresas grandes de software: no recibió salario variable (bonos) ni nuevos premios de acciones u opciones en 2025, 2024 ni 2023 (las columnas de 'Stock Awards' y 'Option Awards' muestran $0 en los tres años en la Tabla de Compensación Resumida). Su salario base se mantuvo fijo en $1,101,637 en los tres años. La parte que creció fuertemente fue 'All Other Compensation' (de $2.4 millones en 2023 a $3.3 millones en 2024 y $7.5 millones en 2025), que según las notas del documento incluye beneficios como servicios de asesoría fiscal personal, seguros adicionales y cobertura de salud -no compensación ligada directamente a métricas de desempeño financiero específicas reveladas en el extracto consultado. La razón que da la propia empresa para no otorgarle nuevas acciones es que Karp, como cofundador, ya tiene una participación accionaria significativa en la empresa, por lo que su patrimonio ya está fuertemente ligado al desempeño de la acción sin necesidad de nuevos incentivos. Esto se puede ver como una forma de alineación con los accionistas (su riqueza depende del valor de la acción, no de un bono anual), pero también significa que su compensación reportada no sigue el patrón típico de 'pago por desempeño' con metas explícitas que se ve en otras empresas.",
+    "compensation_verified": true,
+    "compensation_amount_usd": 8623000,
+    "compensation_period": "Año fiscal 2025 (1 de enero - 31 de diciembre de 2025)",
+    "source_name": "Palantir Technologies Inc. - Proxy Statement (DEF 14A) 2026, Fiscal 2025 Summary Compensation Table (cifra idéntica en la tabla 'Pay versus Performance' del mismo documento): https://www.sec.gov/Archives/edgar/data/1321655/000132165526000019/pltr-20260423.htm",
+    "source_document_date": "2026-04-24",
+    "source_accessed_at": "2026-11-20"
+  },
+  "watch": [
+    "Si Palantir comienza a otorgar nuevos premios de acciones al CEO Karp en futuras circulares de poder, lo que cambiaría la estructura de compensación descrita aquí.",
+    "Si el gasto en compensación basada en acciones (que fue de $685.3 millones en 2025, frente a $75.0 millones de recompras) sigue creciendo más rápido que las recompras de acciones, lo que implicaría dilución continua a los accionistas existentes.",
+    "El desglose completo del componente de 'All Other Compensation' del CEO en futuras circulares de poder, para entender mejor qué porción corresponde a seguridad personal versus otros beneficios."
+  ]
+}

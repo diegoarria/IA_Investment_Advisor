@@ -1,0 +1,85 @@
+{
+  "ticker": "PANW",
+  "competitors": [
+    {
+      "segment": "Grandes tecnológicas que incorporan seguridad/observabilidad en sus propios productos",
+      "rivals": ["Microsoft", "Cisco Systems", "Alphabet (Google)"],
+      "note": "Estas compañías no son proveedores 'puros' de ciberseguridad: la ofrecen como parte de un paquete más grande (sistemas operativos, redes, infraestructura de nube). Tienen mucho más capital y pueden incluir funciones de seguridad a bajo costo o sin costo adicional dentro de productos que el cliente ya compra por otras razones, lo que presiona a Palo Alto Networks a justificar por qué vale la pena pagar por un proveedor especializado aparte.",
+      "source_name": "Palo Alto Networks - Formulario 10-K para el año fiscal terminado el 31 de julio de 2026, presentado ante la SEC el 10 de septiembre de 2026 (sección de competencia)",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Proveedores independientes especializados en ciberseguridad",
+      "rivals": ["CrowdStrike Holdings", "Fortinet", "Check Point Software Technologies", "Zscaler", "Okta", "SailPoint Technologies", "Delinea"],
+      "note": "Son el grupo de competidores más directo: empresas enfocadas casi exclusivamente en ciberseguridad, algunas especializadas en un nicho (por ejemplo, CrowdStrike en protección de endpoints, Zscaler en seguridad de acceso en la nube/SASE, Okta en identidad). Palo Alto Networks compite contra cada una en segmentos específicos de su plataforma, no contra todas en todo.",
+      "source_name": "Palo Alto Networks - Formulario 10-K para el año fiscal terminado el 31 de julio de 2026, presentado ante la SEC el 10 de septiembre de 2026 (sección de competencia)",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Vendedores de observabilidad (monitoreo de sistemas) que se mezclan con seguridad",
+      "rivals": ["Datadog", "Dynatrace", "Elasticsearch"],
+      "note": "Estas compañías empezaron como herramientas de monitoreo de desempeño de sistemas (observabilidad) pero han ido añadiendo funciones de seguridad, lo que las convierte en competidores parciales de Palo Alto Networks en ciertos paquetes de su plataforma de operaciones de seguridad.",
+      "source_name": "Palo Alto Networks - Formulario 10-K para el año fiscal terminado el 31 de julio de 2026, presentado ante la SEC el 10 de septiembre de 2026 (sección de competencia)",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos totales y del ARR de Seguridad de Próxima Generación (NGS ARR)",
+        "finding": "Los ingresos totales de Palo Alto Networks crecieron 39% interanual en el primer trimestre del año fiscal 2027 (terminado el 31 de octubre de 2026), hasta 3,440 millones de dólares, mientras que el NGS ARR (el valor anualizado de los contratos de suscripción más recientes de la compañía) creció 66% interanual, hasta 9,730 millones de dólares. En el año fiscal completo 2026, los ingresos totales crecieron 24% (frente a 15% en el año fiscal 2025), hasta 11,480 millones de dólares, lo que indica una aceleración del crecimiento, impulsada en parte por la adquisición de CyberArk.",
+        "figure_note": "Ingresos totales: 3,440 millones de dólares (Q1 FY2027, +39% interanual); NGS ARR: 9,730 millones de dólares (Q1 FY2027, +66% interanual); ingresos totales año fiscal 2026: 11,480 millones de dólares (+24% interanual, frente a +15% en el año fiscal 2025).",
+        "source_document_date": "2026-11-18",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento por venta adicional a clientes existentes (platformization) frente a clientes nuevos",
+        "finding": "La compañía reportó aproximadamente 220 'platformizaciones netas nuevas' (clientes que adoptaron múltiples plataformas de Palo Alto Networks a la vez) en el cuarto trimestre del año fiscal 2026, un récord según la compañía, y una retención neta de ingresos superior al 120% específicamente entre los clientes ya platformizados. Esto es evidencia de que una parte importante del crecimiento reciente proviene de venderle más productos al mismo cliente (cross-sell/upsell), no solo de ganar clientes que nunca habían usado Palo Alto Networks. No se encontró en esta investigación una cifra desagregada y verificada con fuente primaria que separe explícitamente el ingreso proveniente de clientes totalmente nuevos frente al de clientes existentes para el periodo más reciente (Q1 fiscal 2027).",
+        "figure_note": "Aproximadamente 220 platformizaciones netas nuevas en el cuarto trimestre fiscal 2026 (récord reportado); retención neta de ingresos superior al 120% entre clientes platformizados en ese mismo trimestre.",
+        "source_document_date": "2026-09-01",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "CrowdStrike Holdings",
+      "evidence": "Ambas compañías compiten de forma directa en protección de endpoints y operaciones de seguridad impulsadas por inteligencia artificial. Palo Alto Networks describe en su 10-K que compite 'favorablemente' con base en características de producto, facilidad de integración y costo total de propiedad, pero esta es una afirmación de la propia compañía, no una comparación cuantitativa independiente de cuota de mercado o crecimiento relativo entre ambas empresas en el mismo periodo.",
+      "caveat": "No se encontró en esta investigación una comparación numérica directa y verificada (por ejemplo, de tasas de crecimiento de ARR o cuota de mercado) entre Palo Alto Networks y CrowdStrike en el mismo periodo fiscal; la afirmación de competir 'favorablemente' proviene del propio 10-K de Palo Alto Networks, que tiene incentivo a presentarse de forma positiva.",
+      "source_name": "Palo Alto Networks - Formulario 10-K para el año fiscal terminado el 31 de julio de 2026, presentado ante la SEC el 10 de septiembre de 2026",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Proveedores de nube pública (Microsoft Azure, Amazon Web Services, Google Cloud)",
+      "evidence": "El propio 10-K de Palo Alto Networks reconoce que los proveedores de infraestructura de nube 'ofrecen cada vez más capacidades nativas de seguridad y observabilidad que compiten directamente' con sus productos, y que pueden empaquetarlas a costo bajo o sin costo incremental dentro de sus servicios de nube, lo que representa una desventaja estructural de precio para Palo Alto Networks en ese segmento específico.",
+      "caveat": "Esta es una admisión de riesgo competitivo hecha por la propia compañía en su sección de factores de riesgo, no una medición independiente de cuánta cuota de mercado ha perdido o podría perder Palo Alto Networks frente a la seguridad nativa de la nube.",
+      "source_name": "Palo Alto Networks - Formulario 10-K para el año fiscal terminado el 31 de julio de 2026, presentado ante la SEC el 10 de septiembre de 2026",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Consolidación de proveedores de ciberseguridad: las empresas compradoras buscan cada vez más reducir el número de proveedores de seguridad que usan, en lugar de comprar productos puntuales de muchos proveedores distintos.",
+      "what_it_means": "En lugar de contratar un proveedor distinto para cada necesidad de seguridad (firewall, protección de endpoints, seguridad en la nube, identidad), las empresas prefieren consolidar en menos proveedores que ofrezcan plataformas integradas, buscando reducir costos, complejidad de integración entre sistemas y la carga de gestionar muchos contratos y consolas distintas.",
+      "effect_on_company": "Palo Alto Networks ha construido su estrategia central ('platformization') directamente alrededor de esta tendencia, empaquetando sus productos en plataformas integradas; la compañía reportó un récord de aproximadamente 220 platformizaciones netas nuevas en el cuarto trimestre fiscal 2026 y una retención neta de ingresos superior al 120% entre esos clientes. Sin embargo, el propio 10-K advierte que esta misma tendencia de consolidación 'puede también crear oportunidades para competidores, incluyendo grandes proveedores de plataformas de ciberseguridad, proveedores de nube e firmas de software empresarial, de ofrecer soluciones empaquetadas más amplias' — es decir, la tendencia no beneficia solo a Palo Alto Networks.",
+      "is_prediction": false,
+      "source_name": "Palo Alto Networks - Formulario 10-K para el año fiscal terminado el 31 de julio de 2026, presentado ante la SEC el 10 de septiembre de 2026",
+      "confidence": "alta"
+    },
+    {
+      "change": "La inteligencia artificial está cambiando tanto el tipo de amenazas que enfrentan las empresas (ataques más sofisticados y automatizados) como las herramientas usadas para defenderse de ellas (seguridad impulsada por IA).",
+      "what_it_means": "Los atacantes pueden usar IA para automatizar y escalar sus ataques, mientras que las empresas de ciberseguridad están integrando IA en sus propios productos para detectar y responder a amenazas más rápido de lo que podría hacerlo un equipo humano. Al mismo tiempo, las empresas que adoptan IA generativa dentro de su propio negocio (chatbots, agentes de IA) crean una superficie de ataque nueva que antes no existía.",
+      "effect_on_company": "Palo Alto Networks ha posicionado su producto 'Prisma AIRS' específicamente para proteger aplicaciones y agentes de IA de sus clientes, y el CEO citó explícitamente este tema ('As AI reshapes the threat landscape, we must continually evolve to protect our customers') al anunciar la intención de adquirir Applied Compute en noviembre de 2026. Es un área de inversión reciente y en evolución; no se encontró en esta investigación una cifra de ingresos específica y verificada que aísle el impacto financiero actual de los productos de seguridad de IA dentro de los resultados consolidados.",
+      "is_prediction": true,
+      "source_name": "Palo Alto Networks - Comunicado de resultados del primer trimestre fiscal 2027, presentado ante la SEC como anexo 99.1 de un Formulario 8-K el 18 de noviembre de 2026; y Formulario 10-K para el año fiscal terminado el 31 de julio de 2026",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si el ritmo de 'platformizaciones netas nuevas' y la retención neta de ingresos superior al 120% se mantienen en los próximos trimestres, como evidencia de que la venta adicional a clientes existentes sigue siendo un motor de crecimiento sólido.",
+    "Si los grandes proveedores de nube pública (Microsoft, Amazon, Google) siguen ampliando sus capacidades nativas de seguridad de forma que erosione la necesidad de contratar un proveedor externo como Palo Alto Networks en ciertos segmentos.",
+    "El avance de la integración de CyberArk y el resultado de la adquisición anunciada de Applied Compute, ambas relacionadas con la apuesta de la compañía por la seguridad de identidad y de inteligencia artificial."
+  ]
+}

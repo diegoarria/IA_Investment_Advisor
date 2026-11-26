@@ -1,0 +1,85 @@
+{
+  "ticker": "ORA",
+  "competitors": [
+    {
+      "segment": "Generación geotérmica (Electricity)",
+      "rivals": ["Desarrolladores geotérmicos independientes más pequeños (no identificados por nombre en la fuente)", "Nuevas empresas de geotermia mejorada (EGS) respaldadas por capital de riesgo"],
+      "note": "El 10-K de Ormat describe a sus competidores principales en este segmento como 'desarrolladores más pequeños, enfocados exclusivamente en identificación y desarrollo de recursos', sin nombrarlos individualmente, además de nuevas empresas de geotermia mejorada que están entrando al sector.",
+      "source_name": "Ormat Technologies 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1296445/000129644526000006/ora-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Equipos geotérmicos y de energía recuperada (Product)",
+      "rivals": ["Mitsubishi Heavy Industries", "Fuji Electric", "Toshiba", "Turboden", "Baker Hughes", "Kaishan"],
+      "note": "Mitsubishi Heavy Industries, Fuji Electric y Toshiba compiten en turbinas de vapor; Turboden, Baker Hughes y Kaishan compiten en tecnología de ciclo orgánico Rankine (ORC). El 10-K señala que el aumento de competencia ha empezado a afectar la capacidad de Ormat para asegurar nuevas órdenes de compra y ha presionado sus márgenes operativos.",
+      "source_name": "Ormat Technologies 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1296445/000129644526000006/ora-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Almacenamiento de energía en baterías (Energy Storage)",
+      "rivals": ["Desarrolladores, integradores de sistemas y proveedores de baterías ya establecidos (no identificados por nombre en la fuente)"],
+      "note": "El 10-K indica que Ormat 'enfrenta competencia significativa de empresas que ya han establecido negocios en el sector', sin nombrar rivales específicos.",
+      "source_name": "Ormat Technologies 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1296445/000129644526000006/ora-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Demanda de energía firme ('baseload') por centros de datos de IA",
+        "finding": "La geotermia, al generar electricidad de forma continua (a diferencia de la solar o eólica, que dependen del clima), ha ganado atención como opción de energía renovable 'firme' relevante para la demanda creciente de electricidad de los centros de datos de inteligencia artificial.",
+        "figure_note": "Esta es una dinámica de mercado ampliamente discutida en el sector energético; no se encontró en las fuentes primarias revisadas una cifra cuantificada específica de Ormat sobre contratos de centros de datos derivados de esta tendencia.",
+        "source_document_date": null,
+        "source_accessed_at": "2026-11-19",
+        "confidence": "media"
+      },
+      {
+        "label": "Crecimiento del segmento de almacenamiento en baterías",
+        "finding": "Los ingresos del segmento de almacenamiento de energía de Ormat crecieron con fuerza: en el tercer trimestre de 2025 más que se duplicaron interanualmente, y en el tercer trimestre de 2026 crecieron 145.2% interanual, impulsados por precios altos en el mercado de energía PJM y mayor capacidad disponible.",
+        "figure_note": "Cifra verificada en los comunicados de resultados del tercer trimestre de 2025 y 2026.",
+        "source_document_date": "2026-11-04",
+        "source_accessed_at": "2026-11-19",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Fabricantes de turbinas ORC (Turboden, Baker Hughes, Kaishan)",
+      "evidence": "Ormat combina generación propia, desarrollo de proyectos y fabricación de sus propios equipos de ciclo orgánico Rankine (ORC), mientras que rivals como Turboden, Baker Hughes y Kaishan compiten principalmente como proveedores de equipos sin la misma escala de generación propia geotérmica.",
+      "caveat": "El 10-K de Ormat reconoce explícitamente que el aumento de competencia en este segmento ya ha afectado su capacidad de ganar nuevas órdenes y ha presionado márgenes, por lo que esta ventaja no es absoluta ni estática.",
+      "source_name": "Ormat Technologies 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1296445/000129644526000006/ora-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Creciente interés en energía renovable 'firme' (baseload) como la geotérmica para abastecer la demanda eléctrica de centros de datos de inteligencia artificial.",
+      "what_it_means": "A diferencia de la solar y eólica, la geotermia puede operar de forma continua, lo que la hace potencialmente más atractiva para clientes que necesitan suministro eléctrico estable y constante, como los operadores de centros de datos.",
+      "effect_on_company": "Podría representar una oportunidad de crecimiento para Ormat si se traduce en nuevos contratos de compra de energía, pero no se encontró en las fuentes revisadas un contrato específico de centro de datos ya firmado por la empresa.",
+      "is_prediction": true,
+      "source_name": "Contexto sectorial general; no verificado con un contrato específico de Ormat en las fuentes primarias revisadas",
+      "confidence": "baja"
+    },
+    {
+      "change": "Riesgo de cambios en créditos fiscales federales para energía renovable en EE.UU. (tipo IRA) y en política arancelaria.",
+      "what_it_means": "Una reducción o eliminación de estos incentivos fiscales podría afectar la economía de nuevos proyectos geotérmicos y de almacenamiento.",
+      "effect_on_company": "El propio 10-K de Ormat identifica este riesgo como un factor que podría afectar negativamente su negocio, condición financiera y flujo de caja.",
+      "is_prediction": false,
+      "source_name": "Ormat Technologies 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1296445/000129644526000006/ora-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Avance de proyectos piloto de geotermia mejorada (Enhanced Geothermal Systems, EGS) en la industria, incluyendo los de Ormat con SLB y Sage.",
+      "what_it_means": "La geotermia mejorada busca extender la viabilidad de la energía geotérmica a zonas geológicas que antes no eran aptas, lo que podría ampliar significativamente el mercado direccionable si la tecnología resulta exitosa a escala comercial.",
+      "effect_on_company": "Ormat está invirtiendo en pilotos de EGS y negociando un posible PPA para su primer proyecto EGS comercial (Dixie Valley), pero aún no hay contratos firmados ni evidencia de éxito comercial a escala, según el comunicado de resultados del tercer trimestre de 2026.",
+      "is_prediction": true,
+      "source_name": "Ormat Technologies Q3 2026 Earnings Release (Exhibit 99.1, SEC 8-K): https://www.sec.gov/Archives/edgar/data/1296445/000143774926034968/ex_1038582.htm",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si Ormat anuncia contratos específicos de suministro eléctrico a centros de datos de inteligencia artificial.",
+    "Progreso y resultados de los pilotos de geotermia mejorada (EGS) con SLB y Sage, y si se concreta el PPA de Dixie Valley."
+  ]
+}

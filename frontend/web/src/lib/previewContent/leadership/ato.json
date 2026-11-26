@@ -1,0 +1,37 @@
+{
+  "ticker": "ATO",
+  "ceo": {
+    "name": "J. Kevin Akers",
+    "role_explanation": "Presidente y CEO de Atmos Energy. Según el proxy statement (DEF 14A) presentado el 18 de diciembre de 2025, ocupa el cargo desde octubre de 2019. El mismo proxy indica que, tras el retiro de Kim R. Cocklin, el consejo aprobó que Akers también asuma el rol de presidente del consejo (Chairman), sujeto a reelección por los accionistas en la asamblea de 2027.",
+    "since": "2019-10",
+    "source_name": "Atmos Energy DEF 14A (SEC EDGAR, presentado 2025-12-18): https://www.sec.gov/Archives/edgar/data/731802/000073180225000076/ato-20251218.htm",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "FY2025 (cerrado 2025-09-30)",
+    "source_name": "Atmos Energy 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/731802/000073180225000056/ato-20250930.htm",
+    "note": "En el año fiscal 2025 Atmos invirtió aproximadamente $3,600 millones en capex, con 87% dirigido a seguridad y confiabilidad de sus sistemas de distribución y transporte. La compañía reportó liquidez total de aproximadamente $4,900 millones al cierre del año fiscal, y pagó dividendos de $3.48 por acción durante FY2025. Proyecta un plan de capex quinquenal (FY2026-2030) de aproximadamente $26,000 millones, con más del 80% destinado también a seguridad y confiabilidad — es decir, la asignación de capital de Atmos está dominada por el reemplazo/modernización de infraestructura existente, no por expansión significativa hacia nuevos mercados. No se verificó en esta investigación el monto específico de emisión de deuda o de capital nuevo durante el año para financiar ese programa; es una práctica común en el sector de utilities de gas financiar el capex con una combinación de flujo operativo, deuda y emisión de acciones, pero el monto exacto para Atmos en FY2025 no se confirmó con una fuente primaria en esta investigación."
+  },
+  "decisions": [
+    {
+      "decision": "Resolución de múltiples 'rate cases' (solicitudes de ajuste tarifario) ante reguladores estatales y municipales durante el año fiscal 2025, incluyendo Texas (Mid-Tex ATM Cities, Mid-Tex Environs, West Texas Systemwide), Kentucky y Mississippi.",
+      "outcome": "Los casos completados en Texas y Kentucky sumaron un incremento de ingreso operativo de aproximadamente $53.7 millones. En Mississippi, la Comisión de Servicios Públicos emitió una orden el 2025-11-04 con un retorno sobre capital (ROE) autorizado de 9.40%, con tarifas esperadas para el primer trimestre del año fiscal 2026. En las ciudades de Mid-Tex, se aprobó un incremento de $138.5 millones (de $165.0 millones solicitados), vigente desde el 2025-10-01.",
+      "uncertainty": "El caso de Kansas ($16.0 millones solicitados) seguía sin resolverse al cierre del 10-K FY2025; no se verificó su desenlace en esta investigación.",
+      "source_name": "Atmos Energy 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/731802/000073180225000056/ato-20250930.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Según el DEF 14A, la compensación variable de Akers se basa en dos componentes principales: (1) un bono anual en efectivo ('Incentive Plan') ligado a la utilidad por acción diluida (EPS) de la compañía — en FY2025 el EPS fue de $7.46 y el pago resultante fue 153% del objetivo tras ajustes; y (2) un plan de incentivo de largo plazo (LTIP) con RSUs, de las cuales aproximadamente 75% están condicionadas a desempeño, basado en el EPS acumulado de tres años — el ciclo 2023-2025 pagó 192% del objetivo. Ambos componentes de desempeño tienen un tope de 200% del objetivo, y se limitan a 100% del objetivo si el retorno total para el accionista (TSR) del periodo es negativo. Las RSUs basadas en tiempo (sin condición de desempeño) vencen a los tres años. El documento revisado no menciona métricas de ROE, control de costos operativos, o seguridad como parte explícita de la fórmula de incentivos — el diseño observado está concentrado en EPS y TSR.",
+    "compensation_verified": true,
+    "compensation_amount_usd": 9953274,
+    "compensation_period": "Año fiscal 2025 (cerrado 2025-09-30)",
+    "source_name": "Atmos Energy DEF 14A (SEC EDGAR, presentado 2025-12-18), Tabla de Compensación Resumida (Summary Compensation Table): https://www.sec.gov/Archives/edgar/data/731802/000073180225000076/ato-20251218.htm",
+    "source_document_date": "2025-12-18",
+    "source_accessed_at": "2026-11-19"
+  },
+  "watch": [
+    "Resultado del rate case pendiente en Kansas y de futuros casos tarifarios en los ocho estados donde opera Atmos.",
+    "Ritmo de ejecución del plan de capex quinquenal (~$26,000 millones FY2026-2030) y su financiamiento (deuda vs. capital nuevo).",
+    "Si el diseño de incentivos ejecutivos (EPS y TSR) se ajusta para incorporar métricas de seguridad o eficiencia operativa de forma más explícita en futuros proxy statements."
+  ]
+}

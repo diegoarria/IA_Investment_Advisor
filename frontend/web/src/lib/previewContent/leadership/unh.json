@@ -1,0 +1,42 @@
+{
+  "ticker": "UNH",
+  "ceo": {
+    "name": "Stephen J. Hemsley",
+    "role_explanation": "Hemsley es el director ejecutivo (CEO) actual de UnitedHealth Group desde mayo de 2025, tras el regreso al cargo luego de que Andrew Witty dejara la posición por razones personales. Hemsley ya había sido CEO de la compañía entre 2006 y 2017, y se mantuvo como presidente no ejecutivo (Chair) de la junta directiva entre 2017 y 2025 antes de volver a asumir el rol ejecutivo.",
+    "since": "2025-05-13",
+    "source_name": "Reportes de NBC News, Yahoo Finance y Fortune sobre la renuncia de Andrew Witty y el nombramiento de Stephen Hemsley como CEO (mayo de 2025)",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (datos a los primeros nueve meses, cierre al 30 de septiembre de 2025)",
+    "source_name": "UnitedHealth Group Q3 2025 Earnings Release (8-K Exhibit 99.1): https://www.sec.gov/Archives/edgar/data/731766/000073176625000301/a2025q3exhibit991.htm",
+    "note": "En los primeros nueve meses de 2025, UnitedHealth destinó $5,900 millones a pagar dividendos y $5,500 millones a recompra de acciones. La compañía también completó la adquisición de Amedisys (atención médica a domicilio y cuidados paliativos), cerrada el 14 de agosto de 2025, lo que confirma que sigue usando M&A para expandir Optum Health. El comunicado de resultados señala la intención de mantener el ciclo de dividendos trimestrales y continuar con recompras, pero no anuncia un nuevo programa de recompra ni cambios al dividendo dentro de este comunicado. La razón de deuda a capital era de 44.1% al cierre del trimestre."
+  },
+  "decisions": [
+    {
+      "decision": "Salida de Andrew Witty como CEO en mayo de 2025 y regreso de Stephen Hemsley al cargo, de forma inmediata y sin un proceso de transición extendido.",
+      "outcome": "La compañía suspendió su guía financiera para 2025 en el mismo periodo, citando gastos médicos más altos de lo esperado. Las acciones cayeron de forma pronunciada el día del anuncio (reportes de prensa citan caídas de entre 15% y 17% intradía).",
+      "uncertainty": "La compañía atribuyó la salida de Witty a 'razones personales'; no hay confirmación pública de la empresa de que la salida esté vinculada directamente a la investigación del DOJ o a la suspensión de guía, aunque ambos eventos ocurrieron en fechas cercanas.",
+      "source_name": "Reportes de NBC News, Yahoo Finance, Fortune y PBS NewsHour sobre la renuncia de Andrew Witty (mayo de 2025)"
+    },
+    {
+      "decision": "Diseño de la compensación de Hemsley como CEO: salario base anual de $1 millón durante tres años, sin bono de incentivo en efectivo ni compensación de capital adicional distinta a un otorgamiento de opciones sobre acciones con vesting en bloque (cliff vesting) a tres años.",
+      "outcome": "Las firmas asesoras de voto por delegación (proxy advisors) ISS y Glass Lewis recomendaron a los accionistas votar a favor de la propuesta de compensación (say-on-pay) en la junta anual de 2025; ISS había recomendado inicialmente en contra pero revirtió su posición tras conocer el diseño del paquete de Hemsley.",
+      "uncertainty": "Los documentos públicos consultados (proxy statement y carta suplementaria DEFA14A) no revelan el valor exacto en dólares del otorgamiento de opciones ni el número de opciones otorgadas; solo confirman la estructura (salario base, ausencia de bono en efectivo, vesting a tres años) y que las opciones se pierden en su totalidad si Hemsley renuncia o es despedido con causa durante ese periodo.",
+      "source_name": "UnitedHealth Group 2025 DEF 14A y carta suplementaria DEFA14A: https://www.sec.gov/Archives/edgar/data/731766/000110465925036829/tm252303-2_def14a.htm y https://www.sec.gov/Archives/edgar/data/731766/000073176625000148/unh2025defa14a.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "El paquete de compensación de Hemsley para sus primeros tres años como CEO está diseñado casi en su totalidad en torno a un otorgamiento de opciones sobre acciones con vesting en bloque (cliff vesting) a tres años, sin bono en efectivo ni otorgamientos de capital adicionales durante ese periodo. Según la propia compañía, esto busca incentivar que permanezca en el cargo durante el periodo completo de tres años, y pierde las opciones en su totalidad si renuncia o es despedido con causa antes de ese plazo. La compañía afirma que, anualizada, la compensación de Hemsley se ubica en la mediana frente a CEOs de compañías comparables, aunque esta es una afirmación de la propia empresa, no una cifra independiente verificada por esta investigación. Para los demás ejecutivos de la compañía (NEOs), el proxy de 2025 indica que la compensación de largo plazo representó aproximadamente 84% de la compensación objetivo total del CEO y 75% para el resto de los NEOs en conjunto en 2024, con acciones de desempeño (performance shares) representando 50% de los incentivos de largo plazo otorgados ese año.",
+    "compensation_verified": false,
+    "compensation_period": "2025-2028 (periodo de tres años del otorgamiento de opciones de Hemsley como CEO)",
+    "source_name": "UnitedHealth Group 2025 DEF 14A y carta suplementaria DEFA14A: https://www.sec.gov/Archives/edgar/data/731766/000110465925036829/tm252303-2_def14a.htm y https://www.sec.gov/Archives/edgar/data/731766/000073176625000148/unh2025defa14a.htm",
+    "source_document_date": "2025-04-01",
+    "source_accessed_at": "2026-11-18"
+  },
+  "watch": [
+    "Si la razón de costo médico (medical care ratio) se estabiliza o sigue subiendo en los próximos trimestres, lo que pondría a prueba la estrategia de recuperación de márgenes de Hemsley.",
+    "Avances o novedades en la investigación del Departamento de Justicia sobre prácticas de facturación en Medicare Advantage.",
+    "Si Hemsley completa su periodo comprometido de tres años como CEO o si hay otro cambio de liderazgo antes de que venza el vesting de sus opciones."
+  ]
+}

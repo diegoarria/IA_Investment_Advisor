@@ -1,0 +1,38 @@
+{
+  "ticker": "NLY",
+  "ceo": {
+    "name": "David L. Finkelstein",
+    "role_explanation": "David Finkelstein es director general (CEO) y, desde enero de 2025, también co-director de inversiones (Co-Chief Investment Officer) de Annaly. Como CEO de un REIT hipotecario, su rol central no es dirigir una operación de ventas o producción, sino decidir cómo se distribuye el capital entre las distintas estrategias de inversión de la empresa (Agency MBS, crédito residencial, MSR), cuánto apalancamiento tomar, y cómo cubrir el riesgo de tasas de interés.",
+    "since": "Marzo de 2020 (CEO); enero de 2025 (Co-Chief Investment Officer)",
+    "source_name": "Proxy statement 2026 (DEF 14A) de Annaly Capital Management, SEC EDGAR, accession 0001104659-26-052954, presentado 2026-04-30: https://www.sec.gov/Archives/edgar/data/1043219/000110465926052954/tm261328-1_def14a.htm",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025",
+    "source_name": "Proxy statement 2026 (DEF 14A) de Annaly Capital Management, SEC EDGAR, presentado 2026-04-30: https://www.sec.gov/Archives/edgar/data/1043219/000110465926052954/tm261328-1_def14a.htm ; Comunicado de resultados Q3 2026 (8-K Exhibit 99.1): https://www.sec.gov/Archives/edgar/data/0001043219/000104321926000077/a2026q3nlyex991.htm",
+    "note": "Annaly, como REIT, está legalmente obligada a distribuir la mayor parte de su ingreso imponible como dividendos para mantener su estatus fiscal especial de REIT — por eso el dividendo no es una decisión discrecional de 'recompensar accionistas' como en una empresa operativa normal, sino en gran medida un requisito regulatorio. La verdadera decisión de asignación de capital de la administración está en: (1) cómo repartir el capital entre Agency MBS, crédito residencial y MSR, (2) qué tan alto llevar el apalancamiento dentro del límite interno declarado (apalancamiento económico no mayor a 10:1, según el 10-K de 2024), y (3) cómo gestionar el valor en libros por acción, que fluctúa con las tasas de interés. Al cierre de 2025, la cartera de Agency MBS representaba 62% del capital dedicado según el proxy 2026; para el tercer trimestre de 2026 el portafolio total alcanzó $106.5 mil millones con apalancamiento GAAP de 8.0x.",
+    "dividend_per_share_quarterly": "$0.75 (declarado para el tercer trimestre de 2026); $0.70 anualizado al cierre del cuarto trimestre de 2025 según el proxy 2026 — el dividendo de un REIT hipotecario cambia con más frecuencia que el de una empresa operativa típica, siguiendo su rentabilidad distribuible (EAD) y el valor en libros."
+  },
+  "decisions": [
+    {
+      "decision": "Mantener un apalancamiento relativamente bajo y una exposición de duración mínima durante 2026, según la propia administración, para conservar flexibilidad ante un entorno de tasas de interés volátil.",
+      "outcome": "Según el comunicado de resultados del tercer trimestre de 2026, el CEO David Finkelstein describió el trimestre como 'un período desafiante para los mercados de renta fija', y atribuyó a ese apalancamiento bajo en el ciclo ('cycle-low leverage') y la baja exposición de duración la capacidad de la empresa de gestionar activamente la cartera durante la volatilidad. Pese a eso, el valor en libros por acción cayó de $20.15 a $17.86 en el trimestre.",
+      "uncertainty": "No hay en las fuentes consultadas una comparación verificada de cuánto mejor o peor le fue a Annaly frente a sus pares (p. ej. AGNC) en este mismo trimestre en términos de protección del valor en libros; la caída de book value de Annaly en el trimestre (-11%) fue de magnitud similar a la de AGNC (-16.9% en tangible book value), lo que no confirma claramente que la gestión de riesgo de Annaly haya superado a la de un competidor comparable en este período específico.",
+      "source_name": "Comunicado de resultados Q3 2026 de Annaly (8-K Exhibit 99.1, SEC EDGAR, período cerrado 2026-09-30, publicado 2026-10-20): https://www.sec.gov/Archives/edgar/data/0001043219/000104321926000077/a2026q3nlyex991.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Según el proxy statement 2026, a partir del año de desempeño 2025 el bono anual en efectivo de los ejecutivos (incluyendo el CEO) se determina en 75% por un 'corporate scorecard' corporativo y 25% por objetivos individuales, con un pago máximo de 150% del objetivo y sin mínimo garantizado. El 'corporate scorecard' incluye métricas como el Retorno Económico Tangible Absoluto y Relativo (Tangible Economic Return), que requieren desempeño por encima del percentil 55 frente a pares para alcanzar el pago objetivo en la parte relativa. La compensación de largo plazo en acciones, en cambio, se otorga en gran medida a niveles objetivo predeterminados (no ligada punto por punto al scorecard), y la proporción de la compensación del CEO en acciones sube a 55% del total a partir de 2025 (desde 50%). Esta estructura liga una parte material de la paga variable del CEO al retorno económico tangible de los accionistas, aunque la mayor parte de la compensación de largo plazo no depende directamente de ese mismo scorecard.",
+    "compensation_verified": true,
+    "compensation_amount_usd": 18573000,
+    "compensation_period": "2025 — esta cifra corresponde a la 'Total Direct Compensation Table' del proxy 2026 (salario $1,000,000 + bono variable en efectivo 2025 de $8,773,000 + otorgamiento de acciones de febrero de 2026 por desempeño 2025 de $8,800,000 = $18,573,000). El proxy aclara que esta tabla suplementaria no es idéntica a la 'Summary Compensation Table' (SCT) exigida por la SEC, cuya columna de 'Stock Awards' para 2025 incluye en cambio el otorgamiento de febrero de 2025 (por desempeño 2024) y no estaba disponible en el extracto consultado de esta investigación.",
+    "source_name": "Proxy statement 2026 (DEF 14A) de Annaly Capital Management, 'Total Direct Compensation Table' (página 36) y sección de 'corporate scorecard' (páginas 36-41), SEC EDGAR, presentado 2026-04-30: https://www.sec.gov/Archives/edgar/data/1043219/000110465926052954/tm261328-1_def14a.htm",
+    "source_document_date": "2026-04-30",
+    "source_accessed_at": "2026-11-18"
+  },
+  "watch": [
+    "El valor en libros por acción común reportado cada trimestre, como indicador directo de si la gestión de riesgo de tasas de interés está protegiendo el capital de los accionistas.",
+    "El nivel de apalancamiento (GAAP y económico) frente al límite interno declarado de 10:1 económico.",
+    "Si el 'corporate scorecard' y sus métricas de retorno económico tangible (absoluto y relativo a pares) terminan correlacionando la paga del CEO con resultados reales para el accionista en los próximos ciclos de compensación."
+  ]
+}

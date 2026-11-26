@@ -1,0 +1,70 @@
+{
+  "ticker": "CRM",
+  "competitors": [
+    {
+      "segment": "Software CRM (gestión de relación con clientes: ventas, servicio, marketing)",
+      "rivals": ["Microsoft", "Oracle", "Adobe", "SAP"],
+      "note": "Según datos de IDC (Semiannual Core AI Software Tracker, segunda mitad de 2025, reportados por una fuente secundaria), Salesforce lideró el mercado de CRM con 20.0% de participación en 2025 (frente a 20.7% en 2024). Oracle subió al segundo lugar con 4.1% de participación (frente a 4.1% y tercer lugar en 2024), Microsoft bajó al tercer lugar con 4.0% (desde 5.2% y segundo lugar en 2024), seguido de Adobe con 3.4% y SAP con 3.1%. Salesforce es, por mucho, el líder de mercado, con una participación varias veces mayor que la de cualquier rival individual.",
+      "source_name": "IDC - Semiannual Core AI Software Tracker, segunda mitad de 2025, citado en CX Foundation: https://cxfoundation.com/news/salesforce-extends-crm-market-lead",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Tamaño y crecimiento del mercado global de software CRM",
+        "finding": "Gartner reportó que el mercado de software CRM creció 13.4% en dólares corrientes, alcanzando aproximadamente 128,000 millones de dólares en 2024.",
+        "figure_note": "Cifra de Gartner correspondiente al año 2024; esta investigación no accedió al informe completo de Gartner (está detrás de un muro de pago) y se basa en el resumen público del informe y en fuentes secundarias que repiten la misma cifra de forma consistente.",
+        "source_document_date": "2025",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "media"
+      },
+      {
+        "label": "Posición de Salesforce dentro de ese mercado",
+        "finding": "Según IDC (Worldwide Semiannual Software Tracker, abril de 2025), Salesforce fue el proveedor de CRM con mayores ingresos a nivel mundial por 12° año consecutivo, con 20.7% de participación de mercado en 2024, siendo además el proveedor número 1 en Norteamérica, Latinoamérica, Europa Occidental y Asia-Pacífico (incluyendo Japón).",
+        "figure_note": "20.7% de participación de mercado global en 2024; liderazgo también reportado por categoría específica: ventas (13° año consecutivo), servicio al cliente (12°) y marketing (6°).",
+        "source_document_date": "2025-05-16",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Oracle",
+      "evidence": "Según datos de IDC citados en una fuente secundaria, Oracle subió al segundo lugar en participación de mercado de CRM en 2025 con 4.1% (desde el tercer lugar en 2024), mientras Salesforce se mantuvo en primer lugar con 20.0% (frente a 20.7% en 2024) -una participación aproximadamente cinco veces mayor que la de Oracle.",
+      "caveat": "Esta cifra proviene de una fuente secundaria que cita a IDC, no del informe original de IDC, que está detrás de un muro de pago y no se verificó directamente en esta investigación.",
+      "source_name": "IDC - Semiannual Core AI Software Tracker, segunda mitad de 2025, citado en CX Foundation: https://cxfoundation.com/news/salesforce-extends-crm-market-lead",
+      "confidence": "media"
+    },
+    {
+      "rival": "Microsoft (Dynamics 365)",
+      "evidence": "Según la misma fuente, la participación de mercado de Microsoft en CRM cayó de 5.2% (segundo lugar) en 2024 a 4.0% (tercer lugar) en 2025, mientras la de Salesforce bajó mucho menos, de 20.7% a 20.0%, manteniendo el primer lugar por un margen amplio.",
+      "caveat": "Misma limitación: cifra de una fuente secundaria que cita a IDC, no verificada directamente contra el informe original.",
+      "source_name": "IDC - Semiannual Core AI Software Tracker, segunda mitad de 2025, citado en CX Foundation: https://cxfoundation.com/news/salesforce-extends-crm-market-lead",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Los proveedores de software CRM compiten cada vez más contra 'empresas nativas de IA' y startups que construyen su producto alrededor de modelos de lenguaje de gran escala (LLMs) desde el inicio, en lugar de competir solo contra otros vendedores tradicionales de software empresarial.",
+      "what_it_means": "Estas empresas nuevas no necesariamente copian la forma tradicional de un CRM (pantallas, formularios, reportes para que un humano los use); en su lugar, pueden ofrecer que un agente de IA haga directamente el trabajo (por ejemplo, responder a un cliente o actualizar un registro) sin que el usuario interactúe con una interfaz clásica.",
+      "effect_on_company": "El propio 10-K de Salesforce del año fiscal 2026 advierte que estos competidores nativos de IA 'pueden evitar los flujos de trabajo de procesos de negocio tradicionales o desplazar las interfaces de usuario establecidas', lo que la propia compañía reconoce como un riesgo distinto a la competencia histórica entre vendedores de software empresarial grandes.",
+      "is_prediction": false,
+      "source_name": "Salesforce, Inc. - Formulario 10-K para el año fiscal terminado el 31 de enero de 2026, presentado ante la SEC el 2 de marzo de 2026: https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Salesforce está reestructurando su propio negocio y la compensación de sus principales ejecutivos alrededor de 'Agentforce' (agentes de inteligencia artificial) y de nuevas métricas de desempeño como 'Agentic Work Units' (tareas discretas ejecutadas por agentes de IA en la plataforma) y los ingresos recurrentes anuales de Agentforce y Data 360.",
+      "what_it_means": "Esto implica una apuesta de la propia compañía de que, en el futuro, el valor del software CRM dependerá cada vez más de que agentes de IA ejecuten tareas de forma autónoma, y no solo de vender licencias de software por usuario/asiento como se ha hecho tradicionalmente en la industria.",
+      "effect_on_company": "El proxy de Salesforce (DEF 14A, presentado el 16 de abril de 2026) confirma que, para el año fiscal 2027, las opciones de desempeño de los ejecutivos se ligarán en partes iguales a 'Agentic Work Units' y a los ingresos recurrentes de Agentforce y Data 360, un cambio verificado en la estructura de incentivos, aunque el resultado de negocio de esa apuesta todavía no se puede medir con datos reales.",
+      "is_prediction": true,
+      "source_name": "Salesforce, Inc. - Circular de poder (DEF 14A), presentada el 16 de abril de 2026: https://www.sec.gov/Archives/edgar/data/1108524/000110852426000085/crm-20260416.htm",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Si la participación de mercado de Salesforce (20.0% según la cifra más reciente de IDC disponible en esta investigación) sigue erosionándose lentamente frente a Oracle y Microsoft, o si se estabiliza.",
+    "Si los ingresos recurrentes anuales (ARR) específicos de Agentforce y Data 360 crecen de forma medible y sostenida en los reportes trimestrales futuros de la compañía, dado que ahora están directamente ligados a la compensación de los ejecutivos."
+  ]
+}

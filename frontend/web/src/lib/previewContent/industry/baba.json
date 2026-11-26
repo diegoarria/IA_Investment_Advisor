@@ -1,0 +1,84 @@
+{
+  "ticker": "BABA",
+  "competitors": [
+    {
+      "segment": "E-commerce China (Taobao/Tmall)",
+      "rivals": ["PDD Holdings (Pinduoduo)", "JD.com", "Douyin (ByteDance)"],
+      "note": "Taobao/Tmall sigue siendo el mayor jugador por ingresos reportados, pero Pinduoduo (precios bajos) y Douyin (comercio vía video corto) le han quitado crecimiento en los últimos años; los ingresos de este segmento cayeron 8% interanual en el trimestre de junio de 2026.",
+      "source_name": "Alibaba Group Announces June Quarter 2026 Results (6-K, Exhibit 99.1): https://www.sec.gov/Archives/edgar/data/0001577552/000110465926099220/tm2623667d1_ex99-1.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Nube e infraestructura de IA en China",
+      "rivals": ["Tencent Cloud", "Huawei Cloud", "Baidu AI Cloud"],
+      "note": "Alibaba Cloud (ahora 'AI Cloud and Compute Services') se presenta como líder en participación de mercado de nube en China según la propia empresa y varios analistas de mercado, aunque esta investigación no verificó cifras exactas de participación de mercado entre estos proveedores de nube chinos.",
+      "source_name": "Alibaba Group Announces June Quarter 2026 Results (6-K, Exhibit 99.1): https://www.sec.gov/Archives/edgar/data/0001577552/000110465926099220/tm2623667d1_ex99-1.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "E-commerce transfronterizo / internacional",
+      "rivals": ["Temu (PDD Holdings)", "Shein", "Amazon"],
+      "note": "El segmento de comercio internacional de Alibaba (AliExpress y otros) compite con plataformas de bajo costo orientadas a exportación desde China, como Temu y Shein; los ingresos de este segmento cayeron 1% interanual en el trimestre de junio de 2026.",
+      "source_name": "Alibaba Group Announces June Quarter 2026 Results (6-K, Exhibit 99.1): https://www.sec.gov/Archives/edgar/data/0001577552/000110465926099220/tm2623667d1_ex99-1.htm",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de nube/IA en Alibaba",
+        "finding": "Los ingresos del segmento de nube e infraestructura de IA de Alibaba crecieron 45% interanual en el trimestre terminado el 30 de junio de 2026, con ingresos relacionados a productos de IA manteniendo crecimiento de tres dígitos por doceavo trimestre consecutivo, lo que sugiere una demanda sostenida de cómputo de IA en China, aunque esto es un dato específico de Alibaba y no una medición independiente de todo el mercado chino de nube.",
+        "figure_note": "RMB48,437 millones (US$7,139 millones) de ingresos de nube/IA en el trimestre; cifra en RMB, convertida a USD por la propia empresa al tipo de cambio de la fecha de reporte.",
+        "source_document_date": "2026-08-20",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "alta"
+      },
+      {
+        "label": "Participación estimada de mercado de e-commerce en China",
+        "finding": "Estimaciones de terceros (Statista, citadas por un medio secundario) proyectan que Alibaba mantendría más de 38% del mercado de ventas de e-commerce en China en 2026, con Pinduoduo cerca de 16.7% y JD.com cerca de 16.1%, aunque estas son proyecciones de un tercero y no cifras oficiales reportadas directamente por las empresas.",
+        "figure_note": "Cifras de participación de mercado no provienen de un documento primario de Alibaba, PDD o JD; se marcan con confianza baja por esa razón.",
+        "source_document_date": null,
+        "source_accessed_at": "2026-11-18",
+        "confidence": "baja"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "PDD Holdings (Pinduoduo / Temu)",
+      "evidence": "Estimaciones de terceros (Affilitizer, citando datos de 2025) sitúan el GMV (volumen bruto de mercancía) de Alibaba en aproximadamente US$1.26 billones frente a aproximadamente US$873 mil millones de PDD Holdings, manteniendo Alibaba el liderazgo por volumen, aunque PDD ha crecido con fuerza y se ha consolidado como el segundo jugador más grande de e-commerce en China.",
+      "caveat": "Las cifras de GMV de ambas empresas provienen de estimaciones de analítica de terceros (no de reportes financieros auditados que desglosen GMV de forma idéntica), y distintas fuentes (ECDB vs. Affilitizer) dan cifras distintas entre sí para PDD, por lo que estos números deben tratarse como aproximaciones, no como hechos verificados con precisión.",
+      "source_name": "Affilitizer, ranking de GMV global 2026 (dato de 2025) — resumen de búsqueda web, no documento primario revisado directamente",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Pinduoduo (segmento Taobao/Tmall)",
+      "evidence": "Mientras los ingresos de Taobao/Tmall cayeron 8% interanual en el trimestre de junio de 2026, el segmento de comercio rápido ('China Quick Commerce') de Alibaba creció 45% interanual en el mismo periodo, lo que sugiere que Alibaba está desplazando parte de su crecimiento hacia formatos de entrega rápida en lugar del marketplace tradicional, posiblemente en respuesta a la presión competitiva.",
+      "caveat": "No se puede determinar con la información disponible cuánto de este crecimiento en 'quick commerce' es rentable o si representa una canibalización de márgenes del negocio tradicional de Taobao/Tmall.",
+      "source_name": "Alibaba Group Announces June Quarter 2026 Results (6-K, Exhibit 99.1): https://www.sec.gov/Archives/edgar/data/0001577552/000110465926099220/tm2623667d1_ex99-1.htm",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La regulación china sobre plataformas de internet y antimonopolio, que fue muy estricta entre 2020 y 2022 (incluyendo una multa antimonopolio histórica a Alibaba en 2021), ha evolucionado en los años siguientes, pero el riesgo regulatorio en China sigue siendo un factor estructural reconocido por la propia empresa en sus reportes.",
+      "what_it_means": "El entorno regulatorio chino puede cambiar las reglas de competencia (por ejemplo, prácticas de exclusividad con comerciantes) o imponer nuevas obligaciones de cumplimiento con relativamente poco aviso previo, en comparación con mercados como EE.UU.",
+      "effect_on_company": "Afecta directamente la forma en que Alibaba puede competir en comercio electrónico y cómo reporta y opera sus negocios a través de la estructura VIE.",
+      "is_prediction": false,
+      "source_name": "Alibaba Group Holding Ltd — Form 20-F FY2026 (sección de factores de riesgo, resumida): https://www.sec.gov/Archives/edgar/data/0001577552/000119312526231755/baba-20260331.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "La competencia en infraestructura de nube e inteligencia artificial en China se intensifica, con grandes jugadores (Alibaba, Tencent, Huawei, Baidu) invirtiendo fuertemente en capacidad de cómputo para modelos de IA.",
+      "what_it_means": "El gasto de capital necesario para seguir siendo competitivo en nube/IA sigue subiendo, lo que presiona el flujo de caja libre de todos los participantes, no solo de Alibaba.",
+      "effect_on_company": "Alibaba aumentó su capex 75% interanual en el trimestre de junio de 2026 para sostener su posición en este segmento, lo que generó una salida de caja libre considerable en el corto plazo.",
+      "is_prediction": true,
+      "source_name": "Alibaba Group Announces June Quarter 2026 Results (6-K, Exhibit 99.1): https://www.sec.gov/Archives/edgar/data/0001577552/000110465926099220/tm2623667d1_ex99-1.htm",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si la caída de ingresos en Taobao/Tmall se estabiliza o continúa frente a Pinduoduo y Douyin.",
+    "Si el gasto de capital en nube/IA se traduce en ganancias de participación de mercado frente a Tencent Cloud, Huawei Cloud y Baidu AI Cloud."
+  ]
+}

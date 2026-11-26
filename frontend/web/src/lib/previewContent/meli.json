@@ -13,7 +13,10 @@
       "source_name": "Cobertura de resultados anuales 2025 de MercadoLibre; Forbes Argentina sobre expansión logística frente a Temu/Shein: https://www.forbesargentina.com/negocios/mercado-libre-aterriza-china-centro-logistico-competir-temu-shein-n86752",
       "source_document_date": null,
       "source_accessed_at": "2026-11-17",
-      "confidence": "media"
+      "confidence": "media",
+      "explanation_en": "MercadoLibre built the largest e-commerce and logistics network in Latin America over more than two decades — warehouse and delivery infrastructure of its own that is extremely costly and slow for a new competitor in the region to replicate.",
+      "evidence_en": "Net revenue grew 39% in 2025 to $28,900 million, with fourth-quarter sales growth reported at 45% year over year, driven in part by free shipping.",
+      "weakening_factors_en": "Global competitors like Amazon, Shein, and Temu are expanding their presence and logistics infrastructure in Latin America — MercadoLibre announced the construction of a logistics hub specifically to compete with Temu and Shein."
     },
     {
       "type": "network_effect",
@@ -23,7 +26,10 @@
       "source_name": "Cobertura de resultados anuales 2025 de MercadoLibre (cifras de cartera de crédito no conciliadas entre fuentes)",
       "source_document_date": null,
       "source_accessed_at": "2026-11-17",
-      "confidence": "media"
+      "confidence": "media",
+      "explanation_en": "Mercado Pago started as the payment method within MercadoLibre's marketplace, but expanded into an independent digital wallet and credit business used even by people who don't shop on the marketplace — this integration between commerce and fintech is an advantage a single-business competitor (e-commerce only, or fintech only) doesn't easily have.",
+      "evidence_en": "Mercado Pago generated $12,600 million in net revenue in 2025 (+46% year over year), growing faster than the Commerce business.",
+      "weakening_factors_en": "Mercado Pago's credit business (Mercado Crédito) carries real credit risk that doesn't exist in a pure e-commerce business — the credit portfolio grew to approximately $17,900 million as of September 30, 2026 (+62% year over year), per the Q3 2026 10-Q, with credit cards representing ~47% of the portfolio (versus ~44% a year earlier)."
     }
   ],
   "risks": [
@@ -37,7 +43,11 @@
       "source_name": "Cobertura de resultados de MercadoLibre sobre el efecto de la moneda en Argentina",
       "source_document_date": null,
       "source_accessed_at": "2026-11-17",
-      "confidence": "alta"
+      "confidence": "alta",
+      "explanation_en": "MercadoLibre operates in several Latin American countries with unstable currencies, especially Argentina, which the company itself has accounted for as a hyperinflationary economy since July 2018 — this means financial results reported in dollars can be distorted by currency effects that don't reflect the business's actual performance.",
+      "evidence_en": "Currency weakness, particularly in Argentina, has a real effect on the company's reported results — Argentina nonetheless remains MercadoLibre's most profitable market by margin, though with some recent compression attributed to investment in compliance and credit cards.",
+      "watch_indicator_en": "The evolution of Argentina's exchange rate and its effect on dollar-reported results; any change in Argentine macroeconomic policy that affects the business.",
+      "uncertainty_en": "The currency effect is real, but its exact quarter-to-quarter magnitude was not quantified in this round of research."
     },
     {
       "category": "rentabilidad",
@@ -49,7 +59,11 @@
       "source_name": "10-Q de MercadoLibre Q3 2026 (vía cobertura secundaria convergente: sec-api.io análisis del filing, finsee.ai, Rio Times Online — no se abrió el documento SEC directamente): https://sec-api.io/insights/mercadolibre-meli-q3-2026-earnings-sec-filing-analysis-17-9bn-credit-book-up-62-as-operating-margin-falls-to-6-3",
       "source_document_date": null,
       "source_accessed_at": "2026-11-17",
-      "confidence": "media"
+      "confidence": "media",
+      "explanation_en": "Mercado Pago's credit business (Mercado Crédito) has grown very fast — the credit portfolio reached approximately $17,900 million as of September 30, 2026 (+62% year over year, and 2.7 times the December 2024 level), per the Q3 2026 10-Q. Credit cards represent approximately 47% of the portfolio. This accelerated growth introduces real credit risk that a pure e-commerce business doesn't have.",
+      "evidence_en": "MercadoLibre's Q3 2026 10-Q: credit portfolio ~$17,900M (+62% year over year); 15-90 day delinquency ratio of 7.0% (described as 'broadly stable' in the shareholder letter); risk-adjusted net interest margin (NIMAL) of ~20.1%, versus ~21.0% a year earlier.",
+      "watch_indicator_en": "The quarterly evolution of the 15-90 day delinquency ratio and NIMAL in upcoming reports; whether the portfolio's growth pace (+62% year over year) holds without credit-quality deterioration.",
+      "uncertainty_en": "The reported delinquency ratio (7.0%) corresponds to a 15-90 day window, not total portfolio delinquency; this round did not verify the Q3 2026 credit-loss provision figure or delinquency beyond 90 days."
     },
     {
       "category": "competencia",
@@ -61,7 +75,18 @@
       "source_name": "Forbes Argentina, sobre la expansión logística de MercadoLibre frente a Temu/Shein: https://www.forbesargentina.com/negocios/mercado-libre-aterriza-china-centro-logistico-competir-temu-shein-n86752",
       "source_document_date": null,
       "source_accessed_at": "2026-11-17",
-      "confidence": "media"
+      "confidence": "media",
+      "explanation_en": "Global e-commerce competitors (Amazon, Shein, Temu) are actively expanding their presence in Latin America, a market MercadoLibre has historically dominated.",
+      "evidence_en": "MercadoLibre announced the construction of a logistics hub specifically designed to compete with Temu and Shein in the region.",
+      "watch_indicator_en": "How MercadoLibre's market share evolves against these competitors in coming quarters.",
+      "uncertainty_en": "No official, verifiable market-share figure comparing MercadoLibre to these competitors exists in this research."
     }
-  ]
+  ],
+  "sells_summary": "MercadoLibre opera dos negocios en América Latina: Commerce, el mercado en línea donde cobra comisiones a vendedores y servicios de envío, y Mercado Pago, su negocio de fintech de procesamiento de pagos, tarjetas de crédito propias y préstamos. En 2025, Mercado Pago creció más rápido y Brasil aportó más de la mitad de los ingresos.",
+  "customers_summary": "Vendedores y compradores en su mercado en línea, y consumidores y comercios que usan Mercado Pago para pagos, tarjetas de crédito y préstamos.",
+  "moat_summary": "MercadoLibre construyó durante más de dos décadas la red de comercio electrónico y logística más grande de América Latina, una infraestructura costosa y lenta de replicar —aunque Amazon, Shein y Temu ya están expandiendo su propia infraestructura en la región. Mercado Pago, que nació como el método de pago del marketplace, se expandió a una billetera digital y negocio de crédito usado incluso por personas que no compran en MercadoLibre, una integración comercio-fintech difícil de igualar con un solo negocio.",
+  "sells_summary_en": "MercadoLibre operates two businesses in Latin America: Commerce, the online marketplace where it charges sellers commissions and shipping services, and Mercado Pago, its fintech business of payment processing, proprietary credit cards, and loans. In 2025, Mercado Pago grew faster and Brazil contributed more than half of revenue.",
+  "customers_summary_en": "Sellers and buyers on its online marketplace, and consumers and merchants who use Mercado Pago for payments, credit cards, and loans.",
+  "moat_summary_en": "Over more than two decades, MercadoLibre built the largest e-commerce and logistics network in Latin America, infrastructure that's costly and slow to replicate — though Amazon, Shein, and Temu are already expanding their own infrastructure in the region. Mercado Pago, which started as the marketplace's payment method, expanded into a digital wallet and credit business used even by people who don't buy on MercadoLibre, a commerce-fintech integration hard to match with a single business.",
+  "business_model_summary_en": "MercadoLibre is really two separate businesses operating under the same brand across Latin America: Commerce (the online marketplace, where it charges sellers commissions and shipping fees) and Mercado Pago (its fintech business — payment processing, proprietary credit cards, and loans to consumers and merchants). It's important not to conflate the two: Commerce is traditional e-commerce; Mercado Pago is a financial business with real credit risk. In 2025, total net revenue was approximately $28,900 million (+39% year over year), of which Mercado Pago contributed $12,600 million (+46%) and Commerce $16,300 million. By country, approximately 53% of 2025 revenue came from Brazil, 22% from Mexico, and 21% from Argentina."
 }

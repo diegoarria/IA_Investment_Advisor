@@ -1,0 +1,70 @@
+{
+  "ticker": "NVO",
+  "competitors": [
+    {
+      "segment": "GLP-1 / diabetes y obesidad",
+      "rivals": ["Eli Lilly and Company"],
+      "note": "Eli Lilly, con su molécula tirzepatida (vendida como Mounjaro para diabetes y Zepbound para obesidad), es el competidor directo más relevante de la franquicia GLP-1 de Novo Nordisk (Ozempic/Wegovy/Rybelsus). Durante 2025, Lilly ha ganado participación de mercado frente a Novo Nordisk en ambos segmentos en Estados Unidos.",
+      "source_name": "S&P Global Market Intelligence — Eli Lilly set to leapfrog Novo Nordisk in weight-loss drug race: https://www.spglobal.com/market-intelligence/en/news-insights/articles/2025/8/eli-lilly-set-to-leapfrog-novo-nordisk-in-weightloss-drug-race-91881065",
+      "confidence": "media"
+    },
+    {
+      "segment": "Semaglutida genérica / compuesta ('compounded')",
+      "rivals": ["Farmacias de compounding en EE.UU.", "Fabricantes de genéricos en India y Canadá"],
+      "note": "En mercados donde la patente principal de semaglutida ya venció (India, Canadá), existen versiones genéricas aprobadas. En EE.UU., donde la patente aún no vence formalmente, farmacias de 'compounding' han vendido versiones no genéricas de semaglutida que compiten en precio con el producto de marca.",
+      "source_name": "DelveInsight — análisis de vencimiento de patente de semaglutida: https://www.delveinsight.com/blog/?p=36168",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Novo Nordisk pierde liderazgo de mercado GLP-1 en EE.UU. frente a Eli Lilly",
+        "finding": "Durante 2025, Eli Lilly superó a Novo Nordisk en participación de mercado de medicamentos GLP-1 en Estados Unidos, tanto en el segmento de obesidad como en el de diabetes, según múltiples reportes de prensa financiera y de investigación de mercado (no documentos primarios de ninguna de las dos empresas).",
+        "figure_note": "Reportes citan a Lilly con cerca de 60% de participación general del mercado de GLP-1 en EE.UU. frente a aproximadamente 39% de Novo Nordisk hacia comienzos de 2026; en el segmento específico de obesidad de marca, Zepbound habría alcanzado ~51% frente a ~46% de Wegovy. Nota: las cifras exactas varían según la fuente y la métrica utilizada (nuevas recetas, ventas totales o volumen), por lo que deben tratarse como aproximaciones de prensa especializada, no como un dato único confirmado por ambas empresas.",
+        "source_document_date": null,
+        "source_accessed_at": "2026-11-18",
+        "confidence": "media"
+      },
+      {
+        "label": "Crecimiento de ventas de Novo Nordisk a tipo de cambio constante vs. en coronas danesas",
+        "finding": "En los primeros nueve meses de 2025, las ventas de Novo Nordisk crecieron 12% en coronas danesas (DKK) y 15% a tipo de cambio constante, reflejando todavía un crecimiento de doble dígito de la franquicia GLP-1 a pesar de la desaceleración frente a expectativas previas y la competencia de Eli Lilly.",
+        "figure_note": "La empresa recortó su guía de crecimiento de ventas para todo 2025 de un rango de 8-14% a un rango de 8-11% tras este reporte.",
+        "source_document_date": "2025-11-05",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Eli Lilly and Company",
+      "evidence": "Según reportes de mercado, el producto de Lilly para obesidad (Zepbound) alcanzó alrededor de 51% de participación del mercado de obesidad de marca en EE.UU. (frente a ~46% de Wegovy), y su producto para diabetes (Mounjaro) superó a Ozempic en participación de ventas en el segundo trimestre de 2025. Lilly también está construyendo su propia red de manufactura a gran escala para atender la demanda de tirzepatida.",
+      "caveat": "Esta investigación acotada no incluyó los reportes financieros primarios de Eli Lilly, por lo que estas cifras de participación de mercado provienen de análisis de terceros (prensa financiera y firmas de investigación de mercado), no de una comparación directa entre los estados financieros de ambas empresas.",
+      "source_name": "Reportes de prensa financiera sobre participación de mercado GLP-1 en EE.UU. (2025-2026, ver fuentes en market_growth)",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Expiración progresiva de la patente de semaglutida y entrada de competidores genéricos/compuestos ('compounded') en distintos mercados.",
+      "what_it_means": "En mercados donde la patente principal ya venció (India, Canadá) ya hay versiones genéricas aprobadas. En EE.UU., aunque la patente de compuesto aún no vence formalmente (estimaciones entre 2031 y 2032, con posibles extensiones secundarias), farmacias de compounding ya ofrecen versiones no genéricas que compiten en precio.",
+      "effect_on_company": "Novo Nordisk ha señalado que la competencia de versiones compuestas en EE.UU. contribuyó a la desaceleración de ventas de Wegovy en 2025; a mediano plazo, la pérdida de exclusividad de patente en EE.UU. presionaría los precios y márgenes de la franquicia GLP-1 de marca.",
+      "is_prediction": true,
+      "source_name": "DelveInsight — análisis de vencimiento de patente de semaglutida: https://www.delveinsight.com/blog/?p=36168",
+      "confidence": "media"
+    },
+    {
+      "change": "Acuerdo de Novo Nordisk con el gobierno de Estados Unidos sobre el precio de semaglutida, anunciado el 6 de noviembre de 2025.",
+      "what_it_means": "El gobierno de EE.UU. y Novo Nordisk llegaron a un acuerdo de precios para semaglutida, en un contexto de presión política más amplia sobre los precios de los medicamentos GLP-1 en ese país.",
+      "effect_on_company": "La propia empresa estima un impacto negativo de un solo dígito bajo en el crecimiento de ventas globales esperado para 2026 como consecuencia directa de este acuerdo.",
+      "is_prediction": false,
+      "source_name": "Novo Nordisk — Company announcement No 32/2025 sobre acuerdo de precios de semaglutida con EE.UU.: https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916446",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Evolución trimestral de la participación de mercado de Wegovy/Ozempic frente a Zepbound/Mounjaro en EE.UU.",
+    "Resultado real en 2026 del acuerdo de precios de semaglutida con el gobierno de EE.UU. frente al impacto estimado por la empresa."
+  ]
+}

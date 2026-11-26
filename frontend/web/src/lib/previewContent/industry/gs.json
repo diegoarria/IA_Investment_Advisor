@@ -1,0 +1,78 @@
+{
+  "ticker": "GS",
+  "competitors": [
+    {
+      "segment": "Banca de inversión global (asesoría en fusiones y adquisiciones, suscripción de emisiones de acciones y deuda)",
+      "rivals": ["JPMorgan", "Morgan Stanley"],
+      "note": "Goldman terminó 2025 como el banco número uno del mundo en asesoría de M&A por valor de transacciones (cerca de 1.48 billones de dólares, 32% de participación de mercado, y 4,600 millones de dólares en honorarios de M&A, según datos de LSEG), por encima de JPMorgan (3,100 millones) y Morgan Stanley (3,000 millones). Sin embargo, al sumar también los honorarios de mercados de capital de deuda y acciones, JPMorgan tuvo mayores ingresos totales de banca de inversión en 2025 (10,100 millones de dólares frente a 8,900 millones de Goldman).",
+      "source_name": "Datos de LSEG/Reuters sobre ranking global de M&A y banca de inversión 2025, reportados por múltiples medios financieros en enero de 2026",
+      "confidence": "media"
+    },
+    {
+      "segment": "Trading institucional de renta fija, divisas, materias primas (FICC) y acciones (Equities)",
+      "rivals": ["JPMorgan", "Morgan Stanley", "Bank of America"],
+      "note": "Goldman compite con los grandes bancos universales de EE.UU. en la actividad de 'market making' (comprar y vender valores para dar liquidez a clientes institucionales). Estos bancos universales tienen bases de depósitos minoristas mucho más grandes relativas a su tamaño que Goldman, lo que les da una fuente de fondeo distinta; no se encontró en esta investigación una comparación cuantitativa directa y verificada de ingresos de trading entre Goldman y estos competidores para el mismo periodo.",
+      "source_name": "No disponible — no se verificó una comparación cuantitativa directa con una fuente primaria específica en esta investigación acotada",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Crédito privado y financiamiento directo a empresas (préstamos que antes se canalizaban casi exclusivamente a través de bancos)",
+      "rivals": ["Apollo Global Management", "Blackstone", "Ares Management"],
+      "note": "Firmas de crédito privado compiten cada vez más con los bancos de inversión por el financiamiento de operaciones grandes de deuda corporativa, originando préstamos directamente a las empresas en lugar de que el banco sindique el préstamo entre varios inversionistas. Goldman tiene una posición dual interesante: compite con estas firmas por algunos mandatos de financiamiento, pero también participa en este mercado administrando sus propios vehículos de crédito privado (por ejemplo, Goldman Sachs Private Credit Corp.).",
+      "source_name": "Formularios 10-K de vehículos de crédito privado de Goldman Sachs (Goldman Sachs Private Credit Corp., SEC EDGAR) y nota de investigación de Goldman Sachs reportada por Yahoo Finance sobre el tamaño del mercado de crédito privado",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Volumen global de fusiones y adquisiciones (M&A) en 2025",
+        "finding": "El valor global de operaciones de M&A asesoradas por Goldman Sachs en 2025 fue de aproximadamente 1.48 billones de dólares según LSEG (o 1.66 billones según Mergermarket), lo que lo mantuvo como el banco líder del mundo en este negocio por segundo año consecutivo según coberturas de prensa.",
+        "figure_note": "Las cifras exactas varían según el proveedor de datos (LSEG, Mergermarket, GlobalData); no se accedió directamente a ninguno de esos reportes primarios en esta investigación.",
+        "source_document_date": "2026-01-02",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "media"
+      },
+      {
+        "label": "Crecimiento de ingresos de trading (Global Banking & Markets) en 2026",
+        "finding": "Los ingresos netos del segmento Global Banking & Markets de Goldman fueron de 13,458 millones de dólares en el tercer trimestre de 2026, un alza de 32% frente al mismo trimestre de 2025, impulsados sobre todo por un salto de 72% en ingresos de Equities (acciones); esto refleja un periodo de fuerte actividad en los mercados bursátiles durante 2026, no solo una mejora específica de Goldman.",
+        "figure_note": "13,458 millones de dólares en ingresos netos del segmento en el 3T26; cifra preliminar sujeta a revisión en el 10-Q correspondiente.",
+        "source_document_date": "2026-10-14",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "JPMorgan",
+      "evidence": "JPMorgan superó a Goldman en ingresos totales de banca de inversión en 2025 (10,100 millones de dólares frente a 8,900 millones), sumando asesoría de M&A y mercados de capital de deuda y acciones, aunque Goldman lo superó específicamente en honorarios de M&A puros (4,600 millones frente a 3,100 millones de JPMorgan), según datos de LSEG reportados en enero de 2026.",
+      "caveat": "La comparación depende de qué se incluya (solo M&A vs. banca de inversión total) y de qué proveedor de datos se use; distintas fuentes (LSEG, Mergermarket, GlobalData) dan resultados algo distintos entre sí.",
+      "source_name": "Datos de LSEG/Reuters reportados por medios financieros en enero de 2026",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Reversión de la expansión hacia banca de consumo masivo: Goldman está saliendo casi por completo del negocio de tarjetas de crédito de consumo (venta del programa GM en 2025, acuerdo de diciembre de 2025 para transferir Apple Card a otro emisor).",
+      "what_it_means": "Después de años intentando diversificarse hacia banca de consumo (Marcus, tarjetas co-marca) para suavizar la volatilidad de sus negocios tradicionales, Goldman concluyó que ese negocio no generaba suficiente retorno y decidió enfocarse de nuevo en su negocio core: asesoría, trading institucional y gestión de patrimonio.",
+      "effect_on_company": "El segmento Platform Solutions, donde vivía el negocio de consumo, mostró ingresos netos de apenas 170 millones de dólares en el tercer trimestre de 2026 (caída de 72% interanual), en parte por ajustes contables sobre la cartera de Apple Card al reclasificarse como 'disponible para la venta'; se espera que este segmento prácticamente desaparezca o se reduzca mucho una vez completada la transición en aproximadamente 24 meses desde diciembre de 2025.",
+      "is_prediction": false,
+      "source_name": "Goldman Sachs - Formulario 10-K, año fiscal 2025, SEC EDGAR",
+      "confidence": "alta"
+    },
+    {
+      "change": "Crecimiento del crédito privado como alternativa al financiamiento bancario tradicional para empresas grandes.",
+      "what_it_means": "Firmas no bancarias (como Apollo, Blackstone y Ares) originan cada vez más préstamos grandes directamente a empresas, en lugar de que un banco como Goldman sindique ese préstamo entre varios inversionistas institucionales. Esto podría reducir el volumen de negocio de financiamiento que pasa por la banca de inversión tradicional.",
+      "effect_on_company": "El efecto exacto sobre los ingresos futuros de Goldman no está cuantificado con una fuente primaria en esta investigación; además, Goldman participa también en este mercado a través de sus propios vehículos de crédito privado, por lo que el efecto neto para la firma podría ser mixto (pierde algo de negocio de financiamiento tradicional, pero gana comisiones administrando fondos de crédito privado). Se marca explícitamente como una interpretación hacia adelante, no como un hecho ya medido.",
+      "is_prediction": true,
+      "source_name": "Formularios 10-K de vehículos de crédito privado de Goldman Sachs (SEC EDGAR) y nota de investigación de Goldman Sachs sobre el tamaño del mercado de crédito privado, reportada por Yahoo Finance",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si Goldman logra completar la salida del negocio de tarjetas de crédito de consumo sin costos adicionales inesperados en los próximos trimestres.",
+    "Si el liderazgo de Goldman en asesoría de M&A se mantiene en 2026 frente a JPMorgan y Morgan Stanley, y cómo evoluciona la competencia por fees totales de banca de inversión (incluyendo mercados de capital).",
+    "El ritmo de crecimiento del crédito privado y si eso termina siendo una amenaza neta o una oportunidad neta para los ingresos de Goldman, dado que participa en ambos lados de esa tendencia."
+  ]
+}

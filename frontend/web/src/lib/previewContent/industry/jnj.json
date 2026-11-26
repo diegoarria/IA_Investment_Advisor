@@ -1,0 +1,77 @@
+{
+  "ticker": "JNJ",
+  "competitors": [
+    {
+      "segment": "Farmacéutica innovadora / oncología, inmunología y neurociencia",
+      "rivals": ["Pfizer", "Merck", "AbbVie", "Bristol Myers Squibb", "Eli Lilly", "Roche"],
+      "note": "Estas compañías compiten con Johnson & Johnson (Innovative Medicine) en áreas terapéuticas como oncología e inmunología, y todas enfrentan de forma similar el reto de reemplazar ventas de productos que pierden exclusividad de patente con nuevos lanzamientos.",
+      "source_name": "Johnson & Johnson — Comunicado de resultados del tercer trimestre de 2025 (menciona productos y áreas terapéuticas competidas): https://www.jnj.com/media-center/press-releases/johnson-johnson-reports-q3-2025-results-raises-2025-sales-outlook",
+      "confidence": "media"
+    },
+    {
+      "segment": "MedTech / dispositivos quirúrgicos y ortopedia",
+      "rivals": ["Medtronic", "Stryker", "Boston Scientific", "Zimmer Biomet"],
+      "note": "En dispositivos médicos, Johnson & Johnson MedTech compite particularmente en cirugía y ortopedia; la propia empresa reconoció que su franquicia de Ortopedia ha crecido más lento que el resto de MedTech, lo que motivó el anuncio de su separación planeada en octubre de 2025.",
+      "source_name": "Johnson & Johnson — 'Johnson & Johnson announces intent to separate its Orthopaedics business': https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-intent-to-separate-its-orthopaedics-business",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de Innovative Medicine en el tercer trimestre de 2025",
+        "finding": "El segmento de medicina innovadora de Johnson & Johnson creció 6.8% de forma reportada (5.3% operacional) en el tercer trimestre de 2025, impulsado por oncología (Darzalex, Carvykti, Erleada, Rybrevant/Lazcluze), aunque ese crecimiento fue parcialmente contrarrestado por la caída de Stelara debido a competencia de biosimilares.",
+        "figure_note": "Cifra reportada directamente por la empresa en su comunicado de resultados, no es una proyección ni un estimado externo.",
+        "source_document_date": "2025-10-14",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento de MedTech en el tercer trimestre de 2025",
+        "finding": "El segmento MedTech de Johnson & Johnson generó 8,430 millones de dólares en ventas en el tercer trimestre de 2025, un crecimiento de 6.8% reportado (5.6% operacional), con la franquicia de Ortopedia identificada por la propia empresa como la de menor crecimiento relativo dentro del segmento.",
+        "figure_note": "Cifra reportada directamente por la empresa; no incluye el tamaño total del mercado de dispositivos médicos a nivel industria, que no se investigó de forma independiente en este alcance acotado.",
+        "source_document_date": "2025-10-14",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Eli Lilly",
+      "evidence": "Eli Lilly compite directamente con Johnson & Johnson en algunas áreas de oncología e inmunología, aunque su crecimiento más visible en años recientes ha estado concentrado en diabetes/obesidad (GLP-1), un área en la que Johnson & Johnson no participa de forma relevante tras la separación de Consumer Health.",
+      "caveat": "Esta comparación es limitada porque Eli Lilly y Johnson & Johnson tienen portafolios terapéuticos solo parcialmente superpuestos; no se investigó una comparación financiera directa entre ambas empresas dentro del alcance de esta tarea.",
+      "source_name": "No se usó un documento primario específico de Eli Lilly para esta comparación; se basa en el conocimiento general de las áreas terapéuticas de ambas empresas verificado a través de los comunicados de Johnson & Johnson citados en otras partes de este archivo.",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Medtronic",
+      "evidence": "Medtronic es uno de los competidores más grandes y diversificados de Johnson & Johnson MedTech en dispositivos médicos, con presencia en varias de las mismas categorías (cirugía, cardiovascular, ortopedia).",
+      "caveat": "No se comparó de forma directa el tamaño de ingresos, márgenes o cuota de mercado específica entre ambas empresas dentro del alcance acotado de esta investigación; esta entrada identifica al competidor, no cuantifica la comparación.",
+      "source_name": "Johnson & Johnson — comunicados de resultados de MedTech citados en este archivo (no incluyen cifras de Medtronic): https://www.jnj.com/media-center/press-releases/johnson-johnson-reports-q3-2025-results-raises-2025-sales-outlook",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Negociación de precios de medicamentos bajo Medicare (Inflation Reduction Act, IRA) en Estados Unidos, que afecta a toda la industria farmacéutica, incluyendo potencialmente productos de Johnson & Johnson que califiquen para negociación en años futuros.",
+      "what_it_means": "El gobierno de EE.UU. ahora puede negociar directamente precios de ciertos medicamentos de alto gasto para Medicare, lo cual introduce presión a la baja sobre precios e ingresos futuros de productos farmacéuticos grandes a nivel de toda la industria.",
+      "effect_on_company": "No se verificó dentro de esta investigación acotada qué productos específicos de Johnson & Johnson ya están sujetos a negociación de precios bajo IRA ni el impacto financiero exacto reportado por la empresa; se incluye como un cambio estructural de la industria que es materialmente relevante para cualquier farmacéutica grande con productos elegibles.",
+      "is_prediction": false,
+      "source_name": "No se consultó un documento primario específico de Johnson & Johnson sobre el impacto de IRA en esta investigación acotada; se incluye como contexto de industria ampliamente documentado en reportes regulatorios públicos.",
+      "confidence": "baja"
+    },
+    {
+      "change": "Ola de vencimientos de patentes ('patent cliff') que afecta a la industria farmacéutica en su conjunto durante esta década, con Stelara como ejemplo concreto y reciente dentro del propio portafolio de Johnson & Johnson.",
+      "what_it_means": "Varias farmacéuticas grandes, no solo Johnson & Johnson, enfrentan la pérdida simultánea de exclusividad de patente en múltiples productos grandes durante un periodo similar, lo que intensifica la presión por renovar el portafolio con nuevos lanzamientos.",
+      "effect_on_company": "En el caso concreto de Johnson & Johnson, la caída de Stelara por competencia de biosimilares restó aproximadamente 1,070 puntos base al crecimiento operacional de Innovative Medicine en el tercer trimestre de 2025, un efecto ya materializado y reportado, no una proyección.",
+      "is_prediction": false,
+      "source_name": "Johnson & Johnson — Comunicado de resultados del tercer trimestre de 2025: https://www.jnj.com/media-center/press-releases/johnson-johnson-reports-q3-2025-results-raises-2025-sales-outlook",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Ritmo de erosión de Stelara frente al crecimiento de los nuevos productos de oncología e inmunología de Johnson & Johnson.",
+    "Avance regulatorio y estructural de la separación de Ortopedia (DePuy Synthes) de MedTech, y cómo cambia el perfil de crecimiento del segmento MedTech restante."
+  ]
+}

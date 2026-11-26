@@ -36,7 +36,8 @@
 import type { ReactNode } from "react";
 import { Fragment } from "react";
 import { TrendingUp, Percent, Droplets, Scale, ListChecks } from "lucide-react";
-import { GlowCard, IconSquare, GOLD } from "@/components/subvaluadas/radarUi";
+import { GlowCard, IconSquare, GOLD, FinancialTrendsFreshnessNote } from "@/components/subvaluadas/radarUi";
+import StockAvatar from "@/components/StockAvatar";
 import { ExpandRow, SourceLinks } from "@/components/subvaluadas/ResumenPreview";
 import { PhaseJumpMenu, JourneyBottomNav } from "@/components/subvaluadas/JourneyNav";
 import { fmtPrice } from "@/lib/types/stock";
@@ -214,7 +215,7 @@ function NotApplicableForSector({ reason }: { reason: string }) {
   );
 }
 
-export function EntenderFinanzasPreview({ data }: { data: FullCompanyDiagnosticData }) {
+export function EntenderFinanzasPreview({ data, basePath = "/subvaluadas/resumen-preview" }: { data: FullCompanyDiagnosticData; basePath?: string }) {
   const ft = data.financialTrends;
   const isBank = isFinancialSector(data.sectorModelNote);
 
@@ -277,23 +278,28 @@ export function EntenderFinanzasPreview({ data }: { data: FullCompanyDiagnosticD
     );
   }
 
+  const isDevPreview = basePath === "/subvaluadas/resumen-preview";
   return (
-    <div className="max-w-[760px] mx-auto pb-10">
-      <div
-        className="rounded-xl px-3.5 py-2.5 mb-4 text-[13.5px] font-bold text-center"
-        style={{ background: "rgba(212,162,76,0.12)", border: "1px dashed rgba(212,162,76,0.5)", color: "#D4A24C" }}
-      >
-        Prototipo interno — Radar 2.0, Fase 2 de 7, no visible para usuarios reales.
-      </div>
+    <div className="max-w-[1180px] mx-auto pb-10">
+      {isDevPreview && (
+        <div
+          className="rounded-xl px-3.5 py-2.5 mb-4 text-[13.5px] font-bold text-center"
+          style={{ background: "rgba(212,162,76,0.12)", border: "1px dashed rgba(212,162,76,0.5)", color: "#D4A24C" }}
+        >
+          Prototipo interno — Radar 2.0, Fase 2 de 7, no visible para usuarios reales.
+        </div>
+      )}
 
       <div className="flex items-center justify-between gap-4 mb-2">
-        <a href={`/subvaluadas/resumen-preview/${data.ticker}/entender-negocio`} className="text-[14.5px] font-bold" style={{ color: "var(--sub)" }}>
+        <a href={`${basePath}/${data.ticker}/entender-negocio`} className="text-[14.5px] font-bold" style={{ color: "var(--sub)" }}>
           ← Entender el negocio
         </a>
-        <PhaseJumpMenu ticker={data.ticker} phase={2} />
+        <PhaseJumpMenu ticker={data.ticker} phase={2} basePath={basePath} />
       </div>
       <div className="flex items-center gap-3.5 mb-8">
-        <IconSquare size={48}><span className="text-lg font-black" style={{ color: "var(--text)" }}>{data.ticker.slice(0, 2)}</span></IconSquare>
+        <div className="p-1 rounded-2xl shrink-0" style={{ background: "#5B9BD52e", border: "1px solid #5B9BD555" }}>
+          <StockAvatar ticker={data.ticker} px={48} />
+        </div>
         <div className="min-w-0">
           <p className="text-[26px] font-black tracking-tight" style={{ color: "var(--text)" }}>Entender las finanzas</p>
           <p className="text-[14.5px]" style={{ color: "var(--sub)" }}>
@@ -302,9 +308,10 @@ export function EntenderFinanzasPreview({ data }: { data: FullCompanyDiagnosticD
           </p>
         </div>
       </div>
+      <FinancialTrendsFreshnessNote period={ft._earningsPeriodAsOf} className="mb-6 -mt-4" />
 
       <div className="space-y-6">
-        <div className="grid gap-6 md:grid-cols-2 items-stretch">
+        <div className="grid gap-6 md:grid-cols-2 items-start">
           {/* A. ¿Está vendiendo más? */}
           <Nivel1Block
             icon={<TrendingUp className="w-4 h-4" style={{ color: GOLD }} />}
@@ -358,7 +365,7 @@ export function EntenderFinanzasPreview({ data }: { data: FullCompanyDiagnosticD
           />
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 items-stretch">
+        <div className="grid gap-6 md:grid-cols-2 items-start">
           {/* C. ¿Genera efectivo? — gated off for banks/insurers */}
           <Nivel1Block
             icon={<Droplets className="w-4 h-4" style={{ color: BLOCK_GREEN }} />}
@@ -473,16 +480,7 @@ export function EntenderFinanzasPreview({ data }: { data: FullCompanyDiagnosticD
         )}
       </div>
 
-      <div className="mt-6 text-center">
-        <a href={`/subvaluadas/resumen-preview/${data.ticker}/conocer-liderazgo`} className="text-[14.5px] font-bold" style={{ color: GOLD }}>
-          → Fase 3: Conocer a quienes dirigen
-        </a>
-        <p className="text-[14.5px] mt-1" style={{ color: "var(--sub)" }}>
-          Fases 4-7 (industria, valuación, riesgos a vigilar, mi tesis) todavía no están construidas en este prototipo.
-        </p>
-      </div>
-
-      <JourneyBottomNav ticker={data.ticker} phase={2} />
+      <JourneyBottomNav ticker={data.ticker} phase={2} basePath={basePath} />
     </div>
   );
 }

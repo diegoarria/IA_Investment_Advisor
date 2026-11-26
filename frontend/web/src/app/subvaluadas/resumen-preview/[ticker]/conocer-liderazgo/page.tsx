@@ -4,14 +4,19 @@
 // Fase 3 ("Conocer a quienes dirigen"). NOT linked from any real
 // navigation, NOT a production route. Diego, 2026-11-15.
 //
-// Diego, 2026-11-17: all 5 pilots (GOOGL/COST/JPM/NVDA/MCD) are now
-// published+is_current in Supabase (migration 126 added a nullable
-// `leadership` column to company_qualitative_content, 2026-11-16) — the
-// earlier local-fixture special case for exactly those 5 was removed.
-// Every ticker now goes through the real public editorial endpoint, which
-// only ever returns published+current content or null. Local fixtures
-// remain in previewContent/leadership/*.json for tests/explicit dev use
-// only — never auto-loaded by this routing logic anymore.
+// Leadership content: tries the real public published-only endpoint
+// first, falls back to this ticker's local `previewContent/leadership/`
+// fixture (if any) only when the real endpoint has nothing yet.
+//
+// Diego, 2026-11-18 (security pass): the local fixture is now fetched
+// from the admin-gated `/api/radar-preview-content` route instead of
+// being loaded directly in this client component — the old direct call
+// bundled the real draft JSON (names, real compensation figures) into a
+// public, unauthenticated JS chunk. This whole segment is also gated by
+// layout.tsx (UX only; the route is what protects the data, re-verifying
+// admin on every call). API-first (not local-first) is still what keeps
+// the orphaned GOOGL/COST/JPM/NVDA/MCD leadership fixtures from ever
+// being accidentally reactivated.
 
 import { use, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -20,21 +25,7 @@ import { screenerApi, qualitativeContentApi } from "@/lib/api";
 import { isFullDiagnostic, type CompanyDiagnosticData } from "@/lib/types/companyDiagnostic";
 import { ConocerLiderazgoPreview } from "@/components/subvaluadas/ConocerLiderazgoPreview";
 import { DegradedTickerCard } from "@/components/subvaluadas/DegradedTickerCard";
-
-import msftLeadership from "@/lib/previewContent/leadership/msft.json";
-import amznLeadership from "@/lib/previewContent/leadership/amzn.json";
-import vLeadership from "@/lib/previewContent/leadership/v.json";
-import metaLeadership from "@/lib/previewContent/leadership/meta.json";
-import meliLeadership from "@/lib/previewContent/leadership/meli.json";
-
-const COHORTE_2_LEADERSHIP: Record<string, unknown> = {
-  MSFT: msftLeadership,
-  AMZN: amznLeadership,
-  V: vLeadership,
-  META: metaLeadership,
-  MELI: meliLeadership,
-};
-
+import { fetchLocalPreviewContent } from "@/lib/radarPreviewClient";
 
 export default function ConocerLiderazgoPreviewPage({ params }: { params: Promise<{ ticker: string }> }) {
   const { ticker: rawTicker } = use(params);
@@ -59,21 +50,25 @@ export default function ConocerLiderazgoPreviewPage({ params }: { params: Promis
         if (!cancelled) setError(`No se pudo cargar el diagnóstico financiero real de ${ticker}.`);
       });
 
-    const local = COHORTE_2_LEADERSHIP[ticker];
-    if (local) {
-      setLeadership(local);
-    } else {
-      qualitativeContentApi
-        .get(ticker)
-        .then((res) => {
-          if (cancelled) return;
-          const body = res.data as { leadership?: unknown } | null;
-          if (body?.leadership) setLeadership(body.leadership);
-        })
-        .catch(() => {
-          /* No leadership research yet for this ticker — honest empty state, never a blocker. */
-        });
-    }
+    const loadLocalFallback = async () => {
+      const local = await fetchLocalPreviewContent(ticker, "leadership");
+      if (!cancelled && local) setLeadership(local);
+    };
+
+    qualitativeContentApi
+      .get(ticker)
+      .then((res) => {
+        if (cancelled) return;
+        const body = res.data as { leadership?: unknown } | null;
+        if (body?.leadership) {
+          setLeadership(body.leadership);
+        } else {
+          void loadLocalFallback();
+        }
+      })
+      .catch(() => {
+        void loadLocalFallback();
+      });
 
     return () => {
       cancelled = true;

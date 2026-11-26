@@ -1,0 +1,77 @@
+{
+  "ticker": "GE",
+  "competitors": [
+    {
+      "segment": "Motores para aviones comerciales de pasillo único (narrowbody, ej. Airbus A320neo, Boeing 737 MAX)",
+      "rivals": ["RTX (Pratt & Whitney, motor GTF)"],
+      "note": "GE Aerospace compite en este segmento a través de CFM International, su sociedad 50-50 con Safran, cuyo motor LEAP equipa al 737 MAX y compite directamente con el motor GTF ('geared turbofan') de Pratt & Whitney en el A320neo. Según un análisis de Bloomberg Intelligence citado por medios especializados en aviación, el LEAP tenía alrededor de 76% de la flota en servicio frente a 24% del GTF a mayo de 2025, una ventaja que esos mismos análisis atribuyen en parte a problemas de confiabilidad y contaminación de polvo metálico que ha enfrentado el GTF.",
+      "source_name": "Bloomberg Intelligence (citado por AviationNews-Online, mayo de 2025): https://www.aviationnews-online.com/public/article/gtf-engine-issues-creates-opportunity-for-leap-engine-says-bloomberg-intelligence-report ; AirInsight, análisis de participación de motores en aviones de pasillo único de Airbus: https://airinsight.com/engine-market-share-on-airbus-narrow-body-aircraft/",
+      "confidence": "media"
+    },
+    {
+      "segment": "Motores para aviones comerciales de fuselaje ancho (widebody, ej. Boeing 777, 777X, 787)",
+      "rivals": ["Rolls-Royce", "RTX (Pratt & Whitney)"],
+      "note": "En este segmento, GE Aerospace compite con su propia línea de motores (GE90 para el 777 actual y GE9X, diseñado para el futuro 777X) frente a los motores Trent de Rolls-Royce (usados en gran parte de la flota 787 y A350) y a motores de Pratt & Whitney en otros programas. El 10-K FY2024 de GE Aerospace no nombra explícitamente a estos competidores por nombre en los extractos revisados; esta identificación se basa en conocimiento público de la industria sobre qué fabricante provee cada programa de avión, no en una declaración directa de GE Aerospace.",
+      "source_name": "No verificado como declaración explícita dentro del 10-K FY2024 de GE Aerospace en los extractos consultados; identificación basada en información pública de la industria aeroespacial sobre proveedores de motor por programa de avión.",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Mantenimiento, reparación y repuestos de motores (MRO) de terceros",
+      "rivals": ["Talleres MRO independientes y de aerolíneas (ej. Lufthansa Technik, AAR Corp)"],
+      "note": "Una parte de las revisiones y reparaciones de motores GE/CFM en servicio puede realizarse en talleres de terceros, no solo en instalaciones de GE Aerospace o de sus socios, lo que introduce competencia parcial en el negocio de servicios (la porción más rentable del negocio). El 10-K FY2024 menciona de forma general 'talleres de MRO de terceros' sin nombrar competidores específicos.",
+      "source_name": "GE Aerospace 10-K FY2024 (SEC EDGAR, presentado 2025-02-03): https://www.sec.gov/Archives/edgar/data/40545/000004054525000015/ge-20241231.htm",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Backlog comercial y de defensa en niveles récord",
+        "finding": "El backlog total de GE Aerospace era de aproximadamente $175,000 millones al cierre del tercer trimestre de 2025, con un backlog de $19,000 millones solo en el segmento de Defensa y Tecnologías de Propulsión (DPT), un alza de $1,500 millones interanual. Los pedidos totales de 2024 alcanzaron $50,300 millones, un alza de 32% frente a 2023.",
+        "figure_note": "Cifras provenientes del comunicado de resultados del tercer trimestre de 2025 (21 de octubre de 2025) y del comunicado de resultados del cuarto trimestre de 2024 (23 de enero de 2025); ninguno de los dos desglosa el backlog comercial (CES) por separado en los extractos revisados.",
+        "source_document_date": "2025-10-21",
+        "source_accessed_at": "2026-11-19",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento de entregas del motor LEAP",
+        "finding": "Las entregas del motor LEAP crecieron 40% interanual en el tercer trimestre de 2025 (un récord trimestral), y GE Aerospace elevó su meta de crecimiento de entregas LEAP para todo 2025 a más de 20%, desde una guía previa de 15% a 20%, citando mejoras en la cadena de suministro.",
+        "figure_note": "Cifra del comunicado de resultados del tercer trimestre de 2025; refleja la capacidad de producción de la compañía, no necesariamente la demanda total no satisfecha, que según la propia compañía sigue siendo mayor a lo que puede entregar.",
+        "source_document_date": "2025-10-21",
+        "source_accessed_at": "2026-11-19",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "RTX (Pratt & Whitney), motor GTF",
+      "evidence": "Según un análisis de Bloomberg Intelligence citado por medios de aviación, al motor LEAP de CFM (GE/Safran) le correspondía alrededor de 76% de la flota en servicio de motores de pasillo único frente a 24% del GTF de Pratt & Whitney, hacia mayo de 2025; en la familia Airbus A320neo específicamente, la relación era de aproximadamente 63% contra 37%. CFM también lideró las entregas de motores de turbofán comercial en 2025.",
+      "caveat": "Estas cifras mezclan distintas métricas (flota en servicio, utilización de vuelos, pedidos) que no son directamente comparables entre sí, y provienen de análisis de terceros (Bloomberg Intelligence, AirInsight, Aviation Week), no de un reporte directo de participación de mercado publicado por GE Aerospace o por Pratt & Whitney.",
+      "source_name": "Bloomberg Intelligence (citado por AviationNews-Online, mayo de 2025): https://www.aviationnews-online.com/public/article/gtf-engine-issues-creates-opportunity-for-leap-engine-says-bloomberg-intelligence-report",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La industria de motores de avión sigue operando, según el propio 10-K de GE Aerospace, 'en un entorno restringido por la cadena de suministro' que afecta a todos los fabricantes desde hace varios años, no solo a GE Aerospace.",
+      "what_it_means": "La limitante principal del negocio hoy no es cuántos motores quieren comprar las aerolíneas, sino cuántos motores y repuestos pueden fabricarse y entregarse realmente; esto afecta por igual a GE/CFM y a su competencia directa (Pratt & Whitney, Rolls-Royce).",
+      "effect_on_company": "Limita el ritmo al que GE Aerospace puede convertir su backlog récord (~$175,000 millones) en ingresos reales, aunque la compañía reporta mejoras progresivas (insumo de proveedores prioritarios +35% interanual en el tercer trimestre de 2025).",
+      "is_prediction": false,
+      "source_name": "GE Aerospace 10-K FY2024 (SEC EDGAR, presentado 2025-02-03): https://www.sec.gov/Archives/edgar/data/40545/000004054525000015/ge-20241231.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "El competidor Pratt & Whitney (RTX) ha enfrentado un problema de calidad conocido (contaminación de polvo metálico en discos del motor GTF) que ha obligado a inspecciones y retiros de motores de servicio, mientras CFM (GE/Safran) ha ganado participación de flota en el segmento de pasillo único durante ese mismo periodo.",
+      "what_it_means": "Un problema de confiabilidad en el motor de un competidor puede inclinar decisiones de compra de aerolíneas hacia la alternativa (LEAP) en nuevos pedidos, aunque no cambia los motores ya instalados en aviones existentes.",
+      "effect_on_company": "Es una ventaja competitiva relativa para GE Aerospace y Safran (vía CFM) mientras persista ese problema en el GTF, pero no es una ventaja estructural ni permanente: depende de que Pratt & Whitney no resuelva su problema de calidad.",
+      "is_prediction": true,
+      "source_name": "AirInsight, análisis de confiabilidad y tiempo en servicio de LEAP frente a GTF: https://airinsight.com/engine-market-share-on-airbus-narrow-body-aircraft/ ; Bloomberg Intelligence (citado por AviationNews-Online, mayo de 2025): https://www.aviationnews-online.com/public/article/gtf-engine-issues-creates-opportunity-for-leap-engine-says-bloomberg-intelligence-report",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si Pratt & Whitney (RTX) resuelve su problema de confiabilidad del motor GTF y recupera participación de flota frente al LEAP de CFM.",
+    "Evolución del insumo de proveedores prioritarios y de las entregas de LEAP en próximos comunicados de resultados trimestrales de GE Aerospace."
+  ]
+}

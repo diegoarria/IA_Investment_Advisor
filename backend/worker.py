@@ -3766,6 +3766,14 @@ async def job_refresh_company_diagnostic_earnings_freshness():
     exactly as before; this job changes WHEN the staleness is detected
     (on a schedule, cheap and bounded), not WHETHER it ever is.
 
+    2026-11-25 (Fase 1, activación de las 53 empresas): the exact same
+    inline check and fix were still present in quick-analysis's own
+    cache-hit path — this job now checks and invalidates ITS 4 cache keys
+    too (via `_invalidate_public_quick_analysis_cache`), independently per
+    ticker (a ticker can be stale for one endpoint's keys and not the
+    other's, since each stamps its own `_earnings_period` on its own last
+    real build).
+
     Deliberately conservative about scope: only tickers with a current
     persisted valuation are checked (this job doesn't invent new tickers
     to process), and only the cache is touched — company_valuations rows
@@ -3790,6 +3798,7 @@ async def job_refresh_company_diagnostic_earnings_freshness():
 
     from app.api.routes.screener import (
         UNIVERSE, _latest_reported_earnings_period, _company_diagnostic_cache_key,
+        _quick_analysis_cache_key, _invalidate_public_quick_analysis_cache,
     )
     from app.core.cache import cache_get
     from app.services.company_valuation_service import (
@@ -3823,14 +3832,27 @@ async def job_refresh_company_diagnostic_earnings_freshness():
         if not current_period:
             continue
         stale_found = False
+        quick_stale_found = False
         for lang in ("es", "en"):
             for tier in ("free", "premium"):
                 entry = cache_get(_company_diagnostic_cache_key(ticker, lang, tier=tier))
                 if entry and entry.get("_earnings_period") and entry["_earnings_period"] != current_period:
                     stale_found = True
+                # 2026-11-25 (Fase 1, activación de las 53 empresas): quick-
+                # analysis's cache-hit path no longer self-checks earnings
+                # freshness inline (the same P0 fix company-diagnostic got
+                # on 2026-11-10) — this sweep is now the only place that
+                # detects a new reported period for it too.
+                quick_entry = cache_get(_quick_analysis_cache_key(ticker, lang, tier=tier))
+                if quick_entry and quick_entry.get("_earnings_period") and quick_entry["_earnings_period"] != current_period:
+                    quick_stale_found = True
         if stale_found:
             _invalidate_public_diagnostic_cache(ticker)
             invalidated.append(ticker)
+        if quick_stale_found:
+            _invalidate_public_quick_analysis_cache(ticker)
+            if ticker not in invalidated:
+                invalidated.append(ticker)
 
     if invalidated:
         logger.info(

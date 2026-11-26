@@ -1,0 +1,63 @@
+{
+  "ticker": "DVA",
+  "competitors": [
+    {
+      "segment": "Diálisis para enfermedad renal crónica/terminal (ESRD) en EE.UU.",
+      "rivals": ["Fresenius Medical Care"],
+      "note": "El propio 10-K FY2025 de DaVita identifica a Fresenius Medical Care como 'nuestro mayor competidor'. El documento también describe competencia de otros operadores grandes y medianos de diálisis, proveedores de atención renal integrada y diálisis en el hogar respaldados por capital privado, grupos de nefrólogos independientes, y participantes no tradicionales, pero sin nombrarlos individualmente ni dar cifras de participación de mercado.",
+      "source_name": "DaVita Inc. 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/927066/000092706626000012/dva-20251231.htm",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Desaceleración en el crecimiento de la población de pacientes con ESRD",
+        "finding": "El 10-K FY2025 cita, dentro de su sección sobre competencia, 'una desaceleración continua en la tasa de crecimiento de la población de pacientes con ESRD' como un factor relevante para la empresa, sin dar una cifra numérica exacta de esa tasa de crecimiento en el extracto revisado.",
+        "figure_note": "No se obtuvo en esta investigación la cifra numérica exacta de la tasa de crecimiento de pacientes con ESRD reportada por DaVita o por fuentes de salud pública (como USRDS).",
+        "source_document_date": "2026-02-11",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "media"
+      },
+      {
+        "label": "Comentarios de la gerencia sobre crecimiento de tratamientos en 2026",
+        "finding": "Según cobertura de prensa financiera sobre la llamada de resultados del cuarto trimestre de 2025 (no verificado directamente contra la transcripción primaria), la gerencia de DaVita mencionó 'presión continua sobre el crecimiento de tratamientos impulsada por mortalidad elevada' y señaló que la empresa buscaba regresar a un crecimiento de volumen de al menos 2%.",
+        "figure_note": "Esta cita proviene de un resumen de búsqueda sobre cobertura periodística de la llamada de resultados, no de una lectura directa y completa de la transcripción oficial o del comunicado de prensa primario; se marca con confianza baja por esa razón.",
+        "source_document_date": "2026-02-02",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "baja"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Fresenius Medical Care",
+      "evidence": "Identificado explícitamente por DaVita en su propio 10-K FY2025 como su mayor competidor en el mercado de diálisis.",
+      "caveat": "No se obtuvo en esta investigación una comparación cuantitativa verificada (número de centros, número de pacientes, participación de mercado) entre DaVita y Fresenius Medical Care para el periodo más reciente; el 10-K nombra al competidor pero no provee cifras comparativas directas en las secciones revisadas.",
+      "source_name": "DaVita Inc. 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/927066/000092706626000012/dva-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Posible efecto de largo plazo de nuevos medicamentos como los agonistas del receptor GLP-1 (p. ej. semaglutida) y los inhibidores SGLT2 sobre la incidencia futura de enfermedad renal crónica y, por extensión, sobre la demanda de diálisis.",
+      "what_it_means": "Si estos medicamentos reducen de forma sostenida la progresión de diabetes/obesidad hacia enfermedad renal terminal, el número de pacientes nuevos que requieren diálisis podría crecer más lento de lo histórico en el largo plazo. A la fecha, esto es una posibilidad reconocida por la industria y por la propia DaVita en su 10-K, no un efecto ya medido o confirmado.",
+      "effect_on_company": "DaVita reconoce esta posibilidad en su propio 10-K como un factor que 'puede impactar las tasas de crecimiento de ESKD o la demanda de tratamientos de diálisis con el tiempo', usando lenguaje condicional; no se encontró en los documentos primarios revisados una cuantificación del impacto ya observado en los resultados de la empresa.",
+      "is_prediction": true,
+      "source_name": "DaVita Inc. 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/927066/000092706626000012/dva-20251231.htm",
+      "confidence": "baja"
+    },
+    {
+      "change": "Impulso estratégico de DaVita hacia modalidades de diálisis en el hogar (home dialysis) en lugar de solo tratamiento en centro.",
+      "what_it_means": "La diálisis en el hogar puede ofrecer mayor calidad de vida al paciente y, potencialmente, menores costos de infraestructura física para la empresa frente a centros ambulatorios tradicionales.",
+      "effect_on_company": "La 'penetración de modalidades en el hogar' es una de las métricas estratégicas explícitas que determinan el bono anual del CEO (7.5% del objetivo del bono 2025), lo cual indica que es una prioridad formal de la empresa, aunque no se verificó en esta investigación la cifra actual de porcentaje de pacientes en diálisis domiciliaria frente al total.",
+      "is_prediction": false,
+      "source_name": "DaVita Inc. Notice of 2026 Annual Meeting and Proxy Statement (DEF 14A, SEC EDGAR): https://www.sec.gov/Archives/edgar/data/927066/000092706626000053/dva-20260422.htm",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Dar seguimiento a si DaVita cuantifica en futuros 10-K o comunicados algún efecto medible (no solo hipotético) de los medicamentos GLP-1 sobre el crecimiento de la población de pacientes con ESRD.",
+    "Verificar cifras actualizadas de participación de mercado o número de centros entre DaVita y Fresenius Medical Care, que no se obtuvieron en esta investigación."
+  ]
+}

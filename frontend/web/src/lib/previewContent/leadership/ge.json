@@ -1,0 +1,43 @@
+{
+  "ticker": "GE",
+  "ceo": {
+    "name": "H. Lawrence Culp Jr.",
+    "role_explanation": "Larry Culp es el presidente del consejo de administración (Chairman) y director general (CEO) de GE Aerospace. Es responsable de las decisiones estratégicas de la compañía: en qué invertir el dinero que genera el negocio, cómo asignar capital entre dividendos, recompras de acciones e inversión en nuevos motores, y cómo se reporta el desempeño a los accionistas.",
+    "since": "CEO de General Electric desde el 1 de octubre de 2018; pasó a ser específicamente CEO de la unidad de negocio GE Aerospace en junio de 2022, y Chairman de GE Aerospace como compañía ya independiente desde abril de 2024, cuando se completó la separación de GE Vernova.",
+    "source_name": "GE Aerospace DEF 14A 2025 (proxy statement, SEC EDGAR): https://www.sec.gov/Archives/edgar/data/40545/000130817925000114/ge4356871-def14a.htm ; GE press release 'Larry Culp Jr. Named New GE Chairman & CEO' (octubre de 2018): https://www.ge.com/news/reports/larry-culp-jr-named-new-ge-chairman-ceo",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2024",
+    "source_name": "GE Aerospace DEF 14A 2025 (proxy statement, SEC EDGAR): https://www.sec.gov/Archives/edgar/data/40545/000130817925000114/ge4356871-def14a.htm",
+    "note": "Tras completar su transformación en una compañía pura de motores aeroespaciales, GE Aerospace estableció un marco de asignación de capital que apunta a tener disponibles aproximadamente $25,000 millones en efectivo para desplegar entre 2024 y 2026. Durante 2024, la compañía devolvió más de $6,000 millones a los accionistas (entre dividendos y recompras de acciones, sin que el proxy desglose exactamente cuánto correspondió a cada forma en los extractos revisados), y además invirtió $2,700 millones en investigación y desarrollo, incluyendo I+D financiada en conjunto con clientes y socios como Safran. El resto del flujo de caja se orienta a sostener la producción de motores LEAP y a programas de próxima generación como RISE; no se encontró en los extractos consultados una cifra separada de gasto de capital (capex) puro, por lo que se omite en lugar de inventarla."
+  },
+  "decisions": [
+    {
+      "decision": "Finalización de la separación de GE Vernova (el negocio de energía de GE) como compañía independiente, completada el 2 de abril de 2024.",
+      "outcome": "Con esta separación —que siguió a la separación de GE HealthCare completada el 3 de enero de 2023— General Electric terminó su transformación de conglomerado diversificado a compañía enfocada únicamente en motores aeroespaciales, y adoptó formalmente el nombre GE Aerospace.",
+      "uncertainty": "No aplica evaluación adicional de resultado: la separación ya está confirmada y completada en los documentos revisados; lo que no se puede evaluar todavía es el desempeño de largo plazo de las tres compañías resultantes por separado.",
+      "source_name": "GE 8-K (SEC EDGAR, abril de 2024): https://www.sec.gov/Archives/edgar/data/40545/000004054524000097/ge-20240411.htm ; GE Vernova 8-K confirmando la distribución (SEC EDGAR, marzo de 2024): https://www.sec.gov/Archives/edgar/data/1996810/000119312524084048/d807682d8k.htm"
+    },
+    {
+      "decision": "Inversión continua en el programa RISE junto con Safran (a través de CFM International), orientado a tecnologías de motor de próxima generación como el concepto de ventilador abierto ('open fan'), además de elevar en 2025 la meta de crecimiento de entregas del motor LEAP a más del 20% para el año completo (desde una guía previa de 15%-20%).",
+      "outcome": "Según el comunicado de resultados del tercer trimestre de 2025 (21 de octubre de 2025), las entregas de LEAP del trimestre crecieron 40% interanual, un récord, lo que respaldó la revisión al alza de la meta anual.",
+      "uncertainty": "El éxito comercial de largo plazo del programa RISE todavía no puede evaluarse: es una inversión de varios años cuyo resultado final (si el motor resultante entra en servicio y a qué costo) no se conocerá hasta dentro de años.",
+      "source_name": "GE Aerospace Announces Third Quarter 2025 Results (comunicado de resultados, 2025-10-21): https://www.geaerospace.com/news/press-releases/ge-aerospace-announces-third-quarter-2025-results ; GE Aerospace 10-K FY2024 (SEC EDGAR, 2025-02-03): https://www.sec.gov/Archives/edgar/data/40545/000004054525000015/ge-20241231.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "El bono anual (AEIP) de Culp depende 100% de resultados de toda la compañía, combinando crecimiento de ingresos/ingresos ajustados (20% de peso), utilidad operativa (40%) y flujo de caja libre (40%), con un modificador de seguridad que puede sumar o restar hasta 10 puntos porcentuales según la tasa de incidentes registrables, incidentes graves y fatalidades. Para 2024, el comité de compensación aplicó discreción negativa y redujo el resultado financiero de la compañía de 174% a 165% del objetivo, explícitamente por no haber cumplido las expectativas de entregas de motores y servicios —una señal de que el directorio penalizó al CEO por el mismo problema operativo (restricciones de producción) que figura como riesgo en el 10-K—. Los incentivos de largo plazo de 2024 de Culp fueron 100% en unidades de acciones de desempeño (PSUs), ligadas a utilidad por acción ajustada (50%) y flujo de caja libre (50%), con un modificador de hasta ±20% según el retorno total para el accionista (TSR) relativo a tres años frente al índice S&P 500 Industrials; desde 2025 su mezcla de capital pasa a un esquema de 50% PSUs, 30% opciones y 20% RSUs, igual al de otros ejecutivos. También recibió en 2024 un otorgamiento único de PSUs ('CEO Incentive Grant') ligado al crecimiento anual compuesto de la utilidad por acción ajustada entre 2024 y 2027.",
+    "compensation_verified": true,
+    "compensation_amount_usd": 88954586,
+    "compensation_period": "2024 (total de la Tabla de Compensación Resumida / Summary Compensation Table)",
+    "source_name": "GE Aerospace DEF 14A 2025 (proxy statement, SEC EDGAR): https://www.sec.gov/Archives/edgar/data/40545/000130817925000114/ge4356871-def14a.htm",
+    "source_document_date": null,
+    "source_accessed_at": "2026-11-19"
+  },
+  "watch": [
+    "Si el comité de compensación vuelve a aplicar discreción negativa al bono del CEO en futuros años si las restricciones de producción o de cadena de suministro persisten.",
+    "Avance del programa RISE (motor de próxima generación con Safran) y cualquier actualización de cronograma o costo.",
+    "Evolución de la meta de crecimiento de entregas de LEAP (actualmente más de 20% para 2025) en próximos comunicados de resultados."
+  ]
+}

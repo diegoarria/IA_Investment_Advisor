@@ -1,0 +1,78 @@
+{
+  "ticker": "FCX",
+  "competitors": [
+    {
+      "segment": "Grandes productores diversificados de cobre a nivel mundial",
+      "rivals": ["BHP", "Glencore"],
+      "note": "BHP y Glencore son dos de los mayores productores mundiales de cobre junto con Freeport. Según fuentes secundarias de la industria (no verificadas directamente contra los reportes anuales de cada compañía en esta investigación), BHP produjo aproximadamente 1.47 millones de toneladas métricas de cobre atribuible en 2025 y Glencore aproximadamente 851,600 toneladas métricas, frente a Freeport con alrededor de 1.26 millones de toneladas en 2024 (último dato específico encontrado de Freeport). Son compañías diversificadas (BHP y Glencore también producen hierro, carbón, níquel y otros metales), a diferencia de Freeport, que se define a sí misma como enfocada en ser 'la primera en cobre'.",
+      "source_name": "Investing News Network - comparación de producción de cobre por compañía, 2025 (fuente secundaria, no verificada contra los reportes anuales originales de BHP/Glencore en esta investigación)",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Productor estatal de cobre (Chile)",
+      "rivals": ["Codelco"],
+      "note": "Codelco es la minera de cobre estatal de Chile y uno de los mayores productores mundiales (aproximadamente 1.44 millones de toneladas métricas en 2025, según su propio reporte anual citado en fuentes secundarias). Opera El Teniente, la mina subterránea de cobre más grande del mundo. A diferencia de Freeport, es una empresa estatal sin accionistas públicos, lo que cambia sus incentivos y objetivos frente a una empresa que cotiza en bolsa.",
+      "source_name": "Reporte anual 2025 de Codelco, citado en cobertura secundaria de la industria (no verificado directamente contra el reporte original en esta investigación)",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Productores de cobre en América (minería a cielo abierto, exposición similar a Freeport en EE.UU./Sudamérica)",
+      "rivals": ["Southern Copper Corporation"],
+      "note": "Southern Copper opera minas de cobre en Perú y México y compite de forma más directa con las operaciones de Freeport en Sudamérica. No se encontró en esta investigación una cifra consolidada de producción total 2025 de Southern Copper confirmada contra su propio reporte; solo se identificó que su mina Buenavista produjo 409,400 toneladas en 2025 según una fuente secundaria.",
+      "source_name": "Cobertura secundaria de la industria minera, 2025 (no verificada contra el reporte anual original de Southern Copper en esta investigación)",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de la demanda mundial de cobre refinado",
+        "finding": "Según el reporte Global Critical Minerals Outlook 2026 de la Agencia Internacional de Energía (IEA), el consumo mundial de cobre refinado llegó a casi 28 millones de toneladas en 2025 (un crecimiento de 3.7% frente al año anterior), y la IEA proyecta que podría crecer más de 25% para 2040, impulsado por redes eléctricas, vehículos eléctricos, construcción, industria y centros de datos.",
+        "figure_note": "La cifra de crecimiento hacia 2040 es una PROYECCIÓN de la IEA, no un hecho consumado; depende de que esos sectores efectivamente expandan su consumo de cobre al ritmo estimado.",
+        "source_document_date": "2026-01-01",
+        "source_accessed_at": "2026-11-23",
+        "confidence": "media"
+      },
+      {
+        "label": "Posible déficit futuro de oferta de cobre",
+        "finding": "La misma IEA estimó que, con el actual ritmo de desarrollo de nuevos proyectos mineros, el mercado de cobre podría enfrentar un déficit de hasta 30% frente a la demanda proyectada para 2035. Esta es una proyección basada en supuestos sobre inversión futura en nuevas minas, no una cantidad ya medida.",
+        "figure_note": "Proyección, sujeta a cambiar según cuántos nuevos proyectos mineros se desarrollen efectivamente en los próximos años; otras fuentes citan cifras distintas (p. ej. 24% hacia 2040 según otro análisis), lo que muestra que el número exacto varía según la metodología.",
+        "source_document_date": "2026-01-01",
+        "source_accessed_at": "2026-11-23",
+        "confidence": "baja"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "BHP / Codelco / Glencore",
+      "evidence": "Freeport ocupó el tercer lugar entre los diez mayores productores de cobre del mundo en 2025, con aproximadamente 5% de la producción mundial, según su propio 10-K de 2025 (que no detalla las cifras de producción individuales de sus competidores, solo la clasificación agregada de los diez mayores).",
+      "caveat": "No se encontró en esta investigación una comparación directa y verificada del costo de caja por libra de cobre entre Freeport y sus competidores específicos (BHP, Codelco, Glencore, Southern Copper) para el mismo periodo; cualquier conclusión sobre quién es más eficiente en costos requeriría esa comparación, que queda fuera del alcance de esta investigación acotada.",
+      "source_name": "Freeport-McMoRan - 10-K fiscal year 2025, presentado ante la SEC el 13 de febrero de 2026: https://www.sec.gov/Archives/edgar/data/831259/000083125926000012/fcx-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Creciente interés y demanda proyectada de cobre ligada a la electrificación: vehículos eléctricos, redes eléctricas, infraestructura de carga y centros de datos (incluyendo inteligencia artificial, según cobertura reciente de la industria).",
+      "what_it_means": "El cobre es un insumo físico necesario en motores eléctricos, cableado y transformadores; a medida que más países y empresas adoptan vehículos eléctricos y expanden redes eléctricas, en principio se necesitaría más cobre. Un vehículo eléctrico de batería requiere aproximadamente 53.2 kg de cobre, frente a 22.3 kg en un vehículo de combustión convencional, según cifras citadas por BMI a partir de datos de la IEA.",
+      "effect_on_company": "Si esta demanda se materializa al ritmo que proyectan agencias como la IEA, podría beneficiar a cualquier productor de cobre con capacidad disponible, incluyendo a Freeport. Sin embargo, esto es una tendencia con evidencia parcial y una PROYECCIÓN hacia el futuro, no una garantía: la demanda real dependerá de qué tan rápido se adopten vehículos eléctricos y se expandan las redes en la práctica, algo que puede acelerarse o desacelerarse por políticas públicas, costos de baterías, o condiciones macroeconómicas que esta investigación no evaluó en profundidad.",
+      "is_prediction": true,
+      "source_name": "Agencia Internacional de Energía (IEA) - Global Critical Minerals Outlook 2026, y cobertura secundaria de la industria (BMI, mining.com)",
+      "confidence": "media"
+    },
+    {
+      "change": "Mayor control y participación de gobiernos (nacionalismo de recursos) sobre minas de cobre consideradas estratégicas, como ocurrió con Grasberg en Indonesia.",
+      "what_it_means": "Varios gobiernos, especialmente en países con grandes reservas de minerales críticos, han buscado aumentar su participación en la propiedad y el control regulatorio de las minas dentro de su territorio, a cambio de permitir que la operación continúe.",
+      "effect_on_company": "Freeport ya experimentó este cambio de forma concreta: en 2018 el gobierno de Indonesia, a través de MIND ID, tomó la mayoría de la propiedad de PT Freeport Indonesia (51.24%, dejando a Freeport con 48.76%), a cambio de una licencia especial (IUPK) que permite operar hasta 2041; después de esa fecha, la participación efectiva de Freeport baja aún más, a aproximadamente 37%. Esto ya ocurrió y no es una proyección.",
+      "is_prediction": false,
+      "source_name": "Freeport-McMoRan - 10-K fiscal year 2025, presentado ante la SEC el 13 de febrero de 2026: https://www.sec.gov/Archives/edgar/data/831259/000083125926000012/fcx-20251231.htm",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Si la demanda de cobre ligada a electrificación y vehículos eléctricos crece al ritmo que proyecta la IEA, o si se desacelera por cambios en políticas públicas o en la adopción de vehículos eléctricos.",
+    "Si otros países con grandes reservas de minerales imponen condiciones similares a las de Indonesia (mayor participación estatal) a productores como Freeport, lo que podría repetirse en otras operaciones.",
+    "Comparaciones de costo de caja por libra de cobre entre Freeport y sus principales competidores (BHP, Codelco, Glencore, Southern Copper), que esta investigación no pudo verificar de forma directa."
+  ]
+}

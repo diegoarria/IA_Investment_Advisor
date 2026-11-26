@@ -1,0 +1,47 @@
+{
+  "ticker": "CI",
+  "ceo": {
+    "name": "David Cordani",
+    "role_explanation": "David Cordani ha sido CEO de The Cigna Group durante casi 17 años. Según el proxy statement de 2026, Cordani dejará el cargo de CEO el 1 de julio de 2026 para convertirse en Executive Chair del Consejo, y será sucedido por Brian Evanko, actual presidente y Chief Operating Officer (COO), quien se incorporó al Consejo el 1 de abril de 2026.",
+    "since": "~2009 (hasta el 1 de julio de 2026, cuando pasa a Executive Chair)",
+    "source_name": "The Cigna Group, Proxy Statement (DEF 14A) 2026 — https://www.sec.gov/Archives/edgar/data/1739940/000173994026000023/ci-20260312.htm",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025",
+    "source_name": "The Cigna Group, comunicado de resultados Q4/FY2025 — https://newsroom.thecignagroup.com/2026-02-05-The-Cigna-Group-Reports-Strong-Fourth-Quarter-and-Full-Year-2025-Results,-Establishes-2026-Outlook-and-Increases-Dividend",
+    "note": "Cigna reparte capital principalmente de tres formas: (1) dividendos en efectivo — el consejo elevó el dividendo trimestral a $1.56 por acción (desde $1.51), con un pago proyectado de aproximadamente $1,600 millones de dólares a accionistas en 2026; (2) recompra de acciones — la compañía recompró 11.9 millones de acciones por aproximadamente $3,600 millones de dólares durante 2025; y (3) desinversiones estratégicas en lugar de nuevas adquisiciones grandes — el 19 de marzo de 2025 Cigna completó la venta de sus negocios de Medicare Advantage, Medicare Part D individual, Medicare y Otros Beneficios Suplementarios, y CareAllies a Health Care Services Corporation (HCSC), concentrando el capital en el negocio de Evernorth (PBM/farmacia especializada) y en el seguro comercial de Cigna Healthcare. La adquisición histórica más relevante de la compañía, Express Scripts (2018), ya no es una decisión reciente de asignación de capital, pero sigue siendo la base del negocio de Evernorth actual."
+  },
+  "decisions": [
+    {
+      "decision": "Venta de los negocios de Medicare Advantage, Medicare Part D, Medicare y Otros Beneficios Suplementarios, y CareAllies a Health Care Services Corporation (HCSC), completada el 19 de marzo de 2025.",
+      "outcome": "Cigna Healthcare redujo su base de clientes de Medicare Part D a cero y su cartera de clientes médicos bajó 5% interanual (principalmente por esta transacción), mientras la compañía reenfoca su capital hacia el negocio comercial y hacia Evernorth.",
+      "uncertainty": "No se verificó en esta investigación el monto exacto de la transacción ni el uso específico que la administración dio a los fondos recibidos.",
+      "source_name": "The Cigna Group, comunicado de resultados Q4/FY2025 — https://newsroom.thecignagroup.com/2026-02-05-The-Cigna-Group-Reports-Strong-Fourth-Quarter-and-Full-Year-2025-Results,-Establishes-2026-Outlook-and-Increases-Dividend"
+    },
+    {
+      "decision": "Acuerdo de Express Scripts con la FTC (anunciado el 4 de febrero de 2026) para migrar hacia un modelo de PBM 'libre de rebates', cobrando una tarifa administrativa fija por receta en lugar de compensación ligada al tamaño de los rebates negociados.",
+      "outcome": "El acuerdo no incluyó multa económica ni admisión de responsabilidad; la compañía proyecta una rentabilidad comparable entre el modelo anterior y el nuevo, con implementación completa en el libro fully insured de Cigna Healthcare en 2027 y en al menos 50% de Evernorth hacia fines de 2028.",
+      "uncertainty": "Esta es una decisión forzada por un proceso regulatorio/legal, no una decisión puramente discrecional de asignación de capital; el impacto financiero real de la transición todavía no se puede verificar con resultados reportados, ya que la implementación es futura.",
+      "source_name": "Healthcare Dive: Cigna Q4 2025, Express Scripts FTC settlement impact — https://www.healthcaredive.com/news/cigna-q4-2025-express-scripts-ftc-settlement-impact/811438/"
+    },
+    {
+      "decision": "Sucesión de CEO: David Cordani pasará a Executive Chair y Brian Evanko (actual presidente y COO) asumirá como CEO el 1 de julio de 2026.",
+      "outcome": "Transición de liderazgo planificada y anunciada en el proxy statement de 2026; Evanko se incorpora al Consejo el 1 de abril de 2026, antes de asumir como CEO.",
+      "uncertainty": "Al momento de esta investigación (18 de noviembre de 2026), la transición ya debería haberse completado según el calendario anunciado, pero no se verificó con una fuente posterior a julio de 2026 que confirme que Evanko es efectivamente el CEO en funciones a esta fecha.",
+      "source_name": "The Cigna Group, Proxy Statement (DEF 14A) 2026 — https://www.sec.gov/Archives/edgar/data/1739940/000173994026000023/ci-20260312.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "La compensación de David Cordani para 2025 estuvo mayoritariamente ligada a desempeño: aproximadamente 92% de su compensación objetivo total fue variable/basada en desempeño. Su Enterprise Incentive Plan (EIP) anual de 2025 pagó $3,200,000, equivalente al 100% del objetivo, según el proxy statement, con base en el desempeño financiero de la empresa, ejecución estratégica y foco en empleados/cultura. Su plan de largo plazo (Strategic Performance Shares, ciclo 2023-2025) pagó un 73% del objetivo (valorado en aproximadamente $6.8 millones al momento de pago el 27 de febrero de 2026, frente a un valor de otorgamiento de $9.6 millones asumiendo pago al 100%), con dos métricas de 50% cada una: retorno total al accionista (TSR) relativo y utilidad ajustada por acción acumulada. Para el ciclo 2026 de Strategic Performance Shares, la ponderación cambia a 70% utilidad ajustada por acción acumulada y 30% TSR relativo. No se pudo verificar en esta investigación el total de compensación anual completo de Cordani (salario base, otorgamientos de acciones/opciones y todas las demás partidas) directamente desde la tabla resumen de compensación del proxy, porque la extracción del documento primario no alcanzó esa sección específica.",
+    "compensation_verified": false,
+    "source_name": "The Cigna Group, Proxy Statement (DEF 14A) 2026 — https://www.sec.gov/Archives/edgar/data/1739940/000173994026000023/ci-20260312.htm",
+    "source_document_date": "2026-03-13",
+    "source_accessed_at": "2026-11-18"
+  },
+  "watch": [
+    "Transición de liderazgo: cómo se desempeña Brian Evanko como nuevo CEO desde el 1 de julio de 2026 y si mantiene la estrategia de Evernorth/PBM libre de rebates.",
+    "Resultados de rentabilidad de Pharmacy Benefit Services (Express Scripts) durante la transición al modelo de tarifas fijas exigido por el acuerdo con la FTC (2027-2028).",
+    "Evolución del medical care ratio de Cigna Healthcare, en particular en el negocio de Planes Individuales y Familiares, que se deterioró en 2025."
+  ]
+}

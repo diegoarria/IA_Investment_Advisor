@@ -1,0 +1,50 @@
+{
+  "ticker": "DOW",
+  "ceo": {
+    "name": "Karen S. Carter",
+    "role_explanation": "Es la directora ejecutiva (CEO) actual de Dow Inc., puesto que asumió el 1 de julio de 2026. Es importante entender el contexto: tiene más de 30 años en la compañía (entró en 1994) y antes de ser CEO fue directora de operaciones (Chief Operating Officer), supervisando el desempeño de los tres segmentos de negocio de Dow. Antes de eso lideró el segmento de Packaging & Specialty Plastics (el más grande de la compañía) y ocupó roles como directora de recursos humanos y directora de inclusión. Es la primera mujer y la primera persona afroamericana en ser CEO de Dow en los casi 130 años de historia de la compañía. Su antecesor, Jim Fitterling (CEO desde julio de 2018), pasó a ser presidente ejecutivo del consejo (executive chair), un rol enfocado en estrategia de largo plazo, gobernanza corporativa y relaciones externas, mientras Carter dirige la operación diaria.",
+    "since": "2026-07-01",
+    "source_name": "Dow Inc. - página oficial de liderazgo corporativo: https://corporate.dow.com/en-us/about/leadership/karen-carter",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año completo)",
+    "source_name": "Dow Inc. - Comunicado de resultados cuarto trimestre y año completo 2025, publicado el 29 de enero de 2026: https://investors.dow.com/en/news/news-details/2026/Dow-reports-fourth-quarter-2025-results/default.aspx",
+    "note": "IMPORTANTE: las decisiones de asignación de capital descritas aquí corresponden al año fiscal 2025, periodo en el que el CEO era Jim Fitterling (Karen Carter asumió el cargo en julio de 2026, después del cierre de este periodo). En 2025, en medio de una baja fuerte del ciclo de la industria química, Dow: (1) recortó su dividendo trimestral 50%, de 0.70 a 0.35 dólares por acción, efectivo desde septiembre de 2025, citando una 'prolongada baja del ciclo' de la industria; (2) redujo su inversión de capital (capex) a 2,479 millones de dólares en el año; (3) generó un flujo de caja libre NEGATIVO de aproximadamente 1,417 millones de dólares (flujo operativo de 1,062 millones menos capex de 2,479 millones); (4) aun así pagó 1,490 millones de dólares en dividendos durante el año (ya con la tasa reducida vigente solo parte del año); y (5) anunció el cierre de tres activos petroquímicos en Europa (Böhlen, Schkopau y Barry) como parte de un programa de reestructuración llamado 'Transform to Outperform', con cargos esperados de entre 630 y 790 millones de dólares. La compañía describe estas acciones como parte de un esfuerzo por preservar flexibilidad financiera durante la baja del ciclo, priorizando reducir costos y simplificar operaciones sobre mantener el dividendo previo o invertir capital nuevo de forma agresiva.",
+    "no_buybacks_verified": "No se encontró evidencia en los documentos revisados (comunicado de resultados 4T2025, 10-K FY2025) de recompras de acciones activas durante 2025; dado el flujo de caja libre negativo del año, sería inconsistente con la narrativa de preservar liquidez, pero esto no se confirmó explícitamente como ausencia total."
+  },
+  "decisions": [
+    {
+      "decision": "Recorte del dividendo trimestral en 50% (de 0.70 a 0.35 dólares por acción), anunciado junto con los resultados del segundo trimestre de 2025, efectivo desde el pago de septiembre de 2025.",
+      "outcome": "Dow mantuvo el pago reducido de 0.35 dólares por acción en los trimestres posteriores verificados en esta investigación (incluyendo el dividendo declarado tras la junta anual de accionistas de 2026, pagadero el 12 de junio de 2026). La compañía ha señalado que la reducción de deuda sigue siendo la prioridad antes de considerar un aumento futuro del dividendo.",
+      "uncertainty": "No se verificó en esta investigación si existe un compromiso explícito de la compañía de no recortar el dividendo nuevamente si el ciclo de la industria no mejora.",
+      "source_name": "Cobertura periodística especializada sobre el recorte de dividendo de Dow (julio de 2025) y comunicados posteriores de Dow sobre dividendos declarados en 2026"
+    },
+    {
+      "decision": "Lanzamiento del programa de reestructuración 'Transform to Outperform' y cierre de tres activos petroquímicos en Europa (cracker de etileno en Böhlen, activos de cloro-álcali/vinilo en Schkopau, y planta de siloxanos en Barry), aprobado por el consejo de administración el 30 de junio de 2025 tras una revisión estratégica de activos europeos iniciada en abril de 2025.",
+      "outcome": "Dow espera cargos de entre 630 y 790 millones de dólares (deterioros de activos no en efectivo y costos en efectivo de disposición, indemnizaciones y beneficios), con un impacto esperado de hasta 200 millones de dólares de mejora en EBITDA operativo una vez completados los cierres, alcanzando el 50% de ese beneficio hacia fines de 2027 y la entrega completa hacia 2029. Aproximadamente 800 puestos de trabajo se ven afectados.",
+      "uncertainty": "No se verificó en esta investigación el estado de avance más reciente (posterior al 10-K de febrero de 2026) de estos cierres.",
+      "source_name": "Dow Inc. - Comunicado de prensa, julio de 2025: https://corporate.dow.com/en-us/news/press-releases/dow-will-shut-down-three-upstream-european-assets-in-response-to.html ; Dow Inc. - Formulario 10-K, año fiscal 2025: https://www.sec.gov/Archives/edgar/data/29915/000175178826000018/dow-20251231.htm"
+    },
+    {
+      "decision": "Sucesión planeada de CEO: el consejo de Dow nombró a Karen Carter (entonces directora de operaciones) como CEO-elect en abril de 2026, con Jim Fitterling pasando a presidente ejecutivo del consejo (executive chair) a partir del 1 de julio de 2026, tras liderar la compañía desde julio de 2018.",
+      "outcome": "La transición se describe como un proceso de sucesión planeado durante varios años, con mensaje de continuidad estratégica; Fitterling declaró que la dirección de la compañía no cambiará con la transición.",
+      "uncertainty": "No se verificó en esta investigación si Karen Carter ha anunciado cambios propios a la estrategia de asignación de capital desde que asumió el cargo en julio de 2026; esta investigación se completó en noviembre de 2026, por lo que solo se cuenta con pocos meses de su gestión para evaluar.",
+      "source_name": "Cobertura periodística (Fortune, abril de 2026) sobre el anuncio de sucesión de CEO de Dow, consistente con la página oficial de liderazgo de Dow: https://corporate.dow.com/en-us/about/leadership/karen-carter"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se pudo verificar en esta investigación acotada la cifra LITERAL de la Tabla de Compensación Resumida (Summary Compensation Table) del proxy (DEF 14A) más reciente de Dow, presentado el 27 de febrero de 2026 (accession 0001193125-26-082583), porque la herramienta de consulta de esta investigación no pudo procesar como texto la sección de compensación del documento (ubicada, según el índice del propio proxy, alrededor de la página 63, dentro de la sección de Compensation Discussion & Analysis). Esa tabla, de existir en el proxy 2026, correspondería a la compensación de Jim Fitterling como CEO durante el año fiscal 2025 (Karen Carter no era CEO en ese periodo). Fuentes secundarias no verificadas (agregadores financieros) reportan cifras distintas entre sí para la compensación total 2025 de Fitterling (una cifra cercana a 17.65 millones de dólares y otra cercana a 19 millones de dólares), lo cual confirma que no deben usarse sin contrastarlas directamente contra la tabla oficial del proxy. Por disciplina de la regla de este proyecto, se omite cualquier cifra de compensación hasta poder leer directamente la tabla oficial.",
+    "compensation_verified": false,
+    "compensation_period": "no disponible — no se confirmó contra la fuente primaria en esta investigación",
+    "source_name": "Dow Inc. - Circular de poder (DEF 14A), presentada el 27 de febrero de 2026, vía SEC EDGAR (CIK 0001751788): https://www.sec.gov/Archives/edgar/data/1751788/000119312526082583/dow-20260227.htm — documento consultado pero la sección de compensación no pudo procesarse como texto completo en esta pasada",
+    "source_document_date": "2026-02-27",
+    "source_accessed_at": "2026-11-23"
+  },
+  "watch": [
+    "Los primeros anuncios de asignación de capital, dividendo y estrategia bajo la nueva CEO Karen Carter (en el cargo desde julio de 2026), para ver si continúa o ajusta las decisiones de la era Fitterling.",
+    "Si Dow cumple las fechas y el rango de costos (630-790 millones de dólares) anunciado para los cierres de plantas europeas (Böhlen, Schkopau, Barry).",
+    "Si el flujo de caja libre de Dow vuelve a terreno positivo y si eso abre la puerta a un aumento futuro del dividendo, actualmente en 0.35 dólares por acción tras el recorte de 2025.",
+    "La tabla de compensación oficial del proxy 2026 (DEF 14A, página aproximada 63) para confirmar con una fuente primaria legible la compensación exacta de Fitterling en 2025 y la futura de Carter como nueva CEO."
+  ]
+}

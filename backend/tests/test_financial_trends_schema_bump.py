@@ -105,7 +105,11 @@ async def test_A_shape_mismatch_updates_financial_trends(monkeypatch):
 
     result = await screener._company_diagnostic_result("AMZN", "es", "user1", use_ai=True)
 
-    assert result["financialTrends"] == {"revenue": [100, 110, 125]}  # A
+    # _earningsPeriodAsOf: stamped by the recomputation-skip follow-up
+    # (2026-11-24) — the same freshness signal `_patch_common`'s mocked
+    # `_latest_reported_earnings_period` returns, reused here instead of a
+    # second Finnhub call in the same request.
+    assert result["financialTrends"] == {"revenue": [100, 110, 125], "_earningsPeriodAsOf": "2026-Q3"}  # A
     assert persisted_calls["n"] == 1
 
 
@@ -166,7 +170,7 @@ async def test_E_derived_fields_not_contradictory(monkeypatch):
     assert result["pillarScores"] == {"value": expected_score}
     assert result["badges"] == ["Calidad"], "never the bogus ['BOGUS'] badge"
     assert result["competitorComparison"] == {"rows": ["real peer data"]}, "never the bogus peer data"
-    assert result["financialTrends"] == {"revenue": [1, 2, 3]}  # the one field that DOES refresh
+    assert result["financialTrends"] == {"revenue": [1, 2, 3], "_earningsPeriodAsOf": "2026-Q3"}  # the one field that DOES refresh
 
 
 # ─── C: persist_valuation / set_current_company_valuation never invoked ──
@@ -315,7 +319,7 @@ async def test_G_under_review_status_preserved_not_upgraded(monkeypatch):
 
     assert result["validationStatus"] == "under_review"
     assert result["reviewReason"] == "thin mixed-regime margin anchor"
-    assert result["financialTrends"] == {"revenue": [1]}
+    assert result["financialTrends"] == {"revenue": [1], "_earningsPeriodAsOf": "2026-Q3"}
 
 
 @pytest.mark.asyncio

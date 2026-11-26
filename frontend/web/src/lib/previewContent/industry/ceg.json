@@ -1,0 +1,78 @@
+{
+  "ticker": "CEG",
+  "competitors": [
+    {
+      "segment": "Generación nuclear y eléctrica competitiva (merchant)",
+      "rivals": ["Vistra Corp", "Talen Energy", "NRG Energy"],
+      "note": "Vistra opera una flota diversificada (gas natural, nuclear, renovables) con mayor exposición directa al mercado merchant; Talen es más pequeño y concentrado, con aproximadamente 15.7 GW de capacidad en PJM, Ohio, Indiana y Montana, y su exposición nuclear es una participación del 90% en la planta de Susquehanna (Pensilvania). NRG Energy aparece sobre todo como competidor en el negocio minorista de suministro eléctrico, no tanto como generador nuclear comparable.",
+      "source_name": "Constellation Energy Corp, Form 10-K FY2024 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1868275/000186827525000023/ceg-20241231.htm (riesgo de competencia minorista) ; cobertura comparativa de prensa financiera (The Motley Fool, varias fechas de 2026): https://www.fool.com/investing/2026/09/16/vistra-vs-constellation-vs-talen-energy-which-nucl",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Demanda de electricidad impulsada por centros de datos de IA",
+        "finding": "El 10-K de Constellation (año fiscal 2024) reconoce explícitamente la expansión de centros de datos y la necesidad de mayor suministro eléctrico, citando planes de inversión relacionados con IA de Microsoft, Google y Amazon como parte del contexto de demanda. El contrato de 20 años firmado con Microsoft en septiembre de 2024 para reactivar la Crane Clean Energy Center (antigua Three Mile Island Unit 1) es el ejemplo concreto más verificable de esta tendencia aplicada a Constellation.",
+        "figure_note": "La planta reactivada tendría una capacidad de aproximadamente 835 MW, con puesta en marcha originalmente estimada en 2028; reportes de prensa especializada de 2026 sugieren un adelanto a 2027.",
+        "source_document_date": "2025-02-18",
+        "source_accessed_at": "2026-11-19",
+        "confidence": "alta"
+      },
+      {
+        "label": "Negociaciones adicionales con clientes de centros de datos",
+        "finding": "Resúmenes de la llamada de resultados del tercer trimestre de 2025 (noviembre de 2025) describen negociaciones en curso con clientes del sector de centros de datos, caracterizadas por la dirección de la empresa como un mercado 'más caliente que nunca', pero sin contrapartes, volúmenes ni términos específicos confirmados más allá del contrato ya firmado con Microsoft.",
+        "figure_note": "No disponible — no se identificaron cifras concretas de nuevos contratos en esta ronda de investigación.",
+        "source_document_date": "2025-11-06",
+        "source_accessed_at": "2026-11-19",
+        "confidence": "baja"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Vistra Corp",
+      "evidence": "Vistra combina generación de gas natural, nuclear y renovables, y ha crecido recientemente mediante adquisiciones de plantas de gas natural y construcción de nuevas unidades de gas, en contraste con el perfil de Constellation, más concentrado en generación libre de carbono (nuclear, con aproximadamente 90% de generación libre de carbono según comparaciones de prensa financiera).",
+      "caveat": "Esta comparación proviene de cobertura periodística de mercados financieros, no de los propios reportes 10-K de ambas empresas lado a lado; no se verificaron directamente las cifras de capacidad o márgenes de Vistra en esta ronda.",
+      "source_name": "The Motley Fool, comparaciones Constellation vs. Vistra (2026): https://www.fool.com/coverage/better-buy/2026/08/03/constellation-energy-vs-vistra-which-utilities-stock-is-a-better-buy-in-2026/",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Talen Energy",
+      "evidence": "Talen, con aproximadamente 15.7 GW de capacidad y una participación del 90% en la planta nuclear de Susquehanna, firmó en junio de 2025 un PPA con Amazon Web Services para suministrar hasta 1,920 MW de energía nuclear hasta 2042 — un contrato de estructura similar al acuerdo de Constellation con Microsoft, lo que indica que el modelo de PPA nuclear de largo plazo con grandes clientes tecnológicos no es exclusivo de Constellation.",
+      "caveat": "Talen opera a una escala considerablemente menor que Constellation (15.7 GW frente a los 31,676 MW totales de Constellation); esta cifra proviene de cobertura periodística, no se verificó directamente en los reportes de Talen.",
+      "source_name": "Cobertura comparativa de prensa financiera (The Motley Fool, 2026): https://www.fool.com/investing/2026/09/16/vistra-vs-constellation-vs-talen-energy-which-nucl",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Acuerdos de suministro eléctrico de largo plazo entre generadores nucleares y operadores de centros de datos de inteligencia artificial.",
+      "what_it_means": "Grandes empresas tecnológicas están firmando contratos de 20 o más años directamente con generadores nucleares para asegurar suministro eléctrico libre de carbono y predecible para sus centros de datos de IA, en lugar de depender únicamente del mercado eléctrico abierto.",
+      "effect_on_company": "Para Constellation, esto se traduce en el PPA de 20 años con Microsoft que respalda la reactivación de la Crane Clean Energy Center, y en negociaciones adicionales reportadas por la dirección en 2025 con otros clientes de centros de datos, aunque sin detalles públicos confirmados de nuevos contratos.",
+      "is_prediction": false,
+      "source_name": "Constellation Energy Corp, Form 10-K FY2024 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1868275/000186827525000023/ceg-20241231.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Reactivación y extensión de vida de plantas nucleares previamente retiradas o cercanas al fin de su licencia, como respuesta al crecimiento acelerado de la demanda eléctrica en EE. UU.",
+      "what_it_means": "Varias plantas nucleares que habían sido retiradas por razones económicas (como Three Mile Island Unit 1) están siendo evaluadas o ya están en proceso de reactivación, dado que construir nueva capacidad nuclear desde cero toma mucho más tiempo y capital.",
+      "effect_on_company": "Si la reactivación de la Crane Clean Energy Center se completa exitosamente en el calendario adelantado reportado por prensa especializada (2027 en lugar de 2028), Constellation sumaría aproximadamente 835 MW adicionales de capacidad contratada; si se retrasa o enfrenta obstáculos regulatorios de la NRC, el calendario y la economía del proyecto podrían verse afectados.",
+      "is_prediction": true,
+      "source_name": "World Nuclear News, 'Crane Clean Energy Centre on track for ahead-of-schedule restart': https://world-nuclear-news.org/articles/crane-clean-energy-centre-on-line-for-ahead-of-schedule-restart",
+      "confidence": "media"
+    },
+    {
+      "change": "Consolidación entre generadores de energía competitivos mediante adquisiciones de gran tamaño, ejemplificada por la compra de Calpine Corporation por parte de Constellation.",
+      "what_it_means": "Generadores independientes están combinando flotas de distintas tecnologías (nuclear, gas natural, renovables, almacenamiento) para diversificar su exposición a precios de mercado y escalar su capacidad de atender contratos de gran tamaño.",
+      "effect_on_company": "La adquisición de Calpine (cerrada en enero de 2026, valor de capital de aproximadamente $16,400 millones) diversifica a Constellation más allá de su dependencia histórica de la generación nuclear, incorporando gas natural, geotérmica, baterías y solar, además de una plataforma de suministro eléctrico minorista.",
+      "is_prediction": false,
+      "source_name": "Power Technology, 'Constellation acquires Calpine for $16.4bn': https://power-technology.com/news/constellation-acquires-calpine-16-4bn",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si se firman y divulgan nuevos contratos de suministro de largo plazo con operadores de centros de datos adicionales a Microsoft, y sus términos específicos.",
+    "Avance regulatorio (NRC y FERC) de la reactivación de la Crane Clean Energy Center y si el calendario de 2027 reportado por prensa especializada se cumple."
+  ]
+}

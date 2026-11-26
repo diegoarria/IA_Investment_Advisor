@@ -1,0 +1,70 @@
+{
+  "ticker": "TSM",
+  "competitors": [
+    {
+      "segment": "Fundición de semiconductores de borde líder (leading-edge foundry)",
+      "rivals": ["Samsung Foundry", "Intel Foundry", "SMIC", "UMC", "GlobalFoundries"],
+      "note": "TSMC es, por amplio margen, la fundición dominante en procesos de manufactura avanzados (3nm y próximamente 2nm). Samsung Foundry es su competidor más cercano en tecnología de punta, aunque con una participación de mercado mucho menor. SMIC, UMC y GlobalFoundries compiten principalmente en nodos maduros, no en el extremo más avanzado donde TSMC concentra su ventaja.",
+      "source_name": "TrendForce, 'Press Center' (reporte de participación de mercado de fundición 3T25): https://www.trendforce.com/presscenter/news/20251212-12834.html",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Demanda de chips de IA e HPC impulsando ingresos de fundición",
+        "finding": "El mercado global de fundición de semiconductores creció con fuerza en el tercer trimestre de 2025, impulsado por la demanda de chips para inteligencia artificial, centros de datos de alto desempeño (HPC) y productos de consumo. TSMC, como mayor beneficiario de este crecimiento por su liderazgo en nodos avanzados, reportó en su comunicado de resultados del 3T25 (16 de octubre de 2025) ingresos de NT$989,920 millones (US$33,100 millones), un incremento de 40.8% en dólares respecto al año anterior.",
+        "figure_note": "Según Counterpoint Research, el mercado de 'Foundry 2.0' alcanzó US$84,800 millones en el 3T25, un crecimiento de aproximadamente 17% año contra año; TSMC concentró cerca de 71-72% de ese mercado según distintas firmas de investigación (TrendForce y Counterpoint, con metodologías algo distintas).",
+        "source_document_date": "2025-12-12",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "media"
+      },
+      {
+        "label": "Composición de ingresos de TSMC por nodo tecnológico (3T25)",
+        "finding": "En el tercer trimestre de 2025, los nodos de 3nm y 5nm representaron 23% y 37% de los ingresos por oblea de TSMC respectivamente, y las tecnologías de 7nm o más avanzadas en conjunto representaron 74% de esos ingresos, lo que confirma que la demanda de chips de punta (usados en IA y dispositivos móviles de alto desempeño) es el motor principal del negocio actual de TSMC.",
+        "figure_note": "Cifras tomadas directamente del comunicado oficial de resultados del 3T25 de TSMC.",
+        "source_document_date": "2025-10-16",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Samsung Foundry",
+      "evidence": "Samsung es el competidor más cercano de TSMC en procesos de manufactura de punta (nodos por debajo de 5nm), pero su participación de mercado de fundición fue de aproximadamente 6.8% a 7% en el tercer trimestre de 2025, muy por debajo del 71-72% de TSMC, según TrendForce y Counterpoint respectivamente.",
+      "caveat": "La brecha de participación de mercado no mide directamente la brecha tecnológica o de rendimiento (yield) entre ambas empresas en nodos específicos; esta investigación no verificó datos de rendimiento de fabricación comparados entre TSMC y Samsung.",
+      "source_name": "TrendForce, 'Press Center' (reporte de participación de mercado de fundición 3T25): https://www.trendforce.com/presscenter/news/20251212-12834.html",
+      "confidence": "media"
+    },
+    {
+      "rival": "Intel Foundry",
+      "evidence": "No se encontró, en esta investigación acotada, una cifra confiable y reciente de participación de mercado de Intel Foundry en el mercado de fundición para terceros en el tercer trimestre de 2025; las fuentes consultadas (TrendForce, Counterpoint, Dataconomy) no coincidían en una cifra clara para Intel.",
+      "caveat": "Se marca honestamente como dato no disponible en lugar de inventar una cifra. Intel Foundry es un competidor estratégicamente relevante por su nodo 18A y el respaldo de políticas industriales de EE.UU., pero su peso actual en ingresos de fundición para terceros parece aún menor al de Samsung según la cobertura de prensa especializada revisada.",
+      "source_name": "No disponible — no se encontró una fuente primaria o de investigación de mercado confiable con cifra específica para Intel Foundry en el 3T25",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Auge sostenido de la demanda de chips para inteligencia artificial y cómputo de alto desempeño (HPC), que exige los nodos de manufactura más avanzados.",
+      "what_it_means": "Las empresas que diseñan GPUs, aceleradores de IA y chips de centros de datos (Nvidia, AMD, y los chips propios de los grandes proveedores de nube) dependen de la capacidad de fabricación más avanzada disponible, que hoy está concentrada mayoritariamente en TSMC.",
+      "effect_on_company": "Impulsa directamente el crecimiento de ingresos de TSMC (ingresos del 3T25 crecieron 40.8% en USD año contra año) y justifica su gasto de capital extraordinario, pero también incrementa su dependencia de un número reducido de clientes grandes de IA/HPC.",
+      "is_prediction": false,
+      "source_name": "TSMC, 'TSMC Reports Third Quarter EPS of NT$17.44': https://pr.tsmc.com/english/news/3264",
+      "confidence": "alta"
+    },
+    {
+      "change": "Presión geopolítica y de política industrial para diversificar la manufactura de semiconductores de punta fuera de Taiwán (expansión en Arizona, EE.UU. y Kumamoto, Japón).",
+      "what_it_means": "Gobiernos como el de EE.UU. buscan reducir su dependencia de una única región geográfica para chips críticos, lo que ha llevado a TSMC a comprometer hasta US$165,000 millones en inversión en EE.UU. anunciados en marzo de 2025.",
+      "effect_on_company": "En el largo plazo esto podría diluir la concentración geográfica de TSMC en Taiwán y reducir parcialmente el riesgo geopolítico percibido por sus clientes, pero implica costos de construcción y operación más altos que en Taiwán, lo que podría presionar márgenes si la capacidad fuera de Taiwán crece desproporcionadamente rápido. Esta es una proyección razonable basada en los anuncios de inversión, no un hecho ya confirmado en los resultados financieros reportados.",
+      "is_prediction": true,
+      "source_name": "TSMC, 'TSMC Intends to Expand Its Investment in the United States to US$165 Billion to Power the Future of AI': https://pr.tsmc.com/english/news/3210",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Participación de mercado de fundición de TSMC frente a Samsung Foundry e Intel Foundry en próximos reportes de TrendForce/Counterpoint",
+    "Ritmo real de calificación de capacidad de manufactura en Arizona y Japón frente al plan de inversión anunciado de US$165,000 millones en EE.UU."
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "ticker": "JBL",
+  "competitors": [
+    {
+      "segment": "Manufactura electrónica por contrato (EMS) de gran escala, múltiples industrias",
+      "rivals": ["Flex Ltd.", "Celestica Inc."],
+      "note": "Flex y Celestica son, junto con Jabil, de los proveedores de manufactura electrónica por contrato más grandes que cotizan en bolsa en EE.UU./Canadá y atienden industrias similares (infraestructura de nube/centros de datos, automotriz, salud, comunicaciones). Las cifras de ingresos de estos competidores en esta ficha provienen de fuentes secundarias (agregadores financieros), no se verificaron directamente contra los reportes anuales de Flex o Celestica en esta investigación acotada sobre Jabil.",
+      "source_name": "MarketsandMarkets - listado de principales empresas de manufactura electrónica (EMS); cifras de ingresos de Flex y Celestica reportadas por agregadores financieros, no verificadas contra los 10-K de esas empresas en esta investigación",
+      "confidence": "media"
+    },
+    {
+      "segment": "Manufactura electrónica por contrato para electrónica de consumo masivo (escala muy superior a Jabil)",
+      "rivals": ["Hon Hai Precision Industry (Foxconn)"],
+      "note": "Foxconn es, por ingresos, significativamente más grande que Jabil, Flex y Celestica combinados, y domina especialmente la manufactura de electrónica de consumo masivo (por ejemplo, ensamblaje de smartphones). Compite con Jabil sobre todo de forma indirecta, en la disputa por nueva capacidad de manufactura relacionada con infraestructura de IA y electrónica avanzada. Foxconn reporta sus resultados a la bolsa de Taiwán, no a la SEC, por lo que sus cifras de ingresos no se verificaron contra un reporte primario en esta investigación.",
+      "source_name": "MarketsandMarkets - listado de principales empresas EMS; cifras de ingresos de Foxconn reportadas por agregadores financieros, no verificadas contra reportes primarios en esta investigación",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos de Jabil ligado a infraestructura de inteligencia artificial",
+        "finding": "Los ingresos netos de Jabil subieron de 29,802 millones de dólares en el año fiscal 2025 a 35,954 millones de dólares en el año fiscal 2026 (+21%, verificado en el 10-K). Dentro de ese crecimiento, un cliente específico reportado principalmente en el segmento 'Intelligent Infrastructure' (que incluye infraestructura de nube, centros de datos e inteligencia artificial) pasó de representar menos de 10% de los ingresos en el año fiscal 2024 a 20% en el año fiscal 2026, lo que indica que buena parte del crecimiento reciente de Jabil está concentrado en ese segmento y en ese cliente.",
+        "figure_note": "Ingresos netos: 29,802 millones de dólares (año fiscal 2025) a 35,954 millones de dólares (año fiscal 2026); concentración de 'Cliente A': menos de 10% (FY2024) a 20% (FY2026).",
+        "source_document_date": "2026-10-23",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "alta"
+      },
+      {
+        "label": "Guía de la propia empresa sobre crecimiento de ingresos ligados a inteligencia artificial",
+        "finding": "En su reporte de resultados del primer trimestre del año fiscal 2026 (diciembre de 2025), Jabil dijo esperar ingresos relacionados con inteligencia artificial de aproximadamente 12,100 millones de dólares para todo el año fiscal 2026, lo que representaría un crecimiento de aproximadamente 35% frente al año anterior. Esta es una cifra de guía (proyección de la propia empresa en ese momento), no un resultado final auditado, y no se confirmó en esta investigación si el resultado real del año fiscal 2026 coincidió con esa proyección.",
+        "figure_note": "Guía: aproximadamente 12,100 millones de dólares de ingresos relacionados con IA para el año fiscal 2026 (~35% de crecimiento interanual), según la guía dada en diciembre de 2025; no confirmado como resultado final.",
+        "source_document_date": "2025-12-17",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Flex Ltd. / Celestica Inc.",
+      "evidence": "Jabil, Flex y Celestica compiten por contratos similares de manufactura en sectores como centros de datos, automotriz y salud. No se encontró en esta investigación una comparación directa y verificada de márgenes operativos, participación de mercado o ganancia/pérdida de contratos específicos entre Jabil y estos dos competidores para el año fiscal 2026.",
+      "caveat": "Esta es una observación direccional sobre la estructura de la industria, no una comparación cuantitativa verificada entre Jabil y sus competidores específicos en este periodo; se recomienda revisar los 10-K de Flex y Celestica directamente para una comparación rigurosa.",
+      "source_name": "No disponible — no se verificó una comparación directa con una fuente primaria específica de Flex o Celestica en esta investigación acotada sobre Jabil",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Crecimiento fuerte de la demanda de manufactura para infraestructura de inteligencia artificial (servidores, equipo de centros de datos, redes) dentro de la industria de manufactura electrónica por contrato.",
+      "what_it_means": "Las empresas de EMS como Jabil están destinando una proporción creciente de su capacidad de producción e inversión de capital a fabricar el hardware físico que sostiene los centros de datos de inteligencia artificial, en lugar de depender solo de electrónica de consumo tradicional o industrial.",
+      "effect_on_company": "Jabil mostró este efecto de forma concreta: su segmento 'Intelligent Infrastructure' (que incluye infraestructura de IA) está detrás del aumento de concentración en su cliente más grande, que pasó de menos de 10% a 20% de los ingresos netos entre los años fiscales 2024 y 2026, mientras los ingresos totales de la empresa crecieron 21% en el año fiscal 2026.",
+      "is_prediction": false,
+      "source_name": "Jabil Inc. - Formulario 10-K, año fiscal terminado el 31 de agosto de 2026, presentado el 23 de octubre de 2026, vía SEC EDGAR (CIK 0000898293)",
+      "confidence": "alta"
+    },
+    {
+      "change": "Mayor concentración de ingresos en un número reducido de clientes muy grandes a medida que la demanda de infraestructura de IA se concentra en pocos compradores (grandes operadores de nube y de centros de datos).",
+      "what_it_means": "Si la demanda de infraestructura de IA se concentra en pocas empresas compradoras, los proveedores de manufactura como Jabil pueden volverse cada vez más dependientes de esos pocos clientes grandes, lo que amplifica tanto el beneficio cuando esos clientes crecen como el riesgo si alguno de ellos reduce pedidos.",
+      "effect_on_company": "El propio 10-K de Jabil documenta este patrón: los cinco clientes más grandes representaron aproximadamente 37% de los ingresos netos en el año fiscal 2026, y un solo cliente ('Cliente A', ligado al segmento Intelligent Infrastructure) llegó a 20% de los ingresos netos en el mismo año. Esto es una tendencia observada, no una proyección a futuro de esta ficha.",
+      "is_prediction": false,
+      "source_name": "Jabil Inc. - Formulario 10-K, año fiscal terminado el 31 de agosto de 2026, presentado el 23 de octubre de 2026, vía SEC EDGAR (CIK 0000898293)",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Si la concentración de ingresos de Jabil en infraestructura de inteligencia artificial y en su cliente más grande sigue subiendo, y qué tan diversificada sigue estando la base de clientes en los otros dos segmentos (Regulated Industries y Connected Living/Digital Commerce, renombrado a Intelligent Devices and Robotics).",
+      "Si la demanda de infraestructura de IA a nivel de toda la industria EMS se mantiene al ritmo actual o se desacelera, lo cual afectaría a Jabil y a competidores como Flex y Celestica de forma similar."
+  ]
+}

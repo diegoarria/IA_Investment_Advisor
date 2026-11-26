@@ -84,7 +84,8 @@ import {
   TrendingUp, TrendingDown, Minus, AlertTriangle, ChevronDown, ChevronUp, ExternalLink,
   Package, UserCircle, Swords, Target, Search,
 } from "lucide-react";
-import { IconSquare, GOLD } from "@/components/subvaluadas/radarUi";
+import { IconSquare, GOLD, GlowCard, RingGauge, FinancialTrendsFreshnessNote } from "@/components/subvaluadas/radarUi";
+import StockAvatar from "@/components/StockAvatar";
 import { fmtPrice } from "@/lib/types/stock";
 import { _valuationStatus, _VERDICT_COLOR } from "@/components/subvaluadas/shared";
 import type { FullCompanyDiagnosticData } from "@/lib/types/companyDiagnostic";
@@ -95,8 +96,11 @@ type Confidence = "alta" | "media" | "baja";
 interface QualitativeMoat {
   type: string;
   explanation: string;
+  explanation_en?: string;
   evidence: string;
+  evidence_en?: string;
   weakening_factors: string;
+  weakening_factors_en?: string;
   source_name: string;
   source_document_date: string | null;
   source_accessed_at: string | null;
@@ -107,9 +111,13 @@ export interface QualitativeRisk {
   category: string;
   fact_type: FactType;
   explanation: string;
+  explanation_en?: string;
   evidence: string;
+  evidence_en?: string;
   watch_indicator: string;
+  watch_indicator_en?: string;
   uncertainty: string;
+  uncertainty_en?: string;
   source_name: string;
   source_document_date: string | null;
   source_accessed_at: string | null;
@@ -121,6 +129,13 @@ export interface QualitativeContentDraft {
   review_status: string;
   is_current: boolean;
   business_model_summary: string;
+  business_model_summary_en?: string;
+  sells_summary?: string;
+  sells_summary_en?: string;
+  customers_summary?: string;
+  customers_summary_en?: string;
+  moat_summary?: string;
+  moat_summary_en?: string;
   moat: QualitativeMoat[];
   risks: QualitativeRisk[];
 }
@@ -265,8 +280,89 @@ function fmtMoneyTeaser(value: number | null | undefined): string {
  * across 4 axes), but its "value" axis is specifically the margin-of-
  * safety-vs-price dimension, the closest real conceptual home among the
  * 6 phases. Same real `data.score`/`data.badges` fields, never recomputed. */
+// Diego, 2026-11-18 ("quiero algo al nivel Google/Microsoft/Apple... que
+// corrompa la vista"): real bento-grid redesign — asymmetric card spans
+// chosen by content importance (not a uniform grid, not auto-flow
+// masonry), `GlowCard`'s gradient/tinted-border treatment (the same
+// premium surface already used elsewhere in Nuvos Radar, e.g. the score
+// hero) instead of flat `var(--raised)` boxes, and small real-data visuals
+// per tile (progress bars, mini trend bars, a price-vs-range bar, chips)
+// in place of plain paragraphs. Every number/string is still the exact
+// same real field as before — this only changes composition and surface
+// treatment, never the data.
+const T_LABEL = "text-[14px] font-extrabold";
+const T_PRIMARY = "text-[14px] leading-5 font-medium"; // the one lead sentence per tile
+const T_SECONDARY = "text-[13px] leading-5"; // supporting detail, at most one per tile
+const T_MICRO = "text-[10.5px] font-bold uppercase tracking-wide"; // tiny labels/captions only
+const T_STAT = "text-[14px] font-black tabular-nums"; // bold numbers inside a tile body
+
+function TileHeader({ icon, tint, label }: { icon: ReactNode; tint: string; label: string }) {
+  return (
+    <div className="flex items-center gap-2.5 mb-3">
+      <IconSquare size={32} color={tint}>{icon}</IconSquare>
+      <span className={T_LABEL} style={{ color: "var(--text)" }}>{label}</span>
+    </div>
+  );
+}
+
+/** Horizontal Cons.↔Base↔Optim. band with the real current price marked on
+ * it — the same "one glance tells the story" device `_PriceVsScenariosBar`
+ * (shared.tsx) uses for the full Nuvos Fair Value panel, reimplemented
+ * compactly here for the 3 plain numbers this teaser already has
+ * (`data.valuation.conservative/baseFairValue/optimistic`, a different,
+ * simpler shape than that panel's Bear/Base/Bull scenario objects — not
+ * worth importing/adapting for 3 numbers). Real values only, no new ones. */
+function ValuationRangeBar({
+  conservative, base, optimistic, price,
+}: { conservative: number | null; base: number | null; optimistic: number | null; price: number | null }) {
+  if (conservative == null || base == null || optimistic == null || price == null || price <= 0) return null;
+  const rawMin = Math.min(conservative, base, optimistic);
+  const rawMax = Math.max(conservative, base, optimistic);
+  const pad = (rawMax - rawMin) * 0.15 || rawMax * 0.1 || 1;
+  const min = rawMin - pad;
+  const max = rawMax + pad;
+  const span = max - min || 1;
+  const pctOf = (v: number) => Math.min(100, Math.max(0, ((v - min) / span) * 100));
+  const markers: { label: string; value: number }[] = [
+    { label: "Cons.", value: conservative }, { label: "Base", value: base }, { label: "Optim.", value: optimistic },
+  ];
+  return (
+    <div className="mt-5 mb-7 relative">
+      <div className="h-2.5 rounded-full" style={{ background: "linear-gradient(90deg, #DD6E63, #D4A24C, #4FA695)" }} />
+      {markers.map((m) => (
+        <div key={m.label} className="absolute top-0 -translate-x-1/2 flex flex-col items-center" style={{ left: `${pctOf(m.value)}%` }}>
+          <div className="w-0.5 h-2.5 rounded-full" style={{ background: "rgba(10,15,26,0.4)" }} />
+          <p className="text-[10px] font-bold whitespace-nowrap mt-1" style={{ color: "var(--sub)" }}>{m.label}</p>
+          <p className="text-[11px] font-black tabular-nums whitespace-nowrap" style={{ color: "var(--text)" }}>{fmtPrice(m.value)}</p>
+        </div>
+      ))}
+      <div className="absolute -top-6 -translate-x-1/2 flex flex-col items-center" style={{ left: `${pctOf(price)}%` }}>
+        <span className="text-[10px] font-black tabular-nums rounded-full px-2 py-0.5 whitespace-nowrap" style={{ background: "var(--text)", color: "var(--card)" }}>
+          Hoy {fmtPrice(price)}
+        </span>
+        <div className="w-0.5 h-3" style={{ background: "var(--text)" }} />
+      </div>
+    </div>
+  );
+}
+
+/** Diego, 2026-11-15 ("resumas todo lo que contienen las 6 fases... buen
+ * diseño gráfico... sin mucho texto"): a compact, clickable teaser grid.
+ * Round 2 ("lo de abajo quitarlo y meterlo dentro de lo nuevo"): each tile
+ * absorbs the real content that used to live in its own separate card
+ * further down the page. Round 3, 2026-11-18 ("nivel Google/Microsoft/
+ * Apple"): real bento composition — Negocio+Finanzas share a wide top row,
+ * Líderes/Industria/Riesgos form an equal-weight middle row, Valuación
+ * gets a full-width hero row with its own range-bar visual. Every line is
+ * derived from the SAME real data/editorial content each phase itself
+ * already displays for this ticker — never a new fact, never fabricated
+ * for a ticker that lacks the real source.
+ *
+ * Score Nuvos is NOT in this grid — Round 3 moved it into the page header
+ * instead (a `RingGauge`, next to the company identity), its more natural
+ * home now that it's no longer squeezed into the Valuación tile's text. */
 function JourneyTeaserGrid({
-  data, editorial, leadership, industry, status, topRisks, deferredRiskCount, opener,
+  data, editorial, leadership, industry, status, topRisks, deferredRiskCount, opener, basePath = "/subvaluadas/resumen-preview",
 }: {
   data: FullCompanyDiagnosticData;
   editorial: QualitativeContentDraft | null;
@@ -276,9 +372,9 @@ function JourneyTeaserGrid({
   topRisks: { risk: QualitativeRisk; index: number }[];
   deferredRiskCount: number;
   opener: string;
+  basePath?: string;
 }) {
   const sortedRevenue = [...data.revenueBreakdown].sort((a, b) => b.percentage - a.percentage);
-  const topRevenue = sortedRevenue[0];
   const ft = data.financialTrends;
   const firstYear = ft?.years?.[0];
   const lastIdx = ft ? ft.years.length - 1 : -1;
@@ -286,6 +382,19 @@ function JourneyTeaserGrid({
   const firstRevenue = ft?.revenue?.[0];
   const lastRevenue = ft?.revenue?.[lastIdx];
   const hasRevenueTrend = ft && firstYear && lastYear && firstYear !== lastYear && firstRevenue != null && lastRevenue != null;
+  const lastRealFt = (arr?: (number | null)[]) => {
+    if (!arr) return null;
+    for (let i = arr.length - 1; i >= 0; i--) {
+      if (arr[i] != null) return arr[i] as number;
+    }
+    return null;
+  };
+  const lastNetMargin = lastRealFt(ft?.netMargin);
+  const lastFcf = lastRealFt(ft?.fcfReported);
+  // Same gate used to decide whether this tile shows ANY real trend content
+  // (revenue bars or the margin/FCF line below) — the freshness note must
+  // never appear on its own when there's nothing it's describing.
+  const showsAnyFinancialTrendsContent = Boolean(hasRevenueTrend) || lastNetMargin != null || lastFcf != null;
   const topCompetitorRow = industry?.competitors?.[industry.competitors.length - 1] ?? industry?.competitors?.[0];
   const topMoat = editorial && editorial.moat.length > 0 ? editorial.moat[0] : null;
   const risk1 = topRisks[0]?.risk ?? null;
@@ -293,197 +402,165 @@ function JourneyTeaserGrid({
   const { conservative, baseFairValue, optimistic, currentPrice, validationStatus } = data.valuation;
   const diffColor = status ? _VERDICT_COLOR[status.verdict] : "var(--sub)";
   const DiffIcon = status?.verdict === "undervalued" ? TrendingUp : status?.verdict === "overvalued" ? TrendingDown : Minus;
-
-  const tiles: { key: string; label: string; href: string; icon: ReactNode; body: ReactNode }[] = [
-    {
-      key: "negocio",
-      label: "Entender el negocio",
-      href: `/subvaluadas/resumen-preview/${data.ticker}/entender-negocio`,
-      icon: <Package className="w-4 h-4" style={{ color: GOLD }} />,
-      body: (
-        <>
-          <p className="text-[15.5px] leading-4" style={{ color: "var(--sub)" }}>
-            {topRevenue ? `Lo más importante: ${topRevenue.category} (${topRevenue.percentage.toFixed(0)}% de sus ingresos)` : "Qué vende y cómo gana dinero."}
-          </p>
-          {opener && <p className="text-[14px] leading-4 mt-1.5" style={{ color: "var(--sub)" }}>{headlineFrom(opener, 95)}</p>}
-          {sortedRevenue.length > 0 && (
-            <div className="mt-2 space-y-1">
-              {sortedRevenue.slice(0, 2).map((row) => (
-                <div key={row.category}>
-                  <div className="flex justify-between text-[11px]">
-                    <span style={{ color: "var(--sub)" }}>{row.category}</span>
-                    <span className="font-bold" style={{ color: "var(--text)" }}>{row.percentage.toFixed(0)}%</span>
-                  </div>
-                  <div className="h-1 rounded-full overflow-hidden" style={{ background: "rgba(127,127,127,0.14)" }}>
-                    <div className="h-full rounded-full" style={{ width: `${row.percentage}%`, background: GOLD }} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-          {topMoat && (
-            <p className="text-[14px] leading-4 mt-2" style={{ color: "var(--sub)" }}>
-              <strong style={{ color: "var(--text)" }}>Ventaja:</strong> {headlineFrom(topMoat.explanation, 70)}
-            </p>
-          )}
-        </>
-      ),
-    },
-    {
-      key: "finanzas",
-      label: "Entender las finanzas",
-      href: `/subvaluadas/resumen-preview/${data.ticker}/entender-finanzas`,
-      icon: <TrendingUp className="w-4 h-4" style={{ color: "#5B9BD5" }} />,
-      body: (
-        <>
-          <p className="text-[15.5px] leading-5" style={{ color: "var(--sub)" }}>
-            {hasRevenueTrend
-              ? `Ingresos de ${fmtMoneyTeaser(firstRevenue)} (${firstYear}) a ${fmtMoneyTeaser(lastRevenue)} (${lastYear})`
-              : "Si está vendiendo más, ganando dinero y generando efectivo."}
-          </p>
-          {hasRevenueTrend && firstRevenue != null && lastRevenue != null && (
-            <div className="mt-2 flex items-end gap-1.5" style={{ height: 28 }}>
-              {[firstRevenue, lastRevenue].map((v, i) => {
-                const max = Math.max(firstRevenue, lastRevenue) || 1;
-                const h = Math.max(6, Math.round((Math.max(v, 0) / max) * 28));
-                return (
-                  <div key={i} className="flex-1 flex flex-col justify-end">
-                    <div className="rounded-sm" style={{ height: h, background: i === 1 ? GOLD : "rgba(212,162,76,0.35)" }} />
-                  </div>
-                );
-              })}
-            </div>
-          )}
-          {(() => {
-            const lastReal = (arr?: (number | null)[]) => {
-              if (!arr) return null;
-              for (let i = arr.length - 1; i >= 0; i--) {
-                if (arr[i] != null) return arr[i] as number;
-              }
-              return null;
-            };
-            const lastNetMargin = lastReal(ft?.netMargin);
-            const lastFcf = lastReal(ft?.fcfReported);
-            if (lastNetMargin == null && lastFcf == null) return null;
-            return (
-              <p className="text-[14px] leading-5 mt-2" style={{ color: "var(--sub)" }}>
-                {lastNetMargin != null && (
-                  <>De cada $100 que vende, conserva <strong style={{ color: "var(--text)" }}>${lastNetMargin.toFixed(0)}</strong> como ganancia. </>
-                )}
-                {lastFcf != null && (
-                  <>Efectivo libre reportado: <strong style={{ color: "var(--text)" }}>{fmtMoneyTeaser(lastFcf)}</strong>.</>
-                )}
-              </p>
-            );
-          })()}
-        </>
-      ),
-    },
-    {
-      key: "lideres",
-      label: "Conocer a sus líderes",
-      href: `/subvaluadas/resumen-preview/${data.ticker}/conocer-liderazgo`,
-      icon: <UserCircle className="w-4 h-4" style={{ color: "#8C97AD" }} />,
-      body: (
-        <p className="text-[15.5px] leading-4" style={{ color: "var(--sub)" }}>
-          {leadership?.ceo?.name ? `${leadership.ceo.name} dirige la empresa y sus decisiones de capital.` : "Quién dirige la empresa y qué hace con el dinero."}
-        </p>
-      ),
-    },
-    {
-      key: "industria",
-      label: "Entender la industria",
-      href: `/subvaluadas/resumen-preview/${data.ticker}/entender-industria`,
-      icon: <Swords className="w-4 h-4" style={{ color: "#C97B63" }} />,
-      body: (
-        <p className="text-[15.5px] leading-4" style={{ color: "var(--sub)" }}>
-          {topCompetitorRow?.rivals?.length
-            ? `Compite con ${topCompetitorRow.rivals.slice(0, 2).join(" y ")} en ${(topCompetitorRow.segment ?? "su mercado").toLowerCase()}.`
-            : "Contra quién compite y qué podría cambiar su mercado."}
-        </p>
-      ),
-    },
-    {
-      key: "valuacion",
-      label: "Valuación",
-      href: `/subvaluadas/resumen-preview/${data.ticker}/entender-valuacion`,
-      icon: <Target className="w-4 h-4" style={{ color: GOLD }} />,
-      body: (
-        <>
-          <div className="flex items-baseline justify-between">
-            <span className="text-[11.5px]" style={{ color: "var(--sub)" }}>Precio actual</span>
-            <span className="text-[15px] font-black tabular-nums" style={{ color: "var(--text)" }}>
-              {currentPrice != null ? fmtPrice(currentPrice) : "N/D"}
-            </span>
-          </div>
-          <div className="grid grid-cols-3 gap-1 text-center mt-1.5">
-            {([["Cons.", conservative], ["Base", baseFairValue], ["Optim.", optimistic]] as const).map(([label, value], i) => (
-              <div key={label}>
-                <p className="text-[9.5px] uppercase tracking-wide" style={{ color: "var(--sub)" }}>{label}</p>
-                <p className="text-[14px] font-black tabular-nums" style={{ color: i === 1 ? GOLD : "var(--text)" }}>{value != null ? fmtPrice(value) : "N/D"}</p>
-              </div>
-            ))}
-          </div>
-          {status && (
-            <div className="flex items-center justify-center gap-1 mt-1.5">
-              <DiffIcon className="w-3 h-3" style={{ color: diffColor }} />
-              <span className="text-[14px] font-bold" style={{ color: diffColor }}>
-                {status.pct.toFixed(0)}% {status.verdict === "overvalued" ? "sobre" : status.verdict === "undervalued" ? "bajo" : "cerca de"} el valor estimado
-              </span>
-            </div>
-          )}
-          <div className="flex items-center justify-between mt-2 pt-2" style={{ borderTop: "1px solid var(--border)" }}>
-            <span className="text-[11.5px]" style={{ color: "var(--sub)" }}>Score Nuvos</span>
-            <div className="flex items-center gap-1.5">
-              <span className="text-[15px] font-black tabular-nums" style={{ color: "var(--text)" }}>{data.score}</span>
-              {data.badges[0] && <Pill label={data.badges[0]} color={GOLD} />}
-            </div>
-          </div>
-          {validationStatus === "under_review" && (
-            <p className="text-[11px] leading-3.5 mt-1.5" style={{ color: "#ef4444" }}>
-              Valoración en revisión — números reales, aún sin validar.
-            </p>
-          )}
-        </>
-      ),
-    },
-    {
-      key: "riesgos",
-      label: "Riesgos",
-      href: `/subvaluadas/resumen-preview/${data.ticker}/riesgos-a-vigilar`,
-      icon: <AlertTriangle className="w-4 h-4" style={{ color: "#f59e0b" }} />,
-      body: (
-        <>
-          <p className="text-[15.5px] leading-4" style={{ color: "var(--sub)" }}>
-            {risk1 ? headlineFrom(risk1.explanation, 70) : "Qué podría salir mal y qué vigilar."}
-          </p>
-          {risk2 && <p className="text-[14px] leading-4 mt-1.5" style={{ color: "var(--sub)" }}>{headlineFrom(risk2.explanation, 70)}</p>}
-          {deferredRiskCount > 0 && (
-            <p className="text-[11.5px] mt-1.5" style={{ color: "var(--sub)" }}>+{deferredRiskCount} más en la pestaña completa</p>
-          )}
-        </>
-      ),
-    },
-  ];
+  const ceoInitials = leadership?.ceo?.name
+    ? leadership.ceo.name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase()
+    : null;
 
   return (
     <div className="mb-5">
       <SectionTitle>El recorrido guiado de Nuvos Radar</SectionTitle>
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5">
-        {tiles.map((t) => (
-          <a
-            key={t.key}
-            href={t.href}
-            className="rounded-2xl p-3.5 flex flex-col gap-2 transition-colors hover:brightness-110"
-            style={{ background: "var(--raised)", border: "1px solid var(--border)" }}
-          >
-            <div className="flex items-center gap-2">
-              <IconSquare size={30} color={GOLD}>{t.icon}</IconSquare>
-              <span className="text-[14.5px] font-extrabold" style={{ color: "var(--text)" }}>{t.label}</span>
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+        {/* Row 1 — Negocio (ancho) + Finanzas */}
+        <a href={`${basePath}/${data.ticker}/entender-negocio`} className="block sm:col-span-2 transition-transform hover:-translate-y-0.5">
+          <GlowCard tint={GOLD} className="h-full">
+            <TileHeader icon={<Package className="w-4 h-4" style={{ color: GOLD }} />} tint={GOLD} label="Entender el negocio" />
+            <p className={T_PRIMARY} style={{ color: "var(--text)" }}>
+              {opener ? headlineFrom(opener, 115) : "Qué vende y cómo gana dinero."}
+            </p>
+            {sortedRevenue.length > 0 && (
+              <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2">
+                {sortedRevenue.slice(0, 4).map((row) => (
+                  <div key={row.category}>
+                    <div className={`flex justify-between ${T_MICRO}`}>
+                      <span className="normal-case font-semibold truncate pr-2" style={{ color: "var(--sub)" }}>{row.category}</span>
+                      <span className="shrink-0" style={{ color: "var(--text)" }}>{row.percentage.toFixed(0)}%</span>
+                    </div>
+                    <div className="h-1.5 rounded-full overflow-hidden mt-1" style={{ background: "rgba(127,127,127,0.14)" }}>
+                      <div className="h-full rounded-full" style={{ width: `${row.percentage}%`, background: GOLD }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+            {topMoat && (
+              <p className={`${T_SECONDARY} mt-3 pt-3`} style={{ color: "var(--sub)", borderTop: "1px solid var(--border)" }}>
+                <strong style={{ color: "var(--text)" }}>Ventaja: </strong>{headlineFrom(topMoat.explanation, 90)}
+              </p>
+            )}
+          </GlowCard>
+        </a>
+
+        <a href={`${basePath}/${data.ticker}/entender-finanzas`} className="block transition-transform hover:-translate-y-0.5">
+          <GlowCard tint="#5B9BD5" className="h-full">
+            <TileHeader icon={<TrendingUp className="w-4 h-4" style={{ color: "#5B9BD5" }} />} tint="#5B9BD5" label="Entender las finanzas" />
+            <p className={T_PRIMARY} style={{ color: "var(--text)" }}>
+              {hasRevenueTrend
+                ? `Ingresos de ${fmtMoneyTeaser(firstRevenue)} (${firstYear}) a ${fmtMoneyTeaser(lastRevenue)} (${lastYear}).`
+                : "Si está vendiendo más, ganando dinero y generando efectivo."}
+            </p>
+            {hasRevenueTrend && firstRevenue != null && lastRevenue != null && (
+              <div className="mt-3 flex items-end gap-2" style={{ height: 32 }}>
+                {[firstRevenue, lastRevenue].map((v, i) => {
+                  const max = Math.max(firstRevenue, lastRevenue) || 1;
+                  const h = Math.max(6, Math.round((Math.max(v, 0) / max) * 32));
+                  return (
+                    <div key={i} className="flex-1 flex flex-col justify-end">
+                      <div className="rounded-sm" style={{ height: h, background: i === 1 ? "#5B9BD5" : "rgba(91,155,213,0.3)" }} />
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+            {(lastNetMargin != null || lastFcf != null) && (
+              <p className={`${T_SECONDARY} mt-3 pt-3`} style={{ color: "var(--sub)", borderTop: "1px solid var(--border)" }}>
+                {lastNetMargin != null && (
+                  <>De cada $100 que vende, conserva <strong style={{ color: "var(--text)" }}>${lastNetMargin.toFixed(0)}</strong> como ganancia. </>
+                )}
+                {lastFcf != null && (
+                  <>Efectivo libre: <strong style={{ color: "var(--text)" }}>{fmtMoneyTeaser(lastFcf)}</strong>.</>
+                )}
+              </p>
+            )}
+            {showsAnyFinancialTrendsContent && (
+              <FinancialTrendsFreshnessNote period={ft?._earningsPeriodAsOf} className="mt-2" />
+            )}
+          </GlowCard>
+        </a>
+
+        {/* Row 2 — Líderes / Industria / Riesgos, peso equivalente */}
+        <a href={`${basePath}/${data.ticker}/conocer-liderazgo`} className="block transition-transform hover:-translate-y-0.5">
+          <GlowCard tint="#8C97AD" className="h-full">
+            <TileHeader icon={<UserCircle className="w-4 h-4" style={{ color: "#8C97AD" }} />} tint="#8C97AD" label="Conocer a sus líderes" />
+            <div className="flex items-center gap-3">
+              {ceoInitials && (
+                <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 text-[13px] font-black"
+                     style={{ background: "rgba(140,151,173,0.18)", color: "#8C97AD", border: "1px solid rgba(140,151,173,0.4)" }}>
+                  {ceoInitials}
+                </div>
+              )}
+              <p className={T_PRIMARY} style={{ color: "var(--text)" }}>
+                {leadership?.ceo?.name ? `${leadership.ceo.name} dirige la empresa y sus decisiones de capital.` : "Quién dirige la empresa y qué hace con el dinero."}
+              </p>
             </div>
-            <div>{t.body}</div>
-          </a>
-        ))}
+          </GlowCard>
+        </a>
+
+        <a href={`${basePath}/${data.ticker}/entender-industria`} className="block transition-transform hover:-translate-y-0.5">
+          <GlowCard tint="#C97B63" className="h-full">
+            <TileHeader icon={<Swords className="w-4 h-4" style={{ color: "#C97B63" }} />} tint="#C97B63" label="Entender la industria" />
+            <p className={T_PRIMARY} style={{ color: "var(--text)" }}>
+              {topCompetitorRow?.rivals?.length
+                ? `Compite en ${(topCompetitorRow.segment ?? "su mercado").toLowerCase()}.`
+                : "Contra quién compite y qué podría cambiar su mercado."}
+            </p>
+            {!!topCompetitorRow?.rivals?.length && (
+              <div className="flex flex-wrap gap-1.5 mt-2.5">
+                {topCompetitorRow.rivals.slice(0, 3).map((r) => (
+                  <span key={r} className="text-[11px] font-bold rounded-full px-2.5 py-1" style={{ background: "rgba(201,123,99,0.14)", color: "#C97B63" }}>{r}</span>
+                ))}
+              </div>
+            )}
+          </GlowCard>
+        </a>
+
+        <a href={`${basePath}/${data.ticker}/riesgos-a-vigilar`} className="block transition-transform hover:-translate-y-0.5">
+          <GlowCard tint="#f59e0b" className="h-full">
+            <TileHeader icon={<AlertTriangle className="w-4 h-4" style={{ color: "#f59e0b" }} />} tint="#f59e0b" label="Riesgos" />
+            <div className="space-y-2">
+              {[risk1, risk2].filter(Boolean).map((r, i) => (
+                <div key={i} className="flex items-start gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style={{ background: "#f59e0b" }} />
+                  <p className={T_SECONDARY} style={{ color: "var(--text)" }}>{headlineFrom(r!.explanation, 65)}</p>
+                </div>
+              ))}
+              {!risk1 && <p className={T_PRIMARY} style={{ color: "var(--text)" }}>Qué podría salir mal y qué vigilar.</p>}
+              {deferredRiskCount > 0 && (
+                <p className={`${T_MICRO} normal-case`} style={{ color: "var(--sub)" }}>+{deferredRiskCount} más en la pestaña completa</p>
+              )}
+            </div>
+          </GlowCard>
+        </a>
+
+        {/* Row 3 — Valuación, hero a todo el ancho */}
+        <a href={`${basePath}/${data.ticker}/entender-valuacion`} className="block sm:col-span-2 md:col-span-3 transition-transform hover:-translate-y-0.5">
+          <GlowCard tint={GOLD} strong className="h-full">
+            <div className="flex items-center justify-between mb-1">
+              <TileHeader icon={<Target className="w-4 h-4" style={{ color: GOLD }} />} tint={GOLD} label="Valuación" />
+              {status && (
+                <div className="flex items-center gap-1.5 rounded-full px-3 py-1.5 shrink-0" style={{ background: `${diffColor}1a` }}>
+                  <DiffIcon className="w-3.5 h-3.5" style={{ color: diffColor }} />
+                  <span className="text-[12px] font-bold" style={{ color: diffColor }}>
+                    {status.pct.toFixed(0)}% {status.verdict === "overvalued" ? "sobre" : status.verdict === "undervalued" ? "bajo" : "cerca de"} el valor estimado
+                  </span>
+                </div>
+              )}
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-6 items-center mt-2">
+              <div>
+                <p className={T_MICRO} style={{ color: "var(--sub)" }}>Precio actual</p>
+                <p className="text-3xl font-black tabular-nums mt-1" style={{ color: "var(--text)" }}>
+                  {currentPrice != null ? fmtPrice(currentPrice) : "N/D"}
+                </p>
+                <ValuationRangeBar conservative={conservative} base={baseFairValue} optimistic={optimistic} price={currentPrice} />
+              </div>
+            </div>
+            {validationStatus === "under_review" && (
+              <p className={`${T_MICRO} normal-case`} style={{ color: "#ef4444" }}>
+                Valoración en revisión — números reales, aún sin validar.
+              </p>
+            )}
+          </GlowCard>
+        </a>
       </div>
     </div>
   );
@@ -566,16 +643,16 @@ export function ExpandRow({ headline, eyebrow, eyebrowColor, children, defaultOp
 // (flex-nowrap + overflow-x-auto) instead of cramming 7 pills into one row.
 // Exported (round 6 — Valuación tab) so other screens can render the same
 // nav slot instead of forking a second copy.
-export function TabNav({ active, ticker }: { active: "resumen" | "valuacion" | "riesgos" | "tesis"; ticker: string }) {
+export function TabNav({ active, ticker, basePath = "/subvaluadas/resumen-preview" }: { active: "resumen" | "valuacion" | "riesgos" | "tesis"; ticker: string; basePath?: string }) {
   void active; // kept for call-site compatibility; see note above
   const phases: { key: string; label: string; href: string }[] = [
-    { key: "negocio", label: "Entender el negocio", href: `/subvaluadas/resumen-preview/${ticker}/entender-negocio` },
-    { key: "finanzas", label: "Entender las finanzas", href: `/subvaluadas/resumen-preview/${ticker}/entender-finanzas` },
-    { key: "lideres", label: "Conocer a sus líderes", href: `/subvaluadas/resumen-preview/${ticker}/conocer-liderazgo` },
-    { key: "industria", label: "Entender la industria", href: `/subvaluadas/resumen-preview/${ticker}/entender-industria` },
-    { key: "valuacion", label: "Valuación", href: `/subvaluadas/resumen-preview/${ticker}/entender-valuacion` },
-    { key: "riesgos", label: "Riesgos", href: `/subvaluadas/resumen-preview/${ticker}/riesgos-a-vigilar` },
-    { key: "tesis", label: "Mi tesis", href: `/subvaluadas/resumen-preview/${ticker}/construir-tesis` },
+    { key: "negocio", label: "Entender el negocio", href: `${basePath}/${ticker}/entender-negocio` },
+    { key: "finanzas", label: "Entender las finanzas", href: `${basePath}/${ticker}/entender-finanzas` },
+    { key: "lideres", label: "Conocer a sus líderes", href: `${basePath}/${ticker}/conocer-liderazgo` },
+    { key: "industria", label: "Entender la industria", href: `${basePath}/${ticker}/entender-industria` },
+    { key: "valuacion", label: "Valuación", href: `${basePath}/${ticker}/entender-valuacion` },
+    { key: "riesgos", label: "Riesgos", href: `${basePath}/${ticker}/riesgos-a-vigilar` },
+    { key: "tesis", label: "Mi tesis", href: `${basePath}/${ticker}/construir-tesis` },
   ];
   return (
     <div
@@ -647,20 +724,22 @@ function TickerSearchBar() {
   );
 }
 
-export function ResumenPreview({ data, editorial, leadership = null, industry = null }: {
+export function ResumenPreview({ data, editorial, leadership = null, industry = null, basePath = "/subvaluadas/resumen-preview" }: {
   data: FullCompanyDiagnosticData;
   editorial: QualitativeContentDraft | null;
   leadership?: LeadershipTeaserData | null;
   industry?: IndustryTeaserData | null;
+  basePath?: string;
 }) {
   const { baseFairValue, currentPrice } = data.valuation;
   const status = _valuationStatus(baseFairValue, currentPrice);
   const { opener } = editorial ? splitBusinessSummary(editorial.business_model_summary) : { opener: "" };
   const { shown: topRisks, deferredCount } = editorial ? risksForSummary(editorial.risks) : { shown: [], deferredCount: 0 };
+  const isDevPreview = basePath === "/subvaluadas/resumen-preview";
 
   return (
     <div className="max-w-[1180px] mx-auto pb-10">
-      {editorial?.review_status !== "published" && (
+      {isDevPreview && editorial?.review_status !== "published" && (
         <div
           className="rounded-xl px-3.5 py-2.5 mb-4 text-[11.5px] font-bold text-center"
           style={{ background: "rgba(212,162,76,0.12)", border: "1px dashed rgba(212,162,76,0.5)", color: "#D4A24C" }}
@@ -669,23 +748,44 @@ export function ResumenPreview({ data, editorial, leadership = null, industry = 
         </div>
       )}
 
-      <TickerSearchBar />
+      {isDevPreview && <TickerSearchBar />}
 
-      {/* ── Encabezado: nombre, ticker, sector, precio y navegación ── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-        <div className="flex items-center gap-3 min-w-0">
-          <IconSquare size={48}><span className="text-lg font-black" style={{ color: "var(--text)" }}>{data.ticker.slice(0, 2)}</span></IconSquare>
-          <div className="min-w-0">
-            <p className="text-xl font-black tracking-tight truncate" style={{ color: "var(--text)" }}>{data.companyName}</p>
-            <p className="text-[12.5px]" style={{ color: "var(--sub)" }}>
-              {data.ticker} · {data.sector}
-              {currentPrice != null && (
-                <> · <span style={{ color: "var(--text)", fontWeight: 700 }}>{fmtPrice(currentPrice)}</span></>
-              )}
-            </p>
+      {/* ── Encabezado: identidad, Score Nuvos y navegación ── */}
+      <div className="flex flex-col gap-4 mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5 min-w-0">
+            <div className="p-1 rounded-2xl shrink-0" style={{ background: `${GOLD}2e`, border: `1px solid ${GOLD}55` }}>
+              <StockAvatar ticker={data.ticker} px={48} />
+            </div>
+            <div className="min-w-0">
+              <p className="text-2xl font-black tracking-tight truncate" style={{ color: "var(--text)" }}>{data.companyName}</p>
+              <p className="text-[13px] mt-0.5" style={{ color: "var(--sub)" }}>
+                {data.ticker} · {data.sector}
+                {currentPrice != null && (
+                  <> · <span style={{ color: "var(--text)", fontWeight: 700 }}>{fmtPrice(currentPrice)}</span></>
+                )}
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3 shrink-0">
+            {status && (
+              <div className="rounded-full px-3.5 py-2 flex items-center gap-1.5" style={{ background: `${_VERDICT_COLOR[status.verdict]}1a`, border: `1px solid ${_VERDICT_COLOR[status.verdict]}44` }}>
+                {(() => {
+                  const Icon = status.verdict === "undervalued" ? TrendingUp : status.verdict === "overvalued" ? TrendingDown : Minus;
+                  return <Icon className="w-3.5 h-3.5" style={{ color: _VERDICT_COLOR[status.verdict] }} />;
+                })()}
+                <span className="text-[12.5px] font-bold" style={{ color: _VERDICT_COLOR[status.verdict] }}>
+                  {status.pct.toFixed(0)}% {status.verdict === "overvalued" ? "sobre" : status.verdict === "undervalued" ? "bajo" : "cerca de"} el valor estimado
+                </span>
+              </div>
+            )}
+            <RingGauge score={data.score} size={60} stroke={6}>
+              <span className="text-base font-black leading-none" style={{ color: "var(--text)" }}>{data.score}</span>
+              <span className="text-[7.5px] font-bold uppercase tracking-wide mt-0.5" style={{ color: "var(--muted)" }}>Score</span>
+            </RingGauge>
           </div>
         </div>
-        <TabNav active="resumen" ticker={data.ticker} />
+        <TabNav active="resumen" ticker={data.ticker} basePath={basePath} />
       </div>
 
       {/* Diego, 2026-11-15 ("resumas todo lo que contienen las 6 fases...
@@ -702,6 +802,7 @@ export function ResumenPreview({ data, editorial, leadership = null, industry = 
         topRisks={topRisks}
         deferredRiskCount={deferredCount}
         opener={opener}
+        basePath={basePath}
       />
     </div>
   );

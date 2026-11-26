@@ -1,0 +1,44 @@
+{
+  "ticker": "JBL",
+  "ceo": {
+    "name": "Michael Dastoor",
+    "role_explanation": "Es el director ejecutivo (CEO) de Jabil, el puesto de mayor responsabilidad en la compañía. Antes de ser CEO fue director financiero (CFO) de Jabil de 2018 a 2024, lo que significa que conocía de cerca los números y las decisiones de capital de la empresa antes de tomar el puesto más alto.",
+    "since": "2024-05",
+    "source_name": "Jabil Inc. - Circular de poder (DEF 14A), presentada el 12 de diciembre de 2025, vía SEC EDGAR (CIK 0000898293)",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (año fiscal terminado el 31 de agosto de 2026)",
+    "source_name": "Jabil Inc. - Comunicado de resultados del cuarto trimestre y año fiscal 2026 (Exhibit 99.1 del Formulario 8-K), vía SEC EDGAR (CIK 0000898293)",
+    "note": "En el año fiscal 2026, Jabil invirtió 628 millones de dólares en plantas y equipo (capex bruto), generó 2,002 millones de dólares de flujo de caja de operaciones, y reportó un flujo de caja libre ajustado (métrica no-GAAP de la empresa) de 1,532 millones de dólares. Al mismo tiempo, su deuda total (monto principal) subió de 2,885 a 3,379 millones de dólares en el año. Esto sugiere que la empresa sigue invirtiendo fuerte en capacidad productiva (consistente con el crecimiento de la demanda de infraestructura de inteligencia artificial que reportó) mientras también incrementa su apalancamiento. No se verificó en esta investigación el detalle de dividendos o recompras de acciones del año fiscal 2026 porque esa información no apareció en los extractos del 10-K y del comunicado de resultados revisados en esta pasada; se marca como no verificado en vez de asumir una cifra.",
+    "dividends_buybacks_verified": false
+  },
+  "decisions": [
+    {
+      "decision": "Expansión de capacidad e inversión de capital dirigida al crecimiento del segmento 'Intelligent Infrastructure', que incluye infraestructura para inteligencia artificial (centros de datos, equipo de capital, redes).",
+      "outcome": "Jabil reportó que un cliente específico ('Cliente A', reportado principalmente en ese segmento) pasó de representar menos de 10% de los ingresos netos en el año fiscal 2024 a 20% en el año fiscal 2026, y que los ingresos netos totales de la empresa subieron de 29,802 millones de dólares (año fiscal 2025) a 35,954 millones de dólares (año fiscal 2026).",
+      "uncertainty": "No se verificó en esta investigación qué parte exacta del capex de 628 millones de dólares del año fiscal 2026 se destinó específicamente a capacidad para este segmento versus otros segmentos.",
+      "source_name": "Jabil Inc. - Formulario 10-K, año fiscal terminado el 31 de agosto de 2026, presentado el 23 de octubre de 2026, vía SEC EDGAR (CIK 0000898293)"
+    },
+    {
+      "decision": "El Comité de Compensación fijó, para el año fiscal 2025, metas de utilidad operativa 'core' corporativa, margen de utilidad operativa 'core' y flujo de caja libre para los incentivos anuales en efectivo de los ejecutivos, además de metas de crecimiento de utilidad por acción (EPS) a tres años para premios de acciones basados en desempeño, y premios ligados al retorno total para el accionista relativo a tres años.",
+      "outcome": "No se encontró en esta investigación el detalle de si esas metas específicas del año fiscal 2025 se cumplieron o no; la circular de poder describe el diseño del plan, no necesariamente el resultado final de cada meta.",
+      "uncertainty": "No se verificó el grado de cumplimiento de cada meta individual (core operating income, margen, flujo de caja libre, EPS, TSR relativo) en esta investigación.",
+      "source_name": "Jabil Inc. - Circular de poder (DEF 14A), presentada el 12 de diciembre de 2025, vía SEC EDGAR (CIK 0000898293)"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "La compensación total de Michael Dastoor (CEO) para el año fiscal 2025 (periodo del 1 de septiembre de 2024 al 31 de agosto de 2025) aparece en la Tabla de Compensación Resumida (Summary Compensation Table) de la circular de poder presentada el 12 de diciembre de 2025, con un total literal de 16,092,334 dólares. El desglose mostrado en esa tabla incluye: salario de 1,176,849 dólares, premios de acciones (stock awards) de 11,268,116 dólares, compensación de incentivo no basada en acciones (non-equity incentive plan compensation) de 3,521,722 dólares, y otra compensación de 125,647 dólares. Una parte relevante de su paga (los premios de acciones y los incentivos no basados en acciones) está ligada a metas de desempeño de varios años y a métricas financieras como utilidad operativa 'core', margen y flujo de caja libre, lo que sugiere cierta alineación con el desempeño de largo plazo de la empresa, aunque esta investigación no verificó el grado de cumplimiento real de esas metas en el año fiscal 2025.",
+    "compensation_verified": true,
+    "compensation_amount_usd": 16092334,
+    "compensation_period": "Año fiscal 2025 (1 de septiembre de 2024 al 31 de agosto de 2025)",
+    "source_name": "Jabil Inc. - Circular de poder (DEF 14A), presentada el 12 de diciembre de 2025, Tabla de Compensación Resumida (Summary Compensation Table), vía SEC EDGAR (CIK 0000898293)",
+    "source_document_date": "2025-12-12",
+    "source_accessed_at": "2026-11-20"
+  },
+  "watch": [
+    "Si la concentración de ingresos en el 'Cliente A' (20% de los ingresos netos en el año fiscal 2026, ligado principalmente al segmento Intelligent Infrastructure) sigue subiendo, lo que aumentaría el riesgo de depender de un solo cliente grande.",
+    "Si el nivel de deuda total de Jabil (3,379 millones de dólares al cierre del año fiscal 2026) sigue creciendo al mismo ritmo que su inversión de capital, y cómo eso afecta su flexibilidad financiera.",
+    "Los resultados de la próxima circular de poder para confirmar la compensación del CEO correspondiente al año fiscal 2026 y si las metas de desempeño fijadas para el año fiscal 2025 se cumplieron."
+  ]
+}

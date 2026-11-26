@@ -1,0 +1,44 @@
+{
+  "ticker": "EQIX",
+  "ceo": {
+    "name": "Adaire Fox-Martin",
+    "role_explanation": "Es la directora ejecutiva (CEO) y presidenta de Equinix, el puesto de mayor responsabilidad en la compañía. Antes de unirse a Equinix, fue presidenta de go-to-market (ventas y operaciones comerciales) en Google Cloud, y previamente ocupó cargos directivos globales en SAP y Oracle. Ya formaba parte del consejo de administración de Equinix desde enero de 2020 antes de convertirse en CEO.",
+    "since": "2024-06",
+    "source_name": "Cobertura periodística ampliamente documentada sobre el nombramiento de Adaire Fox-Martin como CEO de Equinix (anunciado el 12 de marzo de 2024, con inicio reportado hacia el final del segundo trimestre de 2024); no se confirmó la fecha exacta de inicio con un documento primario de Equinix en esta investigación acotada.",
+    "confidence": "media"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año completo, con datos del tercer trimestre de 2026)",
+    "source_name": "Equinix, Inc. - Form 10-K año fiscal 2025, SEC EDGAR: https://www.sec.gov/Archives/edgar/data/1101239/000110123926000032/eqix-20251231.htm",
+    "note": "Como Equinix opera como REIT (fideicomiso de inversión en bienes raíces) desde el 1 de enero de 2015, está obligada a distribuir la mayor parte de su ingreso imponible a los accionistas como dividendos; la empresa reportó en su comunicado de resultados de febrero de 2026 un incremento del dividendo trimestral de 10% a 5.16 dólares por acción (verificado). Al mismo tiempo, Equinix está en una etapa de fuerte inversión de capital para construir y expandir centros de datos: el comunicado de resultados del tercer trimestre de 2026 reporta una guía de gasto de capital de entre 5,000 y 6,000 millones de dólares para todo el año 2026, financiada en parte con deuda nueva (3,000 millones de dólares en notas emitidas solo en ese trimestre, y total de deuda que subió de aproximadamente 21,400 a 25,217 millones de dólares entre el cierre de 2025 y el tercer trimestre de 2026). El proxy statement (DEF 14A) de 2026 menciona que la empresa paga parte del bono anual del CEO en acciones restringidas (RSUs) ya totalmente adquiridas, en lugar de efectivo, de forma explícita para 'retener más efectivo en el negocio y financiar nuestras inversiones' (verificado). No se encontró en esta investigación evidencia de un programa activo de recompra de acciones.",
+    "source_document_date": "2026-02-11"
+  },
+  "decisions": [
+    {
+      "decision": "Priorizar inversión de capital agresiva (guía de 5,000 a 6,000 millones de dólares de capex para 2026) para construir y expandir centros de datos, financiada en parte con nueva deuda, en lugar de moderar el crecimiento para reducir el apalancamiento.",
+      "outcome": "La deuda total de Equinix creció de aproximadamente 21,400 millones de dólares a 25,217 millones de dólares entre el cierre de 2025 y el tercer trimestre de 2026, mientras la empresa reportó reservas anualizadas récord de 533 millones de dólares (+35% interanual) y elevó su guía de ingresos para 2026 por tercer trimestre consecutivo.",
+      "uncertainty": "No se verificó en esta investigación si la administración tiene un límite de apalancamiento objetivo explícito, ni cómo planea equilibrar este crecimiento de deuda con su obligación de distribución de dividendos como REIT en el mediano plazo.",
+      "source_name": "Equinix, Inc. - Comunicado de resultados tercer trimestre 2026 (Exhibit 99.1, Form 8-K), SEC EDGAR: https://www.sec.gov/Archives/edgar/data/0001101239/000110123926000178/a991eqix-q326xpr.htm"
+    },
+    {
+      "decision": "Desarrollar productos específicos para cargas de trabajo de inteligencia artificial, incluyendo 'Fabric One' (con AWS y Google Cloud como socios de integración principales), el 'Inference Exchange' con NVIDIA y Together AI, y 'EPIC', una red de entornos de enfriamiento líquido para infraestructura de IA de alta densidad.",
+      "outcome": "Los ingresos de Fabric crecieron 24% interanual y los ingresos de interconexión crecieron 10% interanual en el tercer trimestre de 2026, aunque la compañía no desglosó qué parte de ese crecimiento corresponde específicamente a cargas de trabajo de inteligencia artificial frente a otros usos.",
+      "uncertainty": "No se cuantificó en esta investigación qué porcentaje de los ingresos totales de Equinix proviene hoy de cargas de trabajo de inteligencia artificial de forma específica y verificada.",
+      "source_name": "Equinix, Inc. - Comunicado de resultados tercer trimestre 2026 (Exhibit 99.1, Form 8-K), SEC EDGAR: https://www.sec.gov/Archives/edgar/data/0001101239/000110123926000178/a991eqix-q326xpr.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se pudo verificar en esta investigación acotada la cifra literal de compensación total de la CEO Adaire Fox-Martin tal como aparece en la Tabla de Compensación Resumida (Summary Compensation Table) del proxy statement (DEF 14A) presentado el 2 de abril de 2026. El documento fue consultado directamente (sección de gobierno de compensación, criterios de grupo de comparación, premios de acciones por desempeño), pero la tabla específica con la cifra total no apareció en el texto procesado en esta pasada de investigación, por lo que no se incluye una cifra de compensación total. Se verificaron sí algunos componentes individuales citados textualmente en el documento: salario base de 1,000,000 de dólares para 2025 (sin cambio frente a 2024), bono anual objetivo de 2,000,000 de dólares (200% del salario), incentivo anual de 2025 efectivamente pagado de 1,980,000 dólares (entregado en RSUs totalmente adquiridas), y valor objetivo de capital accionario de largo plazo de 21,000,000 de dólares para 2025. Estos son componentes individuales confirmados en el texto del proxy, NO la suma total de la tabla oficial, por lo que no se reporta un total para evitar sumar componentes de forma no autorizada.",
+    "compensation_verified": false,
+    "compensation_amount_usd": null,
+    "compensation_period": "no disponible — los componentes individuales de 2025 se verificaron en el texto del proxy, pero la cifra total literal de la Tabla de Compensación Resumida no se confirmó en esta investigación",
+    "source_name": "Equinix, Inc. - Proxy Statement (DEF 14A), presentado el 2 de abril de 2026, vía SEC EDGAR: https://investor.equinix.com/sec-filings/all-sec-filings/content/0001101239-26-000073/eqix-20260401.htm",
+    "source_document_date": "2026-04-02",
+    "source_accessed_at": "2026-11-23"
+  },
+  "watch": [
+    "Si la deuda total de Equinix sigue creciendo a un ritmo más rápido que su AFFO (fondos ajustados de operación) y su EBITDA ajustado en los próximos trimestres.",
+    "La confirmación, en una futura revisión de esta ficha, de la cifra exacta de compensación total de la CEO en la Tabla de Compensación Resumida del proxy statement de 2026.",
+    "Si el crecimiento de productos ligados a inteligencia artificial (Fabric, Inference Exchange, EPIC) se traduce en una porción de ingresos específica y divulgada por la propia compañía, en lugar de solo en comentarios cualitativos."
+  ]
+}

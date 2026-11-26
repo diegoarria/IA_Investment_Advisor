@@ -1,0 +1,42 @@
+{
+  "ticker": "NEE",
+  "ceo": {
+    "name": "John W. Ketchum",
+    "role_explanation": "Ketchum es presidente del consejo (chairman), presidente (president) y director ejecutivo (CEO) de NextEra Energy. Asumió como CEO el 1 de marzo de 2022 y como chairman el 29 de julio de 2022, en un proceso de sucesión planeada que sucedió a Jim Robo. También es chairman de Florida Power & Light desde febrero de 2023 y de XPLR Infrastructure (antes NextEra Energy Partners). Se incorporó a NextEra Energy en 2002 y previamente dirigió NextEra Energy Resources como su presidente y CEO.",
+    "since": "2022-03-01",
+    "source_name": "Bloomberg, 'NextEra Names Ketchum as CEO to Succeed Robo': https://www.bloomberg.com/news/articles/2022-01-25/nextera-names-ketchum-as-ceo-to-succeed-robo-in-management-shift",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (primeros nueve meses, informados en octubre de 2025)",
+    "source_name": "NextEra Energy reports third-quarter 2025 financial results: https://newsroom.nexteraenergy.com/NextEra-Energy-reports-third-quarter-2025-financial-results",
+    "note": "NextEra destina una porción muy grande de su flujo de caja a gasto de capital en ambos segmentos: FPL invirtió 6,736 millones de USD en los primeros nueve meses de 2025 (con guía de gasto de capital para todo 2025 de entre 9,300 y 9,800 millones de USD), principalmente en red eléctrica y generación solar dentro de su territorio regulado. NextEra Energy Resources invirtió 12,276 millones de USD en el mismo período en proyectos eólicos, solares y de almacenamiento, financiados en parte por contratos de largo plazo (PPAs) con compradores corporativos. Ese elevado gasto de capital se financia en buena medida con deuda nueva (15,246 millones de USD en emisiones de deuda de largo plazo en los primeros nueve meses de 2025) y, en menor medida, con emisión de acciones/unidades de capital (2,028 millones de USD). La compañía también mantiene una política de crecimiento de dividendos: espera aumentar el dividendo por acción a una tasa de aproximadamente 10% anual al menos hasta 2026, tomando como base el nivel de 2024; en los primeros nueve meses de 2025 pagó 3,499 millones de USD en dividendos comunes."
+  },
+  "decisions": [
+    {
+      "decision": "Acuerdo de compra de energía (PPA) de 25 años con Google, vinculado al plan de reiniciar la planta nuclear Duane Arnold (615 MW) en Iowa, anunciado junto con los resultados del tercer trimestre de 2025.",
+      "outcome": "El reinicio está sujeto a aprobaciones regulatorias pendientes; la compañía estima que podría entrar en servicio entre finales de 2028 y el primer trimestre de 2029. NextEra proyecta que, con 100% de propiedad de la planta, Duane Arnold podría aportar hasta 0.16 USD de utilidad por acción ajustada anual en promedio durante sus primeros diez años de operación.",
+      "uncertainty": "Es una proyección de la propia compañía sujeta a aprobaciones regulatorias y de ejecución del reinicio (incluida la adquisición planeada de las participaciones de CIPCO y Corn Belt para llegar a 100% de propiedad), no un hecho consumado.",
+      "source_name": "NextEra Energy reports third-quarter 2025 financial results: https://newsroom.nexteraenergy.com/NextEra-Energy-reports-third-quarter-2025-financial-results"
+    },
+    {
+      "decision": "Mantenimiento de la guía de utilidad por acción ajustada para 2025-2027, con el compromiso declarado por Ketchum de buscar resultados en la parte alta o cercana a la parte alta de ese rango.",
+      "outcome": "La guía de EPS ajustado es de 3.45-3.70 USD para 2025, 3.63-4.00 USD para 2026 y 3.85-4.32 USD para 2027, según el comunicado del tercer trimestre de 2025.",
+      "uncertainty": "Es guía (estimación hacia adelante) de la propia administración, no un resultado garantizado; depende de la ejecución de proyectos, decisiones regulatorias y condiciones de mercado.",
+      "source_name": "NextEra Energy reports third-quarter 2025 financial results: https://newsroom.nexteraenergy.com/NextEra-Energy-reports-third-quarter-2025-financial-results"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Según el proxy statement (DEF 14A) de 2026 de NextEra, el incentivo anual (corto plazo) del CEO se divide en dos mitades: la mitad depende de métricas financieras (Retorno sobre Capital Ajustado y Crecimiento de Utilidad por Acción Ajustada) medidas contra una tabla de desempeño relativa a pares del sector, y la otra mitad depende de métricas operativas (seguridad, valor para el cliente, confiabilidad, excelencia operativa y crecimiento) tanto de FPL como de NextEra Energy Resources. Para 2025, el Retorno sobre Capital Ajustado fue de 14.8% (factor de pago 2.00), el Crecimiento de EPS Ajustado fue de 8.2%, y el factor operativo fue 1.77, resultando en un pago total de 189% del objetivo. El incentivo de largo plazo (acciones por desempeño) del ciclo 2023-2025 se basó en 80% en Retorno sobre Capital Ajustado y Crecimiento de EPS Ajustado a tres años, y 20% en cuatro medidas operativas; el pago inicial fue 198%, pero se aplicó un modificador de -20% por Retorno Total al Accionista (TSR) relativo (la compañía quedó en el percentil 11 frente a sus pares), llevando el pago final a 158% del objetivo. El Comité no aplicó el modificador de desempeño individual, aunque podía haber ajustado el resultado hasta ±20%.",
+    "compensation_verified": false,
+    "compensation_period": "Año fiscal 2025",
+    "source_name": "NextEra Energy, DEF 14A (proxy statement) presentado el 2026-04-01: https://www.sec.gov/Archives/edgar/data/753308/000110465926038551/tm261592-1_def14a.htm",
+    "source_document_date": "2026-04-01",
+    "source_accessed_at": "2026-11-19"
+  },
+  "watch": [
+    "Decisión final de la Comisión de Servicios Públicos de Florida sobre el caso de tarifa base de FPL.",
+    "Avance y aprobaciones regulatorias del reinicio de la planta nuclear Duane Arnold y del acuerdo con Google.",
+    "Capacidad de NextEra Energy Resources de mantener su cartera de proyectos (backlog) frente a cambios en créditos fiscales federales a renovables y restricciones de interconexión a la red."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "ticker": "FCX",
+  "ceo": {
+    "name": "Kathleen L. Quirk",
+    "role_explanation": "Es la presidenta y directora ejecutiva (CEO) de Freeport-McMoRan, el puesto de mayor responsabilidad operativa de la compañía. Se unió a Freeport en 1989 y ocupó varios puestos financieros y de desarrollo corporativo antes de convertirse en directora financiera (CFO) en 2003, un cargo que mantuvo durante casi dos décadas. Fue nombrada presidenta de la compañía en 2021 y directora (miembro del consejo) en 2023, antes de asumir como CEO.",
+    "since": "2024-06-11",
+    "source_name": "Freeport-McMoRan - anuncio de febrero de 2024 y biografía en la circular de poder (DEF 14A) presentada el 23 de abril de 2026: https://www.sec.gov/Archives/edgar/data/831259/000119312526173666/d30227ddef14a.htm",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año completo, con guía para 2026)",
+    "source_name": "Freeport-McMoRan - 10-K fiscal year 2025, presentado ante la SEC el 13 de febrero de 2026: https://www.sec.gov/Archives/edgar/data/831259/000083125926000012/fcx-20251231.htm",
+    "note": "En 2025 Freeport invirtió 4,500 millones de dólares en capex (inversión de capital), de los cuales 2,300 millones de dólares fueron para proyectos mineros grandes, principalmente el desarrollo subterráneo de la mina Grasberg en Indonesia. La compañía mantiene una política de devolver efectivo a los accionistas a través de un dividendo base más un dividendo variable ligado a su desempeño, sujeta a no exceder un objetivo de deuda neta que la propia empresa se ha fijado; en 2025 distribuyó aproximadamente 5,700 millones de dólares entre dividendos y recompras de acciones. Al cierre de 2025 la deuda consolidada era de 9,400 millones de dólares frente a 3,800 millones de dólares en efectivo, con una deuda neta de 2,300 millones de dólares excluyendo deuda de instalaciones de procesamiento de PTFI. Para 2026 la compañía proyectó capex de aproximadamente 4,300 millones de dólares, de los cuales 3,000 millones para proyectos mineros grandes, y una guía de flujo de caja operativo de aproximadamente 8,500 millones de dólares para el año completo, basada en supuestos de precios de metales que pueden no cumplirse."
+  },
+  "decisions": [
+    {
+      "decision": "Mantener la inversión en el desarrollo subterráneo de la mina Grasberg Block Cave en Indonesia (2,300 millones de dólares de los 4,500 millones de capex total de 2025 fueron a proyectos mineros grandes, principalmente este) a pesar del accidente de 'mud rush' de septiembre de 2025 que forzó la suspensión parcial de operaciones en ese complejo.",
+      "outcome": "PTFI reinició las minas subterráneas no afectadas (Deep Mill Level Zone y Big Gossan) a finales de octubre de 2025, y la compañía proyecta un reinicio gradual de Grasberg Block Cave a partir del segundo trimestre de 2026; el resultado final de esa decisión (si la producción se recupera al ritmo proyectado) todavía no se puede confirmar con datos reales más allá del tercer trimestre de 2026, donde la producción de PTFI seguía muy por debajo del año anterior.",
+      "uncertainty": "No se verificó en esta investigación si hubo algún cambio en el plan de inversión de Grasberg decidido específicamente por Kathleen Quirk como CEO, frente a decisiones que pudieran corresponder al consejo de administración o a la dirección conjunta con el presidente ejecutivo Richard Adkerson (chairman).",
+      "source_name": "Freeport-McMoRan - 10-K fiscal year 2025, presentado ante la SEC el 13 de febrero de 2026: https://www.sec.gov/Archives/edgar/data/831259/000083125926000012/fcx-20251231.htm"
+    },
+    {
+      "decision": "Continuar devolviendo efectivo a los accionistas (dividendo base más variable, y recompras de acciones) condicionado explícitamente a no exceder un objetivo de deuda neta, en lugar de priorizar el crecimiento de la devolución de capital por encima de la disciplina de balance.",
+      "outcome": "Freeport distribuyó aproximadamente 5,700 millones de dólares a accionistas en 2025 mientras mantenía una deuda neta de 2,300 millones de dólares (excluyendo deuda de PTFI downstream), un nivel que la compañía describe como dentro de su objetivo interno.",
+      "uncertainty": "No se verificó en esta investigación el rango numérico exacto del objetivo de deuda neta interno de la compañía contra una fuente primaria (10-K o comunicado) de forma directa; la referencia a un rango específico proviene de fuentes secundarias no confirmadas en esta pasada.",
+      "source_name": "Freeport-McMoRan - 10-K fiscal year 2025, presentado ante la SEC el 13 de febrero de 2026: https://www.sec.gov/Archives/edgar/data/831259/000083125926000012/fcx-20251231.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se pudo verificar en esta investigación acotada la cifra LITERAL de 'Total' en la Tabla Resumen de Compensación (Summary Compensation Table) de la circular de poder (DEF 14A) de Freeport, presentada el 23 de abril de 2026. El documento es muy extenso (iXBRL, ~2.35 MB) y la herramienta de lectura usada en esta investigación no logró recuperar el texto de esa tabla específica, que según el índice del documento se ubica cerca de la página 51. Sí se verificó, en la sección de Discusión y Análisis de Compensación (CD&A) del mismo documento, que el salario base anual objetivo de la CEO Kathleen Quirk para 2025 fue de 1,400,000 dólares y que no hubo ajustes de salario base para la CEO en 2025; pero esa cifra es solo el componente de salario base objetivo, NO la cifra total de compensación de la Tabla Resumen (que también incluye bonos, acciones, opciones y otra compensación), por lo que no se suma ni se presenta como el total verificado, siguiendo la regla de nunca construir esa cifra por agregación propia.",
+    "compensation_verified": false,
+    "compensation_period": "no disponible — no se confirmó la cifra 'Total' de la Tabla Resumen de Compensación contra la fuente primaria en esta investigación",
+    "source_name": "Freeport-McMoRan - Circular de poder (DEF 14A), presentada el 23 de abril de 2026, vía SEC EDGAR (CIK 0000831259): https://www.sec.gov/Archives/edgar/data/831259/000119312526173666/d30227ddef14a.htm",
+    "source_document_date": "2026-04-23",
+    "source_accessed_at": "2026-11-23"
+  },
+  "watch": [
+    "El avance real (no solo la guía) del reinicio de la mina Grasberg Block Cave en los próximos trimestres, dado el peso que tiene esa mina en los resultados totales de la compañía.",
+    "Si la compañía mantiene su disciplina de deuda neta objetivo si los precios de los metales cayeran de forma significativa, o si prioriza devoluciones a accionistas por encima de esa disciplina.",
+    "Confirmar con una fuente primaria legible (la Tabla Resumen de Compensación completa del DEF 14A 2026) la cifra total exacta de compensación de la CEO y cómo se distribuye entre salario, bonos y acciones."
+  ]
+}

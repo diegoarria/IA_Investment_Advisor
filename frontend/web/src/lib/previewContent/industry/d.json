@@ -1,0 +1,77 @@
+{
+  "ticker": "D",
+  "competitors": [
+    {
+      "segment": "Utilities eléctricas reguladas del Atlántico medio y sureste de EE.UU.",
+      "rivals": ["Southern Company", "Duke Energy", "NextEra Energy (vía Florida Power & Light)"],
+      "note": "Estas empresas operan modelos similares de holdings con utilities eléctricas reguladas estado por estado, no compiten directamente por el mismo cliente final dentro de sus territorios de servicio (son monopolios regionales), pero sí compiten por capital de inversionistas y enfrentan presiones regulatorias y de demanda por centros de datos comparables. NextEra Energy es particularmente relevante ahora porque anunció en mayo de 2026 un acuerdo para adquirir a Dominion Energy, lo que la convertiría, de cerrarse, en la empresa matriz de Dominion en lugar de solo un comparable del sector.",
+      "source_name": "Comparación basada en la estructura corporativa pública conocida de cada holding — no se abrió un documento primario específico de cada competidor en esta ronda.",
+      "confidence": "media"
+    },
+    {
+      "segment": "Eólica marina en construcción en EE.UU.",
+      "rivals": ["Ørsted", "Avangrid (desarrollador de Vineyard Wind, junto con Copenhagen Infrastructure Partners)"],
+      "note": "Dominion, a través de CVOW, es uno de los pocos desarrolladores de eólica marina a gran escala en EE.UU. que ha mantenido su proyecto en construcción activa durante 2025-2026, mientras que otros proyectos del sector han enfrentado cancelaciones, pausas o cambios de política federal. CVOW retiene el estatus de ser uno de los proyectos de eólica marina más avanzados del país según cobertura especializada, con ~85% de avance reportado a principios de noviembre de 2026.",
+      "source_name": "Cobertura especializada en energía eólica marina (Offshore Wind Biz, Maritime Executive, Power Engineering) — no se abrió un documento primario único y consolidado comparando desarrolladores en esta ronda.",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento acelerado del pipeline de centros de datos de Dominion en Virginia",
+        "finding": "Dominion reportó en su llamada de resultados del segundo trimestre de 2026 más de 53 GW de capacidad de centros de datos en diversas etapas de contratación, de los cuales aproximadamente 12 GW estaban asegurados bajo acuerdos de servicio eléctrico firmados — un aumento de más de 5 GW de capacidad contratada desde finales de 2025 (crecimiento reportado de aproximadamente 11%). En el primer trimestre de 2026, las ventas comerciales de electricidad crecieron 8.4% interanual, impulsadas principalmente por centros de datos.",
+        "figure_note": "Las cifras exactas del pipeline varían ligeramente según la fecha y fuente del reporte (51, 53 y 53.8 GW aparecen en distintas coberturas de 2026), lo que sugiere que son estimaciones en movimiento, no una cifra fija y auditada contra el 10-Q.",
+        "source_document_date": null,
+        "source_accessed_at": "2026-11-19",
+        "confidence": "media"
+      },
+      {
+        "label": "Proyección de PJM sobre demanda pico en la zona de Dominion",
+        "finding": "La Administración de Información de Energía de EE.UU. (EIA) reporta que la demanda pico de verano en la zona de Dominion dentro de PJM alcanzó 23,905 MW en 2025, un 23% superior a 2019, y que PJM proyecta que esta zona (que cubre Virginia) tendrá el mayor aumento absoluto de demanda pico de verano entre 2026 y 2030 de todo PJM, en gran parte por el crecimiento de carga de centros de datos. PJM también revisó a la baja su tasa de crecimiento proyectada de carga pico de verano a nivel de todo el sistema, de 6.3% a 5.4% anual promedio para los próximos 10 años, frente a su pronóstico anterior.",
+        "figure_note": "Esta es información de un organismo gubernamental independiente (EIA/PJM), no de la propia Dominion, lo que le da mayor solidez que las proyecciones internas de la compañía.",
+        "source_document_date": null,
+        "source_accessed_at": "2026-11-19",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "NextEra Energy",
+      "evidence": "NextEra, a través de Florida Power & Light, opera una utility regulada de escala comparable o mayor a la de Dominion y, además, tiene un negocio competitivo de energías renovables (NextEra Energy Resources) mucho más grande que el segmento Contracted Energy de Dominion. En mayo de 2026, NextEra anunció un acuerdo para adquirir a Dominion por aproximadamente $66,800-67,000 millones en una transacción totalmente en acciones, con accionistas de NextEra quedándose con ~74.5-75% de la empresa combinada.",
+      "caveat": "No se realizó en esta ronda una comparación cuantitativa directa (ROE regulatorio, costo de capital, tamaño de base de activos) entre ambas empresas más allá de los términos de intercambio del acuerdo de fusión reportados por prensa; esa transacción, además, está pendiente de cierre y podría no concretarse en los términos anunciados.",
+      "source_name": "Bloomberg / S&P Global Market Intelligence, cobertura del anuncio de fusión (18-19 de mayo de 2026)",
+      "confidence": "media"
+    },
+    {
+      "rival": "Southern Company",
+      "evidence": "Ambas son holdings de utilities eléctricas reguladas de gran escala en el este/sureste de EE.UU., enfrentan presiones similares de inversión de capital ligadas al crecimiento de demanda de centros de datos y dependen de la aprobación de reguladores estatales para recuperar sus inversiones de capital.",
+      "caveat": "No se realizó una comparación financiera directa (tamaño de base tarifaria, retorno autorizado) entre Dominion y Southern Company en esta ronda; la comparación es estructural, no cuantitativa.",
+      "source_name": "Comparación cualitativa basada en la estructura corporativa pública de ambas empresas — no se abrió un documento primario de Southern Company en esta ronda.",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La demanda de electricidad en EE.UU., particularmente en Virginia (hogar de una de las mayores concentraciones de centros de datos del mundo), está creciendo a un ritmo no visto en décadas, impulsada por el consumo energético de infraestructura de inteligencia artificial.",
+      "what_it_means": "Las utilities reguladas como Dominion Energy Virginia podrían necesitar y obtener aprobación para invertir montos de capital mucho mayores en generación y en la red de transmisión/distribución, lo cual, si es aprobado por el regulador, se traduce en una base de activos regulada más grande sobre la cual la empresa gana un retorno.",
+      "effect_on_company": "Un crecimiento de demanda real y sostenido beneficiaría a Dominion, pero el riesgo —documentado por PJM mismo al revisar a la baja su proyección de crecimiento de carga pico— es que parte de la demanda proyectada por centros de datos no se materialice al ritmo esperado, dejando inversión hecha sobre una demanda que no llegó a tiempo o en la magnitud anticipada.",
+      "is_prediction": true,
+      "source_name": "EIA, 'Today in Energy' sobre demanda pico en la zona de Dominion en PJM: https://www.eia.gov/todayinenergy/detail.php?id=67664",
+      "confidence": "media"
+    },
+    {
+      "change": "Consolidación del sector: el anuncio en mayo de 2026 de la fusión propuesta entre NextEra Energy y Dominion Energy —que de concretarse crearía, según ambas empresas, la mayor utility eléctrica regulada del mundo— señala una ola de consolidación entre grandes utilities reguladas de EE.UU., posiblemente motivada por la necesidad de financiar inversiones de capital muy grandes ligadas a la demanda de centros de datos e IA.",
+      "what_it_means": "Si otras utilities siguen un patrón similar de fusiones para ganar escala y acceso a capital, el panorama competitivo del sector podría concentrarse más en los próximos años.",
+      "effect_on_company": "Para Dominion específicamente, de cerrarse la fusión, la empresa dejaría de operar como entidad independiente y pasaría a ser parte de una organización más grande liderada por el equipo directivo de NextEra, con Robert Blue en un rol de liderazgo del negocio de utilities reguladas combinado, según cobertura periodística.",
+      "is_prediction": true,
+      "source_name": "Bloomberg / World Nuclear News, cobertura del anuncio de fusión (18-19 de mayo de 2026): https://www.bloomberg.com/news/articles/2026-05-18/nextera-to-buy-dominion-for-67-billion-to-form-utility-colossus",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Avance de las aprobaciones regulatorias y de accionistas necesarias para que la fusión NextEra-Dominion se concrete, y cualquier cambio en sus términos.",
+    "Si el pipeline de 53+ GW de capacidad de centros de datos en diversas etapas de contratación se convierte en acuerdos de servicio eléctrico firmados al ritmo que Dominion proyecta, o si la demanda real crece más lento, como advierte la revisión a la baja de PJM."
+  ]
+}

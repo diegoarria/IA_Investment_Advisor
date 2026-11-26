@@ -1,0 +1,85 @@
+{
+  "ticker": "LLY",
+  "competitors": [
+    {
+      "segment": "GLP-1 / diabetes y obesidad",
+      "rivals": ["Novo Nordisk"],
+      "note": "Novo Nordisk, con su molécula semaglutida (vendida como Ozempic para diabetes y Wegovy para obesidad), es el competidor directo más relevante de la franquicia de tirzepatida de Lilly (Mounjaro/Zepbound). Ambas compañías compiten en los mismos dos segmentos de mercado (diabetes tipo 2 y obesidad) en Estados Unidos y a nivel global.",
+      "source_name": "Eli Lilly — Lilly reports third-quarter 2025 financial results: https://investor.lilly.com/news-releases/news-release-details/lilly-reports-third-quarter-2025-financial-results-highlights-rd",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Tirzepatida genérica / compuesta ('compounded')",
+      "rivals": ["Farmacias de compounding en EE.UU."],
+      "note": "De forma análoga a lo documentado para la semaglutida de Novo Nordisk, existen reportes de farmacias de preparación magistral que han ofrecido versiones no genéricas de GLP-1 que compiten en precio con productos de marca en EE.UU. mientras las patentes principales no han vencido formalmente. Esta investigación no verificó de forma primaria el impacto específico en los ingresos de Lilly.",
+      "source_name": "DrugPatentWatch — Tirzepatide patent expiration data: https://www.drugpatentwatch.com/p/alphasignals/generic/tirzepatide",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento acelerado de ingresos de Mounjaro y Zepbound en el tercer trimestre de 2025",
+        "finding": "Los ingresos mundiales de Mounjaro crecieron 109% interanual a 6,520 millones de dólares, y los de Zepbound crecieron 185% interanual a 3,590 millones de dólares en el tercer trimestre de 2025, en conjunto más de 10,000 millones de dólares sobre ingresos totales de la compañía de 17,600 millones ese trimestre (un incremento de 54% interanual). Lilly elevó su guía de ingresos para todo 2025 a un rango de 63,000 a 63,500 millones de dólares.",
+        "figure_note": "Cifras tomadas directamente de la tabla de ventas por producto del comunicado de resultados del tercer trimestre de 2025 de Lilly (también adjunta como anexo a su reporte 8-K ante la SEC).",
+        "source_document_date": "2025-10-30",
+        "source_accessed_at": "2026-11-18",
+        "confidence": "alta"
+      },
+      {
+        "label": "Expansión de capacidad de manufactura como respuesta a la demanda",
+        "finding": "Lilly ha comprometido más de 50,000 millones de dólares en nuevas plantas de manufactura en EE.UU. desde 2020, incluyendo más de 21,000 millones específicamente en su complejo de Lebanon, Indiana, dedicado en gran parte a tirzepatida. Esto indica que, según la propia compañía, la demanda de sus productos GLP-1 ha superado repetidamente la capacidad instalada disponible.",
+        "figure_note": "El sitio de Lebanon, Indiana abriría hasta 2027 según el comunicado de la empresa, por lo que buena parte de esta capacidad adicional todavía no está operativa.",
+        "source_document_date": null,
+        "source_accessed_at": "2026-11-18",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Novo Nordisk",
+      "evidence": "Desde el lado de Lilly, los ingresos combinados de Mounjaro y Zepbound superaron 10,000 millones de dólares en un solo trimestre (T3 2025), con crecimiento interanual de 109% y 185% respectivamente. Del lado de Novo Nordisk, su propio reporte de resultados de los primeros nueve meses de 2025 mostró un crecimiento de ventas de apenas 12-15% (y la empresa recortó su guía de crecimiento para todo 2025 de 8-14% a 8-11%), lo que sugiere una desaceleración relativa frente al ritmo de crecimiento de Lilly en el mismo periodo. Reportes de prensa especializada (no documentos primarios de ninguna de las dos empresas) estiman que Zepbound alcanzó alrededor de 51% de participación del mercado de obesidad de marca en EE.UU. frente a ~46% de Wegovy hacia fines de 2025/inicios de 2026.",
+      "caveat": "Las tasas de crecimiento de ingresos no son directamente comparables entre ambas empresas porque Novo Nordisk reporta en coronas danesas y a tipo de cambio constante, mientras Lilly reporta en dólares; además, las cifras de participación de mercado provienen de análisis de terceros y varían según la metodología (recetas nuevas, ventas totales o volumen), por lo que deben tratarse como aproximaciones, no como un dato único confirmado por ambas compañías.",
+      "source_name": "Eli Lilly — Q3 2025 earnings release: https://investor.lilly.com/news-releases/news-release-details/lilly-reports-third-quarter-2025-financial-results-highlights-rd ; S&P Global Market Intelligence — Eli Lilly set to leapfrog Novo Nordisk in weight-loss drug race: https://www.spglobal.com/market-intelligence/en/news-insights/articles/2025/8/eli-lilly-set-to-leapfrog-novo-nordisk-in-weightloss-drug-race-91881065",
+      "confidence": "media"
+    },
+    {
+      "rival": "Novo Nordisk",
+      "evidence": "Ambas compañías están invirtiendo fuertemente en expandir su propia capacidad de manufactura para atender la demanda de GLP-1. Esta investigación verificó del lado de Lilly compromisos superiores a 50,000 millones de dólares desde 2020 en plantas estadounidenses; el archivo de referencia de Novo Nordisk (investigación previa, no verificada de forma independiente en esta ronda) señala que Novo también está ampliando su red de manufactura a un ritmo comparable o similar.",
+      "caveat": "No se comparó de forma directa y verificada el gasto de capital total ni el calendario de apertura de plantas de ambas compañías en esta investigación acotada; la comparación se basa en anuncios individuales de cada empresa, no en un análisis financiero consolidado.",
+      "source_name": "Eli Lilly — comunicado sobre expansión de manufactura en Indiana: https://investor.lilly.com/news-releases/news-release-details/lilly-commits-additional-45-billion-across-indiana-manufacturing",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Acuerdos de precios 'nación más favorecida' (MFN) entre fabricantes de GLP-1 (Lilly y Novo Nordisk, entre otros) y el gobierno de Estados Unidos, anunciados en noviembre de 2025 y formalizados en acuerdos con HHS en los meses siguientes.",
+      "what_it_means": "El gobierno de EE.UU. negoció precios más bajos de medicamentos de pérdida de peso para Medicare y venta directa al consumidor, a cambio de beneficios regulatorios y arancelarios para las empresas (en el caso de Lilly, tres años de alivio arancelario y protección frente a nuevos mandatos de precios).",
+      "effect_on_company": "Lilly redujo el precio de venta directa de Zepbound (299 a 449 dólares mensuales según dosis) y se comprometió a un precio de hasta 50 dólares mensuales para beneficiarios elegibles de Medicare a partir de abril de 2026 según lo anunciado, lo que podría reducir el ingreso por unidad pero ampliar el acceso y volumen de pacientes cubiertos.",
+      "is_prediction": false,
+      "source_name": "Eli Lilly — comunicado sobre acuerdo de precios con el gobierno de EE.UU.: https://investor.lilly.com/node/53251",
+      "confidence": "alta"
+    },
+    {
+      "change": "Carrera por desarrollar y lanzar versiones orales de GLP-1 (por ejemplo, orforglipron de Lilly), que podrían ampliar el mercado total de pacientes tratados al eliminar la necesidad de inyección.",
+      "what_it_means": "Un GLP-1 oral exitoso podría atraer a pacientes que evitan las inyecciones, expandiendo el mercado total direccionable más allá de los usuarios actuales de Mounjaro/Zepbound y Ozempic/Wegovy.",
+      "effect_on_company": "El propio acuerdo de precios de noviembre de 2025 ya incluye condiciones de precio para orforglipron 'si es aprobado', lo que indica que Lilly y el gobierno de EE.UU. están anticipando su posible aprobación, pero la molécula no estaba aprobada por la FDA al momento de esta investigación según las fuentes revisadas.",
+      "is_prediction": true,
+      "source_name": "Casa Blanca — Fact sheet sobre acuerdos de precios 'most favored nation': https://whitehouse.gov/fact-sheets/2025/11/fact-sheet-president-donald-j-trump-announces-major-developments-in-bringing-most-favored-nation-pricing-to-american-patients",
+      "confidence": "media"
+    },
+    {
+      "change": "Posible competencia de versiones 'compuestas' (compounded) de tirzepatida por farmacias de preparación magistral en EE.UU. mientras las patentes principales no vencen formalmente (estimado alrededor de 2036).",
+      "what_it_means": "De forma similar a lo ocurrido con la semaglutida de Novo Nordisk, la oferta de versiones no genéricas por compounding podría presionar precios antes del vencimiento formal de la exclusividad de patente de Lilly.",
+      "effect_on_company": "No se verificó un impacto cuantificado en los ingresos de Lilly por esta vía en los documentos primarios revisados; se incluye como riesgo observable a futuro, no como hecho confirmado.",
+      "is_prediction": true,
+      "source_name": "DrugPatentWatch — Tirzepatide patent expiration data: https://www.drugpatentwatch.com/p/alphasignals/generic/tirzepatide",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "Resultado real en 2026 del acuerdo de precios con el gobierno de EE.UU. (incluyendo precios de Medicare desde abril de 2026) frente a lo anunciado en noviembre de 2025.",
+    "Evolución de la participación de mercado de Zepbound/Mounjaro frente a Wegovy/Ozempic en próximos reportes trimestrales de ambas compañías, y si Lilly reporta cifras propias de participación de mercado (hasta ahora las cifras provienen de terceros)."
+  ]
+}

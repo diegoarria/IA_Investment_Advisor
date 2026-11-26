@@ -1,0 +1,48 @@
+{
+  "ticker": "AES",
+  "ceo": {
+    "name": "Andrés Gluski",
+    "role_explanation": "Andrés Gluski es Presidente y CEO de The AES Corporation. Dirige una compañía global de generación eléctrica con operaciones de renovables en EE.UU., Chile, Argentina, Colombia, Panamá, República Dominicana, México, Bulgaria, Jordania y Países Bajos, además de utilities reguladas en EE.UU. (Indiana, Ohio) y El Salvador. Durante su gestión, AES acordó en marzo de 2026 ser adquirida por un consorcio de infraestructura liderado por Global Infrastructure Partners y EQT, operación aprobada por los accionistas en junio de 2026 y pendiente de aprobaciones regulatorias a la fecha de este análisis.",
+    "since": "2011 (septiembre)",
+    "source_name": "AES Corp SEC filings / AES Reports Third Quarter 2025 Results (aes.com): https://www.aes.com/newsroom/aes-reports-third-quarter-2025-results",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (datos a tercer trimestre de 2025)",
+    "source_name": "AES Reports Third Quarter 2025 Results (aes.com newsroom): https://www.aes.com/newsroom/aes-reports-third-quarter-2025-results",
+    "note": "AES ha mantenido su dividendo trimestral en USD 0.17595 por acción (USD 126 millones pagados en dividendos comunes en el tercer trimestre de 2025) y reafirmó su intención de mantenerlo mientras la operación de adquisición esté pendiente. La compañía destina una parte significativa de su capital a financiar la construcción de su backlog de renovables (11.1 GW, de los cuales 5 GW estaban en construcción al 3T2025), financiado en gran medida con deuda non-recourse ligada a proyectos específicos (aproximadamente USD 24,600 millones al 3T2025, frente a USD 6,200 millones de deuda recourse de la matriz). AES también ha usado desinversiones para gestionar su cartera y apalancamiento, incluyendo la venta de AES Brasil (reflejada como ganancia en el 10-K del año fiscal 2024) y la venta de activos de AES Dominicana Renovables mencionada en el comunicado del tercer trimestre de 2025. Un hecho relevante para la asignación de capital futura: en marzo de 2026 AES acordó ser adquirida por un consorcio liderado por Global Infrastructure Partners y EQT (con CalPERS y la Autoridad de Inversión de Qatar como coinversionistas) a USD 15.00 por acción en efectivo; de cerrar la transacción, las decisiones de asignación de capital pasarían a manos de ese consorcio privado en lugar de accionistas públicos."
+  },
+  "decisions": [
+    {
+      "decision": "Venta de AES Brasil (desinversión de activos de generación/renovables en Brasil)",
+      "outcome": "El Form 10-K del año fiscal 2024 de AES refleja una ganancia contable por la venta de AES Brasil, como parte de una estrategia continua de simplificación de la cartera internacional de la compañía.",
+      "uncertainty": "No se verificaron en esta investigación los términos financieros exactos de la venta (precio, comprador, fecha de cierre) más allá de la mención del efecto contable en el 10-K.",
+      "source_name": "AES Corp 2024 Annual Report / Form 10-K (aes.com): https://aes.com/sites/aesvault.com/files/2025-03/AES-Corp-2024-Annual-Report-10-K-FINAL-03-19-2025.pdf"
+    },
+    {
+      "decision": "Acuerdo para ser adquirida y convertirse en empresa privada por un consorcio liderado por Global Infrastructure Partners y EQT (anunciado el 2 de marzo de 2026, a USD 15.00 por acción en efectivo)",
+      "outcome": "Los accionistas de AES aprobaron la transacción el 26 de junio de 2026, con aproximadamente 97.92% de los votos emitidos a favor; el cierre definitivo todavía depende de aprobaciones regulatorias (incluyendo la FERC y reguladores estatales) y no se confirmó públicamente, a la fecha de este análisis, que ya haya cerrado.",
+      "uncertainty": "El calendario final de cierre no está confirmado; existe un mecanismo de terminación si la operación no cierra antes del 1 de junio de 2027, con posibles extensiones de tres meses.",
+      "source_name": "AES Stockholders Approve Acquisition by Global Infrastructure Partners and EQT-Led Consortium (aes.com): https://www.aes.com/es/node/81646"
+    },
+    {
+      "decision": "Mantenimiento del dividendo trimestral (USD 0.17595 por acción) durante el período en que la adquisición está pendiente",
+      "outcome": "AES reafirmó en su comunicado del tercer trimestre de 2025 que espera mantener el dividendo trimestral en ese nivel.",
+      "uncertainty": "El dividendo dejaría de aplicar a accionistas públicos si/cuando la transacción de adquisición cierre y AES pase a ser una empresa privada.",
+      "source_name": "AES Reports Third Quarter 2025 Results (aes.com newsroom): https://www.aes.com/newsroom/aes-reports-third-quarter-2025-results"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Según resúmenes de terceros sobre la Declaración de Representación (Proxy Statement) DEF 14A de AES presentada el 20 de marzo de 2026, la compensación del CEO estaría fuertemente ponderada hacia incentivos de largo plazo basados en desempeño (PSUs y PCUs ligados a retorno total al accionista, TSR), y esos mismos resúmenes mencionan que los PCU del período 2023-2025 habrían pagado 0% por bajo desempeño en TSU, y una reducción solicitada por el propio CEO en su compensación de largo plazo. No fue posible confirmar estas afirmaciones, ni la cifra exacta de compensación total de 2025, directamente contra la Tabla Resumen de Compensación de la página 58 del proxy (el documento primario es demasiado extenso para procesarse por completo en esta investigación). Fuentes secundarias (agregadores de datos de compensación) reportan cifras inconsistentes entre sí para la compensación total 2025 del CEO (aproximadamente USD 9.15 millones según algunas fuentes, cifras distintas según otras), por lo que esta discrepancia se señala explícitamente en lugar de afirmar un número no verificado.",
+    "compensation_verified": false,
+    "compensation_period": "Año fiscal 2025",
+    "source_name": "AES 2026 Definitive Proxy Statement (DEF 14A, presentado 2026-03-20), Tabla Resumen de Compensación 2025 (p. 58): https://www.aes.com/sites/vault/files/2026-03/2026-Definitive-Proxy-Statement-Filed-on-03-20-2026.pdf",
+    "source_document_date": "2026-03-20",
+    "source_accessed_at": "2026-11-19"
+  },
+  "watch": [
+    "Resultado y calendario final de las aprobaciones regulatorias (FERC y reguladores estatales) necesarias para cerrar la adquisición de AES por el consorcio liderado por Global Infrastructure Partners y EQT",
+    "Evolución del backlog de contratos renovables de 11.1 GW (al 3T2025) y su conversión efectiva a capacidad en operación",
+    "Nivel de deuda total de AES (recourse y non-recourse, cercano a USD 30,800 millones al 3T2025) y su refinanciamiento en los próximos reportes trimestrales"
+  ]
+}

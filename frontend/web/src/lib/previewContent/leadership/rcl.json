@@ -1,0 +1,49 @@
+{
+  "ticker": "RCL",
+  "ceo": {
+    "name": "Jason Liberty",
+    "role_explanation": "Es el Presidente Ejecutivo del Consejo (Chairman) y director ejecutivo (CEO) de Royal Caribbean Group, el puesto de mayor responsabilidad en la compañía. Se unió a Royal Caribbean en 2005 en el área de finanzas, fue nombrado director financiero (CFO) en 2013, y asumió como CEO en enero de 2022. Antes de Royal Caribbean trabajó en KPMG. Tiene una licenciatura en contabilidad de la Universidad de Miami, una maestría en finanzas de la Universidad de Indiana y un MBA de la Kenan-Flagler Business School (UNC Chapel Hill), según la biografía oficial de la compañía.",
+    "since": "2022-01",
+    "source_name": "Royal Caribbean Group - biografía oficial de Jason Liberty: https://www.royalcaribbeangroup.com/bio/jason-liberty",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (primeros nueve meses, con guía para el año completo)",
+    "source_name": "Royal Caribbean Group - Comunicado de resultados del tercer trimestre de 2026, publicado el 27 de octubre de 2026",
+    "note": "A diferencia de la situación de 2020-2022 (cuando la compañía dejó de pagar dividendos y se enfocó en sobrevivir con deuda nueva), Royal Caribbean ha retomado la devolución de capital a los accionistas de forma activa: en los primeros nueve meses de 2026 la compañía pagó 1,075 millones de dólares en dividendos y recompró 1,035 millones de dólares en acciones propias. Al mismo tiempo sigue invirtiendo fuertemente en nuevos barcos y destinos (gasto de capital estimado de aproximadamente 4,600 millones de dólares para todo 2026) y en reducir deuda, habiendo recuperado el grado de inversión crediticio de las tres principales agencias calificadoras (S&P, Moody's, Fitch) durante 2025. En septiembre de 2026 anunció además un acuerdo para adquirir 50% de Sandals and Beaches Resorts, una decisión de asignación de capital hacia un negocio nuevo (resorts en tierra) fuera de su operación tradicional de cruceros, con cierre esperado a inicios de 2027."
+  },
+  "decisions": [
+    {
+      "decision": "Lanzamiento de barcos de nueva generación de mayor escala, como Icon of the Seas, junto con la expansión de destinos privados exclusivos (Perfect Day at CocoCay y nuevos proyectos como Royal Beach Club Paradise Island).",
+      "outcome": "La compañía reporta ocupación (load factor) por encima de 100% de forma sostenida (112.4% en el tercer trimestre de 2026) y ha elevado su guía de utilidad por acción ajustada varias veces durante 2026, lo que sugiere que la demanda ha acompañado el crecimiento de capacidad hasta ahora; esto no garantiza que se mantenga así en el futuro.",
+      "uncertainty": "No se verificó en esta investigación el retorno financiero específico (ROI) de barcos individuales como Icon of the Seas, solo el desempeño agregado de la compañía.",
+      "source_name": "Royal Caribbean Group - Comunicado de resultados del tercer trimestre de 2026, publicado el 27 de octubre de 2026"
+    },
+    {
+      "decision": "Priorizar la reducción de deuda y la recuperación del grado de inversión crediticio tras la pandemia, antes de retomar con fuerza dividendos y recompras de acciones.",
+      "outcome": "La compañía recuperó el grado de inversión de las tres principales agencias calificadoras durante 2025 (S&P en febrero, Fitch en septiembre, Moody's durante el año) y reportó liquidez de 7,400 millones de dólares al 30 de septiembre de 2026, retomando en paralelo dividendos (1,075 millones de dólares pagados en los primeros nueve meses de 2026) y recompras de acciones (1,035 millones de dólares en el mismo periodo).",
+      "uncertainty": "No se investigó en esta pasada el detalle completo de los covenants de deuda ni los términos exactos de cada emisión de bonos.",
+      "source_name": "Royal Caribbean Group - Comunicado de resultados del tercer trimestre de 2026, publicado el 27 de octubre de 2026; Bloomberg - acciones de calificación crediticia de 2025"
+    },
+    {
+      "decision": "Anuncio en septiembre de 2026 de un acuerdo para adquirir 50% de Sandals and Beaches Resorts, una cadena de resorts en tierra, diversificando fuera del negocio tradicional de cruceros.",
+      "outcome": "El acuerdo todavía no ha cerrado (cierre esperado a inicios de 2027) y se contabilizaría bajo el método de participación (equity method), por lo que su impacto financiero real en los resultados de Royal Caribbean aún no se puede evaluar con datos verificados.",
+      "uncertainty": "No existe certeza de que la transacción se cierre según lo planeado, ni evidencia aún disponible sobre su desempeño financiero una vez integrada.",
+      "source_name": "Royal Caribbean Group - Comunicado de resultados del tercer trimestre de 2026, publicado el 27 de octubre de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "La tabla de compensación resumida (Summary Compensation Table) del proxy statement (DEF 14A) más reciente de Royal Caribbean, presentado el 17 de abril de 2026, reporta en su tabla de 'pay versus performance' (que cita directamente el total de la Summary Compensation Table para el director ejecutivo principal) una compensación total de 23,978,813 dólares para Jason Liberty correspondiente al año fiscal 2025. Esta es la cifra literal reportada por la compañía en ese documento, sin que esta investigación haya sumado o recalculado componentes individuales. No se verificó en esta pasada el desglose exacto entre salario fijo, bonos en efectivo y compensación en acciones, ni la estructura completa de métricas de desempeño que determinan los incentivos.",
+    "compensation_verified": true,
+    "compensation_amount_usd": 23978813,
+    "compensation_period": "Año fiscal 2025 (compensación total reportada en la Summary Compensation Table, según la tabla de pay-versus-performance del proxy de 2026)",
+    "source_name": "Royal Caribbean Cruises Ltd. - Form DEF 14A, presentado el 17 de abril de 2026, vía SEC EDGAR: https://www.sec.gov/Archives/edgar/data/884887/000088488726000017/rcl-20260417.htm",
+    "source_document_date": "2026-04-17",
+    "source_accessed_at": "2026-11-23"
+  },
+  "watch": [
+    "Si el acuerdo para adquirir 50% de Sandals and Beaches Resorts se cierra efectivamente a inicios de 2027 según lo planeado, y cómo afecta los resultados financieros una vez integrado.",
+    "Si la compañía mantiene su grado de inversión crediticio (S&P, Moody's, Fitch) a medida que sigue invirtiendo en nuevos barcos (~4,600 millones de dólares de capex estimado para 2026).",
+    "El desglose detallado del paquete de compensación del CEO (salario, bonos, acciones) en futuros proxy statements, para entender mejor qué métricas específicas determinan sus incentivos."
+  ]
+}

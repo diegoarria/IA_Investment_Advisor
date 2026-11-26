@@ -1,0 +1,69 @@
+{
+  "ticker": "NEE",
+  "competitors": [
+    {
+      "segment": "Utilities reguladas de Florida / sureste de EE.UU.",
+      "rivals": ["Duke Energy", "Southern Company", "TECO Energy (Emera)"],
+      "note": "FPL opera como monopolio regulado en su territorio de concesión, por lo que no compite directamente por los mismos clientes dentro de Florida; la comparación relevante es frente a otras utilities reguladas del sureste de EE.UU. en términos de escala, eficiencia de costos y tratamiento regulatorio obtenido de sus respectivas comisiones estatales.",
+      "source_name": "Comparación basada en utilities reguladas de gran escala en el sureste de EE.UU.; no se verificó una lista oficial de 'competidores' en el 10-K más reciente dentro del alcance de esta investigación.",
+      "confidence": "media"
+    },
+    {
+      "segment": "Generación renovable (eólica/solar) y almacenamiento",
+      "rivals": ["AES Corporation", "Clearway Energy", "Invenergy", "Brookfield Renewable"],
+      "note": "En el negocio de NextEra Energy Resources, la competencia es por contratos de suministro de energía (PPAs) con compradores corporativos y utilities, así como por el acceso a sitios de interconexión a la red; NEER se presenta como el mayor operador eólico/solar de EE.UU. por capacidad instalada.",
+      "source_name": "NextEra Energy reports third-quarter 2025 financial results: https://newsroom.nexteraenergy.com/NextEra-Energy-reports-third-quarter-2025-financial-results",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de la demanda eléctrica en EE.UU. impulsado por centros de datos de IA",
+        "finding": "La demanda de electricidad en Estados Unidos está creciendo a un ritmo que no se veía en décadas, impulsada en parte significativa por el consumo de energía de centros de datos para inteligencia artificial; NextEra ha señalado esta tendencia como un factor relevante para su cartera de contratos de largo plazo, incluyendo el acuerdo anunciado con Google vinculado al reinicio de la planta nuclear Duane Arnold.",
+        "figure_note": "No se obtuvo en esta investigación una cifra oficial y verificada de crecimiento porcentual de demanda específica para el territorio de FPL o para la cartera de NEER; la afirmación general sobre crecimiento de demanda ligado a IA es ampliamente reportada por fuentes de prensa especializada del sector eléctrico.",
+        "source_document_date": "2025-10-28",
+        "source_accessed_at": "2026-11-19",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Duke Energy",
+      "evidence": "Duke Energy es otra utility regulada de gran escala en el sureste de EE.UU., con un modelo de negocio similar al de FPL (generación y distribución bajo regulación estatal), pero sin un segmento equivalente de generación renovable competitiva a la escala de NextEra Energy Resources.",
+      "caveat": "No se comparó en esta investigación métricas financieras directas (ROE regulado, costo de capital, tamaño de base de activos) entre FPL y Duke Energy; la comparación es cualitativa y de alcance limitado.",
+      "source_name": "No se verificó con una fuente primaria específica dentro del alcance acotado de esta investigación.",
+      "confidence": "baja"
+    },
+    {
+      "rival": "AES Corporation",
+      "evidence": "AES compite con NextEra Energy Resources en desarrollo de proyectos eólicos, solares y de almacenamiento, incluyendo contratos con grandes compradores corporativos, pero opera a una escala considerablemente menor que NEER en capacidad instalada.",
+      "caveat": "No se verificaron cifras comparativas exactas de capacidad instalada o backlog entre AES y NEER dentro del alcance de esta investigación.",
+      "source_name": "No se verificó con una fuente primaria específica dentro del alcance acotado de esta investigación.",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Crecimiento acelerado de la demanda eléctrica en EE.UU. debido a centros de datos de inteligencia artificial.",
+      "what_it_means": "Los operadores de centros de datos necesitan grandes volúmenes de electricidad disponibles de forma confiable y, en algunos casos, están dispuestos a firmar contratos de largo plazo directamente con generadores para asegurar ese suministro.",
+      "effect_on_company": "NextEra Energy Resources ha firmado acuerdos de suministro de largo plazo con compradores tecnológicos (como el PPA de 25 años con Google vinculado al reinicio de Duane Arnold), lo que podría ampliar su cartera de contratos, aunque también depende de la ejecución de proyectos y aprobaciones regulatorias pendientes.",
+      "is_prediction": false,
+      "source_name": "NextEra Energy reports third-quarter 2025 financial results: https://newsroom.nexteraenergy.com/NextEra-Energy-reports-third-quarter-2025-financial-results",
+      "confidence": "media"
+    },
+    {
+      "change": "Posibles cambios en los créditos fiscales federales a energía renovable tras la ley de reconciliación de 2025 que modificó disposiciones de la Ley de Reducción de Inflación (IRA).",
+      "what_it_means": "Los incentivos fiscales federales han sido un pilar económico clave para que proyectos eólicos y solares sean competitivos en costo; cambios en esas reglas alteran los cálculos de rentabilidad de nuevos proyectos renovables en todo el sector.",
+      "effect_on_company": "La gerencia de NextEra ha declarado públicamente (según cobertura de prensa especializada de sus llamadas de resultados) que espera poder resguardar ('safe-harbor') proyectos bajo las reglas vigentes hasta 2029, pero analistas han cuestionado si esto cubre la totalidad de su cartera planeada.",
+      "is_prediction": true,
+      "source_name": "Utility Dive, cobertura sobre la ley de reconciliación de 2025 y NextEra: https://www.utilitydive.com/news/trumps-big-bill-is-tough-but-constructive-for-renewables-nextera/753888/",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Evolución del backlog de proyectos eólicos/solares/almacenamiento de NextEra Energy Resources (casi 30 GW al cierre del tercer trimestre de 2025) frente a restricciones de interconexión a la red.",
+    "Cambios regulatorios adicionales en incentivos fiscales federales a renovables y su efecto en la economía de nuevos proyectos del sector."
+  ]
+}

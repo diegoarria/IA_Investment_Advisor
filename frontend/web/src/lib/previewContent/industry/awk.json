@@ -1,0 +1,83 @@
+{
+  "ticker": "AWK",
+  "competitors": [
+    {
+      "segment": "Utilities de agua y aguas residuales reguladas en EE.UU. (empresas que cotizan en bolsa)",
+      "rivals": [
+        "Essential Utilities (Aqua America) — actualmente en proceso de fusión anunciada con American Water (anunciada el 27 de octubre de 2025, aprobada por accionistas el 10 de febrero de 2026, cierre esperado 1T 2027); de concretarse, deja de ser un competidor independiente",
+        "SJW Group",
+        "California Water Service Group",
+        "The York Water Company"
+      ],
+      "note": "La mayoría del mercado de agua en EE.UU. sigue en manos de sistemas municipales de propiedad pública, que no cotizan en bolsa pero representan la alternativa de facto más común frente a una utility privada como American Water en muchas comunidades; estos sistemas municipales también son la principal fuente de las adquisiciones de consolidación de American Water.",
+      "source_name": "American Water and Essential Utilities to Merge — Businesswire / Nasdaq: https://www.nasdaq.com/press-release/american-water-and-essential-utilities-merge-leading-regulated-us-water-and",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Consolidación de sistemas municipales pequeños",
+        "finding": "American Water continúa una estrategia activa de adquisición de sistemas de agua y aguas residuales más pequeños, muchos de ellos municipales, como vía de crecimiento de su base de tarifas regulada.",
+        "figure_note": "18 adquisiciones completadas en siete estados durante 2025 por un total de 83 millones de dólares, según el comunicado de resultados del año fiscal 2025.",
+        "source_document_date": "2026-02-18",
+        "source_accessed_at": "2026-11-19",
+        "confidence": "alta"
+      },
+      {
+        "label": "Plan de inversión de capital multianual",
+        "finding": "La compañía mantiene un programa de capex de varios años orientado a reemplazo de infraestructura envejecida y cumplimiento regulatorio de calidad de agua, incluida la regulación de PFAS.",
+        "figure_note": "Según síntesis de terceros de materiales de resultados (no verificado letra por letra contra el 10-K primario), la compañía habría comunicado un plan de aproximadamente 19,000-20,000 millones de dólares para 2026-2030; la inversión real de 2025 confirmada en el comunicado primario fue de 3,200 millones de dólares.",
+        "source_document_date": "2026-02-18",
+        "source_accessed_at": "2026-11-19",
+        "confidence": "media"
+      },
+      {
+        "label": "Consolidación a escala sectorial vía fusión American Water-Essential Utilities",
+        "finding": "La fusión anunciada entre American Water y Essential Utilities, si se cierra, representaría la mayor consolidación de la historia reciente del sector de utilities de agua regulado en EE.UU., combinando dos de las compañías de agua más grandes que cotizan en bolsa.",
+        "figure_note": "Capitalización de mercado combinada pro forma de aproximadamente 40,000 millones de dólares a precios de cierre del 24 de octubre de 2025; accionistas de American Water quedarían con aproximadamente 69% de la empresa combinada y los de Essential con aproximadamente 31%.",
+        "source_document_date": "2025-10-27",
+        "source_accessed_at": "2026-11-19",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Essential Utilities (Aqua America)",
+      "evidence": "Era el competidor cotizado en bolsa de tamaño comparable más cercano entre las utilities de agua reguladas de EE.UU.; en octubre de 2025 ambas compañías acordaron fusionarse en lugar de competir, con American Water como la parte dominante (aproximadamente 69% de la propiedad combinada) y su CEO, John Griffith, al frente de la compañía combinada.",
+      "caveat": "La operación todavía no ha cerrado (cierre esperado 1T 2027); hasta ese momento, ambas siguen siendo entidades legalmente separadas e independientes en su reporte financiero.",
+      "source_name": "American Water and Essential Utilities to Merge — Businesswire / Nasdaq: https://www.nasdaq.com/press-release/american-water-and-essential-utilities-merge-leading-regulated-us-water-and",
+      "confidence": "alta"
+    },
+    {
+      "rival": "SJW Group / California Water Service Group",
+      "evidence": "Son utilities de agua reguladas que cotizan en bolsa, pero de escala considerablemente menor que American Water, que opera en 14 estados y atiende a cerca de 14 millones de personas.",
+      "caveat": "No se verificaron en esta investigación acotada cifras específicas de tamaño de SJW Group o California Water Service Group para una comparación cuantitativa directa; la afirmación de escala relativa se basa en el conocimiento general del sector, no en una fuente primaria revisada en este trabajo.",
+      "source_name": "American Water Reports Strong 2025 Results — ir.amwater.com: https://ir.amwater.com/news-and-events/financial-releases/financial-release-details/2026/AMERICAN-WATER-REPORTS-STRONG-2025-RESULTS-AFFIRMS-2026-EPS-GUIDANCE-AND-LONG-TERM-TARGETS/default.aspx",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Nueva regulación federal de la EPA sobre PFAS ('químicos eternos') en agua potable, que exige tratamientos adicionales en los sistemas de distribución.",
+      "what_it_means": "Las utilities de agua reguladas deben invertir capital adicional en tratamiento de PFAS, costo que generalmente buscan trasladar a tarifas a través de los reguladores estatales.",
+      "effect_on_company": "American Water estima (según síntesis de terceros de sus propios materiales de resultados del 3T2025, no verificado letra por letra) un capex adicional de aproximadamente 2,000 millones de dólares hasta 2029 para cumplir con esta regla, parcialmente compensado por 159 millones de dólares en acuerdos de indemnización con 3M y DuPont.",
+      "is_prediction": false,
+      "source_name": "Q3 2025 Earnings materials (síntesis de terceros) — Businesswire: https://www.businesswire.com/news/home/20251029061865/en/",
+      "confidence": "media"
+    },
+    {
+      "change": "Tendencia de consolidación del sector: compra de sistemas municipales pequeños por utilities grandes, y ahora fusiones entre las propias utilities grandes que cotizan en bolsa.",
+      "what_it_means": "El sector de agua regulado en EE.UU. está consolidándose tanto en su base (adquisición de sistemas municipales) como en su cúspide (fusión American Water-Essential Utilities), lo que reduce el número de operadores independientes de escala.",
+      "effect_on_company": "American Water es el actor más activo en esta consolidación: 18 adquisiciones en 2025 y la fusión pendiente con Essential Utilities, que de cerrarse (esperado 1T 2027) la convertiría en una compañía aún más grande, con mayor diversificación geográfica y potencialmente mayor poder de negociación regulatoria, aunque también con riesgo de integración.",
+      "is_prediction": true,
+      "source_name": "American Water and Essential Utilities to Merge — Businesswire / Nasdaq: https://www.nasdaq.com/press-release/american-water-and-essential-utilities-merge-leading-regulated-us-water-and",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Cierre efectivo de la fusión con Essential Utilities y las condiciones regulatorias estatales que se impongan",
+    "Montos finales de capex ligados a cumplimiento PFAS y su recuperación vía tarifas en cada estado"
+  ]
+}

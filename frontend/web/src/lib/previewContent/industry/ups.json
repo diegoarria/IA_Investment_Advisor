@@ -1,0 +1,70 @@
+{
+  "ticker": "UPS",
+  "competitors": [
+    {
+      "segment": "Paquetería terrestre y aérea en EE.UU.",
+      "rivals": ["FedEx", "Servicio Postal de EE.UU. (USPS)", "Red de entrega propia de Amazon", "Transportistas regionales (ej. OnTrac)"],
+      "note": "UPS compite directamente con FedEx y USPS en entregas de paquetes, pero además enfrenta la competencia creciente de grandes clientes minoristas (como Amazon) que han construido su propia capacidad de entrega en lugar de depender completamente de transportistas externos como UPS.",
+      "source_name": "UPS Form 10-K FY2024 (SEC): https://www.sec.gov/Archives/edgar/data/1090727/000109072725000019/ups-20241231.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Paquetería internacional y logística de cadena de suministro",
+      "rivals": ["DHL", "FedEx", "Operadores logísticos regionales y locales"],
+      "note": "En el negocio internacional y de logística de cadena de suministro (Supply Chain Solutions), UPS compite con operadores globales como DHL y FedEx, además de numerosos proveedores de logística más pequeños y especializados por región o industria.",
+      "source_name": "UPS Form 10-K FY2024 (SEC): https://www.sec.gov/Archives/edgar/data/1090727/000109072725000019/ups-20241231.htm",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Reducción deliberada de volumen de bajo margen",
+        "finding": "UPS está reduciendo intencionalmente el volumen de paquetes de su cliente más grande (identificado en prensa como Amazon) en más de 50% para la segunda mitad de 2026, lo que reduce el volumen total de paquetes que maneja UPS en EE.UU. incluso mientras la industria del comercio electrónico sigue creciendo en general.",
+        "figure_note": "En el tercer trimestre de 2025, el volumen de ese cliente cayó 21.2% año contra año, y UPS espera que el volumen promedio diario total en EE.UU. durante la temporada alta de fin de año sea menor que el año anterior como consecuencia directa de esta reducción planeada.",
+        "source_document_date": "2025-10-28",
+        "source_accessed_at": "2026-11-19",
+        "confidence": "alta"
+      },
+      {
+        "label": "Capacidad de entrega propia de grandes minoristas",
+        "finding": "Grandes clientes minoristas de comercio electrónico han desarrollado su propia infraestructura de entrega para una parte creciente de sus pedidos, reduciendo su dependencia de transportistas externos como UPS para ese volumen específico.",
+        "figure_note": "No se verificó en esta investigación una cifra consolidada y auditada del porcentaje de paquetes de comercio electrónico en EE.UU. que ahora se entrega mediante redes propias de minoristas en lugar de transportistas como UPS; esta afirmación se basa en reportes de prensa especializados, no en una fuente primaria de UPS.",
+        "source_document_date": null,
+        "source_accessed_at": "2026-11-19",
+        "confidence": "baja"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "FedEx",
+      "evidence": "Ambas empresas operan redes propias de transporte aéreo y terrestre a gran escala en EE.UU. y compiten directamente en paquetería expresa y terrestre; datos de desempeño de entregas a tiempo de 2024 (ShipMatrix) ubicaron a UPS ligeramente por encima de FedEx en puntualidad.",
+      "caveat": "No se verificó en esta investigación una comparación directa y reciente de márgenes operativos o cuota de mercado exacta entre ambas empresas; la cifra de puntualidad citada proviene de un proveedor de datos externo (ShipMatrix), no de un reporte primario de UPS o FedEx.",
+      "source_name": "UPS revenue Q4 2024 on-time holiday delivery (Digital Commerce 360): https://www.digitalcommerce360.com/2025/01/30/ups-revenue-q4-2024-on-time-holiday-delivery/",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Amazon (y potencialmente otros grandes clientes minoristas) ha construido su propia red de entrega de última milla, reduciendo su dependencia de transportistas como UPS para una parte de sus envíos.",
+      "what_it_means": "Los clientes más grandes de la industria de paquetería ya no son solo clientes: algunos se están convirtiendo en competidores parciales al manejar ellos mismos parte de su logística de entrega.",
+      "effect_on_company": "UPS declaró que esto, combinado con su propia decisión de priorizar rentabilidad sobre volumen, está reduciendo los ingresos que recibe de su cliente más grande en más de 50% para la segunda mitad de 2026, según el propio anuncio de la empresa.",
+      "is_prediction": false,
+      "source_name": "UPS Releases 4Q 2024 Earnings (Exhibit 99.1, SEC Form 8-K): https://sec.gov/Archives/edgar/data/0001090727/000109072725000004/exhibit991-earningspressre.htm",
+      "confidence": "media"
+    },
+    {
+      "change": "UPS está reconfigurando su red física (cerrando hasta 10% de sus edificios entre 2025 y 2027) y apostando por más automatización en sus centros de clasificación.",
+      "what_it_means": "La empresa busca operar con menos instalaciones y menos personal por paquete procesado, apoyándose más en tecnología para clasificar y mover paquetes.",
+      "effect_on_company": "Si se ejecuta como UPS planea, esto podría mejorar sus márgenes operativos en los próximos años, aunque la propia empresa reconoce que todavía no ha determinado el alcance final, el calendario ni el costo total del programa.",
+      "is_prediction": true,
+      "source_name": "UPS Releases 4Q 2024 Earnings (Exhibit 99.1, SEC Form 8-K): https://sec.gov/Archives/edgar/data/0001090727/000109072725000004/exhibit991-earningspressre.htm",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si la reducción de volumen del cliente más grande de UPS llega a la meta de más de 50% para la segunda mitad de 2026 y cómo se compensa en ingresos totales.",
+    "Si FedEx, USPS o transportistas regionales ganan la cuota de mercado que UPS libera al reducir volumen de bajo margen."
+  ]
+}

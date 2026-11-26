@@ -1,0 +1,47 @@
+{
+  "ticker": "CARR",
+  "ceo": {
+    "name": "David Gitlin",
+    "role_explanation": "David Gitlin es Presidente del Consejo y Director General (Chairman & Chief Executive Officer) de Carrier Global. Ha liderado la compañía desde antes de su separación de United Technologies Corporation (UTC) en abril de 2020, y encabezó personalmente la transformación de portafolio más reciente: la venta completa del negocio de Fire & Security y la compra de Viessmann Climate Solutions.",
+    "since": "Director General desde 2019 (como presidente de la división dentro de UTC, antes de la separación completada el 3 de abril de 2020); Presidente del Consejo desde abril de 2021, según el proxy statement (DEF 14A) 2026 de Carrier.",
+    "source_name": "Carrier Global DEF 14A 2026 (proxy statement, SEC EDGAR, presentado 2026-03-03): https://www.sec.gov/Archives/edgar/data/1783180/000178318026000016/carr-20260303.htm",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025",
+    "source_name": "Carrier Global DEF 14A 2026 (SEC EDGAR, presentado 2026-03-03): https://www.sec.gov/Archives/edgar/data/1783180/000178318026000016/carr-20260303.htm",
+    "note": "Según los puntos destacados de desempeño incluidos en el proxy 2026, durante 2025 Carrier devolvió aproximadamente $3,700 millones a los accionistas mediante dividendos y recompras de acciones, aprobó una nueva autorización de recompra por $5,000 millones, incrementó su dividendo trimestral a $0.24 por acción, realizó $107 millones en adquisiciones 'bolt-on' (pequeñas adquisiciones complementarias) y pagó $1,200 millones de deuda de largo plazo. Esto se da en el contexto de una transformación de portafolio más amplia: entre 2023 y 2024 Carrier vendió por completo su antiguo negocio de Fire & Security (Access Solutions, Industrial Fire y Commercial & Residential Fire) por más de $10,000 millones en conjunto según la compañía, y usó parte de esos recursos para financiar la compra de Viessmann Climate Solutions (cerrada el 2 de enero de 2024) y para reducir deuda. No se encontró en las fuentes consultadas una cifra oficial del precio pagado por Viessmann dentro del propio 10-K o proxy, por lo que se omite en lugar de usar estimaciones de prensa no verificadas directamente contra la fuente primaria."
+  },
+  "decisions": [
+    {
+      "decision": "Venta completa del segmento Fire & Security durante 2023-2024: Global Access Solutions (cerrada el 2 de junio de 2024, por $5,000 millones), Industrial Fire (cerrada el 1 de julio de 2024, por $1,400 millones) y Commercial & Residential Fire (cerrada el 2 de diciembre de 2024, por $2,900 millones).",
+      "outcome": "Carrier salió por completo del negocio de seguridad y protección contra incendios, concentrando la compañía en climatización (HVAC) y refrigeración, y usando los recursos obtenidos para reducir deuda y financiar la expansión europea vía Viessmann.",
+      "uncertainty": "El proxy 2026 confirma que la salida de Fire & Security fue liderazgo directo de Gitlin, pero no detalla con precisión cómo se repartió cada dólar de los más de $10,000 millones de proceeds entre reducción de deuda, recompras y adquisiciones; esa asignación exacta no se verificó en esta investigación.",
+      "source_name": "Carrier Global 10-K FY2024 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1783180/000178318025000008/carr-20241231.htm ; Carrier Global DEF 14A 2026: https://www.sec.gov/Archives/edgar/data/1783180/000178318026000016/carr-20260303.htm"
+    },
+    {
+      "decision": "Adquisición de Viessmann Climate Solutions (negocio de climatización de Viessmann Group), anunciada en abril de 2023 y cerrada el 2 de enero de 2024.",
+      "outcome": "Carrier ganó una presencia mucho mayor en climatización residencial y comercial ligera en Europa (bombas de calor, calderas, sistemas fotovoltaicos y de almacenamiento), integrada dentro del segmento Climate Solutions Europe. Sin embargo, en el tercer trimestre de 2026 esa misma unidad de Climate Solutions Europe registró un cargo por deterioro de goodwill de $3,100 millones, lo que indica que el negocio europeo no ha generado hasta ahora el valor que se proyectó al pagar por la adquisición.",
+      "uncertainty": "No se verificó en esta investigación el precio de compra exacto pagado por Viessmann dentro de la fuente primaria (el 10-K revisado no lo detalla en el extracto consultado); el resultado final de la integración europea sigue siendo incierto dado el deterioro reciente.",
+      "source_name": "Carrier Global 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1783180/000178318026000008/carr-20251231.htm ; Carrier Global 10-Q Q3 2026 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/0001783180/000178318026000037/carr-20260930.htm"
+    },
+    {
+      "decision": "Acuerdo (16 de diciembre de 2025) para vender el negocio Riello (calderas y bombas de calor, dentro de Climate Solutions Europe) a Ariston Group, con proceeds brutos esperados de aproximadamente $430 millones y cierre previsto en la primera mitad de 2026.",
+      "outcome": "Continúa el ajuste activo del portafolio europeo de climatización, apenas dos años después de haber ampliado esa misma región con Viessmann.",
+      "uncertainty": "La transacción todavía estaba sujeta a condiciones de cierre habituales y aprobaciones regulatorias según el 10-K FY2025; no se puede confirmar en esta investigación si ya cerró, dado que esta se investigó antes de la fecha estimada de cierre.",
+      "source_name": "Carrier Global 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1783180/000178318026000008/carr-20251231.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no pudo extraer de forma confiable la Tabla de Compensación Resumida (Summary Compensation Table) del proxy 2026 de Carrier dentro del alcance acotado de esta tarea: el documento es extenso y las secciones de Discusión y Análisis de Compensación (a partir de la página 27) y de Tablas de Compensación (a partir de la página 46) no se pudieron recuperar completas con las herramientas usadas. Por eso no se reporta aquí una cifra de compensación total verificada para David Gitlin, en lugar de inventar o tomar una cifra de una fuente secundaria no confirmada contra el documento primario. Lo que sí se verificó en el proxy es que la compensación ejecutiva en Carrier está ligada a métricas de desempeño financiero y a desempeño accionario relativo, en línea con la práctica estándar de compañías del S&P 500, pero el detalle exacto de ponderación de métricas (por ejemplo, EPS ajustado, flujo de caja libre, métricas ESG) no se pudo confirmar línea por línea en el extracto disponible.",
+    "compensation_verified": false,
+    "source_name": "Carrier Global DEF 14A 2026 (proxy statement, SEC EDGAR, presentado 2026-03-03): https://www.sec.gov/Archives/edgar/data/1783180/000178318026000016/carr-20260303.htm",
+    "source_document_date": "2026-03-03",
+    "source_accessed_at": "2026-11-19"
+  },
+  "watch": [
+    "Evolución de los resultados de Climate Solutions Europe tras el cargo por deterioro de goodwill de $3,100 millones reportado en el tercer trimestre de 2026, y si la compañía registra deterioros adicionales en esa unidad.",
+    "Cierre efectivo de la venta de Riello a Ariston Group, anunciada el 16 de diciembre de 2025 con cierre esperado en la primera mitad de 2026.",
+    "Cualquier nueva adquisición o desinversión que continúe ajustando el portafolio de climatización de Carrier tras la salida completa de Fire & Security."
+  ]
+}

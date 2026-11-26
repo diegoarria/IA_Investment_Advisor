@@ -1,0 +1,48 @@
+{
+  "ticker": "MRNA",
+  "ceo": {
+    "name": "Stéphane Bancel",
+    "role_explanation": "Director Ejecutivo (CEO) de Moderna desde octubre de 2011; cofundador de la compañía y miembro de su consejo de administración.",
+    "since": "2011-10",
+    "source_name": "Moderna DEF 14A (proxy statement) 2026: https://www.sec.gov/Archives/edgar/data/1682852/000130817926000081/mrna-20260316.htm",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025",
+    "source_name": "Moderna DEF 14A (proxy statement) 2026 y 10-K FY2025 (SEC EDGAR)",
+    "note": "Moderna no reparte dividendos ni ha reportado programas activos de recompra de acciones en el período analizado. Ante la caída de ingresos tras el pico de la pandemia, la compañía priorizó un recorte agresivo de gastos operativos (aproximadamente $2.2 mil millones menos en 2025, cerca de 30% por debajo de 2024), con el gasto en investigación y desarrollo cayendo 31% y el gasto en ventas, generales y administrativos cayendo 13% frente a 2024. El capital restante se dirige a programas de vacunas de enfermedades infecciosas (COVID-19, RSV, influenza), oncología y enfermedades raras, así como a inversión en manufactura en sus plantas de Norwood y Marlborough (Massachusetts) y sitios internacionales en el Reino Unido, Canadá y Australia. La empresa también recurrió a financiamiento externo: una línea de crédito (hasta $1,500 millones, liderada por Ares Capital) con una disposición inicial de $600 millones a cierre de 2025, y la emisión de $3,000 millones en notas convertibles reportada en el 10-Q del tercer trimestre de 2026."
+  },
+  "decisions": [
+    {
+      "decision": "Recorte de gastos operativos de aproximadamente $2.2 mil millones en 2025 (cerca de 30% menos que en 2024), incluyendo una reducción de 31% en gasto de investigación y desarrollo.",
+      "outcome": "La reducción de costos, junto con ventas internacionales más fuertes, contribuyó a que la pérdida neta de 2025 ($2.82 mil millones) fuera menor que la de 2024 ($3.56 mil millones), y a que el tercer trimestre de 2026 mostrara una utilidad neta GAAP de $162 millones en lugar de una pérdida.",
+      "uncertainty": "No es posible establecer con los documentos revisados si la mejora de rentabilidad reciente es sostenible o depende principalmente de la temporalidad de pedidos gubernamentales internacionales.",
+      "source_name": "Moderna DEF 14A 2026 y 10-K FY2025 (SEC EDGAR)"
+    },
+    {
+      "decision": "Alianza con Merck para el desarrollo de intismeran autogene (mRNA-4157), una terapia oncológica individualizada combinada con KEYTRUDA, incluyendo el avance de ocho ensayos de fase 2 y 3.",
+      "outcome": "Datos de fase 2b a cinco años mostraron una mejora sostenida en la supervivencia libre de recurrencia en melanoma de alto riesgo, según el 10-K de 2025.",
+      "uncertainty": "La aprobación regulatoria final y la comercialización del producto todavía no se han completado; el resultado comercial de este programa es incierto y depende de futuros datos de fase 3 y decisiones regulatorias.",
+      "source_name": "Moderna 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1682852/000168285226000033/mrna-20251231.htm"
+    },
+    {
+      "decision": "Decisión de no inscribir una cohorte adicional en la temporada actual del programa de vacuna contra norovirus y consultar con autoridades de salud sobre los próximos pasos.",
+      "outcome": "No reportado en los documentos revisados; la compañía no ha anunciado una resolución final sobre el futuro del programa.",
+      "uncertainty": "No está claro si el programa de norovirus continuará, se modificará o será descontinuado.",
+      "source_name": "Moderna 8-K, comunicado de resultados del tercer trimestre de 2026 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/0001682852/000168285226000194/exhibit9912026q3pressrelea.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "El esquema de compensación 2025 del CEO combina salario base, un bono anual en efectivo ligado a una tarjeta de puntuación corporativa (el resultado de financiamiento corporativo 2025 fue 170% de la meta, sobre un objetivo de bono de 150% del salario base) e incentivos de largo plazo divididos por igual entre opciones sobre acciones y unidades de acciones restringidas condicionadas a desempeño (PSU) con horizonte de tres años ligadas a objetivos financieros y de expansión del pipeline. Según el proxy, alrededor del 91% de la compensación objetivo del CEO está en riesgo (sujeta a desempeño), y los salarios base de los principales ejecutivos quedaron congelados para 2026. No se pudo confirmar en esta investigación la cifra exacta de compensación total (valor razonable a la fecha de otorgamiento) que aparece en la Tabla Resumen de Compensación del proxy, ya que el documento es extenso y esa tabla específica no se extrajo por completo; los montos aquí reportados (salario base y bono en efectivo) sí están verificados directamente en el texto del proxy.",
+    "compensation_verified": true,
+    "compensation_period": "Año fiscal 2025",
+    "source_name": "Moderna DEF 14A (proxy statement) 2026: https://www.sec.gov/Archives/edgar/data/1682852/000130817926000081/mrna-20260316.htm",
+    "source_document_date": "2026-03-16",
+    "source_accessed_at": "2026-11-18"
+  },
+  "watch": [
+    "Resultado de la revisión de la FDA sobre la vacuna de influenza (mRNA-1010), con fecha objetivo (PDUFA) del 5 de agosto de 2026.",
+    "Si la utilidad neta del tercer trimestre de 2026 se repite en trimestres siguientes o fue impulsada principalmente por pedidos gubernamentales puntuales.",
+    "Evolución del nivel de efectivo e inversiones de la compañía y uso adicional de deuda (línea de crédito y notas convertibles) ante el objetivo de cierre de año de $5.5-$6.0 mil millones proyectado originalmente para 2026."
+  ]
+}

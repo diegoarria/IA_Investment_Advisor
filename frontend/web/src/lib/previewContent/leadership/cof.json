@@ -1,0 +1,41 @@
+{
+  "ticker": "COF",
+  "ceo": {
+    "name": "Richard D. Fairbank",
+    "role_explanation": "Es el director ejecutivo (CEO) y presidente de la junta directiva (Chairman) de Capital One. No es un ejecutivo contratado desde fuera: Fairbank fundó la empresa en 1987 y ha sido su CEO desde la salida a bolsa (oferta pública inicial) de Capital One en noviembre de 1994, además de ser Chairman desde febrero de 1995 y director de la compañía desde 1994.",
+    "since": "1994-11",
+    "source_name": "Capital One Financial Corp - Proxy statement (DEF 14A) 2026, resumen vía Stock Titan: https://www.stocktitan.net/sec-filings/COF/def-14a-capital-one-financial-corp-definitive-proxy-statement-33823f59621a.html",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año completo)",
+    "source_name": "Capital One Financial Corp - Comunicado de resultados cuarto trimestre 2025: https://investor.capitalone.com/news-releases/news-release-details/capital-one-reports-fourth-quarter-2025-net-income-21-billion-or",
+    "note": "En 2025 Capital One elevó su dividendo trimestral en efectivo 33%, de 0.60 a 0.80 dólares por acción común, con un total de 2.60 dólares por acción pagados en el año (verificado con el comunicado de resultados del cuarto trimestre de 2025). La principal decisión de asignación de capital del año fue la adquisición de Discover Financial Services, cerrada el 18 de mayo de 2025 mediante un intercambio de acciones (sin uso de efectivo) valuado en aproximadamente 35,300 millones de dólares -la transacción más grande en la historia de Capital One. No se pudo verificar en esta investigación acotada, con una fuente primaria legible línea por línea, el monto exacto de recompras de acciones (buybacks) realizadas durante 2025; una fuente secundaria (resumen automatizado del 10-K) mencionó una cifra de 3,800 millones de dólares en recompras y un nuevo programa de recompra de 16,000 millones de dólares vigente desde el 21 de octubre de 2025, pero esa cifra no se confirmó de forma independiente contra el texto original del 10-K en esta pasada, por lo que se reporta aquí con baja confianza y no se presenta como un hecho verificado."
+  },
+  "decisions": [
+    {
+      "decision": "Cerrar la adquisición de Discover Financial Services el 18 de mayo de 2025, mediante un intercambio de acciones (transacción 'stock-for-stock', sin efectivo) valuada en aproximadamente 35,300 millones de dólares, tras obtener la aprobación de la Reserva Federal y la Oficina del Contralor de la Moneda (18 de abril de 2025) y el voto a favor de los accionistas de ambas compañías (18 de febrero de 2025).",
+      "outcome": "Capital One pasó a ser propietaria de su propia red de pagos (Discover Network), algo que antes no tenía, y expandió su junta directiva de 12 a 15 miembros, incorporando a tres exdirectores de Discover. La integración operativa (migración de tarjetas de débito y crédito a la red Discover) sigue en curso a noviembre de 2026, con finalización esperada durante 2026 según cobertura de prensa especializada.",
+      "uncertainty": "No se verificaron en esta investigación los términos financieros completos del acuerdo de fusión (razón de canje de acciones exacta, cláusulas de no competencia, etc.), más allá del valor total reportado por fuentes periodísticas.",
+      "source_name": "Capital One Financial Corp - comunicado de cierre de la adquisición de Discover (vía Nasdaq): https://www.nasdaq.com/press-release/capital-one-completes-acquisition-discover-2025-05-18"
+    },
+    {
+      "decision": "El comité de compensación de la junta otorgó a Fairbank un premio especial único de aproximadamente 30 millones de dólares en junio de 2025, vinculado explícitamente a la adquisición de Discover, además de su compensación anual regular.",
+      "outcome": "Esto elevó la compensación reportada de Fairbank para el año de desempeño 2025 a un total de 40,000,472 dólares (según la tabla de compensación por año de desempeño del proxy 2026), frente a aproximadamente 33.5 millones de dólares en 2024, un incremento de cerca de 19%.",
+      "uncertainty": "Esta cifra de 40,000,472 dólares proviene de la 'tabla de compensación por año de desempeño' del proxy, que el propio documento aclara que 'difiere sustancialmente' de la Tabla de Compensación Resumida (Summary Compensation Table) exigida por la SEC y 'no es un sustituto' de ella. No se pudo acceder en esta investigación a la Summary Compensation Table exacta, por lo que esta cifra se reporta aquí solo como contexto de la decisión de la junta, no como la compensación total verificada del CEO (ver campo de compensación más abajo).",
+      "source_name": "Capital One Financial Corp - Proxy statement (DEF 14A) 2026, vía Banking Dive y Stock Titan: https://www.bankingdive.com/news/capital-one-ceo-fairbank-pay-compensation/811709/"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se pudo verificar en esta investigación acotada la cifra LITERAL de la Summary Compensation Table (tabla de compensación resumida) del proxy statement (DEF 14A) más reciente de Capital One, presentado el 25 de marzo de 2026. Se accedió a una tabla distinta del mismo documento -la 'tabla de compensación por año de desempeño' (performance-year compensation table)- que reporta un total de 40,000,472 dólares para Fairbank en el año de desempeño 2025 (compuesto por: RSU liquidadas en efectivo de 2,500,099 dólares, bono diferido en efectivo de 6,700,000 dólares, RSU de incentivo de fin de año de 6,000,029 dólares, y acciones de desempeño de 24,800,344 dólares). Sin embargo, el propio proxy advierte explícitamente que esta tabla 'difiere sustancialmente' de la Summary Compensation Table exigida por la SEC y que 'no es un sustituto' de ella. Siguiendo el protocolo de esta investigación, que exige usar solo la cifra literal de la Summary Compensation Table o, si no es posible, omitir el campo, NO se reporta una cifra de compensación total verificada.",
+    "compensation_verified": false,
+    "source_name": "Capital One Financial Corp - Proxy statement (DEF 14A), presentado el 25 de marzo de 2026, vía SEC EDGAR (CIK 0000927628) — documento consultado parcialmente vía resumen de Stock Titan; la Summary Compensation Table exacta (página 98 del documento) no pudo leerse completa en esta pasada",
+    "source_document_date": "2026-03-25",
+    "source_accessed_at": "2026-11-20"
+  },
+  "watch": [
+    "Si la Summary Compensation Table oficial del proxy 2026, una vez revisada directamente, confirma o difiere de la cifra de 40,000,472 dólares reportada en la tabla de compensación por año de desempeño.",
+    "El avance trimestral de la migración de tarjetas de débito y crédito a la red Discover, y si Capital One comunica una fecha oficial de finalización de la integración operativa.",
+    "El monto real de recompras de acciones y uso del nuevo programa de recompra en 2025-2026, pendiente de verificación directa contra el 10-K."
+  ]
+}

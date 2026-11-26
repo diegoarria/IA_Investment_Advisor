@@ -1,0 +1,43 @@
+{
+  "ticker": "ROK",
+  "ceo": {
+    "name": "Blake D. Moret",
+    "role_explanation": "Es el Presidente Ejecutivo (CEO) y Presidente del Consejo de Administración (Chairman) de Rockwell Automation. Antes de ser CEO fue Vicepresidente Senior de Control Products and Solutions entre 2011 y 2016, es decir, venía de dirigir directamente una de las líneas de negocio de automatización de la empresa.",
+    "since": "CEO desde el 1 de julio de 2016; además Chairman del Consejo desde el 1 de enero de 2018",
+    "source_name": "Rockwell Automation, comunicado de prensa de nombramiento (2016) y proxy statement DEF 14A 2025: https://www.sec.gov/Archives/edgar/data/1024478/000130817925000665/rok014559-def14a.htm",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "FY2025 (cerrado el 30 de septiembre de 2025)",
+    "source_name": "Rockwell Automation 10-K FY2025 (SEC): https://www.sec.gov/Archives/edgar/data/1024478/000102447825000116/rok-20250930.htm",
+    "note": "En el año fiscal 2025, Rockwell pagó 591 millones de dólares en dividendos en efectivo (frente a 571 millones en FY2024) y recompró aproximadamente 1.5 millones de acciones propias por 419 millones de dólares, dejando una autorización de recompra pendiente de 927 millones al cierre del año. No se encontró en las fuentes revisadas una cifra de gasto en investigación y desarrollo (R&D) desglosada de forma independiente ni una lista de adquisiciones específicas realizadas en el año; la proxy statement solo menciona de forma general una meta estratégica de 'sumar en promedio 1% de crecimiento anual vía adquisiciones', sin nombrar operaciones concretas. El hecho de capital más relevante del año no fue una compra sino una salida: la decisión, junto con el socio SLB, de disolver de forma ordenada la empresa conjunta Sensia, con un cargo contable por deterioro de 224 millones de dólares antes de impuestos."
+  },
+  "decisions": [
+    {
+      "decision": "Disolución ordenada de la empresa conjunta Sensia (automatización para petróleo y gas), en conjunto con el socio SLB, anunciada en el cuarto trimestre del año fiscal 2025.",
+      "outcome": "Se firmó una carta de términos (term sheet) y los activos quedaron clasificados como 'mantenidos para la venta'. Rockwell recuperará la propiedad del negocio de automatización de procesos que originalmente aportó a Sensia. El cierre se espera en la primera mitad del año fiscal 2026.",
+      "uncertainty": "El cierre está sujeto a condiciones habituales y la guía de resultados de 2026 de la empresa todavía no incluye el impacto de esta disolución, por lo que su efecto financiero final no está confirmado.",
+      "source_name": "Rockwell Automation 10-K FY2025 (SEC): https://www.sec.gov/Archives/edgar/data/1024478/000102447825000116/rok-20250930.htm"
+    },
+    {
+      "decision": "Continuación del 'Rockwell Operating Model', un programa interno de reducción de costos y metas de margen operativo por segmento de negocio, iniciado en 2023 y mantenido en los años fiscales 2024 y 2025.",
+      "outcome": "El segmento Software & Control mostró la mejora de margen más visible en FY2025 (de 24.2% a 29.7%), que la empresa atribuye en parte a productividad derivada de este programa, junto con mayor volumen y precios.",
+      "uncertainty": "No es posible aislar con precisión, a partir de las fuentes revisadas, cuánta de la mejora de margen se debe al programa de costos versus al ciclo favorable de ese segmento específico.",
+      "source_name": "Rockwell Automation proxy statement DEF 14A 2025 y 10-K FY2025: https://www.sec.gov/Archives/edgar/data/1024478/000130817925000665/rok014559-def14a.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "El paquete de compensación del CEO combina salario fijo, un bono anual en efectivo ligado a cuatro metas financieras clave (con un ajuste de hasta +/-10% por metas de cultura/estrategia, y un rango de pago de 0% a 200% del objetivo), y compensación de largo plazo dividida en acciones de desempeño (40%, ligadas al retorno total para el accionista relativo frente a un grupo de empresas del mismo sector GICS del S&P 500, a 3 años), opciones sobre acciones (30%, con vesting en 3 años) y unidades de acciones restringidas (30%, también con vesting en 3 años). En el año fiscal 2025 los participantes del plan de incentivo anual, incluyendo a los ejecutivos principales, obtuvieron un pago de 95.7% del objetivo. No se identificaron en la proxy statement métricas de compensación ligadas explícitamente a objetivos ambientales o de sostenibilidad (ESG); la supervisión de sostenibilidad corresponde al Consejo pero sin vínculo declarado con el pago variable de los ejecutivos, según lo revisado.",
+    "compensation_verified": true,
+    "compensation_amount_usd": 15401707,
+    "compensation_period": "Año fiscal 2025 (cerrado el 30 de septiembre de 2025)",
+    "source_name": "Rockwell Automation proxy statement DEF 14A, tabla de compensación resumida (Summary Compensation Table): https://www.sec.gov/Archives/edgar/data/1024478/000130817925000665/rok014559-def14a.htm",
+    "source_document_date": "2025-12-22",
+    "source_accessed_at": "2026-11-19"
+  },
+  "watch": [
+    "Cómo evoluciona el cierre y el impacto financiero final de la disolución de la empresa conjunta Sensia en el primer semestre del año fiscal 2026.",
+    "Si el programa de reducción de costos ('Rockwell Operating Model') sigue mejorando márgenes en Intelligent Devices y Lifecycle Services, los dos segmentos que perdieron margen en FY2025, o si la mejora se concentra solo en Software & Control.",
+    "Si Rockwell concreta adquisiciones específicas bajo su meta declarada de crecimiento inorgánico, dado que la proxy statement menciona la meta en términos generales sin nombrar operaciones concretas."
+  ]
+}

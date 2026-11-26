@@ -1,0 +1,79 @@
+{
+  "ticker": "AAPL",
+  "competitors": [
+    {
+      "segment": "Smartphones",
+      "rivals": ["Samsung", "Xiaomi"],
+      "note": "Apple compite en smartphones principalmente con Samsung (su rival más directo en el segmento premium/alto, con el sistema operativo Android) y con fabricantes chinos como Xiaomi, que compiten agresivamente en precio en mercados emergentes. El propio 10-K de Apple reconoce que la compañía tiene 'una participación de mercado minoritaria' en el mercado global de smartphones, lo que confirma que no es el líder por volumen de unidades, aunque sí suele serlo en ingresos y utilidades del segmento premium.",
+      "source_name": "Apple Inc. - Form 10-K año fiscal 2026 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/0000320193/000032019326000026/aapl-20260926.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Computadoras personales (PC)",
+      "rivals": ["Microsoft (ecosistema Windows)", "Dell", "HP"],
+      "note": "En computadoras personales, Apple con su Mac compite contra todo el ecosistema de fabricantes que usan Windows de Microsoft (Dell, HP, Lenovo, entre otros). Apple suele diferenciarse por el control total de hardware y software propio (como con sus chips de la serie M), mientras que sus competidores dependen de procesadores de terceros como Intel o AMD en la mayoría de los casos.",
+      "source_name": "Apple Inc. - Form 10-K año fiscal 2026 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/0000320193/000032019326000026/aapl-20260926.htm",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos de iPhone",
+        "finding": "Los ingresos del iPhone crecieron de 209,586 millones de dólares en el año fiscal 2025 a 254,098 millones en el año fiscal 2026, un aumento de aproximadamente 21%. Esto muestra que, pese a ser un producto maduro y de varios años en el mercado, el iPhone sigue siendo capaz de generar crecimiento significativo, impulsado en gran medida por ciclos de actualización de modelos.",
+        "figure_note": "209,586 millones de dólares (2025) a 254,098 millones de dólares (2026), +21.3%.",
+        "source_document_date": "2026-11-03",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento de ingresos de Servicios",
+        "finding": "Los ingresos de Servicios crecieron de 109,158 millones de dólares en el año fiscal 2025 a 123,301 millones en el año fiscal 2026, un aumento de 13%. Este crecimiento es más estable año tras año que el de hardware, consistente con la naturaleza más recurrente (suscripciones, comisiones continuas) de este tipo de ingreso frente al ciclo de lanzamiento de productos físicos.",
+        "figure_note": "109,158 millones de dólares (2025) a 123,301 millones de dólares (2026), +13%.",
+        "source_document_date": "2026-11-03",
+        "source_accessed_at": "2026-11-20",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Samsung",
+      "evidence": "Ambas compañías dominan el segmento premium de smartphones a nivel global, pero con modelos de negocio distintos: Apple integra hardware, software y servicios de forma cerrada (iOS exclusivo de sus dispositivos), mientras que Samsung fabrica hardware sobre el sistema operativo Android de Google, compartido con muchos otros fabricantes. No se encontró en esta investigación una comparación directa y verificada de participación de mercado exacta entre ambas para el año 2026.",
+      "caveat": "Esta es una observación direccional sobre los modelos de negocio, no una comparación cuantitativa verificada de participación de mercado o rentabilidad entre Apple y Samsung en este periodo específico.",
+      "source_name": "Apple Inc. - Form 10-K año fiscal 2026 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/0000320193/000032019326000026/aapl-20260926.htm",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La Ley de Mercados Digitales (DMA) de la Unión Europea está forzando a las grandes plataformas tecnológicas -incluyendo Apple- a abrir sus ecosistemas cerrados: permitir tiendas de apps alternativas, formas de pago fuera de la app, y reducir las restricciones de 'anti-steering' que antes impedían a los desarrolladores dirigir a los usuarios a pagar por fuera del App Store.",
+      "what_it_means": "Los reguladores, sobre todo en Europa, están cuestionando directamente el modelo de negocio de comisiones del App Store que ha sido una parte importante del crecimiento de Servicios en toda la industria de plataformas móviles, no solo para Apple sino también para Google con Android.",
+      "effect_on_company": "Apple ya fue multada con 500 millones de euros en abril de 2025 por la Comisión Europea por sus reglas de anti-steering, y ha tenido que modificar varias veces su estructura de comisiones del App Store en Europa durante 2025 y 2026 (introduciendo niveles de comisión de 5% y 13% según el tipo de servicio usado). Esto podría reducir, al menos en Europa, el margen que Apple captura de su negocio de Servicios, aunque no se cuantificó en esta investigación el impacto en dólares sobre los ingresos globales de Servicios.",
+      "is_prediction": false,
+      "source_name": "Cobertura periodística especializada (MacRumors) sobre la multa de la Comisión Europea a Apple bajo la DMA, abril 2025, y cambios posteriores al App Store en 2025-2026",
+      "confidence": "media"
+    },
+    {
+      "change": "Toda la industria de hardware tecnológico de consumo está invirtiendo fuertemente en infraestructura de inteligencia artificial, incluyendo funciones de IA integradas directamente en los dispositivos.",
+      "what_it_means": "Los fabricantes de smartphones, computadoras y dispositivos conectados compiten cada vez más por ofrecer funciones de inteligencia artificial diferenciadas (asistentes, generación de contenido, procesamiento en el dispositivo) como un nuevo motivo para que los usuarios actualicen su hardware, además de las mejoras tradicionales de cámara, pantalla o batería.",
+      "effect_on_company": "Apple aumentó su gasto en investigación y desarrollo 32% en el año fiscal 2026, hasta 45,765 millones de dólares, citando explícitamente infraestructura de inteligencia artificial como uno de los motores principales de ese incremento. El propio 10-K de Apple también identifica como riesgo de la industria el 'fracaso en desarrollar, desplegar o diferenciar capacidades de inteligencia artificial' de forma exitosa frente a competidores.",
+      "is_prediction": false,
+      "source_name": "Apple Inc. - Form 10-K año fiscal 2026 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/0000320193/000032019326000026/aapl-20260926.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Posible escasez creciente de componentes de memoria y almacenamiento (chips) a nivel de toda la industria de hardware electrónico, impulsada en parte por la demanda de infraestructura de inteligencia artificial que compite por la misma capacidad de fabricación de chips.",
+      "what_it_means": "Si la capacidad mundial de fabricación de memoria y almacenamiento no crece al mismo ritmo que la demanda -tanto de dispositivos de consumo como de centros de datos de IA-, los fabricantes de hardware como Apple podrían enfrentar mayores costos de componentes o restricciones de suministro.",
+      "effect_on_company": "El propio 10-K de Apple advierte explícitamente que espera que la escasez de memoria y almacenamiento 'se intensifique', lo cual es una afirmación hacia el futuro hecha por la propia compañía, no solo una observación externa sobre el pasado.",
+      "is_prediction": true,
+      "source_name": "Apple Inc. - Form 10-K año fiscal 2026 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/0000320193/000032019326000026/aapl-20260926.htm",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Si la Comisión Europea acepta los cambios más recientes de Apple al App Store bajo la DMA, o si impone sanciones adicionales.",
+    "El ritmo de crecimiento de ingresos de Servicios frente a hardware en los próximos trimestres, como indicador de qué tan recurrente se vuelve el negocio de Apple.",
+    "Si la escasez de memoria y almacenamiento que el propio 10-K anticipa se materializa y afecta costos o disponibilidad de producto en los próximos lanzamientos."
+  ]
+}
