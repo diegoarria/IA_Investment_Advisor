@@ -85,7 +85,18 @@ export default function RadarConocerLiderazgoPage({ params }: { params: Promise<
             basePath="/subvaluadas/radar"
           />
         )}
-        {data && !isFullDiagnostic(data) && <DegradedTickerCard data={data} ticker={ticker} />}
+        {/* A "degraded-but-successful" diagnostic (no valuation computed) must
+            not hide real published leadership content either — same P0
+            availability principle as the reject-case branch above, just for
+            the other way a diagnostic can come back incomplete. */}
+        {data && !isFullDiagnostic(data) && !!leadership && (
+          <RadarEditorialOnlyFallback
+            ticker={ticker}
+            diagnosticErrorNote={`No encontramos una ficha financiera completa para ${ticker} en este momento.`}
+            leadership={leadership}
+          />
+        )}
+        {data && !isFullDiagnostic(data) && !leadership && <DegradedTickerCard data={data} ticker={ticker} />}
       </div>
     </RadarPremiumGate>
   );

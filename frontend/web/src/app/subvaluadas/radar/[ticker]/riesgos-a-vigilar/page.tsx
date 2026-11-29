@@ -85,7 +85,18 @@ export default function RadarVigilarRiesgosPage({ params }: { params: Promise<{ 
         {data && isFullDiagnostic(data) && (
           <VigilarRiesgosPreview data={data} editorial={editorial} basePath="/subvaluadas/radar" />
         )}
-        {data && !isFullDiagnostic(data) && <DegradedTickerCard data={data} ticker={ticker} />}
+        {/* A "degraded-but-successful" diagnostic (no valuation computed) must
+            not hide real published editorial content either — same P0
+            availability principle as the reject-case branch above, just for
+            the other way a diagnostic can come back incomplete. */}
+        {data && !isFullDiagnostic(data) && hasFallbackContent && (
+          <RadarEditorialOnlyFallback
+            ticker={ticker}
+            diagnosticErrorNote={`No encontramos una ficha financiera completa para ${ticker} en este momento.`}
+            editorial={editorial}
+          />
+        )}
+        {data && !isFullDiagnostic(data) && !hasFallbackContent && <DegradedTickerCard data={data} ticker={ticker} />}
       </div>
     </RadarPremiumGate>
   );

@@ -77,6 +77,18 @@ function rejectDiagnostic() {
   diagnosticMock.mockRejectedValue(new Error("network error"));
 }
 
+// BABA, 2026-11-30: a diagnostic call that SUCCEEDS but comes back degraded
+// (no valuation computed for this ticker) is a different failure mode from
+// a rejected promise — isFullDiagnostic(data) is false, so these pages used
+// to fall straight into DegradedTickerCard, which explicitly says editorial
+// content isn't available without a full ficha. That's wrong once a ticker
+// has real published editorial content (confirmed live for BABA, part of
+// Lote 1) — same P0 principle as the reject-case tests above, just for the
+// other way a diagnostic can come back incomplete.
+function degradeDiagnostic() {
+  diagnosticMock.mockResolvedValue({ data: { dataAvailability: "unavailable" } });
+}
+
 const REAL_EDITORIAL = {
   business_model_summary: "McDonald's opera y da franquicias de restaurantes de comida rápida.",
   moat: [],
@@ -136,5 +148,56 @@ describe("Radar editorial-only phases — financial diagnostic fails, editorial 
     render(<RadarResumenPage params={syncParams("MCD")} />);
     await waitFor(() => expect(screen.getByText(/No se pudo cargar el diagnóstico financiero real/)).toBeInTheDocument());
     expect(screen.queryByText(/Todavía no hay contenido disponible/)).not.toBeInTheDocument();
+  });
+});
+
+describe("Radar editorial-only phases — financial diagnostic succeeds but is degraded (no valuation), editorial still renders", () => {
+  it("Resumen (page.tsx): shows editorial content instead of DegradedTickerCard's 'sin contenido editorial' message", async () => {
+    degradeDiagnostic();
+    renderPage(RadarResumenPage, { ...REAL_EDITORIAL, leadership: null, industry: null });
+    await waitFor(() => expect(screen.getByText(/McDonald's opera/)).toBeInTheDocument());
+    expect(screen.queryByText(/no disponible sin una ficha financiera completa/)).not.toBeInTheDocument();
+  });
+
+  it("Entender el negocio: shows editorial content when diagnostic is degraded", async () => {
+    degradeDiagnostic();
+    renderPage(RadarEntenderNegocioPage, REAL_EDITORIAL);
+    await waitFor(() => expect(screen.getByText(/McDonald's opera/)).toBeInTheDocument());
+  });
+
+  it("Riesgos a vigilar: shows editorial content when diagnostic is degraded", async () => {
+    degradeDiagnostic();
+    renderPage(RadarVigilarRiesgosPage, REAL_EDITORIAL);
+    await waitFor(() => expect(screen.getByText(/Presión de competidores regionales/)).toBeInTheDocument());
+  });
+
+  it("Construir tesis: shows editorial content when diagnostic is degraded", async () => {
+    degradeDiagnostic();
+    renderPage(RadarConstruirTesisPage, REAL_EDITORIAL);
+    await waitFor(() => expect(screen.getByText(/Presión de competidores regionales/)).toBeInTheDocument());
+  });
+
+  it("Conocer liderazgo: shows CEO content when diagnostic is degraded", async () => {
+    degradeDiagnostic();
+    renderPage(RadarConocerLiderazgoPage, {
+      leadership: { ceo: { name: "Chris Kempczinski", role_explanation: "CEO desde 2019." } },
+    });
+    await waitFor(() => expect(screen.getByText("Chris Kempczinski")).toBeInTheDocument());
+  });
+
+  it("Entender la industria: shows competitor content when diagnostic is degraded", async () => {
+    degradeDiagnostic();
+    renderPage(RadarEntenderIndustriaPage, {
+      industry: { competitors: [{ segment: "Comida rápida", rivals: ["Burger King", "Wendy's"], note: "", source_name: "", confidence: "alta" }] },
+    });
+    await waitFor(() => expect(screen.getByText(/Burger King, Wendy's/)).toBeInTheDocument());
+  });
+
+  it("both degraded and no editorial content: falls back to DegradedTickerCard, never fabricated content (Resumen)", async () => {
+    degradeDiagnostic();
+    qualitativeMock.mockResolvedValue({ data: null });
+    render(<RadarResumenPage params={syncParams("MCD")} />);
+    await waitFor(() => expect(screen.getByText(/Sin valoración disponible/)).toBeInTheDocument());
+    expect(screen.queryByText(/No encontramos una ficha financiera completa/)).not.toBeInTheDocument();
   });
 });

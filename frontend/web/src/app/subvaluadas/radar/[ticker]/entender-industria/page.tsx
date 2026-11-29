@@ -85,7 +85,18 @@ export default function RadarEntenderIndustriaPage({ params }: { params: Promise
             basePath="/subvaluadas/radar"
           />
         )}
-        {data && !isFullDiagnostic(data) && <DegradedTickerCard data={data} ticker={ticker} />}
+        {/* A "degraded-but-successful" diagnostic (no valuation computed) must
+            not hide real published industry content either — same P0
+            availability principle as the reject-case branch above, just for
+            the other way a diagnostic can come back incomplete. */}
+        {data && !isFullDiagnostic(data) && !!industry && (
+          <RadarEditorialOnlyFallback
+            ticker={ticker}
+            diagnosticErrorNote={`No encontramos una ficha financiera completa para ${ticker} en este momento.`}
+            industry={industry}
+          />
+        )}
+        {data && !isFullDiagnostic(data) && !industry && <DegradedTickerCard data={data} ticker={ticker} />}
       </div>
     </RadarPremiumGate>
   );
