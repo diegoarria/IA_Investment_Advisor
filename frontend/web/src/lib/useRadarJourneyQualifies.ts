@@ -2,10 +2,17 @@
 
 // Decides whether a ticker qualifies for the real production 7-phase
 // "Nuvos Radar" journey (replacing the single financial-diagnostic screen)
-// — Premium AND a published, complete qualitative-content row exists.
-// Live, not a static allowlist: as more tickers get published this check
-// naturally includes them with no code change (Diego's own instruction,
-// 2026-11-26).
+// — a published, complete qualitative-content row exists. Live, not a
+// static allowlist: as more tickers get published this check naturally
+// includes them with no code change (Diego's own instruction, 2026-11-26).
+//
+// Open to EVERYONE — Premium, Free, trial, guests — with no tier gate at
+// all. Diego, 2026-11-29: "NECESITO QUE ABRA AHORA PARA TODOS, PREMIUM,
+// FREE, GUESTS, LO QUE SEA, PARA TODOS, SIN ERRORES, SIN BUGS... ABRE
+// SIEMPRE SIEMPRE SIEMPRE SI O SI." The qualitative-content endpoint this
+// hook calls was already public (see RadarPremiumGate's own history), so
+// there was never a server-side reason for a tier gate here — it was a
+// deliberate client choice for a controlled launch, now explicitly lifted.
 //
 // "Complete" here means the one field every phase actually depends on to
 // render anything meaningful — business_model_summary. moat/risks/
@@ -19,11 +26,8 @@
 
 import { useEffect, useState } from "react";
 import { qualitativeContentApi } from "@/lib/api";
-import { useSubscriptionStore, hasPremiumAccess } from "@/lib/store";
 
 export function useRadarJourneyQualifies(ticker: string | null): boolean {
-  const sub = useSubscriptionStore();
-  const isPremium = hasPremiumAccess(sub);
   const [hasContent, setHasContent] = useState(false);
 
   useEffect(() => {
@@ -45,5 +49,5 @@ export function useRadarJourneyQualifies(ticker: string | null): boolean {
     };
   }, [ticker]);
 
-  return isPremium && hasContent;
+  return hasContent;
 }
