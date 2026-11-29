@@ -38,9 +38,24 @@ class QualitativeContentResponse(BaseModel):
 
     `leadership`/`industry` (migration 126, both nullable) are `None`
     for any ticker without that research yet — honest absence, never an
-    empty object standing in for "researched but empty"."""
+    empty object standing in for "researched but empty".
+
+    The 7 summary fields (migration 128) — business_model_summary_en,
+    sells_summary[_en], customers_summary[_en], moat_summary[_en]) — are
+    all `str | None = None` for the same reason: every row published
+    before migration 128 simply has none of them, and FastAPI's own
+    response_model would otherwise silently strip them from the JSON even
+    once the underlying row carries real values (that silent-drop was the
+    actual bug this field addition fixes)."""
     ticker: str
     business_model_summary: str | None
+    business_model_summary_en: str | None = None
+    sells_summary: str | None = None
+    sells_summary_en: str | None = None
+    customers_summary: str | None = None
+    customers_summary_en: str | None = None
+    moat_summary: str | None = None
+    moat_summary_en: str | None = None
     moat: list[dict]
     risks: list[dict]
     leadership: dict | None = None
@@ -56,6 +71,13 @@ class DraftRequest(BaseModel):
     updated_by: str  # human email, or "ai_draft:<model-id>" for an AI-generated draft
     leadership: dict | None = None
     industry: dict | None = None
+    business_model_summary_en: str | None = None
+    sells_summary: str | None = None
+    sells_summary_en: str | None = None
+    customers_summary: str | None = None
+    customers_summary_en: str | None = None
+    moat_summary: str | None = None
+    moat_summary_en: str | None = None
 
 
 class VersionActionRequest(BaseModel):
@@ -88,6 +110,13 @@ async def get_latest_for_admin(ticker: str, user: dict = Depends(get_current_use
         "review_status": row.get("review_status"),
         "is_current": row.get("is_current"),
         "business_model_summary": row.get("business_model_summary"),
+        "business_model_summary_en": row.get("business_model_summary_en"),
+        "sells_summary": row.get("sells_summary"),
+        "sells_summary_en": row.get("sells_summary_en"),
+        "customers_summary": row.get("customers_summary"),
+        "customers_summary_en": row.get("customers_summary_en"),
+        "moat_summary": row.get("moat_summary"),
+        "moat_summary_en": row.get("moat_summary_en"),
         "moat": row.get("moat") or [],
         "risks": row.get("risks") or [],
         "leadership": row.get("leadership"),
@@ -104,6 +133,9 @@ async def create_draft(payload: DraftRequest, user: dict = Depends(get_current_u
         row = await qcs.create_draft(
             payload.ticker, payload.business_model_summary, payload.moat, payload.risks, payload.updated_by,
             payload.leadership, payload.industry,
+            payload.business_model_summary_en, payload.sells_summary, payload.sells_summary_en,
+            payload.customers_summary, payload.customers_summary_en,
+            payload.moat_summary, payload.moat_summary_en,
         )
     except qcs.QualitativeContentError as exc:
         raise HTTPException(status_code=400, detail=str(exc))

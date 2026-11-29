@@ -1,0 +1,140 @@
+import "@testing-library/jest-dom/vitest";
+import type { ReactElement } from "react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
+
+// These 6 pages unwrap their `params` prop with React's `use()`, which
+// suspends on a real Promise until it settles on a later microtask — fine
+// in the real app (Next.js resolves `params` long before the component
+// mounts), but awkward to flush deterministically under RTL/jsdom without
+// extra `act()` gymnastics. Since every test here only ever needs a single,
+// already-known ticker, `use()` is overridden (for this test file only) to
+// read a pre-computed value synchronously when given one of our own
+// `syncParams(...)` objects, and to fall back to the real implementation
+// otherwise — the pages under test are otherwise completely unmodified.
+vi.mock("react", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("react")>();
+  return {
+    ...actual,
+    use: <T,>(thenable: unknown): T => {
+      if (thenable && typeof thenable === "object" && "__syncValue" in thenable) {
+        return (thenable as { __syncValue: T }).__syncValue;
+      }
+      return actual.use(thenable as Parameters<typeof actual.use>[0]) as T;
+    },
+  };
+});
+
+function syncParams(ticker: string): Promise<{ ticker: string }> {
+  return { __syncValue: { ticker }, then: () => {} } as unknown as Promise<{ ticker: string }>;
+}
+
+// P0 availability regression suite — Etapa B, 2026-11-30: "Si falla el
+// diagnóstico financiero, el contenido editorial debe seguir apareciendo
+// normalmente. No dejes que un error financiero bloquee la pantalla
+// completa." Covers the 6 purely-editorial phase pages. entender-finanzas/
+// entender-valuacion are deliberately NOT covered here — they have no
+// editorial dependency and were not touched by this change.
+
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ replace: vi.fn(), push: vi.fn() }),
+  usePathname: () => "/subvaluadas/radar/MCD",
+}));
+vi.mock("@/components/AppSidebar", () => ({ default: () => <div data-testid="app-sidebar" /> }));
+vi.mock("@/components/MarketTickerBar", () => ({ default: () => <div data-testid="market-ticker-bar" /> }));
+vi.mock("@/lib/store", () => ({
+  isGuestUser: () => false,
+  getGuestId: () => "guest-1",
+  useAuthStore: { getState: () => ({ userId: "u1", authRestoring: false }) },
+}));
+vi.mock("react-i18next", () => ({ useTranslation: () => ({ i18n: { language: "es" } }) }));
+
+const diagnosticMock = vi.fn();
+const qualitativeMock = vi.fn();
+const searchTickersMock = vi.fn().mockResolvedValue({ data: { results: [] } });
+vi.mock("@/lib/api", () => ({
+  screenerApi: {
+    companyDiagnostic: (...args: unknown[]) => diagnosticMock(...args),
+    companyDiagnosticPublic: (...args: unknown[]) => diagnosticMock(...args),
+  },
+  qualitativeContentApi: { get: (...args: unknown[]) => qualitativeMock(...args) },
+  market: { searchTickers: (...args: unknown[]) => searchTickersMock(...args) },
+}));
+
+import RadarResumenPage from "./[ticker]/page";
+import RadarEntenderNegocioPage from "./[ticker]/entender-negocio/page";
+import RadarConocerLiderazgoPage from "./[ticker]/conocer-liderazgo/page";
+import RadarEntenderIndustriaPage from "./[ticker]/entender-industria/page";
+import RadarVigilarRiesgosPage from "./[ticker]/riesgos-a-vigilar/page";
+import RadarConstruirTesisPage from "./[ticker]/construir-tesis/page";
+
+afterEach(() => {
+  cleanup();
+  vi.clearAllMocks();
+});
+
+function rejectDiagnostic() {
+  diagnosticMock.mockRejectedValue(new Error("network error"));
+}
+
+const REAL_EDITORIAL = {
+  business_model_summary: "McDonald's opera y da franquicias de restaurantes de comida rápida.",
+  moat: [],
+  risks: [{ category: "competencia", fact_type: "hecho", explanation: "Presión de competidores regionales.", evidence: "", watch_indicator: "", uncertainty: "", source_name: "", source_document_date: null, source_accessed_at: null, confidence: "alta" }],
+};
+
+function renderPage(Page: (props: { params: Promise<{ ticker: string }> }) => ReactElement, body: unknown) {
+  qualitativeMock.mockResolvedValue({ data: body });
+  render(<Page params={syncParams("MCD")} />);
+}
+
+describe("Radar editorial-only phases — financial diagnostic fails, editorial still renders", () => {
+  it("Resumen (page.tsx): shows editorial content, not a blank error screen", async () => {
+    rejectDiagnostic();
+    renderPage(RadarResumenPage, { ...REAL_EDITORIAL, leadership: null, industry: null });
+    await waitFor(() => expect(screen.getByText(/McDonald's opera/)).toBeInTheDocument());
+    expect(screen.getByText(/No se pudo cargar el diagnóstico financiero real/)).toBeInTheDocument();
+  });
+
+  it("Entender el negocio: shows editorial content when financial diagnostic fails", async () => {
+    rejectDiagnostic();
+    renderPage(RadarEntenderNegocioPage, REAL_EDITORIAL);
+    await waitFor(() => expect(screen.getByText(/McDonald's opera/)).toBeInTheDocument());
+  });
+
+  it("Riesgos a vigilar: shows editorial content when financial diagnostic fails", async () => {
+    rejectDiagnostic();
+    renderPage(RadarVigilarRiesgosPage, REAL_EDITORIAL);
+    await waitFor(() => expect(screen.getByText(/Presión de competidores regionales/)).toBeInTheDocument());
+  });
+
+  it("Construir tesis: shows editorial content when financial diagnostic fails", async () => {
+    rejectDiagnostic();
+    renderPage(RadarConstruirTesisPage, REAL_EDITORIAL);
+    await waitFor(() => expect(screen.getByText(/Presión de competidores regionales/)).toBeInTheDocument());
+  });
+
+  it("Conocer liderazgo: shows CEO content when financial diagnostic fails", async () => {
+    rejectDiagnostic();
+    renderPage(RadarConocerLiderazgoPage, {
+      leadership: { ceo: { name: "Chris Kempczinski", role_explanation: "CEO desde 2019." } },
+    });
+    await waitFor(() => expect(screen.getByText("Chris Kempczinski")).toBeInTheDocument());
+  });
+
+  it("Entender la industria: shows competitor content when financial diagnostic fails", async () => {
+    rejectDiagnostic();
+    renderPage(RadarEntenderIndustriaPage, {
+      industry: { competitors: [{ segment: "Comida rápida", rivals: ["Burger King", "Wendy's"], note: "", source_name: "", confidence: "alta" }] },
+    });
+    await waitFor(() => expect(screen.getByText(/Burger King, Wendy's/)).toBeInTheDocument());
+  });
+
+  it("both calls fail: shows only the plain error, never fabricated content (Resumen)", async () => {
+    rejectDiagnostic();
+    qualitativeMock.mockRejectedValue(new Error("network error"));
+    render(<RadarResumenPage params={syncParams("MCD")} />);
+    await waitFor(() => expect(screen.getByText(/No se pudo cargar el diagnóstico financiero real/)).toBeInTheDocument());
+    expect(screen.queryByText(/Todavía no hay contenido disponible/)).not.toBeInTheDocument();
+  });
+});

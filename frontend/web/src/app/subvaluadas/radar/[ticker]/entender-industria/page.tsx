@@ -11,6 +11,7 @@ import { screenerApi, qualitativeContentApi } from "@/lib/api";
 import { isFullDiagnostic, type CompanyDiagnosticData } from "@/lib/types/companyDiagnostic";
 import { EntenderIndustriaPreview } from "@/components/subvaluadas/EntenderIndustriaPreview";
 import { DegradedTickerCard } from "@/components/subvaluadas/DegradedTickerCard";
+import { RadarEditorialOnlyFallback } from "@/components/subvaluadas/RadarEditorialOnlyFallback";
 import { RadarPremiumGate } from "@/components/subvaluadas/RadarPremiumGate";
 import { isGuestUser, getGuestId, useAuthStore } from "@/lib/store";
 
@@ -23,12 +24,14 @@ export default function RadarEntenderIndustriaPage({ params }: { params: Promise
   const [data, setData] = useState<CompanyDiagnosticData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [industry, setIndustry] = useState<unknown | null>(null);
+  const [contentLoading, setContentLoading] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
     setData(null);
     setError(null);
     setIndustry(null);
+    setContentLoading(true);
 
     const diagReq = shouldUsePublicApi()
       ? screenerApi.companyDiagnosticPublic(ticker, getGuestId(), i18n.language)
@@ -48,7 +51,8 @@ export default function RadarEntenderIndustriaPage({ params }: { params: Promise
         const body = res.data as { industry?: unknown } | null;
         if (body?.industry) setIndustry(body.industry);
       })
-      .catch(() => { /* ignore */ });
+      .catch(() => { /* ignore */ })
+      .finally(() => { if (!cancelled) setContentLoading(false); });
 
     return () => {
       cancelled = true;
@@ -58,7 +62,17 @@ export default function RadarEntenderIndustriaPage({ params }: { params: Promise
   return (
     <RadarPremiumGate ticker={ticker}>
       <div className="px-4 py-8">
-        {error && <p className="text-center text-sm" style={{ color: "#ef4444" }}>{error}</p>}
+        {!data && error && contentLoading && (
+          <div className="flex justify-center py-20">
+            <Loader2 className="w-6 h-6 animate-spin" style={{ color: "var(--muted)" }} />
+          </div>
+        )}
+        {!data && error && !contentLoading && !!industry && (
+          <RadarEditorialOnlyFallback ticker={ticker} diagnosticErrorNote={error} industry={industry} />
+        )}
+        {!data && error && !contentLoading && !industry && (
+          <p className="text-center text-sm" style={{ color: "#ef4444" }}>{error}</p>
+        )}
         {!data && !error && (
           <div className="flex justify-center py-20">
             <Loader2 className="w-6 h-6 animate-spin" style={{ color: "var(--muted)" }} />

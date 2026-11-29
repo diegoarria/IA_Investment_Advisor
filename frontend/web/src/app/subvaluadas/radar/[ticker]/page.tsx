@@ -14,7 +14,9 @@ import { screenerApi, qualitativeContentApi } from "@/lib/api";
 import { isFullDiagnostic, type CompanyDiagnosticData } from "@/lib/types/companyDiagnostic";
 import { ResumenPreview, type QualitativeContentDraft } from "@/components/subvaluadas/ResumenPreview";
 import { DegradedTickerCard } from "@/components/subvaluadas/DegradedTickerCard";
+import { RadarEditorialOnlyFallback, hasEditorialContent } from "@/components/subvaluadas/RadarEditorialOnlyFallback";
 import { RadarPremiumGate } from "@/components/subvaluadas/RadarPremiumGate";
+import { mapQualitativeContentToEditorial } from "@/lib/mapQualitativeContentToEditorial";
 import { isGuestUser, getGuestId, useAuthStore } from "@/lib/store";
 
 const shouldUsePublicApi = () => isGuestUser() || !useAuthStore.getState().userId;
@@ -28,6 +30,7 @@ export default function RadarResumenPage({ params }: { params: Promise<{ ticker:
   const [editorial, setEditorial] = useState<QualitativeContentDraft | null>(null);
   const [leadership, setLeadership] = useState<unknown | null>(null);
   const [industry, setIndustry] = useState<unknown | null>(null);
+  const [contentLoading, setContentLoading] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
@@ -36,6 +39,7 @@ export default function RadarResumenPage({ params }: { params: Promise<{ ticker:
     setEditorial(null);
     setLeadership(null);
     setIndustry(null);
+    setContentLoading(true);
 
     const diagReq = shouldUsePublicApi()
       ? screenerApi.companyDiagnosticPublic(ticker, getGuestId(), i18n.language)
@@ -52,31 +56,45 @@ export default function RadarResumenPage({ params }: { params: Promise<{ ticker:
       .get(ticker)
       .then((res) => {
         if (cancelled) return;
-        const body = res.data as { business_model_summary?: string; moat?: unknown[]; risks?: unknown[]; leadership?: unknown; industry?: unknown } | null;
-        if (body) {
-          setEditorial({
-            ticker,
-            review_status: "published",
-            is_current: true,
-            business_model_summary: body.business_model_summary ?? "",
-            moat: (body.moat ?? []) as QualitativeContentDraft["moat"],
-            risks: (body.risks ?? []) as QualitativeContentDraft["risks"],
-          });
-          if (body.leadership) setLeadership(body.leadership);
-          if (body.industry) setIndustry(body.industry);
-        }
+        const body = res.data as { leadership?: unknown; industry?: unknown } | null;
+        const editorial = mapQualitativeContentToEditorial(ticker, res.data);
+        if (editorial) setEditorial(editorial);
+        if (body?.leadership) setLeadership(body.leadership);
+        if (body?.industry) setIndustry(body.industry);
       })
-      .catch(() => { /* editorial read failure never blocks the financial ficha */ });
+      .catch(() => { /* editorial read failure never blocks the financial ficha */ })
+      .finally(() => { if (!cancelled) setContentLoading(false); });
 
     return () => {
       cancelled = true;
     };
   }, [ticker, i18n.language]);
 
+  // The financial-diagnostic call failing must never hide editorial
+  // content that loaded successfully in parallel — see
+  // RadarEditorialOnlyFallback's own doc comment (Etapa B, 2026-11-30).
+  const hasFallbackContent = hasEditorialContent(editorial) || !!leadership || !!industry;
+
   return (
     <RadarPremiumGate ticker={ticker}>
       <div className="px-4 py-8">
-        {error && <p className="text-center text-sm" style={{ color: "#ef4444" }}>{error}</p>}
+        {!data && error && contentLoading && (
+          <div className="flex justify-center py-20">
+            <Loader2 className="w-6 h-6 animate-spin" style={{ color: "var(--muted)" }} />
+          </div>
+        )}
+        {!data && error && !contentLoading && hasFallbackContent && (
+          <RadarEditorialOnlyFallback
+            ticker={ticker}
+            diagnosticErrorNote={error}
+            editorial={editorial}
+            leadership={leadership}
+            industry={industry}
+          />
+        )}
+        {!data && error && !contentLoading && !hasFallbackContent && (
+          <p className="text-center text-sm" style={{ color: "#ef4444" }}>{error}</p>
+        )}
         {!data && !error && (
           <div className="flex justify-center py-20">
             <Loader2 className="w-6 h-6 animate-spin" style={{ color: "var(--muted)" }} />

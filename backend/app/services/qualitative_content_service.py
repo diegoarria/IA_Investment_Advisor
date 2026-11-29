@@ -251,6 +251,13 @@ def validate_qualitative_entries(
     risks: list[dict],
     leadership: dict | None = None,
     industry: dict | None = None,
+    business_model_summary_en: str | None = None,
+    sells_summary: str | None = None,
+    sells_summary_en: str | None = None,
+    customers_summary: str | None = None,
+    customers_summary_en: str | None = None,
+    moat_summary: str | None = None,
+    moat_summary_en: str | None = None,
 ) -> list[str]:
     """Structural/formal validation only — required fields, enum values,
     evidence for material claims, no invented-looking dates, no
@@ -261,7 +268,16 @@ def validate_qualitative_entries(
     only when present — unlike moat/risks, they're genuinely optional:
     a ticker can have real moat/risk content with no leadership/industry
     research yet, same "null means honestly absent" discipline the
-    columns themselves use."""
+    columns themselves use.
+
+    The 7 summary fields (migration 128, carrying the ~80-ticker catalog's
+    full ES/EN prose — business_model_summary_en, sells_summary[_en],
+    customers_summary[_en], moat_summary[_en]) get the exact same
+    treatment business_model_summary already has: free-form prose, no
+    length/shape rule invented, only the same prescriptive-language denylist
+    check. Same "optional, honestly absent as None" discipline as
+    leadership/industry — a ticker can be fully valid with any subset of
+    these present."""
     errors: list[str] = []
     if not isinstance(moat, list) or not moat:
         errors.append("moat debe ser una lista no vacía")
@@ -271,6 +287,17 @@ def validate_qualitative_entries(
         risks = risks if isinstance(risks, list) else []
     if _contains_prescriptive_language(business_model_summary):
         errors.append("business_model_summary contiene lenguaje prescriptivo de compra/venta")
+    for field_name, value in (
+        ("business_model_summary_en", business_model_summary_en),
+        ("sells_summary", sells_summary),
+        ("sells_summary_en", sells_summary_en),
+        ("customers_summary", customers_summary),
+        ("customers_summary_en", customers_summary_en),
+        ("moat_summary", moat_summary),
+        ("moat_summary_en", moat_summary_en),
+    ):
+        if _contains_prescriptive_language(value):
+            errors.append(f"{field_name} contiene lenguaje prescriptivo de compra/venta")
     for i, entry in enumerate(moat):
         errors.extend(_validate_moat_entry(entry, i))
     for i, entry in enumerate(risks):
@@ -287,10 +314,21 @@ def _row_to_response(row: dict) -> dict:
     `leadership`/`industry` (migration 126) are passed through as-is —
     `None` for any row that predates these columns or simply has no such
     research yet, never defaulted to `{}` (which would look like "empty
-    but researched" rather than "not researched")."""
+    but researched" rather than "not researched"). The 7 summary fields
+    (migration 128) get the exact same treatment via plain `.get()` — a
+    row that predates those columns (every real row today) simply reads
+    None for each, same honest-absence discipline, no special-casing
+    needed here."""
     return {
         "ticker": row.get("ticker"),
         "business_model_summary": row.get("business_model_summary"),
+        "business_model_summary_en": row.get("business_model_summary_en"),
+        "sells_summary": row.get("sells_summary"),
+        "sells_summary_en": row.get("sells_summary_en"),
+        "customers_summary": row.get("customers_summary"),
+        "customers_summary_en": row.get("customers_summary_en"),
+        "moat_summary": row.get("moat_summary"),
+        "moat_summary_en": row.get("moat_summary_en"),
         "moat": row.get("moat") or [],
         "risks": row.get("risks") or [],
         "leadership": row.get("leadership"),
@@ -322,7 +360,11 @@ async def get_published_qualitative_content(ticker: str) -> dict | None:
         db = get_supabase()
         result = await run_query(
             db.table("company_qualitative_content")
-            .select("ticker,business_model_summary,moat,risks,leadership,industry,last_updated_at")
+            .select(
+                "ticker,business_model_summary,business_model_summary_en,"
+                "sells_summary,sells_summary_en,customers_summary,customers_summary_en,"
+                "moat_summary,moat_summary_en,moat,risks,leadership,industry,last_updated_at"
+            )
             .eq("ticker", ticker)
             .eq("review_status", "published")
             .eq("is_current", True)
@@ -360,7 +402,12 @@ async def get_latest_version_for_admin(ticker: str) -> dict | None:
     db = get_fresh_supabase()
     result = await run_query(
         db.table("company_qualitative_content")
-        .select("ticker,version,review_status,is_current,business_model_summary,moat,risks,leadership,industry,last_updated_at,updated_by")
+        .select(
+            "ticker,version,review_status,is_current,business_model_summary,"
+            "business_model_summary_en,sells_summary,sells_summary_en,"
+            "customers_summary,customers_summary_en,moat_summary,moat_summary_en,"
+            "moat,risks,leadership,industry,last_updated_at,updated_by"
+        )
         .eq("ticker", ticker)
         .order("version", desc=True)
         .limit(1)
@@ -379,6 +426,13 @@ async def create_draft(
     updated_by: str,
     leadership: dict | None = None,
     industry: dict | None = None,
+    business_model_summary_en: str | None = None,
+    sells_summary: str | None = None,
+    sells_summary_en: str | None = None,
+    customers_summary: str | None = None,
+    customers_summary_en: str | None = None,
+    moat_summary: str | None = None,
+    moat_summary_en: str | None = None,
 ) -> dict:
     """Insert a new draft row. is_current is left at its column default
     (FALSE, migration 125) — never set TRUE here, drafts are never live.
@@ -389,10 +443,20 @@ async def create_draft(
     `leadership`/`industry` (migration 126) are optional and default to
     None — a draft can have real moat/risk content with no leadership/
     industry research yet; this mirrors the honest-absence discipline
-    those two columns already use everywhere else."""
+    those two columns already use everywhere else.
+
+    The 7 summary fields (migration 128) follow the exact same discipline:
+    all optional, default None, independently present/absent of each
+    other and of everything else on the row — the ~80-ticker catalog's
+    full ES/EN prose, with no new requirement imposed on top of what
+    business_model_summary already allows."""
     if not updated_by or not updated_by.strip():
         raise QualitativeContentError("create_draft: updated_by es obligatorio (humano o 'ai_draft:<modelo>')")
-    errors = validate_qualitative_entries(business_model_summary, moat, risks, leadership, industry)
+    errors = validate_qualitative_entries(
+        business_model_summary, moat, risks, leadership, industry,
+        business_model_summary_en, sells_summary, sells_summary_en,
+        customers_summary, customers_summary_en, moat_summary, moat_summary_en,
+    )
     if errors:
         raise QualitativeContentError("Contenido rechazado por validación: " + "; ".join(errors))
 
@@ -422,6 +486,13 @@ async def create_draft(
             "review_status": "draft",
             "is_current": False,
             "business_model_summary": business_model_summary,
+            "business_model_summary_en": business_model_summary_en,
+            "sells_summary": sells_summary,
+            "sells_summary_en": sells_summary_en,
+            "customers_summary": customers_summary,
+            "customers_summary_en": customers_summary_en,
+            "moat_summary": moat_summary,
+            "moat_summary_en": moat_summary_en,
             "moat": moat,
             "risks": risks,
             "leadership": leadership,
@@ -457,6 +528,9 @@ async def mark_reviewed(ticker: str, version: int, reviewer_email: str) -> dict:
     errors = validate_qualitative_entries(
         row.get("business_model_summary"), row.get("moat") or [], row.get("risks") or [],
         row.get("leadership"), row.get("industry"),
+        row.get("business_model_summary_en"), row.get("sells_summary"), row.get("sells_summary_en"),
+        row.get("customers_summary"), row.get("customers_summary_en"),
+        row.get("moat_summary"), row.get("moat_summary_en"),
     )
     if errors:
         raise QualitativeContentError("No se puede marcar reviewed, contenido inválido: " + "; ".join(errors))
@@ -503,6 +577,13 @@ async def publish_version(ticker: str, version: int, publisher_email: str) -> di
             "p_updated_by": publisher_email,
             "p_leadership": row.get("leadership"),
             "p_industry": row.get("industry"),
+            "p_business_model_summary_en": row.get("business_model_summary_en"),
+            "p_sells_summary": row.get("sells_summary"),
+            "p_sells_summary_en": row.get("sells_summary_en"),
+            "p_customers_summary": row.get("customers_summary"),
+            "p_customers_summary_en": row.get("customers_summary_en"),
+            "p_moat_summary": row.get("moat_summary"),
+            "p_moat_summary_en": row.get("moat_summary_en"),
         })
     )
     cache_delete(_cache_key(ticker))

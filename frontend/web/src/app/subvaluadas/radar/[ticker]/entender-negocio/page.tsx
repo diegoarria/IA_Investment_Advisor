@@ -19,7 +19,9 @@ import { isFullDiagnostic, type CompanyDiagnosticData } from "@/lib/types/compan
 import { EntenderNegocioPreview } from "@/components/subvaluadas/EntenderNegocioPreview";
 import { type QualitativeContentDraft } from "@/components/subvaluadas/ResumenPreview";
 import { DegradedTickerCard } from "@/components/subvaluadas/DegradedTickerCard";
+import { RadarEditorialOnlyFallback, hasEditorialContent } from "@/components/subvaluadas/RadarEditorialOnlyFallback";
 import { RadarPremiumGate } from "@/components/subvaluadas/RadarPremiumGate";
+import { mapQualitativeContentToEditorial } from "@/lib/mapQualitativeContentToEditorial";
 import { isGuestUser, getGuestId, useAuthStore } from "@/lib/store";
 
 const shouldUsePublicApi = () => isGuestUser() || !useAuthStore.getState().userId;
@@ -31,12 +33,14 @@ export default function RadarEntenderNegocioPage({ params }: { params: Promise<{
   const [data, setData] = useState<CompanyDiagnosticData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [editorial, setEditorial] = useState<QualitativeContentDraft | null>(null);
+  const [contentLoading, setContentLoading] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
     setData(null);
     setError(null);
     setEditorial(null);
+    setContentLoading(true);
 
     const diagReq = shouldUsePublicApi()
       ? screenerApi.companyDiagnosticPublic(ticker, getGuestId(), i18n.language)
@@ -53,29 +57,36 @@ export default function RadarEntenderNegocioPage({ params }: { params: Promise<{
       .get(ticker)
       .then((res) => {
         if (cancelled) return;
-        const body = res.data;
-        if (body) {
-          setEditorial({
-            ticker,
-            review_status: "published",
-            is_current: true,
-            business_model_summary: body.business_model_summary ?? "",
-            moat: (body.moat ?? []) as QualitativeContentDraft["moat"],
-            risks: (body.risks ?? []) as QualitativeContentDraft["risks"],
-          });
-        }
+        const editorial = mapQualitativeContentToEditorial(ticker, res.data);
+        if (editorial) setEditorial(editorial);
       })
-      .catch(() => { /* editorial read failure never blocks the financial ficha */ });
+      .catch(() => { /* editorial read failure never blocks the financial ficha */ })
+      .finally(() => { if (!cancelled) setContentLoading(false); });
 
     return () => {
       cancelled = true;
     };
   }, [ticker, i18n.language]);
 
+  // The financial-diagnostic call failing must never hide editorial
+  // content that loaded successfully in parallel — see
+  // RadarEditorialOnlyFallback's own doc comment (Etapa B, 2026-11-30).
+  const hasFallbackContent = hasEditorialContent(editorial);
+
   return (
     <RadarPremiumGate ticker={ticker}>
       <div className="px-4 py-8">
-        {error && <p className="text-center text-sm" style={{ color: "#ef4444" }}>{error}</p>}
+        {!data && error && contentLoading && (
+          <div className="flex justify-center py-20">
+            <Loader2 className="w-6 h-6 animate-spin" style={{ color: "var(--muted)" }} />
+          </div>
+        )}
+        {!data && error && !contentLoading && hasFallbackContent && (
+          <RadarEditorialOnlyFallback ticker={ticker} diagnosticErrorNote={error} editorial={editorial} />
+        )}
+        {!data && error && !contentLoading && !hasFallbackContent && (
+          <p className="text-center text-sm" style={{ color: "#ef4444" }}>{error}</p>
+        )}
         {!data && !error && (
           <div className="flex justify-center py-20">
             <Loader2 className="w-6 h-6 animate-spin" style={{ color: "var(--muted)" }} />

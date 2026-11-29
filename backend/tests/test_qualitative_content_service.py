@@ -125,6 +125,19 @@ class _FakeRpc:
             "moat": p["p_moat"], "risks": p["p_risks"],
             "updated_by": p["p_updated_by"], "published_by": p["p_updated_by"],
             "last_updated_at": "2026-11-12T00:00:00Z",
+            # Migration 126 (nullable, may be absent from an older caller's
+            # params) and migration 128's 7 summary fields (same) — pass
+            # through whatever the real RPC call sent, same honest-absence
+            # default (None) a caller omitting them would get from Postgres.
+            "leadership": p.get("p_leadership"),
+            "industry": p.get("p_industry"),
+            "business_model_summary_en": p.get("p_business_model_summary_en"),
+            "sells_summary": p.get("p_sells_summary"),
+            "sells_summary_en": p.get("p_sells_summary_en"),
+            "customers_summary": p.get("p_customers_summary"),
+            "customers_summary_en": p.get("p_customers_summary_en"),
+            "moat_summary": p.get("p_moat_summary"),
+            "moat_summary_en": p.get("p_moat_summary_en"),
         }
         self.db.rows.append(row)
         return _FakeResult(row)
@@ -550,3 +563,98 @@ def test_admin_latest_returns_none_for_unknown_ticker(monkeypatch):
     _clear_cache()
 
     assert _run(qcs.get_latest_version_for_admin("ZZZZ")) is None
+
+
+# ── 7 summary fields (migration 128/129) — Stage A, 2026-11-29/30 ────────
+# business_model_summary_en, sells_summary[_en], customers_summary[_en],
+# moat_summary[_en]: carrying the ~80-ticker catalog's full ES/EN prose
+# through create_draft -> publish_version (RPC) -> get_published_*.
+
+SUMMARY_FIELDS = {
+    "business_model_summary_en": "Sells digital advertising and cloud services.",
+    "sells_summary": "Publicidad digital, nube, hardware.",
+    "sells_summary_en": "Digital advertising, cloud, hardware.",
+    "customers_summary": "Anunciantes y empresas.",
+    "customers_summary_en": "Advertisers and businesses.",
+    "moat_summary": "Efectos de red en su plataforma de búsqueda.",
+    "moat_summary_en": "Network effects across its search platform.",
+}
+
+
+def test_create_draft_persists_all_7_summary_fields(monkeypatch):
+    db = _FakeDB()
+    monkeypatch.setattr(qcs, "get_supabase", lambda: db)
+    monkeypatch.setattr(qcs, "get_fresh_supabase", lambda: db)
+
+    row = _run(qcs.create_draft(
+        "GOOGL", "x" * 25, VALID_MOAT, VALID_RISKS, "ai_draft:claude-sonnet-5",
+        None, None, **SUMMARY_FIELDS,
+    ))
+    for field, value in SUMMARY_FIELDS.items():
+        assert row[field] == value
+
+
+def test_create_draft_without_summary_fields_still_works_same_as_before(monkeypatch):
+    """Regression safety: a draft created with ONLY the original 5 fields
+    (no migration-128 columns at all) must behave exactly as it did before
+    this stage — every one of the 10 already-published tickers is exactly
+    this case today."""
+    db = _FakeDB()
+    monkeypatch.setattr(qcs, "get_supabase", lambda: db)
+    monkeypatch.setattr(qcs, "get_fresh_supabase", lambda: db)
+
+    row = _run(qcs.create_draft("MCD", "x" * 25, VALID_MOAT, VALID_RISKS, "ai_draft:claude-sonnet-5"))
+    assert row["review_status"] == "draft"
+    for field in SUMMARY_FIELDS:
+        assert row.get(field) is None
+
+
+def test_validate_rejects_prescriptive_language_in_any_summary_field():
+    for field in SUMMARY_FIELDS:
+        kwargs = {f: None for f in SUMMARY_FIELDS}
+        kwargs[field] = "Deberías comprar esta acción ahora mismo."
+        errors = qcs.validate_qualitative_entries("x" * 25, VALID_MOAT, VALID_RISKS, None, None, **kwargs)
+        assert any(field in e and "prescriptivo" in e for e in errors), f"{field} should have been rejected: {errors}"
+
+
+def test_validate_accepts_all_7_summary_fields_present():
+    errors = qcs.validate_qualitative_entries("x" * 25, VALID_MOAT, VALID_RISKS, None, None, **SUMMARY_FIELDS)
+    assert errors == []
+
+
+def test_full_flow_publish_carries_summary_fields_through_the_rpc(monkeypatch):
+    db = _FakeDB()
+    monkeypatch.setattr(qcs, "get_supabase", lambda: db)
+    monkeypatch.setattr(qcs, "get_fresh_supabase", lambda: db)
+    _clear_cache()
+
+    _run(qcs.create_draft("GOOGL", "x" * 25, VALID_MOAT, VALID_RISKS, "ai_draft:claude-sonnet-5", None, None, **SUMMARY_FIELDS))
+    _run(qcs.mark_reviewed("GOOGL", 1, "diego@nuvosai.com"))
+    published = _run(qcs.publish_version("GOOGL", 1, "diego@nuvosai.com"))
+    for field, value in SUMMARY_FIELDS.items():
+        assert published[field] == value
+
+    result = _run(qcs.get_published_qualitative_content("GOOGL"))
+    assert result is not None
+    for field, value in SUMMARY_FIELDS.items():
+        assert result[field] == value
+
+
+def test_published_content_summary_fields_null_for_rows_predating_migration_128(monkeypatch):
+    """Every one of the 10 currently-published tickers is exactly this
+    case — a real published row with no migration-128 columns at all.
+    Must degrade to None for all 7, never raise, never fabricate a value."""
+    db = _FakeDB()
+    db.rows.append({
+        "ticker": "MCD", "version": 1, "review_status": "published", "is_current": True,
+        "business_model_summary": "x", "moat": VALID_MOAT, "risks": VALID_RISKS,
+        "last_updated_at": "2026-09-01T00:00:00Z",
+    })
+    monkeypatch.setattr(qcs, "get_supabase", lambda: db)
+    monkeypatch.setattr(qcs, "get_fresh_supabase", lambda: db)
+    _clear_cache()
+
+    result = _run(qcs.get_published_qualitative_content("MCD"))
+    assert result is not None
+    for field in SUMMARY_FIELDS:
+        assert result[field] is None
