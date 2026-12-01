@@ -778,7 +778,18 @@ export const screenerApi = {
 // docstring) — a dev-only local-preview mechanism is used instead for
 // reviewing not-yet-published drafts.
 export const qualitativeContentApi = {
-  get: (ticker: string) => api.get(`/api/qualitative-content/${encodeURIComponent(ticker)}`),
+  // P0, 2026-11-30 (Radar availability audit): this call had NO timeout —
+  // the shared `api` instance sets none by default, so a hang anywhere on
+  // this read (a stuck Supabase query, a slow cold start) never settled
+  // the promise at all. The 6 editorial Radar pages gate their whole
+  // fallback decision on this call's .finally() (`contentLoading`), so an
+  // unsettled promise here left the page spinning forever even once the
+  // financial-diagnostic call had already failed or degraded — neither
+  // Etapa B's reject-handling nor its degraded-handling fallback could ever
+  // run, because contentLoading never flipped to false. 20s matches this
+  // codebase's existing convention for a single lightweight read (see
+  // etf.getOverview/preview above).
+  get: (ticker: string) => api.get(`/api/qualitative-content/${encodeURIComponent(ticker)}`, { timeout: 20000 }),
   // Admin-gated (backend re-checks the admin allowlist on every call — these
   // functions grant nothing by themselves). Using the shared `api` client
   // (not a raw fetch) matters here: it carries the same httpOnly session
