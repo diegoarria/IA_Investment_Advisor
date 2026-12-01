@@ -1594,6 +1594,37 @@ def _with_live_prices_bulk(results: list[dict]) -> list[dict]:
     return [_apply_live_quote(r, quotes.get(r["ticker"])) for r in results]
 
 
+def _is_presentable_diagnostic_snapshot(snapshot: dict | None) -> bool:
+    """BA incident, 2026-11-30 (P0 availability audit): `diagnostic_
+    snapshot` can be written by TWO different paths that don't produce the
+    same shape — a real live build (ticker/companyName/score/valuation/...,
+    the full `CompanyDiagnosticData` contract) vs
+    `persist_financial_trends_only` (company_valuation_service.py,
+    2026-11-24 PCG-incident fix), which deliberately writes ONLY
+    `{"financialTrends": {...}}` to avoid falsely claiming full-shape
+    compliance it never verified. BA's persisted row has exactly that
+    shape (validation_status=insufficient_data, snapshot_schema_version=
+    None) — every `old_snapshot`-serving shortcut below used to treat
+    ANY truthy snapshot as safe to hand to `_apply_live_quote_diagnostic`
+    and return directly, with no `dataAvailability` set, so
+    isFullDiagnostic() on the frontend (which only checks
+    `!dataAvailability`) wrongly read this as a complete diagnostic —
+    EntenderNegocioPreview/ResumenPreview/etc. then crash on `const {...}
+    = data.valuation` since `valuation` was never actually present. A
+    snapshot missing the base full-diagnostic fields must never be served
+    through these shortcuts; `old_snapshot` is treated as absent instead,
+    so every caller falls through to its own already-correct handling
+    (a real rebuild, or `_degraded_diagnostic`'s honest dataAvailability
+    branches)."""
+    if not snapshot:
+        return False
+    # Specifically targets the financialTrends-only shape
+    # persist_financial_trends_only writes (see its own doc comment) —
+    # not "must have every base field", since a real/mocked full snapshot
+    # can legitimately omit any one field without being this bug.
+    return set(snapshot.keys()) != {"financialTrends"}
+
+
 def _apply_live_quote_diagnostic(cached: dict, quote: dict | None, lang: str = "es") -> dict:
     """`_apply_live_quote`'s equivalent for `/company-diagnostic`'s nested
     `CompanyDiagnosticData` shape (methodology audit round 3, see /Users/
@@ -3638,6 +3669,8 @@ async def _company_diagnostic_result(query: str, lang: str | None, user_id: str 
         )
 
         old_snapshot = persisted.get("diagnostic_snapshot")
+        if not _is_presentable_diagnostic_snapshot(old_snapshot):
+            old_snapshot = None
 
         # 2026-11-24 recomputation-skip follow-up (Diego: "evitar repetir
         # innecesariamente el cálculo" once financialTrends is already
@@ -3797,7 +3830,7 @@ async def _company_diagnostic_result(query: str, lang: str | None, user_id: str 
                 )
                 persisted = _recheck
                 old_snapshot = persisted.get("diagnostic_snapshot")
-                if not old_snapshot:
+                if not _is_presentable_diagnostic_snapshot(old_snapshot):
                     return await _degraded_diagnostic(ticker, lang, persisted)
                 if persisted.get("snapshot_schema_version") == _DIAGNOSTIC_SHAPE_VERSION:
                     # The republish already carries the current shape —

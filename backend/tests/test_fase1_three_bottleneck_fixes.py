@@ -224,3 +224,56 @@ async def test_fixes_behave_identically_for_a_non_53_ticker(monkeypatch):
 
     assert result["companyName"] == "Coca-Cola"
     assert result["stale"] is True
+
+
+# ─── BA incident, 2026-11-30: a financialTrends-only snapshot must never ──
+# be served through the old_snapshot fast paths above as if it were a full
+# diagnostic.
+
+@pytest.mark.asyncio
+async def test_financial_trends_only_snapshot_degrades_honestly_instead_of_crashing(monkeypatch):
+    """BA's real persisted row (validation_status=insufficient_data) has a
+    diagnostic_snapshot written by persist_financial_trends_only — ONLY
+    `{"financialTrends": {...}}`, no ticker/companyName/score/valuation at
+    all. Before this fix, every old_snapshot-serving shortcut treated any
+    truthy snapshot as safe to return directly, with no `dataAvailability`
+    set — isFullDiagnostic() on the frontend (which only checks
+    `!dataAvailability`) then wrongly read this as a complete diagnostic,
+    and every Radar preview component that destructures `data.valuation`
+    (ResumenPreview et al.) crashed on render, since `valuation` was never
+    actually present. The fix must route this case to `_degraded_diagnostic`
+    instead, which produces the same honest 'unavailable' shape as a
+    never-computed ticker — never a shape missing `valuation` entirely."""
+    old_snapshot = {"financialTrends": {"revenue": [1, 2, 3], "_earningsPeriodAsOf": "2026-09-30"}}
+    persisted = {
+        "intrinsic_value_usd": None, "computed_at": "2026-10-28T00:00:00+00:00",
+        "validation_status": "insufficient_data", "assumptions": {},
+        "diagnostic_snapshot": old_snapshot,
+        "snapshot_schema_version": None,
+        "error_detail": "no primary or relative-valuation scenario",
+    }
+    monkeypatch.setattr(screener, "_resolve_quick_ticker", lambda q: "BA")
+    monkeypatch.setattr(screener, "cache_get", lambda key: None)
+    monkeypatch.setattr(screener, "cache_set", lambda *a, **k: None)
+    monkeypatch.setattr(screener, "fh_quote", lambda ticker: {"price": 60.0})
+    monkeypatch.setattr(screener, "_latest_reported_earnings_period", lambda ticker: "2026-09-30")
+
+    async def _get_persisted(ticker, force_fresh=False):
+        return persisted
+    monkeypatch.setattr(cvs, "get_persisted_valuation", _get_persisted)
+
+    import app.services.fundamental_analysis_service as fas
+    monkeypatch.setattr(fas, "get_fundamental_analysis", lambda ticker: None)
+
+    result = await screener._company_diagnostic_result("BA", "es", "user1", use_ai=True)
+
+    # The one guarantee that actually matters: the frontend's
+    # isFullDiagnostic() (!dataAvailability) must never say "full" for a
+    # response that lacks `valuation` — that mismatch is exactly what
+    # crashed ResumenPreview/etc. on this real ticker.
+    if not result.get("dataAvailability"):
+        assert "valuation" in result and result["valuation"] is not None
+    else:
+        assert result["dataAvailability"] == "unavailable"
+        assert result["valuation"] is None
+    assert result["ticker"] == "BA"
