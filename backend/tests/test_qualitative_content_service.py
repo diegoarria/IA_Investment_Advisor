@@ -202,6 +202,30 @@ def test_reviewed_is_invisible_to_public_read(monkeypatch):
     assert _run(qcs.get_published_qualitative_content("JPM")) is None
 
 
+def test_dual_class_dot_ticker_resolves_to_hyphen_stored_row(monkeypatch):
+    # BRK-B incident, 2026-11-30: every row in this table is keyed on the
+    # hyphen form ("BRK-B", FMP/UNIVERSE convention), but a visitor can
+    # reach a ticker through its common dot spelling ("BRK.B") via the
+    # search box, a typed ticker, or a bookmarked URL. A bare .strip().upper()
+    # left "BRK.B" as "BRK.B" forever, so it never matched the real
+    # "BRK-B" row — the ticker was published, but useRadarJourneyQualifies
+    # (driven by this exact read) silently always said no for anyone who
+    # reached it via the dot form.
+    db = _FakeDB()
+    db.rows.append({
+        "ticker": "BRK-B", "version": 2, "review_status": "published", "is_current": True,
+        "business_model_summary": "Berkshire Hathaway es un conglomerado diversificado.",
+        "moat": VALID_MOAT, "risks": VALID_RISKS, "last_updated_at": "2026-11-29T00:00:00Z",
+    })
+    monkeypatch.setattr(qcs, "get_supabase", lambda: db)
+    monkeypatch.setattr(qcs, "get_fresh_supabase", lambda: db)
+    _clear_cache()
+
+    result = _run(qcs.get_published_qualitative_content("BRK.B"))
+    assert result is not None
+    assert result["ticker"] == "BRK-B"
+
+
 def test_nonexistent_ticker_returns_none_not_exception(monkeypatch):
     db = _FakeDB()
     monkeypatch.setattr(qcs, "get_supabase", lambda: db)

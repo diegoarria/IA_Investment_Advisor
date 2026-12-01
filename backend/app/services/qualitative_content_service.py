@@ -30,6 +30,7 @@ from typing import Any
 
 from app.core.cache import cache_delete, cache_get, cache_set
 from app.core.database import get_fresh_supabase, get_supabase, run_query
+from app.services.company_valuation_service import normalize_ticker_symbol
 
 logger = logging.getLogger(__name__)
 
@@ -350,7 +351,15 @@ async def get_published_qualitative_content(ticker: str) -> dict | None:
     only thing keeping drafts private from THIS code path."""
     if not ticker or not ticker.strip():
         return None
-    ticker = ticker.strip().upper()
+    # normalize_ticker_symbol (not a bare .strip().upper()): BRK-B incident,
+    # 2026-11-30 — a dual-class ticker typed/linked in its common dot form
+    # ("BRK.B") never matched the hyphen form every row in this table is
+    # actually keyed on (FMP/UNIVERSE convention, same reasoning
+    # company_valuations already solved this for — see that function's own
+    # docstring), so a visitor reaching a published ticker through its dot
+    # spelling got null content back and silently never qualified for the
+    # Radar journey, even though the content was really there.
+    ticker = normalize_ticker_symbol(ticker)
 
     cached = cache_get(_cache_key(ticker))
     if cached is not None:
@@ -398,7 +407,7 @@ async def get_latest_version_for_admin(ticker: str) -> dict | None:
     for the same session-contamination reason documented in mark_reviewed()."""
     if not ticker or not ticker.strip():
         return None
-    ticker = ticker.strip().upper()
+    ticker = normalize_ticker_symbol(ticker)  # BRK-B incident — see get_published_qualitative_content's doc comment
     db = get_fresh_supabase()
     result = await run_query(
         db.table("company_qualitative_content")
@@ -460,7 +469,7 @@ async def create_draft(
     if errors:
         raise QualitativeContentError("Contenido rechazado por validación: " + "; ".join(errors))
 
-    ticker = ticker.strip().upper()
+    ticker = normalize_ticker_symbol(ticker)  # BRK-B incident — see get_published_qualitative_content's doc comment
     # get_fresh_supabase(), not the shared get_supabase() singleton: this is
     # always called right after Depends(get_current_user), whose
     # _resolve_user_token() calls db.auth.get_user(token) on that SAME
@@ -509,7 +518,7 @@ async def mark_reviewed(ticker: str, version: int, reviewer_email: str) -> dict:
     """A draft -> reviewed transition. Requires a human-identified
     reviewer — never an AI actor, never blank."""
     _require_human_actor(reviewer_email, "mark_reviewed")
-    ticker = ticker.strip().upper()
+    ticker = normalize_ticker_symbol(ticker)  # BRK-B incident — see get_published_qualitative_content's doc comment
     # get_fresh_supabase(): see create_draft()'s comment above — this runs
     # right after Depends(get_current_user) contaminates the shared
     # singleton with the admin's own user session, which would otherwise
@@ -552,7 +561,7 @@ async def publish_version(ticker: str, version: int, publisher_email: str) -> di
     short-TTL cache entry on success so a subsequent read never serves
     the pre-publish state for the remaining TTL window."""
     _require_human_actor(publisher_email, "publish_version")
-    ticker = ticker.strip().upper()
+    ticker = normalize_ticker_symbol(ticker)  # BRK-B incident — see get_published_qualitative_content's doc comment
     # get_fresh_supabase(): see create_draft()'s comment above — same
     # singleton-contamination risk, since this also runs right after
     # Depends(get_current_user).
