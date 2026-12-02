@@ -798,7 +798,14 @@ export const qualitativeContentApi = {
   // run, because contentLoading never flipped to false. 20s matches this
   // codebase's existing convention for a single lightweight read (see
   // etf.getOverview/preview above).
-  get: (ticker: string) => api.get(`/api/qualitative-content/${encodeURIComponent(ticker)}`, { timeout: 20000 }),
+  // getWithRetry (not plain api.get), 2026-12-02: a single transient 5xx/
+  // dropped-connection here used to permanently settle useRadarJourneyQualifies
+  // to `false` with no second attempt — a published ticker (one of the 63)
+  // could silently fall back to the old diagnostic screen for an entire
+  // visit over nothing but a network blip. Same contract as companyDiagnostic's
+  // own retry fix earlier this session: undefined status/408/5xx retries with
+  // backoff, a real 4xx passes straight through.
+  get: (ticker: string) => getWithRetry(`/api/qualitative-content/${encodeURIComponent(ticker)}`, { timeout: 20000 }),
   // Admin-gated (backend re-checks the admin allowlist on every call — these
   // functions grant nothing by themselves). Using the shared `api` client
   // (not a raw fetch) matters here: it carries the same httpOnly session

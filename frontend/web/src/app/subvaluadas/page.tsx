@@ -258,11 +258,11 @@ function SubvaluadasPageInner() {
   const [query, setQuery] = useState("");
   const [ticker, setTicker] = useState(() => (searchParams.get("ticker") || DEFAULT_TICKER).toUpperCase());
 
-  // See the comment above `paywallOpen` — qualifies iff Premium AND this
-  // ticker has published, complete editorial content. A non-qualifying
-  // ticker (or a non-Premium user) simply never redirects, falling through
-  // to the rest of this screen exactly as before.
-  const qualifiesForRadarJourney = useRadarJourneyQualifies(ticker);
+  // See the comment above `paywallOpen` — qualifies iff this ticker has
+  // published, complete editorial content (no tier gate — open to everyone).
+  // A non-qualifying ticker simply never redirects, falling through to the
+  // rest of this screen exactly as before.
+  const { qualifies: qualifiesForRadarJourney, checked: radarJourneyChecked } = useRadarJourneyQualifies(ticker);
   useEffect(() => {
     if (qualifiesForRadarJourney) router.replace(`/subvaluadas/radar/${encodeURIComponent(ticker)}`);
   }, [qualifiesForRadarJourney, ticker, router]);
@@ -641,6 +641,25 @@ function SubvaluadasPageInner() {
     }
   };
   const handleAnalyze = () => router.push(`/chat?msg=${encodeURIComponent(t("subvaluadas.analyze.prompt", { ticker }))}&autosend=1`);
+
+  // Diego, 2026-12-02: "SIEMPRE SIEMPRE SIEMPRE" the new 7-phase journey,
+  // never the old diagnostic screen, for any qualifying ticker — not "it
+  // redirects shortly after." Before this gate, the stale-while-revalidate
+  // effect above could paint cached quickAnalysis data from localStorage
+  // SYNCHRONOUSLY on mount, before useRadarJourneyQualifies's network
+  // round-trip resolved — a qualifying ticker's OLD screen rendered first,
+  // every single time, for however long that check took. Block all
+  // rendering below (data for those effects may still load in the
+  // background; it's simply never painted) until we know either way: if
+  // still checking, or if this ticker DOES qualify (redirecting above),
+  // show nothing but a neutral spinner — never the old screen's content.
+  if (!radarJourneyChecked || qualifiesForRadarJourney) {
+    return (
+      <div className="flex h-screen items-center justify-center" style={{ background: "var(--bg)" }}>
+        <Loader2 className="w-8 h-8 animate-spin" style={{ color: "var(--accent-l)" }} />
+      </div>
+    );
+  }
 
   return (
     <div className="flex h-screen overflow-hidden" style={{ background: "var(--bg)" }}>

@@ -18,31 +18,37 @@ afterEach(() => {
 // No tier check left at all — qualification is content-only, same answer
 // for every visitor.
 describe("useRadarJourneyQualifies", () => {
+  it("starts unchecked before the first response arrives", () => {
+    getMock.mockReturnValue(new Promise(() => {})); // never resolves in this test
+    const { result } = renderHook(() => useRadarJourneyQualifies("MCD"));
+    expect(result.current).toEqual({ qualifies: false, checked: false });
+  });
+
   it("is true for any visitor when the ticker has published, non-empty content", async () => {
     getMock.mockResolvedValue({ data: { business_model_summary: "Real content.", moat: [], risks: [] } });
     const { result } = renderHook(() => useRadarJourneyQualifies("MCD"));
-    await waitFor(() => expect(result.current).toBe(true));
+    await waitFor(() => expect(result.current).toEqual({ qualifies: true, checked: true }));
   });
 
   it("is false when the ticker has no published content (null response)", async () => {
     getMock.mockResolvedValue({ data: null });
     const { result } = renderHook(() => useRadarJourneyQualifies("ZZZZ"));
     await waitFor(() => expect(getMock).toHaveBeenCalled());
-    expect(result.current).toBe(false);
+    await waitFor(() => expect(result.current).toEqual({ qualifies: false, checked: true }));
   });
 
   it("is false when the published row has no business_model_summary", async () => {
     getMock.mockResolvedValue({ data: { business_model_summary: "", moat: [], risks: [] } });
     const { result } = renderHook(() => useRadarJourneyQualifies("AAPL"));
     await waitFor(() => expect(getMock).toHaveBeenCalled());
-    expect(result.current).toBe(false);
+    await waitFor(() => expect(result.current).toEqual({ qualifies: false, checked: true }));
   });
 
   it("is false (never throws) when the content fetch fails", async () => {
     getMock.mockRejectedValue(new Error("network error"));
     const { result } = renderHook(() => useRadarJourneyQualifies("AAPL"));
     await waitFor(() => expect(getMock).toHaveBeenCalled());
-    expect(result.current).toBe(false);
+    await waitFor(() => expect(result.current).toEqual({ qualifies: false, checked: true }));
   });
 
   it("re-checks when the ticker changes, reflecting whichever ticker's content just resolved", async () => {
@@ -52,9 +58,9 @@ describe("useRadarJourneyQualifies", () => {
     const { result, rerender } = renderHook(({ ticker }: { ticker: string }) => useRadarJourneyQualifies(ticker), {
       initialProps: { ticker: "MCD" },
     });
-    await waitFor(() => expect(result.current).toBe(true));
+    await waitFor(() => expect(result.current).toEqual({ qualifies: true, checked: true }));
 
     rerender({ ticker: "ZZZZ" });
-    await waitFor(() => expect(result.current).toBe(false));
+    await waitFor(() => expect(result.current).toEqual({ qualifies: false, checked: true }));
   });
 });
