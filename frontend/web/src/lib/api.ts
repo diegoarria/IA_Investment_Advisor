@@ -762,11 +762,20 @@ export const screenerApi = {
   // case. Both now have their own hard budgets too (company_diagnostic_
   // service.py's _DIAG_TIME_BUDGET_POOL), which fixes the common case;
   // this wider margin covers the rest.
+  // getWithRetry (not plain api.get), 2026-12-01 P0 availability audit: a
+  // transient 5xx/dropped-connection on this call (a Railway redeploy swap,
+  // a momentary network blip) previously surfaced immediately as "No se
+  // pudo cargar el diagnóstico financiero real" on Radar's Resumen screen
+  // (confirmed live for MSFT — a long-published, fully-valid ticker, so the
+  // data itself was never the problem). This is read-only and idempotent,
+  // same contract getWithRetry already serves for chat/market reads — a real
+  // 4xx (404 no profile, 422 ETF, 400 blank query) still passes straight
+  // through with no delay, only an undefined status/408/5xx gets retried.
   companyDiagnostic: (query: string, lang?: string) =>
-    api.get("/api/market/screener/company-diagnostic", { params: { query, lang }, timeout: 100000 }),
+    getWithRetry("/api/market/screener/company-diagnostic", { params: { query, lang }, timeout: 100000 }),
   // No-auth counterpart for guests, same real data as companyDiagnostic.
   companyDiagnosticPublic: (query: string, guestId: string, lang?: string) =>
-    api.get("/api/market/screener/company-diagnostic/public", { params: { query, guest_id: guestId, lang }, timeout: 100000 }),
+    getWithRetry("/api/market/screener/company-diagnostic/public", { params: { query, guest_id: guestId, lang }, timeout: 100000 }),
   getValuationBacktest: () => api.get("/api/market/screener/valuation-backtest"),
 };
 
