@@ -302,6 +302,39 @@ function HistoricalChartSection({ data, t, lang }: { data: FullCompanyDiagnostic
   );
 }
 
+/** Diego, 2026-12-02 — complementary Sum-of-the-Parts card. Renders ONLY
+ * when `data.valuation.sotpEstimate` is present (undefined/null on every
+ * real response today, since the backend read-through isn't wired yet —
+ * this makes the whole block a no-op until that data genuinely exists).
+ * Deliberately a SEPARATE card with a different accent color and an
+ * explicit "complementaria" label, directly under the main Bear/Base/Bull
+ * block — never merged into it, never replacing "Valor intrínseco". */
+function SotpComplementaryCard({ sotp }: { sotp: NonNullable<FullCompanyDiagnosticData["valuation"]["sotpEstimate"]> }) {
+  return (
+    <div
+      className="rounded-[14px] px-4 py-3.5 mt-4"
+      style={{ background: "rgba(91,155,213,0.08)", border: `1px solid ${BLOCK_BLUE}44` }}
+      data-testid="sotp-complementary-card"
+    >
+      <p className="text-[10px] font-extrabold uppercase mb-1.5" style={{ color: BLOCK_BLUE }}>
+        Estimación SOTP (complementaria)
+      </p>
+      <div className="flex items-baseline gap-4 mb-2 flex-wrap">
+        <span className="text-[13px]" style={{ color: "var(--sub)" }}>
+          Pesimista <b style={{ color: "var(--text)" }}>{fmtPrice(sotp.bear)}</b>
+        </span>
+        <span className="text-[13px]" style={{ color: "var(--sub)" }}>
+          Base <b style={{ color: "var(--text)" }}>{fmtPrice(sotp.base)}</b>
+        </span>
+        <span className="text-[13px]" style={{ color: "var(--sub)" }}>
+          Optimista <b style={{ color: "var(--text)" }}>{fmtPrice(sotp.bull)}</b>
+        </span>
+      </div>
+      <p className="text-[12px] leading-relaxed" style={{ color: "var(--sub)" }}>{sotp.methodologyNoteEs}</p>
+    </div>
+  );
+}
+
 export function EntenderValuacionPreview({
   data, basePath = "/subvaluadas/resumen-preview",
 }: { data: FullCompanyDiagnosticData; basePath?: string }) {
@@ -350,6 +383,8 @@ export function EntenderValuacionPreview({
           </p>
         </div>
       )}
+
+      {data.valuation.sotpEstimate && <SotpComplementaryCard sotp={data.valuation.sotpEstimate} />}
 
       <div className="space-y-6">
         {/* A. ¿Cuánto cuesta y cuánto podría valer? */}

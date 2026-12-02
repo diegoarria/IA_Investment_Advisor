@@ -210,6 +210,25 @@ export interface ValuationScenarios {
   // — `note` explains why in the UI's own language; render nothing more
   // than that note in that case, no numeric fields are present.
   shadowDualTrack: ShadowDualTrack | null;
+  // Diego, 2026-12-02 — complementary Sum-of-the-Parts estimate for true
+  // conglomerates (BRK-B today — see sotp_engine.py). Persisted in its own
+  // `company_valuations.sotp_estimate` column (migration 130), completely
+  // separate from conservative/baseFairValue/optimistic above — NEVER
+  // read as a replacement for those. Optional/undefined on every response
+  // today (the backend read-through for this column isn't wired into the
+  // live diagnostic-build path yet, and the migration itself hasn't been
+  // applied to production) — this field exists so the UI can render it
+  // the moment it does start arriving, with zero effect on any ticker
+  // until then.
+  sotpEstimate?: {
+    methodology: "sotp_conglomerate";
+    bear: number;
+    base: number;
+    bull: number;
+    confidence: "alta" | "media" | "baja";
+    methodologyNoteEs: string;
+    asOf: { segmentDataAsOf: string; shareCountAsOf: string };
+  } | null;
 }
 
 export type ShadowDualTrack =
