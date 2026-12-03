@@ -392,13 +392,20 @@ function MiniDualBars({ years, revenue, fcf, showFcf }: {
   if (rows.length === 0) return null;
   const max = Math.max(...rows.map((r) => Math.max(r.revenue ?? 0, r.fcf ?? 0)));
   return (
-    <div className="flex items-end gap-2" style={{ height: 50 }}>
+    // Diego, 2026-12-02: "extiende estas columnas a lo largo de todo el
+    // espacio que está vacío... ajustado a sus respectivos tamaños" — the
+    // bar area now grows (flex-1) to fill whatever vertical room this
+    // card's own real content leaves (varies per company, since text
+    // length/KPI count differ), with each bar's height still a real,
+    // proportional % of that space based on its own value vs. the row's
+    // max — never a fixed pixel height that left blank space above it.
+    <div className="flex items-end gap-2 flex-1 min-h-[90px]">
       {rows.map((r) => (
-        <div key={r.year} className="flex-1 flex flex-col items-center justify-end h-full gap-1">
-          <div className="flex items-end gap-0.5 justify-center w-full" style={{ height: 36 }}>
-            <div className="rounded-sm" style={{ width: showFcf ? "45%" : "70%", height: `${Math.max(6, ((r.revenue ?? 0) / max) * 36)}px`, background: "#6FAE7D" }} />
+        <div key={r.year} className="flex-1 flex flex-col items-center justify-end h-full gap-1.5 min-w-0">
+          <div className="flex items-end gap-0.5 justify-center w-full flex-1">
+            <div className="rounded-sm" style={{ width: showFcf ? "45%" : "70%", height: `${Math.max(8, ((r.revenue ?? 0) / max) * 100)}%`, background: "#6FAE7D" }} />
             {showFcf && (
-              <div className="rounded-sm" style={{ width: "45%", height: `${Math.max(6, (Math.max(r.fcf ?? 0, 0) / max) * 36)}px`, background: "#8B93B0" }} />
+              <div className="rounded-sm" style={{ width: "45%", height: `${Math.max(8, (Math.max(r.fcf ?? 0, 0) / max) * 100)}%`, background: "#8B93B0" }} />
             )}
           </div>
           <span className="text-[11.5px] font-semibold" style={{ color: "var(--sub)" }}>{r.year}</span>
@@ -677,7 +684,7 @@ function JourneyTeaserGrid({
                   )}
                 </div>
                 {ft && (
-                  <div className="mt-3">
+                  <div className="mt-3 flex-1 flex flex-col min-h-0">
                     <MiniDualBars years={ft.years} revenue={ft.revenue} fcf={ft.fcfReported} showFcf={!isBankTeaser} />
                   </div>
                 )}
