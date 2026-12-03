@@ -82,7 +82,7 @@ import { useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import {
   TrendingUp, TrendingDown, Minus, AlertTriangle, ChevronDown, ChevronUp, ExternalLink,
-  Package, UserCircle, Swords, Target, Search, Lightbulb,
+  Package, UserCircle, Swords, Target, Search, Lightbulb, Users, Layers, Pencil,
 } from "lucide-react";
 import { IconSquare, GOLD, GlowCard, RingGauge, FinancialTrendsFreshnessPill, formatLeaderSinceDate } from "@/components/subvaluadas/radarUi";
 import StockAvatar from "@/components/StockAvatar";
@@ -1091,32 +1091,53 @@ export function ExpandRow({ headline, eyebrow, eyebrowColor, children, defaultOp
 // (flex-nowrap + overflow-x-auto) instead of cramming 7 pills into one row.
 // Exported (round 6 — Valuación tab) so other screens can render the same
 // nav slot instead of forking a second copy.
-export function TabNav({ active, ticker, basePath = "/subvaluadas/resumen-preview" }: { active: "resumen" | "valuacion" | "riesgos" | "tesis"; ticker: string; basePath?: string }) {
-  void active; // kept for call-site compatibility; see note above
-  const phases: { key: string; label: string; href: string }[] = [
-    { key: "negocio", label: "Entender el negocio", href: `${basePath}/${ticker}/entender-negocio` },
-    { key: "finanzas", label: "Entender las finanzas", href: `${basePath}/${ticker}/entender-finanzas` },
-    { key: "lideres", label: "Conocer a sus líderes", href: `${basePath}/${ticker}/conocer-liderazgo` },
-    { key: "industria", label: "Entender la industria", href: `${basePath}/${ticker}/entender-industria` },
-    { key: "valuacion", label: "Valuación", href: `${basePath}/${ticker}/entender-valuacion` },
-    { key: "riesgos", label: "Riesgos", href: `${basePath}/${ticker}/riesgos-a-vigilar` },
-    { key: "tesis", label: "Mi tesis", href: `${basePath}/${ticker}/construir-tesis` },
+// Diego, 2026-12-03: "diseño top top top nivel corporativo... tipo
+// robinhood, apple, uber, spotify" for the header — this nav bar gets
+// a real icon per tab and the active one highlighted in a solid green
+// pill (same "Platform brand green" token, var(--accent-l), already
+// used elsewhere this session), matching the reference's visual
+// weight. `active` was previously declared but never actually used to
+// highlight anything (`void active`); now it genuinely drives the
+// highlight for every one of this component's real callers (Resumen,
+// and the 3 other screens that already pass a real matching key:
+// Riesgos/Valuación/Mi tesis). Widened to cover all 7 real destination
+// keys, not just 3 of them, plus "resumen" (no tab highlighted there,
+// since Resumen isn't itself one of these 7 destinations).
+export function TabNav({ active, ticker, basePath = "/subvaluadas/resumen-preview" }: {
+  active: "resumen" | "negocio" | "finanzas" | "lideres" | "industria" | "valuacion" | "riesgos" | "tesis";
+  ticker: string;
+  basePath?: string;
+}) {
+  const phases: { key: string; label: string; href: string; icon: ReactNode }[] = [
+    { key: "negocio", label: "Negocio", href: `${basePath}/${ticker}/entender-negocio`, icon: <Package className="w-4 h-4" /> },
+    { key: "finanzas", label: "Finanzas", href: `${basePath}/${ticker}/entender-finanzas`, icon: <TrendingUp className="w-4 h-4" /> },
+    { key: "lideres", label: "Líderes", href: `${basePath}/${ticker}/conocer-liderazgo`, icon: <Users className="w-4 h-4" /> },
+    { key: "industria", label: "Industria", href: `${basePath}/${ticker}/entender-industria`, icon: <Layers className="w-4 h-4" /> },
+    { key: "valuacion", label: "Valuación", href: `${basePath}/${ticker}/entender-valuacion`, icon: <Target className="w-4 h-4" /> },
+    { key: "riesgos", label: "Riesgos", href: `${basePath}/${ticker}/riesgos-a-vigilar`, icon: <AlertTriangle className="w-4 h-4" /> },
+    { key: "tesis", label: "Mi tesis", href: `${basePath}/${ticker}/construir-tesis`, icon: <Pencil className="w-4 h-4" /> },
   ];
   return (
     <div
-      className="flex gap-1 p-1 rounded-xl w-full overflow-x-auto"
+      className="flex gap-1.5 p-1.5 rounded-2xl w-full overflow-x-auto"
       style={{ background: "var(--raised)", border: "1px solid var(--border)", scrollbarWidth: "none" }}
     >
-      {phases.map((p) => (
-        <a key={p.key} href={p.href} className="shrink-0">
-          <span
-            className="px-3.5 py-2 rounded-lg text-[12.5px] font-extrabold transition-colors flex items-center justify-center min-h-[40px] whitespace-nowrap"
-            style={{ color: "var(--sub)" }}
-          >
-            {p.label}
-          </span>
-        </a>
-      ))}
+      {phases.map((p) => {
+        const isActive = p.key === active;
+        return (
+          <a key={p.key} href={p.href} className="shrink-0">
+            <span
+              className="px-4 py-2.5 rounded-xl text-[13.5px] font-extrabold transition-colors flex items-center gap-2 justify-center min-h-[44px] whitespace-nowrap"
+              style={isActive
+                ? { background: "var(--accent-l)", color: "#06120c" }
+                : { color: "var(--sub)" }}
+            >
+              {p.icon}
+              {p.label}
+            </span>
+          </a>
+        );
+      })}
     </div>
   );
 }
@@ -1198,39 +1219,71 @@ export function ResumenPreview({ data, editorial, leadership = null, industry = 
 
       {isDevPreview && <TickerSearchBar />}
 
-      {/* ── Encabezado: identidad, Score Nuvos y navegación ── */}
-      <div className="flex flex-col gap-4 mb-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5 min-w-0">
-            <StockAvatar ticker={data.ticker} px={48} />
-            <div className="min-w-0">
-              <p className="text-2xl font-black tracking-tight truncate" style={{ color: "var(--text)" }}>{data.companyName}</p>
-              <p className="text-[13px] mt-0.5" style={{ color: "var(--sub)" }}>
-                {data.ticker} · {data.sector}
-                {currentPrice != null && (
-                  <> · <span style={{ color: "var(--text)", fontWeight: 700 }}>{fmtPrice(currentPrice)}</span></>
-                )}
-              </p>
-            </div>
-          </div>
-          <div className="flex items-center gap-3 shrink-0">
-            {status && (
-              <div className="rounded-full px-3.5 py-2 flex items-center gap-1.5" style={{ background: `${_VERDICT_COLOR[status.verdict]}1a`, border: `1px solid ${_VERDICT_COLOR[status.verdict]}44` }}>
-                {(() => {
-                  const Icon = status.verdict === "undervalued" ? TrendingUp : status.verdict === "overvalued" ? TrendingDown : Minus;
-                  return <Icon className="w-3.5 h-3.5" style={{ color: _VERDICT_COLOR[status.verdict] }} />;
-                })()}
-                <span className="text-[12.5px] font-bold" style={{ color: _VERDICT_COLOR[status.verdict] }}>
-                  {status.pct.toFixed(0)}% {status.verdict === "overvalued" ? "sobre" : status.verdict === "undervalued" ? "bajo" : "cerca de"} el valor estimado
-                </span>
-              </div>
+      {/* ── Encabezado: identidad, Score Nuvos y navegación ──
+          2026-12-03: "diseño top top top nivel corporativo... tipo
+          robinhood, apple, uber, spotify" — redesigned to match
+          Diego's reference screenshot. Two elements from that
+          reference have no real backing field anywhere in this app's
+          data model and are deliberately left out rather than
+          fabricated: a confidence badge ("Media") next to the sector,
+          and a daily price-change line ("+0.85% (+2.46) Hoy") — this
+          app has no intraday/daily-change field at all. Everything
+          else here (name, ticker, exchange, sector, price, valuation
+          %, the two real prices being compared, and the score) is a
+          real field already in scope. */}
+      <div className="flex flex-col gap-5 mb-6">
+        <div className="flex items-center gap-3.5 min-w-0">
+          <StockAvatar ticker={data.ticker} px={56} />
+          <div className="min-w-0">
+            <p className="text-[26px] font-black tracking-tight truncate leading-tight" style={{ color: "var(--text)" }}>{data.companyName}</p>
+            <p className="text-[13.5px] mt-1" style={{ color: "var(--sub)" }}>
+              {data.ticker} · {data.exchange} · {data.sector}
+            </p>
+            {currentPrice != null && (
+              <p className="text-xl font-black mt-1" style={{ color: "var(--text)" }}>{fmtPrice(currentPrice)}</p>
             )}
-            <RingGauge score={data.score} size={60} stroke={6}>
-              <span className="text-base font-black leading-none" style={{ color: "var(--text)" }}>{data.score}</span>
-              <span className="text-[7.5px] font-bold uppercase tracking-wide mt-0.5" style={{ color: "var(--muted)" }}>Score</span>
-            </RingGauge>
           </div>
         </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {status && (
+            <div className="rounded-2xl p-4" style={{ background: "var(--raised)", border: "1px solid var(--border)" }}>
+              <p className="text-[11.5px] font-bold uppercase tracking-wide mb-1.5" style={{ color: "var(--muted)" }}>Precio vs. valor estimado</p>
+              <div className="flex items-center gap-2 mb-1">
+                <span className="text-2xl font-black" style={{ color: _VERDICT_COLOR[status.verdict] }}>
+                  {status.verdict === "overvalued" ? "+" : status.verdict === "undervalued" ? "-" : "±"}{status.pct.toFixed(1)}%
+                </span>
+                <span
+                  className="rounded-full px-2.5 py-1 text-[11px] font-bold"
+                  style={{ background: `${_VERDICT_COLOR[status.verdict]}1a`, color: _VERDICT_COLOR[status.verdict] }}
+                >
+                  {status.verdict === "overvalued" ? "Sobrevalorada" : status.verdict === "undervalued" ? "Subvalorada" : "Cerca del valor estimado"}
+                </span>
+              </div>
+              {currentPrice != null && baseFairValue != null && (
+                <p className="text-[12.5px]" style={{ color: "var(--sub)" }}>
+                  {fmtPrice(currentPrice)} vs. {fmtPrice(baseFairValue)} estimado
+                </p>
+              )}
+            </div>
+          )}
+
+          <div className="rounded-2xl p-4 flex items-center gap-4" style={{ background: "var(--raised)", border: "1px solid var(--border)" }}>
+            <RingGauge score={data.score} size={76} stroke={7}>
+              <span className="text-xl font-black leading-none" style={{ color: "var(--text)" }}>{data.score}</span>
+              <span className="text-[8px] font-bold uppercase tracking-wide mt-0.5" style={{ color: "var(--muted)" }}>/100</span>
+            </RingGauge>
+            <div className="min-w-0">
+              <p className="text-[13.5px] font-black" style={{ color: "var(--text)" }}>Score Nuvos</p>
+              <p className="text-[11.5px] font-bold uppercase tracking-wide" style={{ color: GOLD }}>Calidad empresarial</p>
+              <p className="text-[12px] mt-1" style={{ color: "var(--sub)" }}>Evaluación del negocio y sus fundamentos.</p>
+              <a href={`${basePath}/${data.ticker}/entender-valuacion`} className="text-[12px] font-bold mt-1 inline-block" style={{ color: "var(--accent-l)" }}>
+                Ver componentes →
+              </a>
+            </div>
+          </div>
+        </div>
+
         <TabNav active="resumen" ticker={data.ticker} basePath={basePath} />
       </div>
 
