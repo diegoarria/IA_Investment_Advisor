@@ -61,6 +61,13 @@ export function PhaseJumpMenu({ ticker, phase, basePath = DEFAULT_BASE_PATH }: {
             className="absolute right-0 top-7 z-20 rounded-xl p-1.5 w-[260px] max-w-[80vw]"
             style={{ background: "var(--raised)", border: "1px solid var(--border)", boxShadow: "0 18px 40px -16px rgba(0,0,0,0.6)" }}
           >
+            <a
+              href={`${basePath}/${ticker}`}
+              className="block rounded-lg px-3 py-2 text-[12.5px] font-bold text-left mb-1"
+              style={{ color: "var(--text)", borderBottom: "1px solid var(--border)" }}
+            >
+              ← Resumen
+            </a>
             {JOURNEY_PHASES.map((p) => (
               <a
                 key={p.slug}

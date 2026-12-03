@@ -1125,9 +1125,9 @@ export function TabNav({ active, ticker, basePath = "/subvaluadas/resumen-previe
       {phases.map((p) => {
         const isActive = p.key === active;
         return (
-          <a key={p.key} href={p.href} className="shrink-0">
+          <a key={p.key} href={p.href} className="flex-1 min-w-[84px]">
             <span
-              className="px-4 py-2.5 rounded-xl text-[13.5px] font-extrabold transition-colors flex items-center gap-2 justify-center min-h-[44px] whitespace-nowrap"
+              className="w-full px-3 py-2.5 rounded-xl text-[13.5px] font-extrabold transition-colors flex items-center gap-2 justify-center min-h-[44px] whitespace-nowrap"
               style={isActive
                 ? { background: "var(--accent-l)", color: "#06120c" }
                 : { color: "var(--sub)" }}
