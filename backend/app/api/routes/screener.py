@@ -1526,7 +1526,16 @@ def _latest_reported_earnings_period(ticker: str) -> str | None:
             # documented/expected to send.
             if parsed.isoformat() != period:
                 return None
-            if item.get("epsActual") is None:
+            # 2026-12-03: confirmed live that Finnhub's /stock/earnings
+            # response for this same endpoint+params now reports the actual
+            # EPS under `actual`, not `epsActual` (the field this gate
+            # originally checked) — `epsActual` is kept as a fallback in
+            # case a given account/response still uses the older name, but
+            # checking only `epsActual` made this gate always reject every
+            # item, permanently blocking financialTrends backfills for any
+            # ticker that depends on it (found via AXP/DOW/EQIX/PGR/RCL/
+            # RTX/SCHW/SO all stuck on skipped_no_reported_period).
+            if item.get("actual") is None and item.get("epsActual") is None:
                 return None
             if parsed > today:
                 return None
