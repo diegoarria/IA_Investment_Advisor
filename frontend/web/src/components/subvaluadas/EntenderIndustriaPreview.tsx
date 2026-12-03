@@ -63,6 +63,20 @@ interface IndustryContent {
     source_name: string;
     confidence: "alta" | "media" | "baja";
   }[];
+  // Real, sourced market-share breakdown — optional and per-segment
+  // (matched to `competitors[].segment` at render time). Not every
+  // industry has a cleanly quantifiable share (a diversified industrial
+  // conglomerate, for instance, genuinely may not) — absent until real
+  // research populates it, never fabricated. `scope` is global by
+  // default ("Mundial") and a specific country/region only when that is
+  // genuinely the company's real, relevant market.
+  market_share?: {
+    segment: string;
+    scope: string;
+    rows: { name: string; percentage: number; is_company?: boolean }[];
+    source_name: string;
+    confidence: "alta" | "media" | "baja";
+  }[];
   market_growth: {
     // Generic by design — a company's real market-growth findings vary in
     // count/topic (GOOGL has 2: cloud + advertising; others may have 1 or
@@ -139,25 +153,62 @@ function Nivel1Block({
  * showing that the same company has different rivals depending on the
  * product. No market-share numbers here (those belong to section C, where
  * real evidence exists) — just a verified name list. */
-function CompetitorRows({ rows }: { rows: IndustryContent["competitors"] }) {
+function CompetitorRows({ rows, marketShare }: { rows: IndustryContent["competitors"]; marketShare?: IndustryContent["market_share"] }) {
   return (
     <div className="space-y-2">
-      {rows.map((row) => (
-        <div key={row.segment} className="rounded-xl px-3 py-2.5" style={{ background: "rgba(127,127,127,0.05)", border: "1px solid var(--border)" }}>
-          <p className="text-[11px] font-black uppercase tracking-wide mb-1" style={{ color: "var(--sub)" }}>{row.segment}</p>
-          <div className="flex flex-wrap gap-1.5">
-            {row.rivals.map((rival) => (
-              <span
-                key={rival}
-                className="rounded-full px-2.5 py-1 text-[12px] font-bold"
-                style={{ background: "rgba(212,162,76,0.1)", border: "1px solid rgba(212,162,76,0.3)", color: "var(--text)" }}
-              >
-                {rival}
-              </span>
-            ))}
+      {rows.map((row) => {
+        const ms = marketShare?.find((m) => m.segment === row.segment);
+        return (
+          <div key={row.segment} className="rounded-xl px-3 py-2.5" style={{ background: "rgba(127,127,127,0.05)", border: "1px solid var(--border)" }}>
+            <p className="text-[11px] font-black uppercase tracking-wide mb-1" style={{ color: "var(--sub)" }}>{row.segment}</p>
+            <div className="flex flex-wrap gap-1.5">
+              {row.rivals.map((rival) => (
+                <span
+                  key={rival}
+                  className="rounded-full px-2.5 py-1 text-[12px] font-bold"
+                  style={{ background: "rgba(212,162,76,0.1)", border: "1px solid rgba(212,162,76,0.3)", color: "var(--text)" }}
+                >
+                  {rival}
+                </span>
+              ))}
+            </div>
+            {ms && <MarketShareCard ms={ms} />}
           </div>
-        </div>
-      ))}
+        );
+      })}
+    </div>
+  );
+}
+
+/** Diego, 2026-12-02: "que se vea la participación de mercado y qué
+ * porcentaje tienen las respectivas empresas... de manera global/mundial,
+ * a menos que solo operen en 1 país" — real, sourced percentages only,
+ * the company's own row highlighted, never normalized/forced to sum to
+ * 100% (the real source may only cover the top few players). */
+function MarketShareCard({ ms }: { ms: NonNullable<IndustryContent["market_share"]>[number] }) {
+  const max = Math.max(...ms.rows.map((r) => r.percentage));
+  return (
+    <div className="rounded-lg px-3 py-2.5 mt-2.5" style={{ background: "rgba(127,127,127,0.06)", border: "1px solid var(--border)" }}>
+      <p className="text-[10.5px] font-black uppercase tracking-wide mb-2" style={{ color: "var(--sub)" }}>
+        Participación de mercado ({ms.scope})
+      </p>
+      <div className="space-y-1.5">
+        {ms.rows.map((row) => (
+          <div key={row.name} className="flex items-center gap-2.5">
+            <span
+              className="text-[13px] font-semibold w-[100px] truncate shrink-0"
+              style={{ color: row.is_company ? "var(--text)" : "var(--sub)" }}
+            >
+              {row.name}
+            </span>
+            <div className="flex-1 h-2.5 rounded-full overflow-hidden" style={{ background: "rgba(127,127,127,0.14)" }}>
+              <div className="h-full rounded-full" style={{ width: `${(row.percentage / max) * 100}%`, background: row.is_company ? "#22c55e" : "#8B93B0" }} />
+            </div>
+            <span className="text-[13px] font-black w-[48px] text-right shrink-0" style={{ color: "var(--text)" }}>~{row.percentage}%</span>
+          </div>
+        ))}
+      </div>
+      <SourceLinks raw={ms.source_name} />
     </div>
   );
 }
@@ -257,7 +308,7 @@ export function EntenderIndustriaPreview({
             icon={<Swords className="w-4 h-4" style={{ color: GOLD }} />}
             title="¿Contra quién compite?"
             idea="Alphabet participa en varios negocios distintos, y tiene competidores diferentes según el producto."
-            visual={<CompetitorRows rows={industry.competitors} />}
+            visual={<CompetitorRows rows={industry.competitors} marketShare={industry.market_share} />}
             expand={
               <div className="space-y-3">
                 {industry.competitors.map((row) => (

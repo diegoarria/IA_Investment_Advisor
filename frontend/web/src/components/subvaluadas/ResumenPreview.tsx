@@ -279,7 +279,21 @@ export function parseSources(raw: string): { label: string; url: string | null }
 // throughout: every non-GOOGL ticker (and GOOGL itself before these load)
 // legitimately has neither of these yet.
 interface LeadershipTeaserData { ceo?: { name?: string; since?: string; photo_url?: string | null } }
-interface IndustryTeaserData { competitors?: { segment?: string; rivals?: string[] }[] }
+interface IndustryTeaserData {
+  competitors?: { segment?: string; rivals?: string[] }[];
+  // Real, sourced market-share breakdown — optional and per-segment (same
+  // `segment` key as `competitors`, matched at render time), since not
+  // every industry has a cleanly quantifiable share (a diversified
+  // industrial conglomerate, for instance, genuinely may not). Absent for
+  // every ticker until real research populates it — never fabricated to
+  // fill the gap. Global scope by default; a single-country scope only
+  // when that's genuinely the company's real, relevant market.
+  market_share?: {
+    segment?: string;
+    scope?: string;
+    rows?: { name?: string; percentage?: number; is_company?: boolean }[];
+  }[];
+}
 
 /** $ formatting consistent with every other phase file's own local copy of
  * this exact helper (Fase 2/3/4) — never a new convention. */
@@ -411,6 +425,43 @@ function MiniDualBars({ years, revenue, fcf, showFcf }: {
           <span className="text-[11.5px] font-semibold" style={{ color: "var(--sub)" }}>{r.year}</span>
         </div>
       ))}
+    </div>
+  );
+}
+
+/** Diego, 2026-12-02: real market-share breakdown for the industry
+ * teaser — a compact bar-list, the company's own row highlighted in
+ * green, real rivals in neutral gray, real percentages only (never
+ * normalized/forced to sum to 100, since the real source may only cover
+ * the top few players). Renders nothing if there are no real rows. */
+function MiniMarketShareBars({ scope, rows }: {
+  scope?: string;
+  rows: { name?: string; percentage?: number; is_company?: boolean }[];
+}) {
+  const real = rows.filter((r): r is { name: string; percentage: number; is_company?: boolean } => !!r.name && r.percentage != null);
+  if (real.length === 0) return null;
+  const max = Math.max(...real.map((r) => r.percentage));
+  return (
+    <div className="rounded-xl px-3 py-2.5 mt-2.5" style={{ background: "rgba(127,127,127,0.05)", border: "1px solid var(--border)" }}>
+      <p className="text-[10px] font-black uppercase tracking-wide mb-2" style={{ color: "var(--sub)" }}>
+        Participación de mercado{scope ? ` (${scope})` : ""}
+      </p>
+      <div className="space-y-1.5">
+        {real.slice(0, 4).map((row) => (
+          <div key={row.name} className="flex items-center gap-2">
+            <span
+              className="text-[12px] font-semibold w-[88px] truncate shrink-0"
+              style={{ color: row.is_company ? "var(--text)" : "var(--sub)" }}
+            >
+              {row.name}
+            </span>
+            <div className="flex-1 h-2 rounded-full overflow-hidden" style={{ background: "rgba(127,127,127,0.14)" }}>
+              <div className="h-full rounded-full" style={{ width: `${(row.percentage / max) * 100}%`, background: row.is_company ? "#22c55e" : "#8B93B0" }} />
+            </div>
+            <span className="text-[12px] font-black w-[42px] text-right shrink-0" style={{ color: "var(--text)" }}>~{row.percentage}%</span>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -598,6 +649,7 @@ function JourneyTeaserGrid({
   const showsAnyFinancialTrendsContent = Boolean(hasRevenueTrend) || lastNetMargin != null || lastFcf != null;
   const financeInterpretation = ft ? financialInterpretationTeaser(ft, isBankTeaser) : null;
   const topCompetitorRow = industry?.competitors?.[industry.competitors.length - 1] ?? industry?.competitors?.[0];
+  const topMarketShare = industry?.market_share?.find((ms) => ms.segment === topCompetitorRow?.segment) ?? industry?.market_share?.[0];
   const topMoat = editorial && editorial.moat.length > 0 ? editorial.moat[0] : null;
   const risk1 = topRisks[0]?.risk ?? null;
   const risk2 = topRisks[1]?.risk ?? null;
@@ -741,6 +793,7 @@ function JourneyTeaserGrid({
                 ))}
               </div>
             )}
+            {topMarketShare?.rows && <MiniMarketShareBars scope={topMarketShare.scope} rows={topMarketShare.rows} />}
           </GlowCard>
         </a>
 
