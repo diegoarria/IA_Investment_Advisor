@@ -339,10 +339,10 @@ function MiniStatBox({ label, value, delta, deltaKind }: {
   label: string; value: string; delta: number | null; deltaKind: "pct" | "pp";
 }) {
   return (
-    <div className="rounded-xl px-2.5 py-2.5 flex-1 min-w-0" style={{ background: "rgba(127,127,127,0.06)", border: "1px solid var(--border)" }}>
-      <p className="text-[10.5px] font-bold uppercase tracking-wide truncate" style={{ color: "var(--sub)" }}>{label}</p>
-      <p className="text-[18px] font-black tracking-tight truncate" style={{ color: "var(--text)" }}>{value}</p>
-      {delta != null && <div className="mt-1"><MiniDeltaChip delta={delta} kind={deltaKind} /></div>}
+    <div className="rounded-xl px-3 py-3.5 flex-1 min-w-0" style={{ background: "rgba(127,127,127,0.06)", border: "1px solid var(--border)" }}>
+      <p className="text-[10.5px] font-bold uppercase truncate" style={{ color: "var(--sub)" }}>{label}</p>
+      <p className="text-[19px] font-black tracking-tight truncate mt-0.5" style={{ color: "var(--text)" }}>{value}</p>
+      {delta != null && <div className="mt-1.5"><MiniDeltaChip delta={delta} kind={deltaKind} /></div>}
     </div>
   );
 }
@@ -648,7 +648,7 @@ function JourneyTeaserGrid({
         </a>
 
         <a href={`${basePath}/${data.ticker}/entender-finanzas`} className="block transition-transform hover:-translate-y-0.5">
-          <GlowCard tint="#5B9BD5" className="h-full">
+          <GlowCard tint="#5B9BD5" className="h-full flex flex-col">
             <TileHeader icon={<TrendingUp className="w-[18px] h-[18px]" style={{ color: "#5B9BD5" }} />} tint="#5B9BD5" label="Entender las finanzas" />
             {hasRevenueTrend ? (
               <>
@@ -693,7 +693,7 @@ function JourneyTeaserGrid({
               </p>
             )}
             {showsAnyFinancialTrendsContent && (
-              <div className="flex items-center justify-between gap-2 mt-2.5">
+              <div className="flex items-center justify-between gap-2 mt-auto pt-3">
                 <FinancialTrendsFreshnessPill period={ft?._earningsPeriodAsOf} />
                 <span className="text-[12px] font-bold shrink-0" style={{ color: "#5B9BD5" }}>Ver análisis completo →</span>
               </div>
