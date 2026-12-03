@@ -368,15 +368,15 @@ function CeoAvatar({ name, photoUrl }: { name: string; photoUrl?: string | null 
       <img
         src={photoUrl}
         alt={name}
-        className="w-12 h-12 rounded-full object-cover shrink-0"
-        style={{ border: "1px solid rgba(140,151,173,0.4)" }}
+        className="w-20 h-20 rounded-full object-cover shrink-0"
+        style={{ border: "2px solid rgba(140,151,173,0.4)" }}
         onError={() => setFailed(true)}
       />
     );
   }
   return (
-    <div className="w-12 h-12 rounded-full flex items-center justify-center shrink-0 text-[14.5px] font-black"
-         style={{ background: "rgba(140,151,173,0.18)", color: "#8C97AD", border: "1px solid rgba(140,151,173,0.4)" }}>
+    <div className="w-20 h-20 rounded-full flex items-center justify-center shrink-0 text-[22px] font-black"
+         style={{ background: "rgba(140,151,173,0.18)", color: "#8C97AD", border: "2px solid rgba(140,151,173,0.4)" }}>
       {initials}
     </div>
   );
@@ -705,9 +705,9 @@ function JourneyTeaserGrid({
         <a href={`${basePath}/${data.ticker}/conocer-liderazgo`} className="block transition-transform hover:-translate-y-0.5">
           <GlowCard tint="#8C97AD" className="h-full">
             <TileHeader icon={<UserCircle className="w-[18px] h-[18px]" style={{ color: "#8C97AD" }} />} tint="#8C97AD" label="Conocer a sus líderes" />
-            <div className="flex items-center gap-3">
+            <div className="flex items-start gap-3.5">
               {leadership?.ceo?.name && <CeoAvatar name={leadership.ceo.name} photoUrl={leadership.ceo.photo_url} />}
-              <div>
+              <div className="pt-1">
                 <p className={T_PRIMARY} style={{ color: "var(--text)" }}>
                   {leadership?.ceo?.name ? `${leadership.ceo.name} dirige la empresa y sus decisiones de capital.` : "Quién dirige la empresa y qué hace con el dinero."}
                 </p>
