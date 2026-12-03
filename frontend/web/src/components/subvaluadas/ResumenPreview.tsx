@@ -294,8 +294,8 @@ function MiniDeltaChip({ delta, kind }: { delta: number | null; kind: "pct" | "p
   const color = flat ? "var(--sub)" : delta > 0 ? TEASER_DELTA_UP : TEASER_DELTA_DOWN;
   return (
     <span className="inline-flex items-center gap-0.5" style={{ color }}>
-      <Icon className="w-2.5 h-2.5" />
-      <span className="text-[10.5px] font-bold">{delta > 0 ? "+" : ""}{delta.toFixed(1)}{kind === "pp" ? "pp" : "%"}</span>
+      <Icon className="w-3 h-3" />
+      <span className="text-[11.5px] font-bold">{delta > 0 ? "+" : ""}{delta.toFixed(1)}{kind === "pp" ? "pp" : "%"}</span>
     </span>
   );
 }
@@ -310,10 +310,10 @@ function MiniStatBox({ label, value, delta, deltaKind }: {
   label: string; value: string; delta: number | null; deltaKind: "pct" | "pp";
 }) {
   return (
-    <div className="rounded-xl px-2.5 py-2 flex-1 min-w-0" style={{ background: "rgba(127,127,127,0.06)", border: "1px solid var(--border)" }}>
-      <p className="text-[9.5px] font-bold uppercase tracking-wide truncate" style={{ color: "var(--sub)" }}>{label}</p>
-      <p className="text-[16px] font-black tracking-tight truncate" style={{ color: "var(--text)" }}>{value}</p>
-      {delta != null && <div className="mt-0.5"><MiniDeltaChip delta={delta} kind={deltaKind} /></div>}
+    <div className="rounded-xl px-2.5 py-2.5 flex-1 min-w-0" style={{ background: "rgba(127,127,127,0.06)", border: "1px solid var(--border)" }}>
+      <p className="text-[10.5px] font-bold uppercase tracking-wide truncate" style={{ color: "var(--sub)" }}>{label}</p>
+      <p className="text-[18px] font-black tracking-tight truncate" style={{ color: "var(--text)" }}>{value}</p>
+      {delta != null && <div className="mt-1"><MiniDeltaChip delta={delta} kind={deltaKind} /></div>}
     </div>
   );
 }
@@ -339,14 +339,14 @@ function CeoAvatar({ name, photoUrl }: { name: string; photoUrl?: string | null 
       <img
         src={photoUrl}
         alt={name}
-        className="w-10 h-10 rounded-full object-cover shrink-0"
+        className="w-12 h-12 rounded-full object-cover shrink-0"
         style={{ border: "1px solid rgba(140,151,173,0.4)" }}
         onError={() => setFailed(true)}
       />
     );
   }
   return (
-    <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 text-[13px] font-black"
+    <div className="w-12 h-12 rounded-full flex items-center justify-center shrink-0 text-[14.5px] font-black"
          style={{ background: "rgba(140,151,173,0.18)", color: "#8C97AD", border: "1px solid rgba(140,151,173,0.4)" }}>
       {initials}
     </div>
@@ -372,7 +372,7 @@ function MiniDualBars({ years, revenue, fcf, showFcf }: {
               <div className="rounded-sm" style={{ width: "45%", height: `${Math.max(6, (Math.max(r.fcf ?? 0, 0) / max) * 36)}px`, background: "#8B93B0" }} />
             )}
           </div>
-          <span className="text-[10.5px] font-semibold" style={{ color: "var(--sub)" }}>{r.year}</span>
+          <span className="text-[11.5px] font-semibold" style={{ color: "var(--sub)" }}>{r.year}</span>
         </div>
       ))}
     </div>
@@ -439,16 +439,16 @@ function financialInterpretationTeaser(
 // in place of plain paragraphs. Every number/string is still the exact
 // same real field as before — this only changes composition and surface
 // treatment, never the data.
-const T_LABEL = "text-[14px] font-extrabold";
-const T_PRIMARY = "text-[14px] leading-5 font-medium"; // the one lead sentence per tile
-const T_SECONDARY = "text-[13px] leading-5"; // supporting detail, at most one per tile
-const T_MICRO = "text-[10.5px] font-bold uppercase tracking-wide"; // tiny labels/captions only
-const T_STAT = "text-[14px] font-black tabular-nums"; // bold numbers inside a tile body
+const T_LABEL = "text-[15.5px] font-extrabold";
+const T_PRIMARY = "text-[15.5px] leading-6 font-medium"; // the one lead sentence per tile
+const T_SECONDARY = "text-[14.5px] leading-6"; // supporting detail, at most one per tile
+const T_MICRO = "text-[11.5px] font-bold uppercase tracking-wide"; // tiny labels/captions only
+const T_STAT = "text-[15.5px] font-black tabular-nums"; // bold numbers inside a tile body
 
 function TileHeader({ icon, tint, label }: { icon: ReactNode; tint: string; label: string }) {
   return (
     <div className="flex items-center gap-2.5 mb-3">
-      <IconSquare size={32} color={tint}>{icon}</IconSquare>
+      <IconSquare size={36} color={tint}>{icon}</IconSquare>
       <span className={T_LABEL} style={{ color: "var(--text)" }}>{label}</span>
     </div>
   );
@@ -576,7 +576,7 @@ function JourneyTeaserGrid({
         {/* Row 1 — Negocio (ancho) + Finanzas */}
         <a href={`${basePath}/${data.ticker}/entender-negocio`} className="block sm:col-span-2 transition-transform hover:-translate-y-0.5">
           <GlowCard tint={GOLD} className="h-full">
-            <TileHeader icon={<Package className="w-4 h-4" style={{ color: GOLD }} />} tint={GOLD} label="Entender el negocio" />
+            <TileHeader icon={<Package className="w-[18px] h-[18px]" style={{ color: GOLD }} />} tint={GOLD} label="Entender el negocio" />
             <p className={T_PRIMARY} style={{ color: "var(--text)" }}>
               {opener ? headlineFrom(opener, 115) : "Qué vende y cómo gana dinero."}
             </p>
@@ -605,7 +605,7 @@ function JourneyTeaserGrid({
 
         <a href={`${basePath}/${data.ticker}/entender-finanzas`} className="block transition-transform hover:-translate-y-0.5">
           <GlowCard tint="#5B9BD5" className="h-full">
-            <TileHeader icon={<TrendingUp className="w-4 h-4" style={{ color: "#5B9BD5" }} />} tint="#5B9BD5" label="Entender las finanzas" />
+            <TileHeader icon={<TrendingUp className="w-[18px] h-[18px]" style={{ color: "#5B9BD5" }} />} tint="#5B9BD5" label="Entender las finanzas" />
             {hasRevenueTrend ? (
               <>
                 <div className="flex gap-2">
@@ -638,7 +638,7 @@ function JourneyTeaserGrid({
                   </div>
                 )}
                 {financeInterpretation && (
-                  <p className="text-[11.5px] leading-4 mt-2.5 pt-2.5" style={{ color: "var(--sub)", borderTop: "1px solid var(--border)" }}>
+                  <p className="text-[12.5px] leading-5 mt-2.5 pt-2.5" style={{ color: "var(--sub)", borderTop: "1px solid var(--border)" }}>
                     {financeInterpretation}
                   </p>
                 )}
@@ -651,7 +651,7 @@ function JourneyTeaserGrid({
             {showsAnyFinancialTrendsContent && (
               <div className="flex items-center justify-between gap-2 mt-2.5">
                 <FinancialTrendsFreshnessPill period={ft?._earningsPeriodAsOf} />
-                <span className="text-[11px] font-bold shrink-0" style={{ color: "#5B9BD5" }}>Ver análisis completo →</span>
+                <span className="text-[12px] font-bold shrink-0" style={{ color: "#5B9BD5" }}>Ver análisis completo →</span>
               </div>
             )}
           </GlowCard>
@@ -660,7 +660,7 @@ function JourneyTeaserGrid({
         {/* Row 2 — Líderes / Industria / Riesgos, peso equivalente */}
         <a href={`${basePath}/${data.ticker}/conocer-liderazgo`} className="block transition-transform hover:-translate-y-0.5">
           <GlowCard tint="#8C97AD" className="h-full">
-            <TileHeader icon={<UserCircle className="w-4 h-4" style={{ color: "#8C97AD" }} />} tint="#8C97AD" label="Conocer a sus líderes" />
+            <TileHeader icon={<UserCircle className="w-[18px] h-[18px]" style={{ color: "#8C97AD" }} />} tint="#8C97AD" label="Conocer a sus líderes" />
             <div className="flex items-center gap-3">
               {leadership?.ceo?.name && <CeoAvatar name={leadership.ceo.name} photoUrl={leadership.ceo.photo_url} />}
               <div>
@@ -668,7 +668,7 @@ function JourneyTeaserGrid({
                   {leadership?.ceo?.name ? `${leadership.ceo.name} dirige la empresa y sus decisiones de capital.` : "Quién dirige la empresa y qué hace con el dinero."}
                 </p>
                 {leadership?.ceo?.since && (
-                  <p className="text-[11.5px] mt-0.5" style={{ color: "var(--sub)" }}>CEO desde {formatLeaderSinceDate(leadership.ceo.since)}</p>
+                  <p className="text-[12.5px] mt-0.5" style={{ color: "var(--sub)" }}>CEO desde {formatLeaderSinceDate(leadership.ceo.since)}</p>
                 )}
               </div>
             </div>
@@ -677,7 +677,7 @@ function JourneyTeaserGrid({
 
         <a href={`${basePath}/${data.ticker}/entender-industria`} className="block transition-transform hover:-translate-y-0.5">
           <GlowCard tint="#C97B63" className="h-full">
-            <TileHeader icon={<Swords className="w-4 h-4" style={{ color: "#C97B63" }} />} tint="#C97B63" label="Entender la industria" />
+            <TileHeader icon={<Swords className="w-[18px] h-[18px]" style={{ color: "#C97B63" }} />} tint="#C97B63" label="Entender la industria" />
             <p className={T_PRIMARY} style={{ color: "var(--text)" }}>
               {topCompetitorRow?.rivals?.length
                 ? `Compite en ${(topCompetitorRow.segment ?? "su mercado").toLowerCase()}.`
@@ -686,7 +686,7 @@ function JourneyTeaserGrid({
             {!!topCompetitorRow?.rivals?.length && (
               <div className="flex flex-wrap gap-1.5 mt-2.5">
                 {topCompetitorRow.rivals.slice(0, 3).map((r) => (
-                  <span key={r} className="text-[11px] font-bold rounded-full px-2.5 py-1" style={{ background: "rgba(201,123,99,0.14)", color: "#C97B63" }}>{r}</span>
+                  <span key={r} className="text-[12px] font-bold rounded-full px-2.5 py-1" style={{ background: "rgba(201,123,99,0.14)", color: "#C97B63" }}>{r}</span>
                 ))}
               </div>
             )}
@@ -695,7 +695,7 @@ function JourneyTeaserGrid({
 
         <a href={`${basePath}/${data.ticker}/riesgos-a-vigilar`} className="block transition-transform hover:-translate-y-0.5">
           <GlowCard tint="#f59e0b" className="h-full">
-            <TileHeader icon={<AlertTriangle className="w-4 h-4" style={{ color: "#f59e0b" }} />} tint="#f59e0b" label="Riesgos" />
+            <TileHeader icon={<AlertTriangle className="w-[18px] h-[18px]" style={{ color: "#f59e0b" }} />} tint="#f59e0b" label="Riesgos" />
             <div className="space-y-2">
               {[risk1, risk2].filter(Boolean).map((r, i) => (
                 <div key={i} className="flex items-start gap-2">
@@ -715,11 +715,11 @@ function JourneyTeaserGrid({
         <a href={`${basePath}/${data.ticker}/entender-valuacion`} className="block sm:col-span-2 md:col-span-3 transition-transform hover:-translate-y-0.5">
           <GlowCard tint={GOLD} strong className="h-full">
             <div className="flex items-center justify-between mb-1">
-              <TileHeader icon={<Target className="w-4 h-4" style={{ color: GOLD }} />} tint={GOLD} label="Valuación" />
+              <TileHeader icon={<Target className="w-[18px] h-[18px]" style={{ color: GOLD }} />} tint={GOLD} label="Valuación" />
               {status && (
                 <div className="flex items-center gap-1.5 rounded-full px-3 py-1.5 shrink-0" style={{ background: `${diffColor}1a` }}>
-                  <DiffIcon className="w-3.5 h-3.5" style={{ color: diffColor }} />
-                  <span className="text-[12px] font-bold" style={{ color: diffColor }}>
+                  <DiffIcon className="w-4 h-4" style={{ color: diffColor }} />
+                  <span className="text-[13px] font-bold" style={{ color: diffColor }}>
                     {status.pct.toFixed(0)}% {status.verdict === "overvalued" ? "sobre" : status.verdict === "undervalued" ? "bajo" : "cerca de"} el valor estimado
                   </span>
                 </div>
@@ -728,7 +728,7 @@ function JourneyTeaserGrid({
             <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-6 items-center mt-2">
               <div>
                 <p className={T_MICRO} style={{ color: "var(--sub)" }}>Precio actual</p>
-                <p className="text-3xl font-black tabular-nums mt-1" style={{ color: "var(--text)" }}>
+                <p className="text-4xl font-black tabular-nums mt-1" style={{ color: "var(--text)" }}>
                   {currentPrice != null ? fmtPrice(currentPrice) : "N/D"}
                 </p>
                 <ValuationRangeBar conservative={conservative} base={baseFairValue} optimistic={optimistic} price={currentPrice} />
