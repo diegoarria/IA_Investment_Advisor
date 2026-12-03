@@ -33,7 +33,7 @@ import { Fragment, useState } from "react";
 import { UserCircle, Wallet, TrendingUp, Scale, Eye } from "lucide-react";
 import { GlowCard, IconSquare, GOLD, formatLeaderSinceDate } from "@/components/subvaluadas/radarUi";
 import StockAvatar from "@/components/StockAvatar";
-import { ExpandRow, SourceLinks } from "@/components/subvaluadas/ResumenPreview";
+import { ExpandRow, SourceLinks, TabNav } from "@/components/subvaluadas/ResumenPreview";
 import { PhaseJumpMenu, JourneyBottomNav } from "@/components/subvaluadas/JourneyNav";
 import { fmtPrice } from "@/lib/types/stock";
 import type { FullCompanyDiagnosticData } from "@/lib/types/companyDiagnostic";
@@ -340,6 +340,9 @@ export function ConocerLiderazgoPreview({
           ← Entender las finanzas
         </a>
         <PhaseJumpMenu ticker={data.ticker} phase={3} basePath={basePath} />
+      </div>
+      <div className="mb-6">
+        <TabNav active="lideres" ticker={data.ticker} basePath={basePath} />
       </div>
       <div className="flex items-center gap-3.5 mb-8">
         <StockAvatar ticker={data.ticker} px={48} />

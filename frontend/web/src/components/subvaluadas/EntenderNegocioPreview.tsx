@@ -22,6 +22,7 @@ import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import { Package, DollarSign, Users, Server, Shield } from "lucide-react";
 import { GlowCard, IconSquare, GOLD } from "@/components/subvaluadas/radarUi";
+import { TabNav } from "@/components/subvaluadas/ResumenPreview";
 import StockAvatar from "@/components/StockAvatar";
 
 // Diego, 2026-11-15 ("más iconos, gráficos... que se vea bonito y
@@ -268,6 +269,9 @@ export function EntenderNegocioPreview({
           ← Volver a Resumen
         </a>
         <PhaseJumpMenu ticker={data.ticker} phase={1} basePath={basePath} />
+      </div>
+      <div className="mb-6">
+        <TabNav active="negocio" ticker={data.ticker} basePath={basePath} />
       </div>
       <div className="flex items-center gap-3.5 mb-8">
         <StockAvatar ticker={data.ticker} px={48} />

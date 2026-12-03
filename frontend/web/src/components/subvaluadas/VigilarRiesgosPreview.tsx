@@ -31,6 +31,7 @@ import { fmtPrice } from "@/lib/types/stock";
 import {
   ExpandRow,
   SourceLinks,
+  TabNav,
   _RISK_CATEGORY_LABEL,
   type QualitativeContentDraft,
   type QualitativeRisk,
@@ -265,6 +266,9 @@ export function VigilarRiesgosPreview({
           ← Entender la valuación
         </a>
         <PhaseJumpMenu ticker={data.ticker} phase={6} basePath={basePath} />
+      </div>
+      <div className="mb-6">
+        <TabNav active="riesgos" ticker={data.ticker} basePath={basePath} />
       </div>
       <div className="flex items-center gap-3.5 mb-8">
         <StockAvatar ticker={data.ticker} px={48} />

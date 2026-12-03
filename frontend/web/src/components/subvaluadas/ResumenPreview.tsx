@@ -81,7 +81,7 @@
 import { useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import {
-  TrendingUp, TrendingDown, Minus, AlertTriangle, ChevronDown, ChevronUp, ExternalLink,
+  TrendingUp, TrendingDown, Minus, AlertTriangle, ChevronDown, ChevronUp, ExternalLink, ArrowRight,
   Package, UserCircle, Swords, Target, Search, Lightbulb, Users, Layers, Pencil,
 } from "lucide-react";
 import { IconSquare, GOLD, GlowCard, RingGauge, FinancialTrendsFreshnessPill, formatLeaderSinceDate } from "@/components/subvaluadas/radarUi";
@@ -1245,43 +1245,56 @@ export function ResumenPreview({ data, editorial, leadership = null, industry = 
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {status && (
-            <div className="rounded-2xl p-4" style={{ background: "var(--raised)", border: "1px solid var(--border)" }}>
-              <p className="text-[11.5px] font-bold uppercase tracking-wide mb-1.5" style={{ color: "var(--muted)" }}>Precio vs. valor estimado</p>
-              <div className="flex items-center gap-2 mb-1">
-                <span className="text-2xl font-black" style={{ color: _VERDICT_COLOR[status.verdict] }}>
+            <GlowCard tint={_VERDICT_COLOR[status.verdict]} strong className="!p-5">
+              <div className="flex items-center gap-2.5 mb-4">
+                <IconSquare color={_VERDICT_COLOR[status.verdict]} size={34}>
+                  {(() => {
+                    const Icon = status.verdict === "undervalued" ? TrendingUp : status.verdict === "overvalued" ? TrendingDown : Minus;
+                    return <Icon className="w-4 h-4" style={{ color: _VERDICT_COLOR[status.verdict] }} />;
+                  })()}
+                </IconSquare>
+                <p className="text-[11.5px] font-black uppercase tracking-wider" style={{ color: "var(--muted)" }}>Precio vs. valor estimado</p>
+              </div>
+              <div className="flex items-baseline gap-3 flex-wrap mb-2.5">
+                <span className="text-[42px] font-black tracking-tight leading-none" style={{ color: _VERDICT_COLOR[status.verdict] }}>
                   {status.verdict === "overvalued" ? "+" : status.verdict === "undervalued" ? "-" : "±"}{status.pct.toFixed(1)}%
                 </span>
                 <span
-                  className="rounded-full px-2.5 py-1 text-[11px] font-bold"
-                  style={{ background: `${_VERDICT_COLOR[status.verdict]}1a`, color: _VERDICT_COLOR[status.verdict] }}
+                  className="rounded-full px-3 py-1.5 text-[12px] font-black"
+                  style={{ background: `${_VERDICT_COLOR[status.verdict]}26`, color: _VERDICT_COLOR[status.verdict] }}
                 >
                   {status.verdict === "overvalued" ? "Sobrevalorada" : status.verdict === "undervalued" ? "Subvalorada" : "Cerca del valor estimado"}
                 </span>
               </div>
               {currentPrice != null && baseFairValue != null && (
-                <p className="text-[12.5px]" style={{ color: "var(--sub)" }}>
-                  {fmtPrice(currentPrice)} vs. {fmtPrice(baseFairValue)} estimado
+                <p className="text-[14px] font-bold" style={{ color: "var(--sub)" }}>
+                  <span style={{ color: "var(--text)" }}>{fmtPrice(currentPrice)}</span> actual vs. <span style={{ color: "var(--text)" }}>{fmtPrice(baseFairValue)}</span> estimado
                 </p>
               )}
-            </div>
+            </GlowCard>
           )}
 
-          <div className="rounded-2xl p-4 flex items-center gap-4" style={{ background: "var(--raised)", border: "1px solid var(--border)" }}>
-            <RingGauge score={data.score} size={76} stroke={7}>
-              <span className="text-xl font-black leading-none" style={{ color: "var(--text)" }}>{data.score}</span>
-              <span className="text-[8px] font-bold uppercase tracking-wide mt-0.5" style={{ color: "var(--muted)" }}>/100</span>
+          <GlowCard tint={GOLD} strong className="!p-5 flex items-center gap-5">
+            <RingGauge score={data.score} size={88} stroke={8}>
+              <span className="text-[28px] font-black leading-none" style={{ color: "var(--text)" }}>{data.score}</span>
+              <span className="text-[9px] font-black uppercase tracking-wide mt-0.5" style={{ color: "var(--muted)" }}>/100</span>
             </RingGauge>
             <div className="min-w-0">
-              <p className="text-[13.5px] font-black" style={{ color: "var(--text)" }}>Score Nuvos</p>
-              <p className="text-[11.5px] font-bold uppercase tracking-wide" style={{ color: GOLD }}>Calidad empresarial</p>
-              <p className="text-[12px] mt-1" style={{ color: "var(--sub)" }}>Evaluación del negocio y sus fundamentos.</p>
-              <a href={`${basePath}/${data.ticker}/entender-valuacion`} className="text-[12px] font-bold mt-1 inline-block" style={{ color: "var(--accent-l)" }}>
-                Ver componentes →
+              <p className="text-[17px] font-black tracking-tight" style={{ color: "var(--text)" }}>Score Nuvos</p>
+              <p className="text-[11.5px] font-black uppercase tracking-wider mt-0.5" style={{ color: GOLD }}>Calidad empresarial</p>
+              <p className="text-[12.5px] mt-1.5 leading-snug" style={{ color: "var(--sub)" }}>Evaluación del negocio y sus fundamentos.</p>
+              <a
+                href={`${basePath}/${data.ticker}/entender-valuacion`}
+                className="text-[12.5px] font-black mt-2 inline-flex items-center gap-1 group"
+                style={{ color: "var(--accent-l)" }}
+              >
+                Ver componentes
+                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
               </a>
             </div>
-          </div>
+          </GlowCard>
         </div>
 
         <TabNav active="resumen" ticker={data.ticker} basePath={basePath} />

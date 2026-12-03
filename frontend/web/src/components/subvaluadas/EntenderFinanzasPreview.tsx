@@ -38,7 +38,7 @@ import { Fragment } from "react";
 import { TrendingUp, TrendingDown, Minus, Percent, Droplets, Scale, ListChecks } from "lucide-react";
 import { GlowCard, IconSquare, GOLD, FinancialTrendsFreshnessPill } from "@/components/subvaluadas/radarUi";
 import StockAvatar from "@/components/StockAvatar";
-import { ExpandRow, SourceLinks } from "@/components/subvaluadas/ResumenPreview";
+import { ExpandRow, SourceLinks, TabNav } from "@/components/subvaluadas/ResumenPreview";
 import { PhaseJumpMenu, JourneyBottomNav } from "@/components/subvaluadas/JourneyNav";
 import { fmtPrice } from "@/lib/types/stock";
 import type { FullCompanyDiagnosticData } from "@/lib/types/companyDiagnostic";
@@ -500,6 +500,9 @@ export function EntenderFinanzasPreview({ data, basePath = "/subvaluadas/resumen
           ← Entender el negocio
         </a>
         <PhaseJumpMenu ticker={data.ticker} phase={2} basePath={basePath} />
+      </div>
+      <div className="mb-6">
+        <TabNav active="finanzas" ticker={data.ticker} basePath={basePath} />
       </div>
       <div className="flex items-center gap-3.5 mb-8">
         <StockAvatar ticker={data.ticker} px={48} />
