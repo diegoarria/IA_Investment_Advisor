@@ -29,7 +29,7 @@
 // other Radar 2.0 screen already uses.
 
 import type { ReactNode } from "react";
-import { Fragment } from "react";
+import { Fragment, useState } from "react";
 import { UserCircle, Wallet, TrendingUp, Scale, Eye } from "lucide-react";
 import { GlowCard, IconSquare, GOLD } from "@/components/subvaluadas/radarUi";
 import StockAvatar from "@/components/StockAvatar";
@@ -60,6 +60,11 @@ interface LeadershipContent {
     since: string;
     source_name: string;
     confidence: "alta" | "media" | "baja";
+    // Real headshot on file, sourced into this same published JSON — never
+    // fabricated. Optional/absent for any CEO without a verified photo;
+    // the UI falls back to the plain initials circle it already had, same
+    // discipline as StockAvatar's own logo fallback.
+    photo_url?: string | null;
   };
   capital_allocation: {
     fiscal_year: string;
@@ -247,6 +252,35 @@ function OwnershipBox({ pct, note }: { pct: number; note: string }) {
   );
 }
 
+/** Real CEO headshot when one is on file, same graceful-fallback
+ * discipline as StockAvatar's logo (and ResumenPreview's own CeoAvatar) —
+ * no photo_url, or a real URL that 404s/fails to load, falls back to the
+ * plain initials circle this card already had. Never a fabricated image. */
+function CeoPhotoOrInitials({ name, photoUrl }: { name: string; photoUrl?: string | null }) {
+  const [failed, setFailed] = useState(false);
+  const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+  if (photoUrl && !failed) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={photoUrl}
+        alt={name}
+        className="w-11 h-11 rounded-full object-cover shrink-0"
+        style={{ border: "1px solid rgba(212,162,76,0.45)" }}
+        onError={() => setFailed(true)}
+      />
+    );
+  }
+  return (
+    <div
+      className="w-11 h-11 rounded-full flex items-center justify-center shrink-0 text-[14px] font-black"
+      style={{ background: "rgba(212,162,76,0.2)", color: GOLD, border: "1px solid rgba(212,162,76,0.45)" }}
+    >
+      {initials}
+    </div>
+  );
+}
+
 export function ConocerLiderazgoPreview({
   data, leadership, basePath = "/subvaluadas/resumen-preview",
 }: { data: FullCompanyDiagnosticData; leadership: LeadershipContent | null; basePath?: string }) {
@@ -327,12 +361,7 @@ export function ConocerLiderazgoPreview({
             idea={leadership.ceo.role_explanation}
             visual={
               <div className="rounded-2xl p-3.5 flex items-center gap-3" style={{ background: "rgba(212,162,76,0.1)", border: "1px solid rgba(212,162,76,0.4)" }}>
-                <div
-                  className="w-11 h-11 rounded-full flex items-center justify-center shrink-0 text-[14px] font-black"
-                  style={{ background: "rgba(212,162,76,0.2)", color: GOLD, border: "1px solid rgba(212,162,76,0.45)" }}
-                >
-                  {leadership.ceo.name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase()}
-                </div>
+                <CeoPhotoOrInitials name={leadership.ceo.name} photoUrl={leadership.ceo.photo_url} />
                 <div className="min-w-0">
                   <p className="text-[10.5px] font-black uppercase tracking-wide mb-0.5" style={{ color: GOLD }}>CEO actual</p>
                   <p className="text-[17px] font-black leading-tight" style={{ color: "var(--text)" }}>{leadership.ceo.name}</p>

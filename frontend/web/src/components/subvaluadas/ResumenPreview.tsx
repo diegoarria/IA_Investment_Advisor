@@ -249,7 +249,7 @@ export function parseSources(raw: string): { label: string; url: string | null }
 // shape (that stays owned by each phase's own file). Optional/nullable
 // throughout: every non-GOOGL ticker (and GOOGL itself before these load)
 // legitimately has neither of these yet.
-interface LeadershipTeaserData { ceo?: { name?: string } }
+interface LeadershipTeaserData { ceo?: { name?: string; since?: string; photo_url?: string | null } }
 interface IndustryTeaserData { competitors?: { segment?: string; rivals?: string[] }[] }
 
 /** $ formatting consistent with every other phase file's own local copy of
@@ -304,6 +304,37 @@ function MiniDeltaChip({ delta, kind }: { delta: number | null; kind: "pct" | "p
  * years) for the "Entender las finanzas" teaser tile — same visual
  * language as Fase 2's full chart, scaled down for a small card.
  * `showFcf=false` renders revenue-only bars (financial-sector tickers). */
+/** Diego, 2026-12-02: "quiero que aquí agregues fotos reales de los
+ * líderes" — a real CEO headshot when one is on file (`photo_url`,
+ * sourced into the existing published `leadership.ceo` JSON, never
+ * fabricated), with the SAME graceful fallback discipline as
+ * StockAvatar's own logo path: if there's no photo_url, or the real URL
+ * 404s/fails to load, fall back to the plain initials circle this tile
+ * already had — never a broken image icon, never a placeholder stand-in
+ * presented as if it were a real photo. */
+function CeoAvatar({ name, photoUrl }: { name: string; photoUrl?: string | null }) {
+  const [failed, setFailed] = useState(false);
+  const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+  if (photoUrl && !failed) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={photoUrl}
+        alt={name}
+        className="w-10 h-10 rounded-full object-cover shrink-0"
+        style={{ border: "1px solid rgba(140,151,173,0.4)" }}
+        onError={() => setFailed(true)}
+      />
+    );
+  }
+  return (
+    <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 text-[13px] font-black"
+         style={{ background: "rgba(140,151,173,0.18)", color: "#8C97AD", border: "1px solid rgba(140,151,173,0.4)" }}>
+      {initials}
+    </div>
+  );
+}
+
 function MiniDualBars({ years, revenue, fcf, showFcf }: {
   years: string[]; revenue: (number | null)[]; fcf: (number | null)[] | undefined; showFcf: boolean;
 }) {
@@ -519,9 +550,6 @@ function JourneyTeaserGrid({
   const { conservative, baseFairValue, optimistic, currentPrice, validationStatus } = data.valuation;
   const diffColor = status ? _VERDICT_COLOR[status.verdict] : "var(--sub)";
   const DiffIcon = status?.verdict === "undervalued" ? TrendingUp : status?.verdict === "overvalued" ? TrendingDown : Minus;
-  const ceoInitials = leadership?.ceo?.name
-    ? leadership.ceo.name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase()
-    : null;
 
   return (
     <div className="mb-5">
@@ -613,15 +641,15 @@ function JourneyTeaserGrid({
           <GlowCard tint="#8C97AD" className="h-full">
             <TileHeader icon={<UserCircle className="w-4 h-4" style={{ color: "#8C97AD" }} />} tint="#8C97AD" label="Conocer a sus líderes" />
             <div className="flex items-center gap-3">
-              {ceoInitials && (
-                <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 text-[13px] font-black"
-                     style={{ background: "rgba(140,151,173,0.18)", color: "#8C97AD", border: "1px solid rgba(140,151,173,0.4)" }}>
-                  {ceoInitials}
-                </div>
-              )}
-              <p className={T_PRIMARY} style={{ color: "var(--text)" }}>
-                {leadership?.ceo?.name ? `${leadership.ceo.name} dirige la empresa y sus decisiones de capital.` : "Quién dirige la empresa y qué hace con el dinero."}
-              </p>
+              {leadership?.ceo?.name && <CeoAvatar name={leadership.ceo.name} photoUrl={leadership.ceo.photo_url} />}
+              <div>
+                <p className={T_PRIMARY} style={{ color: "var(--text)" }}>
+                  {leadership?.ceo?.name ? `${leadership.ceo.name} dirige la empresa y sus decisiones de capital.` : "Quién dirige la empresa y qué hace con el dinero."}
+                </p>
+                {leadership?.ceo?.since && (
+                  <p className="text-[11.5px] mt-0.5" style={{ color: "var(--sub)" }}>CEO desde {leadership.ceo.since}</p>
+                )}
+              </div>
             </div>
           </GlowCard>
         </a>
