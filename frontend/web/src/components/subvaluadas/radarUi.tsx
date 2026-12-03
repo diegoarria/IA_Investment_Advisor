@@ -196,3 +196,23 @@ export function FinancialTrendsFreshnessNote({ period, className = "" }: { perio
     </p>
   );
 }
+
+/** Diego, 2026-12-02 — same real label as FinancialTrendsFreshnessNote
+ * (financialTrendsFreshnessLabel, unchanged), as a compact pill instead of
+ * a full-width paragraph: a small dot (green when a real verified date
+ * exists, muted when not — same "never shown as confirmed" honesty
+ * FinancialTrendsFreshnessNote already has) + the same text, for cards
+ * (the Fase 2 financial snapshot, its Resumen teaser) that want a
+ * lower-profile "datos al día X" indicator than a standalone line. */
+export function FinancialTrendsFreshnessPill({ period, className = "" }: { period: string | null | undefined; className?: string }) {
+  const verified = typeof period === "string" && /^\d{4}-\d{2}-\d{2}$/.test(period) && new Date(period).getTime() <= Date.now();
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold ${className}`}
+      style={{ background: "rgba(127,127,127,0.08)", border: "1px solid var(--border)", color: "var(--muted)" }}
+    >
+      <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: verified ? "#16a34a" : "var(--muted)" }} />
+      {financialTrendsFreshnessLabel(period)}
+    </span>
+  );
+}

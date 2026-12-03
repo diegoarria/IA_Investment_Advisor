@@ -36,7 +36,7 @@
 import type { ReactNode } from "react";
 import { Fragment } from "react";
 import { TrendingUp, TrendingDown, Minus, Percent, Droplets, Scale, ListChecks } from "lucide-react";
-import { GlowCard, IconSquare, GOLD, FinancialTrendsFreshnessNote } from "@/components/subvaluadas/radarUi";
+import { GlowCard, IconSquare, GOLD, FinancialTrendsFreshnessPill } from "@/components/subvaluadas/radarUi";
 import StockAvatar from "@/components/StockAvatar";
 import { ExpandRow, SourceLinks } from "@/components/subvaluadas/ResumenPreview";
 import { PhaseJumpMenu, JourneyBottomNav } from "@/components/subvaluadas/JourneyNav";
@@ -156,7 +156,7 @@ function DualTrendBarChart({ years, revenue, fcf, showFcf }: {
   const rows = years
     .map((y, i) => ({ year: y, revenue: revenue[i], fcf: showFcf ? fcf[i] : null }))
     .filter((r) => r.revenue != null)
-    .slice(-5);
+    .slice(-3);
   if (rows.length === 0) return null;
   const max = Math.max(...rows.map((r) => Math.max(r.revenue ?? 0, r.fcf ?? 0)));
   return (
@@ -199,17 +199,67 @@ function DualTrendBarChart({ years, revenue, fcf, showFcf }: {
   );
 }
 
+/** Last non-null value alone (no year label needed) — used by the one-line
+ * interpretation below, same "never assume the newest slot is filled"
+ * discipline as lastReal. */
+function lastRealValue(values: (number | null)[]): number | null {
+  for (let i = values.length - 1; i >= 0; i--) {
+    if (values[i] != null) return values[i] as number;
+  }
+  return null;
+}
+
+/** One short, rule-based sentence — same determinism and thresholds as
+ * this file's own "¿Está mejorando o empeorando?" observations further
+ * down (never AI-generated, never a new score), condensed here into a
+ * single line for the snapshot card. Real data only; returns null (never
+ * a placeholder sentence) when there isn't enough real history to compare. */
+function financialInterpretationLine(
+  ft: NonNullable<FullCompanyDiagnosticData["financialTrends"]>, isBank: boolean,
+): string | null {
+  const parts: string[] = [];
+  const revValid = ft.revenue.filter((v): v is number => v != null);
+  if (revValid.length >= 2) {
+    const delta = revValid[revValid.length - 1] - revValid[0];
+    parts.push(delta > 0 ? "ingresos en crecimiento" : delta < 0 ? "ingresos en contracción" : "ingresos estables");
+  }
+  const marginValid = ft.netMargin.filter((v): v is number => v != null);
+  if (marginValid.length >= 2) {
+    const delta = marginValid[marginValid.length - 1] - marginValid[0];
+    parts.push(
+      delta > 0.5 ? "margen neto mejorando" : delta < -0.5 ? "margen neto bajo presión" : "margen neto estable",
+    );
+  }
+  if (!isBank) {
+    const lastFcf = lastRealValue(ft.fcfReported);
+    if (lastFcf != null) parts.push(lastFcf > 0 ? "flujo de caja libre positivo" : "flujo de caja libre negativo");
+  }
+  if (parts.length === 0) return null;
+  return `En resumen: ${parts.join(", ")}.`;
+}
+
 /** Header stat-tiles + evolution chart — a quick, real-numbers snapshot at
  * the top of Fase 2, same figures the cards below go deeper on, never a
  * duplicate data source. Diego, 2026-12-02: "me gustaría que el diseño se
- * vea más así" (stat tiles + bar chart). */
+ * vea más así" (stat tiles + bar chart), refined further 2026-12-02 per
+ * Diego's 5-point spec: Margen neto (not operativo, to match the Resumen
+ * teaser's own KPI and avoid two different "margin" figures across the
+ * two cards), a 3-year chart window, a one-line real-data interpretation,
+ * and the freshness note now a compact pill at the card's own bottom
+ * (replacing the standalone full-width note that used to sit above this
+ * card) instead of a separate paragraph above it. Point 5 of that spec
+ * ("discreet access to the full analysis") isn't repeated here — this
+ * card already sits inside Fase 2, the full analysis itself; the deeper
+ * cards below (and their own "Quiero entenderlo mejor" expands) are that
+ * access. */
 function FinancialSnapshotHero({ data, isBank }: { data: FullCompanyDiagnosticData; isBank: boolean }) {
   const ft = data.financialTrends;
   if (!ft) return null;
   const latestRevenue = lastReal(ft.revenue, ft.years);
-  const latestOpMargin = lastReal(ft.operatingMargin, ft.years);
+  const latestNetMargin = lastReal(ft.netMargin, ft.years);
   const latestFcf = lastReal(ft.fcfReported, ft.years);
   if (!latestRevenue) return null;
+  const interpretation = financialInterpretationLine(ft, isBank);
 
   return (
     <GlowCard tint={GOLD} className="mb-6">
@@ -220,11 +270,11 @@ function FinancialSnapshotHero({ data, isBank }: { data: FullCompanyDiagnosticDa
           delta={yoyDelta(ft.revenue, "pct")}
           deltaKind="pct"
         />
-        {latestOpMargin && (
+        {latestNetMargin && (
           <StatTile
-            label="Margen operativo"
-            value={`${latestOpMargin.value.toFixed(1)}%`}
-            delta={yoyDelta(ft.operatingMargin, "pp")}
+            label="Margen neto"
+            value={`${latestNetMargin.value.toFixed(1)}%`}
+            delta={yoyDelta(ft.netMargin, "pp")}
             deltaKind="pp"
           />
         )}
@@ -238,6 +288,12 @@ function FinancialSnapshotHero({ data, isBank }: { data: FullCompanyDiagnosticDa
         )}
       </div>
       <DualTrendBarChart years={ft.years} revenue={ft.revenue} fcf={ft.fcfReported} showFcf={!isBank} />
+      {interpretation && (
+        <p className="text-[13px] leading-5 mt-4 pt-4" style={{ color: "var(--sub)", borderTop: "1px solid var(--border)" }}>
+          {interpretation}
+        </p>
+      )}
+      <FinancialTrendsFreshnessPill period={ft._earningsPeriodAsOf} className="mt-3" />
     </GlowCard>
   );
 }
@@ -446,9 +502,7 @@ export function EntenderFinanzasPreview({ data, basePath = "/subvaluadas/resumen
         <PhaseJumpMenu ticker={data.ticker} phase={2} basePath={basePath} />
       </div>
       <div className="flex items-center gap-3.5 mb-8">
-        <div className="p-1 rounded-2xl shrink-0" style={{ background: "#5B9BD52e", border: "1px solid #5B9BD555" }}>
-          <StockAvatar ticker={data.ticker} px={48} />
-        </div>
+        <StockAvatar ticker={data.ticker} px={48} />
         <div className="min-w-0">
           <p className="text-[26px] font-black tracking-tight" style={{ color: "var(--text)" }}>Entender las finanzas</p>
           <p className="text-[14.5px]" style={{ color: "var(--sub)" }}>
@@ -457,8 +511,6 @@ export function EntenderFinanzasPreview({ data, basePath = "/subvaluadas/resumen
           </p>
         </div>
       </div>
-      <FinancialTrendsFreshnessNote period={ft._earningsPeriodAsOf} className="mb-6 -mt-4" />
-
       <FinancialSnapshotHero data={data} isBank={isBank} />
 
       <div className="space-y-6">

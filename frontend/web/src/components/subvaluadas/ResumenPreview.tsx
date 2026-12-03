@@ -84,7 +84,7 @@ import {
   TrendingUp, TrendingDown, Minus, AlertTriangle, ChevronDown, ChevronUp, ExternalLink,
   Package, UserCircle, Swords, Target, Search,
 } from "lucide-react";
-import { IconSquare, GOLD, GlowCard, RingGauge, FinancialTrendsFreshnessNote } from "@/components/subvaluadas/radarUi";
+import { IconSquare, GOLD, GlowCard, RingGauge, FinancialTrendsFreshnessPill } from "@/components/subvaluadas/radarUi";
 import StockAvatar from "@/components/StockAvatar";
 import { fmtPrice } from "@/lib/types/stock";
 import { _valuationStatus, _VERDICT_COLOR } from "@/components/subvaluadas/shared";
@@ -327,6 +327,37 @@ function MiniDualBars({ years, revenue, fcf, showFcf }: {
   );
 }
 
+/** Same real-data, rule-based one-liner as EntenderFinanzasPreview's own
+ * financialInterpretationLine (duplicated locally per this file's own
+ * convention of not cross-importing small visual/text helpers between
+ * phase files) — revenue/margin trend direction + FCF sign, never AI-
+ * generated, never a fabricated sentence when there isn't enough real
+ * history. */
+function financialInterpretationTeaser(
+  ft: NonNullable<FullCompanyDiagnosticData["financialTrends"]>, isBank: boolean,
+): string | null {
+  const parts: string[] = [];
+  const revValid = ft.revenue.filter((v): v is number => v != null);
+  if (revValid.length >= 2) {
+    const delta = revValid[revValid.length - 1] - revValid[0];
+    parts.push(delta > 0 ? "ingresos en crecimiento" : delta < 0 ? "ingresos en contracción" : "ingresos estables");
+  }
+  const marginValid = ft.netMargin.filter((v): v is number => v != null);
+  if (marginValid.length >= 2) {
+    const delta = marginValid[marginValid.length - 1] - marginValid[0];
+    parts.push(
+      delta > 0.5 ? "margen neto mejorando" : delta < -0.5 ? "margen neto bajo presión" : "margen neto estable",
+    );
+  }
+  if (!isBank) {
+    const fcfValid = ft.fcfReported.filter((v): v is number => v != null);
+    const lastFcf = fcfValid.length > 0 ? fcfValid[fcfValid.length - 1] : null;
+    if (lastFcf != null) parts.push(lastFcf > 0 ? "flujo de caja libre positivo" : "flujo de caja libre negativo");
+  }
+  if (parts.length === 0) return null;
+  return `En resumen: ${parts.join(", ")}.`;
+}
+
 /** Diego, 2026-11-15 ("resumas todo lo que contienen las 6 fases... buen
  * diseño gráfico... sin mucho texto"): a compact, clickable 6-tile teaser
  * grid. Round 2 ("lo de abajo quitarlo y meterlo dentro de lo nuevo"):
@@ -467,6 +498,7 @@ function JourneyTeaserGrid({
   // (revenue bars or the margin/FCF line below) — the freshness note must
   // never appear on its own when there's nothing it's describing.
   const showsAnyFinancialTrendsContent = Boolean(hasRevenueTrend) || lastNetMargin != null || lastFcf != null;
+  const financeInterpretation = ft ? financialInterpretationTeaser(ft, isBankTeaser) : null;
   const topCompetitorRow = industry?.competitors?.[industry.competitors.length - 1] ?? industry?.competitors?.[0];
   const topMoat = editorial && editorial.moat.length > 0 ? editorial.moat[0] : null;
   const risk1 = topRisks[0]?.risk ?? null;
@@ -525,7 +557,10 @@ function JourneyTeaserGrid({
                 </div>
                 <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1.5 text-[12px]" style={{ color: "var(--sub)" }}>
                   {lastNetMargin != null && (
-                    <span>Margen neto <strong style={{ color: "var(--text)" }}>{lastNetMargin.toFixed(0)}%</strong></span>
+                    <span className="inline-flex items-center gap-1.5">
+                      Margen neto <strong style={{ color: "var(--text)" }}>{lastNetMargin.toFixed(0)}%</strong>
+                      <MiniDeltaChip delta={yoyDeltaTeaser(ft?.netMargin, "pp")} kind="pp" />
+                    </span>
                   )}
                   {!isBankTeaser && lastFcf != null && (
                     <span className="inline-flex items-center gap-1.5">
@@ -539,6 +574,11 @@ function JourneyTeaserGrid({
                     <MiniDualBars years={ft.years} revenue={ft.revenue} fcf={ft.fcfReported} showFcf={!isBankTeaser} />
                   </div>
                 )}
+                {financeInterpretation && (
+                  <p className="text-[11.5px] leading-4 mt-2.5 pt-2.5" style={{ color: "var(--sub)", borderTop: "1px solid var(--border)" }}>
+                    {financeInterpretation}
+                  </p>
+                )}
               </>
             ) : (
               <p className={T_PRIMARY} style={{ color: "var(--text)" }}>
@@ -546,7 +586,10 @@ function JourneyTeaserGrid({
               </p>
             )}
             {showsAnyFinancialTrendsContent && (
-              <FinancialTrendsFreshnessNote period={ft?._earningsPeriodAsOf} className="mt-2" />
+              <div className="flex items-center justify-between gap-2 mt-2.5">
+                <FinancialTrendsFreshnessPill period={ft?._earningsPeriodAsOf} />
+                <span className="text-[11px] font-bold shrink-0" style={{ color: "#5B9BD5" }}>Ver análisis completo →</span>
+              </div>
             )}
           </GlowCard>
         </a>
@@ -828,9 +871,7 @@ export function ResumenPreview({ data, editorial, leadership = null, industry = 
       <div className="flex flex-col gap-4 mb-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5 min-w-0">
-            <div className="p-1 rounded-2xl shrink-0" style={{ background: `${GOLD}2e`, border: `1px solid ${GOLD}55` }}>
-              <StockAvatar ticker={data.ticker} px={48} />
-            </div>
+            <StockAvatar ticker={data.ticker} px={48} />
             <div className="min-w-0">
               <p className="text-2xl font-black tracking-tight truncate" style={{ color: "var(--text)" }}>{data.companyName}</p>
               <p className="text-[13px] mt-0.5" style={{ color: "var(--sub)" }}>

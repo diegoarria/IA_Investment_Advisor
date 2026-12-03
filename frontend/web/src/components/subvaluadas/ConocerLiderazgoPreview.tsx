@@ -308,9 +308,7 @@ export function ConocerLiderazgoPreview({
         <PhaseJumpMenu ticker={data.ticker} phase={3} basePath={basePath} />
       </div>
       <div className="flex items-center gap-3.5 mb-8">
-        <div className="p-1 rounded-2xl shrink-0" style={{ background: "#8C97AD2e", border: "1px solid #8C97AD55" }}>
-          <StockAvatar ticker={data.ticker} px={48} />
-        </div>
+        <StockAvatar ticker={data.ticker} px={48} />
         <div className="min-w-0">
           <p className="text-[26px] font-black tracking-tight" style={{ color: "var(--text)" }}>Conocer a quienes dirigen</p>
           <p className="text-[14.5px]" style={{ color: "var(--sub)" }}>

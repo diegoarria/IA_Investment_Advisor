@@ -31,8 +31,17 @@ export default function StockAvatar({ ticker, logoUrl, size = "md", px }: StockA
     size === "sm" ? "p-1" :
     size === "lg" ? "p-2" :
     "p-1.5";
+  // Diego, 2026-12-02: "los logos deben ocupar todo el espacio grande, no
+  // quiero eso amarillo que rodea los logos" — the real logo image now
+  // fills the circle edge-to-edge (no inner padding shrinking it down),
+  // same visual contract across every screen that passes `px` (the Radar
+  // phase headers' colored tint ring around this component is removed
+  // separately, at each of those call sites). The small `sizeClass`/
+  // `paddingClass` path (size="sm"/"md"/"lg", used elsewhere in the app —
+  // watchlist rows, portfolio tables, etc.) is unchanged; this only
+  // affects the exact-pixel `px` path Radar uses.
   const pxStyle = px
-    ? { width: px, height: px, padding: Math.round(px * 0.14), fontSize: Math.round(px * 0.32) }
+    ? { width: px, height: px, fontSize: Math.round(px * 0.32) }
     : undefined;
 
   if (activeSrc) {
@@ -42,7 +51,7 @@ export default function StockAvatar({ ticker, logoUrl, size = "md", px }: StockA
         src={activeSrc}
         alt={ticker}
         className={`${px ? "" : `${sizeClass} ${paddingClass}`} rounded-full object-contain shrink-0`}
-        style={{ background: "var(--raised)", border: "1px solid var(--border)", ...pxStyle }}
+        style={{ background: "var(--raised)", ...(px ? {} : { border: "1px solid var(--border)" }), ...pxStyle }}
         onError={() => setFailed((prev) => new Set([...prev, activeSrc]))}
       />
     );

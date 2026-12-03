@@ -254,9 +254,7 @@ export function ConstruirTesisPreview({
         <PhaseJumpMenu ticker={data.ticker} phase={7} basePath={basePath} />
       </div>
       <div className="flex items-center gap-3.5 mb-8">
-        <div className="p-1 rounded-2xl shrink-0" style={{ background: `${GOLD}2e`, border: `1px solid ${GOLD}55` }}>
-          <StockAvatar ticker={data.ticker} px={48} />
-        </div>
+        <StockAvatar ticker={data.ticker} px={48} />
         <div className="min-w-0">
           <p className="text-[28px] font-black tracking-tight" style={{ color: "var(--text)" }}>Mi tesis</p>
           <p className="text-[16.5px]" style={{ color: "var(--sub)" }}>

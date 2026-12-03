@@ -240,9 +240,7 @@ export function EntenderIndustriaPreview({
         <PhaseJumpMenu ticker={data.ticker} phase={4} basePath={basePath} />
       </div>
       <div className="flex items-center gap-3.5 mb-8">
-        <div className="p-1 rounded-2xl shrink-0" style={{ background: "#C97B632e", border: "1px solid #C97B6355" }}>
-          <StockAvatar ticker={data.ticker} px={48} />
-        </div>
+        <StockAvatar ticker={data.ticker} px={48} />
         <div className="min-w-0">
           <p className="text-[26px] font-black tracking-tight" style={{ color: "var(--text)" }}>Entender la industria</p>
           <p className="text-[14.5px]" style={{ color: "var(--sub)" }}>

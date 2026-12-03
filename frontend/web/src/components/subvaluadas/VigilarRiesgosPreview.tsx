@@ -224,9 +224,7 @@ export function VigilarRiesgosPreview({
         <PhaseJumpMenu ticker={data.ticker} phase={6} basePath={basePath} />
       </div>
       <div className="flex items-center gap-3.5 mb-8">
-        <div className="p-1 rounded-2xl shrink-0" style={{ background: "#f59e0b2e", border: "1px solid #f59e0b55" }}>
-          <StockAvatar ticker={data.ticker} px={48} />
-        </div>
+        <StockAvatar ticker={data.ticker} px={48} />
         <div className="min-w-0">
           <p className="text-[28px] font-black tracking-tight" style={{ color: "var(--text)" }}>Riesgos a vigilar</p>
           <p className="text-[16.5px]" style={{ color: "var(--sub)" }}>
