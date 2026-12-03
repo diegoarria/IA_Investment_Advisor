@@ -40,9 +40,15 @@ export default function StockAvatar({ ticker, logoUrl, size = "md", px }: StockA
   // `paddingClass` path (size="sm"/"md"/"lg", used elsewhere in the app —
   // watchlist rows, portfolio tables, etc.) is unchanged; this only
   // affects the exact-pixel `px` path Radar uses.
+  //
+  // Same day, follow-up: "agregales un contorno circular delgado de color
+  // verde como el verde de la plataforma" — `var(--accent-l)`, the exact
+  // "Platform brand green" token (globals.css), as a thin 1px ring. Still
+  // `px`-path only, same scoping as the fix above.
   const pxStyle = px
     ? { width: px, height: px, fontSize: Math.round(px * 0.32) }
     : undefined;
+  const pxBorder = px ? { border: "1px solid var(--accent-l)" } : {};
 
   if (activeSrc) {
     return (
@@ -51,7 +57,7 @@ export default function StockAvatar({ ticker, logoUrl, size = "md", px }: StockA
         src={activeSrc}
         alt={ticker}
         className={`${px ? "" : `${sizeClass} ${paddingClass}`} rounded-full object-contain shrink-0`}
-        style={{ background: "var(--raised)", ...(px ? {} : { border: "1px solid var(--border)" }), ...pxStyle }}
+        style={{ background: "var(--raised)", ...(px ? pxBorder : { border: "1px solid var(--border)" }), ...pxStyle }}
         onError={() => setFailed((prev) => new Set([...prev, activeSrc]))}
       />
     );
@@ -59,7 +65,10 @@ export default function StockAvatar({ ticker, logoUrl, size = "md", px }: StockA
   return (
     <div
       className={`${px ? "" : sizeClass} rounded-full flex items-center justify-center font-black shrink-0`}
-      style={{ background: "rgba(0,168,94,0.14)", color: "var(--accent-l)", ...(pxStyle ? { width: px, height: px, fontSize: pxStyle.fontSize } : {}) }}
+      style={{
+        background: "rgba(0,168,94,0.14)", color: "var(--accent-l)", ...pxBorder,
+        ...(pxStyle ? { width: px, height: px, fontSize: pxStyle.fontSize } : {}),
+      }}
     >
       {initials}
     </div>

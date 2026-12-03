@@ -314,13 +314,16 @@ function MiniDualBars({ years, revenue, fcf, showFcf }: {
   if (rows.length === 0) return null;
   const max = Math.max(...rows.map((r) => Math.max(r.revenue ?? 0, r.fcf ?? 0)));
   return (
-    <div className="flex items-end gap-2" style={{ height: 36 }}>
+    <div className="flex items-end gap-2" style={{ height: 50 }}>
       {rows.map((r) => (
-        <div key={r.year} className="flex-1 flex items-end gap-0.5 justify-center h-full">
-          <div className="rounded-sm" style={{ width: showFcf ? "45%" : "70%", height: `${Math.max(6, ((r.revenue ?? 0) / max) * 36)}px`, background: "#6FAE7D" }} />
-          {showFcf && (
-            <div className="rounded-sm" style={{ width: "45%", height: `${Math.max(6, (Math.max(r.fcf ?? 0, 0) / max) * 36)}px`, background: "#8B93B0" }} />
-          )}
+        <div key={r.year} className="flex-1 flex flex-col items-center justify-end h-full gap-1">
+          <div className="flex items-end gap-0.5 justify-center w-full" style={{ height: 36 }}>
+            <div className="rounded-sm" style={{ width: showFcf ? "45%" : "70%", height: `${Math.max(6, ((r.revenue ?? 0) / max) * 36)}px`, background: "#6FAE7D" }} />
+            {showFcf && (
+              <div className="rounded-sm" style={{ width: "45%", height: `${Math.max(6, (Math.max(r.fcf ?? 0, 0) / max) * 36)}px`, background: "#8B93B0" }} />
+            )}
+          </div>
+          <span className="text-[10.5px] font-semibold" style={{ color: "var(--sub)" }}>{r.year}</span>
         </div>
       ))}
     </div>
@@ -494,6 +497,16 @@ function JourneyTeaserGrid({
   };
   const lastNetMargin = lastRealFt(ft?.netMargin);
   const lastFcf = lastRealFt(ft?.fcfReported);
+  // FCF's own real year — not assumed to be the same index as revenue's
+  // (a ticker can have a real revenue figure for the latest year but a
+  // still-unreported FCF figure, or vice versa).
+  const lastFcfYear = (() => {
+    if (!ft?.fcfReported) return undefined;
+    for (let i = ft.fcfReported.length - 1; i >= 0; i--) {
+      if (ft.fcfReported[i] != null) return ft.years[i];
+    }
+    return undefined;
+  })();
   // Same gate used to decide whether this tile shows ANY real trend content
   // (revenue bars or the margin/FCF line below) — the freshness note must
   // never appear on its own when there's nothing it's describing.
@@ -550,12 +563,12 @@ function JourneyTeaserGrid({
             {hasRevenueTrend ? (
               <>
                 <div className="flex flex-wrap gap-x-4 gap-y-1.5 items-baseline">
-                  <span className="text-[17px] font-black" style={{ color: "var(--text)" }}>
-                    {fmtMoneyTeaser(lastRevenue)} <span className="text-[11px] font-semibold" style={{ color: "var(--sub)" }}>ingresos {lastYear}</span>
+                  <span className="text-[19px] font-black" style={{ color: "var(--text)" }}>
+                    {fmtMoneyTeaser(lastRevenue)} <span className="text-[12px] font-semibold" style={{ color: "var(--sub)" }}>ingresos {lastYear}</span>
                   </span>
                   <MiniDeltaChip delta={yoyDeltaTeaser(ft?.revenue, "pct")} kind="pct" />
                 </div>
-                <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1.5 text-[12px]" style={{ color: "var(--sub)" }}>
+                <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1.5 text-[13.5px]" style={{ color: "var(--sub)" }}>
                   {lastNetMargin != null && (
                     <span className="inline-flex items-center gap-1.5">
                       Margen neto <strong style={{ color: "var(--text)" }}>{lastNetMargin.toFixed(0)}%</strong>
@@ -565,6 +578,7 @@ function JourneyTeaserGrid({
                   {!isBankTeaser && lastFcf != null && (
                     <span className="inline-flex items-center gap-1.5">
                       FCF <strong style={{ color: "var(--text)" }}>{fmtMoneyTeaser(lastFcf)}</strong>
+                      {lastFcfYear && <span className="text-[11px] font-semibold" style={{ color: "var(--muted)" }}>{lastFcfYear}</span>}
                       <MiniDeltaChip delta={yoyDeltaTeaser(ft?.fcfReported, "pct")} kind="pct" />
                     </span>
                   )}

@@ -131,8 +131,8 @@ function StatTile({ label, value, delta, deltaKind }: {
   const deltaColor = delta == null || Math.abs(delta) < 0.05 ? "var(--sub)" : delta > 0 ? DELTA_UP : DELTA_DOWN;
   return (
     <div className="rounded-2xl p-3.5 flex-1 min-w-[140px]" style={{ background: "rgba(127,127,127,0.06)", border: "1px solid var(--border)" }}>
-      <p className="text-[11.5px] font-bold uppercase tracking-wide mb-1" style={{ color: "var(--sub)" }}>{label}</p>
-      <p className="text-[21px] font-black tracking-tight" style={{ color: "var(--text)" }}>{value}</p>
+      <p className="text-[12.5px] font-bold uppercase tracking-wide mb-1" style={{ color: "var(--sub)" }}>{label}</p>
+      <p className="text-[25px] font-black tracking-tight" style={{ color: "var(--text)" }}>{value}</p>
       {delta != null && (
         <div className="flex items-center gap-1 mt-1">
           <DeltaIcon className="w-3 h-3" style={{ color: deltaColor }} />
