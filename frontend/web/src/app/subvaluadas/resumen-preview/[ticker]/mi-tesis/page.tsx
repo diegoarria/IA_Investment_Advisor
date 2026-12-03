@@ -1,60 +1,22 @@
 "use client";
 
-// Universal (ticker-agnostic) dev-only prototype route — Nuvos Radar
-// "Mi tesis" tab. NOT linked from any real navigation, NOT a production
-// route. Diego, 2026-11-12.
-//
-// Unlike Resumen/Valuación/Riesgos, this tab has no dependency on the
-// qualitative-editorial-content system (`company_qualitative_content`) —
-// it's the user's own input, not Nuvos editorial content — so there's no
-// local-fixture-vs-public-endpoint branching here, only the same real,
-// public, no-auth company-diagnostic call Resumen/Valuación/Riesgos already
-// use for the shared header (name/ticker/sector/price) and TabNav.
+// Redirect shim — 2026-12-03 P0 audit (Diego: "ninguna ruta... puede
+// recuperar la versión antigua"). This route used to render the OLD
+// MiTesisPreview component directly, with no auth/env gate — any real
+// user could reach it by URL and see superseded UI. The real, current
+// "Mi tesis" phase lives at /subvaluadas/radar/[ticker]/construir-tesis
+// (ConstruirTesisPreview). This shim exists only so an old bookmark/link
+// to this path still lands somewhere real instead of 404ing or (worse)
+// rendering stale UI.
 
-import { use, useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { Loader2 } from "lucide-react";
-import { screenerApi } from "@/lib/api";
-import { isFullDiagnostic, type CompanyDiagnosticData } from "@/lib/types/companyDiagnostic";
-import { MiTesisPreview } from "@/components/subvaluadas/MiTesisPreview";
-import { DegradedTickerCard } from "@/components/subvaluadas/DegradedTickerCard";
+import { use, useEffect } from "react";
+import { useRouter } from "next/navigation";
 
-export default function MiTesisPreviewPage({ params }: { params: Promise<{ ticker: string }> }) {
-  const { ticker: rawTicker } = use(params);
-  const ticker = rawTicker.toUpperCase();
-  const { i18n } = useTranslation();
-  const [data, setData] = useState<CompanyDiagnosticData | null>(null);
-  const [error, setError] = useState<string | null>(null);
-
+export default function MiTesisPreviewRedirect({ params }: { params: Promise<{ ticker: string }> }) {
+  const { ticker } = use(params);
+  const router = useRouter();
   useEffect(() => {
-    let cancelled = false;
-    setData(null);
-    setError(null);
-
-    screenerApi
-      .companyDiagnosticPublic(ticker, "dev-preview-local", i18n.language)
-      .then((res) => {
-        if (!cancelled) setData(res.data as CompanyDiagnosticData);
-      })
-      .catch(() => {
-        if (!cancelled) setError(`No se pudo cargar el diagnóstico financiero real de ${ticker}.`);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [ticker, i18n.language]);
-
-  return (
-    <div className="h-screen overflow-y-auto px-4 py-8" style={{ background: "var(--bg)" }}>
-      {error && <p className="text-center text-sm" style={{ color: "#ef4444" }}>{error}</p>}
-      {!data && !error && (
-        <div className="flex justify-center py-20">
-          <Loader2 className="w-6 h-6 animate-spin" style={{ color: "var(--muted)" }} />
-        </div>
-      )}
-      {data && isFullDiagnostic(data) && <MiTesisPreview data={data} />}
-      {data && !isFullDiagnostic(data) && <DegradedTickerCard data={data} ticker={ticker} />}
-    </div>
-  );
+    router.replace(`/subvaluadas/radar/${ticker.toUpperCase()}/construir-tesis`);
+  }, [router, ticker]);
+  return null;
 }

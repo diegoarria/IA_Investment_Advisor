@@ -262,7 +262,7 @@ function SubvaluadasPageInner() {
   // published, complete editorial content (no tier gate — open to everyone).
   // A non-qualifying ticker simply never redirects, falling through to the
   // rest of this screen exactly as before.
-  const { qualifies: qualifiesForRadarJourney, checked: radarJourneyChecked } = useRadarJourneyQualifies(ticker);
+  const { qualifies: qualifiesForRadarJourney, checked: radarJourneyChecked, indeterminate: radarJourneyIndeterminate } = useRadarJourneyQualifies(ticker);
   useEffect(() => {
     if (qualifiesForRadarJourney) router.replace(`/subvaluadas/radar/${encodeURIComponent(ticker)}`);
   }, [qualifiesForRadarJourney, ticker, router]);
@@ -657,6 +657,25 @@ function SubvaluadasPageInner() {
     return (
       <div className="flex h-screen items-center justify-center" style={{ background: "var(--bg)" }}>
         <Loader2 className="w-8 h-8 animate-spin" style={{ color: "var(--accent-l)" }} />
+      </div>
+    );
+  }
+  // 2026-12-03 P0 audit: an indeterminate check (the qualitative-content
+  // read failed even after its own retries) must NEVER fall through to the
+  // old single-diagnostic screen below — we genuinely don't know if this
+  // ticker is one of the published ones that should always get the new
+  // journey. useRadarJourneyQualifies keeps retrying in the background
+  // every 8s; this honest, retryable state is shown only while that's
+  // still unresolved, never silently resolved to the old UI.
+  if (radarJourneyIndeterminate) {
+    return (
+      <div className="flex h-screen items-center justify-center px-6" style={{ background: "var(--bg)" }}>
+        <div className="flex flex-col items-center gap-3 text-center max-w-sm">
+          <AlertTriangle className="w-6 h-6" style={{ color: "var(--muted)" }} />
+          <p className="text-[14.5px]" style={{ color: "var(--sub)" }}>
+            No pudimos confirmar la versión más reciente de esta ficha. Reintentando automáticamente…
+          </p>
+        </div>
       </div>
     );
   }
