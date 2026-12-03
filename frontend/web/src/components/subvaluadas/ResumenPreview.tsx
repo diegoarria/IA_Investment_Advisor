@@ -903,17 +903,23 @@ function JourneyTeaserGrid({
             </div>
             {topRisks.length > 0 ? (
               <div>
+                {/* Diego, 2026-12-03: "que se resuma lo más que pueda o solo
+                   un título corto... para más detalles para eso está la fase
+                   completa" — a real 50-80 char hard cap with zero cutting
+                   isn't achievable for most of the 262 real risk texts
+                   (median first-clause length is ~194 chars), so this teaser
+                   shows ONLY the short, already-real category label + badge
+                   now, no excerpted paragraph at all — the full phase (and
+                   "Ver todos los riesgos") is where the real explanation
+                   lives, in full, never cut. */}
                 {topRisks.map(({ risk }, i) => {
                   const badge = RISK_FACT_TYPE_BADGE[risk.fact_type];
                   return (
-                    <div key={i} className={i > 0 ? "pt-3 mt-3" : ""} style={i > 0 ? { borderTop: "1px solid var(--border)" } : undefined}>
-                      <div className="flex items-start justify-between gap-3">
-                        <p className="text-[14.5px] font-black" style={{ color: "var(--text)" }}>{riskCategoryLabel(risk.category)}</p>
-                        <span className="text-[10.5px] font-bold rounded-full px-2 py-0.5 shrink-0 whitespace-nowrap" style={{ background: badge.bg, color: badge.color }}>
-                          {badge.label}
-                        </span>
-                      </div>
-                      <p className={`${T_SECONDARY} mt-1`} style={{ color: "var(--sub)" }}>{summaryExcerpt(risk.explanation, 160)}</p>
+                    <div key={i} className={`flex items-center justify-between gap-3 ${i > 0 ? "pt-2.5 mt-2.5" : ""}`} style={i > 0 ? { borderTop: "1px solid var(--border)" } : undefined}>
+                      <p className="text-[14.5px] font-black" style={{ color: "var(--text)" }}>{riskCategoryLabel(risk.category)}</p>
+                      <span className="text-[10.5px] font-bold rounded-full px-2 py-0.5 shrink-0 whitespace-nowrap" style={{ background: badge.bg, color: badge.color }}>
+                        {badge.label}
+                      </span>
                     </div>
                   );
                 })}
