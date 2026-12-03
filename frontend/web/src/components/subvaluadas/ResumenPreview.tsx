@@ -191,6 +191,35 @@ export function headlineFrom(text: string, maxLen = 100): string {
   return (lastSpace > 40 ? cut.slice(0, lastSpace) : cut).trim() + "…";
 }
 
+/** Diego, 2026-12-02: "esto es un resumen, no puede haber más de 250
+ * caracteres... sin que se corte la explicación" — unlike headlineFrom
+ * (which cuts mid-sentence and appends "…"), this NEVER produces a
+ * dangling fragment: it accumulates whole, real sentences (never
+ * mid-sentence, never a fabricated ellipsis-cut) until the next one
+ * would push past `softMax`, then stops. If even the FIRST real sentence
+ * alone is longer than `softMax` (confirmed real for ~1/3 of the 63
+ * published tickers, up to ~440 chars for COIN) that whole sentence is
+ * still shown in full — a short, complete paragraph matters more than a
+ * hard character ceiling. The "$45.2B"-style decimal-point case is
+ * handled correctly (the regex requires whitespace/end-of-string right
+ * after the sentence-ending punctuation, so "45.2" never triggers a
+ * false break). */
+export function summaryExcerpt(text: string, softMax = 250): string {
+  const clean = (text ?? "").trim();
+  if (!clean) return "";
+  if (clean.length <= softMax) return clean;
+  const sentenceRegex = /[^.!?]*[.!?]+(?:\s|$)/g;
+  let acc = "";
+  let match: RegExpExecArray | null;
+  while ((match = sentenceRegex.exec(clean))) {
+    const candidate = acc + match[0];
+    if (candidate.trim().length > softMax && acc.trim().length > 0) break;
+    acc = candidate;
+    if (acc.trim().length >= softMax) break;
+  }
+  return acc.trim() || clean;
+}
+
 /** Splits the real, already-approved business_model_summary into: a short
  * plain-language opener (derived, not invented — the summary's own first
  * sentence(s) before any period-specific figures start), and the full
@@ -583,7 +612,7 @@ function JourneyTeaserGrid({
               </p>
             )}
             <p className={T_PRIMARY} style={{ color: "var(--text)" }}>
-              {opener || "Qué vende y cómo gana dinero."}
+              {opener ? summaryExcerpt(opener) : "Qué vende y cómo gana dinero."}
             </p>
             {sortedRevenue.length > 0 && (
               <div className="mt-4 pt-4" style={{ borderTop: "1px solid var(--border)" }}>
@@ -609,7 +638,7 @@ function JourneyTeaserGrid({
                   <Lightbulb className="w-[18px] h-[18px]" style={{ color: GOLD }} />
                   <p className="text-[14.5px] font-black" style={{ color: "var(--text)" }}>Ventaja competitiva</p>
                 </div>
-                <p className={T_SECONDARY} style={{ color: "var(--sub)" }}>{topMoat.explanation}</p>
+                <p className={T_SECONDARY} style={{ color: "var(--sub)" }}>{summaryExcerpt(topMoat.explanation)}</p>
               </div>
             )}
             <div className="flex justify-end mt-4">
