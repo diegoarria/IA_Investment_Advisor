@@ -196,7 +196,7 @@ function MarketShareCard({ ms }: { ms: NonNullable<IndustryContent["market_share
         {ms.rows.map((row) => (
           <div key={row.name} className="flex items-center gap-2.5">
             <span
-              className="text-[13px] font-semibold w-[100px] truncate shrink-0"
+              className="text-[13px] font-semibold w-[140px] leading-tight shrink-0"
               style={{ color: row.is_company ? "var(--text)" : "var(--sub)" }}
             >
               {row.name}

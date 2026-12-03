@@ -482,7 +482,7 @@ function MiniMarketShareBars({ scope, rows }: {
         {real.slice(0, 4).map((row) => (
           <div key={row.name} className="flex items-center gap-2">
             <span
-              className="text-[12px] font-semibold w-[88px] truncate shrink-0"
+              className="text-[12px] font-semibold w-[128px] leading-tight shrink-0"
               style={{ color: row.is_company ? "var(--text)" : "var(--sub)" }}
             >
               {row.name}
@@ -680,8 +680,25 @@ function JourneyTeaserGrid({
   // never appear on its own when there's nothing it's describing.
   const showsAnyFinancialTrendsContent = Boolean(hasRevenueTrend) || lastNetMargin != null || lastFcf != null;
   const financeInterpretation = ft ? financialInterpretationTeaser(ft, isBankTeaser) : null;
+  // Diego, 2026-12-03: real bug found live on PEP — the default "top"
+  // segment (last/first in competitors[]) picked "Botanas saladas"
+  // (snacks), which has no real market_share entry, so the old fallback
+  // (`?? market_share?.[0]`) grabbed a DIFFERENT segment's real data
+  // ("Bebidas carbonatadas") and showed it under the wrong rivals/
+  // sentence — Coca-Cola/Pepsi bars under a "compite en botanas saladas"
+  // headline. A second, bigger version of the same bug: trying to match
+  // market_share's `segment` string against an EXISTING competitors[]
+  // segment exactly (confirmed live: 19 of 21 published tickers' default
+  // "top" competitor segment didn't literally match their market_share
+  // segment's own label, and for 8 of those, NO competitors[] segment
+  // matched at all, which would have silently hidden the whole panel).
+  // Fixed properly: when real market_share data exists, it is now the
+  // single source of truth for the sentence, the rival pills, AND the
+  // bars — never cross-referenced against competitors[] at all, so there
+  // is no string to fail to match. competitors[]/topCompetitorRow is only
+  // used as the fallback when a ticker has no market_share data yet.
+  const topMarketShare = industry?.market_share?.[0];
   const topCompetitorRow = industry?.competitors?.[industry.competitors.length - 1] ?? industry?.competitors?.[0];
-  const topMarketShare = industry?.market_share?.find((ms) => ms.segment === topCompetitorRow?.segment) ?? industry?.market_share?.[0];
   const topMoat = editorial && editorial.moat.length > 0 ? editorial.moat[0] : null;
   const risk1 = topRisks[0]?.risk ?? null;
   const risk2 = topRisks[1]?.risk ?? null;
@@ -814,16 +831,29 @@ function JourneyTeaserGrid({
           <GlowCard tint="#C97B63" className="h-full">
             <TileHeader icon={<Swords className="w-[18px] h-[18px]" style={{ color: "#C97B63" }} />} tint="#C97B63" label="Entender la industria" />
             <p className={T_PRIMARY} style={{ color: "var(--text)" }}>
-              {topCompetitorRow?.rivals?.length
-                ? `Compite en ${(topCompetitorRow.segment ?? "su mercado").toLowerCase()}.`
-                : "Contra quién compite y qué podría cambiar su mercado."}
+              {topMarketShare?.segment
+                ? `Compite en ${topMarketShare.segment.toLowerCase()}.`
+                : topCompetitorRow?.rivals?.length
+                  ? `Compite en ${(topCompetitorRow.segment ?? "su mercado").toLowerCase()}.`
+                  : "Contra quién compite y qué podría cambiar su mercado."}
             </p>
-            {!!topCompetitorRow?.rivals?.length && (
+            {topMarketShare?.segment ? (
               <div className="flex flex-wrap gap-1.5 mt-2.5">
-                {topCompetitorRow.rivals.slice(0, 3).map((r) => (
-                  <span key={r} className="text-[12px] font-bold rounded-full px-2.5 py-1" style={{ background: "rgba(201,123,99,0.14)", color: "#C97B63" }}>{r}</span>
-                ))}
+                {(topMarketShare.rows ?? [])
+                  .filter((r): r is { name: string; percentage?: number; is_company?: boolean } => !!r.name && !r.is_company)
+                  .slice(0, 3)
+                  .map((r) => (
+                    <span key={r.name} className="text-[12px] font-bold rounded-full px-2.5 py-1" style={{ background: "rgba(201,123,99,0.14)", color: "#C97B63" }}>{r.name}</span>
+                  ))}
               </div>
+            ) : (
+              !!topCompetitorRow?.rivals?.length && (
+                <div className="flex flex-wrap gap-1.5 mt-2.5">
+                  {topCompetitorRow.rivals.slice(0, 3).map((r) => (
+                    <span key={r} className="text-[12px] font-bold rounded-full px-2.5 py-1" style={{ background: "rgba(201,123,99,0.14)", color: "#C97B63" }}>{r}</span>
+                  ))}
+                </div>
+              )
             )}
             {topMarketShare?.rows && <MiniMarketShareBars scope={topMarketShare.scope} rows={topMarketShare.rows} />}
           </GlowCard>
