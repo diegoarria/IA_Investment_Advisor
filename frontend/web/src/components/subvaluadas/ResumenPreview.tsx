@@ -323,7 +323,13 @@ interface IndustryTeaserData {
   market_share?: {
     segment?: string;
     scope?: string;
-    rows?: { name?: string; percentage?: number; is_company?: boolean }[];
+    // `ticker` is optional and only ever a REAL, verified stock symbol for
+    // that named company (sometimes its real parent, e.g. "Optum Rx" ->
+    // UNH) — never guessed. Absent for names with no confidently-known
+    // ticker (a private company, or a foreign listing not confirmed to
+    // resolve via this app's logo CDN) — StockAvatar's own graceful
+    // fallback (initials) handles that case, never a broken image.
+    rows?: { name?: string; percentage?: number; is_company?: boolean; ticker?: string }[];
   }[];
 }
 
@@ -468,9 +474,9 @@ function MiniDualBars({ years, revenue, fcf, showFcf }: {
  * the top few players). Renders nothing if there are no real rows. */
 function MiniMarketShareBars({ scope, rows }: {
   scope?: string;
-  rows: { name?: string; percentage?: number; is_company?: boolean }[];
+  rows: { name?: string; percentage?: number; is_company?: boolean; ticker?: string }[];
 }) {
-  const real = rows.filter((r): r is { name: string; percentage: number; is_company?: boolean } => !!r.name && r.percentage != null);
+  const real = rows.filter((r): r is { name: string; percentage: number; is_company?: boolean; ticker?: string } => !!r.name && r.percentage != null);
   if (real.length === 0) return null;
   const max = Math.max(...real.map((r) => r.percentage));
   return (
@@ -481,8 +487,13 @@ function MiniMarketShareBars({ scope, rows }: {
       <div className="space-y-1.5">
         {real.slice(0, 4).map((row) => (
           <div key={row.name} className="flex items-center gap-2">
+            {/* Diego, 2026-12-03: "agregale los logos de los competidores,
+               pequeños" — real logo only when a verified ticker is on
+               file; StockAvatar's own fallback (initials) handles a
+               missing/unresolved logo, never a broken image. */}
+            {row.ticker && <StockAvatar ticker={row.ticker} px={16} />}
             <span
-              className="text-[12px] font-semibold w-[128px] leading-tight shrink-0"
+              className="text-[12px] font-semibold w-[110px] leading-tight shrink-0"
               style={{ color: row.is_company ? "var(--text)" : "var(--sub)" }}
             >
               {row.name}

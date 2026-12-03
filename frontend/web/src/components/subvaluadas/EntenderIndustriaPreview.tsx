@@ -73,7 +73,11 @@ interface IndustryContent {
   market_share?: {
     segment: string;
     scope: string;
-    rows: { name: string; percentage: number; is_company?: boolean }[];
+    // `ticker` is optional and only ever a REAL, verified stock symbol
+    // for that named company (sometimes its real parent) — never
+    // guessed; absent names fall back to StockAvatar's own initials,
+    // never a broken image.
+    rows: { name: string; percentage: number; is_company?: boolean; ticker?: string }[];
     source_name: string;
     confidence: "alta" | "media" | "baja";
   }[];
@@ -195,8 +199,9 @@ function MarketShareCard({ ms }: { ms: NonNullable<IndustryContent["market_share
       <div className="space-y-1.5">
         {ms.rows.map((row) => (
           <div key={row.name} className="flex items-center gap-2.5">
+            {row.ticker && <StockAvatar ticker={row.ticker} px={18} />}
             <span
-              className="text-[13px] font-semibold w-[140px] leading-tight shrink-0"
+              className="text-[13px] font-semibold w-[122px] leading-tight shrink-0"
               style={{ color: row.is_company ? "var(--text)" : "var(--sub)" }}
             >
               {row.name}
