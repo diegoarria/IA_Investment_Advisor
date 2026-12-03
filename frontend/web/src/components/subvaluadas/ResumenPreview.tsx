@@ -261,6 +261,72 @@ function fmtMoneyTeaser(value: number | null | undefined): string {
   return `$${Math.round(abs / 1e6).toLocaleString("en-US")}M`;
 }
 
+// Same real "up good / down bad" colors as the valuation verdict's
+// _VERDICT_COLOR (undervalued/overvalued) — reused here for a plain
+// year-over-year delta, not a valuation judgment.
+const TEASER_DELTA_UP = "#22c55e";
+const TEASER_DELTA_DOWN = "#ef4444";
+
+/** Real year-over-year change between the last two non-null values in an
+ * oldest->newest array — same discipline as EntenderFinanzasPreview's own
+ * yoyDelta (duplicated locally rather than cross-imported, this file's own
+ * established convention — see that file's doc comment). `kind: "pct"` for
+ * $ figures, `kind: "pp"` for a metric that's already a %. Null when there
+ * aren't two real points to compare — never fabricated. */
+function yoyDeltaTeaser(values: (number | null)[] | undefined, kind: "pct" | "pp"): number | null {
+  if (!values) return null;
+  const idxs: number[] = [];
+  for (let i = 0; i < values.length; i++) if (values[i] != null) idxs.push(i);
+  if (idxs.length < 2) return null;
+  const prev = values[idxs[idxs.length - 2]] as number;
+  const last = values[idxs[idxs.length - 1]] as number;
+  if (kind === "pp") return last - prev;
+  if (prev === 0) return null;
+  return ((last - prev) / Math.abs(prev)) * 100;
+}
+
+/** Compact delta chip for a teaser tile — same semantic colors as the full
+ * Fase 2 stat tiles, just smaller. */
+function MiniDeltaChip({ delta, kind }: { delta: number | null; kind: "pct" | "pp" }) {
+  if (delta == null) return null;
+  const flat = Math.abs(delta) < 0.05;
+  const Icon = flat ? Minus : delta > 0 ? TrendingUp : TrendingDown;
+  const color = flat ? "var(--sub)" : delta > 0 ? TEASER_DELTA_UP : TEASER_DELTA_DOWN;
+  return (
+    <span className="inline-flex items-center gap-0.5" style={{ color }}>
+      <Icon className="w-2.5 h-2.5" />
+      <span className="text-[10.5px] font-bold">{delta > 0 ? "+" : ""}{delta.toFixed(1)}{kind === "pp" ? "pp" : "%"}</span>
+    </span>
+  );
+}
+
+/** Compact dual-bar visual (ingresos + FCF, up to 3 most recent real
+ * years) for the "Entender las finanzas" teaser tile — same visual
+ * language as Fase 2's full chart, scaled down for a small card.
+ * `showFcf=false` renders revenue-only bars (financial-sector tickers). */
+function MiniDualBars({ years, revenue, fcf, showFcf }: {
+  years: string[]; revenue: (number | null)[]; fcf: (number | null)[] | undefined; showFcf: boolean;
+}) {
+  const rows = years
+    .map((y, i) => ({ year: y, revenue: revenue[i], fcf: showFcf ? fcf?.[i] ?? null : null }))
+    .filter((r) => r.revenue != null)
+    .slice(-3);
+  if (rows.length === 0) return null;
+  const max = Math.max(...rows.map((r) => Math.max(r.revenue ?? 0, r.fcf ?? 0)));
+  return (
+    <div className="flex items-end gap-2" style={{ height: 36 }}>
+      {rows.map((r) => (
+        <div key={r.year} className="flex-1 flex items-end gap-0.5 justify-center h-full">
+          <div className="rounded-sm" style={{ width: showFcf ? "45%" : "70%", height: `${Math.max(6, ((r.revenue ?? 0) / max) * 36)}px`, background: "#6FAE7D" }} />
+          {showFcf && (
+            <div className="rounded-sm" style={{ width: "45%", height: `${Math.max(6, (Math.max(r.fcf ?? 0, 0) / max) * 36)}px`, background: "#8B93B0" }} />
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /** Diego, 2026-11-15 ("resumas todo lo que contienen las 6 fases... buen
  * diseño gráfico... sin mucho texto"): a compact, clickable 6-tile teaser
  * grid. Round 2 ("lo de abajo quitarlo y meterlo dentro de lo nuevo"):
@@ -375,6 +441,12 @@ function JourneyTeaserGrid({
   basePath?: string;
 }) {
   const sortedRevenue = [...data.revenueBreakdown].sort((a, b) => b.percentage - a.percentage);
+  // Same real classification the backend's own valuation engine uses (see
+  // EntenderFinanzasPreview's own isFinancialSector/doc comment) — FCF
+  // reads structurally differently for a deposit-taking bank/insurer, so
+  // this tile's dual-bar chart and FCF stat drop to revenue-only for them,
+  // same gating discipline as the full Fase 2 phase.
+  const isBankTeaser = data.sectorModelNote?.sector_type === "financial";
   const ft = data.financialTrends;
   const firstYear = ft?.years?.[0];
   const lastIdx = ft ? ft.years.length - 1 : -1;
@@ -443,32 +515,34 @@ function JourneyTeaserGrid({
         <a href={`${basePath}/${data.ticker}/entender-finanzas`} className="block transition-transform hover:-translate-y-0.5">
           <GlowCard tint="#5B9BD5" className="h-full">
             <TileHeader icon={<TrendingUp className="w-4 h-4" style={{ color: "#5B9BD5" }} />} tint="#5B9BD5" label="Entender las finanzas" />
-            <p className={T_PRIMARY} style={{ color: "var(--text)" }}>
-              {hasRevenueTrend
-                ? `Ingresos de ${fmtMoneyTeaser(firstRevenue)} (${firstYear}) a ${fmtMoneyTeaser(lastRevenue)} (${lastYear}).`
-                : "Si está vendiendo más, ganando dinero y generando efectivo."}
-            </p>
-            {hasRevenueTrend && firstRevenue != null && lastRevenue != null && (
-              <div className="mt-3 flex items-end gap-2" style={{ height: 32 }}>
-                {[firstRevenue, lastRevenue].map((v, i) => {
-                  const max = Math.max(firstRevenue, lastRevenue) || 1;
-                  const h = Math.max(6, Math.round((Math.max(v, 0) / max) * 32));
-                  return (
-                    <div key={i} className="flex-1 flex flex-col justify-end">
-                      <div className="rounded-sm" style={{ height: h, background: i === 1 ? "#5B9BD5" : "rgba(91,155,213,0.3)" }} />
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-            {(lastNetMargin != null || lastFcf != null) && (
-              <p className={`${T_SECONDARY} mt-3 pt-3`} style={{ color: "var(--sub)", borderTop: "1px solid var(--border)" }}>
-                {lastNetMargin != null && (
-                  <>De cada $100 que vende, conserva <strong style={{ color: "var(--text)" }}>${lastNetMargin.toFixed(0)}</strong> como ganancia. </>
+            {hasRevenueTrend ? (
+              <>
+                <div className="flex flex-wrap gap-x-4 gap-y-1.5 items-baseline">
+                  <span className="text-[17px] font-black" style={{ color: "var(--text)" }}>
+                    {fmtMoneyTeaser(lastRevenue)} <span className="text-[11px] font-semibold" style={{ color: "var(--sub)" }}>ingresos {lastYear}</span>
+                  </span>
+                  <MiniDeltaChip delta={yoyDeltaTeaser(ft?.revenue, "pct")} kind="pct" />
+                </div>
+                <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1.5 text-[12px]" style={{ color: "var(--sub)" }}>
+                  {lastNetMargin != null && (
+                    <span>Margen neto <strong style={{ color: "var(--text)" }}>{lastNetMargin.toFixed(0)}%</strong></span>
+                  )}
+                  {!isBankTeaser && lastFcf != null && (
+                    <span className="inline-flex items-center gap-1.5">
+                      FCF <strong style={{ color: "var(--text)" }}>{fmtMoneyTeaser(lastFcf)}</strong>
+                      <MiniDeltaChip delta={yoyDeltaTeaser(ft?.fcfReported, "pct")} kind="pct" />
+                    </span>
+                  )}
+                </div>
+                {ft && (
+                  <div className="mt-3">
+                    <MiniDualBars years={ft.years} revenue={ft.revenue} fcf={ft.fcfReported} showFcf={!isBankTeaser} />
+                  </div>
                 )}
-                {lastFcf != null && (
-                  <>Efectivo libre: <strong style={{ color: "var(--text)" }}>{fmtMoneyTeaser(lastFcf)}</strong>.</>
-                )}
+              </>
+            ) : (
+              <p className={T_PRIMARY} style={{ color: "var(--text)" }}>
+                Si está vendiendo más, ganando dinero y generando efectivo.
               </p>
             )}
             {showsAnyFinancialTrendsContent && (

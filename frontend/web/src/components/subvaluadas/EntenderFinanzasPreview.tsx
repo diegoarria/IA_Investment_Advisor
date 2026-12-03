@@ -35,7 +35,7 @@
 
 import type { ReactNode } from "react";
 import { Fragment } from "react";
-import { TrendingUp, Percent, Droplets, Scale, ListChecks } from "lucide-react";
+import { TrendingUp, TrendingDown, Minus, Percent, Droplets, Scale, ListChecks } from "lucide-react";
 import { GlowCard, IconSquare, GOLD, FinancialTrendsFreshnessNote } from "@/components/subvaluadas/radarUi";
 import StockAvatar from "@/components/StockAvatar";
 import { ExpandRow, SourceLinks } from "@/components/subvaluadas/ResumenPreview";
@@ -50,6 +50,14 @@ const ENTENDERLO_MEJOR = "Quiero entenderlo mejor";
 const BLOCK_BLUE = "#5B9BD5";
 const BLOCK_GREEN = "#6FAE7D";
 const BLOCK_STEEL = "#8B93B0";
+
+// Same real "up good / down bad" colors ResumenPreview's valuation verdict
+// already uses (_VERDICT_COLOR, shared.tsx) — reused here for a plain
+// year-over-year delta, not a valuation judgment, so kept as local,
+// semantically-named constants instead of importing that valuation-specific
+// map.
+const DELTA_UP = "#22c55e";
+const DELTA_DOWN = "#ef4444";
 
 // Cohorte 2, 2026-11-17 — real bug found auditing Visa/Mastercard: the old
 // version of this gate matched on the coarse `sector` string alone
@@ -91,6 +99,147 @@ function lastReal(values: (number | null)[], years: string[]): { value: number; 
     if (v != null) return { value: v, year: years[i] ?? "" };
   }
   return null;
+}
+
+/** Real year-over-year change between the last two non-null values in an
+ * oldest->newest array — `kind: "pct"` (relative % change, for $ figures
+ * like revenue/FCF) or `kind: "pp"` (absolute percentage-point change, for
+ * a metric that's already a %, like margin — "+2.1pp" is NOT the same
+ * thing as "+2.1%" and must never be labeled as one). Returns null when
+ * there aren't two real consecutive-enough points to compare (never
+ * fabricates a delta from a single data point). */
+function yoyDelta(values: (number | null)[], kind: "pct" | "pp"): number | null {
+  const idxs: number[] = [];
+  for (let i = 0; i < values.length; i++) if (values[i] != null) idxs.push(i);
+  if (idxs.length < 2) return null;
+  const prev = values[idxs[idxs.length - 2]] as number;
+  const last = values[idxs[idxs.length - 1]] as number;
+  if (kind === "pp") return last - prev;
+  if (prev === 0) return null;
+  return ((last - prev) / Math.abs(prev)) * 100;
+}
+
+/** One real-figure stat tile: current value, label, and (when a real
+ * prior-year comparison exists) a small colored delta chip — green up /
+ * red down / neutral flat, same semantic colors as ResumenPreview's
+ * valuation verdict, never a fabricated trend when there's only one data
+ * point. */
+function StatTile({ label, value, delta, deltaKind }: {
+  label: string; value: string; delta: number | null; deltaKind: "pct" | "pp";
+}) {
+  const DeltaIcon = delta == null || Math.abs(delta) < 0.05 ? Minus : delta > 0 ? TrendingUp : TrendingDown;
+  const deltaColor = delta == null || Math.abs(delta) < 0.05 ? "var(--sub)" : delta > 0 ? DELTA_UP : DELTA_DOWN;
+  return (
+    <div className="rounded-2xl p-3.5 flex-1 min-w-[140px]" style={{ background: "rgba(127,127,127,0.06)", border: "1px solid var(--border)" }}>
+      <p className="text-[11.5px] font-bold uppercase tracking-wide mb-1" style={{ color: "var(--sub)" }}>{label}</p>
+      <p className="text-[21px] font-black tracking-tight" style={{ color: "var(--text)" }}>{value}</p>
+      {delta != null && (
+        <div className="flex items-center gap-1 mt-1">
+          <DeltaIcon className="w-3 h-3" style={{ color: deltaColor }} />
+          <span className="text-[12px] font-bold" style={{ color: deltaColor }}>
+            {delta > 0 ? "+" : ""}{delta.toFixed(1)}{deltaKind === "pp" ? "pp" : "%"} a/a
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** "Evolución de ingresos y flujo de caja libre" — two real series (up to
+ * the last 5 fiscal years with real data), side-by-side bars per year,
+ * with a legend. `showFcf=false` (banks/insurers) renders revenue-only
+ * bars, same gating discipline this file already applies everywhere else
+ * to FCF for financial-sector tickers. */
+function DualTrendBarChart({ years, revenue, fcf, showFcf }: {
+  years: string[]; revenue: (number | null)[]; fcf: (number | null)[]; showFcf: boolean;
+}) {
+  const rows = years
+    .map((y, i) => ({ year: y, revenue: revenue[i], fcf: showFcf ? fcf[i] : null }))
+    .filter((r) => r.revenue != null)
+    .slice(-5);
+  if (rows.length === 0) return null;
+  const max = Math.max(...rows.map((r) => Math.max(r.revenue ?? 0, r.fcf ?? 0)));
+  return (
+    <div>
+      <div className="flex items-center justify-between mb-3">
+        <p className="text-[13px] font-bold" style={{ color: "var(--text)" }}>
+          Evolución de ingresos{showFcf ? " y flujo de caja libre" : ""}
+        </p>
+        <div className="flex items-center gap-3">
+          <span className="flex items-center gap-1.5 text-[11.5px] font-semibold" style={{ color: "var(--sub)" }}>
+            <span className="w-2 h-2 rounded-full inline-block" style={{ background: BLOCK_GREEN }} /> Ingresos
+          </span>
+          {showFcf && (
+            <span className="flex items-center gap-1.5 text-[11.5px] font-semibold" style={{ color: "var(--sub)" }}>
+              <span className="w-2 h-2 rounded-full inline-block" style={{ background: BLOCK_STEEL }} /> FCF
+            </span>
+          )}
+        </div>
+      </div>
+      <div className="flex items-end gap-3 h-[128px]">
+        {rows.map((r) => (
+          <div key={r.year} className="flex-1 flex flex-col items-center justify-end h-full gap-1.5">
+            <div className="flex items-end gap-1 w-full justify-center h-full">
+              <div
+                className="rounded-t-md"
+                style={{ width: showFcf ? "40%" : "60%", height: `${Math.max(4, ((r.revenue ?? 0) / max) * 96)}px`, background: BLOCK_GREEN }}
+              />
+              {showFcf && (
+                <div
+                  className="rounded-t-md"
+                  style={{ width: "40%", height: `${Math.max(4, (Math.max(r.fcf ?? 0, 0) / max) * 96)}px`, background: BLOCK_STEEL }}
+                />
+              )}
+            </div>
+            <span className="text-[11.5px] font-semibold" style={{ color: "var(--sub)" }}>{r.year}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Header stat-tiles + evolution chart — a quick, real-numbers snapshot at
+ * the top of Fase 2, same figures the cards below go deeper on, never a
+ * duplicate data source. Diego, 2026-12-02: "me gustaría que el diseño se
+ * vea más así" (stat tiles + bar chart). */
+function FinancialSnapshotHero({ data, isBank }: { data: FullCompanyDiagnosticData; isBank: boolean }) {
+  const ft = data.financialTrends;
+  if (!ft) return null;
+  const latestRevenue = lastReal(ft.revenue, ft.years);
+  const latestOpMargin = lastReal(ft.operatingMargin, ft.years);
+  const latestFcf = lastReal(ft.fcfReported, ft.years);
+  if (!latestRevenue) return null;
+
+  return (
+    <GlowCard tint={GOLD} className="mb-6">
+      <div className="flex flex-wrap gap-3 mb-5">
+        <StatTile
+          label={`Ingresos (${latestRevenue.year})`}
+          value={fmtMoney(latestRevenue.value)}
+          delta={yoyDelta(ft.revenue, "pct")}
+          deltaKind="pct"
+        />
+        {latestOpMargin && (
+          <StatTile
+            label="Margen operativo"
+            value={`${latestOpMargin.value.toFixed(1)}%`}
+            delta={yoyDelta(ft.operatingMargin, "pp")}
+            deltaKind="pp"
+          />
+        )}
+        {!isBank && latestFcf && (
+          <StatTile
+            label={`Flujo de caja libre (${latestFcf.year})`}
+            value={fmtMoney(latestFcf.value)}
+            delta={yoyDelta(ft.fcfReported, "pct")}
+            deltaKind="pct"
+          />
+        )}
+      </div>
+      <DualTrendBarChart years={ft.years} revenue={ft.revenue} fcf={ft.fcfReported} showFcf={!isBank} />
+    </GlowCard>
+  );
 }
 
 /** Same card wrapper as Fase 1's `Nivel1Block`: one icon+title, one short
@@ -309,6 +458,8 @@ export function EntenderFinanzasPreview({ data, basePath = "/subvaluadas/resumen
         </div>
       </div>
       <FinancialTrendsFreshnessNote period={ft._earningsPeriodAsOf} className="mb-6 -mt-4" />
+
+      <FinancialSnapshotHero data={data} isBank={isBank} />
 
       <div className="space-y-6">
         <div className="grid gap-6 md:grid-cols-2 items-start">
