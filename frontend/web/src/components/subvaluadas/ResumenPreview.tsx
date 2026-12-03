@@ -84,7 +84,7 @@ import {
   TrendingUp, TrendingDown, Minus, AlertTriangle, ChevronDown, ChevronUp, ExternalLink,
   Package, UserCircle, Swords, Target, Search,
 } from "lucide-react";
-import { IconSquare, GOLD, GlowCard, RingGauge, FinancialTrendsFreshnessPill } from "@/components/subvaluadas/radarUi";
+import { IconSquare, GOLD, GlowCard, RingGauge, FinancialTrendsFreshnessPill, formatLeaderSinceDate } from "@/components/subvaluadas/radarUi";
 import StockAvatar from "@/components/StockAvatar";
 import { fmtPrice } from "@/lib/types/stock";
 import { _valuationStatus, _VERDICT_COLOR } from "@/components/subvaluadas/shared";
@@ -647,7 +647,7 @@ function JourneyTeaserGrid({
                   {leadership?.ceo?.name ? `${leadership.ceo.name} dirige la empresa y sus decisiones de capital.` : "Quién dirige la empresa y qué hace con el dinero."}
                 </p>
                 {leadership?.ceo?.since && (
-                  <p className="text-[11.5px] mt-0.5" style={{ color: "var(--sub)" }}>CEO desde {leadership.ceo.since}</p>
+                  <p className="text-[11.5px] mt-0.5" style={{ color: "var(--sub)" }}>CEO desde {formatLeaderSinceDate(leadership.ceo.since)}</p>
                 )}
               </div>
             </div>

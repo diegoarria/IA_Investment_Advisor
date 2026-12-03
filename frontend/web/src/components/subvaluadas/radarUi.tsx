@@ -216,3 +216,44 @@ export function FinancialTrendsFreshnessPill({ period, className = "" }: { perio
     </span>
   );
 }
+
+const SPANISH_MONTHS = [
+  "enero", "febrero", "marzo", "abril", "mayo", "junio",
+  "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+];
+
+/** Diego, 2026-12-02: "CEO desde 8 de agosto, 2017 ... no número, recuerda
+ * FÁCIL DE ENTENDER" — `leadership.ceo.since` across the real, researched
+ * content is a genuinely mixed bag (confirmed by inspecting all 63
+ * published rows): some are a clean ISO date ("2017-08-30"), some are
+ * year-month only ("2019-10"), some are already human-written prose
+ * ("Febrero de 2023", "1988 (co-fundador de BlackRock...)"), and a few are
+ * honest "no se pudo verificar la fecha exacta" notes. This only
+ * reformats the genuinely numeric ISO shapes into readable Spanish —
+ * never fabricates a day that wasn't researched (year-month renders
+ * without a day), and never touches/truncates real prose or caveats,
+ * which are already human-readable as written. */
+export function formatLeaderSinceDate(since: string | null | undefined): string | null {
+  if (!since) return null;
+  const fullDate = /^(\d{4})-(\d{2})-(\d{2})$/.exec(since);
+  if (fullDate) {
+    const year = Number(fullDate[1]);
+    const month = Number(fullDate[2]);
+    const day = Number(fullDate[3]);
+    const dt = new Date(Date.UTC(year, month - 1, day));
+    if (dt.getUTCFullYear() === year && dt.getUTCMonth() === month - 1 && dt.getUTCDate() === day) {
+      return `${day} de ${SPANISH_MONTHS[month - 1]}, ${year}`;
+    }
+    return since;
+  }
+  const yearMonth = /^(\d{4})-(\d{2})$/.exec(since);
+  if (yearMonth) {
+    const year = Number(yearMonth[1]);
+    const month = Number(yearMonth[2]);
+    if (month >= 1 && month <= 12) return `${SPANISH_MONTHS[month - 1]} de ${year}`;
+    return since;
+  }
+  // Already human-written prose ("Febrero de 2023", a caveat, a plain
+  // year like "1993") — shown exactly as researched, not rewritten.
+  return since;
+}

@@ -31,7 +31,7 @@
 import type { ReactNode } from "react";
 import { Fragment, useState } from "react";
 import { UserCircle, Wallet, TrendingUp, Scale, Eye } from "lucide-react";
-import { GlowCard, IconSquare, GOLD } from "@/components/subvaluadas/radarUi";
+import { GlowCard, IconSquare, GOLD, formatLeaderSinceDate } from "@/components/subvaluadas/radarUi";
 import StockAvatar from "@/components/StockAvatar";
 import { ExpandRow, SourceLinks } from "@/components/subvaluadas/ResumenPreview";
 import { PhaseJumpMenu, JourneyBottomNav } from "@/components/subvaluadas/JourneyNav";
@@ -365,7 +365,7 @@ export function ConocerLiderazgoPreview({
                 <div className="min-w-0">
                   <p className="text-[10.5px] font-black uppercase tracking-wide mb-0.5" style={{ color: GOLD }}>CEO actual</p>
                   <p className="text-[17px] font-black leading-tight" style={{ color: "var(--text)" }}>{leadership.ceo.name}</p>
-                  <p className="text-[12.5px] mt-0.5" style={{ color: "var(--sub)" }}>Desde {leadership.ceo.since}</p>
+                  <p className="text-[12.5px] mt-0.5" style={{ color: "var(--sub)" }}>Desde {formatLeaderSinceDate(leadership.ceo.since)}</p>
                 </div>
               </div>
             }
