@@ -82,7 +82,7 @@ import { useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import {
   TrendingUp, TrendingDown, Minus, AlertTriangle, ChevronDown, ChevronUp, ExternalLink,
-  Package, UserCircle, Swords, Target, Search,
+  Package, UserCircle, Swords, Target, Search, Lightbulb,
 } from "lucide-react";
 import { IconSquare, GOLD, GlowCard, RingGauge, FinancialTrendsFreshnessPill, formatLeaderSinceDate } from "@/components/subvaluadas/radarUi";
 import StockAvatar from "@/components/StockAvatar";
@@ -577,29 +577,44 @@ function JourneyTeaserGrid({
         <a href={`${basePath}/${data.ticker}/entender-negocio`} className="block sm:col-span-2 transition-transform hover:-translate-y-0.5">
           <GlowCard tint={GOLD} className="h-full">
             <TileHeader icon={<Package className="w-[18px] h-[18px]" style={{ color: GOLD }} />} tint={GOLD} label="Entender el negocio" />
+            {opener && (
+              <p className="text-[14.5px] font-black mb-1.5" style={{ color: "var(--text)" }}>
+                ¿Cómo gana dinero {data.companyName}?
+              </p>
+            )}
             <p className={T_PRIMARY} style={{ color: "var(--text)" }}>
-              {opener ? headlineFrom(opener, 115) : "Qué vende y cómo gana dinero."}
+              {opener || "Qué vende y cómo gana dinero."}
             </p>
             {sortedRevenue.length > 0 && (
-              <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2">
-                {sortedRevenue.slice(0, 4).map((row) => (
-                  <div key={row.category}>
-                    <div className={`flex justify-between ${T_MICRO}`}>
-                      <span className="normal-case font-semibold truncate pr-2" style={{ color: "var(--sub)" }}>{row.category}</span>
-                      <span className="shrink-0" style={{ color: "var(--text)" }}>{row.percentage.toFixed(0)}%</span>
+              <div className="mt-4 pt-4" style={{ borderTop: "1px solid var(--border)" }}>
+                <p className={`${T_MICRO} mb-2.5`} style={{ color: "var(--sub)" }}>Fuentes principales de ingresos</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-3">
+                  {sortedRevenue.slice(0, 4).map((row) => (
+                    <div key={row.category}>
+                      <div className="flex justify-between items-start gap-2">
+                        <span className={T_SECONDARY} style={{ color: "var(--sub)" }}>{row.category}</span>
+                        <span className="text-[14.5px] font-black shrink-0" style={{ color: "var(--text)" }}>{row.percentage.toFixed(0)}%</span>
+                      </div>
+                      <div className="h-1.5 rounded-full overflow-hidden mt-1.5" style={{ background: "rgba(127,127,127,0.14)" }}>
+                        <div className="h-full rounded-full" style={{ width: `${row.percentage}%`, background: GOLD }} />
+                      </div>
                     </div>
-                    <div className="h-1.5 rounded-full overflow-hidden mt-1" style={{ background: "rgba(127,127,127,0.14)" }}>
-                      <div className="h-full rounded-full" style={{ width: `${row.percentage}%`, background: GOLD }} />
-                    </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             )}
             {topMoat && (
-              <p className={`${T_SECONDARY} mt-3 pt-3`} style={{ color: "var(--sub)", borderTop: "1px solid var(--border)" }}>
-                <strong style={{ color: "var(--text)" }}>Ventaja: </strong>{headlineFrom(topMoat.explanation, 90)}
-              </p>
+              <div className="mt-4 pt-4" style={{ borderTop: "1px solid var(--border)" }}>
+                <div className="flex items-center gap-2 mb-1.5">
+                  <Lightbulb className="w-[18px] h-[18px]" style={{ color: GOLD }} />
+                  <p className="text-[14.5px] font-black" style={{ color: "var(--text)" }}>Ventaja competitiva</p>
+                </div>
+                <p className={T_SECONDARY} style={{ color: "var(--sub)" }}>{topMoat.explanation}</p>
+              </div>
             )}
+            <div className="flex justify-end mt-4">
+              <span className="text-[12.5px] font-bold" style={{ color: GOLD }}>Explorar negocio completo →</span>
+            </div>
           </GlowCard>
         </a>
 
