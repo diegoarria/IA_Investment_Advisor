@@ -300,6 +300,24 @@ function MiniDeltaChip({ delta, kind }: { delta: number | null; kind: "pct" | "p
   );
 }
 
+/** Diego, 2026-12-02: "ponlas en una misma línea horizontal... mete a cada
+ * una en una respectiva caja con buen diseño" — same boxed-tile language
+ * as Fase 2's own full-size StatTile (EntenderFinanzasPreview.tsx),
+ * scaled down to fit 3 across this narrower teaser card. Real figure +
+ * real year-over-year delta only; a tile with no delta (not enough real
+ * history) simply omits that row rather than showing a fabricated one. */
+function MiniStatBox({ label, value, delta, deltaKind }: {
+  label: string; value: string; delta: number | null; deltaKind: "pct" | "pp";
+}) {
+  return (
+    <div className="rounded-xl px-2.5 py-2 flex-1 min-w-0" style={{ background: "rgba(127,127,127,0.06)", border: "1px solid var(--border)" }}>
+      <p className="text-[9.5px] font-bold uppercase tracking-wide truncate" style={{ color: "var(--sub)" }}>{label}</p>
+      <p className="text-[16px] font-black tracking-tight truncate" style={{ color: "var(--text)" }}>{value}</p>
+      {delta != null && <div className="mt-0.5"><MiniDeltaChip delta={delta} kind={deltaKind} /></div>}
+    </div>
+  );
+}
+
 /** Compact dual-bar visual (ingresos + FCF, up to 3 most recent real
  * years) for the "Entender las finanzas" teaser tile — same visual
  * language as Fase 2's full chart, scaled down for a small card.
@@ -590,25 +608,28 @@ function JourneyTeaserGrid({
             <TileHeader icon={<TrendingUp className="w-4 h-4" style={{ color: "#5B9BD5" }} />} tint="#5B9BD5" label="Entender las finanzas" />
             {hasRevenueTrend ? (
               <>
-                <div className="flex flex-wrap gap-x-4 gap-y-1.5 items-baseline">
-                  <span className="text-[19px] font-black" style={{ color: "var(--text)" }}>
-                    {fmtMoneyTeaser(lastRevenue)} <span className="text-[12px] font-semibold" style={{ color: "var(--sub)" }}>ingresos {lastYear}</span>
-                  </span>
-                  <MiniDeltaChip delta={yoyDeltaTeaser(ft?.revenue, "pct")} kind="pct" />
-                </div>
-                <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1.5 text-[13.5px]" style={{ color: "var(--sub)" }}>
+                <div className="flex gap-2">
+                  <MiniStatBox
+                    label={`Ingresos ${lastYear ?? ""}`}
+                    value={fmtMoneyTeaser(lastRevenue)}
+                    delta={yoyDeltaTeaser(ft?.revenue, "pct")}
+                    deltaKind="pct"
+                  />
                   {lastNetMargin != null && (
-                    <span className="inline-flex items-center gap-1.5">
-                      Margen neto <strong style={{ color: "var(--text)" }}>{lastNetMargin.toFixed(0)}%</strong>
-                      <MiniDeltaChip delta={yoyDeltaTeaser(ft?.netMargin, "pp")} kind="pp" />
-                    </span>
+                    <MiniStatBox
+                      label="Margen neto"
+                      value={`${lastNetMargin.toFixed(0)}%`}
+                      delta={yoyDeltaTeaser(ft?.netMargin, "pp")}
+                      deltaKind="pp"
+                    />
                   )}
                   {!isBankTeaser && lastFcf != null && (
-                    <span className="inline-flex items-center gap-1.5">
-                      FCF <strong style={{ color: "var(--text)" }}>{fmtMoneyTeaser(lastFcf)}</strong>
-                      {lastFcfYear && <span className="text-[11px] font-semibold" style={{ color: "var(--muted)" }}>{lastFcfYear}</span>}
-                      <MiniDeltaChip delta={yoyDeltaTeaser(ft?.fcfReported, "pct")} kind="pct" />
-                    </span>
+                    <MiniStatBox
+                      label={`FCF ${lastFcfYear ?? ""}`}
+                      value={fmtMoneyTeaser(lastFcf)}
+                      delta={yoyDeltaTeaser(ft?.fcfReported, "pct")}
+                      deltaKind="pct"
+                    />
                   )}
                 </div>
                 {ft && (
