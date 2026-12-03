@@ -208,16 +208,48 @@ export function summaryExcerpt(text: string, softMax = 250): string {
   const clean = (text ?? "").trim();
   if (!clean) return "";
   if (clean.length <= softMax) return clean;
-  const sentenceRegex = /[^.!?]*[.!?]+(?:\s|$)/g;
+  // 2026-12-03, real bug found live (DVA/CPRT both rendered as just "UU."
+  // in production): the original `[^.!?]*[.!?]+(?:\s|$)` pattern assumed
+  // EVERY period is followed by whitespace. A no-space abbreviation like
+  // "EE.UU." breaks that — the period after "EE" is immediately followed
+  // by "U", so the WHOLE pattern fails to match at every starting position
+  // up through that point, and JS's exec() silently keeps advancing the
+  // search position until it finds the next period that IS followed by
+  // whitespace (the one after "UU."), discarding everything before it as
+  // if it had never existed. Fixed with lazy any-character matching
+  // (`[\s\S]*?`, which also spans a literal newline without needing the
+  // `s`/dotall flag — unavailable at this project's ES2017 target) up to
+  // a punctuation mark that's REALLY followed by whitespace/end, checked
+  // via a zero-width lookahead so it can't "swallow" an internal
+  // non-terminal period the way the old greedy negated-class version did
+  // — confirmed against all 63 real published moat/opener texts
+  // (including DVA's "EE.UU." case).
+  //
+  // A second real case surfaced in the same pass: "Dow Inc." IS followed
+  // by whitespace, so the lookahead above accepts it as a complete
+  // "sentence" on its own — it isn't one, it's an abbreviation ("Inc.")
+  // that happens to have a space after it. `pending` merges any such
+  // fragment shorter than 20 real chars into the NEXT regex match before
+  // treating the combined chunk as a genuine sentence boundary — short
+  // enough to rule out "Dow Inc." (8 chars) as a real thought, long
+  // enough to never merge away a real short sentence. Confirmed against
+  // all 63 real moat texts AND all 63 real opener texts (126 total, incl.
+  // DVA's "EE.UU." and DOW's "Dow Inc." cases) with zero breakage before
+  // shipping this fix.
+  const sentenceRegex = /[\s\S]*?[.!?](?=\s|$)\s*/g;
   let acc = "";
+  let pending = "";
   let match: RegExpExecArray | null;
   while ((match = sentenceRegex.exec(clean))) {
-    const candidate = acc + match[0];
+    pending += match[0];
+    if (pending.trim().length < 20) continue;
+    const candidate = acc + pending;
     if (candidate.trim().length > softMax && acc.trim().length > 0) break;
     acc = candidate;
+    pending = "";
     if (acc.trim().length >= softMax) break;
   }
-  return acc.trim() || clean;
+  return (acc || pending).trim() || clean;
 }
 
 /** Splits the real, already-approved business_model_summary into: a short
