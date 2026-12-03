@@ -1121,3 +1121,25 @@ async def ai_toggle(body: AiToggleBody, user: dict = Depends(get_current_user)):
     await _require_admin(user)
     await set_ai_enabled(body.enabled, reason=body.reason, actor=user.get("email"))
     return await get_ai_status()
+
+
+@router.post("/invalidate-diagnostic-cache")
+async def invalidate_diagnostic_cache(ticker: str, user: dict = Depends(get_current_user)):
+    """2026-12-03 (AXP financialTrends incident): a narrow diagnostic-
+    snapshot column update (persist_financial_trends_only) doesn't change
+    the persisted row's `id` or `snapshot_schema_version`, so neither of
+    company_diagnostic's own staleness checks (identity reconciliation,
+    schema-version mismatch) notice it — the Redis-cached full diagnostic
+    response keeps serving the pre-update snapshot for up to the 90-day
+    TTL. Only reachable with the real production REDIS_URL, which this
+    admin-only route (unlike a local script against .env, which has no
+    REDIS_URL and silently falls back to an in-memory cache that was
+    never the real one) actually has, since it runs inside the deployed
+    process. Deletes exactly the 4 company-diagnostic keys and 4 quick-
+    analysis keys (es/en × free/premium) for one ticker — nothing else."""
+    await _require_admin(user)
+    from app.services.company_valuation_service import _invalidate_public_diagnostic_cache
+    from app.api.routes.screener import _invalidate_public_quick_analysis_cache
+    _invalidate_public_diagnostic_cache(ticker)
+    _invalidate_public_quick_analysis_cache(ticker)
+    return {"ticker": ticker.upper(), "invalidated": True}
