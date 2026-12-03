@@ -59,6 +59,30 @@ function categoryIcon(category: string) {
   return _CATEGORY_ICON[category] ?? ShieldQuestion;
 }
 
+// Diego, 2026-12-03: "diseño top top top nivel corporativo... para
+// ambas pantallas" — same real, structured-field-driven badge and
+// ranking Resumen's own teaser now uses, duplicated locally per this
+// file's established convention. `fact_type` is the real, already-
+// researched materiality signal (never a fabricated severity score);
+// "Hecho" (an already-materialized, confirmed fact) carries the most
+// visual weight, "Escenario hipotético" the least.
+const _RISK_FACT_TYPE_BADGE: Record<QualitativeRisk["fact_type"], { label: string; color: string; bg: string }> = {
+  hecho: { label: "Hecho confirmado", color: "#ef4444", bg: "rgba(239,68,68,0.12)" },
+  interpretacion: { label: "Interpretación", color: "#f59e0b", bg: "rgba(245,158,11,0.12)" },
+  escenario_hipotetico: { label: "Escenario hipotético", color: "var(--sub)", bg: "rgba(127,127,127,0.1)" },
+};
+
+// Same materiality ranking as Resumen's own `risksForSummary` — real
+// fields (fact_type, confidence), never a fabricated score — duplicated
+// locally so both screens feature the SAME top risks in the SAME order,
+// rather than one screen's "first 3" differing from the other's
+// "top 3 by materiality."
+const _FACT_RANK: Record<QualitativeRisk["fact_type"], number> = { hecho: 0, interpretacion: 1, escenario_hipotetico: 2 };
+const _CONF_RANK: Record<QualitativeRisk["confidence"], number> = { alta: 0, media: 1, baja: 2 };
+function rankRisksByMateriality(risks: QualitativeRisk[]): QualitativeRisk[] {
+  return [...risks].sort((a, b) => _FACT_RANK[a.fact_type] - _FACT_RANK[b.fact_type] || _CONF_RANK[a.confidence] - _CONF_RANK[b.confidence]);
+}
+
 // Misma extracción por puntuación real que la pestaña Riesgos completa usa
 // (`splitExplanation`/`nextClause` en RiesgosPreview.tsx) — duplicada
 // localmente, nunca importada entre archivos. Corta en ":", ";", "—", o un
@@ -94,7 +118,7 @@ function splitExplanation(text: string): { headline: string; summary: string | n
 function Nivel1Block({
   icon, iconColor = GOLD, title, idea, visual, expand,
 }: {
-  icon: ReactNode; iconColor?: string; title: string; idea: string; visual?: ReactNode; expand?: ReactNode;
+  icon: ReactNode; iconColor?: string; title: string; idea: ReactNode; visual?: ReactNode; expand?: ReactNode;
 }) {
   return (
     <GlowCard
@@ -123,14 +147,20 @@ function RiskCard({ risk }: { risk: QualitativeRisk }) {
   const Icon = categoryIcon(risk.category);
   const { headline, summary, detail } = splitExplanation(risk.explanation);
   const hasExpand = Boolean(detail || risk.watch_indicator || risk.uncertainty || risk.source_name);
+  const badge = _RISK_FACT_TYPE_BADGE[risk.fact_type];
   return (
     <div className="rounded-2xl p-3.5" style={{ background: "rgba(127,127,127,0.05)", border: "1px solid var(--border)" }}>
       <div className="flex items-start gap-2.5">
         <IconSquare color={BLOCK_RED} size={30}><Icon className="w-3.5 h-3.5" style={{ color: BLOCK_RED }} /></IconSquare>
         <div className="min-w-0 flex-1">
-          <p className="text-[13.5px] font-black uppercase tracking-wide mb-1" style={{ color: "var(--sub)" }}>
-            {_RISK_CATEGORY_LABEL[risk.category] ?? risk.category}
-          </p>
+          <div className="flex items-center justify-between gap-2 mb-1">
+            <p className="text-[13.5px] font-black uppercase tracking-wide" style={{ color: "var(--sub)" }}>
+              {_RISK_CATEGORY_LABEL[risk.category] ?? risk.category}
+            </p>
+            <span className="text-[11px] font-bold rounded-full px-2.5 py-1 shrink-0 whitespace-nowrap" style={{ background: badge.bg, color: badge.color }}>
+              {badge.label}
+            </span>
+          </div>
           <p className="text-[18px] leading-5 font-bold" style={{ color: "var(--text)" }}>{headline}</p>
           {summary && <p className="text-[15px] leading-5 mt-1" style={{ color: "var(--sub)" }}>{summary}</p>}
         </div>
@@ -165,7 +195,13 @@ function RiskCard({ risk }: { risk: QualitativeRisk }) {
  * editorial content's own PERSISTED order, with a link to the full Riesgos
  * tab rather than re-implementing its full depth here. */
 function RiesgosAVigilar({ ticker, risks }: { ticker: string; risks: QualitativeRisk[] }) {
-  const shown = risks.slice(0, 2);
+  // Diego, 2026-12-03: bumped from the first 2 (persisted order) to the
+  // top 3 BY MATERIALITY (same real fact_type/confidence ranking Resumen's
+  // teaser uses) — so both screens feature the same risks in the same
+  // order, matching the "3 identificados" corporate-card reference, never
+  // a fabricated relevance score.
+  const ranked = rankRisksByMateriality(risks);
+  const shown = ranked.slice(0, 3);
   if (shown.length === 0) {
     return (
       <Nivel1Block
@@ -181,7 +217,14 @@ function RiesgosAVigilar({ ticker, risks }: { ticker: string; risks: Qualitative
       icon={<AlertTriangle className="w-4 h-4" style={{ color: BLOCK_RED }} />}
       iconColor={BLOCK_RED}
       title="¿Qué deberíamos vigilar?"
-      idea={`Nuvos identificó ${risks.length} riesgo${risks.length > 1 ? "s" : ""} con evidencia disponible — estos son los primeros ${shown.length}.`}
+      idea={
+        <span className="flex items-center justify-between gap-3">
+          <span>Riesgos principales</span>
+          <span className="text-[13px] font-bold rounded-full px-3 py-1 shrink-0" style={{ background: "rgba(217,140,140,0.14)", color: BLOCK_RED }}>
+            {risks.length} identificado{risks.length === 1 ? "" : "s"}
+          </span>
+        </span>
+      }
       visual={
         <div className="space-y-2.5">
           {shown.map((risk, i) => <RiskCard key={i} risk={risk} />)}

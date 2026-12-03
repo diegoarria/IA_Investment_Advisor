@@ -278,6 +278,29 @@ function risksForSummary(risks: QualitativeRisk[]): { shown: { risk: Qualitative
   return { shown: ranked.slice(0, 3), deferredCount: Math.max(0, risks.length - 3) };
 }
 
+// Diego, 2026-12-03: "diseño top top top nivel corporativo" for the
+// Riesgos card. Real, structured fields already on every published
+// risk (`category`, `fact_type`) — never a fabricated severity score —
+// become the card's title and colored badge. Reuses the already-exported
+// `_RISK_CATEGORY_LABEL` map (same one VigilarRiesgosPreview.tsx already
+// imports) with a safe fallback for any unexpected future category, so
+// this never crashes or silently drops a risk.
+function riskCategoryLabel(category: string): string {
+  return _RISK_CATEGORY_LABEL[category] ?? category.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase());
+}
+
+// `fact_type` is the real, already-researched materiality signal this
+// session's own editorial ranking (risksForSummary above) already uses
+// to decide ORDER — reused here as the visible badge too, instead of
+// inventing a separate "Alto/Medio/Bajo" severity that doesn't exist in
+// the real data. "Hecho" (an already-materialized, confirmed fact)
+// carries the most weight; "Escenario hipotético" the least.
+const RISK_FACT_TYPE_BADGE: Record<FactType, { label: string; color: string; bg: string }> = {
+  hecho: { label: "Hecho confirmado", color: "#ef4444", bg: "rgba(239,68,68,0.12)" },
+  interpretacion: { label: "Interpretación", color: "#f59e0b", bg: "rgba(245,158,11,0.12)" },
+  escenario_hipotetico: { label: "Escenario hipotético", color: "var(--sub)", bg: "rgba(127,127,127,0.1)" },
+};
+
 /** Parses a `source_name` field that embeds one or more "label: url"
  * citations separated by " ; " — real data already produced this shape in
  * the stored editorial content. Renders as short labels, never prints a
@@ -711,8 +734,6 @@ function JourneyTeaserGrid({
   const topMarketShare = industry?.market_share?.[0];
   const topCompetitorRow = industry?.competitors?.[industry.competitors.length - 1] ?? industry?.competitors?.[0];
   const topMoat = editorial && editorial.moat.length > 0 ? editorial.moat[0] : null;
-  const risk1 = topRisks[0]?.risk ?? null;
-  const risk2 = topRisks[1]?.risk ?? null;
   const { conservative, baseFairValue, optimistic, currentPrice, validationStatus } = data.valuation;
   const diffColor = status ? _VERDICT_COLOR[status.verdict] : "var(--sub)";
   const DiffIcon = status?.verdict === "undervalued" ? TrendingUp : status?.verdict === "overvalued" ? TrendingDown : Minus;
@@ -871,20 +892,40 @@ function JourneyTeaserGrid({
         </a>
 
         <a href={`${basePath}/${data.ticker}/riesgos-a-vigilar`} className="block transition-transform hover:-translate-y-0.5">
-          <GlowCard tint="#f59e0b" className="h-full">
-            <TileHeader icon={<AlertTriangle className="w-[18px] h-[18px]" style={{ color: "#f59e0b" }} />} tint="#f59e0b" label="Riesgos" />
-            <div className="space-y-2">
-              {[risk1, risk2].filter(Boolean).map((r, i) => (
-                <div key={i} className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style={{ background: "#f59e0b" }} />
-                  <p className={T_SECONDARY} style={{ color: "var(--text)" }}>{headlineFrom(r!.explanation, 65)}</p>
-                </div>
-              ))}
-              {!risk1 && <p className={T_PRIMARY} style={{ color: "var(--text)" }}>Qué podría salir mal y qué vigilar.</p>}
-              {deferredRiskCount > 0 && (
-                <p className={`${T_MICRO} normal-case`} style={{ color: "var(--sub)" }}>+{deferredRiskCount} más en la pestaña completa</p>
+          <GlowCard tint="#f59e0b" className="h-full flex flex-col">
+            <div className="flex items-center justify-between mb-1">
+              <TileHeader icon={<AlertTriangle className="w-[18px] h-[18px]" style={{ color: "#f59e0b" }} />} tint="#f59e0b" label="Riesgos principales" />
+              {topRisks.length > 0 && (
+                <span className="text-[11px] font-bold rounded-full px-2.5 py-1 shrink-0" style={{ background: "rgba(245,158,11,0.12)", color: "#f59e0b" }}>
+                  {topRisks.length + deferredRiskCount} identificado{topRisks.length + deferredRiskCount === 1 ? "" : "s"}
+                </span>
               )}
             </div>
+            {topRisks.length > 0 ? (
+              <div>
+                {topRisks.map(({ risk }, i) => {
+                  const badge = RISK_FACT_TYPE_BADGE[risk.fact_type];
+                  return (
+                    <div key={i} className={i > 0 ? "pt-3 mt-3" : ""} style={i > 0 ? { borderTop: "1px solid var(--border)" } : undefined}>
+                      <div className="flex items-start justify-between gap-3">
+                        <p className="text-[14.5px] font-black" style={{ color: "var(--text)" }}>{riskCategoryLabel(risk.category)}</p>
+                        <span className="text-[10.5px] font-bold rounded-full px-2 py-0.5 shrink-0 whitespace-nowrap" style={{ background: badge.bg, color: badge.color }}>
+                          {badge.label}
+                        </span>
+                      </div>
+                      <p className={`${T_SECONDARY} mt-1`} style={{ color: "var(--sub)" }}>{summaryExcerpt(risk.explanation, 160)}</p>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className={T_PRIMARY} style={{ color: "var(--text)" }}>Qué podría salir mal y qué vigilar.</p>
+            )}
+            {topRisks.length > 0 && (
+              <div className="flex justify-end mt-auto pt-3">
+                <span className="text-[12px] font-bold" style={{ color: "#f59e0b" }}>Ver todos los riesgos →</span>
+              </div>
+            )}
           </GlowCard>
         </a>
 
