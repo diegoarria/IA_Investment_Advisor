@@ -252,6 +252,51 @@ export function summaryExcerpt(text: string, softMax = 250): string {
   return (acc || pending).trim() || clean;
 }
 
+function parensBalanced(s: string): boolean {
+  let depth = 0;
+  for (const ch of s) {
+    if (ch === "(") depth++;
+    else if (ch === ")") depth--;
+  }
+  return depth <= 0;
+}
+
+/** Diego, 2026-12-03: "un texto cortitito... lo más corto posible" under
+ * each risk title. Tested against all 262 real published risk texts
+ * first: a true 50-80 char hard cap with zero cutting isn't reachable
+ * (median first-clause length is ~194 chars) — this breaks on commas
+ * too (not just sentence-ending punctuation) to get real median length
+ * down to ~100, then strips a trailing connective mark (",", ";", ":",
+ * "—") so a shortened clause reads as a deliberate short phrase, never
+ * a visibly cut-off sentence. `parensBalanced` prevents stopping mid-
+ * parenthetical (confirmed real case: "Costco compite ... (Sam's Club
+ * de Walmart" without its closing ")" looked broken) — it keeps
+ * extending past any softMax overage until parens close, never leaving
+ * a dangling "(". Separate from summaryExcerpt (used for the fuller
+ * business-model/moat paragraphs, which stay sentence-bounded) because
+ * this one's target is deliberately much shorter and comma-aware. */
+export function riskTitleExcerpt(text: string, softMax = 70): string {
+  const clean = (text ?? "").trim();
+  if (!clean) return "";
+  if (clean.length <= softMax) return clean;
+  const clauseRegex = /[\s\S]*?[,;:—.!?](?=\s|$)\s*/g;
+  let acc = "";
+  let pending = "";
+  let match: RegExpExecArray | null;
+  while ((match = clauseRegex.exec(clean))) {
+    pending += match[0];
+    if (pending.trim().length < 15) continue;
+    const candidate = acc + pending;
+    if (!parensBalanced(candidate)) continue;
+    if (candidate.trim().length > softMax && acc.trim().length > 0) break;
+    acc = candidate;
+    pending = "";
+    if (acc.trim().length >= softMax) break;
+  }
+  const result = (acc || pending).trim() || clean;
+  return result.replace(/[,;:—]+$/, "").trim();
+}
+
 /** Splits the real, already-approved business_model_summary into: a short
  * plain-language opener (derived, not invented — the summary's own first
  * sentence(s) before any period-specific figures start), and the full
@@ -903,23 +948,22 @@ function JourneyTeaserGrid({
             </div>
             {topRisks.length > 0 ? (
               <div>
-                {/* Diego, 2026-12-03: "que se resuma lo más que pueda o solo
-                   un título corto... para más detalles para eso está la fase
-                   completa" — a real 50-80 char hard cap with zero cutting
-                   isn't achievable for most of the 262 real risk texts
-                   (median first-clause length is ~194 chars), so this teaser
-                   shows ONLY the short, already-real category label + badge
-                   now, no excerpted paragraph at all — the full phase (and
-                   "Ver todos los riesgos") is where the real explanation
-                   lives, in full, never cut. */}
+                {/* Diego, 2026-12-03: title + a real, very short excerpt
+                   (riskTitleExcerpt — comma-aware, parenthesis-safe, never
+                   cut mid-word) so the card doesn't sit empty, while the
+                   full explanation still only lives in the full phase and
+                   "Ver todos los riesgos". */}
                 {topRisks.map(({ risk }, i) => {
                   const badge = RISK_FACT_TYPE_BADGE[risk.fact_type];
                   return (
-                    <div key={i} className={`flex items-center justify-between gap-3 ${i > 0 ? "pt-2.5 mt-2.5" : ""}`} style={i > 0 ? { borderTop: "1px solid var(--border)" } : undefined}>
-                      <p className="text-[14.5px] font-black" style={{ color: "var(--text)" }}>{riskCategoryLabel(risk.category)}</p>
-                      <span className="text-[10.5px] font-bold rounded-full px-2 py-0.5 shrink-0 whitespace-nowrap" style={{ background: badge.bg, color: badge.color }}>
-                        {badge.label}
-                      </span>
+                    <div key={i} className={i > 0 ? "pt-2.5 mt-2.5" : ""} style={i > 0 ? { borderTop: "1px solid var(--border)" } : undefined}>
+                      <div className="flex items-start justify-between gap-3">
+                        <p className="text-[14.5px] font-black" style={{ color: "var(--text)" }}>{riskCategoryLabel(risk.category)}</p>
+                        <span className="text-[10.5px] font-bold rounded-full px-2 py-0.5 shrink-0 whitespace-nowrap" style={{ background: badge.bg, color: badge.color }}>
+                          {badge.label}
+                        </span>
+                      </div>
+                      <p className={`${T_SECONDARY} mt-0.5`} style={{ color: "var(--sub)" }}>{riskTitleExcerpt(risk.explanation)}</p>
                     </div>
                   );
                 })}

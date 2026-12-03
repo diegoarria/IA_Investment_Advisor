@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { summaryExcerpt } from "./ResumenPreview";
+import { summaryExcerpt, riskTitleExcerpt } from "./ResumenPreview";
 
 // Diego, 2026-12-03: real production bug — DVA and CPRT's "Ventaja
 // competitiva" rendered as just "UU." (a fragment of "EE.UU.") in
@@ -45,5 +45,43 @@ describe("summaryExcerpt", () => {
       "Coinbase es una plataforma donde la gente compra, vende e intercambia criptomonedas, similar en concepto a una casa de cambio digital, pero el negocio no funciona como una bolsa de valores tradicional, sin algunas de las protecciones que sí existen en los mercados de acciones.";
     const out = summaryExcerpt(longSentence, 250);
     expect(out).toBe(longSentence);
+  });
+});
+
+// Diego, 2026-12-03: real production case caught before shipping — a
+// naive comma-based shortener stopped "Costco compite por el mismo tipo
+// de cliente que otros clubes de membresía (Sam's Club de Walmart" with
+// no closing ")", which read as visibly broken even though no word was
+// cut. riskTitleExcerpt exists specifically to get much shorter than
+// summaryExcerpt (median real risk text needs ~194 chars to end on a
+// real sentence; this needs to land close to 70) without ever leaving a
+// dangling "(" or a trailing connective mark like ",".
+describe("riskTitleExcerpt", () => {
+  it("returns short text unchanged", () => {
+    expect(riskTitleExcerpt("Riesgo corto.")).toBe("Riesgo corto.");
+  });
+
+  it("never stops in the middle of an open parenthesis", () => {
+    const text =
+      "Costco compite por el mismo tipo de cliente que otros clubes de membresía (Sam's Club de Walmart, BJ's Wholesale) y, en la categoría de abarrotes/artículos para el hogar en general, con minoristas de descuento y comercio electrónico.";
+    const out = riskTitleExcerpt(text, 70);
+    const opens = (out.match(/\(/g) || []).length;
+    const closes = (out.match(/\)/g) || []).length;
+    expect(opens).toBe(closes);
+  });
+
+  it("never ends on a dangling connective mark like a comma", () => {
+    const text =
+      "Costco depende de una cadena de suministro global extensa, lo que la expone a aranceles y disrupciones logísticas internacionales.";
+    const out = riskTitleExcerpt(text, 70);
+    expect(/[,;:—]$/.test(out)).toBe(false);
+  });
+
+  it("gets meaningfully shorter than summaryExcerpt for the same long text", () => {
+    const text =
+      "AES opera con un nivel de deuda elevado en términos absolutos, combinando deuda 'recourse' (de la matriz) y una porción mucho mayor de deuda 'non-recourse' asociada a proyectos específicos, lo que en conjunto representa una carga financiera significativa frente al capital propio de la compañía.";
+    const short = riskTitleExcerpt(text, 70);
+    const long = summaryExcerpt(text, 250);
+    expect(short.length).toBeLessThan(long.length);
   });
 });
