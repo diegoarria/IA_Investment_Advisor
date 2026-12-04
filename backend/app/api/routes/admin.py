@@ -278,7 +278,8 @@ _company_valuation_backfill_last_result: dict | None = None
 
 @router.post("/backfill-company-valuations")
 async def admin_backfill_company_valuations(
-    limit: int = 5, max_tickers_per_minute: float = 2.0, user: dict = Depends(get_current_user),
+    limit: int = 5, max_tickers_per_minute: float = 2.0, tickers: str | None = None,
+    full_snapshot: bool = False, user: dict = Depends(get_current_user),
 ):
     """Nuvos Radar structural fix (Phase 3, 2026-10-21): persists a real
     computed valuation for `limit` tickers from the full 927-ticker
@@ -291,6 +292,15 @@ async def admin_backfill_company_valuations(
     (refresh_if_needed skips a ticker whose persisted row is already
     current) — calling this again after a partial run or interruption
     only does real work for tickers not yet covered.
+
+    2026-12-03 (Radar 88->100 expansion): optional `tickers` (comma-
+    separated, e.g. "CAT,XOM,CVX") targets exactly those tickers instead
+    of the first `limit` of UNIVERSE — every one must already be in
+    UNIVERSE (screener.py) or it's rejected, same validation discipline
+    as everywhere else that touches this table. `full_snapshot=True`
+    persists the full rendered ficha (not just the number) — needed for
+    a ticker about to back a real Radar journey, same param
+    backfill_universe already supports.
 
     Fire-and-forget (same real-incident rationale as /admin/refresh-
     undervalued-screener above — a 927-ticker run can take well over an
@@ -309,13 +319,25 @@ async def admin_backfill_company_valuations(
     from app.api.routes.screener import UNIVERSE
     from app.services.company_valuation_service import backfill_universe
 
-    tickers = [u["ticker"] for u in UNIVERSE]
-    effective_limit = None if not limit else limit
+    universe_tickers = {u["ticker"] for u in UNIVERSE}
+    if tickers:
+        requested = [t.strip().upper() for t in tickers.split(",") if t.strip()]
+        unknown = [t for t in requested if t not in universe_tickers]
+        if unknown:
+            return {"status": "rejected", "error": f"not in UNIVERSE: {unknown}"}
+        target_tickers = requested
+        effective_limit = None
+    else:
+        target_tickers = [u["ticker"] for u in UNIVERSE]
+        effective_limit = None if not limit else limit
 
     async def _run():
         global _company_valuation_backfill_last_result
         try:
-            result = await backfill_universe(tickers, max_tickers_per_minute=max_tickers_per_minute, limit=effective_limit)
+            result = await backfill_universe(
+                target_tickers, max_tickers_per_minute=max_tickers_per_minute,
+                limit=effective_limit, full_snapshot=full_snapshot,
+            )
             _company_valuation_backfill_last_result = result
             logger.info("admin_backfill_company_valuations: background backfill completed: %s", result)
         except Exception as exc:
@@ -324,8 +346,9 @@ async def admin_backfill_company_valuations(
     _company_valuation_backfill_task = asyncio.create_task(_run())
     return {
         "status": "started",
-        "universe_size": len(tickers),
-        "limit": effective_limit or len(tickers),
+        "target_tickers": target_tickers if tickers else None,
+        "universe_size": len(target_tickers),
+        "limit": effective_limit or len(target_tickers),
         "max_tickers_per_minute": max_tickers_per_minute,
         "note": "Running in the background — check /admin/company-valuations-backfill-status for progress/coverage.",
     }
