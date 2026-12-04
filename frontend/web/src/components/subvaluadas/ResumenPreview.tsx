@@ -1121,13 +1121,13 @@ export function TabNav({ active, ticker, basePath = "/subvaluadas/resumen-previe
   basePath?: string;
 }) {
   const phases: { key: string; label: string; href: string; icon: ReactNode }[] = [
-    { key: "negocio", label: "Negocio", href: `${basePath}/${ticker}/entender-negocio`, icon: <Package className="w-[17px] h-[17px]" strokeWidth={2.25} /> },
-    { key: "finanzas", label: "Finanzas", href: `${basePath}/${ticker}/entender-finanzas`, icon: <TrendingUp className="w-[17px] h-[17px]" strokeWidth={2.25} /> },
-    { key: "lideres", label: "Líderes", href: `${basePath}/${ticker}/conocer-liderazgo`, icon: <Users className="w-[17px] h-[17px]" strokeWidth={2.25} /> },
-    { key: "industria", label: "Industria", href: `${basePath}/${ticker}/entender-industria`, icon: <Layers className="w-[17px] h-[17px]" strokeWidth={2.25} /> },
-    { key: "valuacion", label: "Valuación", href: `${basePath}/${ticker}/entender-valuacion`, icon: <Target className="w-[17px] h-[17px]" strokeWidth={2.25} /> },
-    { key: "riesgos", label: "Riesgos", href: `${basePath}/${ticker}/riesgos-a-vigilar`, icon: <AlertTriangle className="w-[17px] h-[17px]" strokeWidth={2.25} /> },
-    { key: "tesis", label: "Mi tesis", href: `${basePath}/${ticker}/construir-tesis`, icon: <Pencil className="w-[17px] h-[17px]" strokeWidth={2.25} /> },
+    { key: "negocio", label: "Negocio", href: `${basePath}/${ticker}/entender-negocio`, icon: <Package className="w-5 h-5" strokeWidth={2.25} /> },
+    { key: "finanzas", label: "Finanzas", href: `${basePath}/${ticker}/entender-finanzas`, icon: <TrendingUp className="w-5 h-5" strokeWidth={2.25} /> },
+    { key: "lideres", label: "Líderes", href: `${basePath}/${ticker}/conocer-liderazgo`, icon: <Users className="w-5 h-5" strokeWidth={2.25} /> },
+    { key: "industria", label: "Industria", href: `${basePath}/${ticker}/entender-industria`, icon: <Layers className="w-5 h-5" strokeWidth={2.25} /> },
+    { key: "valuacion", label: "Valuación", href: `${basePath}/${ticker}/entender-valuacion`, icon: <Target className="w-5 h-5" strokeWidth={2.25} /> },
+    { key: "riesgos", label: "Riesgos", href: `${basePath}/${ticker}/riesgos-a-vigilar`, icon: <AlertTriangle className="w-5 h-5" strokeWidth={2.25} /> },
+    { key: "tesis", label: "Mi tesis", href: `${basePath}/${ticker}/construir-tesis`, icon: <Pencil className="w-5 h-5" strokeWidth={2.25} /> },
   ];
   return (
     <div
@@ -1142,12 +1142,12 @@ export function TabNav({ active, ticker, basePath = "/subvaluadas/resumen-previe
       {phases.map((p) => {
         const isActive = p.key === active;
         return (
-          <a key={p.key} href={p.href} className="flex-1 min-w-[90px]">
+          <a key={p.key} href={p.href} className="flex-1 min-w-[100px]">
             <span
               className={
-                "w-full px-3.5 py-2.5 rounded-2xl text-[13px] font-bold tracking-[0.005em] " +
-                "transition-all duration-200 ease-out flex items-center gap-[7px] justify-center " +
-                "min-h-[46px] whitespace-nowrap " +
+                "w-full px-4 py-3 rounded-2xl text-[15px] font-bold tracking-[0.005em] " +
+                "transition-all duration-200 ease-out flex items-center gap-2 justify-center " +
+                "min-h-[50px] whitespace-nowrap " +
                 (isActive
                   ? "scale-[1.015]"
                   : "text-[color:var(--muted)] hover:text-[color:var(--text)] hover:bg-[color:var(--border)]")
