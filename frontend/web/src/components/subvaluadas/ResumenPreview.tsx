@@ -1103,34 +1103,62 @@ export function ExpandRow({ headline, eyebrow, eyebrowColor, children, defaultOp
 // Riesgos/Valuación/Mi tesis). Widened to cover all 7 real destination
 // keys, not just 3 of them, plus "resumen" (no tab highlighted there,
 // since Resumen isn't itself one of these 7 destinations).
+//
+// Diego, 2026-12-04: "mejora el diseño por mil veces... nivel
+// corporativo alto" — same 7 destinations/labels/icons, same prop
+// contract, purely a visual pass. The flat single-color pill is
+// replaced with the same depth language used elsewhere on this screen
+// (var(--grad-green)/var(--shadow-accent-sm)/var(--shadow-lg), all
+// pre-existing tokens — no new ones invented): a layered glass
+// container (card->raised gradient, --border-s, --shadow-lg) holding
+// pills that go from flat/muted at rest to a glossy gradient-filled,
+// glow-lit, lifted state when active — the same raised/depressed
+// language a premium native tab bar (iOS/Robinhood-style) uses, not
+// just a color swap.
 export function TabNav({ active, ticker, basePath = "/subvaluadas/resumen-preview" }: {
   active: "resumen" | "negocio" | "finanzas" | "lideres" | "industria" | "valuacion" | "riesgos" | "tesis";
   ticker: string;
   basePath?: string;
 }) {
   const phases: { key: string; label: string; href: string; icon: ReactNode }[] = [
-    { key: "negocio", label: "Negocio", href: `${basePath}/${ticker}/entender-negocio`, icon: <Package className="w-4 h-4" /> },
-    { key: "finanzas", label: "Finanzas", href: `${basePath}/${ticker}/entender-finanzas`, icon: <TrendingUp className="w-4 h-4" /> },
-    { key: "lideres", label: "Líderes", href: `${basePath}/${ticker}/conocer-liderazgo`, icon: <Users className="w-4 h-4" /> },
-    { key: "industria", label: "Industria", href: `${basePath}/${ticker}/entender-industria`, icon: <Layers className="w-4 h-4" /> },
-    { key: "valuacion", label: "Valuación", href: `${basePath}/${ticker}/entender-valuacion`, icon: <Target className="w-4 h-4" /> },
-    { key: "riesgos", label: "Riesgos", href: `${basePath}/${ticker}/riesgos-a-vigilar`, icon: <AlertTriangle className="w-4 h-4" /> },
-    { key: "tesis", label: "Mi tesis", href: `${basePath}/${ticker}/construir-tesis`, icon: <Pencil className="w-4 h-4" /> },
+    { key: "negocio", label: "Negocio", href: `${basePath}/${ticker}/entender-negocio`, icon: <Package className="w-[17px] h-[17px]" strokeWidth={2.25} /> },
+    { key: "finanzas", label: "Finanzas", href: `${basePath}/${ticker}/entender-finanzas`, icon: <TrendingUp className="w-[17px] h-[17px]" strokeWidth={2.25} /> },
+    { key: "lideres", label: "Líderes", href: `${basePath}/${ticker}/conocer-liderazgo`, icon: <Users className="w-[17px] h-[17px]" strokeWidth={2.25} /> },
+    { key: "industria", label: "Industria", href: `${basePath}/${ticker}/entender-industria`, icon: <Layers className="w-[17px] h-[17px]" strokeWidth={2.25} /> },
+    { key: "valuacion", label: "Valuación", href: `${basePath}/${ticker}/entender-valuacion`, icon: <Target className="w-[17px] h-[17px]" strokeWidth={2.25} /> },
+    { key: "riesgos", label: "Riesgos", href: `${basePath}/${ticker}/riesgos-a-vigilar`, icon: <AlertTriangle className="w-[17px] h-[17px]" strokeWidth={2.25} /> },
+    { key: "tesis", label: "Mi tesis", href: `${basePath}/${ticker}/construir-tesis`, icon: <Pencil className="w-[17px] h-[17px]" strokeWidth={2.25} /> },
   ];
   return (
     <div
-      className="flex gap-1.5 p-1.5 rounded-2xl w-full overflow-x-auto"
-      style={{ background: "var(--raised)", border: "1px solid var(--border)", scrollbarWidth: "none" }}
+      className="flex gap-1 p-[7px] rounded-[22px] w-full overflow-x-auto"
+      style={{
+        background: "linear-gradient(180deg, var(--card) 0%, var(--raised) 100%)",
+        border: "1px solid var(--border-s)",
+        boxShadow: "var(--shadow-lg), inset 0 1px 0 rgba(255,255,255,0.025)",
+        scrollbarWidth: "none",
+      }}
     >
       {phases.map((p) => {
         const isActive = p.key === active;
         return (
-          <a key={p.key} href={p.href} className="flex-1 min-w-[84px]">
+          <a key={p.key} href={p.href} className="flex-1 min-w-[90px]">
             <span
-              className="w-full px-3 py-2.5 rounded-xl text-[13.5px] font-extrabold transition-colors flex items-center gap-2 justify-center min-h-[44px] whitespace-nowrap"
+              className={
+                "w-full px-3.5 py-2.5 rounded-2xl text-[13px] font-bold tracking-[0.005em] " +
+                "transition-all duration-200 ease-out flex items-center gap-[7px] justify-center " +
+                "min-h-[46px] whitespace-nowrap " +
+                (isActive
+                  ? "scale-[1.015]"
+                  : "text-[color:var(--muted)] hover:text-[color:var(--text)] hover:bg-[color:var(--border)]")
+              }
               style={isActive
-                ? { background: "var(--accent-l)", color: "#06120c" }
-                : { color: "var(--sub)" }}
+                ? {
+                    background: "var(--grad-green)",
+                    color: "#06120c",
+                    boxShadow: "var(--shadow-accent-sm), inset 0 1px 0 rgba(255,255,255,0.3), inset 0 -1px 2px rgba(0,0,0,0.08)",
+                  }
+                : undefined}
             >
               {p.icon}
               {p.label}
