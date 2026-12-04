@@ -1,14 +1,16 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import { useRouter } from "next/navigation";
 import {
   X, TrendingUp, TrendingDown, Globe, Users, Building2,
   BarChart3, Loader2, ChevronRight, Activity,
-  ArrowUpRight, ArrowDownRight, DollarSign, Sparkles,
+  ArrowUpRight, ArrowDownRight, DollarSign, Sparkles, AlertTriangle,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import { market as marketApi, graphApi } from "@/lib/api";
+import { useRadarJourneyQualifies } from "@/lib/useRadarJourneyQualifies";
 import InvestmentGraphTimeline, { type GraphEvent } from "@/components/InvestmentGraphTimeline";
 import ThenNowCard, { type ThenNowData } from "@/components/ThenNowCard";
 import IncomeStatementTab from "@/components/IncomeStatementTab";
@@ -801,6 +803,26 @@ interface Props { ticker: string; onClose: () => void; initialTab?: Tab }
 
 export default function StockDetailModal({ ticker, onClose, initialTab = "chart" }: Props) {
   const { t, i18n } = useTranslation();
+  const router = useRouter();
+
+  // 2026-12-04 P0 (Diego: "eliminar definitivamente el radar antiguo de las
+  // 104 empresas") — this modal is the OLD per-ticker screen (entry_ranges/
+  // fair_value/score/verdict card) and, unlike /subvaluadas/page.tsx, it had
+  // NO gate at all: it's opened directly from portfolio/page.tsx and
+  // watchlist/page.tsx (click a holding/watchlist row) and rendered as a
+  // full page at /stock/[ticker] — all three bypassed useRadarJourneyQualifies
+  // entirely, so any of the 104 published Radar tickers could still open
+  // this old screen from those 3 entry points. Fixing it ONCE here (not at
+  // each call site) means every current AND future caller of this modal is
+  // covered by construction — no second place to forget. Render gate lives
+  // right before this component's own `return (` below (after every other
+  // hook in this file), so hook call order never depends on this value —
+  // see useRadarJourneyQualifies's own doc comment for why `indeterminate`
+  // must never fall back to showing this old UI either.
+  const { qualifies: qualifiesForRadarJourney, checked: radarJourneyChecked, indeterminate: radarJourneyIndeterminate } = useRadarJourneyQualifies(ticker);
+  useEffect(() => {
+    if (qualifiesForRadarJourney) router.replace(`/subvaluadas/radar/${encodeURIComponent(ticker.toUpperCase())}`);
+  }, [qualifiesForRadarJourney, ticker, router]);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-stock-modal", "1");
@@ -932,6 +954,40 @@ export default function StockDetailModal({ ticker, onClose, initialTab = "chart"
     ? (priceChange / profile.prev_close) * 100 : null;
   const isUp = (pricePct ?? 0) >= 0;
   const priceColor = isUp ? "#22c55e" : "#ef4444";
+
+  // 2026-12-04 P0: never paint the old screen for a Radar-qualifying
+  // ticker — not even for one frame while the check is still in flight
+  // (`!radarJourneyChecked`), and never as a fallback when the check
+  // itself is indeterminate (a real API failure, NOT a confirmed "this
+  // ticker isn't in Radar" — see useRadarJourneyQualifies's own doc
+  // comment). Only `checked && !qualifies && !indeterminate` — a
+  // genuinely confirmed non-Radar ticker — reaches the old UI below.
+  if (!radarJourneyChecked || qualifiesForRadarJourney) {
+    return (
+      <div className="fixed inset-0 z-50 flex items-center justify-center" style={{ background: "var(--card)" }}>
+        <Loader2 className="w-6 h-6 animate-spin" style={{ color: "var(--accent-l)" }} />
+      </div>
+    );
+  }
+  if (radarJourneyIndeterminate) {
+    return (
+      <div
+        className="fixed inset-0 z-50 flex items-center justify-center px-6"
+        style={{ background: "var(--card)" }}
+        onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+      >
+        <div className="flex flex-col items-center gap-3 text-center max-w-sm">
+          <AlertTriangle className="w-6 h-6" style={{ color: "var(--muted)" }} />
+          <p className="text-[14.5px]" style={{ color: "var(--sub)" }}>
+            No pudimos confirmar la versión más reciente de esta ficha. Reintentando automáticamente…
+          </p>
+          <button onClick={onClose} className="text-[13px] font-bold underline" style={{ color: "var(--sub)" }}>
+            Cerrar
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
