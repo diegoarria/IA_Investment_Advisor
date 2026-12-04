@@ -1,0 +1,62 @@
+{
+  "ticker": "MDT",
+  "ceo": {
+    "name": "Geoff Martha (Geoffrey S. Martha)",
+    "role_explanation": "Geoff Martha dirige Medtronic y coordina sus decisiones más importantes — incluida la decisión de separar el negocio de Diabetes en una empresa pública independiente.",
+    "since": "Fue designado Director Ejecutivo (CEO) en abril de 2020 y se convirtió en Presidente del Consejo (Chairman) en diciembre de 2020, tras haber sido director de la empresa desde noviembre de 2019.",
+    "source_name": "Medtronic plc, Proxy Statement FY2026 (DEF 14A, SEC EDGAR), sección 'Management': https://www.sec.gov/Archives/edgar/data/0001613103/000161310326000010/mdt-20260816.htm",
+    "source_document_date": "2026-08-16",
+    "source_accessed_at": "2026-12-03",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año fiscal terminado 25-abr-2025)",
+    "capex": 1859000000,
+    "dividends_paid_per_share_quarterly": "$0.70 por acción cada trimestre del año fiscal 2025 (subido a $0.71 por acción desde el primer trimestre del año fiscal 2026)",
+    "buyback_authorization_total": 5000000000,
+    "buyback_authorization_remaining": 2127728372,
+    "buyback_authorization_remaining_as_of": "2025-04-25",
+    "note": "El 10-K FY2025 confirma flujo de caja operativo de $7,044 millones y flujo de caja libre de $5,185 millones (operativo menos inversión en propiedad, planta y equipo). No se pudo confirmar en esta investigación la cifra exacta de recompras de acciones ni de dividendos totales pagados en dólares para el año completo — el documento consultado no incluyó el Estado de Flujos de Efectivo consolidado completo (Item 8), solo las cifras de la sección de Análisis y Discusión de la Administración (MD&A) listadas arriba. La cifra de autorización de recompra remanente (~$2,128 millones de una autorización total de $5,000 millones aprobada en marzo de 2024) sugiere que se habían recomprado aproximadamente $2,872 millones bajo esa autorización específica hasta el 25-abr-2025, pero esto es una resta propia, no una cifra declarada directamente como recompra total del año en el texto consultado.",
+    "source_name": "10-K de Medtronic FY2025 (SEC EDGAR, Item 5 y MD&A): https://www.sec.gov/Archives/edgar/data/1613103/000161310325000091/mdt-20250425.htm",
+    "source_document_date": "2025-06-20",
+    "source_accessed_at": "2026-12-03",
+    "confidence": "alta"
+  },
+  "decisions": [
+    {
+      "decision": "Separar el negocio de Diabetes (bombas de insulina y sensores de glucosa, $2,755 millones en ventas en el año fiscal 2025, +11% interanual — el segmento de mayor crecimiento de la empresa) en una compañía pública independiente.",
+      "outcome": "Pendiente de verificación — no se encontró en esta investigación una fecha de cierre confirmada ni resultados posteriores a la separación, porque el proceso sigue en marcha.",
+      "uncertainty": "No es posible saber hoy si separar el negocio de Diabetes —que venía creciendo más rápido que el resto de la compañía— mejorará o empeorará los resultados combinados para los accionistas actuales de Medtronic a largo plazo.",
+      "source_name": "10-K de Medtronic FY2025 (SEC EDGAR, MD&A e Item 1A)",
+      "source_document_date": "2025-06-20",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    }
+  ],
+  "incentive_alignment": {
+    "last_confirmed_total_compensation": {
+      "fiscal_year": "2026",
+      "amount_usd": 22940252,
+      "base_salary_usd": 1399039,
+      "stock_awards_usd": 13672200,
+      "option_awards_usd": 5175559,
+      "non_equity_incentive_usd": 2307200,
+      "all_other_compensation_usd": 386255,
+      "note": "Compensación total real del año fiscal 2026 según la Tabla Resumen de Compensación (Summary Compensation Table) del proxy statement — confirmada directamente contra el texto del documento. Para contexto: el total reportado para Martha en el año fiscal 2025 fue de $21,240,058 y en el año fiscal 2024 de $20,084,630, según la misma tabla.",
+      "source_name": "Medtronic plc, Proxy Statement FY2026 (DEF 14A, SEC EDGAR), '2026 Summary Compensation Table': https://www.sec.gov/Archives/edgar/data/0001613103/000161310326000010/mdt-20260816.htm",
+      "source_document_date": "2026-08-16",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    },
+    "pay_ratio": null,
+    "pay_ratio_note": "No se pudo confirmar en esta investigación la razón exacta de compensación del CEO frente al empleado mediano (la sección específica del proxy statement, 'CEO Pay Ratio', no se revisó directamente contra el texto completo del documento) — queda pendiente de verificación. Fuentes secundarias no coincidentes entre sí mencionan cifras de 303:1 y 309:1, lo cual es otra razón para no presentarlas como dato confirmado.",
+    "direct_ownership": 2505916,
+    "direct_ownership_note": "Cifra de propiedad beneficiaria total de acciones ordinarias de Geoffrey S. Martha al 5 de agosto de 2026, según la tabla de 'Propiedad Beneficiaria de Directores y la Administración' del proxy statement — de esas, 2,299,425 pueden adquirirse dentro de 60 días (es decir, la mayoría corresponde a opciones/derechos aún no ejercidos, no a acciones ya en posesión directa). El documento no da un porcentaje exacto de propiedad; solo aclara que, al 5 de agosto de 2026, ningún director, funcionario ejecutivo o alto directivo posee beneficiariamente más del 1% de las acciones en circulación.",
+    "compensation_2025_verified": true
+  },
+  "watch": [
+    "Calendario y términos finales de la separación del negocio de Diabetes en una empresa pública independiente.",
+    "Si Medtronic retoma o recupera liderazgo de mercado frente a Boston Scientific en electrofisiología/ablación por campos pulsados.",
+    "La sección 'CEO Pay Ratio' del próximo proxy statement, para confirmar la razón real de compensación (no verificada en esta investigación)."
+  ]
+}

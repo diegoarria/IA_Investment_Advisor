@@ -1,0 +1,71 @@
+{
+  "ticker": "PFE",
+  "competitors": [
+    {
+      "segment": "Farmacéuticas de gran tamaño (Big Pharma, oncología e inmunología)",
+      "rivals": ["Merck & Co.", "AbbVie", "Bristol Myers Squibb", "Johnson & Johnson", "AstraZeneca"],
+      "note": "Según una clasificación de la industria (Citeline/Scrip), Pfizer fue la farmacéutica más grande del mundo por ventas en 2024, con Merck & Co. subiendo al segundo lugar por delante de Johnson & Johnson y AbbVie. AbbVie compite sobre todo en inmunología (Skyrizi, Rinvoq) y Bristol Myers Squibb concentra buena parte de sus ingresos en el oncológico Opdivo (~21% de sus ventas totales).",
+      "source_name": "Top 12 Pharma Companies (Citeline/Scrip): https://insights.citeline.com/in-vivo/growth/top-12-pharma-companies-pfizer-tops-the-leaderboard-again-NFJW67FXP5E5DH4T26YJ4RSTHU/",
+      "confidence": "media"
+    },
+    {
+      "segment": "Vacunas respiratorias (COVID-19, VRS, influenza)",
+      "rivals": ["Moderna", "GSK"],
+      "note": "Pfizer compite con Moderna en la vacuna COVID-19 (Comirnaty vs. Spikevax) y con GSK en la vacuna contra el virus respiratorio sincicial — VRS (Abrysvo de Pfizer vs. Arexvy de GSK). Una fuente secundaria no verificada afirma que Arexvy superó ligeramente a Abrysvo en participación de farmacias minoristas durante el lanzamiento 2024-2025.",
+      "source_name": "Citeline/Scrip (caída de ventas de vacunas en 2024): https://insights.citeline.com/in-vivo/growth/top-12-pharma-companies-pfizer-tops-the-leaderboard-again-NFJW67FXP5E5DH4T26YJ4RSTHU/ ; comparación Arexvy/Abrysvo (no verificada contra fuente primaria): https://businessmodelcanvastemplate.com/blogs/competitors/pfizer-competitive-landscape",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Ventas globales de vacunas (COVID-19, VRS, influenza)",
+        "finding": "Las ventas de vacunas de la industria (incluidas las de Pfizer) cayeron en 2024 conforme la demanda de refuerzos de COVID-19, VRS e influenza se normalizó tras los picos de pandemia.",
+        "figure_note": "No se encontró en esta investigación una cifra agregada y confiable del tamaño total del mercado de vacunas respiratorias en dólares para 2025/2026 — el hallazgo se basa en la dirección de la tendencia (caída), no en un monto preciso.",
+        "source_document_date": "2025",
+        "source_accessed_at": "2026-12-03",
+        "confidence": "media"
+      },
+      {
+        "label": "Exclusividad de patente de medicamentos de gran venta (patent cliff)",
+        "finding": "Múltiples farmacéuticas grandes, no solo Pfizer, enfrentan vencimientos de patente significativos en los próximos años — Citeline señala específicamente a Bristol Myers Squibb como una de las más expuestas en el sector a pérdidas de exclusividad en el próximo lustro.",
+        "figure_note": "Los estimados del monto de ingresos de Pfizer en riesgo por vencimiento de patente varían entre fuentes ($15,000–$20,000 millones para 2030 según una fuente, $17,000 millones según otra) — tratar como estimados de analistas, no como una cifra única confirmada.",
+        "source_document_date": "2025-11-01",
+        "source_accessed_at": "2026-12-03",
+        "confidence": "media"
+      }
+    ],
+    "distinction_note": "Que la industria farmacéutica en general enfrente vencimientos de patente es distinto de cuánto, específicamente, le afecta a Pfizer frente a sus competidores — esta investigación no encontró una comparación directa y verificable del tamaño relativo del patent cliff de Pfizer frente al de Merck, BMS o AbbVie."
+  },
+  "competitive_strength": [
+    {
+      "rival": "Bristol Myers Squibb",
+      "evidence": "Opdivo, el medicamento oncológico insignia de BMS, generó aproximadamente $10,000 millones en ventas en 2025 (+8% interanual) y representa cerca del 21% de los ingresos totales de BMS — un competidor de escala comparable en oncología a los productos heredados de Seagen que tiene Pfizer.",
+      "caveat": "Que Opdivo sea grande no dice directamente qué tan bien compiten entre sí los productos específicos de Pfizer y BMS en cada tipo de cáncer — esta cifra muestra escala, no participación de mercado cabeza a cabeza.",
+      "source_name": "Citeline/Scrip: https://insights.citeline.com/in-vivo/growth/top-12-pharma-companies-pfizer-tops-the-leaderboard-again-NFJW67FXP5E5DH4T26YJ4RSTHU/",
+      "confidence": "media"
+    },
+    {
+      "rival": "GSK (vacuna contra VRS)",
+      "evidence": "Una fuente no primaria afirma que la vacuna Arexvy de GSK tuvo ligeramente más participación de farmacias minoristas que Abrysvo de Pfizer durante el lanzamiento de la temporada 2024-2025.",
+      "caveat": "Esta cifra no se pudo verificar contra una fuente primaria (reporte de ventas de GSK o de Pfizer) — se presenta con baja confianza y podría no reflejar la situación actual de participación de mercado.",
+      "source_name": "https://businessmodelcanvastemplate.com/blogs/competitors/pfizer-competitive-landscape",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Normalización post-pandemia de la demanda de vacunas COVID-19, combinada con un patent cliff simultáneo en varios medicamentos grandes (Eliquis, Ibrance, Xtandi) y la entrada en vigor de la negociación de precios de Medicare bajo la IRA para ciertos medicamentos a partir de 2027.",
+      "what_it_means": "Pfizer enfrenta presión sobre ingresos desde tres direcciones a la vez: menor demanda de vacunas que durante la pandemia, pérdida próxima de exclusividad de patente en productos grandes, y un nuevo mecanismo regulatorio que puede reducir el precio de medicamentos específicos una vez que llevan tiempo en el mercado.",
+      "effect_on_company": "La respuesta declarada de la gerencia es gastar fuertemente en adquisiciones y licencias (más de $80,000 millones según cobertura especializada) para que nuevos productos —sobre todo oncológicos, vía Seagen— reemplacen los ingresos que se perderán; la propia gerencia proyecta un crecimiento anual compuesto de ingresos de un dígito alto a partir de 2029, una proyección de la empresa, no un resultado garantizado.",
+      "is_prediction": true,
+      "source_name": "https://www.zacks.com/stock/news/2927302/pfizer-bets-on-new-acquired-drugs-to-offset-its-loe-pressure",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Los ingresos trimestrales reportados de Eliquis, Ibrance y Xtandi conforme avanza la pérdida de exclusividad de patente entre 2026 y 2027.",
+    "Si los productos oncológicos heredados de Seagen (Padcev y otros) alcanzan la meta de gerencia de $10,000 millones en ventas anuales combinadas para 2030.",
+    "El efecto real, una vez implementado, de la negociación de precios de Medicare bajo la IRA sobre Ibrance y Xtandi a partir de 2027."
+  ]
+}

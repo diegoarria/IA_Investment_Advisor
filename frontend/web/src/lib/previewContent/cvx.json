@@ -1,0 +1,94 @@
+{
+  "ticker": "CVX",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "business_model_summary": "Chevron es una petrolera integrada: participa en casi toda la cadena del petróleo y el gas natural. 'Upstream' es la exploración y producción de crudo y gas (la parte que más utilidad genera, pero también la más sensible al precio internacional del petróleo). 'Downstream' es refinar ese crudo en combustibles (gasolina, diésel, turbosina) y venderlos al mayoreo y menudeo, además de producir químicos derivados (plásticos, lubricantes). En 2025, Chevron reportó ingresos totales de aproximadamente $189,030 millones de dólares (-6.8% interanual) y una utilidad neta de aproximadamente $12,480 millones (-29.7% interanual, principalmente por precios del petróleo más bajos), a pesar de que su producción total subió 12% a un nivel récord tras integrar los activos adquiridos de Hess Corporation. Para entenderlo con una analogía simple: Chevron no gana dinero vendiendo un producto con una marca que el cliente elige por preferencia, sino extrayendo una materia prima global (petróleo/gas) cuyo precio no controla, y luego procesándola en productos que sí vende con su marca.",
+  "moat": [
+    {
+      "type": "scale",
+      "explanation": "En petróleo y gas, el costo de producir cada barril importa tanto como el precio al que se vende, porque el precio lo fija el mercado global, no la empresa. Chevron ha construido en la cuenca Pérmica (EE.UU.) una posición que le permite producir el mismo volumen usando muchos menos equipos de perforación que hace unos años — es decir, más barato por barril — lo que le da más margen de maniobra que un competidor con costos de extracción más altos cuando el precio del petróleo cae.",
+      "evidence": "Según declaraciones de la propia directora financiera de Chevron (Eimear Bonner) y reportes de resultados trimestrales de 2025, la producción de Chevron en la cuenca Pérmica superó 1 millón de barriles equivalentes de petróleo por día (BOE/d) por primera vez durante 2025, usando aproximadamente 40% menos equipos de perforación que los planeados originalmente en 2020 para alcanzar ese mismo nivel. La compañía ha dicho que su intención es mantener ese nivel de producción estable ('flat') hasta 2040 en vez de seguir creciendo agresivamente, priorizando flujo de caja sobre volumen.",
+      "weakening_factors": "Esta cifra y la intención declarada de 'producción plana hasta 2040' provienen de resúmenes de llamadas de resultados y cobertura especializada (S&P Global, Oil & Gas Journal), no de una verificación directa línea por línea del 10-K o la transcripción completa de la llamada — no se descarta que la cifra exacta de equipos de perforación varíe según la fuente. Un repunte sostenido en el costo de los servicios petroleros (equipos, mano de obra) erosionaría esta ventaja de costo independientemente del número de equipos usados.",
+      "source_name": "S&P Global Commodity Insights (marzo 2025, declaraciones de la CFO de Chevron): https://www.spglobal.com/commodity-insights/en/news-research/latest-news/crude-oil/031825-chevron-eyes-maintaining-1-million-boed-of-permian-output-out-to-2040-cfo ; Oil & Gas Journal: https://www.ogj.com/general-interest/companies/article/55307192/as-chevrons-permian-production-tops-1-million-boe-d-executives-shift-focus-to-cash-flow",
+      "source_document_date": "2025-08-01",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "type": "scale",
+      "explanation": "Tras adquirir Hess Corporation, Chevron sumó una participación en el bloque Stabroek de Guyana (uno de los descubrimientos petroleros más grandes del mundo en la última década) a su portafolio ya diversificado entre la cuenca Pérmica (EE.UU.) y Kazajistán (proyecto Tengiz/TCO). Tener producción repartida en varias regiones geológicamente distintas reduce el riesgo de que un solo problema operativo, geopolítico o regulatorio en un solo país afecte de forma desproporcionada a toda la producción de la empresa.",
+      "evidence": "Chevron reportó que su producción total mundial en 2025 subió 12% a un nivel récord (y 16% en EE.UU.), atribuido explícitamente a la integración de Hess y al desempeño de sus operaciones existentes — incluyendo el primer pago de deuda recibido del proyecto TCO en Kazajistán según la propia llamada de resultados del cuarto trimestre de 2025.",
+      "weakening_factors": "Esta cifra consolidada (12% de crecimiento) proviene de resúmenes periodísticos de los resultados de Chevron, no de una lectura directa del propio comunicado de prensa de la empresa (que no pude verificar directamente por restricciones de acceso de las páginas que lo alojan) — el desglose exacto por región no está confirmado aquí. La concentración en Guyana y Kazajistán también introduce un riesgo geopolítico/regulatorio distinto al de EE.UU., que no desaparece solo por estar diversificado.",
+      "source_name": "Yahoo Finance / Offshore Technology (GlobalData), cobertura de resultados Q4 2025 de Chevron: https://finance.yahoo.com/news/chevron-q4-2025-net-income-090933774.html",
+      "source_document_date": "2026-01-30",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    }
+  ],
+  "risks": [
+    {
+      "category": "rentabilidad",
+      "fact_type": "hecho",
+      "explanation": "La utilidad neta de Chevron depende fuertemente del precio internacional del petróleo, un factor que la empresa no controla. En 2025, a pesar de que la producción total subió 12% a un nivel récord, la utilidad neta cayó cerca de 30% interanual — es decir, producir más no se tradujo en ganar más, porque el precio al que se vendió ese petróleo fue más bajo.",
+      "evidence": "Según cobertura de los resultados del cuarto trimestre de 2025 de Chevron, la utilidad neta de todo el año 2025 fue de aproximadamente $12,480 millones de dólares, frente a $17,750 millones en 2024 (caída de ~29.7%), mientras los ingresos totales bajaron de $202,790 a $189,030 millones (-6.8%).",
+      "watch_indicator": "El precio internacional del petróleo (Brent/WTI) en los próximos trimestres, y si la utilidad neta de Chevron se mueve en la misma dirección que ese precio en los reportes trimestrales siguientes.",
+      "uncertainty": "Estas cifras provienen de cobertura periodística de los resultados, no de una verificación directa del comunicado de prensa original de Chevron ni del 10-K (ambos documentos no pudieron ser accedidos directamente en esta investigación por restricciones de las páginas que los alojan).",
+      "source_name": "Yahoo Finance / Offshore Technology (GlobalData): https://finance.yahoo.com/news/chevron-q4-2025-net-income-090933774.html",
+      "source_document_date": "2026-01-30",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "category": "riesgo_sectorial",
+      "fact_type": "hecho",
+      "explanation": "Todo el sector petrolero enfrentó en 2025 un mercado con oferta mayor a la demanda ('oversupplied'), lo que bajó los precios del petróleo y redujo las utilidades de varias petroleras grandes, no solo de Chevron — es un riesgo de la industria completa, no específico de la gestión de esta empresa.",
+      "evidence": "Según cobertura especializada (Industrial Info Resources), un crecimiento débil de la demanda global combinado con un mercado sobreabastecido bajó los precios del petróleo y redujo las utilidades del cuarto trimestre y del año completo 2025 tanto de Chevron como de ExxonMobil, mientras BP reportó una caída de utilidad anual de $8,900 a $7,500 millones; Shell, en cambio, reportó utilidades al alza en el mismo periodo.",
+      "watch_indicator": "Reportes trimestrales de oferta y demanda global de petróleo (por ejemplo, de la Agencia Internacional de Energía) y si el patrón de utilidades mixtas entre las grandes petroleras (algunas suben, otras bajan) persiste o se revierte.",
+      "uncertainty": "No se verificó en esta investigación una cifra oficial de inventarios/oferta global de petróleo para 2025 — esta entrada describe una tendencia reportada por una fuente secundaria, no una medición directa de oferta y demanda.",
+      "source_name": "Industrial Info Resources: https://www.industrialinfo.com/iirenergy/industry-news/article/quarterly-profits-down-for-two-large-us-oil-companies-up-for-two-uk-based-firms--353307",
+      "source_document_date": "2026-02-01",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "category": "ejecucion_operativa",
+      "fact_type": "hecho",
+      "explanation": "Chevron completó en 2025 la integración de Hess Corporation, una adquisición grande que añadió activos importantes (incluyendo Guyana) pero que también implica un riesgo real de ejecución: combinar sistemas, equipos y operaciones de dos empresas grandes puede generar costos o retrasos no planeados, incluso cuando la adquisición es estratégicamente sólida.",
+      "evidence": "Chevron reportó haber alcanzado rápidamente su meta inicial de $1,000 millones de dólares en sinergias tras integrar Hess, y atribuyó parte del aumento de su gasto de capital 2025 (a $17,300 millones, frente a $16,400 millones en 2024) a la inversión en los activos heredados de Hess, además de $2,200 millones en compras de acciones de Hess a inicios de 2025 como parte del proceso de adquisición.",
+      "watch_indicator": "Si Chevron reporta sinergias adicionales de la integración de Hess en próximos trimestres, y si el gasto de capital asociado a esos activos se mantiene dentro de la guía de la empresa o la excede.",
+      "uncertainty": "Que una meta inicial de sinergias se haya cumplido rápido no garantiza que toda la integración (sistemas, personal, cultura operativa) esté completa o libre de fricciones futuras — esta entrada no mide el éxito total de la integración, solo el hito de sinergias reportado hasta ahora.",
+      "source_name": "WebSearch sobre resultados Q4 2025 de Chevron (resumen agregado, sin URL única verificable para la cifra de sinergias)",
+      "source_document_date": "2026-01-30",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "category": "competencia",
+      "fact_type": "interpretacion",
+      "explanation": "ExxonMobil, el otro gran productor estadounidense integrado de petróleo y gas, es significativamente más grande que Chevron por valor de mercado, lo que en teoría le da más capacidad financiera para invertir en nuevos proyectos o absorber periodos de precios bajos. Esto es una lectura relativa de escala, no una medición directa de qué empresa ejecuta mejor sus proyectos.",
+      "evidence": "Una fuente consultada (HowStuffWorks, datos de inicios de 2026) ubica a ExxonMobil en aproximadamente $650,000 millones de dólares de valor de mercado frente a aproximadamente $393,000 millones de Chevron, con Shell en $253,000 millones y BP en $110,000 millones. Otra fuente (Motley Fool, sin fecha completa, solo 'Nov. 7' sin año) da una cifra distinta para ExxonMobil (~$492,500 millones), por lo que estas cifras deben tomarse como aproximadas y no reconciliadas entre sí.",
+      "watch_indicator": "Reportes trimestrales comparados de ExxonMobil y Chevron (producción, utilidad, gasto de capital) para ver si la brecha de escala se mantiene, crece o se reduce.",
+      "uncertainty": "Las dos fuentes de valor de mercado consultadas no coinciden entre sí y una de ellas no tiene fecha clara — esta entrada no debe tomarse como una cifra precisa y reconciliada, solo como una señal direccional de que ExxonMobil es considerablemente más grande.",
+      "source_name": "HowStuffWorks: https://money.howstuffworks.com/biggest-oil-companies.htm ; The Motley Fool: https://www.fool.com/research/largest-energy-companies/",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-03",
+      "confidence": "baja"
+    },
+    {
+      "category": "tecnologia_disrupcion",
+      "fact_type": "escenario_hipotetico",
+      "explanation": "En un horizonte de varias décadas, la adopción creciente de vehículos eléctricos y energías renovables podría reducir la demanda global de los combustibles derivados del petróleo que Chevron produce y refina. Esto es un riesgo de largo plazo sobre la demanda estructural del producto, distinto de la volatilidad de precio de corto plazo ya descrita arriba.",
+      "evidence": "No se encontró en esta investigación una cifra propia de Chevron que cuantifique su exposición a una caída de demanda por transición energética, ni un plan detallado y verificado de diversificación hacia energías bajas en carbono — esta entrada describe un riesgo ampliamente discutido en la industria petrolera en general, no un dato específico de Chevron.",
+      "watch_indicator": "Reportes anuales de Chevron sobre inversión en energías bajas en carbono (hidrógeno, captura de carbono) y cifras de demanda global de petróleo publicadas por agencias como la AIE (Agencia Internacional de Energía).",
+      "uncertainty": "El ritmo y la magnitud de esta transición son altamente inciertos y dependen de políticas públicas, costos de tecnología y adopción del consumidor que no se pueden predecir con precisión hoy.",
+      "source_name": "No verificado — pendiente de investigación específica sobre la estrategia de diversificación energética de Chevron",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-03",
+      "confidence": "baja"
+    }
+  ],
+  "sells_summary": "Chevron vende petróleo crudo y gas natural que extrae (negocio 'upstream'), y combustibles refinados (gasolina, diésel, turbosina) y químicos derivados que produce a partir de ese crudo (negocio 'downstream').",
+  "customers_summary": "Refinerías y compradores industriales de crudo/gas, además de consumidores y empresas que compran combustibles y lubricantes al mayoreo y menudeo bajo la marca Chevron.",
+  "moat_summary": "La ventaja de Chevron viene principalmente de la escala y eficiencia de costos de sus activos de producción, sobre todo en la cuenca Pérmica (más de 1 millón de barriles equivalentes de petróleo por día, usando ~40% menos equipos de perforación que el plan original) y en la diversificación geográfica de su producción (Pérmica, Guyana vía Hess, Kazajistán), que reduce el riesgo de depender de una sola región. No es una ventaja de marca o preferencia del consumidor, sino de costo de extracción y diversificación de activos."
+}

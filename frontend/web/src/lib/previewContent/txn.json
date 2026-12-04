@@ -1,0 +1,92 @@
+{
+  "ticker": "TXN",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "business_model_summary": "Texas Instruments diseña y fabrica chips analógicos y de procesamiento embebido: componentes pequeños que convierten señales del mundo real (voltaje, temperatura, movimiento) en señales digitales que una máquina puede usar, y que gestionan energía dentro de casi cualquier aparato electrónico. No vende al consumidor final — vende a otros fabricantes que integran estos chips en sus propios productos: autos, maquinaria industrial, electrodomésticos, equipo médico, redes de telecomunicaciones. El segmento 'Analog' es, por mucho, la parte más grande del negocio (alrededor de 82% de los ingresos del cuarto trimestre de 2025); 'Embedded Processing' (chips que procesan instrucciones, no solo señales) es el segundo segmento. A diferencia de muchos competidores que subcontratan la fabricación a terceros (como TSMC), TI fabrica la mayoría de sus propios chips en plantas propias, varias de ellas con obleas de 300 milímetros, una tecnología de manufactura que TI usa para reducir el costo por chip frente a plantas más pequeñas.",
+  "moat": [
+    {
+      "type": "scale",
+      "explanation": "TI fabrica la mayoría de sus propios chips en plantas propias en vez de depender de un tercero (como TSMC), y varias de esas plantas usan obleas de 300 milímetros — una tecnología que permite producir más chips por oblea de silicio y así reducir el costo unitario de cada chip frente a competidores con plantas más pequeñas o que subcontratan. Esto le da a TI control directo sobre su capacidad y su estructura de costos, algo que un competidor dependiente de un fabricante externo no puede replicar fácilmente ni rápido.",
+      "evidence": "El propio comunicado de resultados de TI para 2025 describe un ciclo de inversión en capex elevado de seis años en el que la compañía destinó aproximadamente 24,000 millones de dólares a gasto de capital, construyendo capacidad de manufactura propia de obleas de 300mm; la guía de capex para 2026 baja a un rango de 2,000 a 3,000 millones de dólares, lo que la propia compañía describe como el final de ese ciclo de inversión. (Cifras tomadas de un resumen del comunicado de resultados del cuarto trimestre de 2025 de TI, no verificadas línea por línea contra el 10-K completo en SEC EDGAR porque esta investigación no pudo abrir el documento primario completo.)",
+      "weakening_factors": "Esta ventaja de costo depende de mantener una alta utilización de las plantas propias — si la demanda de chips analógicos cae de forma prolongada, el costo fijo de esas plantas (depreciación, mantenimiento) pesa más por unidad vendida, erosionando parte de la ventaja de costo frente a competidores más flexibles que subcontratan su producción.",
+      "source_name": "Comunicado de resultados Q4/año completo 2025 de TI (ti.com/investor relations): https://ti.com/about-ti/newsroom/news-releases/2026/2026-01-27-ti-reports-q4-2025-and-2025-financial-results-and-shareholder-returns.html",
+      "source_document_date": "2026-01-27",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "type": "switching_costs",
+      "explanation": "Los clientes industriales y automotrices de TI no cambian de proveedor de chips fácilmente: un chip analógico que entra al diseño de un auto o una máquina industrial pasa por un proceso de calificación (pruebas de confiabilidad, certificación) que puede tomar meses o años, y ese diseño suele mantenerse sin cambios durante todo el ciclo de vida del producto final (a veces una década o más en el caso de equipo industrial o automotriz). Cambiar de proveedor implica repetir ese proceso de calificación completo, lo cual es costoso y lento — esto hace que, una vez que un chip de TI entra en un diseño, tienda a quedarse ahí.",
+      "evidence": "Esta dinámica de ciclos de vida largos en los mercados industrial y automotriz es ampliamente documentada en el sector de semiconductores analógicos (p. ej. análisis de Zacks sobre el mercado analógico), pero esta investigación no encontró una cifra propia de TI (en un filing primario) que cuantifique la duración exacta de sus ciclos de diseño o la tasa de retención de clientes.",
+      "weakening_factors": "Si un cliente rediseña un producto desde cero (no solo lo actualiza), vuelve a tener la oportunidad de elegir un proveedor distinto — la ventaja no es permanente, se renueva en cada ciclo de diseño nuevo.",
+      "source_name": "Análisis sectorial de Zacks sobre el mercado de semiconductores analógicos: https://www.zacks.com/stock/news/2743571/txns-analog-revenue-growth-picks-up-a-sign-of-more-upside",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "type": "scale",
+      "explanation": "TI tiene el catálogo más grande del mercado de semiconductores analógicos y mantuvo el primer lugar en ingresos de esa categoría a nivel mundial, según la firma de investigación Gartner. Un catálogo tan amplio le permite a TI ofrecerle a un mismo cliente industrial o automotriz prácticamente todos los chips que necesita para un diseño completo, simplificando las compras del cliente frente a tener que combinar varios proveedores pequeños especializados.",
+      "evidence": "Gartner reportó que el mercado global de semiconductores analógicos y de señal mixta cayó 4.2% a 79,700 millones de dólares en 2024, y que TI mantuvo el primer lugar en esa categoría (cifra de 2024, la más reciente encontrada en esta investigación — no se confirmó una cifra equivalente para 2025).",
+      "weakening_factors": "Mantener el primer lugar en un mercado que se reporta en contracción (-4.2% en 2024) no es lo mismo que crecer — y Analog Devices (ADI) y NXP se mencionan como competidores directos de peso en el mismo mercado, según Zacks.",
+      "source_name": "Gartner (vía cobertura de prensa especializada), análisis de Zacks sobre competencia analógica",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    }
+  ],
+  "risks": [
+    {
+      "category": "concentracion_clientes",
+      "fact_type": "interpretacion",
+      "explanation": "Aunque TI vende a miles de clientes distintos, sus mercados finales más importantes (industrial y automotriz) están muy expuestos a ciclos económicos generales — cuando la inversión industrial o la producción de autos se desacelera a nivel mundial, la demanda de chips de TI para esos mercados cae con ella, incluso si ningún cliente individual representa una parte desproporcionada de los ingresos.",
+      "evidence": "TI reportó una recuperación con crecimiento de ingresos de doble dígito en 2025 (ingresos de todo el año de aproximadamente $17,680 millones frente a $15,640 millones en 2024), después de un período previo de desaceleración en el sector de semiconductores — esta misma ciclicidad, ahora en sentido positivo, confirma que el negocio sube y baja con el ciclo industrial/automotriz general.",
+      "watch_indicator": "Indicadores de producción industrial y automotriz global; comentarios de la propia administración de TI en sus próximos reportes trimestrales sobre el ritmo de pedidos ('book-to-bill') en estos mercados.",
+      "uncertainty": "Esta investigación no cuantificó qué porcentaje exacto de los ingresos de TI depende de los mercados industrial y automotriz combinados frente a otros mercados finales (comunicaciones, equipo médico, electrónica de consumo) — la cifra exacta queda pendiente de verificación contra el 10-K completo.",
+      "source_name": "Comunicado de resultados Q4/año completo 2025 de TI: https://ti.com/about-ti/newsroom/news-releases/2026/2026-01-27-ti-reports-q4-2025-and-2025-financial-results-and-shareholder-returns.html",
+      "source_document_date": "2026-01-27",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "category": "competencia",
+      "fact_type": "hecho",
+      "explanation": "TI compite directamente con otros grandes fabricantes de chips analógicos, principalmente Analog Devices (ADI) y NXP Semiconductors, en un mercado que un analista describe como 'altamente fragmentado' — es decir, con muchos jugadores capaces de ganar diseños específicos frente a TI, incluso si TI mantiene el liderazgo general en ingresos.",
+      "evidence": "Zacks identifica a Analog Devices como el segundo productor más grande de chips analógicos después de TI, y señala competencia directa de ADI y NXP en el espacio analógico, dentro de un mercado descrito como altamente fragmentado.",
+      "watch_indicator": "Resultados trimestrales de Analog Devices y NXP Semiconductors en los mismos mercados finales (industrial, automotriz) para contrastar ganancias o pérdidas relativas de diseños.",
+      "uncertainty": "Un mercado 'fragmentado' no implica necesariamente que TI esté perdiendo terreno — esta entrada documenta que la competencia existe y es relevante, no mide si TI gana o pierde participación de mercado frente a estos rivales específicos.",
+      "source_name": "Análisis de Zacks sobre competencia en semiconductores analógicos: https://www.zacks.com/stock/news/2743571/txns-analog-revenue-growth-picks-up-a-sign-of-more-upside",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "category": "ejecucion_operativa",
+      "fact_type": "hecho",
+      "explanation": "TI completó un ciclo de seis años de inversión de capital elevado (aproximadamente $24,000 millones en capex, según la propia compañía) para construir capacidad de manufactura propia de obleas de 300mm, apostando a que la demanda futura justificaría esa capacidad. El riesgo de ejecución es que, si la demanda de chips analógicos no crece lo suficiente para utilizar esa capacidad adicional, TI carga con costos fijos más altos (depreciación de plantas nuevas) sin el volumen de ventas que los justifique.",
+      "evidence": "La propia guía de capex de TI para 2026 baja drásticamente a un rango de $2,000 a $3,000 millones, frente a los niveles mucho más altos de años anteriores dentro del ciclo de seis años — la compañía misma describe esto como el fin de ese ciclo de inversión, lo cual sugiere que, desde su perspectiva, la capacidad ya construida es la que necesita para los próximos años.",
+      "watch_indicator": "La utilización reportada de las plantas de manufactura de TI y el margen operativo del segmento Analog en los próximos trimestres, para ver si el volumen de ventas alcanza a justificar la capacidad instalada.",
+      "uncertainty": "Esta investigación no encontró una cifra oficial de utilización de planta (porcentaje de capacidad en uso) en ninguna fuente consultada — queda pendiente de verificación contra el 10-K o comentarios directos de la administración.",
+      "source_name": "Comunicado de resultados Q4/año completo 2025 de TI: https://ti.com/about-ti/newsroom/news-releases/2026/2026-01-27-ti-reports-q4-2025-and-2025-financial-results-and-shareholder-returns.html",
+      "source_document_date": "2026-01-27",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "category": "riesgo_sectorial",
+      "fact_type": "interpretacion",
+      "explanation": "Como fabricante de chips con plantas de manufactura propias (varias en EE.UU., pero con ventas y algunos proveedores a nivel global), TI está expuesto a políticas comerciales y arancelarias entre EE.UU. y otros países, así como a tensiones geopolíticas que afectan la industria global de semiconductores en general (controles de exportación, aranceles a chips o componentes).",
+      "evidence": "Esta investigación no encontró, en las fuentes consultadas (comunicado de resultados, análisis de prensa), una cifra concreta de un efecto arancelario ya materializado y contabilizado por TI en 2025 — a diferencia de otras compañías donde sí se encontró un efecto específico reportado. Se incluye como riesgo plausible del sector, no como hecho ya ocurrido y medido en los resultados de TI.",
+      "watch_indicator": "Anuncios de política comercial o controles de exportación de semiconductores entre EE.UU., China y otros mercados relevantes para TI.",
+      "uncertainty": "No hay forma de predecir con esta investigación la dirección, el momento o la magnitud de un futuro cambio de política comercial que afecte a TI específicamente.",
+      "source_name": "No se encontró una fuente primaria que cuantifique un efecto arancelario específico para TI en 2025 — riesgo documentado a nivel sectorial, no verificado para TI individualmente.",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-03",
+      "confidence": "baja"
+    }
+  ],
+  "sells_summary": "Texas Instruments diseña y fabrica chips analógicos y de procesamiento embebido — componentes que convierten señales del mundo real en señales digitales y gestionan energía dentro de otros aparatos electrónicos. No vende al consumidor final, sino a otros fabricantes que integran estos chips en sus propios productos.",
+  "customers_summary": "Otros fabricantes de autos, maquinaria industrial, electrodomésticos, equipo médico y equipo de telecomunicaciones, que integran los chips de TI dentro de sus propios productos.",
+  "moat_summary": "TI fabrica la mayoría de sus propios chips en plantas propias con obleas de 300mm, lo que reduce su costo por chip frente a competidores que dependen de un fabricante externo. Sus clientes industriales y automotrices enfrentan procesos de calificación largos y costosos para cambiar de proveedor, lo que tiende a mantener los diseños de TI en el producto una vez calificados. TI también mantiene el catálogo más amplio del mercado analógico, lo que simplifica las compras de sus clientes frente a combinar varios proveedores especializados."
+}

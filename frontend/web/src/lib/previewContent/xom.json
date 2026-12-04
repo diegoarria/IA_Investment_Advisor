@@ -1,0 +1,82 @@
+{
+  "ticker": "XOM",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "business_model_summary": "ExxonMobil gana dinero en tres etapas distintas de la cadena del petróleo y gas, y es útil separarlas porque se mueven con lógicas distintas. (1) Upstream: busca, extrae y vende petróleo crudo y gas natural desde yacimientos propios o en sociedad (incluyendo la Cuenca Pérmica en EE.UU., donde reforzó mucho su posición tras comprar Pioneer Natural Resources por unos 60,000 millones de dólares en 2024). Esta es la parte del negocio más sensible al precio internacional del petróleo: cuando el precio baja, la ganancia de Upstream baja aunque la empresa venda la misma cantidad de barriles. (2) Energy Products (antes llamado 'Downstream'): convierte ese crudo en combustibles (gasolina, diésel, turbosina) en sus propias refinerías y los vende. (3) Chemical Products y Specialty Products: fabrica plásticos, lubricantes y químicos especializados a partir de los mismos hidrocarburos. En 2025, el año fue de precios de crudo y márgenes químicos más débiles que 2024, lo que explica por qué la utilidad total bajó pese a que la producción de petróleo y gas de la empresa fue la más alta en más de 40 años (unos 4.7 millones de barriles equivalentes de petróleo por día).",
+  "moat": [
+    {
+      "type": "scale",
+      "explanation": "ExxonMobil opera en una escala que pocas empresas petroleras privadas pueden igualar: produce, refina y transforma hidrocarburos en todas las etapas de la cadena a la vez, lo que le da más flexibilidad para mover capital hacia la etapa más rentable del momento (por ejemplo, Upstream cuando el crudo sube, o Chemical cuando los márgenes químicos mejoran) en vez de depender de una sola etapa del negocio. Su compra de Pioneer Natural Resources en 2024 (~$60,000 millones) también consolidó una posición de escala muy grande específicamente en la Cuenca Pérmica, la región de esquisto más productiva de EE.UU.",
+      "evidence": "ExxonMobil reportó producción Upstream de 4.7 millones de barriles equivalentes de petróleo por día en 2025, la más alta en más de 40 años, y alcanzó un récord de producción en la Cuenca Pérmica de 1.7 millones de barriles equivalentes de petróleo por día (incluyendo gas natural) en el tercer trimestre de 2025, con planes de subirla a 2.3 millones de barriles/día para 2030.",
+      "weakening_factors": "La escala no protege contra el precio del commodity: aunque la producción fue récord en 2025, la utilidad neta del año ($28,844 millones) fue menor que en 2024 ($33,680 millones) porque el precio del crudo y los márgenes químicos fueron más débiles — es decir, la escala ayuda a los costos y la flexibilidad, pero no vuelve inmune a la empresa frente al ciclo de precios de las materias primas.",
+      "source_name": "ExxonMobil, comunicado de resultados del año fiscal 2025 (ExxonMobil Announces 2025 Results, 30 de enero de 2026): https://corporate.exxonmobil.com/news/news-releases/2026/0130-exxonmobil-announces-2025-results ; datos de producción en la Cuenca Pérmica: Argus Media, https://www.argusmedia.com/en/news-and-insights/latest-market-news/2719844-exxonmobil-speeds-up-in-permian-as-chevron-taps-brakes",
+      "source_document_date": "2026-01-30",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    },
+    {
+      "type": "regulatory",
+      "explanation": "La exploración y producción de petróleo y gas requiere permisos, concesiones gubernamentales y relaciones de largo plazo con gobiernos (incluyendo joint ventures en países productores) que no se consiguen rápido ni se pueden replicar solo con capital — un nuevo competidor no puede simplemente 'entrar' a producir en muchos de los yacimientos donde ExxonMobil ya opera.",
+      "evidence": "No se encontró en esta investigación una lista verificable y actualizada (2025/2026) de las concesiones y permisos de largo plazo específicos de ExxonMobil por país — esta entrada describe una característica estructural conocida de la industria de exploración y producción, no una cifra propia de ExxonMobil verificada en este ciclo de investigación.",
+      "weakening_factors": "Este tipo de barrera regulatoria/de permisos puede debilitarse o revertirse con cambios de gobierno, renegociaciones de contratos, o políticas de nacionalización en países productores — un riesgo político real, no solo teórico, para cualquier petrolera con operaciones internacionales.",
+      "source_name": "No se encontró una fuente primaria específica verificada en esta investigación — entrada basada en conocimiento estructural de la industria, marcada con confianza baja por esa razón.",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-03",
+      "confidence": "baja"
+    }
+  ],
+  "risks": [
+    {
+      "category": "rentabilidad",
+      "fact_type": "hecho",
+      "explanation": "La utilidad de ExxonMobil depende fuertemente del precio internacional del petróleo y de los márgenes de refinación/química, que la empresa no controla. En 2025, la utilidad neta cayó a $28,844 millones desde $33,680 millones en 2024, impulsada principalmente por precios de crudo más débiles y menores márgenes químicos — pese a que la producción física de petróleo y gas fue la más alta en más de 40 años.",
+      "evidence": "Cifras tomadas directamente del comunicado oficial de resultados de ExxonMobil del 30 de enero de 2026: utilidad neta atribuible a ExxonMobil de $28,844 millones en 2025 frente a $33,680 millones en 2024; utilidad por acción diluida de $6.70 frente a $7.84.",
+      "watch_indicator": "El precio spot del petróleo Brent/WTI y los márgenes de refinación y de productos químicos reportados en los próximos trimestres de ExxonMobil.",
+      "uncertainty": "El precio del petróleo es inherentemente impredecible en el corto plazo — esta entrada describe una sensibilidad estructural del negocio, no una proyección de hacia dónde se moverá el precio.",
+      "source_name": "ExxonMobil Announces 2025 Results (30 de enero de 2026): https://corporate.exxonmobil.com/news/news-releases/2026/0130-exxonmobil-announces-2025-results",
+      "source_document_date": "2026-01-30",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    },
+    {
+      "category": "tecnologia_disrupcion",
+      "fact_type": "interpretacion",
+      "explanation": "La transición energética hacia vehículos eléctricos y fuentes de energía renovable es un riesgo de largo plazo para la demanda de combustibles fósiles, el principal producto de ExxonMobil. La velocidad y magnitud de esta transición varía mucho según el escenario (regulación, costo de las alternativas, adopción del consumidor), por lo que esta entrada se marca como interpretación, no como un hecho medido directamente en los resultados de 2025.",
+      "evidence": "No se encontró en esta investigación una cifra propia de ExxonMobil (2025/2026) que cuantifique el efecto actual de la transición energética en su demanda o ingresos — esta entrada describe un riesgo estructural ampliamente documentado en la industria, no una medición directa de ExxonMobil.",
+      "watch_indicator": "Tasas de adopción de vehículos eléctricos a nivel global, cambios regulatorios sobre combustibles fósiles, y cualquier divulgación futura de ExxonMobil sobre el efecto de la transición energética en su demanda proyectada.",
+      "uncertainty": "El ritmo de la transición energética depende de factores políticos, tecnológicos y de costos que son difíciles de proyectar con precisión a varios años.",
+      "source_name": "No verificado con una fuente primaria específica de ExxonMobil en esta investigación — riesgo estructural de la industria, no cifra propia de la empresa.",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "category": "riesgo_sectorial",
+      "fact_type": "hecho",
+      "explanation": "ExxonMobil opera en un mercado global con exceso de oferta de petróleo reportado en 2025, además de depender del nivel de producción que decida la OPEP y sus aliados (OPEP+) — factores externos a la empresa que afectan directamente el precio al que vende su producción.",
+      "evidence": "Reportes de prensa especializada (Fortune, octubre de 2025) describen un 'global supply glut' (exceso de oferta global) en 2025, con ExxonMobil y Chevron aumentando producción pese a ese exceso, mientras el boom del esquisto estadounidense se desacelera.",
+      "watch_indicator": "Decisiones de producción de la OPEP+ y el nivel de inventarios globales de petróleo reportados periódicamente.",
+      "uncertainty": "Esta entrada describe una condición de mercado reportada por prensa especializada en 2025, no una proyección verificada de cuánto tiempo se mantendrá ese exceso de oferta.",
+      "source_name": "Fortune, 'Exxon, Chevron, Shell oil production global supply glut exploration OPEC output' (31 de octubre de 2025): https://fortune.com/2025/10/31/exxon-chevron-shell-oil-production-global-supply-glut-exploration-opec-output/",
+      "source_document_date": "2025-10-31",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "category": "ejecucion_operativa",
+      "fact_type": "interpretacion",
+      "explanation": "ExxonMobil gastó aproximadamente $60,000 millones en adquirir Pioneer Natural Resources en 2024 para expandir su posición en la Cuenca Pérmica, y planea subir su producción ahí de 1.7 a 2.3 millones de barriles equivalentes de petróleo por día para 2030 — una meta de ejecución de varios años que depende de que la integración de los activos adquiridos y la expansión de perforación se desarrollen según lo planeado.",
+      "evidence": "Argus Media (2025) reporta la meta de ExxonMobil de subir su producción en la Cuenca Pérmica en 44% hasta 2.3 millones de barriles equivalentes de petróleo por día para 2030, partiendo de un récord de 1.7 millones en el tercer trimestre de 2025.",
+      "watch_indicator": "El avance trimestral de la producción en la Cuenca Pérmica reportado por ExxonMobil frente a su propia meta de 2.3 millones de barriles/día para 2030.",
+      "uncertainty": "No hay forma de confirmar hoy si ExxonMobil cumplirá esa meta de producción a 2030 — depende de ejecución operativa, precios, y decisiones de inversión futuras no garantizadas.",
+      "source_name": "Argus Media, 'ExxonMobil speeds up in Permian as Chevron taps brakes': https://www.argusmedia.com/en/news-and-insights/latest-market-news/2719844-exxonmobil-speeds-up-in-permian-as-chevron-taps-brakes",
+      "source_document_date": "2025-08-01",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    }
+  ],
+  "sells_summary": "ExxonMobil busca, extrae y vende petróleo crudo y gas natural (Upstream); convierte ese crudo en combustibles como gasolina, diésel y turbosina en sus propias refinerías (Energy Products); y fabrica plásticos, lubricantes y químicos especializados a partir de los mismos hidrocarburos (Chemical y Specialty Products).",
+  "customers_summary": "Gobiernos y empresas industriales que compran petróleo y gas al mayoreo, distribuidoras y estaciones de combustible que venden al consumidor final, y fabricantes que usan sus productos químicos y plásticos como insumo.",
+  "moat_summary": "ExxonMobil opera en una escala que pocos competidores privados igualan, abarcando extracción, refinación y química a la vez, lo que le da flexibilidad para mover capital hacia la etapa más rentable del ciclo — reforzada en 2024 por la compra de Pioneer Natural Resources (~$60,000 millones), que consolidó su posición en la Cuenca Pérmica, donde alcanzó producción récord en 2025. Esa escala no la protege del ciclo de precios del petróleo: su utilidad bajó en 2025 pese a producción récord, porque el precio del crudo y los márgenes químicos fueron más débiles que en 2024."
+}

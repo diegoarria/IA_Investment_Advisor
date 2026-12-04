@@ -1,0 +1,82 @@
+{
+  "ticker": "NKE",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "business_model_summary": "Nike diseña, fabrica (a través de terceros, no en fábricas propias) y vende calzado, ropa y equipo deportivo bajo marcas como Nike y Jordan. Gana dinero vendiendo estos productos por dos canales distintos: 'wholesale' (venderle en bloque a otras tiendas, como Dick's Sporting Goods o Foot Locker, que luego revenden al público) y 'NIKE Direct' (sus propias tiendas físicas y su tienda en línea, donde le vende directo al consumidor final). En los últimos años la empresa pasó por un cambio de estrategia relevante: bajo el CEO anterior empujó fuerte hacia vender más directo al consumidor (NIKE Direct) y menos por wholesale; el CEO actual, Elliott Hill (desde el 14 de octubre de 2024), está revirtiendo parte de esa estrategia para reparar relaciones con las tiendas que revenden sus productos, porque esa pelea por vender directo terminó dañando esas relaciones sin compensarlo con suficiente crecimiento propio.",
+  "moat": [
+    {
+      "type": "brand",
+      "explanation": "La marca Nike (el 'swoosh', 'Just Do It', patrocinios de atletas y equipos de elite) es, por mucho tiempo, la razón principal por la que un consumidor paga más por un producto Nike que por uno genérico equivalente — esa disposición a pagar de más es la definición de una ventaja de marca real, no solo publicidad. Sin embargo, esta misma ventaja se ha visto erosionada en años recientes: la pérdida sostenida de participación de mercado global sugiere que la fuerza de la marca, aunque sigue siendo la más grande del sector, ya no es tan dominante como antes frente a rivales como Adidas, On Running y Hoka (Deckers).",
+      "evidence": "Según datos de Euromonitor International citados por Reuters, la participación de Nike en el mercado global de calzado deportivo cayó a 22.9% en 2025, su tercer año consecutivo de caída, mientras Adidas subió a 12.2% desde 11.7% en 2024. Estas cifras provienen de una firma de investigación de mercado (Euromonitor) reportadas por un medio (Reuters/derivados), no de un filing directo de Nike, por lo que se marcan como evidencia de confianza media, no alta.",
+      "weakening_factors": "Tres años consecutivos de pérdida de participación de mercado es una señal real de erosión, no un dato aislado. El auge de marcas más chicas y especializadas (On Running, Hoka/Deckers) en corredores y consumidores jóvenes compite directamente contra la percepción de relevancia de Nike en ese segmento.",
+      "source_name": "Euromonitor International vía Reuters, reportado por logos-pres.md y Jing Daily (fuentes secundarias, no un filing primario de Nike): https://logos-pres.md/en/news/nike-loses-market-share-and-competitors-gain-ground/ ; https://jingdaily.com/intels/2026-05/06/nike-posts-3rd-annual-market-share-decline",
+      "source_document_date": "2026-05-05",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "type": "scale",
+      "explanation": "Nike opera con una red de fabricación tercerizada (no posee sus propias fábricas) distribuida en muchos países, y una red de distribución wholesale y propia (NIKE Direct) de alcance global. Ese tamaño le permite negociar costos de manufactura más bajos que un competidor más pequeño y mantener presencia simultánea en prácticamente todos los mercados relevantes del mundo — una escala que una marca retadora como On Running todavía no tiene.",
+      "evidence": "El 10-K del año fiscal 2025 (cerrado el 31 de mayo de 2025) reporta ingresos totales de $46,300 millones de dólares, frente a $51,400 millones en el año fiscal 2024 (una caída, no un crecimiento, pero aun así una escala muy superior a la de cualquier retador directo). El margen bruto cayó 190 puntos base a 42.7%, atribuido por la propia empresa a mayores descuentos, cambios de mezcla de canal y mayores reservas por obsolescencia de inventario.",
+      "weakening_factors": "La propia caída de ingresos (-10% interanual en el año fiscal 2025) y de margen bruto muestra que la escala por sí sola no está protegiendo la rentabilidad actual — la empresa está en un proceso de reestructuración de su estrategia comercial, no en una posición de fortaleza estable.",
+      "source_name": "10-K de Nike FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/320187/000032018725000047/nke-20250531.htm ; comunicado de resultados: https://www.businesswire.com/news/home/20250626256960/en/nike-inc.-reports-fiscal-2025-fourth-quarter-and-full-year-results",
+      "source_document_date": "2025-06-26",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    }
+  ],
+  "risks": [
+    {
+      "category": "competencia",
+      "fact_type": "hecho",
+      "explanation": "Nike ha perdido participación de mercado en calzado deportivo global por tres años consecutivos, mientras Adidas y marcas más pequeñas (On Running, Hoka) ganan terreno. Esto no es una interpretación: es una tendencia de varios años, no un solo trimestre débil.",
+      "evidence": "Euromonitor International (vía Reuters) reporta que la participación de Nike en calzado deportivo global cayó a 22.9% en 2025 (de niveles más altos en años anteriores), su tercera caída anual consecutiva, mientras Adidas subió de 11.7% a 12.2%.",
+      "watch_indicator": "La participación de mercado reportada en próximos estudios de Euromonitor o fuentes equivalentes; el crecimiento relativo de ingresos de Adidas, On Running y Deckers (Hoka) frente a Nike en próximos reportes trimestrales.",
+      "uncertainty": "No hay certeza de si la nueva estrategia del CEO Elliott Hill (reparar relaciones wholesale, reposicionar NIKE Direct como 'destinos premium') logrará revertir esta tendencia — los resultados hasta ahora son mixtos, no una recuperación confirmada.",
+      "source_name": "Euromonitor International vía Reuters, reportado por logos-pres.md: https://logos-pres.md/en/news/nike-loses-market-share-and-competitors-gain-ground/",
+      "source_document_date": "2026-05-05",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "category": "rentabilidad",
+      "fact_type": "hecho",
+      "explanation": "Los ingresos y la utilidad de Nike cayeron de forma pronunciada en el año fiscal 2025: ingresos de $46,300 millones (-10% interanual) y utilidad neta de $3,219 millones (-44% interanual), con un margen bruto que cayó 190 puntos base a 42.7%. Esto refleja una compañía en medio de una reestructuración comercial activa, no un negocio estable en su punto más rentable.",
+      "evidence": "Verificado contra el comunicado de resultados del cuarto trimestre y año fiscal 2025 de Nike (y su 10-K correspondiente): utilidad neta de $3,219 millones frente a $5,700 millones el año anterior; utilidad por acción diluida de $2.16.",
+      "watch_indicator": "Si el margen bruto y la utilidad neta se estabilizan o siguen cayendo en los próximos trimestres fiscales (el primer trimestre del año fiscal 2026, cerrado el 31 de agosto de 2025, ya mostró ingresos totales de $11,700 millones, +1% reportado pero con la marca Nike plana en términos neutrales de divisa).",
+      "uncertainty": "No es posible saber hoy si esta caída ya tocó fondo o si continuará — depende de qué tan rápido se recupere la demanda en Gran China y de si la estrategia de reparación de wholesale de Elliott Hill da resultados sostenidos.",
+      "source_name": "NIKE, Inc. Reports Fiscal 2025 Fourth Quarter and Full Year Results (BusinessWire): https://www.businesswire.com/news/home/20250626256960/en/nike-inc.-reports-fiscal-2025-fourth-quarter-and-full-year-results ; 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/320187/000032018725000047/nke-20250531.htm",
+      "source_document_date": "2025-06-26",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    },
+    {
+      "category": "concentracion_clientes",
+      "fact_type": "hecho",
+      "explanation": "Gran China es una región clave para Nike y, en el trimestre más reciente reportado (primer trimestre del año fiscal 2026, cerrado el 31 de agosto de 2025), las ventas en esa región cayeron de forma pronunciada, arrastrando el resultado consolidado.",
+      "evidence": "Según el comunicado de resultados y cobertura de Nasdaq/Zacks sobre el primer trimestre del año fiscal 2026: las ventas en Gran China cayeron aproximadamente 10%, con una caída de dos dígitos tanto en NIKE Direct como en digital, y wholesale cayendo 9%. La cifra específica de calzado en Gran China fue de $1,109 millones, -11% (-12% en términos neutrales de divisa) frente a $1,246 millones un año antes.",
+      "watch_indicator": "Las cifras de ingresos de Gran China en los próximos reportes trimestrales de Nike; cualquier cambio en la demanda del consumidor chino o en la competencia de marcas deportivas locales en ese mercado.",
+      "uncertainty": "Esta cifra proviene del comunicado de resultados y de cobertura periodística derivada, no fue re-verificada línea por línea contra el texto completo del 10-Q correspondiente en esta investigación.",
+      "source_name": "NIKE, Inc. Reports Fiscal 2026 First Quarter Results (Nike Investor Relations): https://investors.nike.com/investors/news-events-and-reports/investor-news/investor-news-details/2025/NIKE-Inc--Reports-Fiscal-2026-First-Quarter-Results/default.aspx ; análisis Nasdaq/Zacks: https://www.nasdaq.com/articles/nike-greater-china-sales-fall-10-can-global-playbook-bring-balance",
+      "source_document_date": "2025-09-30",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "category": "ejecucion_operativa",
+      "fact_type": "interpretacion",
+      "explanation": "Nike está en medio de un cambio de estrategia comercial bajo su nuevo CEO (reparar wholesale, reposicionar NIKE Direct como canal 'premium' en vez de canal de crecimiento agresivo), lo cual implica un riesgo de ejecución real: la propia empresa reconoce que NIKE Direct caerá en ingresos mientras hace esta transición, apostando a que será 'más pequeño pero más saludable y rentable' a cambio.",
+      "evidence": "Según cobertura de Fortune sobre los resultados del cuarto trimestre del año fiscal 2025: NIKE Direct cayó 7%, con ventas digitales cayendo 12% y ventas en tiendas propias cayendo 7%, mientras el CFO Matthew Friend describió la meta como un negocio 'más pequeño pero más saludable y rentable'.",
+      "watch_indicator": "Si la caída de NIKE Direct se estabiliza o se revierte en próximos trimestres; si la recuperación de wholesale (ingresos de $6,600 millones en el cuarto trimestre del año fiscal 2025, +4%) continúa.",
+      "uncertainty": "Es una apuesta estratégica de la nueva administración cuyo resultado final (si de verdad produce un negocio más rentable, o simplemente un negocio más chico) no puede confirmarse todavía con los datos disponibles a la fecha de esta investigación.",
+      "source_name": "Fortune, cobertura de resultados fiscales de Nike: https://fortune.com/article/nike-ceo-veteran-elliott-hill-turnaround-growth/",
+      "source_document_date": "2025-06-26",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    }
+  ],
+  "sells_summary": "Nike diseña y vende calzado, ropa y equipo deportivo bajo las marcas Nike y Jordan, fabricados por terceros (Nike no posee fábricas propias), a través de dos canales: venta al por mayor a otras tiendas (wholesale) y venta directa al consumidor (NIKE Direct: tiendas propias y su tienda en línea).",
+  "customers_summary": "Consumidores finales de ropa y calzado deportivo a nivel global, comprando ya sea en tiendas que revenden productos Nike (Foot Locker, Dick's Sporting Goods, etc.) o directamente en tiendas Nike y su sitio web.",
+  "moat_summary": "La marca Nike (patrocinios de atletas, reconocimiento global) sigue siendo la más grande del sector deportivo y permite cobrar un precio superior al de marcas genéricas, respaldada por una escala de fabricación y distribución que ningún retador directo iguala todavía. Sin embargo, esa ventaja se ha erosionado de forma medible: la participación de mercado global de Nike en calzado deportivo cayó por tercer año consecutivo (a 22.9% en 2025), mientras Adidas y marcas más pequeñas como On Running y Hoka ganan terreno."
+}

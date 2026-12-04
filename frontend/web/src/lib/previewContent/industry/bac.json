@@ -1,0 +1,64 @@
+{
+  "ticker": "BAC",
+  "competitors": [
+    {
+      "segment": "Banca de consumo y depósitos (EE.UU.)",
+      "rivals": ["JPMorgan Chase", "Wells Fargo", "Citigroup"],
+      "note": "Estos son los otros tres bancos de EE.UU. clasificados junto con Bank of America entre los más grandes por activos totales —compiten directamente por depósitos de clientes individuales, tarjetas de crédito e hipotecas.",
+      "source_name": "S&P Global Market Intelligence, '50 Largest US Banks By Total Assets, Q4 2025': https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/3/50-largest-us-banks-by-total-assets-q4-2025-99048938",
+      "confidence": "media"
+    },
+    {
+      "segment": "Banca digital / neobancos sin sucursales",
+      "rivals": ["Chime", "SoFi", "Cash App (Block)"],
+      "note": "Compiten por clientes de banca de consumo más jóvenes ofreciendo cuentas sin comisiones y, en algunos casos, mejores tasas de ahorro, al no tener el costo de mantener una red física de sucursales.",
+      "source_name": "No se encontró una fuente primaria específica de Bank of America que cuantifique esta competencia — entrada basada en estructura de industria ampliamente conocida.",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Activos totales de los bancos más grandes de EE.UU.",
+        "finding": "JPMorgan Chase es el banco más grande de EE.UU. por activos totales; Bank of America se mantiene entre los cuatro más grandes, pero tuvo el menor crecimiento trimestral de activos entre ese grupo en el cuarto trimestre de 2025.",
+        "figure_note": "JPMorgan Chase: $4,425,000 millones en activos totales al 31 de diciembre de 2025 (y sus activos cayeron ~3% en el trimestre). Los activos de Bank of America crecieron solo 0.2% ($8,020 millones) en el mismo trimestre, el menor incremento entre los cuatro bancos más grandes. Wells Fargo tuvo el mayor crecimiento trimestral (4.1%) entre ellos en el tercer trimestre de 2025.",
+        "source_document_date": "2026-03-10",
+        "source_accessed_at": "2026-12-03",
+        "confidence": "media"
+      }
+    ],
+    "distinction_note": "Que Bank of America mantenga su posición entre los cuatro bancos más grandes de EE.UU. es una pregunta distinta de si su participación específica de depósitos o de banca de consumo está creciendo o no frente a cada rival individual —esta investigación no encontró una cifra oficial de participación de mercado de depósitos por banco."
+  },
+  "competitive_strength": [
+    {
+      "rival": "JPMorgan Chase",
+      "evidence": "JPMorgan Chase es el banco más grande de EE.UU. por activos totales ($4,425,000 millones al cierre de 2025), por encima de Bank of America en esa misma métrica.",
+      "caveat": "Un activo total mayor no implica automáticamente mejor rentabilidad o crecimiento de depósitos —esta investigación no comparó directamente la rentabilidad (ROE/ROTCE) de ambos bancos.",
+      "source_name": "S&P Global Market Intelligence, '50 Largest US Banks By Total Assets, Q4 2025': https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/3/50-largest-us-banks-by-total-assets-q4-2025-99048938",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Crecimiento sostenido de la banca digital sin sucursales (neobancos) como alternativa de bajo costo a los bancos tradicionales grandes.",
+      "what_it_means": "Los bancos grandes como Bank of America enfrentan presión para invertir en su propia infraestructura digital y mantener comisiones competitivas, para no perder clientes jóvenes frente a alternativas más baratas de operar.",
+      "effect_on_company": "No se encontró en esta investigación una cifra reciente y confiable de cuántos clientes ha ganado o perdido Bank of America específicamente frente a neobancos —dato pendiente de verificación.",
+      "is_prediction": true,
+      "source_name": "No verificado — pendiente",
+      "confidence": "baja"
+    },
+    {
+      "change": "Posible endurecimiento de los requisitos de capital regulatorio para bancos grandes ('Basilea III endgame' u otras reformas en discusión en EE.UU.).",
+      "what_it_means": "Un requisito de capital más alto reduciría el capital disponible de Bank of America para recompras de acciones y dividendos, o lo forzaría a retener más utilidades.",
+      "effect_on_company": "No se verificó en esta investigación el estado final o el calendario de implementación de estas reformas regulatorias al momento de esta investigación.",
+      "is_prediction": true,
+      "source_name": "No verificado — pendiente",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "El crecimiento trimestral de activos y depósitos de Bank of America frente a JPMorgan Chase, Wells Fargo y Citigroup en los rankings de S&P Global Market Intelligence.",
+    "El avance de bancos digitales (Chime, SoFi, Cash App) en la captura de clientes de banca de consumo más jóvenes.",
+    "El estado de cualquier reforma regulatoria de capital bancario en EE.UU. (Basilea III endgame u otras propuestas)."
+  ]
+}

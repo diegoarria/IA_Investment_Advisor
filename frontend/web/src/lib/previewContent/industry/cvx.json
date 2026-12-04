@@ -1,0 +1,57 @@
+{
+  "ticker": "CVX",
+  "competitors": [
+    {
+      "segment": "Petroleras integradas globales ('supermajors')",
+      "rivals": ["ExxonMobil", "Shell", "BP", "TotalEnergies"],
+      "note": "Estas son las petroleras integradas de escala global más comparables a Chevron (producción + refinación + química). ExxonMobil es el competidor estadounidense directo más cercano por modelo de negocio y geografía de activos (incluyendo también una posición grande en la cuenca Pérmica).",
+      "source_name": "HowStuffWorks (lista de las mayores petroleras del mundo, datos de inicios de 2026): https://money.howstuffworks.com/biggest-oil-companies.htm",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Mercado global de petróleo y gas (2025)",
+        "finding": "En 2025, un crecimiento débil de la demanda global combinado con un mercado sobreabastecido bajó los precios del petróleo, lo que redujo las utilidades de varias petroleras grandes — aunque de forma despareja: Chevron y ExxonMobil reportaron caídas de utilidad, BP también reportó una caída (de $8,900 a $7,500 millones de dólares), mientras Shell reportó utilidades al alza en el mismo periodo.",
+        "figure_note": "Estas cifras provienen de cobertura periodística especializada (Industrial Info Resources), no de los reportes anuales oficiales de cada empresa verificados directamente en esta investigación.",
+        "source_document_date": "2026-02-01",
+        "source_accessed_at": "2026-12-03",
+        "confidence": "media"
+      }
+    ],
+    "distinction_note": "Que la demanda global de petróleo esté creciendo débilmente en el corto plazo (2025) es una pregunta distinta de si la demanda de combustibles fósiles seguirá existiendo a largo plazo — esta investigación no encontró una proyección propia y verificada de Chevron sobre el tamaño futuro del mercado."
+  },
+  "competitive_strength": [
+    {
+      "rival": "ExxonMobil",
+      "evidence": "Según una fuente (HowStuffWorks, datos de inicios de 2026), ExxonMobil tiene un valor de mercado de aproximadamente $650,000 millones de dólares frente a aproximadamente $393,000 millones de Chevron — es decir, ExxonMobil es considerablemente más grande por esta métrica.",
+      "caveat": "Otra fuente consultada (The Motley Fool) da una cifra distinta para ExxonMobil (~$492,500 millones) sin fecha completa verificable, por lo que estas cifras de valor de mercado no están reconciliadas entre sí y deben tomarse como aproximadas, no como datos exactos y consistentes.",
+      "source_name": "HowStuffWorks: https://money.howstuffworks.com/biggest-oil-companies.htm ; The Motley Fool: https://www.fool.com/research/largest-energy-companies/",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Mercado petrolero global sobreabastecido con demanda de crecimiento débil durante 2025, lo que bajó los precios y redujo utilidades en buena parte del sector (aunque no en todas las empresas por igual).",
+      "what_it_means": "Cuando el mercado está sobreabastecido, ni siquiera un aumento real en la producción de una empresa (como el 12% que logró Chevron en 2025) garantiza mayor utilidad, porque el precio de venta puede caer más rápido de lo que sube el volumen.",
+      "effect_on_company": "La utilidad neta de Chevron cayó ~29.7% en 2025 pese a alcanzar producción récord, un efecto directo de esta dinámica de precios.",
+      "is_prediction": false,
+      "source_name": "Industrial Info Resources: https://www.industrialinfo.com/iirenergy/industry-news/article/quarterly-profits-down-for-two-large-us-oil-companies-up-for-two-uk-based-firms--353307",
+      "confidence": "media"
+    },
+    {
+      "change": "Transición energética de largo plazo hacia vehículos eléctricos y energías renovables, que podría reducir con el tiempo la demanda estructural de los combustibles derivados del petróleo.",
+      "what_it_means": "Es un riesgo de demanda de varias décadas, no un efecto inmediato — depende de políticas públicas, costo de la tecnología y adopción del consumidor, todos factores difíciles de predecir con precisión hoy.",
+      "effect_on_company": "No se encontró en esta investigación una cifra propia de Chevron que cuantifique su exposición específica a este riesgo ni un plan detallado y verificado de diversificación hacia energías bajas en carbono — este efecto queda sin verificar, no se presenta como dato.",
+      "is_prediction": true,
+      "source_name": "No verificado — pendiente de investigación específica sobre la estrategia de diversificación energética de Chevron",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "Si el precio internacional del petróleo (Brent/WTI) se recupera o sigue bajo presión en los próximos trimestres.",
+    "El tamaño de la brecha de valor de mercado entre Chevron y ExxonMobil, y si se mantiene, crece o se reduce.",
+    "Nuevos datos sobre la estrategia de diversificación energética de Chevron (si se publican) para evaluar su exposición a la transición energética de largo plazo."
+  ]
+}

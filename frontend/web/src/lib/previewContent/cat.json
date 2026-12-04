@@ -1,0 +1,82 @@
+{
+  "ticker": "CAT",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "business_model_summary": "Caterpillar fabrica y vende maquinaria pesada — tractores, excavadoras, camiones de minería, motores diésel y turbinas — organizada en tres grandes negocios: Construction Industries (maquinaria para construcción), Resource Industries (equipo para minería y canteras) y Energy & Transportation (motores y turbinas para generación eléctrica, incluidos centros de datos de IA, marina y ferrocarril). Casi todas sus máquinas nuevas se venden a través de una red mundial de distribuidores independientes (no tiendas propias de Caterpillar) que también dan servicio, refacciones y financiamiento — Caterpillar reporta más de 160 distribuidores operando miles de sucursales en más de 190 países. Un cuarto negocio, Cat Financial, presta dinero a clientes y distribuidores para comprar o rentar el equipo, lo que ayuda a cerrar ventas y genera ingresos financieros adicionales. En el año fiscal 2025 (cerrado el 31 de diciembre de 2025), las ventas y ingresos totales de la compañía fueron de $67,600 millones de dólares, un récord histórico y un alza de 4% frente a los $64,800 millones de 2024, aunque la utilidad por acción bajó de $22.05 a $18.81, principalmente por el efecto de aranceles sobre los costos de manufactura.",
+  "moat": [
+    {
+      "type": "scale",
+      "explanation": "La red de distribuidores de Caterpillar no es solo un canal de ventas: cada distribuidor es un negocio independiente, típicamente familiar, que invirtió su propio capital en talleres, inventario de refacciones y personal técnico certificado para dar servicio exclusivo a máquinas Cat. Replicar esa red —no solo el número de puntos, sino la relación de décadas con clientes locales y la inversión de capital de terceros— tomaría años y no puede comprarse de un día para otro, incluso si un competidor copiara el diseño de las máquinas.",
+      "evidence": "Caterpillar reporta en sus propias páginas de distribuidores más de 160 distribuidores independientes operando en más de 190 países, con cifras de sucursales que varían entre 2,000 y 2,700 según la página y fecha de publicación consultada (edad promedio de un distribuidor: poco más de 50 años, algunos anteriores a la fundación de Caterpillar en 1925).",
+      "weakening_factors": "Komatsu y otros fabricantes (Hitachi, Volvo CE, Liebherr) también operan redes de distribuidores propias, aunque de menor escala reportada — el modelo de distribución exclusiva en sí mismo no es exclusivo de Caterpillar, solo su tamaño y antigüedad lo son.",
+      "source_name": "Páginas oficiales de red de distribuidores de Caterpillar (cat.com/support/dealer-network, varias regiones) — cifras de marketing corporativo, no un filing auditado por la SEC",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "type": "switching_costs",
+      "explanation": "Un cliente que ya compró maquinaria Cat (y aprendió a operarla, entrenó técnicos en sus refacciones y sistemas de monitoreo como Cat MineStar) enfrenta un costo real de cambio si quisiera migrar su flota completa a otra marca: necesitaría recapacitar operadores, cambiar inventario de refacciones y, en minería, volver a certificar software de gestión de flota. Cat Financial, el brazo de financiamiento propio, refuerza esto al facilitar que el cliente financie la máquina y el soporte como un solo paquete con el mismo proveedor.",
+      "evidence": "Caterpillar describe públicamente a Cat Financial como una unidad que otorga financiamiento minorista a clientes y financiamiento de inventario a distribuidores; en minería, el software Cat MineStar Command for Hauling ya opera camiones autónomos que, según la propia empresa, han transportado de forma acumulada más de 8,600 millones de toneladas de material a la fecha más reciente reportada públicamente.",
+      "weakening_factors": "No encontré en esta investigación una cifra pública y verificable de cuántos camiones autónomos Command operan actualmente en total (una cifra de septiembre de 2024 hablaba de 'cientos' de camiones en 'decenas' de sitios en tres continentes, sin actualización 2025/2026 encontrada) — el tamaño real de este efecto de cambio de proveedor no está cuantificado de forma confiable en esta investigación.",
+      "source_name": "Comunicados de prensa de Caterpillar sobre MineStar Command (cat.com/news/machine-press-releases), múltiples fechas 2024-2026",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    }
+  ],
+  "risks": [
+    {
+      "category": "rentabilidad",
+      "fact_type": "hecho",
+      "explanation": "El margen operativo de Caterpillar se contrajo de forma medible durante 2025: la compañía reportó que el margen operativo del cuarto trimestre de 2025 fue de 13.9%, frente a 18.0% un año antes, y atribuyó la caída principalmente a mayores costos de manufactura derivados de aranceles. La utilidad por acción del año completo bajó de $22.05 (2024) a $18.81 (2025) pese a que los ingresos subieron 4% a un récord de $67,600 millones.",
+      "evidence": "Cifras tomadas directamente del comunicado de resultados del cuarto trimestre y año completo 2025 de Caterpillar, publicado el 29 de enero de 2026 (vía cobertura de Barchart/Yahoo Finance, no re-verificado línea por línea contra el 10-K completo en esta investigación).",
+      "watch_indicator": "El margen operativo reportado en los próximos trimestres de 2026, y si la compañía logra trasladar el costo de los aranceles a precios sin perder volumen de ventas.",
+      "uncertainty": "No está claro en esta investigación si la presión arancelaria se mantendrá, se intensificará o se revertirá en 2026 — depende de política comercial que Caterpillar no controla.",
+      "source_name": "Caterpillar Reports Fourth Quarter and Full Year 2025 Results (investors.caterpillar.com, 2026-01-29): https://investors.caterpillar.com/news/news-details/2026/Caterpillar-Reports-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx",
+      "source_document_date": "2026-01-29",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    },
+    {
+      "category": "riesgo_sectorial",
+      "fact_type": "interpretacion",
+      "explanation": "El negocio de Caterpillar depende de cuánto inviertan en equipo pesado las industrias de construcción, minería y energía — gasto que históricamente sube y baja con el ciclo económico global y los precios de materias primas (metales, carbón, energía). Un repunte reciente en Energy & Transportation ligado a demanda de generación eléctrica para centros de datos de IA mejoró los resultados de 2025, pero esa misma dependencia de un ciclo de inversión específico (IA/energía) es, en sí misma, una fuente de variabilidad futura si ese ciclo se enfría.",
+      "evidence": "Cobertura de analistas y de la propia llamada de resultados vincularon el récord de ingresos del cuarto trimestre de 2025 ($19,100 millones, +18% interanual) en parte a fuertes ventas de equipo de generación eléctrica para centros de datos de IA.",
+      "watch_indicator": "El ritmo de inversión en nueva capacidad de centros de datos de IA, y los indicadores tradicionales de actividad de construcción y minería (gasto en infraestructura, precios de commodities).",
+      "uncertainty": "Qué tan sostenible es la demanda ligada a IA frente a los ciclos más tradicionales de construcción/minería no puede determinarse solo con los datos de un trimestre.",
+      "source_name": "Cobertura de resultados del cuarto trimestre 2025 de Caterpillar (Yahoo Finance, Barchart) — fuentes secundarias, no el 10-K directamente",
+      "source_document_date": "2026-01-29",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "category": "competencia",
+      "fact_type": "interpretacion",
+      "explanation": "En equipo de minería de superficie de gran escala, Caterpillar compite de forma cercana con Komatsu (Japón), descrito por fuentes de análisis como un duopolio efectivo en las aplicaciones más grandes y exigentes; en construcción, también compite con Volvo CE, Liebherr, Hitachi Construction Machinery, Deere y fabricantes chinos en expansión como Sany y XCMG.",
+      "evidence": "Komatsu reportó ventas netas consolidadas de ¥4,132,800 millones (año fiscal terminado el 31 de marzo de 2026, que Komatsu etiqueta como 'FY2025') con una utilidad operativa de ¥567,300 millones — no convertí esta cifra a dólares en esta investigación por no tener un tipo de cambio verificado para la fecha exacta de corte, por lo que no puede compararse directamente aquí con los $67,600 millones de ingresos de Caterpillar en moneda distinta.",
+      "watch_indicator": "Resultados comparables de Komatsu por segmento (construcción vs. minería) cuando estén disponibles desglosados, y el avance de fabricantes chinos (Sany, XCMG) en mercados fuera de China.",
+      "uncertainty": "No encontré en esta investigación una cifra oficial de participación de mercado de Caterpillar frente a Komatsu u otros rivales específicos — estimaciones de fuentes secundarias de blogs de inversión varían ampliamente (15% a 21% según el segmento geográfico y de producto consultado) y no se presentan aquí como hecho verificado.",
+      "source_name": "Komatsu Consolidated business results for the fiscal year ended March 31, 2026 (komatsu.jp/en/newsroom/2026/20260428_1)",
+      "source_document_date": "2026-04-28",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "category": "regulacion",
+      "fact_type": "escenario_hipotetico",
+      "explanation": "Caterpillar fabrica y vende en docenas de países y depende de cadenas de suministro globales de acero y componentes — esto la expone a cambios de política comercial (aranceles) que ya afectaron medible mente su margen en 2025. Un escalamiento o un giro distinto en esa política comercial en 2026 podría volver a mover el margen operativo en cualquier dirección.",
+      "evidence": "El propio comunicado de resultados de Caterpillar atribuyó la caída del margen operativo del cuarto trimestre de 2025 (18.0% a 13.9%) principalmente a mayores costos de manufactura por aranceles — es decir, ya existe un efecto contable medido y reconocido por la propia empresa, no solo una posibilidad teórica.",
+      "watch_indicator": "Anuncios de política comercial/arancelaria de Estados Unidos y sus socios comerciales relevantes para la cadena de suministro de Caterpillar.",
+      "uncertainty": "La dirección y magnitud de futuros cambios de política comercial no son predecibles a partir de los datos disponibles en esta investigación.",
+      "source_name": "Caterpillar Reports Fourth Quarter and Full Year 2025 Results (investors.caterpillar.com, 2026-01-29)",
+      "source_document_date": "2026-01-29",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    }
+  ],
+  "sells_summary": "Caterpillar fabrica y vende maquinaria pesada —tractores, excavadoras, camiones de minería, motores diésel y turbinas— para construcción, minería y generación de energía (incluidos centros de datos de IA), además de financiamiento propio para esos equipos vía Cat Financial.",
+  "customers_summary": "Empresas constructoras, mineras y de generación de energía en todo el mundo, que compran o rentan el equipo casi siempre a través de distribuidores Cat independientes, no directamente de la fábrica.",
+  "moat_summary": "La red mundial de más de 160 distribuidores independientes —con décadas de relación local y su propia inversión en talleres y refacciones— es difícil y lenta de replicar. A eso se suma un costo real de cambio de proveedor para clientes ya invertidos en máquinas, operadores capacitados y software Cat (como el sistema de camiones autónomos MineStar Command), reforzado por el financiamiento propio de Cat Financial que empaqueta la compra del equipo con su pago."
+}

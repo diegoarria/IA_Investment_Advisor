@@ -1,0 +1,65 @@
+{
+  "ticker": "MRK",
+  "competitors": [
+    {
+      "segment": "Inmuno-oncología (inhibidores PD-1/PD-L1, el tipo de medicamento al que pertenece Keytruda)",
+      "rivals": ["Bristol Myers Squibb (Opdivo)", "AstraZeneca (Imfinzi)", "Roche (Tecentriq)"],
+      "note": "Opdivo de Bristol Myers Squibb es el competidor directo más cercano a Keytruda (mismo mecanismo de acción). Imfinzi de AstraZeneca compite sobre todo en cáncer de pulmón. Tecentriq de Roche es el más pequeño de los tres en ventas reportadas. Ninguno se acerca a la escala de Keytruda.",
+      "source_name": "Zacks: https://www.zacks.com/stock/news/3007121/will-keytruda-continue-to-aid-merck-s-top-line-in-q3-earnings",
+      "confidence": "media"
+    },
+    {
+      "segment": "Vacunas contra el VPH (virus del papiloma humano)",
+      "rivals": ["Fabricantes nacionales chinos de vacunas VPH (no identificados individualmente en esta investigación)"],
+      "note": "En China, cobertura especializada menciona de forma genérica 'creciente competencia de vacunas VPH nacionales más baratas' como presión sobre Gardasil, sin nombrar fabricantes específicos ni cifras de participación de mercado verificables en esta búsqueda.",
+      "source_name": "Nasdaq/Zacks: https://www.nasdaq.com/articles/will-weak-gardasil-sales-continue-be-drag-mrks-top-line",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Ventas globales de Keytruda vs. principales competidores PD-1/PD-L1 (datos parciales 2025-2026)",
+        "finding": "Keytruda sigue siendo, por un margen amplio, el medicamento de inmuno-oncología más vendido del mercado, muy por delante de Opdivo (el más cercano en ventas).",
+        "figure_note": "Keytruda: $16,400 millones de dólares en ventas globales en los primeros seis meses de 2026 (+4.2% interanual), según una fuente. Opdivo (Bristol Myers Squibb): $10,050 millones de dólares en todo el año 2025 (+8% interanual); $2,150 millones en el primer trimestre de 2026 (-5% interanual). Imfinzi (AstraZeneca): $1,690 millones en el primer trimestre de 2026 (+30% interanual). Tecentriq (Roche): CHF 811 millones en el primer trimestre de 2026 (+4% interanual). Estas cifras provienen de distintos reportes de resultados trimestrales/anuales de cada compañía, relayed vía artículos de Zacks — no fueron re-verificadas directamente contra los comunicados originales de Bristol Myers Squibb, AstraZeneca o Roche.",
+        "source_document_date": "2026-01-01",
+        "source_accessed_at": "2026-12-03",
+        "confidence": "media"
+      }
+    ],
+    "distinction_note": "Que Keytruda venda varias veces más que su competidor más cercano no significa que esa ventaja se mantenga indefinidamente — la competencia relevante para Keytruda no es solo la actual (Opdivo, Imfinzi, Tecentriq) sino la futura, cuando venza su patente y/o lleguen biosimilares, además de nuevos mecanismos de acción distintos (ver industry_shifts abajo)."
+  },
+  "competitive_strength": [
+    {
+      "rival": "Bristol Myers Squibb (Opdivo)",
+      "evidence": "Opdivo generó $10,050 millones de dólares en ventas globales en 2025 (+8% interanual), frente a los $31,680 millones de Keytruda ese mismo año (sumando su versión Qlex) — Keytruda vende aproximadamente 3 veces más que su competidor más cercano del mismo tipo de medicamento.",
+      "caveat": "Opdivo mostró una caída de 5% interanual en el primer trimestre de 2026, mientras Keytruda siguió creciendo en el mismo periodo — pero esta investigación no determinó si esa divergencia refleja una ganancia de participación de mercado de Keytruda, un factor temporal, o distintas dinámicas de precio/volumen en cada caso.",
+      "source_name": "Zacks: https://www.zacks.com/stock/news/3007121/will-keytruda-continue-to-aid-merck-s-top-line-in-q3-earnings",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Aparición de nuevos mecanismos de acción en inmuno-oncología que combinan dos vías distintas en un solo medicamento (los llamados inhibidores duales PD-1/VEGF), representados por ejemplo por ivonescimab, un medicamento licenciado por Summit Therapeutics desde la china Akeso.",
+      "what_it_means": "Si estos medicamentos duales demuestran, en ensayos clínicos grandes, ser más efectivos que los inhibidores PD-1 tradicionales como Keytruda, podrían representar una amenaza competitiva de mecanismo distinto (no solo un biosimilar más barato del mismo medicamento) antes incluso de que venza la patente de Keytruda.",
+      "effect_on_company": "Esta investigación no encontró datos de ensayos clínicos de fase avanzada ya publicados que comparen directamente ivonescimab (u otros inhibidores duales) contra Keytruda en los mismos tipos de cáncer — por lo tanto, el efecto real sobre Merck es, por ahora, una amenaza señalada por analistas, no un hecho ya medido en ventas.",
+      "is_prediction": true,
+      "source_name": "Zacks: https://www.zacks.com/stock/news/3007121/will-keytruda-continue-to-aid-merck-s-top-line-in-q3-earnings",
+      "confidence": "baja"
+    },
+    {
+      "change": "Vencimiento escalonado de patentes ('patent cliff') que afecta a varias de las farmacéuticas más grandes del mundo en una ventana de tiempo similar (2025-2030), no solo a Merck.",
+      "what_it_means": "La industria farmacéutica grande, en conjunto, enfrenta presión para reemplazar ingresos de productos maduros con nuevos lanzamientos — Merck no es la única compañía bajo esta presión, lo que también significa que compite por adquisiciones de empresas más pequeñas con pipelines prometedores contra otras farmacéuticas en la misma situación.",
+      "effect_on_company": "Esta dinámica sectorial aumenta la probabilidad de que Merck busque adquisiciones para diversificar su portafolio antes de 2028, aunque esta investigación no identificó una adquisición específica ya anunciada con ese propósito explícito.",
+      "is_prediction": true,
+      "source_name": "Irish Times, 'The looming patent cliff facing big pharma': https://www.irishtimes.com/business/2025/07/11/the-looming-patent-cliff-facing-big-pharma",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El porcentaje de ventas totales de Merck que representa Keytruda en cada reporte trimestral futuro.",
+    "Resultados de ensayos clínicos de fase avanzada de inhibidores duales PD-1/VEGF (como ivonescimab) frente a Keytruda en los mismos tipos de cáncer.",
+    "Si Merck anuncia adquisiciones grandes de empresas con pipelines de oncología o vacunas antes de 2028.",
+    "La recuperación o no de las ventas de Gardasil en China en los próximos trimestres."
+  ]
+}

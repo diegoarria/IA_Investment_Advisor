@@ -1,0 +1,82 @@
+{
+  "ticker": "ADBE",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "business_model_summary": "Adobe gana dinero vendiendo software por suscripción (no se compra una vez, se paga mensual o anualmente mientras se usa) a dos tipos de clientes muy distintos. El primero es 'Digital Media': Creative Cloud (Photoshop, Illustrator, Premiere, y más de 20 aplicaciones para diseñadores, fotógrafos y editores de video) y Document Cloud (Acrobat, el lector/editor de PDF más usado del mundo). Esta es, por mucho, la parte más grande del negocio: en el año fiscal 2025 (cerrado el 28 de noviembre de 2025) 'Digital Media' generó aproximadamente $17,650 millones de dólares, un 74% de los $23,770 millones de ingresos totales de la compañía. El segundo es 'Digital Experience': software empresarial (Adobe Experience Cloud) que ayuda a grandes empresas a gestionar sus campañas de marketing, analítica web y personalización de contenido — generó aproximadamente $5,860 millones. Un tercer segmento mucho más pequeño, 'Publishing and Advertising' (negocios heredados), aportó alrededor de $256 millones y está en declive. La ganancia neta GAAP del año fue de $7,130 millones ($16.70 por acción diluida).",
+  "moat": [
+    {
+      "type": "switching_costs",
+      "explanation": "Millones de profesionales (diseñadores, estudios de cine, agencias de publicidad, departamentos de marketing) construyeron años de flujos de trabajo, archivos, plantillas y capacitación de equipo alrededor de los formatos propios de Adobe (como el .psd de Photoshop) y de Acrobat/PDF. Cambiarse a otra herramienta no es solo aprender un programa nuevo: significa rehacer archivos, volver a capacitar al equipo y arriesgar compatibilidad con clientes y colaboradores que también usan Adobe. Esto da a Adobe margen para subir precios de suscripción sin perder de inmediato a la mayoría de sus clientes profesionales.",
+      "evidence": "El segmento Digital Media (Creative Cloud + Document Cloud) generó $17,650 millones en el año fiscal 2025, un crecimiento de 11% interanual, a pesar de la fuerte competencia de herramientas más baratas o gratuitas como Canva — consistente con una base de clientes profesionales que no migra fácilmente incluso cuando existen alternativas de menor costo.",
+      "weakening_factors": "Herramientas de IA generativa standalone y productos como Canva o Figma reducen la necesidad de dominar el flujo de trabajo completo de Adobe para tareas más simples, especialmente entre usuarios no profesionales o pequeñas empresas, donde el costo de cambio es mucho menor que en un estudio profesional grande.",
+      "source_name": "Hoja de datos de resultados FY2025 de Adobe (relaciones con inversionistas): https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/01215202/b44rt534qrag.pdf ; carta a accionistas FY2025: https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/adbe-2026-stockholder-letter.pdf",
+      "source_document_date": "2025-11-28",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "type": "scale",
+      "explanation": "Acrobat y el formato PDF son, de facto, el estándar mundial para compartir documentos de forma que se vean igual en cualquier dispositivo — eso le da a Adobe una posición dominante difícil de replicar porque el valor del formato depende de que todos (no solo los clientes de Adobe) lo puedan abrir. Cualquier alternativa de PDF tiene que competir contra una red de compatibilidad ya establecida en todo el mundo, no solo contra el producto de Adobe en sí.",
+      "evidence": "Document Cloud (Acrobat) es, junto con Creative Cloud, uno de los dos productos que componen el segmento Digital Media de $17,650 millones en FY2025 — Adobe no desglosa Acrobat por separado de Creative Cloud en sus resultados públicos, así que esta cifra combina ambos productos y no aísla el tamaño de Acrobat específicamente.",
+      "weakening_factors": "El estándar PDF en sí es abierto (no es propiedad exclusiva de Adobe desde hace años), y existen lectores/editores de PDF gratuitos o de bajo costo de otros proveedores — la ventaja de Adobe está más en el ecosistema de edición avanzada y firma electrónica que en el formato en sí.",
+      "source_name": "Hoja de datos de resultados FY2025 de Adobe: https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/01215202/b44rt534qrag.pdf",
+      "source_document_date": "2025-11-28",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "baja"
+    }
+  ],
+  "risks": [
+    {
+      "category": "tecnologia_disrupcion",
+      "fact_type": "interpretacion",
+      "explanation": "Herramientas de inteligencia artificial generativa (modelos que crean imágenes, video o diseño a partir de instrucciones de texto) y competidores como Canva permiten a usuarios no profesionales o pequeñas empresas lograr resultados aceptables sin dominar el ecosistema completo de Adobe. Esto amenaza principalmente el extremo más accesible del mercado (usuarios ocasionales, pequeñas empresas), donde el costo de cambio es menor, más que a los estudios profesionales grandes.",
+      "evidence": "Fuentes de analistas describen a Canva como una amenaza creciente: con aproximadamente 265 millones de usuarios activos mensuales y cerca de $4,000 millones de dólares en ingresos recurrentes anuales (ARR) creciendo alrededor de 43% interanual, según estimaciones de firmas de análisis de mercado (no cifras auditadas de Canva, que es una empresa privada). Las cifras de participación de mercado varían mucho según la fuente: una estimación da a Adobe Photoshop ~41% del mercado de software gráfico frente a ~12% de Canva; otra estimación más amplia sitúa a Adobe en más del 70% del mercado de software creativo y a Canva en apenas 4%.",
+      "watch_indicator": "Crecimiento de usuarios activos mensuales de Adobe Express (la respuesta de Adobe a Canva, que según reportes creció 3 veces interanual) frente al crecimiento reportado de Canva; cualquier desaceleración del crecimiento de ingresos de Digital Media en reportes trimestrales futuros.",
+      "uncertainty": "Canva es una empresa privada y sus cifras de usuarios/ingresos provienen de sus propios anuncios o de estimaciones de firmas de análisis, no de un reporte financiero auditado públicamente — igual que las estimaciones de participación de mercado, que difieren ampliamente entre fuentes según cómo definen 'software creativo'.",
+      "source_name": "Estimaciones de Sacra y SaaStr sobre Canva: https://sacra.com/research/canva-at-4b-arr-growing-43-yoy/ ; análisis de participación de mercado de software gráfico (fuentes secundarias, no auditadas)",
+      "source_document_date": "2026-02-01",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "category": "ejecucion_operativa",
+      "fact_type": "hecho",
+      "explanation": "Adobe tuvo un cambio de director ejecutivo muy reciente: Shantanu Narayen, CEO desde 2007, anunció en marzo de 2026 que dejaría el cargo una vez que se nombrara un sucesor; Adobe nombró a Anil Chakravarthy (hasta entonces a cargo del negocio de Experience Cloud) como su nuevo presidente y CEO el 3 de septiembre de 2026, con entrada en vigor el 1 de diciembre de 2026 — apenas dos días antes de la fecha de esta investigación. Narayen pasa a ser presidente ejecutivo de la junta directiva.",
+      "evidence": "El anuncio del cambio de liderazgo se hizo público el 3 de septiembre de 2026; medios especializados reportaron una caída en la acción de Adobe tras el anuncio. David Wadhwani, quien dirigía el negocio creativo (Creative Cloud), también dejó la compañía como parte de esta reorganización.",
+      "watch_indicator": "Cualquier cambio de estrategia, prioridades de producto o resultados trimestrales que Chakravarthy comunique en sus primeros reportes como CEO (su primer trimestre completo al mando sería el del primer trimestre del año fiscal 2026, que cierra en febrero de 2027).",
+      "uncertainty": "Un cambio de CEO tan reciente (2 días antes de esta investigación) significa que no existe todavía ningún resultado operativo bajo el nuevo liderazgo que se pueda evaluar — el efecto real de este cambio es, por definición, desconocido hoy.",
+      "source_name": "Adobe Newsroom, anuncio del nuevo CEO: https://news.adobe.com/news/2026/09/adobe-announces-anil-chakravarthy-to-become-president-and-ceo ; comunicado de transición de Narayen (Business Wire): https://www.businesswire.com/news/home/20260312777904/en/Shantanu-Narayen-Announces-Decision-to-Transition-as-Adobes-CEO-Once-Successor-is-Named",
+      "source_document_date": "2026-09-03",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    },
+    {
+      "category": "regulacion",
+      "fact_type": "hecho",
+      "explanation": "Adobe ya enfrentó una intervención regulatoria significativa en años recientes: su intento de comprar Figma (un competidor directo en diseño colaborativo) por $20,000 millones de dólares fue cancelado en diciembre de 2023 después de que reguladores de la Unión Europea y el Reino Unido indicaran que bloquearían la operación por reducir la competencia en el mercado de software de diseño de producto. Esto muestra que los reguladores de competencia están dispuestos a bloquear adquisiciones de Adobe que consoliden el mercado de software creativo, lo que limita su capacidad de crecer comprando competidores directos en el futuro.",
+      "evidence": "Adobe pagó a Figma una comisión de terminación de $1,000 millones de dólares acordada contractualmente para el caso de no obtener las aprobaciones regulatorias necesarias. La autoridad de competencia del Reino Unido (CMA) había señalado en sus conclusiones preliminares que la fusión 'eliminaría la competencia entre dos competidores principales'; la Comisión Europea advirtió que la operación 'podría reducir la competencia en los mercados globales de software de diseño de producto interactivo'.",
+      "watch_indicator": "Cualquier intento futuro de Adobe de adquirir un competidor directo de tamaño relevante en diseño o creatividad, y la reacción de reguladores de competencia en EE.UU., UE o Reino Unido.",
+      "uncertainty": "Este episodio ya ocurrió (2023) y no es una proyección — el riesgo hacia adelante es si este precedente regulatorio se repite con futuras adquisiciones, lo cual no se puede saber de antemano.",
+      "source_name": "Bloomberg: https://www.bloomberg.com/news/articles/2023-12-18/adobe-and-figma-terminate-20-billion-deal-after-regulator-clash ; comunicado conjunto Adobe/Figma: https://news.adobe.com/news/news-details/2023/adobe-and-figma-mutually-agree-to-terminate-merger-agreement",
+      "source_document_date": "2023-12-18",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    },
+    {
+      "category": "competencia",
+      "fact_type": "interpretacion",
+      "explanation": "Dentro del segmento empresarial (Digital Experience, $5,860 millones en FY2025), Adobe compite por presupuestos de marketing corporativo contra plataformas de otros proveedores grandes de software empresarial. Este segmento creció 9% interanual en FY2025, más lento que el crecimiento de 11% del segmento Digital Media, lo que sugiere una competencia relativamente más intensa o un mercado con menor expansión en este frente, aunque esta investigación no identificó una cifra verificable de participación de mercado específica en software de experiencia del cliente.",
+      "evidence": "Cifras de crecimiento por segmento tomadas de la hoja de datos de resultados FY2025 y la carta a accionistas de Adobe.",
+      "watch_indicator": "Tasa de crecimiento trimestral de Digital Experience en reportes futuros, comparada con la de Digital Media.",
+      "uncertainty": "Un crecimiento más lento en un segmento no necesariamente indica pérdida de participación de mercado — también puede reflejar que el mercado de software de experiencia del cliente en su conjunto crece más lento que el de software creativo.",
+      "source_name": "Hoja de datos de resultados FY2025 de Adobe: https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/01215202/b44rt534qrag.pdf",
+      "source_document_date": "2025-11-28",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    }
+  ],
+  "sells_summary": "Adobe vende software por suscripción: Creative Cloud (Photoshop, Illustrator, Premiere) para diseñadores y creadores de contenido, Document Cloud (Acrobat/PDF) para manejo de documentos, y Experience Cloud, un conjunto de herramientas para que grandes empresas gestionen marketing y análisis de clientes.",
+  "customers_summary": "Diseñadores, fotógrafos, editores de video y estudios creativos (Creative Cloud); prácticamente cualquier persona u organización que necesite crear, leer o firmar documentos PDF (Document Cloud); y equipos de marketing de grandes empresas (Experience Cloud).",
+  "moat_summary": "El valor de Adobe está en lo difícil que es para un profesional cambiarse de sus herramientas: años de archivos, flujos de trabajo y capacitación de equipo construidos alrededor de formatos propios como el .psd de Photoshop hacen costoso migrar a otra plataforma, incluso cuando existen alternativas más baratas como Canva. Acrobat y el formato PDF, por su parte, se benefician de ser un estándar mundial de facto para compartir documentos, aunque el formato PDF en sí ya no es exclusivo de Adobe."
+}

@@ -1,0 +1,82 @@
+{
+  "ticker": "DIS",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "business_model_summary": "Disney gana dinero en tres negocios distintos, reportados como segmentos separados desde su reorganización reciente. (1) Entertainment: estudios de cine (Marvel, Star Wars, Pixar, Walt Disney Animation), televisión general y, sobre todo, streaming (Disney+ y Hulu) — este último pasó de perder dinero a generar utilidad operativa positiva en los últimos años. (2) Sports: ESPN en televisión abierta/cable y su app de streaming ESPN, más contenido deportivo en ABC. (3) Experiences: parques temáticos, resorts, cruceros (Disney Cruise Line) y venta de mercancía/licencias de sus personajes. En el año fiscal 2025 (cerrado el 27 de septiembre de 2025), Disney reportó ingresos totales de aproximadamente $94,400 millones: Entertainment generó $42,500 millones, Sports $17,700 millones y Experiences $36,200 millones (estas tres cifras de segmento no suman exactamente el total reportado por eliminaciones entre segmentos, algo normal en una empresa con este tipo de estructura — no verifiqué la conciliación exacta línea por línea).",
+  "moat": [
+    {
+      "type": "brand",
+      "explanation": "Disney es dueña, no solo licenciataria, de un catálogo de personajes y franquicias (Marvel, Star Wars, Pixar, los clásicos de Disney Animation) que ningún competidor puede replicar comprando otra cosa — tendría que comprar esas mismas marcas. Esa propiedad le permite reutilizar el mismo personaje en película, serie de streaming, parque temático, crucero y mercancía, multiplicando el valor de cada producción original.",
+      "evidence": "El comunicado de resultados del cuarto trimestre fiscal 2025 (27-sep-2025) reporta que Direct-to-Consumer (streaming, principalmente Disney+ y Hulu) pasó de una pérdida operativa anual de aproximadamente $4,000 millones hace tres años a una utilidad operativa trimestral de $352 millones en el cuarto trimestre fiscal 2025 (+$99 millones interanual) — una mejora que la propia administración atribuye en buena parte a la fuerza del catálogo de contenido para atraer y retener suscriptores sin depender solo de adquirir licencias externas.",
+      "weakening_factors": "El catálogo de IP no es ventaja sostenible si Disney deja de producir contenido nuevo exitoso — las franquicias envejecen y dependen de renovación constante. Competidores como Netflix y Warner Bros. Discovery también poseen catálogos propios relevantes (aunque menos integrados verticalmente con parques/cruceros).",
+      "source_name": "Comunicado de resultados del cuarto trimestre y año fiscal 2025 de Disney (BusinessWire/SEC, 13-nov-2025): https://sec.gov/Archives/edgar/data/1744489/000174448925000154/fy2025_q4xprxex991.htm",
+      "source_document_date": "2025-11-13",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    },
+    {
+      "type": "scale",
+      "explanation": "Construir y operar parques temáticos, resorts y una flota de cruceros a la escala de Disney requiere una inversión de capital de muchos años que muy pocas empresas en el mundo pueden igualar — esto crea una barrera de entrada real frente a cualquier competidor que quisiera replicar el modelo de 'destino vacacional integral' de Disney desde cero.",
+      "evidence": "Cobertura de prensa especializada (no un filing primario) describe un compromiso de inversión de aproximadamente $60,000 millones de dólares en Experiences a lo largo de la próxima década, incluyendo la expansión de la flota de cruceros de 8 a más barcos (Disney Destiny, Disney Adventure, y más planeados después de fiscal 2026) y un nuevo resort en Abu Dhabi operado bajo licencia con el socio emiratí Miral.",
+      "weakening_factors": "Una inversión de esta magnitud también concentra riesgo: cualquier desaceleración del gasto de consumidores en viajes/vacaciones afecta directamente a Experiences, y los costos de preapertura y mantenimiento de la nueva flota de cruceros presionarán márgenes en el corto plazo según la propia administración.",
+      "source_name": "Cobertura secundaria sobre el plan de inversión de Disney Experiences, fechada agosto de 2026 (no verificado contra el 10-K línea por línea): https://hospitality-on.com/en/investors/parks-and-resorts-disney-accelerates-its-60-billion-plan-after-record-quarter ; flota de cruceros: https://www.cruisemapper.com/news/16065-disney-expands-global-experiences-strategy",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    }
+  ],
+  "risks": [
+    {
+      "category": "tecnologia_disrupcion",
+      "fact_type": "hecho",
+      "explanation": "La televisión lineal por cable/satélite (ESPN, ABC y otras redes de Disney) sigue perdiendo audiencia frente al streaming, lo que reduce los ingresos publicitarios y de cuotas de distribución que ese negocio genera. La propia Disney reconoció en su reporte del cuarto trimestre fiscal 2025 que la utilidad operativa de Domestic Linear Networks fue más débil por menor publicidad, ligada a audiencia en declive y menor gasto publicitario político.",
+      "evidence": "El comunicado de resultados Q4 FY2025 atribuye explícitamente la debilidad de Domestic Linear Networks a 'lower advertising revenue' vinculada a audiencia decreciente, con un impacto adverso adicional de $40 millones por menor publicidad política frente al mismo trimestre del año anterior.",
+      "watch_indicator": "La tendencia de ingresos y utilidad operativa de Domestic Linear Networks en los próximos trimestres, y si el crecimiento de Direct-to-Consumer sigue compensando esa caída.",
+      "uncertainty": "No hay forma de saber hoy si el ritmo de declive lineal se acelerará, se estabilizará, o si la rentabilidad de streaming seguirá creciendo lo suficientemente rápido para compensarlo por completo en el futuro.",
+      "source_name": "Comunicado de resultados del cuarto trimestre y año fiscal 2025 de Disney (BusinessWire/SEC, 13-nov-2025): https://sec.gov/Archives/edgar/data/1744489/000174448925000154/fy2025_q4xprxex991.htm",
+      "source_document_date": "2025-11-13",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    },
+    {
+      "category": "deuda_liquidez",
+      "fact_type": "hecho",
+      "explanation": "Disney mantiene un nivel de deuda considerable, aunque en descenso. El 10-K del año fiscal 2025 reporta endeudamiento total de $42,026 millones de dólares (de los cuales $6,711 millones son porción corriente y $35,315 millones de largo plazo), frente a $45,815 millones un año antes — una reducción, pero sigue siendo una cifra material frente a activos totales de $197,514 millones reportados en la misma fecha.",
+      "evidence": "Cifras tomadas directamente de la tabla de endeudamiento y el balance general del 10-K de Disney para el año fiscal cerrado el 27-sep-2025, verificadas contra el texto de la sección de deuda.",
+      "watch_indicator": "La trayectoria del endeudamiento total en los próximos reportes trimestrales y anuales, especialmente si la meta de recompras de $7,000 millones anunciada para fiscal 2026 se financia con más deuda en vez de flujo de caja operativo.",
+      "uncertainty": "Un nivel de deuda en descenso no garantiza que la tendencia continúe, sobre todo con un plan de inversión de capital de $60,000 millones en Experiences a lo largo de la década y recompras de acciones en aumento.",
+      "source_name": "Walt Disney Co — Form 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1744489/000174448925000155/dis-20250927.htm",
+      "source_document_date": "2025-09-27",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    },
+    {
+      "category": "competencia",
+      "fact_type": "interpretacion",
+      "explanation": "En streaming de entretenimiento general, Netflix mantiene la mayor base de suscriptores reportada y el liderazgo más amplio en rentabilidad entre las plataformas comparadas. Disney+/Hulu/ESPN+ combinados ocupan el segundo lugar por suscriptores, pero la comparación de rentabilidad pura por suscriptor no está confirmada con una cifra directa en esta investigación.",
+      "evidence": "Según cobertura de TheWrap de agosto de 2026, Netflix reportó 325 millones de suscriptores frente a 219.8 millones de Disney+/Hulu/ESPN+ combinados; datos de JustWatch sobre participación de tiempo de visualización (Q3 2026) ubican a Netflix en 19%, Amazon Prime Video en 17%, Disney+ en 14% y Hulu en 13% por separado.",
+      "watch_indicator": "Resultados trimestrales de rentabilidad de Direct-to-Consumer de Disney frente a los de Netflix; evolución de la fusión pendiente entre Warner Bros. Discovery (HBO Max) y Paramount+, que podría reconfigurar el número de grandes competidores.",
+      "uncertainty": "Netflix, Disney y Warner Bros. Discovery dejaron de reportar suscriptores de forma trimestral consistente, por lo que estas cifras son las últimas divulgadas, no necesariamente las actuales al momento de esta investigación (diciembre de 2026).",
+      "source_name": "TheWrap, comparativo de streamers, fechado agosto de 2026: https://www.thewrap.com/industry-news/business/netflix-disney-warner-bros-paramount-subscribers-revenue-profits-august-2026/ ; JustWatch vía MacTech (Q3 2026): https://www.mactech.com/2026/10/06/justwatch-hulu-climbs-to-13-market-share-as-apple-tv-posts-strongest-annual-growth-justwatch-reports/amp/",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "category": "ejecucion_operativa",
+      "fact_type": "escenario_hipotetico",
+      "explanation": "Disney está en transición de CEO: Josh D'Amaro, hasta ahora presidente de Disney Experiences (parques y cruceros), sucede a Bob Iger como director ejecutivo de toda la compañía a partir del 18 de marzo de 2026, según el anuncio de la junta directiva de febrero de 2026. Es la primera vez que un ejecutivo con trayectoria centrada en Experiences asume el liderazgo de los tres segmentos (incluyendo estudios de cine, streaming y ESPN), un alcance distinto al de su rol anterior.",
+      "evidence": "Múltiples coberturas de prensa (NBC News, Yahoo Finance, The Motley Fool) describen el nombramiento anunciado el 3 de febrero de 2026, efectivo en la junta anual del 18 de marzo de 2026; Iger permanecería como asesor senior y miembro del consejo hasta su retiro formal el 31 de diciembre de 2026. No encontré en esta investigación una fuente posterior a marzo de 2026 que confirme directamente que la transición ya se completó en la fecha prevista.",
+      "watch_indicator": "Comunicados de resultados y presentaciones a inversionistas posteriores a marzo de 2026 firmados por D'Amaro como CEO, y cualquier cambio de estrategia en estudios/streaming/ESPN bajo su liderazgo.",
+      "uncertainty": "No hay forma de saber hoy cómo se desempeñará D'Amaro liderando negocios (streaming, estudios, deportes) fuera de su área de experiencia directa previa (parques); esto es, por diseño, un escenario a futuro, no un hecho ya observado.",
+      "source_name": "NBC News (3-feb-2026): https://www.nbcnews.com/business/media/disney-names-parks-chief-josh-damaro-ceo-rcna252573 ; The Motley Fool (3-feb-2026): https://www.fool.com/investing/2026/02/03/disney-ceo-bob-iger-to-retire-parks-chief-josh-dam",
+      "source_document_date": "2026-02-03",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    }
+  ],
+  "sells_summary": "Disney vende entretenimiento en tres negocios: contenido (películas, series y streaming vía Disney+/Hulu), parques temáticos, resorts, cruceros y mercancía con sus marcas, y deportes (ESPN en TV abierta/cable y su app de streaming).",
+  "customers_summary": "Suscriptores de streaming, espectadores de TV, visitantes de parques y cruceros, y anunciantes que pagan por espacios publicitarios en sus canales y en ESPN.",
+  "moat_summary": "Disney es dueña (no solo licenciataria) de un catálogo de personajes y franquicias que reutiliza en cine, streaming, parques y mercancía, multiplicando el valor de cada producción — algo que un competidor no puede copiar sin comprar esas mismas marcas. A esto se suma una escala de inversión en parques, resorts y cruceros (compromiso reportado de ~$60,000 millones en la próxima década) que muy pocas empresas en el mundo pueden igualar."
+}

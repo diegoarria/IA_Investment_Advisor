@@ -1,0 +1,61 @@
+{
+  "ticker": "NKE",
+  "ceo": {
+    "name": "Elliott Hill",
+    "role_explanation": "Elliott Hill dirige Nike y coordina sus decisiones comerciales más importantes — relación con tiendas que revenden productos Nike (wholesale), estrategia de tiendas propias y digital (NIKE Direct), y la respuesta a la caída de participación de mercado frente a Adidas y marcas más pequeñas. Es un veterano de la empresa que regresó a dirigirla tras haberse retirado previamente de Nike.",
+    "since": "14 de octubre de 2024 (Presidente y CEO) — veterano de Nike que regresó tras su retiro previo de la empresa",
+    "source_name": "Comunicado de Nike anunciando el regreso de Elliott Hill (BusinessWire, 19 de septiembre de 2024, efectivo 14 de octubre de 2024): https://www.businesswire.com/news/home/20240919388699/en/NIKE-Inc.-Board-of-Directors-Announces-Long-Time-Nike-Veteran-Elliott-Hill-to-Return-as-President-and-Chief-Executive-Officer-John-Donahoe-to-Retire-from-Nike",
+    "source_document_date": "2024-09-19",
+    "source_accessed_at": "2026-12-03",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año fiscal terminado 31-may-2025)",
+    "dividends_paid": 2300000000,
+    "note": "Según el comunicado de resultados del año fiscal 2025, Nike retornó aproximadamente $5,300 millones de dólares a sus accionistas, incluyendo $2,300 millones en dividendos (+6% interanual). El comunicado no desglosa por separado la cifra exacta de recompras de acciones dentro de ese total de $5,300 millones en esta investigación — queda pendiente de verificación contra el 10-K completo o el estado de flujo de efectivo.",
+    "source_name": "NIKE, Inc. Reports Fiscal 2025 Fourth Quarter and Full Year Results (BusinessWire): https://www.businesswire.com/news/home/20250626256960/en/nike-inc.-reports-fiscal-2025-fourth-quarter-and-full-year-results",
+    "source_document_date": "2025-06-26",
+    "source_accessed_at": "2026-12-03",
+    "confidence": "media"
+  },
+  "decisions": [
+    {
+      "decision": "Revertir parte de la estrategia de su predecesor (John Donahoe), que había empujado fuerte hacia la venta directa al consumidor (NIKE Direct) a costa de las relaciones con tiendas que revenden Nike (wholesale) — Hill se comprometió públicamente a 'dejar de competir contra sus propios socios wholesale' y reposicionar NIKE Direct como un canal 'premium', no de crecimiento agresivo.",
+      "outcome": "En el cuarto trimestre del año fiscal 2025, los ingresos de wholesale subieron 4% a $6,600 millones (señal de que la reparación de relaciones está dando resultado en ese canal), mientras NIKE Direct cayó 7% (ventas digitales -12%, tiendas propias -7%) — es decir, la estrategia está funcionando según lo planeado (wholesale se recupera, Direct se reduce deliberadamente), pero el resultado consolidado de ingresos y utilidad de la empresa sigue cayendo en el corto plazo.",
+      "uncertainty": "No hay certeza todavía de si este reequilibrio producirá, como promete el CFO Matthew Friend, un negocio 'más pequeño pero más saludable y rentable' en el mediano plazo, o si la caída de ingresos consolidados continuará más tiempo del esperado.",
+      "source_name": "Fortune, cobertura de resultados fiscales de Nike: https://fortune.com/article/nike-ceo-veteran-elliott-hill-turnaround-growth/ ; NIKE, Inc. Reports Fiscal 2025 Fourth Quarter and Full Year Results (BusinessWire)",
+      "source_document_date": "2025-06-26",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    }
+  ],
+  "incentive_alignment": {
+    "last_confirmed_total_compensation": {
+      "fiscal_year": "2025",
+      "amount_usd": 26018068,
+      "bonus_usd": 4000000,
+      "stock_awards_usd": 14900000,
+      "option_awards_usd": 5800000,
+      "all_other_compensation_usd": 346000,
+      "note": "El bono de $4,000,000 se describe en las notas del proxy como un pago de bienvenida en efectivo ('sign-on') ligado a su nombramiento como Presidente y CEO en octubre de 2024, no una bonificación recurrente por desempeño anual. Las cifras de stock_awards y option_awards son aproximadas (redondeadas a la centena de miles), tomadas de un resumen de la tabla de compensación del proxy, no re-verificadas línea por línea contra el documento PDF completo.",
+      "source_name": "NIKE, Inc. Proxy Statement 2025 (DEF 14A, SEC EDGAR): https://www.sec.gov/Archives/edgar/data/320187/000032018725000048/nikecourtesypdf2025.pdf",
+      "source_document_date": "2025-07-25",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    },
+    "pay_ratio": {
+      "ceo_to_median_employee": "no se pudo confirmar en esta investigación contra el texto del proxy",
+      "median_employee_pay_usd": null,
+      "source_name": "No verificado directamente — una fuente de terceros (Salary.com) reporta una cifra de 545:1 con un monto de CEO que no coincide con la tabla de compensación del proxy, por lo que se trata como no confiable y se omite.",
+      "confidence": "baja"
+    },
+    "direct_ownership": null,
+    "direct_ownership_note": "No se pudo confirmar en esta investigación la tenencia accionaria directa de Elliott Hill vía un Formulario 4 específico — queda pendiente de verificación, no se presenta como dato.",
+    "compensation_2025_verified": false
+  },
+  "watch": [
+    "Si la recuperación de ingresos wholesale (+4% en el cuarto trimestre del año fiscal 2025) se mantiene en los próximos trimestres, y si la caída de NIKE Direct se estabiliza en el nivel 'más pequeño pero más rentable' que promete la administración.",
+    "El desempeño de Gran China, que cayó aproximadamente 10% en el primer trimestre del año fiscal 2026 y es la región que más arrastra el resultado consolidado.",
+    "Si Nike recupera participación de mercado global de calzado deportivo (cayó a 22.9% en 2025, tercer año consecutivo de caída) frente a Adidas y marcas más pequeñas como On Running y Hoka."
+  ]
+}

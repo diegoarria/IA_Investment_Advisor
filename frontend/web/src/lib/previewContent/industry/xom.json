@@ -1,0 +1,57 @@
+{
+  "ticker": "XOM",
+  "competitors": [
+    {
+      "segment": "Petroleras integradas globales (exploración, producción, refinación y química)",
+      "rivals": ["Chevron", "Shell", "BP", "TotalEnergies"],
+      "note": "Chevron es el rival más directamente comparable en escala dentro de EE.UU. — ambas compiten de forma muy visible por liderazgo de producción en la Cuenca Pérmica. Shell, BP y TotalEnergies son petroleras integradas de tamaño global similar con sede fuera de EE.UU.",
+      "source_name": "Fortune, 'Forced frenemies, Exxon and Chevron take diverging paths as leaders of the booming Permian' (1 de agosto de 2025): https://fortune.com/2025/08/01/forced-frenemies-exxon-chevron-diverging-paths-booming-permian/",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Cuenca Pérmica (EE.UU.), producción de petróleo y gas de esquisto",
+        "finding": "La Cuenca Pérmica representa casi la mitad de la producción total de petróleo crudo de EE.UU., y tanto ExxonMobil como Chevron siguen aumentando su producción ahí pese a un exceso de oferta global reportado en 2025, mientras el crecimiento general del esquisto estadounidense se desacelera.",
+        "figure_note": "La producción total de crudo de EE.UU. alcanzó un récord de 13.4 millones de barriles por día (según Fortune, citando datos de la industria); la Cuenca Pérmica representa 'casi la mitad' de esa cifra, sin un porcentaje exacto confirmado en esta investigación.",
+        "source_document_date": "2025-10-31",
+        "source_accessed_at": "2026-12-03",
+        "confidence": "media"
+      }
+    ],
+    "distinction_note": "Que ExxonMobil siga aumentando su producción física no es lo mismo que su utilidad crezca — en 2025 la producción fue récord pero la utilidad bajó frente a 2024, porque el precio del petróleo y los márgenes químicos fueron más débiles. Esta investigación no encontró una cifra oficial y verificable de la participación de mercado específica de ExxonMobil dentro de la Cuenca Pérmica frente a Chevron u otros operadores."
+  },
+  "competitive_strength": [
+    {
+      "rival": "Chevron",
+      "evidence": "Chevron alcanzó su meta de 2025 de 1 millón de barriles diarios en la Cuenca Pérmica durante el segundo trimestre, con una producción de 1.06 millones de barriles diarios en el tercer trimestre de 2025 — frente al récord de ExxonMobil de 1.7 millones de barriles equivalentes de petróleo por día en el mismo período (una cifra no directamente comparable en su totalidad, ya que incluye gas natural además de petróleo).",
+      "caveat": "Chevron ha optado deliberadamente por frenar su expansión de capital en la Cuenca Pérmica para priorizar generación de caja, mientras ExxonMobil sigue invirtiendo para crecer — son estrategias distintas, no necesariamente una señal de que una empresa esté 'ganando' a la otra en términos financieros generales.",
+      "source_name": "Argus Media, 'ExxonMobil speeds up in Permian as Chevron taps brakes': https://www.argusmedia.com/en/news-and-insights/latest-market-news/2719844-exxonmobil-speeds-up-in-permian-as-chevron-taps-brakes",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Exceso de oferta global de petróleo reportado en 2025, con las grandes petroleras (ExxonMobil, Chevron, Shell) aumentando producción pese a ese exceso, mientras el crecimiento del esquisto estadounidense se desacelera y la OPEP+ sigue siendo un factor determinante del precio.",
+      "what_it_means": "Un exceso de oferta sostenido tiende a presionar el precio del petróleo hacia abajo, lo cual afecta directamente la utilidad de ExxonMobil en su segmento Upstream (el más sensible al precio del commodity), independientemente de cuánto suba su propia producción física.",
+      "effect_on_company": "La utilidad neta de ExxonMobil ya bajó en 2025 ($28,844 millones frente a $33,680 millones en 2024) en un contexto de precios de crudo más débiles — consistente con este riesgo, aunque esta investigación no aisló qué parte de esa caída se debe específicamente al exceso de oferta global frente a otros factores (menores márgenes químicos, mayor depreciación).",
+      "is_prediction": false,
+      "source_name": "Fortune, 'Exxon, Chevron, Shell oil production global supply glut exploration OPEC output' (31 de octubre de 2025): https://fortune.com/2025/10/31/exxon-chevron-shell-oil-production-global-supply-glut-exploration-opec-output/ ; ExxonMobil Announces 2025 Results (30 de enero de 2026)",
+      "confidence": "media"
+    },
+    {
+      "change": "Transición energética de largo plazo hacia vehículos eléctricos y fuentes renovables, que podría reducir gradualmente la demanda de combustibles fósiles.",
+      "what_it_means": "Este es un riesgo estructural de varios años/décadas para la demanda del producto principal de ExxonMobil (petróleo y gas), no un efecto inmediato visible en los resultados de 2025.",
+      "effect_on_company": "No se encontró en esta investigación una cifra propia de ExxonMobil que cuantifique el efecto actual de la transición energética en su demanda o ingresos — queda pendiente de verificación.",
+      "is_prediction": true,
+      "source_name": "No verificado — pendiente",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "Si el exceso de oferta global de petróleo reportado en 2025 se mantiene, se profundiza o se revierte en los próximos trimestres.",
+    "El contraste de estrategia entre ExxonMobil (seguir invirtiendo para crecer en la Cuenca Pérmica) y Chevron (frenar capex para priorizar caja) y cuál genera mejor retorno en los próximos años.",
+    "Decisiones de producción de la OPEP+ y su efecto sobre el precio internacional del petróleo."
+  ]
+}

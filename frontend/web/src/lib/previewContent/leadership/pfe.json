@@ -1,0 +1,68 @@
+{
+  "ticker": "PFE",
+  "ceo": {
+    "name": "Albert Bourla",
+    "role_explanation": "Albert Bourla es presidente del consejo (Chairman) y director ejecutivo (CEO) de Pfizer — coordina las decisiones más importantes de la empresa: qué medicamentos priorizar en investigación, qué empresas comprar (como Seagen en 2023) y cómo responder a la pérdida de patentes de productos grandes como Eliquis.",
+    "since": "Enero de 2019 (CEO); veterinario de formación, lleva en Pfizer desde 1993 (empezó en la división de salud animal) y fue director de operaciones (COO) antes de ser CEO",
+    "source_name": "Página de liderazgo de Pfizer: https://www.pfizer.com/people/leadership/BOARD-OF-DIRECTORS/dr-albert_bourla ; Wikipedia (resumen biográfico verificable): https://en.wikipedia.org/wiki/Albert_Bourla",
+    "source_document_date": "2026-01-01",
+    "source_accessed_at": "2026-12-03",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año calendario terminado 31-dic-2025)",
+    "operating_cash_flow": 11704000000,
+    "operating_cash_flow_prior_year": 12744000000,
+    "dividends_paid": 9771000000,
+    "dividends_paid_prior_year": 9512000000,
+    "dividend_per_share": 1.72,
+    "buybacks": 0,
+    "buyback_authorization_remaining": 3300000000,
+    "buyback_authorization_as_of": "2026-02-03",
+    "note": "Pfizer no recompró acciones en 2025 y su guía para 2026 tampoco anticipa recompras, priorizando el pago de dividendos (que sí aumentó de $9,512M a $9,771M) mientras financia adquisiciones de I+D (como Seagen en años anteriores). No se pudo confirmar en esta investigación la cifra exacta de gasto de capital (capex) del año fiscal 2025 contra el propio estado de flujo de efectivo del 10-K — queda pendiente de verificación.",
+    "source_name": "Pfizer Reports Solid Full-Year 2025 Results (comunicado de resultados): https://www.businesswire.com/news/home/20260203145333/en/",
+    "source_document_date": "2026-02-03",
+    "source_accessed_at": "2026-12-03",
+    "confidence": "alta"
+  },
+  "decisions": [
+    {
+      "decision": "No recomprar ninguna acción durante 2025 (ni anticipar recompras en la guía de 2026), mientras mantiene y aumenta el dividendo en efectivo y continúa gastando en adquisiciones de I+D para compensar la pérdida próxima de patentes de productos como Eliquis.",
+      "outcome": "El efectivo que normalmente se destinaría a recompras quedó disponible para otras prioridades (dividendo, deuda de adquisiciones previas como Seagen); la autorización de recompra de $3,300 millones permanece sin usar al 3 de febrero de 2026.",
+      "uncertainty": "No hay forma de confirmar hoy si Pfizer retomará las recompras en 2027 o más adelante, ni cuánto del flujo de caja futuro se destinará a nuevas adquisiciones versus retorno directo a accionistas.",
+      "source_name": "Pfizer Reports Solid Full-Year 2025 Results: https://www.businesswire.com/news/home/20260203145333/en/",
+      "source_document_date": "2026-02-03",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    }
+  ],
+  "incentive_alignment": {
+    "last_confirmed_total_compensation": {
+      "fiscal_year": "2025",
+      "amount_usd": 27600000,
+      "base_salary_usd": 1800000,
+      "stock_awards_usd": 9400000,
+      "option_awards_usd": 9000000,
+      "non_equity_incentive_usd": 5400000,
+      "other_compensation_usd": 1940000,
+      "pension_value_change_usd": 4000,
+      "note": "Cifras del total 2025 de Bourla según cobertura especializada (Fierce Pharma) sobre el proxy statement 2026 de Pfizer — no verificadas línea por línea contra la tabla resumen de compensación del propio documento DEF 14A en SEC EDGAR. 'Otra compensación' incluyó $610,650 en gastos de seguridad personal, un aumento frente a menos de $1 millón en 2024.",
+      "source_name": "Fierce Pharma, sobre el proxy 2026 de Pfizer: https://www.fiercepharma.com/pharma/pfizer-ceo-bourla-collects-275m-25-pay-after-spearheading-mfn-deal-metsera-buy ; proxy 2026 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/78003/000007800325000062/pfe-20250313.htm",
+      "source_document_date": "2026-03-01",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    "pay_ratio": null,
+    "pay_ratio_note": "No se pudo confirmar en esta investigación la razón de compensación CEO-a-empleado-mediano de Pfizer contra el propio proxy statement — queda pendiente de verificación.",
+    "direct_ownership": null,
+    "direct_ownership_note": "No se pudo confirmar en esta investigación la tenencia accionaria directa de Bourla vía un Formulario 4 específico — queda pendiente de verificación, no se presenta como dato.",
+    "say_on_pay_vote_2025": "54.7%",
+    "say_on_pay_note": "Según la carta del director independiente líder en el proxy 2026, el voto consultivo (say-on-pay) sobre la compensación 2025 recibió solo 54.7% de apoyo, más bajo que niveles históricos — una señal de que una porción material de accionistas no estuvo de acuerdo con el paquete de compensación de ese año.",
+    "compensation_2025_verified": false
+  },
+  "watch": [
+    "Si Pfizer retoma las recompras de acciones en 2026/2027 o mantiene la pausa mientras financia nuevas adquisiciones.",
+    "El resultado del bajo apoyo (54.7%) al voto de say-on-pay 2025 — si la compensación de Bourla cambia de estructura en respuesta.",
+    "Si los ~$80,000 millones invertidos en adquisiciones/licencias (Seagen y otras) empiezan a mostrarse en ingresos reportados de productos oncológicos antes de que Eliquis/Ibrance/Xtandi pierdan patente."
+  ]
+}

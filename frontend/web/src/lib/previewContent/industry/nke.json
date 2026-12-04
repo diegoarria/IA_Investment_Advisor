@@ -1,0 +1,64 @@
+{
+  "ticker": "NKE",
+  "competitors": [
+    {
+      "segment": "Calzado y ropa deportiva global",
+      "rivals": ["Adidas", "On Running", "Deckers Brands (Hoka)", "Puma", "Lululemon"],
+      "note": "Adidas es el rival directo de escala comparable más cercano a nivel global. On Running y Hoka (marca de Deckers) son retadores más pequeños pero de crecimiento rápido, especialmente en calzado para correr, ganando terreno frente a Nike en ese segmento específico.",
+      "source_name": "Euromonitor International vía Reuters, reportado por logos-pres.md: https://logos-pres.md/en/news/nike-loses-market-share-and-competitors-gain-ground/",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Calzado deportivo global",
+        "finding": "Nike sigue siendo la marca dominante en calzado deportivo global, pero su participación de mercado ha caído por tres años consecutivos mientras Adidas y marcas más pequeñas ganan terreno.",
+        "figure_note": "Según datos de Euromonitor International (vía Reuters), la participación de Nike cayó a 22.9% en 2025 (tercera caída anual consecutiva), mientras Adidas subió a 12.2% desde 11.7% en 2024. Es una estimación de una firma de investigación de mercado (Euromonitor), reportada por medios, no una cifra oficial de ninguna de las dos empresas.",
+        "source_document_date": "2026-05-05",
+        "source_accessed_at": "2026-12-03",
+        "confidence": "media"
+      }
+    ],
+    "distinction_note": "Que Nike pierda participación de mercado relativa no significa necesariamente que el mercado global de calzado deportivo se esté contrayendo en tamaño total — esta investigación no encontró una cifra confiable y fechada del crecimiento total del mercado en dólares para contrastar ambas cosas."
+  },
+  "competitive_strength": [
+    {
+      "rival": "Adidas",
+      "evidence": "Adidas ganó participación de mercado global en calzado deportivo (de 11.7% a 12.2% entre 2024 y 2025) en el mismo período en que Nike la perdió (de niveles más altos a 22.9%), según Euromonitor International vía Reuters.",
+      "caveat": "Nike mantiene una participación de mercado absoluta casi el doble que la de Adidas (22.9% vs 12.2%), por lo que sigue siendo el líder claro del sector — la tendencia de tres años es de erosión relativa, no de pérdida de liderazgo.",
+      "source_name": "Euromonitor International vía Reuters, reportado por logos-pres.md: https://logos-pres.md/en/news/nike-loses-market-share-and-competitors-gain-ground/",
+      "confidence": "media"
+    },
+    {
+      "rival": "On Running y Hoka (Deckers Brands)",
+      "evidence": "Cobertura periodística (Reuters, vía logos-pres.md) describe a On Running y a Hoka (marca de Deckers) como competidores que están tomando participación de mercado de los modelos clásicos de Nike, particularmente en el segmento de calzado para correr.",
+      "caveat": "No se encontró en esta investigación una cifra numérica específica y verificable de participación de mercado de On Running o Deckers/Hoka frente a Nike — la evidencia es cualitativa (cobertura de prensa), no una métrica cuantificada de fuente primaria.",
+      "source_name": "Reuters, reportado por logos-pres.md: https://logos-pres.md/en/news/nike-loses-market-share-and-competitors-gain-ground/",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La industria del calzado deportivo se ha fragmentado más: en vez de que uno o dos gigantes (Nike y Adidas) concentren casi toda la demanda, marcas especializadas más chicas (On Running, Hoka) han ganado relevancia real entre corredores y consumidores jóvenes.",
+      "what_it_means": "Nike ya no compite solo contra Adidas a escala global — ahora también enfrenta competidores más pequeños pero de crecimiento rápido en nichos específicos (correr, estilo de vida), que erosionan su participación de mercado total aunque sigan siendo mucho más chicos que Nike en escala absoluta.",
+      "effect_on_company": "La propia caída de participación de mercado de Nike por tres años consecutivos (a 22.9% en 2025) es, en parte, atribuida por la cobertura periodística consultada a este fenómeno de fragmentación, aunque esta investigación no encontró una cifra que aísle exactamente cuánta de esa pérdida proviene de Adidas específicamente frente a las marcas más chicas.",
+      "is_prediction": false,
+      "source_name": "Euromonitor International vía Reuters, reportado por logos-pres.md y Jing Daily: https://logos-pres.md/en/news/nike-loses-market-share-and-competitors-gain-ground/ ; https://jingdaily.com/intels/2026-05/06/nike-posts-3rd-annual-market-share-decline",
+      "confidence": "media"
+    },
+    {
+      "change": "La estrategia del propio sector hacia la venta directa al consumidor (DTC) —que varias marcas grandes, incluida Nike bajo su CEO anterior, adoptaron agresivamente en años recientes— está siendo cuestionada después de que esa apuesta, en el caso de Nike, 'fallara' según cobertura de Reuters y terminara dañando relaciones con las tiendas que revenden sus productos.",
+      "what_it_means": "Nike, bajo su CEO actual, está revirtiendo parte de esa estrategia — reparando relaciones wholesale y reposicionando su canal directo (NIKE Direct) como un espacio 'premium' en vez de un motor de crecimiento agresivo.",
+      "effect_on_company": "En el cuarto trimestre del año fiscal 2025, esto se tradujo en una recuperación de ingresos wholesale (+4%) junto con una caída deliberada de NIKE Direct (-7%) — un reequilibrio de canales, no necesariamente un crecimiento total mayor en el corto plazo.",
+      "is_prediction": true,
+      "source_name": "Fortune e Inc. (vía Reuters), cobertura de la estrategia de Elliott Hill: https://fortune.com/article/nike-ceo-veteran-elliott-hill-turnaround-growth/ ; https://www.inc.com/new-nike-ceo-may-seek-to-repair-retailer-ties.html",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si la participación de mercado global de Nike en calzado deportivo deja de caer (lleva tres años consecutivos de descenso según Euromonitor, hasta 22.9% en 2025).",
+    "El desempeño relativo de Adidas, On Running y Deckers/Hoka en próximos reportes trimestrales, como referencia de si la fragmentación del sector continúa.",
+    "Si la recuperación de wholesale de Nike (+4% en el cuarto trimestre del año fiscal 2025) se sostiene mientras NIKE Direct se reduce deliberadamente bajo la nueva estrategia del CEO Elliott Hill."
+  ]
+}

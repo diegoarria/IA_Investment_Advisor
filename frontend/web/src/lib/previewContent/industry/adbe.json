@@ -1,0 +1,71 @@
+{
+  "ticker": "ADBE",
+  "competitors": [
+    {
+      "segment": "Software creativo profesional (edición de imagen, ilustración, video)",
+      "rivals": ["Canva", "Figma", "herramientas de IA generativa standalone (ej. Midjourney)"],
+      "note": "Canva y Figma compiten principalmente por usuarios no profesionales, pequeñas empresas y equipos de diseño colaborativo con herramientas más simples y económicas; Adobe mantiene una posición dominante entre estudios y profesionales creativos grandes, donde el costo de cambio es mayor. Adobe intentó comprar Figma en 2022 por $20,000 millones de dólares, pero la operación se canceló en diciembre de 2023 por oposición regulatoria en la UE y el Reino Unido.",
+      "source_name": "Estimaciones de Sacra sobre Canva: https://sacra.com/research/canva-at-4b-arr-growing-43-yoy/ ; terminación de la adquisición de Figma (Bloomberg): https://www.bloomberg.com/news/articles/2023-12-18/adobe-and-figma-terminate-20-billion-deal-after-regulator-clash",
+      "confidence": "media"
+    },
+    {
+      "segment": "Software empresarial de marketing y experiencia del cliente",
+      "rivals": ["Salesforce", "Oracle (Oracle Advertising and CX)", "HubSpot"],
+      "note": "En el segmento Digital Experience ($5,860 millones en FY2025), Adobe compite contra otros grandes proveedores de software empresarial por presupuestos de marketing corporativo. Esta investigación no encontró una cifra oficial y verificable de participación de mercado de Adobe frente a estos competidores específicos en este segmento.",
+      "source_name": "Hoja de datos de resultados FY2025 de Adobe (segmentación de ingresos): https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/01215202/b44rt534qrag.pdf",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Software creativo y de diseño (Creative Cloud vs. Canva/Figma)",
+        "finding": "Las estimaciones de participación de mercado varían enormemente según la fuente y cómo definen 'software creativo' — no existe una cifra única y confiable para esta categoría.",
+        "figure_note": "Una estimación de software gráfico específicamente da a Adobe Photoshop ~41% y a Canva ~12%; otra estimación mucho más amplia de 'software creativo' en general da a Adobe más del 70% y a Canva solo 4%. Canva reporta (cifras propias, no auditadas) ~265 millones de usuarios activos mensuales y ~$4,000 millones de ARR (ingreso recurrente anual) creciendo ~43% interanual a inicios de 2026, frente al crecimiento de 11% del segmento Digital Media completo de Adobe en su año fiscal 2025.",
+        "source_document_date": "2026-02-01",
+        "source_accessed_at": "2026-12-03",
+        "confidence": "baja"
+      }
+    ],
+    "distinction_note": "Que Canva crezca más rápido en términos porcentuales no significa que esté ganando participación de mercado absoluta frente a Adobe — parte en una base de ingresos mucho menor ($4,000 millones de ARR estimado de Canva frente a $17,650 millones del segmento Digital Media de Adobe). Esta investigación no encontró una cifra confiable del tamaño total en dólares del mercado de software creativo combinado."
+  },
+  "competitive_strength": [
+    {
+      "rival": "Canva",
+      "evidence": "Canva reporta (cifras propias no auditadas, es una empresa privada) aproximadamente $4,000 millones de ARR creciendo ~43% interanual y ~265 millones de usuarios activos mensuales a inicios de 2026, frente a los $17,650 millones del segmento Digital Media completo de Adobe (Creative Cloud + Document Cloud) creciendo 11% en el año fiscal 2025.",
+      "caveat": "Canva crece más rápido en porcentaje pero desde una base de ingresos mucho menor; además compite principalmente en el extremo de usuarios no profesionales y pequeñas empresas, no directamente contra el núcleo de clientes profesionales grandes de Adobe. Adobe respondió con Adobe Express, cuyos usuarios activos mensuales reportadamente crecieron 3 veces interanual, aunque esta investigación no encontró una cifra base verificada para ese crecimiento.",
+      "source_name": "Estimaciones de Sacra y SaaStr sobre Canva: https://sacra.com/research/canva-at-4b-arr-growing-43-yoy/ ; hoja de datos de resultados FY2025 de Adobe",
+      "confidence": "media"
+    },
+    {
+      "rival": "Figma",
+      "evidence": "Adobe intentó adquirir Figma por $20,000 millones de dólares en 2022; la operación se canceló en diciembre de 2023 tras oposición de reguladores de competencia en la Unión Europea y el Reino Unido, que consideraron que la fusión eliminaría competencia directa entre los dos principales actores del diseño de producto colaborativo. Adobe pagó a Figma una comisión de terminación de $1,000 millones de dólares.",
+      "caveat": "El hecho de que reguladores bloquearan la fusión es, en sí mismo, una señal de que consideraron a Figma un competidor directo y relevante de Adobe en diseño de producto — no una confirmación de la participación de mercado relativa de cada uno.",
+      "source_name": "Bloomberg: https://www.bloomberg.com/news/articles/2023-12-18/adobe-and-figma-terminate-20-billion-deal-after-regulator-clash",
+      "confidence": "alta"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La inteligencia artificial generativa (herramientas que crean imágenes, video o diseño a partir de instrucciones de texto) está reduciendo la habilidad técnica necesaria para producir contenido visual aceptable, lo que abre la puerta a competidores más simples y económicos en el extremo más accesible del mercado.",
+      "what_it_means": "El modelo de Adobe depende de que sus clientes profesionales sigan necesitando control fino y flujos de trabajo avanzados que las herramientas de IA generativa standalone todavía no igualan del todo — pero esa brecha de capacidad podría reducirse con el tiempo según mejoren esas herramientas.",
+      "effect_on_company": "Adobe respondió integrando su propio modelo de IA generativa (Firefly) dentro de Creative Cloud y lanzando Adobe Express como producto más simple y económico, en un intento de capturar tanto al usuario profesional como al casual dentro de su propio ecosistema.",
+      "is_prediction": true,
+      "source_name": "Comentario de analistas (Simply Wall St) sobre la estrategia de IA de Adobe: https://simplywall.st/stocks/us/software/nasdaq-adbe/adobe/news/adobe-weighs-ai-threats-as-firefly-and-partnerships-shape-fu",
+      "confidence": "media"
+    },
+    {
+      "change": "Cambio reciente de liderazgo en Adobe: nuevo CEO (Anil Chakravarthy, desde el 1-dic-2026) con trayectoria en el negocio empresarial (Digital Experience) más que en el negocio creativo (Creative Cloud), que históricamente ha sido el corazón de la identidad de marca de Adobe.",
+      "what_it_means": "Un CEO con trasfondo empresarial podría priorizar el crecimiento del segmento Digital Experience o reorientar inversión hacia IA empresarial, en vez del negocio creativo tradicional — esto es una interpretación razonable del perfil del nuevo CEO, no un anuncio confirmado de estrategia.",
+      "effect_on_company": "Todavía no hay ningún resultado operativo ni comunicado de estrategia bajo la gestión de Chakravarthy (asumió el cargo apenas 2 días antes de esta investigación) que permita confirmar si este cambio de énfasis realmente ocurrirá.",
+      "is_prediction": true,
+      "source_name": "Adobe Newsroom: https://news.adobe.com/news/2026/09/adobe-announces-anil-chakravarthy-to-become-president-and-ceo",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "Si Adobe Express sigue ganando usuarios frente a Canva, y si Firefly (la IA generativa propia de Adobe) logra retener a clientes que de otro modo probarían herramientas de IA generativa externas.",
+    "Las prioridades de producto y estrategia que comunique el nuevo CEO Anil Chakravarthy en sus primeros reportes trimestrales.",
+    "Si Adobe intenta otra adquisición relevante de un competidor directo y cómo reaccionan los reguladores de competencia, dado el precedente de la cancelación de la compra de Figma."
+  ]
+}

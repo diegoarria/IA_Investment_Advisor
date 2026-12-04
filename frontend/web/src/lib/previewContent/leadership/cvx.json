@@ -1,0 +1,65 @@
+{
+  "ticker": "CVX",
+  "ceo": {
+    "name": "Michael K. Wirth",
+    "role_explanation": "Michael Wirth es presidente del consejo y director ejecutivo (Chairman & CEO) de Chevron — dirige las decisiones más importantes de la empresa, incluyendo dónde invertir en producción, cómo repartir el flujo de caja entre dividendos/recompras e inversión, y la estrategia detrás de la adquisición de Hess Corporation.",
+    "since": "febrero de 2018 (CEO); también presidente del consejo",
+    "source_name": "Proxy Statement (DEF 14A) de Chevron 2026, SEC EDGAR: https://www.sec.gov/Archives/edgar/data/93410/000119312526145617/d77994ddef14a.htm",
+    "source_document_date": "2026-04-07",
+    "source_accessed_at": "2026-12-03",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025",
+    "capex": 17300000000,
+    "capex_prior_year": 16400000000,
+    "buybacks": 12100000000,
+    "dividends_paid": 12800000000,
+    "dividend_per_share_quarterly": "$1.78 (nueva tasa declarada por el consejo, aumento de 4%, pagadera a partir del 10 de marzo de 2026)",
+    "total_shareholder_return_2025": 27100000000,
+    "hess_share_purchases_2025": 2200000000,
+    "note": "Chevron reportó haber retornado $27,100 millones de dólares a sus accionistas en 2025 (recompras de acciones + dividendos), además de $2,200 millones en compras de acciones de Hess Corporation a inicios de 2025 como parte del proceso de adquisición. El gasto de capital subió de $16,400 a $17,300 millones, atribuido en parte a los activos heredados de Hess y a inversión en soluciones de energía para centros de datos en EE.UU.",
+    "source_name": "Cobertura agregada de los resultados del cuarto trimestre 2025 de Chevron (WebSearch, sin un único comunicado de prensa primario verificado directamente — el comunicado original de Chevron no pudo ser accedido en esta investigación por restricciones de las páginas que lo alojan)",
+    "source_document_date": "2026-01-30",
+    "source_accessed_at": "2026-12-03",
+    "confidence": "media"
+  },
+  "decisions": [
+    {
+      "decision": "Aumentar el dividendo trimestral 4% (a $1.78 por acción) y elevar el gasto de capital a $17,300 millones en 2025 (frente a $16,400 millones en 2024), mientras se integran los activos de Hess Corporation y se invierte en infraestructura de energía para centros de datos.",
+      "outcome": "La producción total de Chevron subió 12% a un nivel récord en 2025, pero la utilidad neta cayó ~29.7% en el mismo año por la baja en el precio del petróleo — es decir, la empresa siguió invirtiendo y repartiendo capital pese a un entorno de precios más débil, apoyándose en el crecimiento de producción y no en el precio.",
+      "uncertainty": "No se verificó en esta investigación si el gasto adicional en centros de datos ya generó ingresos medibles, ni el desglose exacto de cuánto del aumento de capex corresponde específicamente a activos de Hess frente a otras inversiones.",
+      "source_name": "Cobertura agregada de resultados Q4 2025 de Chevron (WebSearch)",
+      "source_document_date": "2026-01-30",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    }
+  ],
+  "incentive_alignment": {
+    "last_confirmed_total_compensation": {
+      "fiscal_year": "2025",
+      "amount_usd": 26828240,
+      "base_salary_usd": 1900000,
+      "non_equity_incentive_usd": 3562500,
+      "note": "El total de $26,828,240 proviene directamente de la tabla de 'Pay versus Performance' (PvP) del proxy statement 2026 de Chevron, que reporta explícitamente el 'Summary Compensation Table total' del CEO para 2025 — verificado contra el texto de la tabla. El salario base ($1,900,000, sin cambio respecto a 2024) y el bono anual (CIP) ganado de $3,562,500 provienen de la sección de Compensation Discussion & Analysis del mismo documento. El desglose exacto de las columnas de la Tabla de Compensación Resumida propiamente dicha (otorgamiento de acciones, cambio en pensión, otra compensación) no se pudo leer directamente — el documento es muy extenso y la herramienta de lectura no alcanzó la página 67 donde está esa tabla específica.",
+      "source_name": "Chevron DEF 14A 2026 (SEC EDGAR, verificado directamente): https://www.sec.gov/Archives/edgar/data/93410/000119312526145617/d77994ddef14a.htm",
+      "source_document_date": "2026-04-07",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    },
+    "pay_ratio": {
+      "ceo_to_median_employee": "175 a 1 (no verificado directamente contra el proxy primario)",
+      "median_employee_pay_usd": 152970,
+      "source_name": "Salary.com, resumen del proxy 2025 de Chevron (fuente secundaria, no verificada línea por línea contra el documento primario): https://www.salary.com/research/executive-compensation/chevron-corp-executive-salary",
+      "confidence": "baja"
+    },
+    "direct_ownership": null,
+    "direct_ownership_note": "No se pudo confirmar en esta investigación la tenencia accionaria directa de Wirth vía un Formulario 4 específico — queda pendiente de verificación, no se presenta como dato.",
+    "compensation_2025_verified": true
+  },
+  "watch": [
+    "Si Chevron mantiene la producción de la cuenca Pérmica 'plana' según lo planeado hasta 2040, o si cambia esa estrategia.",
+    "El ritmo al que se reportan nuevas sinergias de la integración de Hess Corporation en los próximos trimestres.",
+    "Si la utilidad neta se recupera junto con el precio del petróleo, o si sigue cayendo pese al crecimiento de producción."
+  ]
+}

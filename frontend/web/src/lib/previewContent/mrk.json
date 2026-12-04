@@ -1,0 +1,82 @@
+{
+  "ticker": "MRK",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "business_model_summary": "Merck (conocida fuera de EE.UU. y Canadá como MSD) gana dinero principalmente de dos formas. La primera y, por mucho, la más grande es la venta de medicamentos de prescripción, dominada por un solo producto: Keytruda, un medicamento de inmuno-oncología (ayuda al propio sistema inmune del paciente a atacar células cancerígenas) que se usa en muchos tipos de cáncer. En el año fiscal 2025, Keytruda (incluyendo su nueva versión inyectable Keytruda Qlex) generó $31,680 millones de dólares de los $65,011 millones de ventas totales de la compañía — cerca de 49% de todo lo que vende Merck proviene de un solo medicamento. La segunda línea de negocio es vacunas, donde el producto más importante es Gardasil (vacuna contra el virus del papiloma humano, VPH). Merck también mantiene un negocio más pequeño de salud animal (medicamentos y vacunas para mascotas y ganado), que representó cerca del 10% de las ventas totales en 2025. En los tres casos, el negocio depende de patentes: mientras una patente protege un medicamento, Merck puede venderlo sin competencia directa de versiones genéricas o biosimilares más baratas; cuando esa protección vence, los ingresos de ese producto suelen caer con fuerza.",
+  "moat": [
+    {
+      "type": "patents",
+      "explanation": "La ventaja central de Merck hoy es la protección de patente de Keytruda, que le permite vender el medicamento sin competencia directa de versiones biosimilares (el equivalente genérico de un medicamento biológico) mientras esa protección sigue vigente. El propio director ejecutivo de Merck ha dicho públicamente que la compañía basa el horizonte de exclusividad de Keytruda en el vencimiento de su primera patente, en diciembre de 2028 — pero Merck ha añadido patentes adicionales sobre otros aspectos del medicamento (incluyendo una nueva versión inyectable, Keytruda Qlex, aprobada en septiembre de 2025) que, según una investigación periodística especializada, podrían extender alguna forma de protección más allá de esa fecha.",
+      "evidence": "Una investigación del Consorcio Internacional de Periodistas de Investigación (ICIJ) identificó 50 patentes estadounidenses activas en torno a Keytruda y concluyó que, en conjunto, podrían proteger distintos aspectos del medicamento hasta 2042. Keytruda Qlex (versión subcutánea/inyectable, aprobada en septiembre de 2025) tiene cobertura de patente reportada hasta 2041, según la misma cobertura periodística. Bloomberg Intelligence, citado en cobertura especializada, proyecta que la erosión más fuerte de ventas por competencia biosimilar llegaría hacia 2033, más tarde que el vencimiento de la patente original de 2028.",
+      "weakening_factors": "El vencimiento de la patente original (diciembre de 2028) sigue siendo la fecha que la propia administración de Merck usa como referencia pública — las patentes adicionales son una capa de protección menos probada legalmente que la patente original, y podrían ser impugnadas por competidores. Además, bajo la ley de reducción de inflación (IRA) de EE.UU., Keytruda entrará a un proceso de negociación de precios con Medicare, con precios negociados entrando en vigor en enero de 2028 — antes incluso del vencimiento de la patente original.",
+      "source_name": "ICIJ, investigación 'Keytruda evergreening patents': https://www.icij.org/investigations/cancer-calculus/keytruda-evergreening-patents-merck/ ; FiercePharma sobre el proceso IRA: https://www.fiercepharma.com/pharma/merck-expects-keytruda-fall-ira-price-cuts-2028 ; BioSpace sobre patentes adicionales y Keytruda Qlex: https://www.biospace.com/business/mercks-keytruda-likely-has-a-few-extra-years-of-dominance-with-billions-on-the-line",
+      "source_document_date": "2026-09-01",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "type": "scale",
+      "explanation": "Merck opera a una escala global en tres líneas de negocio distintas (medicamentos de prescripción, vacunas y salud animal), lo cual le da infraestructura de investigación clínica, manufactura y distribución regulatoria que una empresa farmacéutica más pequeña no puede igualar fácilmente — necesaria para llevar un medicamento nuevo desde el laboratorio hasta la aprobación regulatoria en decenas de países al mismo tiempo.",
+      "evidence": "Según el 10-K de Merck para el año fiscal 2025 (período cerrado el 31 de diciembre de 2025, presentado ante la SEC el 24 de febrero de 2026), las ventas totales de la compañía fueron de $65,011 millones de dólares, frente a $64,168 millones en 2024. El segmento de Salud Animal generó $6,400 millones de dólares en 2025 (+8% interanual), manteniéndose como un segmento reportable separado junto al de Farmacéutica.",
+      "weakening_factors": "La escala por sí sola no protege a Merck de la dependencia concentrada en un solo producto (Keytruda) para la mayor parte de su utilidad — una empresa más pequeña pero enfocada en un nicho específico podría, en teoría, competir de forma más ágil en ese nicho concreto.",
+      "source_name": "Merck 10-K FY2025 (sitio de relaciones con inversionistas de Merck): https://www.merck.com/wp-content/uploads/sites/124/2026/02/MRK-12.31.2025-10K-FINAL.pdf ; comunicado de resultados anuales 2025: https://www.businesswire.com/news/home/20260203933145/en/",
+      "source_document_date": "2025-12-31",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    }
+  ],
+  "risks": [
+    {
+      "category": "rentabilidad",
+      "fact_type": "hecho",
+      "explanation": "Casi la mitad de todas las ventas de Merck dependen de un solo medicamento, Keytruda, cuya protección de patente original vence en diciembre de 2028. Esta concentración es cada vez mayor, no menor: Keytruda pasó de representar ~42% de las ventas totales en 2023 a ~49% en 2025. Si la competencia de versiones biosimilares erosiona las ventas de Keytruda más rápido de lo que Merck puede reemplazar ese ingreso con otros productos, la utilidad de la compañía se vería afectada de forma material.",
+      "evidence": "Según el 10-K de Merck FY2025: ventas de Keytruda/Keytruda Qlex de $31,680 millones sobre $65,011 millones de ventas totales en 2025 (~48.7%), frente a $29,482 millones sobre $64,168 millones en 2024 (~45.9%) y $25,011 millones sobre $60,115 millones en 2023 (~41.6%). El propio director ejecutivo de Merck, Robert Davis, ha señalado públicamente el vencimiento de diciembre de 2028 de la patente original como el horizonte de referencia para la exclusividad del medicamento.",
+      "watch_indicator": "El porcentaje de ingresos totales que representa Keytruda en cada reporte trimestral/anual futuro; cualquier aprobación de un biosimilar de Keytruda en mercados grandes antes de lo esperado; el ritmo de crecimiento de otros productos del portafolio (vacunas, salud animal, pipeline de oncología) como posible reemplazo de ingresos.",
+      "uncertainty": "No es posible saber hoy con precisión cuánto ingreso perderá Merck por Keytruda ni cuándo exactamente — distintas fuentes especializadas dan horizontes distintos (2028 para la patente original, ~2033 para la erosión más fuerte según Bloomberg Intelligence) dependiendo de qué patentes secundarias resulten legalmente defendibles.",
+      "source_name": "Merck 10-K FY2025: https://www.merck.com/wp-content/uploads/sites/124/2026/02/MRK-12.31.2025-10K-FINAL.pdf ; BioSpace sobre el horizonte de patentes: https://www.biospace.com/business/mercks-keytruda-likely-has-a-few-extra-years-of-dominance-with-billions-on-the-line",
+      "source_document_date": "2025-12-31",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    },
+    {
+      "category": "regulacion",
+      "fact_type": "hecho",
+      "explanation": "Bajo la ley de reducción de inflación (Inflation Reduction Act, IRA) de EE.UU., Medicare puede negociar directamente el precio de ciertos medicamentos de alto gasto, y Keytruda ya entró a ese proceso de negociación. Los precios negociados bajo este mecanismo entran en vigor en enero de 2028, lo cual podría reducir el precio efectivo de Keytruda en el mercado de Medicare antes incluso de que venza su patente original.",
+      "evidence": "FiercePharma reporta, citando una presentación regulatoria reciente de Merck ante la SEC, que la compañía espera que Keytruda entre al proceso de fijación de precios de la IRA a partir de 2026, con precios negociados vigentes desde enero de 2028.",
+      "watch_indicator": "El precio negociado específico que Medicare anuncie para Keytruda cuando se publique, y si el gobierno de EE.UU. añade otros medicamentos relevantes de Merck a rondas futuras de negociación.",
+      "uncertainty": "La magnitud exacta de la reducción de precio bajo este mecanismo no se conoce hasta que el gobierno la publique formalmente; el efecto neto sobre la utilidad de Merck dependerá también de qué proporción de las ventas de Keytruda pasan por Medicare frente a seguros privados u otros países.",
+      "source_name": "FiercePharma: https://www.fiercepharma.com/pharma/merck-expects-keytruda-fall-ira-price-cuts-2028",
+      "source_document_date": "2026-01-01",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "category": "competencia",
+      "fact_type": "hecho",
+      "explanation": "El negocio de vacunas de Merck, en particular Gardasil (vacuna contra el VPH), ha mostrado una caída significativa de ventas impulsada principalmente por China, donde la débil demanda llevó a Merck a suspender temporalmente los envíos para que su socio de distribución local (Zhifei) redujera un inventario excesivo. Merck retiró la guía de largo plazo que había dado previamente de superar $11,000 millones de dólares en ventas de Gardasil para 2030.",
+      "evidence": "Según cobertura de Bloomberg, las ventas de Gardasil cayeron 39% interanual a $5,200 millones de dólares en 2025, con China como el mercado más débil. Reportes posteriores (Zacks/Nasdaq) indican que las ventas de Gardasil bajaron otro 22% en el primer trimestre de 2026 a $1,070 millones, con el mercado chino aún fuera de operación ese año, aunque un reporte más reciente de Zacks sobre el tercer trimestre de 2026 muestra una recuperación parcial a $1,990 millones (+14% interanual), impulsada por patrones de compra del sector público en EE.UU., no necesariamente por una recuperación en China.",
+      "watch_indicator": "Si Merck reanuda envíos normales de Gardasil a China y en qué volumen; la evolución de las ventas en Japón, también reportado como mercado débil; si la recuperación observada en el tercer trimestre de 2026 se sostiene en trimestres siguientes o fue un efecto puntual de calendario de compras.",
+      "uncertainty": "No está claro, a partir de esta investigación, si la debilidad de Gardasil en China es un problema temporal de inventario de un socio distribuidor o refleja una caída estructural más duradera de la demanda (por ejemplo, por competencia de vacunas VPH nacionales más baratas en China, mencionada en cobertura especializada pero no cuantificada de forma confiable aquí).",
+      "source_name": "Bloomberg: https://www.bloomberg.com/news/articles/2026-02-03/merck-s-full-year-forecast-misses-expectations-on-gardasil-woes ; Zacks (Q1 2026): https://www.nasdaq.com/articles/will-weak-gardasil-sales-continue-be-drag-mrks-top-line ; Zacks (Q3 2026 rebote): https://www.zacks.com/stock/news/3007121/will-keytruda-continue-to-aid-merck-s-top-line-in-q3-earnings",
+      "source_document_date": "2026-02-03",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "category": "ejecucion_operativa",
+      "fact_type": "interpretacion",
+      "explanation": "Merck depende de que su pipeline de investigación y desarrollo produzca nuevos medicamentos (en oncología y otras áreas) a un ritmo suficiente para compensar, con el tiempo, el eventual declive de ingresos de Keytruda. Esta es una interpretación sobre ejecución futura, no un hecho ya ocurrido: depende de si los ensayos clínicos en curso tienen éxito y de si los reguladores aprueban esos nuevos medicamentos a tiempo.",
+      "evidence": "Esta investigación no encontró, a través de las fuentes consultadas, una cifra confiable y verificable de cuánto ingreso proyectado representarían los medicamentos en desarrollo de Merck frente a la eventual caída de Keytruda — los comunicados de resultados de Merck mencionan el 'avance del pipeline' de forma cualitativa pero sin una cifra agregada verificada en esta búsqueda.",
+      "watch_indicator": "Aprobaciones regulatorias nuevas de medicamentos de Merck en fase avanzada de desarrollo; el porcentaje de ingresos no provenientes de Keytruda en cada reporte trimestral futuro.",
+      "uncertainty": "El éxito de un pipeline farmacéutico es inherentemente incierto — la mayoría de los medicamentos en desarrollo clínico nunca llegan a aprobarse, y esta entrada no cuantifica la probabilidad específica para los proyectos actuales de Merck.",
+      "source_name": "No se encontró una fuente específica y verificable para esta entrada — marcado explícitamente como interpretación, no como hecho con cifra de respaldo.",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-03",
+      "confidence": "baja"
+    }
+  ],
+  "sells_summary": "Merck (MSD fuera de EE.UU. y Canadá) vende medicamentos de prescripción — dominados por Keytruda, un tratamiento de inmuno-oncología — además de vacunas (sobre todo Gardasil, contra el VPH) y un negocio más pequeño de salud animal.",
+  "customers_summary": "Hospitales, médicos y sistemas de salud que prescriben sus medicamentos y vacunas a pacientes, además de veterinarios y productores agropecuarios en el caso de salud animal.",
+  "moat_summary": "La ventaja de Merck hoy depende sobre todo de la protección de patente de Keytruda (vencimiento de la patente original en diciembre de 2028, con patentes adicionales que podrían extender alguna protección más allá de esa fecha) y de su escala global en investigación, manufactura y distribución regulatoria en tres líneas de negocio distintas."
+}

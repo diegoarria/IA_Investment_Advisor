@@ -1,0 +1,82 @@
+{
+  "ticker": "LOW",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "business_model_summary": "Lowe's es una cadena de tiendas de mejoras para el hogar: vende materiales de construcción, herramientas, electrodomésticos, pintura, jardinería y productos para reparación y decoración de casas. Gana dinero vendiendo estos productos con margen tanto a dos tipos de clientes muy distintos: el cliente 'DIY' (hazlo-tú-mismo, una persona que compra para su propia casa) y el cliente 'Pro' (contratistas y profesionales de la construcción que compran en mayor volumen y de forma recurrente para sus proyectos). En el año fiscal 2025 (terminado el 30 de enero de 2026), Lowe's reportó ventas netas de $86,286 millones de dólares (+3.1% interanual) y una utilidad neta de $6,654 millones (10-K y comunicado de resultados del cuarto trimestre de Lowe's). Desde 2025, la empresa ha estado invirtiendo fuerte en expandir su negocio Pro mediante adquisiciones (Artisan Design Group y Foundation Building Materials), buscando competir más de cerca con Home Depot en ese segmento, donde Lowe's ha tenido históricamente una presencia menor.",
+  "moat": [
+    {
+      "type": "scale",
+      "explanation": "Lowe's opera una red de más de mil tiendas grandes en EE.UU. y Canadá, lo que le da poder de negociación con proveedores y una presencia física difícil de replicar para un competidor nuevo. Un negocio de mejoras para el hogar depende mucho de la cercanía física (muchos productos son voluminosos o urgentes de conseguir), por lo que una red de tiendas ya establecida es una ventaja estructural, no solo de marca.",
+      "evidence": "Lowe's reportó ventas netas de $86,286 millones en el año fiscal 2025 (terminado 30 de enero de 2026), consistente con operar una de las dos cadenas más grandes de mejoras para el hogar en Norteamérica. Un reporte de 2026 sobre el sector cita que Home Depot y Lowe's juntas capturan en conjunto cerca de 45% de participación en categorías de mejoras para el hogar, con Home Depot liderando (~28%) y Lowe's en segundo lugar (~17%) — cifras de una fuente secundaria de análisis de mercado, no un dato oficial reportado por ninguna de las dos empresas.",
+      "weakening_factors": "Amazon ha ganado participación en meses puntuales de alta demanda (especialmente en fechas de promociones), según la misma fuente secundaria — una señal de que la escala física por sí sola no es una barrera absoluta frente al comercio electrónico en ciertas categorías de producto más pequeñas y fáciles de enviar.",
+      "source_name": "Comunicado de resultados del cuarto trimestre de 2025 de Lowe's (fuente primaria de la compañía): https://corporate.lowes.com/newsroom/press-releases/lowes-reports-fourth-quarter-2025-sales-and-earnings-results-02-25-26 ; participación de mercado por categoría (fuente secundaria): https://iwfatlanta.com/industry-trends/these-two-giants-control-nearly-half-of-home-improvement-market",
+      "source_document_date": "2026-02-25",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    },
+    {
+      "type": "switching_costs",
+      "explanation": "El cliente Pro (contratista) que ya tiene una cuenta de crédito comercial, un catálogo de precios negociado y una relación de abastecimiento confiable con Lowe's tiene un costo real de cambiarse a otro proveedor — tendría que renegociar términos y rearmar su cadena de suministro de proyecto. Lowe's está invirtiendo deliberadamente en profundizar este tipo de relación: en 2025 compró Artisan Design Group (ADG) y, por $8,800 millones, Foundation Building Materials (FBM), un distribuidor de productos de interiores con más de 370 ubicaciones y 40,000 clientes Pro, para ampliar su oferta, crédito comercial y logística dedicada a este segmento.",
+      "evidence": "La adquisición de FBM se anunció en agosto de 2025 y se cerró el 9 de octubre de 2025, según el comunicado oficial de Lowe's. FBM generó aproximadamente $6,500 millones de ingresos y $635 millones de EBITDA ajustado en una base pro forma de 2024 (cifra de la propia Lowe's/FBM al anunciar el acuerdo). El CEO Marvin Ellison la describió como parte de la 'transformación multianual de la oferta Pro' de la empresa, citando un mercado total direccionable de $250,000 millones para ese segmento.",
+      "weakening_factors": "Históricamente, Home Depot ha tenido una participación mucho mayor del cliente Pro (una fuente secundaria cita ~60% para Home Depot frente a ~30% para Lowe's) — es decir, Lowe's está construyendo esta ventaja de cambio de proveedor desde una posición de desventaja relativa, y el resultado real de estas adquisiciones recientes (si de verdad elevan la retención de clientes Pro) aún no se puede medir con datos de varios años.",
+      "source_name": "Comunicado de cierre de adquisición de FBM (Lowe's, vía Nasdaq): https://www.nasdaq.com/press-release/lowes-completes-acquisition-foundation-building-materials-2025-10-09 ; participación histórica Pro (fuente secundaria): https://shop.atlasrr.com/expert-time/Lowes-Companies-Inc-LOW-Strategic-Investment-Push-Poised-to-Capture-Home-Improvement-Market-Share-Amid-Housing-Headwinds-10-6385",
+      "source_document_date": "2025-10-09",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    }
+  ],
+  "risks": [
+    {
+      "category": "riesgo_sectorial",
+      "fact_type": "hecho",
+      "explanation": "El negocio de Lowe's está directamente ligado al ciclo del mercado inmobiliario y de remodelación de vivienda en EE.UU. — cuando suben las tasas hipotecarias o se enfría la venta de casas, baja la demanda de proyectos grandes de remodelación. La propia empresa ha hablado de 'vientos en contra' del sector vivienda en sus comunicados recientes.",
+      "evidence": "Un reporte de abril de 2026 sobre Lowe's se titula explícitamente 'vientos en contra cíclicos de vivienda' (cyclical housing headwinds) al describir el contexto de sus inversiones estratégicas recientes. Las ventas netas de Lowe's crecieron solo 3.1% en el año fiscal 2025 pese a las adquisiciones realizadas, lo que es consistente con un entorno de demanda moderada más que de expansión fuerte.",
+      "watch_indicator": "Tasas hipotecarias en EE.UU. y datos de venta de vivienda existente (resale), que afectan directamente la demanda de proyectos de remodelación; comentarios de la propia administración de Lowe's sobre el entorno de vivienda en sus próximos reportes trimestrales.",
+      "uncertainty": "No se encontró en esta investigación una cifra propia de Lowe's que cuantifique con precisión cuánto de su crecimiento reciente viene de ganancia de participación de mercado vs. de un mercado total en expansión o contracción — la lectura de 'vientos en contra' proviene de análisis externos, no de una declaración numérica directa de la compañía sobre el tamaño del mercado.",
+      "source_name": "Análisis externo sobre el contexto de inversión estratégica de Lowe's (fuente secundaria, no primaria): https://shop.atlasrr.com/first-dry/Lowes-Companies-Inc-LOW-Strategic-Investment-Playbook-Positions-Firm-for-Outperformance-Amid-Cyclical-Housing-Headwinds-10-5673 ; comunicado de resultados Q4 2025 de Lowe's: https://corporate.lowes.com/newsroom/press-releases/lowes-reports-fourth-quarter-2025-sales-and-earnings-results-02-25-26",
+      "source_document_date": "2026-02-25",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "category": "competencia",
+      "fact_type": "hecho",
+      "explanation": "Lowe's compite directamente contra Home Depot, que es más grande y tiene una posición históricamente más fuerte en el segmento de clientes Pro (contratistas) — el segmento que ambas empresas están disputando con más intensidad en este momento mediante adquisiciones de distribuidores de materiales.",
+      "evidence": "Según una fuente secundaria de análisis de mercado, Home Depot ha tenido históricamente alrededor de 60% de participación del mercado Pro en EE.UU., frente a un 30% de Lowe's. Home Depot completó su propia adquisición de $5,500 millones de GMS (otro distribuidor de materiales de construcción) poco antes de que Lowe's cerrara la compra de FBM, mostrando que ambas empresas están invirtiendo de forma paralela en la misma estrategia de expansión Pro.",
+      "watch_indicator": "Resultados comparables de ventas de Home Depot en su segmento Pro frente a los de Lowe's en los próximos trimestres, y cómo evoluciona la integración de FBM/ADG dentro de los resultados consolidados de Lowe's.",
+      "uncertainty": "Las cifras de participación de mercado Pro citadas aquí provienen de análisis de terceros, no de un reporte oficial y auditado de ninguna de las dos compañías que desglose su cuota de mercado Pro de forma estandarizada.",
+      "source_name": "Análisis de participación de mercado Pro (fuente secundaria): https://shop.atlasrr.com/expert-time/Lowes-Companies-Inc-LOW-Strategic-Investment-Push-Poised-to-Capture-Home-Improvement-Market-Share-Amid-Housing-Headwinds-10-6385",
+      "source_document_date": "2026-04-23",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "category": "deuda_liquidez",
+      "fact_type": "hecho",
+      "explanation": "Lowe's financió su adquisición de $8,800 millones de FBM principalmente con deuda nueva (de corto y largo plazo), lo que aumenta su apalancamiento justo en un momento de demanda moderada del sector vivienda. Un aumento de deuda eleva el riesgo financiero si las condiciones del mercado inmobiliario se deterioran más de lo esperado.",
+      "evidence": "Según el comunicado de la adquisición, Lowe's aseguró $9,000 millones en financiamiento puente totalmente comprometido de Bank of America y Goldman Sachs, y planea financiar la compra con una mezcla de deuda de corto y largo plazo, buscando mantener sus calificaciones crediticias actuales. En el estado de flujo de efectivo del cuarto trimestre de 2025, la línea de adquisiciones de negocios (neto) fue de $10,088 millones y los ingresos netos por emisión de deuda fueron de $6,974 millones.",
+      "watch_indicator": "Calificaciones crediticias de Lowe's tras la integración de FBM (si las agencias las confirman o las recortan); nivel de deuda total y gasto por intereses reportado en los próximos trimestres.",
+      "uncertainty": "No se encontró en esta investigación una confirmación posterior (post-cierre) de que las agencias calificadoras hayan efectivamente mantenido la calificación crediticia de Lowe's sin cambios — la intención de 'mantener' la calificación es la postura declarada por la empresa al anunciar el trato, no un resultado confirmado.",
+      "source_name": "Comunicado de adquisición de FBM (Yahoo Finance, resumen del anuncio de Lowe's): https://finance.yahoo.com/news/lowe-8-8b-acquisition-aims-110800239.html ; estado de flujo de efectivo Q4 2025 de Lowe's: https://corporate.lowes.com/sites/lowes-corp/files/Quaterly-results/Q4-2025-Financial-Statements-and-Non-GAAP.pdf",
+      "source_document_date": "2026-02-25",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    },
+    {
+      "category": "ejecucion_operativa",
+      "fact_type": "interpretacion",
+      "explanation": "Integrar dos adquisiciones grandes (ADG y FBM, esta última con más de 370 ubicaciones y 40,000 clientes Pro propios) al mismo tiempo que se opera una cadena de más de mil tiendas minoristas es una ejecución compleja — el éxito de la estrategia Pro de Lowe's depende de que esta integración funcione bien operativamente, no solo de que la lógica estratégica sea correcta en el papel.",
+      "evidence": "El comunicado de cierre de la adquisición de FBM indica que el liderazgo de FBM, encabezado por su CEO Ruben Mendoza, permanece a cargo del negocio — una señal de que Lowe's optó por una integración gradual en vez de una fusión operativa inmediata y completa.",
+      "watch_indicator": "Comentarios de la administración de Lowe's sobre el progreso de integración de ADG y FBM en las próximas llamadas de resultados trimestrales; si las sinergias de ingresos o costos prometidas se materializan en cifras reportadas.",
+      "uncertainty": "Esta entrada es una interpretación de riesgo estructural (toda integración de adquisiciones grandes conlleva riesgo de ejecución), no una medición de que la integración de Lowe's esté yendo mal — no hay evidencia encontrada en esta investigación de problemas de integración reportados hasta la fecha.",
+      "source_name": "Comunicado de cierre de adquisición de FBM (Nasdaq): https://www.nasdaq.com/press-release/lowes-completes-acquisition-foundation-building-materials-2025-10-09",
+      "source_document_date": "2025-10-09",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    }
+  ],
+  "sells_summary": "Lowe's vende materiales de construcción, herramientas, electrodomésticos, pintura, jardinería y productos de reparación y decoración para el hogar, tanto en tienda física como en línea.",
+  "customers_summary": "Dos tipos de clientes: personas que compran para mejorar o reparar su propia casa ('DIY'), y contratistas y profesionales de la construcción que compran de forma recurrente y en mayor volumen ('Pro').",
+  "moat_summary": "Lowe's opera una red de más de mil tiendas grandes en Norteamérica, lo que le da poder de negociación con proveedores y presencia física difícil de replicar. Desde 2025 está invirtiendo fuerte (adquisiciones de Artisan Design Group y Foundation Building Materials, por $8,800 millones) en profundizar su relación con clientes Pro mediante crédito comercial, catálogo ampliado y logística dedicada — buscando cerrar la brecha frente a Home Depot, que ha dominado históricamente ese segmento."
+}

@@ -1,0 +1,64 @@
+{
+  "ticker": "TXN",
+  "competitors": [
+    {
+      "segment": "Semiconductores analógicos y de señal mixta",
+      "rivals": ["Analog Devices (ADI)", "NXP Semiconductors", "Infineon Technologies"],
+      "note": "TI mantiene el primer lugar en ingresos del mercado analógico global según Gartner (cifra de 2024); Analog Devices es, según Zacks, el segundo productor más grande de chips analógicos después de TI. El mercado se describe como altamente fragmentado, con múltiples jugadores capaces de ganar diseños específicos frente a TI.",
+      "source_name": "Gartner (vía cobertura de prensa especializada) y análisis de Zacks: https://www.zacks.com/stock/news/2743571/txns-analog-revenue-growth-picks-up-a-sign-of-more-upside",
+      "confidence": "media"
+    },
+    {
+      "segment": "Microcontroladores para automotriz (Embedded Processing)",
+      "rivals": ["Infineon Technologies", "NXP Semiconductors", "Microchip Technology"],
+      "note": "Infineon tenía, según una fuente secundaria de menor calidad (blog de análisis competitivo, no un filing primario), 21.3% de participación en el mercado global de microcontroladores en 2024 y 13.5% del mercado de chips automotrices — cifras no verificadas contra fuente primaria.",
+      "source_name": "Blog de análisis competitivo (fuente secundaria, no primaria): https://matrixbcg.com/blogs/competitors/ti",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Mercado global de semiconductores analógicos y de señal mixta",
+        "finding": "El mercado completo se contrajo en 2024 mientras TI mantuvo el liderazgo en ingresos dentro de esa categoría.",
+        "figure_note": "Gartner reportó que los ingresos de semiconductores analógicos y de señal mixta a nivel mundial cayeron 4.2% a $79,700 millones en 2024. Esta investigación no encontró una cifra equivalente, oficial y fechada para 2025 — TI sí reportó crecimiento de ingresos propio de doble dígito en 2025, lo que podría indicar una recuperación del mercado o ganancia de participación de TI específicamente (o ambas), pero esta investigación no puede distinguir cuál de las dos explica el crecimiento de TI sin una cifra de mercado 2025 confiable.",
+        "source_document_date": "2024",
+        "source_accessed_at": "2026-12-03",
+        "confidence": "media"
+      }
+    ],
+    "distinction_note": "Que TI haya crecido sus propios ingresos en 2025 (+13% interanual aproximadamente, según su comunicado de resultados) no confirma por sí solo si fue porque el mercado completo de semiconductores analógicos se recuperó, o porque TI ganó participación de mercado frente a sus competidores, o ambas cosas a la vez — esta investigación no encontró una cifra de mercado total para 2025 que permita distinguirlo."
+  },
+  "competitive_strength": [
+    {
+      "rival": "Analog Devices (ADI)",
+      "evidence": "Zacks identifica a Analog Devices como el segundo productor más grande de chips analógicos del mundo, detrás de TI, y señala competencia directa entre ambas en el espacio analógico.",
+      "caveat": "Esta investigación no encontró una comparación directa y fechada de ingresos, márgenes o participación de mercado específica entre TI y ADI para 2025 — la afirmación de 'segundo lugar' proviene de un análisis de Zacks, no de un filing primario de ninguna de las dos compañías.",
+      "source_name": "Análisis de Zacks: https://www.zacks.com/stock/news/2743571/txns-analog-revenue-growth-picks-up-a-sign-of-more-upside",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Crecimiento acelerado de la demanda de chips analógicos y de gestión de energía ligados a centros de datos de inteligencia artificial — un mercado final que TI empezó a reportar por separado (de forma transversal a sus segmentos) en 2025.",
+      "what_it_means": "TI identificó ingresos de 'Data Center' creciendo aproximadamente 70% interanual en el cuarto trimestre de 2025, su séptimo trimestre consecutivo de crecimiento en ese mercado final, según análisis de la firma Futurum sobre la llamada de resultados de TI.",
+      "effect_on_company": "Si este mercado final sigue creciendo, representa una fuente de demanda adicional a los mercados industrial y automotriz tradicionales de TI — pero esta investigación no encontró una cifra oficial de qué porcentaje de los ingresos totales de TI representa hoy 'Data Center' como mercado final.",
+      "is_prediction": false,
+      "source_name": "Análisis de Futurum Group sobre resultados Q4 2025 de TI: https://futurumgroup.com/insights/texas-instruments-q4-fy-2025-earnings-highlight-industrial-auto-dc-traction/",
+      "confidence": "media"
+    },
+    {
+      "change": "Posible fin de un ciclo prolongado de sobrecapacidad en la industria de semiconductores analógicos, con TI y otros fabricantes reduciendo su ritmo de inversión en nueva capacidad tras varios años de capex elevado.",
+      "what_it_means": "La guía de capex de TI para 2026 ($2,000–3,000 millones) es mucho menor que los niveles del ciclo de seis años anterior (~$24,000 millones en total) — si esto se repite en otros fabricantes del sector, podría señalar que la industria completa considera que ya tiene suficiente capacidad instalada para la demanda esperada.",
+      "effect_on_company": "No se encontró en esta investigación una confirmación de que otros competidores grandes (ADI, NXP, Infineon) estén reduciendo su capex de la misma forma — esta entrada se basa únicamente en la guía de TI, no en una tendencia confirmada a nivel sectorial.",
+      "is_prediction": true,
+      "source_name": "Comunicado de resultados Q4/año completo 2025 de TI: https://ti.com/about-ti/newsroom/news-releases/2026/2026-01-27-ti-reports-q4-2025-and-2025-financial-results-and-shareholder-returns.html",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "Si el crecimiento de ingresos de Data Center (+70% interanual en Q4 2025) se mantiene como una fuente de demanda relevante y sostenida para TI.",
+    "Si la reducción de capex guiada para 2026 se mantiene conforme avanza el año, o si TI vuelve a subirla si la demanda sorprende al alza.",
+    "Resultados comparables de Analog Devices, NXP e Infineon en los mismos mercados finales (industrial, automotriz) para contrastar si TI gana o pierde participación de mercado relativa."
+  ]
+}

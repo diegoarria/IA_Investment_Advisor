@@ -1,0 +1,56 @@
+{
+  "ticker": "ADBE",
+  "ceo": {
+    "name": "Anil Chakravarthy",
+    "role_explanation": "Anil Chakravarthy es el nuevo presidente y CEO de Adobe, con entrada en vigor el 1 de diciembre de 2026 — apenas dos días antes de esta investigación. Antes de este nombramiento dirigió el negocio de Digital Experience (software de marketing y analítica empresarial) de Adobe durante seis años, y previamente fue CEO de Informatica durante cuatro años antes de unirse a Adobe en enero de 2020.",
+    "since": "1 de diciembre de 2026 (CEO) — sucede a Shantanu Narayen, quien fue CEO desde 2007 y ahora pasa a ser presidente ejecutivo de la junta directiva",
+    "source_name": "Adobe Newsroom, anuncio del nuevo CEO: https://news.adobe.com/news/2026/09/adobe-announces-anil-chakravarthy-to-become-president-and-ceo ; comunicado de transición de Narayen (Business Wire): https://www.businesswire.com/news/home/20260312777904/en/Shantanu-Narayen-Announces-Decision-to-Transition-as-Adobes-CEO-Once-Successor-is-Named",
+    "source_document_date": "2026-09-03",
+    "source_accessed_at": "2026-12-03",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año fiscal terminado 28-nov-2025) — bajo el liderazgo del entonces CEO Shantanu Narayen",
+    "operating_cash_flow": 10030000000,
+    "dividends_paid": null,
+    "dividends_note": "Adobe no reparte un dividendo regular en efectivo según fuentes públicas generales — esta investigación no verificó esto directamente contra el estado de flujo de efectivo del 10-K FY2025, así que se marca como no confirmado de forma primaria.",
+    "buybacks_note": "No se pudo confirmar en esta investigación una cifra consolidada y verificada de recompras de acciones para el año fiscal 2025 completo. Dato parcial encontrado: las acciones en tesorería (treasury stock) pasaron de $37,583 millones (29-nov-2024) a $46,373 millones (29-ago-2025, tercer trimestre fiscal) según el balance del 10-Q de ese trimestre — un aumento de aproximadamente $8,790 millones en ~9 meses, consistente con recompras activas y sostenidas, pero esta cifra no es el total oficial del año fiscal completo ni distingue recompras de otros movimientos de tesorería.",
+    "note": "Esta sección cubre el año fiscal 2025, el último con un año fiscal completo reportado — todavía bajo la gestión del CEO saliente Narayen, no de Chakravarthy, quien asumió apenas el 1 de diciembre de 2026.",
+    "source_name": "10-Q de Adobe para el tercer trimestre fiscal 2025 (balance general): https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/adbe-10q-q325-final.pdf ; hoja de datos de resultados FY2025: https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/01215202/b44rt534qrag.pdf",
+    "source_document_date": "2025-08-29",
+    "source_accessed_at": "2026-12-03",
+    "confidence": "media"
+  },
+  "decisions": [
+    {
+      "decision": "La junta directiva de Adobe condujo una búsqueda formal de sucesor (encabezada por un comité especial liderado por Frank Calderoni) tras el anuncio de Narayen en marzo de 2026 de que dejaría el cargo de CEO, y eligió a Anil Chakravarthy —un ejecutivo interno con seis años dirigiendo el negocio de Digital Experience— en vez de un candidato externo o de David Wadhwani, quien dirigía el negocio creativo y también dejó la compañía en esta reorganización.",
+      "outcome": "La acción de Adobe cayó tras el anuncio del 3 de septiembre de 2026, según reportes de prensa especializada — una reacción negativa inicial del mercado a la elección del sucesor.",
+      "uncertainty": "Chakravarthy asumió el cargo apenas el 1 de diciembre de 2026 (2 días antes de esta investigación) — no existe todavía ningún resultado operativo bajo su gestión que permita evaluar si la decisión de la junta fue acertada.",
+      "source_name": "Adobe Newsroom: https://news.adobe.com/news/2026/09/adobe-announces-anil-chakravarthy-to-become-president-and-ceo ; cobertura de mercado (Morningstar/MarketWatch): https://www.morningstar.com/news/marketwatch/20260904172/adobe-just-announced-its-next-ceo-heres-why-its-stock-is-dropping",
+      "source_document_date": "2026-09-03",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    }
+  ],
+  "incentive_alignment": {
+    "last_confirmed_total_compensation": {
+      "fiscal_year": "2025",
+      "amount_usd": null,
+      "note": "Esta cifra corresponde al CEO saliente Shantanu Narayen, no al nuevo CEO Anil Chakravarthy, cuyo propio paquete de compensación como CEO todavía no se ha hecho público (asumió el cargo el 1-dic-2026). Fuentes secundarias (no verificadas directamente contra la tabla resumen de compensación del proxy DEF 14A de Adobe en SEC EDGAR) estiman la compensación total de Narayen en el año fiscal 2025 en aproximadamente $51.2 millones, compuesta de ~$1.5 millones de salario base, ~$45.4 millones en acciones, ~$3.1 millones de incentivo no accionario y ~$1.2 millones en otros conceptos (incluyendo ~$880 mil en servicios de seguridad personal).",
+      "source_name": "DEF 14A de Adobe para el año fiscal 2026 (SEC EDGAR, contiene la tabla de compensación de 2025): https://www.sec.gov/Archives/edgar/data/796343/000079634326000043/adbe-20260227.htm ; resumen de terceros (no verificado línea por línea): https://www.panabee.com/news/adobe-ceo-salary",
+      "source_document_date": "2026-02-27",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    "pay_ratio": null,
+    "pay_ratio_note": "No se pudo confirmar en esta investigación la razón de pago CEO-a-empleado-mediano para el año fiscal 2025 — queda pendiente de verificación directa contra el proxy DEF 14A.",
+    "direct_ownership": null,
+    "direct_ownership_note": "No se pudo confirmar en esta investigación la tenencia accionaria directa de Chakravarthy (como nuevo CEO) ni la de Narayen — queda pendiente de verificación vía Formulario 4 en SEC EDGAR.",
+    "compensation_2025_verified": false
+  },
+  "watch": [
+    "El primer reporte trimestral completo de Adobe bajo el nuevo CEO Anil Chakravarthy (su primer trimestre fiscal completo cierra en febrero de 2027) — cualquier cambio de estrategia, prioridades de producto o enfoque hacia la IA generativa que comunique.",
+    "Si Adobe divulga el paquete de compensación de Chakravarthy como nuevo CEO en su próximo proxy statement (normalmente presentado a inicios de año calendario).",
+    "El ritmo de recompras de acciones en los próximos reportes trimestrales (FY2025 mostró un aumento sostenido en acciones de tesorería, pero sin una cifra anual consolidada verificada en esta investigación)."
+  ]
+}

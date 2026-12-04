@@ -1,0 +1,104 @@
+{
+  "ticker": "MDT",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "business_model_summary": "Medtronic fabrica y vende dispositivos médicos que se implantan o se usan directamente en el cuerpo de un paciente — no vende un servicio de salud, vende el aparato (y a veces el software/accesorios que lo acompañan) a hospitales y sistemas de salud, quienes a su vez cobran a aseguradoras o gobiernos por usarlo en un procedimiento. La empresa organiza su negocio en varios grupos: Cardiovascular (marcapasos, desfibriladores, válvulas, stents), Neurociencia (estimulación cerebral profunda para Parkinson, dispositivos para columna/dolor crónico), Quirúrgico Médico (instrumentos de cirugía, incluido el robot quirúrgico Hugo) y Diabetes (bombas de insulina y sensores de glucosa). En el año fiscal 2025 (terminado el 25 de abril de 2025) la compañía reportó ventas totales de $33,537 millones de dólares: Cardiovascular aportó $12,481 millones (+5%), Neurociencia $9,846 millones (+5%), Quirúrgico Médico $8,407 millones (prácticamente sin cambio) y Diabetes $2,755 millones (+11%). Medtronic anunció planes para separar su negocio de Diabetes en una empresa pública independiente, lo que significa que ese segmento dejará de ser parte de los resultados consolidados una vez se complete la separación.",
+  "moat": [
+    {
+      "type": "regulatory",
+      "explanation": "Para vender un dispositivo médico implantable hace falta la aprobación de reguladores como la FDA en EE.UU. (vía aprobación previa a la comercialización, un proceso que puede tomar años y exige evidencia clínica extensa). Esto protege a quien ya tiene productos aprobados y en uso clínico — un competidor nuevo no solo tiene que fabricar un producto mejor, tiene que atravesar el mismo proceso regulatorio largo y costoso antes de poder vender una sola unidad.",
+      "evidence": "El 10-K de Medtronic para el año fiscal 2025 (SEC EDGAR, período cerrado 25-abr-2025) identifica explícitamente como factor de riesgo que la FDA podría 'negarse a otorgar aprobaciones previas a la comercialización pendientes' ('refuse to grant pending pre-market approval applications'), y que la capacidad de competir depende de 'obtener aprobaciones regulatorias de manera oportuna' — es decir, la propia empresa reconoce que el proceso regulatorio es tanto un riesgo para ella como una barrera real para cualquier competidor nuevo.",
+      "weakening_factors": "La misma barrera regulatoria puede jugar en contra de Medtronic si un competidor ya establecido (Abbott, Boston Scientific) obtiene una aprobación antes para una tecnología nueva — como ocurrió, según varias fuentes secundarias no verificadas directamente, con la ablación por campos pulsados en el mercado de electrofisiología cardíaca, donde Boston Scientific habría llegado primero.",
+      "source_name": "10-K de Medtronic FY2025 (SEC EDGAR, período cerrado 2025-04-25, presentado 2025-06-20): https://www.sec.gov/Archives/edgar/data/1613103/000161310325000091/mdt-20250425.htm",
+      "source_document_date": "2025-06-20",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    },
+    {
+      "type": "switching_costs",
+      "explanation": "Un médico que ya fue entrenado en un sistema de Medtronic (por ejemplo, un neurocirujano que implanta sus dispositivos de estimulación cerebral profunda, o un electrofisiólogo que usa su plataforma de marcapasos/desfibriladores) acumula experiencia y confianza específica con esa tecnología. Cambiarse a la plataforma de un competidor implica reentrenamiento, cambiar protocolos hospitalarios y asumir una curva de aprendizaje con pacientes reales — un costo que no es solo económico sino de riesgo clínico percibido, y que desincentiva el cambio salvo que haya una ventaja muy clara del competidor.",
+      "evidence": "Un reporte de investigación de mercado (iData Research, no un filing primario) ubica a Medtronic como líder claro en el mercado de estimulación cerebral profunda (neuromodulación para Parkinson y dolor crónico), con Abbott y Boston Scientific como seguidores más cercanos — una posición de liderazgo sostenida es consistente con, aunque no prueba por sí sola, la existencia de costos de cambio reales para los médicos que ya usan su plataforma.",
+      "weakening_factors": "Esta ventaja depende de mantener la confianza clínica y la innovación continua — si un competidor ofrece una mejora clínica suficientemente grande (por ejemplo, mejor duración de batería o mejor resultado clínico comprobado), los costos de cambio pueden superarse con el tiempo, especialmente en hospitales académicos donde la adopción de nueva tecnología suele ser más rápida.",
+      "source_name": "iData Research, ranking de mercado de estimulación cerebral profunda (fuente secundaria, no filing primario, sin fecha exacta de publicación confirmada): https://www.precedenceresearch.com/insights/dbs-market-share-medtronic-boston-scientific-abbott",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "type": "scale",
+      "explanation": "Con $33,537 millones de dólares en ventas anuales distribuidas en cuatro áreas clínicas distintas (cardiovascular, neurociencia, quirúrgico médico y, hasta su separación anunciada, diabetes), Medtronic puede financiar investigación y desarrollo, ensayos clínicos y una fuerza de ventas global de un tamaño que una empresa más pequeña y enfocada en un solo nicho no puede igualar fácilmente. Esa escala también le da músculo para absorber el costo y tiempo de los procesos regulatorios mencionados arriba en múltiples productos a la vez.",
+      "evidence": "Cifras de ventas por segmento del 10-K FY2025: Cardiovascular $12,481M, Neurociencia $9,846M, Quirúrgico Médico $8,407M, Diabetes $2,755M, verificado directamente contra el texto del documento (sección de Análisis y Discusión de la Administración, 'Net Sales by Fiscal Year').",
+      "weakening_factors": "La separación anunciada del negocio de Diabetes reducirá esta escala diversificada en adelante — Medtronic quedará con tres líneas de negocio en vez de cuatro, lo cual podría reducir, no aumentar, esta ventaja de escala combinada en el futuro, aunque la administración argumenta que permite enfoque estratégico en cada negocio por separado.",
+      "source_name": "10-K de Medtronic FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1613103/000161310325000091/mdt-20250425.htm",
+      "source_document_date": "2025-06-20",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    }
+  ],
+  "risks": [
+    {
+      "category": "tecnologia_disrupcion",
+      "fact_type": "interpretacion",
+      "explanation": "En el mercado de electrofisiología cardíaca (ablación para tratar arritmias), la llegada de la tecnología de ablación por campos pulsados parece estar cambiando el liderazgo competitivo. Fuentes de investigación de mercado no coinciden entre sí sobre quién lidera hoy el mercado combinado de manejo de ritmo cardíaco, electrofisiología y ablación en EE.UU. — una la da a Medtronic, otra a Boston Scientific apoyada en el impulso de sus productos de campos pulsados — lo cual en sí mismo es una señal de que la posición competitiva está en disputa activa, no asentada.",
+      "evidence": "Dos reportes de iData Research (2026) se contradicen: uno ubica a Medtronic como líder en participación total de EE.UU. en manejo de ritmo cardíaco/electrofisiología/ablación; otro afirma que Boston Scientific lidera la participación combinada actual, apoyado en el impulso de sus productos de ablación por campos pulsados. Ninguno es un filing primario de ninguna de las dos empresas.",
+      "watch_indicator": "Resultados trimestrales de la línea de electrofisiología/manejo de ritmo cardíaco de Medtronic frente a los de Boston Scientific y Abbott en los próximos reportes; cualquier aprobación regulatoria nueva de productos de ablación por campos pulsados de Medtronic.",
+      "uncertainty": "No hay una cifra oficial y consensuada de participación de mercado — los propios reportes de mercado consultados se contradicen entre sí, lo cual limita qué tan confiable es esta lectura por ahora.",
+      "source_name": "iData Research, dos reportes contradictorios sobre liderazgo de mercado en EP/ablación (2026, sin fecha exacta de publicación confirmada): https://idataresearch.com/news/top-cardiac-rhythm-management-companies-in-medtech/",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "category": "regulacion",
+      "fact_type": "hecho",
+      "explanation": "Medtronic depende de obtener aprobaciones regulatorias (como las de la FDA en EE.UU.) de manera oportuna para sus nuevos productos. La propia empresa reconoce en su reporte anual que la FDA podría negarse a otorgar una aprobación previa a la comercialización ya solicitada, o que datos clínicos desfavorables o demoras del regulador podrían afectar su capacidad de obtener aprobaciones de producto — un riesgo que afecta directamente cuándo (o si) un producto nuevo puede empezar a generar ingresos.",
+      "evidence": "Verificado directamente contra el texto del 10-K FY2025 (sección de Factores de Riesgo): la empresa identifica como riesgo que la FDA 'podría negarse a otorgar aprobaciones previas a la comercialización pendientes', y que datos desfavorables o demoras regulatorias pueden afectar 'nuestra capacidad de obtener aprobaciones de producto'.",
+      "watch_indicator": "Decisiones de la FDA (aprobaciones, rechazos o retrasos) sobre productos nuevos de Medtronic en desarrollo, reportadas en sus comunicados trimestrales.",
+      "uncertainty": "El riesgo regulatorio es genérico a toda la industria de dispositivos médicos — esta entrada no identifica un producto específico de Medtronic actualmente en riesgo concreto de rechazo, solo documenta que el riesgo estructural existe y la empresa misma lo reconoce.",
+      "source_name": "10-K de Medtronic FY2025 (SEC EDGAR, Item 1A Factores de Riesgo): https://www.sec.gov/Archives/edgar/data/1613103/000161310325000091/mdt-20250425.htm",
+      "source_document_date": "2025-06-20",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    },
+    {
+      "category": "riesgo_sectorial",
+      "fact_type": "hecho",
+      "explanation": "China representa aproximadamente el 7% de los ingresos totales de Medtronic, y el propio 10-K identifica explícitamente el riesgo de precios fijados por licitación nacional y provincial en China (un esquema de compra centralizada por volumen que presiona los precios a la baja) como algo que la empresa ya ha experimentado recientemente, no solo como riesgo teórico futuro.",
+      "evidence": "Verificado directamente contra el texto del 10-K FY2025: la empresa cita 'precios de licitación nacional y provincial, como se experimentó recientemente en China' como factor de riesgo, y declara que China representa 'aproximadamente el siete por ciento de nuestros ingresos totales'.",
+      "watch_indicator": "Comentarios de la administración sobre presión de precios en China en los próximos reportes trimestrales; cambios en política de compras centralizadas de dispositivos médicos por parte del gobierno chino.",
+      "uncertainty": "Un 7% de ingresos totales limita (aunque no elimina) el impacto consolidado de este riesgo si se materializa completamente — no hay, en esta investigación, una cifra de cuánto de ese 7% ya refleja el efecto de precios de licitación o cuánto más podría caer.",
+      "source_name": "10-K de Medtronic FY2025 (SEC EDGAR, Item 1A Factores de Riesgo y MD&A): https://www.sec.gov/Archives/edgar/data/1613103/000161310325000091/mdt-20250425.htm",
+      "source_document_date": "2025-06-20",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    },
+    {
+      "category": "ejecucion_operativa",
+      "fact_type": "hecho",
+      "explanation": "Medtronic anunció la separación de su negocio de Diabetes (bombas de insulina y sensores) en una empresa pública independiente. Una separación corporativa de este tipo implica riesgo de ejecución real: costos de transición, posible interrupción operativa durante el proceso, y la incertidumbre de cómo le irá al negocio de Diabetes (que creció 11% en el año fiscal 2025, el segmento de mayor crecimiento porcentual) una vez que opere sin el respaldo financiero y de escala del resto de Medtronic.",
+      "evidence": "El 10-K FY2025 confirma que Diabetes fue el segmento de mayor crecimiento (+11% interanual, a $2,755 millones) y que la empresa anunció su intención de separarlo en una compañía pública independiente. El detalle del calendario exacto de la separación no se verificó directamente contra el texto completo del documento en esta investigación.",
+      "watch_indicator": "Anuncios de Medtronic sobre fecha de cierre de la separación de Diabetes, estructura de capital de la nueva entidad, y resultados del segmento de Diabetes en los trimestres previos a la separación.",
+      "uncertainty": "No es posible saber hoy si la separación mejorará o empeorará los resultados combinados para los accionistas actuales de Medtronic — depende de cómo ejecute la administración la transición y de cómo le vaya al negocio de Diabetes de forma independiente.",
+      "source_name": "10-K de Medtronic FY2025 (SEC EDGAR, MD&A e Item 1A): https://www.sec.gov/Archives/edgar/data/1613103/000161310325000091/mdt-20250425.htm",
+      "source_document_date": "2025-06-20",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "category": "competencia",
+      "fact_type": "hecho",
+      "explanation": "Medtronic opera en una industria caracterizada por litigio extenso de propiedad intelectual, y además enfrenta litigio fiscal propio en EE.UU. que la empresa misma describe como potencialmente de impacto material adverso sobre su condición financiera. Ambos tipos de litigio son costos y riesgos reales, no solo teóricos, que pueden consumir recursos de gestión y efectivo independientemente del desempeño operativo del negocio.",
+      "evidence": "Verificado directamente contra el texto del 10-K FY2025: la empresa declara que 'operamos en una industria caracterizada por litigio extenso de propiedad intelectual' y que 'el resultado del litigio fiscal de Medtronic, Inc. en EE.UU. podría tener un impacto material adverso en nuestra condición financiera'. Adicionalmente, el MD&A reporta cargos netos por litigio de $317 millones en el año fiscal 2025 (cifra ajustada no-GAAP).",
+      "watch_indicator": "Resoluciones o actualizaciones del litigio fiscal de Medtronic, Inc. en EE.UU.; nuevos cargos por litigio reportados en resultados trimestrales.",
+      "uncertainty": "El 10-K no cuantifica el rango posible de impacto financiero final del litigio fiscal — solo advierte que podría ser material, sin dar una cifra de exposición máxima estimada en el texto consultado.",
+      "source_name": "10-K de Medtronic FY2025 (SEC EDGAR, Item 1A Factores de Riesgo y MD&A): https://www.sec.gov/Archives/edgar/data/1613103/000161310325000091/mdt-20250425.htm",
+      "source_document_date": "2025-06-20",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    }
+  ],
+  "sells_summary": "Medtronic fabrica y vende dispositivos médicos implantables y quirúrgicos: marcapasos y desfibriladores, dispositivos de estimulación cerebral profunda, instrumentos quirúrgicos (incluido un robot quirúrgico) y, hasta su separación anunciada, bombas de insulina y sensores de glucosa.",
+  "customers_summary": "Hospitales y sistemas de salud, que compran sus dispositivos para usarlos en procedimientos médicos y luego cobran a aseguradoras o gobiernos por ese procedimiento.",
+  "moat_summary": "El proceso de aprobación regulatoria (FDA y equivalentes) protege a quien ya tiene productos aprobados, porque un competidor nuevo debe atravesar el mismo proceso largo y costoso antes de vender una sola unidad. A eso se suma que los médicos entrenados en la plataforma de Medtronic enfrentan un costo real de cambio (reentrenamiento, nuevos protocolos) al adoptar la de un competidor, y una escala de $33,500+ millones en ventas anuales le permite financiar investigación y una fuerza de ventas global que una empresa más pequeña no puede igualar fácilmente."
+}

@@ -1,0 +1,78 @@
+{
+  "ticker": "INTC",
+  "competitors": [
+    {
+      "segment": "Diseño y fabricación de procesadores x86 (computadoras personales y servidores)",
+      "rivals": ["AMD"],
+      "note": "AMD es el único otro diseñador de chips x86 a gran escala. En el tercer trimestre de 2026, Intel retenía ~69.9% de la participación unitaria total del mercado x86 (excluyendo IoT y chips semi-personalizados) frente a 30.1% de AMD, con una recuperación parcial reciente de Intel tras años de pérdida de terreno.",
+      "source_name": "Mercury Research Q3 2026, vía cobertura de prensa especializada (TechPowerUp, TweakTown, MLQ.ai)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Fabricación de chips bajo contrato para terceros (foundry de punta)",
+      "rivals": ["TSMC (Taiwan Semiconductor)", "Samsung Foundry"],
+      "note": "Intel Foundry es, por ahora, un jugador mucho más pequeño que TSMC en clientes externos reales — anunció su primer cliente externo confirmado para el proceso 18A-P recién en noviembre de 2026, sin revelar su identidad.",
+      "source_name": "CNBC, Tom's Hardware (cobertura del primer cliente externo de 18A-P, noviembre 2026)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Chips de IA y aceleradores para centros de datos",
+      "rivals": ["Nvidia", "AMD"],
+      "note": "Intel es un jugador menor en este segmento de más rápido crecimiento, aunque desde septiembre de 2025 colabora (no solo compite) con Nvidia tras la inversión de $5,000 millones de esta última en Intel.",
+      "source_name": "Cobertura de prensa sobre la inversión de Nvidia en Intel (CBS News, PBS NewsHour, septiembre 2025)",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "CPUs x86 (PC y servidor)",
+        "finding": "Intel mantiene la mayoría del mercado x86 mundial pero ha perdido terreno frente a AMD durante varios años, con una recuperación parcial reciente en el tercer trimestre de 2026.",
+        "figure_note": "Mercury Research (Q3 2026): participación x86 total de Intel ~69.9% frente a 30.1% de AMD (excluyendo IoT/semi-custom); en escritorio, Intel 70.1% vs AMD 29.9%; en servidores, AMD alcanzó un récord de 35.5% frente a 64.5% de Intel. Cifras de una firma de investigación de mercado de terceros, reportadas vía prensa especializada, no verificadas directamente contra el reporte original de Mercury Research.",
+        "source_document_date": "2026-11-01",
+        "source_accessed_at": "2026-12-03",
+        "confidence": "media"
+      }
+    ],
+    "distinction_note": "Que Intel recupere algo de participación en un trimestre no confirma una reversión sostenida de la tendencia de varios años de ganancia de AMD, especialmente en servidores, donde AMD sigue marcando récords de participación."
+  },
+  "competitive_strength": [
+    {
+      "rival": "AMD",
+      "evidence": "AMD alcanzó una participación récord de 35.5% en el segmento de servidores x86 en el tercer trimestre de 2026 (Mercury Research), aunque Intel retiene la mayoría en unidades totales x86 (69.9%) y en escritorio (70.1%).",
+      "caveat": "La participación por ingresos puede diferir de la participación por unidades — una fuente citó a AMD con ~46.2% de ingresos de CPU de servidor x86 en el primer trimestre de 2026 frente a 53.8% de Intel, cifra que no se verificó de forma independiente en esta investigación.",
+      "source_name": "Mercury Research Q3 2026 vía prensa especializada en semiconductores",
+      "confidence": "media"
+    },
+    {
+      "rival": "TSMC",
+      "evidence": "Según una fuente no verificada de forma independiente, solo ~6.1% de los ingresos del segmento Intel Foundry en el tercer trimestre de 2026 provino de clientes externos, frente a TSMC, que fabrica para la gran mayoría de las empresas de diseño de chips sin fábrica propia del mundo, incluyendo Nvidia, AMD y Apple.",
+      "caveat": "Intel anunció su primer cliente externo confirmado para el proceso 18A-P en noviembre de 2026, sin revelar su identidad ni volumen — una señal temprana, no evidencia de escala competitiva frente a TSMC todavía.",
+      "source_name": "CNBC, Tom's Hardware, i10x.ai (cobertura del primer cliente externo de 18A-P)",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Diseños basados en arquitectura ARM (en vez de x86) ganan terreno en servidores y, de forma incipiente, en computadoras personales, impulsados por mayor eficiencia energética.",
+      "what_it_means": "Esto amenaza con evadir por completo la ventaja de compatibilidad de software x86 de la que Intel y AMD se han beneficiado durante décadas.",
+      "effect_on_company": "No se encontró en esta investigación una cifra actualizada y confiable de la participación de ARM en servidores de nube específicamente atribuible frente a x86 — dato pendiente de verificación.",
+      "is_prediction": true,
+      "source_name": "No verificado — pendiente",
+      "confidence": "baja"
+    },
+    {
+      "change": "La industria de semiconductores de punta se está volviendo más dependiente de respaldo e inversión estatal (subsidios, participaciones accionarias) en varios países, incluyendo EE.UU. con la ley CHIPS.",
+      "what_it_means": "Esto puede beneficiar a Intel como el mayor fabricante de chips de punta con sede en EE.UU., pero también expone su estrategia a decisiones políticas y no solo a la competencia de mercado.",
+      "effect_on_company": "La participación del gobierno de EE.UU. de ~9.9-10% en Intel (agosto de 2025) es el ejemplo más directo de este cambio aplicado a la propia empresa.",
+      "is_prediction": false,
+      "source_name": "PBS NewsHour, CBS News (cobertura de la participación del gobierno de EE.UU. en Intel, agosto 2025)",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si el cliente externo no identificado del proceso 18A-P (anunciado en noviembre de 2026) se traduce en volumen real y en más clientes nombrados.",
+    "La evolución de la participación de mercado x86 de Intel frente a AMD, especialmente en servidores, donde AMD sigue marcando récords.",
+    "Cómo evoluciona la relación de Intel con sus nuevos accionistas estratégicos (gobierno de EE.UU., Nvidia, SoftBank) y si se traduce en acuerdos comerciales concretos más allá de la inversión de capital."
+  ]
+}

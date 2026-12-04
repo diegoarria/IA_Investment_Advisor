@@ -1,0 +1,78 @@
+{
+  "ticker": "MDT",
+  "competitors": [
+    {
+      "segment": "Manejo de ritmo cardíaco, electrofisiología y ablación",
+      "rivals": ["Boston Scientific", "Abbott"],
+      "note": "Dos reportes de 2026 de la misma firma de investigación de mercado (iData Research) se contradicen sobre quién lidera hoy la participación combinada de EE.UU. en este mercado — uno ubica a Medtronic como líder, otro a Boston Scientific, apoyado en el impulso de sus productos de ablación por campos pulsados. Abbott aparece como cuarto en el mercado global de manejo de ritmo cardíaco/electrofisiología según la misma fuente.",
+      "source_name": "iData Research (fuentes secundarias, no filings primarios): https://idataresearch.com/news/top-cardiac-rhythm-management-companies-in-medtech/",
+      "confidence": "media"
+    },
+    {
+      "segment": "Neuromodulación (estimulación cerebral profunda para Parkinson y dolor crónico)",
+      "rivals": ["Abbott", "Boston Scientific"],
+      "note": "Según un reporte de investigación de mercado, Medtronic es el líder claro en este segmento, con Abbott y Boston Scientific como seguidores más cercanos.",
+      "source_name": "Precedence Research / iData, ranking de mercado de estimulación cerebral profunda (fuente secundaria): https://www.precedenceresearch.com/insights/dbs-market-share-medtronic-boston-scientific-abbott",
+      "confidence": "media"
+    },
+    {
+      "segment": "Diabetes (bombas de insulina y sensores de glucosa)",
+      "rivals": ["Insulet", "Dexcom", "Abbott"],
+      "note": "No se encontró en esta investigación una cifra confiable de participación de mercado específica entre estos competidores — se incluyen como rivales directos conocidos del segmento de Diabetes de Medtronic, que la empresa anunció que separará en una compañía independiente, pero sin dato de participación verificado.",
+      "source_name": "No verificado con cifra de participación de mercado — pendiente",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Manejo de ritmo cardíaco / electrofisiología / ablación (EE.UU.)",
+        "finding": "El mercado está en transición activa por la llegada de la tecnología de ablación por campos pulsados, que parece estar reacomodando el liderazgo competitivo entre Medtronic y Boston Scientific.",
+        "figure_note": "No hay una cifra consensuada de tamaño total del mercado en dólares verificada en esta investigación — los dos reportes de iData Research consultados se enfocan en participación relativa, no en el tamaño absoluto del mercado.",
+        "source_document_date": "2026",
+        "source_accessed_at": "2026-12-03",
+        "confidence": "baja"
+      }
+    ],
+    "distinction_note": "Que Medtronic mantenga o pierda participación en electrofisiología/ablación es una pregunta distinta de si el mercado completo de manejo de ritmo cardíaco está creciendo — esta investigación no encontró una cifra confiable y fechada del tamaño total del mercado en dólares."
+  },
+  "competitive_strength": [
+    {
+      "rival": "Boston Scientific",
+      "evidence": "Un reporte de mercado de 2026 atribuye a Boston Scientific el liderazgo actual en participación combinada de EE.UU. en manejo de ritmo cardíaco/electrofisiología/ablación, apoyado en el impulso de sus productos de ablación por campos pulsados — aunque otro reporte de la misma firma, en otra publicación, da el liderazgo a Medtronic.",
+      "caveat": "Las dos fuentes citadas provienen de la misma firma de investigación de mercado (iData Research) pero se contradicen entre sí, lo cual limita la confiabilidad de cualquiera de las dos cifras tomada de forma aislada.",
+      "source_name": "iData Research (dos reportes contradictorios, 2026): https://idataresearch.com/news/top-cardiac-rhythm-management-companies-in-medtech/",
+      "confidence": "media"
+    },
+    {
+      "rival": "Abbott",
+      "evidence": "Abbott compite directamente con Medtronic en dispositivos cardiovasculares, manejo de diabetes y neuromodulación, según una fuente secundaria de análisis de mercado; en manejo de ritmo cardíaco/electrofisiología global, Abbott aparece en cuarto lugar según iData Research (2026).",
+      "caveat": "No se encontró en esta investigación una cifra oficial de participación de mercado de Abbott frente a Medtronic en diabetes específicamente.",
+      "source_name": "iData Research / The Brand Hopper (fuentes secundarias): https://idataresearch.com/top-medtronic-competitors-in-the-united-states/",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Adopción acelerada de la ablación por campos pulsados como nueva tecnología preferida para tratar arritmias cardíacas, desplazando parcialmente a las técnicas de ablación por radiofrecuencia/criobalón más tradicionales.",
+      "what_it_means": "Quien tenga la aprobación regulatoria y el producto comercial más fuerte en esta tecnología específica puede ganar participación de mercado rápidamente en electrofisiología, incluso frente a un líder histórico como Medtronic.",
+      "effect_on_company": "Reportes de mercado de 2026 sugieren que Boston Scientific ha ganado impulso competitivo específicamente por su oferta de ablación por campos pulsados, aunque esto no está confirmado contra un filing primario de ninguna de las dos empresas.",
+      "is_prediction": false,
+      "source_name": "iData Research (fuente secundaria, 2026): https://idataresearch.com/news/top-cardiac-rhythm-management-companies-in-medtech/",
+      "confidence": "media"
+    },
+    {
+      "change": "Separación de negocios de dispositivos médicos diversificados en empresas independientes más enfocadas — Medtronic anunció la separación de su negocio de Diabetes en una compañía pública aparte.",
+      "what_it_means": "La tendencia (observada también en otras grandes empresas de salud/dispositivos médicos en años recientes) sugiere que los inversionistas y las juntas directivas favorecen cada vez más negocios más enfocados sobre conglomerados diversificados de dispositivos médicos.",
+      "effect_on_company": "Medtronic quedará con tres líneas de negocio (Cardiovascular, Neurociencia, Quirúrgico Médico) en vez de cuatro una vez se complete la separación de Diabetes — el efecto neto en valoración y enfoque operativo no se puede confirmar hasta que el proceso concluya.",
+      "is_prediction": true,
+      "source_name": "10-K de Medtronic FY2025 (SEC EDGAR, MD&A e Item 1A): https://www.sec.gov/Archives/edgar/data/1613103/000161310325000091/mdt-20250425.htm",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si Medtronic recupera impulso competitivo en ablación por campos pulsados frente a Boston Scientific.",
+    "Calendario y términos finales de la separación del negocio de Diabetes.",
+    "Evolución de la presión de precios por licitación centralizada en China (~7% de los ingresos totales de Medtronic)."
+  ]
+}

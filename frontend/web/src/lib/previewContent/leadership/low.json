@@ -1,0 +1,61 @@
+{
+  "ticker": "LOW",
+  "ceo": {
+    "name": "Marvin R. Ellison",
+    "role_explanation": "Marvin Ellison es presidente del consejo, presidente y CEO de Lowe's — dirige la estrategia de la compañía, incluyendo la reciente expansión hacia el cliente Pro mediante adquisiciones.",
+    "since": "Confirmado como Chairman, President and CEO en el proxy statement de 2026; no se verificó en esta investigación la fecha exacta en que asumió el cargo de CEO por primera vez.",
+    "source_name": "Proxy Statement 2026 de Lowe's (DEF 14A, SEC EDGAR): https://www.sec.gov/Archives/edgar/data/60667/000006066726000056/low-20260415.htm",
+    "source_document_date": "2026-04-16",
+    "source_accessed_at": "2026-12-03",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año fiscal terminado 30-ene-2026)",
+    "capex": null,
+    "capex_guidance_next_year": "Aproximadamente $2,500 millones de dólares de guía para el año fiscal 2026 (guía de la administración); la misma cifra de guía ($2,500 millones) se había dado también para el año fiscal 2025 al inicio de ese año — no se confirmó en esta investigación la cifra REAL de capex ejecutado en el año fiscal 2025, solo la guía.",
+    "buybacks": 211000000,
+    "dividends_paid": 2636000000,
+    "dividends_paid_prior_year": 2566000000,
+    "note": "En el año fiscal 2025, Lowe's redujo fuertemente la recompra de acciones (de $4,053 millones el año anterior a $211 millones) mientras aumentaba ligeramente el dividendo pagado ($2,636 millones vs. $2,566 millones) — un cambio consistente con haber destinado una porción grande de su capital a financiar la adquisición de Foundation Building Materials ($8,800 millones) en vez de a recompras.",
+    "source_name": "Estados financieros del cuarto trimestre de 2025 de Lowe's (comunicado oficial de la compañía): https://corporate.lowes.com/sites/lowes-corp/files/Quaterly-results/Q4-2025-Financial-Statements-and-Non-GAAP.pdf",
+    "source_document_date": "2026-02-25",
+    "source_accessed_at": "2026-12-03",
+    "confidence": "alta"
+  },
+  "decisions": [
+    {
+      "decision": "Adquirir Foundation Building Materials (FBM) por aproximadamente $8,800 millones (anunciada en agosto de 2025, cerrada el 9 de octubre de 2025), financiada principalmente con deuda nueva en vez de con el flujo de caja destinado antes a recompras de acciones.",
+      "outcome": "Las recompras de acciones del año fiscal 2025 cayeron a $211 millones desde $4,053 millones el año anterior, y la línea de adquisiciones netas del flujo de efectivo subió a $10,088 millones — consistente con que el capital se redirigió hacia esta adquisición en vez de hacia el retorno directo a accionistas vía recompras.",
+      "uncertainty": "No hay todavía datos de varios trimestres que muestren si la integración de FBM efectivamente eleva los ingresos o márgenes del segmento Pro de Lowe's de forma sostenida — eso solo se podrá confirmar con los reportes trimestrales de 2026 en adelante.",
+      "source_name": "Comunicado de cierre de adquisición de FBM (Nasdaq) y estados financieros Q4 2025 de Lowe's",
+      "source_document_date": "2025-10-09",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    }
+  ],
+  "incentive_alignment": {
+    "last_confirmed_total_compensation": {
+      "fiscal_year": "2025",
+      "amount_usd": 21581889,
+      "note": "Compensación total anual de Marvin Ellison para el año fiscal 2025, según la Tabla Resumen de Compensación (Summary Compensation Table) del proxy statement de 2026 de Lowe's, página 61 según el resumen consultado. No se desglosaron en esta investigación los componentes individuales (salario base, acciones, bono) directamente contra la tabla completa.",
+      "source_name": "Proxy Statement 2026 de Lowe's (DEF 14A, SEC EDGAR): https://www.sec.gov/Archives/edgar/data/60667/000006066726000056/low-20260415.htm",
+      "source_document_date": "2026-04-16",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    },
+    "pay_ratio": {
+      "ceo_to_median_employee": "578 a 1",
+      "median_employee_pay_usd": 37371,
+      "source_name": "Proxy Statement 2026 de Lowe's (DEF 14A, SEC EDGAR)",
+      "confidence": "alta"
+    },
+    "direct_ownership": null,
+    "direct_ownership_note": "No se pudo confirmar en esta investigación la tenencia accionaria directa de Ellison vía un Formulario 4 específico — queda pendiente de verificación, no se presenta como dato.",
+    "compensation_2025_verified": true
+  },
+  "watch": [
+    "Si la recompra de acciones (reducida a $211 millones en el año fiscal 2025) se retoma a niveles previos una vez absorbida la deuda de la adquisición de FBM.",
+    "El progreso de integración de las adquisiciones de Artisan Design Group y Foundation Building Materials en los resultados del segmento Pro.",
+    "La cifra real (no de guía) de capex del año fiscal 2025 una vez disponible en el 10-K completo, para confirmar si coincidió con la guía de ~$2,500 millones."
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "ticker": "PFE",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "business_model_summary": "Pfizer descubre, fabrica y vende medicamentos y vacunas de marca protegidos por patente — no genéricos. Gana dinero vendiéndolos a precios altos mientras tiene la exclusividad legal de fabricarlos (la patente), principalmente en tres áreas: vacunas (incluida la vacuna contra COVID-19, Comirnaty, y la antigripal/neumonía Prevnar), oncología (medicamentos contra el cáncer, un área que creció mucho tras comprar la empresa Seagen en 2023 por unos $43,000 millones de dólares) y especialidades internas (anticoagulantes como Eliquis, inmunología, enfermedades raras). El reto estructural de este modelo es que cada patente tiene fecha de vencimiento: cuando expira, aparecen versiones genéricas mucho más baratas y las ventas de ese medicamento caen fuerte — por eso Pfizer gasta mucho en investigación y en comprar otras empresas con medicamentos nuevos, para reemplazar los ingresos de los productos que van perdiendo su protección.",
+  "moat": [
+    {
+      "type": "regulatory",
+      "explanation": "Un medicamento nuevo no se puede vender sin la aprobación de reguladores como la FDA en EE.UU., un proceso que exige años de pruebas clínicas costosas y que filtra a casi todos los competidores potenciales. Pfizer tiene décadas de experiencia navegando ese proceso en múltiples países a la vez, además de una red de manufactura y distribución regulada (incluida la cadena de frío necesaria para vacunas) que una empresa nueva no puede replicar rápidamente.",
+      "evidence": "Pfizer reportó ingresos de $62,579 millones en el año fiscal 2025 (10-K/comunicado de resultados del 3 de febrero de 2026), con operaciones comerciales y de manufactura en decenas de países y un portafolio que abarca vacunas, oncología y especialidades internas — una escala regulatoria y operativa que muy pocas farmacéuticas igualan.",
+      "weakening_factors": "La propia complejidad regulatoria es un arma de doble filo: la Ley de Reducción de la Inflación (IRA) en EE.UU. le da a Medicare el poder de negociar directamente el precio de ciertos medicamentos de gran venta (incluidos Ibrance y Xtandi, ambos sujetos a negociación de precios de Medicare a partir de 2027), lo cual reduce el beneficio económico de tener la aprobación regulatoria una vez que el medicamento es exitoso.",
+      "source_name": "Pfizer Reports Solid Full-Year 2025 Results (comunicado de resultados, 3 feb 2026): https://www.businesswire.com/news/home/20260203145333/en/ ; cobertura sobre negociación de precios de Medicare bajo IRA para Ibrance/Xtandi: https://www.zacks.com/stock/news/2927302/pfizer-bets-on-new-acquired-drugs-to-offset-its-loe-pressure",
+      "source_document_date": "2026-02-03",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    },
+    {
+      "type": "scale",
+      "explanation": "Pfizer tiene una escala de manufactura y distribución global construida en parte durante la pandemia de COVID-19 (producir e distribuir miles de millones de dosis de vacuna en tiempo récord) que le permite lanzar y distribuir nuevos productos — incluidos los adquiridos vía Seagen — a una velocidad y alcance geográfico que una biotecnológica más pequeña no podría sola.",
+      "evidence": "Pfizer completó la adquisición de Seagen por aproximadamente $43,000 millones de dólares de valor empresarial, lo que según la propia compañía duplicó su portafolio de programas oncológicos a aproximadamente 60 — una integración de esa escala solo es viable para una farmacéutica con la infraestructura comercial y regulatoria de Pfizer.",
+      "weakening_factors": "Una fuente especializada (Fierce Biotech) señala dudas sobre si Pfizer puede sostener un pipeline competitivo de ADC (conjugados anticuerpo-fármaco, una tecnología oncológica clave heredada de Seagen) a largo plazo, y menciona que Pfizer descontinuó un programa ADC (B7-H4) y ha recortado repetidamente otro (disitamab vedotin, con RemeGen) — la escala no garantiza que cada apuesta de I+D funcione.",
+      "source_name": "Pfizer completes acquisition of Seagen (comunicado de prensa): https://www.pfizer.com/news/press-release/press-release-detail/pfizer-completes-acquisition-seagen ; dudas sobre el pipeline de ADC: https://www.fiercebiotech.com/biotech/pfizer-oncology-rd-strategy-jeff-legos-speed-breadth-and-novel-combinations",
+      "source_document_date": "2025-08-01",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    }
+  ],
+  "risks": [
+    {
+      "category": "rentabilidad",
+      "fact_type": "hecho",
+      "explanation": "Pfizer ya está mostrando el efecto de los vencimientos de patente: los ingresos del año fiscal 2025 cayeron 2% interanual a $62,579 millones (frente a $63,627 millones en 2024), y la utilidad neta cayó 3% a $7,771 millones. Según cobertura especializada, el medicamento Eliquis (anticoagulante, una porción grande de las ventas de la compañía) pierde su protección de patente clave este año, y Ibrance y Xtandi —los dos medicamentos oncológicos más grandes de Pfizer— la pierden en 2027.",
+      "evidence": "Cifras de ingresos y utilidad neta verificadas contra el comunicado de resultados del 3 de febrero de 2026 (que resume el 10-K del año fiscal 2025). Las fechas de vencimiento de patente de Eliquis/Ibrance/Xtandi provienen de cobertura especializada (PharmaVoice/Zacks), no de una verificación directa línea por línea del propio 10-K, y los distintos artículos dan estimados algo distintos del monto total de ingresos en riesgo (entre $15,000 y $20,000 millones para 2030 según una fuente, $17,000 millones según otra) — tratar esas cifras agregadas como estimados de analistas, no como un dato único confirmado.",
+      "watch_indicator": "Los ingresos reportados de Eliquis, Ibrance y Xtandi en los próximos trimestres conforme pierdan exclusividad; si la guía 2026 de Pfizer ($60,500–$62,500 millones según una fuente, cifra que no pude verificar línea por línea contra el propio comunicado) se cumple.",
+      "uncertainty": "El monto exacto y el ritmo al que caerán las ventas de cada medicamento tras perder la patente varían según el país y la rapidez con la que entren los genéricos — no es un número único y preciso, sino un rango de estimados de analistas que difieren entre sí.",
+      "source_name": "Pfizer Reports Solid Full-Year 2025 Results: https://www.businesswire.com/news/home/20260203145333/en/ ; estimados de patent cliff: https://www.zacks.com/stock/news/2927302/pfizer-bets-on-new-acquired-drugs-to-offset-its-loe-pressure y https://www.pharmavoice.com/news/obesity-drug-pfizer-pharma-metsera/822302/",
+      "source_document_date": "2026-02-03",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    },
+    {
+      "category": "regulacion",
+      "fact_type": "hecho",
+      "explanation": "Bajo la Ley de Reducción de la Inflación (IRA) de EE.UU., Medicare obtiene el poder de negociar directamente el precio de ciertos medicamentos de gran venta una vez que llevan tiempo en el mercado — Ibrance y Xtandi, dos de los medicamentos oncológicos más importantes de Pfizer, están sujetos a esa negociación de precios a partir de 2027, el mismo año en que pierden su protección de patente.",
+      "evidence": "Cobertura especializada (Zacks) confirma que Ibrance y Xtandi son 'también sujetos a negociación de precios de Medicare efectiva en 2027' — esta cifra no se verificó directamente contra el texto legal de la IRA ni contra un filing de Pfizer que lo confirme explícitamente, por lo que se trata como hecho reportado por fuente secundaria, no como verificación primaria.",
+      "watch_indicator": "La lista oficial de medicamentos sujetos a negociación de Medicare que publica cada año el gobierno de EE.UU. (CMS); cualquier litigio o cambio legislativo sobre el programa de negociación de precios.",
+      "uncertainty": "El efecto financiero exacto de la negociación de precios de Medicare sobre los ingresos futuros de Ibrance/Xtandi no está cuantificado en las fuentes consultadas — se sabe que existe el mecanismo, no el monto preciso del impacto.",
+      "source_name": "https://www.zacks.com/stock/news/2927302/pfizer-bets-on-new-acquired-drugs-to-offset-its-loe-pressure",
+      "source_document_date": "2025-11-01",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "category": "ejecucion_operativa",
+      "fact_type": "interpretacion",
+      "explanation": "Pfizer ha gastado más de $80,000 millones de dólares (según cobertura especializada) en adquisiciones y acuerdos de licencia —incluida la compra de Seagen por ~$43,000 millones— apostando a que esos medicamentos adquiridos reemplacen los ingresos que se perderán conforme expiren las patentes actuales. La propia gerencia proyecta que cuatro productos oncológicos adquiridos podrían alcanzar $10,000 millones en ventas anuales combinadas para 2030, pero esto depende de que la integración y el desarrollo clínico de esos programas efectivamente funcionen.",
+      "evidence": "La cifra de más de $80,000 millones en M&A/licencias y la proyección de $10,000 millones para 2030 provienen de cobertura especializada (Zacks) y de comentarios de la propia gerencia de Pfizer en su llamada de resultados del segundo trimestre de 2025 — son proyecciones de la empresa y de analistas, no resultados ya confirmados.",
+      "watch_indicator": "Los ingresos trimestrales reportados específicamente de los productos oncológicos heredados de Seagen (Padcev, Adcetris, entre otros) y de Elrexfio/sigvotatug vedotin/Hympavzi; cualquier descontinuación adicional de programas de investigación como la ya ocurrida con el ADC B7-H4.",
+      "uncertainty": "Analistas citados por Fierce Biotech dudan de que la mayoría de estos programas contribuyan de forma significativa antes de 2027-2030 — es decir, incluso si la apuesta funciona, el resultado tardaría varios años en reflejarse en los ingresos reportados.",
+      "source_name": "https://www.zacks.com/stock/news/2927302/pfizer-bets-on-new-acquired-drugs-to-offset-its-loe-pressure ; https://www.fiercebiotech.com/biotech/pfizer-oncology-rd-strategy-jeff-legos-speed-breadth-and-novel-combinations",
+      "source_document_date": "2025-11-01",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "category": "competencia",
+      "fact_type": "interpretacion",
+      "explanation": "En oncología, Pfizer compite contra farmacéuticas con portafolios de cáncer grandes y establecidos como Merck, Bristol Myers Squibb, AbbVie, AstraZeneca y Johnson & Johnson; en vacunas respiratorias, compite directamente con GSK y Moderna. Una fuente de modelos de negocio (no primaria) afirma que la vacuna contra el VRS de GSK (Arexvy) superó ligeramente en participación de farmacias minoristas a la de Pfizer (Abrysvo) durante el lanzamiento 2024-2025 — un dato que no pude verificar contra una fuente primaria.",
+      "evidence": "Bristol Myers Squibb reportó que su medicamento oncológico Opdivo representa ~21% de sus ingresos totales y creció 8% a $10,000 millones en 2025, mostrando que los competidores de Pfizer en oncología también tienen productos de escala comparable. El reclamo específico sobre Arexvy vs. Abrysvo proviene de un blog de modelos de negocio, no de un filing o reporte de ventas directo de GSK o Pfizer.",
+      "watch_indicator": "Resultados trimestrales comparados de los principales medicamentos de cáncer y de vacunas respiratorias de Pfizer frente a Merck, BMS, GSK y Moderna.",
+      "uncertainty": "No se encontró en esta investigación una cifra oficial y verificable de participación de mercado de Pfizer frente a estos competidores específicos en oncología o vacunas respiratorias — la evidencia disponible es parcial y de fuentes secundarias.",
+      "source_name": "https://www.citeline.com/en/resources/scrip-top-12-pharma-companies ; https://businessmodelcanvastemplate.com/blogs/competitors/pfizer-competitive-landscape",
+      "source_document_date": "2025-06-01",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "baja"
+    }
+  ],
+  "sells_summary": "Pfizer vende medicamentos y vacunas de marca protegidos por patente, principalmente en tres áreas: vacunas (incluida la vacuna COVID-19 Comirnaty y la antigripal/neumonía Prevnar), oncología (impulsada por la compra de Seagen en 2023) y especialidades internas como el anticoagulante Eliquis.",
+  "customers_summary": "Sistemas de salud, hospitales, médicos que recetan sus medicamentos, y aseguradoras/gobiernos (como Medicare en EE.UU.) que pagan por ellos — no suele vender directamente al consumidor final.",
+  "moat_summary": "La aprobación regulatoria (como la de la FDA) y años de experiencia navegando ese proceso en múltiples países filtran a casi todos los competidores potenciales de un medicamento exitoso, mientras que la escala global de manufactura y distribución de Pfizer —construida en parte durante la pandemia— le permite lanzar e integrar adquisiciones grandes como Seagen más rápido que una biotecnológica pequeña. La debilidad estructural de este mismo modelo es que la protección de patente vence: Eliquis, Ibrance y Xtandi —algunos de sus productos más grandes— pierden exclusividad entre 2026 y 2027."
+}

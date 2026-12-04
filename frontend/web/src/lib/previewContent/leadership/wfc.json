@@ -1,0 +1,58 @@
+{
+  "ticker": "WFC",
+  "ceo": {
+    "name": "Charles W. Scharf",
+    "role_explanation": "Charlie Scharf dirige Wells Fargo desde octubre de 2019 y ha sido la figura central en negociar con reguladores el fin del tope de activos impuesto desde 2018 — una de sus prioridades declaradas más importantes del cargo.",
+    "since": "octubre de 2019",
+    "source_name": "Comunicados de Wells Fargo y de la Reserva Federal sobre el retiro del tope de activos (junio 2025) y la terminación de la orden de consentimiento (marzo 2026), que identifican a Scharf como CEO en funciones durante todo el proceso: https://newsroom.wf.com/news-releases/news-details/2025/Wells-Fargo-Confirms-that-the-Federal-Reserve-Has-Removed-the-Limits-on-Growth-in-Total-Assets-Imposed-in-its-2018-Consent-Order-and-Announces-a-Special-Employee-Award/default.aspx",
+    "source_document_date": "2025-06-03",
+    "source_accessed_at": "2026-12-03",
+    "confidence": "media"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025",
+    "buybacks": 18000000000,
+    "dividends_paid": 5400000000,
+    "buyback_authorization_total": 40000000000,
+    "buyback_authorization_remaining": 29700000000,
+    "dividend_per_share_quarterly": "$0.45 (elevado desde una tasa anterior en julio de 2025, tras aprobar la prueba de estrés de la Reserva Federal)",
+    "note": "El retorno total de capital a accionistas en 2025 fue de aproximadamente $23,000 millones, repartido entre recompras (~$18,000 millones, la porción mayor) y dividendos regulares (~$5,400 millones). El propio reporte anual de la empresa señala que, de cara adelante y ahora que el tope de activos fue retirado, la administración espera un 'enfoque más balanceado' entre recompras y reinversión en el crecimiento del balance — es decir, el banco mismo anticipa recomprar relativamente menos y reinvertir relativamente más que en los últimos años.",
+    "source_name": "Reportes de prensa financiera citando el reporte anual/resultados de Wells Fargo de 2025 (Yahoo Finance, Zacks): https://finance.yahoo.com/news/bank-earnings-show-monster-2025-142928397.html ; https://www.zacks.com/stock/news/2885443/is-wells-fargo-well-positioned-to-sustain-its-capital-return-strategy — cifras no re-verificadas directamente contra el texto completo del 10-K o el reporte anual original, solo contra resúmenes de prensa especializada.",
+    "source_document_date": "2025-12-31",
+    "source_accessed_at": "2026-12-03",
+    "confidence": "media"
+  },
+  "decisions": [
+    {
+      "decision": "Bajo el liderazgo de Scharf, Wells Fargo completó las condiciones exigidas por la Reserva Federal para levantar el tope de activos de 2018 (incluyendo mejoras de gobierno corporativo y de los programas de cumplimiento y riesgo operativo a nivel de toda la empresa, más una revisión de un tercero independiente), logrando el retiro del tope en junio de 2025 y la terminación completa de la orden de consentimiento en marzo de 2026.",
+      "outcome": "El banco ya no está limitado en el crecimiento de su balance total, lo cual, según la propia administración, le permitirá en adelante un enfoque 'más balanceado' entre recompras de acciones y reinversión en el crecimiento del negocio, en vez de depender tan fuertemente de recompras como en años recientes.",
+      "uncertainty": "No hay, en esta investigación, datos trimestrales posteriores a marzo de 2026 que confirmen si Wells Fargo efectivamente ha acelerado el crecimiento de depósitos, préstamos o activos desde que el tope fue retirado — es una expectativa declarada por la administración, no un resultado medido todavía.",
+      "source_name": "Comunicados de la Reserva Federal (junio 2025 y marzo 2026) y de Wells Fargo: https://www.federalreserve.gov/newsevents/pressreleases/enforcement20250603a.htm ; https://www.federalreserve.gov/newsevents/pressreleases/enforcement20260305a.htm",
+      "source_document_date": "2026-03-05",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    }
+  ],
+  "incentive_alignment": {
+    "last_confirmed_total_compensation": {
+      "fiscal_year": "2025",
+      "amount_usd": 40000000,
+      "base_salary_usd": 2500000,
+      "non_equity_incentive_usd": null,
+      "note": "El Consejo de Wells Fargo aprobó una compensación total de $40 millones para Scharf correspondiente al año de desempeño 2025 ($2.5 millones de salario base y $37.5 millones de compensación variable total), según el anuncio público de la compañía. Esta es la cifra anunciada por la junta directiva, NO necesariamente idéntica a la cifra que eventualmente aparezca en la Tabla de Compensación Resumida (Summary Compensation Table) del proxy statement DEF 14A de 2026, que puede usar métodos de valuación distintos (p. ej. valor razonable de acciones restringidas en la fecha de otorgamiento). El proxy de 2026 (para la junta de accionistas del 28 de abril de 2026) está disponible públicamente pero esta investigación no logró extraer su tabla de compensación específica.",
+      "source_name": "Reportes de prensa financiera sobre el anuncio de compensación del Consejo (cifra de $40 millones para 2025, $31.2 millones para 2024, $29 millones para 2023) — no verificado directamente contra la Tabla de Compensación Resumida del DEF 14A: https://www.wellsfargo.com/assets/pdf/about/investor-relations/annual-reports/2026-proxy-statement.pdf",
+      "source_document_date": "2026-01-01",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    "pay_ratio": null,
+    "direct_ownership": null,
+    "direct_ownership_note": "No se pudo confirmar en esta investigación la tenencia accionaria directa de Scharf vía un Formulario 4 específico ni la razón de compensación CEO-a-empleado-mediano del proxy statement DEF 14A de 2026 — ambos datos quedan pendientes de verificación directa contra el documento primario.",
+    "compensation_2025_verified": false
+  },
+  "watch": [
+    "Si Wells Fargo efectivamente acelera el crecimiento de su balance (depósitos, préstamos, activos totales) ahora que el tope de 2018 fue retirado por completo en marzo de 2026.",
+    "Si el 'enfoque más balanceado' de capital que la administración anticipó (menos recompras, más reinversión) se confirma en los resultados trimestrales de 2026.",
+    "La cifra oficial de compensación de Scharf en la Tabla de Compensación Resumida del DEF 14A de 2026, para confirmar o contrastar con el anuncio de $40 millones hecho por el Consejo."
+  ]
+}

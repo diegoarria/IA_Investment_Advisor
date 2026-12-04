@@ -1,0 +1,56 @@
+{
+  "ticker": "CAT",
+  "competitors": [
+    {
+      "segment": "Equipo de minería de superficie de gran escala",
+      "rivals": ["Komatsu"],
+      "note": "Fuentes de análisis de inversión describen la relación entre Caterpillar y Komatsu en las aplicaciones de minería de superficie más grandes y exigentes como un duopolio efectivo — los dos fabricantes dominantes a esa escala específica, aunque esta investigación no verificó una cifra oficial de participación de mercado conjunta.",
+      "source_name": "Análisis de inversión secundarios sobre el foso competitivo de Caterpillar (no filings directos) — ej. koalagains.com/stocks/NYSE/CAT/business-and-moat",
+      "confidence": "media"
+    },
+    {
+      "segment": "Maquinaria de construcción (general)",
+      "rivals": ["Komatsu", "Volvo Construction Equipment", "Liebherr", "Hitachi Construction Machinery", "Deere & Company", "Sany", "XCMG"],
+      "note": "En construcción general, Caterpillar compite con un grupo más amplio de fabricantes occidentales establecidos y, de forma creciente, con fabricantes chinos (Sany, XCMG) que han ganado presencia fuera de China en años recientes según cobertura de la industria.",
+      "source_name": "Análisis de mercado de equipo de construcción (fuentes secundarias, no filings directos)",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Participación de mercado global de Caterpillar (estimaciones)",
+        "finding": "Distintas fuentes secundarias de análisis de inversión ofrecen estimaciones no reconciliadas de la participación de mercado de Caterpillar, que van de aproximadamente 15% a 21% según el segmento geográfico y de producto consultado (p. ej. una estimación de ~21% en maquinaria de construcción de EE.UU. frente a ~13% de Komatsu, y otra de ~15-16% en participación global general).",
+        "figure_note": "Estas cifras provienen de blogs y sitios de análisis de inversión (no de Caterpillar, Komatsu, ni de una firma de investigación de mercado con metodología pública verificada en esta investigación), por lo que se presentan como estimaciones indicativas, no como hecho confirmado.",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-03",
+        "confidence": "baja"
+      }
+    ],
+    "distinction_note": "Esta investigación no encontró una cifra oficial y fechada del tamaño total en dólares del mercado global de equipo de construcción/minería, ni una metodología de participación de mercado publicada por una firma de investigación reconocida — las estimaciones de participación citadas arriba deben tratarse con cautela."
+  },
+  "competitive_strength": [
+    {
+      "rival": "Komatsu",
+      "evidence": "Komatsu reportó ventas netas consolidadas de ¥4,132,800 millones y utilidad operativa de ¥567,300 millones en su año fiscal terminado el 31 de marzo de 2026 (que la propia Komatsu etiqueta 'FY2025'), su quinto año consecutivo de ventas récord. Caterpillar reportó ingresos totales de $67,600 millones de dólares en su año fiscal 2025 (terminado 31-dic-2025).",
+      "caveat": "No convertí la cifra de Komatsu (en yenes) a dólares en esta investigación por no contar con un tipo de cambio verificado para la fecha de corte exacta, así que esta comparación no debe leerse como una conversión directa de participación de mercado — además, la cifra total de Caterpillar incluye su segmento Energy & Transportation (motores, turbinas, generación eléctrica), que no es directamente comparable al negocio de Komatsu, centrado en construcción/minería/equipo utilitario.",
+      "source_name": "Komatsu Consolidated business results for the fiscal year ended March 31, 2026 (komatsu.jp/en/newsroom/2026/20260428_1); Caterpillar Reports Fourth Quarter and Full Year 2025 Results (investors.caterpillar.com, 2026-01-29)",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Adopción creciente de camiones de acarreo autónomos en minería de superficie (Cat MineStar Command for Hauling y sistemas equivalentes de competidores).",
+      "what_it_means": "Caterpillar ya opera comercialmente camiones autónomos en múltiples sitios de clientes (Fortescue en Australia Occidental, Luck Stone en EE.UU., Carmeuse, entre otros anunciados entre 2024 y 2026), con más de 8,600 millones de toneladas transportadas de forma acumulada según la propia empresa — esto ya es una realidad comercial, no solo una tendencia futura.",
+      "effect_on_company": "No se encontró en esta investigación una cifra reciente (2025/2026) del número total de camiones autónomos Command operando a nivel mundial, ni el efecto financiero específico de esta tecnología en los resultados de Resource Industries — queda pendiente de verificación qué tan material es hoy frente al total del segmento.",
+      "is_prediction": false,
+      "source_name": "Comunicados de prensa de Caterpillar sobre MineStar Command (cat.com/news/machine-press-releases), múltiples fechas 2024-2026",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si Caterpillar o Komatsu publican una cifra oficial de participación de mercado o un desglose por segmento (construcción vs. minería) que permita una comparación más directa.",
+    "El número total de camiones autónomos Command operando a nivel mundial en los próximos reportes o eventos de la industria (MINExpo, llamadas de resultados).",
+    "El avance de fabricantes chinos (Sany, XCMG) en mercados fuera de China, donde la cobertura de industria los describe como competidores en crecimiento pero sin cifra de participación verificada en esta investigación."
+  ]
+}

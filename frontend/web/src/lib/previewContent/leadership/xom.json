@@ -1,0 +1,64 @@
+{
+  "ticker": "XOM",
+  "ceo": {
+    "name": "Darren W. Woods",
+    "role_explanation": "Darren Woods es Presidente del Consejo (Chairman) y CEO de ExxonMobil — coordina las decisiones más importantes de la empresa: dónde invertir en exploración y producción, cuándo hacer adquisiciones grandes (como la compra de Pioneer Natural Resources en 2024), y cómo repartir el flujo de caja entre inversión, dividendos y recompras.",
+    "since": "Enero de 2017 (CEO); también Chairman del Consejo",
+    "source_name": "ExxonMobil, Definitive Proxy Statement 2026 (DEF 14A, SEC EDGAR, presentado 8 de abril de 2026): https://investor.exxonmobil.com/sec-filings/all-sec-filings/content/0001193125-26-147614/d16317ddef14a.htm",
+    "source_document_date": "2026-04-08",
+    "source_accessed_at": "2026-12-03",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año calendario, terminado 31-dic-2025)",
+    "capex": 28358000000,
+    "capex_total_cash_non_gaap": 28997000000,
+    "buybacks": 20000000000,
+    "dividends_paid": 17200000000,
+    "dividends_per_share": 4.00,
+    "cash_flow_from_operations": 51970000000,
+    "free_cash_flow": 26131000000,
+    "total_shareholder_distributions": 37200000000,
+    "note": "En 2025, ExxonMobil generó $51,970 millones de flujo de caja operativo, invirtió $28,358 millones en capex (gasto en planta y equipo) y devolvió $37,200 millones a accionistas ($17,200 millones en dividendos y $20,000 millones en recompras de acciones) — más de lo que generó en flujo de caja libre ($26,131 millones), lo que implica usar parte del efectivo disponible en balance o financiamiento para sostener ese nivel de recompras. El capex 2025 fue mayor al de 2024 ($24,306 millones), reflejando la expansión en la Cuenca Pérmica.",
+    "source_name": "ExxonMobil Announces 2025 Results (30 de enero de 2026): https://corporate.exxonmobil.com/news/news-releases/2026/0130-exxonmobil-announces-2025-results",
+    "source_document_date": "2026-01-30",
+    "source_accessed_at": "2026-12-03",
+    "confidence": "alta"
+  },
+  "decisions": [
+    {
+      "decision": "Adquirir Pioneer Natural Resources en 2024 por aproximadamente $60,000 millones para expandir la posición de ExxonMobil en la Cuenca Pérmica, con una meta declarada de subir la producción ahí de 1.7 a 2.3 millones de barriles equivalentes de petróleo por día para 2030.",
+      "outcome": "ExxonMobil alcanzó un récord de producción en la Cuenca Pérmica de 1.7 millones de barriles equivalentes de petróleo por día en el tercer trimestre de 2025, y su producción total de petróleo y gas en 2025 fue la más alta en más de 40 años (4.7 millones de barriles equivalentes de petróleo por día) — una señal de que la integración avanza, aunque la meta completa es a 2030 y no se puede confirmar como cumplida todavía.",
+      "uncertainty": "No se puede confirmar hoy si ExxonMobil alcanzará la meta de 2.3 millones de barriles/día para 2030, ni si el retorno sobre los $60,000 millones invertidos en la adquisición superará su costo de capital en el largo plazo — eso solo se sabrá con reportes futuros.",
+      "source_name": "Argus Media, 'ExxonMobil speeds up in Permian as Chevron taps brakes' (2025); ExxonMobil Announces 2025 Results (30 de enero de 2026)",
+      "source_document_date": "2026-01-30",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    }
+  ],
+  "incentive_alignment": {
+    "last_confirmed_total_compensation": {
+      "fiscal_year": "2025",
+      "amount_usd": 32998628,
+      "base_salary_usd": 2058000,
+      "bonus_usd": 4093000,
+      "stock_awards_usd": 25886250,
+      "all_other_compensation_usd": 961378,
+      "note": "Cifras de la Tabla de Compensación Resumida (Summary Compensation Table) del proxy statement 2026, obtenidas de un resumen de la herramienta de investigación y no leídas línea por línea en el texto primario del documento durante esta investigación — los componentes suman exactamente el total reportado ($2,058,000 + $4,093,000 + $25,886,250 + $961,378 = $32,998,628), lo cual es una señal de consistencia interna, pero se marca con confianza media por no haber sido verificado directamente contra el texto completo de la tabla.",
+      "source_name": "ExxonMobil Definitive Proxy Statement 2026 (DEF 14A, SEC EDGAR): https://investor.exxonmobil.com/sec-filings/all-sec-filings/content/0001193125-26-147614/d16317ddef14a.htm",
+      "source_document_date": "2026-04-08",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    "pay_ratio": null,
+    "pay_ratio_note": "No se pudo confirmar en esta investigación la razón de pago CEO-a-empleado-mediano — el proxy statement 2026 incluye una sección 'Pay Ratio' (según su tabla de contenidos), pero no se accedió a esa página específica del documento durante esta investigación. Queda pendiente de verificación.",
+    "direct_ownership": null,
+    "direct_ownership_note": "No se pudo confirmar en esta investigación la tenencia accionaria directa de Darren Woods vía un Formulario 4 específico — queda pendiente de verificación, no se presenta como dato.",
+    "compensation_2025_verified": false
+  },
+  "watch": [
+    "Si ExxonMobil avanza hacia su meta declarada de 2.3 millones de barriles equivalentes de petróleo por día en la Cuenca Pérmica para 2030.",
+    "El nivel de recompras de acciones ($20,000 millones en 2025) frente al flujo de caja libre real ($26,131 millones), dado que la empresa devolvió más a accionistas ($37,200 millones) de lo que generó en flujo de caja libre.",
+    "Si la utilidad se recupera en próximos trimestres conforme se muevan los precios del crudo y los márgenes químicos, tras la caída de 2025 frente a 2024."
+  ]
+}

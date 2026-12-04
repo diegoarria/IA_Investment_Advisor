@@ -1,0 +1,79 @@
+{
+  "ticker": "QCOM",
+  "competitors": [
+    {
+      "segment": "Chips para celulares (procesadores/módems, todas las gamas)",
+      "rivals": ["MediaTek", "Apple (chips propios, solo para sus propios dispositivos)", "Samsung Exynos (uso parcial interno)"],
+      "note": "MediaTek es el competidor directo más relevante en el mercado abierto de chips para celulares (vendidos a múltiples fabricantes), y ha superado a Qualcomm en participación total de mercado durante 2025. Apple y Samsung diseñan parte de sus propios chips para uso interno exclusivo, lo que los convierte en clientes-competidores parciales más que rivales que vendan a terceros.",
+      "source_name": "Counterpoint Research vía GSMArena: https://gsmarena.com/counterpoint_shipments_of_mediatek_and_qualcomm_chipsets_decline-news-73215.php",
+      "confidence": "media"
+    },
+    {
+      "segment": "Licenciamiento de patentes de tecnología celular (QTL)",
+      "rivals": ["Sin competidor directo de escala comparable identificado en esta investigación"],
+      "note": "No se encontró, en esta investigación, un competidor que licencie patentes fundamentales de conectividad celular a una escala comparable a QTL — la posición de Qualcomm en este segmento específico parece estar más determinada por disputas legales/regulatorias puntuales que por competencia directa de otra compañía con un portafolio de patentes equivalente.",
+      "source_name": "No se encontró una fuente que identifique un competidor directo de escala comparable — ausencia de hallazgo, no confirmación de que no exista.",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Chips para celulares (AP-SoC), participación global de envíos",
+        "finding": "MediaTek se mantuvo como líder del mercado global de chips para celulares durante los cuatro trimestres de 2025, con Qualcomm en segundo lugar y ambos perdiendo participación conforme Apple (que usa chips propios, no vendidos a terceros) ganó terreno.",
+        "figure_note": "Según el rastreador trimestral de Counterpoint Research: MediaTek pasó de 38% (T1 2025) a 31% (T4 2025); Qualcomm de 27% a 21% en el mismo período; Apple subió a 23% en el T4 2025. Distintos reportes de la misma consultora mostraron variaciones menores para el mismo trimestre, por lo que estas cifras deben tomarse como aproximadas, no exactas al punto decimal.",
+        "source_document_date": "2025-11-01",
+        "source_accessed_at": "2026-12-03",
+        "confidence": "media"
+      },
+      {
+        "label": "Chips en nodos de fabricación avanzados (5/4/3/2nm)",
+        "finding": "Qualcomm lideraría este segmento específico (el de mayor valor y márgenes dentro del mercado de chips para celulares) con aproximadamente 39% de los envíos proyectados para 2025, según una consultora especializada.",
+        "figure_note": "Proyección de Counterpoint Research de noviembre de 2025, no una cifra reportada directamente por Qualcomm.",
+        "source_document_date": "2025-11-01",
+        "source_accessed_at": "2026-12-03",
+        "confidence": "media"
+      }
+    ],
+    "distinction_note": "Que Qualcomm lidere el segmento de nodos avanzados no significa que lidere el mercado total de chips para celulares — en volumen total de envíos, MediaTek se mantuvo por delante durante todo 2025. Esta investigación no encontró una cifra oficial y verificada en dólares del tamaño total del mercado de chips para celulares."
+  },
+  "competitive_strength": [
+    {
+      "rival": "MediaTek",
+      "evidence": "MediaTek superó a Qualcomm en participación total de envíos de chips para celulares durante los cuatro trimestres de 2025 según Counterpoint Research, impulsado principalmente por su fortaleza en los segmentos de entrada y gama media.",
+      "caveat": "Qualcomm mantiene una posición más fuerte específicamente en chips de gama alta fabricados en nodos avanzados, donde captura mayor valor por unidad vendida — la pérdida de participación total no necesariamente se traduce en una pérdida proporcional de ingresos o utilidad, dado que los chips de gama alta tienen precios y márgenes más altos.",
+      "source_name": "Counterpoint Research vía Wccftech: https://wccftech.com/q3-2025-global-chipset-market-share-a19-and-a19-pro-shipments-help-apple-increase-its-hold/amp/",
+      "confidence": "media"
+    },
+    {
+      "rival": "Apple (como cliente en transición a módem propio)",
+      "evidence": "Apple ha sido uno de los tres clientes que individualmente representan más del 10% de los ingresos de Qualcomm, y según análisis de mercado estaría avanzando hacia el desarrollo de su propio módem, lo que reduciría su dependencia de los chips de Qualcomm en el futuro.",
+      "caveat": "Esta investigación no confirmó con una fuente primaria (comunicado oficial de Qualcomm o Apple) el cronograma exacto ni el impacto cuantificado de esta transición — se trata de análisis de mercado, no de una declaración oficial de ninguna de las dos compañías.",
+      "source_name": "Análisis de mercado sobre la transición de módem de Apple: https://yogesh002.substack.com/p/qualcomm-qcom-deepdive",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Fabricantes grandes de dispositivos (empezando por Apple) desarrollando internamente componentes que antes compraban a proveedores externos como Qualcomm (procesadores de aplicación desde hace años, y ahora módems).",
+      "what_it_means": "Reduce progresivamente el mercado disponible para los proveedores externos de chips, concentrando la demanda remanente en fabricantes que no tienen la escala o el capital para diseñar sus propios componentes.",
+      "effect_on_company": "Para Qualcomm, el caso de Apple representa la pérdida potencial de ingresos de QCT de uno de sus clientes más grandes, parcialmente compensada por el crecimiento de ingresos de QCT en clientes distintos de Apple (+18% interanual en el año fiscal 2025, según el propio comunicado de resultados de la compañía).",
+      "is_prediction": false,
+      "source_name": "Qualcomm, comunicado de resultados del cuarto trimestre y año fiscal 2025: https://www.qualcomm.com/news/releases/2025/11/qualcomm-announces-fourth-quarter-and-fiscal-2025-results",
+      "confidence": "media"
+    },
+    {
+      "change": "Diversificación de los ingresos de Qualcomm hacia autos e Internet de las Cosas, más allá de su dependencia histórica del mercado de celulares.",
+      "what_it_means": "Si la diversificación avanza con éxito, reduciría la dependencia de Qualcomm del ciclo de ventas de celulares y de clientes individuales grandes como Apple o Samsung.",
+      "effect_on_company": "Esta investigación no encontró, en las fuentes consultadas, el desglose específico de ingresos de Qualcomm por autos e IoT para el año fiscal 2025 — dato pendiente de verificación contra el 10-K completo.",
+      "is_prediction": true,
+      "source_name": "No verificado — pendiente de confirmación contra el 10-K completo de Qualcomm.",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "El ritmo real al que avanza la transición de módem de Apple y su impacto cuantificado en los ingresos de QCT, conforme Qualcomm lo vaya divulgando en sus próximos reportes trimestrales.",
+    "Si Qualcomm logra revertir o estabilizar su pérdida de participación de mercado total frente a MediaTek, o si la tendencia de 2025 continúa en 2026.",
+    "El desglose de ingresos de los segmentos de autos e IoT, como medida de qué tan avanzada está realmente la diversificación de Qualcomm más allá de los celulares."
+  ]
+}

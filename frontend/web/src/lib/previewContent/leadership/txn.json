@@ -1,0 +1,52 @@
+{
+  "ticker": "TXN",
+  "ceo": {
+    "name": "Haviv Ilan",
+    "role_explanation": "Haviv Ilan dirige Texas Instruments y coordina sus decisiones más importantes — cuánto invertir en nueva capacidad de manufactura propia, qué productos priorizar entre los segmentos Analog y Embedded Processing, y cómo repartir el efectivo entre recompras, dividendos e inversión.",
+    "since": "1 de abril de 2023 (presidente y CEO); además presidente del consejo desde enero de 2026, sucediendo a Rich Templeton. Ingresó a TI en 1999 a través de la adquisición de Butterfly (startup inalámbrica israelí) y fue vicepresidente ejecutivo y director de operaciones (COO) de 2020 a 2023.",
+    "source_name": "Comunicado de TI sobre su nombramiento (2023) y 8-K de TI sobre su elección como presidente del consejo (2025/2026): https://ti.com/about-ti/newsroom/news-releases/2023/2023-01-19-haviv-ilan-to-become-next-president-and-ceo-of-texas-instruments-on-april-1.html ; https://www.sec.gov/Archives/edgar/data/97476/000095010325013275/dp235861_ex99.htm",
+    "source_document_date": "2023-01-19",
+    "source_accessed_at": "2026-12-03",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año fiscal terminado 31-dic-2025)",
+    "capex": null,
+    "capex_note": "Una fuente secundaria (resumen de la llamada de resultados) menciona capex de aproximadamente $4,600 millones en 2025 dentro de un ciclo de seis años con ~$24,000 millones invertidos en total — no se confirmó la cifra exacta de 2025 contra el estado de flujo de efectivo del 10-K, por eso se deja el campo numérico como no verificado.",
+    "buybacks": 1477000000,
+    "buybacks_prior_year": 929000000,
+    "dividends_paid": 4999000000,
+    "dividends_paid_prior_year": 4795000000,
+    "total_cash_returned": 6476000000,
+    "total_cash_returned_prior_year": 5724000000,
+    "capex_guidance_next_year": "2,000 a 3,000 millones de dólares para 2026 (guía de la administración), descrito por la compañía como el final de un ciclo de seis años de inversión elevada en capacidad de manufactura.",
+    "note": "TI aumentó tanto sus recompras de acciones (+59% interanual) como sus dividendos (+4% interanual) en 2025 frente a 2024, con un retorno total de efectivo a accionistas de $6,476 millones, +13% interanual. La compañía señala que su ciclo de inversión de capex elevado (~$24,000 millones en seis años) está terminando, con una guía de capex mucho menor para 2026.",
+    "source_name": "Comunicado de resultados Q4/año completo 2025 de TI (ti.com/investor relations): https://ti.com/about-ti/newsroom/news-releases/2026/2026-01-27-ti-reports-q4-2025-and-2025-financial-results-and-shareholder-returns.html",
+    "source_document_date": "2026-01-27",
+    "source_accessed_at": "2026-12-03",
+    "confidence": "media"
+  },
+  "decisions": [
+    {
+      "decision": "Bajar la guía de capex para 2026 a un rango de $2,000 a $3,000 millones, marcando el fin de un ciclo de seis años en el que TI invirtió aproximadamente $24,000 millones construyendo capacidad de manufactura propia (obleas de 300mm), mientras aumenta recompras (+59% interanual) y dividendos (+4% interanual) en 2025.",
+      "outcome": "El retorno total de efectivo a accionistas subió a $6,476 millones en 2025 (+13% interanual) — una señal de que, con el ciclo de inversión de capex terminando, TI está devolviendo más efectivo a los accionistas en vez de seguir invirtiendo al mismo ritmo.",
+      "uncertainty": "No hay un dato real todavía de si la capacidad de manufactura ya construida se utilizará lo suficiente para justificar la inversión de los últimos seis años — eso solo se podrá verificar con los márgenes operativos de los próximos reportes trimestrales de 2026.",
+      "source_name": "Comunicado de resultados Q4/año completo 2025 de TI: https://ti.com/about-ti/newsroom/news-releases/2026/2026-01-27-ti-reports-q4-2025-and-2025-financial-results-and-shareholder-returns.html",
+      "source_document_date": "2026-01-27",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    }
+  ],
+  "incentive_alignment": {
+    "last_confirmed_total_compensation": null,
+    "pay_ratio": null,
+    "direct_ownership": null,
+    "direct_ownership_note": "No se pudo confirmar en esta investigación la compensación total de Haviv Ilan para 2025, su relación de pago (pay ratio) frente al empleado mediano, ni su tenencia accionaria directa — estos datos existen en el proxy statement (DEF 14A) de TI de marzo de 2026, pero esta investigación no logró abrir ese documento directamente. Queda pendiente de verificación.",
+    "compensation_2025_verified": false
+  },
+  "watch": [
+    "Si la guía de capex reducida para 2026 ($2,000–3,000 millones) se mantiene o cambia conforme avanza la demanda de chips analógicos.",
+    "El ritmo de recompras bajo la autorización abierta de TI (aproximadamente $20,000 millones según una fuente secundaria, no verificada contra un filing primario) y si continúa la aceleración vista en 2025.",
+    "La compensación total de Haviv Ilan y la relación de pago frente al empleado mediano para el año fiscal 2025, una vez que se pueda verificar directamente contra el proxy statement de TI de marzo de 2026."
+  ]
+}

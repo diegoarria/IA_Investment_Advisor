@@ -1,0 +1,82 @@
+{
+  "ticker": "BAC",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "business_model_summary": "Bank of America gana dinero principalmente de dos formas. La primera es la más tradicional de la banca: toma depósitos de clientes (cuentas de cheques, ahorro) que le cuestan muy poco o casi nada en intereses, y presta ese dinero —o lo invierte en bonos— a una tasa más alta; la diferencia entre lo que paga por los depósitos y lo que gana prestando se llama margen de interés neto. La segunda es cobrar comisiones por servicios que no dependen de tasas de interés: gestión de inversiones y patrimonio (a través de Merrill y Bank of America Private Bank), banca de inversión (ayudar a empresas a emitir deuda o acciones, o asesorarlas en fusiones) y operaciones de trading para clientes institucionales (Global Markets). La empresa organiza su negocio en cuatro segmentos: Banca de Consumo (tarjetas, hipotecas, cuentas de depósito para personas), Gestión Global de Patrimonio e Inversión (Merrill/Private Bank), Banca Global (servicio a empresas grandes) y Mercados Globales (trading institucional). En el año fiscal 2025, la compañía reportó ingresos netos de intereses y comisiones de $113,097 millones (frente a $105,856 millones en 2024) y una utilidad neta de aproximadamente $30,500 millones, con una utilidad por acción diluida de $3.81.",
+  "moat": [
+    {
+      "type": "scale",
+      "explanation": "Bank of America financia la mayor parte de sus préstamos e inversiones con depósitos de clientes, que son una fuente de dinero mucho más barata que pedir prestado en los mercados de capital. Entre más grande y diversificada sea su base de depositantes, menor es su costo de fondeo relativo frente a un banco más pequeño —y ese costo de fondeo más bajo es una ventaja estructural difícil de replicar rápidamente para un competidor nuevo, porque construir una base de depósitos de ese tamaño toma años (o décadas) de presencia de sucursales, banca digital y confianza del cliente.",
+      "evidence": "Al cierre del cuarto trimestre de 2025, Bank of America reportó depósitos totales de $2,019,000 millones, frente a $1,965,000 millones un año antes —un aumento interanual de aproximadamente $54,000 millones. Esta cifra proviene de la presentación de resultados del cuarto trimestre de 2025, presentada como anexo ante la SEC (exhibit 99.1/99.3 del 8-K del 13 de enero de 2026).",
+      "weakening_factors": "Una subida sostenida de tasas de interés de corto plazo puede empujar a los clientes a mover dinero de cuentas de bajo rendimiento hacia fondos del mercado monetario u otros productos que sí pagan más, encareciendo el costo de fondeo del banco (lo que la industria llama 'migración de depósitos'). Una crisis de confianza puntual en el sistema bancario (como la de bancos regionales en 2023) también puede acelerar salidas de depósitos no asegurados.",
+      "source_name": "Bank of America, 4Q25 Earnings Presentation (anexo del 8-K ante la SEC, 13 de enero de 2026): https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings/content/0000070858-26-000020/attachments/The%20Presentation%20Materials_4Q25_ADA.pdf",
+      "source_document_date": "2026-01-13",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    },
+    {
+      "type": "switching_costs",
+      "explanation": "Para un cliente promedio, cambiar de banco principal implica actualizar domiciliaciones de nómina, pagos automáticos, tarjetas vinculadas y, en muchos casos, perder el historial de relación que puede abrir acceso a mejores condiciones de crédito. Ese costo de cambio —más de fricción y tiempo que de dinero— hace que los clientes de banca de consumo tiendan a quedarse con el mismo banco por años, lo cual es un pilar importante de por qué el fondeo vía depósitos de Bank of America es tan estable, no solo grande.",
+      "evidence": "No se encontró en esta investigación una cifra pública y verificable de 'tasa de retención de clientes' de Bank of America específicamente —esta entrada describe una dinámica estructural ampliamente documentada en la industria bancaria de EE.UU., no un dato propio de la empresa.",
+      "weakening_factors": "La banca digital y los neobancos (Chime, SoFi, Cash App) han reducido parte de esta fricción al permitir abrir una cuenta nueva y mover domiciliaciones en minutos desde una app, lo cual podría erosionar este costo de cambio con el tiempo, especialmente entre clientes más jóvenes.",
+      "source_name": "No se encontró una fuente primaria específica de Bank of America que cuantifique este efecto — entrada basada en dinámica de industria, marcada con confianza media.",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    }
+  ],
+  "risks": [
+    {
+      "category": "rentabilidad",
+      "fact_type": "hecho",
+      "explanation": "Una parte importante de la utilidad de Bank of America depende del margen de interés neto —la diferencia entre lo que gana prestando/invirtiendo y lo que paga por los depósitos. Ese margen se mueve con las decisiones de tasas de interés de la Reserva Federal, que el banco no controla: una baja de tasas reduce lo que gana en activos de tasa variable más rápido de lo que baja el costo de los depósitos (o viceversa en una subida), lo que puede comprimir la utilidad incluso si el negocio subyacente no cambió.",
+      "evidence": "Los ingresos netos de intereses y comisiones combinados pasaron de $105,856 millones (2024) a $113,097 millones (2025), un aumento que la propia compañía atribuye en parte a cambios en tasas y en el balance —no se desglosó en esta investigación cuánto de ese cambio corresponde estrictamente al margen de interés neto frente a crecimiento de volumen de negocio.",
+      "watch_indicator": "Las decisiones de tasas de la Reserva Federal en los próximos trimestres y el margen de interés neto reportado trimestralmente por el banco.",
+      "uncertainty": "No se verificó en esta investigación el desglose exacto del margen de interés neto trimestral más reciente ni su sensibilidad declarada a cambios de tasas —dato pendiente de verificación contra el 10-K completo.",
+      "source_name": "Bank of America, Supplemental Information 4Q25 (anexo 99.3 del 8-K, SEC): https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings/content/0000070858-26-000020/bac-12312025ex993.htm",
+      "source_document_date": "2026-01-13",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    },
+    {
+      "category": "riesgo_sectorial",
+      "fact_type": "hecho",
+      "explanation": "Bank of America opera en un sector donde la confianza del depositante es, en sí misma, parte del modelo de negocio: una crisis de confianza en cualquier banco (no necesariamente Bank of America) puede generar salidas rápidas de depósitos no asegurados en todo el sistema, como ocurrió con bancos regionales de EE.UU. en marzo de 2023. Bank of America es uno de los bancos sistémicamente importantes ('G-SIB') sujetos a requisitos de capital más estrictos precisamente por este tipo de riesgo sistémico.",
+      "evidence": "La crisis de bancos regionales de marzo de 2023 (Silicon Valley Bank, Signature Bank, luego First Republic) es un hecho públicamente documentado que afectó la percepción de riesgo de todo el sector bancario de EE.UU., incluidos los bancos grandes. No se encontró en esta investigación evidencia de que Bank of America haya sufrido una salida material de depósitos durante ese episodio específico.",
+      "watch_indicator": "Cualquier episodio de estrés de confianza en el sistema bancario de EE.UU. y el comportamiento de los depósitos no asegurados de Bank of America en los reportes trimestrales siguientes.",
+      "uncertainty": "Un evento de este tipo es, por naturaleza, difícil de predecir en el tiempo; esta entrada señala una vulnerabilidad estructural del sector, no un riesgo inminente específico de Bank of America.",
+      "source_name": "Cobertura pública ampliamente documentada de la crisis de bancos regionales de marzo de 2023 (sin un filing específico de Bank of America citado para esta entrada).",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "category": "regulacion",
+      "fact_type": "hecho",
+      "explanation": "Por su tamaño, Bank of America está clasificado como un banco de importancia sistémica global ('G-SIB'), lo que le exige mantener niveles de capital más altos que bancos más pequeños y someterse a pruebas de estrés anuales de la Reserva Federal. Un cambio regulatorio que eleve esos requisitos de capital reduciría la cantidad de capital disponible para recompras de acciones o dividendos, o forzaría al banco a retener más utilidades en vez de devolverlas a los accionistas.",
+      "evidence": "Bank of America es ampliamente reconocido en reportes de reguladores y cobertura financiera como uno de los G-SIB de EE.UU., sujeto a los requisitos de capital adicional ('G-SIB surcharge') del marco de Basilea III implementado por los reguladores bancarios de EE.UU. No se verificó en esta investigación el porcentaje exacto de recargo de capital vigente para Bank of America en 2025/2026.",
+      "watch_indicator": "Cambios en los requisitos de capital regulatorio (Basilea III endgame u otras propuestas) y los resultados de las pruebas de estrés anuales de la Reserva Federal (CCAR/DFAST).",
+      "uncertainty": "El calendario y el contenido final de cualquier reforma regulatoria de capital bancario en EE.UU. no estaban confirmados al momento de esta investigación.",
+      "source_name": "No se verificó un filing primario específico para el recargo G-SIB actual de Bank of America en esta investigación — entrada basada en clasificación regulatoria pública y ampliamente conocida.",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "category": "competencia",
+      "fact_type": "interpretacion",
+      "explanation": "Bank of America compite por depósitos y clientes de banca de consumo con otros bancos igualmente grandes (JPMorgan Chase, Wells Fargo, Citigroup) y, cada vez más, con bancos digitales y fintechs sin sucursales físicas (Chime, SoFi, Cash App) que pueden ofrecer cuentas sin comisiones y tasas de ahorro más altas al no cargar con el costo de una red de sucursales. Que Bank of America mantenga o pierda participación de mercado frente a estos competidores es relevante para el crecimiento futuro de su base de depósitos de bajo costo.",
+      "evidence": "Según el ranking de S&P Global Market Intelligence de los 50 bancos más grandes de EE.UU. por activos totales al 31 de diciembre de 2025, JPMorgan Chase lidera con $4,425,000 millones en activos totales; los activos de Bank of America crecieron solo 0.2% ($8,020 millones) en el cuarto trimestre de 2025, el menor crecimiento trimestral entre los cuatro bancos más grandes de EE.UU. en ese período específico.",
+      "watch_indicator": "El crecimiento trimestral de activos y depósitos de Bank of America frente a JPMorgan Chase, Wells Fargo y Citigroup en los rankings de S&P Global Market Intelligence.",
+      "uncertainty": "Un solo trimestre de crecimiento de activos más lento no confirma una tendencia de pérdida de participación de mercado sostenida —esta entrada señala un dato puntual, no una conclusión de largo plazo.",
+      "source_name": "S&P Global Market Intelligence, '50 Largest US Banks By Total Assets, Q4 2025' (10 de marzo de 2026): https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/3/50-largest-us-banks-by-total-assets-q4-2025-99048938",
+      "source_document_date": "2026-03-10",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    }
+  ],
+  "sells_summary": "Bank of America presta el dinero de sus depositantes a una tasa más alta de la que paga por esos depósitos (margen de interés), y además cobra comisiones por gestión de inversiones y patrimonio (Merrill), banca de inversión y operaciones de trading para empresas e inversionistas institucionales.",
+  "customers_summary": "Personas con cuentas de cheques, ahorro, tarjetas de crédito o hipotecas; clientes de banca privada y gestión de patrimonio a través de Merrill; y empresas grandes e inversionistas institucionales que usan sus servicios de banca de inversión y mercados.",
+  "moat_summary": "Su base de depósitos —más de $2 billones de dólares al cierre de 2025— le da una fuente de fondeo mucho más barata que pedir prestado en los mercados de capital, una ventaja de escala difícil de replicar rápidamente. A eso se suma el costo de cambio natural de la banca de consumo: mover domiciliaciones y pagos automáticos a otro banco toma tiempo y fricción, lo cual ayuda a que esos depósitos sean estables, no solo grandes."
+}

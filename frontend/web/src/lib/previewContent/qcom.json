@@ -1,0 +1,92 @@
+{
+  "ticker": "QCOM",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "business_model_summary": "Qualcomm gana dinero de dos formas muy distintas, aunque relacionadas. La primera (QCT, 'Qualcomm CDMA Technologies') es la más grande: diseña y vende chips —los procesadores Snapdragon, entre otros— a fabricantes de celulares (Samsung, Xiaomi y otros, además de autos y dispositivos conectados). En el año fiscal 2025 (cerrado el 28 de septiembre de 2025), QCT generó $38,367 millones de dólares, casi el 87% de los ingresos totales de la compañía ($44,300 millones). La segunda (QTL, 'Qualcomm Technology Licensing') es más pequeña en ingresos pero mucho más rentable: Qualcomm posee patentes fundamentales de las tecnologías de conexión celular (3G, 4G, 5G) y cobra una regalía —un pequeño porcentaje del precio de cada celular— a prácticamente cualquier fabricante que venda teléfonos con esas tecnologías, use o no chips de Qualcomm. QTL generó $5,582 millones en el año fiscal 2025, con un margen de utilidad antes de impuestos de 72%, frente a 30% en QCT — es, en esencia, un negocio de cobro de peaje sobre una tecnología que la industria entera necesita.",
+  "moat": [
+    {
+      "type": "patents",
+      "explanation": "QTL cobra una regalía a casi cualquier fabricante de celulares que use conectividad 3G/4G/5G, incluso si ese fabricante no compra ni un solo chip de Qualcomm — la ventaja no viene de vender un producto mejor, sino de poseer las patentes fundamentales que la industria necesita para construir un celular que se conecte a redes móviles. Esto explica por qué el margen de utilidad de QTL (72%) es tan superior al de QCT (30%): una vez desarrolladas, esas patentes generan ingresos recurrentes con muy poco costo marginal adicional.",
+      "evidence": "En el año fiscal 2025 (cerrado 28-sep-2025), QTL reportó ingresos de $5,582 millones (prácticamente plano frente a $5,572 millones en el año fiscal 2024) con una utilidad antes de impuestos de $4,043 millones, equivalente a un margen de 72% — cifras del propio comunicado de resultados del cuarto trimestre de Qualcomm.",
+      "weakening_factors": "Las patentes fundamentales expiran con el tiempo y deben renovarse con nuevas generaciones tecnológicas (ej. 6G) para mantener la vigencia del cobro — si Qualcomm dejara de liderar la innovación en estándares celulares, esta fuente de ingresos se debilitaría estructuralmente a largo plazo. También ha enfrentado disputas legales y regulatorias en distintas jurisdicciones a lo largo de los años por su modelo de licenciamiento, aunque esta investigación no verificó un litigio activo y material vigente en 2025/2026 específicamente.",
+      "source_name": "Qualcomm, comunicado de resultados del cuarto trimestre y año fiscal 2025 (5 de noviembre de 2025): https://www.qualcomm.com/news/releases/2025/11/qualcomm-announces-fourth-quarter-and-fiscal-2025-results ; 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/804328/000080432825000085/qcom-20250928.htm",
+      "source_document_date": "2025-11-05",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    },
+    {
+      "type": "scale",
+      "explanation": "Diseñar chips de punta (nodos de fabricación más avanzados, 5nm/4nm/3nm/2nm) requiere una inversión en investigación y desarrollo que solo unas pocas compañías en el mundo pueden sostener. Mantener el liderazgo en esos nodos avanzados le permite a Qualcomm capturar la parte más rentable del mercado de chips para celulares de gama alta, incluso cuando pierde participación total frente a rivales más baratos en chips de gama media/baja.",
+      "evidence": "Según una proyección de Counterpoint Research de noviembre de 2025, Qualcomm lideraría con aproximadamente 39% de los envíos globales de chips de celular fabricados en nodos avanzados (5/4/3/2nm) durante 2025 — el primer lugar en esa categoría específica, aunque no en el mercado total de chips para celulares.",
+      "weakening_factors": "En el mercado total de chips para celulares (todas las gamas), Qualcomm ha venido perdiendo participación frente a MediaTek en 2025 (ver riesgo de competencia abajo) — el liderazgo en nodos avanzados no se traduce automáticamente en liderazgo de participación de mercado total.",
+      "source_name": "Counterpoint Research, proyección de noviembre de 2025 sobre hitos de nodos avanzados en SoC de celulares (fuente secundaria, no un filing primario de Qualcomm): https://counterpointresearch.com/cn/insights/Advanced-Nodes-Smartphone-AP-SoC-Milestone-in-2025",
+      "source_document_date": "2025-11-01",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "type": "switching_costs",
+      "explanation": "Un fabricante de celulares que construye su hardware y software alrededor de la plataforma Snapdragon de Qualcomm (módem, procesador, software de conectividad integrados) enfrenta un costo real de tiempo e ingeniería si quiere migrar a otro proveedor o desarrollar su propio chip — no es un cambio de un trimestre a otro. Sin embargo, este mismo caso muestra que ese costo de cambio no es insuperable: Apple ha venido desarrollando su propio módem para dejar de depender de Qualcomm, lo cual indica que, con suficiente inversión y tiempo (varios años), un cliente grande sí puede sustituir a Qualcomm.",
+      "evidence": "Según análisis de mercado (no un filing primario de Qualcomm), Apple estaría avanzando hacia el uso de módems propios, lo que representaría un viento en contra estructural para los ingresos de QCT provenientes de teléfonos a partir, según esa misma fuente, del trimestre de septiembre de 2026 — dato no verificado directamente contra un comunicado oficial de Qualcomm o Apple en esta investigación.",
+      "weakening_factors": "El propio caso de Apple es evidencia de que este moat se está debilitando activamente en el cliente más grande e influyente de la industria — no es un riesgo hipotético sino un proceso ya en marcha, aunque su ritmo e impacto final exacto no están confirmados con una fuente primaria en esta investigación.",
+      "source_name": "Análisis de mercado sobre la transición de módem de Apple (fuente secundaria, no verificada contra comunicado oficial): https://yogesh002.substack.com/p/qualcomm-qcom-deepdive",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-03",
+      "confidence": "baja"
+    }
+  ],
+  "risks": [
+    {
+      "category": "concentracion_clientes",
+      "fact_type": "hecho",
+      "explanation": "Una porción material de los ingresos de Qualcomm depende de un grupo reducido de fabricantes de celulares. Apple, Samsung y Xiaomi representan, cada uno individualmente, más del 10% de los ingresos totales de la compañía — y Apple, el cliente más grande e influyente, estaría avanzando hacia el desarrollo de su propio módem para dejar de depender de los chips de Qualcomm en los próximos años.",
+      "evidence": "Un reporte basado en el 10-K FY2025 de Qualcomm (presentado ante la SEC) señala que Apple, Samsung y Xiaomi cada uno representó individualmente más del 10% de los ingresos de la compañía. Un análisis independiente adicional estima que los tres clientes más grandes combinados representan más del 40% de los ingresos totales — esta segunda cifra no se verificó directamente contra el texto del 10-K en esta investigación.",
+      "watch_indicator": "La evolución de los ingresos de QCT provenientes de teléfonos a partir del trimestre de septiembre de 2026 (cuando, según análisis de mercado, comenzaría el efecto de la transición de módem de Apple); cualquier divulgación futura de Qualcomm sobre el impacto cuantificado de esta transición.",
+      "uncertainty": "El momento exacto y la magnitud del impacto en ingresos por la eventual sustitución del módem de Apple no están confirmados por Qualcomm ni por Apple en una fuente primaria consultada en esta investigación — las cifras de concentración de clientes y de la transición de Apple provienen de fuentes secundarias distintas.",
+      "source_name": "Reporte sobre concentración de clientes de Qualcomm FY2025: https://www.itiger.com/news/1187593258 ; análisis sobre la transición de módem de Apple: https://yogesh002.substack.com/p/qualcomm-qcom-deepdive",
+      "source_document_date": "2025-11-01",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "category": "competencia",
+      "fact_type": "hecho",
+      "explanation": "En el mercado total de chips para celulares (todas las gamas de precio), Qualcomm ha venido perdiendo participación frente a MediaTek a lo largo de 2025, especialmente en los segmentos de entrada y gama media, donde MediaTek es más competitivo en precio.",
+      "evidence": "Según el rastreador trimestral de Counterpoint Research, la participación global de envíos de chips de celular (AP-SoC) de MediaTek pasó de 38% en el primer trimestre de 2025 a 31% en el cuarto trimestre, mientras que la de Qualcomm cayó de 27% a 21% en el mismo período — MediaTek se mantuvo como líder del mercado total durante todo el año, con Qualcomm en segundo lugar.",
+      "watch_indicator": "Los próximos reportes trimestrales de participación de mercado de Counterpoint Research u otras consultoras (Canalys, IDC); el desempeño comercial de la línea Snapdragon 8 Elite de gama alta frente a los chips Dimensity de MediaTek.",
+      "uncertainty": "Distintos reportes de la misma consultora mostraron cifras ligeramente distintas para el mismo trimestre (por ejemplo, Qualcomm en 26% vs. 28% para el primer trimestre de 2025 según dos artículos distintos) — esta entrada usa la tabla consolidada más reciente encontrada, pero el margen de error entre fuentes secundarias es real.",
+      "source_name": "Counterpoint Research vía GSMArena, participación de mercado de chipsets para celulares: https://gsmarena.com/counterpoint_shipments_of_mediatek_and_qualcomm_chipsets_decline-news-73215.php ; detalle del tercer trimestre vía Wccftech: https://wccftech.com/q3-2025-global-chipset-market-share-a19-and-a19-pro-shipments-help-apple-increase-its-hold/amp/",
+      "source_document_date": "2025-11-01",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "category": "rentabilidad",
+      "fact_type": "hecho",
+      "explanation": "Un cambio en la legislación fiscal de EE.UU. generó un cargo contable no recurrente y no en efectivo de $5,700 millones de dólares en el año fiscal 2025, lo que hizo que la utilidad por acción bajo normas contables estándar (GAAP) resultara muy inferior a la utilidad ajustada que la compañía reporta como su métrica preferida — una diferencia que puede confundir a quien solo mire el titular de 'ganancias' sin leer la nota.",
+      "evidence": "Qualcomm reportó una utilidad por acción GAAP de $5.01 para el año fiscal 2025, frente a una utilidad por acción ajustada (no-GAAP) de $12.03 — una brecha de más del doble, atribuida por la propia compañía a un cargo no recurrente y no en efectivo de $5,700 millones relacionado con nueva legislación fiscal.",
+      "watch_indicator": "Si este tipo de cargos fiscales no recurrentes se repite en años futuros, o si la brecha entre utilidad GAAP y no-GAAP se mantiene amplia por otras razones (compensación en acciones, amortización de intangibles, etc.).",
+      "uncertainty": "No se verificó en esta investigación el detalle exacto de la legislación fiscal que originó el cargo, ni si el pago en efectivo asociado ya ocurrió o es solo un ajuste contable del período.",
+      "source_name": "Qualcomm, comunicado de resultados del cuarto trimestre y año fiscal 2025 (5 de noviembre de 2025): https://www.qualcomm.com/news/releases/2025/11/qualcomm-announces-fourth-quarter-and-fiscal-2025-results",
+      "source_document_date": "2025-11-05",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    },
+    {
+      "category": "tecnologia_disrupcion",
+      "fact_type": "escenario_hipotetico",
+      "explanation": "El negocio de QCT depende de que los fabricantes de celulares sigan necesitando chips externos de alto desempeño. Si la industria avanzara hacia que más fabricantes grandes diseñen sus propios chips internamente (como ya hace Apple con sus procesadores de aplicación, y como estaría intentando con el módem), eso reduciría estructuralmente el mercado disponible para QCT a largo plazo, más allá del caso específico de Apple.",
+      "evidence": "El caso de Apple (procesadores propios desde hace años, módem propio en desarrollo según análisis de mercado) es el ejemplo más visible y verificado de esta tendencia, pero esta investigación no encontró evidencia primaria de que otros fabricantes grandes (Samsung, Xiaomi) estén siguiendo una estrategia similar de diseño interno de chips de módem en el corto plazo.",
+      "watch_indicator": "Anuncios de otros fabricantes grandes sobre desarrollo interno de módems o procesadores de aplicación; la velocidad real a la que avanza la transición de Apple.",
+      "uncertainty": "Este es un escenario de riesgo a largo plazo construido por extrapolación del caso de Apple, no un hecho confirmado de que otros fabricantes sigan el mismo camino — se marca explícitamente como escenario hipotético, no como tendencia ya en curso en el resto de la industria.",
+      "source_name": "No se encontró una fuente primaria que confirme esta tendencia más allá del caso de Apple — extrapolación editorial marcada como tal.",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-03",
+      "confidence": "baja"
+    }
+  ],
+  "sells_summary": "Qualcomm vende chips para celulares, autos y dispositivos conectados (negocio QCT) y cobra regalías por sus patentes de tecnología celular (3G/4G/5G) a casi cualquier fabricante de teléfonos, use o no sus chips (negocio QTL).",
+  "customers_summary": "Fabricantes de celulares (Samsung, Xiaomi y otros) y, históricamente, Apple — además de fabricantes de autos y dispositivos conectados que compran sus chips; y, por el lado de licenciamiento, prácticamente cualquier fabricante de celulares del mundo que use tecnología de conexión 3G/4G/5G.",
+  "moat_summary": "QTL cobra una regalía a casi cualquier fabricante de celulares por sus patentes fundamentales de conectividad móvil, use o no chips de Qualcomm — un negocio de muy alto margen (72% en el año fiscal 2025) que no depende de vender el mejor chip, sino de poseer tecnología que la industria entera necesita. En chips (QCT), Qualcomm lidera específicamente los nodos de fabricación más avanzados, aunque ha perdido participación de mercado total frente a MediaTek."
+}

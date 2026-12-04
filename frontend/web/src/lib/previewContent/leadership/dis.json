@@ -1,0 +1,70 @@
+{
+  "ticker": "DIS",
+  "ceo": {
+    "name": "Josh D'Amaro",
+    "role_explanation": "Josh D'Amaro fue nombrado para suceder a Bob Iger como director ejecutivo de Disney, efectivo el 18 de marzo de 2026. Previamente dirigía Disney Experiences (parques, resorts, cruceros y productos de consumo) desde 2020.",
+    "since": "18 de marzo de 2026 (anunciado el 3 de febrero de 2026) — sucede a Robert A. 'Bob' Iger",
+    "source_name": "NBC News (3-feb-2026): https://www.nbcnews.com/business/media/disney-names-parks-chief-josh-damaro-ceo-rcna252573 ; AOL/cobertura del anuncio oficial: https://www.aol.com/articles/josh-damaro-officially-named-walt-145936479.html",
+    "source_document_date": "2026-02-03",
+    "source_accessed_at": "2026-12-03",
+    "confidence": "media"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año fiscal terminado 27-sep-2025)",
+    "buybacks": 3500000000,
+    "buyback_authorization_total_shares": 400000000,
+    "buyback_authorization_remaining_shares": 321000000,
+    "buyback_authorization_as_of": "27 de diciembre de 2025 (primer trimestre fiscal 2026)",
+    "dividends_declared_per_share_fy2025": 1.00,
+    "dividends_declared_per_share_fy2026_guidance": 1.50,
+    "total_borrowings": 42026000000,
+    "total_borrowings_prior_year": 45815000000,
+    "note": "Disney pagó $1.00 por acción en dividendos durante el año fiscal 2025 (dos pagos de $0.50) y recompró aproximadamente $3,500 millones en acciones. Para el año fiscal 2026, el consejo declaró un dividendo de $1.50 por acción (dos pagos de $0.75) y la administración fijó una meta de $7,000 millones en recompras, el doble de fiscal 2025 — en el primer trimestre fiscal 2026 ya había recomprado $2,000 millones. No se encontró en esta investigación una cifra de capex (gasto de capital) específica y verificada para el año fiscal 2025 en los resultados de búsqueda consultados; queda pendiente de verificación directa contra el estado de flujos de efectivo del 10-K.",
+    "source_name": "Walt Disney Co — Form 10-K FY2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1744489/000174448925000155/dis-20250927.htm ; Form 10-Q trimestre cerrado 27-dic-2025: https://www.sec.gov/Archives/edgar/data/1744489/000174448926000019/dis-20251227.htm",
+    "source_document_date": "2025-09-27",
+    "source_accessed_at": "2026-12-03",
+    "confidence": "alta"
+  },
+  "decisions": [
+    {
+      "decision": "El consejo aumentó el dividendo semestral de $0.50 a $0.75 por pago (de $1.00 a $1.50 anual) y duplicó la meta de recompras de acciones a $7,000 millones para el año fiscal 2026, frente a los $3,500 millones recomprados en fiscal 2025.",
+      "outcome": "En el primer trimestre fiscal 2026 (cerrado 27-dic-2025), Disney ya había recomprado $2,000 millones en acciones, un ritmo consistente con alcanzar la meta anual de $7,000 millones, aunque todavía no hay resultados de año fiscal 2026 completo para confirmarlo.",
+      "uncertainty": "No se puede confirmar hoy si el ritmo de recompras y el mayor dividendo se sostienen todo el año fiscal 2026, ni si compiten por caja con el plan de inversión de ~$60,000 millones en Experiences a lo largo de la década.",
+      "source_name": "Form 10-Q de Disney, trimestre cerrado 27-dic-2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1744489/000174448926000019/dis-20251227.htm",
+      "source_document_date": "2025-12-27",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    }
+  ],
+  "incentive_alignment": {
+    "last_confirmed_total_compensation": {
+      "fiscal_year": "2025",
+      "person": "Robert A. Iger (CEO saliente — última compensación anual reportada antes de la transición a Josh D'Amaro)",
+      "amount_usd": 45851157,
+      "note": "Cifra de compensación total anual de Iger para el año fiscal 2025, según la cobertura de prensa del proxy statement 2026 de Disney (incluye contribuciones de la compañía al seguro médico, que la tabla resumen de compensación del proxy no incluye por separado). No se leyó el texto completo del proxy directamente en esta investigación — la cifra proviene de cobertura periodística que cita el documento, no de una lectura propia del PDF del proxy.",
+      "source_name": "The Wrap (cobertura del proxy statement 2026 de Disney): https://www.thewrap.com/industry-news/business/disney-ceo-bob-iger-2025-pay-package/",
+      "source_document_date": "2026-01-22",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    "pay_ratio": {
+      "ceo_to_median_employee": "805 a 1",
+      "median_employee_pay_usd": 56932,
+      "median_employee_description": "Empleado de tiempo completo por hora en el negocio de parques, con más de ocho años de antigüedad.",
+      "note": "Ratio correspondiente al año fiscal 2025 (comparado con Iger como CEO), reportado en el proxy statement 2026 de Disney; subió desde 746 a 1 en el año fiscal anterior.",
+      "source_name": "Walt Disney Co — Form DEF 14A 2026 (SEC EDGAR, proxy statement): https://www.sec.gov/Archives/edgar/data/1744489/000174448926000013/dis-20260122.htm",
+      "source_document_date": "2026-01-22",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    },
+    "direct_ownership": null,
+    "direct_ownership_note": "No se pudo confirmar en esta investigación la tenencia accionaria directa de Josh D'Amaro ni de Bob Iger vía un Formulario 4 específico — queda pendiente de verificación, no se presenta como dato.",
+    "damaro_fy2026_package_note": "Según cobertura de Fortune que cita un filing ante la SEC (no verificada directamente contra el documento primario en esta investigación), el paquete de D'Amaro como nuevo CEO incluiría salario base de $2,500,000, bono anual objetivo de $6,250,000 (250% del salario) y un premio anual de largo plazo de $26,250,000, además de un bono único de $9,700,000 por su promoción.",
+    "compensation_2025_verified": false
+  },
+  "watch": [
+    "Si la meta de recompras de $7,000 millones para el año fiscal 2026 se cumple.",
+    "El desempeño de Josh D'Amaro como CEO desde el 18 de marzo de 2026, especialmente en estudios, streaming y ESPN — áreas fuera de su experiencia previa directa en Experiences.",
+    "Si Direct-to-Consumer (streaming) mantiene la trayectoria de rentabilidad creciente mostrada en fiscal 2025."
+  ]
+}

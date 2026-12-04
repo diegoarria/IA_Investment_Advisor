@@ -1,0 +1,49 @@
+{
+  "ticker": "WFC",
+  "competitors": [
+    {
+      "segment": "Banca de gran escala en EE.UU. (depósitos, préstamos, banca de consumo y comercial)",
+      "rivals": ["JPMorgan Chase", "Bank of America", "Citigroup"],
+      "note": "Estos cuatro bancos (JPMorgan Chase, Bank of America, Wells Fargo, Citigroup) son comúnmente agrupados como los bancos más grandes de EE.UU. por activos totales. Wells Fargo es consistentemente más pequeño que JPMorgan Chase en activos totales; su posición relativa frente a Bank of America y Citigroup no se verificó con una cifra directa y comparable en esta investigación.",
+      "source_name": "S&P Global Market Intelligence, '50 Largest U.S. Banks By Total Assets, Q4 2025': https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/3/50-largest-us-banks-by-total-assets-q4-2025-99048938",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Banca de gran escala en EE.UU.",
+        "finding": "El mercado bancario estadounidense de gran escala está dominado por un número reducido de bancos 'demasiado grandes para quebrar' (too-big-to-fail), de los cuales JPMorgan Chase es, por un margen amplio, el más grande por activos totales.",
+        "figure_note": "JPMorgan Chase reportó aproximadamente $4.425 billones de dólares en activos totales al 31 de diciembre de 2025, frente a los aproximadamente $2.1 billones de Wells Fargo según su propio 10-K FY2025 — una diferencia de más del doble. No se verificó en esta investigación una cifra comparable y directa para Bank of America o Citigroup en la misma fuente y fecha de corte.",
+        "source_document_date": "2026-03-10",
+        "source_accessed_at": "2026-12-03",
+        "confidence": "media"
+      }
+    ],
+    "distinction_note": "Que Wells Fargo sea más pequeño que JPMorgan Chase en activos totales es una comparación de escala, no una medición de si está ganando o perdiendo participación de mercado en segmentos específicos (depósitos de consumo, hipotecas, banca comercial) — esta investigación no encontró cifras de participación de mercado segmentada, fechadas y comparables entre los cuatro grandes bancos."
+  },
+  "competitive_strength": [
+    {
+      "rival": "JPMorgan Chase",
+      "evidence": "JPMorgan Chase reportó aproximadamente $4.425 billones de dólares en activos totales al 31 de diciembre de 2025 (S&P Global Market Intelligence), frente a los aproximadamente $2.1 billones en activos totales de Wells Fargo para el mismo período según su propio 10-K FY2025.",
+      "caveat": "Una diferencia de escala en activos totales no implica necesariamente una diferencia proporcional en rentabilidad, eficiencia operativa o calidad de cartera de crédito — ninguna de estas métricas comparativas fue verificada en esta investigación.",
+      "source_name": "S&P Global Market Intelligence, '50 Largest U.S. Banks By Total Assets, Q4 2025'; 10-K de Wells Fargo FY2025",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El retiro completo, en marzo de 2026, de la orden de consentimiento de 2018 que mantenía a Wells Fargo bajo un tope de activos y supervisión reforzada de la Reserva Federal durante más de siete años.",
+      "what_it_means": "Wells Fargo queda formalmente libre para competir por más depósitos, préstamos y activos sin la restricción regulatoria específica que limitó su crecimiento desde 2018 — una ventaja competitiva potencial frente a su propia historia reciente, aunque no necesariamente frente a competidores que nunca tuvieron esa restricción.",
+      "effect_on_company": "La propia administración de Wells Fargo ha señalado la expectativa de un 'enfoque más balanceado' de capital (menos recompras, más reinversión en crecimiento del balance) ahora que el tope fue retirado, pero esta investigación no encontró datos trimestrales posteriores a marzo de 2026 que confirmen si ese crecimiento ya se está materializando.",
+      "is_prediction": true,
+      "source_name": "Comunicados de la Reserva Federal (junio 2025 y marzo 2026): https://www.federalreserve.gov/newsevents/pressreleases/enforcement20250603a.htm ; https://www.federalreserve.gov/newsevents/pressreleases/enforcement20260305a.htm",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si Wells Fargo cierra o mantiene la brecha de escala frente a JPMorgan Chase en activos totales en los próximos trimestres, ahora que el tope regulatorio fue retirado.",
+    "El ritmo real de crecimiento de depósitos, préstamos y activos de Wells Fargo en los reportes trimestrales de 2026, para confirmar si el fin del tope se traduce en crecimiento efectivo.",
+    "Cualquier nueva acción regulatoria de la Reserva Federal, la OCC o el CFPB contra Wells Fargo no relacionada con la orden de 2018 ya terminada."
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "ticker": "DIS",
+  "competitors": [
+    {
+      "segment": "Streaming de entretenimiento general",
+      "rivals": ["Netflix", "Warner Bros. Discovery (HBO Max, en proceso de combinarse con Paramount+)", "Amazon Prime Video", "Peacock (Comcast/NBCUniversal)"],
+      "note": "Netflix lidera en suscriptores reportados y rentabilidad. Disney+/Hulu/ESPN+ combinados ocupan el segundo lugar por suscriptores entre los comparables más recientes disponibles.",
+      "source_name": "TheWrap, comparativo de streamers (agosto 2026): https://www.thewrap.com/industry-news/business/netflix-disney-warner-bros-paramount-subscribers-revenue-profits-august-2026/",
+      "confidence": "media"
+    },
+    {
+      "segment": "Parques temáticos y resorts",
+      "rivals": ["Universal Destinations & Experiences (Comcast)", "Six Flags"],
+      "note": "No se verificó con una fuente directa en esta investigación una cifra de participación de mercado de Disney Experiences frente a estos rivales — se incluyen como los competidores de escala comparable más conocidos en la industria, sin cifra que lo respalde aquí.",
+      "source_name": "No verificado directamente en esta investigación — conocimiento general de la industria, pendiente de una fuente primaria o de mercado específica.",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Streaming de entretenimiento general (comparación entre grandes plataformas)",
+        "finding": "Netflix mantiene la mayor base de suscriptores reportada y el liderazgo más amplio en rentabilidad entre los comparables. Disney+/Hulu/ESPN+ combinados ocupan el segundo lugar por suscriptores.",
+        "figure_note": "Última comparación disponible (agosto 2026): Netflix 325 millones de suscriptores vs. 219.8 millones de Disney+/Hulu/ESPN+ combinados; Peacock con 48 millones. Netflix, Disney y Warner Bros. Discovery dejaron de reportar suscriptores de forma trimestral consistente, por lo que estas son las últimas cifras divulgadas, no necesariamente las vigentes hoy (diciembre de 2026).",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-03",
+        "confidence": "media"
+      }
+    ],
+    "distinction_note": "Que Disney sea la segunda plataforma de streaming por suscriptores reportados no implica que sea la segunda en rentabilidad del segmento — Peacock, con muchos menos suscriptores, ya reportó una utilidad trimestral positiva en la comparación de agosto de 2026, mientras que la comparación directa de márgenes de streaming entre Disney y Peacock no se verificó en esta investigación."
+  },
+  "competitive_strength": [
+    {
+      "rival": "Netflix",
+      "evidence": "Netflix mantiene la mayor base de suscriptores reportada (325 millones) y el liderazgo más amplio en rentabilidad de streaming entre los comparables, según cobertura de TheWrap de agosto de 2026.",
+      "caveat": "A diferencia de Netflix, Disney genera ingresos sustanciales fuera del streaming (parques, cruceros, licencias de personajes, deportes en ESPN) — comparar únicamente por suscriptores de streaming subestima la escala total del negocio de Disney.",
+      "source_name": "TheWrap, comparativo de streamers (agosto 2026): https://www.thewrap.com/industry-news/business/netflix-disney-warner-bros-paramount-subscribers-revenue-profits-august-2026/",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Declive estructural de la televisión lineal por cable/satélite (cord-cutting), que reduce ingresos publicitarios y de afiliados en redes como ESPN y ABC.",
+      "what_it_means": "El propio comunicado de resultados del cuarto trimestre fiscal 2025 de Disney atribuye una utilidad operativa más débil en Domestic Linear Networks a menor publicidad, ligada a audiencia decreciente y menor gasto publicitario político frente al año anterior.",
+      "effect_on_company": "Disney compensa parcialmente este declive con el crecimiento de Direct-to-Consumer (streaming), que pasó de una pérdida operativa anual de aproximadamente $4,000 millones hace tres años a utilidad operativa positiva y creciente en fiscal 2025, según la propia administración.",
+      "is_prediction": false,
+      "source_name": "Comunicado de resultados del cuarto trimestre y año fiscal 2025 de Disney (BusinessWire/SEC, 13-nov-2025): https://sec.gov/Archives/edgar/data/1744489/000174448925000154/fy2025_q4xprxex991.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Consolidación entre grandes plataformas de streaming: Warner Bros. Discovery (HBO Max) en proceso de combinarse con Paramount+ tras ganar la puja por Paramount, bajo revisión regulatoria según la cobertura disponible a mediados de 2026.",
+      "what_it_means": "Un mercado de streaming con menos plataformas grandes podría cambiar la dinámica de competencia directa por suscriptores y de negociación de licencias de contenido con terceros.",
+      "effect_on_company": "No se encontró en esta investigación un análisis directo y verificado del efecto específico que esta fusión tendría sobre Disney+ o Hulu — queda pendiente de verificación.",
+      "is_prediction": true,
+      "source_name": "TheWrap, actualización de streamers (mayo 2026): https://thewrap.com/industry-news/business/netflix-disney-warner-bros-discovery-paramount-peacock-subscribers-revenue-profit-may-2026-update",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si la combinación Warner Bros. Discovery (HBO Max) / Paramount+ recibe aprobación regulatoria y cómo reconfigura la competencia de streaming.",
+    "El ritmo de declive de Domestic Linear Networks frente al crecimiento de Direct-to-Consumer.",
+    "El primer año completo de Josh D'Amaro como CEO, desde el 18 de marzo de 2026."
+  ]
+}

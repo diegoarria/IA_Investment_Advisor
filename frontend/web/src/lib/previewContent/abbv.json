@@ -1,0 +1,92 @@
+{
+  "ticker": "ABBV",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "business_model_summary": "AbbVie es una farmacéutica que gana dinero vendiendo medicamentos recetados y, desde la compra de Allergan en 2020, también productos de estética facial como Botox Cosmetic y Juvederm. Su negocio histórico más importante fue Humira (para enfermedades autoinmunes como artritis reumatoide y psoriasis), uno de los medicamentos más vendidos del mundo durante casi dos décadas — pero perdió su protección de patente en EE.UU. en 2023, lo que abrió la puerta a versiones competidoras más baratas ('biosimilares'). Las ventas globales de Humira cayeron a $4,540 millones en el año fiscal 2025, muy por debajo de su pico anterior a la pérdida de patente. Para compensar esa caída, AbbVie desarrolló dos medicamentos de reemplazo —Skyrizi y Rinvoq, también para enfermedades autoinmunes— que en conjunto generaron aproximadamente $25,900 millones en 2025, ya muy por encima de lo que Humira llegó a generar en su mejor año. El resto del negocio se reparte entre oncología (cáncer), neurociencia (migraña, Parkinson, salud mental), cuidado de los ojos, y la división de estética facial (Botox Cosmetic, Juvederm) heredada de Allergan.",
+  "moat": [
+    {
+      "type": "patents",
+      "explanation": "Skyrizi y Rinvoq están protegidos por patentes y por procesos de manufactura biológica complejos, difíciles y lentos de replicar para un competidor — esto le permite a AbbVie capturar la mayor parte del valor de estos medicamentos durante una ventana de varios años antes de que exista competencia directa equivalente. El propio historial de Humira (casi 20 años como uno de los medicamentos más vendidos del mundo antes de que llegaran los biosimilares en 2023) es evidencia de que este tipo de protección puede sostenerse mucho tiempo, aunque también muestra que tiene una fecha de caducidad conocida.",
+      "evidence": "Skyrizi y Rinvoq generaron en conjunto aproximadamente $25,900 millones en ingresos globales durante el año fiscal 2025 (Skyrizi: $17,562 millones; Rinvoq: cifra combinada reportada menos Skyrizi, aproximadamente $8,304 millones), superando ya el pico histórico de Humira antes de su pérdida de exclusividad en 2023.",
+      "weakening_factors": "La propia historia de Humira demuestra que esta ventaja no es permanente: una vez que vence la protección de patente, la erosión de ingresos puede ser muy rápida. Skyrizi y Rinvoq eventualmente enfrentarán el mismo ciclo cuando venzan sus propias protecciones.",
+      "source_name": "AbbVie, comunicado oficial de resultados del cuarto trimestre y año completo 2025 (4 de febrero de 2026): https://news.abbvie.com/2026-02-04-AbbVie-Reports-Full-Year-and-Fourth-Quarter-2025-Financial-Results",
+      "source_document_date": "2026-02-04",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    },
+    {
+      "type": "scale",
+      "explanation": "El portafolio diversificado de AbbVie (más de $61,000 millones en ingresos anuales distribuidos entre inmunología, oncología, neurociencia, cuidado de los ojos y estética) le da una escala que una farmacéutica más pequeña y dependiente de un solo medicamento no tiene, lo cual típicamente se traduce en mayor poder de negociación frente a aseguradoras y administradores de beneficios farmacéuticos (PBMs, por sus siglas en inglés) para lograr mejor colocación en sus listas de medicamentos cubiertos.",
+      "evidence": "Ingresos netos totales de $61,160 millones en el año fiscal 2025, un incremento de 8.6% reportado, repartidos entre múltiples franquicias de gran tamaño (inmunología $30,406 millones, estética $4,860 millones, entre otras).",
+      "weakening_factors": "No encontré en esta investigación una cifra específica y verificable que cuantifique el poder de negociación real de AbbVie frente a los PBMs (comparado con otras farmacéuticas grandes) — esta entrada describe una ventaja estructural plausible de la escala del portafolio, no una medición directa confirmada de poder de negociación.",
+      "source_name": "AbbVie, comunicado oficial de resultados del cuarto trimestre y año completo 2025 (4 de febrero de 2026): https://news.abbvie.com/2026-02-04-AbbVie-Reports-Full-Year-and-Fourth-Quarter-2025-Financial-Results",
+      "source_document_date": "2026-02-04",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "type": "brand",
+      "explanation": "Botox Cosmetic es la marca dominante y pionera en la categoría de toxina botulínica para uso estético facial — el nombre mismo se ha convertido en una referencia casi genérica para la categoría, lo cual es difícil de replicar rápidamente para competidores más nuevos como Daxxify (Revance) o Dysport (Galderma).",
+      "evidence": "Botox Cosmetic generó $2,602 millones en ingresos globales durante el año fiscal 2025, manteniéndose como el producto individual más grande del portafolio de estética de AbbVie incluso mientras el portafolio de estética completo cayó 6.1% en el mismo período.",
+      "weakening_factors": "El propio portafolio de estética de AbbVie cayó 6.1% en 2025 (Juvederm cayó más fuerte que Botox Cosmetic), y la administración de la empresa señaló que espera que el crecimiento de la categoría siga siendo desafiante en 2026 — la fortaleza de marca no ha evitado una desaceleración general de la categoría.",
+      "source_name": "AbbVie, comunicado oficial de resultados del cuarto trimestre y año completo 2025 (4 de febrero de 2026): https://news.abbvie.com/2026-02-04-AbbVie-Reports-Full-Year-and-Fourth-Quarter-2025-Financial-Results",
+      "source_document_date": "2026-02-04",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    }
+  ],
+  "risks": [
+    {
+      "category": "rentabilidad",
+      "fact_type": "hecho",
+      "explanation": "Humira fue, durante casi dos décadas, uno de los medicamentos más vendidos del mundo, pero perdió su protección de patente en EE.UU. en 2023 y sus ventas cayeron drásticamente ante la llegada de biosimilares. Este patrón —un medicamento estrella que eventualmente pierde exclusividad y ve caer sus ventas de forma abrupta— es el riesgo estructural central de cualquier farmacéutica dependiente de un número reducido de medicamentos de gran tamaño, incluidos los reemplazos actuales de AbbVie (Skyrizi y Rinvoq).",
+      "evidence": "Las ventas globales de Humira cayeron a $4,540 millones en el año fiscal 2025, una fracción de su pico anterior a la pérdida de exclusividad en 2023.",
+      "watch_indicator": "El ritmo al que sigan cayendo las ventas de Humira en próximos reportes trimestrales, y cualquier señal temprana de competencia biosimilar o genérica contra Skyrizi/Rinvoq conforme se acerquen sus propias fechas de vencimiento de patente.",
+      "uncertainty": "No verifiqué en esta investigación las fechas exactas de vencimiento de patente de Skyrizi y Rinvoq — ese dato sería necesario para estimar cuántos años de ventana de exclusividad quedan realmente.",
+      "source_name": "AbbVie, comunicado oficial de resultados del cuarto trimestre y año completo 2025 (4 de febrero de 2026): https://news.abbvie.com/2026-02-04-AbbVie-Reports-Full-Year-and-Fourth-Quarter-2025-Financial-Results",
+      "source_document_date": "2026-02-04",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    },
+    {
+      "category": "concentracion_clientes",
+      "fact_type": "hecho",
+      "explanation": "Skyrizi y Rinvoq en conjunto representan aproximadamente el 42% de los ingresos totales de AbbVie en 2025 (~$25,900 millones de $61,160 millones totales). Esta concentración en dos medicamentos de una misma categoría terapéutica (inmunología) significa que cualquier problema específico de estos dos productos —ya sea regulatorio, de seguridad, o de competencia— tendría un efecto desproporcionado sobre los resultados totales de la empresa, de forma similar a lo que ya ocurrió con Humira.",
+      "evidence": "Cifras del propio comunicado de resultados FY2025: ingresos totales de $61,160 millones, de los cuales el portafolio combinado de Skyrizi y Rinvoq representó aproximadamente $25,900 millones.",
+      "watch_indicator": "Cualquier cambio en la proporción de ingresos que dependa de Skyrizi/Rinvoq en reportes futuros, y el ritmo de diversificación hacia otras áreas (oncología, neurociencia) del crecimiento total de la empresa.",
+      "uncertainty": "Un portafolio concentrado en dos medicamentos de alto desempeño no es necesariamente negativo mientras ambos sigan creciendo — el riesgo es relevante principalmente de cara al futuro vencimiento de sus protecciones de patente, no como una señal de problema actual.",
+      "source_name": "AbbVie, comunicado oficial de resultados del cuarto trimestre y año completo 2025 (4 de febrero de 2026): https://news.abbvie.com/2026-02-04-AbbVie-Reports-Full-Year-and-Fourth-Quarter-2025-Financial-Results",
+      "source_document_date": "2026-02-04",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "category": "riesgo_sectorial",
+      "fact_type": "hecho",
+      "explanation": "Las utilidades reportadas de AbbVie bajo normas contables estándar (GAAP) pueden variar mucho de un año a otro debido a cargos grandes y no recurrentes relacionados con investigación y desarrollo adquirida (IPR&D) y pagos por hitos de adquisiciones — esto hace que la utilidad contable 'oficial' sea, en ciertos años, un indicador mucho más volátil y menos representativo del desempeño operativo recurrente del negocio que la cifra ajustada que la propia empresa reporta por separado.",
+      "evidence": "En el año fiscal 2025, la utilidad diluida por acción bajo GAAP fue de $2.36 (una caída de 1.3% interanual), mientras que la utilidad diluida ajustada fue de $10.00 — una diferencia atribuida explícitamente por AbbVie a un impacto desfavorable de $2.76 por acción relacionado con gastos de IPR&D adquirida y pagos por hitos durante 2025.",
+      "watch_indicator": "La magnitud de la brecha entre la utilidad GAAP y la utilidad ajustada en próximos reportes trimestrales y anuales —una brecha que se mantiene año tras año merece más atención que una brecha puntual de un solo período.",
+      "uncertainty": "Esta brecha no es en sí misma una señal de problema financiero — refleja decisiones de inversión en adquisición de investigación (una práctica común en la industria farmacéutica) más que un deterioro del negocio base. La dificultad real para un inversionista es que compara cifras que no son directamente equivalentes entre empresas o entre años.",
+      "source_name": "AbbVie, comunicado oficial de resultados del cuarto trimestre y año completo 2025 (4 de febrero de 2026): https://news.abbvie.com/2026-02-04-AbbVie-Reports-Full-Year-and-Fourth-Quarter-2025-Financial-Results",
+      "source_document_date": "2026-02-04",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    },
+    {
+      "category": "competencia",
+      "fact_type": "hecho",
+      "explanation": "El portafolio de estética facial de AbbVie (Botox Cosmetic, Juvederm, heredado de la compra de Allergan) cayó en ingresos durante 2025, y la propia administración de la empresa anticipa que el crecimiento de la categoría seguirá siendo desafiante en 2026 — una señal de presión competitiva y/o de demanda más débil en esta línea de negocio específica, distinta del negocio farmacéutico principal.",
+      "evidence": "El portafolio de estética generó $4,860 millones en 2025, una caída de 6.1% reportada (5.9% a nivel operativo) frente a 2024; dentro de ese portafolio, Juvederm cayó más fuerte que Botox Cosmetic en el cuarto trimestre (-10.7% vs. +4.2% interanual, respectivamente).",
+      "watch_indicator": "Si la caída del portafolio de estética se estabiliza o se profundiza en los reportes trimestrales de 2026, y cómo evoluciona la competencia directa (Daxxify de Revance, Dysport y Restylane de Galderma).",
+      "uncertainty": "No verifiqué en esta investigación si la caída responde principalmente a competencia directa de otras marcas, a una desaceleración general de la demanda discrecional de procedimientos estéticos, o a ambos factores combinados.",
+      "source_name": "AbbVie, comunicado oficial de resultados del cuarto trimestre y año completo 2025 (4 de febrero de 2026): https://news.abbvie.com/2026-02-04-AbbVie-Reports-Full-Year-and-Fourth-Quarter-2025-Financial-Results",
+      "source_document_date": "2026-02-04",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    }
+  ],
+  "sells_summary": "AbbVie vende medicamentos recetados para enfermedades autoinmunes (Skyrizi, Rinvoq, y el histórico Humira), cáncer, neurociencia y cuidado de los ojos, además de productos de estética facial (Botox Cosmetic, Juvederm) heredados de la compra de Allergan en 2020.",
+  "customers_summary": "Pacientes que necesitan tratamiento para enfermedades crónicas (autoinmunes, cáncer, neurológicas) a través de médicos, hospitales y aseguradoras que cubren el costo; y, por separado, clínicas y pacientes que pagan de su bolsillo por procedimientos estéticos faciales.",
+  "moat_summary": "AbbVie depende de patentes y manufactura biológica compleja para proteger sus medicamentos más grandes (Skyrizi y Rinvoq) durante una ventana de varios años, aunque la propia historia de Humira (casi 20 años de liderazgo antes de perder exclusividad en 2023) muestra que esa protección tiene fecha de vencimiento. Su escala y portafolio diversificado le dan poder de negociación frente a aseguradoras, y Botox Cosmetic mantiene una marca dominante en estética facial incluso mientras ese segmento específico se desacelera."
+}

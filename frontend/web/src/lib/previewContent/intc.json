@@ -1,0 +1,104 @@
+{
+  "ticker": "INTC",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "business_model_summary": "Intel diseña y fabrica chips (principalmente procesadores de arquitectura 'x86') para computadoras personales y servidores, y los vende sobre todo a fabricantes de computadoras (Dell, HP, Lenovo, entre otros) y a proveedores de servidores y nube. Lo que distingue a Intel de rivales como AMD o Nvidia es que, además de diseñar sus chips, también es dueña y opera sus propias plantas de fabricación (fábricas de semiconductores, llamadas 'foundries') — la mayoría de sus competidores le pagan a un tercero (sobre todo a la taiwanesa TSMC) para que les fabrique los chips. Intel está intentando convertir esa capacidad de fabricación propia en un negocio adicional (Intel Foundry), fabricando chips también para OTRAS empresas de diseño que no tienen fábrica propia — un giro estratégico todavía en etapas tempranas. El año fiscal 2025 cerró con ingresos de $52,900 millones de dólares (prácticamente sin cambio interanual) y una pérdida neta de $267 millones atribuible a Intel, en medio de una fuerte inversión de capital para modernizar su fabricación y de nuevas inversiones de accionistas estratégicos (gobierno de EE.UU., Nvidia, SoftBank).",
+  "moat": [
+    {
+      "type": "scale",
+      "explanation": "Fabricar chips en los nodos de proceso más avanzados (los más pequeños y eficientes) requiere una inversión de capital extraordinaria — plantas que cuestan decenas de miles de millones de dólares. Muy pocas empresas en el mundo pueden hacerlo (TSMC, Samsung, e Intel). Que Intel siga siendo una de ellas, y que además reciba respaldo de capital externo específicamente para esto, es en sí mismo una barrera de entrada que la mayoría de las empresas de chips (que no fabrican nada propio) no pueden replicar.",
+      "evidence": "Durante 2025, Intel recibió más de $15,000 millones de dólares en nuevas inversiones de capital específicamente ligadas a esta estrategia: ~$8,900-11,100 millones del gobierno de EE.UU. (agosto de 2025, a cambio de una participación de ~9.9-10%, financiada con fondos ya comprometidos de la ley CHIPS y el programa Secure Enclave), $2,000 millones de SoftBank (agosto de 2025, ~2% de la empresa) y $5,000 millones de Nvidia (septiembre de 2025, como parte de una colaboración tecnológica). Cifras tomadas de cobertura de prensa especializada (PBS, CBS News, Bloomberg, CNBC, TechCrunch), no verificadas línea por línea contra los propios comunicados 8-K de Intel en SEC EDGAR.",
+      "weakening_factors": "El negocio de fabricación para terceros (Intel Foundry) sigue siendo mayormente aspiracional: según una fuente no verificada de forma independiente, solo ~6.1% de los ingresos del segmento Foundry en el tercer trimestre de 2026 provino de clientes externos. TSMC sigue muy por delante en escala y confianza de clientes externos.",
+      "source_name": "Cobertura de prensa sobre las inversiones de 2025 (PBS NewsHour, CBS News, Bloomberg, CNBC, TechCrunch) — ver también el comunicado 8-K de SoftBank/Intel en SEC EDGAR: https://www.sec.gov/Archives/edgar/data/50863/000005086325000126/a08182025form8-kex991.htm",
+      "source_document_date": "2025-09-18",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "type": "switching_costs",
+      "explanation": "Durante décadas, la gran mayoría del software empresarial y de consumo se construyó específicamente para la arquitectura de chips 'x86' (la familia a la que pertenecen los procesadores de Intel y AMD). Migrar ese software a una arquitectura distinta (como ARM) tiene un costo real para muchas empresas grandes, lo que sostiene la demanda por chips x86 — y por lo tanto por Intel, uno de solo dos diseñadores de x86 a gran escala — incluso cuando Intel pierde terreno frente a AMD dentro de esa misma categoría.",
+      "evidence": "Pese a años de pérdida de participación frente a AMD, Intel retuvo un 69.9% de la participación unitaria total del mercado x86 en el tercer trimestre de 2026 (excluyendo IoT y chips semi-personalizados), según Mercury Research, una firma de investigación de mercado de terceros — cifra no verificada directamente por Nuvos contra el reporte original de esa firma.",
+      "weakening_factors": "Los diseños basados en arquitectura ARM (que no dependen de compatibilidad x86) ganan terreno en servidores y, de forma incipiente, en computadoras personales — una tendencia que evade por completo esta ventaja si se acelera.",
+      "source_name": "Cobertura de Mercury Research Q3 2026 vía prensa especializada en semiconductores (TechPowerUp, TweakTown, Pasquale Pillitteri, MLQ.ai)",
+      "source_document_date": "2026-11-01",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "type": "regulatory",
+      "explanation": "Ser el fabricante de chips de punta con sede en EE.UU. de mayor escala, con respaldo financiero directo del propio gobierno estadounidense, le da a Intel un rol que sus rivales extranjeros (TSMC en Taiwán, Samsung en Corea del Sur) no tienen dentro de EE.UU. específicamente — una ventaja estructural, aunque nacida de una dependencia que no es puramente de mercado.",
+      "evidence": "El gobierno de EE.UU. tomó una participación accionaria de ~9.9-10% en Intel en agosto de 2025 (433.3 millones de acciones sin derecho a voto a $20.47 cada una), financiada con fondos ya comprometidos bajo la ley CHIPS y el programa Secure Enclave, descrita explícitamente como una participación pasiva sin asiento en el consejo.",
+      "weakening_factors": "Esto también es una vulnerabilidad: depende de la continuidad de una prioridad política específica (seguridad nacional en semiconductores), no de una ventaja económica duradera por sí sola — una futura administración u otro cambio de política podría alterar ese respaldo.",
+      "source_name": "PBS NewsHour, CBS News, Yahoo Finance (cobertura de la participación del gobierno de EE.UU., agosto 2025): https://www.pbs.org/newshour/politics/what-economic-and-policy-experts-think-about-the-u-s-governments-stake-in-intel",
+      "source_document_date": "2025-08-22",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    }
+  ],
+  "risks": [
+    {
+      "category": "rentabilidad",
+      "fact_type": "hecho",
+      "explanation": "El año fiscal 2025 cerró con una pérdida neta de $267 millones de dólares atribuible a Intel (frente a ingresos de $52,900 millones, prácticamente planos interanual), con un margen bruto de 34.8% — muy por debajo de los márgenes brutos superiores al 60% que Intel reportaba en sus años de mayor rentabilidad histórica. La rentabilidad de Intel sigue siendo frágil en medio de su reestructuración.",
+      "evidence": "Cifras tomadas de un resumen de la cobertura financiera del reporte de resultados del cuarto trimestre/año completo 2025 de Intel y de un resumen de terceros del propio 10-K FY2025 — no fueron verificadas línea por línea contra el documento primario completo en SEC EDGAR.",
+      "watch_indicator": "La tendencia del margen bruto y la utilidad neta trimestral en los reportes de 2026; si el margen bruto continúa recuperándose desde el 34.8% de 2025.",
+      "uncertainty": "Un solo año de pérdida no confirma una tendencia estructural — la fuerte inversión en la construcción de Intel Foundry puede estar deprimiendo la rentabilidad de corto plazo incluso si la apuesta de largo plazo resulta exitosa.",
+      "source_name": "Comunicado de resultados Q4/FY2025 de Intel (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/50863/000005086326000009/q425earningsrelease.htm",
+      "source_document_date": "2025-12-27",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "category": "deuda_liquidez",
+      "fact_type": "hecho",
+      "explanation": "Intel suspendió por completo su dividendo trimestral a partir del cuarto trimestre de 2024 y no ha recomprado acciones desde 2021, mientras que durante 2025 levantó más de $15,000 millones de dólares en capital nuevo mediante la venta de acciones al gobierno de EE.UU., Nvidia y SoftBank — una combinación que señala presión real sobre su liquidez/balance durante esta fase de inversión intensiva.",
+      "evidence": "Cobertura de prensa especializada confirma la suspensión del dividendo (anunciada en el reporte de resultados del segundo trimestre de 2024) y la pausa de recompras desde 2021; no se verificó de forma independiente contra el estado de flujo de efectivo del 10-K primario.",
+      "watch_indicator": "Cualquier anuncio de reinstauración del dividendo o reinicio de recompras; niveles de deuda reportados en los próximos 10-K/10-Q.",
+      "uncertainty": "Levantar capital vía acciones (en vez de deuda) puede reflejar una decisión estratégica deliberada para financiar la expansión de Intel Foundry sin aumentar el apalancamiento, no necesariamente una señal de distrés — pero la suspensión total del retorno a accionistas es un hecho concreto independientemente de la interpretación.",
+      "source_name": "Yahoo Finance, Motley Fool, TheStreet (cobertura sobre la suspensión del dividendo y pausa de recompras de Intel)",
+      "source_document_date": "2025-06-19",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "category": "ejecucion_operativa",
+      "fact_type": "interpretacion",
+      "explanation": "El negocio de fabricación de chips para otras empresas (Intel Foundry) — la pieza central del giro estratégico de Intel — sigue siendo mayormente aspiracional años después de haberse anunciado: según una fuente no verificada de forma independiente, solo ~6.1% de los ingresos del segmento Foundry en el tercer trimestre de 2026 provino de clientes externos reales, el resto sigue siendo producción para el propio diseño de chips de Intel.",
+      "evidence": "Intel anunció en noviembre de 2026 su primer cliente externo confirmado para el proceso 18A-P (sin revelar su identidad ni volumen) y nombró a Microsoft como primer cliente de su tecnología de empaquetado avanzado EMIB para Azure — señales tempranas de tracción real, pero no evidencia de escala competitiva frente a TSMC todavía.",
+      "watch_indicator": "Si Intel nombra más clientes externos reales para 18A/18A-P/14A y si el porcentaje de ingresos externos de Intel Foundry crece de forma sostenida en reportes trimestrales futuros.",
+      "uncertainty": "No hay forma de saber hoy si este primer cliente externo (y el interés 'inbound' que la empresa dice tener en 18A-P) se traducirá en un negocio de escala comparable al de TSMC, o si seguirá siendo marginal frente al negocio interno de Intel.",
+      "source_name": "CNBC, Tom's Hardware, i10x.ai (cobertura del primer cliente externo de 18A-P, noviembre 2026)",
+      "source_document_date": "2026-11-18",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "baja"
+    },
+    {
+      "category": "tecnologia_disrupcion",
+      "fact_type": "interpretacion",
+      "explanation": "El negocio central de Intel (chips x86) enfrenta presión estructural de diseños basados en arquitectura ARM, que no dependen de la compatibilidad con software x86 — ya dominantes en teléfonos inteligentes y con adopción creciente en algunos servidores de nube. Si esta tendencia se acelera, podría erosionar con el tiempo la ventaja de 'costos de cambio' que hoy sostiene buena parte de la demanda por chips x86.",
+      "evidence": "Esta investigación no encontró una cifra reciente, confiable y fechada de la participación específica de ARM frente a x86 en servidores de nube — se trata de una tendencia ampliamente discutida en la industria, no de un dato cuantificado y verificado aquí.",
+      "watch_indicator": "La tasa de adopción de chips ARM en la nube (por ejemplo, instancias basadas en ARM de los grandes proveedores) y cualquier movimiento hacia ARM en computadoras personales.",
+      "uncertainty": "El ritmo y el alcance final de esta transición son inciertos — la arquitectura x86 ha mostrado resiliencia durante décadas frente a predicciones repetidas de su declive.",
+      "source_name": "No verificado — pendiente",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-03",
+      "confidence": "baja"
+    },
+    {
+      "category": "regulacion",
+      "fact_type": "hecho",
+      "explanation": "La participación accionaria del gobierno de EE.UU. (~9.9-10%, pasiva y sin asiento en el consejo) liga parte de la suerte de Intel a objetivos de política industrial estadounidense (la ley CHIPS) y no solo a la competencia de mercado — lo cual hoy es descrito como un respaldo, pero también representa una exposición genuina a decisiones políticas futuras.",
+      "evidence": "Confirmado por múltiples medios (PBS, CBS News, Yahoo Finance): el gobierno de EE.UU. compró 433.3 millones de acciones sin derecho a voto a $20.47 cada una en agosto de 2025, financiadas con $5,700 millones en fondos ya comprometidos de la ley CHIPS y $3,200 millones del programa Secure Enclave.",
+      "watch_indicator": "Cualquier declaración de política sobre la continuidad de la ley CHIPS, aranceles o acciones comerciales que afecten al sector de semiconductores.",
+      "uncertainty": "La participación se describe como pasiva, pero no existe un precedente histórico comparable para calibrar cómo un accionista gubernamental de este tamaño podría influir informalmente en decisiones futuras, más allá de lo que diga el acuerdo formal.",
+      "source_name": "PBS NewsHour, CBS News, Yahoo Finance (cobertura de la participación del gobierno de EE.UU. en Intel, agosto 2025): https://www.pbs.org/newshour/politics/what-economic-and-policy-experts-think-about-the-u-s-governments-stake-in-intel",
+      "source_document_date": "2025-08-22",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    }
+  ],
+  "sells_summary": "Intel diseña y fabrica chips, principalmente procesadores de arquitectura x86 para computadoras personales y servidores, y además opera sus propias plantas de fabricación de semiconductores, que está intentando abrir también a otras empresas como clientes externos (Intel Foundry).",
+  "customers_summary": "Fabricantes de computadoras (Dell, HP, Lenovo, entre otros) y proveedores de servidores/nube que compran sus procesadores; de forma incipiente, también otras empresas de diseño de chips que podrían fabricar sus productos en las plantas de Intel.",
+  "moat_summary": "Intel es una de solo un puñado de empresas en el mundo capaz de diseñar Y fabricar chips de punta a la vez, respaldada en 2025 por más de $15,000 millones en nuevo capital de accionistas estratégicos (gobierno de EE.UU., Nvidia, SoftBank). Su base x86 retiene mayoría de mercado por costos de cambio de software acumulados durante décadas, aunque esa ventaja depende de que la migración hacia arquitecturas ARM no se acelere, y su apuesta de fabricación para terceros (Intel Foundry) sigue siendo mayormente aspiracional frente a TSMC."
+}

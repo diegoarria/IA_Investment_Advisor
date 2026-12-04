@@ -1,0 +1,79 @@
+{
+  "ticker": "ABBV",
+  "competitors": [
+    {
+      "segment": "Inmunología (enfermedades autoinmunes: artritis reumatoide, psoriasis, colitis ulcerosa, Crohn)",
+      "rivals": ["Johnson & Johnson (Stelara, Tremfya)", "Novartis (Cosentyx)", "Eli Lilly (Taltz, Omvoh)", "Sanofi/Regeneron (Dupixent)", "Amgen (Otezla, y biosimilares de Humira)"],
+      "note": "Es el campo terapéutico donde compiten directamente Skyrizi y Rinvoq (los medicamentos que reemplazan a Humira en los ingresos de AbbVie), y también donde Humira mismo ahora enfrenta biosimilares de múltiples fabricantes tras perder su exclusividad en EE.UU. en 2023.",
+      "source_name": "Análisis de mercado de inmunología (fuentes secundarias de cobertura farmacéutica, no un filing primario de AbbVie que liste explícitamente a estos rivales como comparación directa)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Estética facial (toxina botulínica y rellenos dérmicos)",
+      "rivals": ["Galderma (Dysport, Restylane)", "Revance Therapeutics (Daxxify, rellenos RHA)"],
+      "note": "Es el segmento heredado de la compra de Allergan (2020) — Botox Cosmetic y Juvederm compiten aquí. Este segmento cayó 6.1% en ingresos durante 2025 y la propia AbbVie anticipa que el crecimiento de la categoría seguirá siendo desafiante en 2026.",
+      "source_name": "AbbVie, comunicado oficial de resultados del cuarto trimestre y año completo 2025 (4 de febrero de 2026): https://news.abbvie.com/2026-02-04-AbbVie-Reports-Full-Year-and-Fourth-Quarter-2025-Financial-Results",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Inmunología (Skyrizi, Rinvoq, y el remanente de Humira)",
+        "finding": "El portafolio de inmunología de AbbVie en conjunto siguió creciendo con fuerza en 2025, compensando con creces la caída de Humira.",
+        "figure_note": "El portafolio de inmunología generó $30,406 millones en 2025, un incremento de 14.0% reportado — impulsado principalmente por Skyrizi ($17,562 millones) y Rinvoq (aproximadamente $8,304 millones), mientras Humira cayó a $4,540 millones.",
+        "source_document_date": "2026-02-04",
+        "source_accessed_at": "2026-12-03",
+        "confidence": "alta"
+      },
+      {
+        "label": "Estética facial (Botox Cosmetic, Juvederm)",
+        "finding": "El segmento de estética facial de AbbVie se contrajo en 2025 y la propia empresa anticipa que el crecimiento de la categoría general seguirá siendo desafiante en 2026.",
+        "figure_note": "El portafolio de estética generó $4,860 millones en 2025, una caída de 6.1% reportada frente a 2024; no encontré en esta investigación una cifra independiente y confiable del tamaño total del mercado de estética facial (más allá de los ingresos propios de AbbVie) para contrastar si la caída es específica de la empresa o refleja una desaceleración de toda la categoría.",
+        "source_document_date": "2026-02-04",
+        "source_accessed_at": "2026-12-03",
+        "confidence": "media"
+      }
+    ],
+    "distinction_note": "Que el portafolio de inmunología de AbbVie crezca con fuerza no significa necesariamente que esté ganando participación de mercado frente a cada rival específico (J&J, Novartis, Lilly, Sanofi) — esta investigación no encontró cifras oficiales y verificables de participación de mercado relativa entre estos competidores en el mismo período."
+  },
+  "competitive_strength": [
+    {
+      "rival": "Biosimilares de Humira (múltiples fabricantes, incluido Amgen)",
+      "evidence": "Desde la pérdida de exclusividad de Humira en EE.UU. en 2023, sus ventas globales cayeron a $4,540 millones en 2025 — una caída muy pronunciada frente a su pico histórico, consistente con el patrón típico de erosión rápida de ingresos que sufren los medicamentos de marca tras la entrada de biosimilares.",
+      "caveat": "AbbVie ya compensó esta caída con el crecimiento de Skyrizi y Rinvoq, que no son biosimilares de Humira sino medicamentos distintos con su propio mecanismo — la comparación directa de 'quién le ganó a quién' en este caso es menos relevante que el hecho de que el total del portafolio de inmunología siguió creciendo.",
+      "source_name": "AbbVie, comunicado oficial de resultados del cuarto trimestre y año completo 2025 (4 de febrero de 2026): https://news.abbvie.com/2026-02-04-AbbVie-Reports-Full-Year-and-Fourth-Quarter-2025-Financial-Results",
+      "confidence": "alta"
+    },
+    {
+      "rival": "Galderma (Dysport) y Revance (Daxxify) en estética facial",
+      "evidence": "Botox Cosmetic generó $2,602 millones en 2025 y creció 4.2% interanual en el cuarto trimestre, mientras el portafolio de estética completo de AbbVie (incluyendo Juvederm) cayó en conjunto — sugiere que Botox Cosmetic específicamente mantuvo mejor desempeño relativo que Juvederm dentro del propio portafolio de AbbVie.",
+      "caveat": "No encontré en esta investigación cifras de ingresos específicas de Dysport o Daxxify para el mismo período que permitan comparar directamente la participación de mercado de AbbVie frente a estos rivales — esta entrada compara el desempeño interno de los productos de AbbVie entre sí, no una medición directa frente a la competencia.",
+      "source_name": "AbbVie, comunicado oficial de resultados del cuarto trimestre y año completo 2025 (4 de febrero de 2026): https://news.abbvie.com/2026-02-04-AbbVie-Reports-Full-Year-and-Fourth-Quarter-2025-Financial-Results",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La entrada de biosimilares tras la pérdida de exclusividad de patente de un medicamento de marca (el 'patent cliff') causa una erosión de ingresos rápida y pronunciada — ya ocurrió con Humira en 2023-2025 y es un patrón estructural de toda la industria farmacéutica de marca, no exclusivo de AbbVie.",
+      "what_it_means": "Cualquier medicamento de gran tamaño de AbbVie (incluidos Skyrizi y Rinvoq hoy) eventualmente enfrentará el mismo ciclo cuando venza su propia protección de patente — la pregunta relevante para el futuro no es si ocurrirá, sino cuándo y qué tan bien la empresa tenga preparados nuevos reemplazos para ese momento.",
+      "effect_on_company": "AbbVie ya demostró con Skyrizi/Rinvoq que puede ejecutar una transición exitosa tras un patent cliff (el portafolio de inmunología total siguió creciendo 14% en 2025 pese a la caída de Humira), pero no verifiqué en esta investigación las fechas exactas de vencimiento de patente de Skyrizi/Rinvoq para estimar cuándo se repetiría este ciclo.",
+      "is_prediction": false,
+      "source_name": "AbbVie, comunicado oficial de resultados del cuarto trimestre y año completo 2025 (4 de febrero de 2026): https://news.abbvie.com/2026-02-04-AbbVie-Reports-Full-Year-and-Fourth-Quarter-2025-Financial-Results",
+      "confidence": "alta"
+    },
+    {
+      "change": "Desaceleración general de la demanda de procedimientos estéticos discrecionales (pagados de bolsillo, no cubiertos por seguros), según la propia guía de AbbVie para 2026.",
+      "what_it_means": "A diferencia de los medicamentos recetados (donde la demanda depende de necesidad médica y cobertura de seguro), la demanda de estética facial depende del gasto discrecional de los consumidores, lo que la hace más sensible a condiciones económicas generales.",
+      "effect_on_company": "El segmento de estética de AbbVie ya cayó 6.1% en 2025 y la empresa espera que el crecimiento de la categoría siga siendo desafiante en 2026 — un efecto directo y ya reconocido por la propia administración, no solo una posibilidad futura.",
+      "is_prediction": true,
+      "source_name": "AbbVie, comunicado oficial de resultados del cuarto trimestre y año completo 2025 (4 de febrero de 2026): https://news.abbvie.com/2026-02-04-AbbVie-Reports-Full-Year-and-Fourth-Quarter-2025-Financial-Results",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Las fechas de vencimiento de patente de Skyrizi y Rinvoq (no verificadas en esta investigación) como indicador de cuándo podría repetirse el ciclo de patent cliff que ya vivió Humira.",
+    "Si la caída del portafolio de estética facial se estabiliza o se profundiza en los reportes trimestrales de 2026.",
+    "El ritmo de nuevas adquisiciones de investigación (IPR&D) de AbbVie, que han generado cargos grandes y volátiles en la utilidad GAAP reportada."
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "ticker": "QCOM",
+  "ceo": {
+    "name": "Cristiano Amon",
+    "role_explanation": "Cristiano Amon dirige Qualcomm y coordina sus decisiones más importantes — la estrategia de chips (QCT), la defensa y expansión del negocio de licenciamiento de patentes (QTL), y la diversificación hacia autos e Internet de las Cosas conforme el negocio de celulares pierde peso relativo.",
+    "since": "Director ejecutivo (CEO) desde junio de 2021; previamente presidente de la compañía",
+    "source_name": "Reporte sobre la junta de accionistas de marzo de 2026 (re-elección de Amon como director) y reportes de compensación del proxy statement: https://www.streetinsider.com/SEC+Filings/Form+8-K+QUALCOMM+INCDE+For%3A+Mar+17/26192482.html",
+    "source_document_date": "2026-03-17",
+    "source_accessed_at": "2026-12-03",
+    "confidence": "media"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año fiscal terminado 28-sep-2025)",
+    "capex": 1200000000,
+    "buybacks": 8791000000,
+    "buybacks_shares": 56000000,
+    "buybacks_avg_price": 155.43,
+    "dividends_paid": 3805000000,
+    "dividends_declared_per_share": 3.48,
+    "note": "Qualcomm devolvió en total aproximadamente $12,596 millones de dólares a accionistas en el año fiscal 2025 combinando recompras de acciones y dividendos, según la tabla de retorno de capital de su comunicado de resultados. La cifra de capex ($1.2 mil millones, frente a $1.0 mil millones en el año fiscal 2024) proviene de un resumen secundario del 10-K, no se verificó directamente contra el estado de flujo de efectivo del documento primario en esta investigación.",
+    "source_name": "Qualcomm, comunicado de resultados del cuarto trimestre y año fiscal 2025 (5 de noviembre de 2025): https://www.qualcomm.com/news/releases/2025/11/qualcomm-announces-fourth-quarter-and-fiscal-2025-results",
+    "source_document_date": "2025-11-05",
+    "source_accessed_at": "2026-12-03",
+    "confidence": "media"
+  },
+  "decisions": [
+    {
+      "decision": "El consejo de administración otorgó a Amon un incentivo adicional de unidades de acciones restringidas por desempeño (PSU) con un valor objetivo de $50 millones de dólares a repartirse en un período de desempeño de cinco años, según un reporte secundario (fecha reportada como '20 de noviembre', año no confirmado con certeza contra un documento primario en esta investigación).",
+      "outcome": "No se pudo confirmar en esta investigación si este otorgamiento ya está reflejado en la tabla de compensación total del año fiscal 2025 ($29.7 millones) o si corresponde a un período posterior — pendiente de verificación contra un Formulario 4 o el próximo proxy statement.",
+      "uncertainty": "El año fiscal exacto de este otorgamiento no está confirmado con una fuente primaria (DEF 14A o Formulario 4) consultada directamente en esta investigación — solo se encontró un reporte secundario que lo menciona.",
+      "source_name": "Reporte secundario sobre otorgamiento de incentivo (fuente no verificada directamente contra el filing primario): https://www.cfodive.com/news/qualcomm-grants-ceo-cfo-collective-65m-incentive-awards-comp-stock/875906/",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-03",
+      "confidence": "baja"
+    },
+    {
+      "decision": "Mantener e incluso aumentar la compensación total del CEO (de $25.91 millones en el año fiscal 2024 a $29.7 millones en el año fiscal 2025, un alza de aproximadamente 15%) en un año en que la utilidad neta reportada de la compañía cayó cerca de 45% (afectada por el cargo fiscal no recurrente de $5,700 millones mencionado en los riesgos financieros).",
+      "outcome": "La junta de accionistas de marzo de 2026 aprobó el voto consultivo sobre compensación ('say-on-pay') con 686.4 millones de votos a favor frente a 61.7 millones en contra — una aprobación mayoritaria, aunque con una oposición minoritaria no despreciable.",
+      "uncertainty": "La caída de 45% en utilidad neta reportada el mismo año está impulsada en gran parte por el cargo fiscal no recurrente y no en efectivo (ver riesgos), no necesariamente por un deterioro operativo equivalente — esta entrada no pretende juzgar si el alza de compensación fue o no proporcional al desempeño subyacente del negocio, solo documenta el hecho y el resultado de la votación.",
+      "source_name": "The Register, reporte sobre compensación del CEO de Qualcomm: https://www.theregister.com/2026/01/23/qualcomm_ceo_pay/ ; resultados de la votación en la junta de marzo 2026: https://s204.q4cdn.com/645488518/files/doc_financials/2025/ar/QCOM-03-17-26-Vote-Results_FINAL.pdf",
+      "source_document_date": "2026-03-17",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    }
+  ],
+  "incentive_alignment": {
+    "last_confirmed_total_compensation": {
+      "fiscal_year": "2025",
+      "amount_usd": 29700000,
+      "base_salary_usd": 1350000,
+      "stock_awards_usd": 24160000,
+      "non_equity_incentive_usd": 3190000,
+      "other_compensation_usd": 1000000,
+      "note": "Cifras tomadas de un reporte periodístico (The Register) que describe el contenido del proxy statement (DEF 14A) de Qualcomm — no se verificaron directamente contra la tabla resumen de compensación del documento primario en esta investigación, a diferencia de otras fichas de este catálogo donde sí se hizo esa verificación directa.",
+      "source_name": "The Register: https://www.theregister.com/2026/01/23/qualcomm_ceo_pay/ ; DEF 14A de Qualcomm (SEC EDGAR, documento primario no abierto directamente en esta investigación): https://www.sec.gov/Archives/edgar/data/804328/000110465925005602/tm2430012d3_def14a.htm",
+      "source_document_date": "2026-01-22",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    "pay_ratio": {
+      "ceo_to_median_employee": "292 a 1",
+      "median_employee_pay_usd": 101639,
+      "source_name": "The Register, reporte sobre el proxy statement de Qualcomm: https://www.theregister.com/2026/01/23/qualcomm_ceo_pay/",
+      "confidence": "media"
+    },
+    "direct_ownership": null,
+    "direct_ownership_note": "No se pudo confirmar en esta investigación la tenencia accionaria directa de Amon vía un Formulario 4 específico — queda pendiente de verificación, no se presenta como dato.",
+    "compensation_2025_verified": false
+  },
+  "watch": [
+    "Si el otorgamiento adicional de PSU por $50 millones reportado por CFO Dive queda confirmado y detallado en el próximo proxy statement.",
+    "Cómo evoluciona la compensación del CEO en años futuros frente al impacto real (no solo contable) de la pérdida gradual de Apple como cliente de módems.",
+    "El resultado de futuras votaciones de 'say-on-pay' en juntas de accionistas, dado que la de 2026 ya mostró una oposición minoritaria relevante (61.7 millones de votos en contra)."
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "ticker": "BAC",
+  "ceo": {
+    "name": "Brian T. Moynihan",
+    "role_explanation": "Brian Moynihan es Presidente del Consejo ('Chair of the Board') y Director Ejecutivo ('CEO') de Bank of America, cargo que ocupa desde 2010 —uno de los períodos más largos entre directores ejecutivos de los grandes bancos de EE.UU.",
+    "since": "1 de enero de 2010 (CEO); también preside el consejo de administración",
+    "source_name": "Carta a los accionistas firmada por Brian Moynihan como 'Chair of the Board and Chief Executive Officer' (marzo de 2026): https://newsroom.bankofamerica.com/content/newsroom/stories/2026/03/a-letter-to-shareholders-from-chair-and-ceo--brian-moynihan.html",
+    "source_document_date": "2026-03-23",
+    "source_accessed_at": "2026-12-03",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025",
+    "buybacks_q4_2025": 6300000000,
+    "dividends_paid_q4_2025": 2100000000,
+    "capital_returned_q4_2025_total": 8400000000,
+    "buyback_authorization_2025": 40000000000,
+    "buyback_authorization_effective": "1 de agosto de 2025",
+    "dividend_per_share_quarterly": 0.28,
+    "note": "No se pudo confirmar en esta investigación la cifra exacta de recompras y dividendos para el año fiscal 2025 completo (solo el cuarto trimestre se verificó con una fuente primaria) — el desglose anual completo requiere revisar el estado de flujo de efectivo del 10-K FY2025 directamente, lo cual queda pendiente de verificación. La compañía declaró que el capital devuelto a accionistas en 2025 fue 41% mayor que en 2024, según su propia comunicación, pero no se verificó esa cifra porcentual contra el filing primario.",
+    "source_name": "Bank of America, comunicado de resultados 4Q25 (anexo del 8-K, SEC) y nota de prensa sobre aumento de dividendo de julio de 2025: https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings/content/0000070858-26-000020/bac12312025ex991.htm ; https://newsroom.bankofamerica.com/content/newsroom/press-releases/2025/07/bank-of-america-increases-common-stock-dividend-8--to--0-28-per-.html",
+    "source_document_date": "2026-01-13",
+    "source_accessed_at": "2026-12-03",
+    "confidence": "media"
+  },
+  "decisions": [
+    {
+      "decision": "El consejo autorizó un nuevo programa de recompra de acciones comunes por $40,000 millones de dólares, efectivo a partir del 1 de agosto de 2025, reemplazando el programa anterior (del cual quedaban aproximadamente $9,100 millones sin usar al 30 de junio de 2025).",
+      "outcome": "En el cuarto trimestre de 2025 la compañía ya había recomprado $6,300 millones bajo el nuevo marco, junto con $2,100 millones en dividendos, por un total de $8,400 millones devueltos a accionistas en ese solo trimestre.",
+      "uncertainty": "No se verificó en esta investigación el ritmo total de uso de la autorización de $40,000 millones a lo largo de todo 2026, ni cuánto quedaba disponible al cierre de esta investigación.",
+      "source_name": "Nota de prensa de Bank of America sobre aumento de dividendo y comunicado de resultados 4Q25 (SEC): https://newsroom.bankofamerica.com/content/newsroom/press-releases/2025/07/bank-of-america-increases-common-stock-dividend-8--to--0-28-per-.html",
+      "source_document_date": "2025-07-23",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    }
+  ],
+  "incentive_alignment": {
+    "last_confirmed_total_compensation": {
+      "fiscal_year": "2025",
+      "amount_usd": 33720446,
+      "note": "Cifra tomada de la tabla resumen de compensación ('Summary Compensation Table') del proxy statement (DEF 14A) presentado el 23 de marzo de 2026, que sigue la metodología de valoración exigida por la SEC. Esta cifra difiere de la 'compensación total aprobada por el consejo' de $41 millones que reportó la propia compañía y varios medios (Bloomberg, Fortune) en febrero de 2026 —la diferencia entre ambas cifras no se reconcilió en esta investigación; probablemente corresponde a distintas metodologías de valoración de la compensación en acciones (valor objetivo aprobado por el consejo vs. valor contable bajo las reglas de la SEC), pero eso no se confirmó directamente contra el texto del proxy.",
+      "source_name": "Bank of America, DEF 14A (proxy statement) del 23 de marzo de 2026 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/70858/000119312526118929/d43888ddef14a1.pdf",
+      "source_document_date": "2026-03-23",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    },
+    "pay_ratio": {
+      "ceo_to_median_employee": "272 a 1",
+      "median_employee_pay_usd": 123990,
+      "source_name": "Bank of America, DEF 14A (proxy statement) del 23 de marzo de 2026 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/70858/000119312526118929/d43888ddef14a1.pdf",
+      "source_document_date": "2026-03-23",
+      "confidence": "alta"
+    },
+    "direct_ownership": null,
+    "direct_ownership_note": "No se pudo confirmar en esta investigación la tenencia accionaria directa actual de Brian Moynihan vía un Formulario 4 específico — queda pendiente de verificación, no se presenta como dato.",
+    "compensation_2025_verified": true
+  },
+  "watch": [
+    "Cómo evoluciona el uso de la nueva autorización de recompra de $40,000 millones a lo largo de 2026.",
+    "La reconciliación entre la cifra de compensación total 'aprobada por el consejo' ($41 millones, según cobertura de prensa) y la cifra formal de la tabla resumen de compensación del proxy ($33.7 millones) —no verificada directamente en esta investigación.",
+    "Si el margen de interés neto se mantiene estable o se comprime ante cambios futuros de tasas de la Reserva Federal."
+  ]
+}

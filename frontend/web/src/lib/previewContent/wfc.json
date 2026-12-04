@@ -1,0 +1,82 @@
+{
+  "ticker": "WFC",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "business_model_summary": "Wells Fargo es un banco grande de EE.UU. que gana dinero principalmente de tres formas. Primero, toma depósitos de clientes (cuentas de cheques, ahorro) que no le cuestan casi nada, y los presta a otros clientes (hipotecas, tarjetas de crédito, préstamos a empresas) cobrando una tasa de interés más alta — la diferencia entre lo que paga por los depósitos y lo que cobra por los préstamos es su 'margen de interés neto' y es, por mucho, su fuente de ingreso más grande. Segundo, cobra comisiones por servicios (gestión de inversiones y patrimonio, banca de inversión, tarjetas de crédito, servicios de pago). Tercero, opera una red de banca comercial y corporativa para empresas de todos los tamaños. Un hecho importante para entender a Wells Fargo hoy: entre 2018 y junio de 2025 operó bajo un 'tope de activos' (asset cap) impuesto por la Reserva Federal como castigo por el escándalo de cuentas falsas descubierto en 2016 — es decir, durante más de siete años tuvo prohibido crecer su balance total más allá de cierto límite, sin importar cuánta demanda de clientes tuviera. Ese tope ya fue retirado (ver abajo), lo cual cambia materialmente su capacidad de crecer hacia adelante.",
+  "moat": [
+    {
+      "type": "scale",
+      "explanation": "Wells Fargo es uno de los bancos más grandes de EE.UU. por depósitos y activos totales, lo que le da acceso a financiamiento barato (los depósitos) a una escala que un banco pequeño o regional no puede igualar. Esa base de depósitos de bajo costo es la ventaja estructural central de cualquier banco grande: cuesta mucho menos financiarse con depósitos de clientes que pidiendo prestado en los mercados de capital, y cuantos más depósitos de bajo costo tiene un banco, mejor es su margen de interés neto frente a un competidor más pequeño.",
+      "evidence": "Según el 10-K de Wells Fargo para el año fiscal 2025, la empresa cerró el año con aproximadamente $2.1 billones de dólares (trillion, en nomenclatura de EE.UU.) en activos totales, $1.4 billones en depósitos totales ($1,426,207 millones exactos al 31 de diciembre de 2025, frente a $1,371,804 millones un año antes) y $986.2 mil millones en préstamos. El ingreso neto del año fue de $21,338 millones, frente a $19,722 millones en 2024.",
+      "weakening_factors": "El tope de activos que restringió el crecimiento de Wells Fargo durante más de siete años (2018-2025) significó que, durante ese período, bancos competidores pudieron crecer su base de depósitos y activos mientras Wells Fargo no podía — es decir, su escala relativa frente a JPMorgan, Bank of America y Citigroup pudo haberse erosionado durante ese tiempo en vez de crecer con el mercado.",
+      "source_name": "10-K de Wells Fargo para el año fiscal 2025 (publicado en el sitio de relación con inversionistas de Wells Fargo): https://www.wellsfargo.com/assets/pdf/about/investor-relations/sec-filings/2025/10k.pdf ; cifras de depósitos trimestrales del suplemento de resultados del cuarto trimestre de 2025: https://www.wellsfargo.com/assets/pdf/about/investor-relations/earnings/fourth-quarter-2025-earnings-supplement.pdf",
+      "source_document_date": "2025-12-31",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "type": "regulatory",
+      "explanation": "Aunque suene contraintuitivo, el fin del tope de activos es en sí mismo un cambio relevante en la posición competitiva de Wells Fargo: mientras estuvo vigente, operó bajo una restricción regulatoria que ningún competidor directo (JPMorgan, Bank of America, Citigroup) enfrentaba, lo cual limitaba artificialmente su capacidad de competir por más depósitos, préstamos y activos. Haber cumplido las condiciones para que ese tope se levantara (y, más adelante, para que toda la orden de consentimiento de 2018 se terminara) es evidencia de una mejora real y verificada en sus controles internos de cumplimiento, no solo una afirmación de la propia empresa.",
+      "evidence": "La Reserva Federal levantó el tope de activos de 2018 el 3 de junio de 2025, declarando públicamente que Wells Fargo había cumplido todas las condiciones requeridas por la orden de 2018 para el retiro de esa restricción de crecimiento. Posteriormente, el 5 de marzo de 2026, la Reserva Federal anunció la terminación completa de la orden de consentimiento de 2018 contra Wells Fargo.",
+      "weakening_factors": "El propio comunicado de la Reserva Federal de junio de 2025 aclaró que otras disposiciones de la orden de 2018 (distintas al tope de activos) permanecían vigentes hasta marzo de 2026 — es decir, el banco no quedó completamente libre de supervisión reforzada de un día para otro, sino en dos pasos separados por casi nueve meses.",
+      "source_name": "Comunicado de la Junta de la Reserva Federal, 3 de junio de 2025: https://www.federalreserve.gov/newsevents/pressreleases/enforcement20250603a.htm ; comunicado de terminación completa de la orden, 5 de marzo de 2026: https://www.federalreserve.gov/newsevents/pressreleases/enforcement20260305a.htm ; comunicado de Wells Fargo confirmando el retiro del tope: https://newsroom.wf.com/news-releases/news-details/2025/Wells-Fargo-Confirms-that-the-Federal-Reserve-Has-Removed-the-Limits-on-Growth-in-Total-Assets-Imposed-in-its-2018-Consent-Order-and-Announces-a-Special-Employee-Award/default.aspx",
+      "source_document_date": "2026-03-05",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    }
+  ],
+  "risks": [
+    {
+      "category": "ejecucion_operativa",
+      "fact_type": "hecho",
+      "explanation": "Wells Fargo operó bajo un tope de activos regulatorio durante más de siete años (2018-2025) como consecuencia directa del escándalo de cuentas falsas de 2016, y otras partes de esa misma orden de consentimiento de 2018 permanecieron vigentes hasta marzo de 2026. Este historial demuestra que fallas de control interno y cumplimiento en un banco de este tamaño pueden generar consecuencias regulatorias que duran casi una década, afectando directamente su capacidad de crecer durante todo ese período.",
+      "evidence": "La Reserva Federal confirmó el levantamiento del tope de activos el 3 de junio de 2025 (habiendo estado vigente desde 2018) y la terminación completa de la orden de consentimiento de 2018 el 5 de marzo de 2026 — ambos son comunicados oficiales de la Reserva Federal, no interpretaciones de terceros.",
+      "watch_indicator": "Cualquier nueva acción de cumplimiento o sanción regulatoria de la Reserva Federal, la OCC o el CFPB contra Wells Fargo; el ritmo real al que el banco acelera el crecimiento de su balance ahora que el tope fue retirado.",
+      "uncertainty": "No hay garantía de que el fin de esta orden específica signifique el fin de todo riesgo regulatorio para Wells Fargo — un banco de su tamaño sigue sujeto a supervisión continua y puede enfrentar acciones nuevas y no relacionadas con el episodio de 2016-2025.",
+      "source_name": "Comunicados de la Reserva Federal (3 de junio de 2025 y 5 de marzo de 2026): https://www.federalreserve.gov/newsevents/pressreleases/enforcement20250603a.htm ; https://www.federalreserve.gov/newsevents/pressreleases/enforcement20260305a.htm",
+      "source_document_date": "2026-03-05",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    },
+    {
+      "category": "rentabilidad",
+      "fact_type": "interpretacion",
+      "explanation": "El negocio bancario tradicional de Wells Fargo depende fuertemente de su margen de interés neto (la diferencia entre lo que paga por depósitos y lo que cobra por préstamos), el cual está directamente expuesto a cambios en las tasas de interés de referencia de la Reserva Federal. El ingreso neto por intereses se mantuvo prácticamente plano en 2025 ($47,484 millones frente a $47,676 millones en 2024, una leve caída), lo cual sugiere que, a pesar del crecimiento del ingreso neto total del banco, su negocio bancario central no está creciendo con fuerza en el entorno de tasas actual.",
+      "evidence": "Cifras del suplemento de resultados del cuarto trimestre de 2025 de Wells Fargo: ingreso neto por intereses de $47,484 millones en 2025 frente a $47,676 millones en 2024.",
+      "watch_indicator": "Decisiones de tasas de interés de la Reserva Federal en los próximos trimestres; si el ingreso neto por intereses de Wells Fargo vuelve a crecer ahora que el tope de activos fue retirado y el banco puede captar más depósitos y otorgar más préstamos.",
+      "uncertainty": "Un ingreso neto por intereses plano no distingue entre un entorno de tasas desfavorable y el efecto residual del tope de activos (que limitó el crecimiento del balance durante buena parte de 2025) — separar ambos efectos requeriría datos trimestrales más detallados que esta investigación no verificó.",
+      "source_name": "Suplemento de resultados del cuarto trimestre de 2025 de Wells Fargo: https://www.wellsfargo.com/assets/pdf/about/investor-relations/earnings/fourth-quarter-2025-earnings-supplement.pdf",
+      "source_document_date": "2025-12-31",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "category": "competencia",
+      "fact_type": "interpretacion",
+      "explanation": "Wells Fargo compite directamente con otros bancos estadounidenses de gran escala (JPMorgan Chase, Bank of America, Citigroup) por los mismos depósitos y clientes de préstamos. Durante los más de siete años en que operó bajo el tope de activos (2018-2025), esos competidores no tuvieron la misma restricción regulatoria y pudieron haber crecido su balance con mayor libertad, lo que pudo haber afectado la posición relativa de Wells Fargo frente a ellos — esta investigación no encontró una cifra verificada y directamente comparable de participación de mercado entre los cuatro bancos para confirmar la magnitud de ese efecto.",
+      "evidence": "JPMorgan Chase reportó aproximadamente $4.425 billones de dólares en activos totales al 31 de diciembre de 2025, según un análisis de S&P Global Market Intelligence sobre los 50 bancos más grandes de EE.UU. Wells Fargo reportó aproximadamente $2.1 billones en activos totales para el mismo período según su propio 10-K — es decir, JPMorgan es sustancialmente más grande por esta métrica, aunque no verifiqué una comparación directa, en la misma fuente, entre los cuatro bancos para el mismo corte de fecha.",
+      "watch_indicator": "Reportes trimestrales de los 50 bancos más grandes de EE.UU. por activos totales (S&P Global Market Intelligence) para seguir si Wells Fargo cierra o amplía la brecha de escala frente a sus competidores ahora que el tope fue retirado.",
+      "uncertainty": "No se verificó en esta investigación una cifra oficial de participación de mercado de depósitos entre los cuatro bancos más grandes de EE.UU.; la comparación de activos totales es una aproximación de escala, no una medición directa de intensidad competitiva por segmento de negocio (banca de consumo, banca de inversión, gestión de patrimonio, etc.).",
+      "source_name": "S&P Global Market Intelligence, '50 Largest U.S. Banks By Total Assets, Q4 2025': https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/3/50-largest-us-banks-by-total-assets-q4-2025-99048938 ; 10-K de Wells Fargo FY2025",
+      "source_document_date": "2026-03-10",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "media"
+    },
+    {
+      "category": "riesgo_sectorial",
+      "fact_type": "interpretacion",
+      "explanation": "Como banco grande con una cartera significativa de préstamos (incluyendo hipotecas y crédito comercial), Wells Fargo está expuesto a un deterioro generalizado en la capacidad de pago de sus prestatarios si la economía de EE.UU. entra en una desaceleración o recesión — un riesgo compartido por todo el sector bancario, no específico de Wells Fargo, pero material dado el tamaño de su balance de $2.1 billones en activos.",
+      "evidence": "Esta investigación no verificó cifras específicas y recientes de morosidad (delinquency) o reservas para pérdidas crediticias de Wells Fargo para 2025 — se trata de un riesgo estructural del modelo de negocio bancario en general, inferido a partir del tamaño de su balance ($2.1 billones en activos, $986.2 mil millones en préstamos según su 10-K FY2025), no de un dato puntual de deterioro de cartera ya observado.",
+      "watch_indicator": "Reportes trimestrales de provisiones para pérdidas crediticias (provision for credit losses) y tasas de morosidad de Wells Fargo; indicadores macroeconómicos generales de EE.UU. (desempleo, tasas de interés, crecimiento del PIB).",
+      "uncertainty": "No se cuenta, en esta investigación, con una cifra verificada y reciente de la calidad de la cartera de préstamos de Wells Fargo que permita evaluar si este riesgo está materializándose actualmente o es puramente hipotético en este momento — queda pendiente de verificación con los reportes trimestrales más recientes.",
+      "source_name": "10-K de Wells Fargo para el año fiscal 2025 (cifra de préstamos totales): https://www.wellsfargo.com/assets/pdf/about/investor-relations/sec-filings/2025/10k.pdf",
+      "source_document_date": "2025-12-31",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "baja"
+    }
+  ],
+  "sells_summary": "Wells Fargo presta dinero (hipotecas, tarjetas de crédito, préstamos a empresas) usando como financiamiento los depósitos de sus propios clientes, y cobra la diferencia entre lo que paga por esos depósitos y lo que cobra por los préstamos. También cobra comisiones por gestión de inversiones, patrimonio y banca de inversión.",
+  "customers_summary": "Clientes individuales (cuentas de cheques, ahorro, hipotecas, tarjetas de crédito) y empresas de todos los tamaños que necesitan depósitos, crédito o servicios de banca de inversión.",
+  "moat_summary": "Wells Fargo es uno de los bancos más grandes de EE.UU. por depósitos ($1.4 billones) y activos totales ($2.1 billones), lo que le da acceso a financiamiento de bajo costo a una escala que un banco pequeño no puede igualar. Durante más de siete años (2018-2025) operó bajo un tope de activos impuesto por la Reserva Federal tras el escándalo de cuentas falsas de 2016 — ese tope fue retirado en junio de 2025 y la orden de consentimiento completa terminó en marzo de 2026, lo cual libera su capacidad de crecer frente a competidores que no tuvieron esa restricción."
+}

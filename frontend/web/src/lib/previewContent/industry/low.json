@@ -1,0 +1,72 @@
+{
+  "ticker": "LOW",
+  "competitors": [
+    {
+      "segment": "Mejoras para el hogar — minorista de gran formato (EE.UU.)",
+      "rivals": ["Home Depot", "Menards"],
+      "note": "Home Depot es el líder claro de la categoría y el rival directo de escala comparable; Menards es un competidor regional más pequeño, concentrado en el Medio Oeste de EE.UU.",
+      "source_name": "Análisis de participación de mercado del sector (fuente secundaria, no filings directos): https://iwfatlanta.com/industry-trends/these-two-giants-control-nearly-half-of-home-improvement-market",
+      "confidence": "media"
+    },
+    {
+      "segment": "Distribución de materiales para clientes Pro/contratistas",
+      "rivals": ["SRS Distribution (Home Depot)", "GMS (Home Depot)"],
+      "note": "Tras sus adquisiciones de Artisan Design Group y Foundation Building Materials, Lowe's compite más directamente con los distribuidores Pro que Home Depot adquirió por su cuenta (SRS Distribution y GMS, esta última por $5,500 millones) — ambas cadenas están construyendo redes de distribución mayorista en paralelo.",
+      "source_name": "Comunicado de adquisición de FBM (Yahoo Finance): https://finance.yahoo.com/news/lowe-8-8b-acquisition-aims-110800239.html",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Mercado de mejoras para el hogar (EE.UU., participación por categoría)",
+        "finding": "Home Depot y Lowe's mantuvieron su posición de líderes de categoría durante 2025, capturando en conjunto cerca de 45% de participación en las categorías de mejoras para el hogar rastreadas, con Home Depot en primer lugar (~28%) y Lowe's en segundo (~17%).",
+        "figure_note": "Cifras de una fuente secundaria de análisis de mercado (Numerator, vía reporte de 2026), no un dato oficial reportado directamente por Lowe's o Home Depot. Otra fuente (IBISWorld, vía TheStreet) da cifras distintas (Home Depot ~51%, Lowe's ~28.8%), lo que sugiere que la metodología de medición varía bastante entre fuentes y los números deben tomarse como aproximados.",
+        "source_document_date": "2026",
+        "source_accessed_at": "2026-12-03",
+        "confidence": "media"
+      },
+      {
+        "label": "Segmento Pro (contratistas) dentro de mejoras para el hogar",
+        "finding": "Históricamente, Home Depot ha tenido una participación mucho mayor del cliente Pro (~60%) frente a Lowe's (~30%) — Lowe's está invirtiendo activamente (ADG, FBM) para cerrar esa brecha, citando un mercado total direccionable de $250,000 millones para el segmento Pro.",
+        "figure_note": "Participación histórica de fuente secundaria de análisis de inversión, no de un reporte oficial de ninguna de las dos empresas; el tamaño del mercado direccionable ($250,000 millones) proviene de declaraciones del propio CEO de Lowe's, Marvin Ellison, al anunciar la adquisición de FBM.",
+        "source_document_date": "2025-08-01",
+        "source_accessed_at": "2026-12-03",
+        "confidence": "media"
+      }
+    ],
+    "distinction_note": "Que Lowe's esté invirtiendo para ganar participación en el segmento Pro es una decisión estratégica distinta de si el mercado total de mejoras para el hogar está creciendo o no — esta investigación no encontró una cifra confiable y fechada del tamaño total del mercado en dólares ni de su tasa de crecimiento esperada."
+  },
+  "competitive_strength": [
+    {
+      "rival": "Home Depot",
+      "evidence": "Home Depot reportó para el año fiscal 2025 ventas superiores a las de Lowe's y mantiene una participación de mercado mayor tanto en el negocio general como, de forma más marcada, en el segmento Pro (~60% histórico frente al ~30% de Lowe's según una fuente secundaria). La administración de Home Depot reafirmó su expectativa de seguir ganando participación de mercado en el año fiscal 2026.",
+      "caveat": "Un análisis de satisfacción del cliente (J.D. Power) citado en esta investigación ubica a Lowe's por encima de Home Depot en puntaje de satisfacción (680 puntos) — es decir, Home Depot lidera en escala y en el segmento Pro, pero no necesariamente en todas las métricas de experiencia del cliente.",
+      "source_name": "Análisis comparativo Home Depot vs. Lowe's (fuente secundaria): https://www.zacks.com/stock/news/2941489/home-depot-vs-lowes-which-stock-deserves-your-attention",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Consolidación de la distribución de materiales de construcción para clientes Pro, con las dos cadenas minoristas más grandes (Home Depot y Lowe's) comprando distribuidores mayoristas especializados (GMS y SRS para Home Depot; ADG y FBM para Lowe's) en vez de solo competir con tiendas minoristas tradicionales.",
+      "what_it_means": "El negocio Pro deja de depender únicamente de qué tan buena es la tienda física y empieza a depender también de qué tan bien integrada está la cadena de suministro mayorista — crédito comercial, logística de entrega a obra, catálogo especializado — detrás de esa tienda.",
+      "effect_on_company": "Lowe's llegó más tarde que Home Depot a esta estrategia de adquisiciones mayoristas Pro, por lo que su resultado depende de qué tan bien y rápido integre ADG y FBM frente a una ventaja de tiempo que ya tiene Home Depot con SRS y GMS.",
+      "is_prediction": true,
+      "source_name": "Comunicados de adquisición de FBM y GMS (Lowe's y Home Depot, vía Nasdaq/Yahoo Finance)",
+      "confidence": "media"
+    },
+    {
+      "change": "Ciclo del mercado inmobiliario de EE.UU. (tasas hipotecarias, venta de vivienda existente) moderado durante 2025-2026, descrito en análisis externos como 'vientos en contra cíclicos de vivienda' para el sector de mejoras para el hogar.",
+      "what_it_means": "La demanda de proyectos grandes de remodelación (el tipo de proyecto que más beneficia al segmento Pro) tiende a ser más sensible a este ciclo que la demanda de reparaciones pequeñas del cliente DIY.",
+      "effect_on_company": "El crecimiento de ventas netas de Lowe's en el año fiscal 2025 (+3.1%) fue moderado pese a las adquisiciones recientes, consistente con un entorno de demanda no particularmente fuerte — no se encontró en esta investigación una cifra de la propia Lowe's que separe cuánto de ese crecimiento vino de las adquisiciones vs. del negocio orgánico.",
+      "is_prediction": false,
+      "source_name": "Análisis externo sobre el contexto de inversión estratégica de Lowe's: https://shop.atlasrr.com/first-dry/Lowes-Companies-Inc-LOW-Strategic-Investment-Playbook-Positions-Firm-for-Outperformance-Amid-Cyclical-Housing-Headwinds-10-5673",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si la integración de Artisan Design Group y Foundation Building Materials efectivamente eleva la participación de mercado Pro de Lowe's frente a Home Depot en los próximos reportes trimestrales.",
+    "Indicadores del mercado inmobiliario de EE.UU. (tasas hipotecarias, venta de vivienda existente) que afectan la demanda de proyectos de remodelación.",
+    "Si Lowe's retoma el ritmo de recompra de acciones una vez absorbida la deuda tomada para financiar la adquisición de FBM."
+  ]
+}

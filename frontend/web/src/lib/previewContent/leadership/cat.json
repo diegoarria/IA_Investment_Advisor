@@ -1,0 +1,53 @@
+{
+  "ticker": "CAT",
+  "ceo": {
+    "name": "Joseph E. Creed",
+    "role_explanation": "Joe Creed se convirtió en Presidente de la Junta (Chairman) y CEO de Caterpillar en abril de 2026, sucediendo a Jim Umpleby, quien se retiró como Chairman ejecutivo tras más de cuatro décadas en la compañía, incluyendo ocho años como Chairman y CEO. Importante: la tabla de compensación 2025 del reporte anual de la empresa (el proxy statement DEF 14A presentado el 30 de abril de 2026) probablemente refleja la compensación de Umpleby como CEO durante el año fiscal 2025, no la de Creed, ya que el cambio de liderazgo ocurrió después del cierre de ese año fiscal.",
+    "since": "Abril de 2026 (Chairman y CEO) — previamente ocupó roles de liderazgo operativo dentro de la compañía antes de la transición",
+    "source_name": "Cobertura de la junta anual de accionistas 2026 de Caterpillar (Boardroom Alpha, resumen del proxy DEF 14A presentado 2026-04-30): https://www.boardroomalpha.com/sec/cat-def-14a-2026-04-30-0001308179-26-000358",
+    "source_document_date": "2026-04-30",
+    "source_accessed_at": "2026-12-03",
+    "confidence": "media"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año fiscal terminado 31-dic-2025)",
+    "buybacks": 5200000000,
+    "dividends_paid": 2700000000,
+    "capex": null,
+    "capex_guidance_next_year": "Aproximadamente $3,500 millones de dólares para 2026, impulsado en gran parte por planes de expansión de capacidad (guía mencionada en la llamada de resultados, no confirmada contra el 10-K directamente).",
+    "note": "Caterpillar reportó haber destinado $5,200 millones a recompras de acciones y $2,700 millones a dividendos en 2025 ($7,900 millones en total de retorno a accionistas), con un flujo de caja operativo empresarial de $11,700 millones en el año. No se encontró en esta investigación la cifra exacta de capex real de 2025 (solo la guía para 2026) — queda pendiente de verificación contra el estado de flujo de efectivo del 10-K. La compañía también afirma haber incrementado su dividendo anual por 32 años consecutivos.",
+    "source_name": "Caterpillar Reports Fourth Quarter and Full Year 2025 Results (investors.caterpillar.com, 2026-01-29): https://investors.caterpillar.com/news/news-details/2026/Caterpillar-Reports-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx",
+    "source_document_date": "2026-01-29",
+    "source_accessed_at": "2026-12-03",
+    "confidence": "alta"
+  },
+  "decisions": [
+    {
+      "decision": "Mantener el incremento anual del dividendo por 32do año consecutivo durante 2025, al mismo tiempo que se ejecutó un programa de recompra acelerada de acciones (ASR) de $3,000 millones a inicios de 2025, con planes mencionados en la llamada de resultados de ejecutar un ASR todavía mayor en 2026.",
+      "outcome": "El retorno total a accionistas en 2025 fue de $7,900 millones ($5,200M en recompras + $2,700M en dividendos), financiado con un flujo de caja operativo empresarial de $11,700 millones — es decir, la compañía devolvió una parte sustancial, pero no la totalidad, de su generación de caja operativa del año.",
+      "uncertainty": "No se confirmó en esta investigación el tamaño exacto ni la fecha del ASR mayor planeado para 2026 mencionado en la llamada de resultados — queda pendiente de verificación cuando se anuncie formalmente.",
+      "source_name": "Caterpillar Reports Fourth Quarter and Full Year 2025 Results y cobertura de la llamada de resultados (Yahoo Finance, 2026-01-29)",
+      "source_document_date": "2026-01-29",
+      "source_accessed_at": "2026-12-03",
+      "confidence": "alta"
+    }
+  ],
+  "incentive_alignment": {
+    "last_confirmed_total_compensation": null,
+    "pay_ratio": {
+      "ceo_to_median_employee": "399 a 1 (cifra de 2024, correspondiente a Jim Umpleby como CEO ese año — no a Joe Creed)",
+      "median_employee_pay_usd": 63238,
+      "note": "Esta es la razón de pago CEO-a-empleado-mediano reportada para el año fiscal 2024 bajo el entonces CEO Jim Umpleby ($25,261,296 de compensación total vs. $63,238 de empleado mediano). La cifra equivalente para 2025 bajo Joe Creed no se pudo verificar en esta investigación contra el proxy statement 2026 directamente — fuentes secundarias ofrecen estimaciones distintas y no reconciliadas de la compensación de Creed (aproximadamente $11 a $17 millones según la fuente), por lo que no se presentan aquí como dato confirmado.",
+      "source_name": "Cobertura secundaria del proxy statement 2025 de Caterpillar (compensación CEO 2024) — cifra de 2025/Creed pendiente de verificación directa contra el DEF 14A de 2026",
+      "confidence": "baja"
+    },
+    "direct_ownership": null,
+    "direct_ownership_note": "No se pudo confirmar en esta investigación la tenencia accionaria directa de Joe Creed vía un Formulario 4 específico — queda pendiente de verificación.",
+    "compensation_2025_verified": false
+  },
+  "watch": [
+    "La cifra exacta de compensación total 2025 de Joe Creed y la razón de pago CEO-empleado mediano correspondiente, una vez verificada contra el DEF 14A 2026 (actualmente solo hay estimaciones de fuentes secundarias no reconciliadas).",
+    "El tamaño y la fecha del programa de recompra acelerada (ASR) 2026 mencionado en la llamada de resultados, mayor al ASR de $3,000 millones ejecutado a inicios de 2025.",
+    "Si Caterpillar extiende su racha de 32 años de incremento del dividendo anual a un año 33."
+  ]
+}
