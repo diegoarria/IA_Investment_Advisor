@@ -279,7 +279,8 @@ _company_valuation_backfill_last_result: dict | None = None
 @router.post("/backfill-company-valuations")
 async def admin_backfill_company_valuations(
     limit: int = 5, max_tickers_per_minute: float = 2.0, tickers: str | None = None,
-    full_snapshot: bool = False, user: dict = Depends(get_current_user),
+    full_snapshot: bool = False, compute_peer_dependent_data: bool = False,
+    user: dict = Depends(get_current_user),
 ):
     """Nuvos Radar structural fix (Phase 3, 2026-10-21): persists a real
     computed valuation for `limit` tickers from the full 927-ticker
@@ -302,6 +303,16 @@ async def admin_backfill_company_valuations(
     a ticker about to back a real Radar journey, same param
     backfill_universe already supports.
 
+    2026-12-04 (INTC Radar coverage gap): `compute_peer_dependent_data`
+    (default False, same DLR-273s isolation every other call here keeps)
+    — ONLY accepted together with an explicit `tickers=` list, never for
+    the default full-UNIVERSE sweep (structurally impossible below: this
+    param is passed through to `backfill_universe` only inside the
+    `tickers`-branch call). `backfill_universe` itself additionally
+    refuses outright above a small ticker-count cap, so this can't turn
+    into a mass-sweep peer-enrichment run even via a future copy/paste
+    mistake here.
+
     Fire-and-forget (same real-incident rationale as /admin/refresh-
     undervalued-screener above — a 927-ticker run can take well over an
     hour even paced; an HTTP request/proxy timeout must never cancel it
@@ -318,6 +329,13 @@ async def admin_backfill_company_valuations(
 
     from app.api.routes.screener import UNIVERSE
     from app.services.company_valuation_service import backfill_universe
+
+    if compute_peer_dependent_data and not tickers:
+        return {
+            "status": "rejected",
+            "error": "compute_peer_dependent_data=True requires an explicit tickers= list — "
+                     "never allowed for the default full-UNIVERSE sweep.",
+        }
 
     universe_tickers = {u["ticker"] for u in UNIVERSE}
     if tickers:
@@ -337,6 +355,7 @@ async def admin_backfill_company_valuations(
             result = await backfill_universe(
                 target_tickers, max_tickers_per_minute=max_tickers_per_minute,
                 limit=effective_limit, full_snapshot=full_snapshot,
+                compute_peer_dependent_data=compute_peer_dependent_data if tickers else False,
             )
             _company_valuation_backfill_last_result = result
             logger.info("admin_backfill_company_valuations: background backfill completed: %s", result)

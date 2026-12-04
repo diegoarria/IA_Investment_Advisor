@@ -87,6 +87,92 @@ def _with_time_budget(fn, seconds: float):
     return future.result(timeout=seconds)
 
 
+def _compute_relative_historical_industry_enrichment(
+    ticker: str, price: Optional[float], shares_out: Optional[float],
+    income: list, cashflow: list, balance: list, fcf_valid: list,
+    sector: Optional[str], total_debt: float, cash_latest: float,
+    latest_rev: Optional[float], n: int, compute_peer_dependent_data: bool,
+) -> tuple[Optional[dict], Optional[dict], Optional[dict]]:
+    """Real peer/historical/industry enrichment (relative_valuation,
+    historical_valuation, industry_benchmarks) — shared by every `dcf`
+    construction site in `get_fundamental_analysis`, not just the legacy
+    driver-based-DCF branch.
+
+    2026-12-04 (INTC coverage gap): this used to live ONLY inside the
+    `elif avg_fcf_margin > 0...` branch below, as a nested closure —
+    meaning any ticker that branch's own precondition excluded (negative/
+    non-positive average FCF margin: a real, structural state for a
+    genuine turnaround, not an edge case — INTC, and the exact tickers
+    `_fallback_relative_scenarios` in company_diagnostic_service.py
+    names as what this enrichment exists to rescue) could NEVER reach
+    this code at all, regardless of how good the underlying peer data
+    was. Extracted here, with explicit parameters instead of closure
+    capture, so the `dcf is None` GQV-only fallback further below (the
+    actual path negative-FCF-margin tickers take) can call it too."""
+    relative_valuation = None
+    historical_valuation = None
+    industry_benchmarks = None
+    if not compute_peer_dependent_data:
+        return relative_valuation, historical_valuation, industry_benchmarks
+
+    def _compute_peer_enrichment():
+        from app.services.relative_valuation_service import (
+            compute_relative_valuation, resolve_universe_sector_industry,
+        )
+        from app.services.historical_valuation_service import compute_historical_valuation
+        from app.services.quality.industry_engine import compute_industry_benchmarks
+
+        _latest_income_row = income[-1] if income else {}
+        _latest_eps = _num(_latest_income_row.get("Diluted EPS")) or _num(_latest_income_row.get("Basic EPS"))
+        _latest_ebitda = _num(_latest_income_row.get("EBITDA"))
+        _latest_fcf = fcf_valid[-1] if fcf_valid else None
+        _univ_sector, _univ_industry = resolve_universe_sector_industry(ticker)
+        _peer_sector = _univ_sector or sector
+
+        # Shared across relative_valuation AND industry_benchmarks — both
+        # resolve the SAME peer group here via _find_peers, so without
+        # this a real live request fetched every peer's full analysis
+        # TWICE (~20 sequential peer fetches instead of ~10), found via a
+        # real-network smoke test that took 94s before this cache was
+        # added.
+        _enrich_deadline = time.monotonic() + _PEER_ENRICHMENT_TIMEOUT_S
+        _peer_analysis_cache: dict = {}
+        _rel_val = None
+        _hist_val = None
+        if price and shares_out:
+            _rel_val = compute_relative_valuation(
+                ticker, price, shares_out, _latest_eps, _latest_ebitda, _latest_fcf,
+                total_debt, cash_latest, _peer_sector, _univ_industry,
+                analysis_cache=_peer_analysis_cache,
+                latest_revenue=latest_rev,
+                deadline=_enrich_deadline,
+            )
+            if n >= 5:
+                _hist_val = compute_historical_valuation(
+                    ticker, income, balance, cashflow, price, shares_out, total_debt, cash_latest,
+                    _latest_eps, _latest_ebitda, _latest_fcf,
+                )
+        _industry_result = compute_industry_benchmarks(
+            ticker, _peer_sector, _univ_industry, analysis_cache=_peer_analysis_cache,
+            deadline=_enrich_deadline,
+        )
+        return _rel_val, _hist_val, (asdict(_industry_result) if _industry_result else None)
+
+    try:
+        relative_valuation, historical_valuation, industry_benchmarks = _with_time_budget(
+            _compute_peer_enrichment, _PEER_ENRICHMENT_TIMEOUT_S,
+        )
+    except concurrent.futures.TimeoutError:
+        logger.info(
+            "get_fundamental_analysis(%s): peer-dependent enrichment exceeded %ss budget — "
+            "shipping the core valuation without it (likely a rate-limited external peer fetch)",
+            ticker, _PEER_ENRICHMENT_TIMEOUT_S,
+        )
+    except Exception as e:
+        logger.info("get_fundamental_analysis(%s): relative/historical/industry not computable: %s", ticker, e)
+    return relative_valuation, historical_valuation, industry_benchmarks
+
+
 _MIN_YEARS = 3
 _PROJECTION_YEARS = 10
 # Fase 1.5, Incremento 2 — placeholder high-growth plateau for the driver-
@@ -2569,74 +2655,16 @@ def get_fundamental_analysis(ticker: str, _compute_peer_dependent_data: bool = T
             # used to be shown as "5 methods") is retired: the Nuvos AI Fair
             # Value Engine's Bear/Base/Bull IS the single number shown to
             # users now (Incremento 11 — THE FLIP).
-            relative_valuation = None
-            historical_valuation = None
-            industry_benchmarks = None
-            if _compute_peer_dependent_data:
-                def _compute_peer_enrichment():
-                    from app.services.relative_valuation_service import (
-                        compute_relative_valuation, resolve_universe_sector_industry,
-                    )
-                    from app.services.historical_valuation_service import compute_historical_valuation
-                    from app.services.quality.industry_engine import compute_industry_benchmarks
-
-                    _latest_income_row = income[-1] if income else {}
-                    _latest_eps = _num(_latest_income_row.get("Diluted EPS")) or _num(_latest_income_row.get("Basic EPS"))
-                    _latest_ebitda = _num(_latest_income_row.get("EBITDA"))
-                    _latest_fcf = fcf_valid[-1] if fcf_valid else None
-                    _univ_sector, _univ_industry = resolve_universe_sector_industry(ticker)
-                    _peer_sector = _univ_sector or sector
-
-                    # Shared across relative_valuation AND industry_benchmarks
-                    # — both resolve the SAME peer group here via
-                    # _find_peers, so without this a real live request
-                    # fetched every peer's full analysis TWICE (~20
-                    # sequential peer fetches instead of ~10), found via a
-                    # real-network smoke test that took 94s before this
-                    # cache was added.
-                    # Own deadline, not just the outer `future.result(timeout=...)`
-                    # (2026-10-20 cost audit) — confirmed live that a timed-out
-                    # enrichment block's peer fetches kept running to completion
-                    # in the background regardless, each spending real FMP
-                    # quota on a result the caller had already given up on.
-                    # Passed into both peer loops below so each stops starting
-                    # NEW peer fetches once it's gone; never cancels one already
-                    # in flight.
-                    _enrich_deadline = time.monotonic() + _PEER_ENRICHMENT_TIMEOUT_S
-                    _peer_analysis_cache: dict = {}
-                    _rel_val = None
-                    _hist_val = None
-                    if price and shares_out:
-                        _rel_val = compute_relative_valuation(
-                            ticker, price, shares_out, _latest_eps, _latest_ebitda, _latest_fcf,
-                            total_debt, cash_latest, _peer_sector, _univ_industry,
-                            analysis_cache=_peer_analysis_cache,
-                            latest_revenue=latest_rev,
-                            deadline=_enrich_deadline,
-                        )
-                        if n >= 5:
-                            _hist_val = compute_historical_valuation(
-                                ticker, income, balance, cashflow, price, shares_out, total_debt, cash_latest,
-                                _latest_eps, _latest_ebitda, _latest_fcf,
-                            )
-                    _industry_result = compute_industry_benchmarks(
-                        ticker, _peer_sector, _univ_industry, analysis_cache=_peer_analysis_cache,
-                        deadline=_enrich_deadline,
-                    )
-                    return _rel_val, _hist_val, (asdict(_industry_result) if _industry_result else None)
-
-                try:
-                    relative_valuation, historical_valuation, industry_benchmarks = _with_time_budget(
-                        _compute_peer_enrichment, _PEER_ENRICHMENT_TIMEOUT_S,
-                    )
-                except concurrent.futures.TimeoutError:
-                    logger.info(
-                        "get_fundamental_analysis(%s): peer-dependent enrichment exceeded %ss budget — "
-                        "shipping the core valuation without it (likely a rate-limited external peer fetch)",
-                        ticker, _PEER_ENRICHMENT_TIMEOUT_S,
-                    )
-                except Exception as e:
-                    logger.info("get_fundamental_analysis(%s): relative/historical/industry not computable: %s", ticker, e)
+            # 2026-12-04: extracted to the shared module-level
+            # `_compute_relative_historical_industry_enrichment` (see its
+            # own docstring) so the GQV-only fallback further below (the
+            # path a negative-FCF-margin ticker like INTC actually takes)
+            # can compute the exact same enrichment instead of silently
+            # staying None forever for that whole population.
+            relative_valuation, historical_valuation, industry_benchmarks = _compute_relative_historical_industry_enrichment(
+                ticker, price, shares_out, income, cashflow, balance, fcf_valid,
+                sector, total_debt, cash_latest, latest_rev, n, _compute_peer_dependent_data,
+            )
 
             # ── Nuvos AI Fair Value Engine — Incremento 6 (see
             # /Users/diegoarria/.claude/plans/stateful-painting-flurry.md).
@@ -2979,6 +3007,16 @@ def get_fundamental_analysis(ticker: str, _compute_peer_dependent_data: bool = T
     if dcf is None and not is_reit_sector(sector) and not is_reit_sector(_fin_industry) and not (
         _is_financial_sector(sector) and not _is_asset_light_financial_industry(_fin_industry, total_debt=total_debt, book_equity=book_value_trend[-1] if book_value_trend else None)
     ):
+        # 2026-12-04 (INTC coverage gap): this is the real path a negative/
+        # non-positive average-FCF-margin ticker takes — exactly the
+        # population `_fallback_relative_scenarios` (company_diagnostic_
+        # service.py) was built to rescue via relative_valuation, which
+        # previously only ever got computed in the OTHER (positive-margin)
+        # branch above and so silently stayed unavailable here forever.
+        relative_valuation, historical_valuation, industry_benchmarks = _compute_relative_historical_industry_enrichment(
+            ticker, price, shares_out, income, cashflow, balance, fcf_valid,
+            sector, total_debt, cash_latest, latest_rev, n, _compute_peer_dependent_data,
+        )
         dcf = {
             "sector": sector, "current_price": price,
             "scenarios": None, "fair_value_range": None,
@@ -2986,6 +3024,9 @@ def get_fundamental_analysis(ticker: str, _compute_peer_dependent_data: bool = T
             "shares_outstanding": round(shares_out, 0) if shares_out else None,
             "total_debt": round(total_debt, 0), "cash": round(cash_latest, 0),
             "nuvos_fair_value": None,
+            "relative_valuation": relative_valuation,
+            "historical_valuation": historical_valuation,
+            "industry_benchmarks": industry_benchmarks,
             "dcf_unavailable_reason": (
                 "El DCF estándar no aplica (margen de FCF promedio no positivo, típicamente un negocio cíclico "
                 "en un año de caída severa) — se intentó valorar de forma independiente con el motor Growth+Quality+Value."

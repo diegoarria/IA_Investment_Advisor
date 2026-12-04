@@ -358,10 +358,10 @@ def compute_numeric_valuation(ticker: str) -> dict:
 _FULL_SNAPSHOT_BUILD_TIMEOUT_S = 25.0
 
 
-def compute_full_diagnostic_valuation(ticker: str) -> dict:
+def compute_full_diagnostic_valuation(ticker: str, compute_peer_dependent_data: bool = False) -> dict:
     """Backfill counterpart to compute_numeric_valuation — same inputs,
-    same `_compute_peer_dependent_data=False` isolation (the DLR-273s
-    fix), but additionally attempts the FULL rendered diagnostic
+    same `_compute_peer_dependent_data=False` isolation BY DEFAULT (the
+    DLR-273s fix), but additionally attempts the FULL rendered diagnostic
     (build_company_diagnostic) so the result can be persisted as a
     `diagnostic_snapshot` (migration 117), not just a number. Returns a
     dict with the same keys compute_numeric_valuation returns, PLUS
@@ -370,6 +370,18 @@ def compute_full_diagnostic_valuation(ticker: str) -> dict:
     tickers, same as the live route's own `build_company_diagnostic`
     returning None), in which case the caller still has the numeric-only
     result to persist, same as today.
+
+    `compute_peer_dependent_data` (2026-12-04, INTC Radar coverage gap):
+    OFF by default — same DLR-273s isolation as always, for every ordinary
+    (mass/scheduled) backfill call. The ONLY intended caller of `True` is
+    `refresh_if_needed`'s own explicit per-ticker opt-in (see its own
+    docstring), itself only reachable from a deliberately small, targeted
+    admin call — `backfill_universe`'s own hard guard is what actually
+    PREVENTS this from ever reaching a mass sweep; this parameter alone is
+    not that guard. When True, a negative/non-positive-FCF-margin ticker
+    (INTC, and the same population `_fallback_relative_scenarios` already
+    names) gets a REAL chance at a relative-valuation-sourced diagnostic_
+    snapshot instead of persisting an empty one forever.
 
     Deliberately NEVER calls generate_company_diagnostic_narrative (the
     Claude/AI step) — this module has no ai_service import by construction
@@ -397,7 +409,7 @@ def compute_full_diagnostic_valuation(ticker: str) -> dict:
     from app.services.fundamental_analysis_service import get_fundamental_analysis
 
     try:
-        data = get_fundamental_analysis(ticker, _compute_peer_dependent_data=False)
+        data = get_fundamental_analysis(ticker, _compute_peer_dependent_data=compute_peer_dependent_data)
     except Exception as e:
         logger.warning("compute_full_diagnostic_valuation(%s): get_fundamental_analysis raised: %s", ticker, e)
         return {"validation_status": "failed", "error_detail": f"get_fundamental_analysis raised: {e}"}
@@ -1093,7 +1105,10 @@ async def persist_financial_trends_only_batch(tickers: list[str], delay_s: float
     return results
 
 
-async def refresh_if_needed(ticker: str, force: bool = False, full_snapshot: bool = False) -> dict:
+async def refresh_if_needed(
+    ticker: str, force: bool = False, full_snapshot: bool = False,
+    compute_peer_dependent_data: bool = False,
+) -> dict:
     """The one entry point both the initial backfill and the future
     per-ticker refresh use. Idempotent: if the persisted row already
     reflects the same financial_report_period under the current
@@ -1122,7 +1137,20 @@ async def refresh_if_needed(ticker: str, force: bool = False, full_snapshot: boo
     confidence are two separate concerns — a company under human review
     still deserves a snapshot; it just must never let that snapshot's
     compute run promote it out of review on its own (see the guard right
-    before persist_valuation below)."""
+    before persist_valuation below).
+
+    `compute_peer_dependent_data` (2026-12-04, INTC Radar coverage gap):
+    OFF by default (the DLR-273s isolation every mass/scheduled backfill
+    call relies on) and only meaningful together with `full_snapshot=True`
+    (ignored otherwise — compute_numeric_valuation never builds a
+    diagnostic_snapshot at all). This is a per-ticker, caller-opted-in
+    flag, NOT itself a safety boundary — `backfill_universe`'s own hard
+    guard (see its docstring) is what actually prevents this from ever
+    reaching a mass sweep; a caller that bypasses backfill_universe and
+    calls this function directly for many tickers with this flag True
+    would NOT be stopped here. The only sanctioned caller today is the
+    admin `/backfill-company-valuations` endpoint's explicit `tickers=`
+    path, itself meant for a small, named, deliberate list."""
     ticker = normalize_ticker_symbol(ticker)
     token = claim_ticker(ticker)
     if token is None:
@@ -1185,9 +1213,11 @@ async def refresh_if_needed(ticker: str, force: bool = False, full_snapshot: boo
         # 927-ticker backfill and the future weekly refresh call, neither
         # of which should be able to starve a real user's own request.
         from app.core.fmp_budget import fmp_background
-        compute_fn = compute_full_diagnostic_valuation if full_snapshot else compute_numeric_valuation
         with fmp_background():
-            computed = await asyncio.to_thread(compute_fn, ticker)
+            if full_snapshot:
+                computed = await asyncio.to_thread(compute_full_diagnostic_valuation, ticker, compute_peer_dependent_data)
+            else:
+                computed = await asyncio.to_thread(compute_numeric_valuation, ticker)
         # 2026-10-20, confirmed live for BRK.B: all 3 financial-data
         # providers (FMP/Fiscal.ai/yfinance) transiently empty at once is
         # a real, observed outage pattern, indistinguishable at this layer
@@ -1349,10 +1379,13 @@ async def _wait_for_fmp_background_capacity(
         await asyncio.sleep(2.0)
 
 
+_MAX_PEER_DEPENDENT_BACKFILL_TICKERS = 10  # see backfill_universe's own docstring on compute_peer_dependent_data
+
+
 async def backfill_universe(
     tickers: list[str], max_tickers_per_minute: float = 2.0, limit: Optional[int] = None,
     full_snapshot: bool = False, fmp_capacity_margin: int = 5, fmp_capacity_max_wait_s: float = 90.0,
-    cancel_check: Optional[Callable[[], bool]] = None,
+    cancel_check: Optional[Callable[[], bool]] = None, compute_peer_dependent_data: bool = False,
 ) -> dict:
     """Processes `tickers` in small, paced batches instead of one
     unbounded sweep (Diego, 2026-10-20: "con un límite global de llamadas
@@ -1387,7 +1420,25 @@ async def backfill_universe(
     through a list while a provider is clearly struggling. Only counts a
     REAL attempt (row["_backfill_attempted"] is True, set by
     refresh_if_needed) toward the breaker — a claimed-elsewhere or
-    already-fresh skip carries no provider-health signal."""
+    already-fresh skip carries no provider-health signal.
+
+    `compute_peer_dependent_data` (2026-12-04, INTC Radar coverage gap):
+    OFF by default, same DLR-273s cost/latency isolation as every ordinary
+    call here. This is the ONE place that actually ENFORCES that default —
+    not just documents it: `True` raises ValueError outright unless
+    `len(tickers) <= _MAX_PEER_DEPENDENT_BACKFILL_TICKERS`, so a caller
+    cannot accidentally (or via a copy-pasted call site) turn this on for
+    a real mass/scheduled sweep. Intended only for a deliberate, named,
+    small batch (the admin `/backfill-company-valuations?tickers=...`
+    path) targeting tickers whose primary engine has no scenarios at all
+    (negative/non-positive average FCF margin) and so would otherwise
+    persist an empty diagnostic_snapshot forever."""
+    if compute_peer_dependent_data and len(tickers) > _MAX_PEER_DEPENDENT_BACKFILL_TICKERS:
+        raise ValueError(
+            f"backfill_universe(compute_peer_dependent_data=True): refusing to run against "
+            f"{len(tickers)} tickers (max {_MAX_PEER_DEPENDENT_BACKFILL_TICKERS}) — this flag is for a "
+            f"small, deliberate, named batch, never a mass/scheduled sweep (DLR-273s isolation)."
+        )
     if limit:
         tickers = tickers[:limit]
     results: dict[str, int] = {
@@ -1431,7 +1482,9 @@ async def backfill_universe(
 
         t0 = time.monotonic()
         try:
-            row = await refresh_if_needed(ticker, full_snapshot=full_snapshot)
+            row = await refresh_if_needed(
+                ticker, full_snapshot=full_snapshot, compute_peer_dependent_data=compute_peer_dependent_data,
+            )
             status = row.get("validation_status")
             if row.get("_backfill_attempted"):
                 record_backfill_outcome(status)
