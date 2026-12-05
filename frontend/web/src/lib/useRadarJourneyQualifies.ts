@@ -26,6 +26,7 @@
 
 import { useEffect, useState } from "react";
 import { qualitativeContentApi } from "@/lib/api";
+import { isConfirmedPublishedTicker } from "@/lib/radarConfirmedPublishedTickers";
 
 export interface RadarJourneyQualification {
   // Content-only qualification result — see the module doc comment above.
@@ -56,9 +57,29 @@ export interface RadarJourneyQualification {
 }
 
 export function useRadarJourneyQualifies(ticker: string | null): RadarJourneyQualification {
-  const [state, setState] = useState<RadarJourneyQualification>({ qualifies: false, checked: false, indeterminate: false });
+  // 2026-12-05 incident (see radarConfirmedPublishedTickers.ts's own doc
+  // comment for the full story): a live backend hiccup made the content-
+  // check below answer "no content" for literally every ticker, including
+  // all 104 real, published ones — a 200+null response, never an error,
+  // so none of getWithRetry's or this hook's own retry logic ever
+  // triggered. A ticker on this static, independently-maintained snapshot
+  // is guaranteed to qualify, full stop, with no live call at all — it
+  // can never again be sent back to the old screen by any failure mode of
+  // the network call below, however it fails. A ticker published more
+  // recently than the snapshot still falls through to the live check
+  // exactly as before.
+  const [state, setState] = useState<RadarJourneyQualification>(() =>
+    isConfirmedPublishedTicker(ticker)
+      ? { qualifies: true, checked: true, indeterminate: false }
+      : { qualifies: false, checked: false, indeterminate: false }
+  );
 
   useEffect(() => {
+    if (isConfirmedPublishedTicker(ticker)) {
+      setState({ qualifies: true, checked: true, indeterminate: false });
+      return;
+    }
+
     let cancelled = false;
     let retryTimer: ReturnType<typeof setTimeout> | undefined;
     setState({ qualifies: false, checked: false, indeterminate: false });
