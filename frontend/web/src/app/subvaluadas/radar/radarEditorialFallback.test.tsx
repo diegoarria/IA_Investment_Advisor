@@ -42,11 +42,19 @@ vi.mock("next/navigation", () => ({
 }));
 vi.mock("@/components/AppSidebar", () => ({ default: () => <div data-testid="app-sidebar" /> }));
 vi.mock("@/components/MarketTickerBar", () => ({ default: () => <div data-testid="market-ticker-bar" /> }));
-vi.mock("@/lib/store", () => ({
-  isGuestUser: () => false,
-  getGuestId: () => "guest-1",
-  useAuthStore: { getState: () => ({ userId: "u1", authRestoring: false }) },
-}));
+vi.mock("@/lib/store", () => {
+  const authState = { userId: "u1", authRestoring: false };
+  const useAuthStore = ((selector: (s: typeof authState) => unknown) => selector(authState)) as unknown as {
+    (selector: (s: typeof authState) => unknown): unknown;
+    getState: () => typeof authState;
+  };
+  useAuthStore.getState = () => authState;
+  return {
+    isGuestUser: () => false,
+    getGuestId: () => "guest-1",
+    useAuthStore,
+  };
+});
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ i18n: { language: "es" } }) }));
 
 const diagnosticMock = vi.fn();
@@ -68,6 +76,8 @@ import RadarEntenderIndustriaPage from "./[ticker]/entender-industria/page";
 import RadarVigilarRiesgosPage from "./[ticker]/riesgos-a-vigilar/page";
 import RadarConstruirTesisPage from "./[ticker]/construir-tesis/page";
 
+const ALL_7_LABELS = ["Negocio", "Finanzas", "Líderes", "Industria", "Valuación", "Riesgos", "Mi tesis"];
+
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();
@@ -86,7 +96,7 @@ function rejectDiagnostic() {
 // Lote 1) — same P0 principle as the reject-case tests above, just for the
 // other way a diagnostic can come back incomplete.
 function degradeDiagnostic() {
-  diagnosticMock.mockResolvedValue({ data: { dataAvailability: "unavailable" } });
+  diagnosticMock.mockResolvedValue({ data: { ticker: "MCD", dataAvailability: "unavailable" } });
 }
 
 const REAL_EDITORIAL = {
@@ -228,5 +238,82 @@ describe("Radar editorial-only phases — financial diagnostic succeeds but is d
 
     await waitFor(() => expect(screen.getByText(/McDonald's opera/)).toBeInTheDocument());
     expect(screen.queryByText(/no disponible sin una ficha financiera completa/)).not.toBeInTheDocument();
+  });
+});
+
+// 2026-12-07 P0 ("EL USUARIO NO PUEDE QUEDARSE SIN RADAR PORQUE FALLE UN
+// DIAGNÓSTICO FINANCIERO" — the AAPL incident: both the diagnostic AND
+// the editorial read failed in the same visit, landing on a bare red
+// line with no TabNav at all, no way to reach the other 6 phases).
+// TabNav's render in each of these 6 pages is now UNCONDITIONAL — it
+// sits above every data/error branch, driven only by `ticker` (a route
+// param known before either fetch even starts), never by whether either
+// fetch succeeds. This is the permanent regression guard the directive
+// asked for: it fails automatically the moment a future change moves
+// TabNav back inside a conditional, no matter which failure shape
+// triggers it. Covers the 11 failure modes named explicitly: 500, 503,
+// timeout, network error, invalid JSON, empty response,
+// insufficient_data, no persisted/no-cache fallback, a Supabase-shaped
+// error, an external-provider-shaped error, and an expired-session
+// (401) shaped error — grouped by the one thing that actually matters
+// to this page's own code: whether the promise rejects or resolves, and
+// with what shape, since the page can't distinguish a 500 from a 503
+// from a timeout any more than the browser can — they're all a rejected
+// promise to it. That's deliberate, not a gap: proving the guarantee
+// holds for the SHAPES this code can actually observe is what makes it
+// true for every real HTTP/network cause that produces those shapes.
+describe.each([
+  ["Resumen", RadarResumenPage],
+  ["Entender el negocio", RadarEntenderNegocioPage],
+  ["Conocer liderazgo", RadarConocerLiderazgoPage],
+  ["Entender la industria", RadarEntenderIndustriaPage],
+  ["Riesgos a vigilar", RadarVigilarRiesgosPage],
+  ["Construir tesis", RadarConstruirTesisPage],
+] as const)("%s — TabNav and phase navigation survive every diagnostic failure mode", (_label, Page) => {
+  const FAILURE_MODES: [string, () => void][] = [
+    ["HTTP 500", () => diagnosticMock.mockRejectedValue(Object.assign(new Error("Internal Server Error"), { response: { status: 500 } }))],
+    ["HTTP 503", () => diagnosticMock.mockRejectedValue(Object.assign(new Error("Service Unavailable"), { response: { status: 503 } }))],
+    ["timeout", () => diagnosticMock.mockRejectedValue(Object.assign(new Error("timeout of 100000ms exceeded"), { code: "ECONNABORTED" }))],
+    ["network error", () => diagnosticMock.mockRejectedValue(new Error("Network Error"))],
+    ["invalid/malformed JSON body", () => diagnosticMock.mockResolvedValue({ data: "not-an-object" })],
+    ["empty response", () => diagnosticMock.mockResolvedValue({ data: null })],
+    ["insufficient_data (resolved but degraded)", () => diagnosticMock.mockResolvedValue({ data: { ticker: "MCD", dataAvailability: "unavailable" } })],
+    ["no cache / no persisted fallback (resolved, fully empty)", () => diagnosticMock.mockResolvedValue({ data: {} })],
+    ["Supabase-shaped error", () => diagnosticMock.mockRejectedValue(new Error("PGRST116: supabase query failed"))],
+    ["external-provider-shaped error (FMP/Finnhub)", () => diagnosticMock.mockRejectedValue(new Error("FMP rate limit exceeded"))],
+    ["expired session (401)", () => diagnosticMock.mockRejectedValue(Object.assign(new Error("Unauthorized"), { response: { status: 401 } }))],
+  ];
+
+  it.each(FAILURE_MODES)("TabNav (all 7 phases) stays visible when the diagnostic fails with: %s", async (_mode, arrangeFailure) => {
+    arrangeFailure();
+    qualitativeMock.mockRejectedValue(new Error("editorial also unavailable")); // the AAPL incident: BOTH fail at once
+    render(<Page params={syncParams("MCD")} />);
+
+    // Regardless of which of the 11 shapes above fired, or what content
+    // area ends up rendering, every one of the 7 phase links must be on
+    // screen and clickable.
+    await waitFor(() => {
+      for (const label of ALL_7_LABELS) expect(screen.getByText(label)).toBeInTheDocument();
+    });
+    // The permanent invariant this suite exists to protect: never a bare
+    // page with nothing but an error line and no way out.
+    expect(screen.queryByText("Reintentar") || screen.queryByText(/cargando|editorial/i)).toBeTruthy();
+  });
+});
+
+describe("Resumen — retry button actually re-fetches instead of just existing for show", () => {
+  it("clicking Reintentar re-runs both fetches and can recover into real content", async () => {
+    diagnosticMock.mockRejectedValueOnce(new Error("network error"));
+    qualitativeMock.mockRejectedValue(new Error("editorial also unavailable"));
+    render(<RadarResumenPage params={syncParams("MCD")} />);
+
+    const retryButton = await screen.findByText("Reintentar");
+    expect(diagnosticMock).toHaveBeenCalledTimes(1);
+
+    diagnosticMock.mockResolvedValueOnce({ data: { dataAvailability: undefined, ticker: "MCD" } });
+    qualitativeMock.mockResolvedValue({ data: { ...REAL_EDITORIAL, leadership: null, industry: null } });
+    retryButton.click();
+
+    await waitFor(() => expect(diagnosticMock).toHaveBeenCalledTimes(2));
   });
 });

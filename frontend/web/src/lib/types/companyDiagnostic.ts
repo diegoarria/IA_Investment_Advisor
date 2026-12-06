@@ -403,8 +403,30 @@ export type FullCompanyDiagnosticData = CompanyDiagnosticData & {
   valuation: ValuationScenarios;
 };
 
+// Must check real presence of the fields every sub-component destructures
+// unconditionally (valuation, pillarScores, score), not just the absence of
+// `dataAvailability` — an empty/malformed diagnostic body ({} with no
+// `dataAvailability` flag, e.g. a bad-JSON or empty-response failure mode)
+// used to pass this guard and then crash deep inside ResumenPreview on
+// `data.valuation.baseFairValue`, taking the whole page down with it.
+// A diagnostic request can "succeed" (resolve, HTTP 200) while still
+// carrying a useless body — `null`, `{}`, a non-object, or JSON missing the
+// one field every real diagnostic always has. Without this check, those
+// cases used to fall into the no-data/no-error loading branch forever (an
+// infinite spinner the P0 fix explicitly forbids) instead of being treated
+// as the failure they are.
+export function isUsableDiagnosticResponse(data: unknown): data is CompanyDiagnosticData {
+  return !!data && typeof data === "object" && typeof (data as { ticker?: unknown }).ticker === "string";
+}
+
 export function isFullDiagnostic(data: CompanyDiagnosticData): data is FullCompanyDiagnosticData {
-  return !data.dataAvailability;
+  const d = data as Partial<FullCompanyDiagnosticData>;
+  return (
+    !data.dataAvailability &&
+    typeof d.score === "number" &&
+    !!d.pillarScores &&
+    !!d.valuation
+  );
 }
 
 export const mockCopartData: CompanyDiagnosticData = {

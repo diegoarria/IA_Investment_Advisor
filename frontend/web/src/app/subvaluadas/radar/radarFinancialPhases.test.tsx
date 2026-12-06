@@ -37,11 +37,19 @@ vi.mock("next/navigation", () => ({
 }));
 vi.mock("@/components/AppSidebar", () => ({ default: () => <div data-testid="app-sidebar" /> }));
 vi.mock("@/components/MarketTickerBar", () => ({ default: () => <div data-testid="market-ticker-bar" /> }));
-vi.mock("@/lib/store", () => ({
-  isGuestUser: () => false,
-  getGuestId: () => "guest-1",
-  useAuthStore: { getState: () => ({ userId: "u1", authRestoring: false }) },
-}));
+vi.mock("@/lib/store", () => {
+  const authState = { userId: "u1", authRestoring: false };
+  const useAuthStore = ((selector: (s: typeof authState) => unknown) => selector(authState)) as unknown as {
+    (selector: (s: typeof authState) => unknown): unknown;
+    getState: () => typeof authState;
+  };
+  useAuthStore.getState = () => authState;
+  return {
+    isGuestUser: () => false,
+    getGuestId: () => "guest-1",
+    useAuthStore,
+  };
+});
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ i18n: { language: "es" } }) }));
 
 const diagnosticMock = vi.fn();
@@ -85,7 +93,9 @@ describe.each([
   });
 
   it("renders the real content on a full diagnostic", async () => {
-    diagnosticMock.mockResolvedValue({ data: { dataAvailability: undefined, ticker: "MSFT" } });
+    diagnosticMock.mockResolvedValue({
+      data: { dataAvailability: undefined, ticker: "MSFT", score: 80, pillarScores: {}, valuation: {} },
+    });
     renderPage(Page);
     await waitFor(() => expect(screen.getByTestId(previewTestId)).toBeInTheDocument());
     expect(screen.getByText(previewText)).toBeInTheDocument();
@@ -105,5 +115,48 @@ describe.each([
     await waitFor(() => expect(screen.getByText(/Sin valoración disponible/)).toBeInTheDocument());
     expect(screen.queryByTestId(previewTestId)).not.toBeInTheDocument();
     expect(screen.getByTestId("app-sidebar")).toBeInTheDocument();
+  });
+
+  // 2026-12-07 P0 (AAPL incident): TabNav (all 7 phases) must survive every
+  // way the diagnostic can fail, same invariant as the 6 editorial-capable
+  // pages in radarEditorialFallback.test.tsx — these two pages have no
+  // editorial fallback, but they must still show their own structure,
+  // navigation, and an honest "unavailable" state, never a blank screen.
+  const ALL_7_LABELS = ["Negocio", "Finanzas", "Líderes", "Industria", "Valuación", "Riesgos", "Mi tesis"];
+  const FAILURE_MODES: [string, () => void][] = [
+    ["HTTP 500", () => diagnosticMock.mockRejectedValue(Object.assign(new Error("Internal Server Error"), { response: { status: 500 } }))],
+    ["HTTP 503", () => diagnosticMock.mockRejectedValue(Object.assign(new Error("Service Unavailable"), { response: { status: 503 } }))],
+    ["timeout", () => diagnosticMock.mockRejectedValue(Object.assign(new Error("timeout of 100000ms exceeded"), { code: "ECONNABORTED" }))],
+    ["network error", () => diagnosticMock.mockRejectedValue(new Error("Network Error"))],
+    ["invalid/malformed JSON body", () => diagnosticMock.mockResolvedValue({ data: "not-an-object" })],
+    ["empty response", () => diagnosticMock.mockResolvedValue({ data: null })],
+    ["insufficient_data (resolved but degraded)", () => diagnosticMock.mockResolvedValue({ data: { ticker: "MSFT", dataAvailability: "unavailable" } })],
+    ["no cache / no persisted fallback (resolved, fully empty)", () => diagnosticMock.mockResolvedValue({ data: {} })],
+    ["Supabase-shaped error", () => diagnosticMock.mockRejectedValue(new Error("PGRST116: supabase query failed"))],
+    ["external-provider-shaped error (FMP/Finnhub)", () => diagnosticMock.mockRejectedValue(new Error("FMP rate limit exceeded"))],
+    ["expired session (401)", () => diagnosticMock.mockRejectedValue(Object.assign(new Error("Unauthorized"), { response: { status: 401 } }))],
+  ];
+
+  it.each(FAILURE_MODES)("TabNav (all 7 phases) stays visible when the diagnostic fails with: %s", async (_mode, arrangeFailure) => {
+    arrangeFailure();
+    renderPage(Page);
+    await waitFor(() => {
+      for (const label of ALL_7_LABELS) expect(screen.getByText(label)).toBeInTheDocument();
+    });
+    expect(screen.getByTestId("app-sidebar")).toBeInTheDocument();
+    expect(screen.queryByTestId(previewTestId)).not.toBeInTheDocument();
+  });
+
+  it("clicking Reintentar actually re-fetches and can recover into real content", async () => {
+    diagnosticMock.mockRejectedValueOnce(new Error("network error"));
+    renderPage(Page);
+    const retryButton = await screen.findByText("Reintentar");
+    expect(diagnosticMock).toHaveBeenCalledTimes(1);
+    diagnosticMock.mockResolvedValueOnce({
+      data: { dataAvailability: undefined, ticker: "MSFT", score: 80, pillarScores: {}, valuation: {} },
+    });
+    retryButton.click();
+    await waitFor(() => expect(diagnosticMock).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(screen.getByTestId(previewTestId)).toBeInTheDocument());
   });
 });

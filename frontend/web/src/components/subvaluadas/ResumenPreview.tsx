@@ -1324,8 +1324,6 @@ export function ResumenPreview({ data, editorial, leadership = null, industry = 
             </div>
           </GlowCard>
         </div>
-
-        <TabNav active="resumen" ticker={data.ticker} basePath={basePath} />
       </div>
 
       {/* Diego, 2026-11-15 ("resumas todo lo que contienen las 6 fases...

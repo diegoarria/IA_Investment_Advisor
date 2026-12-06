@@ -54,7 +54,7 @@ import {
 import { GlowCard, IconSquare, GOLD } from "@/components/subvaluadas/radarUi";
 import StockAvatar from "@/components/StockAvatar";
 import { fmtPrice } from "@/lib/types/stock";
-import { TabNav, type QualitativeContentDraft } from "@/components/subvaluadas/ResumenPreview";
+import { type QualitativeContentDraft } from "@/components/subvaluadas/ResumenPreview";
 import { PhaseJumpMenu, JourneyBottomNav } from "@/components/subvaluadas/JourneyNav";
 import type { FullCompanyDiagnosticData } from "@/lib/types/companyDiagnostic";
 import { radarThesisApi } from "@/lib/api";
@@ -252,9 +252,6 @@ export function ConstruirTesisPreview({
           ← Riesgos a vigilar
         </a>
         <PhaseJumpMenu ticker={data.ticker} phase={7} basePath={basePath} />
-      </div>
-      <div className="mb-6">
-        <TabNav active="tesis" ticker={data.ticker} basePath={basePath} />
       </div>
       <div className="flex items-center gap-3.5 mb-8">
         <StockAvatar ticker={data.ticker} px={48} />

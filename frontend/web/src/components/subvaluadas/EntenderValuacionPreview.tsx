@@ -33,7 +33,7 @@ import { GlowCard, IconSquare, GOLD } from "@/components/subvaluadas/radarUi";
 import StockAvatar from "@/components/StockAvatar";
 import { fmtPrice } from "@/lib/types/stock";
 import { _valuationStatus, _VERDICT_COLOR } from "@/components/subvaluadas/shared";
-import { ExpandRow, TabNav } from "@/components/subvaluadas/ResumenPreview";
+import { ExpandRow } from "@/components/subvaluadas/ResumenPreview";
 import { PhaseJumpMenu, JourneyBottomNav } from "@/components/subvaluadas/JourneyNav";
 import { HistoryTab } from "@/components/subvaluadas/CompanyDiagnosticValuationTabs";
 import type { FullCompanyDiagnosticData } from "@/lib/types/companyDiagnostic";
@@ -360,9 +360,6 @@ export function EntenderValuacionPreview({
           ← Entender la industria
         </a>
         <PhaseJumpMenu ticker={data.ticker} phase={5} basePath={basePath} />
-      </div>
-      <div className="mb-6">
-        <TabNav active="valuacion" ticker={data.ticker} basePath={basePath} />
       </div>
       <div className="flex items-center gap-3.5 mb-8">
         <StockAvatar ticker={data.ticker} px={48} />
