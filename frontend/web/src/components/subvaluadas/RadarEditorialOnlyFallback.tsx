@@ -27,7 +27,7 @@
 // never fabricated, never a placeholder standing in for real content.
 
 import { GlowCard, IconSquare, Eyebrow } from "@/components/subvaluadas/radarUi";
-import { _RISK_CATEGORY_LABEL, type QualitativeContentDraft } from "@/components/subvaluadas/ResumenPreview";
+import { _RISK_CATEGORY_LABEL, TabNav, type QualitativeContentDraft } from "@/components/subvaluadas/ResumenPreview";
 
 export function hasEditorialContent(editorial: QualitativeContentDraft | null | undefined): boolean {
   if (!editorial) return false;
@@ -68,12 +68,24 @@ export function RadarEditorialOnlyFallback({
   editorial,
   leadership,
   industry,
+  active,
+  basePath,
 }: {
   ticker: string;
   diagnosticErrorNote: string;
   editorial?: QualitativeContentDraft | null;
   leadership?: unknown;
   industry?: unknown;
+  // 2026-12-05 (Nuvos Radar cross-browser resilience P0 — "ninguna fase
+  // debe depender de que otra haya cargado correctamente"): optional so
+  // every existing call site keeps compiling unchanged, but every real
+  // production caller now passes both — without them a failed financial
+  // diagnostic on THIS phase stranded the user with no way to reach the
+  // other 6 phases, even though each fetches its own data independently
+  // and would very likely have worked. See TabNav's own doc comment for
+  // why it's rendered here unconditionally once `active` is given.
+  active?: Parameters<typeof TabNav>[0]["active"];
+  basePath?: string;
 }) {
   const ceo = asRecord(asRecord(leadership)?.ceo);
   const competitors = Array.isArray(asRecord(industry)?.competitors)
@@ -82,6 +94,11 @@ export function RadarEditorialOnlyFallback({
 
   return (
     <div className="max-w-[640px] mx-auto">
+      {active && (
+        <div className="mb-4">
+          <TabNav active={active} ticker={ticker} basePath={basePath} />
+        </div>
+      )}
       <div className="flex items-center gap-3 mb-4">
         <IconSquare size={44}><span className="text-base font-black" style={{ color: "var(--text)" }}>{ticker.slice(0, 2)}</span></IconSquare>
         <p className="text-lg font-black tracking-tight" style={{ color: "var(--text)" }}>{ticker}</p>

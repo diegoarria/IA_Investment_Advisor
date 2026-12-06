@@ -90,6 +90,8 @@ export default function RadarResumenPage({ params }: { params: Promise<{ ticker:
             editorial={editorial}
             leadership={leadership}
             industry={industry}
+            active="resumen"
+            basePath="/subvaluadas/radar"
           />
         )}
         {!data && error && !contentLoading && !hasFallbackContent && (
@@ -120,9 +122,11 @@ export default function RadarResumenPage({ params }: { params: Promise<{ ticker:
             editorial={editorial}
             leadership={leadership}
             industry={industry}
+            active="resumen"
+            basePath="/subvaluadas/radar"
           />
         )}
-        {data && !isFullDiagnostic(data) && !hasFallbackContent && <DegradedTickerCard data={data} ticker={ticker} />}
+        {data && !isFullDiagnostic(data) && !hasFallbackContent && <DegradedTickerCard data={data} ticker={ticker} active="resumen" basePath="/subvaluadas/radar" />}
       </div>
     </RadarPremiumGate>
   );

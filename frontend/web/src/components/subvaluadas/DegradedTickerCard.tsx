@@ -13,15 +13,36 @@
 // valuation at all and says so plainly, never a placeholder number.
 
 import { GlowCard, IconSquare } from "@/components/subvaluadas/radarUi";
+import { TabNav } from "@/components/subvaluadas/ResumenPreview";
 import { fmtPrice } from "@/lib/types/stock";
 import type { CompanyDiagnosticData } from "@/lib/types/companyDiagnostic";
 
-export function DegradedTickerCard({ data, ticker }: { data: CompanyDiagnosticData; ticker: string }) {
+export function DegradedTickerCard({
+  data, ticker, active, basePath,
+}: {
+  data: CompanyDiagnosticData;
+  ticker: string;
+  // 2026-12-06 (Nuvos Radar cross-browser resilience P0 re-validation):
+  // same fix, same reasoning as RadarEditorialOnlyFallback's own `active`/
+  // `basePath` — this is the ONLY fallback entender-finanzas/entender-
+  // valuacion ever render (by design, they have no editorial-only
+  // fallback — see radarFinancialPhases.test.tsx's docstring), so without
+  // this those 2 phases had NO way back to the other 6 when their own
+  // diagnostic came back degraded. Optional so any caller not yet updated
+  // keeps compiling; every real production caller now passes both.
+  active?: Parameters<typeof TabNav>[0]["active"];
+  basePath?: string;
+}) {
   const hasPartialValuation = data.dataAvailability === "valuation_only" && data.valuation != null;
   const status = data.valuation?.validationStatus;
 
   return (
     <div className="max-w-[640px] mx-auto">
+      {active && (
+        <div className="mb-4">
+          <TabNav active={active} ticker={ticker} basePath={basePath} />
+        </div>
+      )}
       <div className="flex items-center gap-3 mb-5">
         <IconSquare size={48}><span className="text-lg font-black" style={{ color: "var(--text)" }}>{ticker.slice(0, 2)}</span></IconSquare>
         <div className="min-w-0">

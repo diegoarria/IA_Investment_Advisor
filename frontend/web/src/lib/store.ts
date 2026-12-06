@@ -59,6 +59,45 @@ const userStorage = createJSONStorage(() => ({
 // Alias kept for backward compat with the chat store reference below.
 const userScopedChatStorage = userStorage;
 
+// 2026-12-05 (Nuvos Radar cross-browser resilience P0): plain, NOT
+// user-scoped, try/catch-wrapped storage for every store below that
+// doesn't need per-account isolation (theme/language/UI preferences,
+// auth, the guest-gate nag timer). zustand/persist's own default storage
+// (plain localStorage, no wrapper) throws uncaught on getItem/setItem
+// whenever storage is blocked or unavailable — Safari with strict
+// cookie/storage settings, certain corporate/enterprise browser
+// policies, some in-app webviews — and since persist's rehydration read
+// runs at STORE CREATION time (module load, before any component even
+// renders), an unguarded throw there can fail the whole app's initial
+// render, not just whichever feature happened to touch storage. Same
+// "degrade to in-memory for this session" discipline as `userStorage`
+// above, just without the per-user key suffix.
+const safeStorage = createJSONStorage(() => ({
+  getItem: (name: string) => {
+    if (typeof window === "undefined") return null;
+    try {
+      return localStorage.getItem(name);
+    } catch {
+      return null;
+    }
+  },
+  setItem: (name: string, value: string) => {
+    if (typeof window === "undefined") return;
+    try {
+      localStorage.setItem(name, value);
+    } catch {
+      // Storage blocked/unavailable — the store still works in-memory
+      // for this session, it just won't persist across reloads.
+    }
+  },
+  removeItem: (name: string) => {
+    if (typeof window === "undefined") return;
+    try {
+      localStorage.removeItem(name);
+    } catch {}
+  },
+}));
+
 // ─── Behavioral risk helpers ────────────────────────────────────────────────
 
 // Map onboarding risk_tolerance label → approximate 0-100 score baseline
@@ -388,6 +427,7 @@ export const useAuthStore = create<AuthState>()(
     }),
     {
       name: "auth-store",
+      storage: safeStorage,
       partialize: (s) => ({ userId: s.userId, isAuthenticated: s.isAuthenticated }),
     }
   )
@@ -946,7 +986,7 @@ export const useThemeStore = create<ThemeState>()(
         } catch {}
       },
     }),
-    { name: "theme-store" }
+    { name: "theme-store", storage: safeStorage }
   )
 );
 
@@ -993,7 +1033,7 @@ export const useLanguageStore = create<LanguageState>()(
         } catch {}
       },
     }),
-    { name: "language-store" }
+    { name: "language-store", storage: safeStorage }
   )
 );
 
@@ -1027,7 +1067,7 @@ export const useDetailLevelStore = create<DetailLevelState>()(
         } catch {}
       },
     }),
-    { name: "detail-level-store" }
+    { name: "detail-level-store", storage: safeStorage }
   )
 );
 
@@ -1085,7 +1125,7 @@ export const usePersonalizationStore = create<PersonalizationState>()(
         } catch {}
       },
     }),
-    { name: "personalization-store" }
+    { name: "personalization-store", storage: safeStorage }
   )
 );
 
@@ -1430,7 +1470,7 @@ export const useTutorialStore = create<TutorialState>()(
       closeTutorial: () => set({ tutorialOpen: false }),
       markSeen: () => set({ hasSeenTutorial: true, tutorialOpen: false }),
     }),
-    { name: "tutorial-store", partialize: (s) => ({ hasSeenTutorial: s.hasSeenTutorial }) }
+    { name: "tutorial-store", storage: safeStorage, partialize: (s) => ({ hasSeenTutorial: s.hasSeenTutorial }) }
   )
 );
 
@@ -1451,7 +1491,7 @@ export const useBalanceVisibilityStore = create<BalanceVisibilityState>()(
       hidden: false,
       toggle: () => set({ hidden: !get().hidden }),
     }),
-    { name: "balance-visibility-store" }
+    { name: "balance-visibility-store", storage: safeStorage }
   )
 );
 
@@ -1523,6 +1563,7 @@ export const useGuestGateStore = create<GuestGateState>()(
     }),
     {
       name: "guest-gate-store",
+      storage: safeStorage,
       partialize: (state) => ({ promptsShownToday: state.promptsShownToday, lastPromptDate: state.lastPromptDate }),
     }
   )

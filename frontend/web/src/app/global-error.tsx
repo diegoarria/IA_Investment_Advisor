@@ -39,6 +39,27 @@ export default function GlobalError({
     } catch {
       // Reporting a crash must never itself throw.
     }
+
+    // 2026-12-05 (Nuvos Radar cross-browser resilience P0) — same stale-
+    // chunk auto-reload as components/GlobalErrorBoundary.tsx (see its own
+    // doc comment for the full rationale); duplicated rather than shared
+    // since this file can't import a "use client" tree component that
+    // itself assumes a normal layout is still standing.
+    try {
+      const m = error.message.toLowerCase();
+      const isStaleChunk =
+        m.includes("loading chunk") ||
+        m.includes("chunkloaderror") ||
+        m.includes("failed to fetch dynamically imported module") ||
+        m.includes("error loading dynamically imported module") ||
+        m.includes("importing a module script failed");
+      if (isStaleChunk && sessionStorage.getItem("nuvos_chunk_reload_attempted") !== "1") {
+        sessionStorage.setItem("nuvos_chunk_reload_attempted", "1");
+        window.location.reload();
+      }
+    } catch {
+      // Storage blocked — falls through to the manual "recarga" message below.
+    }
   }, [error]);
 
   return (

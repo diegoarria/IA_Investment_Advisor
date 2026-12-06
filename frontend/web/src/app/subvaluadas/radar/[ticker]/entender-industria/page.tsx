@@ -68,7 +68,7 @@ export default function RadarEntenderIndustriaPage({ params }: { params: Promise
           </div>
         )}
         {!data && error && !contentLoading && !!industry && (
-          <RadarEditorialOnlyFallback ticker={ticker} diagnosticErrorNote={error} industry={industry} />
+          <RadarEditorialOnlyFallback ticker={ticker} diagnosticErrorNote={error} industry={industry} active="industria" basePath="/subvaluadas/radar" />
         )}
         {!data && error && !contentLoading && !industry && (
           <p className="text-center text-sm" style={{ color: "#ef4444" }}>{error}</p>
@@ -94,9 +94,11 @@ export default function RadarEntenderIndustriaPage({ params }: { params: Promise
             ticker={ticker}
             diagnosticErrorNote={`No encontramos una ficha financiera completa para ${ticker} en este momento.`}
             industry={industry}
+            active="industria"
+            basePath="/subvaluadas/radar"
           />
         )}
-        {data && !isFullDiagnostic(data) && !industry && <DegradedTickerCard data={data} ticker={ticker} />}
+        {data && !isFullDiagnostic(data) && !industry && <DegradedTickerCard data={data} ticker={ticker} active="industria" basePath="/subvaluadas/radar" />}
       </div>
     </RadarPremiumGate>
   );

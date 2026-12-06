@@ -200,4 +200,33 @@ describe("Radar editorial-only phases — financial diagnostic succeeds but is d
     await waitFor(() => expect(screen.getByText(/Sin valoración disponible/)).toBeInTheDocument());
     expect(screen.queryByText(/No encontramos una ficha financiera completa/)).not.toBeInTheDocument();
   });
+
+  // 2026-12-06 (104-ticker matrix re-validation, real bug found live for
+  // BA/DOW/EQIX/... on a slow backend): the diagnostic and editorial
+  // fetches are two independent, differently-timed network calls fired
+  // in parallel — the degraded-but-successful branch (unlike the
+  // rejected-diagnostic branch right above it) never checked
+  // `contentLoading` before deciding between RadarEditorialOnlyFallback
+  // and DegradedTickerCard, so a diagnostic that resolves (degraded)
+  // BEFORE the editorial fetch settles got exactly one render where
+  // `hasFallbackContent` was still false — landing on DegradedTickerCard
+  // even though real, published editorial content was moments away.
+  it("degraded diagnostic resolves BEFORE editorial content does — must still end up showing the real editorial, never the premature DegradedTickerCard", async () => {
+    degradeDiagnostic(); // resolves on the very next microtask
+    let resolveEditorial: (v: { data: unknown }) => void;
+    qualitativeMock.mockReturnValue(
+      new Promise((resolve) => { resolveEditorial = resolve; }) // deliberately slower than the diagnostic
+    );
+    render(<RadarResumenPage params={syncParams("MCD")} />);
+
+    // Give the (faster) diagnostic call time to resolve and render first.
+    await waitFor(() => expect(diagnosticMock).toHaveBeenCalled());
+    await new Promise((r) => setTimeout(r, 10));
+
+    // NOW the editorial content arrives.
+    resolveEditorial!({ data: { ...REAL_EDITORIAL, leadership: null, industry: null } });
+
+    await waitFor(() => expect(screen.getByText(/McDonald's opera/)).toBeInTheDocument());
+    expect(screen.queryByText(/no disponible sin una ficha financiera completa/)).not.toBeInTheDocument();
+  });
 });

@@ -68,7 +68,7 @@ export default function RadarConocerLiderazgoPage({ params }: { params: Promise<
           </div>
         )}
         {!data && error && !contentLoading && !!leadership && (
-          <RadarEditorialOnlyFallback ticker={ticker} diagnosticErrorNote={error} leadership={leadership} />
+          <RadarEditorialOnlyFallback ticker={ticker} diagnosticErrorNote={error} leadership={leadership} active="lideres" basePath="/subvaluadas/radar" />
         )}
         {!data && error && !contentLoading && !leadership && (
           <p className="text-center text-sm" style={{ color: "#ef4444" }}>{error}</p>
@@ -94,9 +94,11 @@ export default function RadarConocerLiderazgoPage({ params }: { params: Promise<
             ticker={ticker}
             diagnosticErrorNote={`No encontramos una ficha financiera completa para ${ticker} en este momento.`}
             leadership={leadership}
+            active="lideres"
+            basePath="/subvaluadas/radar"
           />
         )}
-        {data && !isFullDiagnostic(data) && !leadership && <DegradedTickerCard data={data} ticker={ticker} />}
+        {data && !isFullDiagnostic(data) && !leadership && <DegradedTickerCard data={data} ticker={ticker} active="lideres" basePath="/subvaluadas/radar" />}
       </div>
     </RadarPremiumGate>
   );

@@ -54,7 +54,7 @@ export default function RadarEntenderFinanzasPage({ params }: { params: Promise<
           </div>
         )}
         {data && isFullDiagnostic(data) && <EntenderFinanzasPreview data={data} basePath="/subvaluadas/radar" />}
-        {data && !isFullDiagnostic(data) && <DegradedTickerCard data={data} ticker={ticker} />}
+        {data && !isFullDiagnostic(data) && <DegradedTickerCard data={data} ticker={ticker} active="finanzas" basePath="/subvaluadas/radar" />}
       </div>
     </RadarPremiumGate>
   );
