@@ -3492,6 +3492,31 @@ async def _company_diagnostic_result(query: str, lang: str | None, user_id: str 
                 # code so the two causes stay distinguishable.
                 logger.warning("company_diagnostic(%s): reconciliation found no vigente valuation (was _source_valuation_id=%s) — blanking unverified financial fields rather than serving them", ticker, cached.get("_source_valuation_id"))
                 cached = _blank_unverified_valuation_diagnostic(cached, lang, reason="no_persisted_valuation")
+            elif cached.get("dataAvailability") == "unavailable" and _authoritative.get("validation_status") in ("valid", "under_review"):
+                # 2026-12-07 P0 (Quality Week audit — AAPL/MSFT/MCD and 25
+                # other tickers): this Redis entry predates the ticker ever
+                # having a presentable valuation at all (cached while it
+                # was genuinely `unavailable` — score/pillarScores/badges/
+                # moatPoints/valuation all None by construction). The
+                # `_apply_authoritative_valuation_diagnostic` branch below
+                # only PATCHES an EXISTING presentable shape (it requires
+                # `pillarScores` to already be a non-empty dict before it
+                # will touch score/scoreLabel/badges at all, and never
+                # touches `dataAvailability` itself) — on a cached-as-
+                # unavailable entry it is structurally a no-op on every
+                # field that matters, so the ticker kept showing
+                # "unavailable" for weeks after a real, current valuation
+                # was persisted. There is nothing to patch here; the only
+                # correct fix is to throw the stale shape away and rebuild
+                # the full presentable response from the now-authoritative
+                # persisted row, the same way a cache MISS already would.
+                logger.warning(
+                    "company_diagnostic(%s): cached entry was 'unavailable' but a presentable valuation (status=%s) now exists — discarding the stale shape and rebuilding from the persisted row instead of patching it",
+                    ticker, _authoritative.get("validation_status"),
+                )
+                cached = await _degraded_diagnostic(ticker, lang, _authoritative)
+                cache_set_if_newer(cache_key, cached, _COMPANY_DIAGNOSTIC_CACHE_TTL, version=str(_authoritative.get("computed_at") or ""))
+                cache_set(reconcile_marker_key, True, _RECONCILE_MARKER_TTL)
             else:
                 previously_verified_id = cached.get("_source_valuation_id")
                 cached = _apply_authoritative_valuation_diagnostic(cached, _authoritative, lang)

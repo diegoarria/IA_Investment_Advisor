@@ -1,5 +1,6 @@
 import asyncio
 import logging
+import threading
 import time
 import httpx
 from supabase import create_client, Client, ClientOptions
@@ -9,6 +10,22 @@ log = logging.getLogger(__name__)
 
 _client: Client | None = None
 _client_created_at: float = 0.0
+# 2026-12-08 (Quality Week audit — live production logs showed "Supabase
+# singleton was carrying a user session token — recycling it" immediately
+# followed by ANOTHER failed read on the very next call, repeatedly, for
+# the same ticker in the same few seconds): run_query/run_auth dispatch
+# the actual Supabase call via `asyncio.to_thread`, a REAL OS thread pool —
+# so the check-then-act sequence below (read `_client`, decide whether to
+# recycle, reassign the global) was never protected against two threads
+# racing through it at once. A thread that read the stale/contaminated
+# `_client` just before another thread's recycle reassigns the global
+# still returns and uses that same stale reference — recycling happened,
+# but too late for the request already holding the old one. This lock
+# doesn't explain what first contaminates the client (every explicit
+# sign_in_with_password/sign_up/refresh_session call already uses the
+# separate get_auth_session_client(), audited clean) but it closes a real,
+# demonstrated concurrency gap in the recovery path itself.
+_client_lock = threading.Lock()
 # A process that runs for hours/days on one long-lived Supabase client can
 # end up with its underlying HTTP connection pinned to a stale backend node
 # (e.g. a lagging PostgREST instance) — confirmed live 2026-09-16: a brand
@@ -33,7 +50,32 @@ _CLIENT_MAX_AGE_SECONDS = 5 * 60
 # logouts. This backend never relies on the client's own session state
 # anyway (tokens are always passed explicitly per request via cookies/
 # headers), so both flags are safe — and correct — to disable here.
-_AUTH_OPTIONS = ClientOptions(auto_refresh_token=False, persist_session=False)
+#
+# 2026-12-08 (Quality Week audit, REAL root cause of the "recycling it"/
+# "JWT expired" cycle in production): this used to be ONE module-level
+# `ClientOptions` instance, reused by every single `create_client()` call
+# below (get_supabase()'s own recycle, get_auth_session_client(),
+# get_fresh_supabase()). Confirmed directly (test_supabase_singleton_
+# concurrency.py): `create_client()` does NOT copy the `options` object it's
+# given — `client_a.options is client_b.options` is `True` for every client
+# ever created this way, which means `client.options.headers` — the exact
+# dict `_client_is_service_role` reads and gotrue's own auth-event listener
+# writes to on a real sign-in — was ALSO shared by every one of them. A
+# real user logging in through get_auth_session_client() (the "isolated"
+# client the 2026-09-26 fix introduced) mutated THIS SAME shared dict,
+# which the get_supabase() singleton was reading from the whole time —
+# the two clients were never actually isolated from each other, only their
+# *object identity* was. Worse: `get_supabase()`'s own "recycle" just calls
+# `create_client()` again with this same shared options object, so the
+# "freshly recycled" client inherits the still-contaminated dict instead of
+# a clean one — demonstrated directly: mutating one client's header and
+# then creating a brand new client with the correct service key does NOT
+# reset it. A factory function (not a module-level constant) gives every
+# single client its OWN independent ClientOptions/headers dict, so nothing
+# any client does to its own auth state can ever reach any other client,
+# regardless of which one was created first, last, or "recycled."
+def _fresh_auth_options() -> ClientOptions:
+    return ClientOptions(auto_refresh_token=False, persist_session=False)
 
 # Errors that mean "the connection died mid-flight", not "the query is bad" —
 # safe to retry, since the underlying httpx pool opens a fresh connection on
@@ -62,16 +104,83 @@ def _client_is_service_role(client: Client) -> bool:
         return True
 
 
+def _poison_session_mutating_methods(client: Client) -> None:
+    """2026-12-08 (Quality Week audit, follow-up): the lock in get_supabase()
+    below only serializes the check-recycle-return sequence itself — it
+    cannot protect a request that already holds a reference to this exact
+    client object from being affected if some OTHER code, somewhere,
+    mutates THAT SAME OBJECT's auth state while the first request is still
+    using it. "Audited clean today" is a probabilistic guarantee against a
+    future regression, not a deterministic one — Diego: "no aceptes una
+    solución que simplemente reduzca la probabilidad de error." This makes
+    it structural instead.
+
+    Full audit of gotrue==2.12.4's SyncGoTrueClient (every public method
+    that can reach `supabase.Client._listen_to_auth_events`, which is the
+    ONLY thing that ever writes `self.options.headers["Authorization"]` —
+    triggered by exactly 3 event names: SIGNED_IN, TOKEN_REFRESHED,
+    SIGNED_OUT, nothing else): grep for every `_notify_all_subscribers(...)`
+    call site in gotrue/_sync/gotrue_client.py and trace which public
+    method reaches it.
+      - sign_in_anonymously, sign_up, sign_in_with_password,
+        sign_in_with_id_token, verify_otp, exchange_code_for_session,
+        initialize_from_url  -> fire SIGNED_IN
+      - set_session, refresh_session (via _call_refresh_token)          -> fire TOKEN_REFRESHED
+      - sign_out                                                        -> fires SIGNED_OUT
+    Confirmed SAFE (no notify call reaches these, read directly from
+    source): get_user (stateless when given an explicit jwt — builds a
+    throwaway header dict per-call, never touches self.options), get_user_
+    identities, get_session, get_claims, update_user (fires USER_UPDATED,
+    not one of the 3 header-swapping events), sign_in_with_oauth,
+    sign_in_with_sso, sign_in_with_otp, resend, reauthenticate,
+    link_identity, unlink_identity, reset_password_for_email,
+    reset_password_email, and the entire `client.auth.mfa` sub-API (fires
+    MFA_CHALLENGE_VERIFIED, not one of the 3). `client.auth.admin.*`
+    (GoTrueAdminAPI) is a structurally separate class that never calls
+    _notify_all_subscribers/_save_session at all — confirmed by reading
+    gotrue/_sync/gotrue_admin_api.py directly — so admin.sign_out(jwt,
+    scope), admin.get_user_by_id, admin.list_users, etc. (already used
+    elsewhere in this codebase on this same singleton) are untouched here.
+
+    Poisoning THIS SPECIFIC INSTANCE at creation time means a future bug
+    that calls one of the 9 dangerous methods on get_supabase()'s own
+    return value crashes loudly, immediately, at that exact call site,
+    instead of silently swapping this object's Authorization header out
+    from under every other request concurrently holding the same
+    reference. get_auth_session_client() and get_fresh_supabase() create
+    their OWN independent Client instances (each with its OWN independent
+    ClientOptions via _fresh_auth_options(), see that function's own
+    docstring) and are never touched by this — only the shared singleton
+    is poisoned, and a real login/refresh there is expected to work."""
+    def _forbidden(name):
+        def _raise(*_a, **_k):
+            raise RuntimeError(
+                f"{name}() must never be called on the shared Supabase singleton — "
+                "it would swap this object's auth state for every concurrent request "
+                "holding a reference to it. Use get_auth_session_client() instead."
+            )
+        return _raise
+
+    for method_name in (
+        "sign_in_anonymously", "sign_up", "sign_in_with_password", "sign_in_with_id_token",
+        "verify_otp", "exchange_code_for_session", "initialize_from_url",
+        "set_session", "refresh_session", "sign_out",
+    ):
+        setattr(client.auth, method_name, _forbidden(method_name))
+
+
 def get_supabase() -> Client:
     global _client, _client_created_at
-    now = time.monotonic()
-    if (_client is None or (now - _client_created_at) > _CLIENT_MAX_AGE_SECONDS
-            or not _client_is_service_role(_client)):
-        if _client is not None and not _client_is_service_role(_client):
-            log.error("Supabase singleton was carrying a user session token — recycling it")
-        _client = create_client(settings.supabase_url, settings.supabase_service_key, options=_AUTH_OPTIONS)
-        _client_created_at = now
-    return _client
+    with _client_lock:
+        now = time.monotonic()
+        if (_client is None or (now - _client_created_at) > _CLIENT_MAX_AGE_SECONDS
+                or not _client_is_service_role(_client)):
+            if _client is not None and not _client_is_service_role(_client):
+                log.error("Supabase singleton was carrying a user session token — recycling it")
+            _client = create_client(settings.supabase_url, settings.supabase_service_key, options=_fresh_auth_options())
+            _poison_session_mutating_methods(_client)
+            _client_created_at = now
+        return _client
 
 
 async def run_query_verified_nonempty(query_builder_factory, _max_attempts: int = 3):
@@ -95,7 +204,7 @@ def get_auth_session_client() -> Client:
     """Throwaway client for gotrue calls that CREATE a user session
     (sign_up, sign_in_with_password, refresh_session). Never run those on
     get_supabase()'s singleton — see _client_is_service_role's docstring."""
-    return create_client(settings.supabase_url, settings.supabase_service_key, options=_AUTH_OPTIONS)
+    return create_client(settings.supabase_url, settings.supabase_service_key, options=_fresh_auth_options())
 
 
 def get_fresh_supabase() -> Client:
@@ -106,7 +215,7 @@ def get_fresh_supabase() -> Client:
     docstring — recycling only bounds how long that can persist, it doesn't
     prevent it recurring. Call sites that need to double-check an empty result
     before treating it as real should re-query with this instead of _client."""
-    return create_client(settings.supabase_url, settings.supabase_service_key, options=_AUTH_OPTIONS)
+    return create_client(settings.supabase_url, settings.supabase_service_key, options=_fresh_auth_options())
 
 
 async def run_query(query_builder, _max_attempts: int = 3):

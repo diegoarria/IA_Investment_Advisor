@@ -7,6 +7,22 @@ uvicorn[standard]==0.32.1
 anthropic==0.52.0
 yfinance==0.2.50
 supabase==2.10.0
+# 2026-12-08 (Quality Week audit): gotrue/postgrest/realtime/storage3/supafunc
+# are transitive deps of supabase==2.10.0, left unpinned here — Railway's
+# build log for the current production deployment shows `pip install -r
+# requirements.txt` was served entirely from a cached layer (imported from
+# an S3 cache manifest, no fresh "Collecting ..." output), so the actual
+# installed versions in that container are NOT guaranteed to match a fresh
+# resolution against this file today. Pinned to exactly what this repo's
+# own venv has verified safe (gotrue's get_user(jwt) confirmed stateless
+# in 2.12.4; see app/core/database.py's singleton-contamination comments)
+# so a future build can't silently drift onto a different, unaudited
+# resolution of the same unpinned range.
+gotrue==2.12.4
+postgrest==0.18.0
+realtime==2.5.3
+storage3==0.9.0
+supafunc==0.7.0
 python-dotenv==1.2.3
 email-validator==2.2.0
 pydantic==2.10.3
