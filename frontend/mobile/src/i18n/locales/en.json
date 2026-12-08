@@ -2024,6 +2024,7 @@
   },
   "notifications": {
     "summaryError": "Couldn't generate the summary. Tap the link to read the full article.",
+    "alertContextError": "Couldn't load the analysis. Try again later.",
     "portfolioToday": "Today in your portfolio",
     "sort": {
       "gainers": "▲ Top gainers",
@@ -3227,6 +3228,7 @@
     "perMonthShort": "/mo",
     "perYearShort": "/yr",
     "billedMonthly": "Billed monthly",
+    "equivalentPerMonth": "Equivalent to {{amount}}/mo",
     "duoSavings": "Save $62.89 vs monthly",
     "hireDuoPlan": "Get Duo Plan",
     "footerNote": "Free 30-day trial. Cancel before it ends and you won't be charged anything."
@@ -3757,7 +3759,7 @@
     "moreFeatures": "+ many more features",
     "planYearlyBadge": "MOST POPULAR",
     "trust1": "Cancel anytime",
-    "trust2": "Secure payment with Stripe",
+    "trust2": "Secure payment",
     "trust3": "30 days free",
     "premiumBadge": "Nuvos AI Premium",
     "startNow": "Start now",

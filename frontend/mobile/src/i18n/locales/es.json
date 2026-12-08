@@ -2024,6 +2024,7 @@
   },
   "notifications": {
     "summaryError": "No se pudo generar el resumen. Toca el enlace para leer la nota completa.",
+    "alertContextError": "No se pudo cargar el análisis. Intenta de nuevo más tarde.",
     "portfolioToday": "Hoy en tu portafolio",
     "sort": {
       "gainers": "▲ Más subidas",
@@ -3227,6 +3228,7 @@
     "perMonthShort": "/mes",
     "perYearShort": "/año",
     "billedMonthly": "Facturado mensualmente",
+    "equivalentPerMonth": "Equivale a {{amount}}/mes",
     "duoSavings": "Ahorra $62.89 vs mensual",
     "hireDuoPlan": "Contratar Duo Plan",
     "footerNote": "Prueba gratis 30 días. Cancela antes de que termine y no se te cobra nada."
@@ -3757,7 +3759,7 @@
     "moreFeatures": "+ muchas funcionalidades más",
     "planYearlyBadge": "MÁS POPULAR",
     "trust1": "Cancela cuando quieras",
-    "trust2": "Pago seguro con Stripe",
+    "trust2": "Pago seguro",
     "trust3": "30 días gratis",
     "premiumBadge": "Nuvos AI Premium",
     "startNow": "Comenzar ahora",

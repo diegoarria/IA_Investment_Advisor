@@ -62,6 +62,11 @@ export default function PaywallModal({ visible, onClose, reason }: Props) {
       } else if (result.status === "ok") {
         await fetchStatus();
         Alert.alert(t("pricingModal.restoreDoneTitle"), t("pricingModal.restoreDoneBody"));
+      } else {
+        // "unavailable" (RevenueCat misconfigured) fell through both
+        // branches — the button just reverted from "Restaurando…" with
+        // zero feedback, looking like the tap did nothing.
+        Alert.alert(t("pricingModal.errorTitle"), t("pricingModal.paymentError"));
       }
     } finally {
       setRestoring(false);
@@ -88,14 +93,25 @@ export default function PaywallModal({ visible, onClose, reason }: Props) {
   const pricing = useBillingPricing();
   const premiumMxn = pricing.currency === "mxn" && pricing.monthly != null && pricing.yearly != null;
   const duoMxn = pricing.currency === "mxn" && pricing.duo_monthly != null && pricing.duo_yearly != null;
-  const regularPrice = premiumMxn
-    ? (plan === "monthly" ? fmtMxn(pricing.monthly!) : fmtMxn(pricing.yearly! / 12))
-    : (plan === "monthly" ? "$14.99" : "$12.08");
-  const duoPrice = duoMxn
-    ? (plan === "monthly" ? fmtMxn(pricing.duo_monthly!) : fmtMxn(pricing.duo_yearly! / 12))
-    : (plan === "monthly" ? "$23.99" : "$18.75");
+  // Apple 3.1.2(c): the amount actually billed today must be the clearest,
+  // most prominent price on screen. For yearly billing that's the annual
+  // total, not the monthly-equivalent — the equivalent-per-month figure is
+  // shown subordinate (smaller, below) purely as a comparison aid.
+  const premiumMonthlyEquivalent = premiumMxn
+    ? fmtMxn(pricing.yearly! / 12)
+    : "$12.08";
+  const duoMonthlyEquivalent = duoMxn
+    ? fmtMxn(pricing.duo_yearly! / 12)
+    : "$18.75";
   const premiumAnnualTotal = premiumMxn ? fmtMxn(pricing.yearly!) : "$144.99";
   const duoAnnualTotal = duoMxn ? fmtMxn(pricing.duo_yearly!) : "$224.99";
+  const regularPrice = plan === "monthly"
+    ? (premiumMxn ? fmtMxn(pricing.monthly!) : "$14.99")
+    : premiumAnnualTotal;
+  const duoPrice = plan === "monthly"
+    ? (duoMxn ? fmtMxn(pricing.duo_monthly!) : "$23.99")
+    : duoAnnualTotal;
+  const priceUnit = plan === "monthly" ? t("pricingModal.perMonthShort") : t("pricingModal.perYearShort");
 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
@@ -151,11 +167,11 @@ export default function PaywallModal({ visible, onClose, reason }: Props) {
               <Text style={s.cardTitleLight}>{t("pricingModal.premium")}</Text>
               <View style={s.priceRow}>
                 <Text style={s.priceLight}>{regularPrice}</Text>
-                <Text style={s.priceUnitLight}>{premiumMxn ? "MXN " : ""}{t("pricingModal.perMonthShort")}</Text>
+                <Text style={s.priceUnitLight}>{premiumMxn ? "MXN " : ""}{priceUnit}</Text>
               </View>
               {plan === "yearly" ? (
                 <>
-                  <Text style={s.billedLine}>{t("pricingModal.billedAnnuallyAmount", { amount: premiumAnnualTotal })}</Text>
+                  <Text style={s.billedLine}>{t("pricingModal.equivalentPerMonth", { amount: premiumMonthlyEquivalent })}</Text>
                   <Text style={[s.savingsLine, { color: "#00d47e" }]}>{t("pricingModal.premiumSavings")}</Text>
                 </>
               ) : <View style={{ marginBottom: 14 }} />}
@@ -192,11 +208,11 @@ export default function PaywallModal({ visible, onClose, reason }: Props) {
               </View>
               <View style={s.priceRow}>
                 <Text style={s.priceLight}>{duoPrice}</Text>
-                <Text style={s.priceUnitLight}>{duoMxn ? `MXN ${t("pricingModal.perMonthShort")}` : t("pricingModal.usdPeriod", { period: t("pricingModal.perMonthShort") })}</Text>
+                <Text style={s.priceUnitLight}>{duoMxn ? `MXN ${priceUnit}` : t("pricingModal.usdPeriod", { period: priceUnit })}</Text>
               </View>
               {plan === "yearly" ? (
                 <>
-                  <Text style={s.billedLine}>{t("pricingModal.billedAnnuallyAmount", { amount: duoAnnualTotal })}</Text>
+                  <Text style={s.billedLine}>{t("pricingModal.equivalentPerMonth", { amount: duoMonthlyEquivalent })}</Text>
                   <Text style={[s.savingsLine, { color: "#818cf8" }]}>{t("pricingModal.duoSavings")}</Text>
                 </>
               ) : (

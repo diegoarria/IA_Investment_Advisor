@@ -62,6 +62,11 @@ export default function PricingModal({ visible, onClose }: Props) {
       } else if (result.status === "ok") {
         await fetchStatus();
         Alert.alert(t("pricingModal.restoreDoneTitle"), t("pricingModal.restoreDoneBody"));
+      } else {
+        // "unavailable" (RevenueCat misconfigured) fell through both
+        // branches — the button just reverted from "Restaurando…" with
+        // zero feedback, looking like the tap did nothing.
+        Alert.alert(t("pricingModal.errorTitle"), t("pricingModal.paymentError"));
       }
     } finally {
       setRestoring(false);
@@ -72,12 +77,15 @@ export default function PricingModal({ visible, onClose }: Props) {
   const PREMIUM_FEATURES = getPremiumFeatures(t);
   const DUO_FEATURES = getDuoFeatures(t);
 
-  // Yearly billing is always shown as its monthly-equivalent price up top
-  // (what the user actually compares against the monthly plan), with the
-  // real annual charge + savings called out just below — never the annual
-  // total as the headline number.
-  const regularPrice = plan === "monthly" ? "$14.99" : "$12.08";
-  const duoPrice  = plan === "monthly" ? "$23.99" : "$18.75";
+  // Apple 3.1.2(c): the amount actually billed today must be the clearest,
+  // most prominent price on screen. For yearly billing that's the annual
+  // total, not the monthly-equivalent — the equivalent-per-month figure is
+  // shown subordinate (smaller, below) purely as a comparison aid.
+  const equivalentMonthly = plan === "monthly" ? null : "$12.08";
+  const duoEquivalentMonthly = plan === "monthly" ? null : "$18.75";
+  const regularPrice = plan === "monthly" ? "$14.99" : "$144.99";
+  const duoPrice = plan === "monthly" ? "$23.99" : "$224.99";
+  const priceUnit = plan === "monthly" ? t("pricingModal.perMonthShort") : t("pricingModal.perYearShort");
 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
@@ -158,12 +166,12 @@ export default function PricingModal({ visible, onClose }: Props) {
 
                 <View style={{ flexDirection: "row", alignItems: "baseline", gap: 6, marginBottom: 2 }}>
                   <Text style={{ fontSize: 28, fontWeight: "900", color: "#fff" }}>{regularPrice}</Text>
-                  <Text style={{ fontSize: 12, color: "rgba(255,255,255,0.5)" }}>{t("pricingModal.perMonthShort")}</Text>
+                  <Text style={{ fontSize: 12, color: "rgba(255,255,255,0.5)" }}>{priceUnit}</Text>
                 </View>
                 {plan === "yearly" ? (
                   <>
                     <Text style={{ fontSize: 11, color: "rgba(255,255,255,0.55)" }}>
-                      {t("pricingModal.billedAnnuallyAmount", { amount: "$144.99" })}
+                      {t("pricingModal.equivalentPerMonth", { amount: equivalentMonthly })}
                     </Text>
                     <Text style={{ fontSize: 10, color: "#00d47e", marginBottom: 14 }}>{t("pricingModal.premiumSavings")}</Text>
                   </>
@@ -211,12 +219,12 @@ export default function PricingModal({ visible, onClose }: Props) {
 
                 <View style={{ flexDirection: "row", alignItems: "baseline", gap: 4, marginBottom: 2 }}>
                   <Text style={{ fontSize: 28, fontWeight: "900", color: "#fff" }}>{duoPrice}</Text>
-                  <Text style={{ fontSize: 12, color: "rgba(255,255,255,0.5)" }}>{t("pricingModal.usdPeriod", { period: t("pricingModal.perMonthShort") })}</Text>
+                  <Text style={{ fontSize: 12, color: "rgba(255,255,255,0.5)" }}>{t("pricingModal.usdPeriod", { period: priceUnit })}</Text>
                 </View>
                 {plan === "yearly" ? (
                   <>
                     <Text style={{ fontSize: 11, color: "rgba(255,255,255,0.55)" }}>
-                      {t("pricingModal.billedAnnuallyAmount", { amount: "$224.99" })}
+                      {t("pricingModal.equivalentPerMonth", { amount: duoEquivalentMonthly })}
                     </Text>
                     <Text style={{ fontSize: 10, color: "#818cf8", marginBottom: 14 }}>{t("pricingModal.duoSavings")}</Text>
                   </>
