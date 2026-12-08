@@ -19,6 +19,7 @@ import { Loader2, Search } from "lucide-react";
 import AppSidebar from "@/components/AppSidebar";
 import MarketTickerBar from "@/components/MarketTickerBar";
 import { market } from "@/lib/api";
+import { resolveCompanyQuery } from "@/lib/resolveCompanyQuery";
 
 const GOLD = "#D4A24C";
 
@@ -66,12 +67,30 @@ function RadarTickerSearchBar() {
     return () => clearTimeout(timer);
   }, [value, focused]);
 
-  const goToTicker = (sym: string) => {
+  // 2026-12-08 (search-resolver audit — discovered while E2E-testing the
+  // /subvaluadas search fix: THIS search bar, not that one, is what a
+  // user actually types into while already inside a Radar journey, and
+  // it had the exact same bug independently — a company NAME typed here
+  // and submitted went straight to `/subvaluadas?ticker=<raw text>`,
+  // which then round-tripped through that page's own initial-ticker
+  // uppercasing (never real name resolution) and silently landed on the
+  // OLD diagnostic screen instead of redirecting into the new Radar.
+  // Both this bar and /subvaluadas/page.tsx's now call the SAME
+  // `resolveCompanyQuery` — see its own doc comment for the exact rules.
+  const goToTicker = (sym: string, name: string) => {
     suggestSeq.current++;
     setSuggestions([]);
     setSuggestLoading(false);
     setFocused(false);
     setValue("");
+    const resolution = resolveCompanyQuery(sym, [{ ticker: sym, name }]);
+    if (resolution.status === "resolved") {
+      router.push(`/subvaluadas/radar/${encodeURIComponent(resolution.ticker)}`);
+      return;
+    }
+    // Not one of the published 104 (or, defensively, not resolved for any
+    // other reason) — unchanged fallback: the real /subvaluadas screen's
+    // own backend-backed resolution handles the rest exactly as before.
     router.push(`/subvaluadas?ticker=${encodeURIComponent(sym.toUpperCase())}`);
   };
 
@@ -79,8 +98,23 @@ function RadarTickerSearchBar() {
     const query = value.trim();
     if (!query) return;
     suggestSeq.current++;
+    const resolution = resolveCompanyQuery(query, suggestions);
+    if (resolution.status === "ambiguous") {
+      // Never guess between 2+ published companies — keep the dropdown's
+      // own suggestions open so the user picks explicitly.
+      setFocused(true);
+      return;
+    }
     setSuggestions([]);
     setFocused(false);
+    if (resolution.status === "resolved") {
+      router.push(`/subvaluadas/radar/${encodeURIComponent(resolution.ticker)}`);
+      setValue("");
+      return;
+    }
+    // not_published / not_found — unchanged from before this fix: send
+    // exactly what the user typed (never uppercased — see this
+    // component's own historical doc comment above on why).
     router.push(`/subvaluadas?ticker=${encodeURIComponent(query)}`);
     setValue("");
   };
@@ -127,7 +161,7 @@ function RadarTickerSearchBar() {
                 <button
                   key={sug.ticker}
                   onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => goToTicker(sug.ticker)}
+                  onClick={() => goToTicker(sug.ticker, sug.name)}
                   className="w-full flex items-center gap-2.5 px-3 py-2 text-left hover:bg-white/5 transition-colors"
                   style={{ borderTop: i ? "1px solid var(--border)" : "none" }}
                 >

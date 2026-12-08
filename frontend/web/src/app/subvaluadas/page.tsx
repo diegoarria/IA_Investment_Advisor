@@ -31,6 +31,7 @@ import { clearTombstone } from "@/lib/watchlistTombstones";
 import { useSubscriptionStore, useThemeStore, useAuthStore, useWatchlistStore, isGuestUser, getGuestId, hasPremiumAccess } from "@/lib/store";
 import { captureFirstRadarCompleted, saveOnboardingGoal } from "@/lib/onboardingAnalytics";
 import { useRadarJourneyQualifies } from "@/lib/useRadarJourneyQualifies";
+import { resolveCompanyQuery } from "@/lib/resolveCompanyQuery";
 
 // Whether to call the no-auth /public routes instead of the authenticated
 // ones. isGuestUser() alone isn't enough — that flag is only ever set by
@@ -548,21 +549,39 @@ function SubvaluadasPageInner() {
     return () => { cancelled = true; };
   }, [ticker, isPremium, searchTriggered, i18n.language, authRestoring]);
 
+  // 2026-12-08 (search-resolver audit): ENTER used to set `ticker` to the
+  // raw typed text directly — a real published company's NAME ("Google")
+  // never matched useRadarJourneyQualifies's ticker-keyed check the way
+  // clicking its autocomplete suggestion did (that path already resolved
+  // to a real symbol first), so it silently fell back to the OLD
+  // diagnostic screen even though the ticker itself (GOOGL) is one of the
+  // 104 published companies. `resolveCompanyQuery` is the one function
+  // both this and `pickSuggestion` below now call — see its own doc
+  // comment for the exact matching rules (exact ticker/name/alias only,
+  // scoped to the published catalog, never a guessed partial match).
   const handleSearch = () => {
     if (!query.trim()) return;
+    const resolution = resolveCompanyQuery(query, suggestions);
+    if (resolution.status === "ambiguous") {
+      // 2+ published companies match equally well — never guess between
+      // them. Keep the dropdown's own suggestions visible so the user
+      // can pick explicitly instead of silently landing on either one.
+      setSearchFocused(true);
+      return;
+    }
     setWatchlisted(false);
     setSearchTriggered(true);
-    // Was `.toUpperCase()` — silently broke every company-name search.
-    // The backend's `_resolve_quick_ticker` deliberately trusts a query as
-    // a literal ticker ONLY when the user typed it already in caps
-    // (`stripped == candidate`, see its own doc comment) — that's exactly
-    // how it tells "AAPL" (a deliberate ticker) apart from "Apple" (a name
-    // that needs a real Finnhub/Yahoo name search). Forcing every query to
-    // uppercase here made "apple"/"Apple" arrive as "APPLE", which trivially
-    // satisfies that same-case check and short-circuits straight past the
-    // name search — so a plain company name failed unless it happened to
-    // already equal its own ticker. Send exactly what the user typed.
     setSuggestions([]);
+    if (resolution.status === "resolved") {
+      setTicker(resolution.ticker);
+      return;
+    }
+    // not_published / not_found — unchanged from before this fix: send
+    // exactly what the user typed (never force-uppercased — see the
+    // historical note this comment replaces: that previously broke every
+    // plain company-name search against the OLD screen's own backend
+    // resolution, _resolve_quick_ticker, which only trusts already-caps
+    // input as a literal ticker).
     setTicker(query.trim());
   };
 
@@ -590,12 +609,19 @@ function SubvaluadasPageInner() {
     }, 250);
     return () => clearTimeout(timer);
   }, [query, searchFocused]);
-  const pickSuggestion = (sym: string) => {
+  // Point 2 of the audit's requirement: autocomplete selection must use
+  // the EXACT same resolver as ENTER, not a parallel shortcut — `sym` is
+  // already a concrete ticker from this specific suggestion row, so this
+  // mirrors resolveCompanyQuery's own step 1 (exact ticker, scoped to the
+  // published catalog) rather than trusting the caller's uppercase blindly.
+  const pickSuggestion = (sym: string, name: string) => {
     suggestSeq.current++;
+    const resolution = resolveCompanyQuery(sym, [{ ticker: sym, name }]);
     setSuggestions([]);
     setSuggestLoading(false);
     setSearchFocused(false);
-    handleSectorCardClick(sym.toUpperCase());
+    const resolvedTicker = resolution.status === "resolved" ? resolution.ticker : sym.toUpperCase();
+    handleSectorCardClick(resolvedTicker);
     setQuery("");
   };
 
@@ -759,7 +785,7 @@ function SubvaluadasPageInner() {
                           <button
                             key={sug.ticker}
                             onMouseDown={(e) => e.preventDefault()}
-                            onClick={() => pickSuggestion(sug.ticker)}
+                            onClick={() => pickSuggestion(sug.ticker, sug.name)}
                             className="w-full flex items-center gap-3 px-3.5 py-[11px] text-left hover:bg-white/5 transition-colors"
                             style={{ borderTop: i ? "1px solid var(--border)" : "none" }}
                           >
