@@ -31,7 +31,7 @@
 import type { ReactNode } from "react";
 import { Fragment, useState } from "react";
 import { UserCircle, Wallet, TrendingUp, Scale, Eye } from "lucide-react";
-import { GlowCard, IconSquare, GOLD, formatLeaderSinceDate } from "@/components/subvaluadas/radarUi";
+import { GlowCard, IconSquare, GOLD, formatLeaderSinceDate, ShareClassInfoBadge } from "@/components/subvaluadas/radarUi";
 import StockAvatar from "@/components/StockAvatar";
 import { ExpandRow, SourceLinks } from "@/components/subvaluadas/ResumenPreview";
 import { PhaseJumpMenu, JourneyBottomNav } from "@/components/subvaluadas/JourneyNav";
@@ -344,7 +344,10 @@ export function ConocerLiderazgoPreview({
       <div className="flex items-center gap-3.5 mb-8">
         <StockAvatar ticker={data.ticker} px={48} />
         <div className="min-w-0">
-          <p className="text-[26px] font-black tracking-tight" style={{ color: "var(--text)" }}>Conocer a quienes dirigen</p>
+          <div className="flex items-center gap-2">
+            <p className="text-[26px] font-black tracking-tight" style={{ color: "var(--text)" }}>Conocer a quienes dirigen</p>
+            <ShareClassInfoBadge ticker={data.ticker} />
+          </div>
           <p className="text-[14.5px]" style={{ color: "var(--sub)" }}>
             {data.companyName} · {data.ticker} · {data.sector}
             {data.valuation?.currentPrice != null && <> · {fmtPrice(data.valuation.currentPrice)}</>}

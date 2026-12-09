@@ -36,7 +36,7 @@
 import type { ReactNode } from "react";
 import { Fragment } from "react";
 import { TrendingUp, TrendingDown, Minus, Percent, Droplets, Scale, ListChecks } from "lucide-react";
-import { GlowCard, IconSquare, GOLD, FinancialTrendsFreshnessPill } from "@/components/subvaluadas/radarUi";
+import { GlowCard, IconSquare, GOLD, FinancialTrendsFreshnessPill, ShareClassInfoBadge } from "@/components/subvaluadas/radarUi";
 import StockAvatar from "@/components/StockAvatar";
 import { ExpandRow, SourceLinks } from "@/components/subvaluadas/ResumenPreview";
 import { PhaseJumpMenu, JourneyBottomNav } from "@/components/subvaluadas/JourneyNav";
@@ -504,7 +504,10 @@ export function EntenderFinanzasPreview({ data, basePath = "/subvaluadas/resumen
       <div className="flex items-center gap-3.5 mb-8">
         <StockAvatar ticker={data.ticker} px={48} />
         <div className="min-w-0">
-          <p className="text-[26px] font-black tracking-tight" style={{ color: "var(--text)" }}>Entender las finanzas</p>
+          <div className="flex items-center gap-2">
+            <p className="text-[26px] font-black tracking-tight" style={{ color: "var(--text)" }}>Entender las finanzas</p>
+            <ShareClassInfoBadge ticker={data.ticker} />
+          </div>
           <p className="text-[14.5px]" style={{ color: "var(--sub)" }}>
             {data.companyName} · {data.ticker} · {data.sector}
             {data.valuation?.currentPrice != null && <> · {fmtPrice(data.valuation.currentPrice)}</>}

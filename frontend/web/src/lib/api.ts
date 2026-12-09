@@ -805,7 +805,22 @@ export const qualitativeContentApi = {
   // visit over nothing but a network blip. Same contract as companyDiagnostic's
   // own retry fix earlier this session: undefined status/408/5xx retries with
   // backoff, a real 4xx passes straight through.
-  get: (ticker: string) => getWithRetry(`/api/qualitative-content/${encodeURIComponent(ticker)}`, { timeout: 20000 }),
+  //
+  // GOOG (Alphabet Class C) read-alias to GOOGL, 2026-12-08: Alphabet Inc.
+  // is one issuer with two share classes; its business model, industry,
+  // leadership, risks and investment-thesis-template content is the SAME
+  // real, already-published research regardless of which class someone is
+  // looking at — Diego: "no dupliques artificialmente el análisis de
+  // Alphabet como si fueran dos negocios diferentes." `company_qualitative_
+  // content` has zero rows for GOOG (confirmed in the 2026-12-08 audit) and
+  // this phase explicitly does not authorize a Supabase write to create
+  // one, so instead of GOOG silently falling back to the old single-
+  // diagnostic screen for lack of content, this read-only alias serves it
+  // GOOGL's real, real-provenance, already-published row. Scoped to this
+  // ONE read call only — never touches market data, pricing, review/
+  // publish, or admin-latest below, all of which stay strictly per-ticker.
+  get: (ticker: string) =>
+    getWithRetry(`/api/qualitative-content/${encodeURIComponent(ticker === "GOOG" ? "GOOGL" : ticker)}`, { timeout: 20000 }),
   // Admin-gated (backend re-checks the admin allowlist on every call — these
   // functions grant nothing by themselves). Using the shared `api` client
   // (not a raw fetch) matters here: it carries the same httpOnly session

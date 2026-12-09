@@ -25,7 +25,7 @@
 
 import type { ReactNode } from "react";
 import { AlertTriangle, Scale, Cpu, Coins, Landmark, UserCheck, Factory, Settings2, Users, ShieldQuestion } from "lucide-react";
-import { GlowCard, IconSquare, GOLD } from "@/components/subvaluadas/radarUi";
+import { GlowCard, IconSquare, GOLD, ShareClassInfoBadge } from "@/components/subvaluadas/radarUi";
 import StockAvatar from "@/components/StockAvatar";
 import { fmtPrice } from "@/lib/types/stock";
 import {
@@ -269,7 +269,10 @@ export function VigilarRiesgosPreview({
       <div className="flex items-center gap-3.5 mb-8">
         <StockAvatar ticker={data.ticker} px={48} />
         <div className="min-w-0">
-          <p className="text-[28px] font-black tracking-tight" style={{ color: "var(--text)" }}>Riesgos a vigilar</p>
+          <div className="flex items-center gap-2">
+            <p className="text-[28px] font-black tracking-tight" style={{ color: "var(--text)" }}>Riesgos a vigilar</p>
+            <ShareClassInfoBadge ticker={data.ticker} />
+          </div>
           <p className="text-[16.5px]" style={{ color: "var(--sub)" }}>
             {data.companyName} · {data.ticker} · {data.sector}
             {data.valuation.currentPrice != null && <> · {fmtPrice(data.valuation.currentPrice)}</>}

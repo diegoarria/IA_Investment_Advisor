@@ -60,21 +60,22 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "EQIX": { officialName: "Equinix", aliases: [] },
   "FCX": { officialName: "Freeport-McMoRan", aliases: [] },
   "GE": { officialName: "GE Aerospace", aliases: ["GE"] },
-  // "Google" added per Diego's explicit decision (2026-12-08): dynamic on
-  // the published catalog, not a permanent rule. No manual edit here is
-  // ever required if GOOG is published too — resolveCompanyQuery.ts's
-  // own collision detection (step 2) scans every CURRENTLY PUBLISHED
-  // ticker's officialName/aliases on every query, generically, with
-  // nothing Google-specific in its code. The day GOOG is published, it
-  // gets its own catalog entry (added by whoever publishes it, carrying
-  // GOOG's own real aliases — almost certainly "Google"/"Alphabet" too,
-  // since that's its real common name as well); from that moment on,
-  // both GOOGL and GOOG's entries match the same query and the resolver
-  // automatically starts returning "ambiguous" — confirmed directly with
-  // a mocked-catalog test during the 2026-12-08 audit (two independent
-  // tickers sharing one alias go ambiguous with zero special-casing).
-  // GOOGL's own entry here never needs to change for that to happen.
+  // GOOG published alongside GOOGL, 2026-12-08: as predicted in this
+  // comment's earlier version, GOOGL's own entry needed no change at all —
+  // adding GOOG's entry below made "Google"/"Alphabet" match two published
+  // tickers, and resolveCompanyQuery's generic step-2 collision detection
+  // started returning "ambiguous" for both automatically (confirmed by the
+  // dedicated GOOG/GOOGL cases in resolveCompanyQuery.test.ts).
   "GOOGL": { officialName: "Alphabet Inc. (Class A)", aliases: ["Alphabet", "Google"] },
+  // Alphabet Inc. Class C — same issuer as GOOGL, no ordinary voting
+  // rights, economic rights otherwise equal to Class A. Real aliases, not
+  // invented: Class C is Alphabet's/Google's common stock just as much as
+  // Class A is. See useRadarJourneyQualifies/qualitativeContentApi.get for
+  // how GOOG's business-model/leadership/industry/risk content is sourced
+  // (a read-only alias to GOOGL's own real published row, never a second,
+  // duplicated analysis) — this catalog entry only affects search/alias
+  // resolution, not content or market data.
+  "GOOG": { officialName: "Alphabet Inc. (Class C)", aliases: ["Alphabet", "Google"] },
   "GS": { officialName: "Goldman Sachs", aliases: [] },
   "HCA": { officialName: "HCA Healthcare", aliases: [] },
   "HD": { officialName: "Home Depot (The)", aliases: ["Home Depot"] },
@@ -163,4 +164,20 @@ export function findMissingCatalogEntries(publishedTickers: Iterable<string>): s
     if (!RADAR_COMPANY_CATALOG[ticker]) missing.push(ticker);
   }
   return missing;
+}
+
+// Issuer-level ticker groups, 2026-12-08 GOOG audit fix: a UI decision
+// about which ISSUER a ticker belongs to (e.g. "this is Alphabet, so show
+// the ad-model explanation") must never be written as a literal comparison
+// against a single class's ticker — `data.ticker === "GOOGL"` is false for
+// GOOG even though GOOG is the exact same business, which is exactly the
+// bug this fixes (confirmed live: GOOG's "Entender el negocio" rendered the
+// generic fallback copy instead of Alphabet's real ad-model explanation).
+// Scoped to Alphabet only — no other published ticker has a second class
+// today, so no other entry is needed yet; add one here, not a new inline
+// ticker check elsewhere, if that ever changes.
+export const ALPHABET_ISSUER_TICKERS = new Set<string>(["GOOGL", "GOOG"]);
+
+export function isAlphabetIssuer(ticker: string): boolean {
+  return ALPHABET_ISSUER_TICKERS.has(ticker);
 }

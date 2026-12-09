@@ -21,7 +21,7 @@ import type { ReactNode } from "react";
 import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import { Package, DollarSign, Users, Server, Shield } from "lucide-react";
-import { GlowCard, IconSquare, GOLD } from "@/components/subvaluadas/radarUi";
+import { GlowCard, IconSquare, GOLD, ShareClassInfoBadge } from "@/components/subvaluadas/radarUi";
 import StockAvatar from "@/components/StockAvatar";
 
 // Diego, 2026-11-15 ("más iconos, gráficos... que se vea bonito y
@@ -41,6 +41,7 @@ import {
 import { PhaseJumpMenu, JourneyBottomNav } from "@/components/subvaluadas/JourneyNav";
 import { fmtPrice } from "@/lib/types/stock";
 import type { FullCompanyDiagnosticData } from "@/lib/types/companyDiagnostic";
+import { isAlphabetIssuer } from "@/lib/radarCompanyCatalog";
 
 const ENTENDERLO_MEJOR = "Quiero entenderlo mejor";
 
@@ -229,7 +230,12 @@ export function EntenderNegocioPreview({
   const moat = editorial?.moat ?? [];
   const topMoat = moat[0];
   const otherMoats = moat.slice(1);
-  const isGoogleAdModel = data.ticker === "GOOGL";
+  // 2026-12-08 GOOG audit fix: was a literal `data.ticker === "GOOGL"`,
+  // which left GOOG (the exact same Alphabet business) showing the
+  // generic per-client fallback copy instead of the real ad-model
+  // explanation. `isAlphabetIssuer` recognizes the whole issuer, not one
+  // class's ticker, so both GOOGL and GOOG get the correct explanation.
+  const isGoogleAdModel = isAlphabetIssuer(data.ticker);
   const sellsSummary = (isEnglish && editorial?.sells_summary_en) || editorial?.sells_summary;
   const customersSummary = (isEnglish && editorial?.customers_summary_en) || editorial?.customers_summary;
   const moatSummary = (isEnglish && editorial?.moat_summary_en) || editorial?.moat_summary;
@@ -272,7 +278,10 @@ export function EntenderNegocioPreview({
       <div className="flex items-center gap-3.5 mb-8">
         <StockAvatar ticker={data.ticker} px={48} />
         <div className="min-w-0">
-          <p className="text-[26px] font-black tracking-tight" style={{ color: "var(--text)" }}>Entender el negocio</p>
+          <div className="flex items-center gap-2">
+            <p className="text-[26px] font-black tracking-tight" style={{ color: "var(--text)" }}>Entender el negocio</p>
+            <ShareClassInfoBadge ticker={data.ticker} />
+          </div>
           <p className="text-[14.5px]" style={{ color: "var(--sub)" }}>
             {data.companyName} · {data.ticker} · {data.sector}
             {data.valuation.currentPrice != null && <> · {fmtPrice(data.valuation.currentPrice)}</>}

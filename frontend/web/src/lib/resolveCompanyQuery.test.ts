@@ -29,7 +29,10 @@ const ALL_51_CONFIRMED_ALIASES: { ticker: string; confirmedAlias: string }[] = [
   { ticker: "CVX", confirmedAlias: "Chevron" },
   { ticker: "DIS", confirmedAlias: "Disney" },
   { ticker: "GE", confirmedAlias: "GE" },
-  { ticker: "GOOGL", confirmedAlias: "Alphabet" },
+  // GOOGL's "Alphabet" alias deliberately excluded from this generic list,
+  // 2026-12-08: since GOOG was published alongside it, "Alphabet" now
+  // matches BOTH tickers and correctly resolves "ambiguous", not "resolved"
+  // — see the dedicated GOOG/GOOGL describe block below instead.
   { ticker: "GS", confirmedAlias: "Goldman Sachs" },
   { ticker: "HD", confirmedAlias: "Home Depot" },
   { ticker: "HOOD", confirmedAlias: "Robinhood" },
@@ -104,45 +107,35 @@ describe("resolveCompanyQuery — 51/51 documented aliases", () => {
   );
 
   const withOwnCatalogAliasEntry = ALL_104.filter((t) => RADAR_COMPANY_CATALOG[t].aliases.length > 0);
-  it("23 tickers carry a non-redundant alias entry in radarCompanyCatalog.ts; the other 28 of the 51 confirmed aliases have text identical to their official name, already covered by officialName matching, so intentionally not duplicated", () => {
-    expect(withOwnCatalogAliasEntry.length).toBe(23);
+  it("24 tickers carry a non-redundant alias entry in radarCompanyCatalog.ts (23 of the original 104 + GOOG, published 2026-12-08); the other 28 of the 51 confirmed aliases have text identical to their official name, already covered by officialName matching, so intentionally not duplicated", () => {
+    expect(withOwnCatalogAliasEntry.length).toBe(24);
   });
 });
 
-describe("resolveCompanyQuery — Google / Alphabet / GOOG / GOOGL (Diego's confirmed decision)", () => {
+describe("resolveCompanyQuery — Google / Alphabet / GOOG / GOOGL (Diego's confirmed decision, GOOG published 2026-12-08)", () => {
   it("GOOGL (exact ticker) resolves", () => {
     expect(resolveCompanyQuery("GOOGL")).toEqual({ status: "resolved", ticker: "GOOGL" });
   });
-  it("GOOG (a real ticker, NOT published) never resolves", () => {
-    expect(resolveCompanyQuery("GOOG")).toEqual({ status: "not_published", ticker: "GOOG" });
+  it("GOOG (exact ticker, published alongside GOOGL) resolves to GOOG, never to GOOGL", () => {
+    expect(resolveCompanyQuery("GOOG")).toEqual({ status: "resolved", ticker: "GOOG" });
   });
-  it('"Google" resolves to GOOGL today (the only published class)', () => {
-    expect(resolveCompanyQuery("Google")).toEqual({ status: "resolved", ticker: "GOOGL" });
+  it('"Google" is ambiguous between both published classes — never guesses', () => {
+    expect(resolveCompanyQuery("Google")).toEqual({ status: "ambiguous", candidates: ["GOOG", "GOOGL"] });
   });
-  it('"Alphabet" resolves to GOOGL today', () => {
-    expect(resolveCompanyQuery("Alphabet")).toEqual({ status: "resolved", ticker: "GOOGL" });
+  it('"Alphabet" is ambiguous between both published classes — never guesses', () => {
+    expect(resolveCompanyQuery("Alphabet")).toEqual({ status: "ambiguous", candidates: ["GOOG", "GOOGL"] });
   });
   it('"alphabet inc" (lowercase, partial official name) still resolves via suggestions only if exact, never guessed', () => {
-    // Not an exact match against "Alphabet Inc. (Class A)" nor the "Alphabet"
-    // alias — correctly NOT resolved locally without a suggestion backing it.
+    // Not an exact match against either class's full officialName nor the
+    // shared "Alphabet" alias — correctly NOT resolved locally without a
+    // suggestion backing it.
     expect(resolveCompanyQuery("alphabet inc")).toEqual({ status: "not_found" });
   });
-  it("would become ambiguous if GOOG were ever added to the published set (regression tripwire)", () => {
-    // Simulates the future scenario by adding GOOG as a second candidate
-    // via live suggestions — proves the ambiguity path itself works
-    // correctly, without needing to actually publish GOOG to test it.
-    const result = resolveCompanyQuery("Alphabet", [
-      { ticker: "GOOGL", name: "Alphabet Inc. (Class A)" },
-      { ticker: "GOOG", name: "Alphabet Inc. (Class C)" },
-    ]);
-    // GOOGL alone already resolves via the catalog (step 2) before
-    // suggestions are even consulted — this documents that step 2 (the
-    // published catalog) takes priority and is what keeps this safe
-    // TODAY. The real tripwire is in radarCompanyCatalog.ts's own
-    // comment: if GOOG is ever published, "Google" must be removed from
-    // GOOGL's alias list so this test (and the real app) starts
-    // returning "ambiguous" instead.
-    expect(result).toEqual({ status: "resolved", ticker: "GOOGL" });
+  it("GOOG's own official name resolves unambiguously (distinct from GOOGL's)", () => {
+    expect(resolveCompanyQuery("Alphabet Inc. (Class C)")).toEqual({ status: "resolved", ticker: "GOOG" });
+  });
+  it("GOOGL's own official name resolves unambiguously (distinct from GOOG's)", () => {
+    expect(resolveCompanyQuery("Alphabet Inc. (Class A)")).toEqual({ status: "resolved", ticker: "GOOGL" });
   });
 });
 

@@ -51,7 +51,7 @@ import {
   HelpCircle, Lightbulb, AlertTriangle, DollarSign, Compass, Clock,
   ArrowLeft, ArrowRight, Pencil, ClipboardList, Save, Check, Loader2, LogIn,
 } from "lucide-react";
-import { GlowCard, IconSquare, GOLD } from "@/components/subvaluadas/radarUi";
+import { GlowCard, IconSquare, GOLD, ShareClassInfoBadge } from "@/components/subvaluadas/radarUi";
 import StockAvatar from "@/components/StockAvatar";
 import { fmtPrice } from "@/lib/types/stock";
 import { type QualitativeContentDraft } from "@/components/subvaluadas/ResumenPreview";
@@ -256,7 +256,10 @@ export function ConstruirTesisPreview({
       <div className="flex items-center gap-3.5 mb-8">
         <StockAvatar ticker={data.ticker} px={48} />
         <div className="min-w-0">
-          <p className="text-[28px] font-black tracking-tight" style={{ color: "var(--text)" }}>Mi tesis</p>
+          <div className="flex items-center gap-2">
+            <p className="text-[28px] font-black tracking-tight" style={{ color: "var(--text)" }}>Mi tesis</p>
+            <ShareClassInfoBadge ticker={data.ticker} />
+          </div>
           <p className="text-[16.5px]" style={{ color: "var(--sub)" }}>
             {data.companyName} · {data.ticker} · {data.sector}
             {currentPrice != null && <> · {fmtPrice(currentPrice)}</>}

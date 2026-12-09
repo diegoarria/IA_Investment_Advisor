@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties, type ReactNode } from "react";
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronDown, ChevronUp, Info } from "lucide-react";
 
 // Nuvos Radar visual system — web twin of mobile's GlowCard / RingGauge /
 // DiagRaisedBlock / DiagEyebrow / DiagIconDot (frontend/mobile/src/
@@ -256,4 +256,84 @@ export function formatLeaderSinceDate(since: string | null | undefined): string 
   // Already human-written prose ("Febrero de 2023", a caveat, a plain
   // year like "1993") — shown exactly as researched, not rewritten.
   return since;
+}
+
+// Alphabet's two publicly-traded share classes, 2026-12-08: GOOGL (Class A,
+// one vote/share) and GOOG (Class C, no ordinary voting rights) are the
+// SAME issuer with the SAME economic rights except voting, and may quote
+// at a different price from one another. Rendered next to the ticker on
+// every Radar phase's header, both for GOOGL and GOOG, so no one mistakes
+// the two for separate companies or assumes one's quote applies to the
+// other. Click/tap toggles — no hover-only affordance, works on mobile web.
+// Source for the voting-rights/share-class facts below, verified directly
+// against SEC EDGAR's own filing index (2026-12-08 audit, NOT inferred):
+// Alphabet Inc. Form 10-K, fiscal year ended 2025-12-31, accession
+// 0001652044-26-000018, filed with the SEC on 2026-02-05.
+// https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm
+// `filedOn` is that real filing date — never confused with `verifiedOn`
+// (this feature's own last internal cross-check date), per Diego's
+// 2026-12-08 correction: "no presentes diciembre de 2026 como fecha de
+// presentación si el documento fue presentado anteriormente."
+const SEC_10K_FY2025 = {
+  docLabel: "Alphabet Inc. — Formulario 10-K, ejercicio fiscal 2025",
+  filedOn: "5 de febrero de 2026",
+  url: "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+  verifiedOn: "8 de diciembre de 2026",
+};
+
+const SHARE_CLASS_INFO: Record<string, { label: string; body: string }> = {
+  GOOGL: {
+    label: "Alphabet Clase A — GOOGL",
+    body:
+      "Acción Clase A de Alphabet Inc., con un voto por acción en decisiones corporativas. " +
+      "Sus derechos económicos (participación en utilidades, dividendos si los hubiera) son los " +
+      "mismos que los de la Clase C (GOOG), salvo por el voto. La cotización de GOOGL puede " +
+      "diferir de la de GOOG — son instrumentos distintos del mismo emisor, no sustitutos entre sí.",
+  },
+  GOOG: {
+    label: "Alphabet Clase C — GOOG",
+    body:
+      "Acción Clase C de Alphabet Inc., sin derecho de voto ordinario en decisiones corporativas " +
+      "(salvo que la ley lo exija en casos específicos). Sus derechos económicos (participación en " +
+      "utilidades, dividendos si los hubiera) son los mismos que los de la Clase A (GOOGL), salvo " +
+      "por el voto. La cotización de GOOG puede diferir de la de GOOGL — son instrumentos " +
+      "distintos del mismo emisor, no sustitutos entre sí.",
+  },
+};
+
+export function ShareClassInfoBadge({ ticker }: { ticker: string }) {
+  const [open, setOpen] = useState(false);
+  const info = SHARE_CLASS_INFO[ticker];
+  if (!info) return null;
+  return (
+    <div className="relative shrink-0">
+      <button
+        type="button"
+        aria-label={`Qué significa ${info.label}`}
+        onClick={() => setOpen((o) => !o)}
+        className="flex items-center justify-center w-5 h-5 rounded-full"
+        style={{ background: "rgba(212,162,76,0.14)", color: GOLD }}
+      >
+        <Info className="w-3.5 h-3.5" />
+      </button>
+      {open && (
+        <div
+          className="absolute left-0 top-7 z-20 w-[290px] rounded-2xl p-3.5 text-[12.5px] leading-snug shadow-lg"
+          style={{ background: "var(--card)", border: "1px solid var(--border)", color: "var(--text)" }}
+        >
+          <p className="font-bold mb-1.5" style={{ color: GOLD }}>{info.label}</p>
+          <p style={{ color: "var(--sub)" }}>{info.body}</p>
+          <div className="mt-2.5 pt-2 text-[11px] space-y-0.5" style={{ color: "var(--muted)", borderTop: "1px solid var(--border)" }}>
+            <p>
+              <a href={SEC_10K_FY2025.url} target="_blank" rel="noopener noreferrer" className="font-bold underline" style={{ color: "var(--sub)" }}>
+                {SEC_10K_FY2025.docLabel} ↗
+              </a>
+            </p>
+            <p>Presentado ante la SEC: {SEC_10K_FY2025.filedOn}</p>
+            <p>Última verificación interna: {SEC_10K_FY2025.verifiedOn}</p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
 }

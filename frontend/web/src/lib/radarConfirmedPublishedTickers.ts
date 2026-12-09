@@ -35,11 +35,23 @@
 //
 // Snapshot taken: 2026-12-05, re-verified directly against production
 // Supabase immediately before being committed. 104 tickers.
+// GOOG (Alphabet Class C), added 2026-12-08: unlike the other 104, GOOG has
+// no row of its own in `company_qualitative_content` — it doesn't need one.
+// `qualitativeContentApi.get` (src/lib/api.ts) reads GOOGL's real published
+// row for GOOG by design (same issuer, same business/leadership/industry/
+// risk research — Diego: "no dupliques artificialmente el análisis de
+// Alphabet"), so GOOG satisfies this list's real qualification criterion
+// (a real, published, non-empty business_model_summary reachable for this
+// ticker) exactly as the other 104 do, just via that one documented alias
+// instead of its own row. Listing it here gives GOOG the same resilience
+// guarantee against a content-endpoint outage that GOOGL and the other 103
+// already have — removing it would only reintroduce that single point of
+// failure for GOOG, never change what data it shows.
 export const RADAR_CONFIRMED_PUBLISHED_TICKERS = new Set<string>([
   "AAPL", "ABBV", "ACN", "ADBE", "AES", "AMZN", "ANET", "APO", "ATO", "AVGO",
   "AWK", "AXP", "BA", "BABA", "BAC", "BLK", "BRK-B", "CARR", "CAT", "CEG",
   "CI", "COF", "COIN", "COST", "CPRT", "CRM", "CVX", "D", "DAL", "DIS",
-  "DOW", "DVA", "EQIX", "FCX", "GE", "GOOGL", "GS", "HCA", "HD", "HON",
+  "DOW", "DVA", "EQIX", "FCX", "GE", "GOOG", "GOOGL", "GS", "HCA", "HD", "HON",
   "HOOD", "ICE", "INTC", "ISRG", "JBL", "JNJ", "JPM", "KMI", "KO", "LIN",
   "LLY", "LOW", "LRCX", "MA", "MCD", "MDT", "MELI", "META", "MRK", "MRNA",
   "MRSH", "MSFT", "NEE", "NFLX", "NKE", "NLY", "NVDA", "NVO", "ORA", "ORCL",

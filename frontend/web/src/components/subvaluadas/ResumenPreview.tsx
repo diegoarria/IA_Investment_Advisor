@@ -84,7 +84,7 @@ import {
   TrendingUp, TrendingDown, Minus, AlertTriangle, ChevronDown, ChevronUp, ExternalLink, ArrowRight,
   Package, UserCircle, Swords, Target, Search, Lightbulb, Users, Layers, Pencil,
 } from "lucide-react";
-import { IconSquare, GOLD, GlowCard, RingGauge, FinancialTrendsFreshnessPill, formatLeaderSinceDate } from "@/components/subvaluadas/radarUi";
+import { IconSquare, GOLD, GlowCard, RingGauge, FinancialTrendsFreshnessPill, formatLeaderSinceDate, ShareClassInfoBadge } from "@/components/subvaluadas/radarUi";
 import StockAvatar from "@/components/StockAvatar";
 import { fmtPrice } from "@/lib/types/stock";
 import { _valuationStatus, _VERDICT_COLOR } from "@/components/subvaluadas/shared";
@@ -1263,7 +1263,10 @@ export function ResumenPreview({ data, editorial, leadership = null, industry = 
         <div className="flex items-center gap-3.5 min-w-0">
           <StockAvatar ticker={data.ticker} px={56} />
           <div className="min-w-0">
-            <p className="text-[26px] font-black tracking-tight truncate leading-tight" style={{ color: "var(--text)" }}>{data.companyName}</p>
+            <div className="flex items-center gap-2">
+              <p className="text-[26px] font-black tracking-tight truncate leading-tight" style={{ color: "var(--text)" }}>{data.companyName}</p>
+              <ShareClassInfoBadge ticker={data.ticker} />
+            </div>
             <p className="text-[13.5px] mt-1" style={{ color: "var(--sub)" }}>
               {data.ticker} · {data.exchange} · {data.sector}
             </p>
