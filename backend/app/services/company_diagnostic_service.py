@@ -767,7 +767,22 @@ def build_company_diagnostic(ticker: str, data: dict, lang: str = "es") -> Optio
         "roic": _fmt_pct((dcf.get("growth_buildup") or {}).get("avg_roic_pct"), lang),
         "operatingMargin": _fmt_pct((data.get("operating_margin_trend") or [None])[-1] if data.get("operating_margin_trend") else None, lang),
         "netMargin": _fmt_pct((data.get("net_margin_trend") or [None])[-1] if data.get("net_margin_trend") else None, lang),
-        "operatingCashFlow": _fmt_money((data.get("fcf_trend") or [None])[-1] if data.get("fcf_trend") else None, lang),
+        # 2026-12-09 fix (LRCX pre-persistence audit, Diego): this read
+        # `fcf_trend` (free cash flow) under a field LABELED "operating
+        # cash flow" — a real mislabeling bug, not a legitimate period/
+        # currency/methodology difference. `build_financial_trends` right
+        # below (its own `"operatingCashFlow": data.get("ocf_trend")`) has
+        # always used the correct source field; this one just never
+        # matched it. Confirmed live for LRCX: the old line produced
+        # "$4.9B" (== financialTrends.fcfReported's last value,
+        # $4,891,252,000) instead of the real operating cash flow
+        # ($5,857,657,000 == financialTrends.operatingCashFlow's last
+        # value, "$5.9B" formatted). This is a PRE-EXISTING bug affecting
+        # the Trust pillar's "Flujo de Caja Operativo" tile for EVERY
+        # ticker's full diagnostic already in production, not something
+        # introduced by the Fase 2 selective-recovery work — caught only
+        # because this work happened to inspect this exact field closely.
+        "operatingCashFlow": _fmt_money((data.get("ocf_trend") or [None])[-1] if data.get("ocf_trend") else None, lang),
     }
     financial_trends = build_financial_trends(data)
     # Methodology audit round 3 (see /Users/diegoarria/.claude/plans/
