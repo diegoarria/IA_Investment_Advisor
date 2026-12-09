@@ -86,7 +86,7 @@ import {
 } from "lucide-react";
 import { IconSquare, GOLD, GlowCard, RingGauge, FinancialTrendsFreshnessPill, formatLeaderSinceDate, ShareClassInfoBadge } from "@/components/subvaluadas/radarUi";
 import StockAvatar from "@/components/StockAvatar";
-import { fmtPrice } from "@/lib/types/stock";
+import { fmtPrice, fmtChange, fmtPct, changeColor } from "@/lib/types/stock";
 import { _valuationStatus, _VERDICT_COLOR } from "@/components/subvaluadas/shared";
 import type { FullCompanyDiagnosticData } from "@/lib/types/companyDiagnostic";
 
@@ -1250,15 +1250,20 @@ export function ResumenPreview({ data, editorial, leadership = null, industry = 
       {/* ── Encabezado: identidad, Score Nuvos y navegación ──
           2026-12-03: "diseño top top top nivel corporativo... tipo
           robinhood, apple, uber, spotify" — redesigned to match
-          Diego's reference screenshot. Two elements from that
-          reference have no real backing field anywhere in this app's
-          data model and are deliberately left out rather than
-          fabricated: a confidence badge ("Media") next to the sector,
-          and a daily price-change line ("+0.85% (+2.46) Hoy") — this
-          app has no intraday/daily-change field at all. Everything
-          else here (name, ticker, exchange, sector, price, valuation
-          %, the two real prices being compared, and the score) is a
-          real field already in scope. */}
+          Diego's reference screenshot. One element from that reference
+          still has no real backing field anywhere in this app's data
+          model and is deliberately left out rather than fabricated: a
+          confidence badge ("Media") next to the sector. The daily
+          price-change line ("+0.85% (+2.46)") that was ALSO missing a
+          field as of 2026-12-03 is now real (2026-12-09, Diego: "quiero
+          que los precios... muestren su movimiento constante del día")
+          — `currentPriceChange`/`currentPriceChangePercent` come from
+          the same live quote already fetched for `currentPrice` itself
+          (fh_quote, backend), never a fabricated/estimated value; absent
+          whenever that quote call genuinely failed. Everything else here
+          (name, ticker, exchange, sector, price, valuation %, the two
+          real prices being compared, and the score) is a real field
+          already in scope. */}
       <div className="flex flex-col gap-5 mb-6">
         <div className="flex items-center gap-3.5 min-w-0">
           <StockAvatar ticker={data.ticker} px={56} />
@@ -1271,7 +1276,14 @@ export function ResumenPreview({ data, editorial, leadership = null, industry = 
               {data.ticker} · {data.exchange} · {data.sector}
             </p>
             {currentPrice != null && (
-              <p className="text-xl font-black mt-1" style={{ color: "var(--text)" }}>{fmtPrice(currentPrice)}</p>
+              <div className="flex items-baseline gap-2 mt-1 flex-wrap">
+                <p className="text-xl font-black" style={{ color: "var(--text)" }}>{fmtPrice(currentPrice)}</p>
+                {data.valuation?.currentPriceChange != null && data.valuation?.currentPriceChangePercent != null && (
+                  <p className="text-[13px] font-bold tabular-nums" style={{ color: changeColor(data.valuation.currentPriceChange) }}>
+                    {fmtChange(data.valuation.currentPriceChange)} ({fmtPct(data.valuation.currentPriceChangePercent)})
+                  </p>
+                )}
+              </div>
             )}
           </div>
         </div>

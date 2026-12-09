@@ -1674,6 +1674,12 @@ def _apply_live_quote_diagnostic(cached: dict, quote: dict | None, lang: str = "
         return cached
 
     valuation["currentPrice"] = price
+    # 2026-12-09 (Diego: "quiero que los precios... muestren su movimiento
+    # constante del día") — same live `quote` already fetched for `price`
+    # above; `.get()` so a quote shape without these (a stale cache/older
+    # provider response) degrades to None rather than raising.
+    valuation["currentPriceChange"] = quote.get("change")
+    valuation["currentPriceChangePercent"] = quote.get("change_pct")
     base_fv = valuation.get("baseFairValue")
     mos = None
     if base_fv is not None:
@@ -3353,6 +3359,12 @@ async def _degraded_diagnostic(ticker: str, lang: str, persisted: dict | None) -
         "valuationAsOf": persisted.get("computed_at"),
         "valuation": {
             "currentPrice": current_price,
+            # 2026-12-09 (Diego: "quiero que los precios... muestren su
+            # movimiento constante del día") — same `quote` already
+            # fetched for `current_price` above, just never carried
+            # through to this degraded shape before.
+            "currentPriceChange": (quote or {}).get("change"),
+            "currentPriceChangePercent": (quote or {}).get("change_pct"),
             "conservative": assumptions.get("bear"),
             "baseFairValue": base_fv,
             "optimistic": assumptions.get("bull"),

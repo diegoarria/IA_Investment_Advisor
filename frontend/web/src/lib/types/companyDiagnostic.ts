@@ -41,6 +41,17 @@ export interface ValuationScenarios {
   baseFairValue: number;
   optimistic: number;
   currentPrice: number;
+  // 2026-12-09 (Diego: "quiero que los precios... muestren su movimiento
+  // constante del día") — the day's dollar/percent move vs. the prior
+  // close, sourced from the SAME live quote call already made for
+  // `currentPrice` (fh_quote already returns `change`/`change_pct`/
+  // `prev_close`, previously fetched but discarded). Optional: absent
+  // whenever the live quote itself failed/was unavailable for this
+  // response (same "never fabricate" discipline as the rest of this
+  // type) — never defaults to 0, which would misrepresent "no data" as
+  // "flat/unchanged".
+  currentPriceChange?: number | null;
+  currentPriceChangePercent?: number | null;
   marginOfSafetyPercent: number;
   // Distinct metric from marginOfSafetyPercent — denominator is price, not
   // intrinsic value ("how much could this re-rate" vs. "how big is my

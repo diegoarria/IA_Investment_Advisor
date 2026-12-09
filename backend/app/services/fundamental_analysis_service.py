@@ -3492,6 +3492,11 @@ def get_fundamental_analysis(ticker: str, _compute_peer_dependent_data: bool = T
         "ttm": ttm_data,
         "current_price": price,
         "change_pct": _num(quote.get("change_pct")),
+        # 2026-12-09 (Diego: "quiero que los precios... muestren su
+        # movimiento constante del día") — the dollar move, same `quote`
+        # call already made for `price`/`change_pct` above, just never
+        # carried through before.
+        "change": _num(quote.get("change")),
         "exchange": profile.get("exchange"),
         "revenue_trend": revenue_trend,
         "net_income_trend": net_income_trend,

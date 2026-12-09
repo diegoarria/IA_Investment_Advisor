@@ -893,6 +893,15 @@ def build_company_diagnostic(ticker: str, data: dict, lang: str = "es") -> Optio
         "baseFairValue": scenarios["base"],
         "optimistic": scenarios["bull"],
         "currentPrice": scenarios["current_price"],
+        # 2026-12-09 (Diego: "quiero que los precios... muestren su
+        # movimiento constante del día") — `data["change"]`/`data[
+        # "change_pct"]` come from the SAME live quote already fetched for
+        # `current_price` (get_fundamental_analysis, fundamental_analysis_
+        # service.py) — never a second provider call. None whenever that
+        # quote genuinely lacked a prior close (new listing) or the quote
+        # call itself failed — never fabricated as 0/"flat".
+        "currentPriceChange": data.get("change"),
+        "currentPriceChangePercent": data.get("change_pct"),
         "marginOfSafetyPercent": mos,
         "upsidePotentialPercent": calc_upside_potential_pct(scenarios.get("base"), scenarios.get("current_price")),
         "validationStatus": "under_review" if _review_reason else "valid",

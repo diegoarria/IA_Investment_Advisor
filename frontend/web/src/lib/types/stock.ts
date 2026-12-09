@@ -60,7 +60,14 @@ export function fmtPrice(v: number | null | undefined, currency = "USD"): string
 export function fmtChange(v: number | null | undefined, currency = "USD"): string {
   if (v == null) return "—";
   const sym = currency === "EUR" ? "€" : currency === "GBP" ? "£" : "$";
-  return `${v >= 0 ? "+" : ""}${sym}${Math.abs(v).toFixed(2)}`;
+  // 2026-12-09 fix: `Math.abs(v)` here silently dropped the minus sign for
+  // a negative change (e.g. -2.25 rendered as "$2.25", indistinguishable
+  // from a positive move) — this helper had no real caller before now, so
+  // the bug was latent, not yet visible anywhere in the app. The "+"
+  // prefix is still added explicitly for positive values (a bare negative
+  // number already renders its own "-" via toFixed, so no symmetric
+  // prefix is needed there).
+  return `${v >= 0 ? "+" : "-"}${sym}${Math.abs(v).toFixed(2)}`;
 }
 
 export function fmtPct(v: number | null | undefined): string {
