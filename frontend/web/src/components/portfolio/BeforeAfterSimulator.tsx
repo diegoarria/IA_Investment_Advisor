@@ -13,7 +13,7 @@
 // educational panel, and src/lib/historyChartDownsample.ts's for the
 // chart's display-only point reduction).
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Search, Loader2, AlertTriangle, X, TrendingUp, ListTree, ChevronDown,
@@ -372,6 +372,17 @@ export default function BeforeAfterSimulator({ portfolioId, currency, na }: { po
   // Ignore a response that's no longer the latest request (e.g. the user
   // switched periods again before the first one came back).
   const historyReqIdRef = useRef(0);
+  // Same guard for /simulate itself — without it, an in-flight simulate
+  // for a stale (ticker, amount) could resolve after the user discarded
+  // or changed inputs and silently repopulate simResult with old data.
+  const simReqIdRef = useRef(0);
+
+  // P0 audit (2026-12-09): silent tab-visibility refresh of the
+  // currently-shown simulation. Matches service.py's own 60s response
+  // cache TTL (_TTL_RESPONSE_S).
+  const SIM_STALE_MS = 60_000;
+  const lastSimFetchedAtRef = useRef(0);
+  const simRefreshInFlightRef = useRef(false);
 
   const clearHistoryState = () => {
     setHistoryResult(null);
@@ -380,18 +391,25 @@ export default function BeforeAfterSimulator({ portfolioId, currency, na }: { po
     historyReqIdRef.current += 1; // invalidate any in-flight request
   };
 
+  const clearSimState = () => {
+    setSimResult(null);
+    setSimError(null);
+    setSimLoading(false);
+    setSimulatedFor(null);
+    lastSimFetchedAtRef.current = 0;
+    simReqIdRef.current += 1; // invalidate any in-flight /simulate request
+  };
+
   // Changing portfolio (switching tabs between portfolios) must never
   // carry over a previous simulation or a previous historical cache.
   useEffect(() => {
     setSelected(null);
     setAmountInput("");
-    setSimResult(null);
-    setSimError(null);
-    setSimulatedFor(null);
     setQuery("");
     setResults(null);
     setPerspective("distribution");
     historyCacheRef.current.clear();
+    clearSimState();
     clearHistoryState();
   }, [portfolioId]);
 
@@ -404,8 +422,7 @@ export default function BeforeAfterSimulator({ portfolioId, currency, na }: { po
     if (!simulatedFor) return;
     const ticker = selected?.ticker ?? null;
     if (ticker !== simulatedFor.ticker || amountInput !== simulatedFor.amount) {
-      setSimResult(null);
-      setSimulatedFor(null);
+      clearSimState();
       clearHistoryState();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -419,7 +436,10 @@ export default function BeforeAfterSimulator({ portfolioId, currency, na }: { po
       setSearching(true);
       marketApi.searchTickers(q)
         .then((res) => setResults(res.data?.results ?? []))
-        .catch(() => setResults([]))
+        // A transient network/auth error isn't "no tickers found" — after
+        // getWithRetry's own retries are exhausted, leave results at null
+        // (dropdown stays closed) instead of asserting a false empty state.
+        .catch(() => setResults(null))
         .finally(() => setSearching(false));
     }, DEBOUNCE_MS);
     return () => { if (debounceRef.current) clearTimeout(debounceRef.current); };
@@ -431,39 +451,76 @@ export default function BeforeAfterSimulator({ portfolioId, currency, na }: { po
 
   const runSimulation = () => {
     if (!selected || !amountValid) return;
+    const reqId = ++simReqIdRef.current;
+    simRefreshInFlightRef.current = true; // blocks a silent background refresh from racing this explicit one
+    const ticker = selected.ticker;
     setSimLoading(true);
     setSimError(null);
     setPerspective("distribution");
     clearHistoryState();
-    portfolioExposureApi.simulate(portfolioId || "default", selected.ticker, amountNum)
+    portfolioExposureApi.simulate(portfolioId || "default", ticker, amountNum)
       .then((res) => {
+        if (reqId !== simReqIdRef.current) return; // superseded by a newer simulate/discard/reset
         setSimResult(res.data);
-        setSimulatedFor({ ticker: selected.ticker, amount: amountInput });
+        setSimulatedFor({ ticker, amount: amountInput });
+        lastSimFetchedAtRef.current = Date.now();
       })
       .catch((err) => {
+        if (reqId !== simReqIdRef.current) return;
         const status = err?.response?.status ?? 0;
         const detail = err?.response?.data?.detail;
         // Fase 8C: no commercial/admin gate left on this route — a 403
         // here would be an unexpected backend regression, not "needs
         // Nuvos Plus," so it falls into the generic bucket.
         const message =
-          status === 422 ? (typeof detail === "string" ? detail : t("portfolio.distribution.simulate.error.invalid"))
+          status === 401 ? t("portfolio.distribution.error.sessionExpired")
+          : status === 422 ? (typeof detail === "string" ? detail : t("portfolio.distribution.simulate.error.invalid"))
           : status === 404 ? t("portfolio.distribution.error.notFound")
           : t("portfolio.distribution.simulate.error.generic");
         setSimError(message);
       })
-      .finally(() => setSimLoading(false));
+      .finally(() => {
+        simRefreshInFlightRef.current = false;
+        if (reqId === simReqIdRef.current) setSimLoading(false);
+      });
   };
 
   const discard = () => {
     setSelected(null);
     setAmountInput("");
-    setSimResult(null);
-    setSimError(null);
-    setSimulatedFor(null);
     setPerspective("distribution");
+    clearSimState();
     clearHistoryState();
   };
+
+  // Silent refresh on tab-visibility return: never touches simLoading (no
+  // spinner), never clears simResult up front (last valid simulation stays
+  // visible the whole time), and a failure leaves everything untouched —
+  // lastSimFetchedAtRef is left stale, so the next visibility-return retries.
+  const silentRefreshSim = useCallback(() => {
+    if (!simResult || !simulatedFor || perspective !== "distribution") return;
+    if (simRefreshInFlightRef.current) return;
+    if (Date.now() - lastSimFetchedAtRef.current < SIM_STALE_MS) return;
+    const amt = parseFloat(simulatedFor.amount.replace(",", "."));
+    if (!Number.isFinite(amt) || amt <= 0) return;
+    const reqId = ++simReqIdRef.current;
+    simRefreshInFlightRef.current = true;
+    portfolioExposureApi.simulate(portfolioId || "default", simulatedFor.ticker, amt)
+      .then((res) => {
+        if (reqId !== simReqIdRef.current) return;
+        setSimResult(res.data);
+        lastSimFetchedAtRef.current = Date.now();
+      })
+      .catch(() => {})
+      .finally(() => { simRefreshInFlightRef.current = false; });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [simResult, simulatedFor, perspective, portfolioId]);
+
+  useEffect(() => {
+    const onVisible = () => { if (document.visibilityState === "visible") silentRefreshSim(); };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
+  }, [silentRefreshSim]);
 
   // Fase 5C: fetch the historical comparison on-demand — only when the
   // user is actually looking at the Historia tab, only the ONE period
@@ -496,7 +553,8 @@ export default function BeforeAfterSimulator({ portfolioId, currency, na }: { po
         if (reqId !== historyReqIdRef.current) return;
         const status = err?.response?.status ?? 0;
         const message =
-          status === 404 ? t("portfolio.distribution.error.notFound")
+          status === 401 ? t("portfolio.distribution.error.sessionExpired")
+          : status === 404 ? t("portfolio.distribution.error.notFound")
           : t("portfolio.distribution.simulate.history.errorGeneric");
         setHistoryError(message);
       })

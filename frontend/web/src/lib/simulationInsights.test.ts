@@ -261,3 +261,101 @@ describe("describeHypotheticalWeight", () => {
     expect(describeHypotheticalWeight("MSFT", null, "es")).toBeNull();
   });
 });
+
+// 2026-12-09 audit: a malformed/incomplete simulation result (a shape the
+// real backend contract never actually sends, but which a defensive
+// function must never trust blindly) must degrade to omitting the
+// affected insight(s) — never crash, never fabricate a number to fill the
+// gap. Each case below mutates ONE real field into something unexpected
+// (missing, wrong type, or structurally absent) while leaving the rest of
+// diegoExample() intact, so any crash or wrong insight is attributable to
+// that exact mutation.
+describe("buildSimulationInsights — malformed/incomplete data never crashes", () => {
+  it("still returns the valid insights when sector_deltas is missing entirely", () => {
+    const sim = diegoExample();
+    // @ts-expect-error - simulating a malformed backend/network response
+    delete sim.sector_deltas;
+    const insights = buildSimulationInsights(sim, "QQQ", "es");
+    expect(insights.find((i) => i.category === "sector_shift")).toBeUndefined();
+    // position_weight/concentration_change must still work — one missing
+    // field never takes down the other, independent insights.
+    expect(insights.find((i) => i.category === "position_weight")).toBeTruthy();
+  });
+
+  it("omits sector_shift (never crashes) when sector_deltas is an empty array", () => {
+    const sim = diegoExample();
+    sim.sector_deltas = [];
+    const insights = buildSimulationInsights(sim, "QQQ", "es");
+    expect(insights.find((i) => i.category === "sector_shift")).toBeUndefined();
+  });
+
+  it("omits sector_shift when sector_deltas[0] is missing required numeric/string fields", () => {
+    const sim = diegoExample();
+    // @ts-expect-error - simulating a malformed backend/network response
+    sim.sector_deltas = [{ sector: "Tecnología" }];
+    expect(() => buildSimulationInsights(sim, "QQQ", "es")).not.toThrow();
+    const insights = buildSimulationInsights(sim, "QQQ", "es");
+    expect(insights.find((i) => i.category === "sector_shift")).toBeUndefined();
+  });
+
+  it("omits sector_shift when before/after sector_exposure.by_sector is absent — this is the exact crash this audit found and fixed", () => {
+    const sim = diegoExample();
+    // @ts-expect-error - simulating the live crash: "{}" instead of a real block
+    sim.before.sector_exposure = {};
+    expect(() => buildSimulationInsights(sim, "QQQ", "es")).not.toThrow();
+    const insights = buildSimulationInsights(sim, "QQQ", "es");
+    expect(insights.find((i) => i.category === "sector_shift")).toBeUndefined();
+  });
+
+  it("omits sector_shift when after.sector_exposure is entirely undefined", () => {
+    const sim = diegoExample();
+    // @ts-expect-error - simulating a malformed backend/network response
+    sim.after.sector_exposure = undefined;
+    expect(() => buildSimulationInsights(sim, "QQQ", "es")).not.toThrow();
+  });
+
+  it("never crashes and omits position_weight when after.positions is missing", () => {
+    const sim = diegoExample();
+    // @ts-expect-error - simulating a malformed backend/network response
+    delete sim.after.positions;
+    expect(() => buildSimulationInsights(sim, "QQQ", "es")).not.toThrow();
+    const insights = buildSimulationInsights(sim, "QQQ", "es");
+    expect(insights.find((i) => i.category === "position_weight")).toBeUndefined();
+    expect(insights.find((i) => i.category === "coverage_gap")).toBeUndefined();
+  });
+
+  it("never crashes and omits position_weight when before.positions is missing (after still intact)", () => {
+    const sim = diegoExample();
+    // @ts-expect-error - simulating a malformed backend/network response
+    delete sim.before.positions;
+    expect(() => buildSimulationInsights(sim, "QQQ", "es")).not.toThrow();
+  });
+
+  it("never crashes and omits concentration_change when concentration.top_positions is missing", () => {
+    const sim = diegoExample();
+    // @ts-expect-error - simulating a malformed backend/network response
+    sim.after.concentration = {};
+    expect(() => buildSimulationInsights(sim, "QQQ", "es")).not.toThrow();
+    const insights = buildSimulationInsights(sim, "QQQ", "es");
+    expect(insights.find((i) => i.category === "concentration_change")).toBeUndefined();
+  });
+
+  it("never crashes when the entire sim object is missing nested blocks (worst case)", () => {
+    const sim = diegoExample();
+    // @ts-expect-error - simulating a worst-case malformed response
+    sim.before = {};
+    // @ts-expect-error - simulating a worst-case malformed response
+    sim.after = {};
+    // @ts-expect-error - simulating a worst-case malformed response
+    sim.sector_deltas = undefined;
+    expect(() => buildSimulationInsights(sim, "QQQ", "es")).not.toThrow();
+    expect(buildSimulationInsights(sim, "QQQ", "es")).toEqual([]);
+  });
+
+  it("valid data still produces the real sector_shift insight (regression guard: the fix didn't break the happy path)", () => {
+    const insights = buildSimulationInsights(diegoExample(), "QQQ", "es");
+    const sectorShift = insights.find((i) => i.category === "sector_shift");
+    expect(sectorShift).toBeTruthy();
+    expect(sectorShift!.text).toContain("Tecnología");
+  });
+});

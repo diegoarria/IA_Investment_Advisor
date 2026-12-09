@@ -156,6 +156,45 @@ async function postChatWithRetry(url: string, payload: unknown, config?: Record<
   throw lastErr;
 }
 
+// Diego, 2026-12-09: "Distribución" y "Antes de invertir" tienen que abrir
+// SIEMPRE — mismo contrato de retry que web's getWithRetry/postWithRetry
+// (frontend/web/src/lib/api.ts), que mobile no tenía para estas llamadas
+// de solo lectura: un timeout, 5xx o blip de red que web ya tolera no debe
+// convertirse en pantalla de error aquí.
+async function getWithRetry<T = any>(url: string, config?: Record<string, unknown>) {
+  const delays = [1000, 2000, 4000];
+  let lastErr: unknown;
+  for (let attempt = 0; attempt <= delays.length; attempt++) {
+    try {
+      return await api.get<T>(url, config);
+    } catch (err: unknown) {
+      lastErr = err;
+      const status = (err as { response?: { status?: number } })?.response?.status;
+      const retryable = status === undefined || status === 408 || status >= 500;
+      if (!retryable || attempt === delays.length) throw err;
+      await new Promise((r) => setTimeout(r, delays[attempt]));
+    }
+  }
+  throw lastErr;
+}
+
+async function postWithRetry<T = any>(url: string, payload: unknown, config?: Record<string, unknown>) {
+  const delays = [1000, 2000, 4000];
+  let lastErr: unknown;
+  for (let attempt = 0; attempt <= delays.length; attempt++) {
+    try {
+      return await api.post<T>(url, payload, config);
+    } catch (err: unknown) {
+      lastErr = err;
+      const status = (err as { response?: { status?: number } })?.response?.status;
+      const retryable = status === undefined || status === 408 || status >= 500;
+      if (!retryable || attempt === delays.length) throw err;
+      await new Promise((r) => setTimeout(r, delays[attempt]));
+    }
+  }
+  throw lastErr;
+}
+
 export const chatApi = {
   getHistory: (since?: string) => api.get("/api/chat/history", since ? { params: { since } } : undefined),
   deleteHistory: (sessionId: string) => api.delete(`/api/chat/history/${encodeURIComponent(sessionId)}`),
@@ -248,7 +287,7 @@ export const marketApi = {
   analyzePortfolio: (positions: Array<{ ticker: string; shares: number; avg_price: number; name?: string; current_price?: number }>) =>
     api.post("/api/simulate/analyze-portfolio", { positions }),
   getPrices: (symbols: string[]) => api.post("/api/market/prices", { symbols }),
-  searchTickers: (q: string) => api.get("/api/market/search", { params: { q } }),
+  searchTickers: (q: string) => getWithRetry("/api/market/search", { params: { q } }),
   analyzeScreenshot: (base64: string, mimeType: string) =>
     api.post("/api/market/portfolio/from-screenshot", { image: base64, type: mimeType }),
   getIndices: () => api.get("/api/market/indices"),
@@ -552,16 +591,16 @@ export const simulateApi = {
 // financiero nuevo. Solo lectura. "Antes de invertir"/Historia
 // deliberadamente no incluidos todavía (fuera del alcance de esta fase).
 export const portfolioExposureApi = {
-  get: (portfolioId: string = "default") => api.get(`/api/portfolio-exposure/${portfolioId}`, { timeout: 25000 }),
+  get: (portfolioId: string = "default") => getWithRetry(`/api/portfolio-exposure/${portfolioId}`, { timeout: 25000 }),
   getPulse: (portfolioId: string = "default", snapshotType: "month_end" | "on_demand" = "month_end") =>
-    api.get(`/api/portfolio-exposure/${portfolioId}/pulse`, { params: { snapshot_type: snapshotType }, timeout: 20000 }),
+    getWithRetry(`/api/portfolio-exposure/${portfolioId}/pulse`, { params: { snapshot_type: snapshotType }, timeout: 20000 }),
   // Fase 9B: "Antes de invertir" — estrictamente de solo lectura, nunca
   // escribe en el portafolio real. Monto en el body, nunca en la URL
   // (mismo motivo que la web: no dejarlo en logs/historial del navegador).
   simulate: (portfolioId: string, ticker: string, amount: number) =>
-    api.post(`/api/portfolio-exposure/${portfolioId}/simulate`, { ticker, amount }, { timeout: 25000 }),
+    postWithRetry(`/api/portfolio-exposure/${portfolioId}/simulate`, { ticker, amount }, { timeout: 25000 }),
   simulateHistory: (portfolioId: string, ticker: string, amount: number, period: "1y" | "3y" | "5y") =>
-    api.post(`/api/portfolio-exposure/${portfolioId}/simulate-history`, { ticker, amount, period }, { timeout: 30000 }),
+    postWithRetry(`/api/portfolio-exposure/${portfolioId}/simulate-history`, { ticker, amount, period }, { timeout: 30000 }),
 };
 
 // Fase 9C §3: Explorador y Comparador de ETFs en mobile — mismos 5

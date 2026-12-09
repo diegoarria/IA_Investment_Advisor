@@ -29,7 +29,7 @@ import time
 
 from app.api.routes.sync import _parse_portfolio
 from app.core.cache import cache_get, cache_set
-from app.core.database import get_supabase, run_query
+from app.core.database import run_query_verified_nonempty
 from app.services.portfolio_exposure import combiner
 from app.services.portfolio_exposure.insights import build_insights
 
@@ -55,9 +55,8 @@ class PortfolioNotFoundError(Exception):
 
 
 async def _read_portfolio(user_id: str, portfolio_id: str) -> dict:
-    db = get_supabase()
-    result = await run_query(
-        db.table("user_portfolio")
+    result = await run_query_verified_nonempty(
+        lambda db: db.table("user_portfolio")
         .select("positions, portfolio_name, updated_at")
         .eq("user_id", user_id)
         .eq("portfolio_id", portfolio_id)

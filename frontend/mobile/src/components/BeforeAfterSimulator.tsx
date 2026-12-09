@@ -5,8 +5,8 @@
 // aquí. Montado una sola vez por el padre (ver portfolio.tsx's
 // `simulatorOpened`) y nunca desmontado después, para conservar el
 // escenario hipotético al cambiar de sección — mismo patrón que web.
-import React, { useEffect, useRef, useState } from "react";
-import { View, Text, TextInput, TouchableOpacity, ScrollView, ActivityIndicator, StyleSheet } from "react-native";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { View, Text, TextInput, TouchableOpacity, ScrollView, ActivityIndicator, StyleSheet, AppState, type AppStateStatus } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 import { marketApi } from "../lib/api";
@@ -16,6 +16,7 @@ import StockAvatar from "./StockAvatar";
 import HistoryComparisonChart from "./HistoryComparisonChart";
 import type { HistoryPoint } from "../lib/historyChartDownsample";
 import { createRequestGuard } from "../lib/requestGuard";
+import { shouldSilentlyRefresh } from "../lib/appResumeRefreshGuard";
 import { buildSimulationInsights, type SimulationResult } from "../lib/simulationInsights";
 
 const GOLD = "#00e887";
@@ -101,6 +102,14 @@ export default function BeforeAfterSimulator({ portfolioId, currency }: { portfo
   const simGuardRef = useRef(createRequestGuard());
   const historyGuardRef = useRef(createRequestGuard());
 
+  // P0 audit (2026-12-09): silent background/foreground refresh for the
+  // currently-shown simulation — matches service.py's own 60s response
+  // cache TTL, and prevents a duplicate request while one is already
+  // in flight (initial simulate or a previous silent refresh).
+  const SIM_STALE_MS = 60_000;
+  const lastSimFetchedAtRef = useRef(0);
+  const simRefreshInFlightRef = useRef(false);
+
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Fase 9B §5: cambiar de PORTAFOLIO invalida cualquier resultado del
@@ -116,6 +125,9 @@ export default function BeforeAfterSimulator({ portfolioId, currency }: { portfo
     setPerspective("distribution");
     setHistoryResult(null);
     setHistoryError(null);
+    setSimLoading(false);
+    setHistoryLoading(false);
+    lastSimFetchedAtRef.current = 0;
     historyCacheRef.current.clear();
     // Fase 9C §1: cualquier /simulate o /simulate-history todavía en
     // vuelo para el portafolio ANTERIOR deja de ser vigente aquí mismo,
@@ -123,6 +135,35 @@ export default function BeforeAfterSimulator({ portfolioId, currency }: { portfo
     simGuardRef.current.invalidate();
     historyGuardRef.current.invalidate();
   }, [portfolioId]);
+
+  // P0 audit (2026-12-09): silent background/foreground refresh of the
+  // simulation currently on screen — only when there IS one, and only
+  // when it's stale. Never touches simLoading (no spinner), never clears
+  // simResult up front (last valid simulation stays visible throughout),
+  // and a failure leaves everything untouched — the staleness timestamp
+  // is left alone, so the next app-active transition retries on its own.
+  const silentRefreshSim = useCallback(() => {
+    if (!simResult || !simulatedFor || perspective !== "distribution") return;
+    if (!shouldSilentlyRefresh({ lastFetchedAt: lastSimFetchedAtRef.current, now: Date.now(), staleMs: SIM_STALE_MS, inFlight: simRefreshInFlightRef.current })) return;
+    const reqId = simGuardRef.current.next();
+    simRefreshInFlightRef.current = true;
+    portfolioExposureApi.simulate(portfolioId || "default", simulatedFor.ticker, simulatedFor.amount)
+      .then((res) => {
+        if (!simGuardRef.current.isCurrent(reqId)) return;
+        setSimResult(res.data);
+        lastSimFetchedAtRef.current = Date.now();
+      })
+      .catch(() => {})
+      .finally(() => { simRefreshInFlightRef.current = false; });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [simResult, simulatedFor, perspective, portfolioId]);
+
+  useEffect(() => {
+    const sub = AppState.addEventListener("change", (state: AppStateStatus) => {
+      if (state === "active") silentRefreshSim();
+    });
+    return () => sub.remove();
+  }, [silentRefreshSim]);
 
   useEffect(() => {
     if (debounceRef.current) clearTimeout(debounceRef.current);
@@ -132,7 +173,10 @@ export default function BeforeAfterSimulator({ portfolioId, currency }: { portfo
       setSearching(true);
       marketApi.searchTickers(q)
         .then((res) => setResults(res.data?.results ?? []))
-        .catch(() => setResults([]))
+        // A transient network/auth error isn't "no tickers found" — after
+        // getWithRetry's own retries are exhausted, leave results at null
+        // instead of asserting a false empty state.
+        .catch(() => setResults(null))
         .finally(() => setSearching(false));
     }, DEBOUNCE_MS);
     return () => { if (debounceRef.current) clearTimeout(debounceRef.current); };
@@ -144,16 +188,20 @@ export default function BeforeAfterSimulator({ portfolioId, currency }: { portfo
   const runSimulation = () => {
     if (!selected || !amountValid) return;
     const reqId = simGuardRef.current.next();
+    simRefreshInFlightRef.current = true; // blocks a silent background refresh from racing this explicit one
     setSimLoading(true);
     setSimError(null);
     setPerspective("distribution");
     setHistoryResult(null);
     setHistoryError(null);
+    setHistoryLoading(false);
+    historyGuardRef.current.invalidate(); // any /simulate-history for the previous ticker/amount stops being current
     portfolioExposureApi.simulate(portfolioId || "default", selected.ticker, amountNum)
       .then((res) => {
         if (!simGuardRef.current.isCurrent(reqId)) return; // obsoleta: ya cambió de portafolio o se disparó otra simulación
         setSimResult(res.data);
         setSimulatedFor({ ticker: selected.ticker, amount: amountNum });
+        lastSimFetchedAtRef.current = Date.now();
       })
       .catch((err) => {
         if (!simGuardRef.current.isCurrent(reqId)) return;
@@ -165,7 +213,10 @@ export default function BeforeAfterSimulator({ portfolioId, currency }: { portfo
           : t("portfolio.distribution.simulate.error.generic");
         setSimError(message);
       })
-      .finally(() => { if (simGuardRef.current.isCurrent(reqId)) setSimLoading(false); });
+      .finally(() => {
+        simRefreshInFlightRef.current = false;
+        if (simGuardRef.current.isCurrent(reqId)) setSimLoading(false);
+      });
   };
 
   const discard = () => {
@@ -174,9 +225,19 @@ export default function BeforeAfterSimulator({ portfolioId, currency }: { portfo
     setSimResult(null);
     setSimError(null);
     setSimulatedFor(null);
+    lastSimFetchedAtRef.current = 0;
     setPerspective("distribution");
     setHistoryResult(null);
     setHistoryError(null);
+    setSimLoading(false);
+    setHistoryLoading(false);
+    // Without this, a /simulate or /simulate-history already in flight
+    // when the user discards keeps its reqId "current" (only .next() /
+    // the portfolio-change effect normally advance it) — its response
+    // would land after discard and silently repopulate simResult/
+    // historyResult with data the user just cleared.
+    simGuardRef.current.invalidate();
+    historyGuardRef.current.invalidate();
   };
 
   // Historia: solo se consulta cuando el usuario de verdad abre esa

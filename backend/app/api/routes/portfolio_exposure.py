@@ -29,7 +29,7 @@ from app.services.portfolio_exposure.service import (
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/portfolio-exposure", tags=["portfolio-exposure"])
 
-_TICKER_RE = re.compile(r"^[A-Z]{1,6}(\.[A-Z]{1,3})?$")
+_TICKER_RE = re.compile(r"^[A-Z]{1,6}([.\-][A-Z]{1,3})?$")
 _VALID_HISTORY_PERIODS = {"1y", "3y", "5y"}
 
 _SIMULATION_ERROR_MESSAGES_ES = {

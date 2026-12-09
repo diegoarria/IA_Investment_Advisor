@@ -845,8 +845,14 @@ function PortfolioHistoryChart({
 
       {/* X-axis date labels */}
       <div className="flex justify-between px-1 mt-0.5">
-        {xIdxs.map(idx => (
-          <span key={idx} className="text-[9px] font-medium" style={{ color: "var(--dim)" }}>
+        {xIdxs.map((idx, i) => (
+          // 2026-12-09 audit: keyed by loop POSITION, not the dereferenced
+          // `idx` value — xIdxs can contain repeated values for a very
+          // short history (e.g. a brand-new portfolio with only 2-3 days
+          // of data: [0,0,1,1]), which produced React's "two children with
+          // the same key" warning. Loop position is always unique here
+          // (xIdxs always has exactly 4 entries).
+          <span key={i} className="text-[9px] font-medium" style={{ color: "var(--dim)" }}>
             {fmtChartDate(history[idx].date)}
           </span>
         ))}
@@ -1328,13 +1334,24 @@ export default function PortfolioPage() {
     [closedPositions]
   );
 
+  // Out-of-order guards: switching periods (or positions changing) quickly
+  // can fire a second request before the first resolves — without these, a
+  // slower response for stale params can land after a newer one and
+  // silently overwrite the UI with data that no longer matches what's
+  // selected/held.
+  const returnsReqIdRef = useRef(0);
+  const chartReqIdRef = useRef(0);
+  const chartOverrideReqIdRef = useRef(0);
+
   const fetchReturns = useCallback((showLoader = false) => {
     // Still fetch if everything was sold — closedPositions alone can carry a
     // real since-inception return even with zero current holdings.
     if (positions.length === 0 && closedPositions.length === 0) return;
+    const reqId = ++returnsReqIdRef.current;
     if (showLoader) setLoadingReturns(true);
     marketApi.getPortfolioReturns(posPayload(), closedPosPayload(), inceptionDate)
       .then((res: { data: { returns?: Record<string, PeriodReturn>; inferred_dates?: Record<string, string> } }) => {
+        if (reqId !== returnsReqIdRef.current) return; // superseded by a newer fetch
         setPeriodReturns(res.data.returns ?? {});
         if (showLoader) {
           // Keyed by position id (falls back to "TICKER:index" for lots the
@@ -1348,26 +1365,29 @@ export default function PortfolioPage() {
         }
       })
       .catch(() => {})
-      .finally(() => { if (showLoader) setLoadingReturns(false); });
+      .finally(() => { if (showLoader && reqId === returnsReqIdRef.current) setLoadingReturns(false); });
   }, [positions, closedPositions, posPayload, closedPosPayload, inceptionDate, updatePosition]);
 
   const fetchChart = useCallback((resetChart = false) => {
     if (positions.length === 0) return;
+    const reqId = ++chartReqIdRef.current;
     if (resetChart) { setChartData(null); setChartLoading(true); }
     marketApi.getPortfolioChart(posPayload(), selectedPeriod)
-      .then((res: { data: ChartData }) => setChartData(res.data))
+      .then((res: { data: ChartData }) => { if (reqId === chartReqIdRef.current) setChartData(res.data); })
       .catch(() => {})
-      .finally(() => { if (resetChart) setChartLoading(false); });
+      .finally(() => { if (resetChart && reqId === chartReqIdRef.current) setChartLoading(false); });
   }, [positions, selectedPeriod, posPayload]);
 
   const fetchChartOverrides = useCallback(() => {
     if (positions.length === 0) return;
+    const reqId = ++chartOverrideReqIdRef.current;
     // "1mo" is free; ytd/3mo/6mo are premium — matches PERIODS' own gating,
     // no point fetching chart data for a period the user can't see anyway.
     const keys = CHART_OVERRIDE_KEYS.filter((k) => k === "1mo" || isPremium);
     for (const key of keys) {
       marketApi.getPortfolioChart(posPayload(), key)
         .then((res: { data: ChartData }) => {
+          if (reqId !== chartOverrideReqIdRef.current) return; // superseded — positions/premium changed since this was issued
           if (res?.data?.period_pct !== undefined) {
             setChartOverrides((prev) => ({
               ...prev,
@@ -3052,7 +3072,7 @@ export default function PortfolioPage() {
                           <RefreshCw className="w-3.5 h-3.5 animate-spin" />
                           {t("portfolio.summary.loadingHistory")}
                         </div>
-                      ) : chartData && chartData.history.length >= 2 ? (
+                      ) : chartData && chartData.history && chartData.history.length >= 2 ? (
                         <div className="pt-3">
                           <PortfolioHistoryChart history={chartData.history} color={color} currencySymbol={currencySymbol} onHoverChange={setHovData} />
                         </div>

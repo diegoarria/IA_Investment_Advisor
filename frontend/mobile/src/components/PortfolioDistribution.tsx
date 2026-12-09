@@ -5,8 +5,8 @@
 // re-presenta lo que GET /api/portfolio-exposure/{portfolio_id} y su
 // /pulse ya devuelven. "Antes de invertir"/Historia deliberadamente no
 // incluidos todavía (fuera del alcance de esta fase).
-import React, { useEffect, useState } from "react";
-import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator, StyleSheet } from "react-native";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator, StyleSheet, AppState, type AppStateStatus } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 import StockAvatar from "./StockAvatar";
@@ -16,6 +16,13 @@ import { buildObservationCopy, type PortfolioInsight } from "../lib/primaryInsig
 import { selectResumenObservation, buildPulseObservationCopy, type PulseCompareResult } from "../lib/pulseObservation";
 import { buildPositionsSummary } from "../lib/positionsSummary";
 import { describeSectorConsequence, describeContributorsExplanation, type SectorContributor } from "../lib/sectorExposureSummary";
+import { createRequestGuard } from "../lib/requestGuard";
+import { shouldSilentlyRefresh } from "../lib/appResumeRefreshGuard";
+
+// P0 audit (2026-12-09): matches service.py's own 60s response cache TTL
+// (_TTL_RESPONSE_S) — no point refreshing more often than the backend
+// itself would return new data for.
+const EXPOSURE_STALE_MS = 60_000;
 
 const GOLD = "#00e887"; // mismo verde de marca que el resto de la app — nunca el dorado de Radar.
 
@@ -74,6 +81,16 @@ export default function PortfolioDistribution({ portfolioId }: { portfolioId: st
   const [view, setView] = useState<ScreenMode>("resumen");
   const [dimension, setDimension] = useState<Dimension>("posiciones");
 
+  // P0 audit (2026-12-09): background/foreground silent refresh. The guard
+  // gives out-of-order protection (a stale response can never land after a
+  // newer fetch or a portfolio switch); fetchInFlightRef blocks duplicate
+  // concurrent requests between the main fetch and a silent refresh;
+  // lastFetchedAtRef drives the staleness check so returning from
+  // background with fresh-enough data makes zero network calls.
+  const exposureGuardRef = useRef(createRequestGuard());
+  const fetchInFlightRef = useRef(false);
+  const lastFetchedAtRef = useRef(0);
+
   useEffect(() => {
     let cancelled = false;
     setPulseResult(null);
@@ -84,15 +101,22 @@ export default function PortfolioDistribution({ portfolioId }: { portfolioId: st
   }, [portfolioId]);
 
   useEffect(() => {
-    let cancelled = false;
+    exposureGuardRef.current.invalidate(); // any fetch for the PREVIOUS portfolio stops being current
+    lastFetchedAtRef.current = 0;
     setLoading(true);
     setError(null);
     setView("resumen");
     setDimension("posiciones");
+    const reqId = exposureGuardRef.current.next();
+    fetchInFlightRef.current = true;
     portfolioExposureApi.get(portfolioId || "default")
-      .then((res) => { if (!cancelled) setData(res.data); })
+      .then((res) => {
+        if (!exposureGuardRef.current.isCurrent(reqId)) return;
+        setData(res.data);
+        lastFetchedAtRef.current = Date.now();
+      })
       .catch((err) => {
-        if (cancelled) return;
+        if (!exposureGuardRef.current.isCurrent(reqId)) return;
         const status = err?.response?.status ?? 0;
         const message =
           status === 404 ? t("portfolio.distribution.error.notFound")
@@ -100,10 +124,45 @@ export default function PortfolioDistribution({ portfolioId }: { portfolioId: st
           : t("portfolio.distribution.error.generic");
         setError({ status, message });
       })
-      .finally(() => { if (!cancelled) setLoading(false); });
-    return () => { cancelled = true; };
+      .finally(() => {
+        fetchInFlightRef.current = false;
+        if (exposureGuardRef.current.isCurrent(reqId)) setLoading(false);
+      });
+    // Unmount (not just a portfolioId change) must also stop this request
+    // from ever being "current" again — otherwise a response resolving
+    // after the whole screen unmounted would still call setState on it.
+    return () => { exposureGuardRef.current.invalidate(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [portfolioId]);
+
+  // Silent refresh: never touches `loading` (no spinner, no screen reset)
+  // and never clears `data` up front — the last valid exposure stays on
+  // screen the whole time. A failed refresh leaves everything exactly as
+  // it was (including `error`, if one was already showing) and leaves
+  // lastFetchedAtRef stale, so the very next app-active transition retries
+  // automatically — no separate "retry" UI needed.
+  const silentRefreshExposure = useCallback(() => {
+    if (!shouldSilentlyRefresh({ lastFetchedAt: lastFetchedAtRef.current, now: Date.now(), staleMs: EXPOSURE_STALE_MS, inFlight: fetchInFlightRef.current })) return;
+    const reqId = exposureGuardRef.current.next();
+    fetchInFlightRef.current = true;
+    portfolioExposureApi.get(portfolioId || "default")
+      .then((res) => {
+        if (!exposureGuardRef.current.isCurrent(reqId)) return;
+        setData(res.data);
+        setError(null); // a successful background refresh clears any previously-shown error
+        lastFetchedAtRef.current = Date.now();
+      })
+      .catch(() => {})
+      .finally(() => { fetchInFlightRef.current = false; });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [portfolioId]);
+
+  useEffect(() => {
+    const sub = AppState.addEventListener("change", (state: AppStateStatus) => {
+      if (state === "active") silentRefreshExposure();
+    });
+    return () => sub.remove();
+  }, [silentRefreshExposure]);
 
   if (loading) {
     return (

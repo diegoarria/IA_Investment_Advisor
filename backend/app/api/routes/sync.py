@@ -415,6 +415,11 @@ async def apply_portfolio_positions(
     cache_delete(f"sync:portfolio:{user_id}:{portfolio_id}")
     cache_delete(f"sync:portfolios:{user_id}")
     cache_delete(f"sync:all:{user_id}")
+    # Distribución/Antes de invertir (portfolio_exposure.py) cache this
+    # same portfolio's computed exposure for 60s (service.py's
+    # _TTL_RESPONSE_S) — without this, a user who just bought/sold could
+    # see stale positions on those screens for up to a minute.
+    cache_delete(f"portfolio_exposure:{user_id}:{portfolio_id}")
     if prev_position_count == 0 and len(positions) > 0:
         asyncio.create_task(fmg_service.log_event(
             user_id, "milestone", "Primera inversión registrada",

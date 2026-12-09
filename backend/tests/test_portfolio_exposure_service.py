@@ -103,11 +103,10 @@ def fake_db(monkeypatch):
     }
     db = _FakeDB(store)
 
-    async def fake_run_query(query):
-        return await query.execute()
+    async def fake_run_query_verified_nonempty(query_builder_factory, _max_attempts=3):
+        return await query_builder_factory(db).execute()
 
-    monkeypatch.setattr(service_module, "get_supabase", lambda: db)
-    monkeypatch.setattr(service_module, "run_query", fake_run_query)
+    monkeypatch.setattr(service_module, "run_query_verified_nonempty", fake_run_query_verified_nonempty)
     monkeypatch.setattr(service_module, "cache_get", lambda *_a, **_k: None)
     monkeypatch.setattr(service_module, "cache_set", lambda *_a, **_k: None)
     return store

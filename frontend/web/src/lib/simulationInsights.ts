@@ -76,8 +76,9 @@ function fmtMoney(n: number): string {
 }
 
 function _positionWeightInsight(sim: SimulationResult, ticker: string, lang: string): SimulationInsight | null {
-  const afterTotal = sim.after.valuation.total_value_verified;
-  if (afterTotal === null) return null;
+  const afterTotal = sim.after?.valuation?.total_value_verified;
+  if (afterTotal === undefined || afterTotal === null) return null;
+  if (!Array.isArray(sim.after?.positions) || !Array.isArray(sim.before?.positions)) return null;
   const afterPos = sim.after.positions.find((p) => p.ticker === ticker && p.verifiable);
   if (!afterPos || afterPos.weight_pct === null) return null;
   const beforePos = sim.before.positions.find((p) => p.ticker === ticker && p.verifiable);
@@ -110,13 +111,24 @@ function _positionWeightInsight(sim: SimulationResult, ticker: string, lang: str
 // changed" — the exact distinction Diego's audit required. Never says a
 // sector's dollar value fell when only its percentage did.
 function _sectorShiftInsight(sim: SimulationResult, ticker: string, amount: number, lang: string): SimulationInsight | null {
-  if (!sim.sector_deltas.length) return null;
+  // Defensive by design (2026-12-09 audit): the backend's own contract
+  // (service.py/combiner.py) always sends `by_sector` as an array, even
+  // empty, never omitted — but this function must never trust that blindly.
+  // Any unexpected/missing shape here means "not enough real data to state
+  // this insight honestly," so it's omitted — never a fabricated number,
+  // never a crash that takes the whole simulation screen down with it.
+  if (!Array.isArray(sim.sector_deltas) || !sim.sector_deltas.length) return null;
   // sector_deltas already comes sorted by |delta| descending from the backend.
   const top = sim.sector_deltas[0];
+  if (!top || typeof top.delta_pct_points !== "number" || typeof top.sector !== "string") return null;
   if (Math.abs(top.delta_pct_points) < SECTOR_DELTA_THRESHOLD) return null;
 
-  const beforeRow = sim.before.sector_exposure.by_sector.find((r) => r.sector === top.sector);
-  const afterRow = sim.after.sector_exposure.by_sector.find((r) => r.sector === top.sector);
+  const beforeSectors = sim.before?.sector_exposure?.by_sector;
+  const afterSectors = sim.after?.sector_exposure?.by_sector;
+  if (!Array.isArray(beforeSectors) || !Array.isArray(afterSectors)) return null;
+
+  const beforeRow = beforeSectors.find((r) => r.sector === top.sector);
+  const afterRow = afterSectors.find((r) => r.sector === top.sector);
   const beforeValue = beforeRow ? beforeRow.value : 0;
   const afterValue = afterRow ? afterRow.value : 0;
   const dollarValueGrew = afterValue > beforeValue + DOLLAR_EPSILON;
@@ -155,8 +167,11 @@ function _sectorShiftInsight(sim: SimulationResult, ticker: string, amount: numb
 }
 
 function _concentrationChangeInsight(sim: SimulationResult, ticker: string, lang: string): SimulationInsight | null {
-  const beforeTop = sim.before.concentration.top_positions[0];
-  const afterTop = sim.after.concentration.top_positions[0];
+  const beforeTopPositions = sim.before?.concentration?.top_positions;
+  const afterTopPositions = sim.after?.concentration?.top_positions;
+  if (!Array.isArray(afterTopPositions)) return null;
+  const beforeTop = Array.isArray(beforeTopPositions) ? beforeTopPositions[0] : undefined;
+  const afterTop = afterTopPositions[0];
   if (!afterTop) return null;
 
   // Semantic dedup (Fase 4C audit, point 2): if the new largest position
@@ -181,8 +196,9 @@ function _concentrationChangeInsight(sim: SimulationResult, ticker: string, lang
 }
 
 function _coverageGapInsight(sim: SimulationResult, ticker: string, lang: string): SimulationInsight | null {
-  const beforeCov = sim.before.sector_exposure.coverage_pct;
-  const afterCov = sim.after.sector_exposure.coverage_pct;
+  if (!Array.isArray(sim.after?.positions)) return null;
+  const beforeCov = sim.before?.sector_exposure?.coverage_pct ?? null;
+  const afterCov = sim.after?.sector_exposure?.coverage_pct ?? null;
   const afterPos = sim.after.positions.find((p) => p.ticker === ticker && p.verifiable);
   const hypotheticalUnclassified = !!afterPos && afterPos.sector === null;
   if (!hypotheticalUnclassified) return null;

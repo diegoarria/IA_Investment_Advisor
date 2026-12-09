@@ -363,7 +363,7 @@ export const market = {
     api.get("/api/market/index-news", { params: { symbol } }),
   alertContext: (ticker: string, change_pct: number) =>
     api.post("/api/market/screener/alert-context", { ticker, change_pct }),
-  searchTickers: (q: string) => api.get("/api/market/search", { params: { q } }),
+  searchTickers: (q: string) => getWithRetry("/api/market/search", { params: { q } }),
   getQuoteDetails: (symbols: string[]) =>
     api.get("/api/market/quote-details", { params: { symbols: symbols.join(",") } }),
   getStockDetail: (symbol: string, includeScore = false) =>

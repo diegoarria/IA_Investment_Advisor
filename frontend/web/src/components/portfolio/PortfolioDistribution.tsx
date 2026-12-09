@@ -20,7 +20,7 @@
 // country value that couldn't be verified is shown as "No disponible" or
 // in a separate list, NEVER as a silent zero or a dropped row.
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
@@ -723,6 +723,17 @@ export default function PortfolioDistribution({ portfolioId, onNavigateToSimulat
   const [dimension, setDimension] = useState<Dimension>("posiciones");
   const [pulseResult, setPulseResult] = useState<PulseCompareResult | null>(null);
 
+  // P0 audit (2026-12-09): silent tab-visibility refresh. Matches
+  // service.py's own 60s response cache TTL (_TTL_RESPONSE_S); the
+  // request-generation counter gives out-of-order protection (a stale
+  // response can never land after a newer fetch or a portfolio switch),
+  // fetchInFlightRef blocks duplicate concurrent requests between the
+  // main fetch and a silent refresh.
+  const EXPOSURE_STALE_MS = 60_000;
+  const exposureReqIdRef = useRef(0);
+  const fetchInFlightRef = useRef(false);
+  const lastFetchedAtRef = useRef(0);
+
   // Fase 6D §8: Pulse se consulta una vez por portafolio, nunca bloquea
   // Resumen (sin estado de carga propio visible — si tarda o falla,
   // Resumen simplemente conserva la observación estática), y se
@@ -738,15 +749,22 @@ export default function PortfolioDistribution({ portfolioId, onNavigateToSimulat
   }, [portfolioId]);
 
   useEffect(() => {
-    let cancelled = false;
+    exposureReqIdRef.current += 1; // any fetch for the PREVIOUS portfolio stops being current
+    const reqId = exposureReqIdRef.current;
+    lastFetchedAtRef.current = 0;
+    fetchInFlightRef.current = true;
     setLoading(true);
     setError(null);
     setView("resumen");
     setDimension("posiciones");
     portfolioExposureApi.get(portfolioId || "default")
-      .then((res) => { if (!cancelled) setData(res.data); })
+      .then((res) => {
+        if (reqId !== exposureReqIdRef.current) return;
+        setData(res.data);
+        lastFetchedAtRef.current = Date.now();
+      })
       .catch((err) => {
-        if (cancelled) return;
+        if (reqId !== exposureReqIdRef.current) return;
         const status = err?.response?.status ?? 0;
         // Fase 8C: this route no longer has a commercial/admin gate — any
         // authenticated user reaches it — so a 403 here would mean a real,
@@ -762,8 +780,13 @@ export default function PortfolioDistribution({ portfolioId, onNavigateToSimulat
           : t("portfolio.distribution.error.generic");
         setError({ status, message });
       })
-      .finally(() => { if (!cancelled) setLoading(false); });
-    return () => { cancelled = true; };
+      .finally(() => {
+        fetchInFlightRef.current = false;
+        if (reqId === exposureReqIdRef.current) setLoading(false);
+      });
+    // Unmount (not just a portfolioId change) must also stop this request
+    // from ever being "current" again.
+    return () => { exposureReqIdRef.current += 1; };
     // `t` is intentionally excluded — it's only used to build an error
     // message inside the catch handler, never to decide WHEN to fetch.
     // Including it here would re-run this effect (re-fetching, and — once
@@ -774,6 +797,35 @@ export default function PortfolioDistribution({ portfolioId, onNavigateToSimulat
     // innecesarias al backend."
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [portfolioId]);
+
+  // Silent refresh on tab-visibility return: never touches `loading` (no
+  // spinner, no screen reset) and never clears `data` up front — the last
+  // valid exposure stays on screen the whole time. A failed refresh leaves
+  // everything exactly as it was and leaves lastFetchedAtRef stale, so the
+  // very next visibility-return retries automatically.
+  const silentRefreshExposure = useCallback(() => {
+    if (fetchInFlightRef.current) return;
+    if (Date.now() - lastFetchedAtRef.current < EXPOSURE_STALE_MS) return;
+    exposureReqIdRef.current += 1;
+    const reqId = exposureReqIdRef.current;
+    fetchInFlightRef.current = true;
+    portfolioExposureApi.get(portfolioId || "default")
+      .then((res) => {
+        if (reqId !== exposureReqIdRef.current) return;
+        setData(res.data);
+        setError(null); // a successful background refresh clears any previously-shown error
+        lastFetchedAtRef.current = Date.now();
+      })
+      .catch(() => {})
+      .finally(() => { fetchInFlightRef.current = false; });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [portfolioId]);
+
+  useEffect(() => {
+    const onVisible = () => { if (document.visibilityState === "visible") silentRefreshExposure(); };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
+  }, [silentRefreshExposure]);
 
   if (loading) {
     return (
