@@ -1737,11 +1737,21 @@
         "geography": "Geografía"
       },
       "positions": {
+        "title": "Distribución por posiciones",
+        "subtitle": "Así se reparte tu dinero entre tus inversiones actuales.",
         "equityLabel": "Acciones",
         "etfLabel": "ETFs",
         "compositionNote": "De cada $100 del valor verificado de tu portafolio, aproximadamente ${{etf}} corresponden a ETFs y ${{equity}} a acciones individuales.",
         "unknownAssetNote": "{{amount}} de tu portafolio (a costo) no pudo clasificarse como acción ni ETF.",
-        "allPositionsTitle": "Todas tus posiciones"
+        "allPositionsTitle": "Todas tus posiciones",
+        "indicatorTotal": "Valor total",
+        "indicatorCount": "Posiciones",
+        "indicatorTop5": "Top 5 posiciones",
+        "indicatorLargest": "Mayor posición",
+        "modeList": "Lista",
+        "modeTreemap": "Mapa de bloques",
+        "concentrationTitle": "Concentración — 5 principales",
+        "concentrationNote": "Tus 5 posiciones principales representan el {{pct}}% del valor verificado de tu portafolio."
       },
       "unverifiable": {
         "badge": "No verificable",
@@ -1754,6 +1764,7 @@
         }
       },
       "sectors": {
+        "title": "¿A qué sectores está expuesto tu dinero?",
         "empty": "No hay datos sectoriales suficientes todavía.",
         "coverageNote": "Cobertura sectorial: {{pct}}",
         "nonEquityStyleNote": "{{amount}} está en fondos (oro, plata, bonos, etc.) sin categoría sectorial aplicable — no aplica, no es un dato faltante.",
@@ -1763,11 +1774,23 @@
         "contributorsClarification": "Estas cifras son puntos porcentuales del valor total verificado de tu portafolio, no porcentajes independientes de cada inversión.",
         "contributorsUnavailable": "No tenemos el desglose de qué posiciones generan esta exposición en este momento.",
         "verifiedUniverseNote": "Este análisis cubre el {{pct}} del valor de tu portafolio que pudimos verificar — no necesariamente tu patrimonio completo.",
-        "noDominantSector": "No encontramos un sector con suficiente peso para destacarlo — tu exposición está repartida entre varios sectores."
+        "noDominantSector": "No encontramos un sector con suficiente peso para destacarlo — tu exposición está repartida entre varios sectores.",
+        "indicatorTop": "Sector principal",
+        "indicatorTopPct": "% del portafolio",
+        "indicatorTopValue": "Valor",
+        "indicatorTopCount": "Acciones directas",
+        "backToSectors": "Volver a sectores",
+        "drillSubtitle": "{{pct}} de tu portafolio · {{value}}",
+        "whatThisMeansToggle": "Qué significa esto",
+        "etfContributionNote": "Parte de esta exposición proviene de ETFs que tienes en tu portafolio — no podemos desglosarla posición por posición para este sector."
       },
       "geography": {
+        "title": "Exposición geográfica",
         "etfUnderlying": "Activos subyacentes de tus ETFs",
         "equityDomicile": "Domicilio de tus acciones individuales",
+        "etfUnderlyingShort": "ETFs",
+        "equityDomicileShort": "Acciones",
+        "modeMap": "Mapa",
         "empty": "No hay datos suficientes todavía.",
         "nonApplicableNote": "{{amount}} está en fondos respaldados por activos físicos (oro, plata, etc.) sin país subyacente — no aplica, no es un dato faltante.",
         "methodologyNote": "El domicilio de una empresa y la distribución real de los activos dentro de un ETF son dos formas distintas de medir geografía — se muestran por separado, nunca combinadas en una sola cifra. Esta cifra describe dónde están domiciliadas tus empresas, no necesariamente dónde generan todos sus ingresos.",

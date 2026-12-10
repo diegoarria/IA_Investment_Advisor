@@ -14,10 +14,11 @@ import { portfolioExposureApi } from "../lib/api";
 import { useTheme, type Colors } from "../lib/ThemeContext";
 import { buildObservationCopy, type PortfolioInsight } from "../lib/primaryInsight";
 import { selectResumenObservation, buildPulseObservationCopy, type PulseCompareResult } from "../lib/pulseObservation";
-import { buildPositionsSummary } from "../lib/positionsSummary";
-import { describeSectorConsequence, describeContributorsExplanation, type SectorContributor } from "../lib/sectorExposureSummary";
 import { createRequestGuard } from "../lib/requestGuard";
 import { shouldSilentlyRefresh } from "../lib/appResumeRefreshGuard";
+import PositionsView from "./distribution/PositionsView";
+import SectorsView from "./distribution/SectorsView";
+import GeographyView from "./distribution/GeographyView";
 
 // P0 audit (2026-12-09): matches service.py's own 60s response cache TTL
 // (_TTL_RESPONSE_S) — no point refreshing more often than the backend
@@ -51,6 +52,10 @@ type ExposureResponse = {
     by_country: { country: string; value: number; pct_of_asset_class_value: number | null; asset_class_total_value: number; methodology: "equity_domicile" | "etf_underlying" }[];
     equity_domicile_coverage_pct: number | null; etf_underlying_coverage_pct: number | null; etf_non_applicable_value: number; note_es: string;
   };
+  // Was missing from this type entirely (2026-12-09 redesign) — the
+  // backend has always returned it (same contract as Web's
+  // ExposureResponse), just never consumed on this platform before now.
+  concentration: { top_positions: { ticker: string; name: string | null; weight_pct: number }[]; largest_single_position_pct: number | null };
   insights: PortfolioInsight[];
   unverifiable_positions: { ticker: string; reason: string | null }[];
 };
@@ -294,10 +299,7 @@ function EntenderView({ data, dimension, setDimension, onBack, colors, t, na, cu
   data: ExposureResponse; dimension: Dimension; setDimension: (d: Dimension) => void; onBack: () => void;
   colors: Colors; t: TFunc; na: string; currency: string; lang: "es" | "en";
 }) {
-  const { positions, composition, sector_exposure, geographic_exposure, unverifiable_positions } = data;
-  const positionsSummary = buildPositionsSummary(positions, lang);
-  const verifiablePositionsCount = positions.filter((p) => p.verifiable).length;
-  const singlePositionCase = verifiablePositionsCount <= 1;
+  const { positions, sector_exposure, geographic_exposure, unverifiable_positions } = data;
 
   return (
     <ScrollView contentContainerStyle={{ gap: 10, paddingBottom: 24 }}>
@@ -325,211 +327,46 @@ function EntenderView({ data, dimension, setDimension, onBack, colors, t, na, cu
         ))}
       </View>
 
+
       {dimension === "posiciones" && (
-        <View style={{ gap: 8 }}>
-          {/* Una sola observación educativa de concentración — nunca
-              repite la misma cifra en varios párrafos (paridad Web,
-              segunda pasada de simplificación). Caso de una sola
-              posición: el hecho ya lo dice todo. */}
-          {singlePositionCase && positionsSummary.concentrationHeadline && (
-            <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
-              <Text style={{ fontSize: 13, color: colors.text }}>{positionsSummary.concentrationHeadline}</Text>
-            </View>
-          )}
-          {!singlePositionCase && positionsSummary.largestHeadline && (
-            <View style={[styles.card, styles.row, { backgroundColor: colors.card, borderColor: colors.border }]}>
-              {positionsSummary.largestTicker && <StockAvatar ticker={positionsSummary.largestTicker} size={30} />}
-              <View style={{ flex: 1, marginLeft: positionsSummary.largestTicker ? 10 : 0 }}>
-                <Text style={{ fontSize: 13, fontWeight: "700", color: colors.text }}>{positionsSummary.largestHeadline}</Text>
-                <Text style={{ fontSize: 12, color: colors.textSub, marginTop: 3 }}>
-                  {positionsSummary.largestDetail} {positionsSummary.largestConsequence}
-                </Text>
-              </View>
-            </View>
-          )}
-
-          {/* Todas las posiciones — acceso inmediato, nunca se oculta
-              ninguna por falta de precio/clasificación. */}
-          <Text style={{ fontSize: 11, fontWeight: "800", color: colors.textMuted, textTransform: "uppercase", marginTop: 2 }}>
-            {t("portfolio.distribution.positions.allPositionsTitle")}
-          </Text>
-          {positions.map((p) => (
-            <View key={p.ticker} style={[styles.card, styles.row, { backgroundColor: colors.card, borderColor: colors.border, paddingVertical: 10 }]}>
-              <View style={{ flexDirection: "row", alignItems: "center", gap: 10, flex: 1 }}>
-                <StockAvatar ticker={p.ticker} size={30} />
-                <View style={{ flex: 1 }}>
-                  <Text style={{ fontSize: 13, fontWeight: "700", color: colors.text }}>{p.ticker}</Text>
-                  <Text style={{ fontSize: 11, color: colors.textMuted }} numberOfLines={1}>{p.name || (p.asset_class === "etf" ? "ETF" : "—")}</Text>
-                </View>
-              </View>
-              {p.verifiable ? (
-                <View style={{ alignItems: "flex-end" }}>
-                  <Text style={{ fontSize: 13, fontWeight: "700", color: colors.text }}>{fmtMoney(p.market_value, currency, na)}</Text>
-                  <Text style={{ fontSize: 11, color: colors.textMuted }}>{fmtPct(p.weight_pct, na)}</Text>
-                </View>
-              ) : (
-                <View style={{ alignItems: "flex-end", maxWidth: 140 }}>
-                  <Text style={{ fontSize: 11, color: "#E0A030", fontWeight: "700" }}>{t("portfolio.distribution.unverifiable.badge")}</Text>
-                  <Text style={{ fontSize: 10, color: colors.textMuted, textAlign: "right" }} numberOfLines={2}>
-                    {t(`portfolio.distribution.unverifiable.reason.${p.unverifiable_reason}`)}
-                  </Text>
-                </View>
-              )}
-            </View>
-          ))}
-
-          {/* Desglose acciones/ETFs — contexto secundario, después de la
-              lista principal (paridad Web). */}
-          {composition.equity_pct !== null && composition.etf_pct !== null && (
-            <Text style={{ fontSize: 12, color: colors.textSub, marginTop: 4 }}>
-              {t("portfolio.distribution.positions.compositionNote", {
-                etf: Math.round(composition.etf_pct), equity: Math.round(composition.equity_pct),
-              })}
-            </Text>
-          )}
-          {composition.unknown_asset_value_cost_basis > 0 && (
-            <Text style={{ fontSize: 11, color: colors.textMuted }}>
-              {t("portfolio.distribution.positions.unknownAssetNote", { amount: fmtMoney(composition.unknown_asset_value_cost_basis, currency, na) })}
-            </Text>
-          )}
-        </View>
+        <PositionsView
+          positions={positions}
+          topPositions={data.concentration.top_positions}
+          largestPct={data.concentration.largest_single_position_pct}
+          totalValue={data.valuation.total_value_verified}
+          positionCount={data.valuation.position_count}
+          currency={currency}
+          na={na}
+          t={t}
+          colors={colors}
+        />
       )}
 
-      {dimension === "sectores" && (() => {
-        const topSector = sector_exposure.by_sector[0] ?? null;
-        const otherSectors = sector_exposure.by_sector.slice(1);
-        // El desglose de contribuyentes SOLO existe cuando el backend
-        // mismo produjo un insight `dominant_sector` (su propio umbral y
-        // posiciones verificadas) — nunca se infiere aquí.
-        const sectorInsight = data.insights.find((i) => i.category === "dominant_sector") ?? null;
-        const contributors = (sectorInsight?.supporting_data.contributors as SectorContributor[] | undefined) ?? [];
-        const contributorsExplanation = topSector
-          ? describeContributorsExplanation(topSector.sector, contributors, positions, lang)
-          : null;
-
-        if (!topSector) {
-          return (
-            <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
-              <Text style={{ color: colors.textMuted, fontSize: 12.5 }}>{t("portfolio.distribution.sectors.empty")}</Text>
-            </View>
-          );
-        }
-
-        return (
-          <View style={{ gap: 10 }}>
-            <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
-              {topSector.pct_of_verified_total !== null ? (
-                <>
-                  {/* Una sola cifra protagonista, no tres repeticiones del
-                      mismo número. */}
-                  <Text style={{ fontSize: 20, fontWeight: "900", color: colors.text, marginBottom: 8 }}>
-                    {topSector.pct_of_verified_total.toFixed(1)}% {topSector.sector}
-                  </Text>
-                  <View style={{ height: 6, borderRadius: 3, backgroundColor: colors.bgRaised ?? colors.border, overflow: "hidden" }}>
-                    <View style={{ height: 6, width: `${Math.max(2, topSector.pct_of_verified_total)}%`, backgroundColor: GOLD, borderRadius: 3 }} />
-                  </View>
-                  {/* Consecuencia educativa — ambas direcciones, nunca una
-                      predicción ni un umbral arbitrario de "buena/mala"
-                      concentración. */}
-                  <Text style={{ fontSize: 12.5, color: colors.textSub, marginTop: 10, lineHeight: 18 }}>
-                    {describeSectorConsequence(topSector.sector, lang)}
-                  </Text>
-
-                  {contributors.length > 0 ? (
-                    <View style={{ marginTop: 12, gap: 8 }}>
-                      <Text style={{ fontSize: 12.5, fontWeight: "700", color: colors.text }}>
-                        {t("portfolio.distribution.sectors.contributorsTitle", { sector: topSector.sector })}
-                      </Text>
-                      {contributors.map((c) => (
-                        <View key={c.ticker} style={{ gap: 4 }}>
-                          <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-                            <StockAvatar ticker={c.ticker} size={26} />
-                            <Text style={{ fontSize: 12.5, color: colors.text, flex: 1 }} numberOfLines={1}>{c.name || c.ticker}</Text>
-                            <Text style={{ fontSize: 12.5, fontWeight: "700", color: colors.textSub }}>{c.contribution_pct_points.toFixed(1)}pp</Text>
-                          </View>
-                          <View style={{ height: 5, borderRadius: 3, backgroundColor: colors.bgRaised ?? colors.border, overflow: "hidden" }}>
-                            <View style={{ height: 5, width: `${Math.max(2, c.contribution_pct_points)}%`, backgroundColor: GOLD, borderRadius: 3 }} />
-                          </View>
-                        </View>
-                      ))}
-                      <Text style={{ fontSize: 10.5, color: colors.textMuted }}>{t("portfolio.distribution.sectors.contributorsClarification")}</Text>
-                      {contributorsExplanation && (
-                        <Text style={{ fontSize: 12, color: colors.text, lineHeight: 17 }}>{contributorsExplanation}</Text>
-                      )}
-                    </View>
-                  ) : (
-                    <Text style={{ fontSize: 12, color: colors.textSub, marginTop: 10 }}>{t("portfolio.distribution.sectors.contributorsUnavailable")}</Text>
-                  )}
-                </>
-              ) : (
-                <Text style={{ fontSize: 12.5, color: colors.textSub }}>{t("portfolio.distribution.sectors.noDominantSector")}</Text>
-              )}
-            </View>
-
-            <Expandable title={t("portfolio.distribution.sectors.seeAllSectors")} colors={colors}>
-              <Text style={{ fontSize: 11, color: colors.textMuted }}>
-                {t("portfolio.distribution.sectors.verifiedUniverseNote", { pct: fmtPct(sector_exposure.coverage_pct, na) })}
-              </Text>
-              {otherSectors.map((row) => (
-                <View key={row.sector} style={{ gap: 4 }}>
-                  <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-                    <Text style={{ fontSize: 12.5, color: colors.text }}>{row.sector}</Text>
-                    <Text style={{ fontSize: 12.5, color: colors.textSub }}>{fmtPct(row.pct_of_verified_total, na)}</Text>
-                  </View>
-                  <View style={{ height: 5, borderRadius: 3, backgroundColor: colors.bgRaised ?? colors.border, overflow: "hidden" }}>
-                    <View style={{ height: 5, width: `${Math.max(2, row.pct_of_verified_total ?? 0)}%`, backgroundColor: colors.border, borderRadius: 3 }} />
-                  </View>
-                </View>
-              ))}
-              {sector_exposure.non_equity_style_value > 0 && (
-                <Text style={{ fontSize: 11, color: colors.textMuted }}>
-                  {t("portfolio.distribution.sectors.nonEquityStyleNote", { amount: fmtMoney(sector_exposure.non_equity_style_value, currency, na) })}
-                </Text>
-              )}
-              {sector_exposure.unclassified_value > 0 && (
-                <Text style={{ fontSize: 11, color: colors.textMuted }}>
-                  {t("portfolio.distribution.sectors.unclassifiedNote", { amount: fmtMoney(sector_exposure.unclassified_value, currency, na) })}
-                </Text>
-              )}
-            </Expandable>
-          </View>
-        );
-      })()}
+      {dimension === "sectores" && (
+        <SectorsView
+          bySector={sector_exposure.by_sector}
+          coveragePct={sector_exposure.coverage_pct}
+          positions={positions}
+          insights={data.insights}
+          currency={currency}
+          na={na}
+          t={t}
+          lang={lang}
+          colors={colors}
+        />
+      )}
 
       {dimension === "geografia" && (
-        <View style={{ gap: 14 }}>
-          <View style={{ gap: 8 }}>
-            <Text style={{ fontSize: 11, fontWeight: "800", color: colors.textMuted, textTransform: "uppercase" }}>
-              {t("portfolio.distribution.geography.etfUnderlying")} · {fmtPct(geographic_exposure.etf_underlying_coverage_pct, na)}
-            </Text>
-            {geographic_exposure.by_country.filter((r) => r.methodology === "etf_underlying").length === 0 ? (
-              <Text style={{ fontSize: 12, color: colors.textMuted }}>{t("portfolio.distribution.geography.empty")}</Text>
-            ) : geographic_exposure.by_country.filter((r) => r.methodology === "etf_underlying").map((row) => (
-              <CountryBar key={`etf-${row.country}`} row={row} colors={colors} na={na} />
-            ))}
-          </View>
-          <View style={{ gap: 8 }}>
-            <Text style={{ fontSize: 11, fontWeight: "800", color: colors.textMuted, textTransform: "uppercase" }}>
-              {t("portfolio.distribution.geography.equityDomicile")} · {fmtPct(geographic_exposure.equity_domicile_coverage_pct, na)}
-            </Text>
-            {geographic_exposure.by_country.filter((r) => r.methodology === "equity_domicile").length === 0 ? (
-              <Text style={{ fontSize: 12, color: colors.textMuted }}>{t("portfolio.distribution.geography.empty")}</Text>
-            ) : geographic_exposure.by_country.filter((r) => r.methodology === "equity_domicile").map((row) => (
-              <CountryBar key={`eq-${row.country}`} row={row} colors={colors} na={na} />
-            ))}
-          </View>
-          {geographic_exposure.etf_non_applicable_value > 0 && (
-            <Text style={{ fontSize: 11, color: colors.textMuted }}>
-              {t("portfolio.distribution.geography.nonApplicableNote", { amount: fmtMoney(geographic_exposure.etf_non_applicable_value, currency, na) })}
-            </Text>
-          )}
-          {/* Metodología expandible — domicilio de acciones vs. activos
-              subyacentes de ETFs, nunca se infieren ingresos regionales
-              del domicilio (paridad Web). */}
-          <Expandable title={t("portfolio.distribution.geography.whatThisMeansToggle")} colors={colors}>
-            <Text style={{ fontSize: 12, color: colors.textSub, lineHeight: 17 }}>{t("portfolio.distribution.geography.methodologyNote")}</Text>
-          </Expandable>
-        </View>
+        <GeographyView
+          byCountry={geographic_exposure.by_country}
+          etfCoveragePct={geographic_exposure.etf_underlying_coverage_pct}
+          equityCoveragePct={geographic_exposure.equity_domicile_coverage_pct}
+          nonApplicableValue={geographic_exposure.etf_non_applicable_value}
+          currency={currency}
+          na={na}
+          t={t}
+          colors={colors}
+        />
       )}
 
       {unverifiable_positions.length > 0 && (
@@ -543,36 +380,6 @@ function EntenderView({ data, dimension, setDimension, onBack, colors, t, na, cu
         </View>
       )}
     </ScrollView>
-  );
-}
-
-// Toggle genérico "ver más" — mismo patrón ya usado en la ficha ETF
-// (app/etf/[ticker].tsx) y equivalente a <ExpandableSection> en Web; no
-// existe todavía un componente compartido para esto en mobile.
-function Expandable({ title, colors, children }: { title: string; colors: Colors; children: React.ReactNode }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <View>
-      <TouchableOpacity onPress={() => setOpen((v) => !v)} style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-        <Ionicons name={open ? "chevron-down" : "chevron-forward"} size={13} color={colors.textMuted} />
-        <Text style={{ fontSize: 12.5, fontWeight: "700", color: colors.textMuted }}>{title}</Text>
-      </TouchableOpacity>
-      {open && <View style={{ marginTop: 8, gap: 6 }}>{children}</View>}
-    </View>
-  );
-}
-
-function CountryBar({ row, colors, na }: { row: { country: string; pct_of_asset_class_value: number | null }; colors: Colors; na: string }) {
-  return (
-    <View style={{ gap: 4 }}>
-      <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-        <Text style={{ fontSize: 12.5, color: colors.text }}>{row.country}</Text>
-        <Text style={{ fontSize: 12.5, color: colors.textSub }}>{fmtPct(row.pct_of_asset_class_value, na)}</Text>
-      </View>
-      <View style={{ height: 5, borderRadius: 3, backgroundColor: colors.bgRaised ?? colors.border, overflow: "hidden" }}>
-        <View style={{ height: 5, width: `${Math.max(2, row.pct_of_asset_class_value ?? 0)}%`, backgroundColor: GOLD, borderRadius: 3 }} />
-      </View>
-    </View>
   );
 }
 

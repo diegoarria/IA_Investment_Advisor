@@ -191,7 +191,10 @@ describe("PortfolioDistribution — navegación Resumen ↔ Entender", () => {
     expect(screen.queryByText("Netherlands")).not.toBeInTheDocument();
 
     await user.click(screen.getByText("portfolio.distribution.dimensionSelector.sectors"));
-    expect(screen.getByText("Tecnología")).toBeInTheDocument();
+    // 2026-12-09 redesign: "Tecnología" appears both in the indicator
+    // strip and in the full sector list (no longer collapsed) — assert
+    // presence, not a single-match count.
+    expect(screen.getAllByText("Tecnología").length).toBeGreaterThan(0);
     expect(screen.queryByText("Vanguard S&P 500 ETF")).not.toBeInTheDocument();
 
     await user.click(screen.getByText("portfolio.distribution.dimensionSelector.geography"));
@@ -236,6 +239,54 @@ describe("PortfolioDistribution — navegación Resumen ↔ Entender", () => {
     await user.click(screen.getByText("portfolio.distribution.dimensionSelector.geography"));
 
     expect(screen.getByText("portfolio.distribution.geography.nonApplicableNote")).toBeInTheDocument();
+  });
+});
+
+describe("PortfolioDistribution — 2026-12-09 QA pass: Treemap/Mapa regression coverage", () => {
+  it("List and Treemap render exactly the same set of tickers — switching modes never adds or drops a position", async () => {
+    const user = userEvent.setup();
+    getMock.mockResolvedValue({ data: realExposureResponse() }); // VOO, ASML
+    render(<PortfolioDistribution portfolioId="default" onNavigateToSimulate={navigateToSimulateMock} />);
+    await waitFor(() => expect(screen.getByText("portfolio.distribution.summary.actionUnderstand")).toBeInTheDocument());
+    await enterUnderstand(user);
+    expect(screen.getByText("Vanguard S&P 500 ETF")).toBeInTheDocument();
+    expect(screen.getByText("ASML Holding")).toBeInTheDocument();
+
+    await user.click(screen.getByText("portfolio.distribution.positions.modeTreemap"));
+    // Treemap blocks are keyed/labeled by ticker, not the full name.
+    // "VOO" also appears as the largest-position indicator's sub-label
+    // and as a concentration chip — just assert the Treemap block is
+    // present among those matches, not an exact (fragile) count.
+    expect(screen.getAllByText("VOO").length).toBeGreaterThan(0);
+    expect(screen.getByText("ASML")).toBeInTheDocument();
+
+    await user.click(screen.getByText("portfolio.distribution.positions.modeList"));
+    expect(screen.getByText("Vanguard S&P 500 ETF")).toBeInTheDocument();
+    expect(screen.getByText("ASML Holding")).toBeInTheDocument();
+  });
+
+  it("a position whose weight rounds to 0.00% still gets a selectable Treemap block — never silently dropped", async () => {
+    const user = userEvent.setup();
+    getMock.mockResolvedValue({
+      data: realExposureResponse({
+        positions: [
+          { ticker: "VOO", name: "Vanguard S&P 500 ETF", asset_class: "etf", shares: 10, avg_price: 400, cost_basis: 4000, market_value: 16388.95, verifiable: true, unverifiable_reason: null, quote_currency: "USD", sector: null, country: null, weight_pct: 99.997 },
+          { ticker: "TINY", name: "Tiny Corp", asset_class: "equity", shares: 1, avg_price: 0.5, cost_basis: 0.5, market_value: 0.5, verifiable: true, unverifiable_reason: null, quote_currency: "USD", sector: null, country: null, weight_pct: 0.00 },
+        ],
+      }),
+    });
+    render(<PortfolioDistribution portfolioId="default" onNavigateToSimulate={navigateToSimulateMock} />);
+    await waitFor(() => expect(screen.getByText("portfolio.distribution.summary.actionUnderstand")).toBeInTheDocument());
+    await enterUnderstand(user);
+    // Visible in List regardless of its rounded-to-zero weight.
+    expect(screen.getByText("Tiny Corp")).toBeInTheDocument();
+
+    await user.click(screen.getByText("portfolio.distribution.positions.modeTreemap"));
+    // Present as a (very thin) sliver block in the Treemap — squarify
+    // would otherwise drop any item whose sizing value is exactly 0. Its
+    // ticker label is correctly suppressed at that size (too small to
+    // read), so assert on the block count, not a visible label.
+    expect(document.querySelectorAll("svg rect").length).toBe(2); // VOO + TINY, neither dropped
   });
 });
 
@@ -311,24 +362,38 @@ describe("PortfolioDistribution — Fase 4E: lenguaje educativo y progressive di
     expect(backButton.textContent).not.toContain("←");
   });
 
-  it("shows the plain-language ETF/stock split sentence only when both shares are real numbers", async () => {
+  // 2026-12-09 redesign (Distribución → Posiciones): the ETF/stock
+  // composition sentence (SegmentedBar + compositionNote) isn't part of
+  // the new design's four indicators + list/treemap + concentration
+  // structure — it was deliberately dropped, not broken. Replaced by
+  // tests of the real indicator strip's own "never fabricate" guarantee.
+  it("indicator strip shows real total/count/top-5/largest values, never a placeholder when the data is real", async () => {
     const user = userEvent.setup();
-    getMock.mockResolvedValue({ data: realExposureResponse() });
+    getMock.mockResolvedValue({ data: realExposureResponse() }); // VOO 30.5%, ASML 22.0%
     render(<PortfolioDistribution portfolioId="default" onNavigateToSimulate={navigateToSimulateMock} />);
     await waitFor(() => expect(screen.getByText("portfolio.distribution.summary.actionUnderstand")).toBeInTheDocument());
     await enterUnderstand(user);
-    expect(screen.getByText("portfolio.distribution.positions.compositionNote")).toBeInTheDocument();
+
+    expect(screen.getByText("USD $16,389")).toBeInTheDocument();
+    expect(screen.getByText("2")).toBeInTheDocument(); // position_count
+    // 30.5% is VOO's real weight — appears in the top-5/largest
+    // indicators, its own list row, and its concentration chip; the
+    // point of this test is that it's a real number, never a placeholder.
+    expect(screen.getAllByText("30.5%").length).toBeGreaterThan(0);
   });
 
-  it("does not fabricate the ETF/stock split sentence when one side couldn't be computed", async () => {
+  it("shows 'N/A' for the largest-position indicator instead of a fabricated figure when concentration.top_positions is empty", async () => {
     const user = userEvent.setup();
     getMock.mockResolvedValue({
-      data: realExposureResponse({ composition: { equity_value: 3600, equity_pct: null, etf_value: 5000, etf_pct: 30.5, unknown_asset_value_cost_basis: 0 } }),
+      data: realExposureResponse({ concentration: { top_positions: [], largest_single_position_pct: null } }),
     });
     render(<PortfolioDistribution portfolioId="default" onNavigateToSimulate={navigateToSimulateMock} />);
     await waitFor(() => expect(screen.getByText("portfolio.distribution.summary.actionUnderstand")).toBeInTheDocument());
     await enterUnderstand(user);
-    expect(screen.queryByText("portfolio.distribution.positions.compositionNote")).not.toBeInTheDocument();
+
+    expect(screen.getByText("portfolio.distribution.positions.indicatorLargest")).toBeInTheDocument();
+    // Concentration section itself must not render fabricated chips when there's nothing real to show.
+    expect(screen.queryByText("portfolio.distribution.positions.concentrationTitle")).not.toBeInTheDocument();
   });
 
   it("leads Sectores with the dominant sector and keeps every other sector reachable, never shown unconditionally", async () => {
@@ -349,44 +414,26 @@ describe("PortfolioDistribution — Fase 4E: lenguaje educativo y progressive di
     await enterUnderstand(user);
     await user.click(screen.getByText("portfolio.distribution.dimensionSelector.sectors"));
 
-    expect(screen.getByText("Tecnología")).toBeInTheDocument();
-    expect(screen.queryByText("Salud")).not.toBeInTheDocument(); // small sector not shown until requested
-
-    await user.click(screen.getByText("portfolio.distribution.sectors.seeAllSectors"));
-    expect(screen.getByText("Salud")).toBeInTheDocument(); // still reachable, never hidden permanently
+    // 2026-12-09 redesign: Fase 4B explicitly requires every sector
+    // visible without an accordion — the full list renders immediately,
+    // nothing is collapsed by default.
+    expect(screen.getAllByText("Tecnología").length).toBeGreaterThan(0);
+    expect(screen.getByText("Salud")).toBeInTheDocument();
   });
 });
 
-describe("PortfolioDistribution — Fase 4E-2: vista editorial de Posiciones", () => {
-  it("shows the subtitle, a concentration conclusion, and the largest-position highlight before the full list", async () => {
+describe("PortfolioDistribution — Fase 4E-2 → 2026-12-09 redesign: vista de Posiciones (indicadores + lista + concentración)", () => {
+  it("shows the subtitle, the four real indicators, and the full position list, sorted by weight descending", async () => {
     const user = userEvent.setup();
-    getMock.mockResolvedValue({ data: realExposureResponse() }); // VOO 30.5%, ASML 22.0% -> combined 52.5%
+    getMock.mockResolvedValue({ data: realExposureResponse() }); // VOO 30.5%, ASML 22.0%
     render(<PortfolioDistribution portfolioId="default" onNavigateToSimulate={navigateToSimulateMock} />);
     await waitFor(() => expect(screen.getByText("portfolio.distribution.summary.actionUnderstand")).toBeInTheDocument());
     await enterUnderstand(user);
 
     expect(screen.getByText("portfolio.distribution.positions.subtitle")).toBeInTheDocument();
-    // Diego, 2026-11 (segunda pasada): una sola observación de
-    // concentración (la de la posición más grande) — el titular de
-    // "top-2 combinado" se eliminó por redundante.
-    expect(screen.getByText("Vanguard S&P 500 ETF es tu posición más grande.")).toBeInTheDocument();
-    expect(screen.getByText(/Representa 30\.5% del valor verificado de tu portafolio\./)).toBeInTheDocument();
-    expect(screen.getByText("portfolio.distribution.positions.allPositionsTitle")).toBeInTheDocument();
-    expect(screen.getByText("Vanguard S&P 500 ETF")).toBeInTheDocument(); // the full list is still there
-  });
-
-  it("bridges to Sectores from the bottom of Posiciones", async () => {
-    const user = userEvent.setup();
-    getMock.mockResolvedValue({ data: realExposureResponse() });
-    render(<PortfolioDistribution portfolioId="default" onNavigateToSimulate={navigateToSimulateMock} />);
-    await waitFor(() => expect(screen.getByText("portfolio.distribution.summary.actionUnderstand")).toBeInTheDocument());
-    await enterUnderstand(user);
-
-    expect(screen.getByText("portfolio.distribution.positions.bridgeToSectors")).toBeInTheDocument();
-    await user.click(screen.getByText("portfolio.distribution.positions.bridgeToSectorsCta"));
-    expect(screen.getByText("Tecnología")).toBeInTheDocument(); // now on Sectores
-    const sectoresTab = screen.getByRole("tab", { name: "portfolio.distribution.dimensionSelector.sectors" });
-    expect(sectoresTab).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByText("portfolio.distribution.positions.indicatorLargest")).toBeInTheDocument();
+    expect(screen.getByText("Vanguard S&P 500 ETF")).toBeInTheDocument(); // list row (largest position first)
+    expect(screen.getByText("ASML Holding")).toBeInTheDocument();
   });
 
   it("does not fabricate a concentration conclusion when there are no verifiable positions", async () => {
@@ -442,7 +489,7 @@ describe("PortfolioDistribution — refinamiento de Sectores", () => {
     });
   }
 
-  it("leads with the header and a single protagonist figure, never repeating the same percentage three times (VOO/QQQ/GOOGL/ASML example)", async () => {
+  it("leads with the indicator strip's real top-sector figures (name, %, value, position count)", async () => {
     const user = userEvent.setup();
     getMock.mockResolvedValue({ data: sectorExposureFixture() });
     render(<PortfolioDistribution portfolioId="default" onNavigateToSimulate={navigateToSimulateMock} />);
@@ -452,15 +499,27 @@ describe("PortfolioDistribution — refinamiento de Sectores", () => {
 
     expect(screen.getByText("portfolio.distribution.sectors.title")).toBeInTheDocument();
     expect(screen.getByText("portfolio.distribution.sectors.subtitle")).toBeInTheDocument();
-    // Diego, 2026-11 (segunda pasada): una sola cifra protagonista
-    // ("47.4% Tecnología") — ni el titular largo ni la frase "de cada
-    // $100" se repiten más.
-    expect(screen.getByText("47.4% Tecnología")).toBeInTheDocument();
-    expect(screen.queryByText(/Tecnología representa el 47\.4%/)).not.toBeInTheDocument();
-    expect(screen.queryByText(/De cada \$100/)).not.toBeInTheDocument();
+    // "47.4%" appears twice: the indicator strip and Tecnología's own list row.
+    expect(screen.getAllByText("47.4%").length).toBe(2);
+    // Position count counts only equities DIRECTLY tagged `sector:
+    // "Tecnología"` (ASML) — VOO's real contribution is real but comes
+    // from its ETF-underlying weighting, not a direct tag, so it's
+    // honestly not counted here (same distinction the drill-in view
+    // discloses explicitly when it matters).
+    expect(screen.getByText("portfolio.distribution.sectors.indicatorTopCount").previousElementSibling?.textContent).toBe("1");
   });
 
-  it("shows which positions contribute to the dominant sector, with their percentage-point bars and the points clarification", async () => {
+  // 2026-12-09 redesign: drilling into a sector now works for ANY row in
+  // the full list (not just whichever one the backend happened to flag
+  // as "dominant"). When the backend's own dominant_sector insight
+  // matches the clicked sector, its contributors (which correctly
+  // attribute ETFs' underlying weight too — VOO/QQQ here have no direct
+  // `sector` tag of their own) are used, same as before. This is the
+  // ONLY correct source for a sector with real ETF-driven exposure —
+  // filtering raw positions by `position.sector` alone would silently
+  // drop VOO/QQQ's real contribution (confirmed live while building
+  // this: ASML-only would have under-reported Tecnología's true makeup).
+  it("drilling into the dominant sector shows the backend's real equity+ETF contributor breakdown, never just the directly-tagged equities", async () => {
     const user = userEvent.setup();
     getMock.mockResolvedValue({ data: sectorExposureFixture() });
     render(<PortfolioDistribution portfolioId="default" onNavigateToSimulate={navigateToSimulateMock} />);
@@ -468,56 +527,47 @@ describe("PortfolioDistribution — refinamiento de Sectores", () => {
     await enterUnderstand(user);
     await user.click(screen.getByText("portfolio.distribution.dimensionSelector.sectors"));
 
-    expect(screen.getByText("portfolio.distribution.sectors.contributorsTitle")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Tecnología/ }));
     expect(screen.getByText("Vanguard S&P 500 ETF")).toBeInTheDocument();
     expect(screen.getByText("17.6pp")).toBeInTheDocument();
     expect(screen.getByText("ASML Holding")).toBeInTheDocument();
     expect(screen.getByText("17.5pp")).toBeInTheDocument();
     expect(screen.getByText("Invesco QQQ Trust")).toBeInTheDocument();
     expect(screen.getByText("12.3pp")).toBeInTheDocument();
-    expect(screen.getByText("portfolio.distribution.sectors.contributorsClarification")).toBeInTheDocument();
-    // mixed ETF + individual-stock contributors -> the mixed-wording explanation
-    expect(screen.getByText(/tanto a través de acciones individuales como de ETFs/)).toBeInTheDocument();
   });
 
-  it("shows an honest 'breakdown unavailable' message instead of inventing contributors when the backend didn't compute any", async () => {
+  it("drilling into a sector with no backend contributor data falls back to its real directly-tagged equity positions", async () => {
     const user = userEvent.setup();
-    getMock.mockResolvedValue({
-      data: sectorExposureFixture({
-        insights: [{ category: "dominant_sector", text: "El sector Salud representa el 35% de tu portafolio.", supporting_data: { sector: "Salud", total_pct_of_portfolio: 35, contributors: [] } }],
-        sector_exposure: { by_sector: [{ sector: "Salud", value: 1000, pct_of_verified_total: 35.0 }], coverage_pct: 100, unclassified_value: 0 },
-      }),
-    });
+    getMock.mockResolvedValue({ data: sectorExposureFixture({ insights: [] }) }); // no insights at all
     render(<PortfolioDistribution portfolioId="default" onNavigateToSimulate={navigateToSimulateMock} />);
     await waitFor(() => expect(screen.getByText("portfolio.distribution.summary.actionUnderstand")).toBeInTheDocument());
     await enterUnderstand(user);
     await user.click(screen.getByText("portfolio.distribution.dimensionSelector.sectors"));
 
-    expect(screen.getByText("portfolio.distribution.sectors.contributorsUnavailable")).toBeInTheDocument();
-    expect(screen.queryByText("portfolio.distribution.sectors.contributorsTitle")).not.toBeInTheDocument();
-  });
-
-  it("shows a single contributor correctly without a fabricated multi-position explanation", async () => {
-    const user = userEvent.setup();
-    getMock.mockResolvedValue({
-      data: sectorExposureFixture({
-        insights: [{
-          category: "dominant_sector", text: "...",
-          supporting_data: { sector: "Tecnología", total_pct_of_portfolio: 32, contributors: [{ ticker: "ASML", name: "ASML Holding", contribution_pct_points: 32.0 }] },
-        }],
-      }),
-    });
-    render(<PortfolioDistribution portfolioId="default" onNavigateToSimulate={navigateToSimulateMock} />);
-    await waitFor(() => expect(screen.getByText("portfolio.distribution.summary.actionUnderstand")).toBeInTheDocument());
-    await enterUnderstand(user);
-    await user.click(screen.getByText("portfolio.distribution.dimensionSelector.sectors"));
-
+    await user.click(screen.getByRole("button", { name: /Tecnología/ }));
     expect(screen.getByText("ASML Holding")).toBeInTheDocument();
-    expect(screen.getByText("32.0pp")).toBeInTheDocument();
-    expect(screen.queryByText(/contribuyen juntas|a través de/)).not.toBeInTheDocument();
+    expect(screen.getByText("18.0%")).toBeInTheDocument();
+    // This fallback can't see VOO/QQQ's real ETF-underlying contribution
+    // (their own `sector` field is null) — it must say so honestly
+    // rather than imply ASML is the whole story.
+    expect(screen.getByText("portfolio.distribution.sectors.etfContributionNote")).toBeInTheDocument();
   });
 
-  it("shows a neutral state instead of a misleading headline when the top sector's percentage can't be verified", async () => {
+  it("drilling into a single-position sector shows exactly that one real position, no fabricated peers", async () => {
+    const user = userEvent.setup();
+    getMock.mockResolvedValue({ data: sectorExposureFixture() });
+    render(<PortfolioDistribution portfolioId="default" onNavigateToSimulate={navigateToSimulateMock} />);
+    await waitFor(() => expect(screen.getByText("portfolio.distribution.summary.actionUnderstand")).toBeInTheDocument());
+    await enterUnderstand(user);
+    await user.click(screen.getByText("portfolio.distribution.dimensionSelector.sectors"));
+
+    await user.click(screen.getByText("Comunicación"));
+    expect(screen.getByText("Alphabet Inc.")).toBeInTheDocument();
+    expect(screen.getByText("10.0%")).toBeInTheDocument();
+    expect(screen.queryByText("Vanguard S&P 500 ETF")).not.toBeInTheDocument();
+  });
+
+  it("shows 'N/A' rather than a misleading figure when the top sector's percentage can't be verified, without hiding the sector", async () => {
     const user = userEvent.setup();
     getMock.mockResolvedValue({
       data: sectorExposureFixture({
@@ -530,11 +580,11 @@ describe("PortfolioDistribution — refinamiento de Sectores", () => {
     await enterUnderstand(user);
     await user.click(screen.getByText("portfolio.distribution.dimensionSelector.sectors"));
 
-    expect(screen.getByText("portfolio.distribution.sectors.noDominantSector")).toBeInTheDocument();
-    expect(screen.queryByText(/representa el/)).not.toBeInTheDocument();
+    expect(screen.getAllByText("Tecnología").length).toBeGreaterThan(0); // the sector itself is never hidden
+    expect(screen.queryByText(/^\d+\.\d%$/)).not.toBeInTheDocument(); // no fabricated percentage anywhere
   });
 
-  it("always shows the verified-universe coverage note, never normalizing an incomplete classification to 100%", async () => {
+  it("always shows the verified-universe coverage note under 'Qué significa esto', never normalizing an incomplete classification to 100%", async () => {
     const user = userEvent.setup();
     getMock.mockResolvedValue({
       data: sectorExposureFixture({ sector_exposure: { by_sector: [{ sector: "Tecnología", value: 7899.71, pct_of_verified_total: 47.4 }], coverage_pct: 72.5, unclassified_value: 1200 } }),
@@ -544,14 +594,11 @@ describe("PortfolioDistribution — refinamiento de Sectores", () => {
     await enterUnderstand(user);
     await user.click(screen.getByText("portfolio.distribution.dimensionSelector.sectors"));
 
-    // Diego, 2026-11 (segunda pasada): la nota de cobertura se movió
-    // dentro del desglose expandible — sigue siempre disponible, solo
-    // colapsada por defecto.
-    await user.click(screen.getByText("portfolio.distribution.sectors.seeAllSectors"));
+    await user.click(screen.getByText("portfolio.distribution.sectors.whatThisMeansToggle"));
     expect(screen.getByText("portfolio.distribution.sectors.verifiedUniverseNote")).toBeInTheDocument();
   });
 
-  it("keeps the dominant sector out of the 'other sectors' list to avoid repeating it without reason", async () => {
+  it("shows every sector exactly once in the full list — the dominant sector is never duplicated inside it", async () => {
     const user = userEvent.setup();
     getMock.mockResolvedValue({ data: sectorExposureFixture() });
     render(<PortfolioDistribution portfolioId="default" onNavigateToSimulate={navigateToSimulateMock} />);
@@ -559,10 +606,9 @@ describe("PortfolioDistribution — refinamiento de Sectores", () => {
     await enterUnderstand(user);
     await user.click(screen.getByText("portfolio.distribution.dimensionSelector.sectors"));
 
-    await user.click(screen.getByText("portfolio.distribution.sectors.seeAllSectors"));
-    // "Tecnología" already appears once as the dominant-sector headline/bar label;
-    // it must not appear a second time inside the expanded "other sectors" list.
-    expect(screen.getAllByText("Tecnología")).toHaveLength(1);
+    // "Tecnología" appears once in the indicator strip and once as its
+    // own list row — never a second time inside the list itself.
+    expect(screen.getAllByText("Tecnología")).toHaveLength(2);
     expect(screen.getByText("Comunicación")).toBeInTheDocument();
   });
 

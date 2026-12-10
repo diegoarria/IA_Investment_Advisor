@@ -1737,11 +1737,21 @@
         "geography": "Geography"
       },
       "positions": {
+        "title": "Distribution by position",
+        "subtitle": "This is how your money is split across your current investments.",
         "equityLabel": "Stocks",
         "etfLabel": "ETFs",
         "compositionNote": "Of every $100 of your portfolio's verified value, approximately ${{etf}} is in ETFs and ${{equity}} in individual stocks.",
         "unknownAssetNote": "{{amount}} of your portfolio (at cost) couldn't be classified as a stock or ETF.",
-        "allPositionsTitle": "All your positions"
+        "allPositionsTitle": "All your positions",
+        "indicatorTotal": "Total value",
+        "indicatorCount": "Positions",
+        "indicatorTop5": "Top 5 positions",
+        "indicatorLargest": "Largest position",
+        "modeList": "List",
+        "modeTreemap": "Block map",
+        "concentrationTitle": "Concentration — top 5",
+        "concentrationNote": "Your top 5 positions make up {{pct}}% of your portfolio's verified value."
       },
       "unverifiable": {
         "badge": "Not verifiable",
@@ -1754,6 +1764,7 @@
         }
       },
       "sectors": {
+        "title": "Which sectors is your money exposed to?",
         "empty": "There isn't enough sector data yet.",
         "coverageNote": "Sector coverage: {{pct}}",
         "nonEquityStyleNote": "{{amount}} is in funds (gold, silver, bonds, etc.) with no applicable sector category — not applicable, not missing data.",
@@ -1763,11 +1774,23 @@
         "contributorsClarification": "These figures are percentage points of your portfolio's total verified value, not independent percentages of each investment.",
         "contributorsUnavailable": "We don't have a breakdown of which positions generate this exposure right now.",
         "verifiedUniverseNote": "This analysis covers the {{pct}} of your portfolio's value we could verify — not necessarily your complete holdings.",
-        "noDominantSector": "We didn't find a sector with enough weight to highlight — your exposure is spread across several sectors."
+        "noDominantSector": "We didn't find a sector with enough weight to highlight — your exposure is spread across several sectors.",
+        "indicatorTop": "Top sector",
+        "indicatorTopPct": "% of portfolio",
+        "indicatorTopValue": "Value",
+        "indicatorTopCount": "Direct stocks",
+        "backToSectors": "Back to sectors",
+        "drillSubtitle": "{{pct}} of your portfolio · {{value}}",
+        "whatThisMeansToggle": "What this means",
+        "etfContributionNote": "Some of this exposure comes from ETFs in your portfolio — we can't break it down position by position for this sector."
       },
       "geography": {
+        "title": "Geographic exposure",
         "etfUnderlying": "Underlying assets of your ETFs",
         "equityDomicile": "Domicile of your individual stocks",
+        "etfUnderlyingShort": "ETFs",
+        "equityDomicileShort": "Stocks",
+        "modeMap": "Map",
         "empty": "Not enough data yet.",
         "nonApplicableNote": "{{amount}} is in funds backed by physical assets (gold, silver, etc.) with no underlying country — not applicable, not missing data.",
         "methodologyNote": "A company's domicile and the real distribution of assets inside an ETF are two different ways of measuring geography — shown separately, never combined into one figure. This figure describes where your companies are domiciled, not necessarily where they generate all their revenue.",

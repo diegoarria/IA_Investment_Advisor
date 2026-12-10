@@ -44,8 +44,9 @@ import ExplainButton from "@/components/ExplainButton";
 import { portfolioExposureApi } from "@/lib/api";
 import { selectPrimaryInsight, buildObservationCopy } from "@/lib/primaryInsight";
 import { selectResumenObservation, buildPulseObservationCopy, type PulseCompareResult, type PulseCompareAvailable } from "@/lib/pulseObservation";
-import { buildPositionsSummary } from "@/lib/positionsSummary";
-import { describeSectorConsequence, describeContributorsExplanation, type SectorContributor } from "@/lib/sectorExposureSummary";
+import PositionsView from "@/components/portfolio/distribution/PositionsView";
+import SectorsView from "@/components/portfolio/distribution/SectorsView";
+import GeographyView from "@/components/portfolio/distribution/GeographyView";
 
 type Position = {
   ticker: string; name: string | null; asset_class: "equity" | "etf" | "unknown";
@@ -121,53 +122,6 @@ function SingleBar({ label, pct, value, currency, na, avatarTicker }: { label: s
         <div className="h-full rounded-full" style={{ width: `${widthPct}%`, background: GOLD }} />
       </div>
       <span style={{ color: "var(--sub)", fontSize: "var(--fs-label)" }}>{fmtMoney(value, currency, na)}</span>
-    </div>
-  );
-}
-
-// "Sectores" refinement (2026-11): a contributor row has NO dollar value
-// in the backend contract (`contributors[].contribution_pct_points` is
-// the only figure available) — only a percentage-points share of the
-// whole verified portfolio, so this renders a bar without the
-// `fmtMoney` line SingleBar always shows. Never fabricates a dollar
-// amount to fill that gap.
-function ContributionBar({ ticker, name, pctPoints }: { ticker: string; name?: string | null; pctPoints: number }) {
-  const widthPct = Math.max(2, pctPoints);
-  return (
-    <div className="py-2.5 border-b last:border-0" style={{ borderColor: "var(--border)" }}>
-      <div className="flex items-baseline justify-between gap-2 mb-1">
-        <span className="flex items-center gap-1.5 min-w-0">
-          <StockAvatar ticker={ticker} size="sm" />
-          <span className="font-semibold min-w-0 truncate" style={{ color: "var(--text)", fontSize: "var(--fs-body-sm)" }}>{name || ticker}</span>
-        </span>
-        <span className="font-bold shrink-0" style={{ color: "var(--text)", fontSize: "var(--fs-body-sm)" }}>{pctPoints.toFixed(1)}pp</span>
-      </div>
-      <div className="w-full h-[7px] rounded-full overflow-hidden" style={{ background: "var(--raised)" }}>
-        <div className="h-full rounded-full" style={{ width: `${widthPct}%`, background: GOLD }} />
-      </div>
-    </div>
-  );
-}
-
-// Diego, 2026-11 (Fase 4D, point 3): a segmented bar — not a pie/ring —
-// for the one composition split (acciones vs. ETFs) worth visualizing
-// as "composición", reusing composition.equity_pct/etf_pct verbatim,
-// never recomputed here.
-function SegmentedBar({ equityPct, etfPct, equityValue, etfValue, currency, na, t }: {
-  equityPct: number | null; etfPct: number | null; equityValue: number; etfValue: number; currency: string; na: string; t: TFunction;
-}) {
-  const ep = equityPct ?? 0;
-  const tp = etfPct ?? 0;
-  return (
-    <div className="mb-3">
-      <div className="w-full h-[10px] rounded-full overflow-hidden flex" style={{ background: "var(--raised)" }}>
-        {ep > 0 && <div style={{ width: `${ep}%`, background: GOLD }} />}
-        {tp > 0 && <div style={{ width: `${tp}%`, background: "var(--muted)" }} />}
-      </div>
-      <div className="flex flex-wrap justify-between gap-2 mt-1.5" style={{ color: "var(--sub)", fontSize: "var(--fs-label)" }}>
-        <span>{t("portfolio.distribution.positions.equityLabel")}: {fmtPct(equityPct, na)} · {fmtMoney(equityValue, currency, na)}</span>
-        <span>{t("portfolio.distribution.positions.etfLabel")}: {fmtPct(etfPct, na)} · {fmtMoney(etfValue, currency, na)}</span>
-      </div>
     </div>
   );
 }
@@ -429,15 +383,7 @@ function UnderstandView({
   currency: string; na: string; t: TFunction; lang: "es" | "en"; router: ReturnType<typeof useRouter>;
   primaryInsight: Insight | null; onBack: () => void;
 }) {
-  const { composition, sector_exposure, geographic_exposure, unverifiable_positions } = data;
-  const positionsSorted = [...data.positions].sort((a, b) => (b.weight_pct ?? -1) - (a.weight_pct ?? -1));
-  // Diego, 2026-11 (segunda pasada): ordenadas de mayor a menor para que
-  // el país protagonista sea siempre la primera fila visible — ya no
-  // hace falta una frase de resumen aparte que repita el mismo dato.
-  const equityCountries = geographic_exposure.by_country.filter((r) => r.methodology === "equity_domicile").sort((a, b) => b.value - a.value);
-  const etfCountries = geographic_exposure.by_country.filter((r) => r.methodology === "etf_underlying").sort((a, b) => b.value - a.value);
-  const topSector = sector_exposure.by_sector[0] ?? null;
-  const otherSectors = sector_exposure.by_sector.slice(1);
+  const { sector_exposure, geographic_exposure, unverifiable_positions } = data;
 
   return (
     <div>
@@ -445,235 +391,47 @@ function UnderstandView({
       <p className="font-extrabold tracking-tight mb-3" style={{ color: "var(--text)", fontSize: "var(--fs-h2)" }}>{t("portfolio.distribution.understand.exploreTitle")}</p>
       <DimensionSelector dimension={dimension} onChange={onDimensionChange} t={t} />
 
-      {dimension === "posiciones" && (() => {
-        // Diego, 2026-11 (segunda pasada de simplificación): la lista
-        // completa sube mucho más arriba (acceso inmediato, como pide el
-        // rediseño) y se consolida a UNA sola observación educativa sobre
-        // concentración — la de la posición más grande. El titular +
-        // detalle de "top-2 combinado" se eliminó del render porque
-        // repetía la misma idea de concentración dos veces seguidas; la
-        // función que lo calcula (`buildPositionsSummary`) se conserva tal
-        // cual para el caso de una sola posición, donde sigue siendo la
-        // única fuente de ese mensaje.
-        const positionsSummary = buildPositionsSummary(data.positions, lang);
-        const verifiablePositions = positionsSorted.filter((p) => p.verifiable);
-        const singlePositionCase = verifiablePositions.length <= 1;
-        return (
-          <GlowCard>
-            <div className="flex items-center gap-2.5 mb-1">
-              <IconSquare color={GOLD} size={30}><Layers className="w-3.5 h-3.5" style={{ color: GOLD }} /></IconSquare>
-              <span className="font-extrabold tracking-tight" style={{ color: "var(--text)", fontSize: "var(--fs-h2)" }}>{t("portfolio.distribution.positions.title")}</span>
-            </div>
-            <p className="mb-3" style={{ color: "var(--sub)", fontSize: "var(--fs-body-sm)" }}>{t("portfolio.distribution.positions.subtitle")}</p>
+      {dimension === "posiciones" && (
+        <GlowCard>
+          <PositionsView
+            positions={data.positions}
+            topPositions={data.concentration.top_positions}
+            largestPct={data.concentration.largest_single_position_pct}
+            totalValue={data.valuation.total_value_verified}
+            positionCount={data.valuation.position_count}
+            currency={currency}
+            na={na}
+            t={t}
+          />
+        </GlowCard>
+      )}
 
-            {/* Una sola observación educativa sobre concentración. Caso
-                de una sola posición: el hecho ya lo dice todo (100%), sin
-                repetir la misma idea dos veces. */}
-            {singlePositionCase && positionsSummary.concentrationHeadline && (
-              <p className="mb-3" style={{ color: "var(--text)", fontSize: "var(--fs-body)" }}>{positionsSummary.concentrationHeadline}</p>
-            )}
-            {!singlePositionCase && positionsSummary.largestHeadline && (
-              <RaisedTile className="mb-3">
-                <div className="flex items-start gap-2.5">
-                  {positionsSummary.largestTicker && <StockAvatar ticker={positionsSummary.largestTicker} size="sm" />}
-                  <div className="min-w-0">
-                    <p className="font-semibold" style={{ color: "var(--text)", fontSize: "var(--fs-body)" }}>{positionsSummary.largestHeadline}</p>
-                    <p className="mt-0.5" style={{ color: "var(--sub)", fontSize: "var(--fs-body-sm)" }}>
-                      {positionsSummary.largestDetail} {positionsSummary.largestConsequence}
-                    </p>
-                  </div>
-                </div>
-              </RaisedTile>
-            )}
-
-            {/* Lista completa — acceso inmediato, nunca oculta una
-                posición (tenga o no precio verificable se ve en el
-                desglose expandible al final de la pantalla). */}
-            {verifiablePositions.length > 0 && (
-              <div className="mb-4">
-                <p className="font-black uppercase tracking-wide mb-1.5" style={{ color: "var(--sub)", fontSize: "var(--fs-label)" }}>
-                  {t("portfolio.distribution.positions.allPositionsTitle")}
-                </p>
-                {verifiablePositions.map((p) => (
-                  <button key={p.ticker} onClick={() => router.push(`/stock/${p.ticker}`)} className="w-full text-left">
-                    <SingleBar label={p.name || p.ticker} pct={p.weight_pct} value={p.market_value ?? 0} currency={currency} na={na} avatarTicker={p.ticker} />
-                  </button>
-                ))}
-              </div>
-            )}
-
-            {/* Desglose acciones/ETFs — se conserva, ahora como contexto
-                secundario después de la lista principal. */}
-            <SegmentedBar
-              equityPct={composition.equity_pct} etfPct={composition.etf_pct}
-              equityValue={composition.equity_value} etfValue={composition.etf_value}
-              currency={currency} na={na} t={t}
-            />
-            {composition.equity_pct !== null && composition.etf_pct !== null && (
-              <p className="mb-3" style={{ color: "var(--text)", fontSize: "var(--fs-body-sm)" }}>
-                {t("portfolio.distribution.positions.compositionNote", {
-                  etf: Math.round(composition.etf_pct), equity: Math.round(composition.equity_pct),
-                })}
-              </p>
-            )}
-
-            {composition.unknown_asset_value_cost_basis > 0 && (
-              <p className="mb-3 flex items-start gap-1.5" style={{ color: "var(--sub)", fontSize: "var(--fs-body-sm)" }}>
-                <Info className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-                {t("portfolio.distribution.positions.unknownAssetNote", { amount: fmtMoney(composition.unknown_asset_value_cost_basis, currency, na) })}
-              </p>
-            )}
-
-            {/* Puente hacia la siguiente dimensión. */}
-            <button
-              onClick={() => onDimensionChange("sectores")}
-              className="w-full flex items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 mt-4 text-left"
-              style={{ background: "var(--raised)", border: "1px solid var(--border)" }}
-            >
-              <span className="font-semibold" style={{ color: "var(--text)", fontSize: "var(--fs-body-sm)" }}>{t("portfolio.distribution.positions.bridgeToSectors")}</span>
-              <span className="flex items-center gap-1 font-bold shrink-0" style={{ color: GOLD, fontSize: "var(--fs-body-sm)" }}>
-                {t("portfolio.distribution.positions.bridgeToSectorsCta")}
-                <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-            </button>
-          </GlowCard>
-        );
-      })()}
-
-      {dimension === "sectores" && (() => {
-        // "Sectores" refinement (2026-11): "Conclusión → Explicación →
-        // Evidencia → Exploración." The contributor breakdown is ONLY
-        // ever shown when the backend itself produced a `dominant_sector`
-        // insight (its own >=30% threshold + verified contributors) —
-        // looked up independently of Resumen's own priority pick, since
-        // this view is specifically about sectors and shouldn't depend on
-        // which category happened to win there. When that insight isn't
-        // present, we show an honest "no breakdown available" message
-        // instead of inferring one.
-        const sectorInsight = data.insights.find((i) => i.category === "dominant_sector") ?? null;
-        const contributors = (sectorInsight?.supporting_data.contributors as SectorContributor[] | undefined) ?? [];
-        const contributorsExplanation = topSector ? describeContributorsExplanation(topSector.sector, contributors, data.positions, lang) : null;
-
-        return (
-          <GlowCard>
-            <div className="flex items-center gap-2.5 mb-1">
-              <IconSquare color={GOLD} size={30}><PieChart className="w-3.5 h-3.5" style={{ color: GOLD }} /></IconSquare>
-              <span className="font-extrabold tracking-tight" style={{ color: "var(--text)", fontSize: "var(--fs-h2)" }}>{t("portfolio.distribution.sectors.title")}</span>
-            </div>
-            <p className="mb-3" style={{ color: "var(--sub)", fontSize: "var(--fs-body-sm)" }}>{t("portfolio.distribution.sectors.subtitle")}</p>
-
-            {topSector ? (
-              <>
-                {topSector.pct_of_verified_total !== null ? (
-                  <>
-                    {/* Diego, 2026-11 (segunda pasada): una sola cifra
-                        protagonista ("35.2% Tecnología"), no tres
-                        repeticiones del mismo número (titular + barra +
-                        "de cada $100"). `describeSectorHeadline`/
-                        `describeSectorShare` ya no se usan aquí — la
-                        barra de abajo es la única evidencia visual del
-                        número, y la consecuencia es la única frase. */}
-                    <p className="font-extrabold leading-snug mb-2" style={{ color: "var(--text)", fontSize: "var(--fs-metric)" }}>
-                      {topSector.pct_of_verified_total.toFixed(1)}% {topSector.sector}
-                    </p>
-                    <SingleBar label={topSector.sector} pct={topSector.pct_of_verified_total} value={topSector.value} currency={currency} na={na} />
-                    {/* Consecuencia educativa — ambas direcciones, nunca
-                        una predicción, máximo 1-2 frases (Diego, 2026-11). */}
-                    <p className="leading-relaxed mt-2 mb-3" style={{ color: "var(--sub)", fontSize: "var(--fs-body)" }}>
-                      {describeSectorConsequence(topSector.sector, lang)}
-                    </p>
-
-                    {/* "Mostrar de dónde proviene esa exposición" — el
-                        cambio más importante de este refinamiento. Nunca
-                        infiere holdings de un ETF ni asume qué posiciones
-                        contribuyen cuando el backend no lo calculó. */}
-                    {contributors.length > 0 ? (
-                      <div className="mb-3">
-                        <p className="font-bold mb-2" style={{ color: "var(--text)", fontSize: "var(--fs-body-sm)" }}>
-                          {t("portfolio.distribution.sectors.contributorsTitle", { sector: topSector.sector })}
-                        </p>
-                        {contributors.map((c) => (
-                          <ContributionBar key={c.ticker} ticker={c.ticker} name={c.name} pctPoints={c.contribution_pct_points} />
-                        ))}
-                        <p className="mt-1.5" style={{ color: "var(--sub)", fontSize: "var(--fs-label)" }}>{t("portfolio.distribution.sectors.contributorsClarification")}</p>
-                        {contributorsExplanation && (
-                          <p className="mt-2 leading-relaxed" style={{ color: "var(--text)", fontSize: "var(--fs-body-sm)" }}>{contributorsExplanation}</p>
-                        )}
-                      </div>
-                    ) : (
-                      <p className="mb-3 flex items-start gap-1.5" style={{ color: "var(--sub)", fontSize: "var(--fs-body-sm)" }}>
-                        <Info className="w-3.5 h-3.5 shrink-0 mt-0.5" />{t("portfolio.distribution.sectors.contributorsUnavailable")}
-                      </p>
-                    )}
-                  </>
-                ) : (
-                  <p className="mb-3" style={{ color: "var(--sub)", fontSize: "var(--fs-body-sm)" }}>{t("portfolio.distribution.sectors.noDominantSector")}</p>
-                )}
-
-                <div className="mt-2">
-                  <ExpandableSection title={t("portfolio.distribution.sectors.seeAllSectors")}>
-                    {/* La cobertura/denominador ahora vive aquí, no
-                        siempre visible — sigue siendo accesible, nunca
-                        ocultada. */}
-                    <p style={{ color: "var(--sub)", fontSize: "var(--fs-label)" }}>
-                      {t("portfolio.distribution.sectors.verifiedUniverseNote", { pct: fmtPct(sector_exposure.coverage_pct, na) })}
-                    </p>
-                    {/* Nunca truncar — un sector pequeño debe seguir
-                        visible aquí (Fase 4D/4E: "nunca ocultar el
-                        porcentaje de sectores pequeños si el usuario
-                        decide consultar el detalle completo"). */}
-                    {otherSectors.map((row) => (
-                      <SingleBar key={row.sector} label={row.sector} pct={row.pct_of_verified_total} value={row.value} currency={currency} na={na} />
-                    ))}
-                  </ExpandableSection>
-                </div>
-              </>
-            ) : (
-              <p style={{ color: "var(--sub)", fontSize: "var(--fs-body)" }}>{t("portfolio.distribution.sectors.empty")}</p>
-            )}
-          </GlowCard>
-        );
-      })()}
+      {dimension === "sectores" && (
+        <GlowCard>
+          <SectorsView
+            bySector={sector_exposure.by_sector}
+            coveragePct={sector_exposure.coverage_pct}
+            positions={data.positions}
+            insights={data.insights}
+            currency={currency}
+            na={na}
+            t={t}
+            lang={lang}
+          />
+        </GlowCard>
+      )}
 
       {dimension === "geografia" && (
         <GlowCard>
-          <div className="flex items-center gap-2.5 mb-3">
-            <IconSquare color={GOLD} size={30}><Globe2 className="w-3.5 h-3.5" style={{ color: GOLD }} /></IconSquare>
-            <span className="font-extrabold tracking-tight" style={{ color: "var(--text)", fontSize: "var(--fs-h2)" }}>{t("portfolio.distribution.geography.title")}</span>
-          </div>
-          {/* Diego, 2026-11 (rediseño): la etiqueta de sección ahora es
-              corta ("etfUnderlyingLabel"/"equityDomicileLabel") — la
-              explicación metodológica completa vive en el toggle de
-              abajo, nunca repetida cada vez que se abre esta pantalla. */}
-          <p className="font-black uppercase tracking-wide mb-1.5" style={{ color: "var(--sub)", fontSize: "var(--fs-label)" }}>
-            {t("portfolio.distribution.geography.etfUnderlyingLabel")} · {fmtPct(geographic_exposure.etf_underlying_coverage_pct, na)}
-          </p>
-          {etfCountries.length === 0 ? (
-            <p className="mb-3" style={{ color: "var(--sub)", fontSize: "var(--fs-body-sm)" }}>{t("portfolio.distribution.geography.empty")}</p>
-          ) : etfCountries.map((row) => (
-            <SingleBar key={`etf-${row.country}`} label={row.country} pct={row.pct_of_asset_class_value} value={row.value} currency={currency} na={na} />
-          ))}
-
-          <p className="font-black uppercase tracking-wide mb-1.5 mt-4" style={{ color: "var(--sub)", fontSize: "var(--fs-label)" }}>
-            {t("portfolio.distribution.geography.equityDomicileLabel")} · {fmtPct(geographic_exposure.equity_domicile_coverage_pct, na)}
-          </p>
-          {equityCountries.length === 0 ? (
-            <p style={{ color: "var(--sub)", fontSize: "var(--fs-body-sm)" }}>{t("portfolio.distribution.geography.empty")}</p>
-          ) : equityCountries.map((row) => (
-            <SingleBar key={`eq-${row.country}`} label={row.country} pct={row.pct_of_asset_class_value} value={row.value} currency={currency} na={na} />
-          ))}
-          {geographic_exposure.etf_non_applicable_value > 0 && (
-            <p className="mt-3 flex items-start gap-1.5" style={{ color: "var(--sub)", fontSize: "var(--fs-body-sm)" }}>
-              <Info className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-              {t("portfolio.distribution.geography.nonApplicableNote", { amount: fmtMoney(geographic_exposure.etf_non_applicable_value, currency, na) })}
-            </p>
-          )}
-
-          <div className="mt-4">
-            <ExpandableSection title={t("portfolio.distribution.geography.whatThisMeansToggle")}>
-              <p className="leading-relaxed" style={{ color: "var(--sub)", fontSize: "var(--fs-body-sm)" }}>{t("portfolio.distribution.geography.methodologyNote")}</p>
-            </ExpandableSection>
-          </div>
+          <GeographyView
+            byCountry={geographic_exposure.by_country}
+            etfCoveragePct={geographic_exposure.etf_underlying_coverage_pct}
+            equityCoveragePct={geographic_exposure.equity_domicile_coverage_pct}
+            nonApplicableValue={geographic_exposure.etf_non_applicable_value}
+            currency={currency}
+            na={na}
+            t={t}
+          />
         </GlowCard>
       )}
 
