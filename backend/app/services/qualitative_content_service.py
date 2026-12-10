@@ -9,11 +9,16 @@ snapshot) and fixed by carrying the prior value forward — editorial
 content avoids that risk entirely by living somewhere a recompute never
 writes to.
 
-Three surfaces:
+Four surfaces:
   - get_published_qualitative_content(ticker): public read, published+
     current only, never raises — a failure here must never block the
     financial ficha from serving (same resilience discipline as the
     CHTR Supabase-retry fix and the snapshot-first fix).
+  - get_published_instrument_catalog(): public read, the dynamic list of
+    EVERY ticker currently qualifying (published + current + non-empty
+    business_model_summary) — the live replacement for Web's manually-
+    maintained radarConfirmedPublishedTickers.ts snapshot (2026-12-05
+    Radar Mobile parity audit). Never raises.
   - create_draft / mark_reviewed / publish_version: the internal write
     flow, gated by an explicit human actor at every status transition —
     an AI-tagged draft (updated_by starting with "ai_draft:") can never
@@ -394,6 +399,64 @@ async def get_published_qualitative_content(ticker: str) -> dict | None:
     except Exception as exc:
         logger.warning("get_published_qualitative_content(%s) failed, degrading to no content: %s", ticker, exc)
         return None
+
+
+# GOOG never gets its own row in company_qualitative_content — it reads
+# GOOGL's real published row by design (same issuer, same business/
+# leadership/industry/risk research; Diego: "no dupliques artificialmente
+# el análisis de Alphabet" — see qualitativeContentApi.get on the web
+# side and frontend/web/src/lib/radarCompanyCatalog.ts's
+# ALPHABET_ISSUER_TICKERS for the existing, already-shipped frontend
+# version of this exact rule). A table-driven catalog query alone would
+# therefore silently miss GOOG even though it genuinely qualifies — this
+# is the one concrete, already-documented exception ported here, not a
+# new guess. No other ticker has this shape today.
+_ALPHABET_ISSUER_KEY = "ALPHABET"
+_ALPHABET_CONTENT_ROW_TICKER = "GOOGL"
+_ALPHABET_ALIAS_TICKER = "GOOG"
+
+
+async def get_published_instrument_catalog() -> list[dict]:
+    """Public read: the dynamic catalog of every ticker that currently
+    qualifies for the Radar journey — published + current + a non-empty
+    (post-trim) business_model_summary. Returns ONLY public metadata
+    (ticker + issuer_key where a real, already-documented grouping
+    exists) — never editorial content, never internal review fields.
+    Deterministic order (sorted by ticker), de-duplicated. Never raises:
+    a Supabase failure degrades to an empty list, same resilience
+    discipline as get_published_qualitative_content — callers must treat
+    an empty result as "try again", never as "nothing is published"."""
+    try:
+        db = get_supabase()
+        result = await run_query(
+            db.table("company_qualitative_content")
+            .select("ticker,business_model_summary")
+            .eq("review_status", "published")
+            .eq("is_current", True)
+        )
+        rows = result.data or []
+    except Exception as exc:
+        logger.warning("get_published_instrument_catalog failed, degrading to empty: %s", exc)
+        return []
+
+    tickers: set[str] = set()
+    for row in rows:
+        ticker = normalize_ticker_symbol((row.get("ticker") or "").strip())
+        summary = (row.get("business_model_summary") or "").strip()
+        if not ticker or not summary:
+            continue
+        tickers.add(ticker)
+
+    issuer_key_by_ticker: dict[str, str] = {}
+    if _ALPHABET_CONTENT_ROW_TICKER in tickers:
+        issuer_key_by_ticker[_ALPHABET_CONTENT_ROW_TICKER] = _ALPHABET_ISSUER_KEY
+        tickers.add(_ALPHABET_ALIAS_TICKER)
+        issuer_key_by_ticker[_ALPHABET_ALIAS_TICKER] = _ALPHABET_ISSUER_KEY
+
+    return [
+        {"ticker": t, "issuer_key": issuer_key_by_ticker.get(t)}
+        for t in sorted(tickers)
+    ]
 
 
 async def get_latest_version_for_admin(ticker: str) -> dict | None:
