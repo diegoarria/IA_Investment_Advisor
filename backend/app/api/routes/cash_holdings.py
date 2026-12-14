@@ -194,14 +194,22 @@ async def cash_and_dividends_summary(user_id: str = Depends(get_current_user_id)
     own hardcoded table. Each holding now carries `amount_usd` (live FX);
     clients show a holding in its own currency when it matches the display
     currency, otherwise amount_usd × the display currency's rate."""
-    import asyncio
-    cash_res, div_res = await asyncio.gather(
-        run_query_verified_nonempty(
-            lambda db: db.table("cash_holdings").select("*").eq("user_id", user_id).order("created_at")
-        ),
-        run_query_verified_nonempty(
-            lambda db: db.table("dividend_income").select("amount,currency").eq("user_id", user_id)
-        ),
+    # Reverted to sequential awaits 2026-12-14 (live incident, same root
+    # cause as app/api/routes/sync.py's own revert that same day): this
+    # asyncio.gather — pre-existing, dated 2026-10-02 — runs 2 reads
+    # concurrently via run_query_verified_nonempty's asyncio.to_thread,
+    # the same pattern confirmed live (Railway logs) to cause
+    # postgrest-py/httpx thread-safety errors ("Missing response"/
+    # PGRST003 connection-pool timeouts) against the shared Supabase
+    # client under production load, on a high-traffic endpoint (every
+    # Inicio/Patrimonio/Portafolio screen reads this). Sequential is
+    # slower but correct until a genuinely concurrency-safe approach is
+    # designed and verified under real load.
+    cash_res = await run_query_verified_nonempty(
+        lambda db: db.table("cash_holdings").select("*").eq("user_id", user_id).order("created_at")
+    )
+    div_res = await run_query_verified_nonempty(
+        lambda db: db.table("dividend_income").select("amount,currency").eq("user_id", user_id)
     )
     holdings = await _with_usd(list(cash_res.data or []))
     div_rows = div_res.data or []
