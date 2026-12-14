@@ -50,9 +50,13 @@ export default function QuizModal({ visible, topicId, topicTitle, topicEmoji, on
     else { setIdx(i => i + 1); setSelected(null); setAnswered(false); }
   }
 
-  if (!visible || questions.length === 0) return null;
-
-  const q = questions[idx];
+  // Never conditionally unmount <Modal> itself (e.g. `if (!visible) return
+  // null` around this whole tree) — RN's native Modal presentation doesn't
+  // get a chance to dismiss cleanly when its React component is yanked out
+  // mid-transition, leaving an invisible native modal still intercepting
+  // every touch. <Modal visible={visible}> below owns its own exit instead.
+  const hasQuestions = questions.length > 0;
+  const q = hasQuestions ? questions[idx] : undefined;
   const passed = score >= passing;
 
   // Redesign 2026-09-27 (corporate, formal): icon header + segmented
@@ -162,7 +166,7 @@ export default function QuizModal({ visible, topicId, topicTitle, topicEmoji, on
                 </>
               )}
             </ScrollView>
-          ) : (
+          ) : hasQuestions && q ? (
             <ScrollView contentContainerStyle={{ padding: 20 }}>
               <Text style={[st.question, { color: colors.text }]}>{q.q}</Text>
 
@@ -202,7 +206,7 @@ export default function QuizModal({ visible, topicId, topicTitle, topicEmoji, on
                 </TouchableOpacity>
               )}
             </ScrollView>
-          )}
+          ) : null}
         </View>
       </View>
     </Modal>

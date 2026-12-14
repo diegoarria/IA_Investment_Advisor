@@ -14,6 +14,7 @@ import { usePortfolioStore } from "../../src/lib/portfolioStore";
 import { useSubscriptionStore, hasPremiumAccess } from "../../src/lib/subscriptionStore";
 import PaywallModal from "../../src/components/PaywallModal";
 import { isSafeHttpUrl } from "../../src/lib/urlSafety";
+import { navigateForNotificationData } from "../../src/lib/notificationNav";
 
 type IoniconName = React.ComponentProps<typeof Ionicons>["name"];
 
@@ -24,6 +25,7 @@ interface Notification {
   message: string;
   read: boolean;
   created_at: string;
+  data?: Record<string, unknown>;
 }
 
 interface PriceData {
@@ -158,7 +160,12 @@ export default function NotificationsScreen() {
       setPortPrices(result);
     } catch {}
     setPortPricesLoading(false);
-  }, [positions.length]);
+    // Depends on the actual ticker set, not just its length — a same-count
+    // swap (sell one, buy a different one the same day) didn't recreate
+    // this memoized callback before, so it kept fetching the old tickers
+    // until something else changed `positions.length`.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [positions.map((p) => p.ticker).join(",")]);
 
   const loadGeneralNews = useCallback(async () => {
     setGeneralNewsLoading(true); setGeneralNewsError(false);
@@ -181,7 +188,8 @@ export default function NotificationsScreen() {
       setNewsError(true);
     }
     setNewsLoading(false);
-  }, [positions.length]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [positions.map((p) => p.ticker).join(",")]);
 
   useEffect(() => { loadNotifications(); loadGeneralNews(); }, []);
 
@@ -193,15 +201,25 @@ export default function NotificationsScreen() {
   }, [loadPortfolioNews, loadPortfolioPrices]));
 
   const handleMarkRead = async (id: string) => {
-    await notificationsApi.markRead(id);
-    setNotifications((prev) => prev.map((n) => n.id === id ? { ...n, read: true } : n));
-    setUnread((c) => Math.max(0, c - 1));
+    try {
+      await notificationsApi.markRead(id);
+      setNotifications((prev) => prev.map((n) => n.id === id ? { ...n, read: true } : n));
+      setUnread((c) => Math.max(0, c - 1));
+    } catch {
+      // A network failure here previously threw before any state update
+      // ran, leaving the unread badge/dot stuck with no feedback and no
+      // retry — tapping again just repeats the same failed request instead
+      // of looking broken, which is an acceptable degrade for a non-critical
+      // read-receipt.
+    }
   };
 
   const handleMarkAllRead = async () => {
-    await notificationsApi.markAllRead();
-    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
-    setUnread(0);
+    try {
+      await notificationsApi.markAllRead();
+      setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
+      setUnread(0);
+    } catch {}
   };
 
   const openAlertContext = async (ticker: string, change_pct: number) => {
@@ -211,7 +229,12 @@ export default function NotificationsScreen() {
     try {
       const res = await marketApi.alertContext(ticker, change_pct);
       setAlertInsight(res.data.insight);
-    } catch {}
+    } catch {
+      // Previously left alertInsight null forever with no distinction
+      // between "still loading" and "failed" — the modal rendered an
+      // empty body with no way to know it broke or to retry.
+      setAlertInsight(t("notifications.alertContextError"));
+    }
     setAlertLoading(false);
   };
 
@@ -243,7 +266,14 @@ export default function NotificationsScreen() {
   const renderNotification = ({ item }: { item: Notification }) => (
     <TouchableOpacity
       style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }, !item.read && styles.cardUnread]}
-      onPress={() => !item.read && handleMarkRead(item.id)}
+      onPress={() => {
+        // Previously only marked read — tapping an earnings_event or
+        // market_move notification (both carry a real `screen`/`ticker` in
+        // `data`, see notification_service.py) did nothing at all once
+        // already read: no navigation, no feedback.
+        if (!item.read) handleMarkRead(item.id);
+        navigateForNotificationData(item.data);
+      }}
       activeOpacity={0.75}
     >
       <View style={styles.cardRow}>

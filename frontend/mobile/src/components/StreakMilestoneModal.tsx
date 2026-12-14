@@ -38,50 +38,57 @@ export default function StreakMilestoneModal({ milestone, onClaim, claiming, suc
     return () => loop.stop();
   }, [milestone]);
 
-  if (!milestone) return null;
+  const isBig = milestone?.premiumBonus != null;
 
-  const isBig = milestone.premiumBonus != null;
-
+  // Never conditionally unmount <Modal> itself (e.g. `if (!milestone) return
+  // null` around this whole tree) — RN's native Modal presentation doesn't
+  // get a chance to dismiss cleanly when its React component is yanked out
+  // mid-transition, leaving an invisible native modal still intercepting
+  // every touch (same class of bug fixed in PhoneNumberPromptCard /
+  // TrialExpiredModal). Keep this always mounted and let
+  // <Modal visible={...}> own its own exit.
   return (
-    <Modal visible transparent animationType="none" onRequestClose={onClaim}>
+    <Modal visible={!!milestone} transparent animationType="none" onRequestClose={onClaim}>
       <View style={s.backdrop}>
-        <Animated.View style={[s.card, { backgroundColor: colors.card, borderColor: "rgba(245,158,11,0.4)", opacity, transform: [{ scale }] }]}>
+        {milestone && (
+          <Animated.View style={[s.card, { backgroundColor: colors.card, borderColor: "rgba(245,158,11,0.4)", opacity, transform: [{ scale }] }]}>
 
-          {/* Emoji pulse */}
-          <Animated.View style={{ transform: [{ scale: pulse }], marginBottom: 8 }}>
-            <Text style={s.emoji}>{milestone.emoji}</Text>
-          </Animated.View>
+            {/* Emoji pulse */}
+            <Animated.View style={{ transform: [{ scale: pulse }], marginBottom: 8 }}>
+              <Text style={s.emoji}>{milestone.emoji}</Text>
+            </Animated.View>
 
-          {/* Stars decoration */}
-          <Text style={s.stars}>✨ ✨ ✨</Text>
+            {/* Stars decoration */}
+            <Text style={s.stars}>✨ ✨ ✨</Text>
 
-          <Text style={[s.title, { color: colors.text }]}>{milestone.title}</Text>
-          <Text style={[s.days, { color: "#f59e0b" }]}>{t("streakMilestoneModal.daysStreak", { days: milestone.days })}</Text>
+            <Text style={[s.title, { color: colors.text }]}>{milestone.title}</Text>
+            <Text style={[s.days, { color: "#f59e0b" }]}>{t("streakMilestoneModal.daysStreak", { days: milestone.days })}</Text>
 
-          {/* Reward badge */}
-          <View style={[s.rewardBadge, { borderColor: isBig ? "rgba(245,158,11,0.5)" : "rgba(0,212,126,0.4)", backgroundColor: isBig ? "rgba(245,158,11,0.08)" : "rgba(0,212,126,0.08)" }]}>
-            <Text style={[s.rewardLabel, { color: isBig ? "#f59e0b" : "#00d47e" }]}>🎁 {milestone.reward}</Text>
-          </View>
-
-          <Text style={[s.description, { color: colors.textMuted }]}>{milestone.description}</Text>
-
-          {successMessage ? (
-            <View style={[s.btn, { backgroundColor: "rgba(0,212,126,0.15)", borderWidth: 1, borderColor: "rgba(0,212,126,0.4)" }]}>
-              <Text style={[s.btnText, { color: "#00d47e" }]}>{successMessage}</Text>
+            {/* Reward badge */}
+            <View style={[s.rewardBadge, { borderColor: isBig ? "rgba(245,158,11,0.5)" : "rgba(0,212,126,0.4)", backgroundColor: isBig ? "rgba(245,158,11,0.08)" : "rgba(0,212,126,0.08)" }]}>
+              <Text style={[s.rewardLabel, { color: isBig ? "#f59e0b" : "#00d47e" }]}>🎁 {milestone.reward}</Text>
             </View>
-          ) : (
-            <TouchableOpacity
-              onPress={onClaim}
-              disabled={claiming}
-              activeOpacity={0.85}
-              style={[s.btn, { backgroundColor: claiming ? "rgba(245,158,11,0.2)" : "#f59e0b" }]}
-            >
-              <Text style={[s.btnText, { color: claiming ? "rgba(255,255,255,0.4)" : "#000" }]}>
-                {claiming ? t("streakMilestoneModal.claiming") : t("streakMilestoneModal.claimReward")}
-              </Text>
-            </TouchableOpacity>
-          )}
-        </Animated.View>
+
+            <Text style={[s.description, { color: colors.textMuted }]}>{milestone.description}</Text>
+
+            {successMessage ? (
+              <View style={[s.btn, { backgroundColor: "rgba(0,212,126,0.15)", borderWidth: 1, borderColor: "rgba(0,212,126,0.4)" }]}>
+                <Text style={[s.btnText, { color: "#00d47e" }]}>{successMessage}</Text>
+              </View>
+            ) : (
+              <TouchableOpacity
+                onPress={onClaim}
+                disabled={claiming}
+                activeOpacity={0.85}
+                style={[s.btn, { backgroundColor: claiming ? "rgba(245,158,11,0.2)" : "#f59e0b" }]}
+              >
+                <Text style={[s.btnText, { color: claiming ? "rgba(255,255,255,0.4)" : "#000" }]}>
+                  {claiming ? t("streakMilestoneModal.claiming") : t("streakMilestoneModal.claimReward")}
+                </Text>
+              </TouchableOpacity>
+            )}
+          </Animated.View>
+        )}
       </View>
     </Modal>
   );

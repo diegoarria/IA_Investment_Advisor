@@ -53,6 +53,7 @@ export default function FinancialProfileScreen() {
   const [freedomTarget, setFreedomTarget] = useState("");
   const [goals, setGoals] = useState<Goal[]>([]);
   const [addingGoal, setAddingGoal] = useState(false);
+  const [savingGoal, setSavingGoal] = useState(false);
   const [goalType, setGoalType] = useState("freedom_number");
   const [goalAmount, setGoalAmount] = useState("");
 
@@ -79,14 +80,34 @@ export default function FinancialProfileScreen() {
     })();
   }, []);
 
+  // "120,000" (a very natural way to type net worth) silently became 120
+  // via a bare parseFloat (it stops at the comma); any non-numeric garbage
+  // became NaN, which JSON.stringify turns into null — silently clearing
+  // the field server-side instead of rejecting the input.
+  const parseMoney = (s: string): number | null => {
+    const n = parseFloat(s.replace(/,/g, ""));
+    return Number.isFinite(n) && n >= 0 ? n : null;
+  };
+
   const handleSave = async () => {
+    const netWorthNum = netWorth ? parseMoney(netWorth) : undefined;
+    const expensesNum = expenses ? parseMoney(expenses) : undefined;
+    const horizonNum = horizon ? parseMoney(horizon) : undefined;
+    const freedomTargetNum = freedomTarget ? parseMoney(freedomTarget) : undefined;
+    if (
+      (netWorth && netWorthNum === null) || (expenses && expensesNum === null) ||
+      (horizon && horizonNum === null) || (freedomTarget && freedomTargetNum === null)
+    ) {
+      Alert.alert(t("profileFinancial.error"), t("profileFinancial.saveFailed"));
+      return;
+    }
     setSaving(true);
     try {
       const fields: Record<string, unknown> = { currency, investing_style: style };
-      if (netWorth) fields.net_worth_usd = parseFloat(netWorth);
-      if (expenses) fields.monthly_expenses_usd = parseFloat(expenses);
-      if (horizon) fields.time_horizon_years = parseInt(horizon, 10);
-      if (freedomTarget) fields.financial_freedom_target_usd = parseFloat(freedomTarget);
+      if (netWorthNum != null) fields.net_worth_usd = netWorthNum;
+      if (expensesNum != null) fields.monthly_expenses_usd = expensesNum;
+      if (horizonNum != null) fields.time_horizon_years = Math.round(horizonNum);
+      if (freedomTargetNum != null) fields.financial_freedom_target_usd = freedomTargetNum;
       await financialProfileApi.update(fields);
       Alert.alert(t("profileFinancial.saved"), t("profileFinancial.savedBody"));
     } catch (e: any) {
@@ -97,18 +118,26 @@ export default function FinancialProfileScreen() {
   };
 
   const handleAddGoal = async () => {
-    if (!goalAmount) return;
+    if (!goalAmount || savingGoal) return;
+    const amount = parseMoney(goalAmount);
+    if (amount === null) {
+      Alert.alert(t("profileFinancial.error"), t("profileFinancial.addGoalFailed"));
+      return;
+    }
+    setSavingGoal(true);
     try {
       const res = await financialProfileApi.addGoal({
         goal_type: goalType,
-        target_usd: parseFloat(goalAmount),
+        target_usd: amount,
         is_primary: goals.length === 0,
       });
-      setGoals((g) => [...g, { id: res.data.id, goal_type: goalType, target_usd: parseFloat(goalAmount), is_primary: g.length === 0 }]);
+      setGoals((g) => [...g, { id: res.data.id, goal_type: goalType, target_usd: amount, is_primary: g.length === 0 }]);
       setGoalAmount("");
       setAddingGoal(false);
     } catch (e: any) {
       Alert.alert(t("profileFinancial.error"), t("profileFinancial.addGoalFailed"));
+    } finally {
+      setSavingGoal(false);
     }
   };
 
@@ -238,7 +267,7 @@ export default function FinancialProfileScreen() {
               value={goalAmount} onChangeText={setGoalAmount} keyboardType="numeric"
               placeholder={t("profileFinancial.targetAmountPlaceholder")} placeholderTextColor={colors.placeholder}
             />
-            <TouchableOpacity style={[st.saveBtn, { backgroundColor: colors.accent, marginTop: 10 }]} onPress={handleAddGoal}>
+            <TouchableOpacity style={[st.saveBtn, { backgroundColor: colors.accent, marginTop: 10, opacity: savingGoal ? 0.6 : 1 }]} onPress={handleAddGoal} disabled={savingGoal}>
               <Text style={st.saveBtnText}>{t("profileFinancial.addGoal")}</Text>
             </TouchableOpacity>
           </View>

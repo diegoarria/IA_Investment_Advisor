@@ -279,7 +279,7 @@ function MobileHeader({ title }: { title: string }) {
               <Image source={{ uri: profile.avatarUri }} style={headerStyles.avatarImg} />
             ) : (
               <Text style={[headerStyles.avatarText, { color: riskColor }]}>
-                {profile.name.charAt(0).toUpperCase()}
+                {(profile.name ?? "U").charAt(0).toUpperCase()}
               </Text>
             )}
           </TouchableOpacity>

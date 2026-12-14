@@ -1190,7 +1190,10 @@ export default function PortfolioScreen() {
   // ticker's real return for that period; this just wires it to the row.
   const getPeriodGainLoss = useCallback((ticker: string, currentVal: number | null, investedVal: number | null) => {
     const bd = selectedPeriod !== "since_purchase" ? periodReturns[selectedPeriod]?.breakdown?.[ticker] : undefined;
-    if (bd != null && currentVal != null) {
+    // bd === -100 (a ticker reported as a total loss for that period) makes
+    // `1 + bd/100` zero, so startVal/diff below divide to Infinity/-Infinity
+    // instead of a real dollar amount.
+    if (bd != null && bd > -100 && currentVal != null) {
       const startVal = currentVal / (1 + bd / 100);
       return { pct: bd, diff: currentVal - startVal };
     }
@@ -1599,11 +1602,19 @@ export default function PortfolioScreen() {
   const confirmEditSave = (shares: number) => {
     if (!editingPos) return;
     const enteredPrice = parseFloat(editingPos.avgPrice);
+    // Garbled/empty/negative input here used to coerce silently to 0 and
+    // get saved — permanently zeroing the position's real cost basis (its
+    // return % then just shows "—" with no indication anything went
+    // wrong). The shares field already blocks on invalid input elsewhere
+    // in this modal; the price field must too.
+    if (isNaN(enteredPrice) || enteredPrice <= 0) {
+      Alert.alert(t("portfolio.form.incompleteFields"));
+      return;
+    }
     // avgPrice always stored in USD
-    const avgPriceUSD = isNaN(enteredPrice) ? 0
-      : portfolioCurrency === "USD" ? enteredPrice
+    const avgPriceUSD = portfolioCurrency === "USD" ? enteredPrice
       : parseFloat((enteredPrice / fxRate).toFixed(6));
-    const displayPrice = isNaN(enteredPrice) ? "0" : enteredPrice.toString();
+    const displayPrice = enteredPrice.toString();
     const soldShares = editingPos.originalShares - shares;
     const saleSuffix = editSaleChoice === "sale" ? ` · ${t("portfolio.editSave.soldSuffix", { shares: soldShares.toLocaleString(), price: `${currencySymbol}${editSalePrice}` })}` : "";
     Alert.alert(
@@ -1648,7 +1659,11 @@ export default function PortfolioScreen() {
     const ticker = form.ticker.trim().toUpperCase();
     const amount = parseLocaleNumber(form.amount);
     const enteredPrice = parseLocaleNumber(form.avgPrice);
-    if (!ticker || !amount || !enteredPrice) { Alert.alert(t("portfolio.form.incompleteFields")); return; }
+    // `!amount`/`!enteredPrice` only reject 0/NaN/empty — a negative value
+    // like "-100" is truthy in JS and silently produced a negative share
+    // count written straight into the store (and synced to the server),
+    // corrupting totals/weighting with no way to notice it happened.
+    if (!ticker || !amount || !enteredPrice || amount < 0 || enteredPrice <= 0) { Alert.alert(t("portfolio.form.incompleteFields")); return; }
     if (!isPremiumAccess && positions.length >= FREE_POSITION_LIMIT) { setPaywallOpen(true); return; }
     const shares = parseFloat((amount / enteredPrice).toFixed(6));
     // avgPrice always stored in USD
@@ -1672,7 +1687,7 @@ export default function PortfolioScreen() {
   const handleAddLot = async (ticker: string) => {
     const amount = parseLocaleNumber(lotForm.amount);
     const enteredPrice = parseLocaleNumber(lotForm.avgPrice);
-    if (!amount || !enteredPrice) { Alert.alert(t("portfolio.form.incompleteFields")); return; }
+    if (!amount || !enteredPrice || amount < 0 || enteredPrice <= 0) { Alert.alert(t("portfolio.form.incompleteFields")); return; }
     if (!isPremiumAccess && positions.length >= FREE_POSITION_LIMIT) { setPaywallOpen(true); return; }
     const shares = parseFloat((amount / enteredPrice).toFixed(6));
     const avgPrice = portfolioCurrency === "USD" ? enteredPrice : parseFloat((enteredPrice / fxRate).toFixed(6));

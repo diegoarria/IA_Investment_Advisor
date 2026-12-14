@@ -3,7 +3,8 @@ import ShareIntentHandler from "../src/components/ShareIntentHandler";
 import { Stack, usePathname, useGlobalSearchParams, router } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { View, Platform, Modal, Text, TouchableOpacity, StyleSheet, Alert, Linking } from "react-native";
-import { useEffect, useRef, useState } from "react";
+import { Component, useEffect, useRef, useState } from "react";
+import type { ErrorInfo, ReactNode } from "react";
 import { PostHogProvider } from "posthog-react-native";
 import { posthog } from "../src/config/posthog";
 import { useFonts } from "expo-font";
@@ -30,8 +31,9 @@ import WelcomeCard from "../src/components/WelcomeCard";
 import PhoneNumberPromptCard from "../src/components/PhoneNumberPromptCard";
 import * as Notifications from "expo-notifications";
 import { configureRevenueCat } from "../src/lib/revenuecat";
-import { usePaywallModalGuard } from "../src/lib/paywallModalGuard";
+import { usePaywallModalGuard, whenModalGuardClear } from "../src/lib/paywallModalGuard";
 import { decidePushPromptAction } from "../src/lib/pushPermissionPrompt";
+import { navigateForNotificationData } from "../src/lib/notificationNav";
 
 // Module-level, not inside a component — must run exactly once, before any
 // screen can call rcLogIn()/purchasePlan(), and must survive RootLayout
@@ -151,68 +153,20 @@ function AppStack() {
 
   useEffect(() => {
     const sub = Notifications.addNotificationResponseReceivedListener((response) => {
-      const data = response.notification.request.content.data as Record<string, string> | undefined;
-      if (!data) return;
-      if (data.arthur_session_id) {
-        // Arthur proactivo: open the conversation Arthur started.
-        router.navigate({ pathname: "/(tabs)/chat", params: { arthur: String(data.arthur_session_id) } });
-      } else if (data.screen === "chat") {
-        const params: Record<string, string> = {};
-        if (data.chat_context) params.ctx = encodeURIComponent(data.chat_context);
-        const autoMsg = data.suggested_message || data.msg;
-        if (autoMsg) params.msg = encodeURIComponent(decodeURIComponent(autoMsg));
-        router.navigate({ pathname: "/(tabs)/chat", params });
-      } else if (typeof data.screen === "string" && data.screen.startsWith("earnings/")) {
-        // Premium earnings-report push (see worker.py's _job_earnings_dispatch)
-        // — deep-links straight into that ticker's real analysis screen.
-        router.navigate(`/${data.screen}` as any);
-      } else if (data.screen === "products_session") {
-        // Friday 1:1-call upsell: Products screen with the session sheet open.
-        router.navigate({ pathname: "/(tabs)/products", params: { open: "session" } } as any);
-      } else if (data.screen === "subvaluadas") {
-        // Weekly Oportunidades rotation push (see worker.py's
-        // _notify_undervalued_screener_updated).
-        router.navigate("/subvaluadas");
-      } else if (data.screen === "portfolio") {
-        // Market open/close, monthly report, re-engagement, risk-management,
-        // quarterly earnings digest — all point here. Sunday Portfolio
-        // Review has its own flashcard now — see the weekly-ritual/ branch below.
-        router.navigate("/(tabs)/portfolio");
-      } else if (data.screen === "watchlist") {
-        // job_portfolio_alerts' price-mover push for a watchlist (not
-        // portfolio) ticker — OR job_macro_event_watch's CPI/NFP/FOMC/etc.
-        // push, which carries an event_id to auto-open that day's impact
-        // panel (see MobileEarningsCalendar's initialEventId prop).
-        if (data.event_id) {
-          router.navigate({ pathname: "/(tabs)/watchlist", params: { macroEventId: data.event_id } });
-        } else {
-          router.navigate("/(tabs)/watchlist");
-        }
-      } else if (data.screen === "paper") {
-        // job_portfolio_alerts' price-mover push for a Paper Trading (Simulador) position.
-        router.navigate("/(tabs)/paper");
-      } else if (data.screen === "home") {
-        // job_major_news_alert.
-        router.navigate("/(tabs)/home");
-      } else if (data.screen === "stock_detail" && data.ticker) {
-        // Free-tier earnings push — no access to the full Earnings Analysis
-        // screen, so this deep-links to the plain stock detail page instead.
-        router.navigate(`/stock/${data.ticker}` as any);
-      } else if (data.screen === "profile") {
-        router.navigate("/(tabs)/profile");
-      } else if (typeof data.screen === "string" && data.screen.startsWith("weekly-ritual/")) {
-        // Nuvos Weekly Rituals — daily question, Sunday prep, Saturday
-        // reflection (see backend/app/services/weekly_rituals_service.py).
-        router.navigate(`/${data.screen}` as any);
-      } else if (data.screen === "monthly-report") {
-        // "Avísame cuando abra" push on the 1st (job_monthly_report_notify_available).
-        router.navigate("/monthly-report");
-      } else if (data.screen === "morning-brief") {
-        // Morning Brief (Diego's Aug 16 spec) — Mon-Fri 9:15am ET push,
-        // see backend/app/services/morning_brief_service.py. Distinct
-        // from the dismissible home-screen teaser card (same feature
-        // name, different, richer full-screen flashcard).
-        router.navigate("/morning-brief");
+      try {
+      const data = response.notification.request.content.data as Record<string, unknown> | undefined;
+      // Routing logic lives in notificationNav.ts, shared with the in-app
+      // Notifications tab tap handler — see its own comment for why
+      // (de-duplication + the same malformed-%/decodeURIComponent guard).
+      navigateForNotificationData(data);
+      } catch (err) {
+        // Runs inside a native event-listener callback, not a React render
+        // — AppErrorBoundary can't catch anything thrown here. A malformed
+        // deep link must never crash/hang the app; worst case the tap does
+        // nothing instead.
+        posthog.capture("notification_deeplink_failed", {
+          error: err instanceof Error ? err.message : String(err),
+        });
       }
     });
     return () => sub.remove();
@@ -232,27 +186,50 @@ function AppStack() {
       pushPromptShownRef.current = true;
 
       if (action === "show_rationale") {
+        // Wait for anything already holding the guard (e.g. FirstActionModal,
+        // mounted unconditionally in chat.tsx, could already be up if the
+        // user's first in-app screen is chat) to close, then claim it
+        // ourselves for as long as this native Alert is on screen — Apple
+        // rejected 1.0 builds 47-49 for the app going unresponsive right
+        // after this prompt, which traced to exactly this class of
+        // collision (two native presentations racing each other).
+        await new Promise<void>((resolve) => { whenModalGuardClear(resolve); });
+        usePaywallModalGuard.getState().claim();
         // Show rationale before triggering the system dialog
-        await new Promise<void>((resolve) => {
-          Alert.alert(
-            "Mantente informado",
-            "Activa las notificaciones para recibir alertas de tus posiciones, oportunidades de mercado y mensajes de tu mentor.",
-            [
-              { text: "Ahora no", style: "cancel", onPress: () => resolve() },
-              {
-                text: "Activar",
-                onPress: async () => {
-                  const { status } = await Notifications.requestPermissionsAsync();
-                  finalStatus = status;
-                  resolve();
+        try {
+          await new Promise<void>((resolve) => {
+            Alert.alert(
+              "Mantente informado",
+              "Activa las notificaciones para recibir alertas de tus posiciones, oportunidades de mercado y mensajes de tu mentor.",
+              [
+                { text: "Ahora no", style: "cancel", onPress: () => resolve() },
+                {
+                  text: "Activar",
+                  onPress: async () => {
+                    // If requestPermissionsAsync ever throws here, resolve()
+                    // would never run — leaving this Promise (and the guard
+                    // claimed above) stuck forever, permanently blocking
+                    // TrialExpiredModal for the rest of the session.
+                    try {
+                      const { status } = await Notifications.requestPermissionsAsync();
+                      finalStatus = status;
+                    } finally {
+                      resolve();
+                    }
+                  },
                 },
-              },
-            ]
-          );
-        });
+              ]
+            );
+          });
+        } finally {
+          usePaywallModalGuard.getState().release();
+        }
       } else if (action === "show_settings_hint") {
         // The OS won't show its permission dialog again once denied —
-        // the only way back is the device Settings app.
+        // the only way back is the device Settings app. No need to claim
+        // the guard here: Alert.alert's onPress handlers below aren't
+        // awaited, so this call returns (and releases nothing to hold)
+        // almost immediately — the brief window is accepted as-is.
         Alert.alert(
           "Notificaciones desactivadas",
           "Activa las notificaciones para Nuvos desde los ajustes de tu teléfono para recibir alertas de tus posiciones y del mercado.",
@@ -378,6 +355,49 @@ function AppStack() {
   );
 }
 
+// No Error Boundary existed anywhere in the app (confirmed by audit) — any
+// uncaught render-time exception (a malformed API response shape feeding a
+// render path, a third-party lib throwing) white-screened/froze the app
+// with zero recovery and zero telemetry, the same user-visible signature
+// Apple rejects as "unresponsive." This is the last-resort net below
+// everything else (fonts, providers, AppStack and its globally-mounted
+// modals): it cannot fix the underlying bug, but it turns a frozen app into
+// a recoverable screen with a retry button.
+class AppErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
+  state = { hasError: false };
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    posthog.capture("app_render_error", {
+      error: error.message,
+      stack: info.componentStack?.slice(0, 500) ?? null,
+    });
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <View style={{ flex: 1, backgroundColor: "#0f1117", alignItems: "center", justifyContent: "center", gap: 16, padding: 24 }}>
+          <Text style={{ color: "#fff", fontSize: 20, fontWeight: "800", textAlign: "center" }}>Algo salió mal</Text>
+          <Text style={{ color: "rgba(255,255,255,0.7)", fontSize: 14, textAlign: "center", lineHeight: 20 }}>
+            Nuvos tuvo un error inesperado. Puedes intentar de nuevo o cerrar y volver a abrir la app.
+          </Text>
+          <TouchableOpacity
+            onPress={() => this.setState({ hasError: false })}
+            style={{ backgroundColor: "#00d47e", borderRadius: 14, paddingHorizontal: 28, paddingVertical: 14 }}
+          >
+            <Text style={{ color: "#000", fontWeight: "800", fontSize: 15 }}>Reintentar</Text>
+          </TouchableOpacity>
+        </View>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({
     DMSans_400Regular,
@@ -424,7 +444,9 @@ export default function RootLayout() {
       >
         <ThemeProvider>
           <LanguageProvider>
-            <AppStack />
+            <AppErrorBoundary>
+              <AppStack />
+            </AppErrorBoundary>
           </LanguageProvider>
         </ThemeProvider>
       </PostHogProvider>

@@ -214,6 +214,7 @@ export default function ChatScreen() {
   const voiceInputRef = useRef(false); // true while a voice-originated message is in flight
   const listRef = useRef<FlatList>(null);
   const cancelRef = useRef({ cancelled: false });
+  const stoppingRecordingRef = useRef(false);
   const inputRef = useRef<TextInput>(null);
   const isAtBottom = useRef(true);
   const [showScrollBtn, setShowScrollBtn] = useState(false);
@@ -450,6 +451,14 @@ Instrucciones críticas:
   const handleStop = () => {
     cancelRef.current.cancelled = true;
     setStreaming(false);
+    // The empty assistant placeholder pushed at send time never gets any
+    // content once cancelled (chatApi.stream's chunk loop breaks
+    // immediately) — remove it instead of leaving a permanent blank bubble.
+    const current = currentMessages();
+    const last = current[current.length - 1];
+    if (last && last.role === "assistant" && last.content === "") {
+      setMessages(current.slice(0, -1));
+    }
   };
 
   const handleEditMessage = (index: number, content: string) => {
@@ -458,6 +467,12 @@ Instrucciones críticas:
       setStreaming(false);
     }
     setMessages(messages.slice(0, index));
+    // The discarded reply's action chips (decision/add_position/import
+    // buttons, carrying tickers/import ids for a turn that no longer
+    // exists) otherwise kept rendering attached to whatever became the
+    // new "last assistant message."
+    setPendingActions(null);
+    setCommittedActions(new Set());
     setInput(content);
     inputRef.current?.focus();
   };
@@ -516,9 +531,16 @@ Instrucciones críticas:
   };
 
   const stopRecording = async () => {
+    // `recorder.isRecording` is a native flag that doesn't necessarily flip
+    // synchronously between two very fast taps on the stop button — this
+    // ref-based guard (set before any await, unlike isTranscribing which
+    // was only set after this check) is what actually prevents two
+    // concurrent transcribe+send calls for the same recording.
+    if (stoppingRecordingRef.current) return;
+    stoppingRecordingRef.current = true;
     _clearRecordingTimers();
     setShowRecordingModal(false);
-    if (!recorder.isRecording) return;
+    if (!recorder.isRecording) { stoppingRecordingRef.current = false; return; }
     setIsRecording(false);
     setIsTranscribing(true);
     waveAnimValues.forEach((v) => v.setValue(0.12));
@@ -544,6 +566,7 @@ Instrucciones críticas:
     } finally {
       setIsTranscribing(false);
       setRecordingSecs(0);
+      stoppingRecordingRef.current = false;
     }
   };
 
@@ -558,7 +581,11 @@ Instrucciones críticas:
     setPlayingIdx(idx);
     try {
       const { data } = await chatApi.speak(text);
-      if (!data?.audio) return;
+      if (!data?.audio) {
+        setPlayingIdx(null);
+        setIsLoadingAudio(false);
+        return;
+      }
       const path = (FileSystem.cacheDirectory ?? "") + "nuvos_tts.mp3";
       await FileSystem.writeAsStringAsync(path, data.audio, { encoding: FileSystem.EncodingType.Base64 });
       await setAudioModeAsync({ playsInSilentMode: true, allowsRecording: false });
@@ -584,19 +611,24 @@ Instrucciones críticas:
   };
 
   const handlePickImage = async () => {
-    const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (status !== "granted") return;
-    const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ["images"],
-      base64: true,
-      quality: 0.7,
-      allowsMultipleSelection: true,
-      selectionLimit: 8,
-    });
-    if (!result.canceled && result.assets.length > 0) {
-      const toAdd = result.assets.filter((a) => a.base64).slice(0, 8 - pendingImages.length);
-      const newImgs = toAdd.map((a) => ({ data: a.base64!, type: a.mimeType ?? "image/jpeg", uri: a.uri }));
-      setPendingImages((prev) => [...prev, ...newImgs].slice(0, 8));
+    try {
+      const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
+      if (status !== "granted") return;
+      const result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ["images"],
+        base64: true,
+        quality: 0.7,
+        allowsMultipleSelection: true,
+        selectionLimit: 8,
+      });
+      if (!result.canceled && result.assets.length > 0) {
+        const toAdd = result.assets.filter((a) => a.base64).slice(0, 8 - pendingImages.length);
+        const newImgs = toAdd.map((a) => ({ data: a.base64!, type: a.mimeType ?? "image/jpeg", uri: a.uri }));
+        setPendingImages((prev) => [...prev, ...newImgs].slice(0, 8));
+      }
+    } catch (e: unknown) {
+      const err = e as { message?: string };
+      Alert.alert(t("chat.unknownError"), err?.message || t("chat.unknownError"));
     }
   };
 
@@ -696,6 +728,16 @@ Instrucciones críticas:
         currentId,
       );
     } catch (err: unknown) {
+      if (cancelRef.current.cancelled) {
+        // The user tapped Stop while chatApi.stream was still waiting on
+        // the network (its retry chain can take minutes). handleStop
+        // already cleared the placeholder bubble and may have been
+        // followed by several newer messages since — this stale closure's
+        // `withAssistant` snapshot must never overwrite the current
+        // conversation (the actual Apple-adjacent bug: it silently
+        // clobbered everything typed/received after Stop).
+        return;
+      }
       const errObj = err as { response?: { status?: number; data?: { detail?: { message?: string } } }; message?: string };
       // 429 = message limit hit server-side
       if (errObj?.response?.status === 429) {

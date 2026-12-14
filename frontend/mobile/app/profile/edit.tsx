@@ -142,15 +142,21 @@ export default function EditProfileScreen() {
   const riskCfg     = RISK_CONFIG[calculated];
   const pct         = Math.round(riskCfg.pct * 100);
 
-  const canSave = !!form.monthly_income && !!form.monthly_contribution;
+  // Previously only checked non-empty — a non-numeric value like "abc"
+  // passed through verbatim and was saved as-is, later rendered via
+  // Number(...) as the literal string "$NaN" in profile.tsx and baked
+  // into Arthur's chat context ("Ingresos mensuales: $NaN USD").
+  const parsedIncome = parseFloat(String(form.monthly_income).replace(/,/g, ""));
+  const parsedContribution = parseFloat(String(form.monthly_contribution).replace(/,/g, ""));
+  const canSave = Number.isFinite(parsedIncome) && parsedIncome >= 0 && Number.isFinite(parsedContribution) && parsedContribution >= 0;
 
   const handleSave = async () => {
     if (!canSave || saving) return;
     setSaving(true);
     try {
       const updates = {
-        monthly_income:         form.monthly_income,
-        monthly_contribution:   form.monthly_contribution,
+        monthly_income:         parsedIncome,
+        monthly_contribution:   parsedContribution,
         investment_goal:        form.investment_goal || undefined,
         investment_goal_amount: form.investment_goal_amount || undefined,
         investment_horizon:     form.investment_horizon || undefined,

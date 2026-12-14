@@ -36,6 +36,7 @@ import { useBalanceVisibilityStore } from "../../src/lib/balanceVisibilityStore"
 import ExplainButton from "../../src/components/ExplainButton";
 import { isDismissedToday, dismissToday, isWeekdayET } from "../../src/lib/dailyDismiss";
 import { isNYSEOpen, readPriceCache, writePriceCache, needsPriceRefresh } from "../../src/lib/marketHours";
+import { whenModalGuardClear } from "../../src/lib/paywallModalGuard";
 
 // ── Sparkline helpers ─────────────────────────────────────────────────────────
 function sparkPath(prices: number[], w: number, h: number, close = false): string {
@@ -381,6 +382,16 @@ export default function HomeScreen() {
   const markMilestoneClaimed = useLearnStore((s) => s.markMilestoneClaimed);
   const [pendingMilestone, setPendingMilestone] = React.useState<StreakMilestone | null>(null);
   const [claimingMilestone, setClaimingMilestone] = React.useState(false);
+  // Every pending delay/poll started by loadData's duo/milestone/feedback
+  // guard-wait below (see whenModalGuardClear) — cancelled on unmount so
+  // none of them can call a state setter after this screen is gone.
+  const pendingGuardWaitsRef = useRef<Array<() => void>>([]);
+  useEffect(() => {
+    return () => {
+      pendingGuardWaitsRef.current.forEach((cancel) => cancel());
+      pendingGuardWaitsRef.current = [];
+    };
+  }, []);
   const { positions, portfolioCurrency, closedPositions, inceptionDate } = usePortfolioStore();
   const fxRate = useFxRate(portfolioCurrency);
   // Cash + dividends from the one shared source every screen uses
@@ -748,7 +759,13 @@ export default function HomeScreen() {
         if (res?.data?.duo_setup_pending) {
           const { data: { user } } = await supabase.auth.getUser();
           if (user?.email) setDuoMyEmail(user.email);
-          setShowDuoModal(true);
+          // Deferred (not shown directly) so this never races a second
+          // native Modal presentation against the push-permission Alert —
+          // see whenModalGuardClear's own comment for the Apple rejection
+          // this traces back to. Its cancel fn is tracked so navigating
+          // away before the Alert closes can't call setShowDuoModal on an
+          // unmounted screen.
+          pendingGuardWaitsRef.current.push(whenModalGuardClear(() => setShowDuoModal(true)));
         }
         // Sync claimed milestones from server and show celebration for any unclaimed
         const serverClaimed: number[] = res?.data?.claimed_streak_milestones ?? [];
@@ -756,14 +773,20 @@ export default function HomeScreen() {
         const currentStreak = useLearnStore.getState().streak;
         const unclaimed = getUnclaimedMilestones(currentStreak, serverClaimed);
         if (unclaimed.length > 0) {
-          setTimeout(() => setPendingMilestone(unclaimed[0]), 1200);
+          const timeoutId = setTimeout(() => {
+            pendingGuardWaitsRef.current.push(whenModalGuardClear(() => setPendingMilestone(unclaimed[0])));
+          }, 1200);
+          pendingGuardWaitsRef.current.push(() => clearTimeout(timeoutId));
         }
       }).catch(() => {});
 
       // Check if feedback prompt should be shown
       feedbackApi.status().then((res: any) => {
         if (res?.data?.should_show) {
-          setTimeout(() => setShowFeedbackModal(true), 3000);
+          const timeoutId = setTimeout(() => {
+            pendingGuardWaitsRef.current.push(whenModalGuardClear(() => setShowFeedbackModal(true)));
+          }, 3000);
+          pendingGuardWaitsRef.current.push(() => clearTimeout(timeoutId));
         }
       }).catch(() => {});
     }

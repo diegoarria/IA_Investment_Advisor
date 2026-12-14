@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { View, Text, TouchableOpacity, Modal, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import { useTheme } from "../lib/ThemeContext";
 import { useAppStore } from "../lib/profileStore";
+import { usePaywallModalGuard } from "../lib/paywallModalGuard";
 
 const getActions = (t: TFunction) => [
   {
@@ -38,55 +39,81 @@ export default function FirstActionModal() {
   const hasSeenFirstAction = useAppStore((s) => s.hasSeenFirstAction);
   const markFirstActionSeen = useAppStore((s) => s.markFirstActionSeen);
 
-  const visible = !!profile && !hasSeenFirstAction;
-  if (!visible) return null;
+  // Mounted unconditionally in chat.tsx — if a user's first in-app screen
+  // after login is chat rather than home, this could otherwise become
+  // eligible to show at the exact same moment the push-permission Alert
+  // fires (app/_layout.tsx's registerPushToken), racing a second native
+  // presentation against it (the same Apple-rejection bug class as
+  // StreakMilestoneModal/showDuoModal — see paywallModalGuard.ts). Deferred
+  // while any other guarded modal/Alert is up; claims the guard itself
+  // once visible so the push Alert's own wait (registerPushToken) defers
+  // the other way too. Doesn't change *whether* or *what* this shows —
+  // only whether it can show in the exact same instant as something else.
+  const eligible = !!profile && !hasSeenFirstAction;
+  const anyOtherModalOpen = usePaywallModalGuard((s) => s.openCount > 0);
+  const visible = eligible && !anyOtherModalOpen;
 
-  const firstName = profile.name.split(" ")[0];
+  useEffect(() => {
+    if (!visible) return;
+    usePaywallModalGuard.getState().claim();
+    return () => usePaywallModalGuard.getState().release();
+  }, [visible]);
+
+  const firstName = profile?.name.split(" ")[0];
   const ACTIONS = getActions(t);
 
+  // Never conditionally unmount <Modal> itself (e.g. `if (!visible) return
+  // null` around this whole tree) — RN's native Modal presentation doesn't
+  // get a chance to dismiss cleanly when its React component is yanked out
+  // mid-transition, leaving an invisible native modal still intercepting
+  // every touch (same class of bug fixed in PhoneNumberPromptCard /
+  // TrialExpiredModal). Keep this always mounted and let
+  // <Modal visible={...}> own its own exit.
   return (
-    <Modal visible transparent animationType="fade" onRequestClose={markFirstActionSeen}>
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={markFirstActionSeen}>
       <View style={s.overlay}>
-        <View style={[s.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+        {profile && (
+          <View style={[s.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
 
-          {/* Header */}
-          <View style={s.header}>
-            <Text style={s.emoji}>👋</Text>
-            <Text style={[s.title, { color: colors.text }]}>{t("firstActionModal.greeting", { name: firstName })}</Text>
-            <Text style={[s.subtitle, { color: colors.textMuted }]}>
-              {t("firstActionModal.subtitle")}
-            </Text>
+            {/* Header */}
+            <View style={s.header}>
+              <Text style={s.emoji}>👋</Text>
+              <Text style={[s.title, { color: colors.text }]}>{t("firstActionModal.greeting", { name: firstName })}</Text>
+              <Text style={[s.subtitle, { color: colors.textMuted }]}>
+                {t("firstActionModal.subtitle")}
+              </Text>
+            </View>
+
+            {/* Action buttons */}
+            <View style={s.actions}>
+              {ACTIONS.map((a) => (
+                <TouchableOpacity
+                  key={a.title}
+                  style={[s.actionBtn, { backgroundColor: a.color + "12", borderColor: a.color + "40" }]}
+                  activeOpacity={0.75}
+                  onPress={() => {
+                    markFirstActionSeen();
+                    if (a.route) router.navigate(a.route);
+                  }}
+                >
+                  <View style={[s.iconBox, { backgroundColor: a.color + "20" }]}>
+                    <Ionicons name={a.icon} size={22} color={a.color} />
+                  </View>
+                  <View style={s.actionText}>
+                    <Text style={[s.actionTitle, { color: colors.text }]}>{a.title}</Text>
+                    <Text style={[s.actionDesc,  { color: colors.textMuted }]}>{a.desc}</Text>
+                  </View>
+                  <Ionicons name="chevron-forward" size={16} color={colors.textDim} />
+                </TouchableOpacity>
+              ))}
+            </View>
+
+            <TouchableOpacity onPress={markFirstActionSeen} style={s.skip}>
+              <Text style={[s.skipText, { color: colors.textDim }]}>{t("firstActionModal.skip")}</Text>
+            </TouchableOpacity>
+
           </View>
-
-          {/* Action buttons */}
-          <View style={s.actions}>
-            {ACTIONS.map((a) => (
-              <TouchableOpacity
-                key={a.title}
-                style={[s.actionBtn, { backgroundColor: a.color + "12", borderColor: a.color + "40" }]}
-                activeOpacity={0.75}
-                onPress={() => {
-                  markFirstActionSeen();
-                  if (a.route) router.navigate(a.route);
-                }}
-              >
-                <View style={[s.iconBox, { backgroundColor: a.color + "20" }]}>
-                  <Ionicons name={a.icon} size={22} color={a.color} />
-                </View>
-                <View style={s.actionText}>
-                  <Text style={[s.actionTitle, { color: colors.text }]}>{a.title}</Text>
-                  <Text style={[s.actionDesc,  { color: colors.textMuted }]}>{a.desc}</Text>
-                </View>
-                <Ionicons name="chevron-forward" size={16} color={colors.textDim} />
-              </TouchableOpacity>
-            ))}
-          </View>
-
-          <TouchableOpacity onPress={markFirstActionSeen} style={s.skip}>
-            <Text style={[s.skipText, { color: colors.textDim }]}>{t("firstActionModal.skip")}</Text>
-          </TouchableOpacity>
-
-        </View>
+        )}
       </View>
     </Modal>
   );

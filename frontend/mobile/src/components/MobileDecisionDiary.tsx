@@ -34,6 +34,7 @@ const getAllTriggerLabels = (t: TFunction) => [
   { id: "auto_sync", label: t("mobileDecisionDiary.triggers.autoSync") },
 ];
 const SEVERITY_COLOR: Record<string, string> = { alto: "#ef4444", medio: "#f59e0b", bajo: "#22c55e" };
+const severityColor = (severity: string) => SEVERITY_COLOR[severity] ?? "#8891A8";
 
 const TOOL_COLOR = "#a78bfa";
 
@@ -314,13 +315,13 @@ export default function MobileDecisionDiary({ isPremium, onUpgrade }: Props) {
                       <Text style={[s.sectionLabel, { color: colors.textMuted }]}>{t("mobileDecisionDiary.biasesDetected")}</Text>
                       {biases.biases_detected.map((bias: any) => (
                         <View key={bias.name} style={[s.biasCard, {
-                          borderColor: `${SEVERITY_COLOR[bias.severity]}30`,
-                          backgroundColor: `${SEVERITY_COLOR[bias.severity]}08`,
+                          borderColor: `${severityColor(bias.severity)}30`,
+                          backgroundColor: `${severityColor(bias.severity)}08`,
                         }]}>
                           <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
                             <Text style={[s.biasName, { color: colors.text }]}>{bias.name}</Text>
-                            <View style={[s.severityBadge, { backgroundColor: `${SEVERITY_COLOR[bias.severity]}20` }]}>
-                              <Text style={[s.severityText, { color: SEVERITY_COLOR[bias.severity] }]}>
+                            <View style={[s.severityBadge, { backgroundColor: `${severityColor(bias.severity)}20` }]}>
+                              <Text style={[s.severityText, { color: severityColor(bias.severity) }]}>
                                 {bias.severity.toUpperCase()}
                               </Text>
                             </View>

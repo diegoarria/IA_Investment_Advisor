@@ -72,6 +72,8 @@ export default function VoiceCallModal({ visible, onClose }: Props) {
   const heartbeatTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const reconnectAttemptsRef = useRef(0);
   const reconnectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const connectTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const CONNECT_TIMEOUT_MS = 15000;
   const [isReconnecting, setIsReconnecting] = useState(false);
   const tokenRef = useRef("");
   const MAX_RECONNECT_ATTEMPTS = 4;
@@ -147,7 +149,20 @@ export default function VoiceCallModal({ visible, onClose }: Props) {
     const ws = new WebSocket(wsUrl(tokenRef.current, reconnectAttemptsRef.current > 0));
     wsRef.current = ws;
 
+    // No connection-level timeout existed here before — if the handshake
+    // hangs (firewall/captive portal silently dropping packets) with
+    // neither onerror nor onclose ever firing, the modal was stuck on
+    // "Conectando..." forever with no way to recover except hanging up.
+    if (connectTimeoutRef.current) clearTimeout(connectTimeoutRef.current);
+    connectTimeoutRef.current = setTimeout(() => {
+      if (closedRef.current || ws.readyState !== WebSocket.CONNECTING) return;
+      ws.close();
+      setStatus("error");
+      setErrorMsg(t("voiceCallModal.errors.connectFailed"));
+    }, CONNECT_TIMEOUT_MS);
+
     ws.onopen = () => {
+      if (connectTimeoutRef.current) { clearTimeout(connectTimeoutRef.current); connectTimeoutRef.current = null; }
       if (closedRef.current) return;
       reconnectAttemptsRef.current = 0;
       setIsReconnecting(false);
@@ -172,6 +187,7 @@ export default function VoiceCallModal({ visible, onClose }: Props) {
       // own the retry/error decision so it isn't made twice.
     };
     ws.onclose = (ev: any) => {
+      if (connectTimeoutRef.current) { clearTimeout(connectTimeoutRef.current); connectTimeoutRef.current = null; }
       if (closedRef.current) return;
       const code = ev?.code;
       if (code === 4401 || code === 4403) {
@@ -202,6 +218,12 @@ export default function VoiceCallModal({ visible, onClose }: Props) {
       silenceSinceRef.current = null;
       startMeteringLoop();
     } catch (e) {
+      // errorMsg is only ever rendered when status === "error" — without
+      // this, a mid-call failure here (common after backgrounding/resume
+      // or another app grabbing the mic) left the call looking alive
+      // (status stayed "listening"/"assistant_speaking", timer still
+      // ticking) but silently mic-dead, with no visible error at all.
+      setStatus("error");
       setErrorMsg(t("voiceCallModal.errors.micAccessFailed"));
     }
   }
@@ -226,7 +248,15 @@ export default function VoiceCallModal({ visible, onClose }: Props) {
           if (bargeInSinceRef.current === null) bargeInSinceRef.current = now;
           if (now - bargeInSinceRef.current > BARGE_IN_SUSTAIN_MS) {
             bargeInSinceRef.current = null;
-            wsRef.current?.send(JSON.stringify({ type: "barge_in" }));
+            try {
+              wsRef.current?.send(JSON.stringify({ type: "barge_in" }));
+            } catch {
+              // A send while the socket is CLOSING/CLOSED (e.g. mid-
+              // reconnect) threw here and skipped the two lines below for
+              // the rest of this metering tick, every tick, until the
+              // socket recovered — silently breaking the user's
+              // interruption with no visible error.
+            }
             await stopAllPlayback();
             await restartSegmentDiscardingCurrent();
           }
@@ -310,6 +340,10 @@ export default function VoiceCallModal({ visible, onClose }: Props) {
         stopAllPlayback();
         break;
       case "error":
+        // Same gap as beginNewSegment's catch (errorMsg only renders when
+        // status === "error") — a server-sent error was stored but never
+        // shown, so the call looked alive while actually broken.
+        setStatus("error");
         setErrorMsg(msg.detail || t("voiceCallModal.errors.generic"));
         break;
     }
@@ -378,6 +412,7 @@ export default function VoiceCallModal({ visible, onClose }: Props) {
     if (durationTimerRef.current) { clearInterval(durationTimerRef.current); durationTimerRef.current = null; }
     if (heartbeatTimerRef.current) { clearInterval(heartbeatTimerRef.current); heartbeatTimerRef.current = null; }
     if (reconnectTimerRef.current) { clearTimeout(reconnectTimerRef.current); reconnectTimerRef.current = null; }
+    if (connectTimeoutRef.current) { clearTimeout(connectTimeoutRef.current); connectTimeoutRef.current = null; }
     reconnectAttemptsRef.current = 0;
     // Drop any sentences still queued so a hang-up mid-response can't resume
     // playback on the next call — previously only stopAllPlayback() cleared this.

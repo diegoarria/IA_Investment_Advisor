@@ -86,8 +86,17 @@ export default function LibraryScreen() {
       {
         text: t("library.delete"), style: "destructive",
         onPress: async () => {
+          const removed = items.find((i) => i.id === id);
           setItems((prev) => prev.filter((i) => i.id !== id));
-          try { await libraryApi.delete(id); } catch {}
+          try {
+            await libraryApi.delete(id);
+          } catch {
+            // Was a silent catch — on failure the item stayed visually
+            // deleted (only reappearing if the screen later refocused and
+            // refetched), lying to the user with no error and no retry.
+            if (removed) setItems((prev) => [...prev, removed].sort((a, b) => b.created_at.localeCompare(a.created_at)));
+            Alert.alert(t("library.error"), t("library.saveErrorMsg"));
+          }
         },
       },
     ]);

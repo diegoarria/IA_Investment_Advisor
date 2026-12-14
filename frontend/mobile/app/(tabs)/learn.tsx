@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect, useRef } from "react";
 import {
   View, Text, TextInput, TouchableOpacity, ScrollView, FlatList,
   Modal, StyleSheet, SafeAreaView, ActivityIndicator,
@@ -309,6 +309,7 @@ const { topicId, cat } = useLocalSearchParams<{ topicId?: string; cat?: string }
   const [search, setSearch] = useState("");
   const [selectedCat, setSelectedCat] = useState("all");
   const [modal, setModal] = useState<{ title: string; icon: IoniconName; topicId?: string } | null>(null);
+  const openTopicSeqRef = useRef(0);
   const [content, setContent] = useState("");
   const [streaming, setStreaming] = useState(false);
   const [quizModal, setQuizModal] = useState<{ topicId: string; title: string; emoji: string } | null>(null);
@@ -324,6 +325,12 @@ const { topicId, cat } = useLocalSearchParams<{ topicId?: string; cat?: string }
 
 
   const openTopic = async (title: string, _topicContext: string, icon: IoniconName = "book-outline", topicId?: string) => {
+    // A fast double-tap on two different topic cards (or a topic then an
+    // immediate custom search) left the earlier call's dangling onChunk
+    // callback still firing after it, overwriting the now-displayed
+    // flashcard with the wrong topic's content. Only the most recent call
+    // is allowed to touch state from here on.
+    const mySeq = ++openTopicSeqRef.current;
     setModal({ title, icon, topicId });
     setContent("");
     setStreaming(true);
@@ -352,8 +359,8 @@ const { topicId, cat } = useLocalSearchParams<{ topicId?: string; cat?: string }
         await chatApi.stream(
           flashcard,
           [],
-          (chunk) => { full += chunk; setContent(full); },
-          () => setStreaming(false)
+          (chunk) => { full += chunk; if (openTopicSeqRef.current === mySeq) setContent(full); },
+          () => { if (openTopicSeqRef.current === mySeq) setStreaming(false); }
         );
         return;
       } catch {
@@ -361,6 +368,7 @@ const { topicId, cat } = useLocalSearchParams<{ topicId?: string; cat?: string }
         if (attempt === 0) await new Promise((r) => setTimeout(r, 1200));
       }
     }
+    if (openTopicSeqRef.current !== mySeq) return;
     setStreaming(false);
     setContent((c) => c || t("learn.flashcardError"));
   };

@@ -40,88 +40,95 @@ export default function OneTimeProductModal({ visible, onClose, product }: Props
   const { colors } = useTheme();
   const { t } = useTranslation();
 
-  if (!product) return null;
-  const isSession = product.offer === "session";
+  const isSession = product?.offer === "session";
 
   // Redesign 2026-09-28 — same look as the Products screen: an emerald
   // gradient hero (icon, title, price) over a clean features card. Still no
   // purchase CTA on mobile (see above).
+  //
+  // Never conditionally unmount <Modal> itself (e.g. `if (!product) return
+  // null` around this whole tree) — RN's native Modal presentation doesn't
+  // get a chance to dismiss cleanly when its React component is yanked out
+  // mid-transition, leaving an invisible native modal still intercepting
+  // every touch. <Modal visible={visible}> below owns its own exit instead.
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <View style={s.overlay}>
-        <View style={[s.sheet, { backgroundColor: colors.bg, borderColor: colors.accent + "40" }]}>
-          <ScrollView style={s.scrollFlex} contentContainerStyle={{ paddingBottom: 36 }} showsVerticalScrollIndicator={false} bounces={false}>
+        {product && (
+          <View style={[s.sheet, { backgroundColor: colors.bg, borderColor: colors.accent + "40" }]}>
+            <ScrollView style={s.scrollFlex} contentContainerStyle={{ paddingBottom: 36 }} showsVerticalScrollIndicator={false} bounces={false}>
 
-            {/* Hero */}
-            <View style={s.hero}>
-              <LinearGradient
-                colors={["#0F3326", "#0A1C1D", "#080E16"]}
-                locations={[0, 0.55, 1]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
-                style={StyleSheet.absoluteFill}
-              />
-              <View pointerEvents="none" style={[s.glow, { backgroundColor: "rgba(0,232,135,0.18)" }]} />
-              <View style={s.handleRow}>
-                <View style={s.handle} />
-              </View>
-              <TouchableOpacity onPress={onClose} style={s.closeBtn} hitSlop={{ top: 8, right: 8, bottom: 8, left: 8 }}>
-                <Ionicons name="close" size={18} color="#fff" />
-              </TouchableOpacity>
-
-              <View style={s.iconWrap}>
-                <Ionicons name={product.icon} size={28} color="#06120D" />
-              </View>
-              <Text style={s.title}>{product.title}</Text>
-
-              <View style={s.priceRow}>
-                {product.pricePremium && <Text style={s.price}>{product.pricePremium}</Text>}
-              </View>
-              {product.priceFree && (
-                <Text style={s.priceFree}>
-                  {t("products.oneTime.freeLabel")} <Text style={{ fontWeight: "800", color: "#fff" }}>{product.priceFree}</Text>
-                </Text>
-              )}
-              {product.note && (
-                <View style={s.noteBadge}>
-                  <Ionicons name="pricetag" size={11} color="#00D47E" />
-                  <Text style={s.noteBadgeText}>{product.note}</Text>
+              {/* Hero */}
+              <View style={s.hero}>
+                <LinearGradient
+                  colors={["#0F3326", "#0A1C1D", "#080E16"]}
+                  locations={[0, 0.55, 1]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
+                  style={StyleSheet.absoluteFill}
+                />
+                <View pointerEvents="none" style={[s.glow, { backgroundColor: "rgba(0,232,135,0.18)" }]} />
+                <View style={s.handleRow}>
+                  <View style={s.handle} />
                 </View>
-              )}
-            </View>
+                <TouchableOpacity onPress={onClose} style={s.closeBtn} hitSlop={{ top: 8, right: 8, bottom: 8, left: 8 }}>
+                  <Ionicons name="close" size={18} color="#fff" />
+                </TouchableOpacity>
 
-            <View style={{ paddingHorizontal: 20, paddingTop: 20 }}>
-              {/* Features */}
-              <View style={[s.featuresCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
-                {product.features.map((f, i) => (
-                  <View key={i} style={s.featRow}>
-                    <View style={[s.featCheck, { backgroundColor: colors.accent + "26" }]}>
-                      <Ionicons name="checkmark" size={12} color={colors.accentLight} />
-                    </View>
-                    <Text style={[s.featText, { color: colors.text }]}>{f}</Text>
+                <View style={s.iconWrap}>
+                  <Ionicons name={product.icon} size={28} color="#06120D" />
+                </View>
+                <Text style={s.title}>{product.title}</Text>
+
+                <View style={s.priceRow}>
+                  {product.pricePremium && <Text style={s.price}>{product.pricePremium}</Text>}
+                </View>
+                {product.priceFree && (
+                  <Text style={s.priceFree}>
+                    {t("products.oneTime.freeLabel")} <Text style={{ fontWeight: "800", color: "#fff" }}>{product.priceFree}</Text>
+                  </Text>
+                )}
+                {product.note && (
+                  <View style={s.noteBadge}>
+                    <Ionicons name="pricetag" size={11} color="#00D47E" />
+                    <Text style={s.noteBadgeText}>{product.note}</Text>
                   </View>
-                ))}
+                )}
               </View>
 
-              {/* How to get it (web only — no purchase CTA on mobile) */}
-              <View style={[s.ctaInfo, { backgroundColor: colors.accent + "14", borderColor: colors.accent + "40" }]}>
-                <View style={[s.ctaIcon, { backgroundColor: colors.accent }]}>
-                  <Ionicons name="globe-outline" size={16} color="#fff" />
+              <View style={{ paddingHorizontal: 20, paddingTop: 20 }}>
+                {/* Features */}
+                <View style={[s.featuresCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
+                  {product.features.map((f, i) => (
+                    <View key={i} style={s.featRow}>
+                      <View style={[s.featCheck, { backgroundColor: colors.accent + "26" }]}>
+                        <Ionicons name="checkmark" size={12} color={colors.accentLight} />
+                      </View>
+                      <Text style={[s.featText, { color: colors.text }]}>{f}</Text>
+                    </View>
+                  ))}
                 </View>
-                <Text style={[s.ctaInfoText, { color: colors.text }]}>
-                  {isSession || product.offer === "broker_call" ? t("products.oneTime.bookOnWeb") : t("pricingModal.manageOnWeb")}
-                </Text>
-              </View>
 
-              {isSession && (
-                <View style={[s.calendlyNote, { backgroundColor: colors.card, borderColor: colors.border }]}>
-                  <Ionicons name="calendar-outline" size={16} color={colors.accentLight} />
-                  <Text style={[s.calendlyNoteText, { color: colors.textSub }]}>
-                    {t("products.oneTime.calendlyAfterPay")}
+                {/* How to get it (web only — no purchase CTA on mobile) */}
+                <View style={[s.ctaInfo, { backgroundColor: colors.accent + "14", borderColor: colors.accent + "40" }]}>
+                  <View style={[s.ctaIcon, { backgroundColor: colors.accent }]}>
+                    <Ionicons name="globe-outline" size={16} color="#fff" />
+                  </View>
+                  <Text style={[s.ctaInfoText, { color: colors.text }]}>
+                    {isSession || product.offer === "broker_call" ? t("products.oneTime.bookOnWeb") : t("pricingModal.manageOnWeb")}
                   </Text>
                 </View>
-              )}
-            </View>
-          </ScrollView>
-        </View>
+
+                {isSession && (
+                  <View style={[s.calendlyNote, { backgroundColor: colors.card, borderColor: colors.border }]}>
+                    <Ionicons name="calendar-outline" size={16} color={colors.accentLight} />
+                    <Text style={[s.calendlyNoteText, { color: colors.textSub }]}>
+                      {t("products.oneTime.calendlyAfterPay")}
+                    </Text>
+                  </View>
+                )}
+              </View>
+            </ScrollView>
+          </View>
+        )}
       </View>
     </Modal>
   );
