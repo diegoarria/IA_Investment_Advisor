@@ -1,11 +1,19 @@
 """
-GET /sync/all — Fase 13 (optimización de rendimiento, 2026-12-14).
+GET /sync/all — Fase 13 (optimización de rendimiento, 2026-12-14),
+REVERTED same day after a real production incident.
 
-Real finding from the perf audit: the 4 independent Supabase reads behind
-this endpoint (portfolio, paper trading, profile, watchlist) were awaited
-one after another instead of run concurrently, roughly quadrupling this
-leg's latency on a cache miss. This test proves the fix: the 4 reads now
-run concurrently (asyncio.gather), and the merged response is unchanged.
+The 4 independent Supabase reads behind this endpoint (portfolio,
+paper trading, profile, watchlist) were switched to run concurrently
+via asyncio.gather — but running them concurrently via
+asyncio.to_thread against the SAME shared Supabase client surfaced a
+real thread-safety issue in postgrest-py/httpx under production load:
+/sync/all itself started returning 500s, and the same corrupted
+shared-client state cascaded into unrelated endpoints (billing/status)
+failing with postgrest "Missing response" (code 204) errors around the
+same time — confirmed live via Railway logs. Reverted to plain
+sequential awaits. This test now proves the SEQUENTIAL behavior (and
+that the response shape is unchanged), so a future reintroduction of
+unsafe concurrency here fails loudly instead of silently.
 """
 import asyncio
 import time
@@ -42,14 +50,10 @@ SLEEP_S = 0.05
 
 
 def _make_sleepy_reads(calls: list[tuple[str, float]]):
-    """Each fake read records its own start time, then sleeps — if the 4
-    reads really run concurrently, total wall time stays close to
-    SLEEP_S; if they're still sequential, it's ~4x that."""
+    """Each fake read records its own start time, then sleeps."""
     async def _verified_nonempty(builder_factory):
         calls.append(("portfolio_or_watchlist", time.monotonic()))
         await asyncio.sleep(SLEEP_S)
-        # Both portfolio and watchlist go through this same helper — tell
-        # them apart by a distinguishing select column instead.
         return _FakeResult([])
 
     async def _plain(query_builder):
@@ -72,29 +76,28 @@ async def _run_get_all(monkeypatch, calls: list[tuple[str, float]]):
     return await sync_mod.get_all(user_id="u-test-1")
 
 
-def test_the_4_reads_run_concurrently_not_sequentially(monkeypatch):
+def test_the_4_reads_run_sequentially_not_concurrently(monkeypatch):
+    """Reverted behavior, confirmed: ~4x SLEEP_S, not ~1x. A future
+    attempt to parallelize this again (same postgrest-py/httpx
+    concurrency hazard) will make this test fail fast rather than only
+    surfacing as a live production incident."""
     calls: list[tuple[str, float]] = []
     start = time.monotonic()
     asyncio.run(_run_get_all(monkeypatch, calls))
     elapsed = time.monotonic() - start
 
-    # 4 reads sequentially would take ~4 * SLEEP_S (~0.20s); concurrently,
-    # ~1 * SLEEP_S (~0.05s) plus overhead. The midpoint is a safe,
-    # non-flaky threshold either way this could regress.
-    assert elapsed < 2 * SLEEP_S, (
-        f"expected the 4 reads to run concurrently (~{SLEEP_S}s), took {elapsed:.3f}s — "
-        "looks sequential again"
+    assert elapsed >= 3.5 * SLEEP_S, (
+        f"expected the 4 reads to run sequentially (~{4 * SLEEP_S}s), took {elapsed:.3f}s — "
+        "looks concurrent again; see this file's own docstring for why that regressed production"
     )
-    # All 4 really ran (3 portfolio/paper/watchlist-shaped + 1 profile-shaped).
     assert len(calls) == 4
 
 
-def test_response_shape_unchanged_by_the_parallelization(monkeypatch):
+def test_response_shape_unchanged_by_the_revert(monkeypatch):
     calls: list[tuple[str, float]] = []
     resp = asyncio.run(_run_get_all(monkeypatch, calls))
 
-    # Same real response contract as before — just built from concurrently
-    # fetched reads instead of sequential ones.
+    # Same real response contract as always.
     assert resp["portfolio"] == {"positions": [], "currency": "USD"}
     assert resp["portfolios"] == []
     assert resp["paper"]["cash"] == 10000
