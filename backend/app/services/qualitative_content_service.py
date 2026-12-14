@@ -79,6 +79,12 @@ def _cache_key(ticker: str) -> str:
     return f"{_CACHE_PREFIX}:{ticker.upper()}"
 
 
+# Fase 13 (optimización de rendimiento, 2026-12-14): a dedicated cache key
+# for the whole catalog, distinct from any per-ticker key above — there is
+# no real ticker named "catalog" to collide with.
+_CATALOG_CACHE_KEY = f"{_CACHE_PREFIX}:catalog"
+
+
 def _is_ai_tag(actor: str | None) -> bool:
     return bool(actor) and actor.startswith("ai_draft:")
 
@@ -425,7 +431,21 @@ async def get_published_instrument_catalog() -> list[dict]:
     Deterministic order (sorted by ticker), de-duplicated. Never raises:
     a Supabase failure degrades to an empty list, same resilience
     discipline as get_published_qualitative_content — callers must treat
-    an empty result as "try again", never as "nothing is published"."""
+    an empty result as "try again", never as "nothing is published".
+
+    Fase 13 (optimización de rendimiento, 2026-12-14): cached with the
+    same 15-min TTL every sibling read in this file already uses — this
+    endpoint is hit on every Home/Radar catalog load (Mobile + Web) and
+    had no caching at all, unlike every other function here. A cached
+    "empty" result is NOT stored (unlike get_published_qualitative_
+    content's per-ticker {} sentinel) — an empty catalog must never be
+    able to linger in cache for 15 minutes after a real publish; it is
+    also explicitly invalidated by publish_version below, same discipline
+    as the per-ticker cache."""
+    cached = cache_get(_CATALOG_CACHE_KEY)
+    if cached is not None:
+        return cached
+
     try:
         db = get_supabase()
         result = await run_query(
@@ -453,10 +473,13 @@ async def get_published_instrument_catalog() -> list[dict]:
         tickers.add(_ALPHABET_ALIAS_TICKER)
         issuer_key_by_ticker[_ALPHABET_ALIAS_TICKER] = _ALPHABET_ISSUER_KEY
 
-    return [
+    catalog = [
         {"ticker": t, "issuer_key": issuer_key_by_ticker.get(t)}
         for t in sorted(tickers)
     ]
+    if catalog:
+        cache_set(_CATALOG_CACHE_KEY, catalog, _CACHE_TTL_SECONDS)
+    return catalog
 
 
 async def get_latest_version_for_admin(ticker: str) -> dict | None:
@@ -659,4 +682,7 @@ async def publish_version(ticker: str, version: int, publisher_email: str) -> di
         })
     )
     cache_delete(_cache_key(ticker))
+    # Fase 13 (perf): a newly-published ticker must become visible in the
+    # catalog immediately, not after waiting out the 15-min TTL above.
+    cache_delete(_CATALOG_CACHE_KEY)
     return result.data

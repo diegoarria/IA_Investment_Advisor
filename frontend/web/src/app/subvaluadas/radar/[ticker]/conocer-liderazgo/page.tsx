@@ -14,7 +14,24 @@ import { DegradedTickerCard } from "@/components/subvaluadas/DegradedTickerCard"
 import { RadarEditorialOnlyFallback } from "@/components/subvaluadas/RadarEditorialOnlyFallback";
 import { RadarPremiumGate } from "@/components/subvaluadas/RadarPremiumGate";
 import { TabNav } from "@/components/subvaluadas/ResumenPreview";
-import { isGuestUser, getGuestId, useAuthStore } from "@/lib/store";
+import { isGuestUser, getGuestId, useAuthStore, useSubscriptionStore } from "@/lib/store";
+import { currentDiagnosticIdentity } from "@/lib/radarCacheIdentity";
+import {
+  getCachedCompanyDiagnostic,
+  clearCachedCompanyDiagnostic,
+  getInFlightCompanyDiagnostic,
+  setInFlightCompanyDiagnostic,
+  currentGeneration,
+  commitCompanyDiagnosticIfCurrent,
+  isGenerationCurrent,
+} from "@/lib/radarDiagnosticCache";
+import {
+  getCachedQualitativeContent,
+  setCachedQualitativeContent,
+  clearCachedQualitativeContent,
+  getInFlightQualitativeContent,
+  setInFlightQualitativeContent,
+} from "@/lib/radarEditorialCache";
 
 const shouldUsePublicApi = () => isGuestUser() || !useAuthStore.getState().userId;
 const BASE_PATH = "/subvaluadas/radar";
@@ -36,36 +53,96 @@ export default function RadarConocerLiderazgoPage({ params }: { params: Promise<
     setLeadership(null);
     setContentLoading(true);
 
-    const diagReq = shouldUsePublicApi()
-      ? screenerApi.companyDiagnosticPublic(ticker, getGuestId(), i18n.language)
-      : screenerApi.companyDiagnostic(ticker, i18n.language);
-    diagReq
-      .then((res) => {
-        if (cancelled) return;
-        // A 200 with a null/empty/malformed body is a failure too — treat it
-        // the same way a rejected request is treated, so it can never fall
-        // into a no-data/no-error state (an infinite spinner with no retry).
-        if (isUsableDiagnosticResponse(res.data)) setData(res.data);
-        else setError(`No se pudo cargar el diagnóstico financiero real de ${ticker}.`);
-      })
-      .catch(() => {
-        if (!cancelled) setError(`No se pudo cargar el diagnóstico financiero real de ${ticker}.`);
-      });
+    // Fase 13 P0 (seguridad multiusuario, 2026-12-14; endurecido contra
+    // carreras, ronda 2): cache + in-flight de-dup keyed by identity AND
+    // tier. An identity that hasn't resolved yet (auth restoring) never
+    // touches the cache.
+    const identity = currentDiagnosticIdentity();
+    if (identity === null) {
+      const apiMode = shouldUsePublicApi() ? "public" : "private";
+      const diagReq = apiMode === "public"
+        ? screenerApi.companyDiagnosticPublic(ticker, getGuestId(), i18n.language)
+        : screenerApi.companyDiagnostic(ticker, i18n.language);
+      diagReq
+        .then((res) => {
+          if (cancelled) return;
+          if (isUsableDiagnosticResponse(res.data)) setData(res.data);
+          else setError(`No se pudo cargar el diagnóstico financiero real de ${ticker}.`);
+        })
+        .catch(() => {
+          if (!cancelled) setError(`No se pudo cargar el diagnóstico financiero real de ${ticker}.`);
+        });
+    } else {
+      const tier = useSubscriptionStore.getState().tier;
+      const myGen = currentGeneration();
+      const cachedDiag = getCachedCompanyDiagnostic(identity, tier, ticker, i18n.language);
+      if (cachedDiag) {
+        setData(cachedDiag);
+      } else {
+        let diagPromise = getInFlightCompanyDiagnostic(identity, tier, ticker, i18n.language);
+        const isDiagJoiner = !!diagPromise;
+        if (!diagPromise) {
+          const apiMode = shouldUsePublicApi() ? "public" : "private";
+          const diagReq = apiMode === "public"
+            ? screenerApi.companyDiagnosticPublic(ticker, getGuestId(), i18n.language)
+            : screenerApi.companyDiagnostic(ticker, i18n.language);
+          diagPromise = diagReq
+            .then((res) => (isUsableDiagnosticResponse(res.data) ? res.data : null))
+            .catch(() => null);
+          setInFlightCompanyDiagnostic(identity, tier, ticker, i18n.language, diagPromise);
+        }
+        diagPromise.then((result) => {
+          if (cancelled) return;
+          const genOk = (!isDiagJoiner && result)
+            ? commitCompanyDiagnosticIfCurrent(myGen, identity, tier, ticker, i18n.language, result)
+            : isGenerationCurrent(myGen);
+          if (!genOk) return;
+          // A 200 with a null/empty/malformed body is a failure too — treat it
+          // the same way a rejected request is treated, so it can never fall
+          // into a no-data/no-error state (an infinite spinner with no retry).
+          if (result) setData(result);
+          else setError(`No se pudo cargar el diagnóstico financiero real de ${ticker}.`);
+        });
+      }
+    }
 
-    qualitativeContentApi
-      .get(ticker)
-      .then((res) => {
-        if (cancelled) return;
-        const body = res.data as { leadership?: unknown } | null;
-        if (body?.leadership) setLeadership(body.leadership);
-      })
-      .catch(() => { /* ignore */ })
-      .finally(() => { if (!cancelled) setContentLoading(false); });
+    const cachedEditorial = getCachedQualitativeContent(ticker);
+    if (cachedEditorial !== null) {
+      const body = cachedEditorial as { leadership?: unknown } | null;
+      if (body?.leadership) setLeadership(body.leadership);
+      setContentLoading(false);
+    } else {
+      let editPromise = getInFlightQualitativeContent(ticker) as Promise<{ ok: boolean; data: unknown }> | null;
+      const isEditJoiner = !!editPromise;
+      if (!editPromise) {
+        editPromise = qualitativeContentApi.get(ticker)
+          .then((res) => ({ ok: true, data: res.data }))
+          .catch(() => ({ ok: false, data: null }));
+        setInFlightQualitativeContent(ticker, editPromise);
+      }
+      editPromise
+        .then(({ ok, data }) => {
+          if (cancelled) return;
+          if (ok && !isEditJoiner) setCachedQualitativeContent(ticker, data);
+          const body = data as { leadership?: unknown } | null;
+          if (body?.leadership) setLeadership(body.leadership);
+        })
+        .finally(() => { if (!cancelled) setContentLoading(false); });
+    }
 
     return () => {
       cancelled = true;
     };
   }, [ticker, i18n.language, retryKey]);
+
+  const retry = () => {
+    const identity = currentDiagnosticIdentity();
+    if (identity !== null) {
+      clearCachedCompanyDiagnostic(identity, useSubscriptionStore.getState().tier, ticker, i18n.language);
+    }
+    clearCachedQualitativeContent(ticker);
+    setRetryKey((k) => k + 1);
+  };
 
   return (
     <RadarPremiumGate ticker={ticker}>
@@ -89,7 +166,7 @@ export default function RadarConocerLiderazgoPage({ params }: { params: Promise<
             </p>
             <button
               type="button"
-              onClick={() => setRetryKey((k) => k + 1)}
+              onClick={retry}
               className="flex items-center gap-1.5 rounded-full px-4 py-2 text-[12.5px] font-bold"
               style={{ background: "var(--raised)", border: "1px solid var(--border)", color: "var(--text)" }}
             >

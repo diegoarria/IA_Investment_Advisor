@@ -20,6 +20,7 @@ import EmailImportCard from "../../src/components/EmailImportCard";
 import { insightsApi, mentorLetterApi, profileApi, referralApi, syncApi, billingApi, voiceCallsApi, wrappedApi } from "../../src/lib/api";
 import { posthog } from "../../src/config/posthog";
 import { resetOnboardingAnalytics } from "../../src/lib/onboardingAnalytics";
+import { clearAllCachedDiagnostics } from "../../src/lib/radarDiagnosticCache";
 import { useSubscriptionStore, hasPremiumAccess } from "../../src/lib/subscriptionStore";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { HOME_SCREEN_KEY } from "../../src/components/MobileHomeScreenPickerModal";
@@ -381,14 +382,25 @@ if (!profile) {
     Alert.alert(t("profile.logoutConfirmTitle"), t("profile.logoutConfirmMsg"), [
       { text: t("common.cancel"), style: "cancel" },
       {
-        text: t("common.logout"), style: "destructive", onPress: () => {
+        text: t("common.logout"), style: "destructive", onPress: async () => {
           posthog.reset();
           resetOnboardingAnalytics();
+          // Fase 13 P0 (seguridad multiusuario, 2026-12-14): see
+          // Sidebar.tsx's own handleLogout for the full reasoning —
+          // same third logout path, same fix.
+          clearAllCachedDiagnostics();
           logout();
+          // Awaited before navigating: app/index.tsx's cold-boot effect
+          // reads access_token the instant AuthScreen mounts, and these are
+          // independent keychain calls with no ordering guarantee against
+          // router.replace — if the read won the race, "Cerrar sesión"
+          // could silently route the user right back into the app.
+          await Promise.all([
+            SecureStore.deleteItemAsync("access_token").catch(() => {}),
+            SecureStore.deleteItemAsync("refresh_token").catch(() => {}),
+            SecureStore.deleteItemAsync("user_id").catch(() => {}),
+          ]);
           router.replace("/");
-          SecureStore.deleteItemAsync("access_token").catch(() => {});
-          SecureStore.deleteItemAsync("refresh_token").catch(() => {});
-          SecureStore.deleteItemAsync("user_id").catch(() => {});
           rcLogOut().catch(() => {});
         },
       },

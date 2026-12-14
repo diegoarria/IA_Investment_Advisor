@@ -12,6 +12,7 @@ import { authApi } from "../lib/api";
 import { useDeleteAccountModal } from "../lib/deleteAccountModal";
 import { usePaywallModalGuard } from "../lib/paywallModalGuard";
 import { confirmWordMatches } from "../lib/deleteAccountConfirm";
+import { clearAllCachedDiagnostics } from "../lib/radarDiagnosticCache";
 
 // Diego, 2026-11-14: Apple rejected build 46 (Guideline 5.1.1(v)) saying
 // there was no way to delete the account — the real flow (DELETE
@@ -74,10 +75,18 @@ export default function DeleteAccountModal() {
     }
     // Only reached on a real, confirmed-deleted server response.
     useChatStore.getState().createSession();
+    // Fase 13 P0 (seguridad multiusuario, 2026-12-14): see Sidebar.tsx's
+    // own handleLogout for the full reasoning — same fix, third logout path.
+    clearAllCachedDiagnostics();
     logout();
-    SecureStore.deleteItemAsync("access_token").catch(() => {});
-    SecureStore.deleteItemAsync("refresh_token").catch(() => {});
-    SecureStore.deleteItemAsync("user_id").catch(() => {});
+    // Awaited before navigating — same ordering fix as profile.tsx's
+    // handleLogout: app/index.tsx reads access_token the instant AuthScreen
+    // mounts, with no guarantee it runs after these keychain deletes.
+    await Promise.all([
+      SecureStore.deleteItemAsync("access_token").catch(() => {}),
+      SecureStore.deleteItemAsync("refresh_token").catch(() => {}),
+      SecureStore.deleteItemAsync("user_id").catch(() => {}),
+    ]);
     rcLogOut().catch(() => {});
     reset();
     close();

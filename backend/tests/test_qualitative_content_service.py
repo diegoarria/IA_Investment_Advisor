@@ -318,6 +318,36 @@ def test_full_flow_draft_review_publish_preserves_history(monkeypatch):
     assert result is not None
 
 
+def test_publish_version_invalidates_the_catalog_cache(monkeypatch):
+    # Fase 13 (optimización de rendimiento, 2026-12-14): the catalog now
+    # has its own 15-min cache (see test_radar_published_instruments_
+    # catalog.py for the fresh-hit/empty-result cases) — this is the one
+    # case that needs the full draft→reviewed→publish harness this file
+    # already has: a ticker published DURING an already-cached window
+    # must appear immediately, never wait out the TTL.
+    db = _FakeDB()
+    monkeypatch.setattr(qcs, "get_supabase", lambda: db)
+    monkeypatch.setattr(qcs, "get_fresh_supabase", lambda: db)
+    _clear_cache()
+
+    # MSFT published first — this is what gets cached, non-empty, so a
+    # missing invalidation would plausibly serve this exact list forever.
+    _run(qcs.create_draft("MSFT", "x" * 25, VALID_MOAT, VALID_RISKS, "ai_draft:claude-sonnet-5"))
+    _run(qcs.mark_reviewed("MSFT", 1, "diego@nuvosai.com"))
+    _run(qcs.publish_version("MSFT", 1, "diego@nuvosai.com"))
+
+    before = _run(qcs.get_published_instrument_catalog())
+    assert [e["ticker"] for e in before] == ["MSFT"]  # now cached for ~15 min
+
+    _run(qcs.create_draft("NVDA", "x" * 25, VALID_MOAT, VALID_RISKS, "ai_draft:claude-sonnet-5"))
+    _run(qcs.mark_reviewed("NVDA", 1, "diego@nuvosai.com"))
+    _run(qcs.publish_version("NVDA", 1, "diego@nuvosai.com"))
+
+    after = _run(qcs.get_published_instrument_catalog())
+    tickers = [e["ticker"] for e in after]
+    assert tickers == ["MSFT", "NVDA"]  # NVDA not masked by the pre-existing cached list
+
+
 def test_publish_requires_reviewed_status_not_draft(monkeypatch):
     db = _FakeDB()
     monkeypatch.setattr(qcs, "get_supabase", lambda: db)

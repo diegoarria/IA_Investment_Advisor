@@ -796,41 +796,62 @@ async def get_all(user_id: str = Depends(get_current_user_id)):
         return cached
     db = get_supabase()
 
-    # Verified against a fresh client on empty — same false-empty exposure
-    # as GET /watchlist and GET /sync/paper, but for the REAL portfolio.
-    portfolio_res = await run_query_verified_nonempty(
-        lambda db: db.table("user_portfolio")
-        .select("portfolio_id, portfolio_name, positions, updated_at")
-        .eq("user_id", user_id)
-        .order("updated_at")
-    )
-    # Same false-empty exposure as GET /sync/paper — verify against a fresh
-    # client before trusting an empty paper-trading read here too.
-    paper_res = await run_query_verified_nonempty(
-        lambda db: db.table("user_paper_trading")
-        .select("cash, positions, trades, free_trade_month, free_trade_count")
-        .eq("user_id", user_id)
-    )
-    try:
-        profile_res = await run_query(
-            db.table("user_profiles")
-            .select("maturity_score, maturity_history, trial_started_at, subscription_tier, streak_bonus_premium_until, nav_order, watchlist_order, theme, avatar_url, behavioral_risk_score, streak_count, last_learn_date, investment_goal, investment_goal_amount, completed_topic_ids, portfolio_view_mode, checklist_done, watchlist_view_mode, has_broker, preferred_language, detail_level, required_return_pct, min_margin_of_safety_pct, preferred_discount_rate_method, favorite_metrics, dashboard_section_order")
+    # Fase 13 (optimización de rendimiento, 2026-12-14): these 4 reads
+    # are fully independent (different tables, same user_id filter) — a
+    # perf audit found them awaited one after another, roughly
+    # quadrupling this leg's latency on a cache miss. Running them
+    # concurrently changes nothing about what's read or returned, only
+    # how long it takes; each coroutine still carries its own exact
+    # error-handling (the false-empty verification, the profile
+    # select's try/except fallback) unchanged.
+    async def _fetch_portfolio():
+        # Verified against a fresh client on empty — same false-empty
+        # exposure as GET /watchlist and GET /sync/paper, but for the
+        # REAL portfolio.
+        return await run_query_verified_nonempty(
+            lambda db: db.table("user_portfolio")
+            .select("portfolio_id, portfolio_name, positions, updated_at")
+            .eq("user_id", user_id)
+            .order("updated_at")
+        )
+
+    async def _fetch_paper():
+        # Same false-empty exposure as GET /sync/paper — verify against
+        # a fresh client before trusting an empty paper-trading read here too.
+        return await run_query_verified_nonempty(
+            lambda db: db.table("user_paper_trading")
+            .select("cash, positions, trades, free_trade_month, free_trade_count")
             .eq("user_id", user_id)
         )
-    except Exception:
-        profile_res = await run_query(
-            db.table("user_profiles")
-            .select("maturity_score, maturity_history, trial_started_at, subscription_tier, streak_bonus_premium_until, nav_order, investment_goal, investment_goal_amount")
+
+    async def _fetch_profile():
+        try:
+            return await run_query(
+                db.table("user_profiles")
+                .select("maturity_score, maturity_history, trial_started_at, subscription_tier, streak_bonus_premium_until, nav_order, watchlist_order, theme, avatar_url, behavioral_risk_score, streak_count, last_learn_date, investment_goal, investment_goal_amount, completed_topic_ids, portfolio_view_mode, checklist_done, watchlist_view_mode, has_broker, preferred_language, detail_level, required_return_pct, min_margin_of_safety_pct, preferred_discount_rate_method, favorite_metrics, dashboard_section_order")
+                .eq("user_id", user_id)
+            )
+        except Exception:
+            return await run_query(
+                db.table("user_profiles")
+                .select("maturity_score, maturity_history, trial_started_at, subscription_tier, streak_bonus_premium_until, nav_order, investment_goal, investment_goal_amount")
+                .eq("user_id", user_id)
+            )
+
+    async def _fetch_watchlist():
+        # Same false-empty exposure — this is a separate read of the same
+        # table GET /watchlist already guards; guard it here too since
+        # /sync/all is an independent code path some clients call
+        # instead of /watchlist directly.
+        return await run_query_verified_nonempty(
+            lambda db: db.table("watchlist")
+            .select("ticker, name, added_at")
             .eq("user_id", user_id)
+            .order("added_at")
         )
-    # Same false-empty exposure — this is a separate read of the same table
-    # GET /watchlist already guards; guard it here too since /sync/all is an
-    # independent code path some clients call instead of /watchlist directly.
-    watchlist_res = await run_query_verified_nonempty(
-        lambda db: db.table("watchlist")
-        .select("ticker, name, added_at")
-        .eq("user_id", user_id)
-        .order("added_at")
+
+    portfolio_res, paper_res, profile_res, watchlist_res = await asyncio.gather(
+        _fetch_portfolio(), _fetch_paper(), _fetch_profile(), _fetch_watchlist()
     )
 
     # Build per-portfolio list and default portfolio for backward compat

@@ -355,6 +355,12 @@ export const useAuthStore = create<AuthState>()(
         // from firing after a real login), but that guard is worthless if
         // the flag itself is never actually cleared on login.
         try { localStorage.removeItem("nuvos_guest"); } catch {}
+        // Fase 13 P0 (seguridad multiusuario, 2026-12-14): a fresh login
+        // (or an account switch without a full page reload) must never
+        // let this tab read a diagnostic cached for whoever was signed
+        // in — or browsing as a guest — before. Fire-and-forget: setAuth
+        // itself is synchronous and must not block on this.
+        import("./radarDiagnosticCache").then((m) => m.clearAllCachedCompanyDiagnostics()).catch(() => {});
         set({ token, userId, isAuthenticated: true, authRestoring: false, sessionExpired: false });
       },
       clearAuth: async () => {
@@ -379,6 +385,16 @@ export const useAuthStore = create<AuthState>()(
         // un-namespaced "guest" bucket (see userStorage below) — clear the
         // flag so a real account logged into next doesn't inherit it.
         try { localStorage.removeItem("nuvos_guest"); } catch {}
+        // Fase 13 P0 (seguridad multiusuario, 2026-12-14): Nuvos Radar's
+        // company-diagnostic cache lives outside persisted state (module
+        // scope), keyed by user identity — but still cleared here
+        // defensively, same reasoning as clearing PostHog's identity
+        // below, so a shared device logging out never leaves even a
+        // theoretical chance of the next account reading a stale entry.
+        try {
+          const { clearAllCachedCompanyDiagnostics } = await import("./radarDiagnosticCache");
+          clearAllCachedCompanyDiagnostics();
+        } catch {}
         // Stage D analytics audit: identifyUser() (onboardingAnalytics.ts)
         // calls posthog.identify() on login/register, but nothing ever
         // called the reverse on logout — PostHog's own distinct_id (and
@@ -827,8 +843,20 @@ export const useSubscriptionStore = create<SubscriptionState>()(
             // was in flight — applying this stale response now would
             // silently undo the newer, more-correct one.
             if (myGeneration !== _fetchStatusGeneration) return;
+            // Fase 13 P0 (seguridad multiusuario, 2026-12-14): a tier
+            // change (either direction) can change company-diagnostic's
+            // `locked`/AI-narrative fields for every ticker this user
+            // has cached — a stale cached response from before the
+            // change could keep showing the OLD tier's content for up
+            // to the 3-min TTL otherwise.
+            const prevTier = get().tier;
+            const newTier = res.data.tier ?? "free";
+            if (prevTier !== newTier) {
+              const { clearAllCachedCompanyDiagnostics } = await import("./radarDiagnosticCache");
+              clearAllCachedCompanyDiagnostics();
+            }
             set({
-              tier:              res.data.tier ?? "free",
+              tier:              newTier,
               trialStartedAt:    res.data.trial_started_at ?? get().trialStartedAt ?? null,
               isTrialPremium:    res.data.is_trial ?? false,
               trialDaysLeft:     res.data.trial_days_left ?? 0,

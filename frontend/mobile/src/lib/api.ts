@@ -2,6 +2,8 @@ import axios from "axios";
 import * as SecureStore from "expo-secure-store";
 import { router } from "expo-router";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { qualitativeContentTickerForFetch } from "./qualitativeContentPath";
+import { clearAllCachedDiagnostics } from "./radarDiagnosticCache";
 
 
 export const BASE_URL =
@@ -558,15 +560,29 @@ export const screenerWeeklyApi = {
   // Radar detectó..." push), not the AI-narrative getWeekly() above.
   getWeeklyOpportunities: (lang?: string, timeoutMs = 25000) =>
     api.get("/api/market/screener/weekly-opportunities", { params: { lang }, timeout: timeoutMs }),
+  // Fase 13 P0 (seguridad multiusuario, 2026-12-14; endurecido contra
+  // carreras, ronda 2, mismo día): quick-analysis is the ONE real event
+  // that increments the backend's weekly VI-search counter (see
+  // screener.py's _check_and_increment_vi_search_limit — company-
+  // diagnostic itself only ever READS that counter, never increments
+  // it). Confirmed in screener.py's quick_analysis handler (line ~2938):
+  // the increment happens BEFORE ticker resolution and the real
+  // analysis computation — so the counter can advance on the SERVER
+  // even when THIS call ultimately fails on the client (timeout, a
+  // later 404/500, a dropped connection). `.finally()`, not `.then()`,
+  // so a failed call still invalidates — under-invalidating would show
+  // the wrong access level, which is worse than one extra fetch.
   quickAnalysis: (query: string, lang?: string, isDefaultView?: boolean) =>
-    api.get("/api/market/screener/quick-analysis", { params: { query, lang, is_default_view: isDefaultView }, timeout: 25000 }),
+    api.get("/api/market/screener/quick-analysis", { params: { query, lang, is_default_view: isDefaultView }, timeout: 25000 })
+      .finally(() => clearAllCachedDiagnostics()),
   // Stage E (onboarding 2.0 mobile parity, 2026-11): the no-auth counterpart
   // already existed server-side for web (3 real searches/week for a true
   // guest, same engine, same data) — mobile just never had a client method
   // for it, so Ruta Empresa here always required an account even though
   // the public contract was already there. See getStableGuestId below.
   quickAnalysisPublic: (query: string, guestId: string, lang?: string, isDefaultView?: boolean) =>
-    api.get("/api/market/screener/quick-analysis/public", { params: { query, guest_id: guestId, lang, is_default_view: isDefaultView }, timeout: 25000 }),
+    api.get("/api/market/screener/quick-analysis/public", { params: { query, guest_id: guestId, lang, is_default_view: isDefaultView }, timeout: 25000 })
+      .finally(() => clearAllCachedDiagnostics()),
   nifDashboard: (query: string, lang?: string) =>
     api.get("/api/market/screener/nif-dashboard", { params: { query, lang }, timeout: 25000 }),
   // 100s (bumped from 75s, 2026-10-19 — same fix as web's api.ts: AAPL
@@ -576,6 +592,30 @@ export const screenerWeeklyApi = {
   companyDiagnostic: (query: string, lang?: string) =>
     api.get("/api/market/screener/company-diagnostic", { params: { query, lang }, timeout: 100000 }),
   getValuationBacktest: () => api.get("/api/market/screener/valuation-backtest"),
+};
+
+// Nuvos Radar Mobile — Fase 2 (parity audit, 2026-12-09): dynamic
+// published-instruments catalog, consumed instead of duplicating Web's
+// static radarConfirmedPublishedTickers.ts snapshot. Read-only, no auth
+// gate (same public tier as qualitativeContentApi). getWithRetry so a
+// transient blip/5xx never surfaces as "catalog unavailable" to the
+// resolver — see src/lib/radarCatalog.ts for the caching/resolution
+// layer built on top of this.
+export const radarCatalogApi = {
+  getPublishedInstruments: () => getWithRetry("/api/radar/published-instruments", { timeout: 15000 }),
+};
+
+// Nuvos Radar Mobile — Fase 3B (parity audit, 2026-12-09): the SAME
+// public, published+current-only editorial endpoint Web's real
+// production Resumen page already calls (frontend/web/src/lib/api.ts's
+// own qualitativeContentApi) — no new backend surface. GOOG read-alias
+// to GOOGL ported verbatim from Web's own client-side rewrite (the
+// backend has zero rows for GOOG in company_qualitative_content; this
+// is the one documented exception, not a guess — see Web's api.ts doc
+// comment for the full incident history).
+export const qualitativeContentApi = {
+  get: (ticker: string) =>
+    getWithRetry(`/api/qualitative-content/${encodeURIComponent(qualitativeContentTickerForFetch(ticker))}`, { timeout: 20000 }),
 };
 
 export const simulateApi = {

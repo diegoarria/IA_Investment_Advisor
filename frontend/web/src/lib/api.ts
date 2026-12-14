@@ -1,6 +1,7 @@
 import axios from "axios";
 import { apiBase } from "./apiBase";
 import type { DetailLevel } from "./detailLevel";
+import { clearAllCachedCompanyDiagnostics } from "./radarDiagnosticCache";
 
 const BASE_URL = apiBase();
 
@@ -745,13 +746,27 @@ export const screenerApi = {
   // reason for a long timeout anymore.
   getSectorRoster: (sector: string) =>
     api.get("/api/market/screener/sector-roster", { params: { sector }, timeout: 20000 }),
+  // Fase 13 P0 (seguridad multiusuario, 2026-12-14; endurecido contra
+  // carreras, ronda 2, mismo día): quick-analysis is the ONE real event
+  // that increments the backend's weekly VI-search counter (see
+  // screener.py's _check_and_increment_vi_search_limit — company-
+  // diagnostic itself only ever READS that counter, never increments
+  // it). Confirmed in screener.py's quick_analysis handler (line
+  // ~2938): the increment happens BEFORE ticker resolution and the
+  // real analysis computation — so the counter can advance on the
+  // SERVER even when THIS call ultimately fails on the client (timeout,
+  // a later 404/500, a dropped connection). `.finally()`, not `.then()`,
+  // so a failed call still invalidates — under-invalidating would show
+  // the wrong access level, which is worse than one extra fetch.
   quickAnalysis: (query: string, lang?: string, isDefaultView?: boolean) =>
-    api.get("/api/market/screener/quick-analysis", { params: { query, lang, is_default_view: isDefaultView }, timeout: 25000 }),
+    api.get("/api/market/screener/quick-analysis", { params: { query, lang, is_default_view: isDefaultView }, timeout: 25000 })
+      .finally(() => clearAllCachedCompanyDiagnostics()),
   // No-auth counterpart for guests (see the backend route's own docstring)
   // — same real data, same 3/week rule, keyed by an anonymous guest_id
   // instead of a session.
   quickAnalysisPublic: (query: string, guestId: string, lang?: string, isDefaultView?: boolean) =>
-    api.get("/api/market/screener/quick-analysis/public", { params: { query, guest_id: guestId, lang, is_default_view: isDefaultView }, timeout: 25000 }),
+    api.get("/api/market/screener/quick-analysis/public", { params: { query, guest_id: guestId, lang, is_default_view: isDefaultView }, timeout: 25000 })
+      .finally(() => clearAllCachedCompanyDiagnostics()),
   nifDashboard: (query: string, lang?: string) =>
     api.get("/api/market/screener/nif-dashboard", { params: { query, lang }, timeout: 25000 }),
   // 100s (bumped from 75s, 2026-10-19 — confirmed live AAPL still 404'd

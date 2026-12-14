@@ -27,6 +27,7 @@ import { usePaperStore } from "../src/lib/paperStore";
 import { useSubscriptionStore } from "../src/lib/subscriptionStore";
 import { useChatStore } from "../src/lib/chatStore";
 import { useWatchlistStore, resetWatchlistSyncState } from "../src/lib/watchlistStore";
+import { clearAllCachedDiagnostics } from "../src/lib/radarDiagnosticCache";
 import { useLearnStore } from "../src/lib/learnStore";
 import { rcLogIn } from "../src/lib/revenuecat";
 import { useLanguage } from "../src/lib/LanguageContext";
@@ -289,6 +290,12 @@ export default function AuthScreen() {
     // persisted state (module scope) — clear it on every account switch so
     // a ticker's miss count never carries over from the previous account.
     resetWatchlistSyncState();
+    // Fase 13 P0 (seguridad multiusuario, 2026-12-14): same reasoning —
+    // Nuvos Radar's company-diagnostic cache also lives outside persisted
+    // state (module scope), keyed by user identity but still cleared
+    // here defensively so a fresh login never has even a theoretical
+    // chance of reading a stale entry left by the previous account.
+    clearAllCachedDiagnostics();
     try {
       const [profileRes, syncRes] = await Promise.allSettled([
         profileApi.get(),

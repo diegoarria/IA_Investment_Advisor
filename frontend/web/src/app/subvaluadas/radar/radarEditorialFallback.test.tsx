@@ -49,10 +49,20 @@ vi.mock("@/lib/store", () => {
     getState: () => typeof authState;
   };
   useAuthStore.getState = () => authState;
+  // Fase 13 P0 (seguridad multiusuario, ronda 2): the 8 phase pages now
+  // read the current tier for the cache key — this mock's tier never
+  // changes mid-test, so every test here keeps using the same real key.
+  const subState = { tier: "free" as const };
+  const useSubscriptionStore = ((selector: (s: typeof subState) => unknown) => selector(subState)) as unknown as {
+    (selector: (s: typeof subState) => unknown): unknown;
+    getState: () => typeof subState;
+  };
+  useSubscriptionStore.getState = () => subState;
   return {
     isGuestUser: () => false,
     getGuestId: () => "guest-1",
     useAuthStore,
+    useSubscriptionStore,
   };
 });
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ i18n: { language: "es" } }) }));
@@ -75,12 +85,22 @@ import RadarConocerLiderazgoPage from "./[ticker]/conocer-liderazgo/page";
 import RadarEntenderIndustriaPage from "./[ticker]/entender-industria/page";
 import RadarVigilarRiesgosPage from "./[ticker]/riesgos-a-vigilar/page";
 import RadarConstruirTesisPage from "./[ticker]/construir-tesis/page";
+import { clearAllCachedCompanyDiagnostics } from "@/lib/radarDiagnosticCache";
+import { clearCachedQualitativeContent } from "@/lib/radarEditorialCache";
 
 const ALL_7_LABELS = ["Negocio", "Finanzas", "Líderes", "Industria", "Valuación", "Riesgos", "Mi tesis"];
 
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();
+  // Fase 13 (perf) / Fase 13 P0 (seguridad multiusuario): the per-
+  // identity/per-ticker caches are shared across the 8 phase pages in
+  // production (the whole point) — but every test in this file reuses
+  // the same ticker ("MCD") and mocked identity ("u1") to test
+  // independent mock sequences, so they must be cleared between tests
+  // or a later test would silently reuse an earlier one's cached response.
+  clearAllCachedCompanyDiagnostics();
+  clearCachedQualitativeContent("MCD");
 });
 
 function rejectDiagnostic() {

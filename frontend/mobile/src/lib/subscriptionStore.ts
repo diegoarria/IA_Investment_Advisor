@@ -3,6 +3,7 @@ import { persist } from "zustand/middleware";
 import { userScopedStorage } from "./userScopedStorage";
 import { billingApi } from "./api";
 import { posthog } from "../config/posthog";
+import { clearAllCachedDiagnostics } from "./radarDiagnosticCache";
 
 export type SubscriptionTier = "free" | "premium";
 
@@ -82,6 +83,15 @@ export const useSubscriptionStore = create<SubscriptionStore>()(
             const newTier = res.data.tier ?? "free";
             if (prevTier !== "premium" && newTier === "premium") {
               posthog.capture("premium_upgrade_completed", { plan: res.data.plan ?? null });
+            }
+            // Fase 13 P0 (seguridad multiusuario, 2026-12-14): a tier
+            // change (either direction) can change company-diagnostic's
+            // `locked`/AI-narrative fields for every ticker this user has
+            // cached — a stale cached response from before the change
+            // could keep showing the OLD tier's content for up to the
+            // 3-min TTL otherwise.
+            if (prevTier !== newTier) {
+              clearAllCachedDiagnostics();
             }
             set({
               tier:                newTier,

@@ -19,6 +19,7 @@ import { rcLogOut } from "../lib/revenuecat";
 import { useDeleteAccountModal } from "../lib/deleteAccountModal";
 import { posthog } from "../config/posthog";
 import { resetOnboardingAnalytics } from "../lib/onboardingAnalytics";
+import { clearAllCachedDiagnostics } from "../lib/radarDiagnosticCache";
 
 const ARTHUR_PHOTO = require("../../assets/images/mentors/arthur.jpg");
 
@@ -71,7 +72,7 @@ function ProfileCard({ colors }: { colors: ReturnType<typeof useTheme>["colors"]
             {profile.avatarUri ? (
               <Image source={{ uri: profile.avatarUri }} style={styles.avatarImg} />
             ) : (
-              <Text style={styles.avatarText}>{profile.name.charAt(0).toUpperCase()}</Text>
+              <Text style={styles.avatarText}>{(profile.name ?? "U").charAt(0).toUpperCase()}</Text>
             )}
           </View>
         </View>
@@ -413,7 +414,7 @@ function RecentChats({
 
 function useLogout() {
   const logout = useAppStore((s) => s.logout);
-  return () => {
+  return async () => {
     // Do NOT clear portfolio or watchlist — data belongs to the user and must
     // survive logout. Server sync on next login will restore the correct state.
     useChatStore.getState().createSession();
@@ -424,11 +425,23 @@ function useLogout() {
     // PostHog profile. Same fix as that other path.
     posthog.reset();
     resetOnboardingAnalytics();
+    // Fase 13 P0 (seguridad multiusuario, 2026-12-14): a shared device
+    // logging out here must never leave Nuvos Radar's company-diagnostic
+    // cache (locked/tier/AI-narrative state is per-user) readable by
+    // whoever logs in next.
+    clearAllCachedDiagnostics();
     logout();
+    // Awaited before navigating — same race as profile.tsx's handleLogout
+    // and DeleteAccountModal (closing audit, same bug, third logout path):
+    // app/index.tsx's cold-boot effect reads access_token the instant
+    // AuthScreen mounts, with no ordering guarantee against these
+    // independent keychain deletes.
+    await Promise.all([
+      SecureStore.deleteItemAsync("access_token").catch(() => {}),
+      SecureStore.deleteItemAsync("refresh_token").catch(() => {}),
+      SecureStore.deleteItemAsync("user_id").catch(() => {}),
+    ]);
     router.replace("/");
-    SecureStore.deleteItemAsync("access_token").catch(() => {});
-    SecureStore.deleteItemAsync("refresh_token").catch(() => {});
-    SecureStore.deleteItemAsync("user_id").catch(() => {});
     rcLogOut().catch(() => {});
   };
 }

@@ -17,7 +17,24 @@ import { DegradedTickerCard } from "@/components/subvaluadas/DegradedTickerCard"
 import { RadarEditorialOnlyFallback, hasEditorialContent } from "@/components/subvaluadas/RadarEditorialOnlyFallback";
 import { RadarPremiumGate } from "@/components/subvaluadas/RadarPremiumGate";
 import { mapQualitativeContentToEditorial } from "@/lib/mapQualitativeContentToEditorial";
-import { isGuestUser, getGuestId, useAuthStore } from "@/lib/store";
+import { isGuestUser, getGuestId, useAuthStore, useSubscriptionStore } from "@/lib/store";
+import { currentDiagnosticIdentity } from "@/lib/radarCacheIdentity";
+import {
+  getCachedCompanyDiagnostic,
+  clearCachedCompanyDiagnostic,
+  getInFlightCompanyDiagnostic,
+  setInFlightCompanyDiagnostic,
+  currentGeneration,
+  commitCompanyDiagnosticIfCurrent,
+  isGenerationCurrent,
+} from "@/lib/radarDiagnosticCache";
+import {
+  getCachedQualitativeContent,
+  setCachedQualitativeContent,
+  clearCachedQualitativeContent,
+  getInFlightQualitativeContent,
+  setInFlightQualitativeContent,
+} from "@/lib/radarEditorialCache";
 
 const shouldUsePublicApi = () => isGuestUser() || !useAuthStore.getState().userId;
 const BASE_PATH = "/subvaluadas/radar";
@@ -38,6 +55,18 @@ export default function RadarResumenPage({ params }: { params: Promise<{ ticker:
   // effect's own re-trigger — see its dependency array below.
   const [retryKey, setRetryKey] = useState(0);
 
+  // Fase 13 P0 (seguridad multiusuario, 2026-12-14): an explicit
+  // "Reintentar" must never replay a cached hit for THIS identity —
+  // clear both entries first, THEN bump retryKey.
+  const retry = () => {
+    const identity = currentDiagnosticIdentity();
+    if (identity !== null) {
+      clearCachedCompanyDiagnostic(identity, useSubscriptionStore.getState().tier, ticker, i18n.language);
+    }
+    clearCachedQualitativeContent(ticker);
+    setRetryKey((k) => k + 1);
+  };
+
   useEffect(() => {
     let cancelled = false;
     setData(null);
@@ -47,34 +76,106 @@ export default function RadarResumenPage({ params }: { params: Promise<{ ticker:
     setIndustry(null);
     setContentLoading(true);
 
-    const diagReq = shouldUsePublicApi()
-      ? screenerApi.companyDiagnosticPublic(ticker, getGuestId(), i18n.language)
-      : screenerApi.companyDiagnostic(ticker, i18n.language);
-    diagReq
-      .then((res) => {
-        if (cancelled) return;
-        // A 200 with a null/empty/malformed body is a failure too — treat it
-        // the same way a rejected request is treated, so it can never fall
-        // into a no-data/no-error state (an infinite spinner with no retry).
-        if (isUsableDiagnosticResponse(res.data)) setData(res.data);
-        else setError(`No se pudo cargar el diagnóstico financiero real de ${ticker}.`);
-      })
-      .catch(() => {
-        if (!cancelled) setError(`No se pudo cargar el diagnóstico financiero real de ${ticker}.`);
-      });
+    // Fase 13 P0 (seguridad multiusuario, 2026-12-14; endurecido contra
+    // carreras, ronda 2, mismo día): the cache (and its in-flight de-
+    // dup) is keyed by the real user/guest identity AND the current
+    // tier — company-diagnostic's `locked`/AI-narrative fields vary by
+    // both (see radarDiagnosticCache.ts's own docstring). An identity
+    // that hasn't resolved yet (auth restoration still in flight) is
+    // NEVER treated as "guest" — this one attempt just skips the cache
+    // entirely rather than risk caching a personalized response under
+    // the wrong bucket.
+    const identity = currentDiagnosticIdentity();
+    if (identity === null) {
+      const apiMode = shouldUsePublicApi() ? "public" : "private";
+      const diagReq = apiMode === "public"
+        ? screenerApi.companyDiagnosticPublic(ticker, getGuestId(), i18n.language)
+        : screenerApi.companyDiagnostic(ticker, i18n.language);
+      diagReq
+        .then((res) => {
+          if (cancelled) return;
+          if (isUsableDiagnosticResponse(res.data)) setData(res.data);
+          else setError(`No se pudo cargar el diagnóstico financiero real de ${ticker}.`);
+        })
+        .catch(() => {
+          if (!cancelled) setError(`No se pudo cargar el diagnóstico financiero real de ${ticker}.`);
+        });
+    } else {
+      const tier = useSubscriptionStore.getState().tier;
+      // Captured right after identity/tier resolve — any invalidation
+      // (logout, login, tier change, quickAnalysis) that happens while
+      // this request is in flight advances the generation past this
+      // value, and commitCompanyDiagnosticIfCurrent below will refuse
+      // to write a result captured under it, no matter how late it
+      // arrives.
+      const myGen = currentGeneration();
+      const cachedDiag = getCachedCompanyDiagnostic(identity, tier, ticker, i18n.language);
+      if (cachedDiag) {
+        setData(cachedDiag);
+      } else {
+        let diagPromise = getInFlightCompanyDiagnostic(identity, tier, ticker, i18n.language);
+        const isDiagJoiner = !!diagPromise;
+        if (!diagPromise) {
+          const apiMode = shouldUsePublicApi() ? "public" : "private";
+          const diagReq = apiMode === "public"
+            ? screenerApi.companyDiagnosticPublic(ticker, getGuestId(), i18n.language)
+            : screenerApi.companyDiagnostic(ticker, i18n.language);
+          diagPromise = diagReq
+            .then((res) => (isUsableDiagnosticResponse(res.data) ? res.data : null))
+            .catch(() => null);
+          setInFlightCompanyDiagnostic(identity, tier, ticker, i18n.language, diagPromise);
+        }
+        diagPromise.then((result) => {
+          if (cancelled) return;
+          // The core race guard: a stale generation means this result
+          // belongs to a session the cache no longer considers current
+          // — discard it entirely, never cache it, never show it.
+          const genOk = (!isDiagJoiner && result)
+            ? commitCompanyDiagnosticIfCurrent(myGen, identity, tier, ticker, i18n.language, result)
+            : isGenerationCurrent(myGen);
+          if (!genOk) return;
+          // A 200 with a null/empty/malformed body is a failure too — treat it
+          // the same way a rejected request is treated, so it can never fall
+          // into a no-data/no-error state (an infinite spinner with no retry).
+          if (result) setData(result);
+          else setError(`No se pudo cargar el diagnóstico financiero real de ${ticker}.`);
+        });
+      }
+    }
 
-    qualitativeContentApi
-      .get(ticker)
-      .then((res) => {
-        if (cancelled) return;
-        const body = res.data as { leadership?: unknown; industry?: unknown } | null;
-        const editorial = mapQualitativeContentToEditorial(ticker, res.data);
-        if (editorial) setEditorial(editorial);
-        if (body?.leadership) setLeadership(body.leadership);
-        if (body?.industry) setIndustry(body.industry);
-      })
-      .catch(() => { /* editorial read failure never blocks the financial ficha */ })
-      .finally(() => { if (!cancelled) setContentLoading(false); });
+    const cachedEditorial = getCachedQualitativeContent(ticker);
+    if (cachedEditorial !== null) {
+      const body = cachedEditorial as { leadership?: unknown; industry?: unknown } | null;
+      const editorial = mapQualitativeContentToEditorial(ticker, cachedEditorial);
+      if (editorial) setEditorial(editorial);
+      if (body?.leadership) setLeadership(body.leadership);
+      if (body?.industry) setIndustry(body.industry);
+      setContentLoading(false);
+    } else {
+      let editPromise = getInFlightQualitativeContent(ticker) as Promise<{ ok: boolean; data: unknown }> | null;
+      const isEditJoiner = !!editPromise;
+      if (!editPromise) {
+        // `ok` distinguishes "fetched successfully, genuinely no content
+        // yet" (data: null, SAFE to cache) from "the fetch itself failed"
+        // (never cached — a transient failure must retry on next visit,
+        // never be frozen in as if it were a real empty result).
+        editPromise = qualitativeContentApi.get(ticker)
+          .then((res) => ({ ok: true, data: res.data }))
+          .catch(() => ({ ok: false, data: null }));
+        setInFlightQualitativeContent(ticker, editPromise);
+      }
+      editPromise
+        .then(({ ok, data }) => {
+          if (cancelled) return;
+          if (ok && !isEditJoiner) setCachedQualitativeContent(ticker, data);
+          const body = data as { leadership?: unknown; industry?: unknown } | null;
+          const editorial = mapQualitativeContentToEditorial(ticker, data as Parameters<typeof mapQualitativeContentToEditorial>[1]);
+          if (editorial) setEditorial(editorial);
+          if (body?.leadership) setLeadership(body.leadership);
+          if (body?.industry) setIndustry(body.industry);
+        })
+        .finally(() => { if (!cancelled) setContentLoading(false); });
+    }
 
     return () => {
       cancelled = true;
@@ -125,7 +226,7 @@ export default function RadarResumenPage({ params }: { params: Promise<{ ticker:
             </p>
             <button
               type="button"
-              onClick={() => setRetryKey((k) => k + 1)}
+              onClick={retry}
               className="flex items-center gap-1.5 rounded-full px-4 py-2 text-[12.5px] font-bold"
               style={{ background: "var(--raised)", border: "1px solid var(--border)", color: "var(--text)" }}
             >
