@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { View, Text, TextInput, TouchableOpacity, Modal, StyleSheet, ScrollView, KeyboardAvoidingView, Platform } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
@@ -7,6 +7,7 @@ import { useAppStore } from "../lib/profileStore";
 import { useSubscriptionStore } from "../lib/subscriptionStore";
 import { profileApi } from "../lib/api";
 import { getDialCodes } from "../lib/dialCodes";
+import { usePaywallModalGuard } from "../lib/paywallModalGuard";
 
 // Diego, 2026-09-24: "Quiero que le pidas 5. Número de teléfono a usuarios
 // actuales ... para definir su país y por ende mostrarles el paywall
@@ -38,10 +39,29 @@ export default function PhoneNumberPromptCard() {
   // that one first; this one waits its turn on their next visit instead of
   // two modals fighting for the same screen.
   const welcomeCardShowing = trialStartDate !== null && !hasSeenWelcomeCard;
+  // This mounts on the exact same post-login render as app/_layout.tsx's
+  // push-permission Alert (both gated on the same "logged in, past
+  // onboarding" condition) — found during the Guideline 2.1(a) freeze audit:
+  // this never claimed the shared guard, so for anyone with no phone number
+  // AND an undecided push-permission prompt, this native Modal and the
+  // native Alert could present at the same moment, the same class of
+  // iOS-can't-stack-two-native-presentations freeze Apple rejected builds
+  // 47-49/51 for. Deferred (not shown) while anything else already holds
+  // the guard, same pattern as TrialExpiredModal.
+  const anyOtherModalOpen = usePaywallModalGuard((s) => s.openCount > 0);
   // MANDATORY (Diego, 2026-09-23): shown to anyone signed in without a phone
   // number on file, no skip; anyone who has one (saved on ANY device — it is
   // stored on the account) is never asked.
-  const visible = hasFetchedStatus && !!profile && !profile.phone_number && !welcomeCardShowing;
+  const visible = hasFetchedStatus && !!profile && !profile.phone_number && !welcomeCardShowing && !anyOtherModalOpen;
+
+  // Claim the guard for as long as this is up so nothing else (another
+  // mandatory modal, or a lower-priority one like TrialExpiredModal) can
+  // stack on top of it either.
+  useEffect(() => {
+    if (!visible) return;
+    usePaywallModalGuard.getState().claim();
+    return () => usePaywallModalGuard.getState().release();
+  }, [visible]);
 
   const digits = localNumber.replace(/\D/g, "");
   const dialDigits = dialCode.replace(/\D/g, "").length;
