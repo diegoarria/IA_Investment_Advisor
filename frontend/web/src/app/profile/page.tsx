@@ -15,6 +15,7 @@ import { auth as authApi, billing, insights as insightsApi, mentorLetter as ment
 import { getMentorInfo } from "@/lib/mentorData";
 import PaywallModal from "@/components/PaywallModal";
 import UsageMeterCard from "@/components/UsageMeterCard";
+import AnnualReturnsCard from "@/components/profile/AnnualReturnsCard";
 import {
   User, LogOut, X, Sun, Moon, ChevronDown, ChevronUp, ChevronRight, NotebookPen, SlidersHorizontal, Star, BarChart,
   Loader2, Copy, Check, Gift, Users, Share2, Trash2, Phone, Video, Lock,
@@ -860,6 +861,9 @@ export default function ProfilePage() {
                     )}
                   </div>
                 </div>
+
+                {/* Mis rendimientos anuales — Diego, 2026-12-15 */}
+                <AnnualReturnsCard t={t} />
 
                 {/* Fase 4, Incremento 11 (Investment Journal, Parte K) — Fortalezas
                     y Puntos Ciegos + Tu Bitácora (Investment Graph) + Tus tesis

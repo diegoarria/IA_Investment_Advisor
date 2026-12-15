@@ -865,6 +865,16 @@ export const radarThesisApi = {
     api.put(`/api/radar/thesis/${encodeURIComponent(ticker)}`, answers),
 };
 
+// Perfil — rendimientos anuales del usuario (backend/app/api/routes/
+// annual_returns.py, migration 131, applied 2026-12-15).
+// user_id is never sent here — derived server-side from the session.
+export const annualReturnsApi = {
+  list: () => api.get("/api/annual-returns"),
+  save: (year: number, return_pct: number, note?: string | null) =>
+    api.put(`/api/annual-returns/${year}`, { return_pct, note: note ?? null }),
+  remove: (year: number) => api.delete(`/api/annual-returns/${year}`),
+};
+
 export const simulateApi = {
   whatIf: (
     scenarioType: string,
