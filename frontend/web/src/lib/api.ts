@@ -980,9 +980,10 @@ export const etfApi = {
   compare: (tickers: string[], lang: string = "es") => api.get("/api/etf/compare", { params: { tickers: tickers.join(","), lang }, timeout: 20000 }),
 };
 
-// Nuvos Plus — Fase 4B, admin-gated (backend returns 403 for non-admin
-// accounts), not linked from main navigation yet beyond "Mi portafolio"'s
-// own "Mi distribución" tab.
+// Nuvos Plus — Fase 8C (2026-11-12): free for every authenticated user,
+// no admin/premium gate on any of these routes (see portfolio_exposure.py's
+// own module docstring) — linked from "Mi portafolio" → "Mi distribución" →
+// "Antes de invertir".
 export const portfolioExposureApi = {
   get: (portfolioId: string = "default") => getWithRetry(`/api/portfolio-exposure/${portfolioId}`, { timeout: 25000 }),
   simulate: (portfolioId: string, ticker: string, amount: number) =>
@@ -1003,6 +1004,13 @@ export const portfolioExposureApi = {
   // cambiar de portafolio.
   getPulse: (portfolioId: string = "default", snapshotType: "month_end" | "on_demand" = "month_end") =>
     getWithRetry(`/api/portfolio-exposure/${portfolioId}/pulse`, { params: { snapshot_type: snapshotType }, timeout: 20000 }),
+  // Fase 9 — "¿Qué habría pasado si hubieras invertido?". Ticker aislado,
+  // SIN portfolioId: a diferencia de simulate/simulateHistory, no hay
+  // "antes/después" de una composición real. POST, no GET, mismo motivo
+  // que las otras dos: el monto no debe quedar en una URL. Devuelve los
+  // 4 periodos (YTD/1y/3y/5y) en una sola respuesta.
+  buyAndHoldSimulation: (ticker: string, amount: number) =>
+    postWithRetry(`/api/portfolio-exposure/buy-and-hold-simulation`, { ticker, amount }, { timeout: 30000 }),
 };
 
 export const voiceCallsApi = {

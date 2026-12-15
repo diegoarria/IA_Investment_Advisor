@@ -1451,6 +1451,11 @@
       "subtitle": "We don't have a valuation for this company yet",
       "body": "We couldn't calculate a real value for this company right now. Try again later — we never show a made-up number."
     },
+    "degraded": {
+      "recoveredFactsTitle": "Available financial information",
+      "recoveredFactsNote": "Real figures reported by the company. They don't include a score, a fair value, or an investment conclusion — that's still unavailable.",
+      "revenueBreakdownTitle": "Revenue sources"
+    },
     "locked": {
       "title": "You used your 3 free searches this week",
       "body": "This is the real diagnostic for this company. Go Premium to see it in full, with no limits.",
@@ -1494,7 +1499,7 @@
         "subtitle": "Financial health and integrity",
         "longTermDebt": "Long-Term Debt",
         "netCash": "Net Cash & Liquidity",
-        "roic": "ROIC",
+        "roic": "ROIC (average)",
         "operatingMargin": "Operating Margin",
         "netMargin": "Net Margin",
         "operatingCashFlow": "Operating Cash Flow",
@@ -1558,7 +1563,7 @@
       },
       "roic": {
         "title": "ROIC (Return on Invested Capital)",
-        "body": "Measures how much profit a company generates for every dollar of capital invested in the business (debt + equity). A high, sustained ROIC (>15-20%) is the fingerprint of a real competitive moat: the company earns far more than it costs to fund itself."
+        "body": "Measures how much profit a company generates for every dollar of capital invested in the business (debt + equity). A high, sustained ROIC (>15-20%) is the fingerprint of a real competitive moat: the company earns far more than it costs to fund itself. This figure is an average over the most recent available years, not a single-period number."
       },
       "longTermDebt": {
         "title": "Long-Term Debt",
@@ -2505,7 +2510,35 @@
           }
         },
         "concentrationChangeLabel": "Weight before and after",
-        "valueIncreaseNote": "The value increases because of the {{amount}} added in this simulation, not because of a projected return."
+        "valueIncreaseNote": "The value increases because of the {{amount}} added in this simulation, not because of a projected return.",
+        "whatIf": {
+          "title": "What would have happened if you had invested?",
+          "subtitle": "Find out how much your investment would be worth today if you had bought this asset in the past and held it.",
+          "period": {
+            "ytd": "Year to date",
+            "1y": "1 year",
+            "3y": "3 years",
+            "5y": "5 years"
+          },
+          "loading": "Calculating the historical simulation…",
+          "errorGeneric": "We couldn't calculate this simulation right now. Try again in a few seconds.",
+          "finalValue": "Hypothetical current value",
+          "initialAmount": "Initial capital",
+          "cagr": "Annualized return (CAGR)",
+          "cagrNotAvailable": "The period is too short to calculate an annualized rate.",
+          "dateRange": "From {{start}} to {{end}} ({{observations}} trading sessions).",
+          "windowPartial": "Partial history: the earliest available data for this asset is {{start}} — it doesn't go back further.",
+          "nativeCurrencyNote": "This result is in {{currency}}, the currency this asset trades in — it was not converted to {{portfolioCurrency}}, your portfolio's currency.",
+          "fetchWarningsNote": "We found a minor inconsistency in this asset's price history; the first real value seen for each date was used.",
+          "methodologyToggle": "See methodology and sources",
+          "sourcesTitle": "Sources",
+          "periodUnavailable": {
+            "insufficient_history": "There isn't enough price history for this asset for this period.",
+            "window_too_short": "The available history for this period is too short for a reliable simulation.",
+            "no_price_history": "We couldn't find price history for this asset.",
+            "generic": "We couldn't calculate this simulation for the selected period with the available information."
+          }
+        }
       },
       "nav": {
         "backToSummary": "Back to summary"

@@ -24,8 +24,10 @@ class TestNoCommercialGateRemains:
 
     def test_every_route_still_depends_on_get_current_user(self):
         # The one thing that must NOT be removed: real authentication.
+        # 5, not 4: Fase 9 added /buy-and-hold-simulation alongside the
+        # original 4 routes, with the same dependency.
         text = ROUTE_FILE.read_text(encoding="utf-8")
-        assert text.count("user: dict = Depends(get_current_user)") == 4
+        assert text.count("user: dict = Depends(get_current_user)") == 5
 
     def test_pulse_route_cache_key_is_scoped_per_user(self):
         # Two different users must never read each other's cached Pulse

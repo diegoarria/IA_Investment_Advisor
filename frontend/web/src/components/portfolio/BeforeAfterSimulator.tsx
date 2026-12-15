@@ -33,6 +33,7 @@ import { portfolioExposureApi, market as marketApi } from "@/lib/api";
 import { buildSimulationInsights, type SimulationResult, type SimulationInsight } from "@/lib/simulationInsights";
 import { HistoryComparisonChart } from "@/components/portfolio/HistoryComparisonChart";
 import { buildDisplaySeries, type HistoryPoint } from "@/lib/historyChartDownsample";
+import WhatIfInvestedSection from "@/components/portfolio/WhatIfInvestedSection";
 
 type SearchResult = { ticker: string; name?: string };
 type HistoryPeriod = "1y" | "3y" | "5y";
@@ -866,6 +867,22 @@ export default function BeforeAfterSimulator({ portfolioId, currency, na }: { po
               period={historyPeriod}
               onPeriodChange={setHistoryPeriod}
               hypotheticalTicker={selected.ticker}
+              t={t}
+            />
+          )}
+
+          {/* Fase 9: "¿Qué habría pasado si hubieras invertido?" — sección
+              independiente de las 3 pestañas de arriba, siempre visible
+              bajo el mismo ticker/monto ya simulados (simulatedFor, nunca
+              el input en vivo, para que nunca se dispare con un monto a
+              medio escribir). Compra única de UN activo, sin relación con
+              el portafolio real — claramente distinta de "Historia". */}
+          {simulatedFor && (
+            <WhatIfInvestedSection
+              ticker={simulatedFor.ticker}
+              amount={parseFloat(simulatedFor.amount.replace(",", "."))}
+              portfolioCurrency={currency}
+              na={na}
               t={t}
             />
           )}

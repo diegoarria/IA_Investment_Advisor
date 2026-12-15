@@ -250,3 +250,21 @@ async def simulate_portfolio_addition_with_history(user_id: str, portfolio_id: s
             "past are today's; they do not represent the user's real trading history."
         ),
     }
+
+
+async def simulate_single_asset_buy_and_hold(ticker: str, amount) -> dict:
+    """'Antes de invertir → ¿Qué habría pasado si hubieras invertido?'
+    (Fase 9) — ticker aislado, SIN portafolio: a diferencia de
+    simulate_portfolio_addition_with_history, no hay 'antes/después' de
+    una composición real, solo una compra hipotética única y retención.
+    Única llamada I/O, en un hilo aparte (igual que
+    simulate_portfolio_addition_with_history ya hace para
+    historical.compare_composition_history — ambas funciones hacen
+    requests síncronas a FMP).
+
+    Levanta combiner.InvalidSimulationInputError (422, ticker/monto
+    inválido) — nunca para un hueco de datos histórico de un periodo
+    concreto, que siempre viene como periods[period].available = False
+    dentro de un 200 normal."""
+    from app.services.portfolio_exposure import historical
+    return await asyncio.to_thread(historical.simulate_buy_and_hold, ticker, amount)

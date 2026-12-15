@@ -1451,6 +1451,11 @@
       "subtitle": "Aún no tenemos una valoración para esta empresa",
       "body": "No pudimos calcular un valor real para esta empresa en este momento. Vuelve a intentarlo más tarde — nunca mostramos un número inventado."
     },
+    "degraded": {
+      "recoveredFactsTitle": "Información financiera disponible",
+      "recoveredFactsNote": "Datos reales reportados por la empresa. No incluyen un puntaje, un valor justo ni una conclusión de inversión — eso sigue sin estar disponible.",
+      "revenueBreakdownTitle": "Fuentes de ingreso"
+    },
     "locked": {
       "title": "Usaste tus 3 búsquedas gratis de esta semana",
       "body": "Este es el diagnóstico real de esta empresa. Actívate Premium para verlo completo, sin límites.",
@@ -1494,7 +1499,7 @@
         "subtitle": "Salud financiera e integridad",
         "longTermDebt": "Deuda a Largo Plazo",
         "netCash": "Caja y Liquidez Neta",
-        "roic": "ROIC",
+        "roic": "ROIC promedio",
         "operatingMargin": "Margen Operativo",
         "netMargin": "Margen Neto",
         "operatingCashFlow": "Flujo de Caja Operativo",
@@ -1558,7 +1563,7 @@
       },
       "roic": {
         "title": "ROIC (Retorno sobre Capital Invertido)",
-        "body": "Mide cuánta utilidad genera una empresa por cada dólar de capital que ha invertido en el negocio (deuda + patrimonio). Un ROIC alto y sostenido (>15-20%) es la huella digital de un foso competitivo real: la empresa gana mucho más de lo que le cuesta financiarse."
+        "body": "Mide cuánta utilidad genera una empresa por cada dólar de capital que ha invertido en el negocio (deuda + patrimonio). Un ROIC alto y sostenido (>15-20%) es la huella digital de un foso competitivo real: la empresa gana mucho más de lo que le cuesta financiarse. Esta cifra es un promedio sobre los últimos años disponibles, no el dato de un solo periodo."
       },
       "longTermDebt": {
         "title": "Deuda a Largo Plazo",
@@ -2505,7 +2510,35 @@
           }
         },
         "concentrationChangeLabel": "Peso antes y después",
-        "valueIncreaseNote": "El valor aumenta por los {{amount}} añadidos en esta simulación, no por un rendimiento proyectado."
+        "valueIncreaseNote": "El valor aumenta por los {{amount}} añadidos en esta simulación, no por un rendimiento proyectado.",
+        "whatIf": {
+          "title": "¿Qué habría pasado si hubieras invertido?",
+          "subtitle": "Descubre cuánto valdría hoy tu inversión si hubieras comprado este activo en el pasado y lo hubieras mantenido.",
+          "period": {
+            "ytd": "En lo que va del año",
+            "1y": "1 año",
+            "3y": "3 años",
+            "5y": "5 años"
+          },
+          "loading": "Calculando la simulación histórica…",
+          "errorGeneric": "No pudimos calcular esta simulación en este momento. Intenta de nuevo en unos segundos.",
+          "finalValue": "Valor hipotético actual",
+          "initialAmount": "Capital inicial",
+          "cagr": "Rentabilidad anualizada (CAGR)",
+          "cagrNotAvailable": "El periodo es demasiado corto para calcular una tasa anualizada.",
+          "dateRange": "Del {{start}} al {{end}} ({{observations}} sesiones de cotización).",
+          "windowPartial": "Historial parcial: el dato más antiguo disponible de este activo es el {{start}} — no se remonta más atrás.",
+          "nativeCurrencyNote": "Este resultado está en {{currency}}, la moneda en la que cotiza {{ticker}} — no se convirtió a {{portfolioCurrency}}, la moneda de tu portafolio.",
+          "fetchWarningsNote": "Encontramos alguna inconsistencia menor en el historial de precios de este activo; se usó el primer valor real visto en cada fecha.",
+          "methodologyToggle": "Ver metodología y fuentes",
+          "sourcesTitle": "Fuentes",
+          "periodUnavailable": {
+            "insufficient_history": "No hay suficiente historial de precios de este activo para este periodo.",
+            "window_too_short": "El historial disponible para este periodo es demasiado corto para una simulación confiable.",
+            "no_price_history": "No encontramos historial de precios para este activo.",
+            "generic": "No pudimos calcular esta simulación para el periodo seleccionado con la información disponible."
+          }
+        }
       },
       "nav": {
         "backToSummary": "Volver al resumen"

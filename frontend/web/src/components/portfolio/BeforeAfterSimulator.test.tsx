@@ -5,7 +5,7 @@
 // or amount changes after a result exists, and state reset when
 // switching portfolios.
 import "@testing-library/jest-dom/vitest";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
@@ -25,22 +25,41 @@ vi.mock("react-i18next", () => ({
 
 const simulateMock = vi.fn();
 const simulateHistoryMock = vi.fn();
+// Fase 9: fires automatically (no tab to click) the instant a simulation
+// succeeds — every test below that runs a simulation to completion would
+// otherwise hit `undefined is not a function`. Defaults to an "all
+// periods unavailable" response so it resolves cleanly without adding any
+// DOM text that could collide with this file's own getByText assertions;
+// tests about this new section mock it explicitly (see its own describe
+// block further down).
+const buyAndHoldMock = vi.fn();
 const searchMock = vi.fn();
 
 vi.mock("@/lib/api", () => ({
   portfolioExposureApi: {
     simulate: (...args: unknown[]) => simulateMock(...args),
     simulateHistory: (...args: unknown[]) => simulateHistoryMock(...args),
+    buyAndHoldSimulation: (...args: unknown[]) => buyAndHoldMock(...args),
   },
   market: { searchTickers: (...args: unknown[]) => searchMock(...args) },
 }));
 
 import BeforeAfterSimulator from "./BeforeAfterSimulator";
 
+function defaultBuyAndHoldResponse() {
+  const unavailable = { available: false, reason: "no_price_history", detail: {} };
+  return { data: { ticker: "QQQ", name: null, asset_class: "etf", quote_currency: "USD", initial_amount: 5000, periods: { ytd: unavailable, "1y": unavailable, "3y": unavailable, "5y": unavailable }, fetch_warnings: [], sources: [], methodology_es: "", disclaimer_es: "" } };
+}
+
+beforeEach(() => {
+  buyAndHoldMock.mockResolvedValue(defaultBuyAndHoldResponse());
+});
+
 afterEach(() => {
   cleanup();
   simulateMock.mockReset();
   simulateHistoryMock.mockReset();
+  buyAndHoldMock.mockReset();
   searchMock.mockReset();
 });
 

@@ -24,6 +24,7 @@ from app.services.portfolio_exposure.service import (
     get_portfolio_exposure,
     simulate_portfolio_addition,
     simulate_portfolio_addition_with_history,
+    simulate_single_asset_buy_and_hold,
 )
 
 logger = logging.getLogger(__name__)
@@ -40,6 +41,7 @@ _SIMULATION_ERROR_MESSAGES_ES = {
     "amount_must_be_positive": "El monto debe ser mayor a cero.",
     "amount_too_large": "El monto es demasiado grande para simular.",
     "portfolio_currency_unknown": "No pudimos confirmar la moneda base de tu portafolio.",
+    "no_price": "No pudimos obtener el precio de '{ticker}' en este momento.",
 }
 
 
@@ -129,6 +131,43 @@ async def simulate_portfolio_addition_history_route(request: Request, portfolio_
     except Exception:
         logger.exception("portfolio_exposure route: simulate_portfolio_addition_with_history(%s, %s) raised unexpectedly", portfolio_id, ticker)
         raise HTTPException(status_code=503, detail="No pudimos generar la comparación histórica en este momento. Intenta de nuevo en unos segundos.")
+
+
+@router.post("/buy-and-hold-simulation")
+@limiter.limit("10/minute")
+async def buy_and_hold_simulation_route(request: Request, body: dict, user: dict = Depends(get_current_user)):
+    """Fase 9 — 'Antes de invertir' → '¿Qué habría pasado si hubieras
+    invertido?'. Ticker aislado, SIN portafolio (a diferencia de
+    /simulate-history): no hay 'antes/después' de una composición real,
+    solo una compra hipotética única y retención desde YTD/1y/3y/5y hasta
+    ayer. POST, no GET: mismo motivo que /simulate y /simulate-history ya
+    usan — el monto no debe quedar en una URL. Body: {"ticker": str,
+    "amount": number}.
+
+    El resultado siempre viene en la moneda NATIVA de cotización del
+    activo (nunca convertida a la moneda del portafolio del usuario — no
+    existe tipo de cambio histórico en el repo). Estrictamente de solo
+    lectura. Un hueco de datos de UN periodo concreto (historial
+    insuficiente, proveedor sin respuesta, etc.) nunca es un error HTTP:
+    viene como `periods[period].available = false` con el motivo exacto,
+    igual que /simulate-history — solo un ticker o monto inválido da
+    422."""
+    ticker = (body.get("ticker") or "").strip().upper()
+    amount = body.get("amount")
+
+    if not ticker:
+        raise HTTPException(status_code=422, detail=_SIMULATION_ERROR_MESSAGES_ES["ticker_required"])
+    if not _TICKER_RE.match(ticker):
+        raise HTTPException(status_code=422, detail=_SIMULATION_ERROR_MESSAGES_ES["ticker_invalid_format"].format(ticker=ticker))
+
+    try:
+        return await simulate_single_asset_buy_and_hold(ticker, amount)
+    except InvalidSimulationInputError as exc:
+        message = _SIMULATION_ERROR_MESSAGES_ES.get(exc.reason, "No pudimos simular esta inversión.").format(ticker=ticker)
+        raise HTTPException(status_code=422, detail=message)
+    except Exception:
+        logger.exception("portfolio_exposure route: simulate_single_asset_buy_and_hold(%s) raised unexpectedly", ticker)
+        raise HTTPException(status_code=503, detail="No pudimos generar la simulación histórica en este momento. Intenta de nuevo en unos segundos.")
 
 
 _PULSE_CACHE_TTL_S = 60  # corto a propósito -- nunca sirve una respuesta vieja por mucho tiempo tras una corrección de snapshots

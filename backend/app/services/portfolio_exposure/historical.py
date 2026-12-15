@@ -46,6 +46,7 @@ import requests
 from app.core.cache import cache_get, cache_set
 from app.core.fmp_budget import fmp_call_allowed
 from app.services.financial_data_service import FMP_BASE, FMP_KEY, _REQ_HEADERS
+from app.services.portfolio_exposure.combiner import InvalidSimulationInputError, _validate_amount
 
 logger = logging.getLogger(__name__)
 
@@ -454,6 +455,172 @@ def compare_composition_history(before_positions: list[dict], after_positions: l
         "max_drawdown_before": compute_max_drawdown(values_before, dates),
         "max_drawdown_after": compute_max_drawdown(values_after, dates),
         "fetch_warnings": fetch_warnings,
+        "sources": ["FMP /historical-price-eod/dividend-adjusted (adjClose)"],
+        "methodology_es": METHODOLOGY_ES,
+        "disclaimer_es": DISCLAIMER_ES,
+        "disclaimer_en": DISCLAIMER_EN,
+    }
+
+
+# ─── Simulación de compra y retención de un solo activo (sin portafolio) ───
+# "¿Qué habría pasado si hubieras invertido?" — a diferencia de
+# compare_composition_history, aquí no hay "antes/después" de un
+# portafolio: un solo ticker, un solo monto, retenido desde YTD/1y/3y/5y
+# hasta ayer. Reutiliza los mismos primitivos ya auditados arriba
+# (fetch_adjusted_price_series, compute_annualized_volatility,
+# compute_max_drawdown) con un índice de un solo activo (peso = 1.0) —
+# nunca una segunda implementación del cálculo de retorno. A diferencia de
+# compare_composition_history, NO exige moneda USD: el resultado siempre
+# se expresa en la moneda NATIVA de cotización del activo (Diego: "sin
+# conversión inventada; mostrar el resultado en la moneda nativa del
+# activo"), nunca convertida con la tasa de cambio de hoy.
+
+_BUY_AND_HOLD_PERIODS = ("ytd", "1y", "3y", "5y")
+
+
+def _resolve_asset_identity(ticker: str) -> dict:
+    """Clase de activo, nombre y moneda de cotización NATIVA del ticker —
+    los mismos fetchers ya auditados que combiner.value_position usa
+    (equity_profile.get_equity_profile / etf.service.get_etf_overview),
+    ninguna fuente de datos nueva. A diferencia de
+    combiner.build_hypothetical_position (que fuerza quote_currency =
+    moneda del portafolio porque ESE flujo siempre tiene un portafolio de
+    referencia), aquí no hay portafolio — se necesita la moneda real en la
+    que el activo cotiza. Levanta InvalidSimulationInputError exactamente
+    con los mismos `reason` que ya maneja la ruta HTTP de /simulate."""
+    from app.services.asset_classification import ETF, UNKNOWN, classify_asset
+    asset_class = classify_asset(ticker)
+    if asset_class == UNKNOWN:
+        raise InvalidSimulationInputError("ticker_not_recognized")
+    if asset_class == ETF:
+        from app.services.etf.service import NotAnETFError, get_etf_overview
+        try:
+            overview = get_etf_overview(ticker, use_cache=True, lang="es")
+        except NotAnETFError:
+            raise InvalidSimulationInputError("ticker_not_recognized")
+        except Exception:
+            logger.exception("historical.py: get_etf_overview(%s) raised unexpectedly", ticker)
+            raise InvalidSimulationInputError("no_price")
+        return {
+            "asset_class": "etf",
+            "name": overview["identification"]["name"],
+            "native_currency": overview["costs"]["nav_currency"],
+        }
+
+    from app.services.portfolio_exposure import equity_profile
+    profile = equity_profile.get_equity_profile(ticker)
+    if not profile or not profile.get("currency"):
+        raise InvalidSimulationInputError("no_price")
+    return {
+        "asset_class": "equity",
+        "name": profile.get("company_name"),
+        "native_currency": profile.get("currency"),
+    }
+
+
+def _cagr(start_value: float, end_value: float, start_date: str, end_date: str) -> dict:
+    """CAGR = (final/inicial)^(1/años) - 1, con años = días reales/365.25.
+    `reason: "window_too_short_to_annualize"` (valor None) para una
+    ventana menor a 30 días — nunca una tasa anualizada extrapolada de
+    unos pocos días de historial."""
+    days = (datetime.strptime(end_date, "%Y-%m-%d").date() - datetime.strptime(start_date, "%Y-%m-%d").date()).days
+    if days < 30 or start_value <= 0:
+        return {"value": None, "reason": "window_too_short_to_annualize", "days": days}
+    years = days / 365.25
+    cagr = (end_value / start_value) ** (1.0 / years) - 1.0
+    return {"value": round(cagr * 100, 4), "years": round(years, 4)}
+
+
+def _simulate_one_period(full_series: list[dict], period: str, amount: float, request_end: date) -> dict:
+    """`full_series` ya cubre, de sobra, la ventana más larga pedida (5y) —
+    esta función solo recorta el tramo que corresponde a `period` y
+    reconstruye el índice/valor sobre ESE tramo, nunca hace una segunda
+    petición a FMP."""
+    if period == "ytd":
+        # Diego: "desde el último cierre bursátil del año anterior" — la
+        # sesión real más cercana ANTES del 31-dic, nunca el primer día
+        # hábil de enero si el 31-dic cae en fin de semana/feriado.
+        anchor_max_date = f"{request_end.year - 1}-12-31"
+        anchor_rows = [row for row in full_series if row["date"] <= anchor_max_date]
+        if not anchor_rows:
+            return _unavailable("insufficient_history", {"period": period})
+        t0_date = anchor_rows[-1]["date"]
+        series = [row for row in full_series if row["date"] >= t0_date]
+        window_status = "full"
+    else:
+        years = _PERIOD_YEARS[period]
+        requested_start_iso = (request_end - timedelta(days=365 * years)).isoformat()
+        series = [row for row in full_series if row["date"] >= requested_start_iso]
+        if not series:
+            return _unavailable("insufficient_history", {"period": period})
+        window_status = "full" if series[0]["date"] <= requested_start_iso else "partial"
+
+    if len(series) < 2:
+        return _unavailable("window_too_short", {"period": period, "observations": len(series)})
+
+    dates = [row["date"] for row in series]
+    prices = [row["adj_close"] for row in series]
+    p0 = prices[0]
+    index_values = [100.0 * (p / p0) for p in prices]
+    value_curve = [{"date": d, "value": round(amount * (p / p0), 6)} for d, p in zip(dates, prices)]
+    final_value = value_curve[-1]["value"]
+
+    return {
+        "available": True,
+        "period": period,
+        "window_status": window_status,
+        "start_date": dates[0],
+        "end_date": dates[-1],
+        "observations": len(dates),
+        "final_value": final_value,
+        "gain_loss": round(final_value - amount, 6),
+        "cumulative_return_pct": round((final_value / amount - 1) * 100, 4),
+        "cagr": _cagr(amount, final_value, dates[0], dates[-1]),
+        "asset_return_pct": round((prices[-1] / prices[0] - 1) * 100, 4),
+        "value_curve": value_curve,
+        "volatility": compute_annualized_volatility(index_values),
+        "max_drawdown": compute_max_drawdown(index_values, dates),
+    }
+
+
+def simulate_buy_and_hold(ticker: str, amount) -> dict:
+    """Punto de entrada de 'Antes de invertir → ¿Qué habría pasado si
+    hubieras invertido?'. Calcula los 4 periodos (YTD, 1y, 3y, 5y) en una
+    sola llamada (una sola petición a FMP, recortada luego en memoria por
+    periodo) para que el frontend pueda deshabilitar los que no tengan
+    historial suficiente sin una segunda ronda de peticiones al cambiar de
+    periodo. Nunca levanta excepción por un hueco de datos de UN periodo
+    — cada uno devuelve su propio {"available": False, "reason": ...}
+    igual que compare_composition_history; solo levanta
+    InvalidSimulationInputError para un ticker o monto inválido (422 en la
+    ruta HTTP, igual que /simulate)."""
+    ticker = (ticker or "").strip().upper()
+    if not ticker:
+        raise InvalidSimulationInputError("ticker_required")
+    amount = _validate_amount(amount)
+
+    identity = _resolve_asset_identity(ticker)
+
+    request_end = date.today() - timedelta(days=1)
+    fetch_start = min(
+        date(request_end.year - 1, 12, 20),
+        request_end - timedelta(days=365 * max(_PERIOD_YEARS.values())),
+    )
+    fetched = fetch_adjusted_price_series(ticker, fetch_start.isoformat(), request_end.isoformat())
+
+    if not fetched["series"]:
+        periods = {p: _unavailable("no_price_history", {"ticker": ticker}) for p in _BUY_AND_HOLD_PERIODS}
+    else:
+        periods = {p: _simulate_one_period(fetched["series"], p, amount, request_end) for p in _BUY_AND_HOLD_PERIODS}
+
+    return {
+        "ticker": ticker,
+        "name": identity["name"],
+        "asset_class": identity["asset_class"],
+        "quote_currency": identity["native_currency"],
+        "initial_amount": amount,
+        "periods": periods,
+        "fetch_warnings": fetched.get("warnings", []),
         "sources": ["FMP /historical-price-eod/dividend-adjusted (adjClose)"],
         "methodology_es": METHODOLOGY_ES,
         "disclaimer_es": DISCLAIMER_ES,
