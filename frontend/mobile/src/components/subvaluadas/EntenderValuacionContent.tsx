@@ -45,7 +45,7 @@ import {
   valuationStatus,
   type ScenarioKey,
 } from "../../lib/radarValuacionFormat";
-import { RadarCard, RadarSectionHeader } from "./design/RadarPrimitives";
+import { RadarCard, RadarSectionHeader, RadarParagraphText } from "./design/RadarPrimitives";
 import { radarColorsFor, hexToRgba, type RadarColors } from "./design/radarTheme";
 
 // Rediseño visual profundo (2026-12-15): BLOCK_BLUE (decorative icon
@@ -330,7 +330,7 @@ function SotpComplementaryCard({ sotp, colors }: { sotp: NonNullable<NonNullable
         <Text style={{ fontSize: 12.5, color: colors.sub }}>Base <Text style={{ color: colors.text, fontWeight: "800" }}>{fmtPrice(sotp.base)}</Text></Text>
         <Text style={{ fontSize: 12.5, color: colors.sub }}>Optimista <Text style={{ color: colors.text, fontWeight: "800" }}>{fmtPrice(sotp.bull)}</Text></Text>
       </View>
-      <Text style={{ fontSize: 12, lineHeight: 17, color: colors.sub }}>{sotp.methodologyNoteEs}</Text>
+      <RadarParagraphText text={sotp.methodologyNoteEs} style={{ fontSize: 12, lineHeight: 17, color: colors.sub }} />
     </View>
   );
 }

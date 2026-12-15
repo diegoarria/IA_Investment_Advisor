@@ -13,6 +13,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import Svg, { Circle, Polyline } from "react-native-svg";
 import { Ionicons } from "@expo/vector-icons";
 import { parseSources } from "../../../lib/radarEditorialFormat";
+import { splitIntoParagraphs } from "../../../lib/radarParagraphFormat";
 import { RADAR_RADIUS, RADAR_TYPE, hexToRgba, type RadarColors } from "./radarTheme";
 
 /** Tarjeta con gradiente tintado — equivalente nativo de Web's
@@ -173,6 +174,25 @@ export function RadarEmptyState({
       <Text style={{ fontSize: RADAR_TYPE.bodySm, color: colors.sub, textAlign: "center", lineHeight: 19 }}>{subtitle}</Text>
       {onRetry && <View style={{ marginTop: 18 }}><RadarButton label={retryLabel} onPress={onRetry} colors={colors} /></View>}
     </View>
+  );
+}
+
+/** Diego, 2026-12-15: a long real explanation (business summary, moat
+ * detail, etc.) rendered as one unbroken block was hard to read past
+ * ~5 lines. Splits the SAME real text into paragraphs at real sentence
+ * boundaries (never shortens/rewrites it) and renders each as its own
+ * `Text`, with a small gap between — never a single wall of text for a
+ * long narrative explanation. `style` applies to every paragraph. */
+export function RadarParagraphText({ text, style, maxCharsPerParagraph = 260 }: {
+  text: string; style?: object; maxCharsPerParagraph?: number;
+}) {
+  const paragraphs = splitIntoParagraphs(text, maxCharsPerParagraph);
+  return (
+    <>
+      {paragraphs.map((p, i) => (
+        <Text key={i} style={[style, i < paragraphs.length - 1 ? { marginBottom: 10 } : undefined]}>{p}</Text>
+      ))}
+    </>
   );
 }
 

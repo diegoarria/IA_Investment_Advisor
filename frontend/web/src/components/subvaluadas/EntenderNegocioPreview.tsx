@@ -20,7 +20,7 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Package, DollarSign, Users, Server, Shield, PieChart } from "lucide-react";
-import { GlowCard, IconSquare, DonutChart, DonutLegend, FlowSteps, GOLD, RADAR_GREEN, ShareClassInfoBadge } from "@/components/subvaluadas/radarUi";
+import { GlowCard, IconSquare, DonutChart, DonutLegend, FlowSteps, ParagraphText, GOLD, RADAR_GREEN, ShareClassInfoBadge } from "@/components/subvaluadas/radarUi";
 import StockAvatar from "@/components/StockAvatar";
 
 // Rediseño visual profundo (2026-12-15, misma imagen de referencia que la
@@ -86,7 +86,7 @@ function Nivel1Block({
         <p className="text-[19px] font-black tracking-tight" style={{ color: "var(--text)" }}>{title}</p>
       </div>
       <div className="flex flex-col gap-3.5">
-        <p className="text-[16px] leading-6 font-semibold" style={{ color: "var(--text)" }}>{idea}</p>
+        <ParagraphText text={idea} className="text-[16px] leading-6 font-semibold" style={{ color: "var(--text)" }} />
         {visual}
       </div>
       {expand && <ExpandRow headline={ENTENDERLO_MEJOR}>{expand}</ExpandRow>}
@@ -281,7 +281,7 @@ export function EntenderNegocioPreview({
             <IconSquare color={ACCENT} size={38}><Package className="w-4 h-4" style={{ color: ACCENT }} /></IconSquare>
             <p className="text-[13px] font-black uppercase tracking-wide" style={{ color: "var(--sub)" }}>Idea principal</p>
           </div>
-          <p className="text-[17px] leading-6 font-bold" style={{ color: "var(--text)" }}>{sellsSummary || opener}</p>
+          <ParagraphText text={sellsSummary || opener} className="text-[17px] leading-6 font-bold" style={{ color: "var(--text)" }} />
         </GlowCard>
 
         {/* Composición de ingresos — donut real, solo si hay desglose real. */}
@@ -331,7 +331,7 @@ export function EntenderNegocioPreview({
               expand={
                 <div className="space-y-3">
                   {isGoogleAdModel && <AdModelDetail />}
-                  {detail && <p className="text-[16px] leading-5 whitespace-pre-line" style={{ color: "var(--sub)" }}>{detail}</p>}
+                  {detail && <ParagraphText text={detail} className="text-[16px] leading-5 whitespace-pre-line" style={{ color: "var(--sub)" }} />}
                 </div>
               }
             />
@@ -414,16 +414,16 @@ export function EntenderNegocioPreview({
                 <div className="space-y-3">
                   <div>
                     {moatSummary && (
-                      <p className="text-[16px] leading-5" style={{ color: "var(--text)" }}>{topMoatText.explanation}</p>
+                      <ParagraphText text={topMoatText.explanation} className="text-[16px] leading-5" style={{ color: "var(--text)" }} />
                     )}
                     {topMoatText.weakening_factors && (
                       <div className="mt-2">
                         <p className="text-[13px] font-bold mb-1" style={{ color: "var(--sub)" }}>Por qué no es fácil de copiar</p>
-                        <p className="text-[16px] leading-5" style={{ color: "var(--sub)" }}>{topMoatText.weakening_factors}</p>
+                        <ParagraphText text={topMoatText.weakening_factors} className="text-[16px] leading-5" style={{ color: "var(--sub)" }} />
                       </div>
                     )}
                     <p className="text-[13px] font-bold mb-1 mt-2" style={{ color: "var(--sub)" }}>Evidencia</p>
-                    <p className="text-[16px] leading-5" style={{ color: "var(--sub)" }}>{topMoatText.evidence}</p>
+                    <ParagraphText text={topMoatText.evidence} className="text-[16px] leading-5" style={{ color: "var(--sub)" }} />
                     <SourceLinks raw={topMoat.source_name} />
                   </div>
                   {otherMoats.map((m, i) => {
@@ -434,11 +434,11 @@ export function EntenderNegocioPreview({
                         {mt.weakening_factors && (
                           <div className="mt-2">
                             <p className="text-[13px] font-bold mb-1" style={{ color: "var(--sub)" }}>Por qué no es fácil de copiar</p>
-                            <p className="text-[16px] leading-5" style={{ color: "var(--sub)" }}>{mt.weakening_factors}</p>
+                            <ParagraphText text={mt.weakening_factors} className="text-[16px] leading-5" style={{ color: "var(--sub)" }} />
                           </div>
                         )}
                         <p className="text-[13px] font-bold mb-1 mt-2" style={{ color: "var(--sub)" }}>Evidencia</p>
-                        <p className="text-[16px] leading-5" style={{ color: "var(--sub)" }}>{mt.evidence}</p>
+                        <ParagraphText text={mt.evidence} className="text-[16px] leading-5" style={{ color: "var(--sub)" }} />
                         <SourceLinks raw={m.source_name} />
                       </div>
                     );

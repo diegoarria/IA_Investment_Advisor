@@ -29,7 +29,7 @@ import type { ReactNode } from "react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Target, Layers, LineChart as LineChartIcon } from "lucide-react";
-import { GlowCard, IconSquare, RADAR_GREEN, ShareClassInfoBadge } from "@/components/subvaluadas/radarUi";
+import { GlowCard, IconSquare, ParagraphText, RADAR_GREEN, ShareClassInfoBadge } from "@/components/subvaluadas/radarUi";
 import StockAvatar from "@/components/StockAvatar";
 import { fmtPrice } from "@/lib/types/stock";
 import { _valuationStatus, _VERDICT_COLOR } from "@/components/subvaluadas/shared";
@@ -331,7 +331,7 @@ function SotpComplementaryCard({ sotp }: { sotp: NonNullable<FullCompanyDiagnost
           Optimista <b style={{ color: "var(--text)" }}>{fmtPrice(sotp.bull)}</b>
         </span>
       </div>
-      <p className="text-[12px] leading-relaxed" style={{ color: "var(--sub)" }}>{sotp.methodologyNoteEs}</p>
+      <ParagraphText text={sotp.methodologyNoteEs} className="text-[12px] leading-relaxed" style={{ color: "var(--sub)" }} />
     </div>
   );
 }

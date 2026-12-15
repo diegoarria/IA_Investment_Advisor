@@ -46,7 +46,7 @@ import { useRadarEditorialContent } from "../../lib/useRadarEditorialContent";
 import { risksForSummary, riskCategoryLabel } from "../../lib/radarEditorialFormat";
 import { splitExplanation } from "../../lib/radarRiesgosFormat";
 import type { QualitativeRisk, FactType } from "../../lib/types/qualitativeContent";
-import { RadarCard, RadarExpandRow, RadarSourceChips, RadarLoadingSkeleton } from "./design/RadarPrimitives";
+import { RadarCard, RadarExpandRow, RadarSourceChips, RadarLoadingSkeleton, RadarParagraphText } from "./design/RadarPrimitives";
 import { radarColorsFor, hexToRgba, type RadarColors } from "./design/radarTheme";
 
 // Same real fact_type badge Resumen's own teaser uses (ResumenContent.tsx's
@@ -111,7 +111,7 @@ function RiskCard({ risk, colors }: { risk: QualitativeRisk; colors: RadarColors
       </View>
       {hasExpand && (
         <RadarExpandRow colors={colors} label="Ver detalle y fuentes">
-          {!!detail && <Text style={{ fontSize: 12.5, lineHeight: 18, color: colors.sub }}>{detail}</Text>}
+          {!!detail && <RadarParagraphText text={detail} style={{ fontSize: 12.5, lineHeight: 18, color: colors.sub }} />}
           {!!risk.watch_indicator && (
             <View style={{ marginTop: detail ? 8 : 0 }}>
               <Text style={{ fontSize: 12.5, lineHeight: 18 }}>
@@ -124,7 +124,9 @@ function RiskCard({ risk, colors }: { risk: QualitativeRisk; colors: RadarColors
             </View>
           )}
           {!!risk.uncertainty && (
-            <Text style={{ fontSize: 11.5, fontStyle: "italic", color: colors.sub, marginTop: 8, lineHeight: 16 }}>{risk.uncertainty}</Text>
+            <View style={{ marginTop: 8 }}>
+              <RadarParagraphText text={risk.uncertainty} style={{ fontSize: 11.5, fontStyle: "italic", color: colors.sub, lineHeight: 16 }} />
+            </View>
           )}
           <RadarSourceChips raw={risk.source_name} colors={colors} />
         </RadarExpandRow>

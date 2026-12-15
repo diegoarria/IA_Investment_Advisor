@@ -31,7 +31,7 @@
 import type { ReactNode } from "react";
 import { Fragment, useState } from "react";
 import { UserCircle, Wallet, TrendingUp, Scale, Eye } from "lucide-react";
-import { GlowCard, IconSquare, RADAR_GREEN, formatLeaderSinceDate, ShareClassInfoBadge } from "@/components/subvaluadas/radarUi";
+import { GlowCard, IconSquare, ParagraphText, RADAR_GREEN, formatLeaderSinceDate, ShareClassInfoBadge } from "@/components/subvaluadas/radarUi";
 import StockAvatar from "@/components/StockAvatar";
 import { ExpandRow, SourceLinks } from "@/components/subvaluadas/ResumenPreview";
 import { PhaseJumpMenu, JourneyBottomNav } from "@/components/subvaluadas/JourneyNav";
@@ -165,7 +165,7 @@ function Nivel1Block({
         <p className="text-[19px] font-black tracking-tight" style={{ color: "var(--text)" }}>{title}</p>
       </div>
       <div className="flex-1 flex flex-col justify-center gap-4 py-3">
-        <p className="text-[16px] leading-6 font-semibold" style={{ color: "var(--text)" }}>{idea}</p>
+        <ParagraphText text={idea} className="text-[16px] leading-6 font-semibold" style={{ color: "var(--text)" }} />
         {visual}
       </div>
       {expand && <ExpandRow headline={ENTENDERLO_MEJOR}>{expand}</ExpandRow>}
@@ -434,7 +434,7 @@ export function ConocerLiderazgoPreview({
                     )}
                   </>
                 )}
-                {caNote && <p className="text-[13px] leading-5" style={{ color: "var(--sub)" }}>{caNote}</p>}
+                {caNote && <ParagraphText text={caNote} className="text-[13px] leading-5" style={{ color: "var(--sub)" }} />}
                 <SourceLinks raw={ca.source_name} />
               </div>
             }
@@ -499,31 +499,23 @@ export function ConocerLiderazgoPreview({
                   </p>
                 )}
                 {compVerified === false && incentive.compensation_2025_note && (
-                  <p className="text-[13px] leading-5 italic" style={{ color: "var(--sub)" }}>
-                    {incentive.compensation_2025_note}
-                  </p>
+                  <ParagraphText text={incentive.compensation_2025_note} className="text-[13px] leading-5 italic" style={{ color: "var(--sub)" }} />
                 )}
                 {compNote && (
-                  <p className="text-[14.5px] leading-5" style={{ color: "var(--sub)" }}>{compNote}</p>
+                  <ParagraphText text={compNote} className="text-[14.5px] leading-5" style={{ color: "var(--sub)" }} />
                 )}
                 {incentive.pay_structure_note && (
-                  <p className="text-[14.5px] leading-5" style={{ color: "var(--sub)" }}>
-                    {incentive.pay_structure_note}
-                  </p>
+                  <ParagraphText text={incentive.pay_structure_note} className="text-[14.5px] leading-5" style={{ color: "var(--sub)" }} />
                 )}
                 {incentive.psu_award && (
-                  <p className="text-[14.5px] leading-5" style={{ color: "var(--sub)" }}>
-                    {incentive.psu_award.description}
-                  </p>
+                  <ParagraphText text={incentive.psu_award.description} className="text-[14.5px] leading-5" style={{ color: "var(--sub)" }} />
                 )}
                 {incentive.pay_ratio && (
                   <p className="text-[13px] leading-5" style={{ color: "var(--sub)" }}>
                     Proporción CEO-empleado mediano: {incentive.pay_ratio.ceo_to_median_employee}.
                   </p>
                 )}
-                <p className="text-[13px] leading-5" style={{ color: "var(--sub)" }}>
-                  {ownership ? ownership.note : incentive.direct_ownership_note}
-                </p>
+                <ParagraphText text={(ownership ? ownership.note : incentive.direct_ownership_note) ?? ""} className="text-[13px] leading-5" style={{ color: "var(--sub)" }} />
                 {compSourceName && <SourceLinks raw={compSourceName} />}
                 {incentive.psu_award && <SourceLinks raw={incentive.psu_award.source_name} />}
                 {ownership && <SourceLinks raw={ownership.source_name} />}

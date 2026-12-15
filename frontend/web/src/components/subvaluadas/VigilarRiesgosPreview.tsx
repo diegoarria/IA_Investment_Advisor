@@ -25,7 +25,7 @@
 
 import type { ReactNode } from "react";
 import { AlertTriangle, Scale, Cpu, Coins, Landmark, UserCheck, Factory, Settings2, Users, ShieldQuestion } from "lucide-react";
-import { GlowCard, IconSquare, RADAR_GREEN, ShareClassInfoBadge } from "@/components/subvaluadas/radarUi";
+import { GlowCard, IconSquare, ParagraphText, RADAR_GREEN, ShareClassInfoBadge } from "@/components/subvaluadas/radarUi";
 import StockAvatar from "@/components/StockAvatar";
 import { fmtPrice } from "@/lib/types/stock";
 import {
@@ -175,7 +175,7 @@ function RiskCard({ risk }: { risk: QualitativeRisk }) {
         <div className="mt-2.5">
           <ExpandRow headline="Ver detalle y fuentes">
             <div className="space-y-2">
-              {detail && <p className="text-[15px] leading-5" style={{ color: "var(--sub)" }}>{detail}</p>}
+              {detail && <ParagraphText text={detail} className="text-[15px] leading-5" style={{ color: "var(--sub)" }} />}
               {risk.watch_indicator && (
                 <p className="text-[16.5px] leading-5" style={{ color: "var(--sub)" }}>
                   <span className="font-bold" style={{ color: "var(--text)" }}>Qué vigilar: </span>
@@ -186,7 +186,7 @@ function RiskCard({ risk }: { risk: QualitativeRisk }) {
                 </p>
               )}
               {risk.uncertainty && (
-                <p className="text-[13.5px] leading-5 italic" style={{ color: "var(--sub)" }}>{risk.uncertainty}</p>
+                <ParagraphText text={risk.uncertainty} className="text-[13.5px] leading-5 italic" style={{ color: "var(--sub)" }} />
               )}
               {risk.source_name && <SourceLinks raw={risk.source_name} />}
             </div>

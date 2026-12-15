@@ -40,7 +40,7 @@ import {
   resolveCompensation,
   ownershipTotalShares,
 } from "../../lib/radarLiderazgoFormat";
-import { RadarCard, RadarSectionHeader, RadarExpandRow, RadarSourceChips, RadarLoadingSkeleton, RadarFlowSteps } from "./design/RadarPrimitives";
+import { RadarCard, RadarSectionHeader, RadarExpandRow, RadarSourceChips, RadarLoadingSkeleton, RadarFlowSteps, RadarParagraphText } from "./design/RadarPrimitives";
 import { radarColorsFor, hexToRgba, type RadarColors } from "./design/radarTheme";
 
 /** Real CEO headshot when one is on file, same graceful-fallback
@@ -147,7 +147,7 @@ export function ConocerLiderazgoContent({ data }: { data: CompanyDiagnosticData 
       <RadarCard colors={colors} tint={colors.accent} strong>
         <RadarSectionHeader icon="person-outline" tint={colors.accent} label="¿Quién dirige la empresa?" colors={colors} />
         {!!leadership.ceo.role_explanation && (
-          <Text style={{ fontSize: 14, lineHeight: 20, color: colors.text, fontWeight: "600" }}>{leadership.ceo.role_explanation}</Text>
+          <RadarParagraphText text={leadership.ceo.role_explanation} style={{ fontSize: 14, lineHeight: 20, color: colors.text, fontWeight: "600" }} />
         )}
         <View style={{ marginTop: 10, flexDirection: "row", alignItems: "center", gap: 12, padding: 12, borderRadius: 14, backgroundColor: hexToRgba(colors.accent, 0.1), borderWidth: 1, borderColor: hexToRgba(colors.accent, 0.4) }}>
           <CeoPhotoOrInitials name={leadership.ceo.name} photoUrl={leadership.ceo.photo_url} colors={colors} />
@@ -204,7 +204,11 @@ export function ConocerLiderazgoContent({ data }: { data: CompanyDiagnosticData 
                 : ca.acquisition_note}
             </Text>
           )}
-          {!!caNote && <Text style={{ fontSize: 12.5, lineHeight: 18, color: colors.sub, marginTop: 8 }}>{caNote}</Text>}
+          {!!caNote && (
+            <View style={{ marginTop: 8 }}>
+              <RadarParagraphText text={caNote} style={{ fontSize: 12.5, lineHeight: 18, color: colors.sub }} />
+            </View>
+          )}
           <RadarSourceChips raw={ca.source_name} colors={colors} />
         </RadarExpandRow>
       </RadarCard>
@@ -260,19 +264,33 @@ export function ConocerLiderazgoContent({ data }: { data: CompanyDiagnosticData 
             </Text>
           )}
           {comp.verified === false && !!incentive.compensation_2025_note && (
-            <Text style={{ fontSize: 11.5, fontStyle: "italic", color: colors.sub, marginTop: 6 }}>{incentive.compensation_2025_note}</Text>
+            <View style={{ marginTop: 6 }}>
+              <RadarParagraphText text={incentive.compensation_2025_note} style={{ fontSize: 11.5, fontStyle: "italic", color: colors.sub }} />
+            </View>
           )}
-          {!!comp.note && <Text style={{ fontSize: 13, lineHeight: 19, color: colors.sub, marginTop: 6 }}>{comp.note}</Text>}
-          {!!incentive.pay_structure_note && <Text style={{ fontSize: 13, lineHeight: 19, color: colors.sub, marginTop: 6 }}>{incentive.pay_structure_note}</Text>}
-          {!!incentive.psu_award && <Text style={{ fontSize: 13, lineHeight: 19, color: colors.sub, marginTop: 6 }}>{incentive.psu_award.description}</Text>}
+          {!!comp.note && (
+            <View style={{ marginTop: 6 }}>
+              <RadarParagraphText text={comp.note} style={{ fontSize: 13, lineHeight: 19, color: colors.sub }} />
+            </View>
+          )}
+          {!!incentive.pay_structure_note && (
+            <View style={{ marginTop: 6 }}>
+              <RadarParagraphText text={incentive.pay_structure_note} style={{ fontSize: 13, lineHeight: 19, color: colors.sub }} />
+            </View>
+          )}
+          {!!incentive.psu_award && (
+            <View style={{ marginTop: 6 }}>
+              <RadarParagraphText text={incentive.psu_award.description} style={{ fontSize: 13, lineHeight: 19, color: colors.sub }} />
+            </View>
+          )}
           {!!incentive.pay_ratio && (
             <Text style={{ fontSize: 12, lineHeight: 17, color: colors.sub, marginTop: 6 }}>
               Proporción CEO-empleado mediano: {incentive.pay_ratio.ceo_to_median_employee}.
             </Text>
           )}
-          <Text style={{ fontSize: 12, lineHeight: 17, color: colors.sub, marginTop: 6 }}>
-            {ownership ? ownership.note : incentive.direct_ownership_note}
-          </Text>
+          <View style={{ marginTop: 6 }}>
+            <RadarParagraphText text={(ownership ? ownership.note : incentive.direct_ownership_note) ?? ""} style={{ fontSize: 12, lineHeight: 17, color: colors.sub }} />
+          </View>
           <RadarSourceChips raw={comp.sourceName ?? undefined} colors={colors} />
           {!!incentive.psu_award && <RadarSourceChips raw={incentive.psu_award.source_name} colors={colors} />}
           {ownership && <RadarSourceChips raw={ownership.source_name} colors={colors} />}

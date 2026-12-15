@@ -2,6 +2,7 @@
 
 import { Fragment, useState, type CSSProperties, type ReactNode } from "react";
 import { ChevronDown, ChevronUp, Info } from "lucide-react";
+import { splitIntoParagraphs } from "@/lib/radarParagraphFormat";
 
 // Nuvos Radar visual system — web twin of mobile's GlowCard / RingGauge /
 // DiagRaisedBlock / DiagEyebrow / DiagIconDot (frontend/mobile/src/
@@ -386,6 +387,28 @@ export function FlowSteps({ steps, accent = RADAR_GREEN }: { steps: { label?: st
         </Fragment>
       ))}
     </div>
+  );
+}
+
+/** Diego, 2026-12-15: a long real explanation (business summary, moat
+ * detail, etc.) rendered as one unbroken block was hard to read past
+ * ~5 lines. Splits the SAME real text into paragraphs at real sentence
+ * boundaries (never shortens/rewrites it) and renders each as its own
+ * `<p>`, with a small gap between — never a single wall of text for a
+ * long narrative explanation. `className`/`style` apply to every
+ * paragraph. */
+export function ParagraphText({
+  text, className, style, maxCharsPerParagraph = 380,
+}: { text: string; className?: string; style?: CSSProperties; maxCharsPerParagraph?: number }) {
+  const paragraphs = splitIntoParagraphs(text, maxCharsPerParagraph);
+  return (
+    <>
+      {paragraphs.map((p, i) => (
+        <p key={i} className={className} style={{ ...style, marginBottom: i < paragraphs.length - 1 ? 10 : style?.marginBottom }}>
+          {p}
+        </p>
+      ))}
+    </>
   );
 }
 

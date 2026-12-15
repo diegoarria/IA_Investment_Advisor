@@ -44,6 +44,7 @@ import {
   RadarLoadingSkeleton,
   RadarBarComparison,
   RadarFlowSteps,
+  RadarParagraphText,
 } from "./design/RadarPrimitives";
 import { radarColorsFor, hexToRgba, type RadarColors } from "./design/radarTheme";
 
@@ -145,7 +146,7 @@ export function EntenderIndustriaContent({ data }: { data: CompanyDiagnosticData
             {competitors.map((row) => (
               <View key={row.segment ?? Math.random()} style={{ marginBottom: 10 }}>
                 {!!row.segment && <Text style={{ fontSize: 12, fontWeight: "800", color: colors.sub, marginBottom: 2 }}>{row.segment}</Text>}
-                {!!row.note && <Text style={{ fontSize: 13, lineHeight: 19, color: colors.sub }}>{row.note}</Text>}
+                {!!row.note && <RadarParagraphText text={row.note} style={{ fontSize: 13, lineHeight: 19, color: colors.sub }} />}
                 <RadarSourceChips raw={row.source_name} colors={colors} />
               </View>
             ))}
@@ -166,12 +167,14 @@ export function EntenderIndustriaContent({ data }: { data: CompanyDiagnosticData
           )}
           <RadarExpandRow colors={colors}>
             {!!industry.market_growth?.note && (
-              <Text style={{ fontSize: 13, lineHeight: 19, color: colors.sub, marginBottom: 10 }}>{industry.market_growth.note}</Text>
+              <View style={{ marginBottom: 10 }}>
+                <RadarParagraphText text={industry.market_growth.note} style={{ fontSize: 13, lineHeight: 19, color: colors.sub }} />
+              </View>
             )}
             {findings.map((f, i) => (
               <View key={i} style={i > 0 ? { marginTop: 10 } : undefined}>
                 <Text style={{ fontSize: 12, fontWeight: "800", color: colors.sub, textTransform: "capitalize", marginBottom: 2 }}>{f.label}</Text>
-                <Text style={{ fontSize: 13, lineHeight: 19, color: colors.sub }}>{f.figure_note}</Text>
+                <RadarParagraphText text={f.figure_note} style={{ fontSize: 13, lineHeight: 19, color: colors.sub }} />
               </View>
             ))}
           </RadarExpandRow>
@@ -187,7 +190,7 @@ export function EntenderIndustriaContent({ data }: { data: CompanyDiagnosticData
           </Text>
           <View style={{ marginTop: 10, padding: 12, borderRadius: 14, backgroundColor: colors.raised }}>
             <Text style={{ fontSize: 11, fontWeight: "900", color: colors.accent, textTransform: "uppercase", marginBottom: 4 }}>Frente a {mainRival.rival}</Text>
-            <Text style={{ fontSize: 13, lineHeight: 19, color: colors.text }}>{mainRival.evidence}</Text>
+            <RadarParagraphText text={mainRival.evidence} style={{ fontSize: 13, lineHeight: 19, color: colors.text }} />
             <Text style={{ fontSize: 12, lineHeight: 17, color: colors.sub, marginTop: 6, fontStyle: "italic" }}>{mainRival.caveat}</Text>
           </View>
           <RadarExpandRow colors={colors}>
@@ -195,7 +198,7 @@ export function EntenderIndustriaContent({ data }: { data: CompanyDiagnosticData
             {secondRival && (
               <View style={{ marginTop: 10, paddingTop: 10, borderTopWidth: 1, borderTopColor: colors.border }}>
                 <Text style={{ fontSize: 11, fontWeight: "900", color: colors.accent, textTransform: "uppercase", marginBottom: 4 }}>Frente a {secondRival.rival}</Text>
-                <Text style={{ fontSize: 13, lineHeight: 19, color: colors.sub }}>{secondRival.evidence}</Text>
+                <RadarParagraphText text={secondRival.evidence} style={{ fontSize: 13, lineHeight: 19, color: colors.sub }} />
                 <Text style={{ fontSize: 12, lineHeight: 17, color: colors.sub, marginTop: 4, fontStyle: "italic" }}>{secondRival.caveat}</Text>
                 <RadarSourceChips raw={secondRival.source_name} colors={colors} />
               </View>

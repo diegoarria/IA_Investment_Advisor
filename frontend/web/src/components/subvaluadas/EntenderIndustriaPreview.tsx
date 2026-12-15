@@ -38,7 +38,7 @@
 import type { ReactNode } from "react";
 import { Fragment } from "react";
 import { Swords, BarChart3, Shield, Sparkles, Eye } from "lucide-react";
-import { GlowCard, IconSquare, RADAR_GREEN, ShareClassInfoBadge } from "@/components/subvaluadas/radarUi";
+import { GlowCard, IconSquare, ParagraphText, RADAR_GREEN, ShareClassInfoBadge } from "@/components/subvaluadas/radarUi";
 import StockAvatar from "@/components/StockAvatar";
 import { ExpandRow, SourceLinks } from "@/components/subvaluadas/ResumenPreview";
 import { PhaseJumpMenu, JourneyBottomNav } from "@/components/subvaluadas/JourneyNav";
@@ -250,7 +250,7 @@ function RivalEvidenceBox({ rival, evidence, caveat }: { rival: string; evidence
   return (
     <div className="rounded-2xl p-3.5" style={{ background: "rgba(127,127,127,0.06)", border: "1px solid var(--border)" }}>
       <p className="text-[12px] font-black uppercase tracking-wide mb-1" style={{ color: ACCENT }}>Frente a {rival}</p>
-      <p className="text-[13.5px] leading-5" style={{ color: "var(--text)" }}>{evidence}</p>
+      <ParagraphText text={evidence} className="text-[13.5px] leading-5" style={{ color: "var(--text)" }} />
       <p className="text-[12px] leading-4 mt-1.5 italic" style={{ color: "var(--sub)" }}>{caveat}</p>
     </div>
   );
@@ -321,7 +321,7 @@ export function EntenderIndustriaPreview({
                 {industry.competitors.map((row) => (
                   <div key={row.segment}>
                     <p className="text-[13px] font-bold mb-1" style={{ color: "var(--sub)" }}>{row.segment}</p>
-                    <p className="text-[13.5px] leading-5" style={{ color: "var(--sub)" }}>{row.note}</p>
+                    <ParagraphText text={row.note} className="text-[13.5px] leading-5" style={{ color: "var(--sub)" }} />
                     <SourceLinks raw={row.source_name} />
                   </div>
                 ))}
@@ -371,11 +371,11 @@ export function EntenderIndustriaPreview({
                 }
                 expand={
                   <div className="space-y-3">
-                    {mg.note && <p className="text-[13.5px] leading-5" style={{ color: "var(--sub)" }}>{mg.note}</p>}
+                    {mg.note && <ParagraphText text={mg.note} className="text-[13.5px] leading-5" style={{ color: "var(--sub)" }} />}
                     {findings.map((f) => (
                       <div key={f.label}>
                         <p className="text-[13px] font-bold mb-1" style={{ color: "var(--sub)" }}>{f.label}</p>
-                        <p className="text-[13.5px] leading-5" style={{ color: "var(--sub)" }}>{f.figure_note}</p>
+                        <ParagraphText text={f.figure_note} className="text-[13.5px] leading-5" style={{ color: "var(--sub)" }} />
                       </div>
                     ))}
                   </div>
@@ -400,7 +400,7 @@ export function EntenderIndustriaPreview({
                   {secondRival && (
                     <div className="pt-3" style={{ borderTop: "1px solid var(--border)" }}>
                       <p className="text-[12px] font-black uppercase tracking-wide mb-1" style={{ color: ACCENT }}>Frente a {secondRival.rival}</p>
-                      <p className="text-[13.5px] leading-5" style={{ color: "var(--sub)" }}>{secondRival.evidence}</p>
+                      <ParagraphText text={secondRival.evidence} className="text-[13.5px] leading-5" style={{ color: "var(--sub)" }} />
                       <p className="text-[12px] leading-4 mt-1 italic" style={{ color: "var(--sub)" }}>{secondRival.caveat}</p>
                       <SourceLinks raw={secondRival.source_name} />
                     </div>

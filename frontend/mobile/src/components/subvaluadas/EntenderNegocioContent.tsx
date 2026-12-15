@@ -55,6 +55,7 @@ import {
   RadarDonutChart,
   RadarDonutLegend,
   RadarFlowSteps,
+  RadarParagraphText,
 } from "./design/RadarPrimitives";
 import { radarColorsFor, hexToRgba, type RadarColors } from "./design/radarTheme";
 
@@ -120,17 +121,21 @@ function AdModelDetail({ colors }: { colors: RadarColors }) {
 function MoatDetail({ moat, colors }: { moat: QualitativeMoat; colors: RadarColors }) {
   return (
     <View>
-      <Text style={{ fontSize: 13, lineHeight: 19, color: colors.text }}>{moat.explanation}</Text>
+      <RadarParagraphText text={moat.explanation} style={{ fontSize: 13, lineHeight: 19, color: colors.text }} />
       {!!moat.weakening_factors && (
         <View style={{ marginTop: 8 }}>
           <Text style={{ fontSize: 11, fontWeight: "900", color: colors.sub, textTransform: "uppercase" }}>Por qué no es fácil de copiar</Text>
-          <Text style={{ fontSize: 13, lineHeight: 19, color: colors.sub, marginTop: 2 }}>{moat.weakening_factors}</Text>
+          <View style={{ marginTop: 2 }}>
+            <RadarParagraphText text={moat.weakening_factors} style={{ fontSize: 13, lineHeight: 19, color: colors.sub }} />
+          </View>
         </View>
       )}
       {!!moat.evidence && (
         <View style={{ marginTop: 8 }}>
           <Text style={{ fontSize: 11, fontWeight: "900", color: colors.sub, textTransform: "uppercase" }}>Evidencia</Text>
-          <Text style={{ fontSize: 13, lineHeight: 19, color: colors.sub, marginTop: 2 }}>{moat.evidence}</Text>
+          <View style={{ marginTop: 2 }}>
+            <RadarParagraphText text={moat.evidence} style={{ fontSize: 13, lineHeight: 19, color: colors.sub }} />
+          </View>
         </View>
       )}
       <RadarSourceChips raw={moat.source_name} colors={colors} />
@@ -203,7 +208,7 @@ export function EntenderNegocioContent({ data }: { data: CompanyDiagnosticData }
           una frase genérica inventada. */}
       <RadarCard colors={colors} tint={colors.accent} strong>
         <RadarSectionHeader icon="bulb-outline" tint={colors.accent} label="Idea principal" colors={colors} />
-        <Text style={{ fontSize: 15, lineHeight: 21, color: colors.text, fontWeight: "700" }}>{sellsSummary || opener}</Text>
+        <RadarParagraphText text={sellsSummary || opener} style={{ fontSize: 15, lineHeight: 21, color: colors.text, fontWeight: "700" }} />
       </RadarCard>
 
       {/* Composición de ingresos — donut real, solo si hay desglose. */}
@@ -227,7 +232,7 @@ export function EntenderNegocioContent({ data }: { data: CompanyDiagnosticData }
       {!!opener && opener !== sellsSummary && (
         <RadarCard colors={colors}>
           <RadarSectionHeader icon="cube-outline" tint={colors.accent} label="¿Qué vende?" colors={colors} />
-          <Text style={{ fontSize: 13.5, lineHeight: 20, color: colors.sub }}>{opener}</Text>
+          <RadarParagraphText text={opener} style={{ fontSize: 13.5, lineHeight: 20, color: colors.sub }} />
         </RadarCard>
       )}
 
@@ -248,7 +253,11 @@ export function EntenderNegocioContent({ data }: { data: CompanyDiagnosticData }
         {(isGoogleAdModel || !!detail) && (
           <RadarExpandRow colors={colors}>
             {isGoogleAdModel && <AdModelDetail colors={colors} />}
-            {!!detail && <Text style={{ fontSize: 13.5, lineHeight: 20, color: colors.sub, marginTop: isGoogleAdModel ? 8 : 0 }}>{detail}</Text>}
+            {!!detail && (
+              <View style={{ marginTop: isGoogleAdModel ? 8 : 0 }}>
+                <RadarParagraphText text={detail} style={{ fontSize: 13.5, lineHeight: 20, color: colors.sub }} />
+              </View>
+            )}
           </RadarExpandRow>
         )}
       </RadarCard>
@@ -275,7 +284,7 @@ export function EntenderNegocioContent({ data }: { data: CompanyDiagnosticData }
       ) : customersSummary ? (
         <RadarCard colors={colors}>
           <RadarSectionHeader icon="people-outline" tint={colors.accent} label="¿Quiénes son sus clientes?" colors={colors} />
-          <Text style={{ fontSize: 14, lineHeight: 20, color: colors.text, fontWeight: "600" }}>{customersSummary}</Text>
+          <RadarParagraphText text={customersSummary} style={{ fontSize: 14, lineHeight: 20, color: colors.text, fontWeight: "600" }} />
         </RadarCard>
       ) : null}
 
