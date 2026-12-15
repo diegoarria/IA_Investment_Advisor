@@ -59,9 +59,26 @@ export function useRadarDiagnostic(ticker: string, lang?: string) {
   // whatever ticker the screen is showing now. Same discipline as
   // index.tsx's own suggestSeq pattern elsewhere in this codebase.
   const seq = useRef(0);
+  // P0 root-cause regression, 2026-12-16 (same bug class confirmed live on
+  // Web's 8 phase pages): a stale generation means the result is real and
+  // correct but arrived after this identity/tier's cache was invalidated —
+  // discarding it is right (never show/cache data from an invalidated
+  // session), but just returning used to leave `state` stuck at `loading`
+  // forever, since nothing else would ever call setState again. The cache
+  // for the new generation is empty either way, so a fresh attempt is safe
+  // — retry once automatically (capped, so a pathological repeated-
+  // invalidation storm degrades to a normal retryable error instead of
+  // looping forever).
+  const staleGenRetryScope = useRef<string>("");
+  const staleGenRetryCount = useRef(0);
 
   const load = useCallback((opts: { forceRefresh?: boolean } = {}) => {
     if (!ticker) return;
+    const staleGenScope = `${ticker}:${lang ?? ""}`;
+    if (staleGenRetryScope.current !== staleGenScope) {
+      staleGenRetryScope.current = staleGenScope;
+      staleGenRetryCount.current = 0;
+    }
     const mySeq = ++seq.current;
 
     (async () => {
@@ -120,9 +137,16 @@ export function useRadarDiagnostic(ticker: string, lang?: string) {
       // commitDiagnosticIfCurrent is the ONE write path — a joiner
       // doesn't call it (the initiator already will), but still needs
       // its own generation check before touching setState.
-      if (!isJoiner) {
-        if (!commitDiagnosticIfCurrent(myGen, identity, tier, ticker, lang, result)) return;
-      } else if (!isGenerationCurrent(myGen)) {
+      const staleGeneration = !isJoiner
+        ? !commitDiagnosticIfCurrent(myGen, identity, tier, ticker, lang, result)
+        : !isGenerationCurrent(myGen);
+      if (staleGeneration) {
+        if (staleGenRetryCount.current < 2) {
+          staleGenRetryCount.current += 1;
+          load({ forceRefresh: false });
+        } else {
+          setState({ kind: "network_error", retryable: true });
+        }
         return;
       }
       setState(result);

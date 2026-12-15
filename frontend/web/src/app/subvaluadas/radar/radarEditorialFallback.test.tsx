@@ -337,3 +337,55 @@ describe("Resumen — retry button actually re-fetches instead of just existing 
     await waitFor(() => expect(diagnosticMock).toHaveBeenCalledTimes(2));
   });
 });
+
+// P0 root-cause regression, 2026-12-16: confirmed live (Diego) — the real
+// financial-diagnostic call succeeds and returns real data, but Fase 13's
+// generation counter (radarDiagnosticCache.ts) is bumped by something else
+// — another tab's quickAnalysis settling mid-flight, a login, a tier
+// change — while this exact request is still in flight. The old code just
+// discarded the (correctly-rejected, that part is right) result and
+// returned, leaving `data`/`error` both null forever: an indefinite
+// spinner with no error and no "Reintentar" button, because those only
+// ever render once one of `data`/`error` is set. Reproduces on every one
+// of the 8 phase pages, not just these 6 — see radarFinancialPhases.test's
+// matching case for entender-finanzas/entender-valuacion.
+describe.each([
+  ["Entender el negocio", RadarEntenderNegocioPage],
+  ["Conocer liderazgo", RadarConocerLiderazgoPage],
+  ["Entender la industria", RadarEntenderIndustriaPage],
+  ["Riesgos a vigilar", RadarVigilarRiesgosPage],
+  ["Construir tesis", RadarConstruirTesisPage],
+] as const)("%s — self-heals from a mid-flight cache invalidation", (_label, Page) => {
+  it("a diagnostic result arriving after the generation was invalidated triggers an automatic retry instead of hanging on the loader forever", async () => {
+    qualitativeMock.mockRejectedValue(new Error("editorial also unavailable"));
+
+    let resolveFirst: (v: unknown) => void = () => {};
+    const firstCall = new Promise((resolve) => { resolveFirst = resolve; });
+    diagnosticMock.mockReturnValueOnce(firstCall);
+
+    render(<Page params={syncParams("MCD")} />);
+    await waitFor(() => expect(diagnosticMock).toHaveBeenCalledTimes(1));
+
+    // The real-world race: something else invalidates the shared cache
+    // while this page's own request is still in flight.
+    clearAllCachedCompanyDiagnostics();
+
+    // Queue the retry's response BEFORE resolving the stale one, since
+    // resolving it can synchronously trigger the retry (which reads the
+    // next queued mock immediately).
+    diagnosticMock.mockResolvedValueOnce({ data: { ticker: "MCD", dataAvailability: "unavailable" } });
+    // The in-flight request still resolves with perfectly real, valid
+    // data — it was just overtaken by the invalidation.
+    resolveFirst({ data: { ticker: "MCD", dataAvailability: "unavailable" } });
+
+    // Before the fix: this is where it stayed forever. Now: the stale
+    // result is correctly discarded (never shown/cached under the old
+    // generation — that's the real multi-user safety property, unchanged),
+    // but the page notices and retries once automatically under the new
+    // (now-current) generation, which succeeds and reaches a real,
+    // renderable, non-loading state.
+    await waitFor(() => expect(diagnosticMock).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(screen.getByText(/Sin valoración disponible/)).toBeInTheDocument());
+    expect(document.querySelector(".animate-spin")).toBeNull();
+  });
+});

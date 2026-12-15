@@ -11,7 +11,7 @@
 // auth-aware company-diagnostic call (guest vs. logged-in), not a hardcoded
 // "dev-preview-local" guest id.
 
-import { use, useEffect, useState } from "react";
+import { use, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Loader2, RefreshCw } from "lucide-react";
 import { screenerApi, qualitativeContentApi } from "@/lib/api";
@@ -53,9 +53,20 @@ export default function RadarEntenderNegocioPage({ params }: { params: Promise<{
   const [editorial, setEditorial] = useState<QualitativeContentDraft | null>(null);
   const [contentLoading, setContentLoading] = useState(true);
   const [retryKey, setRetryKey] = useState(0);
+  // Fase 13's generation counter can invalidate the cache mid-flight
+  // (logout, login, a tier change, or another screen's quickAnalysis
+  // call settling) — see the `!genOk` branch below for why this needs
+  // a bounded auto-retry instead of just discarding the result.
+  const staleGenRetryScopeRef = useRef<string>("");
+  const staleGenRetryCountRef = useRef(0);
 
   useEffect(() => {
     let cancelled = false;
+    const staleGenScope = `${ticker}:${i18n.language}`;
+    if (staleGenRetryScopeRef.current !== staleGenScope) {
+      staleGenRetryScopeRef.current = staleGenScope;
+      staleGenRetryCountRef.current = 0;
+    }
     setData(null);
     setError(null);
     setEditorial(null);
@@ -103,7 +114,25 @@ export default function RadarEntenderNegocioPage({ params }: { params: Promise<{
           const genOk = (!isDiagJoiner && result)
             ? commitCompanyDiagnosticIfCurrent(myGen, identity, tier, ticker, i18n.language, result)
             : isGenerationCurrent(myGen);
-          if (!genOk) return;
+          if (!genOk) {
+            // The result is real and correct, but arrived after this
+            // identity/tier's cache was invalidated — it must never be
+            // shown or cached (that's exactly the cross-user/cross-tier
+            // leak this generation counter exists to prevent). The cache
+            // for the CURRENT generation is empty either way, so a fresh
+            // fetch is now safe — retry once automatically (capped, so a
+            // pathological repeated-invalidation storm degrades to a
+            // normal retryable error instead of looping forever) rather
+            // than leaving data/error both null forever (an indefinite
+            // spinner with no error and no way to recover).
+            if (staleGenRetryCountRef.current < 2) {
+              staleGenRetryCountRef.current += 1;
+              setRetryKey((k) => k + 1);
+            } else {
+              setError(`No se pudo cargar el diagnóstico financiero real de ${ticker}.`);
+            }
+            return;
+          }
           // A 200 with a null/empty/malformed body is a failure too — treat it
           // the same way a rejected request is treated, so it can never fall
           // into a no-data/no-error state (an infinite spinner with no retry).

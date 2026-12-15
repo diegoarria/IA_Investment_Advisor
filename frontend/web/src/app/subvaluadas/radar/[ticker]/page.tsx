@@ -7,7 +7,7 @@
 // published-only editorial endpoint and the real auth-aware
 // company-diagnostic call.
 
-import { use, useEffect, useState } from "react";
+import { use, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Loader2, RefreshCw } from "lucide-react";
 import { screenerApi, qualitativeContentApi } from "@/lib/api";
@@ -54,6 +54,12 @@ export default function RadarResumenPage({ params }: { params: Promise<{ ticker:
   // independent fetches without a full page reload. Bumping this is the
   // effect's own re-trigger — see its dependency array below.
   const [retryKey, setRetryKey] = useState(0);
+  // Fase 13's generation counter can invalidate the cache mid-flight
+  // (logout, login, a tier change, or another screen's quickAnalysis
+  // call settling) — see the `!genOk` branch below for why this needs
+  // a bounded auto-retry instead of just discarding the result.
+  const staleGenRetryScopeRef = useRef<string>("");
+  const staleGenRetryCountRef = useRef(0);
 
   // Fase 13 P0 (seguridad multiusuario, 2026-12-14): an explicit
   // "Reintentar" must never replay a cached hit for THIS identity —
@@ -69,6 +75,11 @@ export default function RadarResumenPage({ params }: { params: Promise<{ ticker:
 
   useEffect(() => {
     let cancelled = false;
+    const staleGenScope = `${ticker}:${i18n.language}`;
+    if (staleGenRetryScopeRef.current !== staleGenScope) {
+      staleGenRetryScopeRef.current = staleGenScope;
+      staleGenRetryCountRef.current = 0;
+    }
     setData(null);
     setError(null);
     setEditorial(null);
@@ -133,7 +144,25 @@ export default function RadarResumenPage({ params }: { params: Promise<{ ticker:
           const genOk = (!isDiagJoiner && result)
             ? commitCompanyDiagnosticIfCurrent(myGen, identity, tier, ticker, i18n.language, result)
             : isGenerationCurrent(myGen);
-          if (!genOk) return;
+          if (!genOk) {
+            // The result is real and correct, but arrived after this
+            // identity/tier's cache was invalidated — it must never be
+            // shown or cached (that's exactly the cross-user/cross-tier
+            // leak this generation counter exists to prevent). The cache
+            // for the CURRENT generation is empty either way, so a fresh
+            // fetch is now safe — retry once automatically (capped, so a
+            // pathological repeated-invalidation storm degrades to a
+            // normal retryable error instead of looping forever) rather
+            // than leaving data/error both null forever (an indefinite
+            // spinner with no error and no way to recover).
+            if (staleGenRetryCountRef.current < 2) {
+              staleGenRetryCountRef.current += 1;
+              setRetryKey((k) => k + 1);
+            } else {
+              setError(`No se pudo cargar el diagnóstico financiero real de ${ticker}.`);
+            }
+            return;
+          }
           // A 200 with a null/empty/malformed body is a failure too — treat it
           // the same way a rejected request is treated, so it can never fall
           // into a no-data/no-error state (an infinite spinner with no retry).

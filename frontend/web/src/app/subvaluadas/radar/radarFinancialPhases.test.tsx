@@ -177,4 +177,41 @@ describe.each([
     await waitFor(() => expect(diagnosticMock).toHaveBeenCalledTimes(2));
     await waitFor(() => expect(screen.getByTestId(previewTestId)).toBeInTheDocument());
   });
+
+  // P0 root-cause regression, 2026-12-16: confirmed live (Diego) — the
+  // real diagnostic call succeeds, but Fase 13's generation counter
+  // (radarDiagnosticCache.ts) is bumped by something else (another tab's
+  // quickAnalysis settling mid-flight, a login, a tier change) while this
+  // exact request is in flight. The old code discarded the result (right)
+  // and just returned (wrong) — `data`/`error` both stayed null forever,
+  // an indefinite spinner with no error and no "Reintentar" button.
+  it("a diagnostic result arriving after the generation was invalidated triggers an automatic retry instead of hanging on the loader forever", async () => {
+    let resolveFirst: (v: unknown) => void = () => {};
+    const firstCall = new Promise((resolve) => { resolveFirst = resolve; });
+    diagnosticMock.mockReturnValueOnce(firstCall);
+
+    renderPage(Page);
+    await waitFor(() => expect(diagnosticMock).toHaveBeenCalledTimes(1));
+
+    // The real-world race: something else invalidates the shared cache
+    // while this page's own request is still in flight.
+    clearAllCachedCompanyDiagnostics();
+
+    // Queue the retry's response before resolving the stale one — resolving
+    // it can synchronously trigger the retry, which reads the next mock
+    // immediately.
+    diagnosticMock.mockResolvedValueOnce({
+      data: { dataAvailability: undefined, ticker: "MSFT", score: 80, pillarScores: {}, valuation: {} },
+    });
+    resolveFirst({
+      data: { dataAvailability: undefined, ticker: "MSFT", score: 80, pillarScores: {}, valuation: {} },
+    });
+
+    // Before the fix: stuck here forever. Now: the stale result is
+    // correctly discarded, but the page retries once automatically under
+    // the new generation, which succeeds and reaches real content.
+    await waitFor(() => expect(diagnosticMock).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(screen.getByTestId(previewTestId)).toBeInTheDocument());
+    expect(document.querySelector(".animate-spin")).toBeNull();
+  });
 });

@@ -399,6 +399,22 @@ function SubvaluadasPageInner() {
     // below) and fires for real.
     if (authRestoring) return () => { cancelled = true; };
 
+    // Fase 13 P0 follow-up (2026-12-16): once this ticker is confirmed to
+    // qualify for the Nuvos Radar journey, the redirect effect above sends
+    // the user there immediately — this screen's own quick-analysis result
+    // is moot. Firing it anyway used to race the redirect: quickAnalysis's
+    // `.finally(() => clearAllCachedCompanyDiagnostics())` (api.ts) could
+    // settle AFTER the user had already landed on a Radar phase page and
+    // started ITS OWN diagnostic fetch, invalidating that fetch's result
+    // the instant it arrived — the real root cause behind all 7 Radar
+    // phases getting stuck on an indefinite spinner on a fresh company
+    // open. The Radar pages now self-heal from a stale generation
+    // (bounded auto-retry — see their own `!genOk` handling), so this
+    // guard is defense at the source, not the only thing standing between
+    // that race and a stuck screen — but it closes the common, avoidable
+    // case: we already know we're leaving, so just don't fire the call.
+    if (qualifiesForRadarJourney) return () => { cancelled = true; };
+
     // This screen must always open with a real result, not a spinner stuck
     // on a transient network hiccup or a slow provider timeout — retry a
     // couple of times with backoff before surfacing an error. A definite
@@ -450,7 +466,7 @@ function SubvaluadasPageInner() {
 
     attempt(0).finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
-  }, [ticker, isPremium, searchTriggered, i18n.language, t, authRestoring]);
+  }, [ticker, isPremium, searchTriggered, i18n.language, t, authRestoring, qualifiesForRadarJourney]);
 
   // CompanyDiagnosticCard's real data — Premium-only (same reasoning as
   // /nif-dashboard: called in parallel with quick-analysis for the same
