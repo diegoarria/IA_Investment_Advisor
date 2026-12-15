@@ -413,7 +413,11 @@
       "saveError": "No se pudo guardar. Intenta de nuevo.",
       "loadError": "No se pudieron cargar tus rendimientos anuales.",
       "geometricNote": "El CAGR es lo que realmente ganaste cada año compuesto — casi siempre menor que el promedio simple cuando tus rendimientos varían de un año a otro.",
-      "editHint": "Toca un año para editarlo o eliminarlo"
+      "editHint": "Toca un año para editarlo o eliminarlo",
+      "liveBadge": "YTD en vivo",
+      "liveInfoBody": "Este es tu rendimiento real del año en curso (YTD), calculado con los precios reales de tu portafolio — el mismo número que ves en Portafolio y en tu Wrapped anual. Se va actualizando solo, día a día, conforme avanza el año: no puedes editarlo ni borrarlo a mano.",
+      "liveInfoClose": "Entendido",
+      "liveYearBlocked": "El año en curso se actualiza automáticamente con tu rendimiento real — no se puede editar a mano."
     },
     "yourMentor": "Tu mentor",
     "letterOf": "Carta de {{name}}",

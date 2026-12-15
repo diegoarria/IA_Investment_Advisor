@@ -8,13 +8,21 @@
 // honesto de "cuánto realmente rindió tu dinero cada año".
 //
 // Backend: backend/app/api/routes/annual_returns.py +
-// app/services/annual_returns_service.py (migration 131, pendiente de
-// aplicar a Supabase real). Todo el cálculo de stats (CAGR, promedio
-// simple, mejor/peor año, crecimiento acumulado) viene del backend —
-// este componente solo presenta la respuesta, nunca recalcula.
+// app/services/annual_returns_service.py (migration 131, applied
+// 2026-12-15). Todo el cálculo de stats (CAGR, promedio simple, mejor/
+// peor año, crecimiento acumulado) viene del backend — este componente
+// solo presenta la respuesta, nunca recalcula.
+//
+// El año EN CURSO (row.source === "live") nunca se carga a mano: el
+// backend lo calcula del rendimiento real YTD del portafolio del
+// usuario (el mismo número que /portfolio y Wrapped ya muestran) y se
+// recalcula en cada carga de esta tarjeta, así que se va moviendo solo
+// conforme pasa el año. Tocarlo abre una nota explicativa, nunca el
+// formulario de edición — el backend también rechaza (400) cualquier
+// intento de guardarlo/borrarlo a mano mientras ese valor en vivo exista.
 import { useEffect, useRef, useState } from "react";
 import type { TFunction } from "i18next";
-import { Plus, TrendingUp, TrendingDown, X, Trash2, Loader2, LineChart, Info, Pencil } from "lucide-react";
+import { Plus, TrendingUp, TrendingDown, X, Trash2, Loader2, LineChart, Info, Pencil, Radio } from "lucide-react";
 import { annualReturnsApi } from "@/lib/api";
 import { GlowCard, RaisedTile, IconSquare } from "@/components/subvaluadas/radarUi";
 
@@ -23,6 +31,7 @@ interface AnnualReturnRow {
   return_pct: number;
   note: string | null;
   updated_at: string | null;
+  source?: "live" | "manual";
 }
 
 interface AnnualReturnStats {
@@ -68,9 +77,11 @@ export default function AnnualReturnsCard({ t }: { t: TFunction }) {
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [confirmDeleteYear, setConfirmDeleteYear] = useState<number | null>(null);
+  const [liveInfoOpen, setLiveInfoOpen] = useState(false);
 
   const loadedRef = useRef(false);
   const currentYear = new Date().getFullYear();
+  const liveRow = rows.find((r) => r.source === "live") ?? null;
 
   useEffect(() => {
     if (loadedRef.current) return;
@@ -86,7 +97,11 @@ export default function AnnualReturnsCard({ t }: { t: TFunction }) {
 
   function openAddModal() {
     setEditingYear(null);
-    setYearInput(String(currentYear));
+    // The current year is auto-managed once a live YTD value exists —
+    // default the picker to the most recent year that's actually free
+    // to add manually, instead of pointing straight at one the backend
+    // will reject.
+    setYearInput(String(liveRow ? currentYear - 1 : currentYear));
     setReturnInput("");
     setNoteInput("");
     setFormError("");
@@ -94,6 +109,10 @@ export default function AnnualReturnsCard({ t }: { t: TFunction }) {
   }
 
   function openEditModal(row: AnnualReturnRow) {
+    if (row.source === "live") {
+      setLiveInfoOpen(true);
+      return;
+    }
     setEditingYear(row.year);
     setYearInput(String(row.year));
     setReturnInput(String(row.return_pct));
@@ -113,6 +132,10 @@ export default function AnnualReturnsCard({ t }: { t: TFunction }) {
     }
     if (!Number.isFinite(returnPct)) {
       setFormError(t("profile.annualReturns.invalidReturn"));
+      return;
+    }
+    if (year === currentYear && liveRow) {
+      setFormError(t("profile.annualReturns.liveYearBlocked"));
       return;
     }
     // Editing an existing year keeps its own slot; adding a new one that
@@ -282,10 +305,21 @@ export default function AnnualReturnsCard({ t }: { t: TFunction }) {
                       {row.year}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-bold" style={{ color: pctColor(row.return_pct) }}>{fmtPct(row.return_pct)}</p>
+                      <div className="flex items-center gap-1.5">
+                        <p className="text-sm font-bold" style={{ color: pctColor(row.return_pct) }}>{fmtPct(row.return_pct)}</p>
+                        {row.source === "live" && (
+                          <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-wide px-1.5 py-0.5 rounded-full"
+                                style={{ background: `${ACCENT}1f`, color: ACCENT }}>
+                            <Radio className="w-2.5 h-2.5 animate-pulse" />
+                            {t("profile.annualReturns.liveBadge")}
+                          </span>
+                        )}
+                      </div>
                       {row.note && <p className="text-[11px] truncate" style={{ color: "var(--muted)" }}>{row.note}</p>}
                     </div>
-                    <Pencil className="w-3.5 h-3.5 shrink-0" style={{ color: "var(--dim)" }} />
+                    {row.source === "live"
+                      ? <Info className="w-3.5 h-3.5 shrink-0" style={{ color: "var(--dim)" }} />
+                      : <Pencil className="w-3.5 h-3.5 shrink-0" style={{ color: "var(--dim)" }} />}
                   </button>
                 ))}
               </div>
@@ -391,7 +425,7 @@ export default function AnnualReturnsCard({ t }: { t: TFunction }) {
                 )
               )}
               <button
-                disabled={saving || deleting || confirmDeleteYear === editingYear}
+                disabled={saving || deleting || (editingYear !== null && confirmDeleteYear === editingYear)}
                 onClick={() => setModalOpen(false)}
                 className="flex-1 py-3 rounded-xl text-sm font-bold disabled:opacity-60"
                 style={{ background: "var(--raised)", color: "var(--muted)", border: "1px solid var(--border)" }}
@@ -399,7 +433,7 @@ export default function AnnualReturnsCard({ t }: { t: TFunction }) {
                 {t("profile.annualReturns.cancel")}
               </button>
               <button
-                disabled={saving || deleting || confirmDeleteYear === editingYear}
+                disabled={saving || deleting || (editingYear !== null && confirmDeleteYear === editingYear)}
                 onClick={handleSave}
                 className="flex-1 py-3 rounded-xl text-sm font-bold text-white disabled:opacity-60"
                 style={{ background: ACCENT, color: "#06120D" }}
@@ -407,6 +441,40 @@ export default function AnnualReturnsCard({ t }: { t: TFunction }) {
                 {saving ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : t("profile.annualReturns.save")}
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Live current-year info — explains why this row has no edit/delete,
+          never a form (its value isn't user-entered, see
+          get_live_ytd_return's docstring). */}
+      {liveInfoOpen && liveRow && (
+        <div
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center"
+          style={{ background: "rgba(0,0,0,0.6)" }}
+          onClick={() => setLiveInfoOpen(false)}
+        >
+          <div
+            className="w-full sm:max-w-sm rounded-t-3xl sm:rounded-3xl p-6 pb-8 space-y-3 text-center"
+            style={{ background: "var(--card)" }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="w-12 h-12 mx-auto rounded-2xl flex items-center justify-center" style={{ background: `${ACCENT}1a` }}>
+              <Radio className="w-6 h-6 animate-pulse" style={{ color: ACCENT }} />
+            </div>
+            <p className="font-extrabold text-base" style={{ color: "var(--text)" }}>
+              {fmtPct(liveRow.return_pct)} <span className="font-semibold" style={{ color: "var(--muted)" }}>· {liveRow.year}</span>
+            </p>
+            <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+              {t("profile.annualReturns.liveInfoBody")}
+            </p>
+            <button
+              onClick={() => setLiveInfoOpen(false)}
+              className="w-full py-3 rounded-xl text-sm font-bold text-white"
+              style={{ background: ACCENT, color: "#06120D" }}
+            >
+              {t("profile.annualReturns.liveInfoClose")}
+            </button>
           </div>
         </div>
       )}

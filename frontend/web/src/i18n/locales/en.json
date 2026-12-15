@@ -413,7 +413,11 @@
       "saveError": "Couldn't save. Please try again.",
       "loadError": "Couldn't load your annual returns.",
       "geometricNote": "CAGR is what you actually earned per year compounded — almost always lower than the simple average when your returns vary year to year.",
-      "editHint": "Tap a year to edit or delete it"
+      "editHint": "Tap a year to edit or delete it",
+      "liveBadge": "Live YTD",
+      "liveInfoBody": "This is your real return for the current year (YTD), computed from your portfolio's real prices — the same number you see on Portfolio and in your annual Wrapped. It updates itself day by day as the year goes on: it can't be edited or deleted by hand.",
+      "liveInfoClose": "Got it",
+      "liveYearBlocked": "The current year updates automatically with your real return — it can't be edited by hand."
     },
     "yourMentor": "Your mentor",
     "letterOf": "Letter from {{name}}",

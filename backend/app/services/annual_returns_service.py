@@ -21,7 +21,7 @@ _MAX_RETURN_PCT = 100_000.0   # generous ceiling — rejects obvious fat-finger/
 _MIN_RETURN_PCT = -100.0      # a position can't lose more than 100% of its value
 
 
-def _current_year() -> int:
+def current_year() -> int:
     return datetime.now(timezone.utc).year
 
 
@@ -30,8 +30,8 @@ def _validate_year(year: int) -> int:
         y = int(year)
     except (TypeError, ValueError):
         raise HTTPException(status_code=400, detail="Año inválido")
-    if y < _MIN_YEAR or y > _current_year():
-        raise HTTPException(status_code=400, detail=f"El año debe estar entre {_MIN_YEAR} y {_current_year()}")
+    if y < _MIN_YEAR or y > current_year():
+        raise HTTPException(status_code=400, detail=f"El año debe estar entre {_MIN_YEAR} y {current_year()}")
     return y
 
 
@@ -62,6 +62,53 @@ async def list_returns(user_id: str) -> list[dict]:
         db.table("user_annual_returns").select("*").eq("user_id", user_id).order("year", desc=False)
     )
     return res.data or []
+
+
+async def get_live_ytd_return(user_id: str) -> float | None:
+    """The user's real, market-price-based YTD return for the CURRENT
+    calendar year — the exact same number /portfolio's "Rendimiento" stat
+    and Nuvos Wrapped's growth_pct already show (reuses wrapped.py's
+    `_real_ytd_return`, which itself reuses market.py's
+    `_compute_portfolio_chart(positions, "ytd")` — real Yahoo/Finnhub
+    prices, Jan-1-to-today window, mid-year-purchase cost-phasing).
+    Computed fresh on every call, never cached or stored — so it keeps
+    moving as the year goes on instead of freezing at whatever it was
+    the first time the user opened this card. Returns None when the
+    user has no open position yet (nothing to compute a return from)."""
+    from app.api.routes.sync import _parse_portfolio
+    from app.api.routes.wrapped import _real_ytd_return
+
+    db = get_fresh_supabase()
+    res = await run_query(
+        db.table("user_portfolio").select("portfolio_id, positions").eq("user_id", user_id)
+    )
+    positions: list = []
+    for row in (res.data or []):
+        positions.extend(_parse_portfolio(row["positions"])["positions"])
+    if not positions:
+        return None
+    try:
+        return await _real_ytd_return(positions)
+    except Exception:
+        return None
+
+
+async def list_returns_with_live(user_id: str) -> list[dict]:
+    """What every route in this file actually returns: the user's manual
+    past-year rows PLUS, when computable, a live auto-updating entry for
+    the current year — never the manual row for the current year (see
+    upsert_return's guard in annual_returns.py, which blocks saving one
+    once a live value exists, so the two can never silently disagree)."""
+    rows = await list_returns(user_id)
+    year = current_year()
+    rows = [r for r in rows if int(r["year"]) != year]
+    live_pct = await get_live_ytd_return(user_id)
+    if live_pct is not None:
+        rows.append({
+            "year": year, "return_pct": round(live_pct, 3), "note": None,
+            "updated_at": None, "source": "live",
+        })
+    return sorted(rows, key=lambda r: int(r["year"]))
 
 
 async def upsert_return(user_id: str, year: int, return_pct: float, note: str | None) -> dict:
