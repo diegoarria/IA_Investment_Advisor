@@ -10,6 +10,8 @@
 # cada consulta es la defensa principal; la RLS de la migración 131 es
 # la segunda capa.
 
+import asyncio
+import bisect
 from datetime import datetime, timezone
 
 from fastapi import HTTPException
@@ -19,6 +21,9 @@ from app.core.database import get_fresh_supabase, run_query
 _MIN_YEAR = 1950
 _MAX_RETURN_PCT = 100_000.0   # generous ceiling — rejects obvious fat-finger/garbage input
 _MIN_RETURN_PCT = -100.0      # a position can't lose more than 100% of its value
+
+_BENCHMARK_TICKER = "SPY"
+_BENCHMARK_LABEL = "S&P 500"
 
 
 def current_year() -> int:
@@ -109,6 +114,73 @@ async def list_returns_with_live(user_id: str) -> list[dict]:
             "updated_at": None, "source": "live",
         })
     return sorted(rows, key=lambda r: int(r["year"]))
+
+
+def _price_on_or_after(series: list[dict], target_date: str) -> float | None:
+    dates = [row["date"] for row in series]
+    idx = bisect.bisect_left(dates, target_date)
+    if idx >= len(series):
+        return None
+    return series[idx]["adj_close"]
+
+
+def _price_on_or_before(series: list[dict], target_date: str) -> float | None:
+    dates = [row["date"] for row in series]
+    idx = bisect.bisect_right(dates, target_date) - 1
+    if idx < 0:
+        return None
+    return series[idx]["adj_close"]
+
+
+async def get_benchmark_returns(years: list[int]) -> dict[int, float | None]:
+    """S&P 500 (SPY, dividend-adjusted) return for each requested calendar
+    year — so the user's own annual return can sit next to an honest
+    "vs S&P 500" number for THAT SAME year, whatever years they happen to
+    track. Reuses portfolio_exposure.historical.fetch_adjusted_price_series
+    (the same provider/series the existing buy-and-hold simulation already
+    uses for SPY) — never a second, independently-sourced number for the
+    same ticker.
+
+    Year window mirrors market.py's own "ytd"/calendar-year chart
+    convention: start = first trading day on/after Jan 1, end = last
+    trading day on/before Dec 31 — or, for the CURRENT year, the latest
+    available close, so it covers the identical elapsed window as the
+    user's own live YTD (get_live_ytd_return) rather than a stale Dec 31
+    anchor. A year with no usable price data (provider/budget failure,
+    or before SPY's own trading history) maps to None rather than being
+    silently omitted — the caller decides how to show that."""
+    if not years:
+        return {}
+    from app.services.portfolio_exposure.historical import fetch_adjusted_price_series
+
+    min_year = min(years)
+    today = datetime.now(timezone.utc).date()
+    result = await asyncio.to_thread(
+        fetch_adjusted_price_series, _BENCHMARK_TICKER, f"{min_year}-01-01", today.isoformat()
+    )
+    series = result.get("series") or []
+    if not series:
+        return {y: None for y in years}
+
+    out: dict[int, float | None] = {}
+    for y in years:
+        start_px = _price_on_or_after(series, f"{y}-01-01")
+        end_date = today.isoformat() if y == today.year else f"{y}-12-31"
+        end_px = _price_on_or_before(series, end_date)
+        if start_px is None or end_px is None or start_px <= 0:
+            out[y] = None
+        else:
+            out[y] = round((end_px / start_px - 1.0) * 100.0, 3)
+    return out
+
+
+def compute_benchmark_stats(benchmark_by_year: dict[int, float | None]) -> dict:
+    """Same `compute_stats` math (simple avg, CAGR, best/worst year, total
+    compounded growth), applied to the benchmark's own per-year returns —
+    years with no usable price data are dropped before computing, never
+    treated as a 0% year."""
+    rows = [{"year": y, "return_pct": pct} for y, pct in benchmark_by_year.items() if pct is not None]
+    return compute_stats(rows)
 
 
 async def upsert_return(user_id: str, year: int, return_pct: float, note: str | None) -> dict:

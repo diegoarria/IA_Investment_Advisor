@@ -28,21 +28,30 @@ class AnnualReturnPayload(BaseModel):
     note: str | None = Field(default=None, max_length=280)
 
 
-def _serialize_row(row: dict) -> dict:
+def _serialize_row(row: dict, benchmark_by_year: dict[int, float | None]) -> dict:
+    year = int(row["year"])
     return {
-        "year": int(row["year"]),
+        "year": year,
         "return_pct": float(row["return_pct"]),
         "note": row.get("note"),
         "updated_at": row.get("updated_at"),
         "source": row.get("source", "manual"),
+        "benchmark_return_pct": benchmark_by_year.get(year),
     }
 
 
 async def _response(user_id: str) -> dict:
     rows = await svc.list_returns_with_live(user_id)
+    years = sorted({int(r["year"]) for r in rows})
+    benchmark_by_year = await svc.get_benchmark_returns(years)
     return {
-        "returns": [_serialize_row(r) for r in rows],
+        "returns": [_serialize_row(r, benchmark_by_year) for r in rows],
         "stats": svc.compute_stats(rows),
+        "benchmark": {
+            "ticker": "SPY",
+            "label": "S&P 500",
+            "stats": svc.compute_benchmark_stats(benchmark_by_year),
+        },
     }
 
 

@@ -32,6 +32,7 @@ interface AnnualReturnRow {
   note: string | null;
   updated_at: string | null;
   source?: "live" | "manual";
+  benchmark_return_pct?: number | null;
 }
 
 interface AnnualReturnStats {
@@ -46,6 +47,12 @@ interface AnnualReturnStats {
   total_compounded_growth_pct: number | null;
   positive_years: number;
   negative_years: number;
+}
+
+interface BenchmarkInfo {
+  ticker: string;
+  label: string;
+  stats: AnnualReturnStats;
 }
 
 const ACCENT = "var(--accent)";
@@ -65,6 +72,7 @@ function pctColor(n: number | null | undefined): string {
 export default function AnnualReturnsCard({ t }: { t: TFunction }) {
   const [rows, setRows] = useState<AnnualReturnRow[]>([]);
   const [stats, setStats] = useState<AnnualReturnStats | null>(null);
+  const [benchmark, setBenchmark] = useState<BenchmarkInfo | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
 
@@ -90,6 +98,7 @@ export default function AnnualReturnsCard({ t }: { t: TFunction }) {
       .then((res) => {
         setRows(res.data?.returns ?? []);
         setStats(res.data?.stats ?? null);
+        setBenchmark(res.data?.benchmark ?? null);
       })
       .catch(() => setLoadError(true))
       .finally(() => setLoading(false));
@@ -152,6 +161,7 @@ export default function AnnualReturnsCard({ t }: { t: TFunction }) {
       const res = await annualReturnsApi.save(year, returnPct, noteInput.trim() || null);
       setRows(res.data?.returns ?? []);
       setStats(res.data?.stats ?? null);
+      setBenchmark(res.data?.benchmark ?? null);
       setModalOpen(false);
     } catch {
       setFormError(t("profile.annualReturns.saveError"));
@@ -165,6 +175,7 @@ export default function AnnualReturnsCard({ t }: { t: TFunction }) {
       const res = await annualReturnsApi.remove(year);
       setRows(res.data?.returns ?? []);
       setStats(res.data?.stats ?? null);
+      setBenchmark(res.data?.benchmark ?? null);
       setModalOpen(false);
       setConfirmDeleteYear(null);
     } catch {
@@ -244,6 +255,42 @@ export default function AnnualReturnsCard({ t }: { t: TFunction }) {
               <p className="text-[11px] leading-relaxed" style={{ color: "var(--muted)" }}>{t("profile.annualReturns.geometricNote")}</p>
             </div>
 
+            {/* vs S&P 500 — same period, same CAGR math, reusing SPY's own
+                dividend-adjusted series (see get_benchmark_returns) so this
+                comparison can never disagree with the buy-and-hold
+                simulation elsewhere in the app that uses the same ticker. */}
+            {benchmark && (benchmark.stats.geometric_average_pct !== null || benchmark.stats.simple_average_pct !== null) && (
+              <RaisedTile tint={ACCENT}>
+                <p className="text-[10px] font-bold uppercase tracking-wide mb-3 text-center" style={{ color: "var(--dim)" }}>
+                  {t("profile.annualReturns.vsBenchmarkTitle", { label: benchmark.label })}
+                </p>
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="text-center">
+                    <p className="text-[10px] font-semibold uppercase mb-1" style={{ color: "var(--muted)" }}>{t("profile.annualReturns.you")}</p>
+                    <p className="text-xl font-black" style={{ color: cagrAvailable ? pctColor(cagr) : "var(--muted)" }}>
+                      {cagrAvailable ? fmtPct(cagr) : "—"}
+                    </p>
+                  </div>
+                  <div className="text-center">
+                    <p className="text-[10px] font-semibold uppercase mb-1 truncate" style={{ color: "var(--muted)" }}>{benchmark.label}</p>
+                    <p className="text-xl font-black" style={{ color: pctColor(benchmark.stats.geometric_average_pct) }}>
+                      {fmtPct(benchmark.stats.geometric_average_pct)}
+                    </p>
+                  </div>
+                </div>
+                {cagrAvailable && benchmark.stats.geometric_average_pct !== null && (() => {
+                  const alpha = cagr! - benchmark.stats.geometric_average_pct!;
+                  return (
+                    <p className="text-center text-xs mt-3 pt-3 font-bold border-t" style={{ borderColor: "var(--border)", color: alpha >= 0 ? GREEN : RED }}>
+                      {alpha >= 0
+                        ? t("profile.annualReturns.beatingBenchmark", { pts: alpha.toFixed(2), label: benchmark.label })
+                        : t("profile.annualReturns.laggingBenchmark", { pts: Math.abs(alpha).toFixed(2), label: benchmark.label })}
+                    </p>
+                  );
+                })()}
+              </RaisedTile>
+            )}
+
             {/* Stat grid */}
             <div className="grid grid-cols-2 gap-2.5">
               <RaisedTile tint={ACCENT}>
@@ -317,6 +364,16 @@ export default function AnnualReturnsCard({ t }: { t: TFunction }) {
                       </div>
                       {row.note && <p className="text-[11px] truncate" style={{ color: "var(--muted)" }}>{row.note}</p>}
                     </div>
+                    {row.benchmark_return_pct !== null && row.benchmark_return_pct !== undefined && (
+                      <div className="text-right shrink-0">
+                        <p className="text-[9px] font-semibold uppercase tracking-wide" style={{ color: "var(--dim)" }}>
+                          {t("profile.annualReturns.sp500Short")}
+                        </p>
+                        <p className="text-xs font-bold" style={{ color: pctColor(row.benchmark_return_pct) }}>
+                          {fmtPct(row.benchmark_return_pct, 1)}
+                        </p>
+                      </div>
+                    )}
                     {row.source === "live"
                       ? <Info className="w-3.5 h-3.5 shrink-0" style={{ color: "var(--dim)" }} />
                       : <Pencil className="w-3.5 h-3.5 shrink-0" style={{ color: "var(--dim)" }} />}

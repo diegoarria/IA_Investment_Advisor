@@ -417,7 +417,12 @@
       "liveBadge": "Live YTD",
       "liveInfoBody": "This is your real return for the current year (YTD), computed from your portfolio's real prices — the same number you see on Portfolio and in your annual Wrapped. It updates itself day by day as the year goes on: it can't be edited or deleted by hand.",
       "liveInfoClose": "Got it",
-      "liveYearBlocked": "The current year updates automatically with your real return — it can't be edited by hand."
+      "liveYearBlocked": "The current year updates automatically with your real return — it can't be edited by hand.",
+      "vsBenchmarkTitle": "You vs {{label}} (CAGR)",
+      "you": "You",
+      "sp500Short": "S&P 500",
+      "beatingBenchmark": "+{{pts}} pts ahead of the {{label}}",
+      "laggingBenchmark": "-{{pts}} pts behind the {{label}}"
     },
     "yourMentor": "Your mentor",
     "letterOf": "Letter from {{name}}",

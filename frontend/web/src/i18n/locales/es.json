@@ -417,7 +417,12 @@
       "liveBadge": "YTD en vivo",
       "liveInfoBody": "Este es tu rendimiento real del año en curso (YTD), calculado con los precios reales de tu portafolio — el mismo número que ves en Portafolio y en tu Wrapped anual. Se va actualizando solo, día a día, conforme avanza el año: no puedes editarlo ni borrarlo a mano.",
       "liveInfoClose": "Entendido",
-      "liveYearBlocked": "El año en curso se actualiza automáticamente con tu rendimiento real — no se puede editar a mano."
+      "liveYearBlocked": "El año en curso se actualiza automáticamente con tu rendimiento real — no se puede editar a mano.",
+      "vsBenchmarkTitle": "Tú vs {{label}} (CAGR)",
+      "you": "Tú",
+      "sp500Short": "S&P 500",
+      "beatingBenchmark": "+{{pts}} pts por encima del {{label}}",
+      "laggingBenchmark": "-{{pts}} pts por debajo del {{label}}"
     },
     "yourMentor": "Tu mentor",
     "letterOf": "Carta de {{name}}",
