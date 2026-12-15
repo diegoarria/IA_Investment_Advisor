@@ -396,18 +396,62 @@ export function FlowSteps({ steps, accent = RADAR_GREEN }: { steps: { label?: st
  * boundaries (never shortens/rewrites it) and renders each as its own
  * `<p>`, with a small gap between — never a single wall of text for a
  * long narrative explanation. `className`/`style` apply to every
- * paragraph. */
+ * paragraph.
+ *
+ * Diego, 2026-12-15 (follow-up — "no quiero taaanto texto... resumir lo
+ * más que se pueda"): on top of the paragraph split above, caps what's
+ * shown by default to ~`maxTotalChars` (whole paragraphs only, never a
+ * mid-sentence cut) with a real "Ver más" toggle for the rest — never an
+ * actual summary/rewrite (that would mean inventing a condensed version
+ * of real editorial content, which this session's own discipline never
+ * does), just hiding the tail of the SAME real text behind one click.
+ * Pass `maxTotalChars={null}` to disable truncation entirely for a short
+ * field that should never need it. */
 export function ParagraphText({
-  text, className, style, maxCharsPerParagraph = 380,
-}: { text: string; className?: string; style?: CSSProperties; maxCharsPerParagraph?: number }) {
+  text, className, style, maxCharsPerParagraph = 380, maxTotalChars = 1200,
+}: { text: string; className?: string; style?: CSSProperties; maxCharsPerParagraph?: number; maxTotalChars?: number | null }) {
   const paragraphs = splitIntoParagraphs(text, maxCharsPerParagraph);
+  const [expanded, setExpanded] = useState(false);
+
+  if (maxTotalChars == null || paragraphs.length === 0) {
+    return (
+      <>
+        {paragraphs.map((p, i) => (
+          <p key={i} className={className} style={{ ...style, marginBottom: i < paragraphs.length - 1 ? 10 : style?.marginBottom }}>
+            {p}
+          </p>
+        ))}
+      </>
+    );
+  }
+
+  let shownCount = 0;
+  let total = 0;
+  for (const p of paragraphs) {
+    if (shownCount > 0 && total + p.length > maxTotalChars) break;
+    total += p.length;
+    shownCount++;
+  }
+  const truncated = shownCount < paragraphs.length;
+  const visible = expanded ? paragraphs : paragraphs.slice(0, shownCount);
+
   return (
     <>
-      {paragraphs.map((p, i) => (
-        <p key={i} className={className} style={{ ...style, marginBottom: i < paragraphs.length - 1 ? 10 : style?.marginBottom }}>
+      {visible.map((p, i) => (
+        <p key={i} className={className} style={{ ...style, marginBottom: i < visible.length - 1 ? 10 : style?.marginBottom }}>
           {p}
         </p>
       ))}
+      {truncated && (
+        <button
+          type="button"
+          onClick={() => setExpanded((e) => !e)}
+          className="text-[13px] font-extrabold"
+          style={{ color: RADAR_GREEN }}
+        >
+          {expanded ? "Ver menos" : "Ver más"}
+        </button>
+      )}
     </>
   );
 }

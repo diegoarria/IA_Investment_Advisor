@@ -182,16 +182,55 @@ export function RadarEmptyState({
  * ~5 lines. Splits the SAME real text into paragraphs at real sentence
  * boundaries (never shortens/rewrites it) and renders each as its own
  * `Text`, with a small gap between — never a single wall of text for a
- * long narrative explanation. `style` applies to every paragraph. */
-export function RadarParagraphText({ text, style, maxCharsPerParagraph = 260 }: {
-  text: string; style?: object; maxCharsPerParagraph?: number;
+ * long narrative explanation. `style` applies to every paragraph.
+ *
+ * Diego, 2026-12-15 (follow-up — "no quiero taaanto texto... resumir lo
+ * más que se pueda"): on top of the paragraph split above, caps what's
+ * shown by default to ~`maxTotalChars` (whole paragraphs only, never a
+ * mid-sentence cut) with a real "Ver más" toggle for the rest — never an
+ * actual summary/rewrite (that would mean inventing a condensed version
+ * of real editorial content, which this session's own discipline never
+ * does), just hiding the tail of the SAME real text behind one tap. Pass
+ * `maxTotalChars={null}` to disable truncation entirely for a short field
+ * that should never need it. */
+export function RadarParagraphText({ text, style, maxCharsPerParagraph = 260, maxTotalChars = 1200 }: {
+  text: string; style?: object; maxCharsPerParagraph?: number; maxTotalChars?: number | null;
 }) {
   const paragraphs = splitIntoParagraphs(text, maxCharsPerParagraph);
+  const [expanded, setExpanded] = useState(false);
+
+  if (maxTotalChars == null || paragraphs.length === 0) {
+    return (
+      <>
+        {paragraphs.map((p, i) => (
+          <Text key={i} style={[style, i < paragraphs.length - 1 ? { marginBottom: 10 } : undefined]}>{p}</Text>
+        ))}
+      </>
+    );
+  }
+
+  let shownCount = 0;
+  let total = 0;
+  for (const p of paragraphs) {
+    if (shownCount > 0 && total + p.length > maxTotalChars) break;
+    total += p.length;
+    shownCount++;
+  }
+  const truncated = shownCount < paragraphs.length;
+  const visible = expanded ? paragraphs : paragraphs.slice(0, shownCount);
+
   return (
     <>
-      {paragraphs.map((p, i) => (
-        <Text key={i} style={[style, i < paragraphs.length - 1 ? { marginBottom: 10 } : undefined]}>{p}</Text>
+      {visible.map((p, i) => (
+        <Text key={i} style={[style, i < visible.length - 1 ? { marginBottom: 10 } : undefined]}>{p}</Text>
       ))}
+      {truncated && (
+        <TouchableOpacity onPress={() => setExpanded((e) => !e)} activeOpacity={0.7} style={{ marginTop: 2 }}>
+          <Text style={{ fontSize: RADAR_TYPE.bodySm, fontWeight: "800", color: "#16A34A" }}>
+            {expanded ? "Ver menos" : "Ver más"}
+          </Text>
+        </TouchableOpacity>
+      )}
     </>
   );
 }
