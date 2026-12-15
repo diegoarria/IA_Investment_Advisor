@@ -1,3 +1,4 @@
+import asyncio
 import hashlib
 from fastapi import Cookie, Header, HTTPException
 from app.core.database import get_supabase, run_auth
@@ -34,7 +35,16 @@ async def _resolve_user_token(token: str) -> dict:
         return cached
     try:
         db = get_supabase()
-        result = await run_auth(db.auth.get_user, token)
+        # No timeout here used to mean a stalled Supabase Auth call (the
+        # known "stale client" failure mode — see the Railway stale-process
+        # and singleton-contamination incidents) hung this request forever,
+        # with no error and no retry, for every authenticated endpoint —
+        # while the guest/public equivalents, which skip this call
+        # entirely, kept working. Confirmed 2026-12-15: this is why Nuvos
+        # Radar's 7 phases could get stuck "cargando" only when logged in.
+        # A bounded wait turns that into the same 503-retry path transient
+        # failures already take below, instead of an indefinite hang.
+        result = await asyncio.wait_for(run_auth(db.auth.get_user, token), timeout=10)
         if result.user is None:
             raise HTTPException(status_code=401, detail="Invalid token")
         user_data = {"id": result.user.id, "email": getattr(result.user, "email", None)}
