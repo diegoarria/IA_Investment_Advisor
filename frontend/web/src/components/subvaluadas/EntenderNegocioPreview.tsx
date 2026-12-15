@@ -18,21 +18,23 @@
 // top-revenue-source fact, never a copy of GOOGL's diagram.
 
 import type { ReactNode } from "react";
-import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
-import { Package, DollarSign, Users, Server, Shield } from "lucide-react";
-import { GlowCard, IconSquare, GOLD, ShareClassInfoBadge } from "@/components/subvaluadas/radarUi";
+import { Package, DollarSign, Users, Server, Shield, PieChart } from "lucide-react";
+import { GlowCard, IconSquare, DonutChart, DonutLegend, FlowSteps, GOLD, RADAR_GREEN, ShareClassInfoBadge } from "@/components/subvaluadas/radarUi";
 import StockAvatar from "@/components/StockAvatar";
 
-// Diego, 2026-11-15 ("más iconos, gráficos... que se vea bonito y
-// organizado"): a touch of per-block color variety on top of the base
-// gold/navy identity — used only as faint IconSquare/GlowCard tints (same
-// low-opacity mechanism those primitives already use elsewhere), never as a
-// data signal. Gold stays the dominant accent everywhere else (flow steps,
-// revenue figures, the big capex number) — this is strictly decorative.
-const BLOCK_BLUE = "#5B9BD5";
-const BLOCK_GREEN = "#6FAE7D";
-const BLOCK_STEEL = "#8B93B0";
+// Rediseño visual profundo (2026-12-15, misma imagen de referencia que la
+// Mobile reference implementation, EntenderNegocioContent.tsx): el verde de
+// marca (#16A34A) reemplaza el dorado decorativo como acento ÚNICO de esta
+// fase — ya no hay variedad de tono por bloque (BLOCK_BLUE/BLOCK_GREEN/
+// BLOCK_STEEL de la Fase anterior quedan retirados aquí), igual que la
+// nueva dirección de diseño pide ("el verde cumple doble función —
+// dominante y de acción — diferenciado por intensidad, no por tono").
+const ACCENT = RADAR_GREEN;
+// Misma paleta de 6 tonos de verde (variando luminosidad, nunca de hue)
+// que usa la referencia Mobile — para diferenciar segmentos del donut sin
+// introducir colores ajenos a la identidad de marca.
+const DONUT_PALETTE = ["#16A34A", "#22C55E", "#4ADE80", "#86EFAC", "#15803D", "#0D9F55"];
 import {
   ExpandRow,
   SourceLinks,
@@ -69,7 +71,7 @@ function splitOpener(raw: string): { opener: string; detail: string | null } {
  * full stop; the two-column layout below achieves independent per-column
  * heights structurally (two separate flex columns), not by stretching. */
 function Nivel1Block({
-  icon, iconColor = GOLD, title, idea, visual, expand,
+  icon, iconColor = ACCENT, title, idea, visual, expand,
 }: {
   icon: ReactNode; iconColor?: string; title: string; idea: string; visual?: ReactNode; expand?: ReactNode;
 }) {
@@ -92,34 +94,6 @@ function Nivel1Block({
   );
 }
 
-/** The one simple visual for "cómo gana dinero": three plain labeled steps,
- * no arrow captions, no extra nodes. A deliberate conceptual simplification
- * (Diego, 2026-11-15) — the fuller, more precise mechanism lives in expand. */
-function SimpleFlow3({ steps }: { steps: string[] }) {
-  return (
-    // One connected sequence, always top-to-bottom: a vertical column with a
-    // ↓ connector between every pair of steps — never a horizontal row that
-    // can overflow a narrow card, never a dangling arrow.
-    <div className="flex flex-col items-stretch gap-2">
-      {steps.map((step, i) => (
-        <Fragment key={step}>
-          <div
-            className="rounded-2xl px-4 py-3.5 flex items-center justify-center text-center text-[14.5px] font-bold leading-5"
-            style={{ background: "rgba(212,162,76,0.1)", border: "1px solid rgba(212,162,76,0.35)", color: "var(--text)" }}
-          >
-            {step}
-          </div>
-          {i < steps.length - 1 && (
-            <div className="flex items-center justify-center shrink-0 text-[16px]" style={{ color: "var(--sub)" }}>
-              ↓
-            </div>
-          )}
-        </Fragment>
-      ))}
-    </div>
-  );
-}
-
 /** One real revenue fact highlighted as the visual itself — for tickers
  * whose business isn't the GOOGL ad model. A proportional bar under the
  * headline stat, plus the OTHER real segment names (no percentages, just
@@ -134,13 +108,13 @@ function TopRevenueFact({ rows }: { rows: { category: string; percentage: number
   return (
     <div>
       <div className="flex items-baseline gap-2.5">
-        <span className="text-[32px] font-black tracking-tight" style={{ color: GOLD }}>{top.percentage.toFixed(0)}%</span>
+        <span className="text-[32px] font-black tracking-tight" style={{ color: ACCENT }}>{top.percentage.toFixed(0)}%</span>
         <span className="text-[14.5px] leading-5" style={{ color: "var(--sub)" }}>
           del ingreso viene de <strong style={{ color: "var(--text)" }}>{top.category}</strong>
         </span>
       </div>
       <div className="h-2 rounded-full overflow-hidden mt-2.5" style={{ background: "rgba(127,127,127,0.14)" }}>
-        <div className="h-full rounded-full" style={{ width: `${Math.min(top.percentage, 100)}%`, background: GOLD }} />
+        <div className="h-full rounded-full" style={{ width: `${Math.min(top.percentage, 100)}%`, background: ACCENT }} />
       </div>
       {others.length > 0 && (
         <p className="text-[13px] leading-5 mt-2.5" style={{ color: "var(--sub)" }}>
@@ -152,7 +126,10 @@ function TopRevenueFact({ rows }: { rows: { category: string; percentage: number
 }
 
 /** Full labeled bars — moved out of Level 1, only shown inside an expand. */
-function RevenueBars({ rows }: { rows: { category: string; percentage: number }[] }) {
+// Exported (2026-12-09, Fase 2 selective-recovery UI) so DegradedTickerCard
+// can show the real revenueBreakdown for LRCX/BA/DOW/MRNA/ROK without a
+// second, near-identical bars component — same real data, same visual.
+export function RevenueBars({ rows }: { rows: { category: string; percentage: number }[] }) {
   if (rows.length === 0) return null;
   return (
     <div className="space-y-2.5">
@@ -170,29 +147,6 @@ function RevenueBars({ rows }: { rows: { category: string; percentage: number }[
       <p className="text-[11.5px] mt-1" style={{ color: "var(--sub)" }}>
         % del ingreso total más reciente reportado, por línea de negocio. Clasificación propia de Nuvos, no idéntica a los segmentos exactos del reporte oficial.
       </p>
-    </div>
-  );
-}
-
-/** Simple product chips for "qué vende" — real category names from
- * revenueBreakdown, no invented one-line descriptions per product. */
-function ProductChips({ rows }: { rows: { category: string; percentage: number }[] }) {
-  if (rows.length === 0) return null;
-  return (
-    // A real 2-column grid, not a ragged flex-wrap — every chip gets the
-    // same cell width and a consistent min-height, so a name that wraps to
-    // 2 lines sits just as intentionally as a 1-line neighbor instead of
-    // breaking the row's alignment.
-    <div className="grid grid-cols-2 gap-2.5">
-      {rows.map((row) => (
-        <span
-          key={row.category}
-          className="rounded-xl px-3.5 py-2.5 min-h-[46px] flex items-center justify-center text-center text-[14px] leading-[1.25] font-semibold"
-          style={{ background: "rgba(127,127,127,0.08)", border: "1px solid var(--border)", color: "var(--text)" }}
-        >
-          {row.category}
-        </span>
-      ))}
     </div>
   );
 }
@@ -256,13 +210,26 @@ export function EntenderNegocioPreview({
     );
   }
 
+  // Donut segments — top 5 real categories + one real "Otros" bucket IF
+  // the remainder is genuinely positive (never fabricated: if the real
+  // rows already sum to ~100%, no "Otros" slice is added at all). Same
+  // logic as Mobile's reference implementation.
+  const sortedRevenue = [...data.revenueBreakdown].sort((a, b) => b.percentage - a.percentage);
+  const topRevenue = sortedRevenue.slice(0, 5);
+  const topRevenueSum = topRevenue.reduce((s, r) => s + r.percentage, 0);
+  const otherPct = sortedRevenue.length > 5 ? Math.max(0, 100 - topRevenueSum) : 0;
+  const donutRows = [
+    ...topRevenue.map((r, i) => ({ label: r.category, value: r.percentage, color: DONUT_PALETTE[i % DONUT_PALETTE.length] })),
+    ...(otherPct > 0.5 ? [{ label: "Otros", value: otherPct, color: "var(--muted)" }] : []),
+  ];
+
   const isDevPreview = basePath === "/subvaluadas/resumen-preview";
   return (
     <div className="max-w-[1180px] mx-auto pb-10">
       {isDevPreview && (
         <div
           className="rounded-xl px-3.5 py-2.5 mb-4 text-[13.5px] font-bold text-center"
-          style={{ background: "rgba(212,162,76,0.12)", border: "1px dashed rgba(212,162,76,0.5)", color: "#D4A24C" }}
+          style={{ background: `${ACCENT}1f`, border: `1px dashed ${ACCENT}80`, color: ACCENT }}
         >
           Prototipo interno — Radar 2.0, Fase 1 de 7 ({editorial?.review_status === "published" ? "contenido publicado" : `borrador, ${editorial?.review_status}`}), no visible para usuarios reales.
         </div>
@@ -304,32 +271,61 @@ export function EntenderNegocioPreview({
          renderizan dos veces (desktop oculto en mobile, mobile oculto en
          desktop) en vez de forzar un único árbol a servir ambos layouts. */}
       <div className="space-y-6">
+        {/* Idea principal — headline real (sells_summary/opener), nunca una
+           frase genérica inventada. Mismo contenido que el bloque "¿Qué
+           vende?" de abajo mostraba por defecto antes de este rediseño —
+           ahora es su propia tarjeta protagonista, como en la referencia
+           visual (Mobile's EntenderNegocioContent.tsx, primera tarjeta). */}
+        <GlowCard tint={ACCENT} strong>
+          <div className="flex items-center gap-3 mb-2.5">
+            <IconSquare color={ACCENT} size={38}><Package className="w-4 h-4" style={{ color: ACCENT }} /></IconSquare>
+            <p className="text-[13px] font-black uppercase tracking-wide" style={{ color: "var(--sub)" }}>Idea principal</p>
+          </div>
+          <p className="text-[17px] leading-6 font-bold" style={{ color: "var(--text)" }}>{sellsSummary || opener}</p>
+        </GlowCard>
+
+        {/* Composición de ingresos — donut real, solo si hay desglose real. */}
+        {sortedRevenue.length > 0 && (
+          <GlowCard tint={ACCENT}>
+            <div className="flex items-center gap-3 mb-4">
+              <IconSquare color={ACCENT} size={38}><PieChart className="w-4 h-4" style={{ color: ACCENT }} /></IconSquare>
+              <p className="text-[19px] font-black tracking-tight" style={{ color: "var(--text)" }}>Ingresos por segmento</p>
+            </div>
+            <div className="flex items-center gap-6 flex-wrap">
+              <DonutChart segments={donutRows} />
+              <div className="flex-1 min-w-[180px]">
+                <DonutLegend rows={donutRows} />
+              </div>
+            </div>
+            <ExpandRow headline="Ver desglose completo">
+              <RevenueBars rows={sortedRevenue} />
+            </ExpandRow>
+          </GlowCard>
+        )}
+
         {(() => {
-          const blockQueVende = (
+          // "¿Qué vende?" ahora solo aparece cuando hay un `opener` real
+          // DISTINTO del headline que ya vive en la tarjeta "Idea
+          // principal" de arriba — nunca repite el mismo texto dos veces.
+          // ProductChips/el donut de arriba ya cubren el desglose visual.
+          const blockQueVende = opener && opener !== sellsSummary ? (
             <Nivel1Block
               key="que-vende"
-              icon={<Package className="w-4 h-4" style={{ color: GOLD }} />}
+              icon={<Package className="w-4 h-4" style={{ color: ACCENT }} />}
               title="¿Qué vende?"
-              idea={sellsSummary || opener}
-              visual={<ProductChips rows={data.revenueBreakdown} />}
-              expand={
-                <div className="space-y-3">
-                  {data.revenueBreakdown.length > 0 && <RevenueBars rows={data.revenueBreakdown} />}
-                  {opener && <p className="text-[16px] leading-5 whitespace-pre-line" style={{ color: "var(--sub)" }}>{opener}</p>}
-                </div>
-              }
+              idea={opener}
             />
-          );
+          ) : null;
 
           const blockComoGana = (
             <Nivel1Block
               key="como-gana"
-              icon={<DollarSign className="w-4 h-4" style={{ color: GOLD }} />}
+              icon={<DollarSign className="w-4 h-4" style={{ color: ACCENT }} />}
               title={isGoogleAdModel ? "¿Cómo gana dinero Google?" : "¿Cómo gana dinero?"}
               idea={isGoogleAdModel ? "Su principal negocio es la publicidad." : "Cobra directamente a sus clientes, línea de negocio por línea de negocio."}
               visual={
                 isGoogleAdModel
-                  ? <SimpleFlow3 steps={["Personas usan Google", "Empresas anuncian", "Google cobra"]} />
+                  ? <FlowSteps steps={[{ text: "Personas usan Google" }, { text: "Empresas anuncian" }, { text: "Google cobra" }]} accent={ACCENT} />
                   : <TopRevenueFact rows={data.revenueBreakdown} />
               }
               expand={
@@ -356,8 +352,7 @@ export function EntenderNegocioPreview({
           const blockClientes = isGoogleAdModel ? (
             <Nivel1Block
               key="clientes"
-              icon={<Users className="w-4 h-4" style={{ color: BLOCK_BLUE }} />}
-              iconColor={BLOCK_BLUE}
+              icon={<Users className="w-4 h-4" style={{ color: ACCENT }} />}
               title="¿Quiénes son sus clientes?"
               idea="No todas las personas que usan un producto de Alphabet son, en sentido estricto, sus clientes."
               visual={
@@ -366,8 +361,8 @@ export function EntenderNegocioPreview({
                     <p className="text-[12px] font-black uppercase tracking-wide mb-1.5" style={{ color: "var(--sub)" }}>No le pagan directamente</p>
                     <p className="text-[14.5px] leading-5" style={{ color: "var(--text)" }}>Personas que usan Google Search o YouTube de forma gratuita.</p>
                   </div>
-                  <div className="rounded-2xl p-3.5" style={{ background: "rgba(212,162,76,0.1)", border: "1px solid rgba(212,162,76,0.4)" }}>
-                    <p className="text-[12px] font-black uppercase tracking-wide mb-1.5" style={{ color: GOLD }}>Sí le pagan directamente</p>
+                  <div className="rounded-2xl p-3.5" style={{ background: `${ACCENT}1a`, border: `1px solid ${ACCENT}66` }}>
+                    <p className="text-[12px] font-black uppercase tracking-wide mb-1.5" style={{ color: ACCENT }}>Sí le pagan directamente</p>
                     <p className="text-[14.5px] leading-5" style={{ color: "var(--text)" }}>Anunciantes, empresas clientes de Google Cloud, y personas con una suscripción (YouTube Premium) o un dispositivo (Pixel).</p>
                   </div>
                 </div>
@@ -376,8 +371,7 @@ export function EntenderNegocioPreview({
           ) : customersSummary ? (
             <Nivel1Block
               key="clientes"
-              icon={<Users className="w-4 h-4" style={{ color: BLOCK_BLUE }} />}
-              iconColor={BLOCK_BLUE}
+              icon={<Users className="w-4 h-4" style={{ color: ACCENT }} />}
               title="¿Quiénes son sus clientes?"
               idea={customersSummary}
             />
@@ -413,8 +407,7 @@ export function EntenderNegocioPreview({
           const blockPorQue = topMoat ? (
             <Nivel1Block
               key="por-que"
-              icon={<Shield className="w-4 h-4" style={{ color: BLOCK_GREEN }} />}
-              iconColor={BLOCK_GREEN}
+              icon={<Shield className="w-4 h-4" style={{ color: ACCENT }} />}
               title="¿Por qué la eligen?"
               idea={moatSummary || topMoatText.explanation}
               expand={
@@ -456,8 +449,7 @@ export function EntenderNegocioPreview({
           ) : (
             <Nivel1Block
               key="por-que"
-              icon={<Shield className="w-4 h-4" style={{ color: BLOCK_GREEN }} />}
-              iconColor={BLOCK_GREEN}
+              icon={<Shield className="w-4 h-4" style={{ color: ACCENT }} />}
               title="¿Por qué la eligen?"
               idea="Ventajas competitivas no disponibles todavía para esta empresa."
             />
@@ -493,13 +485,12 @@ export function EntenderNegocioPreview({
            ancho: es el bloque impar, no tiene pareja. */}
         {capexRisk && (
           <Nivel1Block
-            icon={<Server className="w-4 h-4" style={{ color: BLOCK_STEEL }} />}
-            iconColor={BLOCK_STEEL}
+            icon={<Server className="w-4 h-4" style={{ color: ACCENT }} />}
             title="¿Qué necesita para operar?"
             idea="Un negocio de esta escala requiere una inversión constante en infraestructura."
             visual={
               <div>
-                <p className="text-[28px] font-black tracking-tight" style={{ color: GOLD }}>$195–205 mil millones</p>
+                <p className="text-[28px] font-black tracking-tight" style={{ color: ACCENT }}>$195–205 mil millones</p>
                 <p className="text-[13.5px] mt-1" style={{ color: "var(--sub)" }}>guía de inversión de capital (capex) para 2026, principalmente en centros de datos y cómputo</p>
               </div>
             }

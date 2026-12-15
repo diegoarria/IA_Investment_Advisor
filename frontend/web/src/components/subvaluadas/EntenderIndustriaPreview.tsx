@@ -38,7 +38,7 @@
 import type { ReactNode } from "react";
 import { Fragment } from "react";
 import { Swords, BarChart3, Shield, Sparkles, Eye } from "lucide-react";
-import { GlowCard, IconSquare, GOLD, ShareClassInfoBadge } from "@/components/subvaluadas/radarUi";
+import { GlowCard, IconSquare, RADAR_GREEN, ShareClassInfoBadge } from "@/components/subvaluadas/radarUi";
 import StockAvatar from "@/components/StockAvatar";
 import { ExpandRow, SourceLinks } from "@/components/subvaluadas/ResumenPreview";
 import { PhaseJumpMenu, JourneyBottomNav } from "@/components/subvaluadas/JourneyNav";
@@ -47,12 +47,11 @@ import type { FullCompanyDiagnosticData } from "@/lib/types/companyDiagnostic";
 
 const ENTENDERLO_MEJOR = "Quiero entenderlo mejor";
 
-// Same decorative, non-data-signal color variety Fases 1-3 introduced —
-// gold stays dominant for every real figure, these only tint icon/card
-// accents.
-const BLOCK_BLUE = "#5B9BD5";
-const BLOCK_GREEN = "#6FAE7D";
-const BLOCK_STEEL = "#8B93B0";
+// Rediseño visual profundo (2026-12-15, misma dirección que Negocio): el
+// verde de marca reemplaza el dorado y la variedad decorativa por bloque
+// (BLOCK_BLUE/BLOCK_GREEN/BLOCK_STEEL de la Fase anterior) como acento
+// ÚNICO de esta fase.
+const ACCENT = RADAR_GREEN;
 
 interface IndustryContent {
   ticker: string;
@@ -130,7 +129,7 @@ interface IndustryContent {
 
 /** Same card wrapper as Fases 1-3's `Nivel1Block`. */
 function Nivel1Block({
-  icon, iconColor = GOLD, title, idea, visual, expand,
+  icon, iconColor = ACCENT, title, idea, visual, expand,
 }: {
   icon: ReactNode; iconColor?: string; title: string; idea: string; visual?: ReactNode; expand?: ReactNode;
 }) {
@@ -170,7 +169,7 @@ function CompetitorRows({ rows, marketShare }: { rows: IndustryContent["competit
                 <span
                   key={rival}
                   className="rounded-full px-2.5 py-1 text-[12px] font-bold"
-                  style={{ background: "rgba(212,162,76,0.1)", border: "1px solid rgba(212,162,76,0.3)", color: "var(--text)" }}
+                  style={{ background: `${ACCENT}1a`, border: `1px solid ${ACCENT}4d`, color: "var(--text)" }}
                 >
                   {rival}
                 </span>
@@ -207,7 +206,7 @@ function MarketShareCard({ ms }: { ms: NonNullable<IndustryContent["market_share
               {row.name}
             </span>
             <div className="flex-1 h-2.5 rounded-full overflow-hidden" style={{ background: "rgba(127,127,127,0.14)" }}>
-              <div className="h-full rounded-full" style={{ width: `${(row.percentage / max) * 100}%`, background: row.is_company ? "#22c55e" : "#8B93B0" }} />
+              <div className="h-full rounded-full" style={{ width: `${(row.percentage / max) * 100}%`, background: row.is_company ? ACCENT : "var(--muted)" }} />
             </div>
             <span className="text-[13px] font-black w-[48px] text-right shrink-0" style={{ color: "var(--text)" }}>~{row.percentage}%</span>
           </div>
@@ -232,7 +231,7 @@ function ChangeEffectSteps({ change, meaning, effect }: { change: string; meanin
     <div className="flex flex-col items-stretch gap-2">
       {steps.map((step, i) => (
         <Fragment key={step.label}>
-          <div className="rounded-2xl px-3.5 py-3" style={{ background: "rgba(212,162,76,0.1)", border: "1px solid rgba(212,162,76,0.35)" }}>
+          <div className="rounded-2xl px-3.5 py-3" style={{ background: `${ACCENT}1a`, border: `1px solid ${ACCENT}59` }}>
             <p className="text-[11px] font-black uppercase tracking-wide mb-1" style={{ color: "var(--sub)" }}>{step.label}</p>
             <p className="text-[13.5px] leading-5 font-semibold" style={{ color: "var(--text)" }}>{step.text}</p>
           </div>
@@ -250,7 +249,7 @@ function ChangeEffectSteps({ change, meaning, effect }: { change: string; meanin
 function RivalEvidenceBox({ rival, evidence, caveat }: { rival: string; evidence: string; caveat: string }) {
   return (
     <div className="rounded-2xl p-3.5" style={{ background: "rgba(127,127,127,0.06)", border: "1px solid var(--border)" }}>
-      <p className="text-[12px] font-black uppercase tracking-wide mb-1" style={{ color: GOLD }}>Frente a {rival}</p>
+      <p className="text-[12px] font-black uppercase tracking-wide mb-1" style={{ color: ACCENT }}>Frente a {rival}</p>
       <p className="text-[13.5px] leading-5" style={{ color: "var(--text)" }}>{evidence}</p>
       <p className="text-[12px] leading-4 mt-1.5 italic" style={{ color: "var(--sub)" }}>{caveat}</p>
     </div>
@@ -283,7 +282,7 @@ export function EntenderIndustriaPreview({
       {isDevPreview && (
         <div
           className="rounded-xl px-3.5 py-2.5 mb-4 text-[13.5px] font-bold text-center"
-          style={{ background: "rgba(212,162,76,0.12)", border: "1px dashed rgba(212,162,76,0.5)", color: "#D4A24C" }}
+          style={{ background: `${ACCENT}1f`, border: `1px dashed ${ACCENT}80`, color: ACCENT }}
         >
           Prototipo interno — Radar 2.0, Fase 4 de 7, no visible para usuarios reales.
         </div>
@@ -313,7 +312,7 @@ export function EntenderIndustriaPreview({
         <div className="grid gap-6 md:grid-cols-2 items-start">
           {/* A. ¿Contra quién compite? */}
           <Nivel1Block
-            icon={<Swords className="w-4 h-4" style={{ color: GOLD }} />}
+            icon={<Swords className="w-4 h-4" style={{ color: ACCENT }} />}
             title="¿Contra quién compite?"
             idea="Alphabet participa en varios negocios distintos, y tiene competidores diferentes según el producto."
             visual={<CompetitorRows rows={industry.competitors} marketShare={industry.market_share} />}
@@ -358,14 +357,14 @@ export function EntenderIndustriaPreview({
             if (!lead) return null;
             return (
               <Nivel1Block
-                icon={<BarChart3 className="w-4 h-4" style={{ color: BLOCK_BLUE }} />}
-                iconColor={BLOCK_BLUE}
+                icon={<BarChart3 className="w-4 h-4" style={{ color: ACCENT }} />}
+                iconColor={ACCENT}
                 title="¿Está creciendo su mercado?"
                 idea={lead.finding}
                 visual={
                   mg.distinction_note ? (
                     <div className="rounded-2xl p-3.5" style={{ background: "rgba(91,155,213,0.08)", border: "1px solid rgba(91,155,213,0.3)" }}>
-                      <p className="text-[12px] font-black uppercase tracking-wide mb-1" style={{ color: BLOCK_BLUE }}>Importante</p>
+                      <p className="text-[12px] font-black uppercase tracking-wide mb-1" style={{ color: ACCENT }}>Importante</p>
                       <p className="text-[12.5px] leading-5" style={{ color: "var(--text)" }}>{mg.distinction_note}</p>
                     </div>
                   ) : undefined
@@ -390,8 +389,8 @@ export function EntenderIndustriaPreview({
           {/* C. ¿Qué tan fuerte es frente a sus competidores? */}
           {mainRival && (
             <Nivel1Block
-              icon={<Shield className="w-4 h-4" style={{ color: BLOCK_GREEN }} />}
-              iconColor={BLOCK_GREEN}
+              icon={<Shield className="w-4 h-4" style={{ color: ACCENT }} />}
+              iconColor={ACCENT}
               title="¿Qué tan fuerte es frente a sus competidores?"
               idea="Sus ventajas no se entienden en abstracto — se entienden frente a rivales concretos."
               visual={<RivalEvidenceBox rival={mainRival.rival} evidence={mainRival.evidence} caveat={mainRival.caveat} />}
@@ -400,7 +399,7 @@ export function EntenderIndustriaPreview({
                   <SourceLinks raw={mainRival.source_name} />
                   {secondRival && (
                     <div className="pt-3" style={{ borderTop: "1px solid var(--border)" }}>
-                      <p className="text-[12px] font-black uppercase tracking-wide mb-1" style={{ color: GOLD }}>Frente a {secondRival.rival}</p>
+                      <p className="text-[12px] font-black uppercase tracking-wide mb-1" style={{ color: ACCENT }}>Frente a {secondRival.rival}</p>
                       <p className="text-[13.5px] leading-5" style={{ color: "var(--sub)" }}>{secondRival.evidence}</p>
                       <p className="text-[12px] leading-4 mt-1 italic" style={{ color: "var(--sub)" }}>{secondRival.caveat}</p>
                       <SourceLinks raw={secondRival.source_name} />
@@ -414,8 +413,8 @@ export function EntenderIndustriaPreview({
           {/* D. ¿Qué podría cambiar su industria? */}
           {shift && (
             <Nivel1Block
-              icon={<Sparkles className="w-4 h-4" style={{ color: BLOCK_STEEL }} />}
-              iconColor={BLOCK_STEEL}
+              icon={<Sparkles className="w-4 h-4" style={{ color: ACCENT }} />}
+              iconColor={ACCENT}
               title="¿Qué podría cambiar su industria?"
               idea={shift.is_prediction ? "Esto es un cambio en desarrollo — no una certeza ya confirmada." : "Esto ya es un hecho, no una hipótesis futura."}
               visual={<ChangeEffectSteps change={shift.change} meaning={shift.what_it_means} effect={shift.effect_on_company} />}
@@ -438,14 +437,14 @@ export function EntenderIndustriaPreview({
         {/* E. ¿Qué deberíamos vigilar? */}
         {industry.watch.length > 0 && (
           <Nivel1Block
-            icon={<Eye className="w-4 h-4" style={{ color: GOLD }} />}
+            icon={<Eye className="w-4 h-4" style={{ color: ACCENT }} />}
             title="¿Qué deberíamos vigilar?"
             idea="Esto es un resumen para recordar lo que viste arriba — no repite todos los riesgos de la pestaña Riesgos."
             visual={
               <ul className="space-y-1.5">
                 {industry.watch.slice(0, 3).map((item, i) => (
                   <li key={i} className="text-[14.5px] leading-5 flex gap-2" style={{ color: "var(--text)" }}>
-                    <span style={{ color: GOLD }}>•</span>
+                    <span style={{ color: ACCENT }}>•</span>
                     <span>{item}</span>
                   </li>
                 ))}

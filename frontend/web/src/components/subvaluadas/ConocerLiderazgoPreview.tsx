@@ -31,7 +31,7 @@
 import type { ReactNode } from "react";
 import { Fragment, useState } from "react";
 import { UserCircle, Wallet, TrendingUp, Scale, Eye } from "lucide-react";
-import { GlowCard, IconSquare, GOLD, formatLeaderSinceDate, ShareClassInfoBadge } from "@/components/subvaluadas/radarUi";
+import { GlowCard, IconSquare, RADAR_GREEN, formatLeaderSinceDate, ShareClassInfoBadge } from "@/components/subvaluadas/radarUi";
 import StockAvatar from "@/components/StockAvatar";
 import { ExpandRow, SourceLinks } from "@/components/subvaluadas/ResumenPreview";
 import { PhaseJumpMenu, JourneyBottomNav } from "@/components/subvaluadas/JourneyNav";
@@ -40,12 +40,10 @@ import type { FullCompanyDiagnosticData } from "@/lib/types/companyDiagnostic";
 
 const ENTENDERLO_MEJOR = "Quiero entenderlo mejor";
 
-// Same decorative, non-data-signal color variety Fases 1-2 introduced —
-// gold stays dominant for every real figure, these only tint icon/card
-// accents.
-const BLOCK_BLUE = "#5B9BD5";
-const BLOCK_GREEN = "#6FAE7D";
-const BLOCK_STEEL = "#8B93B0";
+// Rediseño visual profundo (2026-12-15): el verde de marca reemplaza el
+// dorado y la variedad decorativa por bloque (BLOCK_BLUE/BLOCK_GREEN/
+// BLOCK_STEEL de la Fase anterior) como acento ÚNICO de esta fase.
+const ACCENT = RADAR_GREEN;
 
 /** Real, sourced leadership research for one ticker — never AI-fabricated
  * at request time, never edited at runtime. Mirrors the source-citation
@@ -152,7 +150,7 @@ function fmtMoney(value: number | null | undefined): string {
 
 /** Same card wrapper as Fases 1-2's `Nivel1Block`. */
 function Nivel1Block({
-  icon, iconColor = GOLD, title, idea, visual, expand,
+  icon, iconColor = ACCENT, title, idea, visual, expand,
 }: {
   icon: ReactNode; iconColor?: string; title: string; idea: string; visual?: ReactNode; expand?: ReactNode;
 }) {
@@ -184,7 +182,7 @@ function Nivel1Block({
 function CapitalAllocationFlow({ items }: { items: { label: string; value: string; real: boolean }[] }) {
   return (
     <div className="flex flex-col items-stretch gap-2">
-      <div className="rounded-2xl px-4 py-3 text-center" style={{ background: "rgba(212,162,76,0.1)", border: "1px solid rgba(212,162,76,0.35)" }}>
+      <div className="rounded-2xl px-4 py-3 text-center" style={{ background: `${ACCENT}1a`, border: `1px solid ${ACCENT}59` }}>
         <p className="text-[12px] font-black uppercase tracking-wide" style={{ color: "var(--sub)" }}>Una empresa genera efectivo</p>
       </div>
       <div className="flex items-center justify-center shrink-0 text-[16px]" style={{ color: "var(--sub)" }}>↓</div>
@@ -194,8 +192,8 @@ function CapitalAllocationFlow({ items }: { items: { label: string; value: strin
             key={item.label}
             className="rounded-xl px-2.5 py-2.5 text-center"
             style={{
-              background: item.real ? "rgba(212,162,76,0.1)" : "rgba(127,127,127,0.05)",
-              border: item.real ? "1px solid rgba(212,162,76,0.35)" : "1px dashed var(--border)",
+              background: item.real ? `${ACCENT}1a` : "rgba(127,127,127,0.05)",
+              border: item.real ? `1px solid ${ACCENT}59` : "1px dashed var(--border)",
               opacity: item.real ? 1 : 0.65,
             }}
           >
@@ -224,7 +222,7 @@ function DecisionOutcomeSteps({ decision, outcome, uncertainty }: { decision: st
         <Fragment key={step.label}>
           <div
             className="rounded-2xl px-3.5 py-3"
-            style={{ background: "rgba(212,162,76,0.1)", border: "1px solid rgba(212,162,76,0.35)" }}
+            style={{ background: `${ACCENT}1a`, border: `1px solid ${ACCENT}59` }}
           >
             <p className="text-[11px] font-black uppercase tracking-wide mb-1" style={{ color: "var(--sub)" }}>{step.label}</p>
             <p className="text-[13.5px] leading-5 font-semibold" style={{ color: "var(--text)" }}>{step.text}</p>
@@ -266,7 +264,7 @@ function CeoPhotoOrInitials({ name, photoUrl }: { name: string; photoUrl?: strin
         src={photoUrl}
         alt={name}
         className="w-11 h-11 rounded-full object-cover shrink-0"
-        style={{ border: "1px solid rgba(212,162,76,0.45)" }}
+        style={{ border: `1px solid ${ACCENT}73` }}
         onError={() => setFailed(true)}
       />
     );
@@ -274,7 +272,7 @@ function CeoPhotoOrInitials({ name, photoUrl }: { name: string; photoUrl?: strin
   return (
     <div
       className="w-11 h-11 rounded-full flex items-center justify-center shrink-0 text-[14px] font-black"
-      style={{ background: "rgba(212,162,76,0.2)", color: GOLD, border: "1px solid rgba(212,162,76,0.45)" }}
+      style={{ background: `${ACCENT}33`, color: ACCENT, border: `1px solid ${ACCENT}73` }}
     >
       {initials}
     </div>
@@ -329,7 +327,7 @@ export function ConocerLiderazgoPreview({
       {isDevPreview && (
         <div
           className="rounded-xl px-3.5 py-2.5 mb-4 text-[13.5px] font-bold text-center"
-          style={{ background: "rgba(212,162,76,0.12)", border: "1px dashed rgba(212,162,76,0.5)", color: "#D4A24C" }}
+          style={{ background: `${ACCENT}1f`, border: `1px dashed ${ACCENT}80`, color: ACCENT }}
         >
           Prototipo interno — Radar 2.0, Fase 3 de 7, no visible para usuarios reales.
         </div>
@@ -359,14 +357,14 @@ export function ConocerLiderazgoPreview({
         <div className="grid gap-6 md:grid-cols-2 items-start">
           {/* A. ¿Quién dirige la empresa? */}
           <Nivel1Block
-            icon={<UserCircle className="w-4 h-4" style={{ color: GOLD }} />}
+            icon={<UserCircle className="w-4 h-4" style={{ color: ACCENT }} />}
             title="¿Quién dirige la empresa?"
             idea={leadership.ceo.role_explanation}
             visual={
-              <div className="rounded-2xl p-3.5 flex items-center gap-3" style={{ background: "rgba(212,162,76,0.1)", border: "1px solid rgba(212,162,76,0.4)" }}>
+              <div className="rounded-2xl p-3.5 flex items-center gap-3" style={{ background: `${ACCENT}1a`, border: `1px solid ${ACCENT}66` }}>
                 <CeoPhotoOrInitials name={leadership.ceo.name} photoUrl={leadership.ceo.photo_url} />
                 <div className="min-w-0">
-                  <p className="text-[10.5px] font-black uppercase tracking-wide mb-0.5" style={{ color: GOLD }}>CEO actual</p>
+                  <p className="text-[10.5px] font-black uppercase tracking-wide mb-0.5" style={{ color: ACCENT }}>CEO actual</p>
                   <p className="text-[17px] font-black leading-tight" style={{ color: "var(--text)" }}>{leadership.ceo.name}</p>
                   <p className="text-[12.5px] mt-0.5" style={{ color: "var(--sub)" }}>Desde {formatLeaderSinceDate(leadership.ceo.since)}</p>
                 </div>
@@ -388,8 +386,8 @@ export function ConocerLiderazgoPreview({
              conventional capex; a bank (JPM) gets its own real framing
              via `sector_note` instead of a forced industrial metric. */}
           <Nivel1Block
-            icon={<Wallet className="w-4 h-4" style={{ color: BLOCK_BLUE }} />}
-            iconColor={BLOCK_BLUE}
+            icon={<Wallet className="w-4 h-4" style={{ color: ACCENT }} />}
+            iconColor={ACCENT}
             title="¿Qué hace con el dinero que gana?"
             idea={
               hasCapexFlow
@@ -447,8 +445,8 @@ export function ConocerLiderazgoPreview({
           {/* C. ¿Sus decisiones han funcionado? */}
           {leadership.decisions[0] && (
             <Nivel1Block
-              icon={<TrendingUp className="w-4 h-4" style={{ color: BLOCK_GREEN }} />}
-              iconColor={BLOCK_GREEN}
+              icon={<TrendingUp className="w-4 h-4" style={{ color: ACCENT }} />}
+              iconColor={ACCENT}
               title="¿Sus decisiones han funcionado?"
               idea="Una decisión importante de inversión, y lo que se observó después — sin afirmar causalidad que la evidencia no respalda."
               visual={
@@ -475,8 +473,8 @@ export function ConocerLiderazgoPreview({
              confirmed; everything here degrades honestly otherwise rather
              than crashing on a null `direct_ownership`. */}
           <Nivel1Block
-            icon={<Scale className="w-4 h-4" style={{ color: BLOCK_STEEL }} />}
-            iconColor={BLOCK_STEEL}
+            icon={<Scale className="w-4 h-4" style={{ color: ACCENT }} />}
+            iconColor={ACCENT}
             title="¿Sus intereses se parecen a los de los accionistas?"
             idea={
               ownership
@@ -537,14 +535,14 @@ export function ConocerLiderazgoPreview({
         {/* E. ¿Qué deberíamos vigilar de su liderazgo? */}
         {leadership.watch.length > 0 && (
           <Nivel1Block
-            icon={<Eye className="w-4 h-4" style={{ color: GOLD }} />}
+            icon={<Eye className="w-4 h-4" style={{ color: ACCENT }} />}
             title="¿Qué deberíamos vigilar de su liderazgo?"
             idea="Esto es un resumen para recordar lo que viste arriba — no una calificación del CEO ni una recomendación de inversión."
             visual={
               <ul className="space-y-1.5">
                 {leadership.watch.slice(0, 3).map((item, i) => (
                   <li key={i} className="text-[14.5px] leading-5 flex gap-2" style={{ color: "var(--text)" }}>
-                    <span style={{ color: GOLD }}>•</span>
+                    <span style={{ color: ACCENT }}>•</span>
                     <span>{item}</span>
                   </li>
                 ))}

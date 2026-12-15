@@ -36,7 +36,7 @@
 import type { ReactNode } from "react";
 import { Fragment } from "react";
 import { TrendingUp, TrendingDown, Minus, Percent, Droplets, Scale, ListChecks } from "lucide-react";
-import { GlowCard, IconSquare, GOLD, FinancialTrendsFreshnessPill, ShareClassInfoBadge } from "@/components/subvaluadas/radarUi";
+import { GlowCard, IconSquare, RADAR_GREEN, FinancialTrendsFreshnessPill, ShareClassInfoBadge } from "@/components/subvaluadas/radarUi";
 import StockAvatar from "@/components/StockAvatar";
 import { ExpandRow, SourceLinks } from "@/components/subvaluadas/ResumenPreview";
 import { PhaseJumpMenu, JourneyBottomNav } from "@/components/subvaluadas/JourneyNav";
@@ -45,11 +45,10 @@ import type { FullCompanyDiagnosticData } from "@/lib/types/companyDiagnostic";
 
 const ENTENDERLO_MEJOR = "Quiero entenderlo mejor";
 
-// Same decorative, non-data-signal color variety Fase 1 introduced — gold
-// stays dominant for every real figure, these only tint icon/card accents.
-const BLOCK_BLUE = "#5B9BD5";
-const BLOCK_GREEN = "#6FAE7D";
-const BLOCK_STEEL = "#8B93B0";
+// Rediseño visual profundo (2026-12-15): el verde de marca reemplaza el
+// dorado y la variedad decorativa por bloque (BLOCK_BLUE/BLOCK_GREEN/
+// BLOCK_STEEL de la Fase anterior) como acento ÚNICO de esta fase.
+const ACCENT = RADAR_GREEN;
 
 // Same real "up good / down bad" colors ResumenPreview's valuation verdict
 // already uses (_VERDICT_COLOR, shared.tsx) — reused here for a plain
@@ -167,11 +166,11 @@ function DualTrendBarChart({ years, revenue, fcf, showFcf }: {
         </p>
         <div className="flex items-center gap-3">
           <span className="flex items-center gap-1.5 text-[11.5px] font-semibold" style={{ color: "var(--sub)" }}>
-            <span className="w-2 h-2 rounded-full inline-block" style={{ background: BLOCK_GREEN }} /> Ingresos
+            <span className="w-2 h-2 rounded-full inline-block" style={{ background: ACCENT }} /> Ingresos
           </span>
           {showFcf && (
             <span className="flex items-center gap-1.5 text-[11.5px] font-semibold" style={{ color: "var(--sub)" }}>
-              <span className="w-2 h-2 rounded-full inline-block" style={{ background: BLOCK_STEEL }} /> FCF
+              <span className="w-2 h-2 rounded-full inline-block" style={{ background: "var(--muted)" }} /> FCF
             </span>
           )}
         </div>
@@ -182,12 +181,12 @@ function DualTrendBarChart({ years, revenue, fcf, showFcf }: {
             <div className="flex items-end gap-1 w-full justify-center h-full">
               <div
                 className="rounded-t-md"
-                style={{ width: showFcf ? "40%" : "60%", height: `${Math.max(4, ((r.revenue ?? 0) / max) * 96)}px`, background: BLOCK_GREEN }}
+                style={{ width: showFcf ? "40%" : "60%", height: `${Math.max(4, ((r.revenue ?? 0) / max) * 96)}px`, background: ACCENT }}
               />
               {showFcf && (
                 <div
                   className="rounded-t-md"
-                  style={{ width: "40%", height: `${Math.max(4, (Math.max(r.fcf ?? 0, 0) / max) * 96)}px`, background: BLOCK_STEEL }}
+                  style={{ width: "40%", height: `${Math.max(4, (Math.max(r.fcf ?? 0, 0) / max) * 96)}px`, background: "var(--muted)" }}
                 />
               )}
             </div>
@@ -262,7 +261,7 @@ function FinancialSnapshotHero({ data, isBank }: { data: FullCompanyDiagnosticDa
   const interpretation = financialInterpretationLine(ft, isBank);
 
   return (
-    <GlowCard tint={GOLD} className="mb-6">
+    <GlowCard tint={ACCENT} className="mb-6">
       <div className="flex flex-wrap gap-3 mb-5">
         <StatTile
           label={`Ingresos (${latestRevenue.year})`}
@@ -304,7 +303,7 @@ function FinancialSnapshotHero({ data, isBank }: { data: FullCompanyDiagnosticDa
  * visually light block as intentionally composed as a denser sibling of
  * equal height, never top-aligned with dead space below. */
 function Nivel1Block({
-  icon, iconColor = GOLD, title, idea, visual, expand,
+  icon, iconColor = ACCENT, title, idea, visual, expand,
 }: {
   icon: ReactNode; iconColor?: string; title: string; idea: string; visual?: ReactNode; expand?: ReactNode;
 }) {
@@ -341,7 +340,7 @@ function RevenueBarChart({ years, revenue }: { years: string[]; revenue: (number
           <span className="text-[11px] font-bold" style={{ color: "var(--sub)" }}>{fmtMoney(r.value)}</span>
           <div
             className="w-full rounded-t-md"
-            style={{ height: `${Math.max(6, ((r.value as number) / max) * 72)}px`, background: GOLD }}
+            style={{ height: `${Math.max(6, ((r.value as number) / max) * 72)}px`, background: ACCENT }}
           />
           <span className="text-[11.5px] font-semibold" style={{ color: "var(--sub)" }}>{r.year}</span>
         </div>
@@ -357,11 +356,11 @@ function MarginOutOf100({ marginPct }: { marginPct: number }) {
   return (
     <div>
       <div className="flex items-baseline gap-2 mb-2">
-        <span className="text-[32px] font-black tracking-tight" style={{ color: GOLD }}>${kept.toFixed(0)}</span>
+        <span className="text-[32px] font-black tracking-tight" style={{ color: ACCENT }}>${kept.toFixed(0)}</span>
         <span className="text-[14.5px]" style={{ color: "var(--sub)" }}>de cada $100 que vende, como ganancia</span>
       </div>
       <div className="h-2.5 rounded-full overflow-hidden" style={{ background: "rgba(127,127,127,0.14)" }}>
-        <div className="h-full rounded-full" style={{ width: `${kept}%`, background: GOLD }} />
+        <div className="h-full rounded-full" style={{ width: `${kept}%`, background: ACCENT }} />
       </div>
     </div>
   );
@@ -377,7 +376,7 @@ function CashFlowSteps({ steps }: { steps: { label: string; value: string }[] })
         <Fragment key={step.label}>
           <div
             className="rounded-2xl px-4 py-3 text-center"
-            style={{ background: "rgba(212,162,76,0.1)", border: "1px solid rgba(212,162,76,0.35)" }}
+            style={{ background: `${ACCENT}1a`, border: `1px solid ${ACCENT}59` }}
           >
             <p className="text-[15px] font-black" style={{ color: "var(--text)" }}>{step.value}</p>
             <p className="text-[12px] font-semibold" style={{ color: "var(--sub)" }}>{step.label}</p>
@@ -401,8 +400,8 @@ function DebtVsCash({ debt, cash }: { debt: number; cash: number }) {
         <p className="text-[12px] font-black uppercase tracking-wide mb-1" style={{ color: "var(--sub)" }}>Deuda financiera</p>
         <p className="text-[18px] font-black" style={{ color: "var(--text)" }}>{fmtMoney(debt)}</p>
       </div>
-      <div className="rounded-2xl p-3.5" style={{ background: "rgba(212,162,76,0.1)", border: "1px solid rgba(212,162,76,0.4)" }}>
-        <p className="text-[12px] font-black uppercase tracking-wide mb-1" style={{ color: GOLD }}>Efectivo y equivalentes</p>
+      <div className="rounded-2xl p-3.5" style={{ background: `${ACCENT}1a`, border: `1px solid ${ACCENT}66` }}>
+        <p className="text-[12px] font-black uppercase tracking-wide mb-1" style={{ color: ACCENT }}>Efectivo y equivalentes</p>
         <p className="text-[18px] font-black" style={{ color: "var(--text)" }}>{fmtMoney(cash)}</p>
       </div>
     </div>
@@ -489,7 +488,7 @@ export function EntenderFinanzasPreview({ data, basePath = "/subvaluadas/resumen
       {isDevPreview && (
         <div
           className="rounded-xl px-3.5 py-2.5 mb-4 text-[13.5px] font-bold text-center"
-          style={{ background: "rgba(212,162,76,0.12)", border: "1px dashed rgba(212,162,76,0.5)", color: "#D4A24C" }}
+          style={{ background: `${ACCENT}1f`, border: `1px dashed ${ACCENT}80`, color: ACCENT }}
         >
           Prototipo interno — Radar 2.0, Fase 2 de 7, no visible para usuarios reales.
         </div>
@@ -520,7 +519,7 @@ export function EntenderFinanzasPreview({ data, basePath = "/subvaluadas/resumen
         <div className="grid gap-6 md:grid-cols-2 items-start">
           {/* A. ¿Está vendiendo más? */}
           <Nivel1Block
-            icon={<TrendingUp className="w-4 h-4" style={{ color: GOLD }} />}
+            icon={<TrendingUp className="w-4 h-4" style={{ color: ACCENT }} />}
             title="¿Está vendiendo más?"
             idea={sellingMoreIdea}
             visual={<RevenueBarChart years={ft.years} revenue={ft.revenue} />}
@@ -539,8 +538,7 @@ export function EntenderFinanzasPreview({ data, basePath = "/subvaluadas/resumen
 
           {/* B. ¿Cuánto dinero le queda de lo que vende? */}
           <Nivel1Block
-            icon={<Percent className="w-4 h-4" style={{ color: BLOCK_BLUE }} />}
-            iconColor={BLOCK_BLUE}
+            icon={<Percent className="w-4 h-4" style={{ color: ACCENT }} />}
             title="¿Cuánto le queda de lo que vende?"
             idea={
               latestNetMargin
@@ -574,8 +572,7 @@ export function EntenderFinanzasPreview({ data, basePath = "/subvaluadas/resumen
         <div className="grid gap-6 md:grid-cols-2 items-start">
           {/* C. ¿Genera efectivo? — gated off for banks/insurers */}
           <Nivel1Block
-            icon={<Droplets className="w-4 h-4" style={{ color: BLOCK_GREEN }} />}
-            iconColor={BLOCK_GREEN}
+            icon={<Droplets className="w-4 h-4" style={{ color: ACCENT }} />}
             title="¿Genera efectivo?"
             idea={
               isBank
@@ -622,8 +619,7 @@ export function EntenderFinanzasPreview({ data, basePath = "/subvaluadas/resumen
 
           {/* D. ¿Puede pagar sus deudas? — gated off for banks/insurers */}
           <Nivel1Block
-            icon={<Scale className="w-4 h-4" style={{ color: BLOCK_STEEL }} />}
-            iconColor={BLOCK_STEEL}
+            icon={<Scale className="w-4 h-4" style={{ color: ACCENT }} />}
             title="¿Puede pagar sus deudas?"
             idea={
               isBank
@@ -669,14 +665,14 @@ export function EntenderFinanzasPreview({ data, basePath = "/subvaluadas/resumen
            bloque de cierre, no tiene pareja. */}
         {observations.length > 0 && (
           <Nivel1Block
-            icon={<ListChecks className="w-4 h-4" style={{ color: GOLD }} />}
+            icon={<ListChecks className="w-4 h-4" style={{ color: ACCENT }} />}
             title="¿Está mejorando o empeorando?"
             idea="Esto es un resumen para recordar lo que viste arriba — no una recomendación de inversión."
             visual={
               <ul className="space-y-1.5">
                 {observations.slice(0, 3).map((obs, i) => (
                   <li key={i} className="text-[14.5px] leading-5 flex gap-2" style={{ color: "var(--text)" }}>
-                    <span style={{ color: GOLD }}>•</span>
+                    <span style={{ color: ACCENT }}>•</span>
                     <span>{obs}</span>
                   </li>
                 ))}

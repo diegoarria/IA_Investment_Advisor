@@ -29,7 +29,7 @@ import type { ReactNode } from "react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Target, Layers, LineChart as LineChartIcon } from "lucide-react";
-import { GlowCard, IconSquare, GOLD, ShareClassInfoBadge } from "@/components/subvaluadas/radarUi";
+import { GlowCard, IconSquare, RADAR_GREEN, ShareClassInfoBadge } from "@/components/subvaluadas/radarUi";
 import StockAvatar from "@/components/StockAvatar";
 import { fmtPrice } from "@/lib/types/stock";
 import { _valuationStatus, _VERDICT_COLOR } from "@/components/subvaluadas/shared";
@@ -40,15 +40,16 @@ import type { FullCompanyDiagnosticData } from "@/lib/types/companyDiagnostic";
 
 const ENTENDERLO_MEJOR = "Quiero entenderlo mejor";
 
-// Same decorative, non-data-signal color variety Fases 1-4 introduced —
-// gold stays dominant for every real figure, these only tint icon/card
-// accents.
-const BLOCK_BLUE = "#5B9BD5";
+// Rediseño visual profundo (2026-12-15): el verde de marca reemplaza el
+// dorado y el tinte decorativo (BLOCK_BLUE de la Fase anterior) como
+// acento ÚNICO de esta fase. `_VERDICT_COLOR`/`_valuationStatus` (shared.tsx)
+// stay untouched — real, app-wide semantic colors out of this phase's scope.
+const ACCENT = RADAR_GREEN;
 
 /** Same card wrapper as Fases 1-4's `Nivel1Block` (duplicated locally, same
  * established convention — never imported across phase files). */
 function Nivel1Block({
-  icon, iconColor = GOLD, title, idea, visual, expand,
+  icon, iconColor = ACCENT, title, idea, visual, expand,
 }: {
   icon: ReactNode; iconColor?: string; title: string; idea: string; visual?: ReactNode; expand?: ReactNode;
 }) {
@@ -156,7 +157,7 @@ function PriceVsValue({
           <p className="text-[10px] uppercase tracking-wide font-bold mb-0.5" style={{ color: "var(--sub)" }}>
             Valor estimado — {_SCENARIO_META[selected]}
           </p>
-          <p className="text-[26px] leading-none font-black tabular-nums" style={{ color: GOLD }}>
+          <p className="text-[26px] leading-none font-black tabular-nums" style={{ color: ACCENT }}>
             {selectedValue != null ? fmtPrice(selectedValue) : "No disponible"}
           </p>
         </div>
@@ -178,16 +179,16 @@ function PriceVsValue({
               disabled={value == null}
               className="rounded-2xl py-2.5 px-2 text-center transition-all duration-200 min-h-[52px]"
               style={{
-                background: isSelected ? `${GOLD}1f` : "var(--raised)",
-                border: `1px solid ${isSelected ? `${GOLD}aa` : "var(--border)"}`,
+                background: isSelected ? `${ACCENT}1f` : "var(--raised)",
+                border: `1px solid ${isSelected ? `${ACCENT}aa` : "var(--border)"}`,
                 opacity: value == null ? 0.5 : 1,
                 cursor: value == null ? "default" : "pointer",
               }}
             >
-              <p className="text-[10px] font-extrabold uppercase tracking-wide mb-0.5" style={{ color: isSelected ? GOLD : "var(--sub)" }}>
+              <p className="text-[10px] font-extrabold uppercase tracking-wide mb-0.5" style={{ color: isSelected ? ACCENT : "var(--sub)" }}>
                 {_SCENARIO_META[key]}
               </p>
-              <p className="text-[14px] font-black tabular-nums" style={{ color: isSelected ? GOLD : "var(--text)" }}>
+              <p className="text-[14px] font-black tabular-nums" style={{ color: isSelected ? ACCENT : "var(--text)" }}>
                 {value != null ? fmtPrice(value) : "—"}
               </p>
             </button>
@@ -230,8 +231,8 @@ function WhyThisValueSimple({ data, selected }: { data: FullCompanyDiagnosticDat
 
   return (
     <Nivel1Block
-      icon={<Layers className="w-4 h-4" style={{ color: BLOCK_BLUE }} />}
-      iconColor={BLOCK_BLUE}
+      icon={<Layers className="w-4 h-4" style={{ color: ACCENT }} />}
+      iconColor={ACCENT}
       title="¿Por qué podría valer eso?"
       idea={idea}
       expand={
@@ -255,7 +256,7 @@ function WhyThisValueSimple({ data, selected }: { data: FullCompanyDiagnosticDat
             <a
               href={`/subvaluadas/resumen-preview/${data.ticker}/valuacion`}
               className="inline-block mt-1 text-[12px] font-bold"
-              style={{ color: GOLD }}
+              style={{ color: ACCENT }}
             >
               Ver el cálculo completo en Valuación →
             </a>
@@ -264,7 +265,7 @@ function WhyThisValueSimple({ data, selected }: { data: FullCompanyDiagnosticDat
           <p className="text-[12.5px] leading-[19px]" style={{ color: "var(--sub)" }}>
             Los supuestos detallados de este modelo sectorial específico todavía no están disponibles en esta vista
             simplificada —{" "}
-            <a href={`/subvaluadas/resumen-preview/${data.ticker}/valuacion`} className="font-bold" style={{ color: GOLD }}>
+            <a href={`/subvaluadas/resumen-preview/${data.ticker}/valuacion`} className="font-bold" style={{ color: ACCENT }}>
               revísalos en la pestaña Valuación completa
             </a>.
           </p>
@@ -284,8 +285,8 @@ function HistoricalChartSection({ data, t, lang }: { data: FullCompanyDiagnostic
   if (!data.valuation.priceHistoryContext) return null;
   return (
     <Nivel1Block
-      icon={<LineChartIcon className="w-4 h-4" style={{ color: BLOCK_BLUE }} />}
-      iconColor={BLOCK_BLUE}
+      icon={<LineChartIcon className="w-4 h-4" style={{ color: ACCENT }} />}
+      iconColor={ACCENT}
       title="¿Cómo ha variado esto en el tiempo?"
       idea="El precio real de la acción y el valor estimado por Nuvos no siempre se han movido igual — aquí puedes ver esa relación a lo largo de los años."
       visual={<HistoryTab data={data} t={t} lang={lang} />}
@@ -293,7 +294,7 @@ function HistoricalChartSection({ data, t, lang }: { data: FullCompanyDiagnostic
         <a
           href={`/subvaluadas/resumen-preview/${data.ticker}/valuacion`}
           className="inline-block text-[12px] font-bold"
-          style={{ color: GOLD }}
+          style={{ color: ACCENT }}
         >
           Ver el análisis histórico completo en Valuación →
         </a>
@@ -313,10 +314,10 @@ function SotpComplementaryCard({ sotp }: { sotp: NonNullable<FullCompanyDiagnost
   return (
     <div
       className="rounded-[14px] px-4 py-3.5 mt-4"
-      style={{ background: "rgba(91,155,213,0.08)", border: `1px solid ${BLOCK_BLUE}44` }}
+      style={{ background: `${ACCENT}14`, border: `1px solid ${ACCENT}44` }}
       data-testid="sotp-complementary-card"
     >
-      <p className="text-[10px] font-extrabold uppercase mb-1.5" style={{ color: BLOCK_BLUE }}>
+      <p className="text-[10px] font-extrabold uppercase mb-1.5" style={{ color: ACCENT }}>
         Estimación SOTP (complementaria)
       </p>
       <div className="flex items-baseline gap-4 mb-2 flex-wrap">
@@ -349,7 +350,7 @@ export function EntenderValuacionPreview({
       {isDevPreview && (
         <div
           className="rounded-xl px-3.5 py-2.5 mb-4 text-[13.5px] font-bold text-center"
-          style={{ background: "rgba(212,162,76,0.12)", border: "1px dashed rgba(212,162,76,0.5)", color: "#D4A24C" }}
+          style={{ background: `${ACCENT}1f`, border: `1px dashed ${ACCENT}80`, color: ACCENT }}
         >
           Prototipo interno — Radar 2.0, Fase 5 de 7, no visible para usuarios reales.
         </div>
@@ -390,7 +391,7 @@ export function EntenderValuacionPreview({
       <div className="space-y-6">
         {/* A. ¿Cuánto cuesta y cuánto podría valer? */}
         <Nivel1Block
-          icon={<Target className="w-4 h-4" style={{ color: GOLD }} />}
+          icon={<Target className="w-4 h-4" style={{ color: ACCENT }} />}
           title="¿Cuánto cuesta y cuánto podría valer?"
           idea="El precio es lo que el mercado paga hoy; el valor estimado es lo que el modelo de Nuvos calcula que podría valer el negocio. No es una recomendación de compra o venta."
           visual={<PriceVsValue data={data} selected={selected} onSelect={setSelected} />}

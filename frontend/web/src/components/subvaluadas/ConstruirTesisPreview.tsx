@@ -51,7 +51,7 @@ import {
   HelpCircle, Lightbulb, AlertTriangle, DollarSign, Compass, Clock,
   ArrowLeft, ArrowRight, Pencil, ClipboardList, Save, Check, Loader2, LogIn,
 } from "lucide-react";
-import { GlowCard, IconSquare, GOLD, ShareClassInfoBadge } from "@/components/subvaluadas/radarUi";
+import { GlowCard, IconSquare, RADAR_GREEN, ShareClassInfoBadge } from "@/components/subvaluadas/radarUi";
 import StockAvatar from "@/components/StockAvatar";
 import { fmtPrice } from "@/lib/types/stock";
 import { type QualitativeContentDraft } from "@/components/subvaluadas/ResumenPreview";
@@ -76,8 +76,12 @@ function headlineOf(text: string): string {
 const NO_SE = "__no_se__";
 const OTRO = "__otro__";
 
+// Rediseño visual profundo (2026-12-15): el verde de marca reemplaza el
+// dorado como acento ÚNICO de esta fase.
+const ACCENT = RADAR_GREEN;
+
 function Nivel1Block({
-  icon, iconColor = GOLD, title, idea, children,
+  icon, iconColor = ACCENT, title, idea, children,
 }: { icon: React.ReactNode; iconColor?: string; title: string; idea?: string; children?: React.ReactNode }) {
   return (
     <GlowCard
@@ -105,7 +109,7 @@ function OptionChip({
       className="text-left rounded-2xl px-4 py-3 text-[15px] font-semibold transition-colors"
       style={
         selected
-          ? { background: "rgba(212,162,76,0.14)", border: `1.5px solid ${GOLD}`, color: "var(--text)" }
+          ? { background: `${ACCENT}24`, border: `1.5px solid ${ACCENT}`, color: "var(--text)" }
           : { background: "rgba(127,127,127,0.05)", border: "1px solid var(--border)", color: "var(--text)" }
       }
     >
@@ -241,7 +245,7 @@ export function ConstruirTesisPreview({
       {isDevPreview && (
         <div
           className="rounded-xl px-3.5 py-2.5 mb-4 text-[15px] font-bold text-center"
-          style={{ background: "rgba(212,162,76,0.12)", border: "1px dashed rgba(212,162,76,0.5)", color: "#D4A24C" }}
+          style={{ background: `${ACCENT}1f`, border: `1px dashed ${ACCENT}80`, color: ACCENT }}
         >
           Prototipo interno — Radar 2.0, Fase 7 de 7, no visible para usuarios reales.
         </div>
@@ -274,7 +278,7 @@ export function ConstruirTesisPreview({
       )}
 
       {step === 0 && (
-        <Nivel1Block icon={<HelpCircle className="w-4 h-4" style={{ color: GOLD }} />} title="¿Qué piensas del negocio?">
+        <Nivel1Block icon={<HelpCircle className="w-4 h-4" style={{ color: ACCENT }} />} title="¿Qué piensas del negocio?">
           <div className="grid gap-2.5">
             <OptionChip label="Me parece un buen negocio" selected={a.q1 === "bueno"} onClick={() => setA({ ...a, q1: "bueno" })} />
             <OptionChip label="Todavía tengo dudas" selected={a.q1 === "dudas"} onClick={() => setA({ ...a, q1: "dudas" })} />
@@ -285,7 +289,7 @@ export function ConstruirTesisPreview({
       )}
 
       {step === 1 && (
-        <Nivel1Block icon={<Lightbulb className="w-4 h-4" style={{ color: GOLD }} />} title="¿Qué es lo que más te interesa?">
+        <Nivel1Block icon={<Lightbulb className="w-4 h-4" style={{ color: ACCENT }} />} title="¿Qué es lo que más te interesa?">
           <div className="grid gap-2.5">
             {Q2_OPTIONS.map((o) => (
               <OptionChip key={o.key} label={o.label} selected={a.q2.includes(o.key)} onClick={() => setA({ ...a, q2: toggleInList(a.q2, o.key) })} />
@@ -296,7 +300,7 @@ export function ConstruirTesisPreview({
 
       {step === 2 && (
         <Nivel1Block
-          icon={<AlertTriangle className="w-4 h-4" style={{ color: GOLD }} />}
+          icon={<AlertTriangle className="w-4 h-4" style={{ color: ACCENT }} />}
           title="¿Qué es lo que más te preocupa?"
           idea={riskOptions.length > 0 ? "Puedes elegir más de una." : "Todavía no hay riesgos editoriales publicados para esta empresa."}
         >
@@ -309,7 +313,7 @@ export function ConstruirTesisPreview({
           {concernedAboutCompetition && (
             <p className="mt-3 text-[13.5px]" style={{ color: "var(--sub)" }}>
               Puedes volver a revisar cómo compite {data.companyName} y qué podría cambiar su industria en{" "}
-              <a href={`${basePath}/${data.ticker}/entender-industria`} className="font-bold" style={{ color: GOLD }}>
+              <a href={`${basePath}/${data.ticker}/entender-industria`} className="font-bold" style={{ color: ACCENT }}>
                 Fase 4: Entender la industria →
               </a>
             </p>
@@ -318,7 +322,7 @@ export function ConstruirTesisPreview({
       )}
 
       {step === 3 && (
-        <Nivel1Block icon={<DollarSign className="w-4 h-4" style={{ color: GOLD }} />} title="¿Qué opinas del precio frente al valor estimado?">
+        <Nivel1Block icon={<DollarSign className="w-4 h-4" style={{ color: ACCENT }} />} title="¿Qué opinas del precio frente al valor estimado?">
           <div className="rounded-2xl p-3.5 mb-4" style={{ background: "rgba(127,127,127,0.05)", border: "1px solid var(--border)" }}>
             <p className="text-[14px]" style={{ color: "var(--sub)" }}>
               Precio actual: <strong style={{ color: "var(--text)" }}>{currentPrice != null ? fmtPrice(currentPrice) : "no disponible"}</strong>
@@ -336,7 +340,7 @@ export function ConstruirTesisPreview({
           {unsureAboutValuation && (
             <p className="mt-3 text-[13.5px]" style={{ color: "var(--sub)" }}>
               Puedes revisar cómo llegamos a este valor en{" "}
-              <a href={`${basePath}/${data.ticker}/entender-valuacion`} className="font-bold" style={{ color: GOLD }}>
+              <a href={`${basePath}/${data.ticker}/entender-valuacion`} className="font-bold" style={{ color: ACCENT }}>
                 Fase 5: Entender la valuación →
               </a>
             </p>
@@ -346,7 +350,7 @@ export function ConstruirTesisPreview({
 
       {step === 4 && (
         <Nivel1Block
-          icon={<Compass className="w-4 h-4" style={{ color: GOLD }} />}
+          icon={<Compass className="w-4 h-4" style={{ color: ACCENT }} />}
           title="¿Qué podría hacerte cambiar de opinión?"
           idea="Elige lo que ya identificamos, o escribe la tuya."
         >
@@ -367,7 +371,7 @@ export function ConstruirTesisPreview({
       )}
 
       {step === 5 && (
-        <Nivel1Block icon={<Clock className="w-4 h-4" style={{ color: GOLD }} />} title="¿Cuál es tu horizonte?">
+        <Nivel1Block icon={<Clock className="w-4 h-4" style={{ color: ACCENT }} />} title="¿Cuál es tu horizonte?">
           <div className="grid gap-2.5">
             {Q6_OPTIONS.map((o) => (
               <OptionChip key={o.key} label={o.label} selected={a.q6 === o.key} onClick={() => setA({ ...a, q6: o.key })} />
@@ -377,7 +381,7 @@ export function ConstruirTesisPreview({
       )}
 
       {isSummary && (
-        <Nivel1Block icon={<ClipboardList className="w-4 h-4" style={{ color: GOLD }} />} title={`Mi tesis sobre ${data.companyName}`}>
+        <Nivel1Block icon={<ClipboardList className="w-4 h-4" style={{ color: ACCENT }} />} title={`Mi tesis sobre ${data.companyName}`}>
           <div className="space-y-4">
             <SummaryRow label="Mi opinión actual" value={q1Label(a.q1)} onEdit={() => goTo(0)} />
             <SummaryRow label="Qué me interesa" value={listLabel(a.q2, Q2_OPTIONS)} onEdit={() => goTo(1)} />
@@ -413,7 +417,7 @@ export function ConstruirTesisPreview({
                   onClick={handleSave}
                   disabled={saveState === "saving" || !hasUnsavedChanges}
                   className="flex items-center gap-1.5 rounded-xl px-4 py-2 text-[14px] font-bold disabled:opacity-40"
-                  style={{ background: GOLD, color: "#1A1A1A" }}
+                  style={{ background: ACCENT, color: "#04140c" }}
                 >
                   <Save className="w-4 h-4" /> Guardar mi tesis
                 </button>
@@ -438,7 +442,7 @@ export function ConstruirTesisPreview({
             type="button"
             onClick={next}
             className="flex items-center gap-1.5 rounded-xl px-4 py-2 text-[14px] font-bold"
-            style={{ background: GOLD, color: "#1A1A1A" }}
+            style={{ background: ACCENT, color: "#04140c" }}
           >
             {step === totalQuestions - 1 ? "Ver mi tesis" : "Siguiente"} <ArrowRight className="w-4 h-4" />
           </button>
@@ -462,7 +466,7 @@ function SummaryRow({ label, value, onEdit }: { label: string; value: string; on
         <p className="text-[12px] font-black uppercase tracking-wide mb-0.5" style={{ color: "var(--sub)" }}>{label}</p>
         <p className="text-[15px] leading-5 font-semibold" style={{ color: "var(--text)" }}>{value || "Sin responder"}</p>
       </div>
-      <button type="button" onClick={onEdit} className="flex items-center gap-1 text-[12.5px] font-bold shrink-0" style={{ color: GOLD }}>
+      <button type="button" onClick={onEdit} className="flex items-center gap-1 text-[12.5px] font-bold shrink-0" style={{ color: ACCENT }}>
         <Pencil className="w-3 h-3" /> Editar
       </button>
     </div>

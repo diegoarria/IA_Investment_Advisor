@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { Fragment, useState, type CSSProperties, type ReactNode } from "react";
 import { ChevronDown, ChevronUp, Info } from "lucide-react";
 
 // Nuvos Radar visual system — web twin of mobile's GlowCard / RingGauge /
@@ -11,6 +11,16 @@ import { ChevronDown, ChevronUp, Info } from "lucide-react";
 
 export const GOLD = "#D4A24C";
 export const GOLD_LIGHT = "#F5C76B";
+
+// Nuvos Radar — rediseño visual profundo (2026-12-15, misma imagen de
+// referencia que Mobile's design/radarTheme.ts: fondo casi negro con
+// tinte verde y #16A34A como acento dominante). Additive only — GOLD
+// above is untouched so every screen outside the 7 Radar phases that
+// still imports it (CompanyDiagnosticHero, ValuationTabs, etc.) keeps
+// its current look. Only the phase files migrated to this new palette
+// import RADAR_GREEN instead.
+export const RADAR_GREEN = "#16A34A";
+export const RADAR_GREEN_LIGHT = "#4ADE80";
 
 // Diagonal gradient from a faint tint of `tint` (or a white sheen) into the
 // card color, hairline border, 24px radius, 20px padding.
@@ -300,6 +310,84 @@ const SHARE_CLASS_INFO: Record<string, { label: string; body: string }> = {
       "distintos del mismo emisor, no sustitutos entre sí.",
   },
 };
+
+// ── Gráficas (rediseño visual profundo, 2026-12-15) ─────────────────
+// Web twin of Mobile's design/RadarPrimitives.tsx donut/flow additions
+// (react-native-svg there, plain inline <svg> here — Web has no
+// charting library). Never normalizes or invents a value: if the real
+// segments don't sum to 100%, the remainder of the circle is simply
+// left empty rather than forced to complete the shape.
+
+/** Donut/ring multi-segment chart — each segment is a real arc
+ * proportional to its own value (0-100), never renormalized against
+ * the other segments' sum. */
+export function DonutChart({
+  segments, size = 120, strokeWidth = 16,
+}: { segments: { value: number; color: string }[]; size?: number; strokeWidth?: number }) {
+  const r = (size - strokeWidth) / 2;
+  const c = 2 * Math.PI * r;
+  let cumulative = 0;
+  return (
+    <svg width={size} height={size} className="shrink-0">
+      <circle cx={size / 2} cy={size / 2} r={r} stroke="var(--border)" strokeWidth={strokeWidth} fill="none" />
+      {segments.map((seg, i) => {
+        const pct = Math.max(0, Math.min(100, seg.value)) / 100;
+        if (pct <= 0) return null;
+        const dash = Math.max(0, c * pct - 1.5); // tiny gap between segments
+        const el = (
+          <circle
+            key={i}
+            cx={size / 2} cy={size / 2} r={r}
+            stroke={seg.color} strokeWidth={strokeWidth} fill="none"
+            strokeDasharray={`${dash} ${c - dash}`}
+            strokeDashoffset={-c * cumulative}
+            strokeLinecap="round"
+            transform={`rotate(-90 ${size / 2} ${size / 2})`}
+          />
+        );
+        cumulative += pct;
+        return el;
+      })}
+    </svg>
+  );
+}
+
+/** Donut legend — label + swatch + real value, never recomputed from
+ * the arc (same data source as the chart itself). */
+export function DonutLegend({ rows }: { rows: { label: string; value: number; color: string }[] }) {
+  return (
+    <div className="space-y-1.5">
+      {rows.map((row, i) => (
+        <div key={i} className="flex items-center gap-2 min-w-0">
+          <span className="w-2 h-2 rounded-full shrink-0" style={{ background: row.color }} />
+          <span className="text-[12.5px] truncate flex-1" style={{ color: "var(--sub)" }}>{row.label}</span>
+          <span className="text-[12.5px] font-bold shrink-0" style={{ color: "var(--text)" }}>{row.value.toFixed(0)}%</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Vertical flow of connected steps — generalizes the ad-hoc
+ * "Personas usan → Empresas anuncian → Google cobra" pattern each
+ * phase file used to reimplement on its own. */
+export function FlowSteps({ steps, accent = RADAR_GREEN }: { steps: { label?: string; text: string }[]; accent?: string }) {
+  return (
+    <div className="flex flex-col gap-1.5 mt-1">
+      {steps.map((step, i) => (
+        <Fragment key={i}>
+          <div className="rounded-2xl px-3.5 py-2.5" style={{ background: `${accent}1a`, border: `1px solid ${accent}4d` }}>
+            {step.label && (
+              <p className="text-[10.5px] font-black uppercase tracking-wide mb-0.5" style={{ color: "var(--sub)" }}>{step.label}</p>
+            )}
+            <p className="text-[13.5px] font-bold leading-5" style={{ color: "var(--text)" }}>{step.text}</p>
+          </div>
+          {i < steps.length - 1 && <div className="text-center text-[15px]" style={{ color: "var(--sub)" }}>↓</div>}
+        </Fragment>
+      ))}
+    </div>
+  );
+}
 
 export function ShareClassInfoBadge({ ticker }: { ticker: string }) {
   const [open, setOpen] = useState(false);

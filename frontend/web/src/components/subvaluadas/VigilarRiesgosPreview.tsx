@@ -25,7 +25,7 @@
 
 import type { ReactNode } from "react";
 import { AlertTriangle, Scale, Cpu, Coins, Landmark, UserCheck, Factory, Settings2, Users, ShieldQuestion } from "lucide-react";
-import { GlowCard, IconSquare, GOLD, ShareClassInfoBadge } from "@/components/subvaluadas/radarUi";
+import { GlowCard, IconSquare, RADAR_GREEN, ShareClassInfoBadge } from "@/components/subvaluadas/radarUi";
 import StockAvatar from "@/components/StockAvatar";
 import { fmtPrice } from "@/lib/types/stock";
 import {
@@ -39,7 +39,13 @@ import { PhaseJumpMenu, JourneyBottomNav } from "@/components/subvaluadas/Journe
 import type { FullCompanyDiagnosticData } from "@/lib/types/companyDiagnostic";
 
 const ENTENDERLO_MEJOR = "Quiero entenderlo mejor";
-const BLOCK_RED = "#D98C8C";
+// Rediseño visual profundo (2026-12-15): BLOCK_RED tinted every risk card's
+// category icon the SAME way regardless of actual severity — purely
+// decorative, not driven by a real field — so it moves to the green accent
+// like every other phase. `_RISK_FACT_TYPE_BADGE` below stays untouched:
+// that one IS a real backend field (fact_type), the one place color still
+// carries real meaning on this phase.
+const ACCENT = RADAR_GREEN;
 
 // Icono por categoría — identidad visual únicamente, nunca implica
 // severidad. Mismo mapeo que la pestaña Riesgos completa (RiesgosPreview.tsx
@@ -116,7 +122,7 @@ function splitExplanation(text: string): { headline: string; summary: string | n
 /** Same card wrapper as Fases 1-5's `Nivel1Block` (duplicated locally, same
  * established convention — never imported across phase files). */
 function Nivel1Block({
-  icon, iconColor = GOLD, title, idea, visual, expand,
+  icon, iconColor = ACCENT, title, idea, visual, expand,
 }: {
   icon: ReactNode; iconColor?: string; title: string; idea: ReactNode; visual?: ReactNode; expand?: ReactNode;
 }) {
@@ -151,7 +157,7 @@ function RiskCard({ risk }: { risk: QualitativeRisk }) {
   return (
     <div className="rounded-2xl p-3.5" style={{ background: "rgba(127,127,127,0.05)", border: "1px solid var(--border)" }}>
       <div className="flex items-start gap-2.5">
-        <IconSquare color={BLOCK_RED} size={30}><Icon className="w-3.5 h-3.5" style={{ color: BLOCK_RED }} /></IconSquare>
+        <IconSquare color={ACCENT} size={30}><Icon className="w-3.5 h-3.5" style={{ color: ACCENT }} /></IconSquare>
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-2 mb-1">
             <p className="text-[13.5px] font-black uppercase tracking-wide" style={{ color: "var(--sub)" }}>
@@ -205,8 +211,8 @@ function RiesgosAVigilar({ ticker, risks }: { ticker: string; risks: Qualitative
   if (shown.length === 0) {
     return (
       <Nivel1Block
-        icon={<AlertTriangle className="w-4 h-4" style={{ color: BLOCK_RED }} />}
-        iconColor={BLOCK_RED}
+        icon={<AlertTriangle className="w-4 h-4" style={{ color: ACCENT }} />}
+        iconColor={ACCENT}
         title="¿Qué deberíamos vigilar?"
         idea="Todavía no hay riesgos editoriales publicados para esta empresa."
       />
@@ -214,13 +220,13 @@ function RiesgosAVigilar({ ticker, risks }: { ticker: string; risks: Qualitative
   }
   return (
     <Nivel1Block
-      icon={<AlertTriangle className="w-4 h-4" style={{ color: BLOCK_RED }} />}
-      iconColor={BLOCK_RED}
+      icon={<AlertTriangle className="w-4 h-4" style={{ color: ACCENT }} />}
+      iconColor={ACCENT}
       title="¿Qué deberíamos vigilar?"
       idea={
         <span className="flex items-center justify-between gap-3">
           <span>Riesgos principales</span>
-          <span className="text-[13px] font-bold rounded-full px-3 py-1 shrink-0" style={{ background: "rgba(217,140,140,0.14)", color: BLOCK_RED }}>
+          <span className="text-[13px] font-bold rounded-full px-3 py-1 shrink-0" style={{ background: `${ACCENT}24`, color: ACCENT }}>
             {risks.length} identificado{risks.length === 1 ? "" : "s"}
           </span>
         </span>
@@ -234,7 +240,7 @@ function RiesgosAVigilar({ ticker, risks }: { ticker: string; risks: Qualitative
         <a
           href={`/subvaluadas/resumen-preview/${ticker}/riesgos`}
           className="inline-block text-[13.5px] font-bold"
-          style={{ color: GOLD }}
+          style={{ color: ACCENT }}
         >
           Ver todos los riesgos en la pestaña Riesgos →
         </a>
@@ -254,7 +260,7 @@ export function VigilarRiesgosPreview({
       {isDevPreview && (
         <div
           className="rounded-xl px-3.5 py-2.5 mb-4 text-[15px] font-bold text-center"
-          style={{ background: "rgba(212,162,76,0.12)", border: "1px dashed rgba(212,162,76,0.5)", color: "#D4A24C" }}
+          style={{ background: `${ACCENT}1f`, border: `1px dashed ${ACCENT}80`, color: ACCENT }}
         >
           Prototipo interno — Radar 2.0, Fase 6 de 7, no visible para usuarios reales.
         </div>
