@@ -2559,7 +2559,8 @@
             "ytd": "En lo que va del año",
             "1y": "1 año",
             "3y": "3 años",
-            "5y": "5 años"
+            "5y": "5 años",
+            "real": "Tu posición real"
           },
           "loading": "Calculando la simulación histórica…",
           "errorGeneric": "No pudimos calcular esta simulación en este momento. Intenta de nuevo en unos segundos.",
@@ -2577,7 +2578,17 @@
             "insufficient_history": "No hay suficiente historial de precios de este activo para este periodo.",
             "window_too_short": "El historial disponible para este periodo es demasiado corto para una simulación confiable.",
             "no_price_history": "No encontramos historial de precios para este activo.",
+            "no_valid_lots_with_price": "No pudimos valorar tus compras de este activo con la información de precios disponible.",
+            "no_real_position": "No tienes una posición abierta en este activo en este portafolio.",
             "generic": "No pudimos calcular esta simulación para el periodo seleccionado con la información disponible."
+          },
+          "realPosition": {
+            "note": "Calculado con las compras reales que ya tienes registradas en Portafolio para {{ticker}} — no con un monto o periodo elegido aquí.",
+            "cagrApprox": "Aproximado: promedio ponderado por el monto y la antigüedad de cada compra — no es una tasa interna de retorno (TIR) exacta.",
+            "lotsToggle": "Ver el detalle de tus compras",
+            "lotPurchaseDate": "Fecha de compra",
+            "lotAmount": "Monto invertido",
+            "lotCurrentValue": "Valor hoy"
           }
         }
       },

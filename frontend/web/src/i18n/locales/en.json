@@ -2559,7 +2559,8 @@
             "ytd": "Year to date",
             "1y": "1 year",
             "3y": "3 years",
-            "5y": "5 years"
+            "5y": "5 years",
+            "real": "Your real position"
           },
           "loading": "Calculating the historical simulation…",
           "errorGeneric": "We couldn't calculate this simulation right now. Try again in a few seconds.",
@@ -2577,7 +2578,17 @@
             "insufficient_history": "There isn't enough price history for this asset for this period.",
             "window_too_short": "The available history for this period is too short for a reliable simulation.",
             "no_price_history": "We couldn't find price history for this asset.",
+            "no_valid_lots_with_price": "We couldn't value your purchases of this asset with the available price information.",
+            "no_real_position": "You don't have an open position in this asset in this portfolio.",
             "generic": "We couldn't calculate this simulation for the selected period with the available information."
+          },
+          "realPosition": {
+            "note": "Calculated with the real purchases you already have recorded in Portfolio for {{ticker}} — not an amount or period chosen here.",
+            "cagrApprox": "Approximate: a weighted average of the amount and age of each purchase — not an exact internal rate of return (IRR).",
+            "lotsToggle": "See the detail of your purchases",
+            "lotPurchaseDate": "Purchase date",
+            "lotAmount": "Amount invested",
+            "lotCurrentValue": "Value today"
           }
         }
       },

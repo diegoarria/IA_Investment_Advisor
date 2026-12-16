@@ -1064,6 +1064,14 @@ export const portfolioExposureApi = {
   // 4 periodos (YTD/1y/3y/5y) en una sola respuesta.
   buyAndHoldSimulation: (ticker: string, amount: number) =>
     postWithRetry(`/api/portfolio-exposure/buy-and-hold-simulation`, { ticker, amount }, { timeout: 30000 }),
+  // Fase 10 — "¿Qué habría pasado si hubieras invertido?" con la posición
+  // REAL del usuario: a diferencia de buyAndHoldSimulation (monto y
+  // periodo elegidos en pantalla), aquí no se envía monto ni periodo —
+  // el backend lee las compras reales ya guardadas en Portafolio para
+  // este ticker (ver app/services/portfolio_exposure/historical.py
+  // simulate_real_position_buy_and_hold).
+  buyAndHoldRealPosition: (portfolioId: string, ticker: string) =>
+    postWithRetry(`/api/portfolio-exposure/${portfolioId}/buy-and-hold-simulation/real-position`, { ticker }, { timeout: 30000 }),
 };
 
 export const voiceCallsApi = {

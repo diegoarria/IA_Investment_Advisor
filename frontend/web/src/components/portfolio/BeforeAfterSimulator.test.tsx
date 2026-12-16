@@ -33,6 +33,7 @@ const simulateHistoryMock = vi.fn();
 // tests about this new section mock it explicitly (see its own describe
 // block further down).
 const buyAndHoldMock = vi.fn();
+const buyAndHoldRealPositionMock = vi.fn();
 const searchMock = vi.fn();
 
 vi.mock("@/lib/api", () => ({
@@ -40,6 +41,7 @@ vi.mock("@/lib/api", () => ({
     simulate: (...args: unknown[]) => simulateMock(...args),
     simulateHistory: (...args: unknown[]) => simulateHistoryMock(...args),
     buyAndHoldSimulation: (...args: unknown[]) => buyAndHoldMock(...args),
+    buyAndHoldRealPosition: (...args: unknown[]) => buyAndHoldRealPositionMock(...args),
   },
   market: { searchTickers: (...args: unknown[]) => searchMock(...args) },
 }));
@@ -60,6 +62,7 @@ afterEach(() => {
   simulateMock.mockReset();
   simulateHistoryMock.mockReset();
   buyAndHoldMock.mockReset();
+  buyAndHoldRealPositionMock.mockReset();
   searchMock.mockReset();
 });
 

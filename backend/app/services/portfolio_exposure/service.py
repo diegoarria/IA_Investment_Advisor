@@ -268,3 +268,37 @@ async def simulate_single_asset_buy_and_hold(ticker: str, amount) -> dict:
     dentro de un 200 normal."""
     from app.services.portfolio_exposure import historical
     return await asyncio.to_thread(historical.simulate_buy_and_hold, ticker, amount)
+
+
+async def simulate_real_position_buy_and_hold(user_id: str, portfolio_id: str, ticker: str) -> dict:
+    """'Antes de invertir → ¿Qué habría pasado si hubieras invertido?' con
+    la posición REAL del usuario en `ticker` (Diego, 2026-12-15): a
+    diferencia de simulate_single_asset_buy_and_hold (monto hipotético,
+    periodos sintéticos YTD/1y/3y/5y), aquí no hay monto ni periodo que
+    elegir — se usan las compras REALES ya guardadas en `user_portfolio`
+    para este ticker, cada una con su propio monto y fecha real.
+
+    Reutiliza `_read_portfolio` (la MISMA lectura de Supabase que
+    get_portfolio_exposure/simulate_portfolio_addition ya usan — ningún
+    segundo acceso a `user_portfolio`) y filtra sus posiciones ABIERTAS
+    por ticker; las posiciones cerradas (`closed_positions`) nunca entran
+    aquí, porque esto responde '¿cuánto valdría HOY lo que todavía tengo
+    invertido en esta empresa?', no un historial de todo lo que alguna
+    vez compró y ya vendió.
+
+    Levanta PortfolioNotFoundError (404, igual que el resto de este
+    módulo) o combiner.InvalidSimulationInputError con reason
+    'no_real_position' si el usuario no tiene ninguna posición abierta en
+    ese ticker (el llamador HTTP debe usar esto para decidir si mostrar
+    la pestaña — nunca se fabrica un resultado con capital cero)."""
+    from app.services.portfolio_exposure import historical
+
+    portfolio = await _read_portfolio(user_id, portfolio_id)
+    raw_positions = portfolio["positions"]
+    ticker_norm = (ticker or "").strip().upper()
+    lots = [p for p in raw_positions if (p.get("ticker") or "").strip().upper() == ticker_norm]
+
+    if not lots:
+        raise combiner.InvalidSimulationInputError("no_real_position")
+
+    return await asyncio.to_thread(historical.simulate_real_position_buy_and_hold, ticker_norm, lots)

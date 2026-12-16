@@ -884,6 +884,13 @@ export default function BeforeAfterSimulator({ portfolioId, currency, na }: { po
               portfolioCurrency={currency}
               na={na}
               t={t}
+              portfolioId={portfolioId || "default"}
+              // Fase 10: `before.positions` is the user's REAL portfolio
+              // (pre-addition) that this same simulation already fetched
+              // — reused as-is (same pattern as beforeTickerWeight just
+              // above) to decide whether to show "Tu posición real",
+              // never a second fetch of the user's holdings.
+              hasRealPosition={!!simResult?.before.positions.some((p) => p.ticker === simulatedFor.ticker)}
             />
           )}
 

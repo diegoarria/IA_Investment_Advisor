@@ -24,6 +24,7 @@ from app.services.portfolio_exposure.service import (
     get_portfolio_exposure,
     simulate_portfolio_addition,
     simulate_portfolio_addition_with_history,
+    simulate_real_position_buy_and_hold,
     simulate_single_asset_buy_and_hold,
 )
 
@@ -42,6 +43,7 @@ _SIMULATION_ERROR_MESSAGES_ES = {
     "amount_too_large": "El monto es demasiado grande para simular.",
     "portfolio_currency_unknown": "No pudimos confirmar la moneda base de tu portafolio.",
     "no_price": "No pudimos obtener el precio de '{ticker}' en este momento.",
+    "no_real_position": "No tienes una posición abierta en '{ticker}' en este portafolio.",
 }
 
 
@@ -167,6 +169,41 @@ async def buy_and_hold_simulation_route(request: Request, body: dict, user: dict
         raise HTTPException(status_code=422, detail=message)
     except Exception:
         logger.exception("portfolio_exposure route: simulate_single_asset_buy_and_hold(%s) raised unexpectedly", ticker)
+        raise HTTPException(status_code=503, detail="No pudimos generar la simulación histórica en este momento. Intenta de nuevo en unos segundos.")
+
+
+@router.post("/{portfolio_id}/buy-and-hold-simulation/real-position")
+@limiter.limit("10/minute")
+async def buy_and_hold_real_position_route(request: Request, portfolio_id: str, body: dict, user: dict = Depends(get_current_user)):
+    """Fase 10 (Diego, 2026-12-15) — '¿Qué habría pasado si hubieras
+    invertido?' con la posición REAL del usuario, no un periodo sintético:
+    usa las compras ya guardadas en Portafolio para este ticker (monto y
+    fecha reales de cada una), nunca un monto o periodo elegido por el
+    usuario en esta pantalla. Body: {"ticker": str}.
+
+    Solo tiene sentido mostrarse cuando el usuario YA tiene una posición
+    abierta en ese ticker en este portafolio — 422 'no_real_position' si
+    no la tiene (el frontend decide si mostrar esta opción filtrando sus
+    propias posiciones ya cargadas, pero el backend nunca confía en esa
+    decisión del cliente: siempre vuelve a leer las posiciones reales del
+    usuario autenticado). 404 si el portafolio no existe o no es del
+    usuario. Estrictamente de solo lectura."""
+    ticker = (body.get("ticker") or "").strip().upper()
+
+    if not ticker:
+        raise HTTPException(status_code=422, detail=_SIMULATION_ERROR_MESSAGES_ES["ticker_required"])
+    if not _TICKER_RE.match(ticker):
+        raise HTTPException(status_code=422, detail=_SIMULATION_ERROR_MESSAGES_ES["ticker_invalid_format"].format(ticker=ticker))
+
+    try:
+        return await simulate_real_position_buy_and_hold(user["id"], portfolio_id, ticker)
+    except PortfolioNotFoundError:
+        raise HTTPException(status_code=404, detail=f"No encontramos el portafolio '{portfolio_id}'.")
+    except InvalidSimulationInputError as exc:
+        message = _SIMULATION_ERROR_MESSAGES_ES.get(exc.reason, "No pudimos simular esta inversión.").format(ticker=ticker)
+        raise HTTPException(status_code=422, detail=message)
+    except Exception:
+        logger.exception("portfolio_exposure route: simulate_real_position_buy_and_hold(%s, %s) raised unexpectedly", portfolio_id, ticker)
         raise HTTPException(status_code=503, detail="No pudimos generar la simulación histórica en este momento. Intenta de nuevo en unos segundos.")
 
 

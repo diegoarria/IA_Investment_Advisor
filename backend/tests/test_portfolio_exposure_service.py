@@ -10,7 +10,13 @@ import pytest
 
 import app.services.portfolio_exposure.service as service_module
 from app.services.asset_classification import ETF
-from app.services.portfolio_exposure.service import PortfolioNotFoundError, get_portfolio_exposure, simulate_portfolio_addition
+from app.services.portfolio_exposure.combiner import InvalidSimulationInputError
+from app.services.portfolio_exposure.service import (
+    PortfolioNotFoundError,
+    get_portfolio_exposure,
+    simulate_portfolio_addition,
+    simulate_real_position_buy_and_hold,
+)
 
 
 class _FakeResult:
@@ -349,3 +355,46 @@ class TestConcurrencyAndProviderFailures:
         # Every one of them still starts from the same real "before" —
         # one call's amount never bled into another's base valuation.
         assert all(r["before"]["valuation"]["total_value_verified"] == 4000.0 for r in results)
+
+
+class TestRealPositionBuyAndHoldOwnership:
+    """Fase 10, Diego's explicit scenario: 'tu inversión real' must only
+    ever be built from the CALLING user's own open lots in THEIR OWN
+    portfolio_id — never another user's, never a ticker they don't
+    actually hold."""
+
+    async def test_different_user_cannot_read_u1s_lots(self, fake_db):
+        with pytest.raises(PortfolioNotFoundError):
+            await simulate_real_position_buy_and_hold("u2", "default", "VOO")
+
+    async def test_ticker_user_does_not_hold_raises_no_real_position(self, fake_db):
+        # u1 only holds VOO (see fake_db fixture) — asking about AAPL must
+        # never fabricate a result with zero real capital.
+        with pytest.raises(InvalidSimulationInputError) as exc:
+            await simulate_real_position_buy_and_hold("u1", "default", "AAPL")
+        assert exc.value.reason == "no_real_position"
+
+    async def test_owner_gets_their_own_real_lots_passed_through(self, fake_db):
+        captured = {}
+
+        def fake_historical_call(ticker, lots):
+            captured["ticker"] = ticker
+            captured["lots"] = lots
+            return {"available": True, "ticker": ticker}
+
+        with patch(
+            "app.services.portfolio_exposure.historical.simulate_real_position_buy_and_hold",
+            side_effect=fake_historical_call,
+        ):
+            result = await simulate_real_position_buy_and_hold("u1", "default", "voo")
+
+        assert result == {"available": True, "ticker": "VOO"}
+        assert captured["ticker"] == "VOO"
+        assert captured["lots"] == [{"ticker": "VOO", "shares": 10, "avgPrice": 400.0, "purchaseDate": "2026-01-01"}]
+
+    async def test_u3s_googl_position_never_leaks_into_u1s_query(self, fake_db):
+        # u3 holds GOOGL (see fake_db fixture); u1 does not. Confirms the
+        # ticker filter is scoped to the CALLING user's own positions,
+        # never a global lookup across all users' portfolios.
+        with pytest.raises(InvalidSimulationInputError):
+            await simulate_real_position_buy_and_hold("u1", "default", "GOOGL")

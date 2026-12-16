@@ -583,6 +583,189 @@ def _simulate_one_period(full_series: list[dict], period: str, amount: float, re
     }
 
 
+def _effective_entry(full_series: list[dict], purchase_date_iso: str) -> dict | None:
+    """Primera sesión real con cotización EN o DESPUÉS de `purchase_date_iso`
+    — misma regla de "sesión válida más cercana" que ya usan YTD/1y/3y/5y
+    arriba, aplicada ahora a una fecha de compra REAL (no a un aniversario
+    sintético). None si no hay ninguna sesión con cotización en o después
+    de esa fecha (compra demasiado reciente para tener un cierre real
+    todavía, o fecha fuera del rango obtenido)."""
+    for row in full_series:
+        if row["date"] >= purchase_date_iso:
+            return row
+    return None
+
+
+def simulate_real_position_buy_and_hold(ticker: str, lots: list[dict]) -> dict:
+    """'¿Qué habría pasado si hubieras invertido?' con la POSICIÓN REAL que
+    el usuario ya tiene en este ticker — no un periodo sintético (YTD/1y/
+    3y/5y) sino sus propias compras registradas en Portafolio, cada una
+    desde su propia fecha real. `lots`: [{"shares", "avgPrice",
+    "purchaseDate"}, ...] — exactamente las posiciones ABIERTAS de ese
+    ticker que el llamador (service.py) ya filtró de `user_portfolio`;
+    esta función no lee Supabase ni conoce `user_id`/`portfolio_id`.
+
+    Cada lote se valora igual que un periodo sintético (`amount_i ×
+    precio_hoy/precio_en_su_fecha_de_compra`), con el MISMO cierre
+    ajustado por splits/dividendos que el resto de este módulo — una sola
+    petición a FMP cubre todos los lotes (desde la compra más antigua
+    hasta ayer). El total es la SUMA de los lotes vigentes en cada fecha,
+    nunca un promedio ni un reemplazo del monto real invertido por el
+    usuario.
+
+    El CAGR es una APROXIMACIÓN money-weighted: usa la antigüedad
+    promedio de cada lote, ponderada por su monto (no una TIR/XIRR exacta
+    con múltiples flujos de caja) — se documenta así en el resultado
+    (`cagr["methodology"]`) para no presentarlo como una tasa interna de
+    retorno real.
+
+    Nunca levanta excepción por un hueco de datos (lote demasiado
+    reciente, sin cotización, etc.) — eso vuelve como
+    `{"available": False, "reason": ...}`; solo levanta
+    InvalidSimulationInputError si `ticker` está vacío, si `lots` llega
+    vacía, o si NINGÚN lote tiene shares/avgPrice/purchaseDate válidos
+    (nunca se fabrica un resultado con cero capital real)."""
+    ticker = (ticker or "").strip().upper()
+    if not ticker:
+        raise InvalidSimulationInputError("ticker_required")
+    if not lots:
+        raise InvalidSimulationInputError("no_real_position")
+
+    request_end = date.today() - timedelta(days=1)
+    parsed_lots = []
+    skipped = []
+    for lot in lots:
+        try:
+            shares = float(lot["shares"])
+            avg_price = float(lot["avgPrice"])
+            purchase_date = datetime.strptime(lot["purchaseDate"], "%Y-%m-%d").date()
+        except (KeyError, TypeError, ValueError):
+            skipped.append({"reason": "malformed_lot", "lot": lot})
+            continue
+        if shares <= 0 or avg_price <= 0 or not math.isfinite(shares) or not math.isfinite(avg_price):
+            skipped.append({"reason": "non_positive_lot", "lot": lot})
+            continue
+        if purchase_date > request_end:
+            skipped.append({"reason": "future_purchase_date", "lot": lot})
+            continue
+        parsed_lots.append({"shares": shares, "amount": shares * avg_price, "purchase_date": purchase_date})
+
+    if not parsed_lots:
+        raise InvalidSimulationInputError("no_real_position")
+
+    identity = _resolve_asset_identity(ticker)
+
+    earliest_purchase = min(lot["purchase_date"] for lot in parsed_lots)
+    fetched = fetch_adjusted_price_series(ticker, earliest_purchase.isoformat(), request_end.isoformat())
+
+    if not fetched["series"]:
+        return {
+            "available": False,
+            "reason": "no_price_history",
+            "ticker": ticker,
+            "name": identity["name"],
+            "asset_class": identity["asset_class"],
+            "quote_currency": identity["native_currency"],
+        }
+
+    valued_lots = []
+    lot_warnings = []
+    for lot in parsed_lots:
+        entry = _effective_entry(fetched["series"], lot["purchase_date"].isoformat())
+        if entry is None:
+            lot_warnings.append({"reason": "lot_no_price_at_entry", "purchase_date": lot["purchase_date"].isoformat()})
+            continue
+        valued_lots.append({**lot, "entry_date": entry["date"], "entry_price": entry["adj_close"]})
+
+    if not valued_lots:
+        return {
+            "available": False,
+            "reason": "no_valid_lots_with_price",
+            "ticker": ticker,
+            "name": identity["name"],
+            "asset_class": identity["asset_class"],
+            "quote_currency": identity["native_currency"],
+        }
+
+    timeline_start = min(lot["entry_date"] for lot in valued_lots)
+    timeline = [row for row in fetched["series"] if row["date"] >= timeline_start]
+    if len(timeline) < 1:
+        return {
+            "available": False,
+            "reason": "window_too_short",
+            "ticker": ticker,
+            "name": identity["name"],
+            "asset_class": identity["asset_class"],
+            "quote_currency": identity["native_currency"],
+        }
+
+    value_curve = []
+    for row in timeline:
+        total = sum(
+            lot["amount"] * (row["adj_close"] / lot["entry_price"])
+            for lot in valued_lots
+            if row["date"] >= lot["entry_date"]
+        )
+        value_curve.append({"date": row["date"], "value": round(total, 6)})
+
+    total_initial_amount = round(sum(lot["amount"] for lot in valued_lots), 6)
+    final_value = value_curve[-1]["value"]
+    start_date = value_curve[0]["date"]
+    end_date = value_curve[-1]["date"]
+
+    end_date_obj = datetime.strptime(end_date, "%Y-%m-%d").date()
+    weighted_days = sum(
+        lot["amount"] * (end_date_obj - date.fromisoformat(lot["entry_date"])).days
+        for lot in valued_lots
+    ) / total_initial_amount
+    weighted_start_date = (datetime.strptime(end_date, "%Y-%m-%d").date() - timedelta(days=round(weighted_days))).isoformat()
+    cagr = _cagr(total_initial_amount, final_value, weighted_start_date, end_date)
+    cagr["methodology"] = "money_weighted_average_age_approximation"
+
+    lots_detail = [
+        {
+            "purchase_date": lot["purchase_date"].isoformat(),
+            "entry_date": lot["entry_date"],
+            "shares": round(lot["shares"], 6),
+            "amount": round(lot["amount"], 6),
+            "current_value": round(lot["amount"] * (timeline[-1]["adj_close"] / lot["entry_price"]), 6),
+        }
+        for lot in valued_lots
+    ]
+
+    return {
+        "available": True,
+        "ticker": ticker,
+        "name": identity["name"],
+        "asset_class": identity["asset_class"],
+        "quote_currency": identity["native_currency"],
+        "start_date": start_date,
+        "end_date": end_date,
+        "observations": len(timeline),
+        "initial_amount": total_initial_amount,
+        "final_value": final_value,
+        "gain_loss": round(final_value - total_initial_amount, 6),
+        "cumulative_return_pct": round((final_value / total_initial_amount - 1) * 100, 4),
+        "cagr": cagr,
+        "value_curve": value_curve,
+        "lots": lots_detail,
+        "lot_warnings": lot_warnings,
+        "skipped_lots": skipped,
+        "fetch_warnings": fetched.get("warnings", []),
+        "sources": ["FMP /historical-price-eod/dividend-adjusted (adjClose)"],
+        "methodology_es": (
+            "Cada compra registrada en tu Portafolio se valora por separado desde su propia fecha real (sesión de "
+            "cotización más cercana en o después de esa fecha), con el mismo precio ajustado por splits y "
+            "dividendos que el resto de esta simulación. El valor hipotético de hoy es la SUMA de todas tus "
+            "compras vigentes de este ticker. El CAGR mostrado es una aproximación ponderada por el monto y la "
+            "antigüedad de cada compra — no es una tasa interna de retorno (TIR/XIRR) exacta con múltiples "
+            "flujos de caja."
+        ),
+        "disclaimer_es": DISCLAIMER_ES,
+        "disclaimer_en": DISCLAIMER_EN,
+    }
+
+
 def simulate_buy_and_hold(ticker: str, amount) -> dict:
     """Punto de entrada de 'Antes de invertir → ¿Qué habría pasado si
     hubieras invertido?'. Calcula los 4 periodos (YTD, 1y, 3y, 5y) en una
