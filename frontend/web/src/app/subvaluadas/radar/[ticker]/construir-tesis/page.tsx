@@ -179,7 +179,7 @@ export default function RadarConstruirTesisPage({ params }: { params: Promise<{ 
     <RadarPremiumGate ticker={ticker}>
       <div className="px-4 py-8">
         <div className="mb-4">
-          <TabNav active="tesis" ticker={ticker} basePath={BASE_PATH} />
+          <TabNav active="tesis" ticker={ticker} basePath={BASE_PATH} lang={i18n.language} />
         </div>
         {!data && error && contentLoading && (
           <div className="flex justify-center py-20">

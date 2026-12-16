@@ -3788,6 +3788,20 @@
     "startNow": "Start now",
     "coachingCta": "Prefer a 1:1 guide with an expert from our team?"
   },
+  "radarExportModal": {
+    "title": "Export analysis",
+    "xlsxLabel": "Excel",
+    "xlsxDescription": "9 sheets: summary, business, industry, risks, leadership, thesis, financials, valuation and sources.",
+    "pptxLabel": "PowerPoint",
+    "pptxDescription": "Editable presentation with the same analysis, ready to share.",
+    "googleLabel": "Google Sheets",
+    "googleDescription": "Creates a spreadsheet directly in your Google Drive.",
+    "googleNotConfigured": "Google Sheets export isn't available yet.",
+    "googleError": "Couldn't connect to Google. Try again in a few seconds.",
+    "premiumOnly": "Exporting reports is a Premium feature.",
+    "errorGeneric": "Couldn't generate the file. Try again in a few seconds.",
+    "errorPremiumRequired": "This feature is exclusive to Premium users."
+  },
   "welcomePremiumCard": {
     "title": "Welcome to Nuvos! Your first month of Premium is included",
     "subtitle": "Explore Nuvos' tools for 30 days, no credit card required.",

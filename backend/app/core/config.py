@@ -176,6 +176,16 @@ class Settings(BaseSettings):
     vapid_claim_email: str = "mailto:diego.arria19@gmail.com"
     # Comma-separated emails allowed to use the read-only admin "view as" panel
     admin_emails: str = "diego.arria19@gmail.com"
+    # Nuvos Radar Reports — Google Sheets export (2026-12-16). No OAuth
+    # client exists for this yet — these are intentionally blank until a
+    # Google Cloud project with the Sheets + Drive APIs enabled, an OAuth
+    # consent screen, and a Web-application OAuth 2.0 Client ID/Secret are
+    # created and these 3 values are set (locally and on Railway). Every
+    # call site checks `google_sheets_export_configured` below and returns
+    # an honest "not configured" instead of pretending this works.
+    google_oauth_client_id: str = ""
+    google_oauth_client_secret: str = ""
+    google_oauth_redirect_uri: str = ""
 
     class Config:
         # Defaults to ".env" exactly as before — production never sets
@@ -218,6 +228,10 @@ class Settings(BaseSettings):
                 + ". Set these environment variables, or set ENVIRONMENT=development if this is intentional."
             )
         return self
+
+    @property
+    def google_sheets_export_configured(self) -> bool:
+        return bool(self.google_oauth_client_id and self.google_oauth_client_secret and self.google_oauth_redirect_uri)
 
 
 settings = Settings()

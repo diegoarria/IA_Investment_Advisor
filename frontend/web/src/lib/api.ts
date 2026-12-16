@@ -865,6 +865,49 @@ export const radarThesisApi = {
     api.put(`/api/radar/thesis/${encodeURIComponent(ticker)}`, answers),
 };
 
+// Nuvos Radar Reports — export a company's Radar analysis as Excel/
+// PowerPoint/Google Sheets (backend/app/api/routes/radar_export.py,
+// 2026-12-16). Premium-only; the backend independently re-verifies
+// entitlement on every call (never just this button being hidden for
+// free users) — same `api` client (cookie auth + 401-refresh) as the
+// other authenticated Radar calls above, never a raw fetch.
+//
+// 2026-12-15, P1 remediation: the thesis now travels only in a POST body
+// (prepare), never a query string — prepare returns a short-lived,
+// single-use opaque token that download() then redeems.
+//
+// 2026-12-16, follow-up audit: the token itself used to go in the
+// download URL's path, which still landed in plaintext in gunicorn/
+// uvicorn's own default access logs (confirmed with a live repro — a
+// path segment is no safer than a query string for that). It now
+// travels in the `X-Radar-Download-Token` header instead, against a
+// static /download route with nothing sensitive left to log.
+async function _prepareAndDownload(
+  ticker: string,
+  format: "xlsx" | "pptx",
+  lang: string,
+  thesis?: { summary?: string; answers?: object } | null,
+) {
+  const prep = await api.post(`/api/radar/export/${encodeURIComponent(ticker)}/prepare`, {
+    format, lang, thesis: thesis ?? null,
+  });
+  const token = prep.data.download_token as string;
+  return api.get(`/api/radar/export/download`, {
+    headers: { "X-Radar-Download-Token": token },
+    responseType: "blob", timeout: 45000,
+  });
+}
+
+export const radarExportApi = {
+  xlsx: (ticker: string, lang: string, thesis?: { summary?: string; answers?: object } | null) =>
+    _prepareAndDownload(ticker, "xlsx", lang, thesis),
+  pptx: (ticker: string, lang: string, thesis?: { summary?: string; answers?: object } | null) =>
+    _prepareAndDownload(ticker, "pptx", lang, thesis),
+  googleStatus: () => api.get("/api/radar/export/google/status"),
+  googleOauthStartUrl: (ticker: string, lang: string) =>
+    api.get("/api/radar/export/google/oauth/start", { params: { ticker, lang } }),
+};
+
 // Perfil — rendimientos anuales del usuario (backend/app/api/routes/
 // annual_returns.py, migration 131, applied 2026-12-15).
 // user_id is never sent here — derived server-side from the session.

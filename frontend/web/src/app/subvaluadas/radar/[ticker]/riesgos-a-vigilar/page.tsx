@@ -179,7 +179,7 @@ export default function RadarVigilarRiesgosPage({ params }: { params: Promise<{ 
     <RadarPremiumGate ticker={ticker}>
       <div className="px-4 py-8">
         <div className="mb-4">
-          <TabNav active="riesgos" ticker={ticker} basePath={BASE_PATH} />
+          <TabNav active="riesgos" ticker={ticker} basePath={BASE_PATH} lang={i18n.language} />
         </div>
         {!data && error && contentLoading && (
           <div className="flex justify-center py-20">

@@ -618,6 +618,75 @@ export const qualitativeContentApi = {
     getWithRetry(`/api/qualitative-content/${encodeURIComponent(qualitativeContentTickerForFetch(ticker))}`, { timeout: 20000 }),
 };
 
+// Nuvos Radar Reports — export a company's Radar analysis as Excel/
+// PowerPoint/Google Sheets (backend/app/api/routes/radar_export.py,
+// 2026-12-16). Premium-only; the backend independently re-verifies
+// entitlement on every call.
+//
+// 2026-12-15, P1 remediation: two steps now, same as Web. (1) POST
+// /{ticker}/prepare via the shared `api` axios instance — thesis (if
+// ever wired up here) travels in the body, never a query string; the
+// backend returns a short-lived, single-use opaque download token. (2)
+// FileSystem.downloadAsync against a STATIC /download route — a plain
+// GET, which is exactly the shape Mobile's GET-only download primitive
+// already needs (confirmed by reading both expo-file-system's legacy
+// and current TypeScript defs — neither DownloadOptions nor
+// DownloadTaskOptions expose an httpMethod/body field).
+//
+// 2026-12-16, follow-up audit: the download token used to be a path
+// segment on that GET — still landed in plaintext in gunicorn/
+// uvicorn's own default access log (a live repro proved path and query
+// are logged identically). It now travels in a custom
+// `X-Radar-Download-Token` header instead, confirmed supported by
+// `expo-file-system`'s own types (`headers?: Record<string, string>` —
+// a plain string map, no restriction to just Authorization). The
+// Authorization header is still built the same way api.ts's own
+// interceptor does (SecureStore "access_token") and is never
+// overwritten — both headers are sent together.
+export const radarExportApi = {
+  async downloadXlsx(ticker: string, lang: string, thesis?: { summary?: string; answers?: object } | null): Promise<string> {
+    return downloadRadarExportFile(ticker, "xlsx", lang, thesis ?? null);
+  },
+  async downloadPptx(ticker: string, lang: string, thesis?: { summary?: string; answers?: object } | null): Promise<string> {
+    return downloadRadarExportFile(ticker, "pptx", lang, thesis ?? null);
+  },
+  googleStatus: () => api.get("/api/radar/export/google/status"),
+  googleOauthStartUrl: (ticker: string, lang: string) =>
+    api.get("/api/radar/export/google/oauth/start", { params: { ticker, lang } }),
+};
+
+async function downloadRadarExportFile(
+  ticker: string,
+  format: "xlsx" | "pptx",
+  lang: string,
+  thesis: { summary?: string; answers?: object } | null,
+): Promise<string> {
+  const prep = await api.post(`/api/radar/export/${encodeURIComponent(ticker)}/prepare`, {
+    format, lang, thesis,
+  });
+  const downloadToken = prep.data.download_token as string;
+
+  // expo-file-system's SDK 54 default export dropped cacheDirectory/
+  // downloadAsync — same /legacy import ExplainButton.tsx already uses
+  // for this exact reason, not a new pattern introduced here.
+  const FileSystem = await import("expo-file-system/legacy");
+  const token = await SecureStore.getItemAsync("access_token");
+  if (!token) throw new Error("not_authenticated");
+  const dest = `${FileSystem.cacheDirectory}nuvos-radar-${ticker}.${format}`;
+  const url = `${BASE_URL}/api/radar/export/download`;
+  const result = await FileSystem.downloadAsync(url, dest, {
+    headers: { Authorization: `Bearer ${token}`, "X-Radar-Download-Token": downloadToken },
+  });
+  if (result.status !== 200) {
+    // A non-200 response still writes its (JSON error) body to `dest` —
+    // never leave that behind disguised as a real .xlsx/.pptx file.
+    await FileSystem.deleteAsync(dest, { idempotent: true }).catch(() => {});
+    if (result.status === 403) throw Object.assign(new Error("premium_required"), { status: 403 });
+    throw Object.assign(new Error(`export_failed_${result.status}`), { status: result.status });
+  }
+  return result.uri;
+}
+
 export const simulateApi = {
   whatIf: (
     scenarioType: string,

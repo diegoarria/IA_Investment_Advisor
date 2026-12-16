@@ -82,9 +82,10 @@ import { useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import {
   TrendingUp, TrendingDown, Minus, AlertTriangle, ChevronDown, ChevronUp, ExternalLink, ArrowRight,
-  Package, UserCircle, Swords, Target, Search, Lightbulb, Users, Layers, Pencil,
+  Package, UserCircle, Swords, Target, Search, Lightbulb, Users, Layers, Pencil, Download,
 } from "lucide-react";
 import { IconSquare, GOLD, GlowCard, RingGauge, FinancialTrendsFreshnessPill, formatLeaderSinceDate, ShareClassInfoBadge } from "@/components/subvaluadas/radarUi";
+import { RadarExportModal } from "@/components/subvaluadas/RadarExportModal";
 import StockAvatar from "@/components/StockAvatar";
 import { fmtPrice, fmtChange, fmtPct, changeColor } from "@/lib/types/stock";
 import { _valuationStatus, _VERDICT_COLOR } from "@/components/subvaluadas/shared";
@@ -1115,11 +1116,13 @@ export function ExpandRow({ headline, eyebrow, eyebrowColor, children, defaultOp
 // glow-lit, lifted state when active — the same raised/depressed
 // language a premium native tab bar (iOS/Robinhood-style) uses, not
 // just a color swap.
-export function TabNav({ active, ticker, basePath = "/subvaluadas/resumen-preview" }: {
+export function TabNav({ active, ticker, basePath = "/subvaluadas/resumen-preview", lang = "es" }: {
   active: "resumen" | "negocio" | "finanzas" | "lideres" | "industria" | "valuacion" | "riesgos" | "tesis";
   ticker: string;
   basePath?: string;
+  lang?: string;
 }) {
+  const [exportOpen, setExportOpen] = useState(false);
   const phases: { key: string; label: string; href: string; icon: ReactNode }[] = [
     { key: "negocio", label: "Negocio", href: `${basePath}/${ticker}/entender-negocio`, icon: <Package className="w-5 h-5" strokeWidth={2.25} /> },
     { key: "finanzas", label: "Finanzas", href: `${basePath}/${ticker}/entender-finanzas`, icon: <TrendingUp className="w-5 h-5" strokeWidth={2.25} /> },
@@ -1130,43 +1133,55 @@ export function TabNav({ active, ticker, basePath = "/subvaluadas/resumen-previe
     { key: "tesis", label: "Mi tesis", href: `${basePath}/${ticker}/construir-tesis`, icon: <Pencil className="w-5 h-5" strokeWidth={2.25} /> },
   ];
   return (
-    <div
-      className="flex gap-1 p-[7px] rounded-[22px] w-full overflow-x-auto"
-      style={{
-        background: "linear-gradient(180deg, var(--card) 0%, var(--raised) 100%)",
-        border: "1px solid var(--border-s)",
-        boxShadow: "var(--shadow-lg), inset 0 1px 0 rgba(255,255,255,0.025)",
-        scrollbarWidth: "none",
-      }}
-    >
-      {phases.map((p) => {
-        const isActive = p.key === active;
-        return (
-          <a key={p.key} href={p.href} className="flex-1 min-w-[100px]">
-            <span
-              className={
-                "w-full px-4 py-3 rounded-2xl text-[15px] font-bold tracking-[0.005em] " +
-                "transition-all duration-200 ease-out flex items-center gap-2 justify-center " +
-                "min-h-[50px] whitespace-nowrap " +
-                (isActive
-                  ? "scale-[1.015]"
-                  : "text-[color:var(--muted)] hover:text-[color:var(--text)] hover:bg-[color:var(--border)]")
-              }
-              style={isActive
-                ? {
-                    background: "var(--grad-green)",
-                    color: "#06120c",
-                    boxShadow: "var(--shadow-accent-sm), inset 0 1px 0 rgba(255,255,255,0.3), inset 0 -1px 2px rgba(0,0,0,0.08)",
-                  }
-                : undefined}
-            >
-              {p.icon}
-              {p.label}
-            </span>
-          </a>
-        );
-      })}
-    </div>
+    <>
+      <div
+        className="flex gap-1 p-[7px] rounded-[22px] w-full overflow-x-auto"
+        style={{
+          background: "linear-gradient(180deg, var(--card) 0%, var(--raised) 100%)",
+          border: "1px solid var(--border-s)",
+          boxShadow: "var(--shadow-lg), inset 0 1px 0 rgba(255,255,255,0.025)",
+          scrollbarWidth: "none",
+        }}
+      >
+        {phases.map((p) => {
+          const isActive = p.key === active;
+          return (
+            <a key={p.key} href={p.href} className="flex-1 min-w-[100px]">
+              <span
+                className={
+                  "w-full px-4 py-3 rounded-2xl text-[15px] font-bold tracking-[0.005em] " +
+                  "transition-all duration-200 ease-out flex items-center gap-2 justify-center " +
+                  "min-h-[50px] whitespace-nowrap " +
+                  (isActive
+                    ? "scale-[1.015]"
+                    : "text-[color:var(--muted)] hover:text-[color:var(--text)] hover:bg-[color:var(--border)]")
+                }
+                style={isActive
+                  ? {
+                      background: "var(--grad-green)",
+                      color: "#06120c",
+                      boxShadow: "var(--shadow-accent-sm), inset 0 1px 0 rgba(255,255,255,0.3), inset 0 -1px 2px rgba(0,0,0,0.08)",
+                    }
+                  : undefined}
+              >
+                {p.icon}
+                {p.label}
+              </span>
+            </a>
+          );
+        })}
+        <button
+          onClick={() => setExportOpen(true)}
+          title="Exportar análisis"
+          className="shrink-0 flex items-center justify-center min-h-[50px] w-[50px] rounded-2xl text-[color:var(--muted)] hover:text-[color:var(--text)] hover:bg-[color:var(--border)] transition-all duration-200"
+        >
+          <Download className="w-5 h-5" strokeWidth={2.25} />
+        </button>
+      </div>
+      {exportOpen && (
+        <RadarExportModal ticker={ticker} lang={lang} onClose={() => setExportOpen(false)} />
+      )}
+    </>
   );
 }
 

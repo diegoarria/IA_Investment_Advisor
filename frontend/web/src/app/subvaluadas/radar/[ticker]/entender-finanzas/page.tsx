@@ -145,7 +145,7 @@ export default function RadarEntenderFinanzasPage({ params }: { params: Promise<
     <RadarPremiumGate ticker={ticker}>
       <div className="px-4 py-8">
         <div className="mb-4">
-          <TabNav active="finanzas" ticker={ticker} basePath={BASE_PATH} />
+          <TabNav active="finanzas" ticker={ticker} basePath={BASE_PATH} lang={i18n.language} />
         </div>
         {error && (
           <div className="flex flex-col items-center gap-3 py-16 text-center">

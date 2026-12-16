@@ -5,7 +5,7 @@ from fastapi.responses import JSONResponse
 from slowapi.errors import RateLimitExceeded
 from app.core.config import settings
 from app.core.limiter import limiter
-from app.api.routes import auth, profile, chat, market, notifications, screener, billing, learn, sync, paper, referral, support, earnings, simulate, decisions, watchlist, financials, brokerage, belvo, notification_settings, price_alerts, actions, upsells, wrapped, monthly_report, push, feedback, profile_financial, library, voice_call, benchmark, admin, research_engine, investment_graph, explain, cash_holdings, dividends, checklist, weekly_rituals, morning_brief, smart_alerts, logo, telemetry, imports, etf, portfolio_exposure, qualitative_content, radar_thesis, radar_catalog, annual_returns
+from app.api.routes import auth, profile, chat, market, notifications, screener, billing, learn, sync, paper, referral, support, earnings, simulate, decisions, watchlist, financials, brokerage, belvo, notification_settings, price_alerts, actions, upsells, wrapped, monthly_report, push, feedback, profile_financial, library, voice_call, benchmark, admin, research_engine, investment_graph, explain, cash_holdings, dividends, checklist, weekly_rituals, morning_brief, smart_alerts, logo, telemetry, imports, etf, portfolio_exposure, qualitative_content, radar_thesis, radar_catalog, annual_returns, radar_export
 from app.core.limiter import rate_limit_exceeded_handler
 
 _is_dev = settings.environment == "development"
@@ -69,7 +69,10 @@ app.add_middleware(
     allow_origins=_origins,
     allow_credentials=not _all_origins,
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allow_headers=["Authorization", "Content-Type"],
+    # X-Radar-Download-Token (2026-12-16): Nuvos Radar Reports' download-
+    # token header — Web's browser CORS preflight needs it explicitly
+    # allow-listed or the real GET gets blocked before it's even sent.
+    allow_headers=["Authorization", "Content-Type", "X-Radar-Download-Token"],
 )
 
 
@@ -146,6 +149,7 @@ app.include_router(portfolio_exposure.router, prefix="/api")
 app.include_router(qualitative_content.router, prefix="/api")
 app.include_router(radar_thesis.router, prefix="/api")
 app.include_router(radar_catalog.router, prefix="/api")
+app.include_router(radar_export.router, prefix="/api")
 app.include_router(annual_returns.router, prefix="/api")
 app.include_router(checklist.router,         prefix="/api")
 app.include_router(weekly_rituals.router,    prefix="/api")

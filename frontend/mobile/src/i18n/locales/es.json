@@ -3788,6 +3788,20 @@
     "startNow": "Comenzar ahora",
     "coachingCta": "¿Prefieres una guía 1:1 con experto de nuestro equipo?"
   },
+  "radarExportModal": {
+    "title": "Exportar análisis",
+    "xlsxLabel": "Excel",
+    "xlsxDescription": "9 hojas: resumen, negocio, industria, riesgos, liderazgo, tesis, finanzas, valuación y fuentes.",
+    "pptxLabel": "PowerPoint",
+    "pptxDescription": "Presentación editable con el mismo análisis, lista para compartir.",
+    "googleLabel": "Google Sheets",
+    "googleDescription": "Crea una hoja de cálculo directamente en tu Google Drive.",
+    "googleNotConfigured": "La exportación a Google Sheets todavía no está disponible.",
+    "googleError": "No se pudo conectar con Google. Intenta de nuevo en unos segundos.",
+    "premiumOnly": "Exportar informes es una función Premium.",
+    "errorGeneric": "No se pudo generar el archivo. Intenta de nuevo en unos segundos.",
+    "errorPremiumRequired": "Esta función es exclusiva para usuarios Premium."
+  },
   "welcomePremiumCard": {
     "title": "¡Bienvenido a Nuvos! Tu primer mes Premium está incluido",
     "subtitle": "Explora las herramientas de Nuvos durante 30 días, sin tarjeta de crédito.",
