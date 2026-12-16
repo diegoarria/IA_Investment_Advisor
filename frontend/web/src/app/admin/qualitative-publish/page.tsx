@@ -21,6 +21,19 @@ const CANDIDATES = [
   { ticker: "JPM", version: 2, id: "d19a3e09-25f0-4431-ba1a-d2fd61d01100", status: "reviewed" },
   { ticker: "NVDA", version: 2, id: "485443f7-9c86-45a7-940c-78fc290e6787", status: "reviewed" },
   { ticker: "MCD", version: 2, id: "3ecacae0-8d60-4ecd-92ff-2e40293b86df", status: "reviewed" },
+  // Cohorte 3 (Materials batch, 2026-12-15). NUE (v1, id
+  // 02f3034d-acde-4e0e-b369-66514e900af4) was this batch's pilot — it's
+  // deliberately NOT listed here anymore: it's already published (v2,
+  // is_current=true) as of 2026-12-16, and publishing v1 again would
+  // just create a redundant v3 with identical content. The other 5 are
+  // still draft — status "draft", not "reviewed": publish_version()
+  // rejects anything that hasn't passed through /admin/qualitative-review
+  // first, so "Publicar" below safely 400s until each one is reviewed.
+  { ticker: "SHW", version: 1, id: "305837c3-ed07-41e4-bbe4-0b2c445e6f43", status: "draft" },
+  { ticker: "PPG", version: 1, id: "48d2fb4a-d8fe-4d56-9a06-274b1e680713", status: "draft" },
+  { ticker: "ALB", version: 1, id: "471af826-def3-4ac0-89b0-80afa775c493", status: "draft" },
+  { ticker: "LYB", version: 1, id: "e425ead5-7d41-470d-8e58-645f7e32d5ff", status: "draft" },
+  { ticker: "MLM", version: 1, id: "374dfc3a-7c38-4fcf-aa38-209fd2c09f80", status: "draft" },
 ];
 
 type Result = { ok: boolean; detail: string } | null;

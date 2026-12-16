@@ -1,0 +1,92 @@
+{
+  "ticker": "PPG",
+  "competitors": [
+    {
+      "segment": "Pinturas y recubrimientos (general, todos los segmentos)",
+      "rivals": ["Sherwin-Williams", "AkzoNobel", "Axalta Coating Systems", "RPM International"],
+      "note": "Sherwin-Williams es el mayor fabricante de pinturas y recubrimientos del mundo por ventas, superando a PPG según el ranking 2026 de la revista especializada Painting & Coating Industry (PCI), basado en ventas de recubrimientos de 2025 (PPG reportó 15,875 millones de dólares de ventas netas totales en 2025, cifra que incluye su negocio no-coatings residual). AkzoNobel y Axalta -dos competidores directos de PPG, sobre todo en refinish automotriz y recubrimientos protectivos- anunciaron una fusión de iguales en 2026, que de cerrarse crearía un competidor combinado de mayor tamaño. RPM International es un rival más pequeño y más enfocado en nichos (recubrimientos especiales, selladores, techos), con ventas de recubrimientos de aproximadamente 7,370 millones de dólares en su año fiscal más reciente reportado.",
+      "source_name": "Painting & Coating Industry (PCI) - ranking 2026 'Global Top 10 Paint and Coatings Companies', basado en ventas de 2025",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Refinish automotriz (repintado de vehículos tras choque o reparación)",
+      "rivals": ["Axalta Coating Systems", "AkzoNobel", "Sherwin-Williams"],
+      "note": "En refinish automotriz, PPG compite principalmente con Axalta (que tiene una posición históricamente fuerte en este nicho específico) y con AkzoNobel, sobre todo en Europa. Es relevante que, como condición para aprobar la fusión AkzoNobel-Axalta, la Comisión Europea exigió que AkzoNobel venda su negocio europeo de refinish automotriz -justo el segmento donde compite PPG Performance Coatings-, lo que sugiere que los reguladores europeos ya identificaron una concentración de mercado preocupante en este nicho específico entre estos pocos competidores.",
+      "source_name": "Comisión Europea - aprobación condicionada de la fusión AkzoNobel-Axalta (noviembre de 2026), cobertura especializada (SpecialChem, Bodyshop Business)",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Ventas netas totales de PPG, 2024 a 2025",
+        "finding": "Las ventas netas totales de PPG fueron prácticamente planas, de 15,845 millones de dólares en 2024 a 15,875 millones en 2025 (un cambio de aproximadamente 0.2%). El propio comunicado de resultados explica que esta cifra combina un crecimiento positivo de volumen (+1%), precio de venta (+1%) y tipo de cambio favorable (+1%), compensado por un efecto negativo de -3% por desinversiones (venta del negocio de pinturas arquitectónicas de EE.UU./Canadá y del negocio de sílices, ambas cerradas a finales de 2024).",
+        "figure_note": "15,845 millones de dólares (2024) a 15,875 millones de dólares (2025), +0.2% reportado; crecimiento orgánico subyacente de +2% antes del efecto de desinversiones.",
+        "source_document_date": "2026-01-27",
+        "source_accessed_at": "2026-12-15",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento divergente por segmento en 2025",
+        "finding": "El desempeño de los tres segmentos de PPG fue desigual en el año fiscal 2025: Performance Coatings (refinish automotriz, aerospace, protección industrial/marina) creció 5.3% en ventas netas, impulsado en parte por fortaleza en aerospace, mientras que Industrial Coatings cayó 2.4% y Global Architectural Coatings cayó 2.1%, ambos afectados por demanda industrial y de construcción más débil, especialmente en Europa.",
+        "figure_note": "Performance Coatings: 5,237 a 5,513 millones de dólares (+5.3%). Industrial Coatings: 6,687 a 6,524 millones de dólares (-2.4%). Global Architectural Coatings: 3,921 a 3,838 millones de dólares (-2.1%).",
+        "source_document_date": "2026-01-27",
+        "source_accessed_at": "2026-12-15",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Sherwin-Williams",
+      "evidence": "Sherwin-Williams es descrito de forma consistente por fuentes de la industria (PCI) como el mayor fabricante de pinturas y recubrimientos del mundo por ventas, superando a PPG en el ranking global más reciente disponible (basado en cifras de 2025). A diferencia de PPG -que vendió su negocio de pintura arquitectónica de consumo en EE.UU./Canadá en 2024-, Sherwin-Williams mantiene una red extensa de tiendas minoristas propias en Norteamérica como canal de distribución directo al consumidor y a contratistas, una diferencia estructural relevante entre ambos modelos de negocio.",
+      "caveat": "No se encontró en esta investigación una comparación cuantitativa verificada y actualizada de participación de mercado exacta entre PPG y Sherwin-Williams por segmento específico (por ejemplo, aerospace o refinish automotriz, donde PPG podría tener una posición relativamente más fuerte que en pintura arquitectónica).",
+      "source_name": "Painting & Coating Industry (PCI) - ranking 2026 'Global Top 10 Paint and Coatings Companies'",
+      "confidence": "media"
+    },
+    {
+      "rival": "AkzoNobel / Axalta (fusión pendiente)",
+      "evidence": "La fusión anunciada entre AkzoNobel y Axalta -aprobada de forma condicionada por la Comisión Europea a inicios de noviembre de 2026, con revisión en curso en el Reino Unido (fase 2 referida por la CMA) y en Estados Unidos- crearía, de cerrarse, un competidor combinado de mayor escala que PPG en varios de los mismos segmentos donde compite PPG (refinish automotriz, protección industrial). La condición impuesta por la Comisión Europea -que AkzoNobel venda su negocio europeo de refinish automotriz- es evidencia directa de que los reguladores ya consideran que la combinación generaría demasiada concentración en ese nicho específico frente a PPG y otros rivales.",
+      "caveat": "A la fecha de esta investigación (diciembre de 2026) no se confirmó si la fusión ya recibió aprobación final de EE.UU. y Reino Unido, ni si ya cerró; la información más reciente encontrada data de octubre-noviembre de 2026.",
+      "source_name": "Comisión Europea, autoridad de competencia del Reino Unido (CMA), cobertura especializada (SpecialChem, PYMNTS/CPI, Bodyshop Business) sobre la fusión AkzoNobel-Axalta",
+      "confidence": "alta"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Consolidación competitiva: dos de los principales rivales globales de PPG, AkzoNobel y Axalta, anunciaron una fusión de iguales (all-stock merger of equals), aprobada de forma condicionada por la Comisión Europea a inicios de noviembre de 2026 y aún bajo revisión en el Reino Unido (referida a fase 2 por la CMA) y en Estados Unidos a la fecha de esta investigación.",
+      "note": "Esta fusión reduciría el número de grandes competidores globales en recubrimientos de cuatro o cinco (Sherwin-Williams, PPG, AkzoNobel, Axalta, RPM) a potencialmente tres o cuatro, concentrando más participación de mercado en manos de un competidor combinado de mayor escala, particularmente en refinish automotriz y protección industrial, donde PPG compite directamente con ambas compañías por separado hoy.",
+      "evidence": "Aprobación condicionada de la Comisión Europea a la fusión AkzoNobel-Axalta (principios de noviembre de 2026), sujeta a que AkzoNobel venda su negocio europeo de refinish automotriz; decisión de fase 1 de la CMA del Reino Unido (11 de noviembre de 2026) señalando una posible reducción sustancial de la competencia; reportes de octubre de 2026 sobre la venta planeada de Axalta de su negocio de recubrimientos de madera en EE.UU. para facilitar la aprobación estadounidense.",
+      "what_it_means": "Si la fusión se cierra como está planeado -AkzoNobel apuntaba a inicios de 2027-, PPG enfrentaría un rival combinado con mayor escala de compra de materias primas y mayor presencia geográfica en al menos dos de sus tres segmentos, lo que podría presionar precios o requerir que PPG acelere sus propios programas de reducción de costos para mantener márgenes competitivos.",
+      "effect_on_company": "Hasta la fecha de esta investigación no se encontró una respuesta estratégica específica y ya anunciada por PPG a esta fusión; PPG continúa ejecutando su propio programa de reducción de costos estructurales y consolidación de manufactura en Europa, anunciado antes de que se conociera el desenlace regulatorio de la fusión AkzoNobel-Axalta.",
+      "is_prediction": false,
+      "source_name": "Comisión Europea, autoridad de competencia del Reino Unido (CMA), cobertura especializada (SpecialChem, Bodyshop Business, PYMNTS/CPI) sobre la fusión AkzoNobel-Axalta",
+      "confidence": "alta"
+    },
+    {
+      "change": "Demanda industrial y de construcción débil, concentrada especialmente en Europa, que afecta a toda la industria de recubrimientos industriales y arquitectónicos, no solo a PPG.",
+      "note": "PPG describe explícitamente la producción industrial global como 'blanda' (soft) y la demanda como 'mixta' según la región en su guía para 2026, con Europa identificada como la región más débil; esta misma dinámica macroeconómica -tasas de interés más altas sosteniendo una actividad de construcción más baja, y producción manufacturera débil en Europa- afecta de forma similar a competidores como AkzoNobel (que reportó una caída de ingresos de 5% en 2025) y Axalta (caída de 3% en 2025), según cobertura de la industria.",
+      "evidence": "Comentario del CEO de PPG, Tim Knavish, en el comunicado de resultados del 27 de enero de 2026, sobre que la demanda industrial en Europa y la producción industrial global 'seguirán siendo desafiantes' en 2026; cobertura de PCI (julio de 2026) reportando caídas de ingresos de 5% en AkzoNobel y 3% en Axalta durante 2025.",
+      "what_it_means": "Esta debilidad de demanda parece ser principalmente un fenómeno de ciclo macroeconómico que afecta a toda la industria de recubrimientos industriales y arquitectónicos en Europa, y no necesariamente un problema específico de ejecución de PPG frente a sus competidores -los principales rivales reportaron caídas similares o mayores en el mismo periodo-.",
+      "effect_on_company": "PPG respondió con un programa de reducción de costos estructurales (75 millones de dólares de ahorro en 2025, 50 millones adicionales esperados en 2026) y consolidación de manufactura en Europa, en lugar de depender de una recuperación de la demanda para proteger sus márgenes en el corto plazo.",
+      "is_prediction": false,
+      "source_name": "PPG Industries - comunicado de resultados 4T y año completo 2025 (27 de enero de 2026); Painting & Coating Industry (PCI), julio de 2026",
+      "confidence": "alta"
+    },
+    {
+      "change": "Posible mejora de la demanda industrial y de recubrimientos en la segunda mitad de 2026, según la propia guía de PPG.",
+      "note": "PPG guio un crecimiento de ventas orgánicas de 'plano a bajo un dígito' para la primera mitad de 2026, pero de 'alto un dígito' para la segunda mitad del año -una proyección hacia el futuro hecha por la propia compañía, no una observación confirmada sobre el pasado-.",
+      "evidence": "Sección de guía (outlook) del comunicado de resultados del cuarto trimestre y año completo 2025 de PPG (27 de enero de 2026): fases de crecimiento orgánico esperado de 'plano a bajo un dígito' en el primer semestre de 2026 y 'alto un dígito' en el segundo semestre.",
+      "what_it_means": "Si esta proyección se cumple, implicaría que PPG y potencialmente el resto de la industria de recubrimientos industriales verían una recuperación de demanda concentrada en la última parte de 2026, aunque esto depende de supuestos macroeconómicos (actividad económica global, tipos de cambio) que PPG mismo reconoce como inciertos.",
+      "effect_on_company": "Si la recuperación proyectada para la segunda mitad de 2026 no se materializa, PPG probablemente tendría que depender más de su propio programa de reducción de costos -en lugar de crecimiento de ventas- para cumplir con el rango bajo de su guía de utilidad por acción ajustada (7.70 a 8.10 dólares).",
+      "is_prediction": true,
+      "source_name": "PPG Industries - comunicado de resultados 4T y año completo 2025, sección de guía (outlook) para 2026 (27 de enero de 2026)",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si la fusión AkzoNobel-Axalta recibe aprobación final en Estados Unidos y Reino Unido y se cierra efectivamente a inicios de 2027, y cómo PPG ajusta su estrategia competitiva en refinish automotriz y recubrimientos protectivos frente a ese rival combinado.",
+    "Si la demanda industrial y de construcción en Europa muestra señales de recuperación en los próximos trimestres de 2026, como lo anticipa la propia guía de PPG para la segunda mitad del año.",
+    "El avance y los resultados concretos del programa de consolidación de manufactura en Europa y reducción de costos estructurales de PPG."
+  ]
+}

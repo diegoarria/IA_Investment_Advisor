@@ -1,0 +1,50 @@
+{
+  "ticker": "ALB",
+  "ceo": {
+    "name": "Kent Masters",
+    "role_explanation": "Es el presidente y director ejecutivo (CEO) de Albemarle, cargo que ocupa desde abril de 2020. Bajo su liderazgo, la compañía atravesó tanto el auge histórico del precio del litio en 2022-2023 como su caída posterior, que llevó a cargos por reestructuración y castigos de activos de aproximadamente 1,100-1,134 millones de dólares en 2024 y a un programa de reducción de costos que superó los 450 millones de dólares en ahorros en 2025. Es importante notar un cambio de liderazgo ya anunciado y en proceso: el 3 de septiembre de 2026, Albemarle anunció que Ragnar 'Rag' Udd -actualmente director comercial (chief commercial officer) de BHP, la minera diversificada australiana, con más de 25 años de experiencia en negocios de recursos globales- se convertirá en presidente y CEO de Albemarle a partir del 1 de febrero de 2027, y que Kent Masters pasará entonces al rol de presidente ejecutivo (executive chairman) de la junta directiva. A la fecha de esta investigación (15 de diciembre de 2026), Kent Masters sigue siendo el CEO en funciones; Ragnar Udd todavía no ha asumido el cargo.",
+    "since": "2020-04-01",
+    "source_name": "Albemarle Corporation - comunicado oficial de plan de sucesión de CEO, 3 de septiembre de 2026: https://s201.q4cdn.com/960975307/files/content_files/albemarle-announces-ceo-succession-plan-press-release-2026-09-03.pdf",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año fiscal terminado el 31 de diciembre de 2025)",
+    "source_name": "Albemarle Corporation - comunicado de resultados del cuarto trimestre y año completo 2025, publicado el 12 de febrero de 2026; Form 10-K año fiscal 2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/915913/000091591326000018/alb-20251231.htm",
+    "note": "Durante la caída del precio del litio, la prioridad de asignación de capital de Albemarle cambió claramente hacia preservar liquidez y reducir deuda, en lugar de crecer agresivamente o devolver grandes montos a los accionistas. La compañía redujo su inversión de capital (capex) a 590 millones de dólares en el año fiscal 2025, 1,100 millones de dólares menos que el año anterior, y logró generar un flujo de caja libre de 692 millones de dólares. También ejecutó un programa de reducción de costos y mejora de productividad que alcanzó aproximadamente 450 millones de dólares en ahorros, superando su meta inicial de 300 a 400 millones de dólares. En marzo de 2024, para fortalecer su balance ante la caída de precios, Albemarle completó una oferta pública de 2,300 millones de dólares en acciones preferentes convertibles obligatorias. Más recientemente, la compañía vendió una participación mayoritaria (51%) en su negocio de catalizadores Ketjen a KPS Capital Partners (cerrada el 2 de marzo de 2026) y su participación de 50% en la empresa conjunta Eurecat a Axens SA (cerrada en enero de 2026), generando en conjunto aproximadamente 670 millones de dólares en ingresos antes de impuestos, que la compañía ha indicado que usará principalmente para reducir deuda. Al cierre del año fiscal 2025, la deuda total era de aproximadamente 3,200 millones de dólares, con una razón de deuda neta a EBITDA ajustado de aproximadamente 2.0 veces y liquidez total de aproximadamente 3,200 millones de dólares."
+  },
+  "decisions": [
+    {
+      "decision": "Suspensión de la construcción de ciertos proyectos de expansión de litio y cambios en la estructura operativa durante 2024, que generaron cargos por reestructuración y castigos de activos de aproximadamente 1,100-1,134 millones de dólares ese año.",
+      "outcome": "La compañía registró una pérdida neta de aproximadamente 1,200 millones de dólares en el año fiscal 2024; en 2025 logró estabilizar parcialmente su generación de caja (flujo de caja libre de 692 millones de dólares) mediante menor inversión de capital y ahorros de costos, aunque las ventas netas totales siguieron cayendo (de 5,380 millones de dólares en 2024 a 5,143 millones en 2025) por el precio más bajo del litio.",
+      "uncertainty": "No se verificó en esta investigación cuáles proyectos específicos de expansión fueron suspendidos ni si alguno se reanudó posteriormente.",
+      "source_name": "Albemarle Corporation - comunicado de resultados del cuarto trimestre y año completo 2024, publicado el 12 de febrero de 2025"
+    },
+    {
+      "decision": "Emisión de 2,300 millones de dólares en acciones preferentes convertibles obligatorias en marzo de 2024 para fortalecer el balance y financiar inversiones de crecimiento en medio de la caída del precio del litio.",
+      "outcome": "Esta decisión proveyó liquidez adicional durante el periodo de precios bajos, pero introduce dilución potencial para los accionistas comunes cuando esas acciones se conviertan (según reportes, alrededor de 2027); no se verificó en esta investigación el porcentaje exacto de dilución esperado.",
+      "uncertainty": "No se confirmó con una fuente primaria la fecha exacta de conversión obligatoria ni los términos completos de conversión de estas acciones preferentes.",
+      "source_name": "Albemarle Corporation - comunicado de resultados del primer trimestre 2024, sobre la finalización de la oferta de acciones preferentes convertibles obligatorias el 8 de marzo de 2024"
+    },
+    {
+      "decision": "Venta de una participación mayoritaria (51%) en el negocio de catalizadores Ketjen a KPS Capital Partners (cerrada el 2 de marzo de 2026) y de la participación de 50% en la empresa conjunta Eurecat a Axens SA (cerrada en enero de 2026), reteniendo aproximadamente 49% de Ketjen y el 100% de su unidad de soluciones de catálisis de desempeño.",
+      "outcome": "Estas transacciones generaron en conjunto aproximadamente 670 millones de dólares en ingresos antes de impuestos, que la compañía destinó principalmente a reducir deuda; esto simplifica el portafolio de Albemarle para concentrarse más en litio (Energy Storage) y bromo (Specialties), aunque reduce la diversificación de ingresos fuera del ciclo del litio.",
+      "uncertainty": "No se verificó en esta investigación el efecto contable exacto (ganancia o pérdida reportada) de estas transacciones en los estados financieros de Albemarle más allá de los 670 millones de dólares en ingresos combinados reportados.",
+      "source_name": "Albemarle Corporation - comunicado de finalización de la venta de la participación mayoritaria en Ketjen a KPS Capital Partners, marzo de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Kent Masters ha sido CEO desde abril de 2020, por lo que su compensación como CEO sí está reportada en circulares de poder (DEF 14A / proxy statement) anteriores de Albemarle; esta investigación no profundizó en la estructura exacta de su compensación para el año fiscal 2025 (salario, premios en acciones, incentivos), ya que el foco de esta ficha es la transición de liderazgo y el desempeño operativo reciente — el Proxy Statement 2026 de Albemarle contiene esa información y debería consultarse directamente para cifras exactas. Los términos de compensación de Ragnar Udd como CEO entrante, en cambio, sí están públicamente disponibles: el propio comunicado/Form 8-K del 3 de septiembre de 2026 que anuncia su nombramiento revela un salario base anual de 1,300,000 dólares, un bono objetivo de 135% del salario base (máximo 200% del objetivo), un bono de firma en efectivo de 1,400,000 dólares, un otorgamiento de acciones de compensación ('make-whole') por 11,000,000 de dólares, y otorgamientos anuales de acciones para 2027 por 7,500,000 dólares. Estas cifras son los términos contractuales de su nombramiento, no un pago ya realizado ni una compensación reportada en una Tabla Resumen de Compensación (Summary Compensation Table) de una circular de poder -esa tabla, que es la fuente estándar para comparar compensación año a año, aún no existe para Udd porque todavía no asume el cargo (1 de febrero de 2027)-.",
+    "compensation_verified": true,
+    "compensation_period": "Ragnar Udd: términos de nombramiento como CEO entrante, revelados en el Form 8-K del 3 de septiembre de 2026 (salario base, bono objetivo, bono de firma y otorgamientos de acciones) — todavía no una Tabla Resumen de Compensación de un proxy, ya que no asume el cargo hasta el 2027-02-01. Kent Masters (año fiscal 2025): no verificado en esta investigación.",
+    "source_name": "Albemarle Corporation - Form 8-K y comunicado oficial de plan de sucesión de CEO, 3 de septiembre de 2026: https://s201.q4cdn.com/960975307/files/content_files/albemarle-announces-ceo-succession-plan-press-release-2026-09-03.pdf",
+    "source_document_date": "2026-09-03",
+    "source_accessed_at": "2026-12-15"
+  },
+  "watch": [
+    "La transición efectiva de CEO de Kent Masters a Ragnar Udd el 1 de febrero de 2027, y cualquier cambio de estrategia o de equipo ejecutivo que anuncie Udd al asumir el cargo.",
+    "Si el precio del litio se recupera, se mantiene bajo o sigue cayendo en los próximos trimestres, dado que es el factor más determinante de los resultados financieros de Albemarle y está fuera del control directo de la compañía.",
+    "Si Albemarle necesita reducir aún más su inversión de capital, vender más activos, o emitir deuda o capital adicional si el entorno de precios bajos del litio se extiende.",
+    "Los términos de conversión de las acciones preferentes convertibles obligatorias emitidas en 2024 (reportadas con conversión esperada alrededor de 2027) y su efecto de dilución sobre accionistas comunes.",
+    "La próxima circular de poder (DEF 14A) de Albemarle, que debería incluir la primera Tabla Resumen de Compensación real de Ragnar Udd como CEO (los términos contractuales ya conocidos vía el 8-K de septiembre de 2026 no son lo mismo que la compensación efectivamente reportada año a año)."
+  ]
+}

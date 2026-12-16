@@ -1,0 +1,50 @@
+{
+  "ticker": "SHW",
+  "ceo": {
+    "name": "Heidi G. Petz",
+    "role_explanation": "Es presidenta y directora ejecutiva (CEO) de Sherwin-Williams desde el 1 de enero de 2024, y desde enero de 2025 también ocupa el cargo de presidenta de la junta directiva (Chair of the Board). Antes de ser CEO, Petz tuvo distintos roles de liderazgo dentro de la compañía, incluyendo la dirección del segmento Consumer Brands Group. Es descrita por la propia compañía como la décima CEO en los 160 años de historia de Sherwin-Williams. Un cambio de liderazgo relacionado pero distinto: Benjamin E. Meisenzahl asumió el cargo de director financiero (CFO) el 1 de enero de 2026, sustituyendo al CFO anterior; este es un cambio de CFO, no de CEO.",
+    "since": "2024-01-01",
+    "source_name": "Sherwin-Williams Corporate - página oficial de liderazgo de Heidi G. Petz: https://corporate.sherwin-williams.com/our-company/leadership/heidi-g-petz.html ; y Painting & Coating Industry (PCI) Magazine, cobertura de la elección de Petz como CEO",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año fiscal terminado el 31 de diciembre de 2025) y tercer trimestre de 2026",
+    "source_name": "The Sherwin-Williams Company - Reporte Anual 2025 y comunicado de resultados del tercer trimestre de 2026 (Form 8-K, SEC EDGAR): https://s2.q4cdn.com/918177852/files/doc_financials/2025/ar/SHW_2025-Annual-Report_WEBSITE-FINAL.pdf y https://www.sec.gov/Archives/edgar/data/0000089800/000008980026000054/shwearningsrelease3q2026.htm",
+    "note": "Bajo el liderazgo de Heidi Petz, Sherwin-Williams ha seguido devolviendo una parte significativa de su efectivo a los accionistas mientras también financia adquisiciones. En 2025 la compañía devolvió 2,446 millones de dólares a accionistas entre dividendos y recompras de acciones, y cerró el año con una deuda total de 10,871 millones de dólares (razón de deuda neta a EBITDA de 2.4 veces). En octubre de 2025 la compañía completó la adquisición de Suvinil, una marca de pintura brasileña, que contribuyó 164.5 millones de dólares (5.3 puntos porcentuales) al crecimiento de ventas de Consumer Brands Group en 2025, aunque diluyó el margen de utilidad de ese segmento. En los primeros nueve meses de 2026, la compañía recompró 7.1 millones de acciones propias (con autorización para 22.5 millones de acciones adicionales) y devolvió 2,980 millones de dólares a accionistas entre dividendos (588.9 millones) y recompras, mientras el gasto en intereses trimestral subió de 117.2 a 139.3 millones de dólares interanual, reflejando un costo de financiamiento creciente.",
+    "source_document_date": "2026-10-27"
+  },
+  "decisions": [
+    {
+      "decision": "Adquisición de Suvinil, marca líder de pintura en Brasil, completada en octubre de 2025 como parte de la estrategia de expansión internacional de Consumer Brands Group.",
+      "outcome": "Suvinil contribuyó 164.5 millones de dólares (5.3 puntos porcentuales) al crecimiento de ventas de Consumer Brands Group en 2025, pero también diluyó el margen de utilidad del segmento -190 puntos base menos en el cuarto trimestre de 2025-, y en el tercer trimestre de 2026 siguió impulsando el crecimiento de ventas (Consumer Brands Group +21.7% interanual) mientras la utilidad de ese mismo segmento cayó 7.1%.",
+      "uncertainty": "No se verificó en esta investigación el precio de compra exacto pagado por Suvinil ni el plazo esperado por la compañía para que la adquisición deje de diluir márgenes.",
+      "source_name": "The Sherwin-Williams Company - Form 10-K año fiscal 2025 y comunicado de resultados del tercer trimestre de 2026 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm"
+    },
+    {
+      "decision": "Nombramiento de Benjamin E. Meisenzahl como director financiero (CFO), efectivo el 1 de enero de 2026, sustituyendo al CFO anterior de la compañía.",
+      "outcome": "Demasiado reciente para evaluar resultados atribuibles específicamente a la gestión financiera del nuevo CFO; el cambio ocurrió apenas unas semanas antes de la fecha de esta investigación (2026-12-15).",
+      "uncertainty": "No se ha verificado ningún cambio de estrategia financiera específico todavía atribuible a Meisenzahl más allá del propio nombramiento.",
+      "source_name": "Sherwin-Williams - comunicado de prensa: 'Sherwin-Williams Board of Directors Elects Benjamin E. Meisenzahl as CFO Effective January 1, 2026', vía investors.sherwin-williams.com: https://investors.sherwin-williams.com/press-releases/press-release-details/2025/Sherwin-Williams-Board-of-Directors-Elects-Benjamin-E--Meisenzahl-as-CFO-Effective-January-1-2026/default.aspx"
+    },
+    {
+      "decision": "Continuar devolviendo capital a accionistas (dividendos y recompras de acciones) incluso en un año (2025) en el que la utilidad antes de impuestos de dos de los tres segmentos de la compañía (Consumer Brands Group y Performance Coatings Group) cayó frente al año anterior.",
+      "outcome": "La compañía devolvió 2,446 millones de dólares a accionistas en 2025 pese a la caída de utilidad en esos dos segmentos, lo que sugiere que la dirección prioriza mantener un patrón constante de retorno de capital incluso ante presión de márgenes en partes del negocio; esta es una interpretación basada en las cifras reportadas, no una declaración textual de la compañía sobre su razonamiento interno.",
+      "uncertainty": "No se verificó en esta investigación si existe una meta explícita de nivel de apalancamiento o de payout ratio que guíe estas decisiones, más allá de lo que se infiere de las cifras reportadas.",
+      "source_name": "The Sherwin-Williams Company - Reporte Anual 2025 (SEC EDGAR / Investor Relations): https://s2.q4cdn.com/918177852/files/doc_financials/2025/ar/SHW_2025-Annual-Report_WEBSITE-FINAL.pdf"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Según cobertura secundaria de la circular de poder (DEF 14A) de Sherwin-Williams presentada el 27 de febrero de 2026 -que cubre la compensación del año fiscal 2025-, la compensación total de Heidi Petz como CEO habría sido de aproximadamente 14.9 millones de dólares, compuesta por un salario base de 1,373,077 dólares, premios en acciones de 6,456,207 dólares, premios en opciones de 4,253,859 dólares, compensación de incentivo no basada en acciones de 2,390,000 dólares y otra compensación de 441,174 dólares; esto representaría un aumento de 14.8% frente al año anterior. Esta cifra NO se verificó directamente contra el texto de la Tabla Resumen de Compensación (Summary Compensation Table) dentro del documento DEF 14A -solo se confirmaron la portada y el índice del documento en esta investigación-, por lo que se marca con confianza media y debe tratarse como dato a confirmar, no como un hecho verificado de fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "año fiscal 2025, según cobertura secundaria de la circular de poder (DEF 14A) presentada el 27 de febrero de 2026",
+    "source_name": "Cobertura secundaria (agregador de datos de compensación ejecutiva) de la circular de poder DEF 14A de Sherwin-Williams, presentada el 27 de febrero de 2026, vía SEC EDGAR (CIK 0000089800)",
+    "source_document_date": "2026-02-27",
+    "source_accessed_at": "2026-12-15"
+  },
+  "watch": [
+    "Verificar directamente en el texto de la Tabla Resumen de Compensación del DEF 14A 2026 la cifra exacta de compensación de Heidi Petz como CEO, ya que esta investigación solo confirmó esa cifra a través de cobertura secundaria.",
+    "Si Benjamin Meisenzahl, como nuevo CFO desde el 1 de enero de 2026, mantiene el mismo ritmo de devolución de capital a accionistas y el mismo apetito por adquisiciones internacionales (como Suvinil) que se observó en 2025.",
+    "Si la dilución de margen causada por la adquisición de Suvinil en Consumer Brands Group se revierte en los próximos trimestres, como suele ocurrir tras el periodo de integración de una adquisición.",
+    "El desenlace de los litigios de pigmento de plomo y pintura a base de plomo, dado que la compañía no ha acumulado ningún monto para ellos y un fallo adverso podría afectar materialmente los resultados futuros."
+  ]
+}

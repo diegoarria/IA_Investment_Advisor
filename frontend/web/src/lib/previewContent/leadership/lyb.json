@@ -1,0 +1,56 @@
+{
+  "ticker": "LYB",
+  "ceo": {
+    "name": "Peter Vanacker",
+    "role_explanation": "Es el director ejecutivo (CEO) de LyondellBasell, el puesto de mayor responsabilidad operativa de la compañía. Asumió el cargo el 23 de mayo de 2022. Antes de unirse a LyondellBasell, fue presidente y CEO de Neste, la petrolera y refinadora finlandesa, desde 2018. Previamente dirigió CABB Group GmbH (fabricante de químicos finos) y Treofan Group (fabricante de películas de polipropileno), y antes de eso ocupó distintos cargos en Bayer AG. LyondellBasell anunció su nombramiento en diciembre de 2021, con Kenneth Lane como CEO interino tras el retiro de Bhavesh Patel.",
+    "since": "2022-05-23",
+    "source_name": "LyondellBasell - comunicado oficial 'Peter Vanacker to Assume Role as LyondellBasell CEO on May 23': https://www.lyondellbasell.com/en/news-events/corporate--financial-news/peter-vanacker-to-assume-role-as-lyondellbasell-ceo-on-may-23/",
+    "confidence": "alta"
+  },
+  "cfo": {
+    "name": "Agustin Izquierdo",
+    "role_explanation": "Es el vicepresidente ejecutivo y director financiero (EVP & CFO) de LyondellBasell desde el 1 de marzo de 2025. Antes de este cargo era vicepresidente senior del negocio de Olefinas y Poliolefinas - Américas y Refinación de la compañía. Sucedió a Michael McMurray, quien se retiró de ese cargo. LyondellBasell anunció esta sucesión planeada en noviembre de 2024.",
+    "since": "2025-03-01",
+    "source_name": "LyondellBasell - comunicado 'LyondellBasell Announces Plans for CFO Retirement and Successor Appointment': https://www.lyondellbasell.com/en/who-we-are/updates-events/corporate--financial-news/lyondellbasell-announces-plans-for-cfo-retirement-and-successor-appointment/",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año terminado el 31 de diciembre de 2025)",
+    "source_name": "LyondellBasell - comunicado 'LyondellBasell recalibrates quarterly dividend' (GlobeNewswire): https://www.globenewswire.com/news-release/2026/02/20/3241814/0/en/lyondellbasell-recalibrates-quarterly-dividend.html",
+    "note": "Frente a un año de pérdida neta (738 millones de dólares en 2025) y un EBITDA que cayó de 3,460 a 1,126 millones de dólares, la administración de LyondellBasell priorizó proteger el balance de grado de inversión por encima de mantener el nivel previo de dividendo: el 20 de febrero de 2026 anunció un recorte de 50% en el dividendo trimestral, de 1.37 a 0.69 dólares por acción, manteniendo su meta declarada de devolver 70% del flujo de caja libre a los accionistas 'a lo largo del ciclo' y no solo en los años buenos. En paralelo, la compañía invirtió 1,878 millones de dólares en gasto de capital (capex) durante 2025 y siguió adelante con dos grandes desinversiones de activos no esenciales o de bajo margen: la venta del sitio de su exrefinería de Houston a una subsidiaria de Valero (aproximadamente 320.5-321 millones de dólares) y el acuerdo de junio de 2025 para vender cuatro plantas europeas de olefinas y polipropileno a la firma alemana AEQUITA, con LyondellBasell aportando 265 de 275 millones de euros de financiamiento de transición para esa venta. Al cierre de 2025, la compañía mantenía 3,443 millones de dólares en efectivo frente a una deuda total de aproximadamente 12,938 millones de dólares."
+  },
+  "decisions": [
+    {
+      "decision": "Recorte de 50% del dividendo trimestral, de 1.37 a 0.69 dólares por acción, anunciado el 20 de febrero de 2026 bajo el liderazgo de Peter Vanacker.",
+      "outcome": "Demasiado reciente (anunciado hace menos de un año respecto a esta investigación) para evaluar si el recorte efectivamente protegió la calificación crediticia de grado de inversión de la compañía o si fue suficiente dado que las condiciones de la industria, según S&P, podrían persistir hasta 2027.",
+      "uncertainty": "No se verificó en esta investigación si hubo una acción de calificación crediticia posterior al recorte de dividendo (por ejemplo, una mejora de perspectiva de Moody's o S&P) que confirme que la medida logró su objetivo declarado.",
+      "source_name": "LyondellBasell - comunicado 'LyondellBasell recalibrates quarterly dividend' (GlobeNewswire): https://www.globenewswire.com/news-release/2026/02/20/3241814/0/en/lyondellbasell-recalibrates-quarterly-dividend.html"
+    },
+    {
+      "decision": "Cese de operaciones en la refinería de Houston en febrero de 2025 y posterior venta del sitio a una subsidiaria de Valero por aproximadamente 320.5-321 millones de dólares, completada en 2026.",
+      "outcome": "El negocio de Refinación pasó a reportarse como operación discontinua, lo que simplifica el perfil de negocio de la compañía hacia la petroquímica pura, pero también implicó despidos (reportados entre 345 y 400 empleados según distintas fuentes periodísticas) y la salida de un activo que había operado en el Canal de Navegación de Houston desde 1918.",
+      "uncertainty": "Las fuentes periodísticas consultadas no coinciden en el número exacto de empleados afectados por el cierre (345 según un reporte, hasta 400 según otro), por lo que no se incluye una cifra única verificada.",
+      "source_name": "LyondellBasell Industries N.V. - Form 10-Q (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/0001489393/000148939326000070/lyb-20260930.htm"
+    },
+    {
+      "decision": "Acuerdo firmado el 5 de junio de 2025 con la firma de inversión alemana AEQUITA para vender cuatro plantas europeas de olefinas y polipropileno (Berre en Francia, Münchsmünster en Alemania, Carrington en Reino Unido y Tarragona en España), parte de una revisión estratégica de activos europeos anunciada en mayo de 2024.",
+      "outcome": "LyondellBasell espera reducir su capex anual en aproximadamente 110 millones de euros y sus costos fijos anuales en aproximadamente 400 millones de euros una vez cerrada la transacción, concentrando su huella europea en sitios que la compañía considera económicamente más sostenibles (principalmente en Wesseling, Alemania; plantas de polipropileno en Italia; y capacidad de óxido de propileno en Francia y los Países Bajos).",
+      "uncertainty": "Esta investigación no confirmó, a la fecha de hoy (2026-12-15), si el cierre de esta venta ya se completó; la información disponible data de mediados de 2025 con una fecha de cierre esperada (no confirmada) para la primera mitad de 2026, sujeta a procesos de consulta con representantes de los trabajadores y condiciones regulatorias.",
+      "source_name": "LyondellBasell - comunicado sobre acuerdo con AEQUITA (Form 8-K, SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1489393/000148939325000033/exhibit991_europeanassetsa.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se encontró en esta investigación una circular de poder (DEF 14A) reciente con el desglose completo de la compensación de Peter Vanacker como CEO para el año fiscal 2025, por lo que NO se incluye ninguna cifra de compensación específica en esta ficha para evitar presentar un dato no verificado. Lo que sí se verificó es el compromiso declarado de la compañía de devolver 70% del flujo de caja libre a los accionistas 'a lo largo del ciclo' (no solo en años de ganancias altas), un marco de asignación de capital que se mantuvo incluso después del recorte de dividendo de febrero de 2026, lo cual es consistente con priorizar la disciplina de balance sobre el monto nominal del dividendo en un periodo de pérdidas.",
+    "compensation_verified": false,
+    "compensation_period": "no disponible en esta investigación — requiere revisar la circular de poder (DEF 14A) más reciente de LyondellBasell en SEC EDGAR (CIK 0001489393) para confirmar con una fuente primaria la compensación de Peter Vanacker y Agustin Izquierdo",
+    "source_name": "No se identificó una fuente primaria verificada de compensación ejecutiva en esta investigación; se recomienda consultar directamente la circular de poder (DEF 14A) de LyondellBasell en SEC EDGAR",
+    "source_document_date": "2026-12-15",
+    "source_accessed_at": "2026-12-15"
+  },
+  "watch": [
+    "La próxima circular de poder (DEF 14A) de LyondellBasell en SEC EDGAR, para confirmar con una fuente primaria la compensación real de Peter Vanacker y Agustin Izquierdo.",
+    "Si el acuerdo de venta de las cuatro plantas europeas a AEQUITA efectivamente cierra en la primera mitad de 2026 y si las reducciones de costo esperadas se materializan en los reportes posteriores.",
+    "Si Moody's, S&P o Fitch ajustan la calificación crediticia de LyondellBasell en 2026-2027, como indicador de si el recorte de dividendo logró el objetivo declarado de proteger el grado de inversión.",
+    "Si Peter Vanacker y Agustin Izquierdo mantienen el mismo ritmo de desinversión de activos no esenciales (refinación, ciertos activos europeos) o si la estrategia de portafolio cambia una vez que el ciclo petroquímico se recupere."
+  ]
+}

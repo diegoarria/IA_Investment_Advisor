@@ -1,0 +1,94 @@
+{
+  "ticker": "NUE",
+  "competitors": [
+    {
+      "segment": "Acero producido en horno de arco eléctrico (EAF) / mini-mills",
+      "rivals": ["Steel Dynamics", "Commercial Metals Company"],
+      "note": "Steel Dynamics es descrito por analistas como el competidor más directo de Nucor en el modelo de horno de arco eléctrico (EAF), que recicla chatarra en lugar de fundir mineral de hierro; una fuente lo describe como un modelo 100% EAF, lo que le da flexibilidad operativa comparable a la de Nucor frente a productores integrados tradicionales. Commercial Metals Company también compite en acero de refuerzo y productos relacionados. No se verificó en esta investigación una cifra exacta y consistente de participación de mercado de Steel Dynamics frente a Nucor en fuentes primarias (10-K); una fuente secundaria menciona aproximadamente 10% de participación de mercado de EE.UU. para Steel Dynamics frente a una cifra similar sin verificar para Nucor, por lo que se marca con confianza media.",
+      "source_name": "Cobertura secundaria de análisis competitivo (pestel-analysis.com, financialcontent.com) sobre el panorama competitivo de Nucor y Steel Dynamics",
+      "confidence": "media"
+    },
+    {
+      "segment": "Acero integrado (altos hornos) y acero plano para sector automotriz/industrial",
+      "rivals": ["Cleveland-Cliffs", "U.S. Steel (ahora propiedad de Nippon Steel)"],
+      "note": "Cleveland-Cliffs es un rival enfocado en gran medida en el sector automotriz y en productos de acero de valor agregado, con relaciones directas de suministro con fabricantes de autos. U.S. Steel, que opera tanto plantas integradas tradicionales como algunas instalaciones de mini-mill, fue adquirida por la japonesa Nippon Steel en una transacción de 14,900 millones de dólares que cerró el 18 de junio de 2025, con un compromiso de inversión de aproximadamente 11,000 millones de dólares hasta 2028 y un 'golden share' que le da al gobierno de EE.UU. poder de veto sobre ciertas decisiones corporativas (cierre de plantas, cambio de sede, nombre). Esto convierte a U.S. Steel en un competidor con más capital disponible para invertir en nueva capacidad que antes de la adquisición.",
+      "source_name": "S&P Global y Al Jazeera, cobertura del cierre de la adquisición de U.S. Steel por Nippon Steel, junio de 2025: https://www.spglobal.com/energy/en/news-research/latest-news/metals/062625-in-rare-deal-for-us-government-owns-a-piece-of-us-steel",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Acero importado (competencia internacional)",
+      "rivals": ["Productores de acero de China y otros exportadores internacionales"],
+      "note": "China y otros países exportadores de acero compiten con la producción doméstica estadounidense principalmente por precio, en un contexto de sobrecapacidad global de producción de acero que el propio CEO de Nucor, Leon Topalian, señaló como una presión estructural persistente en su testimonio ante el Congreso de EE.UU. en junio de 2026. Esta competencia se ha visto limitada en el mercado de EE.UU. por los aranceles de la Sección 232 (50% para acero, 25% para productos derivados), que según el testimonio de Topalian redujeron la participación de mercado de las importaciones en más de 30% desde la reinstalación completa del programa en 2025.",
+      "source_name": "Testimonio de Leon Topalian ante el Comité de Acero del Congreso de EE.UU., 24 de junio de 2026: https://mrvan.house.gov/sites/evo-subsites/mrvan.house.gov/files/evo-media-document/topalian_state-of-the-steel-testimony_6-24-26.pdf",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ventas netas combinadas de Nucor",
+        "finding": "Las ventas netas combinadas de los tres segmentos de Nucor crecieron a 32,494 millones de dólares en 2025, un aumento de aproximadamente 6% frente a 2024, impulsado principalmente por mayores precios del acero en el mercado doméstico de EE.UU., sostenidos en parte por los aranceles de la Sección 232.",
+        "figure_note": "32,494 millones de dólares en 2025, +6% frente a 2024.",
+        "source_document_date": "2026-02-01",
+        "source_accessed_at": "2026-12-15",
+        "confidence": "alta"
+      },
+      {
+        "label": "Aceleración de utilidades en 2026",
+        "finding": "La utilidad neta atribuible a los accionistas de Nucor más que se duplicó en el tercer trimestre de 2026 frente al mismo periodo de 2025 (1,320 millones de dólares frente a 607 millones de dólares), impulsada por precios del acero más altos; esto confirma que, incluso con una industria estructuralmente cíclica, el entorno de precios protegido por aranceles ha beneficiado directamente los resultados de Nucor en 2026.",
+        "figure_note": "607 millones de dólares (T3 2025) a 1,320 millones de dólares (T3 2026).",
+        "source_document_date": "2026-10-26",
+        "source_accessed_at": "2026-12-15",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Steel Dynamics",
+      "evidence": "Ambas compañías operan principalmente con el modelo de horno de arco eléctrico (EAF) basado en chatarra reciclada, a diferencia de productores integrados tradicionales. Nucor es considerablemente más grande por ingresos (32,494 millones de dólares en ventas netas en 2025) y está más diversificado hacia productos de acero fabricados (segmento 'steel products') y materias primas propias (chatarra, hierro de reducción directa) a través de The David J. Joseph Company, mientras que Steel Dynamics tiene un modelo más enfocado en acero plano y productos de acero reciclado. No se encontró en esta investigación una comparación directa y verificada de participación de mercado exacta entre ambas compañías para 2025-2026.",
+      "caveat": "Esta es una observación direccional sobre los modelos de negocio y el tamaño relativo, no una comparación cuantitativa verificada de participación de mercado o rentabilidad entre Nucor y Steel Dynamics en este periodo específico.",
+      "source_name": "Nucor Corporation - Form 10-K año fiscal 2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/73309/000119312526071575/nue-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "rival": "U.S. Steel (Nippon Steel)",
+      "evidence": "Nucor mantiene un modelo de horno de arco eléctrico basado en chatarra, con integración vertical hacia su propio reciclaje de chatarra, mientras que U.S. Steel combina plantas integradas tradicionales con algunas instalaciones de mini-mill, y ahora cuenta con el respaldo de capital de Nippon Steel tras la adquisición de 14,900 millones de dólares cerrada en junio de 2025 y un compromiso de inversión de aproximadamente 11,000 millones de dólares hasta 2028. No se verificó en esta investigación el efecto cuantitativo específico de esta nueva inversión sobre la posición competitiva relativa de Nucor.",
+      "caveat": "La comparación es direccional y basada en cobertura periodística sobre la transacción, no en una métrica de participación de mercado verificada en una fuente primaria para el periodo 2025-2026.",
+      "source_name": "S&P Global, cobertura del cierre de la adquisición de U.S. Steel por Nippon Steel, junio de 2025: https://www.spglobal.com/energy/en/news-research/latest-news/metals/062625-in-rare-deal-for-us-government-owns-a-piece-of-us-steel",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Los aranceles de la Sección 232 sobre acero, aluminio y cobre se fortalecieron mediante una proclamación presidencial del 2 de abril de 2026, que fijó una tarifa plana de 50% para productos hechos enteramente o casi enteramente de acero, aluminio o cobre, y de 25% para productos derivados hechos sustancialmente de estos metales; productos fabricados en el extranjero pero enteramente con acero, aluminio y cobre estadounidenses reciben una tarifa reducida de 10%.",
+      "what_it_means": "Toda la industria siderúrgica estadounidense -no solo Nucor- se beneficia de una reducción sostenida de la competencia de acero importado más barato, lo cual ha ayudado a sostener precios domésticos más altos desde la reinstalación completa del programa en 2025.",
+      "effect_on_company": "Según el testimonio de Leon Topalian ante el Congreso de EE.UU. (24 de junio de 2026), la participación de mercado de las importaciones de acero cayó más de 30% desde la reinstalación completa de la Sección 232 en 2025, y Nucor reportó un salto en utilidades en 2026 (utilidad neta del tercer trimestre más que duplicada frente al mismo periodo de 2025) que coincide con este entorno de precios más altos, aunque no se cuantificó en esta investigación qué parte exacta de ese salto se debe específicamente a los aranceles frente a otros factores de demanda.",
+      "is_prediction": false,
+      "source_name": "Casa Blanca - Fact Sheet sobre aranceles de acero, aluminio y cobre, abril 2026: https://www.whitehouse.gov/fact-sheets/2026/04/fact-sheet-president-donald-j-trump-strengthens-tariffs-on-steel-aluminum-and-copper/",
+      "confidence": "alta"
+    },
+    {
+      "change": "La consolidación de la industria siderúrgica estadounidense avanzó con la adquisición de U.S. Steel por la japonesa Nippon Steel, cerrada el 18 de junio de 2025 por 14,900 millones de dólares, bajo un acuerdo de seguridad nacional que incluye un 'golden share' del gobierno de EE.UU. con poder de veto sobre decisiones como cierre de plantas, traslado de sede o cambio de nombre.",
+      "what_it_means": "Un competidor directo de Nucor pasó a estar respaldado por el capital y la tecnología de uno de los mayores productores de acero del mundo, en una transacción que además estableció un precedente inusual de involucramiento directo del gobierno de EE.UU. en una empresa siderúrgica privada mediante una acción especial.",
+      "effect_on_company": "Nippon Steel se comprometió a invertir aproximadamente 11,000 millones de dólares en U.S. Steel hasta 2028, lo cual podría traducirse en nueva capacidad de producción que compita con las plantas de Nucor; no se cuantificó en esta investigación el efecto específico sobre los precios o la cuota de mercado de Nucor hasta la fecha de este análisis.",
+      "is_prediction": true,
+      "source_name": "S&P Global y Al Jazeera, cobertura del cierre de la adquisición de U.S. Steel por Nippon Steel, junio de 2025: https://www.spglobal.com/energy/en/news-research/latest-news/metals/062625-in-rare-deal-for-us-government-owns-a-piece-of-us-steel",
+      "confidence": "media"
+    },
+    {
+      "change": "Nucor anunció el 15 de diciembre de 2026 una transición planificada de CEO: Stephen D. Laxton sucederá a Leon Topalian el 1 de mayo de 2027, en lo que la compañía describe como la culminación de un proceso de planeación de sucesión de varios años dentro de la industria siderúrgica estadounidense, donde varios competidores (incluyendo U.S. Steel bajo Nippon Steel) también han pasado por cambios de liderazgo o de estructura de propiedad recientemente.",
+      "what_it_means": "El cambio generacional de liderazgo en las principales siderúrgicas estadounidenses -no solo en Nucor- podría influir en cómo la industria aborda decisiones de inversión de capital, relaciones con reguladores de comercio exterior, y la transición hacia procesos de producción con menor huella de carbono en los próximos años.",
+      "effect_on_company": "Es demasiado pronto para evaluar el efecto de este cambio específico en Nucor, ya que la transición efectiva ocurrirá hasta el 1 de mayo de 2027 y el anuncio es del mismo día de esta investigación.",
+      "is_prediction": true,
+      "source_name": "Nucor Corporation - Form 8-K, presentado ante la SEC el 15 de diciembre de 2026: https://www.sec.gov/Archives/edgar/data/0000073309/000119312526496745/d155636dex991.htm",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si la política arancelaria de la Sección 232 sobre acero se mantiene, se fortalece o se reduce bajo la administración de EE.UU. en turno, y el resultado de disputas comerciales relacionadas.",
+    "El ritmo y la ubicación de las nuevas inversiones de capital de Nippon Steel/U.S. Steel, y si se traducen en nueva capacidad que compita directamente con Nucor.",
+    "La transición efectiva de CEO de Nucor de Leon Topalian a Stephen Laxton el 1 de mayo de 2027 y cualquier cambio de estrategia asociado.",
+    "El nivel de precios del acero laminado en caliente (hot-rolled coil) en EE.UU. en los próximos trimestres, como indicador adelantado de la rentabilidad de todo el sector, incluyendo Nucor."
+  ]
+}

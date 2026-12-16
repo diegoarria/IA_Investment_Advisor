@@ -1,0 +1,49 @@
+{
+  "ticker": "PPG",
+  "ceo": {
+    "name": "Timothy M. Knavish (Tim Knavish)",
+    "role_explanation": "Es el presidente de la junta directiva (chairman) y director ejecutivo (CEO) de PPG Industries. Se unió a PPG en 1987 y ocupó distintos puestos operativos dentro de la compañía durante más de tres décadas antes de convertirse en director de operaciones (chief operating officer) en marzo de 2022. La junta directiva de PPG lo eligió presidente y CEO efectivo el 1 de enero de 2023, sucediendo a Michael H. McGarry, quien pasó a ser presidente ejecutivo (executive chairman) de la junta. En septiembre de 2023, la junta lo eligió además como presidente de la junta directiva (chairman), efectivo el 1 de octubre de 2023, cuando McGarry se retiró por completo de ese rol.",
+    "since": "2023-01-01",
+    "source_name": "PPG Industries - comunicado de prensa 'Tim Knavish elected PPG Chairman and CEO; Michael McGarry to retire as Executive Chairman' (news.ppg.com / investor.ppg.com, 2023), confirmado por la página biográfica oficial de PPG (ppg.com/about-ppg/tim-knavish)",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año fiscal terminado el 31 de diciembre de 2025)",
+    "source_name": "PPG Industries - comunicado de resultados del cuarto trimestre y año completo 2025 (27 de enero de 2026)",
+    "note": "En el año fiscal 2025, PPG devolvió una parte significativa de su efectivo generado a los accionistas: pagó 628 millones de dólares en dividendos y recompró 790 millones de dólares de sus propias acciones (frente a 622 millones y 752 millones, respectivamente, en 2024). Al mismo tiempo, la deuda neta de la compañía subió a 5,100 millones de dólares, un aumento de aproximadamente 630 millones de dólares frente al año anterior, con un vencimiento de deuda de 700 millones de dólares programado para el primer trimestre de 2026 que la compañía planeaba cubrir con efectivo disponible. El gasto de capital (capex) fue de 778 millones de dólares en 2025, frente a 721 millones en 2024, y la compañía guio un capex de entre 650 y 700 millones de dólares para 2026 -una reducción planeada-. La compañía también reportó haber generado 75 millones de dólares de ahorro en 2025 por acciones de reducción de costos estructurales, con 50 millones de dólares adicionales de ahorro esperados en 2026 por la consolidación de su manufactura en Europa. En conjunto, esto sugiere una asignación de capital que sigue priorizando dividendos y recompras de forma consistente con años anteriores, mientras la compañía recorta capex y busca ahorros de costos operativos en un entorno de demanda industrial débil."
+  },
+  "decisions": [
+    {
+      "decision": "Reorganización de la estructura de reporte de PPG en tres segmentos (Performance Coatings, Industrial Coatings y Global Architectural Coatings) adoptada en 2025, con el nombramiento de tres nuevos líderes de segmento -Alisha Bellezza, Chancey Hagerty y Henrik Bergström- anunciado el 19 de agosto de 2026, efectivo el 1 de septiembre de 2026.",
+      "outcome": "Demasiado reciente para evaluar resultados atribuibles específicamente a esta nueva estructura de liderazgo; los nuevos líderes llevan apenas unos meses en el cargo a la fecha de esta investigación.",
+      "uncertainty": "No se ha verificado ningún cambio de estrategia específico por segmento ya atribuible de forma concreta a los nuevos líderes, más allá del comunicado de nombramiento.",
+      "source_name": "PPG Industries - comunicado de prensa 'PPG appoints leaders of global business segments to accelerate growth and productivity', 19 de agosto de 2026 (investor.ppg.com)"
+    },
+    {
+      "decision": "Venta del negocio de pinturas arquitectónicas de Estados Unidos y Canadá a American Industrial Partners, acordada en octubre de 2024 tras una revisión estratégica anunciada en febrero de 2024, y cerrada el 2 de diciembre de 2024, por 516 millones de dólares de ingresos netos y con una pérdida contable en la venta de 285 millones de dólares.",
+      "outcome": "El negocio vendido representaba unos 2,000 millones de dólares de ventas de 2023 pero con un margen EBITDA de solo un dígito bajo; la venta permitió a PPG concentrar sus recursos en recubrimientos de mayor margen y reducir su exposición al negocio de pintura de consumidor de bajo margen en Norteamérica. Esta desinversión, junto con la venta del negocio de sílices en 2024, explica buena parte de la caída de -3% en ventas netas por 'desinversiones' reportada en los resultados del año fiscal 2025.",
+      "uncertainty": "No se verificó si PPG considera esta decisión -tomada bajo el liderazgo de Tim Knavish- como completamente resuelta o si contempla desinversiones adicionales de negocios de menor margen en el futuro.",
+      "source_name": "PPG Industries - comunicado de prensa sobre el cierre de la venta del negocio de pinturas arquitectónicas de EE.UU. y Canadá a American Industrial Partners (investor.ppg.com, 2024)"
+    },
+    {
+      "decision": "Programa de reducción de costos estructurales y consolidación de manufactura en Europa, que generó 75 millones de dólares de ahorro en 2025, con 50 millones de dólares adicionales de ahorro esperados en 2026, combinado con una reducción planeada de capex (de 778 millones de dólares en 2025 a un rango de 650-700 millones de dólares guiado para 2026).",
+      "outcome": "Coincidió con una caída de 4% en la utilidad por acción ajustada en 2025 (de 7.87 a 7.58 dólares) y una caída de margen EBITDA ajustado (de 18.1% a 17.3%), lo que sugiere que el programa de ahorro de costos no fue suficiente, por sí solo, para compensar la debilidad de demanda industrial en Europa durante el año; no se puede establecer con la información disponible si la utilidad hubiera caído más sin este programa.",
+      "uncertainty": "No se desglosó en los documentos encontrados qué parte exacta de los 75 millones de dólares de ahorro ya se refleja en los resultados de 2025 frente a lo que se espera materializar en 2026.",
+      "source_name": "PPG Industries - comunicado de resultados del cuarto trimestre y año completo 2025, comentarios del CEO Tim Knavish sobre reducción de costos estructurales (27 de enero de 2026)"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se encontró en esta investigación la circular de poder (DEF 14A) más reciente de PPG con el desglose exacto de la compensación de Tim Knavish como CEO para el año fiscal 2025 (ese documento normalmente se publica a inicios de la primavera boreal, antes de la asamblea anual de accionistas). Por lo tanto, NO se incluye ninguna cifra de compensación de Knavish en esta ficha, para evitar presentar un número no verificado o inventado. Tampoco se verificó si la compensación de Knavish incluye métricas de desempeño ligadas específicamente a los objetivos de reducción de costos estructurales o a la nueva estructura de tres segmentos.",
+    "compensation_verified": false,
+    "compensation_period": "no disponible en esta investigación — se requeriría la circular de poder (DEF 14A) más reciente de PPG, disponible vía SEC EDGAR (CIK 0000079879), para confirmar la compensación real de Tim Knavish",
+    "source_name": "No disponible — pendiente de verificación con la circular de poder (DEF 14A) de PPG vía SEC EDGAR",
+    "source_document_date": "2026-12-15",
+    "source_accessed_at": "2026-12-15"
+  },
+  "watch": [
+    "La próxima circular de poder (DEF 14A) de PPG, para confirmar con una fuente primaria la compensación real de Tim Knavish como CEO y de los nuevos líderes de segmento.",
+    "Si los tres nuevos líderes de segmento (Alisha Bellezza, Chancey Hagerty, Henrik Bergström), en el cargo desde el 1 de septiembre de 2026, logran mejorar el crecimiento y los márgenes de sus respectivos segmentos en los próximos reportes trimestrales.",
+    "Si Jamie A. Beggs, la nueva directora financiera que sucedió a Vince Morales en 2026, mantiene la misma disciplina de asignación de capital (dividendos y recompras) observada bajo la gestión anterior.",
+    "El avance del programa de consolidación de manufactura en Europa y si los 50 millones de dólares de ahorro adicional esperados para 2026 se materializan según lo planeado."
+  ]
+}

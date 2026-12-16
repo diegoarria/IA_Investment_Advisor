@@ -1,0 +1,86 @@
+{
+  "ticker": "LYB",
+  "competitors": [
+    {
+      "segment": "Olefinas y Poliolefinas (polietileno y polipropileno) en Norteamérica",
+      "rivals": ["Dow Inc.", "ExxonMobil Chemical", "Chevron Phillips Chemical", "Westlake Corporation"],
+      "note": "El propio 10-K de LyondellBasell describe a sus competidores en este segmento de forma genérica, sin nombrarlos uno por uno: 'competimos en Norteamérica con otras grandes comercializadoras y productoras, incluyendo compañías químicas globales, divisiones químicas de grandes petroleras y comercializadoras y productoras regionales'. Cobertura especializada y perfiles de la industria sí identifican nombres específicos como competidores habituales de LyondellBasell en este segmento: Dow Inc. (descrito como el mayor productor mundial de polietileno), ExxonMobil Chemical, Chevron Phillips Chemical y Westlake, varios de los cuales también tienen acceso a etano de bajo costo en la Costa del Golfo de Estados Unidos, la misma ventaja de materia prima que usa LyondellBasell.",
+      "source_name": "LyondellBasell Industries N.V. - Form 10-K año fiscal 2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1489393/000148939326000012/lyb-20251231.htm; perfil de competidores vía CBInsights: https://www.cbinsights.com/company/lyondellbasell/alternatives-competitors",
+      "confidence": "media"
+    },
+    {
+      "segment": "Olefinas y Poliolefinas (O&P-EAI) en Europa, Asia e Internacional",
+      "rivals": ["INEOS", "divisiones químicas de grandes petroleras europeas"],
+      "note": "El 10-K describe a los competidores de este segmento de forma genérica como 'compañías químicas regionales y multinacionales y divisiones de grandes petroleras'. INEOS es mencionado en cobertura especializada como uno de los competidores directos de LyondellBasell en Europa. A diferencia del segmento americano, este segmento tuvo EBITDA negativo en 2025 (-457 millones de dólares), lo que llevó a LyondellBasell a vender cuatro de sus plantas europeas a la firma AEQUITA.",
+      "source_name": "LyondellBasell Industries N.V. - Form 10-K año fiscal 2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1489393/000148939326000012/lyb-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Intermediates & Derivatives (químicos intermedios y productos de oxicombustibles)",
+      "rivals": ["otras compañías químicas y de refinación multinacionales"],
+      "note": "El propio 10-K describe a los competidores de este segmento como 'otras compañías químicas y de refinación multinacionales, así como algunas comercializadoras y productoras regionales', sin nombrar empresas específicas. Este segmento generó 878 millones de dólares de EBITDA en 2025, uno de los pocos segmentos de LyondellBasell que se mantuvo rentable durante el año de caída cíclica de la industria.",
+      "source_name": "LyondellBasell Industries N.V. - Form 10-K año fiscal 2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1489393/000148939326000012/lyb-20251231.htm",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Caída de ingresos totales en 2025",
+        "finding": "Los ingresos totales de LyondellBasell cayeron de 33,394 millones de dólares en 2024 a 30,153 millones en 2025, una caída de aproximadamente 10%, impulsada principalmente por menores precios de venta promedio y menores volúmenes en un contexto de sobrecapacidad global de poliolefinas.",
+        "figure_note": "33,394 millones de dólares (2024) a 30,153 millones de dólares (2025), aproximadamente -10%.",
+        "source_document_date": "2026-01-30",
+        "source_accessed_at": "2026-12-15",
+        "confidence": "alta"
+      },
+      {
+        "label": "Colapso del EBITDA total durante el ciclo bajo de la industria",
+        "finding": "El EBITDA total de LyondellBasell cayó de 3,460 millones de dólares en 2024 a solo 1,126 millones de dólares en 2025, una caída de aproximadamente 67%, reflejando lo que la propia compañía describió como márgenes de poliolefinas en Norteamérica en sus niveles más bajos en más de una década.",
+        "figure_note": "3,460 millones de dólares (2024) a 1,126 millones de dólares (2025), aproximadamente -67%.",
+        "source_document_date": "2026-01-30",
+        "source_accessed_at": "2026-12-15",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Dow Inc.",
+      "evidence": "Dow es descrito en perfiles de competidores de la industria como el mayor productor mundial de polietileno, compitiendo directamente con LyondellBasell en el mercado de poliolefinas de Norteamérica. Ambas compañías enfrentaron condiciones de industria similarmente débiles durante la caída cíclica de 2025: reportes periodísticos de principios de 2025 señalan que Dow registró una pérdida neta de 290 millones de dólares en el primer trimestre de ese año, la mayor entre las compañías estadounidenses del sector analizadas en ese momento.",
+      "caveat": "No se encontró en esta investigación una comparación directa y verificada de participación de mercado exacta entre LyondellBasell y Dow para el año completo 2025; los datos disponibles son parciales (primer trimestre) y provienen de análisis periodístico, no de una comparación oficial de ambas compañías.",
+      "source_name": "Cobertura periodística especializada sobre resultados del primer trimestre de 2025 de la industria petroquímica estadounidense (vía ChemOrbis y análisis comparativo Dow vs. LyondellBasell en Seeking Alpha)",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La industria petroquímica global atraviesa un periodo prolongado de sobrecapacidad instalada, particularmente por nueva capacidad de producción en Asia, que ha llevado los márgenes de poliolefinas en Norteamérica a sus niveles más bajos en más de una década durante 2025.",
+      "what_it_means": "Cuando hay más plantas produciendo polietileno y polipropileno de las que el mercado mundial necesita, los precios de venta bajan más rápido que los costos de producción, comprimiendo los márgenes de todos los productores, no solo de LyondellBasell. Esto no es un problema exclusivo de la compañía, sino una condición de toda la industria.",
+      "effect_on_company": "LyondellBasell vio caer su EBITDA total de 3,460 a 1,126 millones de dólares entre 2024 y 2025, registró una pérdida neta de 738 millones de dólares en el año, y en respuesta recortó su dividendo trimestral 50% en febrero de 2026 para proteger su balance de grado de inversión.",
+      "is_prediction": false,
+      "source_name": "LyondellBasell Industries N.V. - Form 10-K año fiscal 2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1489393/000148939326000012/lyb-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "S&P Global Ratings proyectó que las condiciones desafiantes de la industria petroquímica persistirían hasta 2027, una perspectiva hacia el futuro basada en el análisis de la agencia calificadora, no un hecho ya confirmado.",
+      "what_it_means": "Si esta proyección se cumple, la recuperación de márgenes y de la rentabilidad de LyondellBasell podría tomar varios años más, no solo uno o dos trimestres, lo que afectaría la capacidad de la compañía para restaurar su dividendo a niveles previos o para invertir en crecimiento en lugar de solo en reestructuración.",
+      "effect_on_company": "LyondellBasell ya está actuando bajo este supuesto: vendió su refinería de Houston, acordó vender cuatro plantas europeas a AEQUITA, y recortó su dividendo, medidas consistentes con prepararse para un ciclo bajo prolongado en lugar de uno de corta duración.",
+      "is_prediction": true,
+      "source_name": "S&P Global Ratings - análisis sobre calificación crediticia de LyondellBasell, citado en cobertura de Investing.com: https://ng.investing.com/news/stock-market-news/sp-revises-lyondellbasell-outlook-to-negative-amid-industry-woes-93CH-1993777",
+      "confidence": "media"
+    },
+    {
+      "change": "La industria petroquímica está invirtiendo en tecnología de reciclaje químico a escala industrial para producir plásticos a partir de residuos plásticos mixtos difíciles de reciclar, en lugar de depender únicamente de materia prima virgen derivada de petróleo y gas.",
+      "what_it_means": "Los reguladores y, cada vez más, los clientes corporativos de empaques y bienes de consumo están presionando a la industria química para reducir su dependencia de plástico virgen y ofrecer contenido reciclado certificado, lo que está generando una nueva categoría de inversión de capital dentro del sector.",
+      "effect_on_company": "LyondellBasell construyó MoReTec-1, su primera planta de reciclaje químico a escala industrial, ubicada en su sitio de Wesseling, Alemania, que usa su tecnología propietaria MoReTec para convertir residuos plásticos mixtos difíciles de reciclar en materia prima circular para producir nuevos polímeros, como parte de lo que la compañía llama su negocio de 'Circular & Low Carbon Solutions'.",
+      "is_prediction": false,
+      "source_name": "LyondellBasell Industries N.V. - Form 10-K año fiscal 2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1489393/000148939326000012/lyb-20251231.htm",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Si los márgenes de poliolefinas en Norteamérica y Europa comienzan a recuperarse en los reportes trimestrales de 2026-2027, o si la proyección de S&P de condiciones desafiantes hasta 2027 se confirma.",
+    "Si el acuerdo de venta de cuatro plantas europeas a AEQUITA cierra efectivamente en la primera mitad de 2026 y si eso mejora el EBITDA del segmento O&P-EAI en los reportes posteriores.",
+    "El desempeño comparado de Dow, ExxonMobil Chemical, Chevron Phillips Chemical y Westlake en sus reportes de resultados de 2026, como referencia de si la debilidad de la industria es generalizada o si LyondellBasell está perdiendo participación de mercado relativa."
+  ]
+}

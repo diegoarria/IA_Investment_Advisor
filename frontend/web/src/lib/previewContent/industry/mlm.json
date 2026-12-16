@@ -1,0 +1,87 @@
+{
+  "ticker": "MLM",
+  "competitors": [
+    {
+      "segment": "Agregados (piedra triturada, arena y grava) en Estados Unidos",
+      "rivals": ["Vulcan Materials", "CRH", "Summit Materials", "Heidelberg Materials", "Holcim", "Amrize", "Knife River"],
+      "note": "Vulcan Materials es el rival más directo y de mayor escala de Martin Marietta en agregados dentro de Estados Unidos; ambas compañías compiten por densidad de reservas y precios ajustados por flete en mercados geográficos superpuestos. CRH es un competidor global de materiales de construcción con una huella mucho más diversificada (incluyendo Europa) y, según algunas fuentes, mayor escala total que Martin Marietta. Summit Materials es un competidor verticalmente integrado de menor tamaño relativo. Amrize es un nombre relativamente nuevo en esta lista -resultado de la escisión del negocio norteamericano de Holcim en 2025- y no se verificó en esta investigación con el detalle suficiente para confirmar su participación de mercado específica frente a Martin Marietta.",
+      "source_name": "Martin Marietta - Form 10-K año fiscal 2025 (SEC EDGAR, presentado el 19 de febrero de 2026), sección de competencia, citada por cobertura de terceros",
+      "confidence": "media"
+    },
+    {
+      "segment": "Cal y productos de piedra caliza (Specialties) tras la combinación con Lhoist North America",
+      "rivals": ["Lhoist Group (negocio global remanente fuera de Norteamérica)", "Carmeuse", "Graymont"],
+      "note": "Tras completar la combinación con Lhoist North America el 21 de agosto de 2026, Martin Marietta pasó a describirse como el mayor productor de productos de piedra caliza del país, lo que cambia su posición competitiva en este segmento de un jugador secundario a un líder. Carmeuse y Graymont son nombrados en cobertura general de la industria de cal como competidores relevantes en Norteamérica, pero esta investigación no verificó cifras de participación de mercado específicas y actualizadas para ninguno de los tres tras la transacción.",
+      "source_name": "Martin Marietta - comunicado sobre la finalización de la combinación con Lhoist North America (ir.martinmarietta.com, 24 de agosto de 2026)",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos de Agregados (operaciones continuas)",
+        "finding": "Los ingresos de Agregados crecieron 11% en 2025 (a 5,004 millones de dólares) y el precio promedio de venta por tonelada subió 7% en el año (de 21.80 a 23.30 dólares), con un margen bruto de 34%, en un año en el que el propio 10-K reclasificó cemento y concreto premezclado como operaciones discontinuas. Esto muestra que, incluso antes de sumar la adquisición de Lhoist North America, el negocio de agregados puro venía creciendo con fuerza tanto en volumen como en precio.",
+        "figure_note": "Ingresos de Agregados: 4,509 millones de dólares aprox. (2024, estimado por la variación porcentual) a 5,004 millones de dólares (2025), +11%; precio promedio por tonelada de 21.80 a 23.30 dólares, +7%.",
+        "source_document_date": "2026-02-11",
+        "source_accessed_at": "2026-12-15",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento de ingresos consolidados impulsado por adquisiciones en 2026",
+        "finding": "Los ingresos del tercer trimestre de 2026 subieron 28% interanual (a un récord de 2,369 millones de dólares), impulsados principalmente por la adquisición de Lhoist North America (completada en agosto de 2026) más que por crecimiento orgánico del negocio base de agregados; la compañía elevó su guía de ingresos de todo el año 2026 de 7,200-7,400 millones de dólares a 7,750-7,850 millones de dólares como consecuencia directa de esta adquisición.",
+        "figure_note": "Ingresos del tercer trimestre: aproximadamente 1,851 millones de dólares (2025, estimado por la variación porcentual) a 2,369 millones de dólares (2026), +28%.",
+        "source_document_date": "2026-11-04",
+        "source_accessed_at": "2026-12-15",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Vulcan Materials",
+      "evidence": "Ambas compañías describen en sus propios documentos regulatorios una ventaja competitiva similar: reservas de difícil permiso cercanas a los centros de demanda, con un costo de flete alto en relación con el valor del material, lo que limita la competencia efectiva dentro de un radio geográfico (estimado entre 25 y 50 millas según distintas fuentes). Esta investigación no encontró una comparación cuantitativa directa y verificada de participación de mercado exacta entre Martin Marietta y Vulcan Materials para 2025-2026.",
+      "caveat": "Esta es una observación direccional sobre modelos de negocio y economía de transporte compartida por la industria, no una comparación cuantitativa verificada de participación de mercado o rentabilidad específica entre ambas compañías en este periodo.",
+      "source_name": "Análisis sectorial sobre economía de transporte de agregados citando filings de Vulcan Materials y Martin Marietta (Eagle Point Capital, 'Rock Pits'); páginas de calificación de foso económico de terceros (Morningstar) sobre Vulcan Materials",
+      "confidence": "media"
+    },
+    {
+      "rival": "CRH",
+      "evidence": "CRH opera con una huella geográfica mucho más amplia (incluyendo operaciones significativas fuera de Estados Unidos) y, según algunas fuentes de terceros, mayor escala total de ingresos que Martin Marietta, lo que le da ventajas de diversificación geográfica que Martin Marietta no tiene en la misma medida, al estar concentrada casi exclusivamente en Norteamérica.",
+      "caveat": "No se verificaron en esta investigación cifras de ingresos totales actualizadas y comparables de CRH para 2025-2026 frente a Martin Marietta.",
+      "source_name": "Fuentes de comparación de competidores de terceros (varios agregadores financieros)",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El financiamiento federal de infraestructura en Estados Unidos, bajo la Ley de Inversión en Infraestructura y Empleos (IIJA) de 2021, llegó a su fecha de vencimiento original el 30 de septiembre de 2026; el Congreso aprobó una primera extensión de las autorizaciones hasta el 11 de diciembre de 2026 (sin extender las asignaciones anticipadas de 36,800 millones de dólares al año de la Sección J), y a la fecha de esta investigación (15 de diciembre de 2026) no se confirmó qué sucedió inmediatamente después de ese vencimiento.",
+      "what_it_means": "Toda la industria de agregados y materiales de construcción en EE.UU. depende de que el Congreso mantenga o aumente el financiamiento federal de carreteras y puentes; una reautorización favorable extendería un nivel de demanda ya comprometido (71% de los fondos de carreteras y puentes obligados al 30 de noviembre de 2025, aunque solo 48% desembolsados), mientras que un vencimiento sin reemplazo claro introduciría incertidumbre sobre el ritmo de nuevos proyectos de obra pública a partir del año fiscal 2027.",
+      "effect_on_company": "Martin Marietta reporta que la infraestructura pública representa el 37% de su negocio, y su gerencia ha dicho públicamente que espera que los reembolsos de fondos ya comprometidos alcancen su punto máximo en 2026; una reautorización plurianual favorable (como el proyecto 'BUILD America 250 Act', que aumentaría el financiamiento garantizado de carreteras en 7% frente a la IIJA) sería un viento de cola para la demanda de agregados en los próximos años, pero esto no está garantizado y depende de una decisión legislativa fuera del control de la compañía.",
+      "is_prediction": true,
+      "source_name": "Holland & Knight - 'The $36 Billion Cliff: Push to Restore Transportation Funding' (8 de diciembre de 2026); National Association of Counties (NACo), cobertura sobre la extensión de la IIJA, 2026",
+      "confidence": "alta"
+    },
+    {
+      "change": "La industria de agregados de EE.UU. sigue consolidándose mediante adquisiciones bolt-on y transacciones grandes entre los principales jugadores (Martin Marietta, Vulcan Materials, CRH, Summit Materials, Heidelberg Materials, Holcim/Amrize), en lugar de crecer principalmente mediante la apertura de nuevas canteras desde cero.",
+      "what_it_means": "Dado que abrir una cantera nueva requiere permisos ambientales y de uso de suelo que pueden tardar años en obtenerse (y que muchas comunidades rechazan activamente), comprar una cantera o negocio ya operando -y ya permitido- es, para los jugadores grandes de esta industria, una forma más rápida de ganar densidad de reservas y participación de mercado que desarrollar capacidad nueva.",
+      "effect_on_company": "Martin Marietta ejecutó dos transacciones muy grandes en menos de un año (el intercambio de activos con QUIKRETE, completado en febrero de 2026, y la combinación con Lhoist North America, completada en agosto de 2026 por aproximadamente 12,900-13,500 millones de dólares), un ritmo de actividad corporativa inusualmente alto incluso para una industria ya conocida por consolidarse mediante adquisiciones.",
+      "is_prediction": false,
+      "source_name": "Martin Marietta - comunicados oficiales sobre el intercambio con QUIKRETE Holdings (23 de febrero de 2026) y la combinación con Lhoist North America (29 de junio y 24 de agosto de 2026), ir.martinmarietta.com",
+      "confidence": "alta"
+    },
+    {
+      "change": "Dentro de la propia industria de materiales de construcción, hay una tendencia -ejemplificada por Martin Marietta en 2025-2026- hacia especializarse ('pure-play') en agregados y productos de cal/especialidades, y alejarse de negocios de cemento y concreto premezclado integrados verticalmente, que tradicionalmente formaban parte del mismo portafolio en muchas de estas compañías.",
+      "what_it_means": "Si otros competidores grandes siguen un patrón similar de enfocar su portafolio (ya sea saliendo de cemento/concreto o, al contrario, reforzándolo, como en el caso de QUIKRETE, que recibió esos mismos activos de Martin Marietta), la estructura competitiva de la industria podría reorganizarse por tipo de producto en lugar de mantenerse integrada verticalmente en las mismas compañías.",
+      "effect_on_company": "Martin Marietta se posicionó deliberadamente como una empresa de agregados y especialidades (cal, magnesia), cediendo su negocio de cemento y concreto premezclado a QUIKRETE, un competidor privado que sí busca mantener ese negocio integrado; esta es una apuesta estratégica de la gerencia, no un resultado garantizado de mejor rentabilidad futura.",
+      "is_prediction": true,
+      "source_name": "Martin Marietta - comunicado oficial sobre la finalización del intercambio de activos con QUIKRETE Holdings (ir.martinmarietta.com, 23 de febrero de 2026)",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Qué ocurre con la reautorización de la IIJA (o legislación de reemplazo como el 'BUILD America 250 Act') después del vencimiento de la extensión del 11 de diciembre de 2026, dado que no se confirmó el desenlace en esta investigación.",
+    "Si Martin Marietta anuncia adquisiciones bolt-on adicionales en agregados o especialidades en los próximos trimestres, continuando su ritmo reciente de consolidación.",
+    "Si los márgenes de utilidad de Martin Marietta se recuperan tras la caída observada en el tercer trimestre de 2026, como señal de que la integración de Lhoist North America está dando los resultados esperados por la gerencia.",
+    "Participación de mercado actualizada y verificada de Martin Marietta frente a Vulcan Materials, CRH y Amrize en agregados de EE.UU. tras estas transacciones, dato que no se encontró de forma directa y confiable en esta investigación."
+  ]
+}

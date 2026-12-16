@@ -1,0 +1,49 @@
+{
+  "ticker": "MLM",
+  "ceo": {
+    "name": "C. Howard \"Ward\" Nye",
+    "role_explanation": "Es el presidente de la junta directiva (Chairman), presidente (President) y director ejecutivo (CEO) de Martin Marietta Materials. Nye se unió a la compañía en 2006 como director de operaciones (Chief Operating Officer), se convirtió en CEO y director el 1 de enero de 2010 (sucediendo a Stephen Zelnak) y pasó a ser también Chairman de la junta en 2014. A diferencia de Apple, donde hubo un cambio de CEO en 2026, en Martin Marietta Ward Nye lleva al frente de la compañía desde 2010, lo que le da continuidad de más de 15 años al frente de dos transformaciones estratégicas muy grandes ejecutadas en 2025-2026: la salida del negocio de cemento y concreto premezclado (intercambio con QUIKRETE, completado el 23 de febrero de 2026) y la combinación con Lhoist North America (completada el 21 de agosto de 2026).",
+    "since": "2010-01-01",
+    "source_name": "Martin Marietta - página de directores y funcionarios corporativos (ir.martinmarietta.com/board-directors-corporate-officers/c-nye); anuncio de sucesión de CEO de 2009 (SEC Form 8-K)",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año terminado el 31 de diciembre de 2025) y evolución hacia 2026",
+    "source_name": "Martin Marietta - comunicado de resultados del cuarto trimestre y año completo 2025 (ir.martinmarietta.com, 11 de febrero de 2026) y comunicado de resultados del tercer trimestre de 2026 (4 de noviembre de 2026)",
+    "note": "La asignación de capital de Martin Marietta en 2025-2026 estuvo dominada por una reestructuración activa del portafolio de negocios, no por un patrón estable de dividendos y recompras como en una empresa madura y sin cambios estructurales. La compañía planeó para 2026 un gasto de capital (capex) de 575 millones de dólares, una reducción de 29% interanual, que la propia gerencia dijo que buscaba liberar efectivo para adquisiciones y recompras de acciones. Al cierre de 2025, la compañía reportó una razón de deuda neta a EBITDA ajustado de 2.3 veces y liquidez total de 1,200 millones de dólares, con un gasto de interés neto guiado de 200 a 210 millones de dólares para 2026. Sobre ese nivel de apalancamiento moderado, la gerencia decidió ejecutar dos transacciones muy grandes casi seguidas: el intercambio de activos con QUIKRETE (recibiendo 450 millones de dólares en efectivo más activos de agregados, completado el 23 de febrero de 2026) y la combinación con Lhoist North America (pagando aproximadamente 7,000 millones de dólares en efectivo más aproximadamente 10.95 millones de acciones nuevas, completada el 21 de agosto de 2026, con una contraprestación total reportada de aproximadamente 12,900 millones de dólares en el 10-Q del tercer trimestre de 2026). No se encontró en esta investigación una cifra verificada y específica de dividendos pagados o acciones recompradas durante 2025-2026, más allá de la mención genérica de la gerencia de que el menor capex 'debería liberar efectivo para adquisiciones y recompras'."
+  },
+  "decisions": [
+    {
+      "decision": "Salida completa del negocio de cemento y concreto premezclado mediante un intercambio de activos con QUIKRETE Holdings, firmado el 3 de agosto de 2025 y completado el 23 de febrero de 2026: Martin Marietta entregó su planta de cemento de Midlothian (Texas), terminales de cemento relacionadas y activos de concreto premezclado en Texas, y recibió operaciones de agregados (aproximadamente 20 millones de toneladas anuales en Virginia, Missouri, Kansas y Vancouver) más 450 millones de dólares en efectivo.",
+      "outcome": "La compañía describió esto como la pieza final de su plan estratégico 'SOAR 2025', orientado a convertirse en un negocio enfocado casi exclusivamente en agregados; tras la operación, el ingreso guiado de agregados para 2026 subió de 202 a 222 millones de toneladas proyectadas.",
+      "uncertainty": "No se verificó en esta investigación si el intercambio generó una ganancia o pérdida contable específica para Martin Marietta más allá de la valuación combinada de 2,600-2,800 millones de dólares reportada por distintas fuentes (sin reconciliación clara entre ambas cifras).",
+      "source_name": "Martin Marietta - comunicado oficial sobre la finalización del intercambio de activos con QUIKRETE Holdings (ir.martinmarietta.com, 23 de febrero de 2026)"
+    },
+    {
+      "decision": "Combinación con Lhoist North America (LNA), anunciada el 29 de junio de 2026 y completada el 21 de agosto de 2026, valorada en aproximadamente 13,500 millones de dólares al anunciarse y en aproximadamente 12,900 millones de dólares de contraprestación total según el 10-Q del tercer trimestre de 2026 (7,000 millones de dólares en efectivo más aproximadamente 10.95 millones de acciones nuevas de Martin Marietta).",
+      "outcome": "La compañía elevó su guía de ingresos para el año completo 2026 de un rango de 7,200-7,400 millones de dólares a 7,750-7,850 millones de dólares, atribuyendo el alza principalmente a esta adquisición; sin embargo, en el mismo trimestre en que se reportó el alza de ingresos (tercer trimestre de 2026), la utilidad neta de operaciones continuas cayó 29% interanual y la utilidad por acción diluida ajustada cayó 11%, lo que sugiere costos de integración o presión de márgenes en el corto plazo.",
+      "uncertainty": "No se verificó en esta investigación si la caída de utilidad del tercer trimestre de 2026 se debe específicamente a costos de integración de Lhoist North America o a otros factores (la cobertura periodística usada como fuente la atribuye de forma genérica a 'presiones inflacionarias'); tampoco se verificaron las sinergias de costos esperadas específicas de esta combinación.",
+      "source_name": "Martin Marietta - comunicado sobre la combinación con Lhoist North America (ir.martinmarietta.com, 29 de junio de 2026 y 24 de agosto de 2026) y comunicado de resultados del tercer trimestre de 2026 (4 de noviembre de 2026)"
+    },
+    {
+      "decision": "Reducción planeada del gasto de capital (capex) para 2026 a 575 millones de dólares, una caída de 29% respecto al año anterior, explícitamente para liberar efectivo hacia adquisiciones y recompras de acciones.",
+      "outcome": "Es una decisión reciente (anunciada en la llamada de resultados del cuarto trimestre de 2025, 11 de febrero de 2026) cuyo resultado final sobre el nivel real de recompras o adquisiciones adicionales no se pudo verificar de forma específica en esta investigación más allá de la combinación con Lhoist North America ya mencionada.",
+      "uncertainty": "No se verificó si la reducción de capex de 29% se mantuvo sin cambios tras la decisión, meses después, de comprometer 7,000 millones de dólares en efectivo para la combinación con Lhoist North America.",
+      "source_name": "Cobertura periodística especializada de la llamada de resultados del cuarto trimestre de 2025 de Martin Marietta (Motley Fool / MarketBeat, 11 de febrero de 2026)"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no tuvo acceso directo a la circular de poder (DEF 14A) más reciente de Martin Marietta para verificar con una fuente primaria la compensación exacta de Ward Nye como CEO durante el año fiscal 2025 o 2026, ni la estructura de métricas de desempeño (por ejemplo, si su compensación variable está ligada a metas de ROIC, crecimiento de EBITDA o integración de adquisiciones). El 10-K del año fiscal 2025 fue presentado el 19 de febrero de 2026 e incorpora por referencia la circular de poder para la junta de accionistas programada para el 14 de mayo de 2026, pero esta investigación no leyó el contenido completo de esa circular. Por lo tanto, NO se incluye ninguna cifra de compensación específica para evitar presentar un número no verificado.",
+    "compensation_verified": false,
+    "compensation_period": "no disponible en esta investigación — pendiente de revisar directamente la circular de poder (DEF 14A) de Martin Marietta para la junta de accionistas de mayo de 2026, vía SEC EDGAR (CIK 0000916076)",
+    "source_name": "Martin Marietta - Form 10-K año fiscal 2025 (SEC EDGAR, presentado el 19 de febrero de 2026), que incorpora por referencia la circular de poder para la junta de accionistas del 14 de mayo de 2026",
+    "source_document_date": "2026-02-19",
+    "source_accessed_at": "2026-12-15"
+  },
+  "watch": [
+    "La circular de poder (DEF 14A) de Martin Marietta para la junta de accionistas de mayo de 2026 (o la siguiente, si ya se presentó una posterior), para confirmar con una fuente primaria la compensación real de Ward Nye y la estructura de incentivos ejecutivos.",
+    "Si la integración de Lhoist North America logra las sinergias de costos y márgenes que la compañía anticipó al anunciar la combinación, dado que la utilidad neta cayó en el primer trimestre completo tras el cierre de esa adquisición (tercer trimestre de 2026).",
+    "Qué ocurre con la reautorización de la IIJA (o su reemplazo legislativo) después del vencimiento de la extensión del 11 de diciembre de 2026, dado que la infraestructura pública representa una porción relevante (37%, según la gerencia) del negocio de Martin Marietta y está fuera del control directo de la compañía.",
+    "Si Martin Marietta anuncia adquisiciones bolt-on adicionales en agregados en los próximos trimestres, continuando el patrón de consolidación que ya elevó su goodwill de aproximadamente 1,400 a 3,600 millones de dólares durante 2025, antes de sumar el efecto de Lhoist North America."
+  ]
+}

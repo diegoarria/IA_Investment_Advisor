@@ -15,6 +15,12 @@
 // real content from the new admin-only `/admin-latest` read (never the
 // public endpoint, which only ever returns published+current) and lets
 // Diego expand it before clicking "Aprobar".
+//
+// Cohorte 3 (Materials batch, 2026-12-15) — NUE was the pilot, approved
+// and published 2026-12-16 (see its v2 row). SHW/PPG/ALB/LYB/MLM joined
+// this list once NUE's quality standard was confirmed — each is going
+// through the same independent SEC-EDGAR fact-check NUE had before
+// Diego approves it here, same rigor, not a lower bar for the batch.
 
 import { useEffect, useState } from "react";
 import { useAuthStore } from "@/lib/store";
@@ -28,6 +34,7 @@ const COHORTE_1_PUBLISHED = [
   { ticker: "JPM", version: 3 },
   { ticker: "NVDA", version: 3 },
   { ticker: "MCD", version: 3 },
+  { ticker: "NUE", version: 2 },
 ];
 
 const COHORTE_2_DRAFTS = [
@@ -36,6 +43,18 @@ const COHORTE_2_DRAFTS = [
   { ticker: "V", version: 1 },
   { ticker: "META", version: 1 },
   { ticker: "MELI", version: 1 },
+];
+
+// NUE (this batch's pilot) is intentionally NOT in this list anymore —
+// it's already published (v2, is_current=true) as of 2026-12-16, so
+// there's nothing left for this page's "draft -> reviewed" action to do
+// for it. It shows up in Cohorte 1 (published, read-only) below instead.
+const COHORTE_3_MATERIALS_DRAFTS = [
+  { ticker: "SHW", version: 1 },
+  { ticker: "PPG", version: 1 },
+  { ticker: "ALB", version: 1 },
+  { ticker: "LYB", version: 1 },
+  { ticker: "MLM", version: 1 },
 ];
 
 type ApproveResult = { ok: boolean; detail: string } | null;
@@ -174,6 +193,17 @@ export default function QualitativeReviewPage() {
       </p>
 
       <div className="max-w-2xl space-y-8">
+        <section>
+          <h2 className="text-sm font-bold mb-3" style={{ color: "var(--text)" }}>
+            Cohorte 3 — Materials (resto del lote) pendiente de revisión
+          </h2>
+          <div className="space-y-3">
+            {COHORTE_3_MATERIALS_DRAFTS.map(({ ticker, version }) => (
+              <DraftCard key={`${ticker}-${version}`} ticker={ticker} version={version} />
+            ))}
+          </div>
+        </section>
+
         <section>
           <h2 className="text-sm font-bold mb-3" style={{ color: "var(--text)" }}>
             Cohorte 2 — borradores pendientes de revisión

@@ -35,6 +35,11 @@
 //
 // Snapshot taken: 2026-12-05, re-verified directly against production
 // Supabase immediately before being committed. 104 tickers.
+// Refreshed 2026-12-16: added the 6 Materials-batch tickers published this
+// session (ALB, LYB, MLM, NUE, PPG, SHW) — confirmed published/is_current
+// in production via the admin publish flow immediately before this update.
+// 110 tickers total (104 + 6; GOOG below is a 105th entry via alias, see
+// its own note).
 // GOOG (Alphabet Class C), added 2026-12-08: unlike the other 104, GOOG has
 // no row of its own in `company_qualitative_content` — it doesn't need one.
 // `qualitativeContentApi.get` (src/lib/api.ts) reads GOOGL's real published
@@ -48,15 +53,15 @@
 // already have — removing it would only reintroduce that single point of
 // failure for GOOG, never change what data it shows.
 export const RADAR_CONFIRMED_PUBLISHED_TICKERS = new Set<string>([
-  "AAPL", "ABBV", "ACN", "ADBE", "AES", "AMZN", "ANET", "APO", "ATO", "AVGO",
+  "AAPL", "ABBV", "ACN", "ADBE", "AES", "ALB", "AMZN", "ANET", "APO", "ATO", "AVGO",
   "AWK", "AXP", "BA", "BABA", "BAC", "BLK", "BRK-B", "CARR", "CAT", "CEG",
   "CI", "COF", "COIN", "COST", "CPRT", "CRM", "CVX", "D", "DAL", "DIS",
   "DOW", "DVA", "EQIX", "FCX", "GE", "GOOG", "GOOGL", "GS", "HCA", "HD", "HON",
   "HOOD", "ICE", "INTC", "ISRG", "JBL", "JNJ", "JPM", "KMI", "KO", "LIN",
-  "LLY", "LOW", "LRCX", "MA", "MCD", "MDT", "MELI", "META", "MRK", "MRNA",
-  "MRSH", "MSFT", "NEE", "NFLX", "NKE", "NLY", "NVDA", "NVO", "ORA", "ORCL",
-  "OTIS", "OXY", "PANW", "PCG", "PEP", "PFE", "PGR", "PLD", "PLTR", "QCOM",
-  "RCL", "RNR", "ROK", "RTX", "SCHW", "SO", "SPG", "TMO", "TSLA", "TSM",
+  "LLY", "LOW", "LRCX", "LYB", "MA", "MCD", "MDT", "MELI", "META", "MLM", "MRK", "MRNA",
+  "MRSH", "MSFT", "NEE", "NFLX", "NKE", "NLY", "NUE", "NVDA", "NVO", "ORA", "ORCL",
+  "OTIS", "OXY", "PANW", "PCG", "PEP", "PFE", "PGR", "PLD", "PLTR", "PPG", "QCOM",
+  "RCL", "RNR", "ROK", "RTX", "SCHW", "SHW", "SO", "SPG", "TMO", "TSLA", "TSM",
   "TXN", "UBER", "UNH", "UNP", "UPS", "V", "VEEV", "VST", "VZ", "WFC",
   "WM", "WMT", "WY", "XOM",
 ]);

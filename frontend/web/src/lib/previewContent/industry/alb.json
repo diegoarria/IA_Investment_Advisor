@@ -1,0 +1,94 @@
+{
+  "ticker": "ALB",
+  "competitors": [
+    {
+      "segment": "Litio (Energy Storage)",
+      "rivals": ["SQM", "Rio Tinto (tras adquisición de Arcadium Lithium)", "Ganfeng Lithium", "Tianqi Lithium"],
+      "note": "En litio, el competidor directo más cercano de Albemarle en producción a partir de salmueras es SQM, que opera en el mismo Salar de Atacama en Chile bajo un acuerdo de asociación público-privada con la minera estatal Codelco. El panorama competitivo cambió de forma importante con la adquisición de Arcadium Lithium por parte de Rio Tinto, que consolidó una de las bases de recursos de litio más grandes del mundo bajo una minera diversificada con mucho mayor capacidad financiera que productores de litio puros. Ganfeng Lithium y Tianqi Lithium son los productores chinos más relevantes con presencia en toda la cadena de valor (minería, conversión, materiales para baterías); Tianqi, además, es socio de Albemarle en la mina Greenbushes, lo cual significa que es simultáneamente competidor y socio de empresa conjunta -una relación poco común que vale la pena entender bien-.",
+      "source_name": "Cobertura periodística y de análisis de mercado sobre la posición competitiva del litio global, 2025-2026 (no documento primario de la SEC); Albemarle 10-K año fiscal 2025 (sobre la sociedad con Tianqi en Greenbushes)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Bromo y derivados (Specialties)",
+      "rivals": ["Lanxess", "ICL (Israel Chemicals Ltd.)"],
+      "note": "En el mercado de bromo y derivados de bromo (usados en retardantes de fuego, perforación petrolera y tratamiento de agua), Albemarle compite con un número más reducido de productores especializados a nivel global, entre los cuales la compañía alemana Lanxess y la israelí ICL son nombradas habitualmente en análisis de la industria como competidores relevantes. Esta investigación no verificó con una fuente primaria de Albemarle (10-K) un desglose explícito y actualizado de la cuota de mercado de cada competidor en bromo para 2025-2026.",
+      "source_name": "Análisis de mercado e industria sobre productores globales de bromo, no verificado con un documento primario de Albemarle",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Catalizadores de refinación (Ketjen)",
+      "rivals": ["BASF", "W.R. Grace"],
+      "note": "En catalizadores para refinación de petróleo, Albemarle (a través de Ketjen, del cual ahora posee solo aproximadamente 49% tras la venta de la participación mayoritaria a KPS Capital Partners en marzo de 2026) compite con productores como BASF y W.R. Grace, entre otros. Dado que Albemarle ya no consolida el control de Ketjen, este segmento tiene una relevancia decreciente para entender el futuro de la compañía como negocio principal; se mantiene en esta ficha por completitud histórica, no como foco de inversión futuro.",
+      "source_name": "Análisis de mercado e industria sobre catalizadores de refinación, no verificado con un documento primario de Albemarle para 2025-2026",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Caída de ventas netas del segmento Energy Storage (litio)",
+        "finding": "Las ventas netas del segmento Energy Storage cayeron de aproximadamente 3,020 millones de dólares en 2024 a aproximadamente 2,710 millones de dólares en 2025, una caída de aproximadamente 10%. La compañía atribuye esta caída principalmente a un precio de mercado del litio más bajo, no a una menor demanda o volumen vendido; de hecho, el comunicado de resultados señala que mayores volúmenes de venta y mejoras de costos y productividad compensaron parcialmente el efecto de precios más bajos sobre el EBITDA ajustado del segmento.",
+        "figure_note": "Aproximadamente 3,020 millones de dólares (2024) a 2,710 millones de dólares (2025), caída de aproximadamente 10%.",
+        "source_document_date": "2026-02-12",
+        "source_accessed_at": "2026-12-15",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento de ventas netas de Specialties (bromo)",
+        "finding": "A diferencia del litio, las ventas netas del segmento Specialties (bromo y otros químicos especializados) crecieron ligeramente, de aproximadamente 1,330 millones de dólares en 2024 a aproximadamente 1,370 millones en 2025, y el EBITDA ajustado del segmento aumentó 21% interanual. Esto sugiere que el negocio de bromo de Albemarle, al no depender del precio volátil del litio, tuvo un desempeño más estable durante el mismo periodo en que el litio atravesaba su caída de precios.",
+        "figure_note": "Aproximadamente 1,330 millones de dólares (2024) a 1,370 millones de dólares (2025); EBITDA ajustado +21% interanual.",
+        "source_document_date": "2026-02-12",
+        "source_accessed_at": "2026-12-15",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "SQM",
+      "evidence": "Ambas compañías son los dos productores más grandes de litio a partir de salmueras del Salar de Atacama en Chile, pero bajo estructuras de concesión distintas: SQM opera bajo un acuerdo de asociación público-privada con la minera estatal chilena Codelco, mientras que Albemarle opera bajo sus propios acuerdos de concesión con el gobierno chileno (a través de CORFO). Esta investigación no verificó una comparación cuantitativa directa y actualizada de costos de producción o participación de mercado exacta entre ambas compañías para 2025-2026.",
+      "caveat": "Esta es una observación direccional sobre los modelos de concesión y operación, no una comparación cuantitativa verificada de rentabilidad o cuota de mercado entre Albemarle y SQM en este periodo específico.",
+      "source_name": "Cobertura periodística y de análisis de mercado sobre la posición competitiva del litio en Chile, 2025-2026 (no documento primario de la SEC)",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Rio Tinto (ex-Arcadium Lithium)",
+      "evidence": "Rio Tinto, tras completar su adquisición de Arcadium Lithium, se convirtió en un competidor con una base de recursos de litio muy grande y una capacidad financiera mucho mayor que la de productores de litio puros como Albemarle, al ser una minera diversificada que también produce hierro, cobre y aluminio. Esto significa que Rio Tinto puede, en teoría, sostener inversión en expansión de litio durante periodos de precios bajos con mayor facilidad que una empresa cuyo negocio depende casi en su totalidad del litio, como Albemarle.",
+      "caveat": "No se verificó en esta investigación una cifra exacta de la capacidad de producción de litio de Rio Tinto tras la adquisición de Arcadium, ni una comparación directa de costos de producción frente a Albemarle.",
+      "source_name": "Cobertura periodística sobre la adquisición de Arcadium Lithium por Rio Tinto y su expansión en el proyecto Rincón (Argentina), 2025-2026",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El precio del litio en los mercados globales (principalmente el mercado spot de China) cayó de forma muy pronunciada desde sus máximos de 2022-2023, llevando a toda la industria -no solo a Albemarle- a recortar inversión de capital, suspender proyectos de expansión y, en algunos casos, registrar pérdidas o castigos de activos.",
+      "what_it_means": "Una caída de precio de esta magnitud cambia los incentivos de toda la industria: los productores con costos de producción más altos (por ejemplo, ciertas operaciones de roca dura más nuevas o menos eficientes) pueden volverse no rentables a precios bajos y suspender operación, lo cual eventualmente podría reducir la oferta global de litio y, con el tiempo, apoyar una recuperación de precios -aunque esto no está garantizado y depende de cuánta oferta realmente salga del mercado frente a cuánto crezca la demanda-.",
+      "effect_on_company": "Albemarle registró cargos por reestructuración y castigos de activos de aproximadamente 1,100-1,134 millones de dólares en 2024, suspendió la construcción de ciertos proyectos de expansión, y redujo su inversión de capital a 590 millones de dólares en 2025 (1,100 millones de dólares menos que el año anterior) como respuesta directa a este entorno de precios bajos.",
+      "is_prediction": false,
+      "source_name": "Albemarle Corporation - comunicado de resultados del cuarto trimestre y año completo 2024 (publicado 2025-02-12) y 2025 (publicado 2026-02-12)",
+      "confidence": "alta"
+    },
+    {
+      "change": "Consolidación entre productores de litio mediante fusiones y adquisiciones, siendo el ejemplo más relevante la adquisición de Arcadium Lithium por parte de Rio Tinto, una minera diversificada de mucho mayor tamaño que los productores de litio tradicionales.",
+      "what_it_means": "Esta consolidación sugiere que algunos actores de la industria consideran que el entorno actual de precios bajos es una oportunidad para comprar activos de litio a valuaciones más bajas que durante el auge de 2022-2023, y que compañías diversificadas con balances más grandes (como Rio Tinto) pueden estar mejor posicionadas para sostener inversión de largo plazo en litio que productores puros más pequeños.",
+      "effect_on_company": "Albemarle, en sentido contrario a esta tendencia de consolidación mediante adquisiciones de litio, se ha movido a DESINVERTIR en negocios fuera de su núcleo de litio y bromo (venta de la participación mayoritaria en Ketjen a KPS Capital Partners y de su participación en Eurecat a Axens, cerradas en el primer trimestre de 2026) para simplificar su portafolio y reducir deuda, en lugar de usar ese capital para adquirir más activos de litio.",
+      "is_prediction": false,
+      "source_name": "Cobertura periodística sobre la adquisición de Arcadium Lithium por Rio Tinto (2025) y comunicados de Albemarle sobre la venta de Ketjen y Eurecat (cerradas en el primer trimestre de 2026)",
+      "confidence": "media"
+    },
+    {
+      "change": "La demanda global de litio podría seguir creciendo de forma significativa en los próximos años, impulsada por la adopción de vehículos eléctricos y sistemas de almacenamiento de energía a gran escala; por ejemplo, el competidor SQM ha proyectado que la demanda global de litio podría crecer alrededor de 30% en 2026.",
+      "what_it_means": "Si esta proyección de demanda se materializa y la oferta global de litio no crece al mismo ritmo (en parte porque varios productores, incluyendo Albemarle, han recortado inversión de capital durante la caída de precios reciente), el mercado de litio podría eventualmente ajustarse hacia un balance de oferta y demanda más favorable para los precios -pero esto es una proyección de un competidor sobre el futuro, no un hecho ya ocurrido, y no debe leerse como una predicción propia de Nuvos sobre el precio futuro del litio-.",
+      "effect_on_company": "No se puede determinar con certeza en esta investigación si Albemarle se beneficiaría de forma proporcional de este posible crecimiento de demanda, ya que depende de factores como su capacidad de producción disponible tras los recortes de capex y la velocidad de reactivación de proyectos suspendidos.",
+      "is_prediction": true,
+      "source_name": "Proyección de demanda de litio para 2026 atribuida a SQM, citada en cobertura de análisis de mercado de litio, 2025-2026 (no un hecho verificado ni una proyección propia de Albemarle o de Nuvos)",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "Si el precio de mercado del litio se recupera, se estabiliza o sigue cayendo en los próximos trimestres, dado que es el factor más determinante del desempeño de toda la industria, incluyendo Albemarle, SQM, Rio Tinto, Ganfeng y Tianqi.",
+    "Si otros productores de litio (especialmente los de mayor costo) suspenden o cierran operaciones en respuesta a precios bajos, lo cual podría reducir la oferta global con el tiempo.",
+    "Cómo evoluciona la relación entre Albemarle y Tianqi Lithium en la sociedad de Greenbushes, dado que Tianqi es simultáneamente socio de empresa conjunta y competidor de Albemarle en otros mercados.",
+    "El desempeño de Rio Tinto en la integración de los activos de Arcadium Lithium y si acelera inversión en expansión de litio durante el actual entorno de precios bajos."
+  ]
+}

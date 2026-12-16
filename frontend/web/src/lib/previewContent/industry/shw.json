@@ -1,0 +1,80 @@
+{
+  "ticker": "SHW",
+  "competitors": [
+    {
+      "segment": "Pintura arquitectónica (para el hogar, DIY y contratistas Pro) vendida a través de minoristas y tiendas propias",
+      "rivals": ["PPG Industries", "Behr Process Corporation", "Benjamin Moore (propiedad de Berkshire Hathaway)"],
+      "note": "Behr opera como socio exclusivo de Home Depot en EE.UU., lo cual le da un canal de distribución garantizado sin necesidad de abrir tiendas propias. Benjamin Moore, propiedad de Berkshire Hathaway, se posiciona como marca premium de alta calidad vendida a través de distribuidores independientes, en vez de competir por volumen masivo como Sherwin-Williams o PPG. PPG Industries compite tanto en pintura arquitectónica como en recubrimientos industriales, de forma similar a Sherwin-Williams. En el estudio de satisfacción de pintura de J.D. Power de 2026, Benjamin Moore ocupó el primer lugar en pintura de interiores (742 puntos), Behr el segundo (719) y Sherwin-Williams el tercero (718), revirtiendo el liderazgo de tres años consecutivos de Sherwin-Williams visto en el estudio de 2025.",
+      "source_name": "Cobertura periodística especializada sobre competidores de Sherwin-Williams y estudios de satisfacción J.D. Power: https://www.rankred.com/sherwin-williams-competitors-alternatives/ y https://www.jdpower.com/",
+      "confidence": "media"
+    },
+    {
+      "segment": "Recubrimientos industriales y de desempeño (automotriz, marino, empaques, protección contra corrosión, infraestructura)",
+      "rivals": ["PPG Industries", "Axalta Coating Systems", "RPM International", "AkzoNobel", "BASF"],
+      "note": "Estas cinco compañías conforman el grupo de comparación ('peer group') que el propio 10-K de Sherwin-Williams usa en su gráfica de desempeño bursátil acumulado frente al índice S&P 500, lo cual es una indicación de que la compañía misma se considera comparable a ellas, aunque un grupo de comparación bursátil no es exactamente lo mismo que una lista exhaustiva de competidores directos por línea de producto.",
+      "source_name": "The Sherwin-Williams Company - Form 10-K año fiscal 2025 (SEC EDGAR), sección de gráfica de desempeño del precio de la acción: https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ventas consolidadas 2025",
+        "finding": "Las ventas netas consolidadas de Sherwin-Williams crecieron 2.1% en 2025, hasta 23,574.3 millones de dólares, impulsadas principalmente por aumentos de precio de venta en Paint Stores Group y por la adquisición de Suvinil en Consumer Brands Group, mientras que Performance Coatings Group se mantuvo prácticamente plano. Este crecimiento moderado, junto con una caída de la utilidad antes de impuestos en dos de los tres segmentos, sugiere un entorno de demanda de construcción y remodelación residencial/industrial más débil que en años previos de fuerte expansión.",
+        "figure_note": "23,574.3 millones de dólares (2025) frente a 23,098.5 millones de dólares (2024), +2.1%.",
+        "source_document_date": "2026-02-13",
+        "source_accessed_at": "2026-12-15",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento de ventas en el tercer trimestre de 2026",
+        "finding": "Las ventas netas consolidadas crecieron 7.9% interanual en el tercer trimestre de 2026, hasta 6,860.0 millones de dólares, con crecimiento en los tres segmentos reportables, impulsado en parte por la adquisición de Suvinil y por aumentos de precio de venta. Sin embargo, la compañía señaló que mayores costos de materias primas y de cadena de suministro presionaron el margen bruto y la utilidad de segmento en el mismo periodo, lo que indica que el crecimiento de ventas no se tradujo completamente en crecimiento proporcional de utilidad.",
+        "figure_note": "6,860.0 millones de dólares (3T 2026) frente a 6,358.2 millones de dólares (3T 2025), +7.9%.",
+        "source_document_date": "2026-10-27",
+        "source_accessed_at": "2026-12-15",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Benjamin Moore",
+      "evidence": "En el estudio de satisfacción de pintura de interiores de J.D. Power de 2026, Benjamin Moore superó a Sherwin-Williams por primera vez en varios años, obteniendo 742 puntos frente a los 718 puntos de Sherwin-Williams (que cayó del primer al tercer lugar). Benjamin Moore, propiedad de Berkshire Hathaway, compite con un modelo de distribuidores independientes y posicionamiento premium, distinto al modelo de tiendas propias de Sherwin-Williams.",
+      "caveat": "Esta es una comparación de satisfacción del cliente percibida, no una comparación verificada de participación de mercado, rentabilidad o tamaño de ingresos entre ambas compañías; Benjamin Moore, al ser una subsidiaria de Berkshire Hathaway, no reporta sus resultados financieros de forma separada y pública, por lo que no es posible comparar márgenes o ingresos de forma directa con fuentes primarias.",
+      "source_name": "J.D. Power - Estudio de Satisfacción de Pintura en EE.UU. 2026, vía cobertura periodística especializada: https://www.rankred.com/sherwin-williams-competitors-alternatives/",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Los costos de materias primas clave para pintura y recubrimientos -resinas derivadas del petróleo, látex, solventes, dióxido de titanio (TiO2) y aditivos- se mantuvieron relativamente planos en 2025 tras haber bajado en 2023 y 2024, pero la compañía reportó presión renovada de costos de materias primas y cadena de suministro durante 2026.",
+      "what_it_means": "Toda la industria de pintura y recubrimientos depende de estos insumos derivados del petróleo y de minerales específicos (como el TiO2), por lo que cambios en sus precios afectan de forma similar a Sherwin-Williams y a sus competidores directos (PPG, Axalta, RPM International, AkzoNobel, BASF); la capacidad de cada compañía de trasladar esos costos a precios de venta sin perder volumen de ventas es lo que determina si la presión de costos afecta más a unos competidores que a otros.",
+      "effect_on_company": "La utilidad antes de impuestos de Consumer Brands Group cayó de 589.9 a 509.6 millones de dólares y la de Performance Coatings Group de 1,027.9 a 942.7 millones de dólares entre 2024 y 2025, con la compañía citando explícitamente mayores costos de materias primas y cadena de suministro como parte de la explicación, junto con dilución por la adquisición de Suvinil y amortización relacionada con adquisiciones previas.",
+      "is_prediction": false,
+      "source_name": "The Sherwin-Williams Company - Form 10-K año fiscal 2025 y comunicado de resultados del tercer trimestre de 2026 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Cambios de política comercial internacional, incluyendo restricciones de importación/exportación y aranceles, son identificados explícitamente como un factor de riesgo en el 10-K de Sherwin-Williams y mencionados de nuevo en el comunicado de resultados del tercer trimestre de 2026, sin que la compañía cuantifique todavía un impacto específico en dólares.",
+      "what_it_means": "Si se imponen o aumentan aranceles sobre materias primas importadas que usa la industria de pintura y recubrimientos (como ciertos insumos químicos o pigmentos), los fabricantes que dependen de proveedores internacionales -incluyendo Sherwin-Williams y sus competidores globales como AkzoNobel y BASF- podrían enfrentar mayores costos de insumos o verse forzados a buscar proveedores alternativos con mayor costo o menor calidad.",
+      "effect_on_company": "A la fecha de esta investigación (2026-12-15), la compañía no ha cuantificado públicamente un impacto específico en dólares de aranceles sobre sus resultados; esto es una afirmación de riesgo hacia el futuro hecha por la propia compañía en sus documentos presentados ante la SEC, no una observación confirmada sobre un impacto ya materializado.",
+      "is_prediction": true,
+      "source_name": "The Sherwin-Williams Company - Form 10-K año fiscal 2025 y comunicado de resultados del tercer trimestre de 2026 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/0000089800/000008980026000054/shwearningsrelease3q2026.htm",
+      "confidence": "media"
+    },
+    {
+      "change": "La industria de pintura arquitectónica está viendo consolidación vía adquisiciones de marcas regionales para ganar presencia internacional, como lo muestra la compra de Suvinil (marca líder en Brasil) por parte de Sherwin-Williams en octubre de 2025.",
+      "what_it_means": "Los grandes fabricantes globales de pintura buscan crecer fuera de sus mercados maduros (como EE.UU.) comprando marcas ya establecidas y con reconocimiento local en mercados emergentes, en lugar de construir una marca nueva desde cero, lo cual es más rápido pero también diluye márgenes en el corto plazo mientras se integra la adquisición.",
+      "effect_on_company": "Suvinil contribuyó 164.5 millones de dólares (5.3 puntos porcentuales) al crecimiento de ventas de Consumer Brands Group en 2025 y siguió impulsando el crecimiento de ventas de ese segmento en el tercer trimestre de 2026 (+21.7% interanual), aunque diluyendo el margen de utilidad del segmento en el corto plazo.",
+      "is_prediction": false,
+      "source_name": "The Sherwin-Williams Company - Form 10-K año fiscal 2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Si Sherwin-Williams recupera el primer lugar en estudios de satisfacción del cliente frente a Benjamin Moore y Behr en los próximos años.",
+    "Si la presión de costos de materias primas y cadena de suministro señalada en 2026 se intensifica o se modera en los próximos reportes trimestrales.",
+    "Cualquier cuantificación futura por parte de la compañía del impacto real de aranceles sobre sus costos de materias primas importadas.",
+    "El ritmo de integración de Suvinil y si la dilución de margen en Consumer Brands Group se revierte conforme avanza 2026-2027."
+  ]
+}
