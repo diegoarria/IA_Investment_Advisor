@@ -1,0 +1,110 @@
+{
+  "ticker": "PG",
+  "competitors": [
+    {
+      "segment": "Cuidado del hogar, cuidado de telas y limpieza general",
+      "rivals": ["Unilever", "Henkel", "Reckitt Benckiser", "Church & Dwight"],
+      "note": "En limpieza del hogar y cuidado de telas, los rivales más frecuentemente citados de P&G son Henkel (Persil fuera de EE.UU.), Reckitt Benckiser y Church & Dwight (Arm & Hammer), además de Unilever en varias categorías adyacentes de cuidado personal y del hogar. Un reporte de Euromonitor sobre estrategias competitivas en cuidado del hogar señala que la marca propia (private label), competidores regionales y retadores con enfoque digital están capturando una proporción creciente del crecimiento de la categoría, y que Reckitt está concentrando recursos en menos 'Powerbrands' mientras Unilever y Henkel simplifican sus portafolios -una dinámica similar al propio programa de reestructuración de P&G-.",
+      "source_name": "Euromonitor International - 'Competitor Strategies in Home Care' (resumen de reporte); análisis de competidores de P&G vía FourWeekMBA, 2026: https://fourweekmba.com/pg-competitors/",
+      "confidence": "media"
+    },
+    {
+      "segment": "Cuidado de bebé, familiar y salud del consumidor",
+      "rivals": ["Kimberly-Clark (fusionada con Kenvue)", "Kenvue"],
+      "note": "Kimberly-Clark (Huggies, Kleenex) completó el 2 de noviembre de 2026 la adquisición de Kenvue -la antigua división de salud del consumidor de Johnson & Johnson, dueña de marcas como Tylenol, Band-Aid, Listerine y Neutrogena- en una transacción con un valor de empresa de aproximadamente 48,700 millones de dólares, con sinergias anuales estimadas de 2,100 millones de dólares. La entidad combinada compite directamente con los segmentos de cuidado de bebé, familiar y, en salud del consumidor, con el segmento Health Care de P&G, que a su vez P&G está reforzando con la adquisición de Thorne (suplementos nutricionales) cerrada el 1 de octubre de 2026.",
+      "source_name": "Personal Care Insights - 'Kimberly-Clark completes US$48.7B Kenvue acquisition in wellness push', 2 de noviembre de 2026: https://www.personalcareinsights.com/news/kimberly-clark-kenvue-acquisition-complete.html",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Afeitado y cuidado oral",
+      "rivals": ["Edgewell Personal Care (Schick)", "Colgate-Palmolive", "Haleon"],
+      "note": "En afeitado, Gillette compite principalmente con Edgewell Personal Care (marca Schick); en cuidado oral, Crest y Oral-B compiten con Colgate-Palmolive y con Haleon (que incluye marcas de cuidado oral heredadas de GlaxoSmithKline). No se verificó en esta investigación una cifra actual y consistente de participación de mercado de P&G frente a estos rivales específicos para 2025-2026 en fuentes primarias.",
+      "source_name": "Análisis de competidores de P&G vía FourWeekMBA, 2026: https://fourweekmba.com/pg-competitors/",
+      "confidence": "media"
+    },
+    {
+      "segment": "Marca propia (private label) y retadores de descuento",
+      "rivals": ["Marcas propias de grandes cadenas minoristas (ej. Walmart, Costco, Target, Amazon Basics)"],
+      "note": "Según comentarios del director financiero de P&G, André Schulten, recogidos en cobertura de la llamada de resultados, la participación de marca propia en EE.UU. cayó 50 puntos básicos y se ubicó por debajo del umbral histórico de 16% que la compañía usa como referencia, con menor competencia de marca propia en cuidado de telas y de bebé. Una encuesta de Simon-Kucher citada en cobertura de prensa encontró que solo 29% de los consumidores globales dice comprar principalmente productos de marca en categorías de lavandería, limpieza y detergentes para el hogar, mientras que 42% compra marca y marca propia por igual.",
+      "source_name": "Zacks Investment Research / Nasdaq - 'Will P&G's Innovation Push Defend Share Against Private Labels', 2026: https://www.zacks.com/stock/news/3037455/will-p-g-s-innovation-push-defend-share-against-private-labels",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ventas netas de P&G, año fiscal 2026",
+        "finding": "Las ventas netas de P&G crecieron a 87,032 millones de dólares en el año fiscal 2026 (terminado el 30 de junio de 2026), un aumento de 3% frente a los 84,284 millones de dólares del año fiscal 2025, impulsado principalmente por tipo de cambio favorable (+2 puntos porcentuales) y mayor precio (+1 punto porcentual); el crecimiento de ventas orgánicas fue de apenas 1%.",
+        "figure_note": "84,284 millones de dólares (FY2025) a 87,032 millones de dólares (FY2026), +3% total, +1% orgánico.",
+        "source_document_date": "2026-07-29",
+        "source_accessed_at": "2026-12-16",
+        "confidence": "alta"
+      },
+      {
+        "label": "Desaceleración de volumen en el cuarto trimestre del año fiscal 2026",
+        "finding": "Las ventas orgánicas del cuarto trimestre del año fiscal 2026 (abril-junio de 2026) fueron planas (0%), frente a ventas netas reportadas de 21,200 millones de dólares (+2%, impulsado por tipo de cambio y precio, no por volumen); para el año fiscal 2027, P&G guio un crecimiento de ventas totales y orgánicas de apenas 1% a 3%, por debajo del consenso de analistas de 2.7% citado en cobertura de prensa.",
+        "figure_note": "0% de crecimiento orgánico en el cuarto trimestre del año fiscal 2026; guía de 1%-3% para el año fiscal 2027 frente a un consenso de 2.7%.",
+        "source_document_date": "2026-07-29",
+        "source_accessed_at": "2026-12-16",
+        "confidence": "media"
+      },
+      {
+        "label": "Aceleración en el primer trimestre del año fiscal 2027",
+        "finding": "En el primer trimestre del año fiscal 2027 (reportado el 22 de octubre de 2026), las ventas netas y orgánicas de P&G crecieron 4.0%, con utilidad diluida por acción de 1.97 dólares (+1%); P&G elevó su guía de crecimiento de ventas totales del año fiscal 2027 a un rango de 2% a 4% (desde 1%-3%), reflejando explícitamente la consolidación de la adquisición de Thorne desde el 1 de octubre de 2026.",
+        "figure_note": "+4.0% ventas netas y orgánicas en el primer trimestre del año fiscal 2027; guía anual elevada de 1%-3% a 2%-4%.",
+        "source_document_date": "2026-10-22",
+        "source_accessed_at": "2026-12-16",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Kimberly-Clark / Kenvue (entidad combinada)",
+      "evidence": "Tras el cierre de la fusión el 2 de noviembre de 2026, la entidad combinada Kimberly-Clark/Kenvue tiene un valor de empresa de aproximadamente 48,700 millones de dólares y marcas que se superponen directamente con los segmentos de cuidado de bebé y familiar de P&G (Huggies frente a Pampers, Kleenex frente a Charmin/Puffs), además de ganar presencia en salud del consumidor (Tylenol, Neutrogena, Listerine) que ahora compite más de cerca con el segmento Health Care de P&G, reforzado por la adquisición de Thorne. La compañía combinada espera generar aproximadamente 2,100 millones de dólares en sinergias anuales, lo que podría traducirse en mayor eficiencia de costos frente a P&G en estas categorías.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa de participación de mercado específica entre P&G y la nueva entidad combinada para 2025-2026; la observación es direccional, basada en cobertura periodística de la transacción, no en una métrica de mercado verificada en una fuente primaria.",
+      "source_name": "Personal Care Insights - 'Kimberly-Clark completes US$48.7B Kenvue acquisition in wellness push', 2 de noviembre de 2026: https://www.personalcareinsights.com/news/kimberly-clark-kenvue-acquisition-complete.html",
+      "confidence": "media"
+    },
+    {
+      "rival": "Marca propia (private label) en general",
+      "evidence": "Según comentarios del CFO de P&G recogidos en cobertura de la llamada de resultados, la participación de marca propia en EE.UU. cayó 50 puntos básicos y se ubicó por debajo del umbral histórico de 16%, con menor competencia de marca propia en cuidado de telas y de bebé frente a otras categorías; P&G atribuye esto a su estrategia de innovación de producto y escalonamiento de ofertas (tiers de precio) en lugar de descuentos agresivos, a diferencia de otras compañías de consumo masivo que sí han perdido ventas frente a marca propia.",
+      "caveat": "Esta comparación proviene de comentarios de la propia compañía en una llamada de resultados, recogidos por cobertura secundaria (Zacks/Nasdaq), no de una medición independiente de participación de mercado por categoría; además, el volumen orgánico plano de P&G en el cuarto trimestre del año fiscal 2026 sugiere que esta ventaja relativa frente a marca propia podría no estar impulsando crecimiento neto de volumen.",
+      "source_name": "Zacks Investment Research / Nasdaq - 'Will P&G's Innovation Push Defend Share Against Private Labels', 2026: https://www.zacks.com/stock/news/3037455/will-p-g-s-innovation-push-defend-share-against-private-labels",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Consolidación acelerada en la industria de bienes de consumo masivo y salud del consumidor: Kimberly-Clark completó el 2 de noviembre de 2026 la adquisición de Kenvue (antigua división de salud del consumidor de Johnson & Johnson) por un valor de empresa de aproximadamente 48,700 millones de dólares, con sinergias anuales estimadas de 2,100 millones de dólares.",
+      "what_it_means": "Varios de los principales competidores de P&G en categorías de cuidado de bebé, familiar y salud del consumidor se están consolidando en entidades más grandes y con mayor escala de costos, lo que podría reducir la ventaja de escala relativa que P&G ha mantenido históricamente frente a rivales más pequeños y fragmentados en esas categorías.",
+      "effect_on_company": "P&G respondió en paralelo con su propia adquisición de Thorne (suplementos nutricionales) por 3,800 millones de dólares, cerrada el 1 de octubre de 2026, para reforzar su segmento Health Care; no se cuantificó en esta investigación el efecto competitivo directo ya materializado de la fusión Kimberly-Clark/Kenvue sobre los resultados de P&G.",
+      "is_prediction": true,
+      "source_name": "Personal Care Insights - 'Kimberly-Clark completes US$48.7B Kenvue acquisition in wellness push', 2 de noviembre de 2026: https://www.personalcareinsights.com/news/kimberly-clark-kenvue-acquisition-complete.html",
+      "confidence": "media"
+    },
+    {
+      "change": "Los aranceles de EE.UU. sobre bienes importados y el alza en los precios del petróleo (de unos 60 a unos 100 dólares por barril según reportes de abril de 2026) encarecieron insumos clave de la industria de bienes de consumo masivo, como plásticos, papel de empaque y transporte, con un impacto antes de impuestos de aproximadamente 1,000 millones de dólares en aranceles (guía de julio de 2025 para el año fiscal 2026) y de otros aproximadamente 1,000 millones de dólares en costos de materias primas (guía de abril de 2026 para el año fiscal 2027).",
+      "what_it_means": "Toda la industria de bienes de consumo masivo -no solo P&G- enfrenta presión de costos de insumos que puede traducirse en incrementos de precio al consumidor, lo cual, combinado con la cautela del consumidor observada en resultados recientes de volumen plano, intensifica la competencia por precio y valor frente a la marca propia.",
+      "effect_on_company": "P&G ha respondido con incrementos de precio de un dígito medio en aproximadamente una cuarta parte de sus productos en EE.UU. (guía de julio de 2025) y con una guía de crecimiento de ventas conservadora (1% a 3% inicialmente, luego elevada a 2%-4% para el año fiscal 2027 tras la adquisición de Thorne); la cifra de impacto arancelario de julio de 2025 para el año fiscal 2026 (cerca de 800 millones de dólares después de impuestos) fue la guía inicial de P&G, revisada a la baja en abril de 2026 a casi 400 millones de dólares, en parte por la invalidación por la Corte Suprema de EE.UU. (febrero de 2026) de los aranceles bajo la Ley de Poderes Económicos de Emergencia Internacional (IEEPA).",
+      "is_prediction": false,
+      "source_name": "RTE - cobertura de resultados trimestrales de P&G, 24 de abril de 2026: https://www.rte.ie/news/business/2026/0424/1570020-p-g-quarterly-results/",
+      "confidence": "alta"
+    },
+    {
+      "change": "P&G mismo está ejecutando un programa de reestructuración de dos años anunciado en junio de 2025 (eliminación de aproximadamente 7,000 puestos y posible salida de marcas y mercados), en paralelo a una tendencia de simplificación de portafolio observada también en competidores como Reckitt (menos 'Powerbrands') y Unilever/Henkel, según un reporte de Euromonitor sobre la industria de cuidado del hogar.",
+      "what_it_means": "La industria de bienes de consumo masivo en su conjunto parece estar moviéndose hacia portafolios de marcas más concentrados y estructuras operativas más ligeras, posiblemente en respuesta a la presión combinada de marca propia, costos de insumos y consolidación competitiva.",
+      "effect_on_company": "Es demasiado pronto para evaluar el efecto final de la propia reestructuración de P&G, dado que el programa está en ejecución y no se verificó en esta investigación su estado de avance exacto a diciembre de 2026.",
+      "is_prediction": true,
+      "source_name": "Euromonitor International - 'Competitor Strategies in Home Care' (resumen de reporte); Al Jazeera - 'Procter & Gamble to cut 7,000 jobs over the next two years', 5 de junio de 2025: https://www.aljazeera.com/economy/2025/6/5/procter-gamble-to-cut-7000-jobs-over-the-next-two-years",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El ritmo de integración de Kimberly-Clark y Kenvue, y si la entidad combinada usa sus sinergias de costos (estimadas en 2,100 millones de dólares anuales) para competir más agresivamente en precio frente a P&G.",
+    "La evolución de la participación de marca propia (private label) en EE.UU. y otros mercados clave, y si se mantiene por debajo del umbral histórico de 16% que P&G usa como referencia.",
+    "Cómo evoluciona la política arancelaria de EE.UU. y los precios del petróleo y otras materias primas (plásticos, pulpa de papel) que afectan los costos de insumos de toda la industria de bienes de consumo masivo.",
+    "El avance de la propia reestructuración de dos años de P&G y si termina dentro del rango estimado de costos de 1,000 a 1,600 millones de dólares antes de impuestos.",
+    "El desempeño de Thorne dentro del segmento Health Care de P&G y si otras adquisiciones de bienestar/nutrición siguen a esta operación en el resto de la industria."
+  ]
+}

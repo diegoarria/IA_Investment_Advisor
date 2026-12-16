@@ -1,0 +1,56 @@
+{
+  "ticker": "CL",
+  "ceo": {
+    "name": "Noel R. Wallace",
+    "role_explanation": "Es presidente de la junta directiva (Chairman), presidente (President) y director ejecutivo (CEO) de Colgate-Palmolive. Fue nombrado presidente y CEO efectivo el 2 de abril de 2019, tras haberse desempeñado previamente como presidente y director de operaciones (COO). Posteriormente, la junta directiva lo nombró presidente de la junta (Chairman) efectivo el 1 de abril de 2020, cuando Ian Cook se retiró de ese cargo. Wallace ha pasado la mayor parte de su carrera profesional dentro de Colgate-Palmolive, en distintos roles regionales y globales, antes de llegar al cargo de CEO. Esta investigación no encontró, a la fecha de este análisis, ningún anuncio de 8-K de 2025 o 2026 sobre un cambio del CEO; sí se identificó una sucesión en otro cargo ejecutivo relevante: Betsy Fishbone sucederá a Jennifer M. Daniels como directora jurídica (Chief Legal Officer) y secretaria corporativa a partir del 1 de junio de 2026, mientras Daniels se retira a un rol de vicepresidenta de la junta (Vice Chair).",
+    "since": "2019-04-02",
+    "source_name": "Colgate-Palmolive Company - Form 8-K, presentado ante la SEC el 9 de abril de 2026 (anuncio de sucesión de directora jurídica, confirma la estructura de liderazgo vigente): https://www.sec.gov/Archives/edgar/data/21665/000002166526000015/cl-20260408.htm",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año fiscal terminado el 31 de diciembre de 2025)",
+    "source_name": "Colgate-Palmolive Company - Form 10-K año fiscal 2025 y comunicado de resultados del cuarto trimestre y año completo 2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/21665/000002166526000006/cl-20251231.htm",
+    "note": "Colgate-Palmolive invirtió 564 millones de dólares en gasto de capital (capex) en 2025, un nivel similar a los 561 millones de dólares de 2024. La compañía generó un flujo de caja operativo récord de 4,198 millones de dólares en 2025 (frente a 4,107 millones de dólares en 2024). En dividendos, pagó 2.06 dólares por acción en 2025 (frente a 1.98 dólares en 2024), por un total de 1,823 millones de dólares, y elevó su dividendo trimestral de 0.50 a 0.52 dólares por acción a partir del segundo trimestre de 2025, y nuevamente a 0.53 dólares por acción a partir del segundo trimestre de 2026 (anunciado en marzo de 2026); la compañía ha pagado dividendos de forma ininterrumpida desde 1895, aunque esta investigación no verificó de forma independiente el número exacto de años consecutivos con incremento del dividendo. En recompra de acciones, la junta directiva autorizó en marzo de 2025 un nuevo programa de hasta 5,000 millones de dólares; al cierre de 2025 quedaban aproximadamente 4,087 millones de dólares disponibles bajo ese programa, y solo en el cuarto trimestre de 2025 la compañía recompró 5,089,081 acciones a un precio promedio de 78.54 dólares. La deuda total de Colgate-Palmolive era de 7,988 millones de dólares al cierre de 2025 (frente a 7,949 millones de dólares en 2024), un nivel relativamente estable año contra año. El 31 de julio de 2025, la junta directiva aprobó un 'Strategic Growth and Productivity Program' (programa estratégico de crecimiento y productividad) a tres años, vinculado a la estrategia de la compañía hacia 2030; los cargos antes de impuestos de este programa fueron de solo 13 millones de dólares en 2025, pero el 30 de abril de 2026 la junta aprobó una expansión del programa con cargos acumulados estimados entre 350 y 550 millones de dólares antes de impuestos, de los cuales entre 75% y 85% se esperan como desembolsos de efectivo, con la mayoría de los cargos incurridos para el 31 de diciembre de 2028. No se verificó en esta investigación el ahorro anualizado esperado de este programa expandido."
+  },
+  "decisions": [
+    {
+      "decision": "Salida del negocio de alimento para mascotas de marca privada (private label) dentro de Hill's Pet Nutrition, anunciada en el reporte de resultados del cuarto trimestre de 2024 (finales de enero/principios de febrero de 2025) y completada durante 2025, para enfocar el segmento en las marcas propias Hill's Science Diet y Hill's Prescription Diet.",
+      "outcome": "La salida restó aproximadamente 0.2 a 0.7 puntos porcentuales al crecimiento de ventas orgánicas reportado de Hill's en distintos trimestres de 2025 y 2026 (por ejemplo, un impacto negativo de 0.2 puntos porcentuales mencionado en el comunicado de resultados del tercer trimestre de 2026), pero permitió que el segmento se enfocara en productos de mayor margen y valor de marca; Hill's reportó un crecimiento de ventas de 5.6% en el tercer trimestre de 2026, superando el crecimiento total de la compañía.",
+      "uncertainty": "No se verificó en esta investigación el tamaño exacto en dólares del negocio de marca privada que se descontinuó, ni el efecto específico en el margen operativo de Hill's atribuible solo a esta decisión.",
+      "source_name": "Cobertura de la industria (Pet Food Industry, Global Pet Industry) sobre el anuncio y la salida del negocio de marca privada de Hill's, enero-febrero de 2025, y comunicado de resultados del tercer trimestre de 2026 de Colgate-Palmolive, 29 de octubre de 2026"
+    },
+    {
+      "decision": "Cargo no monetario por deterioro de plusvalía (goodwill) y activos intangibles de 919 millones de dólares antes de impuestos (794 millones después de impuestos) relacionado con el negocio de cuidado de la piel (principalmente la marca Filorga), registrado en el cuarto trimestre de 2025.",
+      "outcome": "Redujo la utilidad neta atribuible a Colgate-Palmolive en 26% en 2025, a 2,132 millones de dólares, aunque la utilidad por acción de 'Base Business' (medida no-GAAP que excluye este tipo de cargos) creció 3%, a 3.69 dólares, lo que sugiere que el negocio operativo central de la compañía siguió siendo rentable pese al deterioro contable de esta adquisición específica.",
+      "uncertainty": "No se verificó en esta investigación el valor en libros original ni la fecha exacta de adquisición de Filorga, ni si la administración planea desinvertir, reestructurar o mantener el negocio de cuidado de la piel tras este deterioro.",
+      "source_name": "Colgate-Palmolive Company - Form 10-K año fiscal 2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/21665/000002166526000006/cl-20251231.htm"
+    },
+    {
+      "decision": "Autorización en marzo de 2025 de un nuevo programa de recompra de acciones de hasta 5,000 millones de dólares, combinado con un incremento del dividendo trimestral (de 0.50 a 0.52 dólares por acción en el segundo trimestre de 2025, y a 0.53 dólares por acción en el segundo trimestre de 2026).",
+      "outcome": "Al cierre de 2025, Colgate-Palmolive había utilizado aproximadamente 913 millones de dólares del nuevo programa de recompra (quedando 4,087 millones de dólares disponibles), mientras mantenía una deuda total relativamente estable (7,988 millones de dólares) y generaba un flujo de caja operativo récord de 4,198 millones de dólares, lo que sugiere que la compañía considera que puede sostener este nivel de retorno de capital sin comprometer su flexibilidad financiera; esta es una interpretación basada en las cifras reportadas, no una declaración textual de la compañía sobre su razonamiento interno.",
+      "uncertainty": "No se verificó en esta investigación una meta explícita y pública de nivel de apalancamiento máximo o de razón de pago (payout ratio) objetivo que guíe estas decisiones de asignación de capital.",
+      "source_name": "Colgate-Palmolive Company - Form 10-K año fiscal 2025 y comunicado de resultados del cuarto trimestre y año completo 2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/21665/000002166526000006/cl-20251231.htm"
+    },
+    {
+      "decision": "Aprobación por la junta directiva, el 31 de julio de 2025, de un 'Strategic Growth and Productivity Program' a tres años, posteriormente expandido el 30 de abril de 2026 con cargos acumulados estimados entre 350 y 550 millones de dólares antes de impuestos.",
+      "outcome": "Demasiado reciente para evaluar resultados consolidados; los cargos reportados en 2025 fueron de solo 13 millones de dólares antes de impuestos, mientras que en el primer trimestre de 2026 ya se habían registrado 176 millones de dólares antes de impuestos, lo que indica una aceleración del programa tras su expansión.",
+      "uncertainty": "No se verificó en esta investigación el ahorro anualizado esperado de este programa ni un desglose de qué áreas específicas de la compañía (manufactura, oficinas corporativas, cadena de suministro) concentran los cargos de reestructuración.",
+      "source_name": "Colgate-Palmolive Company - Form 10-K año fiscal 2025 y Form 10-Q primer trimestre de 2026 (SEC EDGAR)"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se encontró en esta investigación una circular de poder (DEF 14A) reciente con la Tabla Resumen de Compensación (Summary Compensation Table) de Noel Wallace desglosada por componente (salario, acciones, bonos) con una cifra total verificada de forma independiente a partir del documento primario completo. Esta investigación confirmó la existencia de circulares DEF 14A de Colgate-Palmolive en años anteriores (por ejemplo, las correspondientes a los años fiscales 2020, 2021 y 2023) en SEC EDGAR, pero no extrajo ni verificó las cifras exactas de compensación de Wallace para el año fiscal 2025 o 2026 directamente de la Tabla Resumen de Compensación. Por lo tanto, NO se incluye ninguna cifra de compensación de Wallace en esta ficha, para evitar presentar un número no verificado.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A más reciente de Colgate-Palmolive en SEC EDGAR",
+    "source_name": "Colgate-Palmolive Company - Form DEF 14A, SEC EDGAR (CIK 0000021665): https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000021665&type=DEF+14A",
+    "source_document_date": "2026-02-23",
+    "source_accessed_at": "2026-12-16"
+  },
+  "watch": [
+    "Si la salida del negocio de marca privada de Hill's Pet Nutrition sigue restando crecimiento de ventas orgánicas reportado en 2027, y si el segmento mantiene el ritmo de crecimiento superior al resto de la compañía observado en 2026.",
+    "Si Colgate-Palmolive registra deterioros adicionales de plusvalía o activos intangibles en otras líneas de negocio adquiridas, más allá del cargo de 794 millones de dólares después de impuestos del cuarto trimestre de 2025 en cuidado de la piel (Filorga).",
+    "El ritmo de ejecución y los ahorros reales (frente a los 350-550 millones de dólares estimados en cargos acumulados) del 'Strategic Growth and Productivity Program' expandido en abril de 2026.",
+    "La próxima circular de poder (DEF 14A) de Colgate-Palmolive para confirmar con una fuente primaria la compensación exacta de Noel Wallace como CEO.",
+    "Cualquier señal futura sobre planeación de sucesión del CEO, dado que Wallace ha ocupado el cargo desde 2019 y esta investigación no encontró un anuncio de sucesión de CEO a la fecha de este análisis."
+  ]
+}

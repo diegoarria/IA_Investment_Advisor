@@ -1,0 +1,95 @@
+{
+  "ticker": "CL",
+  "competitors": [
+    {
+      "segment": "Cuidado bucal (pasta dental, cepillos de dientes, enjuague)",
+      "rivals": ["Procter & Gamble (Crest, Oral-B)", "Haleon (Sensodyne, Aquafresh)", "Church & Dwight (Arm & Hammer, TheraBreath, Waterpik)"],
+      "note": "Procter & Gamble, a través de Crest y Oral-B, es descrito de forma consistente como el rival más directo de Colgate en cuidado bucal a nivel global, con una cuota de mercado de pasta dental estimada por fuentes secundarias en un rango amplio (reportes mencionan que Crest y Oral-B combinados tendrían alrededor de 30% de participación mundial, frente a una estimación de 40-41% para Colgate). Church & Dwight compite de forma más directa en Norteamérica a través de marcas como TheraBreath y Waterpik, además de su marca insignia Arm & Hammer en productos de higiene y hogar. Haleon (escindida de GSK) compite principalmente con Sensodyne, una marca fuerte en el segmento de pasta dental para sensibilidad dental.",
+      "source_name": "Mordor Intelligence - Top Oral Care Companies, y cobertura secundaria de análisis competitivo (Hudson Labs, Euromonitor) sobre cuota de mercado de Colgate-Palmolive, 2026",
+      "confidence": "media"
+    },
+    {
+      "segment": "Cuidado personal y del hogar (jabones, detergentes, limpiadores)",
+      "rivals": ["Unilever", "Procter & Gamble", "Reckitt Benckiser"],
+      "note": "Unilever es señalado de forma recurrente como el competidor más amplio de Colgate-Palmolive en cuidado personal y del hogar a nivel global, compitiendo en categorías de jabón, desodorante y limpieza del hogar en mercados tanto desarrollados como emergentes. Procter & Gamble también compite en varias de estas categorías. No se verificó en esta investigación una cifra de cuota de mercado específica y consistente entre fuentes para esta comparación amplia de categorías, que abarca marcas muy distintas entre sí (por ejemplo, Fabuloso y Ajax de Colgate-Palmolive frente a portafolios comparables de sus rivales).",
+      "source_name": "Euromonitor International - 'Colgate-Palmolive Co in Beauty and Personal Care' (resumen disponible públicamente, contenido completo bajo suscripción), agosto 2025",
+      "confidence": "media"
+    },
+    {
+      "segment": "Nutrición de mascotas (alimento para perros y gatos)",
+      "rivals": ["Mars Petcare (Royal Canin, Pedigree)", "Nestlé Purina PetCare"],
+      "note": "Hill's Pet Nutrition compite en un mercado de alimento para mascotas dominado globalmente por Mars Petcare y Nestlé Purina PetCare, ambas compañías privadas o con reporte financiero menos granular que Colgate-Palmolive en esta categoría específica, lo que dificulta una comparación directa de cuota de mercado con fuentes primarias. Hill's se diferencia particularmente en el canal veterinario y terapéutico (Hill's Prescription Diet), un nicho donde compite de forma más directa con líneas veterinarias especializadas de Mars (Royal Canin Veterinary) y Nestlé Purina (Pro Plan Veterinary Diets) que con el alimento de consumo masivo de esas mismas compañías.",
+      "source_name": "Cobertura de la industria de alimento para mascotas (Pet Food Industry, Global Pet Industry) sobre resultados trimestrales de Hill's Pet Nutrition dentro de Colgate-Palmolive, 2025-2026",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ventas netas y orgánicas de Colgate-Palmolive",
+        "finding": "Las ventas netas y orgánicas de Colgate-Palmolive crecieron solo 1.4% en el año completo 2025, un ritmo modesto que refleja presión competitiva y de precio en categorías maduras de cuidado bucal, personal y del hogar, aunque el crecimiento se aceleró a 3.6% de ventas orgánicas en el tercer trimestre de 2026, impulsado principalmente por Latinoamérica.",
+        "figure_note": "Ventas netas y orgánicas +1.4% en 2025; ventas orgánicas +3.6% en el tercer trimestre de 2026.",
+        "source_document_date": "2026-10-29",
+        "source_accessed_at": "2026-12-16",
+        "confidence": "alta"
+      },
+      {
+        "label": "Tamaño y crecimiento estimado del mercado global de cuidado bucal",
+        "finding": "Distintas firmas de investigación de mercado ofrecen estimaciones muy dispares sobre el tamaño del mercado global de cuidado bucal en 2026, que van desde aproximadamente 36,000 millones de dólares (Fortune Business Insights) hasta 59,000 millones de dólares (Mordor Intelligence), con tasas de crecimiento anual compuesto estimadas entre aproximadamente 4.6% y 6.7% según la fuente; el segmento específico de pasta dental, el más grande dentro de cuidado bucal, se estima que crece a un ritmo más lento, de entre 2% y 3.5% anual según distintas fuentes.",
+        "figure_note": "Estimaciones de mercado global de cuidado bucal para 2026: 36,000-59,000 millones de dólares según la fuente, con CAGR estimado de 4.6%-6.7%.",
+        "source_document_date": "2026-01-01",
+        "source_accessed_at": "2026-12-16",
+        "confidence": "baja"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Procter & Gamble (Crest/Oral-B)",
+      "evidence": "Colgate mantiene una posición de liderazgo histórico en pasta dental a nivel mundial, con una cuota de mercado estimada por fuentes secundarias en un rango de 40% a 41%, frente a una cuota combinada estimada de Crest y Oral-B de Procter & Gamble de alrededor de 30%. Colgate-Palmolive es, sin embargo, una compañía considerablemente más pequeña que Procter & Gamble en ingresos totales (20,382 millones de dólares de ventas netas en 2025 frente a los más de 80,000 millones de dólares de ingresos anuales de P&G), lo que le da a P&G más recursos de inversión publicitaria e innovación de producto a nivel de todo su portafolio, incluso si Colgate mantiene liderazgo específico en la categoría de pasta dental.",
+      "caveat": "Las cifras de cuota de mercado específicas de pasta dental provienen de fuentes secundarias (agregadores de análisis financiero) y no pudieron verificarse de forma independiente contra un reporte de cuota de mercado de una firma de investigación de mercado reconocida con acceso completo; se presentan como aproximaciones direccionales, no como datos exactos y verificados.",
+      "source_name": "Hudson Labs - 'Colgate-Palmolive Competitors (CL): Peer Comparison 2026' y Mordor Intelligence - Top Oral Care Companies",
+      "confidence": "media"
+    },
+    {
+      "rival": "Hill's Pet Nutrition frente a Mars Petcare y Nestlé Purina PetCare",
+      "evidence": "Hill's Pet Nutrition generó 4,613 millones de dólares en ventas netas en 2025, una fracción del tamaño de Mars Petcare y Nestlé Purina PetCare, ambas con ingresos globales en alimento para mascotas considerablemente mayores (aunque no reportados con el mismo nivel de desglose público, al ser Mars una empresa privada y Purina una división de Nestlé). La diferenciación de Hill's se concentra en el canal veterinario y terapéutico (Hill's Prescription Diet), donde compite con líneas especializadas equivalentes de ambos rivales (Royal Canin Veterinary de Mars, Pro Plan Veterinary Diets de Purina) en lugar de competir directamente en volumen total de alimento para mascotas de consumo masivo.",
+      "caveat": "No se encontró en esta investigación una cifra de ingresos global verificada y comparable para Mars Petcare o Nestlé Purina PetCare en el mismo periodo, por lo que la comparación de tamaño relativo es direccional y no una métrica de cuota de mercado exacta.",
+      "source_name": "Colgate-Palmolive Company - Form 10-K año fiscal 2025 (SEC EDGAR), y cobertura de la industria de alimento para mascotas sobre Hill's Pet Nutrition, 2025-2026",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Aranceles estadounidenses y extranjeros nuevos o incrementados en 2025-2026, vinculados a órdenes ejecutivas de 2025 y medidas de represalia asociadas, que Colgate-Palmolive reconoce en su Form 10-K del año fiscal 2025 como un factor que 'ha contribuido a' presión inflacionaria sobre sus costos de materias primas, energía y logística.",
+      "what_it_means": "Toda la industria de bienes de consumo masivo con cadenas de suministro internacionales -no solo Colgate-Palmolive- enfrenta mayor presión de costos por aranceles, lo que puede obligar a las compañías a trasladar parte de ese costo a precios al consumidor o a absorberlo en márgenes.",
+      "effect_on_company": "Colgate-Palmolive no cuantificó en su 10-K el impacto específico en dólares de estos aranceles sobre sus costos o márgenes en 2025-2026; la compañía describe el efecto de forma cualitativa, sin una cifra aislada de impacto financiero directo verificada en esta investigación.",
+      "is_prediction": false,
+      "source_name": "Colgate-Palmolive Company - Form 10-K año fiscal 2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/21665/000002166526000006/cl-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "change": "Salida completa del negocio de alimento para mascotas de marca privada (private label) dentro de Hill's Pet Nutrition, anunciada a comienzos de 2025 y completada durante el año, para enfocar el segmento en sus marcas propias.",
+      "what_it_means": "Refleja una tendencia más amplia en la industria de alimento para mascotas hacia la diferenciación de marca y el valor agregado (nutrición terapéutica, premiumización) en lugar de competir en volumen de marca privada de menor margen, un movimiento que distintas compañías del sector han evaluado de forma similar en años recientes.",
+      "effect_on_company": "La salida restó entre 0.2 y 0.7 puntos porcentuales al crecimiento de ventas orgánicas reportado de Hill's en distintos trimestres de 2025-2026, pero coincidió con una aceleración del crecimiento de Hill's por encima del resto de la compañía (5.6% en el tercer trimestre de 2026), lo que sugiere que el enfoque en marca propia no ha perjudicado el crecimiento total del segmento hasta la fecha de este análisis.",
+      "is_prediction": false,
+      "source_name": "Cobertura de la industria (Pet Food Industry, Global Pet Industry) sobre el anuncio y la salida del negocio de marca privada de Hill's, enero-febrero de 2025",
+      "confidence": "media"
+    },
+    {
+      "change": "Expansión, el 30 de abril de 2026, del 'Strategic Growth and Productivity Program' de Colgate-Palmolive (aprobado originalmente el 31 de julio de 2025), con cargos acumulados estimados entre 350 y 550 millones de dólares antes de impuestos, vinculado a la estrategia de la compañía hacia 2030.",
+      "what_it_means": "Un programa de reestructuración y eficiencia de este tamaño sugiere que la administración considera necesario reducir costos estructurales de forma más agresiva para sostener márgenes en un entorno de crecimiento de ventas orgánicas relativamente modesto (1.4% en 2025) y presión de costos por aranceles e inflación de insumos.",
+      "effect_on_company": "Es demasiado pronto para evaluar el ahorro neto real de este programa expandido frente a los cargos de reestructuración incurridos; en el primer trimestre de 2026 ya se habían registrado 176 millones de dólares antes de impuestos en cargos, pero no se verificó en esta investigación una cifra de ahorro anualizado esperado.",
+      "is_prediction": true,
+      "source_name": "Colgate-Palmolive Company - Form 10-K año fiscal 2025 y Form 10-Q primer trimestre de 2026 (SEC EDGAR)",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si la cuota de mercado de Colgate en pasta dental frente a Procter & Gamble (Crest/Oral-B) se mantiene estable en los próximos reportes trimestrales, dado que las estimaciones actuales provienen de fuentes secundarias no verificadas de forma independiente.",
+    "El impacto real en costos y márgenes de los aranceles estadounidenses y extranjeros sobre las materias primas de Colgate-Palmolive en los próximos trimestres.",
+    "Si el crecimiento de Hill's Pet Nutrition se mantiene por encima del resto de la compañía tras completar la salida del negocio de marca privada.",
+    "El ahorro neto real del 'Strategic Growth and Productivity Program' expandido en abril de 2026, frente a los 350-550 millones de dólares estimados en cargos acumulados de reestructuración.",
+    "La evolución de las ventas en Latinoamérica, que fue el principal motor de crecimiento de la compañía en 2026, ante el riesgo cambiario y la volatilidad macroeconómica propia de la región."
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "ticker": "KMB",
+  "competitors": [
+    {
+      "segment": "Cuidado personal e higiene de consumo masivo (pañales, papel higiénico, pañuelos, cuidado femenino)",
+      "rivals": ["Procter & Gamble", "Essity", "Georgia-Pacific", "Unicharm"],
+      "note": "Procter & Gamble es citado consistentemente como el rival global más directo de Kimberly-Clark en pañales (Pampers frente a Huggies) y cuidado femenino. Essity (dueña de marcas como Tena y TORK) compite principalmente en higiene profesional y cuidado de incontinencia, sobre todo en Europa. Georgia-Pacific (propiedad de Koch Industries) compite en Norteamérica en papel higiénico y toallas de papel bajo marcas como Quilted Northern y Angel Soft. Unicharm es un competidor relevante en Asia en pañales y productos femeninos, con productos adaptados a preferencias climáticas y culturales regionales. No se verificó en esta investigación una cifra exacta y consistente de participación de mercado de cada rival frente a Kimberly-Clark por categoría y país; estas fuentes son principalmente agregadores de análisis competitivo secundarios, no datos directamente de las compañías o de firmas de investigación de mercado primarias.",
+      "source_name": "Cobertura secundaria de análisis competitivo (Euromonitor, Mordor Intelligence, CB Insights y otros agregadores) sobre el panorama competitivo de cuidado personal e higiene",
+      "confidence": "media"
+    },
+    {
+      "segment": "Salud de consumo / cuidado de la piel / analgésicos de venta libre (tras el cierre de la adquisición de Kenvue)",
+      "rivals": ["Johnson & Johnson (negocio farmacéutico y de dispositivos médicos restante)", "L'Oréal", "Haleon", "Reckitt Benckiser"],
+      "note": "Con el cierre de la adquisición de Kenvue el 2 de noviembre de 2026, Kimberly-Clark adquirió marcas de salud de consumo como Tylenol (analgésicos), Neutrogena (cuidado de la piel) y Listerine (higiene oral), que compiten con los portafolios de salud de consumo de otras grandes farmacéuticas y empresas de bienes de consumo que también se separaron de negocios farmacéuticos más grandes, como Haleon (separada de GSK/Pfizer) y, en analgésicos genéricos, con productos de marca privada de las mismas cadenas minoristas que venden los productos de Kimberly-Clark. Esta es una categoría de competencia completamente nueva para Kimberly-Clark como entidad combinada, y esta investigación no verificó cifras de participación de mercado específicas para el negocio de salud de consumo recién adquirido.",
+      "source_name": "Kimberly-Clark Corporation - comunicado de cierre de la adquisición de Kenvue (Form 8-K, SEC EDGAR), 2 de noviembre de 2026: https://www.sec.gov/Archives/edgar/data/0000055785/000110465926120990/tm2628636d1_8k.htm",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Marca privada / productos de marca propia de minoristas",
+      "rivals": ["Marcas propias de Walmart, Costco (Kirkland Signature), Target y Amazon", "Ontex (fabricante especializado de marca privada para pañales, cuidado femenino e incontinencia)"],
+      "note": "El propio Form 10-K de Kimberly-Clark identifica la competencia de productos de marca privada como un riesgo material, señalando que estos competidores pueden tener costos de manufactura más bajos y que la demanda puede desplazarse hacia ellos cuando el ingreso disponible de los consumidores está bajo presión. Kimberly-Clark ya salió del negocio de pañales de marca privada en EE.UU. durante 2025, lo que sugiere que decidió no competir directamente en ese segmento de menor margen y enfocarse en sus marcas propias.",
+      "source_name": "Kimberly-Clark Corporation - Form 10-K año fiscal 2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/55785/000162828026007567/kmb-20251231.htm",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Ventas netas consolidadas de Kimberly-Clark en 2025 (operaciones continuas)",
+        "finding": "Las ventas netas consolidadas de operaciones continuas de Kimberly-Clark cayeron 2.1% en 2025 frente a 2024, a aproximadamente 16,400 millones de dólares, explicado principalmente por desinversiones (la salida contable del negocio IFP hacia la empresa conjunta Arbex con Suzano, que cerró y comenzó a operar de forma independiente el 1 de julio de 2026) y la salida del negocio de pañales de marca privada en EE.UU.; dentro de eso, las ventas orgánicas crecieron 1.7%, lo que indica que el negocio base de Kimberly-Clark como entidad continua, descontando esos efectos estructurales, sí creció moderadamente. Arbex en sí misma ya no es parte de las ventas de Kimberly-Clark: opera como entidad independiente (51% Suzano, 49% Kimberly-Clark) con ventas propias de aproximadamente 3,300 millones de dólares anuales.",
+        "figure_note": "Aproximadamente 16,400 millones de dólares en 2025, -2.1% frente a 2024; +1.7% en ventas orgánicas.",
+        "source_document_date": "2026-01-27",
+        "source_accessed_at": "2026-12-16",
+        "confidence": "alta"
+      },
+      {
+        "label": "Resultados del tercer trimestre de 2026, primer trimestre completo bajo presión de China",
+        "finding": "En el tercer trimestre de 2026 (reportado el 5 de noviembre de 2026, apenas días después del cierre de la adquisición de Kenvue), Kimberly-Clark reportó ventas netas de aproximadamente 4,130 millones de dólares, una caída de aproximadamente 0.4% frente al mismo trimestre de 2025, con ventas orgánicas cayendo 1.3% (revirtiendo un crecimiento de 2.5% en el trimestre comparable de 2025); el segmento International Personal Care cayó 2.8% a 1,396 millones de dólares (-4.6% orgánico), con un impacto de disrupción en China que distintas fuentes estiman entre 270 y 770 puntos base dependiendo de la base de medición. El segmento Norteamérica subió 0.9% a 2,738 millones de dólares.",
+        "figure_note": "Ventas netas del tercer trimestre de 2026: aproximadamente 4,130 millones de dólares, -0.4% interanual; utilidad por acción ajustada de 1.70 dólares, +17% frente a 1.45 dólares.",
+        "source_document_date": "2026-11-05",
+        "source_accessed_at": "2026-12-16",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Procter & Gamble",
+      "evidence": "P&G es considerablemente más grande que Kimberly-Clark en ingresos consolidados totales y mantiene un portafolio de marcas de cuidado personal (Pampers, Always, Bounty, Charmin) que compite directamente categoría por categoría con las de Kimberly-Clark (Huggies, Kotex, Scott, Cottonelle). No se encontró en esta investigación una comparación directa y verificada de participación de mercado exacta entre ambas compañías para 2025-2026 en cada categoría específica.",
+      "caveat": "Esta es una observación direccional sobre el tamaño relativo y la superposición de categorías, no una comparación cuantitativa verificada de participación de mercado o rentabilidad entre Kimberly-Clark y P&G en este periodo específico; no se consultó directamente el 10-K de P&G en esta investigación.",
+      "source_name": "Cobertura secundaria de análisis competitivo sobre el panorama de bienes de consumo empacados (CPG) en cuidado personal",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Kenvue (ahora parte de Kimberly-Clark, previamente competidor/par en salud de consumo separado de Johnson & Johnson)",
+      "evidence": "Antes del cierre de la adquisición el 2 de noviembre de 2026, Kenvue operaba como una compañía independiente de salud de consumo (separada de Johnson & Johnson en 2023) con marcas como Tylenol, Neutrogena y Listerine, y enfrentaba sus propios litigios legales: una corte federal de apelaciones (2do Circuito de EE.UU.) revivió el 13 de julio de 2026 más de 500 demandas privadas que alegan que el acetaminofén usado durante el embarazo causó autismo o TDAH (devolviendo los casos a primera instancia, sin pronunciarse sobre causalidad científica), y el fiscal general de Texas demandó por separado a Kenvue y a Johnson & Johnson en octubre de 2025 por presunta comercialización engañosa de Tylenol. Kenvue sostiene que la ciencia no respalda un vínculo causal con el autismo y continúa defendiéndose en ambos frentes; ningún tribunal ha determinado responsabilidad o daños. Tras el cierre de la fusión, esta ya no es una comparación de rival independiente sino una integración directa de ese negocio -y de sus litigios heredados- dentro de Kimberly-Clark.",
+      "caveat": "Esta relación cambió de competencia/independencia a integración completa el 2 de noviembre de 2026; cualquier riesgo reputacional o legal que antes pertenecía solo a Kenvue (los litigios sobre Tylenol) ahora es un riesgo directo para Kimberly-Clark como compañía combinada. Esta investigación señala la existencia y el estatus procesal de esos litigios con fuentes primarias (fallo judicial, demanda del fiscal general), pero no cuantifica una exposición financiera verificada, ya que ningún tribunal ni la propia compañía ha publicado una cifra de daños o provisión legal para estos casos específicos.",
+      "source_name": "2do Circuito de EE.UU., fallo del 13 de julio de 2026; Oficina del Fiscal General de Texas, comunicado del 28 de octubre de 2025 sobre la demanda contra Kenvue y Johnson & Johnson: https://texasattorneygeneral.gov/news/releases/attorney-general-paxton-sues-big-pharma-manufacturers-deceptively-marketing-tylenol-pregnant-mothers",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Kimberly-Clark completó una transformación estructural de su portafolio en 2025-2026: formó la empresa conjunta Arbex con Suzano S.A. para su antiguo segmento International Family Care and Professional (Suzano con 51%, Kimberly-Clark con 49%; cerrada y operando de forma independiente desde el 1 de julio de 2026), salió del negocio de pañales de marca privada en EE.UU., y adquirió a Kenvue Inc. por aproximadamente 48,700 millones de dólares en valor empresarial, cerrando el 2 de noviembre de 2026 y financiada con 4,900 millones de dólares en notas senior nuevas, una línea puente de 7,700 millones de dólares y el canje de hasta 7,000 millones de dólares de deuda existente de Kenvue.",
+      "what_it_means": "Kimberly-Clark pasó de ser principalmente un fabricante de papel/higiene de consumo masivo a convertirse, según su propia descripción, en un 'líder global preeminente en salud y bienestar de consumo', diversificando su exposición más allá de las categorías tradicionales de pañales y papel hacia salud de consumo, cuidado de la piel e higiene oral.",
+      "effect_on_company": "La compañía combinada reporta ahora (o reportará, según la nueva estructura anunciada de Norteamérica, Asia Pacífico, EMEA y Mercados Empresariales) una base de ingresos y utilidades significativamente mayor y más diversificada por categoría, pero también asume un riesgo de integración de varios años (cargos acumulados de aproximadamente 3,100 millones de dólares hasta 2029), un nivel de endeudamiento mayor por la deuda nueva y asumida de Kenvue, y una exposición legal y reputacional nueva que no existía en el negocio histórico de Kimberly-Clark: los litigios de Tylenol heredados de Kenvue (más de 500 demandas privadas sobre autismo/TDAH revividas por un tribunal de apelaciones en julio de 2026, y una demanda separada del fiscal general de Texas), cuyo resultado final es incierto y no debe confundirse con una pérdida ya confirmada.",
+      "is_prediction": false,
+      "source_name": "Kimberly-Clark Corporation - comunicado de cierre de la adquisición de Kenvue (Form 8-K, SEC EDGAR), 2 de noviembre de 2026: https://www.sec.gov/Archives/edgar/data/0000055785/000110465926120990/tm2628636d1_8k.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "La presión de productos de marca privada sobre categorías de consumo masivo de alta rotación (pañales, papel higiénico) se mantiene como una dinámica estructural de la industria, reconocida explícitamente por Kimberly-Clark en su Form 10-K del año fiscal 2025 como un factor de riesgo material, y ya materializada en la decisión de la compañía de salir del negocio de pañales de marca privada en EE.UU. durante 2025.",
+      "what_it_means": "Los minoristas grandes continúan expandiendo sus propias marcas de producto en categorías que antes dominaban fabricantes de marca como Kimberly-Clark, obligando a la compañía a competir cada vez más en diferenciación de marca y rendimiento de producto en lugar de competir en precio puro frente a alternativas más baratas.",
+      "effect_on_company": "Kimberly-Clark decidió salir de la competencia directa en marca privada en pañales en EE.UU. en 2025 en lugar de competir en ese segmento de menor margen, lo cual contribuyó a la caída de 2.1% en ventas netas consolidadas de 2025 pero coincidió con una utilidad por acción ajustada más alta (7.53 dólares, +3.2%), sugiriendo una estrategia deliberada de priorizar margen sobre volumen total.",
+      "is_prediction": false,
+      "source_name": "Kimberly-Clark Corporation - Form 10-K año fiscal 2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/55785/000162828026007567/kmb-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Una disrupción específica en China afectó las ventas orgánicas del segmento International Personal Care de Kimberly-Clark en el tercer trimestre de 2026, con distintas fuentes periodísticas citando un impacto de entre 270 y 770 puntos base dependiendo de la base de medición utilizada (segmento IPC frente a ventas orgánicas totales de la compañía).",
+      "what_it_means": "La exposición de Kimberly-Clark a mercados internacionales fuera de Norteamérica conlleva riesgos específicos de cada país (regulatorios, reputacionales, de redes sociales/boicots de consumo) que pueden afectar resultados de forma material en un solo trimestre, de forma distinta a la dinámica más estable del mercado norteamericano.",
+      "effect_on_company": "El segmento International Personal Care cayó 2.8% en ventas netas (a 1,396 millones de dólares) en el tercer trimestre de 2026, con una caída orgánica de 4.6%, revirtiendo parcialmente el crecimiento que la compañía había mostrado en trimestres anteriores; no se verificó en esta investigación la causa raíz exacta y verificada de forma independiente de la disrupción en China más allá de las referencias periodísticas a 'disrupciones en redes sociales'.",
+      "is_prediction": true,
+      "source_name": "Cobertura periodística de los resultados del tercer trimestre de 2026 de Kimberly-Clark, 5 de noviembre de 2026 (Zacks, Securities.io, StockStory)",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "El ritmo de captura de sinergias de la integración con Kenvue y si los cargos de integración se mantienen dentro de la guía de aproximadamente 3,100 millones de dólares hasta 2029.",
+    "La evolución de la disrupción en China que afectó al segmento International Personal Care en el tercer trimestre de 2026, y si se resuelve o se profundiza en trimestres futuros.",
+    "Si la presión de productos de marca privada se extiende más allá de pañales y papel hacia las nuevas categorías de salud de consumo adquiridas con Kenvue (por ejemplo, analgésicos genéricos frente a Tylenol).",
+    "El monto final exacto en efectivo que Kimberly-Clark recibió de Suzano al cierre de la empresa conjunta Arbex (1 de julio de 2026), dado que las fuentes periodísticas disponibles no coinciden entre sí, y cómo evoluciona Arbex como entidad ahora independiente (51% Suzano, 49% Kimberly-Clark).",
+    "La primera publicación de resultados trimestrales completos bajo la nueva estructura de reporte por regiones (Norteamérica, Asia Pacífico, EMEA, Mercados Empresariales) anunciada junto con el cierre de Kenvue.",
+    "El desenlace de los litigios de Tylenol heredados de Kenvue (demandas privadas sobre autismo/TDAH devueltas a primera instancia tras el fallo del 2do Circuito de julio de 2026, y la demanda separada del fiscal general de Texas), y si Kimberly-Clark divulga alguna provisión legal o estimación de exposición financiera relacionada."
+  ]
+}

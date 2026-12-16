@@ -1,0 +1,94 @@
+{
+  "ticker": "TGT",
+  "competitors": [
+    {
+      "segment": "Minoristas de descuento general de gran formato ('big-box')",
+      "rivals": ["Walmart", "Costco Wholesale"],
+      "note": "Walmart es el competidor más directo de Target en el formato de mercancía general de descuento, pero con una escala considerablemente mayor y un historial reciente de crecimiento de ventas comparables superior: Walmart superó el crecimiento de ventas comparables de Target durante cuatro años fiscales consecutivos (2023-2026), con cifras de +7.0%, +5.5%, +4.4% y +4.5% de ventas comparables de Walmart U.S. (según el Form 10-K de Walmart para el año fiscal 2023, su comunicado de resultados del cuarto trimestre del año fiscal 2025 y su reporte de ventas comparables del cuarto trimestre del año fiscal 2026), frente a +2.2%, -3.7%, +0.1% y -2.6% de Target en el mismo periodo. Costco compite con un modelo de membresía de pago obligatoria y venta al por mayor, un modelo de negocio distinto pero que compite por el mismo gasto discrecional y de abarrotes del consumidor. No se verificó en esta investigación una cifra exacta de participación de mercado para ninguna de las tres compañías. Nota: una versión previa citaba una serie de Walmart (7%, 5.5%, 4.8%, 4.6%) atribuida a The Motley Fool; ese artículo no contiene esa serie y su tercera cifra no coincidía con los comunicados oficiales de Walmart, por lo que se reemplazó por la serie verificada directamente en fuentes primarias de Walmart.",
+      "source_name": "Walmart Inc. - Form 10-K año fiscal 2023 (SEC EDGAR); Walmart Inc. - comunicado de resultados del cuarto trimestre del año fiscal 2025, Exhibit 99.1 (SEC EDGAR); Walmart Inc. - Comparable Sales Disclosure, cuarto trimestre del año fiscal 2026 (Walmart Investor Relations); The Motley Fool, 'Why Walmart Keeps Trouncing Target' (24 de noviembre de 2025, análisis cualitativo de la brecha competitiva): https://www.fool.com/investing/2025/11/24/why-walmart-keeps-trouncing-target/",
+      "confidence": "media"
+    },
+    {
+      "segment": "Comercio electrónico y entrega rápida",
+      "rivals": ["Amazon"],
+      "note": "Amazon compite con Target principalmente en comercio electrónico y velocidad de entrega. Target ha respondido con su subsidiaria Shipt (adquirida en 2017 por 550 millones de dólares) y el programa de membresía Target Circle 360, que ofrece entrega el mismo día ilimitada en pedidos elegibles mayores a 35 dólares; aun así, la escala de comercio electrónico de Amazon es considerablemente mayor que la de Target. No se verificó en esta investigación una comparación actualizada (2025-2026) de participación de mercado de comercio electrónico entre ambas compañías; comparaciones históricas de 2019 situaban las ventas en línea de Target muy por debajo de las de Amazon.",
+      "source_name": "TechCrunch, cobertura de la adquisición de Shipt por Target, 2017-2019",
+      "confidence": "media"
+    },
+    {
+      "segment": "Minoristas de descuento de formato pequeño ('dollar stores')",
+      "rivals": ["Dollar General", "Dollar Tree"],
+      "note": "Las cadenas de tiendas de un dólar compiten con Target principalmente en el segmento de esenciales del hogar y consumibles de bajo precio, con una propuesta de valor centrada en precio y conveniencia de formato pequeño, distinta de la propuesta de Target de mercancía diferenciada combinada con esenciales. No se investigó en profundidad la dinámica competitiva específica entre Target y las cadenas de tiendas de un dólar en este análisis; se incluye como categoría de competencia relevante pero con baja verificación de evidencia específica.",
+      "source_name": "No se identificó una fuente primaria o secundaria específica y verificada sobre la dinámica competitiva directa entre Target y las cadenas de tiendas de un dólar en esta investigación.",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Caída de ventas netas y comparables en el año fiscal 2025",
+        "finding": "Las ventas netas totales de Target cayeron 1.7% en el año fiscal 2025 (terminado el 31 de enero de 2026), a 104,800 millones de dólares, con ventas comparables en declive de 2.6% para el año completo, lo que refleja tanto la controversia por las políticas de DEI de la compañía como la pérdida de participación de mercado frente a Walmart documentada por analistas minoristas.",
+        "figure_note": "104,800 millones de dólares en el año fiscal 2025, -1.7% frente a 106,600 millones de dólares en el año fiscal 2024; ventas comparables -2.6%.",
+        "source_document_date": "2026-03-03",
+        "source_accessed_at": "2026-12-16",
+        "confidence": "alta"
+      },
+      {
+        "label": "Recuperación de ventas comparables en 2026",
+        "finding": "Target revirtió la tendencia negativa en los primeros tres trimestres del año fiscal 2026, con ventas comparables de +5.6% (primer trimestre), +3.8% (segundo trimestre) y +5.6% (tercer trimestre, el mejor resultado trimestral de la compañía en cinco años según su propia descripción), aunque el resultado del tercer trimestre incluyó un impulso puntual de 301 millones de dólares en reembolsos de aranceles.",
+        "figure_note": "Ventas comparables de +5.6%, +3.8% y +5.6% en los primeros tres trimestres del año fiscal 2026, respectivamente.",
+        "source_document_date": "2026-11-18",
+        "source_accessed_at": "2026-12-16",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Walmart",
+      "evidence": "Walmart ha ganado participación de mercado de forma sostenida frente a Target en los últimos años, un patrón que según el analista minorista Neil Saunders comenzó en abarrotes y esenciales pero se ha extendido a categorías discrecionales, el núcleo del negocio de Target. Walmart también tiene una escala de ingresos considerablemente mayor y una red de distribución más extensa. Target se diferencia por una propuesta de marca más orientada a mercancía de estilo/diferenciada y marcas propias (aproximadamente 30% de las ventas de mercancía), pero esto no ha sido suficiente para revertir la pérdida de participación de mercado documentada entre 2022 y 2025.",
+      "caveat": "La comparación de participación de mercado es direccional, basada en comentario de analistas (Neil Saunders, citado por RetailWire y otros medios) y en la comparación de tasas de crecimiento de ventas comparables, no en una cifra de participación de mercado medida de forma independiente y verificada en una fuente primaria.",
+      "source_name": "RetailWire, 'Gulf Between Walmart & Target in 2026'; The Motley Fool, 'Why Walmart Keeps Trouncing Target' (24 de noviembre de 2025): https://www.fool.com/investing/2025/11/24/why-walmart-keeps-trouncing-target/",
+      "confidence": "media"
+    },
+    {
+      "rival": "Costco Wholesale",
+      "evidence": "Costco opera un modelo de membresía de pago obligatoria y venta al por mayor que genera un flujo de ingresos recurrente por cuotas de membresía, distinto al modelo de Target de compra libre sin membresía obligatoria (Target Circle 360 es opcional y no es la única forma de comprar en Target). Esto le da a Costco una fuente de ingresos y de lealtad de cliente estructuralmente distinta que Target no replica de la misma forma. No se verificó en esta investigación una comparación cuantitativa directa de rentabilidad o participación de mercado entre ambas compañías para 2025-2026.",
+      "caveat": "Esta es una observación direccional sobre los modelos de negocio, no una comparación cuantitativa verificada de participación de mercado o rentabilidad entre Target y Costco en este periodo específico.",
+      "source_name": "Target Corporation - Form 10-K año fiscal 2025, presentado ante la SEC: https://www.sec.gov/Archives/edgar/data/27419/000002741926000016/tgt-20260131.htm",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La controversia pública sobre las políticas de diversidad, equidad e inclusión (DEI) de Target, iniciada a principios de 2025 cuando la compañía anunció que reduciría o eliminaría ciertas iniciativas de DEI, generó un boicot de consumidores organizado que la propia compañía reconoció como un factor detrás de una caída de ventas comparables de 3.8% en el primer trimestre del año fiscal 2025.",
+      "what_it_means": "Las decisiones corporativas sobre políticas sociales y de diversidad se han convertido en un factor de riesgo de reputación y de ventas con capacidad de movilizar boicots de consumidores organizados y sostenidos en el tiempo, un fenómeno que no es exclusivo de Target pero que la afectó de forma medible y reconocida por la propia compañía.",
+      "effect_on_company": "Target reportó tráfico de clientes a la baja durante 11 semanas consecutivas hasta el 22 de abril de 2025; redujo su proyección de ventas para el año fiscal 2025 de +1% a una caída de un solo dígito bajo. En un periodo más amplio y anterior al boicot (2021-2024), un análisis de GlobalData (citado por CNBC, mayo de 2025, con comentario de Neil Saunders, director gerente de GlobalData) encontró que Target perdió 0.18 puntos porcentuales de participación de mercado total, frente a ganancias de 0.75 puntos para Walmart, 0.15 para Costco y 0.07 para Amazon en el mismo periodo; este dato no aísla el efecto específico del boicot de 2025. Hacia el tercer trimestre del año fiscal 2026, las ventas comparables de Target se habían recuperado a cifras positivas, aunque no se verificó si el boicot había terminado por completo o simplemente perdido intensidad. Nota: una versión previa de este campo citaba 'pérdida de participación de mercado en 20 categorías de producto' atribuida a NPR; esa cifra no pudo reproducirse en el artículo de NPR citado ni en ninguna otra fuente contemporánea y fue reemplazada por el dato verificado de GlobalData.",
+      "is_prediction": false,
+      "source_name": "NPR, 'Are boycotts hurting Target's bottom line?' (23 de agosto de 2025): https://www.npr.org/2025/08/23/nx-s1-5511314/are-boycotts-hurting-targets-bottom-line ; CNBC (vía NBC New York), 'Why Target is losing out against competitors Walmart and Costco' (7 de mayo de 2025), citando datos de GlobalData y comentario de Neil Saunders: https://www.nbcnewyork.com/news/business/money-report/why-target-is-losing-out-against-competitors-walmart-and-costco/6254594/",
+      "confidence": "media"
+    },
+    {
+      "change": "El primer cambio de CEO de Target desde 2014, con Michael Fiddelke sucediendo a Brian Cornell el 1 de febrero de 2026, ocurre en un momento de pérdida de participación de mercado frente a Walmart y controversia pública por las políticas de DEI de la compañía, lo que sitúa a Fiddelke ante la tarea de revertir ambas tendencias.",
+      "what_it_means": "El cambio de liderazgo coincide con un punto de inflexión en los resultados de Target (recuperación de ventas comparables en 2026), lo que hace difícil separar cuánto de esa mejora se debe a decisiones específicas del nuevo CEO frente a la continuidad operativa que Fiddelke ya aportaba como exCOO y exCFO de la compañía.",
+      "effect_on_company": "Las ventas comparables de Target se recuperaron a cifras positivas en los primeros tres trimestres del año fiscal 2026 (+5.6%, +3.8%, +5.6%) bajo el liderazgo de Fiddelke, aunque el resultado del tercer trimestre incluyó un impulso puntual de reembolsos de aranceles que no se repetirá necesariamente en trimestres futuros.",
+      "is_prediction": true,
+      "source_name": "Target Corporation - Form 8-K, presentado ante la SEC el 5 de febrero de 2026: https://www.sec.gov/Archives/edgar/data/27419/000002741926000004/tgt-20260131.htm",
+      "confidence": "media"
+    },
+    {
+      "change": "Los aranceles de importación sobre mercancía generaron reembolsos puntuales que beneficiaron los resultados de Target en el tercer trimestre del año fiscal 2026 (301 millones de dólares en beneficios antes de impuestos, equivalentes a 0.50 dólares de utilidad por acción), en un contexto donde aproximadamente la mitad de la mercancía de Target se abastece fuera de Estados Unidos.",
+      "what_it_means": "La política arancelaria de EE.UU. tiene un efecto financiero directo y medible sobre los resultados de Target, tanto en forma de costos adicionales por aranceles sobre mercancía importada como, en este caso puntual, de reembolsos que mejoraron temporalmente la utilidad por acción; esto introduce una fuente de volatilidad en los resultados trimestrales que no está directamente bajo el control de la compañía.",
+      "effect_on_company": "Sin el impulso de los reembolsos de aranceles, la utilidad por acción ajustada del tercer trimestre del año fiscal 2026 de Target habría crecido 21% en lugar de la cifra reportada con el beneficio incluido, según la propia compañía; esto sugiere que una parte relevante de la mejora de utilidad del trimestre fue de naturaleza puntual y no necesariamente repetible.",
+      "is_prediction": true,
+      "source_name": "Target Corporation - comunicado de resultados del tercer trimestre de 2026, 18 de noviembre de 2026",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Si Target logra revertir de forma sostenida la pérdida de participación de mercado frente a Walmart documentada por analistas minoristas entre 2022 y 2025, más allá de la recuperación reciente de ventas comparables en 2026.",
+    "Si persisten llamados públicos a boicot relacionados con las políticas de DEI de Target y su efecto medible en el tráfico de clientes y las ventas comparables en trimestres futuros.",
+    "Cómo evoluciona la política arancelaria de importación de EE.UU. y su efecto -positivo o negativo- en los resultados trimestrales de Target, dado que aproximadamente la mitad de su mercancía se abastece fuera de EE.UU.",
+    "Las primeras decisiones de estrategia y asignación de capital de Michael Fiddelke como CEO más allá de la continuidad operativa que ya aportaba como exCOO y exCFO de la compañía."
+  ]
+}
