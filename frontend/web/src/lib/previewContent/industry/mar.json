@@ -1,0 +1,108 @@
+{
+  "ticker": "MAR",
+  "competitors": [
+    {
+      "segment": "Grandes cadenas hoteleras globales con modelo asset-light (franquicia/administración)",
+      "rivals": ["Hilton Worldwide", "Hyatt Hotels Corporation", "InterContinental Hotels Group (IHG)"],
+      "note": "Hilton, Hyatt e IHG son los competidores más directos de Marriott: operan modelos de negocio similares -franquicia y administración de hoteles con posesión directa mínima de bienes raíces- y compiten por los mismos contratos con propietarios de hoteles y por la lealtad de viajeros mediante programas de puntos. No se verificó en esta investigación una comparación cuantitativa actualizada (2025-2026) de participación de mercado por número de habitaciones o ingresos entre estas cuatro compañías; la evidencia disponible sobre la dinámica competitiva específica entre Marriott y cada uno de estos rivales proviene principalmente de un rastreador de factores de riesgo de terceros basado en las divulgaciones de Marriott, no de un análisis comparativo primario verificado en esta sesión de investigación.",
+      "source_name": "Rastreador de factores de riesgo de terceros (QuiverQuant/TipRanks), con base en divulgaciones de Marriott; no se confirmó el texto primario completo del Item 1A del Form 10-K de Marriott para el año fiscal 2025 en esta investigación",
+      "confidence": "media"
+    },
+    {
+      "segment": "Alojamiento alternativo (short-term rentals)",
+      "rivals": ["Airbnb", "Vrbo (Expedia Group)"],
+      "note": "Las plataformas de alojamiento alternativo compiten con Marriott principalmente por el gasto de viaje de placer y estancias largas, ofreciendo propiedades completas con mayor flexibilidad de precio y espacio frente a la habitación de hotel tradicional. Marriott ha respondido parcialmente con marcas orientadas a estancia prolongada y, más recientemente, con el lanzamiento de la 'Outdoor Collection by Marriott' y una submarca de Bonvoy para hospedajes al aire libre en 2025, que compiten más directamente con el segmento de alojamiento alternativo en destinos no urbanos. No se verificó en esta investigación una comparación cuantitativa de participación de mercado entre Marriott y Airbnb/Vrbo.",
+      "source_name": "Marriott International - Reporte Anual 2025 / comunicado de resultados del cuarto trimestre y año fiscal 2025, 10 de febrero de 2026 (Marriott Investor Relations): https://marriott.gcs-web.com/node/36796",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Programas de lealtad de viaje fuera de la industria hotelera",
+      "rivals": ["Programas de lealtad de aerolíneas", "Programas de tarjetas de crédito bancarias co-marcadas de otros emisores"],
+      "note": "El programa Bonvoy de Marriott compite no solo con los programas de lealtad de otras cadenas hoteleras sino también con programas de lealtad de aerolíneas y de tarjetas de crédito bancarias, que compiten por la misma billetera de puntos/millas y gasto de viaje del consumidor, según un rastreador de factores de riesgo de terceros basado en las propias divulgaciones de Marriott. Marriott mitiga parcialmente esta competencia mediante sus propias tarjetas de crédito co-marcadas, cuyas comisiones crecieron más de 8% en 2025.",
+      "source_name": "Rastreador de factores de riesgo de terceros (QuiverQuant/TipRanks), con base en divulgaciones de Marriott; Marriott International - comunicado de resultados del cuarto trimestre y año fiscal 2025, 10 de febrero de 2026",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de habitaciones y RevPAR en el año fiscal 2025",
+        "finding": "Marriott cerró el año fiscal 2025 con casi 1.78 millones de habitaciones en más de 9,800 propiedades en 145 países y territorios, un crecimiento neto de habitaciones de más de 4.3% en el año, y un EBITDA ajustado de 5,383 millones de dólares (+8% interanual); la cartera de desarrollo (pipeline) alcanzó aproximadamente 610,000 habitaciones adicionales (+5.7%).",
+        "figure_note": "Casi 1.78 millones de habitaciones, +4.3% de crecimiento neto de habitaciones, EBITDA ajustado de 5,383 millones de dólares (+8%), pipeline de ~610,000 habitaciones (+5.7%).",
+        "source_document_date": "2026-02-10",
+        "source_accessed_at": "2026-12-16",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento continuado en el tercer trimestre del año fiscal 2026",
+        "finding": "Para el tercer trimestre de 2026, el sistema de Marriott había crecido a 10,241 propiedades y 1,833,801 habitaciones (crecimiento neto de habitaciones de 4.6% interanual), con un pipeline de desarrollo de 4,209 propiedades y más de 634,000 habitaciones; el RevPAR mundial creció 6.5% interanual en moneda constante y base comparable, y la administración elevó su guía de RevPAR mundial para el año completo 2026 a un rango de 4.5% a 5%.",
+        "figure_note": "10,241 propiedades, 1,833,801 habitaciones, +4.6% crecimiento neto de habitaciones, RevPAR mundial +6.5% en el tercer trimestre, guía de RevPAR mundial 2026 elevada a +4.5%/+5%.",
+        "source_document_date": "2026-11-02",
+        "source_accessed_at": "2026-12-16",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento de la membresía del programa de lealtad Bonvoy",
+        "finding": "La membresía de Marriott Bonvoy creció de casi 271 millones al cierre del año fiscal 2025 (con aproximadamente 43 millones de miembros nuevos en el año) a aproximadamente 309 millones hacia el cierre del tercer trimestre de 2026, un crecimiento de aproximadamente 38 millones de miembros en tres trimestres, consistente con el papel central del programa de lealtad en la estrategia comercial de la compañía.",
+        "figure_note": "Aproximadamente 271 millones de miembros (cierre 2025) a aproximadamente 309 millones de miembros (tercer trimestre de 2026).",
+        "source_document_date": "2026-11-02",
+        "source_accessed_at": "2026-12-16",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Hilton Worldwide",
+      "evidence": "Hilton opera un modelo de negocio asset-light similar al de Marriott, con franquicia y administración de hoteles como fuente principal de ingresos, y compite directamente por los mismos contratos de propietarios de hoteles y por la lealtad de viajeros mediante su programa Hilton Honors. No se obtuvo en esta investigación una comparación primaria y verificada de participación de mercado por número de habitaciones, crecimiento de RevPAR o rentabilidad entre Marriott y Hilton para el periodo 2025-2026.",
+      "caveat": "Esta es una observación direccional sobre la similitud de modelos de negocio y la naturaleza de la competencia, no una comparación cuantitativa verificada de participación de mercado o desempeño financiero entre ambas compañías en este periodo específico.",
+      "source_name": "Rastreador de factores de riesgo de terceros (QuiverQuant/TipRanks), con base en divulgaciones de Marriott; no se confirmó el texto primario completo del Item 1A del Form 10-K de Marriott para el año fiscal 2025 en esta investigación",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Airbnb",
+      "evidence": "Airbnb ofrece una propuesta de alojamiento estructuralmente distinta (propiedades completas gestionadas por anfitriones individuales o pequeños operadores, en lugar de hoteles de marca con estándares de servicio uniformes), que compite con Marriott principalmente por el gasto de viaje de placer y estancias largas, no por el segmento de viaje corporativo y de grupos donde Marriott mantiene una posición más fuerte. Marriott ha respondido parcialmente con marcas de estancia prolongada y, en 2025, con el lanzamiento de la 'Outdoor Collection by Marriott' orientada a destinos no urbanos, un segmento tradicionalmente dominado por el alojamiento alternativo.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa de participación de mercado, precio promedio o volumen de reservas entre Marriott y Airbnb; esta es una observación cualitativa sobre la naturaleza de la competencia entre ambos modelos de negocio.",
+      "source_name": "Marriott International - Reporte Anual 2025 / comunicado de resultados del cuarto trimestre y año fiscal 2025, 10 de febrero de 2026 (Marriott Investor Relations): https://marriott.gcs-web.com/node/36796",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La consolidación hacia modelos de negocio 'asset-light' (franquicia y administración, con posesión directa mínima de bienes raíces hoteleros) se ha convertido en el estándar dominante entre las grandes cadenas hoteleras globales, incluyendo Marriott, Hilton, Hyatt e IHG, permitiéndoles escalar su presencia global y su programa de lealtad sin asumir directamente el riesgo de capital inmobiliario.",
+      "what_it_means": "Las grandes cadenas hoteleras compiten cada vez más como proveedores de marca, distribución, tecnología de reservación y programas de lealtad, mientras que el riesgo de capital inmobiliario recae en propietarios de hoteles independientes, fondos inmobiliarios y REITs; esto favorece a las cadenas con las redes de lealtad y distribución más grandes, como Marriott con Bonvoy, pero también intensifica la competencia por atraer y retener contratos de franquicia y administración con esos propietarios.",
+      "effect_on_company": "Marriott posee o arrienda directamente menos del 1% de sus propiedades (51 de más de 7,300 según datos de marzo de 2025), lo que le ha permitido generar un retorno de capital a los accionistas de aproximadamente 4,000 millones de dólares en 2025 sin la carga de capital intensivo asociada a poseer bienes raíces hoteleros directamente.",
+      "is_prediction": false,
+      "source_name": "Marriott International - comunicado de resultados del cuarto trimestre y año fiscal 2025, 10 de febrero de 2026 (Marriott Investor Relations): https://marriott.gcs-web.com/node/36796",
+      "source_document_date": "2026-02-10",
+      "source_accessed_at": "2026-12-16",
+      "confidence": "alta"
+    },
+    {
+      "change": "Las comisiones de tarjetas de crédito co-marcadas y otros ingresos vinculados directamente al programa de lealtad (en lugar de a la habitación de hotel en sí) representan una porción creciente y relevante de la economía de los programas de lealtad hotelera, con las comisiones de tarjetas co-marcadas de Marriott creciendo más de 8% en 2025, un ritmo superior al de otros indicadores operativos de la compañía ese año.",
+      "what_it_means": "La economía del programa de lealtad se está volviendo un motor de ingresos cada vez más independiente del ciclo de ocupación hotelera tradicional, lo que podría dar a las cadenas con programas de lealtad más grandes y maduros (como Bonvoy) una fuente de ingresos relativamente más estable frente a la ciclicidad del RevPAR, aunque esto depende de mantener acuerdos favorables con los emisores de tarjetas de crédito co-marcadas.",
+      "effect_on_company": "No se verificó en esta investigación qué proporción exacta de los ingresos totales de Marriott proviene de comisiones de tarjetas de crédito co-marcadas frente a tarifas de franquicia/administración tradicionales, más allá de la tasa de crecimiento de 8% reportada para 2025.",
+      "is_prediction": true,
+      "source_name": "Marriott International - comunicado de resultados del cuarto trimestre y año fiscal 2025, 10 de febrero de 2026 (Marriott Investor Relations): https://marriott.gcs-web.com/node/36796",
+      "source_document_date": "2026-02-10",
+      "source_accessed_at": "2026-12-16",
+      "confidence": "media"
+    },
+    {
+      "change": "Los motores de búsqueda impulsados por inteligencia artificial y las herramientas de asistencia de viaje basadas en IA (mencionadas explícitamente como 'ChatGPT' en cobertura periodística sobre la estrategia del CEO Anthony Capuano) representan una amenaza emergente a la capacidad de las cadenas hoteleras de capturar reservas directas a través de sus propios sitios y aplicaciones, en lugar de perderlas a intermediarios de búsqueda o reserva impulsados por IA.",
+      "what_it_means": "Si los viajeros comienzan a planificar y reservar sus viajes a través de asistentes de IA en lugar de los sitios y aplicaciones propias de las cadenas hoteleras, estas podrían perder control sobre la relación directa con el cliente y sobre los datos de comportamiento de reserva que alimentan sus programas de lealtad y su capacidad de venta cruzada, incluso si el huésped final sigue hospedándose en un hotel de la marca.",
+      "effect_on_company": "Según cobertura periodística de enero de 2026 (Skift), Marriott está reestructurando su programa de lealtad Bonvoy y su estrategia de distribución para impulsar las reservas directas frente a esta amenaza percibida; no se verificó en esta investigación una métrica pública y cuantificada del efecto real de la IA en las reservas de Marriott hasta la fecha, por lo que este es un riesgo anticipado por la administración, no un efecto financiero ya medido y reportado.",
+      "is_prediction": true,
+      "source_name": "Skift, 'Marriott CEO's 8 Biggest Shifts: From Midscale Push to Fending Off ChatGPT' (30 de enero de 2026): https://skift.com/2026/01/30/marriott-ceos-8-biggest-shifts-from-midscale-push-to-fending-off-chatgpt/",
+      "source_document_date": "2026-01-30",
+      "source_accessed_at": "2026-12-16",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si las comisiones de tarjetas de crédito co-marcadas y otros ingresos de lealtad de Marriott mantienen su ritmo de crecimiento (+8% en 2025) frente a la ciclicidad del RevPAR tradicional.",
+    "El efecto medible, si lo hay, de los motores de búsqueda y herramientas de inteligencia artificial en la participación de reservas directas de Marriott frente a canales de terceros, dado que la propia administración ha identificado esto como una amenaza estratégica.",
+    "La evolución del RevPAR internacional de Marriott, en particular en la región EMEA, dado que la administración anticipó explícitamente una caída interanual en esa región para el cuarto trimestre de 2026 debido al conflicto en Medio Oriente.",
+    "Si Hilton, Hyatt o IHG reportan tasas de crecimiento de habitaciones, RevPAR o EBITDA ajustado comparables a las de Marriott en sus propios comunicados de resultados, como referencia para evaluar si Marriott está ganando o perdiendo posición relativa dentro del grupo de grandes cadenas hoteleras asset-light."
+  ]
+}

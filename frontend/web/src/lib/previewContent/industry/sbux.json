@@ -1,0 +1,124 @@
+{
+  "ticker": "SBUX",
+  "competitors": [
+    {
+      "segment": "Cadenas nacionales de café/café-y-donas en EE.UU.",
+      "rivals": ["Dunkin'", "Dutch Bros"],
+      "note": "Dunkin' es el competidor histórico más directo de Starbucks en el formato de cafetería de servicio rápido en EE.UU. y recientemente abrió su tienda número 10,000 en el país, ganando participación de mercado en años recientes según cobertura de Associated Press/Fortune (31 de enero de 2026). Dutch Bros es una cadena de autoservicio (drive-thru) de rápido crecimiento, con poco más de 1,000 tiendas en EE.UU. y planes de duplicar esa cifra hacia 2029; esa cobertura no reporta una cifra de participación de mercado para Dutch Bros, solo un ticket promedio de 9.34 dólares en Starbucks, 8.44 dólares en Dutch Bros y 4.68 dólares en Dunkin' en 2024, según datos de Morningstar citados en el artículo. La participación de Starbucks en el gasto de consumidores en cafeterías de EE.UU. cayó a 48% desde 52% en 2023, según datos de Technomic citados por la misma cobertura.",
+      "source_name": "Associated Press (vía Fortune), 'Starbucks feels the heat as more chains compete for US coffee drinkers' (31 de enero de 2026): https://fortune.com/2026/01/31/starbucks-polyamorous-era-coffee-drinking-dunkin-dutch-bros-luckin/",
+      "confidence": "media"
+    },
+    {
+      "segment": "Cadenas de café de bajo costo de origen chino, en expansión hacia EE.UU.",
+      "rivals": ["Luckin Coffee"],
+      "note": "Luckin Coffee, la cadena de café más grande de China por número de tiendas y participación de mercado (superó a Starbucks en ese mercado hacia 2025, según China Daily), ha comenzado a expandirse en EE.UU.; según cobertura de Associated Press/Fortune (31 de enero de 2026), a inicios de 2025 su presencia en el país se limitaba a unas nueve tiendas en Nueva York, sin que esa cobertura reporte una cifra de participación de mercado estadounidense para la cadena. Su modelo de negocio se basa en precios bajos, ubicuidad de locaciones y un enfoque en servicio rápido y conveniente, distinto al posicionamiento premium de Starbucks.",
+      "source_name": "Associated Press (vía Fortune), 'Starbucks feels the heat as more chains compete for US coffee drinkers' (31 de enero de 2026): https://fortune.com/2026/01/31/starbucks-polyamorous-era-coffee-drinking-dunkin-dutch-bros-luckin/ ; China Daily, cobertura sobre el liderazgo de Luckin Coffee en el mercado chino de café (5 de noviembre de 2025)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Cadenas de comida rápida con líneas de café",
+      "rivals": ["McDonald's (McCafé)"],
+      "note": "McDonald's compite con Starbucks a través de su línea de bebidas McCafé, con una participación estimada de menos de 21% del mercado de café en general según cobertura de Associated Press/Fortune; cada vez más cadenas de comida rápida están ampliando su oferta de bebidas de café, lo que presiona el segmento de menor precio del mercado en el que Starbucks también compite parcialmente.",
+      "source_name": "Associated Press (vía Fortune), 'Starbucks feels the heat as more chains compete for US coffee drinkers' (31 de enero de 2026): https://fortune.com/2026/01/31/starbucks-polyamorous-era-coffee-drinking-dunkin-dutch-bros-luckin/",
+      "confidence": "media"
+    },
+    {
+      "segment": "Cafeterías de autoservicio emergentes y café de especialidad premium",
+      "rivals": ["7 Brew", "Scooter's Coffee", "Blue Bottle Coffee"],
+      "note": "7 Brew y Scooter's Coffee son cadenas de autoservicio de rápido crecimiento que compiten por el mismo segmento de conveniencia que Dutch Bros. Blue Bottle Coffee, propiedad de Nestlé, representa el extremo premium del mercado con un formato más pequeño (78 tiendas en EE.UU.). No se investigó en profundidad la dinámica competitiva específica de estas cadenas frente a Starbucks en esta ficha; se incluyen como categoría de competencia relevante pero con menor verificación de evidencia específica.",
+      "source_name": "Associated Press (vía Fortune), 'Starbucks feels the heat as more chains compete for US coffee drinkers' (31 de enero de 2026): https://fortune.com/2026/01/31/starbucks-polyamorous-era-coffee-drinking-dunkin-dutch-bros-luckin/",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Caída prolongada de ventas comparables en Norteamérica (años fiscales 2024-2025)",
+        "finding": "Starbucks reportó caídas de ventas comparables en Norteamérica de -2% en el año fiscal 2024 y de -2% en el año fiscal 2025, impulsadas principalmente por caídas en transacciones comparables (-5% y -4%, respectivamente) solo parcialmente compensadas por incrementos en el ticket promedio, lo que refleja tanto presión competitiva como sensibilidad del consumidor al gasto discrecional en café premium.",
+        "figure_note": "Ventas comparables de Norteamérica: -2% (año fiscal 2024, -420 millones de dólares) y -2% (año fiscal 2025, -419 millones de dólares).",
+        "source_document_date": "2025-11-14",
+        "source_accessed_at": "2026-12-16",
+        "confidence": "alta"
+      },
+      {
+        "label": "Estabilización de ventas comparables globales en el cuarto trimestre del año fiscal 2025",
+        "finding": "Starbucks reportó su primer trimestre de crecimiento de ventas comparables globales en siete trimestres en el cuarto trimestre del año fiscal 2025, con ventas comparables de Norteamérica estabilizándose (tráfico aún cayendo cerca de 1%, compensado por precio) y transacciones de tiendas de operación propia en EE.UU. volviéndose positivas en septiembre de 2025, manteniéndose así hacia octubre de 2025 según comentario del CEO en la llamada de resultados.",
+        "figure_note": "Primer trimestre de crecimiento de ventas comparables globales en siete trimestres, cuarto trimestre del año fiscal 2025 (terminado el 28 de septiembre de 2025).",
+        "source_document_date": "2025-10-29",
+        "source_accessed_at": "2026-12-16",
+        "confidence": "alta"
+      },
+      {
+        "label": "Fragmentación del mercado de cafeterías de EE.UU. y pérdida de participación de Starbucks",
+        "finding": "La participación de Starbucks en el gasto de consumidores en cafeterías de EE.UU. cayó a 48% desde 52% en 2023, mientras Dunkin', Dutch Bros y Luckin Coffee ganaron participación, según análisis citado por Associated Press/Fortune.",
+        "figure_note": "Participación de mercado de Starbucks en gasto de cafeterías de EE.UU.: 48% (cifra más reciente citada) frente a 52% en 2023.",
+        "source_document_date": "2026-01-31",
+        "source_accessed_at": "2026-12-16",
+        "confidence": "media"
+      },
+      {
+        "label": "Pérdida estructural de participación de mercado en China",
+        "finding": "La participación de mercado de Starbucks en China cayó de 34% en 2019 a 14% en 2024, según datos de Euromonitor International citados por Reuters (recogidos por Fortune, 4 de noviembre de 2025) y por South China Morning Post, con Luckin Coffee superando a Starbucks como la cadena líder de café en el país hacia 2025 según cobertura de China Daily. Caixin Global reporta una caída distinta (de 5.6% en 2022 a 4.2% en 2024) usando una definición de mercado más amplia, lo que ilustra que distintas fuentes miden 'participación de mercado' de forma diferente.",
+        "figure_note": "Participación de mercado de Starbucks en China: 34% (2019) a 14% (2024), según Euromonitor International (vía Reuters/Fortune y South China Morning Post); cifra alternativa de Caixin Global: 5.6% (2022) a 4.2% (2024), con una definición de mercado más amplia.",
+        "source_document_date": "2025-11-04",
+        "source_accessed_at": "2026-12-16",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Dunkin'",
+      "evidence": "Dunkin' ha ganado participación de mercado frente a Starbucks en EE.UU. en años recientes y recientemente abrió su tienda número 10,000 en el país, compitiendo con un ticket promedio considerablemente menor (4.68 dólares frente a 9.34 dólares de Starbucks en 2024, según datos de Morningstar citados por Associated Press/Fortune). Starbucks se diferencia por su posicionamiento premium, su programa de lealtad Starbucks Rewards y una experiencia de tienda más orientada a permanencia ('third place'), pero esto no ha evitado la pérdida de participación de mercado agregada frente a cadenas de menor precio.",
+      "caveat": "La comparación de participación de mercado es direccional, basada en análisis de terceros (Morningstar, citado por Associated Press/Fortune), no en una cifra de participación de mercado medida de forma independiente y verificada en una fuente primaria de ninguna de las dos compañías.",
+      "source_name": "Associated Press (vía Fortune), 'Starbucks feels the heat as more chains compete for US coffee drinkers' (31 de enero de 2026): https://fortune.com/2026/01/31/starbucks-polyamorous-era-coffee-drinking-dunkin-dutch-bros-luckin/",
+      "confidence": "media"
+    },
+    {
+      "rival": "Luckin Coffee",
+      "evidence": "Luckin Coffee superó a Starbucks como la cadena de café líder en China hacia 2025 (participación de mercado de Starbucks en China cayó de 34% en 2019 a 14% en 2024, según datos de Euromonitor International citados por Reuters/Fortune y South China Morning Post) y ha comenzado a expandirse en EE.UU.: a inicios de 2025 su presencia en el país se limitaba a unas nueve tiendas en Nueva York, según Associated Press/Fortune, que no reporta una cifra de participación de mercado estadounidense para la cadena. El modelo de Luckin se basa en precios bajos, ubicuidad de tiendas pequeñas y un enfoque digital/de autoservicio, una propuesta de valor distinta a la experiencia de tienda premium de Starbucks.",
+      "caveat": "La presencia de Luckin Coffee en EE.UU. era, a inicios de 2025, incipiente y geográficamente concentrada (Nueva York) frente a su posición dominante en China; no se verificó en esta investigación una cifra actualizada (2026) de tiendas o participación de mercado de Luckin en ninguno de los dos países.",
+      "source_name": "China Daily, cobertura sobre el liderazgo de Luckin Coffee en el mercado chino de café (5 de noviembre de 2025); Associated Press (vía Fortune), 'Starbucks feels the heat as more chains compete for US coffee drinkers' (31 de enero de 2026); Fortune, 'Starbucks china boyu luckin brian niccol' (4 de noviembre de 2025, citando a Reuters y datos de Euromonitor International)",
+      "confidence": "media"
+    },
+    {
+      "rival": "Dutch Bros",
+      "evidence": "Dutch Bros es la cadena de autoservicio de más rápido crecimiento entre los competidores directos de Starbucks en EE.UU., con poco más de 1,000 tiendas y planes de duplicar esa cifra hacia 2029, aunque su escala sigue siendo pequeña frente a la de Starbucks (más de 16,000 tiendas de operación propia y licenciadas combinadas en EE.UU.); la cobertura de Associated Press/Fortune (31 de enero de 2026) que reporta estas cifras no incluye una cifra de participación de mercado para Dutch Bros.",
+      "caveat": "El ritmo de crecimiento de Dutch Bros es una tendencia direccional basada en los planes de expansión anunciados por la propia cadena y cobertura periodística; no se verificó en esta investigación si ese ritmo de apertura de tiendas se ha mantenido sin cambios desde los datos citados (2025), ni se dispone de una cifra de participación de mercado verificada para esta cadena.",
+      "source_name": "Associated Press (vía Fortune), 'Starbucks feels the heat as more chains compete for US coffee drinkers' (31 de enero de 2026): https://fortune.com/2026/01/31/starbucks-polyamorous-era-coffee-drinking-dunkin-dutch-bros-luckin/",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El mercado de cafeterías de EE.UU. se ha fragmentado de forma medible en los últimos años, con la aparición y crecimiento acelerado de cadenas de autoservicio (Dutch Bros, 7 Brew, Scooter's Coffee) y la entrada de cadenas de bajo costo de origen chino (Luckin Coffee), lo que ha erosionado la participación de mercado históricamente dominante de Starbucks.",
+      "what_it_means": "La categoría de café de especialidad ya no está dominada por uno o dos actores principales (Starbucks y Dunkin'), sino que se ha vuelto un mercado más fragmentado con múltiples formatos compitiendo por ocasiones de consumo distintas (autoservicio rápido, café premium, café de bajo costo), lo que presiona a Starbucks a defender simultáneamente varios frentes de precio y conveniencia.",
+      "effect_on_company": "La participación de Starbucks en el gasto de consumidores en cafeterías de EE.UU. cayó a 48% desde 52% en 2023; la compañía respondió con el plan 'Back to Starbucks', enfocado en mejorar la experiencia de tienda y la velocidad de servicio, y con un programa de más de 575 nuevas tiendas en EE.UU. planeadas en los próximos tres años según la misma cobertura.",
+      "is_prediction": false,
+      "source_name": "Associated Press (vía Fortune), 'Starbucks feels the heat as more chains compete for US coffee drinkers' (31 de enero de 2026): https://fortune.com/2026/01/31/starbucks-polyamorous-era-coffee-drinking-dunkin-dutch-bros-luckin/",
+      "confidence": "media"
+    },
+    {
+      "change": "Starbucks transformó la estructura de propiedad de su negocio en China de un modelo mayoritariamente de operación propia a una empresa conjunta con un socio de capital privado local (Boyu Capital): anunciada el 4 de noviembre de 2025, la transacción recibió la aprobación regulatoria correspondiente y cerró formalmente el 2-3 de abril de 2026, tras años de pérdida estructural de participación de mercado frente a competidores locales de menor costo.",
+      "what_it_means": "La dificultad de competir directamente en precio y velocidad de expansión contra cadenas locales como Luckin Coffee llevó a Starbucks a optar por un modelo híbrido de licenciamiento de marca más capital y experiencia de mercado local, en lugar de continuar invirtiendo capital propio a gran escala en un mercado donde había perdido terreno de forma sostenida. Con el cierre, las aproximadamente 8,000 tiendas que antes eran de operación propia de Starbucks en China dejaron de serlo y pasaron a un modelo licenciado bajo la nueva empresa conjunta; este tipo de reestructuración societaria podría anticipar decisiones similares en otros mercados internacionales donde Starbucks enfrente presión competitiva estructural similar, aunque esto no se ha confirmado para ningún otro mercado.",
+      "effect_on_company": "La transacción, valorada en aproximadamente 4,000 millones de dólares de valor empresarial libre de caja y deuda, busca acelerar la expansión de la red de tiendas en China a hasta 20,000 locaciones desde las aproximadamente 8,000 actuales. Desde el cierre (2-3 de abril de 2026), fondos administrados por Boyu Capital poseen 60% de las operaciones minoristas de Starbucks en China, mientras Starbucks retiene 40% de participación, continúa siendo propietaria de la marca y la propiedad intelectual que licencia a la empresa conjunta, y ya no reporta esas tiendas como de operación propia en sus estados financieros; Starbucks declaró que el valor total esperado del negocio chino para la compañía podría superar los 13,000 millones de dólares.",
+      "is_prediction": false,
+      "source_name": "Starbucks Corporation, comunicado 'Starbucks and Boyu Capital Finalize Joint Venture to Accelerate Long-Term Growth in China' (2 de abril de 2026): https://about.starbucks.com/press/2026/starbucks-and-boyu-capital-finalize-joint-venture-to-accelerate-long-term-growth-in-china/ ; Al Jazeera, 'Starbucks sells majority stake in China business as it eyes expansion' (4 de noviembre de 2025): https://www.aljazeera.com/news/2025/11/4/starbucks-sells-majority-stake-in-china-business-as-it-eyes-expansion",
+      "confidence": "alta"
+    },
+    {
+      "change": "La sindicalización de tiendas de operación propia de Starbucks en EE.UU., iniciada en 2021, se ha convertido en una dinámica estructural y duradera del sector de servicio rápido/cafeterías en EE.UU., con Starbucks acumulando múltiples fallos adversos de la Junta Nacional de Relaciones Laborales (NLRB) y disputas de negociación colectiva activas que no se han resuelto hacia 2026.",
+      "what_it_means": "El movimiento de sindicalización en el sector de servicio rápido y cafeterías en EE.UU. ya no es un fenómeno aislado o transitorio, sino una presión estructural de costos laborales y de complejidad operativa que probablemente persista más allá de Starbucks, afectando potencialmente a otras cadenas grandes del sector si el movimiento se expande.",
+      "effect_on_company": "Starbucks reportó que sindicatos habían asegurado derechos de representación en aproximadamente 6% de sus más de 10,000 tiendas de operación propia en EE.UU. al cierre del año fiscal 2025, y enfrentaba en 2026 disputas activas de negociación colectiva, incluyendo acusaciones mutuas de negociación de mala fe presentadas en abril de 2026 y fallos adversos de la NLRB confirmados en junio de 2026 relacionados con tiendas en el Pacífico Noroeste.",
+      "is_prediction": true,
+      "source_name": "Starbucks Corporation - Form 10-K año fiscal 2025, presentado ante la SEC el 14 de noviembre de 2025: https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm ; Bloomberg Law/BGOV, 'NLRB Finds Starbucks Violated Labor Law in Set of Opinions' (junio de 2026)",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si la aceleración de ventas comparables en Norteamérica reportada en el primer trimestre del año fiscal 2026 (+4%, según el comunicado oficial del 28 de enero de 2026) se mantiene como tendencia estructural durante el resto de ese año fiscal, y si Starbucks recupera participación de mercado frente a Dunkin', Dutch Bros y Luckin Coffee en EE.UU.",
+    "Si la nueva estructura conjunta con Boyu Capital para el negocio de China (cerrada formalmente el 2-3 de abril de 2026) logra revertir la pérdida de participación de mercado frente a Luckin Coffee y otras cadenas locales, y el ritmo de avance hacia la meta conjunta de hasta 20,000 locaciones.",
+    "El resultado de las disputas de negociación colectiva activas entre Starbucks y Starbucks Workers United, y si el porcentaje de tiendas sindicalizadas en EE.UU. (6% al cierre del año fiscal 2025) continúa creciendo, con el consiguiente efecto en costos laborales.",
+    "Si el margen operativo GAAP de Starbucks (7.9% en el año fiscal 2025, frente a 15.0% en el año fiscal 2024) se recupera conforme se absorben los costos del plan de reestructuración 'Back to Starbucks' y se estabilizan las ventas comparables."
+  ]
+}

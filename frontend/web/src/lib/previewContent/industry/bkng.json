@@ -1,0 +1,109 @@
+{
+  "ticker": "BKNG",
+  "competitors": [
+    {
+      "segment": "Agencias de viajes en línea (OTAs) globales",
+      "rivals": ["Expedia Group", "Trip.com Group"],
+      "note": "Expedia Group es el competidor más directo de Booking Holdings en el modelo de agencia de viajes en línea a nivel global, operando marcas como Expedia.com, Hotels.com y Vrbo. Trip.com Group (anteriormente Ctrip) y MakeMyTrip son los competidores dominantes en Asia, donde Agoda (marca de Booking Holdings) también compite de forma relevante. Según Statista, Booking.com fue el sitio de viajes y turismo más visitado del mundo en 2026, con aproximadamente cinco veces el tráfico en línea de Tripadvisor.com, lo que sugiere una posición de liderazgo en tráfico frente a estos competidores, aunque no se verificó en esta investigación una cifra de participación de mercado exacta y consistente entre fuentes para ninguna de las compañías mencionadas.",
+      "source_name": "Statista, 'Booking Holdings Inc. - statistics & facts' (consultado diciembre de 2026): https://www.statista.com/topics/9469/booking-holdings-inc",
+      "confidence": "media"
+    },
+    {
+      "segment": "Alojamiento alternativo (short-term rentals)",
+      "rivals": ["Airbnb", "Vrbo (marca de Expedia Group)"],
+      "note": "Airbnb compite con Booking Holdings en el segmento de alojamiento alternativo (propiedades completas, habitaciones privadas), un segmento que Booking.com también atiende dentro de su catálogo de alojamiento pero que no es su origen histórico (Booking.com nació como plataforma de reservas de hoteles). Un análisis de mercado (Yahoo Finance, citando una tesis de inversión) argumenta que Booking Holdings está posicionada para ganar participación frente a Airbnb en los próximos años, pero esta es una tesis de un analista externo, no un hecho verificado de forma independiente ni una cifra de participación de mercado medida.",
+      "source_name": "Yahoo Finance, 'This Online Travel Powerhouse Should Crush Airbnb Over the Next Several Years' (artículo de tesis de inversión de terceros, consultado diciembre de 2026): https://finance.yahoo.com/markets/stocks/articles/online-travel-powerhouse-crush-airbnb-172200545.html",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Búsqueda con IA y metabúsqueda de viajes",
+      "rivals": ["Google (Travel Mode / AI Search)", "Tripadvisor"],
+      "note": "Google ha añadido capacidades de 'agente' de IA a su función de búsqueda de viajes ('Travel Mode'), permitiendo potencialmente que los usuarios completen reservas dentro de la propia interfaz de Google en lugar de visitar sitios de OTAs como Booking.com. Esto convierte a Google en un competidor de naturaleza distinta a las OTAs tradicionales: no compite ofreciendo su propio inventario de reservas de la misma forma, sino controlando el punto de entrada de búsqueda por el que muchos viajeros descubren opciones de viaje, lo que lo posiciona como un riesgo de desintermediación reconocido explícitamente en el Form 10-K de Booking Holdings. KAYAK, la marca de metabúsqueda del propio Booking Holdings, también compite en este segmento comparando precios entre OTAs, incluyendo las de su propia empresa matriz.",
+      "source_name": "Booking Holdings Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001075531), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1075531/000107553126000009/bkng-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Reserva directa por proveedores de viaje",
+      "rivals": ["Aerolíneas", "Cadenas hoteleras (p. ej. Marriott, Hilton)", "Rentadoras de autos"],
+      "note": "El propio Form 10-K de Booking Holdings identifica a los 'travel service providers offering direct booking (such as airlines, hotels, and rental car companies)' como una categoría de competencia explícita, dado que estos proveedores pueden incentivar a los viajeros a reservar directamente en sus propios canales (por ejemplo, a través de programas de lealtad de cadenas hoteleras) para evitar pagar comisiones a las OTAs. No se verificó en esta investigación una cifra cuantitativa de qué proporción de reservas de hospedaje a nivel global se realiza de forma directa frente a través de OTAs.",
+      "source_name": "Booking Holdings Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001075531), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1075531/000107553126000009/bkng-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de reservas brutas, ingresos y noches de habitación en el año fiscal 2025",
+        "finding": "Booking Holdings reportó reservas brutas totales de aproximadamente 186,100 millones de dólares en el año fiscal 2025 (+12.4% frente a 165,580 millones de dólares en 2024, o aproximadamente +10% a tipo de cambio constante), ingresos totales de 26,917 millones de dólares (+13.4% frente a 23,739 millones de dólares en 2024) y aproximadamente 1,235 millones de noches de habitación reservadas (+8% interanual), un crecimiento impulsado principalmente por mayor demanda de viajes en Europa y Asia según la sección de tendencias del MD&A del Form 10-K.",
+        "figure_note": "Reservas brutas de 186,100 millones de dólares (+12.4%); ingresos de 26,917 millones de dólares (+13.4%); noches de habitación de aproximadamente 1,235 millones (+8%).",
+        "source_document_date": "2026-02-18",
+        "source_accessed_at": "2026-12-16",
+        "confidence": "alta"
+      },
+      {
+        "label": "Caída de la utilidad neta total pese al crecimiento de ingresos y de la utilidad operativa",
+        "finding": "A pesar del crecimiento de 13.4% en ingresos totales en 2025, la utilidad neta total de Booking Holdings cayó de aproximadamente 5,900 millones de dólares en 2024 a aproximadamente 5,400 millones de dólares en 2025 (un margen neto de 20.1% frente a 24.8% en 2024, según cifras de margen reportadas en cobertura de resultados de terceros). Esta caída no refleja un deterioro del desempeño operativo: para los nueve meses terminados el 30 de septiembre de 2025, la utilidad operativa de Booking Holdings en realidad subió de 5,826 millones de dólares a 6,795 millones de dólares frente al mismo periodo de 2024, según el Form 10-Q del tercer trimestre de 2025. La caída de la utilidad neta se explica por el renglón 'other income (expense), net', que pasó de -173 millones de dólares a -1,181 millones de dólares en el mismo periodo de nueve meses, impulsado principalmente por pérdidas no monetarias (non-cash) de remedición cambiaria de aproximadamente 1,400 millones de dólares sobre deuda denominada en euros y su interés acumulado, no designada como cobertura de inversión neta, según la Nota 15 del mismo Form 10-Q. El gasto por impuesto sobre la renta fue ligeramente mayor en 2025 que en 2024 en el mismo periodo, por lo que la caída tampoco se explica por efectos fiscales; esta investigación no encontró indicios de que estuviera vinculada a costos de cumplimiento regulatorio bajo la DMA.",
+        "figure_note": "Utilidad neta de aproximadamente 5,400 millones de dólares en 2025 frente a aproximadamente 5,900 millones de dólares en 2024, pese a ingresos totales de 26,917 millones de dólares (+13.4%) y a una utilidad operativa de los primeros nueve meses de 2025 (6,795 millones de dólares) superior a la del mismo periodo de 2024 (5,826 millones de dólares); la brecha se explica por pérdidas no monetarias de remedición cambiaria de ~1,400 millones de dólares sobre deuda en euros.",
+        "source_document_date": "2025-10-28",
+        "source_accessed_at": "2026-12-16",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Expedia Group",
+      "evidence": "Expedia Group es considerado el competidor más directo de Booking Holdings en el modelo de agencia de viajes en línea global, con un portafolio de marcas propio (Expedia.com, Hotels.com, Vrbo) que compite segmento por segmento con el de Booking Holdings. Según el comunicado de resultados del cuarto trimestre y año completo 2025 de Expedia Group (12 de febrero de 2026), las noches de habitación reservadas de Expedia crecieron a 415.4 millones en 2025 frente a 383.9 millones en 2024 (+8%), un ritmo esencialmente similar al +8% interanual que reportó Booking Holdings en el mismo periodo (aproximadamente 1,235 millones de noches de habitación).",
+      "caveat": "Ambas compañías crecieron sus noches de habitación a un ritmo similar (~8%) en el año fiscal 2025; esta cifra no debe interpretarse como evidencia de que una de las dos haya ganado participación de forma relevante frente a la otra, dado que ambas métricas, aunque comparables en definición, no son equivalentes en escala absoluta ni reflejan por sí solas participación de mercado.",
+      "source_name": "Expedia Group - Comunicado de resultados del cuarto trimestre y año completo 2025, 12 de febrero de 2026: https://www.businesswire.com/news/home/20260212146454/en",
+      "confidence": "alta"
+    },
+    {
+      "rival": "Google",
+      "evidence": "Google representa un riesgo competitivo de naturaleza distinta a las OTAs tradicionales: al controlar el principal punto de entrada de búsqueda para muchos viajeros, su función de 'Travel Mode' con capacidades de IA 'agéntica' podría permitir completar reservas dentro de la propia interfaz de Google, reduciendo el tráfico directo hacia Booking.com y otras marcas del grupo. Este riesgo está reconocido explícitamente en el Form 10-K de Booking Holdings como un factor de riesgo de competencia relacionado con inteligencia artificial.",
+      "caveat": "No se verificó en esta investigación una cifra cuantitativa del efecto real de las funciones de IA de Google en el tráfico o las reservas de Booking Holdings hasta la fecha; se trata de un riesgo prospectivo reconocido por la propia compañía, no de un efecto ya medido y reportado en resultados financieros.",
+      "source_name": "Booking Holdings Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001075531), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1075531/000107553126000009/bkng-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La designación de Booking Holdings como 'gatekeeper' bajo la Ley de Mercados Digitales (DMA) de la Unión Europea, efectiva desde mayo de 2024 para Booking.com, prohíbe prácticas de autopreferencia entre las marcas del grupo y somete a la compañía a obligaciones adicionales de cumplimiento, con riesgo de multas de hasta 20% de la facturación global en caso de infracciones repetidas.",
+      "what_it_means": "El sector de agencias de viajes en línea enfrenta un escrutinio regulatorio creciente en Europa específicamente dirigido a las plataformas más grandes, lo que puede limitar la capacidad de estas compañías de coordinar y aprovechar sus portafolios de marcas de la forma en que lo hacían antes de la designación.",
+      "effect_on_company": "Booking Holdings reconoce en su propio Form 10-K estar sujeta a reglas adicionales y mayores costos de cumplimiento como resultado de esta designación; no se cuantificó en esta investigación el costo total de cumplimiento regulatorio incurrido hasta la fecha.",
+      "is_prediction": false,
+      "source_name": "Comisión Europea, Decisión del 13 de mayo de 2024 sobre la designación de Booking Holdings como gatekeeper bajo la DMA (EUR-Lex): https://eur-lex.europa.eu/eli/C/2024/4360/oj",
+      "confidence": "alta"
+    },
+    {
+      "change": "El avance de agentes de inteligencia artificial generativa de grandes plataformas tecnológicas (como el 'Travel Mode' de búsqueda con IA de Google) hacia capacidades de reserva 'agéntica', que podrían gestionar la búsqueda y reserva de viajes sin que el usuario visite directamente un sitio de OTA.",
+      "what_it_means": "Si estos agentes de IA evolucionan hacia plataformas de reserva completas, podrían desintermediar a las agencias de viajes en línea tradicionales, capturando parte del valor que hoy generan compañías como Booking Holdings a través de comisiones y relaciones directas con el cliente.",
+      "effect_on_company": "Booking Holdings reconoce este riesgo explícitamente en su Form 10-K como una amenaza potencial a su tráfico directo y reservas; el propio CEO de la compañía, Glenn Fogel, ha restado importancia pública a esta amenaza en comentarios de septiembre de 2026, argumentando que la confianza del viajero en compartir datos de pago con una plataforma establecida es más relevante que la conveniencia de un agente de IA, aunque esta es la opinión de un ejecutivo de la compañía potencialmente afectada.",
+      "is_prediction": true,
+      "source_name": "Booking Holdings Inc. - Form 10-K año fiscal 2025 (SEC EDGAR); Skift, cobertura de comentarios de Glenn Fogel en el Skift Global Forum, septiembre de 2026: https://skift.com/2026/09/23/booking-ceo-building-the-ai-travel-agent-isnt-the-hard-part/",
+      "confidence": "media"
+    },
+    {
+      "change": "El cambio continuo del modelo de ingresos de Booking.com de agencia hacia comerciante: la participación del modelo de comerciante en las reservas brutas totales de Booking Holdings subió de 63% en 2024 a 70% en 2025.",
+      "what_it_means": "Bajo el modelo de comerciante, la compañía cobra el pago del viajero directamente y lo transfiere al proveedor del servicio de viaje, lo que puede implicar mayor control sobre la experiencia de pago y potencialmente mayores ingresos reconocidos por transacción, pero también mayor exposición a riesgos de procesamiento de pagos, fraude y capital de trabajo que el modelo de agencia tradicional.",
+      "effect_on_company": "Los ingresos por modelo de comerciante crecieron de 14,142 millones de dólares en 2024 a 17,755 millones de dólares en 2025, mientras los ingresos por modelo de agencia cayeron de 8,524 millones de dólares a 7,968 millones de dólares en el mismo periodo, según el estado de resultados del Form 10-K del año fiscal 2025.",
+      "is_prediction": false,
+      "source_name": "Booking Holdings Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001075531), estado de resultados y MD&A: https://www.sec.gov/Archives/edgar/data/1075531/000107553126000009/bkng-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "La Comisión Europea anunció el 14 de noviembre de 2024 que Booking.com debía cumplir con todas las obligaciones relevantes de la Ley de Mercados Digitales (DMA), lo que en la práctica obliga a Booking.com a permitir que hoteles, rentadoras de autos y otros proveedores de servicios de viaje ofrezcan mejores precios y condiciones en otros canales -incluidos sus propios canales de venta directa- de los que ofrecen en Booking.com, prohibiendo a la compañía restringir esa práctica mediante cláusulas de paridad.",
+      "what_it_means": "Esta no es una investigación abierta o pendiente de resolución: es una decisión de ejecución (enforcement) ya tomada por la Comisión Europea como seguimiento a la designación de Booking Holdings como 'gatekeeper' bajo la DMA en mayo de 2024. Booking.com respondió retirando y/o renunciando a las cláusulas de paridad aplicables a los alojamientos del Espacio Económico Europeo (EEE) en sus Términos Generales de Entrega (General Delivery Terms), lo que permite a esos proveedores fijar libremente sus precios y condiciones dentro y fuera de Booking.com, incluyendo en su canal de venta directa.",
+      "effect_on_company": "Booking.com ya no puede impedir contractualmente que los proveedores de alojamiento del EEE ofrezcan precios más bajos en otros canales, lo que reduce su capacidad histórica de proteger su posición de precio frente a la reserva directa en esa región; esta investigación no cuantificó el efecto medible de este cambio en las reservas brutas o ingresos de Booking Holdings en Europa.",
+      "is_prediction": false,
+      "source_name": "Comisión Europea, 'Booking must comply with all relevant obligations under the Digital Markets Act' (14 de noviembre de 2024), Digital Markets Act - Comisión Europea: https://digital-markets-act.ec.europa.eu/booking-must-comply-all-relevant-obligations-under-digital-markets-act-2024-11-14_en",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "El cumplimiento y cualquier acción de ejecución de la Comisión Europea contra Booking Holdings bajo la Ley de Mercados Digitales (DMA), y si la designación de 'gatekeeper' se extiende a otras marcas del grupo (KAYAK, Priceline, OpenTable).",
+    "El avance de capacidades de reserva de viajes dentro de productos de IA de terceros (Google Travel Mode, asistentes de OpenAI u otros) y su efecto medible -si lo hay- en el tráfico directo y las reservas brutas de Booking Holdings en reportes trimestrales futuros.",
+    "Si la continuidad del cambio de modelo de agencia hacia comerciante en Booking.com (63% a 70% de reservas brutas entre 2024 y 2025) se mantiene, y su efecto en los márgenes y en la exposición a riesgos de procesamiento de pagos de la compañía.",
+    "La caída de la utilidad neta total de Booking Holdings en 2025 pese al crecimiento de ingresos de 13.4% ya fue explicada -pérdidas no monetarias por remedición cambiaria sobre deuda denominada en euros, con la utilidad operativa de los primeros nueve meses de 2025 subiendo frente a 2024-; queda pendiente confirmar la cifra equivalente de utilidad operativa para el año completo 2025 directamente contra el estado de resultados y las notas completas del Form 10-K de año completo (esta investigación verificó la explicación contra el Form 10-Q del tercer trimestre de 2025)."
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "ticker": "ORLY",
+  "competitors": [
+    {
+      "segment": "Cadenas especializadas de autopartes de posventa (DIY + DIFM)",
+      "rivals": ["AutoZone", "Advance Auto Parts"],
+      "note": "AutoZone y Advance Auto Parts son los competidores directos más comparables a O'Reilly, con modelos de negocio similares de 'mercado dual' (venta tanto a consumidores DIY como a talleres profesionales DIFM) y redes de tiendas de escala nacional en Estados Unidos. Esta investigación verificó, directamente contra los comunicados de resultados primarios (Exhibit 99.1 de los respectivos Forms 8-K) de cada compañía, cifras actualizadas de tiendas e ingresos: AutoZone reportó 7,657 tiendas totales (6,627 en EE.UU., 883 en México y 147 en Brasil) al cierre de su año fiscal 2025 (30 de agosto de 2025), con ventas netas de 18,940 millones de dólares (+2.4% interanual reportado; +4.5% sobre una base comparable de 52 semanas, ya que el año fiscal 2024 tuvo 53 semanas) y ventas comparables domésticas de +3.2%. Advance Auto Parts reportó 4,305 tiendas totales al cierre de su año fiscal 2025 (3 de enero de 2026), con ventas netas de aproximadamente 8,600 millones de dólares (frente a 9,100 millones en el año fiscal 2024) y ventas comparables de +0.8% para el año completo. Estas cifras de tiendas e ingresos provienen de fuentes primarias y se reportan con confianza alta; sin embargo, esta investigación NO verificó cifras de participación de mercado (market share) entre O'Reilly, AutoZone, Advance Auto Parts y Amazon en el mercado de autopartes de posventa estadounidense, que permanecen como una incertidumbre no resuelta y no deben confundirse con los datos de tiendas e ingresos sí verificados.",
+      "source_name": "AutoZone, Inc. - comunicado de resultados del cuarto trimestre y año fiscal 2025, Exhibit 99.1 del Form 8-K presentado ante la SEC: https://sec.gov/Archives/edgar/data/866787/000117184325006024/exh_991.htm; Advance Auto Parts, Inc. - comunicado de resultados del cuarto trimestre y año completo 2025, Exhibit 99.1 del Form 8-K presentado ante la SEC: https://www.sec.gov/Archives/edgar/data/1158449/000119312526049776/aap-ex99_1.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Comercio electrónico y marketplaces en línea",
+      "rivals": ["Amazon"],
+      "note": "Amazon compite con O'Reilly principalmente en el segmento DIY, vendiendo piezas automotrices y accesorios en línea, en algunos casos con entrega rápida. El modelo DIFM de O'Reilly (talleres profesionales que necesitan la pieza correcta el mismo día) es estructuralmente más resistente a esta competencia que el canal DIY, donde un consumidor puede esperar la entrega de un pedido en línea sin la urgencia de completar una reparación en curso. No se verificó en esta investigación una cifra actualizada de participación de mercado de Amazon específicamente en la categoría de autopartes de posventa.",
+      "source_name": "No se identificó una fuente primaria o secundaria específica y verificada sobre la participación de mercado de Amazon en autopartes de posventa en esta investigación.",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Minoristas de descuento general y grandes superficies",
+      "rivals": ["Walmart"],
+      "note": "Minoristas de descuento general como Walmart venden un surtido limitado de piezas y accesorios automotrices básicos (aceite, limpiaparabrisas, baterías) como parte de una oferta de mercancía general mucho más amplia, compitiendo principalmente por compras DIY de bajo valor y alta frecuencia, sin la profundidad de catálogo ni el soporte técnico especializado que ofrece una cadena dedicada como O'Reilly. No se investigó en profundidad la dinámica competitiva específica entre O'Reilly y los minoristas de descuento general en este análisis.",
+      "source_name": "No se identificó una fuente primaria o secundaria específica y verificada sobre la dinámica competitiva directa entre O'Reilly y minoristas de descuento general en esta investigación.",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ventas y ventas comparables de O'Reilly en 2025",
+        "finding": "O'Reilly reportó ventas totales de 17,780 millones de dólares en el año fiscal 2025, un incremento de 6% frente a 2024, con ventas comparables de tienda creciendo 4.7% para el año completo -en el extremo superior de la guía revisada de 4.0% a 5.0%-, extendiendo lo que la compañía describe como 33 años consecutivos de crecimiento de ventas comparables.",
+        "figure_note": "17,780 millones de dólares en ventas totales (+6% interanual); ventas comparables +4.7% en el año fiscal 2025, frente a +2.9% en 2024.",
+        "source_document_date": "2026-02-04",
+        "source_accessed_at": "2026-12-16",
+        "confidence": "alta"
+      },
+      {
+        "label": "Aceleración del crecimiento en 2026 y aumento de guía anual",
+        "finding": "O'Reilly aceleró su crecimiento de ventas comparables a lo largo de 2026: +8.1% en el primer trimestre, +6.0% en el segundo (con ingresos del primer semestre de 9,450 millones de dólares, +9.1%) y +7.2% en el tercer trimestre (con un beneficio puntual de 39 millones de dólares por reembolsos de aranceles). La compañía elevó su guía de ventas comparables para el año completo de 2026 a un rango de 4% a 6% tras los resultados del segundo trimestre.",
+        "figure_note": "Ventas comparables de +8.1% (T1 2026), +6.0% (T2 2026) y +7.2% (T3 2026); guía de ventas comparables para el año completo de 2026 elevada a 4%-6%.",
+        "source_document_date": "2026-10-28",
+        "source_accessed_at": "2026-12-16",
+        "confidence": "alta"
+      },
+      {
+        "label": "Envejecimiento del parque vehicular estadounidense",
+        "finding": "La edad promedio de los vehículos en circulación en Estados Unidos alcanzó un máximo histórico de 12.8 años en 2025, según S&P Global Mobility, con más de 110 millones de vehículos (aproximadamente 38% del parque total) dentro de la ventana de 6 a 14 años de antigüedad donde el mantenimiento y las reparaciones son más frecuentes; esta proporción se proyecta que suba a alrededor de 40% para 2028. Este envejecimiento del parque vehicular es un motor de demanda estructural favorable para minoristas de autopartes de posventa como O'Reilly, ya que los vehículos más viejos requieren más reparaciones y reemplazo de piezas que los vehículos nuevos bajo garantía.",
+        "figure_note": "Edad promedio del parque vehicular de EE.UU.: 12.8 años en 2025 (máximo histórico); aproximadamente 38% del parque en la ventana de 6-14 años de antigüedad, proyectado a subir a ~40% para 2028.",
+        "source_document_date": "2025-05-21",
+        "source_accessed_at": "2026-12-16",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "AutoZone",
+      "evidence": "AutoZone es ampliamente reconocido como el competidor directo de mayor tamaño por ingresos dentro de la industria de autopartes especializadas de EE.UU., con un modelo de negocio de 'mercado dual' (DIY y DIFM) similar al de O'Reilly. Esta investigación verificó, directamente contra el comunicado de resultados primario de AutoZone (Exhibit 99.1 del Form 8-K del cuarto trimestre y año fiscal 2025, cerrado el 30 de agosto de 2025), que la compañía operaba 7,657 tiendas totales (6,627 en EE.UU., 883 en México y 147 en Brasil), con ventas netas de 18,940 millones de dólares (+2.4% interanual reportado; +4.5% sobre una base comparable de 52 semanas frente al año fiscal 2024, que tuvo 53 semanas) y ventas comparables domésticas de +3.2% para el año. Estas cifras confirman que AutoZone es, en efecto, mayor que O'Reilly por ingresos totales (18,940 millones de dólares frente a 17,780 millones de dólares de O'Reilly en sus respectivos años fiscales 2025).",
+      "caveat": "Las cifras de tiendas, ingresos y ventas comparables de AutoZone están ahora verificadas contra su propio comunicado de resultados primario. Esta investigación NO verificó, en cambio, una cifra de participación de mercado (market share) entre O'Reilly y AutoZone en el mercado de autopartes de posventa estadounidense; esa comparación de tamaño relativo de ingresos no debe confundirse con una medición de participación de mercado, que permanece sin verificar.",
+      "source_name": "AutoZone, Inc. - comunicado de resultados del cuarto trimestre y año fiscal 2025, Exhibit 99.1 del Form 8-K presentado ante la SEC: https://sec.gov/Archives/edgar/data/866787/000117184325006024/exh_991.htm",
+      "confidence": "alta"
+    },
+    {
+      "rival": "Advance Auto Parts",
+      "evidence": "Advance Auto Parts compite con O'Reilly con un modelo de negocio similar, aunque ha atravesado dificultades operativas y de rentabilidad ampliamente reportadas en los últimos años frente a O'Reilly y AutoZone. Esta investigación verificó, directamente contra el comunicado de resultados primario de Advance Auto Parts (Exhibit 99.1 del Form 8-K del cuarto trimestre y año completo 2025, año terminado el 3 de enero de 2026), que la compañía operaba 4,305 tiendas totales, con ventas netas de aproximadamente 8,600 millones de dólares (frente a 9,100 millones de dólares en el año fiscal 2024, una caída de aproximadamente 5.5%) y ventas comparables de +0.8% para el año completo, además de una pérdida operativa GAAP de 43 millones de dólares (utilidad operativa ajustada de 216 millones de dólares, 2.5% de las ventas netas). Como referencia comparativa adicional no proveniente del comunicado de resultados, cobertura de prensa especializada en cadena de suministro (Supply Chain Dive, 2 de junio de 2026, citando a un vocero de la compañía) indica que Advance Auto Parts redujo su red de centros de distribución de aproximadamente 38 a fines de 2023 a 16 en 2025, consistente con las dificultades operativas reportadas.",
+      "caveat": "Las cifras de tiendas, ingresos, ventas comparables y resultado operativo de Advance Auto Parts están ahora verificadas contra su propio comunicado de resultados primario. La cifra de reducción de centros de distribución (38 a 16) proviene de cobertura de prensa secundaria citando a la compañía, no del comunicado de resultados mismo, por lo que se reporta con menor confianza que las cifras financieras. Esta investigación NO verificó una cifra de participación de mercado (market share) entre O'Reilly y Advance Auto Parts, que permanece sin verificar y no debe confundirse con los datos financieros sí verificados.",
+      "source_name": "Advance Auto Parts, Inc. - comunicado de resultados del cuarto trimestre y año completo 2025, Exhibit 99.1 del Form 8-K presentado ante la SEC: https://www.sec.gov/Archives/edgar/data/1158449/000119312526049776/aap-ex99_1.htm; Supply Chain Dive, 'Advance Auto Parts nears finish line on distribution center consolidation' (2 de junio de 2026): https://www.supplychaindive.com/news/advance-auto-parts-nears-finish-line-on-distribution-center-consolidation-s/821377/",
+      "confidence": "alta"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El parque vehicular estadounidense continúa envejeciendo, alcanzando una edad promedio récord de 12.8 años en 2025 según S&P Global Mobility, con una proporción creciente de vehículos dentro de la ventana de 6 a 14 años donde el mantenimiento y las reparaciones son más frecuentes (proyectada a subir de ~38% a ~40% del parque total entre 2025 y 2028).",
+      "what_it_means": "Un parque vehicular más viejo generalmente implica mayor demanda de piezas de reemplazo y servicios de mantenimiento, ya que los vehículos salen de los periodos de garantía del fabricante y requieren reparaciones más frecuentes fuera de las redes de concesionarios autorizados, lo que favorece a minoristas de posventa especializados como O'Reilly.",
+      "effect_on_company": "Las ventas comparables de O'Reilly se aceleraron a lo largo de 2026 (+8.1%, +6.0%, +7.2% en los primeros tres trimestres), un periodo consistente con este motor de demanda estructural, aunque no se puede atribuir el crecimiento exclusivamente a este factor frente a otros (ejecución operativa de la compañía, clima, inflación de precios de piezas).",
+      "is_prediction": false,
+      "source_name": "S&P Global Mobility, 'U.S. Vehicle Age Rises Again to 12.8 Years in 2025' (21 de mayo de 2025): https://press.spglobal.com/2025-05-21-U-S-Vehicle-Age-Rises-Again-to-12-8-Years-in-2025%2C-According-to-S-P-Global-Mobility",
+      "confidence": "media"
+    },
+    {
+      "change": "La adopción de vehículos eléctricos (EV) en el parque vehicular estadounidense representa un cambio estructural de largo plazo que, en última instancia, podría reducir la demanda de piezas de mantenimiento recurrente (aceite, filtros, bujías, sistemas de escape) que hoy constituyen una parte relevante del negocio de posventa, aunque S&P Global Mobility reportó en 2025 una desaceleración en la tasa de crecimiento de ventas de vehículos eléctricos de batería (BEV), con presión al alza por primera vez en varios años sobre su edad promedio.",
+      "what_it_means": "Si la adopción de EV se desacelera o toma más tiempo del anticipado por analistas de la industria hace unos años, el riesgo de disrupción tecnológica para minoristas de autopartes de posventa como O'Reilly se materializaría más lentamente de lo que se temía anteriormente, extendiendo la vigencia del modelo de negocio actual basado en mantenimiento de vehículos de combustión interna.",
+      "effect_on_company": "No se encontró evidencia en esta investigación de que la adopción de EV esté afectando materialmente las ventas o la mezcla de productos de O'Reilly a la fecha (diciembre de 2026); se trata de un riesgo estructural de largo plazo cuya materialización depende de la velocidad de adopción de EV en los próximos 10 a 20 años, no de un efecto ya observado en los resultados de la compañía.",
+      "is_prediction": true,
+      "source_name": "S&P Global Mobility, 'U.S. Vehicle Age Rises Again to 12.8 Years in 2025' (21 de mayo de 2025): https://press.spglobal.com/2025-05-21-U-S-Vehicle-Age-Rises-Again-to-12.8-Years-in-2025%2C-According-to-S-P-Global-Mobility",
+      "confidence": "baja"
+    },
+    {
+      "change": "Los aranceles de importación sobre piezas automotrices generaron reembolsos puntuales que beneficiaron los resultados de O'Reilly en el tercer trimestre del año fiscal 2026 (39 millones de dólares), en un contexto donde una parte relevante del catálogo de piezas de la industria de posventa automotriz depende de cadenas de suministro internacionales.",
+      "what_it_means": "La política arancelaria de EE.UU. introduce una fuente de volatilidad en los resultados trimestrales de los minoristas de autopartes que depende de decisiones de política comercial fuera del control de la compañía, pudiendo generar tanto costos adicionales como, en este caso puntual, beneficios no recurrentes.",
+      "effect_on_company": "El beneficio de 39 millones de dólares por reembolsos de aranceles contribuyó al crecimiento de la utilidad por acción del tercer trimestre de 2026 (+14% a 0.97 dólares), aunque no se puede establecer con la información disponible qué proporción de ese crecimiento habría ocurrido sin este beneficio puntual.",
+      "is_prediction": true,
+      "source_name": "Zacks, 'ORLY Q3 Earnings Beat Estimates on Strong Sales, Tariff Refunds': https://www.zacks.com/stock/news/3019598/orly-q3-earnings-beat-estimates-on-strong-sales-tariff-refunds",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "La velocidad de adopción de vehículos eléctricos en el parque vehicular estadounidense en los próximos 10 a 20 años y su efecto de largo plazo sobre la demanda de piezas de mantenimiento recurrente, actualmente desacelerada según datos de 2025 de S&P Global Mobility.",
+    "Cifras actualizadas y verificadas de ingresos, número de tiendas y ventas comparables de AutoZone y Advance Auto Parts, para establecer una comparación cuantitativa directa de participación de mercado frente a O'Reilly que esta investigación no pudo completar.",
+    "La evolución de la política arancelaria de importación de EE.UU. sobre piezas automotrices y su efecto -positivo o negativo- en los resultados trimestrales de O'Reilly y sus competidores.",
+    "Si la edad promedio del parque vehicular estadounidense (12.8 años en 2025, máximo histórico) continúa subiendo o se estabiliza, como motor de demanda estructural para la industria de autopartes de posventa."
+  ]
+}
