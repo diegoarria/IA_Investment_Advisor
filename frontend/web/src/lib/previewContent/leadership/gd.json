@@ -1,0 +1,53 @@
+{
+  "ticker": "GD",
+  "ceo": {
+    "name": "Phebe N. Novakovic",
+    "role_explanation": "Es la directora ejecutiva (CEO) de General Dynamics desde enero de 2013 y también preside la junta directiva. El 7 de octubre de 2026, la junta directiva anunció un plan de sucesión: Danny Deep, actual presidente de la compañía desde 2025 (con 25 años de trayectoria interna, incluyendo roles como vicepresidente ejecutivo de operaciones globales, vicepresidente ejecutivo de Combat Systems y presidente de Land Systems), sucederá a Novakovic como CEO a partir del 1 de enero de 2027. En esa fecha, Novakovic dejará el cargo de CEO y pasará a ser presidenta ejecutiva (Executive Chair) de la junta directiva en un rol de transición. Hasta el 1 de enero de 2027, Novakovic sigue siendo la CEO en funciones; el tercer trimestre de 2026 fue, según cobertura de prensa, su última llamada de resultados trimestrales como CEO.",
+    "since": "2013-01-01",
+    "source_name": "General Dynamics Corporation - Form 8-K, presentado ante la SEC el 7 de octubre de 2026 (anuncio de sucesión de CEO): https://www.sec.gov/Archives/edgar/data/0000040533/000119312526417188/d122892dex991.htm",
+    "source_document_date": "2026-10-07",
+    "source_accessed_at": "2026-12-16",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año fiscal terminado el 31 de diciembre de 2025)",
+    "source_name": "General Dynamics Corporation - comunicado de resultados del cuarto trimestre y año completo 2025, 28 de enero de 2026: https://investorrelations.gd.com/news/press-release-details/2026/General-Dynamics-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results/",
+    "note": "General Dynamics invirtió aproximadamente 1,200 millones de dólares en gasto de capital (capex) en 2025, un incremento de aproximadamente 27% frente a 2024. La compañía pagó aproximadamente 1,600 millones de dólares en dividendos durante 2025 y, en marzo de 2025, su junta directiva aprobó el incremento número 28 consecutivo del dividendo anual, elevando el dividendo trimestral a 1.50 dólares por acción (un aumento de 5.6% frente al dividendo previo de 1.42 dólares). Según la circular de poder (proxy) de 2026, la compañía destinó en conjunto aproximadamente 2,200 millones de dólares entre dividendos y recompras de acciones en 2025 para cubrir, entre otras cosas, la dilución por el ejercicio de opciones sobre acciones; restando los 1,600 millones de dólares de dividendos, esto implica aproximadamente 600 millones de dólares en recompras, una cifra inferida y no confirmada de forma independiente en el desglose exacto del estado de flujo de efectivo del 10-K. La compañía redujo su deuda total en 749 millones de dólares durante 2025 y cerró el año con 2,300 millones de dólares en efectivo. No se verificó en esta investigación el desglose exacto de cuánto del capex de 2025 se destinó a nueva capacidad de producción (por ejemplo, expansión de astilleros de Electric Boat) frente a mantenimiento de instalaciones existentes.",
+    "source_document_date": "2026-01-28",
+    "source_accessed_at": "2026-12-16"
+  },
+  "decisions": [
+    {
+      "decision": "Plan de sucesión de CEO anunciado el 7 de octubre de 2026: Danny Deep, presidente de la compañía desde 2025 y con 25 años de trayectoria interna, sucederá a Phebe Novakovic como CEO el 1 de enero de 2027, mientras Novakovic pasa a presidenta ejecutiva de la junta.",
+      "outcome": "Demasiado reciente para evaluar resultados; la compañía lo describe como la culminación de un proceso de sucesión interno, respaldado por la trayectoria de Deep en múltiples unidades de negocio (operaciones globales, Combat Systems, Land Systems). El anuncio se dio apenas cinco días después de la salida sorpresiva de Amy Gilliland, quien dirigía GDIT desde 2017, lo que añade una variable adicional de continuidad ejecutiva en el segmento Technologies.",
+      "uncertainty": "No se ha verificado ningún cambio de estrategia específico todavía atribuible a Danny Deep, dado que aún no asume el cargo de CEO; tampoco se verificó quién sucederá a Amy Gilliland al frente de GDIT.",
+      "source_name": "General Dynamics Corporation - Form 8-K, presentado ante la SEC el 7 de octubre de 2026: https://www.sec.gov/Archives/edgar/data/0000040533/000119312526417188/d122892dex991.htm"
+    },
+    {
+      "decision": "Mantener un programa de recompras y dividendos crecientes (28 incrementos anuales consecutivos a marzo de 2025, con el dividendo trimestral elevado a 1.50 dólares por acción) mientras la compañía reduce deuda (749 millones de dólares menos de deuda total en 2025) y mantiene una posición de efectivo de 2,300 millones de dólares al cierre de 2025.",
+      "outcome": "La combinación de retorno de capital creciente y reducción de deuda, en un año de expansión de ingresos (52,600 millones de dólares en 2025, +10.1%) y utilidad neta (4,200 millones de dólares, +11.3%), sugiere que la administración considera que puede sostener ambos objetivos simultáneamente sin comprometer su flexibilidad financiera frente a los grandes programas de inversión de largo plazo (como la expansión de capacidad de construcción de submarinos); esta es una interpretación basada en las cifras reportadas, no una declaración textual de la compañía sobre su razonamiento interno de asignación de capital.",
+      "uncertainty": "No se verificó en esta investigación una meta explícita y pública de nivel de apalancamiento máximo o de porcentaje de flujo de caja libre destinado a recompras frente a dividendos, más allá de lo que se infiere de las cifras reportadas y del historial de incrementos de dividendo.",
+      "source_name": "General Dynamics Corporation - comunicado de resultados del cuarto trimestre y año completo 2025, 28 de enero de 2026, e Investing.com sobre el incremento de dividendo de marzo de 2025: https://investorrelations.gd.com/news/press-release-details/2026/General-Dynamics-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results/"
+    },
+    {
+      "decision": "Incrementar el gasto de capital a aproximadamente 1,200 millones de dólares en 2025 (+27% frente a 2024), en un entorno de cartera de pedidos récord impulsada por el contrato de submarinos de 76,600 millones de dólares otorgado a Electric Boat en julio de 2026.",
+      "outcome": "Coincidió con un año y medio de crecimiento acelerado de ingresos y cartera de pedidos (backlog de 220,300 millones de dólares al cierre del tercer trimestre de 2026, prácticamente el doble que un año antes), aunque esta investigación no pudo establecer con una fuente primaria qué proporción específica de ese capex se destinó a expandir la capacidad física de construcción de submarinos frente a otros usos.",
+      "uncertainty": "No se desglosó en esta investigación qué proporción del capex corresponde a nueva capacidad de producción en Marine Systems frente a mantenimiento o modernización en los otros tres segmentos.",
+      "source_name": "General Dynamics Corporation - comunicado de resultados del cuarto trimestre y año completo 2025 y del tercer trimestre de 2026: https://investorrelations.gd.com/news/press-release-details/2026/General-Dynamics-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results/"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se encontró en esta investigación una cifra de compensación total de Phebe Novakovic para el año fiscal 2025 que se pudiera verificar directamente en la Tabla Resumen de Compensación (Summary Compensation Table) del Form DEF 14A más reciente de General Dynamics (la circular de poder de 2026, que cubre el año fiscal 2025). Se identificó que dicho documento existe y que su sección de compensación ejecutiva debería contener esa cifra, pero esta investigación no logró extraer el dato exacto desglosado por componente (salario, bono, acciones, otros) de ese documento. Una fuente secundaria (Simply Wall St) menciona una cifra total de aproximadamente 23.79 millones de dólares para Novakovic, compuesta en 7.1% por salario y 92.9% por bonos, acciones y opciones, pero no se pudo confirmar a qué año fiscal corresponde exactamente ni contrastarla de forma independiente contra el documento primario. Por lo tanto, NO se incluye ninguna cifra de compensación verificada de Novakovic en esta ficha, para evitar presentar un número no confirmado. Tampoco existe todavía compensación reportada para Danny Deep como CEO, ya que su nombramiento es efectivo hasta el 1 de enero de 2027.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A de 2026 de General Dynamics en SEC EDGAR (cubre el año fiscal 2025)",
+    "source_name": "General Dynamics Corporation - Form DEF 14A (circular de poder 2026, cobertura del año fiscal 2025): https://s22.q4cdn.com/891946778/files/doc_financials/2025/ar/GD_2026_DEF-14A.pdf",
+    "source_document_date": "2026-03-27",
+    "source_accessed_at": "2026-12-16"
+  },
+  "watch": [
+    "La transición efectiva de CEO de Phebe Novakovic a Danny Deep el 1 de enero de 2027, y si hay cambios de estrategia, de equipo ejecutivo (incluyendo quién sucede a Amy Gilliland al frente de GDIT) o de prioridades de asignación de capital bajo el nuevo liderazgo.",
+      "Si General Dynamics mantiene el mismo ritmo de incremento de dividendo (28 años consecutivos a marzo de 2025) y el mismo nivel de recompras de acciones en los próximos años, dado el aumento en las necesidades de inversión de capital derivadas del contrato de submarinos de 76,600 millones de dólares.",
+    "Cómo evoluciona el cronograma y el costo del programa de submarinos clase Columbia (entrega del submarino líder actualmente apuntada a 2028), dado que es uno de los programas de mayor visibilidad pública y escrutinio del Congreso de EE.UU.",
+    "La próxima circular de poder (DEF 14A) de General Dynamics para confirmar con una fuente primaria la compensación exacta de Phebe Novakovic en su último año como CEO y, eventualmente, de Danny Deep como nuevo CEO."
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "ticker": "NOC",
+  "competitors": [
+    {
+      "segment": "Contratistas de defensa de gran escala (aeronaves militares, sistemas de defensa integrados)",
+      "rivals": ["Lockheed Martin", "RTX (Raytheon)", "Boeing Defense, Space & Security", "General Dynamics", "L3Harris Technologies"],
+      "note": "Estos son los otros contratistas de defensa de clasificación alta de EE.UU. que, junto con Northrop Grumman, concentran la mayoría de los programas de armamento de mayor presupuesto del Departamento de Defensa. Lockheed Martin es el mayor contratista de defensa de EE.UU. por ingresos y compite directamente en aeronaves militares (aunque en un segmento distinto, el caza F-35, frente al bombardero B-21 de Northrop) y en defensa antimisiles. RTX y Lockheed Martin compiten con Northrop en sistemas de misiles y defensa antimisiles. El 3 de agosto de 2026 el Pentágono firmó con Northrop Grumman dos acuerdos marco de siete años, separados, por un valor combinado de aproximadamente 3,000 millones de dólares: uno de aproximadamente 2,000 millones de dólares para que Northrop actúe como segunda fuente (second-source supplier) de motores cohete sólidos y dispositivos de seguridad de ignición para el interceptor PAC-3 MSE -cuyo productor principal del interceptor completo es Lockheed Martin-, y otro de aproximadamente 1,000 millones de dólares para componentes estructurales del interceptor THAAD (núcleos de carcasa, mamparos de popa y ensambles de escudo térmico). Northrop no es co-productor simétrico del interceptor completo junto con Lockheed Martin; actúa como proveedor de componentes críticos bajo acuerdos separados con el Departamento de Defensa. Por separado, Lockheed Martin -productor principal de ambos sistemas interceptores- recibió el mismo día una modificación de contrato multianual de hasta 53,860 millones de dólares para la producción de PAC-3. No se verificó en esta investigación una cifra exacta y consistente de participación de mercado de cada compañía frente a Northrop por programa específico.",
+      "source_name": "Fox Business (3 de agosto de 2026), cobertura del anuncio del Pentágono sobre los acuerdos marco con Northrop Grumman y Lockheed Martin para expandir la producción de interceptores PAC-3 y THAAD; Breaking Defense y UPI, 3 de agosto de 2026",
+      "source_document_date": "2026-08-03",
+      "confidence": "media"
+    },
+    {
+      "segment": "Defensa antimisiles de próxima generación / Golden Dome (nuevos entrantes tecnológicos)",
+      "rivals": ["SpaceX", "Anduril Industries", "Lockheed Martin", "L3Harris"],
+      "note": "El programa de defensa territorial antimisiles 'Golden Dome' ha introducido una dinámica competitiva distinta a los programas tradicionales de Northrop: la Fuerza Espacial de EE.UU. adjudicó en abril de 2026 contratos iniciales por hasta 3,200 millones de dólares a doce compañías para interceptores basados en el espacio, incluyendo tanto a contratistas de defensa tradicionales (Northrop, Lockheed Martin, L3Harris) como a nuevos entrantes tecnológicos (SpaceX, Anduril) que no tienen el historial de décadas de Northrop en programas de armamento clasificados, pero que han ganado tracción en adquisiciones de defensa recientes por su velocidad de desarrollo e iteración.",
+      "source_name": "Reuters/Washington Examiner, cobertura de adjudicaciones de la Fuerza Espacial de EE.UU. para interceptores basados en el espacio, abril de 2026",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento del backlog de Northrop Grumman",
+        "finding": "El backlog (cartera de pedidos pendientes de ejecutar) de Northrop alcanzó un récord de 95,700 millones de dólares al cierre de 2025, frente a 91,500 millones de dólares al cierre de 2024, y continuó creciendo a 109,600 millones de dólares para el tercer trimestre de 2026, con una relación de contratación sobre facturación (book-to-bill) de 1.5x en ese trimestre -un indicador de que la demanda de nuevos contratos sigue superando la facturación actual-.",
+        "figure_note": "95,700 millones de dólares (cierre de 2025) a 109,600 millones de dólares (tercer trimestre de 2026).",
+        "source_document_date": "2026-10-20",
+        "source_accessed_at": "2026-12-16",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento de ventas netas consolidadas",
+        "finding": "Las ventas netas consolidadas de Northrop crecieron de 41,033 millones de dólares en 2024 a 41,954 millones de dólares en 2025 (un 2% de crecimiento), y la compañía elevó su guía de ventas para todo 2026 a un rango de 43,750 a 44,250 millones de dólares tras los resultados del tercer trimestre de 2026, además de proyectar un crecimiento de ventas de 5% a 7% para 2027.",
+        "figure_note": "41,033 millones de dólares (2024) a 41,954 millones de dólares (2025); guía de 43,750-44,250 millones de dólares para 2026.",
+        "source_document_date": "2026-10-20",
+        "source_accessed_at": "2026-12-16",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Lockheed Martin",
+      "evidence": "Lockheed Martin es el mayor contratista de defensa de EE.UU. por ingresos, considerablemente más grande que Northrop Grumman, y domina el segmento de cazas militares con el programa F-35, mientras que Northrop domina el segmento de bombarderos furtivos con el B-21 Raider -los dos tipos de aeronave militar no suelen competir directamente entre sí en la misma adjudicación-. Ambas compañías compiten y colaboran, sin embargo, en defensa antimisiles: el 3 de agosto de 2026 el Pentágono firmó con Northrop dos acuerdos marco separados de siete años -aproximadamente 2,000 millones de dólares para motores cohete sólidos y dispositivos de ignición del interceptor PAC-3 MSE, y aproximadamente 1,000 millones de dólares para componentes estructurales del interceptor THAAD- bajo los cuales Northrop actúa como segunda fuente (second-source supplier) de componentes críticos, no como co-productor del interceptor completo. Lockheed Martin, productor principal de ambos interceptores, recibió el mismo día una modificación de contrato multianual de hasta 53,860 millones de dólares para la producción de PAC-3.",
+      "caveat": "No se encontró en esta investigación una comparación cuantitativa verificada de participación de mercado específica entre Northrop y Lockheed Martin en defensa antimisiles para 2025-2026; la observación es direccional, basada en los programas en los que ambas participan, y refleja que Northrop opera como proveedor de componentes de segunda fuente, no como co-productor simétrico del interceptor completo.",
+      "source_name": "Fox Business (3 de agosto de 2026), Breaking Defense y UPI, cobertura del acuerdo marco del Pentágono con Northrop Grumman y Lockheed Martin para interceptores THAAD y PAC-3",
+      "source_document_date": "2026-08-03",
+      "confidence": "media"
+    },
+    {
+      "rival": "SpaceX / Anduril Industries",
+      "evidence": "A diferencia de los contratistas de defensa tradicionales, SpaceX y Anduril son empresas de tecnología de defensa más jóvenes que han ganado adjudicaciones en el programa Golden Dome junto con Northrop; la Fuerza Espacial de EE.UU. adjudicó en abril de 2026 contratos de hasta 3,200 millones de dólares a doce compañías, incluyendo a estos nuevos entrantes además de Northrop, Lockheed Martin y otros. Cobertura de prensa de julio de 2026 sugiere que, en esa etapa temprana del programa, las adjudicaciones específicas a Northrop y Anduril fueron de apenas 10 millones de dólares cada una, lo que indica que ningún actor -incluyendo Northrop- ha capturado todavía una porción dominante del programa.",
+      "caveat": "Esta es una observación sobre la etapa muy temprana del programa Golden Dome, que podría no reflejar cómo se distribuirán los contratos de mayor envergadura a medida que el programa madure; no se verificó en esta investigación una proyección fiable de participación de mercado final entre estos competidores.",
+      "source_name": "GovConWire, cobertura de adjudicaciones Golden Dome, julio de 2026",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El lanzamiento del programa de defensa territorial antimisiles 'Golden Dome', con contratos iniciales adjudicados a doce compañías (incluyendo contratistas tradicionales y nuevos entrantes tecnológicos) por hasta 3,200 millones de dólares en abril de 2026, y con la propia Northrop señalando en su llamada de resultados que espera que las adjudicaciones de contratos bajo este programa se aceleren hacia fines de 2026 y principios de 2027 a medida que el financiamiento avance hacia la fase de adquisición (procurement).",
+      "what_it_means": "El gasto de defensa antimisiles de EE.UU. está entrando en una fase de expansión significativa, con fuentes que citan valores potenciales del programa completo desde 175,000 millones de dólares hasta cifras muy superiores a lo largo de dos décadas, aunque estas cifras varían ampliamente entre fuentes y no están verificadas de forma consistente.",
+      "effect_on_company": "Northrop ya participa en el programa junto con SpaceX, Lockheed Martin y Anduril, y el crecimiento del backlog de la compañía a 109,600 millones de dólares para el tercer trimestre de 2026 (con un book-to-bill de 1.5x) sugiere que la demanda de nuevos contratos de defensa, incluyendo posiblemente Golden Dome, está superando la facturación actual; sin embargo, no se cuantificó en esta investigación qué parte específica de ese crecimiento de backlog corresponde a Golden Dome frente a otros programas.",
+      "is_prediction": true,
+      "source_name": "Reuters/Washington Examiner, cobertura de adjudicaciones Golden Dome, abril de 2026; comunicado de resultados del tercer trimestre de 2026 de Northrop Grumman",
+      "confidence": "media"
+    },
+    {
+      "change": "El programa del misil intercontinental Sentinel sufrió un incumplimiento crítico de costos (Nunn-McCurdy breach) reportado en enero de 2024, seguido de la revocación de su aprobación de Hito B (Milestone B) por parte del Departamento de Defensa, y un reporte de GAO de febrero de 2026 que documenta un retraso de aproximadamente 4 años en el primer vuelo de prueba (ahora planeado para marzo de 2028) junto con retrasos de software no resueltos.",
+      "what_it_means": "El propio gobierno de EE.UU. está ejerciendo mayor escrutinio sobre contratos de precio fijo en programas de armamento complejos y de alta tecnología, lo cual podría traducirse en condiciones contractuales distintas (más costo reembolsable, menos precio fijo) para futuros programas insignia de la industria, no solo para Northrop.",
+      "effect_on_company": "Northrop ha señalado públicamente, según cobertura de prensa, que no repetirá la decisión de aceptar términos de precio fijo antes de que el diseño de un programa esté maduro, y que ha rechazado participar en algunas solicitudes de propuesta de alto perfil como resultado de este balance de riesgo revisado; no se cuantificó en esta investigación el efecto de esa postura más cautelosa sobre el volumen de nuevos contratos que Northrop captura frente a competidores dispuestos a asumir más riesgo de precio fijo.",
+      "is_prediction": false,
+      "source_name": "U.S. Government Accountability Office - GAO-26-108755, febrero de 2026: https://www.gao.gov/products/gao-26-108755",
+      "confidence": "alta"
+    },
+    {
+      "change": "Consolidación continua de la base industrial de defensa de EE.UU. y mayor participación de empresas de tecnología no tradicionales (SpaceX, Anduril) en programas que antes eran dominio exclusivo de los contratistas de defensa tradicionales, visible en las adjudicaciones conjuntas del programa Golden Dome.",
+      "what_it_means": "La barrera de entrada tradicional de Northrop y sus pares (historial de décadas, certificaciones, autorizaciones de seguridad) sigue siendo relevante para la mayoría de los programas clasificados de alto nivel, pero ya no es absoluta: el Departamento de Defensa está dispuesto a otorgar contratos a compañías con un historial mucho más corto cuando ofrecen velocidad de desarrollo o tecnología diferenciada, especialmente en programas emergentes como defensa antimisiles basada en el espacio.",
+      "effect_on_company": "Es demasiado pronto para medir el efecto cuantitativo de esta tendencia sobre la participación de mercado de Northrop en programas emergentes; se incluye como un cambio estructural a vigilar más que como un efecto ya medido en los resultados financieros de la compañía.",
+      "is_prediction": true,
+      "source_name": "Reuters/Washington Examiner y GovConWire, cobertura de adjudicaciones Golden Dome, abril-julio de 2026",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El ritmo de adjudicación de nuevos contratos de Golden Dome a Northrop frente a SpaceX, Anduril, Lockheed Martin y otros competidores en los próximos trimestres.",
+    "El resultado del proceso de reestructuración (replan) del programa Sentinel ICBM y si el Departamento de Defensa restaura una nueva aprobación de Hito B con cronograma y presupuesto revisados.",
+    "Cualquier nuevo cargo por pérdidas en el programa B-21 Raider, dado que ya se han reconocido más de 2,000 millones de dólares en pérdidas acumuladas entre 2023 y 2025 bajo el contrato de precio fijo de producción inicial.",
+    "El proceso presupuestario anual de defensa de EE.UU. (incluyendo resoluciones de continuidad o cierres de gobierno) como indicador adelantado de la disponibilidad de financiamiento para los programas de Northrop."
+  ]
+}

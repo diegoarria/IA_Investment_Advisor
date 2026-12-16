@@ -21,6 +21,11 @@
 // this list once NUE's quality standard was confirmed — each is going
 // through the same independent SEC-EDGAR fact-check NUE had before
 // Diego approves it here, same rigor, not a lower bar for the batch.
+//
+// Cohorte 4 (Industrials batch, 2026-12-16) — DE/LMT/GD/NOC/FDX inserted
+// as draft v1/is_current=false via editorial_content/sync_all_drafts.py.
+// None approved or published yet — awaiting Diego's own review of each
+// before any "Aprobar" click here.
 
 import { useEffect, useState } from "react";
 import { useAuthStore } from "@/lib/store";
@@ -55,6 +60,14 @@ const COHORTE_3_MATERIALS_DRAFTS = [
   { ticker: "ALB", version: 1 },
   { ticker: "LYB", version: 1 },
   { ticker: "MLM", version: 1 },
+];
+
+const COHORTE_4_INDUSTRIALS_DRAFTS = [
+  { ticker: "DE", version: 1 },
+  { ticker: "LMT", version: 1 },
+  { ticker: "GD", version: 1 },
+  { ticker: "NOC", version: 1 },
+  { ticker: "FDX", version: 1 },
 ];
 
 type ApproveResult = { ok: boolean; detail: string } | null;
@@ -193,6 +206,17 @@ export default function QualitativeReviewPage() {
       </p>
 
       <div className="max-w-2xl space-y-8">
+        <section>
+          <h2 className="text-sm font-bold mb-3" style={{ color: "var(--text)" }}>
+            Cohorte 4 — Industrials pendiente de revisión
+          </h2>
+          <div className="space-y-3">
+            {COHORTE_4_INDUSTRIALS_DRAFTS.map(({ ticker, version }) => (
+              <DraftCard key={`${ticker}-${version}`} ticker={ticker} version={version} />
+            ))}
+          </div>
+        </section>
+
         <section>
           <h2 className="text-sm font-bold mb-3" style={{ color: "var(--text)" }}>
             Cohorte 3 — Materials (resto del lote) pendiente de revisión

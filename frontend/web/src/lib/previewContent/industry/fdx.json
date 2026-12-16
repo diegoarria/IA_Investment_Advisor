@@ -1,0 +1,103 @@
+{
+  "ticker": "FDX",
+  "competitors": [
+    {
+      "segment": "Paquetería prioritaria y diferida en EE.UU. (Express U.S. Domestic)",
+      "rivals": ["United Parcel Service (UPS)", "Amazon Logistics", "Servicio Postal de Estados Unidos (USPS)"],
+      "note": "UPS es el rival directo histórico de FedEx en paquetería doméstica de EE.UU., y ambas compañías compiten desde hace décadas por los mismos grandes clientes minoristas y de comercio electrónico. Según datos de volumen de ShipMatrix citados por Supply Chain Dive, en la primera mitad de 2026 UPS perdió volumen doméstico en EE.UU. (-5.7% interanual), en gran parte por una reducción planeada de su relación comercial con Amazon, mientras que FedEx ganó volumen (+4.6%) y Amazon Logistics -que ya superó a USPS como mayor transportista de paquetería por volumen en EE.UU. según ShipMatrix- creció 9.7% en sus propias entregas. El USPS compite principalmente en el segmento de paquetería de menor valor y en áreas rurales, donde FedEx y UPS a veces subcontratan la última milla a través de servicios como FedEx SmartPost (modelo históricamente usado por FedEx Ground antes de Network 2.0).",
+      "source_name": "Supply Chain Dive, cobertura de datos de ShipMatrix sobre volumen de paquetería en EE.UU., primera mitad de 2026: https://www.supplychaindive.com/news/amazon-alternative-carriers-gained-parcel-volume-in-2026s-first-half/873932",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Paquetería y logística internacional (Express International)",
+      "rivals": ["DHL Express (Deutsche Post DHL)", "UPS International"],
+      "note": "DHL Express es descrito en cobertura especializada como el principal rival internacional de FedEx y UPS fuera de EE.UU., particularmente fuerte en Europa y Asia. No se verificó en esta investigación una cifra comparativa exacta y reciente de participación de mercado entre FedEx Express International, DHL y UPS International para 2025-2026; se incluye como relación competitiva estructural reconocida en la industria, no como una métrica cuantificada de forma independiente en esta investigación.",
+      "source_name": "Análisis competitivo general de la industria de paquetería expresa internacional (cobertura secundaria de analistas del sector logístico, 2026)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Logística de comercio electrónico y última milla (amenaza emergente)",
+      "rivals": ["Amazon Logistics / Amazon Freight (LTL)"],
+      "note": "Amazon es simultáneamente uno de los clientes de FedEx y un competidor en expansión activa: el propio Form 10-K de FedEx del año fiscal 2026 advierte que Amazon está construyendo sus propios centros de distribución, aeronaves y vehículos, que lanzó un servicio propio de carga fraccionada (LTL) y que ha comenzado a ofrecer sus capacidades de entrega a terceros minoristas, compitiendo directamente por negocio que antes era exclusivo de FedEx y UPS.",
+      "source_name": "FedEx Corporation - Form 10-K año fiscal 2026 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1048911/000104891126000105/fdx-20260531.htm",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos de FedEx en el año fiscal 2026",
+        "finding": "Los ingresos de FedEx crecieron a 94,700 millones de dólares en el año fiscal terminado el 31 de mayo de 2026, un aumento frente a los 87,900 millones de dólares del año fiscal 2025, impulsado por mayores rendimientos (yields) en paquetería prioritaria doméstica e internacional y por mayor volumen de carga internacional, aunque esta comparación todavía incluye a FedEx Freight como segmento consolidado durante la mayor parte del año.",
+        "figure_note": "94,700 millones de dólares en el año fiscal 2026 frente a 87,900 millones en el año fiscal 2025.",
+        "source_document_date": "2026-06-23",
+        "source_accessed_at": "2026-12-16",
+        "confidence": "alta"
+      },
+      {
+        "label": "Ganancia de participación de volumen en paquetería doméstica de EE.UU. en 2026",
+        "finding": "Según datos de ShipMatrix citados por Supply Chain Dive, en la primera mitad de 2026 FedEx ganó volumen de paquetería doméstica en EE.UU. (+4.6% interanual) mientras UPS lo perdió (-5.7%), en un contexto en el que Amazon Logistics creció con fuerza (+9.7%) en sus propias entregas; esto sugiere una redistribución del volumen de paquetería de EE.UU. más que un crecimiento generalizado de todo el mercado.",
+        "figure_note": "FedEx +4.6%, UPS -5.7%, Amazon Logistics +9.7% en volumen doméstico de EE.UU., primera mitad de 2026 (interanual).",
+        "source_document_date": "2026-10-27",
+        "source_accessed_at": "2026-12-16",
+        "confidence": "media"
+      },
+      {
+        "label": "FedEx supera a UPS en valor de mercado",
+        "finding": "En marzo de 2026, FedEx superó a UPS en valor de mercado bursátil por primera vez, convirtiéndose en la empresa de paquetería más valiosa de EE.UU. por capitalización; esta es una medida de percepción de mercado sobre las perspectivas relativas de ambas compañías, no una medida directa de participación de mercado operativa (ingresos o volumen).",
+        "figure_note": "FedEx superó a UPS en capitalización de mercado en marzo de 2026 (cifra exacta no verificada en esta investigación).",
+        "source_document_date": "2026-03-09",
+        "source_accessed_at": "2026-12-16",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "United Parcel Service (UPS)",
+      "evidence": "FedEx y UPS compiten de forma directa en prácticamente todos los segmentos de paquetería terrestre y aérea de EE.UU. En 2026, mientras UPS reducía deliberadamente su exposición al volumen de Amazon y perdía volumen doméstico (-5.7% interanual en la primera mitad de 2026, según ShipMatrix), FedEx ganaba volumen (+4.6%) y superaba a UPS en valor de mercado bursátil por primera vez en marzo de 2026. Esto sugiere una divergencia reciente en la trayectoria competitiva entre ambas compañías, aunque no se verificó en esta investigación una comparación directa de rentabilidad operativa (márgenes) entre ambas para el mismo periodo exacto.",
+      "caveat": "La comparación de valor de mercado refleja percepción de inversionistas sobre crecimiento futuro, no necesariamente una métrica actual de rentabilidad o participación de mercado por ingresos; además, los resultados de FedEx en 2026 están distorsionados por eventos corporativos únicos (spin-off de FedEx Freight, venta de FedEx Supply Chain, cambio de año fiscal) que dificultan una comparación limpia trimestre a trimestre.",
+      "source_name": "Bloomberg, 'FedEx Tops UPS in Market Value, Becomes Biggest US Parcel Firm', 9 de marzo de 2026: https://www.bloomberg.com/news/articles/2026-03-09/fedex-tops-ups-in-market-value-becomes-biggest-us-parcel-firm ; Supply Chain Dive / ShipMatrix, datos de volumen primera mitad de 2026",
+      "confidence": "media"
+    },
+    {
+      "rival": "Amazon Logistics",
+      "evidence": "Amazon ha pasado de ser únicamente un gran cliente de FedEx y UPS a construir una red logística propia (centros de distribución, aeronaves, vehículos) y lanzar su propio servicio de carga fraccionada (LTL), además de ofrecer sus capacidades de entrega a terceros minoristas. Según ShipMatrix, Amazon Logistics ya superó al Servicio Postal de EE.UU. (USPS) como el mayor transportista de paquetería por volumen en EE.UU., aunque continúa detrás de UPS y FedEx en participación de mercado medida por ingresos. En la primera mitad de 2026, las entregas propias de Amazon crecieron 9.7% interanual, la tasa de crecimiento más alta entre los operadores comparados.",
+      "caveat": "No se verificó en esta investigación una cifra exacta y actualizada de participación de mercado de Amazon Logistics por ingresos frente a FedEx y UPS para 2025-2026; la comparación de volumen y de ingresos pueden diferir sustancialmente porque Amazon transporta en gran medida sus propios envíos de comercio electrónico, de menor valor promedio por paquete.",
+      "source_name": "Supply Chain Dive, cobertura de datos de ShipMatrix, 2026: https://www.supplychaindive.com/news/amazon-alternative-carriers-gained-parcel-volume-in-2026s-first-half/873932",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "FedEx completó el 1 de junio de 2026 el spin-off de FedEx Freight (negocio de carga fraccionada, LTL) como compañía independiente que cotiza en la Bolsa de Nueva York, reteniendo FedEx un 19.9% de participación con planes de desinversión en 24 meses, y simultáneamente cambió su año fiscal de mayo a diciembre, adoptando un periodo de transición de siete meses en 2026.",
+      "what_it_means": "FedEx se enfoca como una compañía más pura de paquetería y logística exprés (sin el negocio de carga terrestre pesada de FedEx Freight), lo que simplifica la comparación de su desempeño con UPS y otros operadores de paquetería, pero también introduce una discontinuidad temporal en las comparaciones históricas de ingresos y utilidades durante 2026.",
+      "effect_on_company": "Los resultados de FedEx del trimestre terminado el 30 de septiembre de 2026 ya no consolidan a FedEx Freight, y la participación retenida del 19.9% generó una pérdida no operativa de 1,200 millones de dólares en ese trimestre por la volatilidad de la acción de FedEx Freight como inversión minoritaria, en lugar de un ingreso operativo consolidado como antes del spin-off.",
+      "is_prediction": false,
+      "source_name": "FedEx Corporation - Form 10-K año fiscal 2026 (SEC EDGAR) y comunicado de resultados del 28 de octubre de 2026: https://www.sec.gov/Archives/edgar/data/1048911/000104891126000105/fdx-20260531.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Amazon continúa expandiendo su propia red logística (centros, aeronaves, vehículos) y lanzó un servicio propio de carga fraccionada (LTL), al tiempo que ofrece sus capacidades de entrega a terceros minoristas, superando a USPS en volumen de paquetería en EE.UU. según ShipMatrix.",
+      "what_it_means": "El mercado de paquetería de EE.UU. está pasando de un duopolio efectivo FedEx-UPS (con USPS como alternativa de bajo costo) a un mercado con un tercer gran operador verticalmente integrado -Amazon- que además es cliente de los otros dos, lo que complica la dinámica competitiva de largo plazo.",
+      "effect_on_company": "FedEx ha ganado volumen de paquetería doméstica en EE.UU. en 2026 (+4.6% interanual en la primera mitad del año) en parte porque UPS redujo deliberadamente su exposición a Amazon, pero el propio 10-K de FedEx reconoce que Amazon sigue siendo un riesgo competitivo creciente a mediano y largo plazo, no solo un cliente estable.",
+      "is_prediction": true,
+      "source_name": "Supply Chain Dive, cobertura de datos de ShipMatrix, 2026; FedEx Corporation - Form 10-K año fiscal 2026 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1048911/000104891126000105/fdx-20260531.htm",
+      "confidence": "media"
+    },
+    {
+      "change": "FedEx está ejecutando Network 2.0, un programa plurianual para fusionar las redes de superficie de Federal Express (aérea/exprés) y de la antigua FedEx Ground en EE.UU. y Canadá en una sola red operativa, con Canadá ya completado y EE.UU. con aproximadamente 360 ubicaciones implementadas al 31 de mayo de 2026, meta de finalización hacia finales del año calendario 2027.",
+      "what_it_means": "La integración busca eliminar la duplicación histórica de rutas y vehículos que resultaba de operar dos redes de entrega separadas (una para paquetería exprés y otra para paquetería terrestre estándar), lo cual es una tendencia más amplia en la industria hacia redes de entrega unificadas y más eficientes en costo, en un contexto de presión de márgenes por la competencia de Amazon y el crecimiento del comercio electrónico de bajo margen.",
+      "effect_on_company": "FedEx reportó haber superado su meta de 1,000 millones de dólares en ahorros de transformación durante el año fiscal 2026, pero el propio 10-K advierte que la integración 'podría costar más, ahorrar menos, o tomar más tiempo de lo esperado', por lo que el efecto final sobre los márgenes de FedEx hacia 2027-2028 todavía no puede confirmarse con la información disponible en esta investigación.",
+      "is_prediction": true,
+      "source_name": "FedEx Corporation - Form 10-K año fiscal 2026 (SEC EDGAR) y comunicado de resultados del 23 de junio de 2026: https://www.sec.gov/Archives/edgar/data/1048911/000104891126000105/fdx-20260531.htm",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si FedEx mantiene o amplía su ganancia reciente de volumen de paquetería doméstica en EE.UU. frente a UPS en los próximos trimestres, o si se trata de un efecto temporal ligado a la reducción deliberada de UPS de su exposición a Amazon.",
+    "El ritmo de expansión de la red logística propia de Amazon y si su servicio de LTL y de entrega a terceros gana participación de mercado adicional frente a FedEx y UPS.",
+    "El avance de Network 2.0 en EE.UU. hacia su meta de finales de 2027 y si se reportan sobrecostos o retrasos frente a lo planeado originalmente.",
+    "El desempeño bursátil combinado de FedEx y de FedEx Freight (FDXF) tras la separación, y si FedEx logra desinvertir su participación retenida del 19.9% en los 24 meses planeados.",
+    "El primer reporte financiero completo de FedEx bajo el nuevo calendario de año fiscal (periodo de transición terminado el 31 de diciembre de 2026), que permitirá por primera vez evaluar el negocio sin FedEx Freight ni FedEx Supply Chain consolidados."
+  ]
+}

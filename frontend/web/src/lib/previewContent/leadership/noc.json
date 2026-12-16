@@ -1,0 +1,51 @@
+{
+  "ticker": "NOC",
+  "ceo": {
+    "name": "Kathy J. Warden",
+    "role_explanation": "Es la directora ejecutiva (CEO) y presidenta de Northrop Grumman desde enero de 2019, y también preside la junta directiva (Chair) desde agosto de 2019; es miembro de la junta directiva desde julio de 2018. Antes de ser CEO, fue presidenta y directora de operaciones (COO) de la compañía. Previamente trabajó en General Dynamics y en Veridian antes de unirse a Northrop Grumman en 2008. No se encontró en esta investigación ningún anuncio de sucesión de CEO; la circular de poder (DEF 14A) más reciente de Northrop, presentada ante la SEC el 1 de abril de 2026, sigue listándola en su rol actual. Sí hubo cambios recientes en otros puestos de liderazgo: John Greene asumió como vicepresidente corporativo y director financiero (CFO) el 7 de enero de 2026, sucediendo a Ken Crews; y Ben Davies fue elegido para liderar el sector Aeronautics Systems a partir del 1 de enero de 2027, sucediendo a Tom Jones, quien anunció su retiro.",
+    "since": "2019-01-01",
+    "source_name": "Northrop Grumman Corporation - Form DEF 14A, presentado ante la SEC el 1 de abril de 2026: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000007/noc-20260401.htm",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año fiscal terminado el 31 de diciembre de 2025)",
+    "source_name": "Northrop Grumman Corporation - Form 10-K año fiscal 2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm",
+    "note": "Northrop invirtió 1,450 millones de dólares en gasto de capital (capex) durante 2025. La compañía cerró el año con 4,400 millones de dólares en efectivo y equivalentes de efectivo. En 2025 devolvió un total combinado de aproximadamente 2,900 millones de dólares a los accionistas entre recompras de acciones y dividendos; el dividendo declarado por acción fue de 8.99 dólares en 2025, frente a 8.05 dólares en 2024 y 7.34 dólares en 2023, lo que representa incrementos consecutivos año tras año. En septiembre de 2025 la junta directiva autorizó un nuevo programa de recompra de acciones por 3,000 millones de dólares; en el cuarto trimestre de 2025 la compañía recompró 794,897 acciones a un precio promedio de 575.05 dólares cada una, quedando 2,534 millones de dólares disponibles bajo ese programa al cierre del año. En el reporte de resultados del tercer trimestre de 2026, las recompras acumuladas en lo que va del año fueron de solo 68 millones de dólares (frente a 1,168 millones de dólares en el mismo periodo de 2025), mientras que los dividendos pagados acumulados al tercer trimestre de 2026 fueron de 1,035 millones de dólares (frente a 964 millones de dólares en el mismo periodo de 2025) -una desaceleración marcada en el ritmo de recompras de acciones durante 2026 frente a 2025-. No se verificó en esta investigación la cifra exacta de deuda total a cierre de 2025 (reportada en la Nota 9 de deuda del 10-K, no incluida en el contenido revisado en esta investigación).",
+    "uncertainty": "El monto exacto de deuda total y de deuda de largo plazo al cierre de 2025 no se confirmó directamente del balance general o de la Nota 9 del 10-K en esta investigación; una fuente de un trimestre anterior (30 de septiembre de 2025) mostró deuda de largo plazo de 15,162 millones de dólares, cifra que no debe tomarse como la del cierre de año."
+  },
+  "decisions": [
+    {
+      "decision": "Desaceleración marcada de las recompras de acciones durante 2026: solo 68 millones de dólares recomprados en los primeros nueve meses de 2026, frente a 1,168 millones de dólares en el mismo periodo de 2025, a pesar de contar con 2,534 millones de dólares disponibles bajo el programa de recompra de 3,000 millones de dólares autorizado en septiembre de 2025.",
+      "outcome": "Los dividendos pagados sí continuaron creciendo (1,035 millones de dólares acumulados al tercer trimestre de 2026 frente a 964 millones de dólares en el mismo periodo de 2025), lo que sugiere que la compañía priorizó el dividendo creciente sobre las recompras oportunistas de acciones en 2026, posiblemente para conservar liquidez frente a las necesidades de capital de trabajo de programas como el B-21 y Sentinel; esta es una interpretación basada en las cifras reportadas, no una declaración textual de la compañía sobre su razonamiento interno.",
+      "uncertainty": "No se verificó en esta investigación la razón explícita que dio la administración de Northrop para esta desaceleración de recompras; podría estar relacionada con la necesidad de capital de trabajo para financiar el crecimiento del backlog (de 95,700 millones de dólares a 109,600 millones de dólares entre el cierre de 2025 y el tercer trimestre de 2026) o con otras prioridades no identificadas en esta investigación.",
+      "source_name": "Northrop Grumman Corporation - Form 8-K, comunicado de resultados del tercer trimestre de 2026 (20 de octubre de 2026): https://www.sec.gov/Archives/edgar/data/0001133421/000113342126000037/noc-09302026xearningsrelea.htm"
+    },
+    {
+      "decision": "Mantener un historial de incrementos anuales consecutivos del dividendo (8.99 dólares por acción declarados en 2025, frente a 8.05 dólares en 2024 y 7.34 dólares en 2023) incluso en un año donde el programa del B-21 generó una pérdida adicional de 477 millones de dólares en el primer trimestre de 2025.",
+      "outcome": "Northrop mantuvo el dividendo creciente a pesar de los cargos por pérdidas en el B-21, respaldado por una utilidad neta estable de 4,182 millones de dólares en 2025 (frente a 4,174 millones de dólares en 2024) y un backlog récord de 95,700 millones de dólares, lo que sugiere que la administración consideró que esas pérdidas específicas del programa no comprometían la capacidad de pago de dividendos de la compañía en su conjunto.",
+      "uncertainty": "No se verificó en esta investigación una meta explícita y pública de la compañía sobre el porcentaje de utilidad o flujo de caja libre que debe destinarse al dividendo (payout ratio objetivo).",
+      "source_name": "Northrop Grumman Corporation - Form 10-K año fiscal 2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm"
+    },
+    {
+      "decision": "Absorber dos cargos sucesivos por pérdidas en el programa B-21 Raider (1,560 millones de dólares en el cuarto trimestre de 2023 y 477 millones de dólares adicionales en el primer trimestre de 2025) en lugar de renegociar los términos de precio fijo del contrato de producción de bajo ritmo (LRIP) de forma más agresiva con el cliente gubernamental.",
+      "outcome": "La compañía ha declarado públicamente (según cobertura de prensa) que no repetirá la decisión de aceptar un contrato de precio fijo antes de que el diseño esté maduro, y que ha rechazado participar en algunas solicitudes de propuesta (RFP) de alto perfil como resultado de este balance de riesgo; no se cuantificó en esta investigación el efecto de esta postura más cautelosa sobre la cartera de nuevos contratos de Northrop.",
+      "uncertainty": "No se verificó en esta investigación si Northrop ha reconocido cargos adicionales en el programa B-21 durante 2026, posteriores al cierre del año fiscal 2025.",
+      "source_name": "Northrop Grumman Corporation - Form 10-K año fiscal 2025 (SEC EDGAR), y cobertura de Defense News/Defense One sobre los cargos del B-21: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se confirmó en esta investigación, a partir del texto primario de la Tabla Resumen de Compensación (Summary Compensation Table) del Form DEF 14A más reciente de Northrop Grumman (presentado el 1 de abril de 2026), la cifra exacta de compensación total de Kathy Warden desglosada por componente (salario, acciones, bonos, pensión). Una fuente de análisis de terceros (un sitio de análisis de gobierno corporativo asistido por IA) reporta una cifra de compensación total de 25,357,443 dólares para Warden y un nivel de apoyo de 'say-on-pay' de 95% en la votación más reciente, pero esa cifra no fue verificada de forma independiente contra la página 70 de la circular de poder, que es donde se encuentra la Tabla Resumen de Compensación según el índice del documento. Por lo tanto, NO se incluye ninguna cifra de compensación verificada de Warden en esta ficha, para evitar presentar un número no confirmado en la fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación (página 70) del Form DEF 14A de Northrop Grumman, presentado el 1 de abril de 2026",
+    "source_name": "Northrop Grumman Corporation - Form DEF 14A, presentado ante la SEC el 1 de abril de 2026 (CIK 0001133421): https://www.sec.gov/Archives/edgar/data/1133421/000113342126000007/noc-20260401.htm",
+    "source_document_date": "2026-04-01",
+    "source_accessed_at": "2026-12-16"
+  },
+  "watch": [
+    "Si Northrop retoma un ritmo de recompras de acciones más cercano al de 2025 (1,168 millones de dólares en nueve meses) o si mantiene la desaceleración observada en los primeros nueve meses de 2026 (solo 68 millones de dólares).",
+    "Cualquier cargo adicional por pérdidas en el programa B-21 Raider en los próximos trimestres, más allá de los 2,037 millones de dólares acumulados reconocidos entre el cuarto trimestre de 2023 y el primer trimestre de 2025.",
+    "El resultado del proceso de reestructuración (replan) del programa Sentinel ICBM tras su incumplimiento crítico de costos (Nunn-McCurdy breach), y si el Departamento de Defensa restaura una nueva aprobación de Hito B con cronograma y presupuesto revisados.",
+    "La transición de liderazgo en el sector Aeronautics Systems (Ben Davies sucediendo a Tom Jones a partir del 1 de enero de 2027) dado que ese sector incluye el programa B-21.",
+    "La próxima circular de poder (DEF 14A) de Northrop para confirmar con la fuente primaria (Tabla Resumen de Compensación) la compensación exacta de Kathy Warden."
+  ]
+}

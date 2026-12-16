@@ -1,0 +1,101 @@
+{
+  "ticker": "GD",
+  "competitors": [
+    {
+      "segment": "Contratistas de defensa de gran escala (plataformas y sistemas militares)",
+      "rivals": ["Lockheed Martin", "RTX", "Northrop Grumman", "Boeing (Defense, Space & Security)", "L3Harris"],
+      "note": "Lockheed Martin es descrito como el rival más formidable de General Dynamics por ingresos de defensa, con aproximadamente 72,100 millones de dólares en ingresos de defensa en 2025 según Defense News Top 100, frente a 39,400 millones de dólares de General Dynamics en esa misma métrica; RTX se ubica en segundo lugar con aproximadamente 46,000 millones de dólares y Northrop Grumman en cuarto con aproximadamente 37,000 millones de dólares. Boeing compite directamente en aviación militar, satélites y sistemas de defensa a través de su división Defense, Space & Security. No se verificó en esta investigación una cifra de ingresos de defensa específica y consistente para L3Harris frente a General Dynamics.",
+      "source_name": "Defense News Top 100 (2025), citado en cobertura agregada de rankings de contratistas de defensa; SIPRI - Top 100 Arms-Producing Companies 2024: https://www.sipri.org/sites/default/files/2025-11/fs_2512_top_100_2024.pdf",
+      "confidence": "media"
+    },
+    {
+      "segment": "Construcción naval militar / submarinos nucleares (Marine Systems)",
+      "rivals": ["Huntington Ingalls Industries"],
+      "note": "Huntington Ingalls Industries (HII), a través de su astillero Newport News Shipbuilding, es el único otro astillero en EE.UU. con capacidad para construir submarinos nucleares además de Electric Boat (subsidiaria de General Dynamics); ambos suelen trabajar en conjunto en los mismos programas (como la clase Virginia) por mandato y estructura contractual del gobierno de EE.UU., en lugar de competir de forma pura por cada contrato. HII también construye portaaviones, un segmento en el que General Dynamics no participa directamente. El contrato de 76,600 millones de dólares anunciado el 29 de julio de 2026 para 14 submarinos adicionales se otorgó como parte de un paquete más amplio que también incluyó adjudicaciones a HII.",
+      "source_name": "USNI News - cobertura de la adjudicación de la Marina de EE.UU. a General Dynamics y HII, 2026: https://news.usni.org/?p=124188",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Jets ejecutivos de largo alcance (Aerospace / Gulfstream)",
+      "rivals": ["Bombardier", "Dassault Aviation", "Textron Aviation (Cessna/Beechcraft)", "Embraer"],
+      "note": "Según datos de la Asociación de Fabricantes de Aviación General (GAMA) para 2025, Gulfstream entregó 158 jets ejecutivos frente a 157 de Bombardier -la primera vez desde 2020 que Gulfstream supera a Bombardier en unidades entregadas-, con una facturación de 10,010 millones de dólares frente a 7,940 millones de dólares de Bombardier. Por valor de mercado, una firma de investigación de mercado (GMI) todavía ubica a Bombardier como líder con más de 25.6% de participación en 2025, frente a Gulfstream, Textron, Dassault y Embraer, que en conjunto con Bombardier concentran 66.9% del mercado. Dassault entregó 37 jets en 2025 y apunta a 40 en 2026.",
+      "source_name": "GAMA - reporte de entregas de 2025, citado por BNN Bloomberg / CTV News, 27 de febrero de 2026: https://www.ctvnews.ca/business/article/bombardier-still-no-2-business-jet-maker-but-rival-gulfstream-pulls-farther-ahead/",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos consolidados de General Dynamics",
+        "finding": "Los ingresos consolidados de General Dynamics crecieron a 52,600 millones de dólares en el año fiscal 2025, un aumento de 10.1% frente a 2024, con los cuatro segmentos en crecimiento: Aerospace (+16.5%), Marine Systems (+16.6%), Combat Systems (+2.8%) y Technologies (+2.6%).",
+        "figure_note": "52,600 millones de dólares en 2025, +10.1% frente a 2024.",
+        "source_document_date": "2026-01-28",
+        "source_accessed_at": "2026-12-16",
+        "confidence": "alta"
+      },
+      {
+        "label": "Expansión récord de la cartera de pedidos (backlog) en 2026",
+        "finding": "La cartera de pedidos de General Dynamics alcanzó un récord de 220,300 millones de dólares al cierre del tercer trimestre de 2026 (4 de octubre de 2026), prácticamente el doble que un año antes, impulsada en gran parte por el contrato de submarinos de 76,600 millones de dólares otorgado a Electric Boat el 29 de julio de 2026; el valor total estimado de contrato (incluyendo opciones no ejercidas) llegó a 270,700 millones de dólares.",
+        "figure_note": "118,000 millones de dólares de backlog al cierre de 2025 frente a 220,300 millones de dólares al cierre del tercer trimestre de 2026.",
+        "source_document_date": "2026-10-28",
+        "source_accessed_at": "2026-12-16",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Lockheed Martin",
+      "evidence": "Lockheed Martin es considerablemente más grande que General Dynamics por ingresos de defensa (aproximadamente 72,100 millones de dólares frente a 39,400 millones de dólares en 2025, según Defense News Top 100) y domina segmentos en los que General Dynamics no compite directamente, como aviones de combate (F-35) y sistemas de misiles de gran escala. General Dynamics, en cambio, tiene una posición de cuasi-duopolio regulado en submarinos nucleares (junto con Huntington Ingalls) que Lockheed Martin no tiene.",
+      "caveat": "Esta es una comparación de tamaño e enfoque de cartera, no una medición directa de rentabilidad relativa o retorno sobre capital invertido entre ambas compañías en 2025-2026.",
+      "source_name": "Defense News Top 100 (2025), citado en cobertura agregada de rankings de contratistas de defensa",
+      "confidence": "media"
+    },
+    {
+      "rival": "Huntington Ingalls Industries",
+      "evidence": "General Dynamics (a través de Electric Boat) y Huntington Ingalls (a través de Newport News Shipbuilding) son los únicos dos astilleros en EE.UU. con capacidad para construir submarinos nucleares, y suelen compartir la construcción de los mismos programas (por ejemplo, la clase Virginia) en lugar de competir uno contra el otro por cada contrato individual; esto convierte la relación en más colaborativa que puramente competitiva dentro del programa submarino, aunque General Dynamics mantiene además un segmento de jets ejecutivos comerciales (Gulfstream) del que Huntington Ingalls carece por completo.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa de márgenes o rentabilidad específica entre los segmentos de construcción naval de ambas compañías.",
+      "source_name": "USNI News - cobertura de la adjudicación de la Marina de EE.UU. a General Dynamics y HII, 2026: https://news.usni.org/?p=124188",
+      "confidence": "media"
+    },
+    {
+      "rival": "Bombardier",
+      "evidence": "Gulfstream (General Dynamics) superó a Bombardier en unidades entregadas en 2025 (158 frente a 157) y en facturación (10,010 millones de dólares frente a 7,940 millones de dólares), la primera vez que esto ocurre desde 2020, según datos de GAMA. Sin embargo, por participación de mercado medida en valor, una firma de investigación de mercado todavía ubica a Bombardier como líder del sector con más de 25.6% de participación en 2025.",
+      "caveat": "Las dos métricas (unidades entregadas por GAMA frente a participación de mercado por valor de una firma de investigación de mercado) no son directamente comparables y provienen de metodologías distintas; esta investigación no pudo reconciliarlas en una sola cifra definitiva.",
+      "source_name": "GAMA - reporte de entregas de 2025, citado por BNN Bloomberg / CTV News, 27 de febrero de 2026: https://www.ctvnews.ca/business/article/bombardier-still-no-2-business-jet-maker-but-rival-gulfstream-pulls-farther-ahead/",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La Marina de EE.UU. otorgó el 29 de julio de 2026 un contrato de 76,600 millones de dólares a Electric Boat (General Dynamics) para la construcción de 14 submarinos adicionales (5 de clase Columbia por 29,500 millones de dólares y 9 de clase Virginia por 42,100 millones de dólares), además de apoyo a infraestructura de astilleros, como parte de un paquete de adjudicación conjunta con Huntington Ingalls.",
+      "what_it_means": "Representa una de las mayores inversiones de la historia reciente en la base industrial de submarinos nucleares de EE.UU., reflejando tanto la prioridad estratégica de reemplazar la flota de disuasión nuclear (clase Columbia) como la demanda sostenida de submarinos de ataque clase Virginia, en parte vinculada a compromisos internacionales de EE.UU. con aliados.",
+      "effect_on_company": "El contrato impulsó la cartera de pedidos de General Dynamics a un récord de 220,300 millones de dólares al cierre del tercer trimestre de 2026, prácticamente el doble que un año antes, y sostiene varios años de ingresos futuros visibles para el segmento Marine Systems, aunque la ejecución de estos programas conlleva un riesgo de sobrecosto y retraso ya documentado en el propio programa Columbia.",
+      "is_prediction": false,
+      "source_name": "General Dynamics - comunicado de Electric Boat sobre el contrato de 76,600 millones de dólares, 29 de julio de 2026: https://investorrelations.gd.com/news/press-release-details/2026/General-Dynamics-Electric-Boat-awarded-construction-contracts-for-14-submarines-as-part-of-76-6-billion-Navy-award/default.aspx",
+      "confidence": "alta"
+    },
+    {
+      "change": "El programa de submarinos clase Columbia, el proyecto insignia del segmento Marine Systems, continúa enfrentando retrasos de cronograma: el submarino líder (SSBN-826) se movió de una entrega originalmente prevista para 2027 a un objetivo actual de 2028, con sobrecostos documentados por la GAO que llegaron a 8,600 millones de dólares para esa primera unidad.",
+      "what_it_means": "La industria de construcción naval militar de EE.UU. en su conjunto enfrenta un escrutinio creciente del Congreso sobre la capacidad de ejecutar programas de submarinos nucleares a tiempo y dentro del presupuesto, lo cual podría traducirse en mayor supervisión regulatoria o en renegociación de términos contractuales en futuros programas.",
+      "effect_on_company": "Si los retrasos del programa Columbia se profundizan, General Dynamics podría enfrentar penalizaciones contractuales, presión reputacional frente al Congreso, o la necesidad de absorber sobrecostos bajo contratos de precio fijo, lo cual afectaría directamente la rentabilidad del segmento Marine Systems; no se cuantificó en esta investigación el efecto financiero específico ya materializado sobre los resultados de General Dynamics por estos retrasos.",
+      "is_prediction": true,
+      "source_name": "U.S. Government Accountability Office (GAO) - reporte GAO-24-107732, septiembre de 2024: https://www.gao.gov/products/GAO-24-107732",
+      "confidence": "media"
+    },
+    {
+      "change": "General Dynamics anunció el 7 de octubre de 2026 una transición planificada de CEO (Danny Deep sucederá a Phebe Novakovic el 1 de enero de 2027), apenas cinco días después de la salida sorpresiva de Amy Gilliland de la dirección de GDIT, en un momento en que varios de los grandes contratistas de defensa de EE.UU. (incluyendo competidores) también han pasado por cambios recientes de liderazgo o estructura de propiedad.",
+      "what_it_means": "El cambio generacional de liderazgo entre los grandes contratistas de defensa de EE.UU. podría influir en cómo la industria aborda decisiones de inversión de capital, relaciones con el Departamento de Guerra y prioridades de modernización tecnológica (por ejemplo, sistemas no tripulados o inteligencia artificial aplicada a defensa) en los próximos años.",
+      "effect_on_company": "Es demasiado pronto para evaluar el efecto de este cambio específico en General Dynamics, ya que la transición efectiva de CEO ocurrirá hasta el 1 de enero de 2027.",
+      "is_prediction": true,
+      "source_name": "General Dynamics Corporation - Form 8-K, presentado ante la SEC el 7 de octubre de 2026: https://www.sec.gov/Archives/edgar/data/0000040533/000119312526417188/d122892dex991.htm",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El cronograma real de entrega del submarino líder de la clase Columbia (SSBN-826) frente al objetivo de 2028, y cualquier nuevo reporte de la GAO sobre sobrecostos del programa.",
+    "La ejecución del contrato de 76,600 millones de dólares otorgado en julio de 2026 para 14 submarinos adicionales, y si se traduce en expansión de capacidad física verificable en los astilleros de Electric Boat.",
+    "La transición efectiva de CEO de Phebe Novakovic a Danny Deep el 1 de enero de 2027 y cualquier cambio de estrategia o de equipo ejecutivo asociado, incluyendo la sucesión al frente de GDIT tras la salida de Amy Gilliland.",
+    "La evolución de la participación de mercado de Gulfstream frente a Bombardier, Dassault y Textron en el mercado de jets ejecutivos, tanto en unidades entregadas como en valor."
+  ]
+}

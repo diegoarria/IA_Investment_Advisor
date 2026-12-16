@@ -1,0 +1,94 @@
+{
+  "ticker": "LMT",
+  "competitors": [
+    {
+      "segment": "Aviación de combate y plataformas aéreas tripuladas",
+      "rivals": ["The Boeing Company", "Northrop Grumman"],
+      "note": "Boeing y Lockheed Martin compiten directamente en programas de cazas de nueva generación: en marzo de 2025, Boeing ganó el contrato del caza de sexta generación Next Generation Air Dominance (NGAD, designado F-47) frente a Lockheed Martin, poniendo fin a lo que varias fuentes describen como un cuasi-monopolio de Lockheed en cazas furtivos tripulados desde el F-22 y el F-35. Northrop Grumman, por su parte, es tanto competidor como socio de Lockheed Martin: compite en otros programas de defensa aérea y espacial, pero también participa como proveedor en el propio programa F-35. El propio Form 10-K del año fiscal 2025 de Lockheed Martin nombra a Boeing, General Dynamics, L3Harris Technologies, Northrop Grumman y RTX Corporation como sus principales competidores.",
+      "source_name": "Lockheed Martin Corporation - Form 10-K año fiscal 2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/936468/000162828026004195/lmt-20251231.htm ; cobertura de Reuters/Axios sobre la adjudicación del NGAD/F-47, 21 de marzo de 2025",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Misiles, defensa antimisiles y control de fuego",
+      "rivals": ["RTX Corporation"],
+      "note": "El negocio de misiles y sistemas de defensa antimisiles de RTX (a través de su segmento Raytheon) compite de forma directa con el segmento Missiles and Fire Control (MFC) de Lockheed Martin -que incluye el sistema interceptor PAC-3- en numerosos programas del Departamento de Guerra de EE.UU. y de clientes aliados. No se encontró en esta investigación una cifra verificada y exacta de participación de mercado relativa entre ambas compañías en este segmento específico para 2025-2026.",
+      "source_name": "Lockheed Martin Corporation - Form 10-K año fiscal 2025 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/936468/000162828026004195/lmt-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Sistemas navales, rotorcraft y sistemas de misión",
+      "rivals": ["General Dynamics", "L3Harris Technologies", "Boeing"],
+      "note": "General Dynamics compite en sistemas navales y de combate terrestre; L3Harris Technologies -que se ha autodenominado el 'sexto gran contratista' ('sixth prime') de defensa- compite en sistemas de misión, comunicaciones y aviónica, y según cobertura de Aviation Week atravesaba en 2026 un proceso de reestructuración corporativa (junto con Honeywell International). Boeing también compite en helicópteros militares y sistemas de misión, además de su competencia en aviación de combate.",
+      "source_name": "Aviation Week, cobertura sobre la reestructuración de los grandes contratistas de defensa de EE.UU., 2026: https://aviationweek.com/defense/supply-chain/legacy-large-defense-primes-are-cracking-new-order",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ventas consolidadas de Lockheed Martin en 2025",
+        "finding": "Las ventas netas consolidadas de Lockheed Martin crecieron a 75,048 millones de dólares en 2025, un incremento del 6% frente a los 71,043 millones de dólares de 2024, con una cartera de pedidos récord de 194,000 millones de dólares al cierre del año, impulsada por el gasto de defensa sostenido de EE.UU. y de aliados.",
+        "figure_note": "75,048 millones de dólares en 2025 (+6% frente a 2024); backlog de 194,000 millones de dólares al cierre de 2025.",
+        "source_document_date": "2026-01-29",
+        "source_accessed_at": "2026-12-16",
+        "confidence": "alta"
+      },
+      {
+        "label": "Aceleración de ventas y utilidades en el tercer trimestre de 2026",
+        "finding": "Las ventas trimestrales crecieron 11% interanual a aproximadamente 20,700 millones de dólares en el tercer trimestre de 2026, con utilidad neta de 1,845 millones de dólares (frente a 1,619 millones de dólares un año antes) y una cartera de pedidos récord de 292,000 millones de dólares, parcialmente impulsada por un acuerdo de 52,500 millones de dólares ligado al sistema interceptor PAC-3 MSE; la compañía elevó su guía de utilidad por acción para el año completo 2026.",
+        "figure_note": "Ventas del tercer trimestre de 2026: ~20,700 millones de dólares (+11% interanual); backlog de 292,000 millones de dólares.",
+        "source_document_date": "2026-10-22",
+        "source_accessed_at": "2026-12-16",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "The Boeing Company",
+      "evidence": "Lockheed Martin mantiene el liderazgo establecido en cazas furtivos de quinta generación en producción (el F-35, con 27% de las ventas totales de la compañía en 2025), pero perdió frente a Boeing el contrato del caza de sexta generación NGAD/F-47 en marzo de 2025, lo que le da a Boeing una vía de entrada directa a la próxima generación de aviación de combate militar de EE.UU. que antes dominaba Lockheed en solitario junto con el F-22 y el F-35.",
+      "caveat": "Esta es una comparación direccional sobre posicionamiento de programas específicos (NGAD/F-47 frente al F-35 ya en producción), no una medición cuantitativa verificada de participación de mercado global entre ambas compañías en aviación de combate para 2025-2026.",
+      "source_name": "Reuters, Axios y Defense Scoop, cobertura de la adjudicación del contrato NGAD/F-47 a Boeing, 21 de marzo de 2025: https://www.axios.com/2025/03/21/trump-airforce-boeing-ngad-f47",
+      "confidence": "alta"
+    },
+    {
+      "rival": "RTX Corporation",
+      "evidence": "Ambas compañías compiten en sistemas de misiles y defensa antimisiles (RTX a través de Raytheon, Lockheed Martin a través de su segmento Missiles and Fire Control), y ambas se han beneficiado del aumento reciente en el gasto en municiones y sistemas de defensa aérea por parte del Departamento de Guerra de EE.UU. y aliados -reflejado en el acuerdo de 52,500 millones de dólares de Lockheed ligado al interceptor PAC-3 MSE anunciado en el tercer trimestre de 2026-. No se encontró en esta investigación una comparación cuantitativa directa y verificada de participación de mercado en misiles entre ambas compañías para este periodo.",
+      "caveat": "Observación direccional sobre el tipo de competencia (programas de misiles y defensa antimisiles), no una cifra de participación de mercado verificada en una fuente primaria para 2025-2026.",
+      "source_name": "Lockheed Martin Corporation - comunicado de resultados del tercer trimestre de 2026, 22 de octubre de 2026, según cobertura de Trefis: https://www.trefis.com/stock/lmt/articles/627680/is-lockheed-martin-stock-ready-for-a-delayed-jet-contract/2026-11-23",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La Fuerza Aérea de EE.UU. adjudicó a Boeing, en lugar de a Lockheed Martin, el contrato de desarrollo del caza de sexta generación Next Generation Air Dominance (NGAD, designado F-47), anunciado el 21 de marzo de 2025 en una fase de ingeniería y manufactura estimada por Reuters en más de 20,000 millones de dólares.",
+      "what_it_means": "Termina el periodo en que Lockheed Martin era, en la práctica, el único fabricante de cazas furtivos tripulados de EE.UU. en producción activa (heredado del F-22 y el F-35), y da a Boeing una entrada directa a la próxima generación de aviación de combate militar estadounidense.",
+      "effect_on_company": "Las acciones de Lockheed Martin cayeron casi 7% el día del anuncio; la compañía declaró estar decepcionada pero confiada en la competitividad de su propuesta. El efecto de mediano a largo plazo sobre la estrategia de productos de aviación de combate de Lockheed Martin más allá del F-35 (que seguirá siendo central durante años, dado que representa el 27% de las ventas totales de la compañía) todavía no se puede medir con la información disponible en esta investigación.",
+      "is_prediction": false,
+      "source_name": "Reuters, Axios y Defense Scoop, cobertura de la adjudicación del contrato NGAD/F-47 a Boeing, 21 de marzo de 2025: https://www.axios.com/2025/03/21/trump-airforce-boeing-ngad-f47",
+      "confidence": "alta"
+    },
+    {
+      "change": "El programa F-35 enfrentó en 2026 un problema de financiamiento en su Lote 20 de producción: los costos incurridos comenzaron a exceder la autorización y el financiamiento contractual vigente durante el tercer trimestre de 2026, y la firma del contrato definitivo del Lote 20 no estaba incluida en la guía financiera de 2026 de Lockheed Martin, aunque la compañía ya había recibido financiamiento anticipado parcial (1,140 millones de dólares en diciembre de 2025 y 700.4 millones de dólares adicionales en marzo de 2026) para materiales de plazo largo.",
+      "what_it_means": "Refleja una tensión estructural más amplia en la contratación de defensa de EE.UU.: los ciclos de autorización y asignación presupuestaria del Congreso no siempre están sincronizados con el ritmo de producción industrial, lo cual puede generar brechas de financiamiento temporales incluso en programas de máxima prioridad como el F-35.",
+      "effect_on_company": "Lockheed Martin advirtió que, sin autorización y financiamiento adicional del gobierno de EE.UU., el Lote 20 podría afectar negativamente las utilidades futuras, la generación de efectivo y la posición financiera de la compañía; la administración señaló que una firma del contrato dentro de 2026 elevaría la mayoría de las cifras de su guía financiera para ese año, dejando la resolución final pendiente para la guía de 2027.",
+      "is_prediction": true,
+      "source_name": "Lockheed Martin Corporation - comunicado de resultados del tercer trimestre de 2026, 22 de octubre de 2026, según cobertura de Trefis: https://www.trefis.com/stock/lmt/articles/627680/is-lockheed-martin-stock-ready-for-a-delayed-jet-contract/2026-11-23",
+      "confidence": "media"
+    },
+    {
+      "change": "Varios de los grandes contratistas de defensa de EE.UU. atravesaban en 2026 procesos de reestructuración corporativa o especulación sobre posibles escisiones: L3Harris Technologies (que se autodenomina el 'sexto gran contratista') y Honeywell International se dividían en partes según cobertura de Aviation Week, y al menos un analista de Wall Street había sugerido públicamente una idea similar de reestructuración para Lockheed Martin, aunque sin que la compañía la haya anunciado.",
+      "what_it_means": "Sugiere que el panorama competitivo de la industria de defensa estadounidense podría seguir fragmentándose o recombinándose en los próximos años, lo cual podría alterar quiénes son los competidores directos de Lockheed Martin en distintos segmentos de negocio.",
+      "effect_on_company": "No existe, hasta la fecha de esta investigación, ningún anuncio oficial de Lockheed Martin sobre una posible escisión o reestructuración corporativa propia; esto se incluye como una tendencia de la industria a vigilar, no como un hecho que afecte directamente a la compañía todavía.",
+      "is_prediction": true,
+      "source_name": "Aviation Week, cobertura sobre la reestructuración de los grandes contratistas de defensa de EE.UU., 2026: https://aviationweek.com/defense/supply-chain/legacy-large-defense-primes-are-cracking-new-order",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "Si Lockheed Martin logra posicionarse en programas alternativos de defensa aérea de próxima generación (sistemas no tripulados, 'loyal wingman') tras la pérdida del contrato NGAD/F-47 frente a Boeing.",
+    "La resolución del financiamiento del Lote 20 del F-35 por parte del Congreso de EE.UU. antes de que termine 2026, y su efecto en la guía de resultados de 2027 de la compañía.",
+    "Si se materializa alguna reestructuración corporativa (escisión o separación de segmentos) entre los grandes contratistas de defensa de EE.UU., incluyendo cualquier especulación futura específica sobre Lockheed Martin.",
+    "El ritmo del gasto de defensa del Congreso de EE.UU. y de aliados vía Ventas Militares Extranjeras (FMS), como indicador adelantado de la demanda para toda la industria, incluyendo Lockheed Martin."
+  ]
+}

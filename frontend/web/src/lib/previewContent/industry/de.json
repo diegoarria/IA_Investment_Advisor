@@ -1,0 +1,109 @@
+{
+  "ticker": "DE",
+  "competitors": [
+    {
+      "segment": "Maquinaria agrícola de gran escala (tractores grandes, cosechadoras, sembradoras, agricultura de precisión)",
+      "rivals": ["CNH Industrial (Case IH, New Holland)", "AGCO Corporation (Massey Ferguson, Fendt, Valtra)"],
+      "note": "CNH Industrial y AGCO Corporation son los dos competidores directos más relevantes de Deere en maquinaria agrícola de gran escala. CNH Industrial opera las marcas Case IH y New Holland; AGCO opera Massey Ferguson, Fendt y Valtra, y ha apostado por la agricultura de precisión multimarca a través de su empresa conjunta PTx Trimble, que posiciona como una plataforma de tecnología para flotas mixtas (de distintas marcas), a diferencia del ecosistema cerrado de Deere. Las estimaciones de participación de mercado varían según la fuente: una recopilación de 2026 ubica a Deere en 34.9% del mercado agrícola general, CNH en 11.4% y AGCO entre 2.5% y 5%, mientras que una firma de investigación estima la participación de CNH en maquinaria agrícola en 10%-13% para 2025; estas cifras no fueron verificadas en una fuente primaria (10-K) durante esta investigación.",
+      "source_name": "Mordor Intelligence - perfiles de mercado de maquinaria agrícola de EE.UU.: https://www.mordorintelligence.com/industry-reports/united-states-agricultural-machinery-market/companies",
+      "confidence": "media"
+    },
+    {
+      "segment": "Equipo de construcción y forestal (excavadoras, cargadores, motoniveladoras)",
+      "rivals": ["Caterpillar", "Komatsu", "Volvo Construction Equipment", "CNH Industrial"],
+      "note": "En equipo de construcción, Deere compite con Caterpillar (el mayor fabricante mundial de equipo de construcción pesada), Komatsu y Volvo Construction Equipment, además de con la propia CNH Industrial, cuyo negocio de construcción es descrito por una firma de investigación de mercado como más pequeño y más disputado, enfrentando una presión más dura y directa de Caterpillar, Komatsu y Volvo en equipo pesado. No se encontró en esta investigación una cifra verificada de participación de mercado específica de Deere en construcción frente a Caterpillar para 2025-2026.",
+      "source_name": "Mordor Intelligence - perfiles de mercado de maquinaria agrícola/construcción de EE.UU.",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Reparación y servicio postventa (software de diagnóstico, refacciones)",
+      "rivals": ["Proveedores de reparación independientes y talleres de agricultores, habilitados por el acuerdo de la FTC de julio de 2026"],
+      "note": "Tras el acuerdo de consentimiento entre la FTC, cinco estados y Deere en julio de 2026, los proveedores de reparación independientes y los propios agricultores se convierten en una nueva categoría de 'competidor' parcial de los distribuidores autorizados de Deere en el negocio de servicio y refacciones, al tener garantizado por 10 años el acceso a los mismos recursos de reparación (incluyendo software) que antes estaban reservados a la red oficial de distribuidores.",
+      "source_name": "Comisión Federal de Comercio de EE.UU. (FTC) - comunicado de prensa sobre el acuerdo con Deere & Company, julio de 2026: https://www.ftc.gov/news-events/news/press-releases/2026/07/ftc-states-secure-settlement-deere-company-advancing-farmers-right-repair",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Contracción de ventas de Deere en el año fiscal 2025",
+        "finding": "Las ventas y rentas netas totales de Deere cayeron 12% en el año fiscal 2025 (45,684 millones de dólares frente a 51,716 millones de dólares en el año fiscal 2024), reflejando la fase baja del ciclo de la agricultura de gran escala, con el inventario de tractores grandes en el canal de distribuidores en su nivel más bajo en 17 años según el propio reporte de noviembre de 2025 de la compañía.",
+        "figure_note": "45,684 millones de dólares en el año fiscal 2025, -12% frente al año fiscal 2024.",
+        "source_document_date": "2025-11-26",
+        "source_accessed_at": "2026-12-16",
+        "confidence": "alta"
+      },
+      {
+        "label": "Toda la industria de maquinaria agrícola global atraviesa una fase difícil",
+        "finding": "Según S&P Global Market Intelligence, los fabricantes globales de maquinaria agrícola -incluyendo Deere, CNH Industrial y AGCO- enfrentaron 'otro año difícil' en 2025 por precios bajos de materias primas agrícolas y debilidad en los márgenes de los productores, aunque la firma anticipa que podría acercarse un punto de inflexión; esto confirma que la contracción no es exclusiva de Deere, sino un fenómeno de toda la industria.",
+        "figure_note": "Sin cifra numérica única; caracterización cualitativa de toda la industria para 2025, con posible inflexión hacia 2026-2027.",
+        "source_document_date": "2025-11-01",
+        "source_accessed_at": "2026-12-16",
+        "confidence": "media"
+      },
+      {
+        "label": "Resultado real de Deere en el año fiscal 2026 y guía para 2027: posible 'fondo' del ciclo parcialmente confirmado",
+        "finding": "Deere había guiado una utilidad neta atribuible a la compañía de entre 4,000 y 4,750 millones de dólares para el año fiscal 2026, y el CEO John May calificó ese año como el posible 'fondo' del ciclo de agricultura de gran escala. El resultado real, publicado el 25 de noviembre de 2026, fue una utilidad neta de 4,860 millones de dólares (por encima de la guía original) sobre ventas y rentas netas totales de 47,704 millones de dólares (+4% frente al año fiscal 2025). Para el año fiscal 2027, Deere guio una utilidad neta de entre 4,500 y 5,250 millones de dólares -con punto medio aproximadamente similar al resultado de 2026-, lo que ofrece evidencia parcial a favor de la tesis de May, aunque la guía de 2027 sigue siendo una proyección de la propia Deere, no un resultado real, y su rango es inusualmente amplio por la dificultad de proyectar la demanda, según el CFO Brent Norwood.",
+        "figure_note": "Utilidad neta real de 4,860 millones de dólares en el año fiscal 2026 (vs. guía original de 4,000-4,750 millones); guía de 4,500-5,250 millones de dólares para el año fiscal 2027.",
+        "source_document_date": "2026-11-25",
+        "source_accessed_at": "2026-12-16",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "CNH Industrial",
+      "evidence": "Deere es considerablemente más grande por ingresos totales (45,684 millones de dólares en el año fiscal 2025) que CNH Industrial, y las estimaciones de participación de mercado de 2026 citadas por fuentes de investigación de mercado ubican a Deere muy por delante en maquinaria agrícola general (34.9% frente a 11.4% para CNH, según una recopilación); Deere también cuenta con un ecosistema de agricultura de precisión propio (Operations Center) más consolidado que el de CNH, aunque CNH compite activamente con sus propias plataformas de agricultura conectada bajo las marcas Case IH y New Holland.",
+      "caveat": "Esta es una comparación direccional basada en estimaciones de participación de mercado de terceros con metodologías inconsistentes entre sí; no se verificó en esta investigación una cifra de participación de mercado idéntica y consistente entre múltiples fuentes primarias.",
+      "source_name": "Mordor Intelligence - perfiles de mercado de maquinaria agrícola de EE.UU.: https://www.mordorintelligence.com/industry-reports/united-states-agricultural-machinery-market/companies",
+      "confidence": "media"
+    },
+    {
+      "rival": "AGCO Corporation",
+      "evidence": "AGCO reportó ventas netas de 11,700 millones de dólares en 2024, una fracción de las ventas totales de Deere de 45,684 millones de dólares en el año fiscal 2025. La estrategia de AGCO se centra en su empresa conjunta PTx Trimble, que ofrece una plataforma de agricultura de precisión compatible con equipo de múltiples marcas (mixed-fleet), una propuesta de valor distinta a la de Deere, cuyo ecosistema (Operations Center, AutoTrac) está diseñado principalmente para integrarse con equipo propio.",
+      "caveat": "No se verificó en esta investigación qué proporción de agricultores con flotas mixtas prefieren la plataforma de AGCO/PTx Trimble frente al ecosistema cerrado de Deere; es una diferencia de estrategia de producto observada, no una métrica de adopción comparada y verificada.",
+      "source_name": "Mordor Intelligence - perfil de mercado de AGCO Corporation",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Caterpillar",
+      "evidence": "En equipo de construcción pesada, Caterpillar es considerado el líder global y un competidor directo del segmento Construction & Forestry de Deere; no se encontró en esta investigación una cifra de participación de mercado específica y verificada que compare directamente a Deere con Caterpillar en EE.UU. para 2025-2026.",
+      "caveat": "Esta observación se basa en la caracterización general de la industria en fuentes de investigación de mercado, no en una comparación cuantitativa directa y verificada entre los ingresos o la cuota de mercado de construcción de ambas compañías.",
+      "source_name": "Mordor Intelligence - perfiles de mercado de equipo de construcción/agrícola de EE.UU.",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Exposición arancelaria creciente y cambiante para los fabricantes de maquinaria agrícola y de construcción con cadenas de suministro globales: Deere proyectó un costo pre-impuesto directo por aranceles (incluyendo aranceles bajo UFLPA, IEEPA y aranceles sectoriales de acero/aluminio) de aproximadamente 1,200 millones de dólares brutos para el año fiscal 2026, reducido a aproximadamente 900 millones de dólares netos tras una recuperación de 272 millones de dólares reportada en mayo de 2026.",
+      "what_it_means": "Toda la industria de maquinaria pesada con componentes importados -no solo Deere- enfrenta costos de insumos más altos y volátiles derivados de la política comercial de EE.UU., lo que presiona los márgenes de fabricantes como CNH, AGCO y Caterpillar de forma similar, aunque con distinta exposición específica según su huella de manufactura y proveedores.",
+      "effect_on_company": "Deere absorbió gran parte de este costo sin trasladarlo completamente a los clientes mediante sobrecargos de precio, según la propia administración, lo que presionó los márgenes de la compañía durante el año fiscal 2026 en un momento en que la demanda de agricultura de gran escala ya estaba en su fase baja del ciclo.",
+      "is_prediction": false,
+      "source_name": "Deere & Company - comunicado de resultados del cuarto trimestre de 2025 (26 de noviembre de 2025) y transcripción de la llamada de resultados del segundo trimestre de 2026 (21 de mayo de 2026)",
+      "confidence": "alta"
+    },
+    {
+      "change": "El acuerdo de consentimiento de julio de 2026 entre la FTC, cinco estados y Deere sobre derecho a reparación -que obliga a dar acceso igualitario a software y herramientas de reparación durante 10 años- se enmarca en una tendencia regulatoria más amplia que comenzó con la ley de Colorado de 2023 (la primera ley estatal de 'derecho a reparación' para maquinaria agrícola) y memorandos de entendimiento previos entre Deere y grupos de interés de agricultores.",
+      "what_it_means": "La industria de maquinaria agrícola en su conjunto -no solo Deere- enfrenta una presión regulatoria creciente para abrir el acceso a software de diagnóstico y reparación, lo que podría erosionar de forma similar el modelo de ingresos por servicio y refacciones de otros fabricantes como CNH Industrial y AGCO si se extienden leyes estatales similares a más jurisdicciones.",
+      "effect_on_company": "Deere, como líder de mercado con la red de distribuidores más grande, probablemente tiene la mayor exposición de ingresos de servicio/refacciones sujeta a esta presión regulatoria entre los fabricantes de maquinaria agrícola, aunque esta investigación no cuantificó el efecto financiero específico sobre Deere frente a sus competidores.",
+      "is_prediction": true,
+      "source_name": "Comisión Federal de Comercio de EE.UU. (FTC) - comunicado de prensa sobre el acuerdo con Deere & Company, julio de 2026: https://www.ftc.gov/news-events/news/press-releases/2026/07/ftc-states-secure-settlement-deere-company-advancing-farmers-right-repair",
+      "confidence": "media"
+    },
+    {
+      "change": "Posible inflexión del ciclo bajo de la agricultura de gran escala hacia 2026-2027, parcialmente confirmada por resultados reales: tanto S&P Global Market Intelligence (noviembre de 2025) como la propia administración de Deere (CEO John May) señalaron que el año fiscal 2026 podría representar el punto más bajo del ciclo actual. El resultado real del año fiscal 2026 (utilidad neta de 4,860 millones de dólares sobre ventas y rentas netas totales de 47,704 millones de dólares, publicado el 25 de noviembre de 2026) cayó menos de lo que la propia Deere había guiado originalmente (4,000-4,750 millones de dólares), y la guía de Deere para el año fiscal 2027 (4,500-5,250 millones de dólares) ya no anticipa, en su punto medio, una caída adicional.",
+      "what_it_means": "El cierre real de 2026 y la guía de 2027 son consistentes con que la inflexión ya comenzó, lo que podría beneficiar a toda la industria -Deere, CNH Industrial y AGCO- vía una recuperación de la demanda de reemplazo de maquinaria envejecida, dado que el inventario de tractores grandes en el canal de distribuidores de Deere estaba en su nivel más bajo en 17 años a finales de 2025. Sin embargo, esto no está plenamente confirmado como hecho para el resto de la industria, ya que esta investigación no verificó resultados reales equivalentes de CNH Industrial o AGCO para el mismo periodo.",
+      "effect_on_company": "Sigue siendo, en parte, una proyección y no un hecho totalmente confirmado: el resultado real de 2026 superó la guía original de Deere, lo que apoya parcialmente la tesis del 'fondo' del ciclo, pero la guía de Deere para el año fiscal 2027 (4,500-5,250 millones de dólares) es todavía una proyección de la propia compañía, no un resultado real, y su rango es inusualmente amplio porque, según el CFO Brent Norwood, la demanda agrícola y la de construcción ligada a centros de datos siguen siendo difíciles de proyectar. La confirmación definitiva de una recuperación sostenida solo será visible con los resultados reales del año fiscal 2027 en adelante.",
+      "is_prediction": true,
+      "source_name": "S&P Global Market Intelligence - 'Global farm machinery makers face another tough year, but a turn may be coming', noviembre de 2025: https://www.spglobal.com/market-intelligence/en/news-insights/research/2025/11/global-farm-machinery-makers-face-another-tough-year-but-a-turn-may-be-coming ; Deere & Company - comunicado de resultados del cuarto trimestre y año fiscal 2026, 25 de noviembre de 2026",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si el punto de inflexión del ciclo de agricultura de gran escala anticipado por Deere y por S&P Global Market Intelligence se confirma en los resultados del año fiscal 2027.",
+    "La evolución de la política arancelaria de EE.UU. (UFLPA, IEEPA, aranceles sectoriales) y su efecto neto sobre los márgenes de Deere frente a CNH Industrial y AGCO.",
+    "El cumplimiento de Deere con el acuerdo de consentimiento de la FTC sobre derecho a reparación, y si leyes estatales similares a la de Colorado (2023) se extienden a más estados, afectando también a CNH y AGCO.",
+    "El avance de la plataforma PTx Trimble de AGCO como alternativa de agricultura de precisión multimarca, y si logra ganar adopción frente al ecosistema cerrado de Deere."
+  ]
+}
