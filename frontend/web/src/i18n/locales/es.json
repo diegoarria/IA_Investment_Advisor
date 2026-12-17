@@ -5399,12 +5399,20 @@
         "currentPrice": "Precio actual",
         "ytd": "YTD",
         "oneYear": "1 año",
+        "threeYear": "3 años",
         "fiveYear": "5 años",
+        "tenYear": "10 años",
         "maxFullHistory": "Rendimiento desde el inicio",
         "maxCapped": "Rendimiento en {{years}} años",
         "priceOnlyDisclaimer": "Estas variaciones son solo del precio — no incluyen los dividendos que el fondo haya repartido en cada periodo. El rendimiento total real sería distinto.",
         "recentDividends": "Dividendos recientes",
         "currentYield": " · yield actual {{pct}}"
+      },
+      "risk": {
+        "title": "Riesgo observado en el último año",
+        "volatility": "Volatilidad anualizada (precio)",
+        "drawdown": "Caída máxima observada",
+        "method": "Cierres diarios ajustados por splits en {{currency}} del {{start}} al {{end}} ({{observations}} cierres). Volatilidad: desviación estándar muestral × √252; caída: máximo a mínimo. Solo precio, sin dividendos. Actualizado {{updated}}."
       },
       "risks": {
         "title": "Riesgos a considerar",
@@ -5523,10 +5531,47 @@
         "empty": "No hay datos geográficos disponibles para comparar."
       },
       "costsAndPositions": {
-        "title": "Costos y posiciones"
+        "title": "Costos y posiciones",
+        "incomplete": "No tenemos la comisión anual para todos los fondos; no calculamos una diferencia estimada.",
+        "spread": "Diferencia entre la comisión más alta y la más baja: {{percentagePoints}} puntos porcentuales, equivalente a {{currency}} {{amount}} al año por cada 10,000 invertidos. Es un ejemplo proporcional, no incluye costos del bróker."
       },
       "performance": {
-        "title": "Rendimiento histórico"
+        "title": "Rendimiento histórico",
+        "comparableTitle": "Rendimiento por periodos comunes",
+        "comparableNote": "Son cambios de precio, no rendimiento total; excluyen dividendos. El rango solo aparece si todos los fondos tienen la misma moneda y las mismas fechas efectivas.",
+        "notComparable": "No hay datos comparables para todos",
+        "range": "Diferencia: {{spread}} pp · {{currency}} · {{start}} a {{end}}",
+        "reason": {
+          "insufficient_history": "Historial insuficiente para todos",
+          "currency_unknown": "Moneda cotizada desconocida",
+          "currency_mismatch": "Monedas distintas; rendimientos por separado",
+          "dates_unknown": "Fechas efectivas incompletas",
+          "dates_mismatch": "Fechas distintas; rendimientos por separado"
+        }
+      },
+      "risk": {
+        "title": "Riesgo observado",
+        "note": "Volatilidad anualizada y caída máxima del último año disponible. Se calculan con precios diarios ajustados por splits; no predicen riesgo futuro ni incluyen dividendos.",
+        "insufficient": "Historial insuficiente para calcular estas métricas de forma fiable."
+      },
+      "annualCostExample": "Costo anual aprox. por {{amount}}",
+      "portfolio": {
+        "title": "¿Cómo cambiaría mi cartera?",
+        "description": "Simula el mismo aporte hipotético en cada ETF sobre la cartera activa ({{portfolio}}), en {{currency}}. Solo se usan exposiciones verificadas por sector y país.",
+        "amount": "Aporte",
+        "run": "Simular cada ETF",
+        "loading": "Calculando…",
+        "partialError": "No se pudo calcular la simulación para: {{tickers}}. Los demás resultados sí se muestran.",
+        "unavailable": "No fue posible calcular la simulación para este ticker.",
+        "deltas": "Mayores cambios de exposición (puntos porcentuales)",
+        "coverage": "Cobertura antes → después: sectores {{sectorBefore}} → {{sectorAfter}} · domicilio de acciones {{equityBefore}} → {{equityAfter}} · países subyacentes de ETFs {{etfBefore}} → {{etfAfter}}.",
+        "beforeAfter": "Antes {{before}} · después {{after}}",
+        "deltaUnavailable": "Cambio no disponible",
+        "denominatorNote": "Los sectores usan el valor verificado total. Cada método geográfico usa su propio subtotal (acciones o ETFs); no representa un porcentaje combinado del portafolio.",
+        "underlyingCountry": "País de los activos del ETF",
+        "equityDomicile": "Domicilio de la empresa",
+        "noExposure": "No hay filas de exposición verificadas para mostrar con estos datos.",
+        "readOnly": "Simulación educativa; no cambia tu cartera ni realiza operaciones."
       },
       "understand": {
         "title": "Lo que debes entender de esta comparación",

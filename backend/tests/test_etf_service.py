@@ -4,7 +4,7 @@ from unittest.mock import patch
 import pytest
 
 from app.services.etf import normalize
-from app.services.etf.metrics import concentration_metrics, cost_tier, price_returns
+from app.services.etf.metrics import concentration_metrics, cost_tier, price_returns, price_risk_metrics
 from app.services.etf.provider import FMPResult, fetch
 from app.services.etf.service import NotAnETFError, get_etf_overview
 
@@ -111,6 +111,36 @@ class TestNormalizeDividendsAndHistory:
 # ---------------------------------------------------------------------------
 
 class TestMetrics:
+    def test_price_risk_metrics_needs_sufficient_daily_history_and_returns_metadata(self):
+        from datetime import date, timedelta
+        start = date.today() - timedelta(days=365)
+        history = [
+            {"date": (start + timedelta(days=i)).isoformat(), "price": 100 + i * 0.01}
+            for i in range(366)
+            if (start + timedelta(days=i)).weekday() < 5
+        ]
+        result = price_risk_metrics(history, fetched_at=1234.0)
+        assert result["sufficient_history"] is True
+        assert result["annualized_volatility_pct"] is not None
+        assert result["maximum_drawdown_pct"] == 0.0
+        assert result["period_start"] is not None
+        assert result["period_end"] == history[-1]["date"]
+        assert result["updated_at"] == 1234.0
+        assert "dividends excluded" in result["methodology"]
+
+    def test_price_risk_metrics_omits_values_for_short_history(self):
+        from datetime import date, timedelta
+        start = date.today() - timedelta(days=100)
+        history = [
+            {"date": (start + timedelta(days=i)).isoformat(), "price": 100 + i}
+            for i in range(100)
+            if (start + timedelta(days=i)).weekday() < 5
+        ]
+        result = price_risk_metrics(history)
+        assert result["sufficient_history"] is False
+        assert result["annualized_volatility_pct"] is None
+        assert result["maximum_drawdown_pct"] is None
+
     def test_concentration_metrics_basic(self):
         w = {"items": [{"name": "Tech", "weight_pct": 40.0}, {"name": "Health", "weight_pct": 20.0}, {"name": "Fin", "weight_pct": 10.0}]}
         result = concentration_metrics(w)
@@ -149,6 +179,22 @@ class TestMetrics:
         assert result["ytd_pct"] == 10.0  # 110 vs the first row on/before Jan 1
         assert result["max_pct"] == pytest.approx((110.0 / 90.0 - 1) * 100, abs=0.01)
         assert result["max_start_date"] == (date(today.year, 1, 1) - timedelta(days=1)).isoformat()
+
+    def test_price_returns_exposes_real_period_dates_currency_and_3y_10y_windows(self):
+        from datetime import date, timedelta
+        today = date.today()
+        dates = [today, today - timedelta(days=1), today - timedelta(days=365),
+                 today - timedelta(days=1095), today - timedelta(days=1825), today - timedelta(days=3650)]
+        prices = [200.0, 190.0, 180.0, 150.0, 120.0, 100.0]
+        history = [{"date": d.isoformat(), "price": p} for d, p in zip(dates, prices)]
+        result = price_returns(history, requested_from_date=(today - timedelta(days=3650)).isoformat(), currency="EUR")
+        assert result["currency"] == "EUR"
+        assert result["three_year_pct"] == pytest.approx((200 / 150 - 1) * 100, abs=0.01)
+        assert result["ten_year_pct"] == pytest.approx(100.0, abs=0.01)
+        assert result["three_year_start_date"] == dates[3].isoformat()
+        assert result["three_year_end_date"] == today.isoformat()
+        assert result["ten_year_start_date"] == dates[5].isoformat()
+        assert result["ten_year_end_date"] == today.isoformat()
 
     def test_price_returns_window_without_enough_history_is_none_not_guessed(self):
         from datetime import date
@@ -275,7 +321,7 @@ def _mock_fetch_all_ok():
         if path == "/etf/country-weightings":
             return FMPResult(ok=True, data=[{"country": "United States", "weightPercentage": "95.0%"}])
         if path == "/profile":
-            return FMPResult(ok=True, data=[{"symbol": symbol, "price": 100.0, "exchange": "AMEX", "isin": "US0000000000"}])
+            return FMPResult(ok=True, data=[{"symbol": symbol, "price": 100.0, "exchange": "AMEX", "isin": "US0000000000", "currency": "USD"}])
         if path == "/quote":
             return FMPResult(ok=True, data=[{"price": 100.0, "changePercentage": 1.0, "yearLow": 90.0, "yearHigh": 110.0, "volume": 1000}])
         if path == "/dividends":
@@ -295,6 +341,9 @@ class TestServiceOrchestration:
         assert overview["ticker"] == ticker
         assert overview["data_quality"]["missing_fields"] == []
         assert overview["costs"]["expense_ratio_pct"] == 0.09
+        assert overview["identification"]["quote_currency"] == "USD"
+        assert overview["price"]["returns"]["currency"] == "USD"
+        assert overview["price"]["risk"]["currency"] == "USD"
         assert overview["diversification"]["by_sector"]["top1_name"] == "Health"
 
     def test_suspicious_expense_ratio_flagged_not_hidden(self):
@@ -311,6 +360,20 @@ class TestServiceOrchestration:
             overview = get_etf_overview("SPY", use_cache=False)
         assert overview["data_quality"]["suspicious_expense_ratio"] is True
         assert overview["costs"]["expense_ratio_pct"] == 9.0  # still reported, just flagged
+
+    def test_nav_currency_and_symbol_quote_currency_remain_distinct(self):
+        def fake_fetch(path, symbol, **kw):
+            result = _mock_fetch_all_ok()(path, symbol, **kw)
+            if path == "/profile":
+                return FMPResult(ok=True, data=[{"symbol": symbol, "price": 100.0, "exchange": "XETRA", "currency": "EUR"}])
+            return result
+        with patch("app.services.etf.service.classify_asset", return_value="etf"), \
+             patch("app.services.etf.service.fetch", side_effect=fake_fetch):
+            overview = get_etf_overview("VWCE.DE", use_cache=False)
+        assert overview["costs"]["nav_currency"] == "USD"
+        assert overview["identification"]["quote_currency"] == "EUR"
+        assert overview["price"]["returns"]["currency"] == "EUR"
+        assert overview["price"]["risk"]["currency"] == "EUR"
 
     def test_structural_and_price_cached_independently(self):
         """Fase 2A requirement: price data must refresh independently of

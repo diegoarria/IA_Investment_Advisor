@@ -90,12 +90,27 @@ def _etf_summary(ticker: str, overview: dict) -> dict:
         "diversification": overview["diversification"],
         "performance": {
             "ytd_pct": perf.get("ytd_pct"),
+            "ytd_start_date": perf.get("ytd_start_date"),
+            "ytd_end_date": perf.get("ytd_end_date"),
             "one_year_pct": perf.get("one_year_pct"),
+            "one_year_start_date": perf.get("one_year_start_date"),
+            "one_year_end_date": perf.get("one_year_end_date"),
+            "three_year_pct": perf.get("three_year_pct"),
+            "three_year_start_date": perf.get("three_year_start_date"),
+            "three_year_end_date": perf.get("three_year_end_date"),
             "five_year_pct": perf.get("five_year_pct"),
+            "five_year_start_date": perf.get("five_year_start_date"),
+            "five_year_end_date": perf.get("five_year_end_date"),
+            "ten_year_pct": perf.get("ten_year_pct"),
+            "ten_year_start_date": perf.get("ten_year_start_date"),
+            "ten_year_end_date": perf.get("ten_year_end_date"),
             "max_pct": perf.get("max_pct"),
             "max_start_date": perf.get("max_start_date"),
+            "max_end_date": perf.get("max_end_date"),
             "max_is_full_history": perf.get("max_is_full_history"),
+            "currency": perf.get("currency") or overview["identification"].get("quote_currency"),
         },
+        "risk": overview["price"].get("risk"),
         "data_quality": {
             "missing_fields": overview["data_quality"]["missing_fields"],
             "provider_errors": overview["data_quality"]["provider_errors"],
@@ -113,6 +128,50 @@ def _coverage_confirmed(etf: dict, field: str, missing_key: str, sum_key: str) -
     if missing_key in etf["data_quality"]["missing_fields"]:
         return False
     return bool(etf["exposure"].get(sum_key))
+
+
+_PERFORMANCE_PERIODS = {
+    "ytd_pct": ("ytd_start_date", "ytd_end_date"),
+    "one_year_pct": ("one_year_start_date", "one_year_end_date"),
+    "three_year_pct": ("three_year_start_date", "three_year_end_date"),
+    "five_year_pct": ("five_year_start_date", "five_year_end_date"),
+    "ten_year_pct": ("ten_year_start_date", "ten_year_end_date"),
+}
+
+
+def _performance_comparisons(etfs: list[dict]) -> dict:
+    """A direct performance spread is valid only for identical effective
+    start/end dates and one confirmed quote currency across every ETF.
+    Values remain available per fund if any comparability check fails."""
+    result = {}
+    for field, (start_field, end_field) in _PERFORMANCE_PERIODS.items():
+        values = [etf["performance"].get(field) for etf in etfs]
+        currencies = [etf["performance"].get("currency") for etf in etfs]
+        starts = [etf["performance"].get(start_field) for etf in etfs]
+        ends = [etf["performance"].get(end_field) for etf in etfs]
+
+        reason = "comparable"
+        if len(etfs) < MIN_COMPARE or any(value is None for value in values):
+            reason = "insufficient_history"
+        elif any(not currency for currency in currencies):
+            reason = "currency_unknown"
+        elif len(set(currencies)) != 1:
+            reason = "currency_mismatch"
+        elif any(not value for value in starts + ends):
+            reason = "dates_unknown"
+        elif len(set(starts)) != 1 or len(set(ends)) != 1:
+            reason = "dates_mismatch"
+
+        comparable = reason == "comparable"
+        result[field] = {
+            "comparable": comparable,
+            "reason": reason,
+            "currency": currencies[0] if comparable else None,
+            "start_date": starts[0] if comparable else None,
+            "end_date": ends[0] if comparable else None,
+            "spread_pct_points": round(max(values) - min(values), 2) if comparable else None,
+        }
+    return result
 
 
 def _align_weightings(etfs: list[dict], field: str, missing_key: str, sum_key: str) -> list[dict]:
@@ -480,11 +539,11 @@ def compare_etfs(tickers: list[str], lang: str = "es", use_cache: bool = True) -
     country_rows = _align_weightings(etfs, "country_weightings", "country_weightings", "country_weight_sum_in_expected_range") if etfs else []
 
     performance_note = (
-        "El rendimiento histórico se muestra por separado para cada ETF. Esta versión no los compara directamente — "
-        "los periodos disponibles, la metodología y el tratamiento de dividendos pueden no ser idénticos entre fondos."
+        "Los rendimientos son cambios de precio (no rendimiento total) y excluyen dividendos. La comparación directa solo aparece "
+        "cuando todos los fondos tienen la misma moneda cotizada y las mismas fechas efectivas de inicio y cierre."
         if lang == "es"
-        else "Historical performance is shown separately for each ETF. This version doesn't compare it directly — "
-        "the available periods, methodology, and dividend treatment may not be identical across funds."
+        else "Returns are price changes, not total returns, and exclude dividends. A direct comparison appears only when all funds "
+        "have the same quoted currency and the same effective start and close dates."
     )
 
     insights = build_comparison_insights(etfs, lang)
@@ -497,6 +556,7 @@ def compare_etfs(tickers: list[str], lang: str = "es", use_cache: bool = True) -
         "exposure_comparison": {"sectors": sector_rows, "countries": country_rows},
         "comparison_summary": build_comparison_summary(insights, lang),
         "comparison_insights": insights,
+        "performance_comparisons": _performance_comparisons(etfs),
         "performance_note": performance_note,
         "generated_at": time.time(),
     }

@@ -5,7 +5,7 @@ something the underlying data doesn't support, exactly like
 test_etf_insights.py does for the single-ETF insights — Diego's explicit
 2026-11 requirement extended to the comparator, including the Etapa-2
 correction pass: never read an absent sector/country as 0% unless
-coverage is confirmed complete, never compare performance directly, never
+coverage is confirmed complete, compare performance only when quote currency and exact effective dates match, never
 pad past 3 insights or repeat a dimension."""
 from unittest.mock import patch
 
@@ -38,7 +38,7 @@ def _overview(
     country_top1=None, country_pct=None, country_bucket=1, country_items=None,
     country_coverage_confirmed=True,
     expense_ratio=None, days_of_history=None, since_pct=None,
-    missing_fields=None,
+    missing_fields=None, quote_currency="USD", return_values=None,
 ):
     sector_items = sector_items if sector_items is not None else (
         [{"name": sector_top1, "weight_pct": sector_pct}] if sector_top1 else []
@@ -50,7 +50,7 @@ def _overview(
         "ticker": ticker,
         "identification": {"name": f"{ticker} Fund", "etf_company": "Test Co", "description": None,
                             "has_editorial_description": False, "inception_date": None, "domicile": None,
-                            "exchange": None, "isin": None},
+                            "exchange": None, "isin": None, "quote_currency": quote_currency},
         "costs": {"expense_ratio_pct": expense_ratio, "cost_tier": None, "aum_usd": None, "nav": None, "nav_currency": None},
         "exposure": {
             "sector_weightings": sector_items, "sector_weight_sum_pct": None,
@@ -64,9 +64,16 @@ def _overview(
             "by_country": {"top1_name": country_top1, "top1_weight_pct": country_pct, "bucket_count": country_bucket},
         },
         "price": {"current": None, "change_pct_today": None, "year_low": None, "year_high": None, "volume": None,
-                   "returns": {"ytd_pct": None, "one_year_pct": None, "five_year_pct": None,
-                               "max_pct": since_pct, "max_start_date": None,
-                               "max_is_full_history": days_of_history is not None}},
+                   "returns": {
+                       "ytd_pct": None, "ytd_start_date": None, "ytd_end_date": None,
+                       "one_year_pct": None, "one_year_start_date": None, "one_year_end_date": None,
+                       "three_year_pct": None, "three_year_start_date": None, "three_year_end_date": None,
+                       "five_year_pct": None, "five_year_start_date": None, "five_year_end_date": None,
+                       "ten_year_pct": None, "ten_year_start_date": None, "ten_year_end_date": None,
+                       "max_pct": since_pct, "max_start_date": None, "max_end_date": None,
+                       "currency": quote_currency, "max_is_full_history": days_of_history is not None,
+                       **(return_values or {}),
+                   }},
         "dividends": {"recent": [], "latest_yield_pct": None},
         "data_quality": {"source": "fmp", "structural_fetched_at": 1700000000.0, "price_fetched_at": 1700000100.0,
                           "missing_fields": missing_fields or [], "provider_errors": {},
@@ -300,7 +307,17 @@ class TestGeographicInsight:
         assert geo["category"] == "geographic_difference"
 
 
-class TestPerformanceNeverComparedDirectly:
+class TestPerformanceComparabilityChecks:
+    @staticmethod
+    def _returns(start="2025-06-16", end="2026-06-16", value=10.0):
+        return {
+            "ytd_pct": value, "ytd_start_date": start, "ytd_end_date": end,
+            "one_year_pct": value + 1, "one_year_start_date": start, "one_year_end_date": end,
+            "three_year_pct": value + 2, "three_year_start_date": start, "three_year_end_date": end,
+            "five_year_pct": value + 3, "five_year_start_date": start, "five_year_end_date": end,
+            "ten_year_pct": value + 4, "ten_year_start_date": start, "ten_year_end_date": end,
+        }
+
     def test_no_performance_category_ever_appears_in_insights(self):
         overviews = {
             "VOO": _overview("VOO", expense_ratio=0.03, days_of_history=260, since_pct=20.0),
@@ -310,26 +327,70 @@ class TestPerformanceNeverComparedDirectly:
             result = compare_etfs(["VOO", "QQQ"])
         assert all("performance" not in i["category"] for i in result["comparison_insights"])
 
-    def test_performance_note_always_present_regardless_of_window_match(self):
-        """No 'comparable' boolean, no implied equivalence — a plain
-        disclosure note every time, whether windows happen to match or
-        not, since matching day-counts alone never guarantees identical
-        periods/methodology/dividend treatment."""
-        overviews_matching = {
-            "VOO": _overview("VOO", days_of_history=260),
-            "QQQ": _overview("QQQ", days_of_history=255),
+    def test_same_currency_and_exact_period_dates_are_comparable(self):
+        overviews = {
+            "VOO": _overview("VOO", return_values=self._returns(value=10.0)),
+            "QQQ": _overview("QQQ", return_values=self._returns(value=14.0)),
         }
-        overviews_mismatched = {
-            "VOO": _overview("VOO", days_of_history=260),
-            "QQQ": _overview("QQQ", days_of_history=40),
+        with patch("app.services.etf.comparison.get_etf_overview", side_effect=_mock_overview_map(overviews)):
+            result = compare_etfs(["VOO", "QQQ"])
+        comp = result["performance_comparisons"]["ytd_pct"]
+        assert comp == {"comparable": True, "reason": "comparable", "currency": "USD",
+                        "start_date": "2025-06-16", "end_date": "2026-06-16", "spread_pct_points": 4.0}
+
+    def test_different_currencies_keep_individual_values_but_disable_spread(self):
+        overviews = {
+            "VUSA.L": _overview("VUSA.L", quote_currency="GBP", return_values=self._returns()),
+            "VWCE.AS": _overview("VWCE.AS", quote_currency="EUR", return_values=self._returns(value=12)),
         }
-        with patch("app.services.etf.comparison.get_etf_overview", side_effect=_mock_overview_map(overviews_matching)):
-            result_a = compare_etfs(["VOO", "QQQ"])
-        with patch("app.services.etf.comparison.get_etf_overview", side_effect=_mock_overview_map(overviews_mismatched)):
-            result_b = compare_etfs(["VOO", "QQQ"])
-        assert result_a["performance_note"] == result_b["performance_note"]
-        assert result_a["performance_note"] is not None
-        assert "performance_comparable" not in result_a
+        with patch("app.services.etf.comparison.get_etf_overview", side_effect=_mock_overview_map(overviews)):
+            result = compare_etfs(["VUSA.L", "VWCE.AS"])
+        assert result["performance_comparisons"]["ytd_pct"]["reason"] == "currency_mismatch"
+        assert result["performance_comparisons"]["ytd_pct"]["spread_pct_points"] is None
+        assert result["etfs"][0]["performance"]["ytd_pct"] == 10.0
+
+    def test_different_effective_close_dates_disable_spread(self):
+        overviews = {
+            "VOO": _overview("VOO", return_values=self._returns(end="2026-06-16")),
+            "CLOSED": _overview("CLOSED", return_values=self._returns(end="2026-06-15", value=12)),
+        }
+        with patch("app.services.etf.comparison.get_etf_overview", side_effect=_mock_overview_map(overviews)):
+            result = compare_etfs(["VOO", "CLOSED"])
+        assert result["performance_comparisons"]["ytd_pct"]["reason"] == "dates_mismatch"
+
+    def test_market_calendar_start_date_difference_disables_spread(self):
+        overviews = {
+            "VOO": _overview("VOO", return_values=self._returns(start="2025-06-16", end="2026-06-16")),
+            "HOLIDAY": _overview("HOLIDAY", return_values=self._returns(start="2025-06-13", end="2026-06-16", value=12)),
+        }
+        with patch("app.services.etf.comparison.get_etf_overview", side_effect=_mock_overview_map(overviews)):
+            result = compare_etfs(["VOO", "HOLIDAY"])
+        assert result["performance_comparisons"]["ytd_pct"]["reason"] == "dates_mismatch"
+
+    def test_incomplete_history_disables_spread(self):
+        overviews = {
+            "VOO": _overview("VOO", return_values=self._returns()),
+            "NEW": _overview("NEW", return_values={"ytd_pct": None}),
+        }
+        with patch("app.services.etf.comparison.get_etf_overview", side_effect=_mock_overview_map(overviews)):
+            result = compare_etfs(["VOO", "NEW"])
+        assert result["performance_comparisons"]["ytd_pct"]["reason"] == "insufficient_history"
+
+    def test_unknown_quote_currency_disables_spread(self):
+        overviews = {
+            "VOO": _overview("VOO", return_values=self._returns()),
+            "UNKNOWN": _overview("UNKNOWN", quote_currency=None, return_values=self._returns(value=12)),
+        }
+        with patch("app.services.etf.comparison.get_etf_overview", side_effect=_mock_overview_map(overviews)):
+            result = compare_etfs(["VOO", "UNKNOWN"])
+        assert result["performance_comparisons"]["ytd_pct"]["reason"] == "currency_unknown"
+
+    def test_performance_note_discloses_price_only_and_comparability_requirements(self):
+        overviews = {"VOO": _overview("VOO"), "QQQ": _overview("QQQ")}
+        with patch("app.services.etf.comparison.get_etf_overview", side_effect=_mock_overview_map(overviews)):
+            result = compare_etfs(["VOO", "QQQ"])
+        assert "precio" in result["performance_note"]
+        assert "performance_comparisons" in result
 
     def test_each_etf_still_shows_its_own_performance_data(self):
         overviews = {

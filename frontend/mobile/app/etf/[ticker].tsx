@@ -28,16 +28,21 @@ type WeightRow = { name: string; weight_pct: number | null };
 type SectorDiv = { top1_name: string | null; top1_weight_pct: number | null; top3_weight_pct: number | null; bucket_count: number };
 type EtfOverview = {
   ticker: string;
-  identification: { name?: string | null; etf_company?: string | null; description?: string | null; has_editorial_description?: boolean; inception_date?: string | null; domicile?: string | null; exchange?: string | null };
+  identification: { name?: string | null; etf_company?: string | null; description?: string | null; has_editorial_description?: boolean; inception_date?: string | null; domicile?: string | null; exchange?: string | null; quote_currency?: string | null };
   costs: { expense_ratio_pct: number | null; cost_tier: string | null; aum_usd: number | null };
   exposure: { sector_weightings: WeightRow[]; country_weightings: WeightRow[]; holdings_count: number | null };
   diversification: { by_sector: SectorDiv; by_country: SectorDiv };
   price: {
     current: number | null;
     returns: {
-      ytd_pct: number | null; one_year_pct: number | null; five_year_pct: number | null;
-      max_pct: number | null; max_start_date: string | null; max_is_full_history: boolean;
+      ytd_pct: number | null; ytd_start_date: string | null; ytd_end_date: string | null;
+      one_year_pct: number | null; one_year_start_date: string | null; one_year_end_date: string | null;
+      three_year_pct: number | null; three_year_start_date: string | null; three_year_end_date: string | null;
+      five_year_pct: number | null; five_year_start_date: string | null; five_year_end_date: string | null;
+      ten_year_pct: number | null; ten_year_start_date: string | null; ten_year_end_date: string | null;
+      max_pct: number | null; max_start_date: string | null; max_end_date: string | null; max_is_full_history: boolean; currency?: string | null;
     };
+    risk?: { annualized_volatility_pct: number | null; maximum_drawdown_pct: number | null; period_start: string | null; period_end: string | null; observations: number; updated_at: number | null; sufficient_history: boolean; currency?: string | null };
   };
   dividends: { recent: { ex_date: string; amount: number | null; yield_pct: number | null }[]; latest_yield_pct: number | null };
   data_quality: { structural_fetched_at?: number | null; price_fetched_at?: number | null; missing_fields: string[]; suspicious_expense_ratio?: boolean };
@@ -130,17 +135,19 @@ export default function EtfDetailScreen() {
   const sectorNote = data ? describeSectorConcentration(data.diversification.by_sector, lang) : null;
 
   const returnTiles = data ? [
-    { key: "ytd", label: t("etf.detail.performance.ytd"), pct: data.price.returns.ytd_pct },
-    { key: "1y", label: t("etf.detail.performance.oneYear"), pct: data.price.returns.one_year_pct },
-    { key: "5y", label: t("etf.detail.performance.fiveYear"), pct: data.price.returns.five_year_pct },
+    { key: "ytd", label: t("etf.detail.performance.ytd"), pct: data.price.returns.ytd_pct, start: data.price.returns.ytd_start_date, end: data.price.returns.ytd_end_date },
+    { key: "1y", label: t("etf.detail.performance.oneYear"), pct: data.price.returns.one_year_pct, start: data.price.returns.one_year_start_date, end: data.price.returns.one_year_end_date },
+    { key: "3y", label: t("etf.detail.performance.threeYear"), pct: data.price.returns.three_year_pct, start: data.price.returns.three_year_start_date, end: data.price.returns.three_year_end_date },
+    { key: "5y", label: t("etf.detail.performance.fiveYear"), pct: data.price.returns.five_year_pct, start: data.price.returns.five_year_start_date, end: data.price.returns.five_year_end_date },
+    { key: "10y", label: t("etf.detail.performance.tenYear"), pct: data.price.returns.ten_year_pct, start: data.price.returns.ten_year_start_date, end: data.price.returns.ten_year_end_date },
     {
       key: "max",
       label: data.price.returns.max_is_full_history
         ? t("etf.detail.performance.maxFullHistory")
         : t("etf.detail.performance.maxCapped", { years: 10 }),
-      pct: data.price.returns.max_pct,
+      pct: data.price.returns.max_pct, start: data.price.returns.max_start_date, end: data.price.returns.max_end_date,
     },
-  ].filter((w) => w.pct !== null) : [];
+  ].filter((w) => w.pct != null) : [];
 
   const hasRiskNotes = data && (data.data_quality.suspicious_expense_ratio || data.price.returns.one_year_pct === null);
 
@@ -289,7 +296,7 @@ export default function EtfDetailScreen() {
               precio" ambigua. */}
           <Section title={t("etf.detail.performance.title")} colors={colors}>
             <View style={st.card}>
-              <Text style={st.mutedText}>{t("etf.detail.performance.currentPrice")}: {data.price.current != null ? `$${data.price.current.toFixed(2)}` : na}</Text>
+              <Text style={st.mutedText}>{t("etf.detail.performance.currentPrice")}: {data.price.current != null ? `${data.price.current.toFixed(2)} ${data.identification.quote_currency || na}` : na}</Text>
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 6 }}>
                 {returnTiles.map((w) => (
                   <View key={w.key} style={{ flexBasis: "47%" }}>
@@ -297,10 +304,19 @@ export default function EtfDetailScreen() {
                     <Text style={{ fontSize: 15, fontWeight: "900", color: (w.pct ?? 0) >= 0 ? "#4CAF50" : "#E05252" }}>
                       {formatWeightPct(w.pct, na)}
                     </Text>
+                    <Text style={{ fontSize: 9, color: colors.textMuted, marginTop: 2 }}>{w.start && w.end ? `${w.start} – ${w.end} · ${data.identification.quote_currency || na}` : na}</Text>
                   </View>
                 ))}
               </View>
               <Text style={st.disclaimerText}>{t("etf.detail.performance.priceOnlyDisclaimer")}</Text>
+              {data.price.risk?.sufficient_history && (
+                <View style={{ marginTop: 10, padding: 10, borderRadius: 10, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border }}>
+                  <Text style={st.subhead}>{t("etf.detail.risk.title")}</Text>
+                  <Text style={st.mutedText}>{t("etf.detail.risk.volatility")}: {formatWeightPct(data.price.risk.annualized_volatility_pct, na)}</Text>
+                  <Text style={st.mutedText}>{t("etf.detail.risk.drawdown")}: {formatWeightPct(data.price.risk.maximum_drawdown_pct, na)}</Text>
+                  <Text style={st.disclaimerText}>{t("etf.detail.risk.method", { start: data.price.risk.period_start, end: data.price.risk.period_end, observations: data.price.risk.observations, currency: data.price.risk.currency || na, updated: data.price.risk.updated_at ? new Date(data.price.risk.updated_at * 1000).toLocaleDateString() : na })}</Text>
+                </View>
+              )}
               {data.dividends.recent.length > 0 && (
                 <View style={{ marginTop: 8 }}>
                   <Text style={st.subhead}>

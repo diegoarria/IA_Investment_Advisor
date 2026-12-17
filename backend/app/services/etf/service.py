@@ -30,7 +30,7 @@ from datetime import date, timedelta
 from app.core.cache import cache_get, cache_set
 from app.services.asset_classification import classify_asset, ETF
 from app.services.etf import normalize
-from app.services.etf.metrics import concentration_metrics, cost_tier, price_returns
+from app.services.etf.metrics import concentration_metrics, cost_tier, price_returns, price_risk_metrics
 from app.services.etf.provider import fetch
 
 # How far back we ask FMP for daily closes — covers YTD/1-year/5-year real
@@ -263,6 +263,10 @@ def get_etf_overview(ticker: str, use_cache: bool = True, lang: str = "es") -> d
             "inception_date": info.get("inception_date"),
             "domicile": info.get("domicile"),
             "exchange": profile.get("exchange_full_name") or profile.get("exchange"),
+            # Symbol-specific trading currency from /profile. This is not
+            # interchangeable with /etf/info's fund NAV currency: the same
+            # share class may list in several currencies on different venues.
+            "quote_currency": profile.get("currency"),
             "isin": profile.get("isin"),
             # Fase 6B (Nuvos Pulse): FMP's own stated date for when it last
             # refreshed this fund's structural data (sector/country
@@ -299,7 +303,8 @@ def get_etf_overview(ticker: str, use_cache: bool = True, lang: str = "es") -> d
             "year_low": quote.get("year_low"),
             "year_high": quote.get("year_high"),
             "volume": quote.get("volume"),
-            "returns": price_returns(price_history, history_from),
+            "returns": price_returns(price_history, history_from, profile.get("currency")),
+            "risk": price_risk_metrics(price_history, price_data["fetched_at"], profile.get("currency")),
         },
         "dividends": {
             "recent": dividends,

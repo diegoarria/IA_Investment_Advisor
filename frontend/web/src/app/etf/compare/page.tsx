@@ -11,8 +11,9 @@
 // garantiza, nunca las "arregla" en el cliente:
 //  - Un valor de sector/país puede ser `null` ("No disponible") en vez de
 //    0% — nunca se renderiza como una barra vacía igual a un cero real.
-//  - El rendimiento histórico se muestra por ETF, nunca comparado
-//    directamente (no hay una barra o número "ganador").
+//  - El rendimiento solo se compara cuando el backend confirma igual moneda
+//    de cotización y las mismas fechas efectivas de inicio y fin; nunca
+//    se etiqueta un fondo como ganador.
 //  - Si `comparison_ready` es false, esta pantalla NO renderiza la
 //    comparación como si estuviera terminada — muestra el estado
 //    incompleto explícitamente.
@@ -22,7 +23,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import {
   Search, Loader2, AlertTriangle, X, Plus, Scale, PieChart, Globe2,
-  DollarSign, TrendingUp, ListTree, ChevronDown, ExternalLink, Info,
+  DollarSign, TrendingUp, ListTree, ChevronDown, ExternalLink, Info, BarChart3,
 } from "lucide-react";
 import AppSidebar from "@/components/AppSidebar";
 import MarketTickerBar from "@/components/MarketTickerBar";
@@ -30,18 +31,31 @@ import { GlowCard, Eyebrow, IconSquare, RaisedTile } from "@/components/subvalua
 // Fase 7.2 (Diego, captura real): verde de marca, no el dorado de
 // Radar — mismo criterio en toda la sección "Explorar ETFs".
 const GOLD = "#00e887";
-import { etfApi } from "@/lib/api";
+import { etfApi, portfolioExposureApi } from "@/lib/api";
+import { usePortfolioStore } from "@/lib/portfolioStore";
 
 type SearchResult = { symbol: string; name: string };
 type WeightRow = { name: string; [ticker: string]: string | number | null };
 type ComparisonInsight = { category: string; text: string; supporting_data: Record<string, unknown> };
+type PortfolioSimulation = {
+  note_es?: string;
+  sector_deltas?: { sector: string; pct_before: number | null; pct_after: number | null; delta_pct_points: number | null; comparable: boolean }[];
+  country_deltas?: { country: string; methodology?: string; pct_before: number | null; pct_after: number | null; delta_pct_points: number | null; comparable: boolean }[];
+  before?: ExposureBlock;
+  after?: ExposureBlock;
+};
+type ExposureBlock = {
+  sector_exposure?: { coverage_pct?: number | null; comparison_complete?: boolean };
+  geographic_exposure?: { equity_domicile_coverage_pct?: number | null; etf_underlying_coverage_pct?: number | null; equity_domicile_comparison_complete?: boolean; etf_underlying_comparison_complete?: boolean };
+};
+type PerformanceKey = "ytd_pct" | "one_year_pct" | "three_year_pct" | "five_year_pct" | "ten_year_pct";
 
 type EtfSummary = {
   ticker: string;
   identification: {
     name: string | null; etf_company: string | null; description: string | null;
     has_editorial_description: boolean; inception_date: string | null; domicile: string | null;
-    exchange: string | null; isin: string | null;
+    exchange: string | null; isin: string | null; quote_currency?: string | null;
   };
   costs: { expense_ratio_pct: number | null; cost_tier: string | null; aum_usd: number | null; nav: number | null; nav_currency: string | null };
   exposure: {
@@ -56,9 +70,14 @@ type EtfSummary = {
     by_country: { top1_name: string | null; top1_weight_pct: number | null; bucket_count: number };
   };
   performance: {
-    ytd_pct: number | null; one_year_pct: number | null; five_year_pct: number | null;
-    max_pct: number | null; max_start_date: string | null; max_is_full_history: boolean;
+    ytd_pct: number | null; ytd_start_date: string | null; ytd_end_date: string | null;
+    one_year_pct: number | null; one_year_start_date: string | null; one_year_end_date: string | null;
+    three_year_pct: number | null; three_year_start_date: string | null; three_year_end_date: string | null;
+    five_year_pct: number | null; five_year_start_date: string | null; five_year_end_date: string | null;
+    ten_year_pct: number | null; ten_year_start_date: string | null; ten_year_end_date: string | null;
+    max_pct: number | null; max_start_date: string | null; max_end_date: string | null; max_is_full_history: boolean; currency?: string | null;
   };
+  risk: { annualized_volatility_pct: number | null; maximum_drawdown_pct: number | null; period_start: string | null; period_end: string | null; observations: number; methodology: string; updated_at: number | null; sufficient_history: boolean; currency?: string | null } | null;
   data_quality: { missing_fields: string[]; provider_errors: Record<string, string>; structural_fetched_at: number; price_fetched_at: number };
 };
 
@@ -71,6 +90,7 @@ type CompareResponse = {
   comparison_summary: string | null;
   comparison_insights: ComparisonInsight[];
   performance_note: string | null;
+  performance_comparisons: Record<PerformanceKey, { comparable: boolean; reason: string; currency: string | null; start_date: string | null; end_date: string | null; spread_pct_points: number | null }>;
 };
 
 const MAX_TICKERS = 3;
@@ -262,6 +282,8 @@ function EtfCompareContent() {
   const locale = i18n.language?.startsWith("en") ? "en-US" : "es-MX";
   const lang = i18n.language?.startsWith("en") ? "en" : "es";
   const na = t("etf.detail.notAvailable");
+  const portfolioId = usePortfolioStore((s) => s.activePortfolioId);
+  const portfolioCurrency = usePortfolioStore((s) => s.portfolioCurrency);
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -282,6 +304,11 @@ function EtfCompareContent() {
   const [error, setError] = useState<{ status: number; message: string } | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [performanceOpen, setPerformanceOpen] = useState(false);
+  const [simulationAmount, setSimulationAmount] = useState("1000");
+  const [simulations, setSimulations] = useState<Record<string, PortfolioSimulation>>({});
+  const [failedSimulations, setFailedSimulations] = useState<string[]>([]);
+  const [simulating, setSimulating] = useState(false);
+  const [simulationError, setSimulationError] = useState(false);
 
   useEffect(() => {
     if (debounceRef.current) clearTimeout(debounceRef.current);
@@ -328,6 +355,27 @@ function EtfCompareContent() {
       .finally(() => setLoading(false));
   };
 
+  const runPortfolioSimulations = async () => {
+    const amount = Number(simulationAmount);
+    if (!Number.isFinite(amount) || amount <= 0 || !data || data.etfs.length < MIN_TICKERS) return;
+    setSimulating(true);
+    setSimulationError(false);
+    setSimulations({});
+    setFailedSimulations([]);
+    const results = await Promise.all(data.etfs.map(async ({ ticker }) => {
+      try {
+        const response = await portfolioExposureApi.simulate(portfolioId || "default", ticker, amount);
+        return { ticker, data: response.data as PortfolioSimulation };
+      } catch { return { ticker, data: null }; }
+    }));
+    const successful = results.filter((row): row is { ticker: string; data: PortfolioSimulation } => row.data !== null);
+    const failed = results.filter((row) => row.data === null).map((row) => row.ticker);
+    setSimulations(Object.fromEntries(successful.map(({ ticker, data }) => [ticker, data])));
+    setFailedSimulations(failed);
+    setSimulationError(failed.length > 0);
+    setSimulating(false);
+  };
+
   // Auto-run once if the page was opened with a pre-filled selection
   // (e.g. "Comparar con otro ETF" from the ficha individual) and already
   // has the minimum of 2 — same loading/error handling as a manual run,
@@ -348,6 +396,10 @@ function EtfCompareContent() {
   }, []);
 
   const tickers = data?.etfs.map((e) => e.ticker) ?? selected;
+  const feeValues = data?.etfs.map((etf) => etf.costs.expense_ratio_pct) ?? [];
+  const comparableFeeDifference = feeValues.length >= 2 && feeValues.every((value) => value != null)
+    ? Math.max(...feeValues as number[]) - Math.min(...feeValues as number[])
+    : null;
 
   return (
     <div className="flex h-screen overflow-hidden" style={{ background: "var(--bg)" }}>
@@ -511,11 +563,103 @@ function EtfCompareContent() {
                         <p className="text-[11px] font-bold mb-2" style={{ color: colorFor(etf.ticker, tickers) }}>{etf.ticker}</p>
                         <div className="space-y-1.5 text-[12.5px]" style={{ color: "var(--text)" }}>
                           <div className="flex justify-between"><span style={{ color: "var(--sub)" }}>{t("etf.detail.costs.expenseRatio")}</span><b>{fmtPct(etf.costs.expense_ratio_pct, na, 2)}</b></div>
+                          <div className="flex justify-between"><span style={{ color: "var(--sub)" }}>{t("etf.compare.annualCostExample", { amount: "10,000" })}</span><b>{etf.costs.expense_ratio_pct == null ? na : `${portfolioCurrency} ${(10000 * etf.costs.expense_ratio_pct / 100).toFixed(2)}`}</b></div>
                           <div className="flex justify-between"><span style={{ color: "var(--sub)" }}>{t("etf.detail.costs.aum")}</span><b>{fmtUsd(etf.costs.aum_usd, na)}</b></div>
                           <div className="flex justify-between"><span style={{ color: "var(--sub)" }}>{t("etf.detail.metrics.holdingsCount")}</span><b>{etf.exposure.holdings_count ?? na}</b></div>
                         </div>
                       </RaisedTile>
                     ))}
+                  </div>
+                  <p className="text-[11px] mt-3" style={{ color: "var(--sub)" }}>
+                    {comparableFeeDifference == null ? t("etf.compare.costsAndPositions.incomplete") : t("etf.compare.costsAndPositions.spread", { percentagePoints: comparableFeeDifference.toFixed(2), amount: (10000 * comparableFeeDifference / 100).toFixed(2), currency: portfolioCurrency })}
+                  </p>
+                </GlowCard>
+
+                <GlowCard tint={GOLD}>
+                  <div className="flex items-center gap-2.5 mb-2">
+                    <IconSquare color={GOLD} size={30}><BarChart3 className="w-3.5 h-3.5" style={{ color: GOLD }} /></IconSquare>
+                    <span className="text-[15px] font-extrabold tracking-tight" style={{ color: "var(--text)" }}>{t("etf.compare.portfolio.title")}</span>
+                  </div>
+                  <p className="text-[12px] mb-3" style={{ color: "var(--sub)" }}>{t("etf.compare.portfolio.description", { portfolio: portfolioId || "default", currency: portfolioCurrency })}</p>
+                  <div className="flex flex-wrap gap-2 mb-3">
+                    <label className="flex items-center gap-2 text-xs" style={{ color: "var(--sub)" }}>
+                      {t("etf.compare.portfolio.amount")}
+                      <input type="number" min="1" value={simulationAmount} onChange={(e) => setSimulationAmount(e.target.value)} className="w-32 rounded-lg px-2.5 py-2 outline-none" style={{ background: "var(--card)", border: "1px solid var(--border)", color: "var(--text)" }} />
+                    </label>
+                    <button onClick={runPortfolioSimulations} disabled={simulating || !Number.isFinite(Number(simulationAmount)) || Number(simulationAmount) <= 0} className="rounded-lg px-3.5 py-2 text-xs font-bold disabled:opacity-50" style={{ background: GOLD, color: "#07120d" }}>
+                      {simulating ? t("etf.compare.portfolio.loading") : t("etf.compare.portfolio.run")}
+                    </button>
+                  </div>
+                  {simulationError && <p role="alert" className="text-xs mb-2" style={{ color: "#E05252" }}>{t("etf.compare.portfolio.partialError", { tickers: failedSimulations.join(", ") })}</p>}
+                  {Object.keys(simulations).length > 0 && (
+                    <div className={`grid grid-cols-1 ${data.etfs.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"} gap-3`}>
+                      {data.etfs.map((etf) => {
+                        const sim = simulations[etf.ticker];
+                        if (!sim) return <RaisedTile key={etf.ticker}><p className="text-xs font-black mb-1" style={{ color: colorFor(etf.ticker, tickers) }}>{etf.ticker}</p><p className="text-[11px]" style={{ color: "var(--sub)" }}>{t("etf.compare.portfolio.unavailable")}</p></RaisedTile>;
+                        const topSectors = (sim.sector_deltas ?? []).slice(0, 3);
+                        const topCountries = (sim.country_deltas ?? []).slice(0, 3);
+                        return <RaisedTile key={etf.ticker}>
+                          <p className="text-xs font-black mb-2" style={{ color: colorFor(etf.ticker, tickers) }}>{etf.ticker}</p>
+                          <p className="text-[10px] mb-2" style={{ color: "var(--sub)" }}>{t("etf.compare.portfolio.deltas")}</p>
+                          {[...topSectors.map((r) => ({ label: r.sector, before: r.pct_before, after: r.pct_after, delta: r.delta_pct_points, comparable: r.comparable, type: "sector", method: "" })), ...topCountries.map((r) => ({ label: r.country, before: r.pct_before, after: r.pct_after, delta: r.delta_pct_points, comparable: r.comparable, type: "country", method: r.methodology || "" }))].map((r, i) => <div key={`${r.type}-${r.label}-${r.method}-${i}`} className="flex justify-between gap-2 py-1 text-[11px]" style={{ color: "var(--text)", borderBottom: "1px solid var(--border)" }}><span className="min-w-0"><span className="block truncate">{r.label} <small style={{ color: "var(--muted)" }}>{r.type === "sector" ? t("etf.compare.sectors.title") : t(`etf.compare.portfolio.${r.method === "etf_underlying" ? "underlyingCountry" : "equityDomicile"}`)}</small></span><small style={{ color: "var(--muted)" }}>{t("etf.compare.portfolio.beforeAfter", { before: r.before == null ? na : `${r.before.toFixed(1)}%`, after: r.after == null ? na : `${r.after.toFixed(1)}%` })}</small></span><b className="shrink-0">{r.comparable && r.delta != null ? `${r.delta >= 0 ? "+" : ""}${r.delta.toFixed(1)} pp` : t("etf.compare.portfolio.deltaUnavailable")}</b></div>)}
+                          {topSectors.length + topCountries.length === 0 && <p className="text-[11px]" style={{ color: "var(--sub)" }}>{t("etf.compare.portfolio.noExposure")}</p>}
+                          <p className="text-[9.5px] mt-2" style={{ color: "var(--muted)" }}>{t("etf.compare.portfolio.coverage", {
+                            sectorBefore: sim.before?.sector_exposure?.coverage_pct == null ? na : `${sim.before.sector_exposure.coverage_pct}%`,
+                            sectorAfter: sim.after?.sector_exposure?.coverage_pct == null ? na : `${sim.after.sector_exposure.coverage_pct}%`,
+                            equityBefore: sim.before?.geographic_exposure?.equity_domicile_coverage_pct == null ? na : `${sim.before.geographic_exposure.equity_domicile_coverage_pct}%`,
+                            equityAfter: sim.after?.geographic_exposure?.equity_domicile_coverage_pct == null ? na : `${sim.after.geographic_exposure.equity_domicile_coverage_pct}%`,
+                            etfBefore: sim.before?.geographic_exposure?.etf_underlying_coverage_pct == null ? na : `${sim.before.geographic_exposure.etf_underlying_coverage_pct}%`,
+                            etfAfter: sim.after?.geographic_exposure?.etf_underlying_coverage_pct == null ? na : `${sim.after.geographic_exposure.etf_underlying_coverage_pct}%`,
+                          })}</p>
+                          <p className="text-[9.5px] mt-1" style={{ color: "var(--muted)" }}>{t("etf.compare.portfolio.denominatorNote")}</p>
+                          <p className="text-[10px] mt-2 leading-relaxed" style={{ color: "var(--muted)" }}>{sim.note_es || t("etf.compare.portfolio.readOnly")}</p>
+                        </RaisedTile>;
+                      })}
+                    </div>
+                  )}
+                </GlowCard>
+
+                <GlowCard>
+                  <div className="flex items-center gap-2.5 mb-3">
+                    <IconSquare color={GOLD} size={30}><TrendingUp className="w-3.5 h-3.5" style={{ color: GOLD }} /></IconSquare>
+                    <span className="text-[15px] font-extrabold tracking-tight" style={{ color: "var(--text)" }}>{t("etf.compare.performance.comparableTitle")}</span>
+                  </div>
+                  <p className="text-[11px] mb-3" style={{ color: "var(--sub)" }}>{t("etf.compare.performance.comparableNote")}</p>
+                  <div className="space-y-3">
+                    {([
+                      ["YTD", "ytd_pct", "ytd_start_date", "ytd_end_date"],
+                      [t("etf.detail.performance.oneYear"), "one_year_pct", "one_year_start_date", "one_year_end_date"],
+                      [t("etf.detail.performance.threeYear"), "three_year_pct", "three_year_start_date", "three_year_end_date"],
+                      [t("etf.detail.performance.fiveYear"), "five_year_pct", "five_year_start_date", "five_year_end_date"],
+                      [t("etf.detail.performance.tenYear"), "ten_year_pct", "ten_year_start_date", "ten_year_end_date"],
+                    ] as const).map(([label, key, startKey, endKey]) => {
+                      const values = data.etfs.map((etf) => etf.performance[key]);
+                      const comparison = data.performance_comparisons[key];
+                      return <div key={key} className="rounded-xl p-3" style={{ background: "var(--raised)" }}>
+                        <div className="flex justify-between items-baseline gap-2 mb-2"><b className="text-xs" style={{ color: "var(--text)" }}>{label}</b><span className="text-[10px]" style={{ color: "var(--sub)" }}>{comparison?.comparable && comparison.spread_pct_points != null ? t("etf.compare.performance.range", { spread: comparison.spread_pct_points.toFixed(2), currency: comparison.currency, start: comparison.start_date, end: comparison.end_date }) : t(`etf.compare.performance.reason.${comparison?.reason || "insufficient_history"}`)}</span></div>
+                        <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${data.etfs.length}, minmax(0, 1fr))` }}>
+                          {data.etfs.map((etf, i) => <div key={etf.ticker} className="min-w-0"><p className="text-[10px] font-bold truncate" style={{ color: colorFor(etf.ticker, tickers) }}>{etf.ticker}</p><p className="text-sm font-black" style={{ color: "var(--text)" }}>{fmtPct(values[i], na, 2)}</p><p className="text-[9px] truncate" style={{ color: "var(--muted)" }}>{etf.performance.currency || na} · {etf.performance[startKey] || na} – {etf.performance[endKey] || na}</p></div>)}
+                        </div>
+                      </div>;
+                    })}
+                  </div>
+                </GlowCard>
+
+                <GlowCard>
+                  <div className="flex items-center gap-2.5 mb-3">
+                    <IconSquare color={GOLD} size={30}><AlertTriangle className="w-3.5 h-3.5" style={{ color: GOLD }} /></IconSquare>
+                    <span className="text-[15px] font-extrabold tracking-tight" style={{ color: "var(--text)" }}>{t("etf.compare.risk.title")}</span>
+                  </div>
+                  <p className="text-[11px] mb-3" style={{ color: "var(--sub)" }}>{t("etf.compare.risk.note")}</p>
+                  <div className={`grid grid-cols-1 ${data.etfs.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"} gap-3`}>
+                    {data.etfs.map((etf) => <RaisedTile key={etf.ticker}>
+                      <p className="text-xs font-black mb-2" style={{ color: colorFor(etf.ticker, tickers) }}>{etf.ticker}</p>
+                      {etf.risk?.sufficient_history ? <>
+                        <div className="flex justify-between text-[11px] py-1" style={{ color: "var(--text)" }}><span>{t("etf.detail.risk.volatility")}</span><b>{fmtPct(etf.risk.annualized_volatility_pct, na)} · {etf.risk.currency || na}</b></div>
+                        <div className="flex justify-between text-[11px] py-1" style={{ color: "var(--text)" }}><span>{t("etf.detail.risk.drawdown")}</span><b>{fmtPct(etf.risk.maximum_drawdown_pct, na)} · {etf.risk.currency || na}</b></div>
+                        <p className="text-[9.5px] leading-relaxed mt-2" style={{ color: "var(--sub)" }}>{etf.risk.period_start} – {etf.risk.period_end} · n={etf.risk.observations} · {etf.risk.updated_at ? new Date(etf.risk.updated_at * 1000).toLocaleDateString(locale) : na}</p>
+                      </> : <p className="text-[11px]" style={{ color: "var(--sub)" }}>{t("etf.compare.risk.insufficient")}</p>}
+                    </RaisedTile>)}
                   </div>
                 </GlowCard>
 
@@ -556,6 +700,7 @@ function EtfCompareContent() {
                             <p className="text-lg font-black" style={{ color: (etf.performance.max_pct ?? 0) >= 0 ? "#4CAF50" : "#E05252" }}>
                               {fmtPct(etf.performance.max_pct, na, 2)}
                             </p>
+                            <p className="text-[9px] mt-1" style={{ color: "var(--muted)" }}>{etf.performance.currency || na} · {etf.performance.max_start_date || na} – {etf.performance.max_end_date || na}</p>
                           </RaisedTile>
                         ))}
                       </div>

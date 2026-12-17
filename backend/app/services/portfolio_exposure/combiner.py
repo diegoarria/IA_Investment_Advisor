@@ -76,13 +76,28 @@ def _convert_to_portfolio_currency(shares: float, native_price: float, native_cu
     an unknown quote currency is a verification failure, not a guess."""
     if not native_currency:
         return None, None, "currency_unknown"
-    if native_currency.upper() == (portfolio_currency or "USD").upper():
-        return round(shares * native_price, 2), 1.0, None
-    rate_native_to_usd = _usd_rate(native_currency)
-    rate_portfolio_to_usd = _usd_rate(portfolio_currency)
+    if not portfolio_currency:
+        return None, None, "currency_unknown"
+
+    def _major_currency_and_unit(currency: str) -> tuple[str, float]:
+        # FMP and the LSE may identify sterling pence as GBX or GBp.
+        # Prices in those units must be divided by 100 before valuing in GBP.
+        raw = currency.strip()
+        if raw in {"GBp", "GBX", "GBx", "GBPx"}:
+            return "GBP", 0.01
+        return raw.upper(), 1.0
+
+    native_major, native_unit = _major_currency_and_unit(native_currency)
+    portfolio_major, portfolio_unit = _major_currency_and_unit(portfolio_currency)
+    if native_major == portfolio_major:
+        fx_rate = native_unit / portfolio_unit
+        return round(shares * native_price * fx_rate, 2), round(fx_rate, 6), None
+
+    rate_native_to_usd = _usd_rate(native_major)
+    rate_portfolio_to_usd = _usd_rate(portfolio_major)
     if rate_native_to_usd is None or rate_portfolio_to_usd is None or rate_portfolio_to_usd == 0:
         return None, None, "fx_conversion_failed"
-    fx_rate = rate_native_to_usd / rate_portfolio_to_usd
+    fx_rate = native_unit * rate_native_to_usd / (portfolio_unit * rate_portfolio_to_usd)
     return round(shares * native_price * fx_rate, 2), round(fx_rate, 6), None
 
 
@@ -153,11 +168,12 @@ def value_position(position: dict, portfolio_currency: str) -> dict:
             out["unverifiable_reason"] = "no_price"
             return out
         out["price"] = price
-        # An ETF's NAV currency is a real FMP field and, for the
-        # exchange-traded share class itself, matches its trading
-        # currency — a documented approximation, not a guess from
-        # nothing (see etf/normalize.py's own confirmed field shapes).
-        native_currency = overview["costs"]["nav_currency"]
+        # The symbol-specific profile currency describes the quoted
+        # listing. NAV currency describes the fund and can differ (for
+        # example, a USD-base fund listed in EUR or GBP). Missing quote
+        # currency makes the market value unverifiable; do not fall back
+        # to NAV currency.
+        native_currency = overview.get("identification", {}).get("quote_currency")
         market_value, fx_rate, reason = _convert_to_portfolio_currency(shares, price, native_currency, portfolio_currency)
         out["quote_currency"] = native_currency
         out["fx_rate_applied"] = fx_rate
@@ -412,6 +428,8 @@ def compute_geographic_exposure(valued: list[dict]) -> dict:
         "by_country": by_country,
         "equity_domicile_coverage_pct": round((equity_total_value - equity_unclassified) / equity_total_value * 100, 1) if equity_total_value else None,
         "etf_underlying_coverage_pct": round((etf_total_value - etf_unclassified - etf_non_applicable) / etf_total_value * 100, 1) if etf_total_value else None,
+        "equity_domicile_unclassified_value": round(equity_unclassified, 2),
+        "etf_underlying_unclassified_value": round(etf_unclassified, 2),
         "etf_non_applicable_value": round(etf_non_applicable, 2),
         "note_es": (
             "Las filas marcadas \"equity_domicile\" muestran el país donde cada empresa individual tiene su domicilio fiscal. "
@@ -441,12 +459,29 @@ def compute_full_exposure(valued: list[dict]) -> dict:
     has); callers that need an unmutated original must pass a copy."""
     valuation = compute_valuation_summary(valued)
     compute_weights(valued, valuation["total_value_verified"])
+    sector_exposure = compute_sector_exposure(valued)
+    geographic_exposure = compute_geographic_exposure(valued)
+    no_unverified_positions = valuation["unverifiable_position_count"] == 0
+    # These booleans describe whether an absent category can be interpreted
+    # as a genuine zero for deltas. Coverage percentages alone are rounded
+    # for display and must not drive financial semantics.
+    sector_exposure["comparison_complete"] = (
+        no_unverified_positions and sector_exposure["unclassified_value"] <= 0.01
+    )
+    geographic_exposure["equity_domicile_comparison_complete"] = (
+        no_unverified_positions and geographic_exposure["equity_domicile_unclassified_value"] <= 0.01
+    )
+    geographic_exposure["etf_underlying_comparison_complete"] = (
+        no_unverified_positions
+        and geographic_exposure["etf_underlying_unclassified_value"] <= 0.01
+        and geographic_exposure["etf_non_applicable_value"] <= 0.01
+    )
     return {
         "valuation": valuation,
         "positions": valued,
         "composition": compute_composition(valued, valuation["total_value_verified"]),
-        "sector_exposure": compute_sector_exposure(valued),
-        "geographic_exposure": compute_geographic_exposure(valued),
+        "sector_exposure": sector_exposure,
+        "geographic_exposure": geographic_exposure,
         "concentration": compute_concentration(valued),
     }
 
@@ -576,32 +611,50 @@ def _merge_hypothetical(valued_copy: list[dict], hypothetical: dict) -> list[dic
     return valued_copy
 
 
-def _row_deltas(before_rows: list[dict], after_rows: list[dict], key_fields: tuple[str, ...], pct_field: str = "pct_of_verified_total") -> list[dict]:
+def _row_deltas(
+    before_rows: list[dict],
+    after_rows: list[dict],
+    key_fields: tuple[str, ...],
+    pct_field: str = "pct_of_verified_total",
+    before_complete: bool | dict[str, bool] = False,
+    after_complete: bool | dict[str, bool] = False,
+) -> list[dict]:
     """Percentage-POINT deltas (never a relative/ratio change — Diego,
     2026-11: 'no confundir contribuciones monetarias con cambios en
     participación porcentual') between two sets of exposure rows, matched
-    by `key_fields` (e.g. ("sector",) or ("country", "methodology") so an
-    equity-domicile and an ETF-underlying row for the same country name
-    are never accidentally matched to each other). A row missing on
-    either side is treated as a real 0% there (it's genuinely absent from
-    that state), never skipped — a sector that only appears after the
-    hypothetical investment must show a before_pct of 0.0, not vanish
-    from the comparison."""
+    by `key_fields`. A missing row is 0% only when that entire state's
+    coverage is known complete for the relevant dimension. Otherwise it
+    remains None, and the delta is None. Explicit row values of 0.0 are
+    preserved as known zeros even in partially covered states."""
     def _key(row: dict) -> tuple:
         return tuple(row[f] for f in key_fields)
 
-    before_map = {_key(r): r.get(pct_field) or 0.0 for r in before_rows}
-    after_map = {_key(r): r.get(pct_field) or 0.0 for r in after_rows}
-    keys = sorted(set(before_map) | set(after_map), key=lambda k: abs(after_map.get(k, 0.0) - before_map.get(k, 0.0)), reverse=True)
+    before_map = {_key(r): r.get(pct_field) for r in before_rows}
+    after_map = {_key(r): r.get(pct_field) for r in after_rows}
+
+    def _complete(value: bool | dict[str, bool], key: tuple) -> bool:
+        if isinstance(value, dict):
+            return bool(value.get(str(key[-1]), False))
+        return bool(value)
+
+    keys = set(before_map) | set(after_map)
+
+    def _delta_for_sort(key: tuple) -> float:
+        before_pct = before_map.get(key, 0.0 if _complete(before_complete, key) else None)
+        after_pct = after_map.get(key, 0.0 if _complete(after_complete, key) else None)
+        return abs(after_pct - before_pct) if before_pct is not None and after_pct is not None else -1.0
+
+    keys = sorted(keys, key=_delta_for_sort, reverse=True)
 
     out = []
     for k in keys:
-        before_pct = before_map.get(k, 0.0)
-        after_pct = after_map.get(k, 0.0)
+        before_pct = before_map.get(k, 0.0 if _complete(before_complete, k) else None)
+        after_pct = after_map.get(k, 0.0 if _complete(after_complete, k) else None)
         row = dict(zip(key_fields, k))
-        row["pct_before"] = round(before_pct, 2)
-        row["pct_after"] = round(after_pct, 2)
-        row["delta_pct_points"] = round(after_pct - before_pct, 2)
+        row["pct_before"] = round(before_pct, 2) if before_pct is not None else None
+        row["pct_after"] = round(after_pct, 2) if after_pct is not None else None
+        row["delta_pct_points"] = round(after_pct - before_pct, 2) if before_pct is not None and after_pct is not None else None
+        row["comparable"] = row["delta_pct_points"] is not None
         out.append(row)
     return out
 
@@ -624,12 +677,29 @@ def simulate_addition(valued_real: list[dict], hypothetical: dict) -> dict:
     after_valued = _merge_hypothetical(copy.deepcopy(valued_real), copy.deepcopy(hypothetical))
     after = compute_full_exposure(after_valued)
 
-    sector_deltas = _row_deltas(before["sector_exposure"]["by_sector"], after["sector_exposure"]["by_sector"], ("sector",))
+    sector_deltas = _row_deltas(
+        before["sector_exposure"]["by_sector"], after["sector_exposure"]["by_sector"], ("sector",),
+        before_complete=before["sector_exposure"]["comparison_complete"],
+        after_complete=after["sector_exposure"]["comparison_complete"],
+    )
     # Country rows use their own asset-class-subset percentage (see
     # compute_geographic_exposure's docstring) — NOT pct_of_verified_total,
     # which would silently read the wrong field here (it doesn't exist on
     # these rows) and produce a 0.0 delta for every country, every time.
-    country_deltas = _row_deltas(before["geographic_exposure"]["by_country"], after["geographic_exposure"]["by_country"], ("country", "methodology"), pct_field="pct_of_asset_class_value")
+    geo_before = before["geographic_exposure"]
+    geo_after = after["geographic_exposure"]
+    country_deltas = _row_deltas(
+        geo_before["by_country"], geo_after["by_country"], ("country", "methodology"),
+        pct_field="pct_of_asset_class_value",
+        before_complete={
+            "equity_domicile": geo_before["equity_domicile_comparison_complete"],
+            "etf_underlying": geo_before["etf_underlying_comparison_complete"],
+        },
+        after_complete={
+            "equity_domicile": geo_after["equity_domicile_comparison_complete"],
+            "etf_underlying": geo_after["etf_underlying_comparison_complete"],
+        },
+    )
 
     return {
         "before": before,

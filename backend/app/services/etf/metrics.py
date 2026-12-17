@@ -13,6 +13,7 @@ scope here — that needs /etf/holdings, which Fase 1 does not have access
 to (402 under the current plan).
 """
 from datetime import date, timedelta
+import math
 
 
 def concentration_metrics(weightings: dict) -> dict:
@@ -57,8 +58,8 @@ def cost_tier(expense_ratio_pct: float | None) -> str | None:
     return "alto"
 
 
-def price_returns(price_history: list[dict], requested_from_date: str | None) -> dict:
-    """YTD, 1-year, 5-year, and "max" returns — each a simple, real
+def price_returns(price_history: list[dict], requested_from_date: str | None, currency: str | None = None) -> dict:
+    """YTD, 1/3/5/10-year, and "max" returns — each a simple, real
     (price_now / price_then - 1) * 100, never annualized or CAGR-estimated
     (that would imply a precision the raw close-price series alone doesn't
     honestly support without knowing exact dividend reinvestment timing).
@@ -81,7 +82,14 @@ def price_returns(price_history: list[dict], requested_from_date: str | None) ->
     `price_history` is normalize_price_history's output: newest-first."""
     empty = {
         "ytd_pct": None, "one_year_pct": None, "five_year_pct": None,
-        "max_pct": None, "max_start_date": None, "max_is_full_history": False,
+        "three_year_pct": None, "ten_year_pct": None,
+        "ytd_start_date": None, "ytd_end_date": None,
+        "one_year_start_date": None, "one_year_end_date": None,
+        "three_year_start_date": None, "three_year_end_date": None,
+        "five_year_start_date": None, "five_year_end_date": None,
+        "ten_year_start_date": None, "ten_year_end_date": None,
+        "max_pct": None, "max_start_date": None, "max_end_date": None,
+        "currency": currency, "max_is_full_history": False,
     }
     if not price_history:
         return empty
@@ -92,16 +100,20 @@ def price_returns(price_history: list[dict], requested_from_date: str | None) ->
 
     today = date.today()
 
-    def _return_since(cutoff: date) -> float | None:
+    end_date = price_history[0].get("date")
+
+    def _return_since(cutoff: date) -> tuple[float | None, str | None]:
         cutoff_str = cutoff.isoformat()
         baseline = next((row for row in price_history if row.get("date") and row["date"] <= cutoff_str), None)
         if not baseline or not baseline.get("price"):
-            return None
-        return round((current_price / baseline["price"] - 1) * 100, 2)
+            return None, None
+        return round((current_price / baseline["price"] - 1) * 100, 2), baseline.get("date")
 
-    ytd_pct = _return_since(date(today.year, 1, 1))
-    one_year_pct = _return_since(today - timedelta(days=365))
-    five_year_pct = _return_since(today - timedelta(days=365 * 5))
+    ytd_pct, ytd_start = _return_since(date(today.year, 1, 1))
+    one_year_pct, one_year_start = _return_since(today - timedelta(days=365))
+    three_year_pct, three_year_start = _return_since(today - timedelta(days=365 * 3))
+    five_year_pct, five_year_start = _return_since(today - timedelta(days=365 * 5))
+    ten_year_pct, ten_year_start = _return_since(today - timedelta(days=365 * 10))
 
     oldest = price_history[-1]
     max_pct = None
@@ -119,9 +131,93 @@ def price_returns(price_history: list[dict], requested_from_date: str | None) ->
 
     return {
         "ytd_pct": ytd_pct,
+        "ytd_start_date": ytd_start,
+        "ytd_end_date": end_date if ytd_pct is not None else None,
         "one_year_pct": one_year_pct,
+        "one_year_start_date": one_year_start,
+        "one_year_end_date": end_date if one_year_pct is not None else None,
+        "three_year_pct": three_year_pct,
+        "three_year_start_date": three_year_start,
+        "three_year_end_date": end_date if three_year_pct is not None else None,
         "five_year_pct": five_year_pct,
+        "five_year_start_date": five_year_start,
+        "five_year_end_date": end_date if five_year_pct is not None else None,
+        "ten_year_pct": ten_year_pct,
+        "ten_year_start_date": ten_year_start,
+        "ten_year_end_date": end_date if ten_year_pct is not None else None,
         "max_pct": max_pct,
         "max_start_date": max_start_date,
+        "max_end_date": end_date if max_pct is not None else None,
+        "currency": currency,
         "max_is_full_history": max_is_full_history,
+    }
+
+
+def price_risk_metrics(price_history: list[dict], fetched_at: float | None = None, currency: str | None = None) -> dict:
+    """Price-only annualized volatility and maximum drawdown over a trailing
+    year. Requires at least 200 valid daily closes spanning 300 calendar
+    days. Dividends are excluded because this endpoint supplies closes, not
+    a verified total-return series. The thresholds and methodology are
+    returned with the values so the UI can disclose exactly what it shows."""
+    rows = sorted(
+        (row for row in price_history if row.get("date") and row.get("price") and row["price"] > 0),
+        key=lambda row: row["date"],
+    )
+    empty = {
+        "period_days": 0,
+        "observations": len(rows),
+        "annualized_volatility_pct": None,
+        "maximum_drawdown_pct": None,
+        "methodology": "split-adjusted daily close-to-close returns; sample standard deviation × √252; peak-to-trough drawdown; price-only, dividends excluded",
+        "period_start": None,
+        "period_end": rows[-1]["date"] if rows else None,
+        "updated_at": fetched_at,
+        "currency": currency,
+        "sufficient_history": False,
+    }
+    if len(rows) < 2:
+        return empty
+
+    try:
+        end_date = date.fromisoformat(rows[-1]["date"])
+        cutoff = end_date - timedelta(days=365)
+        window = [row for row in rows if date.fromisoformat(row["date"]) >= cutoff]
+        start_date = date.fromisoformat(window[0]["date"]) if window else end_date
+    except (TypeError, ValueError):
+        return empty
+
+    span_days = (end_date - start_date).days
+    result = {**empty, "period_days": span_days, "observations": len(window),
+              "period_start": start_date.isoformat(), "period_end": end_date.isoformat()}
+    if span_days < 300 or len(window) < 200:
+        return result
+
+    returns = []
+    peak = float(window[0]["price"])
+    max_drawdown = 0.0
+    previous = float(window[0]["price"])
+    previous_date = date.fromisoformat(window[0]["date"])
+    for row in window[1:]:
+        price = float(row["price"])
+        if price <= 0:
+            continue
+        row_date = date.fromisoformat(row["date"])
+        # Weekend/holiday gaps are expected; longer gaps aren't treated as
+        # daily observations because that would overstate daily volatility.
+        if (row_date - previous_date).days <= 4:
+            returns.append(price / previous - 1.0)
+        previous = price
+        previous_date = row_date
+        peak = max(peak, price)
+        max_drawdown = min(max_drawdown, price / peak - 1.0)
+
+    if len(returns) < 199:
+        return result
+    mean = sum(returns) / len(returns)
+    variance = sum((value - mean) ** 2 for value in returns) / (len(returns) - 1)
+    return {
+        **result,
+        "annualized_volatility_pct": round(math.sqrt(variance) * math.sqrt(252) * 100, 2),
+        "maximum_drawdown_pct": round(max_drawdown * 100, 2),
+        "sufficient_history": True,
     }

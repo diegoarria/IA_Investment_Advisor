@@ -19,7 +19,7 @@ def _pos(ticker, shares, avg_price, name=None):
     return {"id": ticker, "ticker": ticker, "shares": shares, "avg_price": avg_price, "name": name}
 
 
-def _etf_overview(price, nav_currency, sectors, sector_coverage, countries, country_coverage, name=None, etf_company=None, holdings_count=None):
+def _etf_overview(price, nav_currency, sectors, sector_coverage, countries, country_coverage, name=None, etf_company=None, holdings_count=None, quote_currency=None):
     return {
         "price": {"current": price},
         "costs": {"nav_currency": nav_currency},
@@ -33,7 +33,8 @@ def _etf_overview(price, nav_currency, sectors, sector_coverage, countries, coun
         # Fase 5D: fund name/issuer -- optional kwargs so every pre-existing
         # call site (none of which cares about identity) keeps working
         # unmodified.
-        "identification": {"name": name, "etf_company": etf_company},
+        "identification": {"name": name, "etf_company": etf_company,
+                            "quote_currency": nav_currency if quote_currency is None else quote_currency},
     }
 
 
@@ -355,6 +356,41 @@ class TestMixedCurrencies:
         assert valued[0]["verifiable"] is False
         assert valued[0]["unverifiable_reason"] == "currency_unknown"
 
+    def test_etf_uses_listing_quote_currency_not_nav_currency(self):
+        positions = [_pos("VWCE.DE", 2, 90.0)]
+        overview = _etf_overview(
+            100.0, "USD", [], True, [], True,
+            quote_currency="EUR",
+        )
+        with patch("app.services.portfolio_exposure.combiner.classify_asset", return_value=ETF), \
+             patch("app.services.etf.service.get_etf_overview", return_value=overview), \
+             patch("app.services.portfolio_exposure.combiner._usd_rate", side_effect=lambda c: {"EUR": 1.1, "USD": 1.0}[c]):
+            agg = combiner.aggregate_and_classify(positions)
+            valued = [combiner.value_position(p, "USD") for p in agg]
+        assert valued[0]["verifiable"] is True
+        assert valued[0]["quote_currency"] == "EUR"
+        assert valued[0]["fx_rate_applied"] == 1.1
+        assert valued[0]["market_value"] == 220.0
+
+    def test_etf_with_nav_currency_but_unknown_listing_currency_is_unverifiable(self):
+        positions = [_pos("INTL", 2, 90.0)]
+        overview = _etf_overview(100.0, "USD", [], True, [], True, quote_currency="")
+        with patch("app.services.portfolio_exposure.combiner.classify_asset", return_value=ETF), \
+             patch("app.services.etf.service.get_etf_overview", return_value=overview):
+            agg = combiner.aggregate_and_classify(positions)
+            valued = [combiner.value_position(p, "USD") for p in agg]
+        assert valued[0]["verifiable"] is False
+        assert valued[0]["unverifiable_reason"] == "currency_unknown"
+        assert valued[0]["market_value"] is None
+
+    def test_pence_quoted_etf_is_converted_to_pounds(self):
+        result = combiner._convert_to_portfolio_currency(3, 250.0, "GBX", "GBP")
+        assert result == (7.5, 0.01, None)
+
+    def test_gbpence_profile_label_is_not_confused_with_gbp(self):
+        result = combiner._convert_to_portfolio_currency(3, 250.0, "GBp", "GBP")
+        assert result == (7.5, 0.01, None)
+
 
 class TestGeographicMethodologySeparation:
     """Part 1.5 / module docstring constraint 4: equity-domicile and
@@ -452,7 +488,64 @@ class TestGeographicMethodologySeparation:
 
         # and no country delta was silently computed against the wrong field
         for d in sim["country_deltas"]:
-            assert "pct_before" in d and "pct_after" in d and d["pct_before"] is not None
+            assert "pct_before" in d and "pct_after" in d
+
+
+class TestCoverageAwareDeltas:
+    def test_missing_before_coverage_does_not_become_zero(self):
+        rows = combiner._row_deltas([], [{"country": "Estados Unidos", "methodology": "etf_underlying", "pct_of_asset_class_value": 100.0}],
+                                    ("country", "methodology"), "pct_of_asset_class_value",
+                                    before_complete={"etf_underlying": False}, after_complete={"etf_underlying": True})
+        assert rows[0]["pct_before"] is None
+        assert rows[0]["pct_after"] == 100.0
+        assert rows[0]["delta_pct_points"] is None
+        assert rows[0]["comparable"] is False
+
+    def test_missing_after_coverage_keeps_known_before_and_hides_delta(self):
+        rows = combiner._row_deltas([{"sector": "Tecnología", "pct_of_verified_total": 40.0}], [], ("sector",),
+                                    before_complete=True, after_complete=False)
+        assert rows[0]["pct_before"] == 40.0
+        assert rows[0]["pct_after"] is None
+        assert rows[0]["delta_pct_points"] is None
+
+    def test_both_complete_allow_a_missing_category_to_be_known_zero(self):
+        rows = combiner._row_deltas([], [{"sector": "Tecnología", "pct_of_verified_total": 25.0}], ("sector",),
+                                    before_complete=True, after_complete=True)
+        assert rows[0]["pct_before"] == 0.0
+        assert rows[0]["pct_after"] == 25.0
+        assert rows[0]["delta_pct_points"] == 25.0
+
+    def test_explicit_zero_remains_known_even_with_partial_coverage(self):
+        rows = combiner._row_deltas([{"sector": "Tecnología", "pct_of_verified_total": 0.0}],
+                                    [{"sector": "Tecnología", "pct_of_verified_total": 12.5}], ("sector",),
+                                    before_complete=False, after_complete=False)
+        assert rows[0]["pct_before"] == 0.0
+        assert rows[0]["delta_pct_points"] == 12.5
+
+    def test_partial_coverage_preserves_present_values_but_not_absent_categories(self):
+        rows = combiner._row_deltas([{"sector": "Salud", "pct_of_verified_total": 20.0}],
+                                    [{"sector": "Tecnología", "pct_of_verified_total": 30.0}], ("sector",),
+                                    before_complete=False, after_complete=False)
+        by_sector = {row["sector"]: row for row in rows}
+        assert by_sector["Salud"]["pct_before"] == 20.0
+        assert by_sector["Salud"]["pct_after"] is None
+        assert by_sector["Tecnología"]["pct_before"] is None
+        assert by_sector["Tecnología"]["pct_after"] == 30.0
+        assert all(row["delta_pct_points"] is None for row in rows)
+
+    def test_country_methods_remain_separate_and_use_their_own_completeness(self):
+        rows = combiner._row_deltas(
+            [{"country": "Estados Unidos", "methodology": "equity_domicile", "pct_of_asset_class_value": 100.0}],
+            [{"country": "Estados Unidos", "methodology": "etf_underlying", "pct_of_asset_class_value": 95.0}],
+            ("country", "methodology"), "pct_of_asset_class_value",
+            before_complete={"equity_domicile": True, "etf_underlying": False},
+            after_complete={"equity_domicile": True, "etf_underlying": True},
+        )
+        by_method = {row["methodology"]: row for row in rows}
+        assert by_method["equity_domicile"]["pct_after"] == 0.0
+        assert by_method["equity_domicile"]["delta_pct_points"] == -100.0
+        assert by_method["etf_underlying"]["pct_before"] is None
+        assert by_method["etf_underlying"]["delta_pct_points"] is None
 
 
 class TestSinglePositionConcentration:

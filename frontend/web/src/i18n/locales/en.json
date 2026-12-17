@@ -5399,12 +5399,20 @@
         "currentPrice": "Current price",
         "ytd": "YTD",
         "oneYear": "1 year",
+        "threeYear": "3 years",
         "fiveYear": "5 years",
+        "tenYear": "10 years",
         "maxFullHistory": "Return since inception",
         "maxCapped": "Return over {{years}} years",
         "priceOnlyDisclaimer": "These are price-only changes — they don't include any dividends the fund paid out in each period. Real total return would differ.",
         "recentDividends": "Recent dividends",
         "currentYield": " · current yield {{pct}}"
+      },
+      "risk": {
+        "title": "Observed risk over the latest year",
+        "volatility": "Annualized volatility (price)",
+        "drawdown": "Observed maximum drawdown",
+        "method": "Split-adjusted daily closes in {{currency}} from {{start}} to {{end}} ({{observations}} closes). Volatility: sample standard deviation × √252; drawdown: peak to trough. Price-only, dividends excluded. Updated {{updated}}."
       },
       "risks": {
         "title": "Risks to consider",
@@ -5523,10 +5531,47 @@
         "empty": "There's no geographic data available to compare."
       },
       "costsAndPositions": {
-        "title": "Costs and positions"
+        "title": "Costs and positions",
+        "incomplete": "Annual fees are missing for at least one fund, so no estimated difference is calculated.",
+        "spread": "Difference between the highest and lowest expense ratio: {{percentagePoints}} percentage points, equal to {{currency}} {{amount}} per year for every 10,000 invested. This is a proportional example and excludes broker costs."
       },
       "performance": {
-        "title": "Historical performance"
+        "title": "Historical performance",
+        "comparableTitle": "Performance over common periods",
+        "comparableNote": "These are price changes, not total returns; dividends are excluded. A spread appears only when every fund has the same currency and exact effective dates.",
+        "notComparable": "Comparable data is unavailable for every fund",
+        "range": "Spread: {{spread}} pp · {{currency}} · {{start}} to {{end}}",
+        "reason": {
+          "insufficient_history": "Not enough history for every fund",
+          "currency_unknown": "Quoted currency is unknown",
+          "currency_mismatch": "Currencies differ; returns shown separately",
+          "dates_unknown": "Effective dates are incomplete",
+          "dates_mismatch": "Dates differ; returns shown separately"
+        }
+      },
+      "risk": {
+        "title": "Observed risk",
+        "note": "Annualized volatility and maximum drawdown over the latest available year. Calculated from split-adjusted daily prices; these don't predict future risk and exclude dividends.",
+        "insufficient": "There isn't enough history to calculate these measures reliably."
+      },
+      "annualCostExample": "Approx. annual cost on {{amount}}",
+      "portfolio": {
+        "title": "How could this change my portfolio?",
+        "description": "Simulate the same hypothetical contribution to each ETF in the active portfolio ({{portfolio}}), in {{currency}}. Only verified sector and country exposures are used.",
+        "amount": "Contribution",
+        "run": "Simulate each ETF",
+        "loading": "Calculating…",
+        "partialError": "We couldn't calculate a simulation for: {{tickers}}. Other results are shown.",
+        "unavailable": "We couldn't calculate a simulation for this ticker.",
+        "deltas": "Largest changes in exposure (percentage points)",
+        "coverage": "Coverage before → after: sectors {{sectorBefore}} → {{sectorAfter}} · company domicile {{equityBefore}} → {{equityAfter}} · ETF underlying countries {{etfBefore}} → {{etfAfter}}.",
+        "beforeAfter": "Before {{before}} · after {{after}}",
+        "deltaUnavailable": "Change unavailable",
+        "denominatorNote": "Sectors use total verified value. Each geographic method uses its own subtotal (equities or ETFs); these are not combined portfolio percentages.",
+        "underlyingCountry": "ETF underlying country exposure",
+        "equityDomicile": "Company domicile",
+        "noExposure": "There are no verified exposure rows to show with these data.",
+        "readOnly": "Educational simulation; it does not change your portfolio or place trades."
       },
       "understand": {
         "title": "What you should understand about this comparison",

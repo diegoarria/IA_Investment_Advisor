@@ -137,7 +137,7 @@ class TestOwnership:
                 "country_weightings": [{"name": "Estados Unidos", "weight_pct": 99.0}],
                 "country_weight_sum_in_expected_range": True,
             },
-    "identification": {"name": None, "etf_company": None},
+    "identification": {"name": None, "etf_company": None, "quote_currency": "USD"},
         }
         with patch("app.services.portfolio_exposure.combiner.classify_asset", return_value=ETF), \
              patch("app.services.etf.service.get_etf_overview", return_value=overview):
@@ -178,7 +178,7 @@ class TestNeverWrites:
                 "country_weightings": [{"name": "Estados Unidos", "weight_pct": 99.0}],
                 "country_weight_sum_in_expected_range": True,
             },
-    "identification": {"name": None, "etf_company": None},
+    "identification": {"name": None, "etf_company": None, "quote_currency": "USD"},
         }
         with patch("app.services.portfolio_exposure.combiner.classify_asset", return_value=ETF), \
              patch("app.services.etf.service.get_etf_overview", return_value=overview):
@@ -219,7 +219,7 @@ class TestSimulateOwnership:
                 "country_weightings": [{"name": "Estados Unidos", "weight_pct": 99.0}],
                 "country_weight_sum_in_expected_range": True,
             },
-    "identification": {"name": None, "etf_company": None},
+    "identification": {"name": None, "etf_company": None, "quote_currency": "USD"},
         }
         with patch("app.services.portfolio_exposure.combiner.classify_asset", return_value=ETF), \
              patch("app.services.etf.service.get_etf_overview", return_value=overview):
@@ -237,7 +237,7 @@ class TestSimulateOwnership:
                 "country_weightings": [{"name": "Estados Unidos", "weight_pct": 99.0}],
                 "country_weight_sum_in_expected_range": True,
             },
-    "identification": {"name": None, "etf_company": None},
+    "identification": {"name": None, "etf_company": None, "quote_currency": "USD"},
         }
         with patch("app.services.portfolio_exposure.combiner.classify_asset", return_value=ETF), \
              patch("app.services.etf.service.get_etf_overview", return_value=overview):
@@ -269,7 +269,7 @@ class TestConcurrencyAndProviderFailures:
                     "country_weightings": [{"name": "Estados Unidos", "weight_pct": 99.0}],
                     "country_weight_sum_in_expected_range": True,
                 },
-    "identification": {"name": None, "etf_company": None},
+    "identification": {"name": None, "etf_company": None, "quote_currency": "USD"},
             }
 
         def slow_quote_price(ticker):
@@ -340,7 +340,7 @@ class TestConcurrencyAndProviderFailures:
                 "country_weightings": [{"name": "Estados Unidos", "weight_pct": 99.0}],
                 "country_weight_sum_in_expected_range": True,
             },
-    "identification": {"name": None, "etf_company": None},
+    "identification": {"name": None, "etf_company": None, "quote_currency": "USD"},
         }
         with patch("app.services.portfolio_exposure.combiner.classify_asset", return_value=ETF), \
              patch("app.services.etf.service.get_etf_overview", return_value=overview):
