@@ -3576,6 +3576,22 @@ _QUICK_ANALYSIS_POPULAR_TICKERS = [
 ]
 
 
+def _market_currently_open_et() -> bool:
+    """Intraday check (9:30am-4:00pm ET, Mon-Fri) — distinct from
+    _is_market_open_today/_is_market_holiday_today, which only check
+    whether TODAY is a trading day at all, not the current clock time.
+    Used to keep the two prewarm jobs below from running (and starving
+    the scheduler for 10+ minutes, see their 2026-12-17 comments) during
+    actual market hours, when real-time price alerts matter far more than
+    a cache refresh for the free quick-analysis screen."""
+    now_et = datetime.now(pytz.timezone("America/New_York"))
+    if now_et.weekday() >= 5:
+        return False
+    open_t  = now_et.replace(hour=9, minute=30, second=0, microsecond=0)
+    close_t = now_et.replace(hour=16, minute=0, second=0, microsecond=0)
+    return open_t <= now_et <= close_t
+
+
 async def _cache_get_resilient(cache_get_fn, key: str):
     """Real bug fixed 2026-09-11: these prewarm jobs fire immediately on
     every worker.py restart (next_run_time=now, by design — so a fresh
@@ -3632,6 +3648,21 @@ async def job_prewarm_quick_analysis_default():
     if _is_market_holiday_today():
         logger.info("job_prewarm_quick_analysis_default skipped: market holiday")
         return
+    if _market_currently_open_et():
+        # 2026-12-17: this job fires immediately on every worker restart
+        # (next_run_time=now, by design — see _cache_get_resilient's
+        # docstring). Its 40 sequential awaited calls (20 tickers x 2 langs,
+        # each up to ~20s) ran for 10+ minutes straight after a restart
+        # during market hours and starved job_portfolio_alerts/
+        # job_target_price_alerts of their own 5-min scheduler ticks the
+        # whole time (confirmed live: zero price-mover pushes sent for that
+        # whole window) — those jobs' misfire_grace_time=1 means a missed
+        # tick is gone for good, not caught up later. During market hours,
+        # real user traffic already keeps this cache warm organically, so
+        # skipping here trades a theoretical rare cold-cache miss for
+        # never again blocking live price alerts.
+        logger.info("job_prewarm_quick_analysis_default skipped: market currently open (real traffic keeps cache warm; avoids starving price-alert jobs)")
+        return
 
     for ticker in _QUICK_ANALYSIS_POPULAR_TICKERS:
         for lang in ("es", "en"):
@@ -3665,6 +3696,13 @@ async def job_prewarm_company_diagnostic_popular():
 
     if _is_market_holiday_today():
         logger.info("job_prewarm_company_diagnostic_popular skipped: market holiday")
+        return
+    if _market_currently_open_et():
+        # Same reasoning/incident as job_prewarm_quick_analysis_default's
+        # 2026-12-17 comment above — this job is the other half of that
+        # same restart-triggered storm (it starts 5 min after restart,
+        # right as the first one is often still running).
+        logger.info("job_prewarm_company_diagnostic_popular skipped: market currently open (real traffic keeps cache warm; avoids starving price-alert jobs)")
         return
 
     for ticker in _QUICK_ANALYSIS_POPULAR_TICKERS:
