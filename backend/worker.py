@@ -2652,9 +2652,16 @@ def _fetch_intraday_prices(tickers_list: list[str]) -> dict[str, dict]:
     Shared by job_portfolio_alerts and job_target_price_alerts — both need
     the same production-safe price source (plain yfinance silently returns
     nothing from Railway's cloud IP, see the now-deleted check_custom_price_
-    alerts, which used it and never actually fired a single alert)."""
+    alerts, which used it and never actually fired a single alert).
+
+    Fetches concurrently (thread pool), not one ticker at a time — 2026-12-17:
+    a serial loop over a real production universe (~100 tickers, up to 2x5s
+    each) blew past the 90s cap just added around this call, so the job gave
+    up and sent ZERO price-mover pushes instead of just running a bit slow.
+    Concurrency turns that into one wall-clock pass instead of N sequential
+    ones."""
     import requests
-    import time
+    from concurrent.futures import ThreadPoolExecutor, as_completed
 
     result: dict[str, dict] = {}
     tickers_clean = list(set(tickers_list))
@@ -2670,14 +2677,14 @@ def _fetch_intraday_prices(tickers_list: list[str]) -> dict[str, dict]:
         "Accept-Language": "en-US,en;q=0.9",
     }
 
-    for sym in tickers_clean:
+    def _fetch_one(sym: str) -> tuple[str, dict | None]:
         for assetclass in ("stocks", "etf"):
             try:
                 r = requests.get(
                     f"https://api.nasdaq.com/api/quote/{sym}/info",
                     params={"assetclass": assetclass},
                     headers=HEADERS,
-                    timeout=8,
+                    timeout=5,
                 )
                 if r.status_code != 200:
                     continue
@@ -2686,24 +2693,32 @@ def _fetch_intraday_prices(tickers_list: list[str]) -> dict[str, dict]:
                 net  = float(d["netChange"].replace("+", "").replace(",", ""))
                 prev = curr - net
                 if curr > 0 and prev > 0:
-                    result[sym] = {"curr": curr, "prev": prev}
-                break  # got data — stop trying asset classes
+                    return sym, {"curr": curr, "prev": prev}
             except Exception:
                 pass
-        time.sleep(0.15)  # respectful rate limit
+        return sym, None
 
-    # Finnhub fallback for tickers Nasdaq API missed (e.g. BRK-B, ETFs)
+    with ThreadPoolExecutor(max_workers=40) as pool:
+        for sym, data in pool.map(_fetch_one, tickers_clean):
+            if data:
+                result[sym] = data
+
+    # Finnhub fallback for tickers Nasdaq API missed (e.g. BRK-B, ETFs) — also
+    # concurrent, for the same reason as the Nasdaq pass above.
     missing = [t for t in tickers_clean if t not in result]
     if missing:
         try:
             from app.core.finnhub import fh_quote as _fh_q
-            for t in missing:
-                try:
-                    q = _fh_q(t)
-                    if q and q.get("price") and q.get("prev_close"):
-                        result[t] = {"prev": q["prev_close"], "curr": q["price"]}
-                except Exception:
-                    pass
+            with ThreadPoolExecutor(max_workers=10) as pool:
+                futures = {pool.submit(_fh_q, t): t for t in missing}
+                for fut in as_completed(futures):
+                    t = futures[fut]
+                    try:
+                        q = fut.result()
+                        if q and q.get("price") and q.get("prev_close"):
+                            result[t] = {"prev": q["prev_close"], "curr": q["price"]}
+                    except Exception:
+                        pass
         except Exception as e:
             logger.warning("Finnhub fallback: %s", e)
 
@@ -2847,10 +2862,10 @@ async def _job_portfolio_alerts_impl():
         try:
             prices = await asyncio.wait_for(
                 asyncio.to_thread(_fetch_intraday_prices, list(all_tickers)),
-                timeout=90.0,
+                timeout=120.0,
             )
         except asyncio.TimeoutError:
-            logger.error("Portfolio alerts: price fetch TIMED OUT after 90s (%d tickers) — skipping this run", len(all_tickers))
+            logger.error("Portfolio alerts: price fetch TIMED OUT after 120s (%d tickers) — skipping this run", len(all_tickers))
             return
         logger.info("Portfolio alerts: fetched %d/%d tickers", len(prices), len(all_tickers))
         if not prices:
@@ -3064,8 +3079,18 @@ async def _job_portfolio_alerts_impl():
 
 
 async def job_target_price_alerts():
-    """Every 5 min weekday market hours (same cadence as job_portfolio_alerts)
-    — checks every un-triggered price_alerts row ("Mi Precio Objetivo", stock
+    """Every 5 min weekday market hours. Thin wrapper, same reasoning as
+    job_portfolio_alerts: an overall timeout here as a last-resort guard so a
+    hang anywhere inside can't block every subsequent scheduled run forever
+    (scheduler allows only 1 running instance of this job at a time)."""
+    try:
+        await asyncio.wait_for(_job_target_price_alerts_impl(), timeout=240.0)
+    except asyncio.TimeoutError:
+        logger.error("job_target_price_alerts: TIMED OUT after 240s overall — aborting so the next scheduled run isn't blocked")
+
+
+async def _job_target_price_alerts_impl():
+    """Checks every un-triggered price_alerts row ("Mi Precio Objetivo", stock
     detail screen) against the live price and pushes when the price enters
     the user's saved target (single price or range).
 
@@ -3104,10 +3129,10 @@ async def job_target_price_alerts():
         try:
             prices = await asyncio.wait_for(
                 asyncio.to_thread(_fetch_intraday_prices, list(all_tickers)),
-                timeout=90.0,
+                timeout=120.0,
             )
         except asyncio.TimeoutError:
-            logger.error("job_target_price_alerts: price fetch TIMED OUT after 90s (%d tickers) — skipping this run", len(all_tickers))
+            logger.error("job_target_price_alerts: price fetch TIMED OUT after 120s (%d tickers) — skipping this run", len(all_tickers))
             return
         if not prices:
             logger.warning("job_target_price_alerts: price fetch returned empty")
