@@ -2904,51 +2904,67 @@ async def _job_portfolio_alerts_impl():
         ticker_why_en:  dict[str, str] = {}
         ticker_title:   dict[str, str] = {}
         today_et = _today_et()
-        for ticker, pct in movers.items():
-            ticker_title[ticker] = await asyncio.to_thread(_company_name, ticker)
 
+        ticker_title_list = await asyncio.gather(
+            *(asyncio.to_thread(_company_name, t) for t in movers)
+        )
+        ticker_title = dict(zip(movers.keys(), ticker_title_list))
+
+        # 2026-12-17, Diego ("NO PUEDEN FALLAR"): this used to run one ticker
+        # at a time — each uncached ticker costs a real Perplexity search +
+        # Claude call (~6-7s), so a busy day with 30 movers took 3-4+ minutes
+        # sequentially and blew through job_portfolio_alerts' overall 240s
+        # timeout before ever reaching the per-user push loop below, losing
+        # every push for that run. Bounded concurrency (6 at a time) keeps
+        # per-ticker Perplexity/Claude load sane while cutting wall-clock
+        # time roughly 6x.
+        why_semaphore = asyncio.Semaphore(6)
+
+        async def _resolve_why(ticker: str, pct: float) -> None:
             cache_key = f"price_why:{ticker}:{today_et}"
             cached = cache_get(cache_key)
             if cached:
                 ticker_why[ticker] = cached["why"]
                 if cached.get("why_en"):
                     ticker_why_en[ticker] = cached["why_en"]
-            else:
+                return
+            async with why_semaphore:
                 price = prices[ticker]["curr"]
                 why = (await get_price_alert_why_with_diagnostics(ticker, pct, price))["why"]
-                if why == WHY_CALL_FAILED:
-                    # Diego, 2026-10-26: confirmed live — a transient Claude
-                    # failure (bad/rotating API key, timeout) used to be
-                    # written to the 12h cache below as if it were a
-                    # confirmed "no catalyst" finding, so one bad run
-                    # poisoned every ticker it touched for the rest of the
-                    # trading day. This run's users still get the graceful
-                    # "no clear catalyst" copy (better than a raw error
-                    # sentinel in a push), but NOTHING is cached, so the
-                    # very next run (5 min later) tries again fresh instead
-                    # of being stuck on the failure for 12h.
-                    logger.warning("Portfolio alerts: WHY call failed for %s — sending generic copy this run, NOT caching so the next run retries", ticker)
-                    from app.services.system_health import log_system_event
-                    log_system_event("price_alert_why_failed", f"{ticker} ({pct:+.2f}%)")
-                    ticker_why[ticker] = NO_CATALYST
-                    continue
-                ticker_why[ticker] = why
-                why_en = None
-                if why == NO_CATALYST:
-                    logger.info("Portfolio alerts: no catalyst for %s — premium users will not receive this", ticker)
-                else:
-                    why_en = await translate_why_to_english(why)
-                    ticker_why_en[ticker] = why_en
-                # TTL well past market close but short of the next trading day, so a
-                # stale answer never survives to bias tomorrow's re-generation.
-                cache_set(cache_key, {"why": why, "why_en": why_en, "pct": pct}, ttl=12 * 3600)
-                await asyncio.sleep(0.05)
+            if why == WHY_CALL_FAILED:
+                # Diego, 2026-10-26: confirmed live — a transient Claude
+                # failure (bad/rotating API key, timeout) used to be
+                # written to the 12h cache below as if it were a
+                # confirmed "no catalyst" finding, so one bad run
+                # poisoned every ticker it touched for the rest of the
+                # trading day. This run's users still get the graceful
+                # "no clear catalyst" copy (better than a raw error
+                # sentinel in a push), but NOTHING is cached, so the
+                # very next run (5 min later) tries again fresh instead
+                # of being stuck on the failure for 12h.
+                logger.warning("Portfolio alerts: WHY call failed for %s — sending generic copy this run, NOT caching so the next run retries", ticker)
+                from app.services.system_health import log_system_event
+                log_system_event("price_alert_why_failed", f"{ticker} ({pct:+.2f}%)")
+                ticker_why[ticker] = NO_CATALYST
+                return
+            ticker_why[ticker] = why
+            why_en = None
+            if why == NO_CATALYST:
+                logger.info("Portfolio alerts: no catalyst for %s — premium users will not receive this", ticker)
+            else:
+                why_en = await translate_why_to_english(why)
+                ticker_why_en[ticker] = why_en
+            # TTL well past market close but short of the next trading day, so a
+            # stale answer never survives to bias tomorrow's re-generation.
+            cache_set(cache_key, {"why": why, "why_en": why_en, "pct": pct}, ttl=12 * 3600)
             # 2026-10-21, Diego: removed the separate "does this threaten
             # your thesis" fundamentals verdict (margins/ROIC/FCF judgment)
             # that used to be appended here — he wants only the real reason
             # for the move, nothing else. See price_alert_service.py's
             # generate_price_alert_why docstring/prompt, now allowed a
             # fuller ~140-char reason instead of squeezing room for both.
+
+        await asyncio.gather(*(_resolve_why(t, pct) for t, pct in movers.items()))
 
         # 6. Batch-fetch user profiles (name + tier + trial + language) once
         all_uids  = list(user_tickers.keys())
