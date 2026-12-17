@@ -2711,8 +2711,20 @@ def _fetch_intraday_prices(tickers_list: list[str]) -> dict[str, dict]:
 
 
 async def job_portfolio_alerts():
-    """Every 30 min weekday market hours — push price movers (≥2%) for portfolio + watchlist.
-    All users (no premium gate). Batch-fetches all tickers once, fans out per user.
+    """Every 5 min weekday market hours — push price movers (≥2%) for portfolio + watchlist.
+    Thin wrapper: the real logic is _job_portfolio_alerts_impl, bounded by an
+    overall timeout here as a last-resort guard — see its 2026-12-17 comment.
+    Without this, a hang anywhere inside (even one already individually
+    timed-out, like the price fetch) blocks every subsequent scheduled run
+    forever, since the scheduler only allows 1 running instance at a time."""
+    try:
+        await asyncio.wait_for(_job_portfolio_alerts_impl(), timeout=240.0)
+    except asyncio.TimeoutError:
+        logger.error("job_portfolio_alerts: TIMED OUT after 240s overall — aborting so the next scheduled run isn't blocked")
+
+
+async def _job_portfolio_alerts_impl():
+    """All users (no premium gate). Batch-fetches all tickers once, fans out per user.
     Each ticker deduplicates per-user per-day via dedup key price_mover_{ticker}.
     Never groups multiple tickers into one notification — each mover is its
     own push, enqueued (not sent immediately) so that a user with several
@@ -2825,8 +2837,21 @@ async def job_portfolio_alerts():
             return
 
         # 3. Fetch intraday prices via the shared Nasdaq/Finnhub helper (see
-        #    _fetch_intraday_prices above job_portfolio_alerts).
-        prices = await asyncio.to_thread(_fetch_intraday_prices, list(all_tickers))
+        #    _fetch_intraday_prices above job_portfolio_alerts). This loop is
+        #    sequential and per-ticker (8s timeout x 2 asset classes each) with
+        #    no bound of its own, so a day with many slow/uncovered tickers can
+        #    take tens of minutes — capped here so this job always finishes (or
+        #    bails) well inside its own 5-min scheduling cadence, instead of
+        #    hanging and blocking every subsequent run (2026-12-17 incident:
+        #    stuck since 9:30am ET, skipped every run after).
+        try:
+            prices = await asyncio.wait_for(
+                asyncio.to_thread(_fetch_intraday_prices, list(all_tickers)),
+                timeout=90.0,
+            )
+        except asyncio.TimeoutError:
+            logger.error("Portfolio alerts: price fetch TIMED OUT after 90s (%d tickers) — skipping this run", len(all_tickers))
+            return
         logger.info("Portfolio alerts: fetched %d/%d tickers", len(prices), len(all_tickers))
         if not prices:
             logger.warning("Portfolio alerts: price fetch returned empty")
@@ -3075,7 +3100,15 @@ async def job_target_price_alerts():
             return
 
         all_tickers = {a["ticker"] for a in alerts}
-        prices = await asyncio.to_thread(_fetch_intraday_prices, list(all_tickers))
+        # Same hang risk/cap as job_portfolio_alerts above — see its comment.
+        try:
+            prices = await asyncio.wait_for(
+                asyncio.to_thread(_fetch_intraday_prices, list(all_tickers)),
+                timeout=90.0,
+            )
+        except asyncio.TimeoutError:
+            logger.error("job_target_price_alerts: price fetch TIMED OUT after 90s (%d tickers) — skipping this run", len(all_tickers))
+            return
         if not prices:
             logger.warning("job_target_price_alerts: price fetch returned empty")
             return
