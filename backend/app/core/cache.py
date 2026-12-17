@@ -54,11 +54,15 @@ def _get_redis():
         # cache even though Redis itself was about to be perfectly fine —
         # see undervalued_screener_service.refresh_if_empty_on_startup's
         # 2026-12-17 comment for the expensive full-universe-refresh this
-        # caused. 3 quick attempts, well under a second apart, survive that
-        # startup race without weakening the 60s breaker for a genuinely
-        # sustained outage (still only one attempt once the lockout is set).
+        # caused. 2026-12-17, confirmed live AGAIN: 3 attempts 0.4s apart
+        # (under 2s total) still wasn't enough — the DNS name was still
+        # "not known" 3.4s after boot. 8 attempts 1s apart (up to ~8s
+        # total, only on this very first call, only while genuinely
+        # unresolvable) survives a slower cold-start DNS propagation
+        # without weakening the 60s breaker for a real sustained outage
+        # (still only one attempt once the lockout is set).
         last_exc: Exception | None = None
-        for attempt in range(3):
+        for attempt in range(8):
             try:
                 pool = redis_lib.BlockingConnectionPool.from_url(
                     settings.redis_url,
@@ -74,8 +78,8 @@ def _get_redis():
             except Exception as e:
                 last_exc = e
                 _redis = None
-                if attempt < 2:
-                    time.sleep(0.4)
+                if attempt < 7:
+                    time.sleep(1.0)
         raise last_exc
     except Exception as e:
         logger.warning("Redis unavailable (%s), using in-memory cache (retrying in %ds)", e, _REDIS_RETRY_SECONDS)
