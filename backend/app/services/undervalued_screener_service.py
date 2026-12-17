@@ -35,6 +35,22 @@ from app.core.cache import cache_set, cache_get_with_ts, cache_get, cache_delete
 
 logger = logging.getLogger(__name__)
 
+
+def _market_currently_open_et() -> bool:
+    """Intraday check (9:30am-4:00pm ET, Mon-Fri) — duplicated from
+    worker.py's own helper of the same name (not imported, to avoid a
+    circular import: worker.py already imports from this module) so
+    refresh_if_empty_on_startup can avoid colliding with time-sensitive
+    price alerts. See that function's 2026-12-17 comment."""
+    import pytz
+    from datetime import datetime
+    now_et = datetime.now(pytz.timezone("America/New_York"))
+    if now_et.weekday() >= 5:
+        return False
+    open_t  = now_et.replace(hour=9, minute=30, second=0, microsecond=0)
+    close_t = now_et.replace(hour=16, minute=0, second=0, microsecond=0)
+    return open_t <= now_et <= close_t
+
 # v8 — bumped for methodology audit round 5 — mandatory per-share Fair
 # Value Engine (see /Users/diegoarria/.claude/plans/cosmic-munching-
 # crown.md): GQV's growth-evidence hierarchy now has a new top-priority
@@ -1099,8 +1115,32 @@ async def refresh_if_empty_on_startup() -> None:
     window on purpose: by construction, whatever the real DNS delay was,
     it's long over after a full 60s, and the NEXT cache call (this one)
     gets a clean, fresh attempt instead of inheriting someone else's
-    retry-at timer."""
+    retry-at timer.
+
+    2026-12-17, round 3 — real finding: this worker's REDIS_URL points at
+    redis.railway.internal, but `railway service redis` in this exact
+    project returns "Service not found" — there is no Redis instance
+    actually running in this project at all. The hostname will NEVER
+    resolve here, on any boot, no matter how long this waits (confirmed:
+    still failing a full 73s after boot). So Redis is down for this
+    worker's entire lifetime, every single restart, not just a brief
+    startup race — every restart was paying for the full-universe
+    refresh below, 100% of the time. That's a Railway project
+    configuration gap (wrong/copied REDIS_URL, or no Redis attached to
+    this project) for a human to fix, not something a longer retry can
+    paper over. Until that's fixed, the one guard that actually matters
+    is market hours: never let this expensive full refresh collide with
+    time-sensitive price alerts, regardless of why the cache looks
+    empty."""
+    if _market_currently_open_et():
+        logger.info("undervalued_screener_service: startup refresh skipped — market currently open (see this function's 2026-12-17 round-3 comment: Redis isn't reachable from this project at all, so this would otherwise run the full-universe refresh on every restart)")
+        return
     await asyncio.sleep(65.0)
+    if _market_currently_open_et():
+        # Market opened during the 65s wait above — re-check before paying
+        # for the actual refresh below.
+        logger.info("undervalued_screener_service: startup refresh skipped post-wait — market opened while waiting")
+        return
 
     async def _ts_resilient(key: str) -> float:
         _, ts = cache_get_with_ts(key)
