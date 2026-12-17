@@ -1083,12 +1083,30 @@ async def refresh_if_empty_on_startup() -> None:
     peer-comparable enrichment) on EVERY restart — not just the rare
     genuinely-empty case this function was designed for. One retry after a
     short pause survives that one-off hiccup, same fix as
-    _cache_get_resilient, applied here too."""
+    _cache_get_resilient, applied here too.
+
+    2026-12-17, round 2: a 1.5s retry (and even an 8s one, directly inside
+    _get_redis's own first-connect attempt) still wasn't long enough —
+    confirmed live, twice, Redis's private DNS name took longer than that
+    to resolve after a cold worker boot. Worse: _get_redis() sets a 60s
+    process-wide lockout on ANY first failure, however it happens to be
+    triggered (not necessarily by this function — whichever cache call
+    anywhere in startup happens to go first) — so a short wait here can
+    land right in the middle of someone ELSE's lockout window and get
+    skipped without even trying. This call is already a detached
+    asyncio.create_task from main() (never awaited, blocks nothing else
+    at startup), so there's no cost to waiting out that whole lockout
+    window on purpose: by construction, whatever the real DNS delay was,
+    it's long over after a full 60s, and the NEXT cache call (this one)
+    gets a clean, fresh attempt instead of inheriting someone else's
+    retry-at timer."""
+    await asyncio.sleep(65.0)
+
     async def _ts_resilient(key: str) -> float:
         _, ts = cache_get_with_ts(key)
         if ts:
             return ts
-        await asyncio.sleep(1.5)
+        await asyncio.sleep(3.0)
         _, ts = cache_get_with_ts(key)
         return ts
 

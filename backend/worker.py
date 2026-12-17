@@ -3584,6 +3584,7 @@ def _market_currently_open_et() -> bool:
     the scheduler for 10+ minutes, see their 2026-12-17 comments) during
     actual market hours, when real-time price alerts matter far more than
     a cache refresh for the free quick-analysis screen."""
+    import pytz
     now_et = datetime.now(pytz.timezone("America/New_York"))
     if now_et.weekday() >= 5:
         return False
