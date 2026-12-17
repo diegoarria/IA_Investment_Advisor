@@ -26,6 +26,7 @@ a flushed cache, or a missed weekly run should never show a blank screen):
 
 from __future__ import annotations
 
+import asyncio
 import copy
 import logging
 from typing import Optional
@@ -1068,12 +1069,34 @@ async def refresh_if_empty_on_startup() -> None:
     the ad-hoc /admin/refresh-undervalued-screener endpoint being fragile
     under Railway's own constraints (see the 2026-09-08 incident) —
     restarting the worker service is a simpler, more robust way to force
-    a real refresh than that HTTP trigger."""
-    _, screener_ts = cache_get_with_ts(CACHE_KEY)
-    _, roster_ts = cache_get_with_ts(FULL_ROSTER_CACHE_KEY)
+    a real refresh than that HTTP trigger.
+
+    2026-12-17: confirmed live as the real cause of a much bigger incident
+    than any of the above — cache_get_with_ts silently treats ANY Redis
+    exception as "empty, timestamp 0" (same fallback cache_get has, see
+    _cache_get_resilient's 2026-09-11 comment elsewhere in this codebase),
+    and Redis is routinely still not reachable in the first moment or two
+    right after a fresh worker process boots ("Redis unavailable...
+    retrying in 60s", observed on every restart today). That made a
+    perfectly warm cache look cold on startup, which fired the FULL
+    AI-heavy refresh across the whole ~900-ticker UNIVERSE (each with
+    peer-comparable enrichment) on EVERY restart — not just the rare
+    genuinely-empty case this function was designed for. One retry after a
+    short pause survives that one-off hiccup, same fix as
+    _cache_get_resilient, applied here too."""
+    async def _ts_resilient(key: str) -> float:
+        _, ts = cache_get_with_ts(key)
+        if ts:
+            return ts
+        await asyncio.sleep(1.5)
+        _, ts = cache_get_with_ts(key)
+        return ts
+
+    screener_ts = await _ts_resilient(CACHE_KEY)
+    roster_ts = await _ts_resilient(FULL_ROSTER_CACHE_KEY)
     if screener_ts and roster_ts:
         from app.services.valuation_backtest_service import CACHE_KEY as _BACKTEST_CACHE_KEY, refresh_valuation_backtest
-        _, backtest_ts = cache_get_with_ts(_BACKTEST_CACHE_KEY)
+        backtest_ts = await _ts_resilient(_BACKTEST_CACHE_KEY)
         if backtest_ts:
             return
         logger.info("undervalued_screener_service: backtest cache empty at worker startup, repairing (no AI spend)")
