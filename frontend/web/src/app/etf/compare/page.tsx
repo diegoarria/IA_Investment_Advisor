@@ -236,6 +236,11 @@ function EtfSummaryCard({ etf, tickers, na, locale }: { etf: EtfSummary; tickers
           <p className="text-[13px] font-black truncate" style={{ color: "var(--text)" }}>{etf.diversification.by_country.top1_name || na}</p>
         </RaisedTile>
       </div>
+      <div className="flex flex-wrap gap-x-3 gap-y-1 text-[10.5px] mb-2" style={{ color: "var(--sub)" }}>
+        {etf.identification.exchange && <span>{t("etf.detail.summary.exchange")}: {etf.identification.exchange}</span>}
+        {etf.identification.domicile && <span>{t("etf.detail.summary.domicile")}: {etf.identification.domicile}</span>}
+        {etf.costs.nav_currency && <span>{t("etf.detail.summary.navCurrency")}: {etf.costs.nav_currency}</span>}
+      </div>
       <p className="text-[10px] mt-auto pt-2" style={{ color: "var(--muted)", borderTop: "1px solid var(--border)" }}>
         {t("etf.detail.footer.structuralUpdated", { date: new Date(etf.data_quality.structural_fetched_at * 1000).toLocaleString(locale) })}
       </p>
@@ -284,7 +289,7 @@ function EtfCompareContent() {
     if (!q) { setResults(null); return; }
     debounceRef.current = setTimeout(() => {
       setSearching(true);
-      etfApi.search(q, 10)
+      etfApi.search(q, 30)
         .then((res) => setResults(res.data?.results ?? []))
         .catch(() => setResults([]))
         .finally(() => setSearching(false));
@@ -387,14 +392,14 @@ function EtfCompareContent() {
                     style={{ background: "var(--card)", border: "1px solid var(--border)", color: "var(--text)" }}
                   />
                   {query.trim() && (
-                    <div className="absolute z-10 mt-1 w-full rounded-xl overflow-hidden" style={{ background: "var(--card)", border: "1px solid var(--border)" }}>
+                    <div className="absolute z-10 mt-1 w-full max-h-80 rounded-xl overflow-y-auto" style={{ background: "var(--card)", border: "1px solid var(--border)" }}>
                       {searching && (
                         <div className="flex items-center gap-2 px-3.5 py-2.5"><Loader2 className="w-3.5 h-3.5 animate-spin" style={{ color: GOLD }} /></div>
                       )}
                       {!searching && results && results.length === 0 && (
                         <p className="px-3.5 py-2.5 text-[13px]" style={{ color: "var(--sub)" }}>{t("etf.explorer.searchEmpty", { query })}</p>
                       )}
-                      {!searching && results && results.slice(0, 6).map((r) => (
+                      {!searching && results && results.map((r) => (
                         <button key={r.symbol} onClick={() => addTicker(r.symbol)}
                                 className="w-full text-left px-3.5 py-2.5 flex items-center justify-between gap-2 hover:bg-[var(--raised)]">
                           <span className="min-w-0">

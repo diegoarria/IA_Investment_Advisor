@@ -23,8 +23,8 @@ const TICKER_COLORS = [GOLD, "#60a5fa", "#f0b429"];
 type Insight = { category: string; text: string; supporting_data: Record<string, unknown> };
 type EtfSummary = {
   ticker: string;
-  identification: { name?: string | null; etf_company?: string | null };
-  costs: { expense_ratio_pct: number | null; cost_tier: string | null };
+  identification: { name?: string | null; etf_company?: string | null; exchange?: string | null; domicile?: string | null };
+  costs: { expense_ratio_pct: number | null; cost_tier: string | null; nav_currency?: string | null };
   exposure: { holdings_count: number | null };
   diversification: { by_sector: { top1_name: string | null }; by_country: { top1_name: string | null } };
   performance: {
@@ -72,7 +72,7 @@ export default function EtfCompareScreen() {
     const q = query.trim();
     if (!q) { setSearchResults(null); return; }
     debounceRef.current = setTimeout(() => {
-      etfApi.search(q, 10).then((res) => setSearchResults(res.data?.results ?? [])).catch(() => setSearchResults([]));
+      etfApi.search(q, 30).then((res) => setSearchResults(res.data?.results ?? [])).catch(() => setSearchResults([]));
     }, DEBOUNCE_MS);
     return () => { if (debounceRef.current) clearTimeout(debounceRef.current); };
   }, [query]);
@@ -155,7 +155,7 @@ export default function EtfCompareScreen() {
         )}
         {!!searchResults?.length && (
           <View style={{ gap: 4, marginTop: 6 }}>
-            {searchResults.slice(0, 6).map((r) => (
+            {searchResults.map((r) => (
               <TouchableOpacity key={r.symbol} onPress={() => addTicker(r.symbol)} style={[st.resultRow, { borderColor: colors.border }]} activeOpacity={0.8}>
                 <StockAvatar ticker={r.symbol} size={22} />
                 <Text style={{ fontSize: 12.5, fontWeight: "700", color: colors.text }}>{r.symbol}</Text>
@@ -218,6 +218,11 @@ export default function EtfCompareScreen() {
                     <Text style={st.metaText}>{t("etf.detail.metrics.expenseRatio")}: {formatWeightPct(etf.costs.expense_ratio_pct, na)}</Text>
                     <Text style={st.metaText}>{t("etf.detail.metrics.holdingsCount")}: {etf.exposure.holdings_count ?? na}</Text>
                     <Text style={st.metaText}>{t("etf.detail.metrics.dominantSector")}: {etf.diversification.by_sector.top1_name ?? na}</Text>
+                  </View>
+                  <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: 6 }}>
+                    {!!etf.identification.exchange && <Text style={st.metaText}>{t("etf.detail.summary.exchange")}: {etf.identification.exchange}</Text>}
+                    {!!etf.identification.domicile && <Text style={st.metaText}>{t("etf.detail.summary.domicile")}: {etf.identification.domicile}</Text>}
+                    {!!etf.costs.nav_currency && <Text style={st.metaText}>{t("etf.detail.summary.navCurrency")}: {etf.costs.nav_currency}</Text>}
                   </View>
                   <TouchableOpacity onPress={() => router.push(`/etf/${encodeURIComponent(etf.ticker)}` as any)}>
                     <Text style={{ fontSize: 11, color: GOLD, fontWeight: "700", marginTop: 6 }}>{t("etf.compare.viewFicha")}</Text>

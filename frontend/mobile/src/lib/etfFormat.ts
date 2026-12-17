@@ -11,10 +11,12 @@ export function formatWeightPct(value: number | null | undefined, na: string): s
 }
 
 // Mismo regex que el backend (backend/app/api/routes/etf.py):
-// ^[A-Z]{1,6}(\.[A-Z]{1,3})?$ — valida ANTES de construir la URL, para
+// Global ETF listings may use digits, hyphens and exchange suffixes.
+// Validate before constructing the URL, while accepting symbols such as
+// ZWT-T.TO and 2800.HK.
 // mostrar un error local inmediato en vez de esperar un 400 del
 // servidor en cada intento con un símbolo mal formado.
-const TICKER_REGEX = /^[A-Z]{1,6}(\.[A-Z]{1,3})?$/;
+const TICKER_REGEX = /^[A-Z0-9][A-Z0-9-]{0,14}(\.[A-Z0-9-]{1,8})?$/;
 
 export function isValidEtfTicker(input: string): boolean {
   return TICKER_REGEX.test(input.trim().toUpperCase());

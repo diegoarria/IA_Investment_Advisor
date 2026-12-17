@@ -719,7 +719,7 @@ export const portfolioExposureApi = {
 export const etfApi = {
   getOverview: (ticker: string, lang: string = "es") =>
     api.get(`/api/etf/${encodeURIComponent(ticker)}`, { params: { lang }, timeout: 20000 }),
-  search: (q: string, limit = 20) => api.get("/api/etf/search", { params: { q, limit } }),
+  search: (q: string, limit = 20, offset = 0) => api.get("/api/etf/search", { params: { q, limit, offset } }),
   getCategories: () => api.get("/api/etf/categories"),
   getCards: (tickers: string[], lang: string = "es") =>
     api.get("/api/etf/cards", { params: { tickers: tickers.join(","), lang } }),

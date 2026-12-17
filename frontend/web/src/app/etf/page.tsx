@@ -29,6 +29,7 @@ type SearchResult = { symbol: string; name: string };
 type Category = { key: string; label: string; etfs: { ticker: string; label: string }[] };
 
 const DEBOUNCE_MS = 350;
+const SEARCH_PAGE_SIZE = 30;
 const DISCOVERY_TICKERS = ["VOO", "QQQ", "VXUS"];
 
 const CATEGORY_ICON: Record<string, ComponentType<{ className?: string; style?: CSSProperties }>> = {
@@ -54,9 +55,9 @@ function LoadMoreRow({ hasMore, loading, onClick, label, loadingLabel }: { hasMo
   );
 }
 
-function CardGrid({ tickers }: { tickers: string[] }) {
+function CardGrid({ tickers, keepLoadedOnAppend = false, scopeKey = "" }: { tickers: string[]; keepLoadedOnAppend?: boolean; scopeKey?: string }) {
   const { t } = useTranslation();
-  const { cards, loading, error, hasMore, loadMore, loadedCount } = useEnrichedCards(tickers);
+  const { cards, loading, error, hasMore, loadMore, loadedCount } = useEnrichedCards(tickers, keepLoadedOnAppend, scopeKey);
   // "First value" for Ruta ETF: a real ficha actually loaded and rendered
   // (discovery row, a category, or a search result all count — any of
   // them is a real ETF, not a placeholder).
@@ -91,6 +92,9 @@ export default function EtfExplorerPage() {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResult[] | null>(null);
   const [searching, setSearching] = useState(false);
+  const [loadingMoreResults, setLoadingMoreResults] = useState(false);
+  const [searchOffset, setSearchOffset] = useState(0);
+  const [hasMoreResults, setHasMoreResults] = useState(false);
   const [searchError, setSearchError] = useState(false);
 
   const [categories, setCategories] = useState<Category[] | null>(null);
@@ -112,22 +116,51 @@ export default function EtfExplorerPage() {
   useEffect(() => {
     if (authRestoring || !isAuthenticated) return;
     if (debounceRef.current) clearTimeout(debounceRef.current);
+    let cancelled = false;
     const q = query.trim();
+    setResults(null);
+    setSearchError(false);
+    setSearchOffset(0);
+    setHasMoreResults(false);
     if (!q) {
-      setResults(null);
-      setSearchError(false);
       return;
     }
     debounceRef.current = setTimeout(() => {
       setSearching(true);
-      setSearchError(false);
-      etfApi.search(q, 20)
-        .then((res) => setResults(res.data?.results ?? []))
-        .catch(() => setSearchError(true))
-        .finally(() => setSearching(false));
+      etfApi.search(q, SEARCH_PAGE_SIZE, 0)
+        .then((res) => {
+          if (cancelled) return;
+          const found = res.data?.results ?? [];
+          setResults(found);
+          setSearchOffset(found.length);
+          setHasMoreResults(Boolean(res.data?.has_more));
+        })
+        .catch(() => { if (!cancelled) setSearchError(true); })
+        .finally(() => { if (!cancelled) setSearching(false); });
     }, DEBOUNCE_MS);
-    return () => { if (debounceRef.current) clearTimeout(debounceRef.current); };
+    return () => {
+      cancelled = true;
+      if (debounceRef.current) clearTimeout(debounceRef.current);
+    };
   }, [query, authRestoring, isAuthenticated]);
+
+  const loadMoreSearchResults = async () => {
+    const q = query.trim();
+    if (!q || loadingMoreResults || !hasMoreResults) return;
+    setLoadingMoreResults(true);
+    try {
+      const res = await etfApi.search(q, SEARCH_PAGE_SIZE, searchOffset);
+      if (query.trim() !== q) return;
+      const next = res.data?.results ?? [];
+      setResults((current) => [...(current ?? []), ...next]);
+      setSearchOffset((current) => current + next.length);
+      setHasMoreResults(Boolean(res.data?.has_more));
+    } catch {
+      setSearchError(true);
+    } finally {
+      setLoadingMoreResults(false);
+    }
+  };
 
   const showingSearch = query.trim().length > 0;
   const searchTickers = (results ?? []).map((r) => r.symbol);
@@ -236,7 +269,10 @@ export default function EtfExplorerPage() {
                   <p className="text-sm text-center py-6" style={{ color: "var(--sub)" }}>{t("etf.explorer.searchEmpty", { query })}</p>
                 )}
                 {!searching && !searchError && results && results.length > 0 && (
-                  <CardGrid tickers={searchTickers} />
+                  <>
+                    <CardGrid tickers={searchTickers} keepLoadedOnAppend scopeKey={query.trim().toLowerCase()} />
+                    <LoadMoreRow hasMore={hasMoreResults} loading={loadingMoreResults} onClick={loadMoreSearchResults} label={t("etf.explorer.moreSearchResults")} loadingLabel={t("etf.explorer.loadingSearchResults")} />
+                  </>
                 )}
               </div>
             ) : selectedCategory ? (

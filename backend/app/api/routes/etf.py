@@ -23,7 +23,10 @@ from app.services.etf.universe import search_etf_universe
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/etf", tags=["etf"])
 
-_TICKER_RE = re.compile(r"^[A-Z]{1,6}(\.[A-Z]{1,3})?$")
+# Global ETF listings commonly include numbers, hyphens and an exchange
+# suffix (for example a local share class such as ZWT-T.TO). Keep a strict
+# bounded symbol grammar while accepting those valid international forms.
+_TICKER_RE = re.compile(r"^[A-Z0-9][A-Z0-9-]{0,14}(\.[A-Z0-9-]{1,8})?$")
 
 # Onboarding 2.0 (2026-11-15, Diego): "mostrar valor de lo que viene dentro
 # con Explorar ETFs... antes de crearte una cuenta... pero sin meterlo como
@@ -47,18 +50,18 @@ async def get_etf_categories(request: Request, user: dict = Depends(get_current_
 
 @router.get("/search")
 @limiter.limit("30/minute")
-async def search_etf(request: Request, q: str = "", limit: int = 20, user: dict = Depends(get_current_user)):
-    """Real-time search against the cached FMP ETF universe (7k+ real
-    ETFs, one shared cache entry — see universe.py). No per-result
-    classification calls; every entry is already a confirmed ETF by
-    construction (it's FMP's own ETF list)."""
+async def search_etf(request: Request, q: str = "", limit: int = 30, offset: int = 0, user: dict = Depends(get_current_user)):
+    """Paginated search over FMP's worldwide ETF directory, with a
+    provider-verified exact-ticker fallback for newly listed funds."""
     q = (q or "").strip()
+    limit = max(1, min(limit, 100))
+    offset = max(0, min(offset, 10000))
     if len(q) < 1:
-        return {"query": q, "results": []}
-    limit = max(1, min(limit, 50))
+        return {"query": q, "results": [], "offset": offset, "limit": limit, "has_more": False}
     import asyncio
-    results = await asyncio.to_thread(search_etf_universe, q, limit)
-    return {"query": q, "results": results}
+    results = await asyncio.to_thread(search_etf_universe, q, limit + 1, offset)
+    has_more = len(results) > limit
+    return {"query": q, "results": results[:limit], "offset": offset, "limit": limit, "has_more": has_more}
 
 
 _MAX_CARDS_PER_REQUEST = 6

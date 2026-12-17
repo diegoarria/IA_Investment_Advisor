@@ -18,6 +18,7 @@ import { saveOnboardingGoal } from "../../src/lib/onboardingAnalytics";
 
 const DEBOUNCE_MS = 350;
 const PAGE_SIZE = 6;
+const SEARCH_PAGE_SIZE = 30;
 const DISCOVERY_TICKERS = ["VOO", "QQQ", "VXUS"];
 const GOLD = "#00e887";
 
@@ -47,6 +48,9 @@ export default function EtfExplorerScreen() {
   const [query, setQuery] = useState("");
   const [searchResults, setSearchResults] = useState<{ symbol: string; name?: string }[] | null>(null);
   const [searching, setSearching] = useState(false);
+  const [loadingSearchMore, setLoadingSearchMore] = useState(false);
+  const [searchOffset, setSearchOffset] = useState(0);
+  const [searchHasMore, setSearchHasMore] = useState(false);
   const [searchError, setSearchError] = useState(false);
 
   const [categories, setCategories] = useState<Category[] | null>(null);
@@ -78,17 +82,27 @@ export default function EtfExplorerScreen() {
   useEffect(() => {
     if (isGuest) return;
     if (debounceRef.current) clearTimeout(debounceRef.current);
+    let cancelled = false;
     const q = query.trim();
-    if (!q) { setSearchResults(null); setSearchError(false); return; }
+    setSearchResults(null);
+    setSearchOffset(0);
+    setSearchHasMore(false);
+    setSearchError(false);
+    if (!q) return;
     debounceRef.current = setTimeout(() => {
       setSearching(true);
-      setSearchError(false);
-      etfApi.search(q, 20)
-        .then((res) => setSearchResults(res.data?.results ?? []))
-        .catch(() => { setSearchResults([]); setSearchError(true); })
-        .finally(() => setSearching(false));
+      etfApi.search(q, SEARCH_PAGE_SIZE, 0)
+        .then((res) => {
+          if (cancelled) return;
+          const found = res.data?.results ?? [];
+          setSearchResults(found);
+          setSearchOffset(found.length);
+          setSearchHasMore(Boolean(res.data?.has_more));
+        })
+        .catch(() => { if (!cancelled) { setSearchResults([]); setSearchError(true); } })
+        .finally(() => { if (!cancelled) setSearching(false); });
     }, DEBOUNCE_MS);
-    return () => { if (debounceRef.current) clearTimeout(debounceRef.current); };
+    return () => { cancelled = true; if (debounceRef.current) clearTimeout(debounceRef.current); };
   }, [query, isGuest]);
 
   // La lista "activa" de tickers por mostrar, según la vista actual.
@@ -133,6 +147,30 @@ export default function EtfExplorerScreen() {
 
   const visibleTickers = visibleSlice(activeTickers, visibleCount);
   const canLoadMore = hasMoreToLoad(activeTickers, visibleCount);
+
+  const loadMore = async () => {
+    if (cardsLoading || loadingSearchMore) return;
+    if (canLoadMore) {
+      setVisibleCount((n) => n + PAGE_SIZE);
+      return;
+    }
+    const q = query.trim();
+    if (!q || !searchHasMore) return;
+    setLoadingSearchMore(true);
+    try {
+      const res = await etfApi.search(q, SEARCH_PAGE_SIZE, searchOffset);
+      if (query.trim() !== q) return;
+      const next = res.data?.results ?? [];
+      setSearchResults((current) => [...(current ?? []), ...next]);
+      setSearchOffset((current) => current + next.length);
+      setSearchHasMore(Boolean(res.data?.has_more));
+      setVisibleCount((current) => current + PAGE_SIZE);
+    } catch {
+      setSearchError(true);
+    } finally {
+      setLoadingSearchMore(false);
+    }
+  };
 
   if (isGuest) {
     return (
@@ -268,14 +306,14 @@ export default function EtfExplorerScreen() {
           </View>
         )}
 
-        {canLoadMore && (
+        {(canLoadMore || (query.trim() && searchHasMore)) && (
           <TouchableOpacity
-            onPress={() => setVisibleCount((n) => n + PAGE_SIZE)}
-            disabled={cardsLoading}
+            onPress={loadMore}
+            disabled={cardsLoading || loadingSearchMore}
             style={[st.loadMoreBtn, { borderColor: colors.border }]}
             activeOpacity={0.8}
           >
-            {cardsLoading
+            {(cardsLoading || loadingSearchMore)
               ? <ActivityIndicator size="small" color={GOLD} />
               : <Text style={{ color: colors.text, fontSize: 12.5, fontWeight: "700" }}>{t("etf.explorer.loadMore")}</Text>}
           </TouchableOpacity>

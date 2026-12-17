@@ -5366,6 +5366,8 @@
       "summary": {
         "manager": "Gestora",
         "exchange": "Bolsa",
+        "domicile": "Domicilio del fondo",
+        "navCurrency": "Divisa del NAV",
         "since": "Desde"
       },
       "invests": {
@@ -5483,6 +5485,8 @@
       "backToCategories": "Volver a categorías",
       "loadMore": "Cargar más",
       "loadingMore": "Cargando más…",
+      "moreSearchResults": "Ver más ETFs",
+      "loadingSearchResults": "Buscando más ETFs…",
       "dominantSectorLabel": "Sector dominante",
       "compareCta": "Comparar"
     },

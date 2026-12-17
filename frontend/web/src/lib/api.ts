@@ -1027,7 +1027,7 @@ export const etfApi = {
   // general-purpose public lookup like getOverview below.
   preview: (ticker: string, lang: string = "es") => api.get("/api/etf/preview", { params: { ticker, lang }, timeout: 20000 }),
   getOverview: (ticker: string, lang: string = "es") => api.get(`/api/etf/${ticker}`, { params: { lang }, timeout: 20000 }),
-  search: (q: string, limit = 20) => api.get("/api/etf/search", { params: { q, limit } }),
+  search: (q: string, limit = 20, offset = 0) => api.get("/api/etf/search", { params: { q, limit, offset } }),
   getCategories: () => api.get("/api/etf/categories"),
   getCards: (tickers: string[], lang: string = "es") => api.get("/api/etf/cards", { params: { tickers: tickers.join(","), lang } }),
   compare: (tickers: string[], lang: string = "es") => api.get("/api/etf/compare", { params: { tickers: tickers.join(","), lang }, timeout: 20000 }),

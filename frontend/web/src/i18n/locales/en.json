@@ -5366,6 +5366,8 @@
       "summary": {
         "manager": "Manager",
         "exchange": "Exchange",
+        "domicile": "Fund domicile",
+        "navCurrency": "NAV currency",
         "since": "Since"
       },
       "invests": {
@@ -5483,6 +5485,8 @@
       "backToCategories": "Back to categories",
       "loadMore": "Load more",
       "loadingMore": "Loading more…",
+      "moreSearchResults": "See more ETFs",
+      "loadingSearchResults": "Loading more ETFs…",
       "dominantSectorLabel": "Dominant sector",
       "compareCta": "Compare"
     },
