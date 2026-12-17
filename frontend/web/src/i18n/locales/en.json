@@ -5464,8 +5464,13 @@
       },
       "resultsTitle": "Results",
       "heroEyebrow": "INVEST WITH UNDERSTANDING",
-      "heroTitle": "Find ETFs you want to understand",
-      "heroSubtitle": "Explore real exchange-traded funds, understand what they invest in and what makes them different — no recommendations, just clear information.",
+      "heroTitle": "Know what you’re buying before choosing an ETF",
+      "heroSubtitle": "Compare costs, concentration, and exposure in plain language. Rule out what doesn’t fit, then dig deeper into the funds you want to understand.",
+      "value": {
+        "costs": "What it may cost you",
+        "exposure": "What you’re investing in",
+        "risk": "How concentrated it is"
+      },
       "guestTitle": "Create your account to explore ETFs",
       "guestSubtitle": "We need a free account to show you real ETF fiches, with holdings, costs and risks.",
       "guestCta": "Create a free account",

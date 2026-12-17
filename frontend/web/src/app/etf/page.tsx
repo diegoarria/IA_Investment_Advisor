@@ -174,34 +174,46 @@ export default function EtfExplorerPage() {
       <div className="flex-1 flex flex-col overflow-hidden">
         <MarketTickerBar />
         <div className="flex-1 overflow-y-auto scrollbar-thin relative">
-          <div className="absolute inset-x-0 top-0 h-[340px] pointer-events-none"
-               style={{ background: "linear-gradient(rgba(212,162,76,0.18), rgba(212,162,76,0.05) 50%, rgba(212,162,76,0))" }} />
-          <div className="relative max-w-[1000px] mx-auto px-5 sm:px-6 md:px-10 py-8">
+          <div className="absolute inset-x-0 top-0 h-[460px] pointer-events-none"
+               style={{ background: "radial-gradient(ellipse at 18% 0%, rgba(0,232,135,0.14), transparent 55%), linear-gradient(180deg, rgba(0,232,135,0.035), transparent 75%)" }} />
+          <div className="relative max-w-[1180px] mx-auto px-5 sm:px-7 lg:px-10 py-7 sm:py-10">
 
-            <div className="flex items-start justify-between gap-3 flex-wrap">
-              <div>
+            <section className="relative overflow-hidden rounded-[28px] p-6 sm:p-9 mb-7 sm:mb-9"
+              style={{ background: "linear-gradient(115deg, rgba(0,232,135,0.105), rgba(11,19,31,0.95) 52%, rgba(12,20,33,0.92))", border: "1px solid rgba(0,232,135,0.22)", boxShadow: "0 24px 70px rgba(0,0,0,0.20)" }}>
+              <div className="absolute -right-16 -top-24 w-72 h-72 rounded-full pointer-events-none" style={{ background: "radial-gradient(circle, rgba(0,232,135,0.13), transparent 68%)" }} />
+              <div className="relative flex items-start justify-between gap-5 flex-wrap">
+              <div className="max-w-3xl">
                 <Eyebrow color={GOLD}>{t("etf.explorer.heroEyebrow")}</Eyebrow>
-                <h1 className="text-[28px] sm:text-[32px] font-black tracking-tight mb-2" style={{ color: "var(--text)" }}>{t("etf.explorer.heroTitle")}</h1>
+                <h1 className="text-[30px] sm:text-[42px] leading-[1.08] font-black tracking-tight mb-3" style={{ color: "var(--text)" }}>{t("etf.explorer.heroTitle")}</h1>
+                <p className="text-[15px] sm:text-[17px] leading-relaxed max-w-2xl" style={{ color: "var(--sub)" }}>{t("etf.explorer.heroSubtitle")}</p>
               </div>
               <button
                 onClick={() => router.push("/etf/compare")}
-                className="flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-bold shrink-0"
-                style={{ background: "var(--raised)", border: `1px solid ${GOLD}55`, color: GOLD }}
+                className="flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-bold shrink-0 transition-transform hover:-translate-y-0.5"
+                style={{ background: "rgba(0,232,135,0.12)", border: `1px solid ${GOLD}66`, color: GOLD }}
               >
                 <Scale className="w-4 h-4" />{t("etf.explorer.compareCta")}
               </button>
             </div>
-            <p className="text-sm sm:text-[15px] mb-6 max-w-xl" style={{ color: "var(--sub)" }}>{t("etf.explorer.heroSubtitle")}</p>
+              <div className="relative mt-6 grid grid-cols-1 sm:grid-cols-3 gap-2.5 max-w-3xl">
+                {(["etf.explorer.value.costs", "etf.explorer.value.exposure", "etf.explorer.value.risk"] as const).map((key, index) => (
+                  <div key={key} className="flex items-center gap-2.5 rounded-xl px-3.5 py-3" style={{ background: "rgba(4,10,20,0.48)", border: "1px solid rgba(255,255,255,0.07)" }}>
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-black" style={{ color: GOLD, background: "rgba(0,232,135,0.12)" }}>{index + 1}</span>
+                    <span className="text-[12px] font-semibold" style={{ color: "var(--text)" }}>{t(key)}</span>
+                  </div>
+                ))}
+              </div>
+            </section>
 
             {/* Búsqueda destacada */}
-            <div className="relative mb-7">
-              <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2" style={{ color: "var(--muted)" }} />
+            <div className="relative mb-9">
+              <Search className="w-5 h-5 absolute left-5 top-1/2 -translate-y-1/2" style={{ color: GOLD }} />
               <input
                 value={query}
                 onChange={(e) => { setQuery(e.target.value); setSelectedCategory(null); }}
                 placeholder={t("etf.explorer.searchPlaceholder")}
-                className="w-full rounded-2xl pl-11 pr-4 py-3.5 text-sm outline-none"
-                style={{ background: "var(--card)", border: "1px solid var(--border)", color: "var(--text)" }}
+                className="w-full rounded-2xl pl-14 pr-5 py-4 sm:py-[18px] text-[15px] outline-none transition-shadow focus:ring-2"
+                style={{ background: "var(--card)", border: "1px solid var(--border)", color: "var(--text)", boxShadow: "0 12px 40px rgba(0,0,0,0.16)", ['--tw-ring-color' as string]: `${GOLD}55` } as CSSProperties}
               />
             </div>
 
@@ -237,10 +249,10 @@ export default function EtfExplorerPage() {
                 <CardGrid tickers={selectedCategory.etfs.map((e) => e.ticker)} />
               </div>
             ) : (
-              <div className="space-y-8">
+              <div className="space-y-10">
                 {/* Categorías como intereses */}
                 <div>
-                  <p className="text-sm font-bold mb-1" style={{ color: "var(--text)" }}>{t("etf.explorer.categoriesTitle")}</p>
+                  <p className="text-xl sm:text-2xl font-black tracking-tight mb-1" style={{ color: "var(--text)" }}>{t("etf.explorer.categoriesTitle")}</p>
                   {/* Diego, 2026-11 (rediseño): aclarar ANTES de entrar a
                       una categoría que son agrupaciones curadas para
                       explorar, no una clasificación GICS formal — ya
@@ -260,7 +272,7 @@ export default function EtfExplorerPage() {
                     </GlowCard>
                   )}
                   {!categoriesLoading && !categoriesError && categories && (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
                       {categories.filter((c) => c.etfs.length > 0).map((cat) => {
                         const Icon = CATEGORY_ICON[cat.key] || ShieldCheck;
                         return (
@@ -269,7 +281,7 @@ export default function EtfExplorerPage() {
                             onClick={() => setSelectedCategory(cat)}
                             className="text-left"
                           >
-                            <GlowCard tint={GOLD} className="flex items-start gap-3 hover:-translate-y-0.5 transition-transform">
+                            <GlowCard tint={GOLD} className="min-h-[112px] flex items-center gap-4 hover:-translate-y-0.5 hover:shadow-lg transition-all">
                               <IconSquare color={GOLD} size={40}><Icon className="w-5 h-5" style={{ color: GOLD }} /></IconSquare>
                               <div className="min-w-0 flex-1">
                                 <p className="text-[15px] font-bold" style={{ color: "var(--text)" }}>{t(`etf.explorer.categories.${cat.key}`, cat.label)}</p>
@@ -286,7 +298,7 @@ export default function EtfExplorerPage() {
 
                 {/* Descubrimiento educativo */}
                 <div>
-                  <p className="text-sm font-bold mb-1" style={{ color: "var(--text)" }}>{t("etf.explorer.discoveryTitle")}</p>
+                  <p className="text-xl sm:text-2xl font-black tracking-tight mb-1" style={{ color: "var(--text)" }}>{t("etf.explorer.discoveryTitle")}</p>
                   <p className="text-[12px] mb-3" style={{ color: "var(--sub)" }}>{t("etf.explorer.discoveryNote")}</p>
                   <CardGrid tickers={DISCOVERY_TICKERS} />
                 </div>

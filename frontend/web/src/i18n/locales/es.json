@@ -5464,8 +5464,13 @@
       },
       "resultsTitle": "Resultados",
       "heroEyebrow": "INVIERTE CON CONOCIMIENTO",
-      "heroTitle": "Encuentra ETFs que quieras entender",
-      "heroSubtitle": "Explora fondos cotizados reales, entiende en qué invierten y qué los hace diferentes — sin recomendaciones, solo información clara.",
+      "heroTitle": "Entiende qué estás comprando antes de elegir un ETF",
+      "heroSubtitle": "Compara costos, concentración y exposición con información clara. Así puedes descartar lo que no encaja y profundizar en lo que sí quieres entender.",
+      "value": {
+        "costs": "Cuánto puede costarte",
+        "exposure": "En qué estás invirtiendo",
+        "risk": "Qué tan concentrado está"
+      },
       "guestTitle": "Crea tu cuenta para explorar ETFs",
       "guestSubtitle": "Necesitamos una cuenta gratuita para mostrarte fichas reales de ETFs, con composición, costos y riesgos.",
       "guestCta": "Crear cuenta gratis",
