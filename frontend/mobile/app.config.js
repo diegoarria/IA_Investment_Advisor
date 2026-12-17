@@ -17,6 +17,14 @@ export default {
       bundleIdentifier: "com.nuvosai.app",
       buildNumber: "7",
       infoPlist: {
+        // Apple rejection (Guideline 2.1(a), Dec 2026): reviewer opened the
+        // app on an iPad Air and hit a launch-blocking screen. Nuvos Mobile
+        // is iPhone-only by product decision (2026-11-27) — supportsTablet
+        // alone doesn't stop iOS from running a "universal" build on iPad in
+        // scaled/compatibility mode, so it was still reachable there.
+        // UIDeviceFamily: [1] restricts the binary to iPhone/iPod touch only
+        // — it can't install on iPad at all, so Apple can't review it there.
+        UIDeviceFamily: [1],
         ITSAppUsesNonExemptEncryption: false,
         NSPhotoLibraryUsageDescription:
           "Nuvos AI necesita acceso a tu galería para que puedas subir una foto de perfil y analizar capturas de tu portafolio.",
