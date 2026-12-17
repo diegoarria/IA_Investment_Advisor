@@ -45,17 +45,38 @@ def _get_redis():
         if not settings.redis_url:
             return None
         import redis as redis_lib
-        pool = redis_lib.BlockingConnectionPool.from_url(
-            settings.redis_url,
-            max_connections=100,
-            timeout=5,
-            decode_responses=True,
-            socket_timeout=2,
-        )
-        _redis = redis_lib.Redis(connection_pool=pool)
-        _redis.ping()
-        logger.info("Redis cache connected: %s", settings.redis_url)
-        return _redis
+        # 2026-12-17: a fresh process's very first connection attempt can
+        # land in the brief window right after container start where the
+        # private DNS name (redis.railway.internal) isn't resolvable yet —
+        # confirmed live, repeatedly, right after a worker restart. That
+        # one-off miss used to immediately set the 60s lockout below, which
+        # then made every cache read for the next minute look like a cold
+        # cache even though Redis itself was about to be perfectly fine —
+        # see undervalued_screener_service.refresh_if_empty_on_startup's
+        # 2026-12-17 comment for the expensive full-universe-refresh this
+        # caused. 3 quick attempts, well under a second apart, survive that
+        # startup race without weakening the 60s breaker for a genuinely
+        # sustained outage (still only one attempt once the lockout is set).
+        last_exc: Exception | None = None
+        for attempt in range(3):
+            try:
+                pool = redis_lib.BlockingConnectionPool.from_url(
+                    settings.redis_url,
+                    max_connections=100,
+                    timeout=5,
+                    decode_responses=True,
+                    socket_timeout=2,
+                )
+                _redis = redis_lib.Redis(connection_pool=pool)
+                _redis.ping()
+                logger.info("Redis cache connected: %s", settings.redis_url)
+                return _redis
+            except Exception as e:
+                last_exc = e
+                _redis = None
+                if attempt < 2:
+                    time.sleep(0.4)
+        raise last_exc
     except Exception as e:
         logger.warning("Redis unavailable (%s), using in-memory cache (retrying in %ds)", e, _REDIS_RETRY_SECONDS)
         _redis = None
