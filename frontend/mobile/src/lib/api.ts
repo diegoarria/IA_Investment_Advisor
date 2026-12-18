@@ -727,6 +727,23 @@ export const etfApi = {
     api.get("/api/etf/compare", { params: { tickers: tickers.join(","), lang }, timeout: 20000 }),
 };
 
+// Nuvos ETF Intelligence — Fase 2B: Portfolio Lab. Mismo contrato que
+// frontend/web/src/lib/api.ts's portfolioLabApi — estrictamente de solo
+// lectura, sin portfolioId, nada se persiste del lado del backend.
+export const portfolioLabApi = {
+  analyze: (positions: { ticker: string; weight_pct: number }[]) =>
+    api.post("/api/portfolio-lab/analyze", { positions }, { timeout: 25000 }),
+};
+
+// Nuvos ETF Intelligence — Fase 2C: ETF Total Ownership. Mismo contrato
+// que frontend/web/src/lib/api.ts's etfTotalOwnershipApi.
+export const etfTotalOwnershipApi = {
+  simulate: (tickers: string[], initialCapital: number, monthlyContribution: number, annualReturnPct: number) =>
+    api.post("/api/etf/total-ownership/simulate", {
+      tickers, initial_capital: initialCapital, monthly_contribution: monthlyContribution, annual_return_pct: annualReturnPct,
+    }, { timeout: 20000 }),
+};
+
 
 export const watchlistExtApi = {
   batchPrices: (tickers: string[]) =>

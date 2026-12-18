@@ -11,7 +11,7 @@
 import { useEffect, useRef, useState, type ComponentType, type CSSProperties } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
-import { Search, Loader2, AlertTriangle, ChevronRight, ChevronLeft, ShieldCheck, Cpu, HeartPulse, Globe2, Landmark, ShoppingCart, Scale } from "lucide-react";
+import { Search, Loader2, AlertTriangle, ChevronRight, ChevronLeft, ShieldCheck, Cpu, HeartPulse, Globe2, Landmark, ShoppingCart, Scale, Beaker, Wallet } from "lucide-react";
 import AppSidebar from "@/components/AppSidebar";
 import MarketTickerBar from "@/components/MarketTickerBar";
 import { GlowCard, Eyebrow, IconSquare } from "@/components/subvaluadas/radarUi";
@@ -220,13 +220,29 @@ export default function EtfExplorerPage() {
                 <h1 className="text-[30px] sm:text-[42px] leading-[1.08] font-black tracking-tight mb-3" style={{ color: "var(--text)" }}>{t("etf.explorer.heroTitle")}</h1>
                 <p className="text-[15px] sm:text-[17px] leading-relaxed max-w-2xl" style={{ color: "var(--sub)" }}>{t("etf.explorer.heroSubtitle")}</p>
               </div>
-              <button
-                onClick={() => router.push("/etf/compare")}
-                className="flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-bold shrink-0 transition-transform hover:-translate-y-0.5"
-                style={{ background: "rgba(0,232,135,0.12)", border: `1px solid ${GOLD}66`, color: GOLD }}
-              >
-                <Scale className="w-4 h-4" />{t("etf.explorer.compareCta")}
-              </button>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  onClick={() => router.push("/etf/lab")}
+                  className="flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-bold transition-transform hover:-translate-y-0.5"
+                  style={{ background: "rgba(0,232,135,0.12)", border: `1px solid ${GOLD}66`, color: GOLD }}
+                >
+                  <Beaker className="w-4 h-4" />{t("etf.explorer.labCta")}
+                </button>
+                <button
+                  onClick={() => router.push("/etf/compare")}
+                  className="flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-bold transition-transform hover:-translate-y-0.5"
+                  style={{ background: "rgba(0,232,135,0.12)", border: `1px solid ${GOLD}66`, color: GOLD }}
+                >
+                  <Scale className="w-4 h-4" />{t("etf.explorer.compareCta")}
+                </button>
+                <button
+                  onClick={() => router.push("/etf/ownership")}
+                  className="flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-bold transition-transform hover:-translate-y-0.5"
+                  style={{ background: "rgba(0,232,135,0.12)", border: `1px solid ${GOLD}66`, color: GOLD }}
+                >
+                  <Wallet className="w-4 h-4" />{t("etf.explorer.ownershipCta")}
+                </button>
+              </div>
             </div>
               <div className="relative mt-6 grid grid-cols-1 sm:grid-cols-3 gap-2.5 max-w-3xl">
                 {(["etf.explorer.value.costs", "etf.explorer.value.exposure", "etf.explorer.value.risk"] as const).map((key, index) => (

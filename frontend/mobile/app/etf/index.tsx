@@ -213,10 +213,18 @@ export default function EtfExplorerScreen() {
           <Ionicons name="chevron-back" size={22} color={colors.text} />
         </TouchableOpacity>
         <Text style={st.headerTitle}>{t("etf.explorer.title")}</Text>
-        <TouchableOpacity onPress={openCompare} style={st.compareBtn}>
-          <Ionicons name="git-compare-outline" size={14} color="#04211a" />
-          <Text style={st.compareBtnText}>{t("etf.explorer.compareCta")}</Text>
-        </TouchableOpacity>
+        <View style={{ flexDirection: "row", gap: 6 }}>
+          <TouchableOpacity onPress={() => router.push("/etf/ownership" as any)} style={st.compareBtnIconOnly}>
+            <Ionicons name="wallet-outline" size={14} color="#04211a" />
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => router.push("/etf/lab" as any)} style={st.compareBtnIconOnly}>
+            <Ionicons name="flask-outline" size={14} color="#04211a" />
+          </TouchableOpacity>
+          <TouchableOpacity onPress={openCompare} style={st.compareBtn}>
+            <Ionicons name="git-compare-outline" size={14} color="#04211a" />
+            <Text style={st.compareBtnText}>{t("etf.explorer.compareCta")}</Text>
+          </TouchableOpacity>
+        </View>
       </View>
 
       <ScrollView contentContainerStyle={st.content} keyboardShouldPersistTaps="handled">
@@ -329,6 +337,7 @@ const styles = (c: Colors) => StyleSheet.create({
   backBtn: { width: 30, height: 30, alignItems: "center", justifyContent: "center" },
   headerTitle: { fontSize: 15, fontWeight: "800", color: c.text },
   compareBtn: { flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: GOLD, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 6 },
+  compareBtnIconOnly: { alignItems: "center", justifyContent: "center", backgroundColor: GOLD, borderRadius: 10, width: 30, height: 30 },
   compareBtnText: { fontSize: 11.5, fontWeight: "800", color: "#04211a" },
   content: { padding: 14, paddingBottom: 40 },
   subtitle: { fontSize: 12.5, color: c.textSub, marginBottom: 10 },

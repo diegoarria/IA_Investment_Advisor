@@ -1019,8 +1019,9 @@ export const benchmarkApi = {
   getMine: () => api.get("/api/benchmark/me"),
 };
 
-// Nuvos ETF Fase 2A — admin-gated (backend returns 403 for non-admin
-// accounts), not linked from main navigation yet.
+// Nuvos ETF — Fase 8C (2026-11-12): free for every authenticated user, no
+// admin gate left on the backend (see app/api/routes/etf.py's own module
+// docstring) — linked from the sidebar as "Explorar ETFs".
 export const etfApi = {
   // Onboarding 2.0 preview (2026-11-15) — no-auth, restricted to a fixed
   // small whitelist server-side (VOO/QQQ/VXUS). Real data, just not a
@@ -1031,6 +1032,24 @@ export const etfApi = {
   getCategories: () => api.get("/api/etf/categories"),
   getCards: (tickers: string[], lang: string = "es") => api.get("/api/etf/cards", { params: { tickers: tickers.join(","), lang } }),
   compare: (tickers: string[], lang: string = "es") => api.get("/api/etf/compare", { params: { tickers: tickers.join(","), lang }, timeout: 20000 }),
+};
+
+// Nuvos ETF Intelligence — Fase 2B: Portfolio Lab. Strictly read-only and
+// stateless — no portfolioId, nothing persisted server-side. The caller
+// keeps its hypothetical baskets in local state and resubmits the full
+// `positions` list on every edit.
+export const portfolioLabApi = {
+  analyze: (positions: { ticker: string; weight_pct: number }[]) =>
+    api.post("/api/portfolio-lab/analyze", { positions }, { timeout: 25000 }),
+};
+
+// Nuvos ETF Intelligence — Fase 2C: ETF Total Ownership. Deterministic
+// cost simulation only — never persisted, never tied to a real portfolio.
+export const etfTotalOwnershipApi = {
+  simulate: (tickers: string[], initialCapital: number, monthlyContribution: number, annualReturnPct: number) =>
+    api.post("/api/etf/total-ownership/simulate", {
+      tickers, initial_capital: initialCapital, monthly_contribution: monthlyContribution, annual_return_pct: annualReturnPct,
+    }, { timeout: 20000 }),
 };
 
 // Nuvos Plus — Fase 8C (2026-11-12): free for every authenticated user,
