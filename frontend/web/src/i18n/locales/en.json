@@ -2425,8 +2425,18 @@
         "indicatorLargest": "Largest position",
         "modeList": "List",
         "modeTreemap": "Block map",
-        "concentrationTitle": "Concentration — top 5",
-        "concentrationNote": "Your top 5 positions make up {{pct}}% of your portfolio's verified value."
+        "sortLabel": "Sort by",
+        "sortWeightDesc": "Highest weight",
+        "sortWeightAsc": "Lowest weight",
+        "sortValueDesc": "Highest value",
+        "sortNameAsc": "Name",
+        "concentrationTitle": "Portfolio concentration",
+        "concentrationNote": "Your top 5 positions make up {{pct}}% of your portfolio's verified value.",
+        "concentrationTop5Label": "Top 5 positions",
+        "concentrationTop10Label": "Top 10 positions",
+        "concentrationAllLabel": "All your positions ({{count}})",
+        "concentrationNote10": "Your top 5 positions make up {{pct5}}% and your top 10 make up {{pct10}}% of your portfolio's verified value. The remaining {{restPct}}% is spread across the rest of your positions.",
+        "concentrationNoteAll": "Your portfolio has {{count}} verifiable positions, which together make up {{pct}}% of its verified value — there's no \"rest\" outside this list."
       },
       "sectors": {
         "title": "Which sectors is your money exposed to?",

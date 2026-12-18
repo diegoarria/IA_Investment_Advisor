@@ -2425,8 +2425,18 @@
         "indicatorLargest": "Mayor posición",
         "modeList": "Lista",
         "modeTreemap": "Mapa de bloques",
-        "concentrationTitle": "Concentración — 5 principales",
-        "concentrationNote": "Tus 5 posiciones principales representan el {{pct}}% del valor verificado de tu portafolio."
+        "sortLabel": "Ordenar por",
+        "sortWeightDesc": "Mayor peso",
+        "sortWeightAsc": "Menor peso",
+        "sortValueDesc": "Mayor valor",
+        "sortNameAsc": "Nombre",
+        "concentrationTitle": "Concentración del portafolio",
+        "concentrationNote": "Tus 5 posiciones principales representan el {{pct}}% del valor verificado de tu portafolio.",
+        "concentrationTop5Label": "Top 5 posiciones",
+        "concentrationTop10Label": "Top 10 posiciones",
+        "concentrationAllLabel": "Todas tus posiciones ({{count}})",
+        "concentrationNote10": "Tus 5 posiciones principales representan el {{pct5}}% y tus 10 principales el {{pct10}}% del valor verificado de tu portafolio. El {{restPct}}% restante está repartido en el resto de tus posiciones.",
+        "concentrationNoteAll": "Tu portafolio tiene {{count}} posiciones verificables, que en conjunto representan el {{pct}}% del valor verificado — no hay un \"resto\" fuera de esta lista."
       },
       "sectors": {
         "title": "¿A qué sectores está expuesto tu dinero?",

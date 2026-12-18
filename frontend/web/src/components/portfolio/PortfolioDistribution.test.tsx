@@ -255,10 +255,14 @@ describe("PortfolioDistribution — 2026-12-09 QA pass: Treemap/Mapa regression 
     await user.click(screen.getByText("portfolio.distribution.positions.modeTreemap"));
     // Treemap blocks are keyed/labeled by ticker, not the full name.
     // "VOO" also appears as the largest-position indicator's sub-label
-    // and as a concentration chip — just assert the Treemap block is
-    // present among those matches, not an exact (fragile) count.
+    // and in the concentration module's top-10 bar list; with only two
+    // verifiable positions in this fixture, "ASML" ends up there too
+    // (2026-12-18 redesign: top-10 is computed from the real verified
+    // universe, not capped to the backend's top-5 list) — assert the
+    // Treemap block is present among those matches, not an exact
+    // (fragile) count.
     expect(screen.getAllByText("VOO").length).toBeGreaterThan(0);
-    expect(screen.getByText("ASML")).toBeInTheDocument();
+    expect(screen.getAllByText("ASML").length).toBeGreaterThan(0);
 
     await user.click(screen.getByText("portfolio.distribution.positions.modeList"));
     expect(screen.getByText("Vanguard S&P 500 ETF")).toBeInTheDocument();
@@ -811,5 +815,38 @@ describe("PortfolioDistribution — Fase 6D: Nuvos Pulse en Resumen", () => {
     const forbidden = [/mejor/i, /peor/i, /peligroso/i, /deberías/i, /compra/i, /vende/i, /recomend/i];
     const body = document.body.textContent || "";
     for (const pattern of forbidden) expect(body).not.toMatch(pattern);
+  });
+});
+
+describe("PortfolioDistribution — 2026-12-18 Positions redesign: sorting, concentration top-10 honesty", () => {
+  it("sorting the list by lowest weight reorders rows without changing the underlying data", async () => {
+    const user = userEvent.setup();
+    getMock.mockResolvedValue({ data: realExposureResponse() }); // VOO 30.5%, ASML (smaller)
+    render(<PortfolioDistribution portfolioId="default" onNavigateToSimulate={navigateToSimulateMock} />);
+    await waitFor(() => expect(screen.getByText("portfolio.distribution.summary.actionUnderstand")).toBeInTheDocument());
+    await enterUnderstand(user);
+
+    const select = screen.getByDisplayValue("portfolio.distribution.positions.sortWeightDesc");
+    await user.selectOptions(select, "weight_asc");
+
+    const rows = document.querySelectorAll(".divide-y > button, .divide-y > div");
+    const tickers = Array.from(rows).map((r) => r.textContent || "");
+    const vooIdx = tickers.findIndex((t) => t.includes("VOO"));
+    const asmlIdx = tickers.findIndex((t) => t.includes("ASML"));
+    expect(vooIdx).toBeGreaterThan(-1);
+    expect(asmlIdx).toBeGreaterThan(-1);
+    // Ascending by weight: the smaller position (ASML) now comes first.
+    expect(asmlIdx).toBeLessThan(vooIdx);
+  });
+
+  it("with fewer than 10 verifiable positions, the concentration module says so honestly instead of claiming a 'top 10'", async () => {
+    const user = userEvent.setup();
+    getMock.mockResolvedValue({ data: realExposureResponse() }); // only 2 verifiable positions
+    render(<PortfolioDistribution portfolioId="default" onNavigateToSimulate={navigateToSimulateMock} />);
+    await waitFor(() => expect(screen.getByText("portfolio.distribution.summary.actionUnderstand")).toBeInTheDocument());
+    await enterUnderstand(user);
+
+    expect(screen.getByText("portfolio.distribution.positions.concentrationAllLabel")).toBeInTheDocument();
+    expect(screen.queryByText("portfolio.distribution.positions.concentrationTop10Label")).not.toBeInTheDocument();
   });
 });
