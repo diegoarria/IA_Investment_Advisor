@@ -1617,17 +1617,6 @@
       "legendProjection": "Opaco = proyección",
       "disclaimer": "Interés compuesto mensual. *Valor real descontando 3.5% inflación anual. Rendimientos pasados no garantizan futuros."
     },
-    "riskDiagnosis": {
-      "positionsInSector": "Posiciones · {{sector}}",
-      "close": "✕ cerrar",
-      "conservativeLabel": "Conservador",
-      "speculativeLabel": "Especulativo",
-      "sectorTitle": "Diversificación por sector",
-      "sectorCount": "{{count}} sector",
-      "sectorCount_other": "{{count}} sectores",
-      "positionsSubtitle": "{{count}} posición · {{pct}}% del portafolio",
-      "positionsSubtitle_other": "{{count}} posiciones · {{pct}}% del portafolio"
-    },
     "modals": {
       "newPortfolio": {
         "title": "Nuevo portafolio",
