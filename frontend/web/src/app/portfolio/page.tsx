@@ -49,6 +49,8 @@ import ExplainButton from "@/components/ExplainButton";
 import FirstStepsFlow from "@/components/FirstStepsFlow";
 import MarketTickerBar from "@/components/MarketTickerBar";
 import BrokerConnectModal from "@/components/BrokerConnectModal";
+import CashCard from "@/components/portfolio/CashCard";
+import GoalCard from "@/components/portfolio/GoalCard";
 import { useUpsellStore } from "@/lib/upsellStore";
 import {
   PieChart, Menu, X, Upload, Plus, Trash2, BarChart, Calculator, Shield, Sparkles, RefreshCw, AlertTriangle, Pencil, Eye, Cloud, CloudOff, TrendingUp, Bell, Users, Share2, ChevronDown, ChevronUp, ChevronRight, Loader2, ArrowRight, PlayCircle, Link2, Lock, CloudUpload,
@@ -2637,99 +2639,23 @@ export default function PortfolioPage() {
               )}
             </button>
 
-            {/* Efectivo disponible — CETES, banco, bonos, etc. — cuenta hacia el total */}
-            <div className="rounded-2xl border p-3.5" style={{ background: "var(--card)", borderColor: "var(--border)" }}>
-              <div className="flex items-center justify-between mb-1">
-                <span className="text-xs font-bold flex items-center gap-1.5" style={{ color: "var(--text)" }}>
-                  💵 {t("portfolio.cash.title")}
-                </span>
-              </div>
-              {cashList.length > 0 && (
-                <div className="space-y-1.5 mb-2">
-                  {cashList.map((c) => (
-                    <div key={c.id} className="flex items-center justify-between text-xs rounded-lg px-2.5 py-1.5 cursor-pointer transition-opacity hover:opacity-80"
-                         style={{ background: "var(--raised)" }} onClick={() => handleEditCash(c)}>
-                      <span style={{ color: "var(--sub)" }}>
-                        {t(`portfolio.cash.instrument.${c.instrument}`)}{c.label ? ` · ${c.label}` : ""}
-                        {c.rate_pct ? (
-                          <span className="ml-1.5 font-bold" style={{ color: "#22c55e" }}>· {c.rate_pct.toFixed(2)}{t("portfolio.cash.annualRate")}</span>
-                        ) : null}
-                      </span>
-                      <div className="flex items-center gap-2">
-                        <span className="font-semibold" style={{ color: "var(--text)" }}>
-                          {currencySymbol}{convertHolding(c).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                        </span>
-                        <Pencil className="w-3 h-3" style={{ color: "var(--dim)" }} />
-                        <button onClick={(e) => { e.stopPropagation(); handleRemoveCash(c.id); }} className="font-bold" style={{ color: "var(--dim)" }}>×</button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-              {cashFormOpen ? (
-                <div className="space-y-2 mt-1">
-                  <div className="flex gap-2">
-                    <input
-                      type="number" min="0" step="any"
-                      placeholder={t("portfolio.cash.amountPlaceholder", { currency: portfolioCurrency })}
-                      value={cashForm.amount}
-                      onChange={(e) => setCashForm((f) => ({ ...f, amount: e.target.value }))}
-                      className="flex-1 rounded-lg border px-2.5 py-1.5 text-sm outline-none"
-                      style={{ background: "var(--raised)", borderColor: "var(--border)", color: "var(--text)" }}
-                    />
-                    <select
-                      value={cashForm.instrument}
-                      onChange={(e) => setCashForm((f) => ({ ...f, instrument: e.target.value as CashHolding["instrument"] }))}
-                      className="rounded-lg border px-2 py-1.5 text-sm outline-none"
-                      style={{ background: "var(--raised)", borderColor: "var(--border)", color: "var(--text)" }}
-                    >
-                      <option value="cetes">{t("portfolio.cash.instrument.cetes")}</option>
-                      <option value="bank">{t("portfolio.cash.instrument.bank")}</option>
-                      <option value="bonds">{t("portfolio.cash.instrument.bonds")}</option>
-                      <option value="other">{t("portfolio.cash.instrument.other")}</option>
-                    </select>
-                  </div>
-                  <input
-                    type="text"
-                    placeholder={t("portfolio.cash.notePlaceholder")}
-                    value={cashForm.label}
-                    onChange={(e) => setCashForm((f) => ({ ...f, label: e.target.value }))}
-                    className="w-full rounded-lg border px-2.5 py-1.5 text-sm outline-none"
-                    style={{ background: "var(--raised)", borderColor: "var(--border)", color: "var(--text)" }}
-                  />
-                  <div>
-                    <input
-                      type="number" min="0" step="any"
-                      placeholder={t("portfolio.cash.ratePlaceholder")}
-                      value={cashForm.rate}
-                      onChange={(e) => setCashForm((f) => ({ ...f, rate: e.target.value }))}
-                      className="w-full rounded-lg border px-2.5 py-1.5 text-sm outline-none"
-                      style={{ background: "var(--raised)", borderColor: "var(--border)", color: "var(--text)" }}
-                    />
-                    <p className="text-[10px] mt-1" style={{ color: "var(--dim)" }}>
-                      {cashForm.instrument === "cetes" || cashForm.instrument === "bonds"
-                        ? t("portfolio.cash.rateHintAuto")
-                        : t("portfolio.cash.rateHintManual")}
-                    </p>
-                  </div>
-                  <div className="flex gap-2">
-                    <button onClick={() => { setCashFormOpen(false); setCashEditingId(null); setCashForm({ amount: "", instrument: "bank", label: "", rate: "" }); }}
-                            className="flex-1 py-2 rounded-lg border text-xs font-semibold" style={{ borderColor: "var(--border)", color: "var(--muted)" }}>
-                      {t("portfolio.cash.cancel")}
-                    </button>
-                    <button onClick={handleSaveCash} disabled={!cashForm.amount}
-                            className="flex-[2] py-2 rounded-lg text-xs font-bold text-white disabled:opacity-40"
-                            style={{ background: "var(--accent)" }}>
-                      {cashEditingId ? t("portfolio.cash.saveChanges") : t("portfolio.cash.save")}
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <button onClick={() => setCashFormOpen(true)} className="text-xs font-bold mt-1" style={{ color: "var(--accent-l)" }}>
-                  {t("portfolio.cash.addCash")}
-                </button>
-              )}
-            </div>
+            <CashCard
+              t={t}
+              holdings={cashList}
+              total={cashTotal}
+              currencySymbol={currencySymbol}
+              portfolioCurrency={portfolioCurrency}
+              convertHolding={convertHolding}
+              formOpen={cashFormOpen}
+              editingId={cashEditingId}
+              form={cashForm}
+              onFormChange={setCashForm}
+              onOpenForm={() => setCashFormOpen(true)}
+              onCancelForm={() => { setCashFormOpen(false); setCashEditingId(null); setCashForm({ amount: "", instrument: "bank", label: "", rate: "" }); }}
+              onSave={handleSaveCash}
+              onEdit={handleEditCash}
+              onRemove={handleRemoveCash}
+            />
 
             {previewAndFormBlock}
           </section>
@@ -3292,196 +3218,83 @@ export default function PortfolioPage() {
 
               {/* Cash sits right after the holdings once there are positions (mobile parity). */}
               <div className="mt-5">
-            {/* Efectivo disponible — CETES, banco, bonos, etc. — cuenta hacia el total */}
-            <div className="rounded-2xl border p-3.5" style={{ background: "var(--card)", borderColor: "var(--border)" }}>
-              <div className="flex items-center justify-between mb-1">
-                <span className="text-xs font-bold flex items-center gap-1.5" style={{ color: "var(--text)" }}>
-                  💵 {t("portfolio.cash.title")}
-                </span>
+                <CashCard
+                  t={t}
+                  holdings={cashList}
+                  total={cashTotal}
+                  currencySymbol={currencySymbol}
+                  portfolioCurrency={portfolioCurrency}
+                  convertHolding={convertHolding}
+                  formOpen={cashFormOpen}
+                  editingId={cashEditingId}
+                  form={cashForm}
+                  onFormChange={setCashForm}
+                  onOpenForm={() => setCashFormOpen(true)}
+                  onCancelForm={() => { setCashFormOpen(false); setCashEditingId(null); setCashForm({ amount: "", instrument: "bank", label: "", rate: "" }); }}
+                  onSave={handleSaveCash}
+                  onEdit={handleEditCash}
+                  onRemove={handleRemoveCash}
+                />
               </div>
-              {cashList.length > 0 && (
-                <div className="space-y-1.5 mb-2">
-                  {cashList.map((c) => (
-                    <div key={c.id} className="flex items-center justify-between text-xs rounded-lg px-2.5 py-1.5 cursor-pointer transition-opacity hover:opacity-80"
-                         style={{ background: "var(--raised)" }} onClick={() => handleEditCash(c)}>
-                      <span style={{ color: "var(--sub)" }}>
-                        {t(`portfolio.cash.instrument.${c.instrument}`)}{c.label ? ` · ${c.label}` : ""}
-                        {c.rate_pct ? (
-                          <span className="ml-1.5 font-bold" style={{ color: "#22c55e" }}>· {c.rate_pct.toFixed(2)}{t("portfolio.cash.annualRate")}</span>
-                        ) : null}
-                      </span>
-                      <div className="flex items-center gap-2">
-                        <span className="font-semibold" style={{ color: "var(--text)" }}>
-                          {currencySymbol}{convertHolding(c).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                        </span>
-                        <Pencil className="w-3 h-3" style={{ color: "var(--dim)" }} />
-                        <button onClick={(e) => { e.stopPropagation(); handleRemoveCash(c.id); }} className="font-bold" style={{ color: "var(--dim)" }}>×</button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-              {cashFormOpen ? (
-                <div className="space-y-2 mt-1">
-                  <div className="flex gap-2">
-                    <input
-                      type="number" min="0" step="any"
-                      placeholder={t("portfolio.cash.amountPlaceholder", { currency: portfolioCurrency })}
-                      value={cashForm.amount}
-                      onChange={(e) => setCashForm((f) => ({ ...f, amount: e.target.value }))}
-                      className="flex-1 rounded-lg border px-2.5 py-1.5 text-sm outline-none"
-                      style={{ background: "var(--raised)", borderColor: "var(--border)", color: "var(--text)" }}
-                    />
-                    <select
-                      value={cashForm.instrument}
-                      onChange={(e) => setCashForm((f) => ({ ...f, instrument: e.target.value as CashHolding["instrument"] }))}
-                      className="rounded-lg border px-2 py-1.5 text-sm outline-none"
-                      style={{ background: "var(--raised)", borderColor: "var(--border)", color: "var(--text)" }}
-                    >
-                      <option value="cetes">{t("portfolio.cash.instrument.cetes")}</option>
-                      <option value="bank">{t("portfolio.cash.instrument.bank")}</option>
-                      <option value="bonds">{t("portfolio.cash.instrument.bonds")}</option>
-                      <option value="other">{t("portfolio.cash.instrument.other")}</option>
-                    </select>
-                  </div>
-                  <input
-                    type="text"
-                    placeholder={t("portfolio.cash.notePlaceholder")}
-                    value={cashForm.label}
-                    onChange={(e) => setCashForm((f) => ({ ...f, label: e.target.value }))}
-                    className="w-full rounded-lg border px-2.5 py-1.5 text-sm outline-none"
-                    style={{ background: "var(--raised)", borderColor: "var(--border)", color: "var(--text)" }}
-                  />
-                  <div>
-                    <input
-                      type="number" min="0" step="any"
-                      placeholder={t("portfolio.cash.ratePlaceholder")}
-                      value={cashForm.rate}
-                      onChange={(e) => setCashForm((f) => ({ ...f, rate: e.target.value }))}
-                      className="w-full rounded-lg border px-2.5 py-1.5 text-sm outline-none"
-                      style={{ background: "var(--raised)", borderColor: "var(--border)", color: "var(--text)" }}
-                    />
-                    <p className="text-[10px] mt-1" style={{ color: "var(--dim)" }}>
-                      {cashForm.instrument === "cetes" || cashForm.instrument === "bonds"
-                        ? t("portfolio.cash.rateHintAuto")
-                        : t("portfolio.cash.rateHintManual")}
-                    </p>
-                  </div>
-                  <div className="flex gap-2">
-                    <button onClick={() => { setCashFormOpen(false); setCashEditingId(null); setCashForm({ amount: "", instrument: "bank", label: "", rate: "" }); }}
-                            className="flex-1 py-2 rounded-lg border text-xs font-semibold" style={{ borderColor: "var(--border)", color: "var(--muted)" }}>
-                      {t("portfolio.cash.cancel")}
-                    </button>
-                    <button onClick={handleSaveCash} disabled={!cashForm.amount}
-                            className="flex-[2] py-2 rounded-lg text-xs font-bold text-white disabled:opacity-40"
-                            style={{ background: "var(--accent)" }}>
-                      {cashEditingId ? t("portfolio.cash.saveChanges") : t("portfolio.cash.save")}
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <button onClick={() => setCashFormOpen(true)} className="text-xs font-bold mt-1" style={{ color: "var(--accent-l)" }}>
-                  {t("portfolio.cash.addCash")}
-                </button>
-              )}
-            </div>
-
-              </div>
-
-              {/* ── Goal progress widget ── */}
-              {(() => {
-                // The goal is stored in USD (entered without a currency picker in
-                // onboarding/profile) — convert it the same way positions are, so
-                // it tracks whatever currency is selected instead of staying in USD.
-                const goalAmtUSD = parseFloat(profile?.investment_goal_amount ?? "0");
-                if (!goalAmtUSD || goalAmtUSD <= 0) return null;
-                const goalAmt = goalAmtUSD * fxRate;
-                const progressPct = Math.min((totals.current / goalAmt) * 100, 100);
-                const remaining = Math.max(goalAmt - totals.current, 0);
-                const GOAL_LABELS: Record<string, string> = {
-                  emergency_fund: t("portfolio.goal.emergencyFund", "Fondo de emergencia"),
-                  big_purchase:   t("portfolio.goal.bigPurchase", "Compra importante"),
-                  retirement:     t("portfolio.goal.retirement", "Retiro / pensión"),
-                  independence:   t("portfolio.goal.independence", "Independencia financiera"),
-                };
-                const goalLabel = GOAL_LABELS[profile?.investment_goal ?? ""] ?? t("portfolio.goal.default");
-                const reached = progressPct >= 100;
-                return (
-                  <div className="rounded-[20px] border p-[18px] mt-5"
-                       style={{ background: "var(--card)", borderColor: reached ? "rgba(34,197,94,0.35)" : "var(--border)" }}>
-                    <div className="flex items-center justify-between mb-3">
-                      <div>
-                        <p className="text-[10px] font-bold uppercase tracking-widest mb-0.5"
-                           style={{ color: "var(--accent-l)" }}>{t("portfolio.goal.label")}</p>
-                        <p className="text-sm font-bold" style={{ color: "var(--text)" }}>{goalLabel}</p>
-                      </div>
-                      <div className="text-right">
-                        <p className="text-xl font-black leading-none"
-                           style={{ color: reached ? "#22c55e" : "var(--text)" }}>
-                          {progressPct.toFixed(1)}%
-                        </p>
-                        <p className="text-[10px] mt-0.5" style={{ color: "var(--muted)" }}>
-                          {reached ? t("portfolio.goal.reached") : t("portfolio.goal.completed")}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="h-2.5 rounded-full overflow-hidden mb-2.5"
-                         style={{ background: "var(--border)" }}>
-                      <div className="h-full rounded-full transition-all duration-500"
-                           style={{ width: `${progressPct}%`, background: reached ? "#22c55e" : "var(--accent-l)" }} />
-                    </div>
-                    <div className="flex items-center justify-between text-[11px]">
-                      <span style={{ color: "var(--muted)" }}>
-                        <span className="font-semibold" style={{ color: "var(--sub)" }}>
-                          {currencySymbol}{totals.current.toLocaleString("en-US", { maximumFractionDigits: 0 })}
-                        </span>
-                        {" "}{t("portfolio.goal.accumulated")}
-                      </span>
-                      {reached ? (
-                        <span className="font-bold" style={{ color: "#22c55e" }}>{t("portfolio.goal.goalReached")}</span>
-                      ) : (
-                        <span style={{ color: "var(--muted)" }}>
-                          {t("portfolio.goal.missing")}{" "}
-                          <span className="font-semibold" style={{ color: "var(--sub)" }}>
-                            {currencySymbol}{remaining.toLocaleString("en-US", { maximumFractionDigits: 0 })}
-                          </span>
-                        </span>
-                      )}
-                    </div>
-                    <div className="mt-2 pt-2 border-t" style={{ borderColor: "var(--border)" }}>
-                      <div className="flex items-center justify-between">
-                        <span className="text-[10px]" style={{ color: "var(--dim)" }}>
-                          {t("portfolio.goal.goalPrefix")} {currencySymbol}{goalAmt.toLocaleString("en-US", { maximumFractionDigits: 0 })}
-                        </span>
-                      </div>
-                      {(() => {
-                        const annualRate = (profile?.risk_tolerance ?? "").startsWith("conservative") ? 0.07
-                                         : (profile?.risk_tolerance ?? "").startsWith("aggressive") ? 0.12 : 0.10;
-                        const rateLabel = (profile?.risk_tolerance ?? "").startsWith("conservative") ? "7%"
-                                        : (profile?.risk_tolerance ?? "").startsWith("aggressive") ? "12%" : "10%";
-                        const r = annualRate / 12;
-                        const monthsToGoalPure = totals.current > 0 && goalAmt > totals.current
-                          ? Math.log(goalAmt / totals.current) / Math.log(1 + r) : null;
-                        if (monthsToGoalPure === null || reached) return null;
-                        const yearsToGoal = monthsToGoalPure / 12;
-                        const timeLabel = yearsToGoal < 1
-                          ? t("portfolio.goal.months", { count: Math.ceil(monthsToGoalPure) })
-                          : yearsToGoal < 1.83
-                          ? t("portfolio.goal.yearAndHalf")
-                          : t("portfolio.goal.years", { count: Math.round(yearsToGoal) });
-                        return (
-                          <p className="text-[10px] mt-1" style={{ color: "var(--dim)" }}>
-                            {t("portfolio.goal.rateLabel", { rate: rateLabel, time: timeLabel })}
-                          </p>
-                        );
-                      })()}
-                    </div>
-                  </div>
-                );
-              })()}
 
             </section>
           ) : null}
+
+          {/* ── Goal progress widget — independent of positions.length, so it
+              shows even for a user who only holds cash so far. Capital
+              acumulado now includes cash (Diego, 2026-12-18: decided cash
+              should count toward the goal), never just portfolio positions. */}
+          {(() => {
+            // The goal is stored in USD (entered without a currency picker in
+            // onboarding/profile) — convert it the same way positions are, so
+            // it tracks whatever currency is selected instead of staying in USD.
+            const goalAmtUSD = parseFloat(profile?.investment_goal_amount ?? "0");
+            if (!goalAmtUSD || goalAmtUSD <= 0) return null;
+            const goalAmt = goalAmtUSD * fxRate;
+            const accumulated = totals.current + cashTotal;
+            const progressPct = Math.min((accumulated / goalAmt) * 100, 100);
+            const remaining = Math.max(goalAmt - accumulated, 0);
+            const GOAL_LABELS: Record<string, string> = {
+              emergency_fund: t("portfolio.goal.emergencyFund", "Fondo de emergencia"),
+              big_purchase:   t("portfolio.goal.bigPurchase", "Compra importante"),
+              retirement:     t("portfolio.goal.retirement", "Retiro / pensión"),
+              independence:   t("portfolio.goal.independence", "Independencia financiera"),
+            };
+            const goalLabel = GOAL_LABELS[profile?.investment_goal ?? ""] ?? t("portfolio.goal.default");
+            const reached = progressPct >= 100;
+            // Diego, 2026-12-18: this rate is a PROJECTION ASSUMPTION, never a
+            // historical or guaranteed return — the time estimate below is
+            // always labeled as resting on it, same honesty pattern as
+            // backend/app/services/etf/total_ownership.py's own disclaimer.
+            const assumedAnnualReturnPct = (profile?.risk_tolerance ?? "").startsWith("conservative") ? 7
+                                          : (profile?.risk_tolerance ?? "").startsWith("aggressive") ? 12 : 10;
+            const r = assumedAnnualReturnPct / 100 / 12;
+            const monthsToGoalPure = accumulated > 0 && goalAmt > accumulated
+              ? Math.log(goalAmt / accumulated) / Math.log(1 + r) : null;
+            const timeLabel = monthsToGoalPure === null || reached ? null : (() => {
+              const yearsToGoal = monthsToGoalPure / 12;
+              return yearsToGoal < 1
+                ? t("portfolio.goal.months", { count: Math.ceil(monthsToGoalPure) })
+                : yearsToGoal < 1.83
+                ? t("portfolio.goal.yearAndHalf")
+                : t("portfolio.goal.years", { count: Math.round(yearsToGoal) });
+            })();
+            return (
+              <GoalCard
+                t={t}
+                goalLabel={goalLabel}
+                goalAmt={goalAmt}
+                accumulated={accumulated}
+                remaining={remaining}
+                progressPct={progressPct}
+                reached={reached}
+                currencySymbol={currencySymbol}
+                assumedAnnualReturnPct={assumedAnnualReturnPct}
+                timeLabel={timeLabel}
+                onEdit={() => router.push("/profile/edit")}
+              />
+            );
+          })()}
 
           {/* ── Risk Diagnosis ── */}
           {diagnosis && positions.length>0 && (() => {
