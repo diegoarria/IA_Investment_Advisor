@@ -621,10 +621,70 @@ export const researchEngineApi = {
     api.get(`/api/research-engine/company/${ticker}/thesis/history`),
   reviewThesis: (ticker: string, lang?: string) =>
     api.post(`/api/research-engine/company/${ticker}/thesis/review`, {}, { params: { lang }, timeout: 30000 }),
+  // Fase 3 (Financial Intelligence Graph) — Thesis vs. Reality, read-only
+  // (never creates a new thesis version; "Revisar" above is the one
+  // action that does). See docs/NUVOS_FINANCIAL_INTELLIGENCE_GRAPH_FASE3A.md.
+  getThesisVsReality: (ticker: string, lang?: string) =>
+    api.get<ThesisVsReality>(`/api/research-engine/company/${ticker}/thesis-vs-reality`, { params: { lang }, timeout: 30000 }),
   getMemo: (ticker: string, lang?: string) =>
     api.get(`/api/research-engine/company/${ticker}/memo`, { params: { lang }, timeout: 30000 }),
   getBenchmark: () => api.get("/api/research-engine/benchmark"),
 };
+
+// Fase 3 — Thesis vs. Reality response shape (three bands, never fused
+// into one score — see backend's thesis_vs_reality_service.py).
+export interface ThesisVsRealityValuationSummary {
+  intrinsic_value_usd: number | null;
+  currency: string | null;
+  methodology: string | null;
+  model_version: string | null;
+  computed_at: string | null;
+  discount_rate_pct: number | null;
+  bear: number | null;
+  bull: number | null;
+  dual_track: Record<string, unknown> | null;
+}
+
+export interface ThesisVsRealityQuantitative {
+  available: boolean;
+  reason?: string;
+  model_version_matches?: boolean;
+  historical?: ThesisVsRealityValuationSummary;
+  current?: ThesisVsRealityValuationSummary;
+}
+
+export interface ThesisVsRealityRiskEntry { category: string; explanation: string; [k: string]: unknown }
+
+export interface ThesisVsRealityRisks {
+  available: boolean;
+  reason?: string;
+  as_of_version?: number;
+  current_version?: number;
+  added?: ThesisVsRealityRiskEntry[];
+  removed?: ThesisVsRealityRiskEntry[];
+}
+
+export interface ThesisVsRealityClaim { text: string; kind: string; source: string; confidence: string }
+
+export interface ThesisVsRealityQualitative {
+  available: boolean;
+  reason?: string;
+  what_changed?: string | null;
+  thesis_change_explanation?: string | null;
+  confirmed_variables?: ThesisVsRealityClaim[];
+  broken_variables?: ThesisVsRealityClaim[];
+  still_valid_risks?: ThesisVsRealityClaim[];
+  invalidated_risks?: ThesisVsRealityClaim[];
+  new_risks?: ThesisVsRealityClaim[];
+}
+
+export interface ThesisVsReality {
+  ticker: string;
+  thesis_created_at: string;
+  quantitative: ThesisVsRealityQuantitative;
+  risks: ThesisVsRealityRisks;
+  qualitative: ThesisVsRealityQualitative;
+}
 
 // Fase 4, Incremento 8 (Investment Checklist, Parte H) — the user's
 // personalized checklist + per-ticker checked state + "Invertible" mark.
@@ -945,6 +1005,105 @@ export const graphApi = {
   getGlobalTimeline: (limit = 100, before?: string) =>
     api.get("/api/graph/timeline", { params: { limit, ...(before ? { before } : {}) } }),
   getMetrics: () => api.get("/api/graph/metrics"),
+};
+
+// Nuvos Vault — Financial Intelligence Graph, Fase 2B (see
+// docs/NUVOS_FINANCIAL_INTELLIGENCE_GRAPH_FASE2A.md for the backend
+// contract this wraps). `q`/`ticker`/`itemType` filter in the backend,
+// not here — same convention as watchlist/graphApi above.
+export type VaultItemType = "analysis" | "note" | "thesis" | "earnings_summary" | "upload" | "bookmark";
+
+export interface VaultEntityRef { type: "ticker"; value: string; }
+
+export interface VaultItem {
+  id: string;
+  item_type: VaultItemType;
+  ticker: string | null;
+  title: string;
+  body: string | null;
+  source: "user" | "ai";
+  file_url: string | null;
+  metadata: Record<string, unknown>;
+  entity_refs: VaultEntityRef[];
+  created_at: string;
+  updated_at?: string;
+}
+
+export const libraryApi = {
+  list: (params: { ticker?: string; item_type?: string; q?: string; limit?: number; offset?: number }) =>
+    api.get<{ items: VaultItem[]; total: number; limit: number; offset: number }>("/api/library", { params }),
+  facets: () =>
+    api.get<{ item_types: { value: string; count: number }[]; tickers: { value: string; count: number }[] }>(
+      "/api/library/facets",
+    ),
+  get: (itemId: string) => api.get<VaultItem>(`/api/library/${encodeURIComponent(itemId)}`),
+  create: (body: {
+    item_type: VaultItemType; title: string; body?: string | null; ticker?: string | null;
+    entity_refs?: VaultEntityRef[];
+  }) => api.post<{ id: string }>("/api/library", body),
+  update: (itemId: string, patch: { title?: string; body?: string | null; entity_refs?: VaultEntityRef[] }) =>
+    api.patch(`/api/library/${encodeURIComponent(itemId)}`, patch),
+  remove: (itemId: string) => api.delete(`/api/library/${encodeURIComponent(itemId)}`),
+};
+
+// Nuvos Vault — Fase 2D: relations (vault_links). A link's `to_ref` is a
+// bare thesis-version or goal UUID on the backend; `target`/`item` below
+// are the resolved, read-only summaries the backend attaches so a UI never
+// has to do a second round-trip to show something human-readable.
+export interface VaultLinkTarget {
+  id: string;
+  // thesis_version fields:
+  ticker?: string;
+  version?: number;
+  thesis_summary?: string;
+  is_current?: boolean;
+  // goal fields:
+  goal_type?: string;
+  label?: string | null;
+  target_usd?: number | null;
+}
+
+export interface VaultLink {
+  id: string;
+  to_type: "thesis_version" | "goal";
+  to_ref: string;
+  created_at: string;
+  target: VaultLinkTarget | null;
+}
+
+export interface VaultLinkReverseItem {
+  id: string;
+  from_item_id: string;
+  created_at: string;
+  item: { id: string; title: string; item_type: VaultItemType; ticker: string | null } | null;
+}
+
+export const vaultLinksApi = {
+  create: (body: { from_item_id: string; to_type: "thesis_version" | "goal"; to_ref: string }) =>
+    api.post("/api/vault-links", body),
+  listByItem: (itemId: string) =>
+    api.get<{ links: VaultLink[] }>(`/api/vault-links/by-item/${encodeURIComponent(itemId)}`),
+  listByTarget: (toType: "thesis_version" | "goal", toRef: string) =>
+    api.get<{ links: VaultLinkReverseItem[] }>("/api/vault-links/by-target", {
+      params: { to_type: toType, to_ref: toRef },
+    }),
+  remove: (linkId: string) => api.delete(`/api/vault-links/${encodeURIComponent(linkId)}`),
+};
+
+// Structured financial goals (backend/app/api/routes/profile_financial.py)
+// — Web never had a client for these; needed here so the Vault's "link to
+// a goal" picker has real goals to list, not a hardcoded placeholder.
+export interface FinancialGoal {
+  id: string;
+  goal_type: string;
+  label: string | null;
+  target_usd: number | null;
+  target_date: string | null;
+  is_primary: boolean;
+}
+
+export const financialProfileApi = {
+  getGoals: () => api.get<{ goals: FinancialGoal[] }>("/api/profile/financial/goals"),
 };
 
 export const watchlist = {

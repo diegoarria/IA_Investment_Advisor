@@ -4142,7 +4142,34 @@
       "criticalVarsPlaceholder": "Critical variables to monitor (one per line)",
       "invalidationPlaceholder": "What would invalidate this thesis (one per line)",
       "saving": "Saving...",
-      "save": "Save"
+      "save": "Save",
+      "linkedNotes": "{{count}} linked note",
+      "linkedNotes_plural": "{{count}} linked notes",
+      "vsReality": {
+        "toggle": "View Thesis vs. Reality",
+        "hide": "Hide",
+        "loading": "Loading comparison...",
+        "error": "We couldn't load the comparison — try again.",
+        "quantitativeTitle": "Estimated fair value",
+        "quantitativeThen": "When you wrote your thesis ({{date}})",
+        "quantitativeNow": "Today",
+        "modelMismatch": "Nuvos's valuation model changed between these two dates — they aren't directly comparable.",
+        "noHistoricalValuation": "There's no historical Nuvos valuation for the date of your thesis.",
+        "noCurrentValuation": "There's no current Nuvos valuation right now.",
+        "riskBandTitle": "Risks Nuvos has documented",
+        "riskAdded": "New risks since then",
+        "riskRemoved": "Risks no longer listed",
+        "riskNoChange": "No change in the risks Nuvos has documented since your thesis.",
+        "noPublishedContent": "Nuvos doesn't have published editorial content for this company yet.",
+        "noHistoricalPublishedContent": "There's no published version of this content from before your thesis.",
+        "qualitativeTitle": "Qualitative review",
+        "qualitativeNoSignal": "No new signals since your last thesis.",
+        "confirmedVariables": "Confirmed variables",
+        "brokenVariables": "Variables that stopped holding",
+        "stillValidRisks": "Risks that still hold",
+        "invalidatedRisks": "Risks that no longer apply",
+        "newRisksFound": "New risks found"
+      }
     }
   },
   "investmentGraph": {
@@ -5656,6 +5683,85 @@
       },
       "viewFicha": "View full profile",
       "ctaFromDetail": "Compare with another ETF"
+    }
+  },
+  "vault": {
+    "title": "Vault",
+    "subtitle": "The permanent record of your saved analyses, notes, and theses",
+    "profileLinkTitle": "Vault",
+    "profileLinkSubtitle": "Your saved analyses, notes, and theses, all in one place",
+    "searchPlaceholder": "Search your Vault...",
+    "filters": {
+      "allTypes": "All types",
+      "allTickers": "All tickers",
+      "clear": "Clear filters"
+    },
+    "itemTypes": {
+      "analysis": "Analysis",
+      "note": "Note",
+      "thesis": "Thesis",
+      "earnings_summary": "Earnings summary",
+      "upload": "File",
+      "bookmark": "Bookmark"
+    },
+    "create": {
+      "button": "New item",
+      "title": "Save to your Vault",
+      "typeLabel": "Type",
+      "titlePlaceholder": "Title",
+      "bodyPlaceholder": "Content (optional)",
+      "tickerPlaceholder": "Primary ticker (optional, e.g. AAPL)",
+      "entityRefsPlaceholder": "Other related tickers, comma-separated (optional)",
+      "entityRefsHelp": "Up to 10 extra tickers — this item will show up when filtering by any of them.",
+      "save": "Save",
+      "saving": "Saving...",
+      "cancel": "Cancel"
+    },
+    "edit": {
+      "button": "Edit",
+      "save": "Save changes",
+      "saving": "Saving...",
+      "cancel": "Cancel"
+    },
+    "delete": {
+      "button": "Delete",
+      "confirm": "Delete this item? This cannot be undone.",
+      "deleting": "Deleting..."
+    },
+    "empty": "Your Vault is empty. Save your first analysis, note, or thesis.",
+    "emptyFiltered": "No items match these filters.",
+    "loading": "Loading your Vault...",
+    "loadMore": "Load more",
+    "itemCount": "{{count}} saved item",
+    "itemCount_plural": "{{count}} saved items",
+    "loadError": "We couldn't load your Vault — try again.",
+    "saveError": "We couldn't save the item — try again.",
+    "deleteError": "We couldn't delete the item — try again.",
+    "titleRequired": "Title is required.",
+    "links": {
+      "sectionTitle": "Relations",
+      "empty": "No relations yet.",
+      "addButton": "+ Link",
+      "typeThesis": "Thesis",
+      "typeGoal": "Goal",
+      "tickerPlaceholder": "Ticker",
+      "search": "Search versions",
+      "noVersions": "No thesis versions for this ticker.",
+      "noGoals": "You don't have any saved financial goals.",
+      "thesisOption": "Version {{version}}",
+      "thesisLabel": "{{ticker}} thesis — v{{version}}",
+      "goalFallback": "Financial goal",
+      "cancel": "Cancel",
+      "searchError": "We couldn't search — try again.",
+      "saveError": "We couldn't create the link.",
+      "deleteError": "We couldn't delete the link."
+    },
+    "relatedPanel": {
+      "title": "Your Vault",
+      "notesCount": "{{count}} saved note",
+      "notesCount_plural": "{{count}} saved notes",
+      "viewAll": "View all in your Vault",
+      "thesisBadge": "Your thesis: v{{version}}"
     }
   }
 }

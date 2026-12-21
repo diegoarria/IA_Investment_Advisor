@@ -88,3 +88,90 @@ async def require_ai_enabled(lang: str = "es") -> None:
     the switch is off, instead of letting the request reach the model."""
     if not await is_ai_enabled():
         raise HTTPException(status_code=503, detail=_MAINTENANCE_MESSAGE.get(lang, _MAINTENANCE_MESSAGE["es"]))
+
+
+# ── Contextual Retrieval rollout flag — Fase 4C (Arthur Contextual ─────────
+# Intelligence, Financial Intelligence Graph). Same table, same cache
+# pattern, same key-value shape as the AI kill switch above — NOT a new
+# parallel flag system. One extra row in `system_settings`
+# (key="contextual_retrieval"), value = {"enabled": bool, "allowlist":
+# [user_id, ...]}.
+#
+# Deliberately the OPPOSITE fail-safe direction of is_ai_enabled(): that one
+# fails OPEN (never silently take Arthur down over a monitoring hiccup).
+# This one fails CLOSED (never silently turn ON a personalization rollout
+# for users who were never explicitly added) — a transient read error here
+# must never look like a global enable. `enabled=True` with an EMPTY
+# allowlist also means "on for nobody yet" by design: flipping `enabled`
+# alone, without naming anyone, can never widen the rollout by accident.
+_CR_CACHE_KEY = "system_settings:contextual_retrieval"
+_CR_SETTINGS_KEY = "contextual_retrieval"
+
+
+async def is_contextual_retrieval_enabled_for(user_id: str) -> bool:
+    cached = cache_get(_CR_CACHE_KEY)
+    if cached is None:
+        try:
+            db = get_supabase()
+            result = await run_query(
+                db.table("system_settings").select("value").eq("key", _CR_SETTINGS_KEY).limit(1)
+            )
+            rows = result.data or []
+            value = rows[0]["value"] if rows else {}
+            if not isinstance(value, dict):
+                value = {}
+            cached = {"enabled": bool(value.get("enabled")), "allowlist": list(value.get("allowlist") or [])}
+            cache_set(_CR_CACHE_KEY, cached, ttl=_SHORT_TTL)
+        except Exception as e:
+            logger.warning("is_contextual_retrieval_enabled_for: read failed, defaulting to DISABLED: %s", e)
+            return False
+    if not cached.get("enabled"):
+        return False
+    return user_id in (cached.get("allowlist") or [])
+
+
+async def get_contextual_retrieval_status() -> dict:
+    try:
+        db = get_supabase()
+        result = await run_query(
+            db.table("system_settings")
+            .select("value, reason, updated_at, updated_by")
+            .eq("key", _CR_SETTINGS_KEY).limit(1)
+        )
+        rows = result.data or []
+        if not rows:
+            return {"enabled": False, "allowlist": [], "reason": None, "updated_at": None, "updated_by": None}
+        row = rows[0]
+        value = row["value"] if isinstance(row["value"], dict) else {}
+        return {
+            "enabled": bool(value.get("enabled")),
+            "allowlist": list(value.get("allowlist") or []),
+            "reason": row.get("reason"), "updated_at": row.get("updated_at"), "updated_by": row.get("updated_by"),
+        }
+    except Exception as e:
+        logger.warning("get_contextual_retrieval_status failed: %s", e)
+        return {"enabled": False, "allowlist": [], "reason": None, "updated_at": None, "updated_by": None, "error": str(e)}
+
+
+async def set_contextual_retrieval_flag(
+    enabled: bool, allowlist: list[str] | None = None, reason: str | None = None, actor: str | None = None,
+) -> None:
+    """Local/manual toggle for the Fase 4C pilot — no admin route built for
+    this in 4C (out of scope, no admin UI was requested); call this
+    directly (a local script/shell) to flip it. See FASE4C.md for the
+    exact local activation steps."""
+    db = get_supabase()
+    value = {"enabled": enabled, "allowlist": list(allowlist or [])}
+    await run_query(
+        db.table("system_settings").upsert({
+            "key": _CR_SETTINGS_KEY,
+            "value": value,
+            "reason": reason,
+            "updated_at": datetime.now(timezone.utc).isoformat(),
+            "updated_by": actor,
+        })
+    )
+    cache_set(_CR_CACHE_KEY, value, ttl=_SHORT_TTL)
+
+    from app.core.security import log_security_event
+    log_security_event("contextual_retrieval_toggled", detail=f"enabled={enabled} allowlist_size={len(value['allowlist'])} reason={reason} actor={actor}")

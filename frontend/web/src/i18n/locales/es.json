@@ -4142,7 +4142,34 @@
       "criticalVarsPlaceholder": "Variables críticas a monitorear (una por línea)",
       "invalidationPlaceholder": "Qué invalidaría esta tesis (uno por línea)",
       "saving": "Guardando...",
-      "save": "Guardar"
+      "save": "Guardar",
+      "linkedNotes": "{{count}} nota vinculada",
+      "linkedNotes_plural": "{{count}} notas vinculadas",
+      "vsReality": {
+        "toggle": "Ver Tesis vs. Realidad",
+        "hide": "Ocultar",
+        "loading": "Cargando comparación...",
+        "error": "No pudimos cargar la comparación — intenta de nuevo.",
+        "quantitativeTitle": "Valor justo estimado",
+        "quantitativeThen": "Cuando escribiste tu tesis ({{date}})",
+        "quantitativeNow": "Hoy",
+        "modelMismatch": "El modelo de valuación de Nuvos cambió entre ambas fechas — no son directamente comparables.",
+        "noHistoricalValuation": "No hay una valuación histórica de Nuvos para la fecha de tu tesis.",
+        "noCurrentValuation": "No hay una valuación vigente de Nuvos en este momento.",
+        "riskBandTitle": "Riesgos documentados por Nuvos",
+        "riskAdded": "Riesgos nuevos desde entonces",
+        "riskRemoved": "Riesgos que ya no aparecen",
+        "riskNoChange": "Sin cambios en los riesgos documentados por Nuvos desde tu tesis.",
+        "noPublishedContent": "Nuvos todavía no tiene contenido editorial publicado para esta empresa.",
+        "noHistoricalPublishedContent": "No hay una versión publicada de este contenido anterior a tu tesis.",
+        "qualitativeTitle": "Revisión cualitativa",
+        "qualitativeNoSignal": "Sin señales nuevas desde tu última tesis.",
+        "confirmedVariables": "Variables confirmadas",
+        "brokenVariables": "Variables que dejaron de cumplirse",
+        "stillValidRisks": "Riesgos que siguen vigentes",
+        "invalidatedRisks": "Riesgos que ya no aplican",
+        "newRisksFound": "Riesgos nuevos detectados"
+      }
     }
   },
   "investmentGraph": {
@@ -5656,6 +5683,85 @@
       },
       "viewFicha": "Ver ficha completa",
       "ctaFromDetail": "Comparar con otro ETF"
+    }
+  },
+  "vault": {
+    "title": "Vault",
+    "subtitle": "El registro permanente de tus análisis, notas y tesis guardadas",
+    "profileLinkTitle": "Vault",
+    "profileLinkSubtitle": "Tus análisis, notas y tesis guardadas, en un solo lugar",
+    "searchPlaceholder": "Buscar en tu Vault...",
+    "filters": {
+      "allTypes": "Todos los tipos",
+      "allTickers": "Todos los tickers",
+      "clear": "Limpiar filtros"
+    },
+    "itemTypes": {
+      "analysis": "Análisis",
+      "note": "Nota",
+      "thesis": "Tesis",
+      "earnings_summary": "Resumen de resultados",
+      "upload": "Archivo",
+      "bookmark": "Guardado"
+    },
+    "create": {
+      "button": "Nuevo elemento",
+      "title": "Guardar en tu Vault",
+      "typeLabel": "Tipo",
+      "titlePlaceholder": "Título",
+      "bodyPlaceholder": "Contenido (opcional)",
+      "tickerPlaceholder": "Ticker principal (opcional, ej. AAPL)",
+      "entityRefsPlaceholder": "Otros tickers relacionados, separados por coma (opcional)",
+      "entityRefsHelp": "Hasta 10 tickers adicionales — así este elemento aparece al filtrar por cualquiera de ellos.",
+      "save": "Guardar",
+      "saving": "Guardando...",
+      "cancel": "Cancelar"
+    },
+    "edit": {
+      "button": "Editar",
+      "save": "Guardar cambios",
+      "saving": "Guardando...",
+      "cancel": "Cancelar"
+    },
+    "delete": {
+      "button": "Eliminar",
+      "confirm": "¿Eliminar este elemento? Esta acción no se puede deshacer.",
+      "deleting": "Eliminando..."
+    },
+    "empty": "Tu Vault está vacío. Guarda tu primer análisis, nota o tesis.",
+    "emptyFiltered": "Ningún elemento coincide con estos filtros.",
+    "loading": "Cargando tu Vault...",
+    "loadMore": "Cargar más",
+    "itemCount": "{{count}} elemento guardado",
+    "itemCount_plural": "{{count}} elementos guardados",
+    "loadError": "No pudimos cargar tu Vault — intenta de nuevo.",
+    "saveError": "No pudimos guardar el elemento — intenta de nuevo.",
+    "deleteError": "No pudimos eliminar el elemento — intenta de nuevo.",
+    "titleRequired": "El título es obligatorio.",
+    "links": {
+      "sectionTitle": "Relaciones",
+      "empty": "Sin relaciones todavía.",
+      "addButton": "+ Vincular",
+      "typeThesis": "Tesis",
+      "typeGoal": "Meta",
+      "tickerPlaceholder": "Ticker",
+      "search": "Buscar versiones",
+      "noVersions": "Sin versiones de tesis para este ticker.",
+      "noGoals": "No tienes metas financieras guardadas.",
+      "thesisOption": "Versión {{version}}",
+      "thesisLabel": "Tesis de {{ticker}} — v{{version}}",
+      "goalFallback": "Meta financiera",
+      "cancel": "Cancelar",
+      "searchError": "No pudimos buscar — intenta de nuevo.",
+      "saveError": "No pudimos crear el vínculo.",
+      "deleteError": "No pudimos eliminar el vínculo."
+    },
+    "relatedPanel": {
+      "title": "Tu Vault",
+      "notesCount": "{{count}} nota guardada",
+      "notesCount_plural": "{{count}} notas guardadas",
+      "viewAll": "Ver todo en tu Vault",
+      "thesisBadge": "Tu tesis: v{{version}}"
     }
   }
 }

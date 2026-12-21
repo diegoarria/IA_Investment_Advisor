@@ -21,7 +21,7 @@ import {
   Loader2, Copy, Check, Gift, Users, Share2, Trash2, Phone, Video, Lock,
   Bell, HeadphonesIcon, Download,
   Camera, Globe, Lightbulb, Mail, BookOpen, TrendingUp, TrendingDown, Zap, Clock, Eye, Sparkles, Compass, Flag,
-  Gem, Cake, Wallet, PiggyBank, MessageCircle, Send, type LucideIcon,
+  Gem, Cake, Wallet, PiggyBank, MessageCircle, Send, Archive, type LucideIcon,
 } from "lucide-react";
 import { getUserLevel, LEVEL_COLOR, getLevelLabel } from "@/lib/userLevel";
 
@@ -881,6 +881,26 @@ export default function ProfilePage() {
                     <div className="text-left">
                       <p className="text-[15px] font-extrabold tracking-tight" style={{ color: "var(--text)" }}>{t("investmentJournal.profileLinkTitle")}</p>
                       <p className="text-[12.5px]" style={{ color: "var(--muted)" }}>{t("investmentJournal.profileLinkSubtitle")}</p>
+                    </div>
+                  </div>
+                  <ChevronRight className="w-4 h-4 shrink-0" style={{ color: "var(--muted)" }} />
+                </button>
+
+                {/* Fase 2B (Financial Intelligence Graph) — Nuvos Vault, the
+                    permanent record of saved analyses/notes/theses. Same
+                    discoverability-link pattern as /journal above. */}
+                <button
+                  onClick={() => router.push("/vault")}
+                  className="w-full flex items-center justify-between rounded-[20px] border p-4 transition-colors hover:border-[var(--accent)]"
+                  style={{ borderColor: "var(--border)", background: "var(--card)" }}
+                >
+                  <div className="flex items-center gap-3.5">
+                    <span className="w-11 h-11 rounded-[13px] flex items-center justify-center shrink-0" style={{ background: "rgba(0,185,109,0.10)" }}>
+                      <Archive className="w-5 h-5" style={{ color: "var(--accent-l)" }} />
+                    </span>
+                    <div className="text-left">
+                      <p className="text-[15px] font-extrabold tracking-tight" style={{ color: "var(--text)" }}>{t("vault.profileLinkTitle")}</p>
+                      <p className="text-[12.5px]" style={{ color: "var(--muted)" }}>{t("vault.profileLinkSubtitle")}</p>
                     </div>
                   </div>
                   <ChevronRight className="w-4 h-4 shrink-0" style={{ color: "var(--muted)" }} />

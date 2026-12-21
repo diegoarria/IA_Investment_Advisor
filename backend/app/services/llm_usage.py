@@ -44,6 +44,7 @@ async def log_llm_usage(
     model: str,
     usage,  # Anthropic `Usage` object (has .input_tokens, .output_tokens, etc.) or a dict with the same keys
     already_tracked: bool = False,
+    extra: dict | None = None,
 ) -> None:
     """Fire-and-forget: insert one row into llm_usage_log. Never raises —
     a logging failure must never break the actual chat/job response.
@@ -51,7 +52,16 @@ async def log_llm_usage(
     `already_tracked=True` for any call whose response came from
     ai_service._claude() — it already incremented the daily-spend circuit
     breaker's counter itself; this function would otherwise double-count
-    it (see the check below)."""
+    it (see the check below).
+
+    `extra` — Fase 4C (Arthur Contextual Intelligence): diagnostic-only
+    metadata for `llm_usage_log.retrieval_meta` (migration 134). Never the
+    retrieved content itself, see ContextualRetrievalResult.to_diagnostics().
+    Migration 134 is NOT applied anywhere yet at the time this was written
+    — the insert below never assumes the column exists: if it's missing,
+    the first insert attempt fails and is retried once WITHOUT `extra` so
+    the row's actual $ cost (input/output/cache tokens, cost_usd) is never
+    lost just because a diagnostic column isn't there yet."""
     try:
         if not user_id:
             # Deep call sites often don't know the user — fall back to the
@@ -92,17 +102,29 @@ async def log_llm_usage(
 
         from app.core.database import get_supabase, run_query
         db = get_supabase()
-        await run_query(
-            db.table("llm_usage_log").insert({
-                "user_id": user_id,
-                "endpoint": endpoint,
-                "model": model,
-                "input_tokens": input_tokens,
-                "output_tokens": output_tokens,
-                "cache_creation_input_tokens": cache_creation,
-                "cache_read_input_tokens": cache_read,
-                "cost_usd": round(cost, 6),
-            })
-        )
+        row = {
+            "user_id": user_id,
+            "endpoint": endpoint,
+            "model": model,
+            "input_tokens": input_tokens,
+            "output_tokens": output_tokens,
+            "cache_creation_input_tokens": cache_creation,
+            "cache_read_input_tokens": cache_read,
+            "cost_usd": round(cost, 6),
+        }
+        if extra:
+            row["retrieval_meta"] = extra
+        try:
+            await run_query(db.table("llm_usage_log").insert(row))
+        except Exception as insert_err:
+            if "retrieval_meta" in row:
+                logger.warning(
+                    "log_llm_usage: insert with retrieval_meta failed (migration 134 may not be "
+                    "applied here), retrying without it for endpoint=%s: %s", endpoint, insert_err,
+                )
+                row.pop("retrieval_meta", None)
+                await run_query(db.table("llm_usage_log").insert(row))
+            else:
+                raise
     except Exception as e:
         logger.warning("log_llm_usage failed for endpoint=%s: %s", endpoint, e)

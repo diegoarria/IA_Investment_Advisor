@@ -9,7 +9,7 @@ from unittest.mock import AsyncMock, patch
 import pytest
 from fastapi import HTTPException
 
-from app.api.routes.research_engine import review_thesis_route
+from app.api.routes.research_engine import review_thesis_route, thesis_vs_reality_route
 
 
 class TestThesisReviewGating:
@@ -41,3 +41,52 @@ class TestThesisReviewGating:
 
         mock_compute.assert_called_once()
         assert result["new_thesis_version"] == {"id": "v2"}
+
+
+class TestThesisVsRealityGating:
+    """Fase 3's new read-only view reuses the same Premium gate (Diego's
+    spec §8 treats all of "Seguimiento de Tesis" as one Premium feature,
+    not just the versioning action)."""
+
+    @pytest.mark.asyncio
+    async def test_free_user_gets_402_never_reaches_the_real_compute(self):
+        with patch("app.api.routes.chat._get_user_profile", new_callable=AsyncMock, return_value=object()), \
+             patch("app.api.routes.chat._is_premium", return_value=False), \
+             patch("app.services.research.thesis_vs_reality_service.compute_thesis_vs_reality", new_callable=AsyncMock) as mock_compute:
+            with pytest.raises(HTTPException) as exc_info:
+                await thesis_vs_reality_route(ticker="AAPL", user_id="free_user")
+
+        assert exc_info.value.status_code == 402
+        mock_compute.assert_not_called()
+
+    @pytest.mark.asyncio
+    async def test_premium_user_with_no_thesis_gets_404(self):
+        fake_data = {"company_name": "Apple"}
+        with patch("app.api.routes.chat._get_user_profile", new_callable=AsyncMock, return_value=object()), \
+             patch("app.api.routes.chat._is_premium", return_value=True), \
+             patch("app.services.fundamental_analysis_service.get_fundamental_analysis", return_value=fake_data), \
+             patch("app.services.research.thesis_vs_reality_service.compute_thesis_vs_reality", new_callable=AsyncMock, return_value=None):
+            with pytest.raises(HTTPException) as exc_info:
+                await thesis_vs_reality_route(ticker="AAPL", user_id="premium_user")
+
+        assert exc_info.value.status_code == 404
+
+    @pytest.mark.asyncio
+    async def test_premium_user_reaches_the_real_compute(self):
+        fake_data = {"company_name": "Apple"}
+        fake_result = {
+            "ticker": "AAPL", "thesis_created_at": "2026-08-01T00:00:00Z",
+            "quantitative": {"available": False, "reason": "no_historical_valuation"},
+            "risks": {"available": False, "reason": "no_published_content"},
+            "qualitative": {"available": False, "reason": "no_signal"},
+        }
+        with patch("app.api.routes.chat._get_user_profile", new_callable=AsyncMock, return_value=object()), \
+             patch("app.api.routes.chat._is_premium", return_value=True), \
+             patch("app.services.fundamental_analysis_service.get_fundamental_analysis", return_value=fake_data), \
+             patch("app.services.research.thesis_vs_reality_service.compute_thesis_vs_reality", new_callable=AsyncMock, return_value=fake_result) as mock_compute:
+            result = await thesis_vs_reality_route(ticker="AAPL", user_id="premium_user")
+
+        mock_compute.assert_called_once()
+        assert result == fake_result
+        # Three bands, never fused into one score.
+        assert set(result.keys()) == {"ticker", "thesis_created_at", "quantitative", "risks", "qualitative"}

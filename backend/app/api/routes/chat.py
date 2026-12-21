@@ -608,6 +608,40 @@ async def _get_mentor_deep_context(user_id: str) -> tuple[str | None, str | None
         return None, None, [], {}
 
 
+# Fase 4C (Arthur Contextual Intelligence, Financial Intelligence Graph).
+# Gated by the `contextual_retrieval` pilot flag (app.core.feature_flags) —
+# OFF for every user not explicitly allowlisted. Wraps contextual_retrieval_
+# service.gather_context (Fase 4B, built/tested in isolation) with the one
+# rule this integration adds: a failure or timeout here must NEVER change
+# how Arthur answers for anyone — it just means this turn gets no personal
+# context, identical to today's behavior outside the pilot.
+_CONTEXTUAL_RETRIEVAL_TIMEOUT = 3.0  # a handful of cheap structured reads in parallel; degrade, never hang the turn
+
+
+async def _get_contextual_retrieval(
+    user_id: str, message: str, positions: list[dict] | None, quotes: dict[str, dict] | None,
+) -> tuple[str | None, dict | None]:
+    from app.core.feature_flags import is_contextual_retrieval_enabled_for
+
+    try:
+        if not await is_contextual_retrieval_enabled_for(user_id):
+            return None, None
+    except Exception as e:
+        logger.warning("_get_contextual_retrieval: flag check failed, treating as disabled: %s", e)
+        return None, None
+
+    try:
+        from app.services.contextual_retrieval_service import gather_context
+        result = await asyncio.wait_for(
+            gather_context(user_id, message, positions=positions, quotes=quotes),
+            timeout=_CONTEXTUAL_RETRIEVAL_TIMEOUT,
+        )
+        return result.prompt_block, result.to_diagnostics()
+    except Exception as e:
+        logger.warning("_get_contextual_retrieval: retrieval failed, continuing without it: %s", e)
+        return None, None
+
+
 _FUNDAMENTALS_TIMEOUT = 12.0  # generous — only reached for Premium + explicit deep-analysis intent
 _MAX_FUNDAMENTALS_TICKERS = 2  # cap so a message naming several companies doesn't fan out N expensive fetches
 
@@ -857,6 +891,14 @@ async def chat_stream(
             _safe_enrich(),
         )
 
+    # Fase 4C — depends on `positions` from _get_mentor_deep_context above,
+    # so it runs after that gather rather than inside it; the pilot flag
+    # check below is the first thing it does, so this is a no-op for every
+    # user outside the allowlist (one cheap cached flag read, nothing more).
+    contextual_context, contextual_retrieval_meta = await _get_contextual_retrieval(
+        user_id, body.message, positions, quotes,
+    )
+
     async def generate():
         # This used to have no exception handling at all: if Claude erred
         # mid-stream (rate limit, 529 overloaded, network blip), the HTTP 200
@@ -883,6 +925,8 @@ async def chat_stream(
                 raw_message=body.message,
                 positions=positions,
                 quotes=quotes,
+                contextual_context=contextual_context,
+                contextual_retrieval_meta=contextual_retrieval_meta,
             ):
                 yield chunk
         except Exception as e:
@@ -1042,6 +1086,15 @@ async def chat_message(
         deep_ctx, live_ctx, positions, quotes = ctx_results[1]
     progress_ctx = None if isinstance(ctx_results[2], BaseException) else ctx_results[2]
 
+    # Fase 4C — only reached on the Claude-tier path (this route's two
+    # early-exit branches above, generic-QA cache and GPT-mini routing,
+    # never touch deep_ctx/positions either, so retrieval would be wasted
+    # work there — same reasoning as why those two skip _get_mentor_deep_
+    # context already).
+    contextual_context, contextual_retrieval_meta = await _get_contextual_retrieval(
+        user_id, body.message, positions, quotes,
+    )
+
     async def _collect(model_name: str) -> str:
         out = ""
         async for chunk in ai_service.chat_stream(
@@ -1060,6 +1113,8 @@ async def chat_message(
             raw_message=body.message,
             positions=positions,
             quotes=quotes,
+            contextual_context=contextual_context,
+            contextual_retrieval_meta=contextual_retrieval_meta,
         ):
             out += chunk
         return out

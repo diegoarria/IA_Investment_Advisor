@@ -828,13 +828,23 @@ export const financialProfileApi = {
   setSectors: (sectors: string[]) => api.put("/api/profile/financial/sectors", { sectors }),
 };
 
+// Fase 2C (Financial Intelligence Graph, Vault Mobile parity — see
+// docs/NUVOS_FINANCIAL_INTELLIGENCE_GRAPH_FASE2C.md): brings this client
+// up to the same contract Web's libraryApi already uses (Fase 2A/2B) —
+// q/offset on list, facets(), and entity_refs on save/update.
+export interface VaultEntityRef { type: "ticker"; value: string; }
+
 export const libraryApi = {
-  list: (params?: { ticker?: string; item_type?: string; limit?: number }) =>
+  list: (params?: { ticker?: string; item_type?: string; q?: string; limit?: number; offset?: number }) =>
     api.get("/api/library", { params }),
+  facets: () => api.get("/api/library/facets"),
   get: (id: string) => api.get(`/api/library/${id}`),
-  save: (item: { item_type: string; title: string; body?: string; ticker?: string; source?: "user" | "ai"; file_url?: string; metadata?: object }) =>
-    api.post("/api/library", item),
-  update: (id: string, patch: { title?: string; body?: string }) => api.patch(`/api/library/${id}`, patch),
+  save: (item: {
+    item_type: string; title: string; body?: string; ticker?: string;
+    source?: "user" | "ai"; file_url?: string; metadata?: object; entity_refs?: VaultEntityRef[];
+  }) => api.post("/api/library", item),
+  update: (id: string, patch: { title?: string; body?: string; entity_refs?: VaultEntityRef[] }) =>
+    api.patch(`/api/library/${id}`, patch),
   delete: (id: string) => api.delete(`/api/library/${id}`),
 };
 
@@ -871,9 +881,74 @@ export const researchEngineApi = {
     key_risks?: string[]; invalidation_events?: string[];
   }) => api.post(`/api/research-engine/company/${ticker}/thesis/mine`, body),
   getAllMyTheses: () => api.get("/api/research-engine/theses/mine"),
+  getMyThesis: (ticker: string) =>
+    api.get(`/api/research-engine/company/${ticker}/thesis/mine`),
+  getThesisHistory: (ticker: string) =>
+    api.get(`/api/research-engine/company/${ticker}/thesis/history`),
   reviewThesis: (ticker: string, lang?: string) =>
     api.post(`/api/research-engine/company/${ticker}/thesis/review`, {}, { params: { lang }, timeout: 30000 }),
+  // Fase 3C (Financial Intelligence Graph) — Thesis vs. Reality, read-only
+  // (never creates a new thesis version; "Revisar" above is the one action
+  // that does). Same endpoint/shape web's journal page already consumes —
+  // see docs/NUVOS_FINANCIAL_INTELLIGENCE_GRAPH_FASE3A.md.
+  getThesisVsReality: (ticker: string, lang?: string) =>
+    api.get<ThesisVsReality>(`/api/research-engine/company/${ticker}/thesis-vs-reality`, { params: { lang }, timeout: 30000 }),
 };
+
+// Fase 3C — mirrors web's src/lib/api.ts ThesisVsReality* types exactly
+// (three bands, never fused — see backend's thesis_vs_reality_service.py).
+export interface ThesisVsRealityValuationSummary {
+  intrinsic_value_usd: number | null;
+  currency: string | null;
+  methodology: string | null;
+  model_version: string | null;
+  computed_at: string | null;
+  discount_rate_pct: number | null;
+  bear: number | null;
+  bull: number | null;
+  dual_track: Record<string, unknown> | null;
+}
+
+export interface ThesisVsRealityQuantitative {
+  available: boolean;
+  reason?: string;
+  model_version_matches?: boolean;
+  historical?: ThesisVsRealityValuationSummary;
+  current?: ThesisVsRealityValuationSummary;
+}
+
+export interface ThesisVsRealityRiskEntry { category: string; explanation: string; [k: string]: unknown }
+
+export interface ThesisVsRealityRisks {
+  available: boolean;
+  reason?: string;
+  as_of_version?: number;
+  current_version?: number;
+  added?: ThesisVsRealityRiskEntry[];
+  removed?: ThesisVsRealityRiskEntry[];
+}
+
+export interface ThesisVsRealityClaim { text: string; kind: string; source: string; confidence: string }
+
+export interface ThesisVsRealityQualitative {
+  available: boolean;
+  reason?: string;
+  what_changed?: string | null;
+  thesis_change_explanation?: string | null;
+  confirmed_variables?: ThesisVsRealityClaim[];
+  broken_variables?: ThesisVsRealityClaim[];
+  still_valid_risks?: ThesisVsRealityClaim[];
+  invalidated_risks?: ThesisVsRealityClaim[];
+  new_risks?: ThesisVsRealityClaim[];
+}
+
+export interface ThesisVsReality {
+  ticker: string;
+  thesis_created_at: string;
+  quantitative: ThesisVsRealityQuantitative;
+  risks: ThesisVsRealityRisks;
+  qualitative: ThesisVsRealityQualitative;
+}
 
 // Stable, anonymous per-device id — mirrors web's getGuestId() (localStorage
 // UUID). NOT the same as MOBILE_CHAT_GUEST_ID above (a fresh random value

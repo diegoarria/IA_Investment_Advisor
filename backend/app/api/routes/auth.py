@@ -572,7 +572,7 @@ _USER_DATA_TABLES = [
     "support_tickets", "user_feedback", "price_alerts", "pending_actions",
     "upsell_dismissals", "upsell_events", "brokerage_connections",
     "voice_call_transcripts", "user_financial_goals", "user_sector_preferences",
-    "library_items", "habit_engagement",
+    "library_items", "vault_links", "habit_engagement",
     "fmg_memories", "fmg_behavioral_patterns", "fmg_events",
     "fmg_portfolio_snapshots", "fmg_annual_reports",
     "valuation_alert_state", "thesis_drift_state",

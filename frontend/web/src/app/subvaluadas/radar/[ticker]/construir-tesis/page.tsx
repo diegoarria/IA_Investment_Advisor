@@ -10,6 +10,7 @@ import { Loader2, RefreshCw } from "lucide-react";
 import { screenerApi, qualitativeContentApi } from "@/lib/api";
 import { isFullDiagnostic, isUsableDiagnosticResponse, type CompanyDiagnosticData } from "@/lib/types/companyDiagnostic";
 import { ConstruirTesisPreview } from "@/components/subvaluadas/ConstruirTesisPreview";
+import VaultRelatedPanel from "@/components/vault/VaultRelatedPanel";
 import { TabNav, type QualitativeContentDraft } from "@/components/subvaluadas/ResumenPreview";
 import { DegradedTickerCard } from "@/components/subvaluadas/DegradedTickerCard";
 import { RadarEditorialOnlyFallback, hasEditorialContent } from "@/components/subvaluadas/RadarEditorialOnlyFallback";
@@ -41,6 +42,7 @@ export default function RadarConstruirTesisPage({ params }: { params: Promise<{ 
   const { ticker: rawTicker } = use(params);
   const ticker = rawTicker.toUpperCase();
   const { i18n } = useTranslation();
+  const { isAuthenticated } = useAuthStore();
   const [data, setData] = useState<CompanyDiagnosticData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [editorial, setEditorial] = useState<QualitativeContentDraft | null>(null);
@@ -181,6 +183,15 @@ export default function RadarConstruirTesisPage({ params }: { params: Promise<{ 
         <div className="mb-4">
           <TabNav active="tesis" ticker={ticker} basePath={BASE_PATH} lang={i18n.language} />
         </div>
+        {/* Fase 2D — this page is also reachable by guests (public API
+            mode); the Vault/thesis-history endpoints it calls are
+            authenticated, so it's gated on real sign-in here rather than
+            inside the panel. */}
+        {isAuthenticated && (
+          <div className="mb-4">
+            <VaultRelatedPanel ticker={ticker} />
+          </div>
+        )}
         {!data && error && contentLoading && (
           <div className="flex justify-center py-20">
             <Loader2 className="w-6 h-6 animate-spin" style={{ color: "var(--muted)" }} />

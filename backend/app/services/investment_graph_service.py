@@ -21,7 +21,14 @@ from app.core.database import get_supabase, run_query
 
 logger = logging.getLogger(__name__)
 
-EVENT_TYPES = ("question", "thesis", "watchlist_add", "watchlist_remove", "market_event")
+EVENT_TYPES = (
+    "question", "thesis", "watchlist_add", "watchlist_remove", "market_event",
+    # Nuvos Vault, Fase 1 (Financial Intelligence Graph) — a saved library
+    # item that carries a ticker (via the primary `ticker` column or
+    # entity_refs) shows up on that company's timeline the same way a
+    # thesis view or a watchlist change already does.
+    "vault_item_saved",
+)
 
 
 async def log_event(

@@ -418,6 +418,39 @@ async def review_thesis_route(ticker: str, lang: str = "es", user_id: str = Depe
     }
 
 
+@router.get("/company/{ticker}/thesis-vs-reality")
+async def thesis_vs_reality_route(ticker: str, lang: str = "es", user_id: str = Depends(get_current_user_id)):
+    """Fase 3 (Financial Intelligence Graph, see
+    docs/NUVOS_FINANCIAL_INTELLIGENCE_GRAPH_FASE3.md) — three separate
+    bands (quantitative valuation diff, risks diff, qualitative AI
+    review), never fused into one score. Same Premium gate as
+    `/thesis/review` (this is also "Seguimiento de Tesis", Diego's Aug 16
+    spec §8) — but unlike that route, this one is read-only: it calls the
+    pure `compute_thesis_review` computer, never `compute_and_save_
+    thesis_review`, so viewing this never creates a new thesis version as
+    a side effect."""
+    from app.api.routes.chat import _get_user_profile, _is_premium
+    from fastapi import HTTPException as _HTTPException
+
+    profile = await _get_user_profile(user_id)
+    if not _is_premium(profile):
+        raise _HTTPException(status_code=402, detail={"code": "premium_required", "feature": "thesis_tracking"})
+
+    from app.services.research.thesis_vs_reality_service import compute_thesis_vs_reality
+    from app.services.fundamental_analysis_service import get_fundamental_analysis
+    import asyncio
+
+    data = await asyncio.to_thread(get_fundamental_analysis, ticker)
+    if data and data.get("is_etf"):
+        raise HTTPException(status_code=422, detail={"is_etf": True, "ticker": ticker, "message": data["message"]})
+    company_name = (data or {}).get("company_name") or ticker
+
+    result = await compute_thesis_vs_reality(user_id, ticker, company_name, lang)
+    if result is None:
+        raise HTTPException(status_code=404, detail="No hay una tesis propia para comparar en esta empresa.")
+    return result
+
+
 @router.get("/company/{ticker}/memo")
 async def get_investment_memo_route(ticker: str, lang: str = "es", user_id: str = Depends(get_current_user_id)):
     """Investment Memo — a frozen, on-demand document assembled from

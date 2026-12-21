@@ -13,6 +13,7 @@ import { market as marketApi, graphApi } from "@/lib/api";
 import { useRadarJourneyQualifies } from "@/lib/useRadarJourneyQualifies";
 import InvestmentGraphTimeline, { type GraphEvent } from "@/components/InvestmentGraphTimeline";
 import ThenNowCard, { type ThenNowData } from "@/components/ThenNowCard";
+import VaultRelatedPanel from "@/components/vault/VaultRelatedPanel";
 import IncomeStatementTab from "@/components/IncomeStatementTab";
 import BalanceSheetTab from "@/components/BalanceSheetTab";
 import CashFlowTab from "@/components/CashFlowTab";
@@ -1982,8 +1983,9 @@ export default function StockDetailModal({ ticker, onClose, initialTab = "chart"
 
           {/* Investment Graph — "Tu historia con esta empresa" */}
           {tab === "history" && (
-            <div className="px-5 py-5 max-w-3xl">
-              {thenNow && <ThenNowCard data={thenNow} className="mb-4" />}
+            <div className="px-5 py-5 max-w-3xl space-y-4">
+              {thenNow && <ThenNowCard data={thenNow} />}
+              <VaultRelatedPanel ticker={ticker} />
               <InvestmentGraphTimeline
                 events={graphEvents}
                 loading={loadingGraph}

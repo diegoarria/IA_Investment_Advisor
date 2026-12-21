@@ -44,7 +44,7 @@ def _install(monkeypatch, finals):
     monkeypatch.setattr(ai, "_exec_mentor_tool", fake_tool)
     logged = []
 
-    async def fake_log(uid, endpoint, model, usage, already_tracked=False):
+    async def fake_log(uid, endpoint, model, usage, already_tracked=False, extra=None):
         logged.append(endpoint)
     monkeypatch.setattr(ai, "log_llm_usage", fake_log)
     return logged
