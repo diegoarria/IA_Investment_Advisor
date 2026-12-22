@@ -62,8 +62,11 @@
 // Refreshed again 2026-12-22: added the 3 Utilities-batch tickers
 // (DUK, AEP, SRE) — confirmed published/is_current in production
 // immediately before this update.
-// 143 tickers total (104 + 6 + 4 + 4 + 6 + 5 + 5 + 3 + 3 + 3; GOOG below is an
-// additional entry via alias, see its own note).
+// Refreshed again 2026-12-22: added the 1 Real Estate-batch ticker
+// (CBRE) — confirmed published/is_current in production immediately
+// before this update.
+// 144 tickers total (104 + 6 + 4 + 4 + 6 + 5 + 5 + 3 + 3 + 3 + 1; GOOG below
+// is an additional entry via alias, see its own note).
 // GOOG (Alphabet Class C), added 2026-12-08: unlike the other 104, GOOG has
 // no row of its own in `company_qualitative_content` — it doesn't need one.
 // `qualitativeContentApi.get` (src/lib/api.ts) reads GOOGL's real published
@@ -78,7 +81,7 @@
 // failure for GOOG, never change what data it shows.
 export const RADAR_CONFIRMED_PUBLISHED_TICKERS = new Set<string>([
   "AAPL", "ABBV", "ACN", "ADBE", "AEP", "AES", "ALB", "ALL", "AMAT", "AMGN", "AMZN", "ANET", "APO", "ATO", "AVGO",
-  "AWK", "AXP", "BA", "BABA", "BAC", "BKNG", "BLK", "BMY", "BRK-B", "BX", "C", "CARR", "CAT", "CDNS", "CEG",
+  "AWK", "AXP", "BA", "BABA", "BAC", "BKNG", "BLK", "BMY", "BRK-B", "BX", "C", "CARR", "CAT", "CBRE", "CDNS", "CEG",
   "CI", "CL", "CMCSA", "CME", "COF", "COIN", "COP", "COST", "CPRT", "CRM", "CSCO", "CVS", "CVX", "D", "DAL", "DIS",
   "DOW", "DUK", "DVA", "EQIX", "FCX", "GE", "GILD", "GOOG", "GOOGL", "GS", "HCA", "HD", "HON",
   "HOOD", "ICE", "INTC", "INTU", "ISRG", "JBL", "JNJ", "JPM", "KMB", "KMI", "KO", "LIN",

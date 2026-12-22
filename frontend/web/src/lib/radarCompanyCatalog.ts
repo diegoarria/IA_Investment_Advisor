@@ -53,6 +53,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "C": { officialName: "Citigroup", aliases: [] },
   "CARR": { officialName: "Carrier Global", aliases: [] },
   "CAT": { officialName: "Caterpillar Inc.", aliases: ["Caterpillar"] },
+  "CBRE": { officialName: "CBRE Group", aliases: [] },
   "CDNS": { officialName: "Cadence Design Systems", aliases: [] },
   "CEG": { officialName: "Constellation Energy", aliases: [] },
   "CI": { officialName: "Cigna", aliases: [] },

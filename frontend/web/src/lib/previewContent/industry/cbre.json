@@ -1,0 +1,102 @@
+{
+  "ticker": "CBRE",
+  "competitors": [
+    {
+      "segment": "Servicios inmobiliarios comerciales globales diversificados (arrendamiento, mercados de capital, valuación)",
+      "rivals": ["JLL", "Cushman & Wakefield", "Colliers International Group", "Newmark Group", "Savills"],
+      "note": "CBRE identifica a estas firmas como su grupo de pares primarios en documentos regulatorios propios. Según cobertura de Wikipedia y medios especializados, CBRE, JLL, Cushman & Wakefield y Colliers conforman lo que la industria suele llamar el 'Big Four' de servicios inmobiliarios comerciales globales, con Newmark y Savills como otros competidores grandes de alcance internacional. CBRE se posiciona como la mayor de estas firmas por ingresos (40,550 millones de dólares en el año fiscal 2025), aunque su posición competitiva varía por geografía, tipo de propiedad y línea de servicio específica, y la industria en su conjunto permanece fragmentada según la propia descripción de CBRE en su Form 10-K.",
+      "source_name": "CBRE Group, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC el 12 de febrero de 2026: https://www.sec.gov/Archives/edgar/data/1138118/000113811826000005/cbre-20251231.htm ; Wikipedia, artículo 'CBRE Group' (consultado en diciembre de 2026)",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Gestión de instalaciones y servicios de infraestructura crítica para ocupantes corporativos",
+      "rivals": ["ISS A/S", "Johnson Controls (proveedores de servicios de subcontratación de instalaciones)"],
+      "note": "En este segmento (que en CBRE corresponde a Building Operations & Experience, su segmento de mayor tamaño por ingresos), la competencia proviene tanto de firmas globales de subcontratación de instalaciones (ISS A/S es nombrada explícitamente por CBRE en su propio listado de pares) como de proveedores de servicios técnicos especializados y, en algunos casos, de los departamentos inmobiliarios internos de los propios clientes corporativos, que pueden optar por no subcontratar estas funciones. La adquisición de Pearce Services por CBRE en noviembre de 2025 refuerza su posición específicamente en servicios técnicos de infraestructura crítica para centros de datos, un nicho de alto crecimiento dentro de este segmento más amplio.",
+      "source_name": "CBRE Group, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC el 12 de febrero de 2026: https://www.sec.gov/Archives/edgar/data/1138118/000113811826000005/cbre-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Corretaje de inversión inmobiliaria y originación de préstamos hipotecarios comerciales",
+      "rivals": ["Marcus & Millichap", "Walker & Dunlop"],
+      "note": "Marcus & Millichap y Walker & Dunlop son nombrados explícitamente por CBRE como competidores primarios en su propia circular de poder; ambas firmas se especializan en segmentos más específicos (Marcus & Millichap en propiedades de menor tamaño e inversionistas privados; Walker & Dunlop en financiamiento hipotecario comercial, particularmente multifamiliar) que compiten con las líneas de negocio de mercados de capital y originación de préstamos de CBRE dentro del segmento Advisory Services, sin necesariamente competir con la escala global diversificada de CBRE en su totalidad.",
+      "source_name": "CBRE Group, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC el 12 de febrero de 2026: https://www.sec.gov/Archives/edgar/data/1138118/000113811826000005/cbre-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos de CBRE en el año fiscal 2025 y en 2026",
+        "finding": "CBRE reportó ingresos totales de 40,550 millones de dólares en el año fiscal 2025 (+13.4% frente a 35,770 millones de dólares en 2024), y continuó ese crecimiento en 2026: ingresos de 11,517 millones de dólares en el tercer trimestre de 2026 (+12.7% interanual), impulsados principalmente por el segmento Building Operations & Experience (+17.4%) y, en menor medida, por Advisory Services (+11.0%).",
+        "figure_note": "Ingresos de 40,550 millones de dólares en el año fiscal 2025 (+13.4%); 11,517 millones de dólares en el tercer trimestre de 2026 (+12.7%).",
+        "source_document_date": "2026-10-22",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento de ingresos por servicios de infraestructura digital y de centros de datos",
+        "finding": "La demanda de servicios de infraestructura crítica para centros de datos impulsó tanto la adquisición de Pearce Services (noviembre de 2025, aproximadamente 1,200 millones de dólares, proyectada para generar 660 millones de dólares de ingresos en 2026) como la mejora en la utilidad operativa del segmento Real Estate Investments en el tercer trimestre de 2026, atribuida a ventas de terrenos para centros de datos; CBRE proyectó más de 350 millones de dólares de Core EBITDA en 2026 proveniente de sus negocios de infraestructura digital y eléctrica, sin contar las ganancias por venta de terrenos.",
+        "figure_note": "Proyección de ingresos de Pearce Services de 660 millones de dólares para 2026; más de 350 millones de dólares de Core EBITDA proyectado de infraestructura digital y eléctrica para 2026 (excluyendo ventas de terrenos).",
+        "source_document_date": "2025-11-04",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "JLL y Cushman & Wakefield",
+      "evidence": "CBRE es la mayor de las grandes firmas globales de servicios inmobiliarios comerciales por ingresos (40,550 millones de dólares en el año fiscal 2025), por delante de JLL y Cushman & Wakefield, aunque las tres firmas compiten directamente en arrendamiento, mercados de capital y gestión de instalaciones a nivel global. En febrero de 2026, las acciones de las tres firmas cayeron de forma simultánea y pronunciada (CBRE aproximadamente 20% en dos días, Cushman & Wakefield cayó de 16.29 a 13.97 dólares, -14.2%, en una sola sesión) ante el temor del mercado de disrupción por inteligencia artificial, lo que sugiere que el mercado percibe un riesgo sectorial compartido más que una vulnerabilidad específica de una sola firma.",
+      "caveat": "Esta investigación no verificó una comparación cuantitativa directa y actualizada (2025-2026) de participación de mercado, márgenes operativos o rentabilidad entre CBRE, JLL y Cushman & Wakefield; la comparación disponible se basa en ingresos totales reportados y en la reacción bursátil conjunta ante un evento de mercado específico, no en un análisis competitivo detallado por línea de negocio.",
+      "source_name": "The Real Deal, 'AI jitters hammer office REITs, brokers in two-day rout' (13 de febrero de 2026); CBRE Group, Inc. - comunicado de resultados del cuarto trimestre y año fiscal 2025, 12 de febrero de 2026",
+      "confidence": "media"
+    },
+    {
+      "rival": "Colliers International Group",
+      "evidence": "Colliers compite con CBRE en mercados de capital y gestión de inversiones a nivel global, aunque con una escala de ingresos considerablemente menor que CBRE. No se identificó en esta investigación una cifra reciente y verificada de ingresos de Colliers para comparar directamente contra los 40,550 millones de dólares de CBRE en el año fiscal 2025.",
+      "caveat": "Esta es una observación direccional sobre la posición relativa de escala entre ambas compañías, no una comparación financiera verificada y actualizada para el periodo 2025-2026.",
+      "source_name": "CBRE Group, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC el 12 de febrero de 2026: https://www.sec.gov/Archives/edgar/data/1138118/000113811826000005/cbre-20251231.htm",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "A partir del año fiscal 2025, CBRE reorganizó su estructura de reporte de tres a cuatro segmentos operativos, creando el nuevo segmento Building Operations & Experience (que combina gestión de instalaciones con la experiencia de espacio de trabajo flexible de Industrious) y separando Project Management como segmento independiente a través de Turner & Townsend (elevado al 70% de propiedad de CBRE en enero de 2025). Esta reorganización refleja una tendencia más amplia en la industria de servicios inmobiliarios comerciales hacia la diversificación de ingresos desde el corretaje transaccional puro (cíclico y sensible a tasas de interés) hacia ingresos contractuales más recurrentes (gestión de instalaciones, gestión de proyectos).",
+      "what_it_means": "Las firmas de servicios inmobiliarios comerciales, incluida CBRE, buscan reducir su dependencia de los ciclos de transacciones de mercados de capital y arrendamiento -que demostraron ser altamente sensibles al endurecimiento de tasas de interés de 2023- diversificando hacia líneas de negocio con ingresos más predecibles y contractuales, lo que podría reducir la volatilidad de utilidades de la industria en el largo plazo si la tendencia se sostiene en otras firmas competidoras.",
+      "effect_on_company": "Building Operations & Experience se convirtió en el segmento de mayores ingresos de CBRE (6,856 millones de dólares en el tercer trimestre de 2026, +17.4% interanual), superando a Advisory Services (2,441 millones de dólares, +11.0%) en tamaño, aunque no necesariamente en rentabilidad por dólar de ingreso (la utilidad operativa segmentada de Advisory Services, 467 millones de dólares, fue mayor que la de Building Operations & Experience, 349 millones de dólares, pese a tener menos de la mitad de sus ingresos).",
+      "is_prediction": false,
+      "source_name": "CBRE Group, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC el 12 de febrero de 2026; CBRE Group, Inc. - comunicado de resultados del tercer trimestre de 2026, 22 de octubre de 2026 (SEC EDGAR, Form 8-K Exhibit 99.1)",
+      "confidence": "alta"
+    },
+    {
+      "change": "En febrero de 2026, un temor generalizado del mercado de que la inteligencia artificial pudiera disrumpir los modelos de negocio de corretaje y valuación inmobiliaria -y reducir la demanda de espacio de oficinas- provocó una caída conjunta y pronunciada (hasta 26% en dos días para algunas firmas) en las acciones de CBRE, JLL y Cushman & Wakefield, en lo que varios medios financieros denominaron el 'AI scare trade'.",
+      "what_it_means": "Si la inteligencia artificial efectivamente automatiza funciones de investigación de mercado, valuación o parte del proceso de corretaje -algo que CBRE misma ha señalado perseguir parcialmente, proyectando reducciones de aproximadamente 25% en costos de investigación mediante plataformas habilitadas por IA, según su llamada de resultados del cuarto trimestre de 2025-, esto podría presionar a la baja las comisiones y honorarios que firmas como CBRE cobran actualmente por estas funciones, aunque también podría mejorar sus márgenes si la propia CBRE es quien adopta la tecnología primero para reducir sus costos operativos internos.",
+      "effect_on_company": "Pese al temor de febrero de 2026, CBRE reportó crecimiento de ingresos y utilidad por acción ajustada tanto en el primer semestre de 2026 como en el tercer trimestre de 2026 (Core EPS +28.1% interanual), sin evidencia hasta la fecha de esta investigación de que la inteligencia artificial haya deteriorado materialmente sus resultados operativos.",
+      "is_prediction": true,
+      "source_name": "The Real Deal, 'AI jitters hammer office REITs, brokers in two-day rout' (13 de febrero de 2026); The Motley Fool, 'Why CBRE Group Sank Today' (12 de febrero de 2026)",
+      "confidence": "media"
+    },
+    {
+      "change": "El mercado de oficinas en Estados Unidos continúa mostrando una bifurcación estructural entre espacio de alta calidad (donde la renta sigue creciendo) y espacio obsoleto o de menor calidad (donde la vacancia y la presión a la baja en renta persisten), impulsada por un trabajo híbrido que CBRE describe como una característica permanente del mercado: según una encuesta propia de CBRE, 89% de los empleadores exigían en 2026 al menos tres días de asistencia presencial a la oficina, frente a 78% en 2025, aunque la ocupación efectiva de espacio (menos espacio por los patrones híbridos) sigue contrayéndose en paralelo.",
+      "what_it_means": "Para una empresa de servicios como CBRE -que no es dueña de oficinas sino que las arrienda, gestiona y valúa para terceros-, esta bifurcación estructural del mercado de oficinas representa tanto un riesgo (menor volumen de arrendamiento y valuaciones más bajas para espacio obsoleto) como una oportunidad (mayor actividad de modernización, reconfiguración y gestión de espacio de alta calidad, y crecimiento de soluciones de espacio flexible como Industrious dentro del segmento Building Operations & Experience).",
+      "effect_on_company": "CBRE proyecta en su propia investigación de mercado que la tasa de vacancia general de oficinas en Estados Unidos descenderá de 18.3% a 14.5% hacia finales de 2031 en su escenario base, aunque reconoce un escenario a la baja (impacto negativo de IA en la demanda de espacio) en el que la vacancia podría subir ligeramente a 18.7% para 2031; esta investigación no verificó de forma independiente estas proyecciones, que provienen de la propia investigación de mercado de CBRE y podrían reflejar sesgos hacia una narrativa favorable para su negocio de arrendamiento y gestión de propiedades.",
+      "is_prediction": true,
+      "source_name": "CBRE, informe de investigación de mercado 'Adaptive Spaces' / encuesta de ocupantes de oficinas de las Américas 2026 (cbre.com, consultado en diciembre de 2026)",
+      "confidence": "media"
+    },
+    {
+      "change": "A diferencia de los fondos de inversión inmobiliaria (REIT) que también se clasifican bajo el sector 'Bienes Raíces' -como propietarios y operadores directos de portafolios de inmuebles que generan ingresos por renta y que están obligados a distribuir casi toda su utilidad como dividendos bajo su régimen fiscal especial-, CBRE opera un modelo de negocio de servicios basado en comisiones y honorarios, tributa como una corporación C ordinaria, y no ha pagado ningún dividendo desde su incorporación en 2001, destinando su capital en su lugar a adquisiciones y recompras de acciones.",
+      "what_it_means": "Esta distinción estructural significa que el desempeño de CBRE no está directamente correlacionado con el valor de los inmuebles que posee -porque, salvo excepciones menores dentro de Real Estate Investments, no posee un portafolio relevante de inmuebles de renta-, sino con el volumen de actividad transaccional y contractual de servicios inmobiliarios en el mercado; un inversionista que busque exposición a la propiedad y renta directa de inmuebles comerciales (el modelo típico de un REIT) no obtiene esa exposición al invertir en CBRE, aunque ambos tipos de compañías compartan la misma clasificación sectorial en la taxonomía de esta aplicación.",
+      "effect_on_company": "CBRE generó 40,550 millones de dólares de ingresos en el año fiscal 2025 principalmente de comisiones, honorarios de gestión y consultoría -no de renta de inmuebles propios-, y no pagó dividendos; esta estructura de ingresos la hace más sensible al volumen de transacciones y actividad de servicios que un REIT típico, pero también le da una base de activos físicos propios mucho menor y, por tanto, menor exposición directa a la depreciación o apreciación del valor de los inmuebles como tal.",
+      "is_prediction": false,
+      "source_name": "CBRE Group, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC el 12 de febrero de 2026: https://www.sec.gov/Archives/edgar/data/1138118/000113811826000005/cbre-20251231.htm",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Si el temor de disrupción por inteligencia artificial en el corretaje y la investigación de mercado (reflejado en la caída bursátil de febrero de 2026) se traduce en un deterioro medible de ingresos o márgenes en el segmento Advisory Services de CBRE y de sus competidores en trimestres futuros.",
+    "La evolución de la bifurcación estructural del mercado de oficinas en Estados Unidos (espacio de alta calidad frente a espacio obsoleto) y su efecto en los volúmenes de arrendamiento y valuación que CBRE reporta en su segmento Advisory Services.",
+    "Si la integración de Pearce Services y la elevación de la participación en Turner & Townsend al 70% generan los resultados financieros proyectados por CBRE (660 millones de dólares de ingresos de Pearce en 2026, más de 350 millones de dólares de Core EBITDA de infraestructura digital y eléctrica) sin fricciones operativas significativas.",
+    "Cualquier cambio en la política histórica de CBRE de no pagar dividendos en efectivo desde su incorporación en 2001, y cómo evoluciona el balance entre recompras de acciones y financiamiento de nuevas adquisiciones conforme crece su deuda total (6,000 millones de dólares al cierre del año fiscal 2025)."
+  ]
+}
