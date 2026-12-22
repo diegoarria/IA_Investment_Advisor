@@ -1,0 +1,53 @@
+{
+  "ticker": "GILD",
+  "ceo": {
+    "name": "Daniel O'Day",
+    "role_explanation": "Es el presidente de la junta directiva (Chairman) y director ejecutivo (CEO) de Gilead Sciences desde el 1 de marzo de 2019, tras una carrera previa como CEO de Roche Pharmaceuticals. Su nombramiento se anunció el 10 de diciembre de 2018; durante el periodo de transición (enero-febrero de 2019), Gregg Alton se desempeñó como CEO interino. Bajo su liderazgo, Gilead ha ejecutado adquisiciones relevantes (incluyendo Kite Pharma en terapias celulares, cerrada antes de su llegada pero integrada bajo su gestión, e Immunomedics/Trodelvy en 2020) y ha impulsado la expansión de la franquicia de VIH hacia la prevención inyectable con lenacapavir (Yeztugo), aprobado por la FDA en junio de 2025.",
+    "since": "2019-03-01",
+    "source_name": "Gilead Sciences - comunicado de prensa oficial, 10 de diciembre de 2018, 'Gilead Sciences Names Daniel O'Day Chairman and Chief Executive Officer': https://www.gilead.com/news-and-press/press-room/press-releases/2018/12/gilead-sciences-names-daniel-oday-chairman-and-chief-executive-officer",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año fiscal terminado el 31 de diciembre de 2025)",
+    "source_name": "Gilead Sciences - comunicado de resultados del cuarto trimestre y año completo 2025, 10 de febrero de 2026: https://www.gilead.com/news-and-press/press-room/press-releases/2026/2/gilead-sciences-announces-fourth-quarter-and-full-year-2025-financial-results",
+    "note": "Gilead reportó ingresos totales de 29,443 millones de dólares en el año fiscal 2025 (+2% interanual), con una utilidad operativa GAAP de 10,022 millones de dólares y una utilidad neta GAAP de 8,510 millones de dólares (frente a solo 480 millones de dólares en 2024, año afectado por grandes cargos de investigación y desarrollo adquirida -acquired IPR&D- de 4,663 millones de dólares, que cayeron a 1,024 millones de dólares en 2025). El gasto en investigación y desarrollo (GAAP) fue de 5,799 millones de dólares y el gasto en ventas, generales y administrativos (GAAP) fue de 5,774 millones de dólares en 2025. No se verificaron en esta investigación cifras detalladas y específicas de gasto de capital (capex), dividendos pagados o recompras de acciones del año fiscal 2025 directamente desde el estado de flujo de efectivo del Form 10-K de Gilead; estas cifras deben confirmarse en una revisión posterior directamente contra el 10-K (presentado ante la SEC en febrero de 2026) o el comunicado de resultados completo (Exhibit 99.1).",
+    "capex": "no verificado en esta investigación — requiere confirmación directa contra el estado de flujo de efectivo del Form 10-K de Gilead para el año fiscal 2025",
+    "long_term_debt": "no verificado en esta investigación — requiere confirmación directa contra el balance general del Form 10-K de Gilead para el año fiscal 2025",
+    "dividends_paid": "no verificado en esta investigación — Gilead ha mantenido históricamente un dividendo trimestral, pero la cifra exacta pagada en el año fiscal 2025 no se confirmó directamente contra el estado de flujo de efectivo del 10-K en esta investigación",
+    "buybacks": "no verificado en esta investigación — requiere confirmación directa contra el estado de flujo de efectivo del Form 10-K de Gilead para el año fiscal 2025"
+  },
+  "decisions": [
+    {
+      "decision": "Impulsar la aprobación y lanzamiento comercial de Yeztugo (lenacapavir) como la primera opción de PrEP inyectable semestral aprobada por la FDA, con un precio de lista anual de 28,218 dólares en Estados Unidos antes de seguro, acompañado de programas de copago y acceso gratuito para personas sin seguro.",
+      "outcome": "Yeztugo generó aproximadamente 54 millones de dólares en ventas desde su lanzamiento en junio de 2025 hasta el reporte del tercer trimestre de 2025, y Gilead elevó su proyección de ventas para el primer año a aproximadamente 1,000 millones de dólares; sin embargo, el precio de lanzamiento generó controversia pública con críticas de PrEP4All, CVS Caremark, la AIDS Healthcare Foundation y ONUSIDA, que han pedido reducciones de precio para ampliar el acceso.",
+      "uncertainty": "No se verificó en esta investigación un efecto financiero cuantificado y atribuible específicamente a la controversia de precio sobre el ritmo real de adopción de Yeztugo, ni cifras de ventas del cuarto trimestre de 2025 o del año completo más allá de lo reportado hasta el tercer trimestre.",
+      "source_name": "Gilead Sciences - comunicado de prensa oficial, 18 de junio de 2025, sobre la aprobación de Yeztugo; FiercePharma, cobertura de la trayectoria de ventas de Yeztugo (2025)"
+    },
+    {
+      "decision": "Negociar acuerdos de resolución de litigios de patentes con fabricantes de genéricos (Lupin, Cipla y Laurus Labs) para extender la exclusividad de mercado de Biktarvy en Estados Unidos de diciembre de 2033 a aproximadamente abril de 2036.",
+      "outcome": "La extensión de la exclusividad protege el flujo de ingresos de Biktarvy (14,334 millones de dólares en el año fiscal 2025, aproximadamente 49% de los ingresos totales de Gilead) por varios años adicionales frente a la competencia genérica, dando a la compañía más tiempo para desarrollar y comercializar sucesores de ingresos como Yeztugo.",
+      "uncertainty": "Las fuentes difieren ligeramente sobre la fecha exacta de vencimiento extendida (abril de 2036 según cobertura de los acuerdos de resolución, noviembre de 2036 según estimaciones de bases de datos de patentes), y no se verificaron en esta investigación los términos financieros específicos de los acuerdos de resolución (p. ej., pagos o condiciones de entrada escalonada para cada fabricante genérico).",
+      "source_name": "FiercePharma, 'Gilead inks trio of Biktarvy patent settlements, waylaying US copycats until 2036'"
+    },
+    {
+      "decision": "Mantener y hacer crecer la franquicia de oncología de Gilead combinando el fármaco Trodelvy (adquirido junto con Immunomedics en 2020, antes de la llegada de O'Day como CEO pero bajo su gestión activa) con las terapias celulares CAR-T de Kite Pharma (Yescarta y Tecartus), a pesar de una caída de 7% en los ingresos de la franquicia de terapia celular en el año fiscal 2025.",
+      "outcome": "Trodelvy creció 6% en ventas en el año fiscal 2025, a 1,397 millones de dólares, mientras que la franquicia de terapia celular cayó a 1,839 millones de dólares (-7%), para una franquicia de oncología total de 3,236 millones de dólares (-2%) frente al año anterior.",
+      "uncertainty": "No se verificó en esta investigación una explicación detallada y oficial de Gilead sobre las razones específicas detrás de la caída de ingresos de la franquicia de terapia celular, ni un plan concreto y cuantificado para revertir esa tendencia más allá de referencias generales en cobertura periodística.",
+      "source_name": "Gilead Sciences - comunicado de resultados del cuarto trimestre y año completo 2025, 10 de febrero de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Verificado directamente contra la Tabla Resumen de Compensación (Summary Compensation Table) del Form DEF 14A de Gilead presentado ante la SEC (SEC EDGAR, número de acceso 0001308179-26-000106, presentado el 20 de marzo de 2026). Para el año fiscal 2025, la compensación de Daniel P. O'Day como CEO fue: salario base de 1,795,192 dólares; premios de acciones (stock awards) de 15,238,402 dólares; premios de opciones (option awards) de 4,500,060 dólares; compensación de incentivo no basada en acciones (non-equity incentive plan compensation) de 4,848,120 dólares; y otra compensación (all other compensation) de 2,055,424 dólares, para una compensación total de 28,437,198 dólares, un incremento de aproximadamente 20% frente a la compensación total de 23,689,392 dólares del año fiscal 2024. La compensación mediana de un empleado de Gilead en 2025 fue de 238,979 dólares, resultando en una razón de pago CEO-a-empleado mediano de 119 a 1. Estas cifras coinciden con las reportadas por cobertura periodística secundaria (BioSpace, FiercePharma), y ahora han sido confirmadas línea por línea contra el documento primario en SEC EDGAR.",
+    "compensation_verified": true,
+    "compensation_period": "año fiscal 2025 — cifras verificadas directamente contra la Tabla Resumen de Compensación (p. 74) y la sección de Razón de Pago CEO (CEO Pay Ratio, p. 72) del Form DEF 14A de Gilead en SEC EDGAR",
+    "source_name": "SEC EDGAR, Gilead Sciences Inc. - Form DEF 14A, número de acceso 0001308179-26-000106, presentado el 20 de marzo de 2026, Tabla Resumen de Compensación (Summary Compensation Table, p.74) y Razón de Pago CEO (CEO Pay Ratio, p.72): https://www.sec.gov/Archives/edgar/data/882095/000130817926000106/gild014721-def14a.htm",
+    "source_document_date": "2026-03-20",
+    "source_accessed_at": "2026-12-22"
+  },
+  "watch": [
+    "El ritmo de adopción de Yeztugo (lenacapavir) frente a la controversia pública sobre su precio de lista y la competencia de Apretude de ViiV Healthcare/GSK.",
+    "El efecto real sobre las ventas e ingresos de Biktarvy una vez que entren en vigor los precios negociados de Medicare bajo la IRA en 2028.",
+    "Si Gilead logra estabilizar o revertir la caída de ingresos de su franquicia de terapia celular (Yescarta y Tecartus) en los próximos trimestres.",
+    "Confirmación directa, en una revisión posterior, de las cifras de capex, deuda de largo plazo, dividendos pagados y recompras de acciones del año fiscal 2025 directamente desde el Form 10-K de Gilead, que no se verificaron en esta investigación."
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "ticker": "AMGN",
+  "competitors": [
+    {
+      "segment": "Biosimilares de denosumab (Prolia / Xgeva)",
+      "rivals": ["Sandoz", "Teva", "Hikma", "Biocon", "Amneal/mAbxience"],
+      "note": "Múltiples fabricantes de biosimilares han recibido aprobación de la FDA para versiones de denosumab (el ingrediente activo de Prolia y Xgeva) entre 2024 y 2026, y varios ya iniciaron comercialización en Estados Unidos durante 2026: Hikma lanzó Enoby y Xtrenbo en enero de 2026 tras un acuerdo de litigio BPCIA con Amgen y Richter alcanzado en noviembre de 2025, y Biocon inició distribución de Bosaya y Aukelso en abril de 2026. Esto representa la amenaza competitiva más inmediata y ya materializada para Amgen, reflejada en la caída de 6% en ventas de Xgeva y el crecimiento de solo 1% en Prolia durante el año fiscal 2025.",
+      "source_name": "Center for Biosimilars, Drug Topics, Goodwin Procter - cobertura de aprobaciones y lanzamientos de biosimilares de denosumab (2024-2026); Amgen Inc. - comunicado de resultados del cuarto trimestre y año completo de 2025",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Biosimilares de etanercept (Enbrel)",
+      "rivals": ["Sandoz"],
+      "note": "Sandoz desarrolló Erelzi, un biosimilar de etanercept, pero el Circuito Federal de Estados Unidos falló a favor de Amgen en el litigio de patentes de largo plazo en julio de 2020, y la Corte Suprema de Estados Unidos rechazó revisar ese caso el 17 de mayo de 2021, lo que mantiene a Erelzi bloqueado del mercado estadounidense hasta 2029. Por separado, Sandoz presentó en abril de 2025 una demanda antimonopolio alegando que Amgen bloqueó la competencia mediante adquisiciones y extensiones de patentes; esa demanda fue desestimada por un tribunal del Distrito Este de Virginia el 17 de febrero de 2026 y apelada por Sandoz ante el Cuarto Circuito en marzo de 2026 (caso No. 26-1309), con amicus briefs presentados en julio de 2026 en apoyo de Amgen y el caso pendiente de resolución al cierre de esta investigación. Fuera de Estados Unidos, Enbrel ya enfrenta biosimilares desde hace años en mercados como la Unión Europea.",
+      "source_name": "Bloqueo de Erelzi hasta 2029: Corte de Apelaciones del Circuito Federal de EE.UU., Sandoz Inc. v. Immunex Corp., No. 20-1110 (fallo de julio de 2020); Corte Suprema de Estados Unidos, rechazo de certiorari del 17 de mayo de 2021. Demanda antimonopolio separada y en apelación: Law360, Center for Biosimilars, IPWatchdog - cobertura de Sandoz Inc. v. Amgen Inc. ante el Cuarto Circuito, caso No. 26-1309 (2025-2026)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Medicamentos para obesidad y enfermedades cardiometabólicas",
+      "rivals": ["Eli Lilly", "Novo Nordisk"],
+      "note": "Eli Lilly (tirzepatida, comercializada como Zepbound para obesidad y Mounjaro para diabetes) y Novo Nordisk (semaglutida, comercializada como Wegovy para obesidad y Ozempic para diabetes) dominan el mercado de agonistas de incretina para manejo de peso y diabetes tipo 2, con productos aprobados y de venta masiva desde hace varios años. Amgen compite en esta categoría con MariTide, aún en fase 3 de desarrollo clínico al cierre de esta investigación (diciembre de 2026), sin aprobación regulatoria ni ingresos comerciales todavía, lo que la sitúa como un entrante tardío frente a competidores ya establecidos con participación de mercado significativa.",
+      "source_name": "Amgen Inc. - comunicado de prensa sobre resultados de fase 2 de MariTide, junio de 2025; Bloomberg, 'Amgen's MariTide Patients Maintain Weight Loss for Two Years' (13 de enero de 2026)",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos totales de Amgen en el año fiscal 2025",
+        "finding": "Los ingresos totales de Amgen crecieron 10% en el año fiscal 2025, a 36,751 millones de dólares, impulsados por un crecimiento de volumen de producto de 13%, parcialmente compensado por una caída de 3% en el precio neto de venta, lo que refleja tanto el crecimiento de productos cardiometabólicos como Repatha (+36%) como la erosión en productos maduros como Enbrel (-33%) y Xgeva (-6%) por competencia biosimilar y presión regulatoria de precios.",
+        "figure_note": "36,751 millones de dólares en el año fiscal 2025, +10% frente a 2024 (13% crecimiento de volumen, -3% precio neto).",
+        "source_document_date": "2026-02-12",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento de Repatha en el segmento cardiometabólico",
+        "finding": "Las ventas de Repatha (evolocumab, para reducción de colesterol LDL y riesgo cardiovascular) crecieron 36% en el año fiscal 2025, a 3,016 millones de dólares, impulsadas por crecimiento de volumen, lo que refleja una expansión activa de la demanda de terapias de reducción de colesterol más allá de las estatinas tradicionales.",
+        "figure_note": "3,016 millones de dólares en el año fiscal 2025, +36% frente a 2024.",
+        "source_document_date": "2026-02-12",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Eli Lilly / Novo Nordisk",
+      "evidence": "Eli Lilly y Novo Nordisk cuentan con productos de obesidad y diabetes ya aprobados y comercializados a gran escala (Zepbound/Mounjaro y Wegovy/Ozempic, respectivamente) desde hace varios años, con ingresos multimillonarios establecidos y relaciones de formulario ya negociadas con aseguradoras. Amgen compite en esta categoría con MariTide, que al cierre de esta investigación aún estaba en fase 3 de desarrollo clínico, sin aprobación regulatoria ni ingresos comerciales, lo que representa una desventaja estructural de tiempo frente a estos dos competidores ya establecidos.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa de participación de mercado proyectada para MariTide frente a Zepbound o Wegovy, dado que MariTide aún no ha sido aprobado ni lanzado comercialmente; cualquier comparación de este tipo sería especulativa en este momento.",
+      "source_name": "Amgen Inc. - comunicado de prensa sobre resultados de fase 2 de MariTide, junio de 2025; Bloomberg, 13 de enero de 2026",
+      "confidence": "media"
+    },
+    {
+      "rival": "Fabricantes de biosimilares de denosumab (Sandoz, Teva, Hikma, Biocon, Amneal/mAbxience)",
+      "evidence": "Estos fabricantes ya cuentan con aprobaciones de la FDA y, en varios casos, lanzamientos comerciales activos en Estados Unidos para biosimilares de denosumab, lo que ha contribuido a la caída de 6% en ventas de Xgeva y al crecimiento de solo 1% en Prolia durante el año fiscal 2025, muy por debajo del crecimiento histórico de ambos productos antes de la entrada de biosimilares.",
+      "caveat": "No se verificó en esta investigación la participación de mercado exacta que estos competidores ya han capturado frente a Prolia y Xgeva al cierre de 2026; la evidencia disponible es direccional, basada en las tasas de crecimiento reportadas por Amgen y en el número y calendario de aprobaciones y lanzamientos de biosimilares documentados por fuentes especializadas.",
+      "source_name": "Amgen Inc. - comunicado de resultados del cuarto trimestre y año completo de 2025; Center for Biosimilars, Drug Topics, Goodwin Procter",
+      "confidence": "alta"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El Programa de Negociación de Precios de Medicamentos de Medicare bajo la Ley de Reducción de la Inflación (IRA) seleccionó a Enbrel como uno de los primeros 10 medicamentos para negociación en agosto de 2023, con precios negociados vigentes desde el 1 de enero de 2026 (una reducción reportada de aproximadamente 67% en el precio de una provisión de 30 días, según reportes de 2024 sobre los términos anunciados).",
+      "what_it_means": "La negociación de precios de Medicare introduce una presión de precios directa y determinada por el gobierno sobre medicamentos de alto gasto para Medicare, distinta de la competencia tradicional por patentes o biosimilares; esto afecta de forma directa y ya vigente a Enbrel, y representa un riesgo similar para otros productos de Amgen que puedan ser seleccionados en ciclos futuros de negociación.",
+      "effect_on_company": "Las ventas de Enbrel cayeron 33% en el año fiscal 2025 frente a 2024, aunque esta caída refleja tanto el efecto de los precios negociados que entraron en vigor en 2026 como otros factores de precio neto y volumen no desglosados en su totalidad en esta investigación; el efecto completo del precio negociado se verá reflejado en los resultados de 2026.",
+      "is_prediction": true,
+      "source_name": "CMS.gov, fact sheet sobre precios negociados con vigencia para el año de aplicabilidad inicial 2026; Amgen Inc. - comunicado de resultados del cuarto trimestre y año completo de 2025",
+      "confidence": "alta"
+    },
+    {
+      "change": "Una ola activa de aprobaciones y lanzamientos de biosimilares de denosumab (Prolia/Xgeva) entre 2024 y 2026, con al menos nueve conjuntos distintos de biosimilares aprobados por la FDA de múltiples fabricantes, varios ya en comercialización activa en Estados Unidos durante 2026.",
+      "what_it_means": "La erosión por biosimilares, que ya afectó históricamente a otros productos de Amgen como Neulasta, se está repitiendo ahora con Prolia y Xgeva en una escala y velocidad considerables, lo que confirma que la protección de patente de los productos biológicos de Amgen tiene una ventana de tiempo limitada y predecible una vez que vence la exclusividad regulatoria.",
+      "effect_on_company": "Amgen señaló públicamente que espera una erosión más pronunciada de las ventas de Prolia en 2026 a medida que se lancen múltiples biosimilares a nivel global, lo que ya se refleja parcialmente en el crecimiento de solo 1% de Prolia y la caída de 6% de Xgeva durante el año fiscal 2025.",
+      "is_prediction": true,
+      "source_name": "Amgen Inc. - comunicado de resultados del cuarto trimestre y año completo de 2025; Center for Biosimilars, Drug Topics, Goodwin Procter",
+      "confidence": "media"
+    },
+    {
+      "change": "El mercado de medicamentos para manejo de obesidad y enfermedades cardiometabólicas ha crecido rápidamente en los últimos años, liderado por Eli Lilly y Novo Nordisk, lo que ha atraído inversión de investigación y desarrollo de múltiples compañías biofarmacéuticas, incluida Amgen, que desarrolla MariTide como candidato de administración mensual o trimestral.",
+      "what_it_means": "El crecimiento de este mercado representa una oportunidad de ingresos significativa para cualquier compañía que logre un producto diferenciado y aprobado, pero también implica que Amgen compite por entrar en un mercado donde los líderes ya tienen ventaja de tiempo, relaciones de formulario establecidas y reconocimiento de marca entre médicos y pacientes.",
+      "effect_on_company": "Amgen reportó en enero de 2026 datos de fase 2 de MariTide que sugieren mantenimiento de pérdida de peso con dosificación menos frecuente que los productos ya aprobados, pero sin resultado de fase 3 reportado públicamente a diciembre de 2026, por lo que el efecto comercial de esta oportunidad sigue siendo incierto.",
+      "is_prediction": true,
+      "source_name": "Amgen Inc. - comunicado de prensa sobre resultados de fase 2 de MariTide, junio de 2025; Bloomberg, 13 de enero de 2026",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El efecto medible de los precios negociados de Enbrel bajo el Programa de Negociación de Precios de Medicamentos de Medicare, vigentes desde el 1 de enero de 2026, sobre las ventas y el margen de ese producto a lo largo del año.",
+    "La velocidad de erosión de ventas de Prolia y Xgeva a medida que más biosimilares de denosumab completen su lanzamiento comercial y ganen participación de formulario con aseguradoras y sistemas de salud.",
+    "El resultado del litigio antimonopolio de Sandoz contra Amgen relacionado con Enbrel, actualmente en apelación ante el Cuarto Circuito al cierre de esta investigación.",
+    "Los resultados de los seis estudios de fase 3 de MariTide en curso, sin fecha confirmada de lectura de resultados al cierre de esta investigación (diciembre de 2026), y cualquier comparación directa frente a tirzepatida (Eli Lilly) o semaglutida (Novo Nordisk)."
+  ]
+}

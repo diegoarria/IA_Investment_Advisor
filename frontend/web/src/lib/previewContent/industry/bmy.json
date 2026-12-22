@@ -1,0 +1,86 @@
+{
+  "ticker": "BMY",
+  "competitors": [
+    {
+      "segment": "Anticoagulantes orales de acción directa",
+      "rivals": ["Johnson & Johnson / Bayer (Xarelto)"],
+      "note": "Eliquis (apixaban, co-comercializado por BMS y Pfizer) compite principalmente con Xarelto (rivaroxaban, de Johnson & Johnson en EE.UU. y Bayer internacionalmente) en el mercado de anticoagulantes orales de acción directa para prevención de accidente cerebrovascular en fibrilación auricular y tratamiento/prevención de trombosis. Ambos productos enfrentan además el riesgo de nuevas clases de anticoagulantes en desarrollo -incluyendo inhibidores del Factor XIa como milvexian, que el propio BMS desarrolla junto con Johnson & Johnson, y abelacimab de Anthos Therapeutics/Novartis- que podrían eventualmente desplazar a ambos productos de primera generación si demuestran mejor perfil de seguridad (menor riesgo de sangrado) en ensayos clínicos en curso.",
+      "source_name": "Webull/cobertura financiera, 'Bristol Myers' Next Blood Thinner Could Challenge Eliquis'; comunicados de resultados de BMS y Pfizer sobre Eliquis",
+      "confidence": "media"
+    },
+    {
+      "segment": "Inmunoterapia oncológica (inhibidores PD-1/PD-L1)",
+      "rivals": ["Merck (Keytruda)", "Roche (Tecentriq)", "AstraZeneca (Imfinzi)", "Regeneron/Sanofi (Libtayo)"],
+      "note": "Opdivo (nivolumab) compite en el mercado de inhibidores de punto de control inmunológico PD-1/PD-L1 principalmente con Keytruda (pembrolizumab) de Merck, que domina ampliamente la categoría: Keytruda y su formulación subcutánea Keytruda Qlex generaron en conjunto aproximadamente 31,600 millones de dólares en ventas mundiales en 2025, frente a los 10,049 millones de dólares de Opdivo en el mismo año. Tanto BMS como Merck están trasladando pacientes hacia formulaciones subcutáneas (Opdivo Qvantig y Keytruda Qlex, respectivamente) en un esfuerzo por extender la diferenciación comercial de sus productos ante la proximidad de la competencia de biosimilares.",
+      "source_name": "Grand View Research, reporte de mercado de Keytruda; BioSpace, 'Merck's Keytruda Likely Has a Few Extra Years of Dominance, With Billions on the Line'; Bristol-Myers Squibb, comunicado de resultados del cuarto trimestre y año fiscal 2025 (5 de febrero de 2026)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Antipsicóticos para esquizofrenia",
+      "rivals": ["AbbVie (Vraylar)", "Otsuka/Lundbeck (Rexulti)", "fabricantes de antipsicóticos atípicos genéricos"],
+      "note": "Cobenfy compite en el mercado de tratamientos para la esquizofrenia con antipsicóticos atípicos de marca como Vraylar (cariprazina, de AbbVie, con ventas mundiales de 3,621 millones de dólares en 2025 y guía de aproximadamente 4,100 millones de dólares para 2026) y Rexulti (brexpiprazol, de Otsuka/Lundbeck), además de múltiples antipsicóticos atípicos genéricos de bajo costo (risperidona, olanzapina, aripiprazol). A diferencia de estos competidores, que actúan sobre receptores de dopamina, Cobenfy tiene un mecanismo de acción distinto (agonismo muscarínico colinérgico), lo que le da una posición diferenciada pero aún en construcción frente a una categoría dominada por productos con décadas de uso clínico establecido.",
+      "source_name": "Cobertura de resultados de AbbVie sobre Vraylar (Zacks, OpenCapital, no verificado directamente contra el Form 10-K de AbbVie en esta investigación); Bristol-Myers Squibb, comunicado de resultados del cuarto trimestre y año fiscal 2025 (5 de febrero de 2026)",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Ingresos totales de BMS prácticamente planos en el año fiscal 2025",
+        "finding": "BMS reportó ingresos totales de 48,194 millones de dólares en el año fiscal 2025, prácticamente sin cambios frente a los 48,300 millones de dólares de 2024 (-1% a tipo de cambio constante), con el Growth Portfolio compensando casi en su totalidad la caída del Legacy Portfolio.",
+        "figure_note": "48,194 millones de dólares en 2025 vs. 48,300 millones de dólares en 2024; Growth Portfolio +17% a 26,400 millones de dólares, Legacy Portfolio -15% a 21,800 millones de dólares.",
+        "source_document_date": "2026-02-05",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "alta"
+      },
+      {
+        "label": "Aceleración de ingresos en el tercer trimestre del año fiscal 2026",
+        "finding": "BMS reportó ingresos de aproximadamente 13,070 millones de dólares en el tercer trimestre de 2026 (+7% interanual), con un crecimiento inusualmente fuerte de Eliquis (+25% en el trimestre) que llevó a la compañía a elevar su guía de ingresos para el año completo de 46,000-47,500 millones de dólares a 49,750-50,250 millones de dólares, aunque recortó su guía de utilidad por acción ajustada por mayores cargos de adquisición de I+D en proceso.",
+        "figure_note": "Ingresos del tercer trimestre de 2026 de aproximadamente 13,070 millones de dólares (+7%); guía de ingresos para el año completo elevada a 49,750-50,250 millones de dólares.",
+        "source_document_date": "2026-10-29",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Merck (Keytruda)",
+      "evidence": "Keytruda domina ampliamente el mercado de inhibidores PD-1/PD-L1 frente a Opdivo, con ventas mundiales combinadas (Keytruda más su formulación subcutánea Keytruda Qlex) de aproximadamente 31,600 millones de dólares en 2025, más de tres veces los 10,049 millones de dólares de Opdivo en el mismo año. Ambas compañías enfrentan un calendario similar de vencimiento de exclusividad hacia 2027-2028 y están compitiendo por trasladar pacientes a formulaciones subcutáneas de mayor comodidad para extender la diferenciación comercial antes de la llegada de biosimilares.",
+      "caveat": "Las cifras de ventas de Keytruda Qlex y Opdivo Qvantig (formulaciones subcutáneas) son recientes y su participación específica dentro de las ventas totales de cada marca no se desglosó de forma completa y verificada en esta investigación.",
+      "source_name": "BioSpace, 'Merck's Keytruda Likely Has a Few Extra Years of Dominance, With Billions on the Line'; Bristol-Myers Squibb, comunicado de resultados del cuarto trimestre y año fiscal 2025 (5 de febrero de 2026)",
+      "confidence": "media"
+    },
+    {
+      "rival": "AbbVie (Vraylar)",
+      "evidence": "Vraylar es el antipsicótico de marca dominante en el mercado actual con una cuota de nuevas prescripciones aproximadamente el doble de la de su competidor de marca más cercano, según la propia AbbVie; sus ventas mundiales fueron de 3,621 millones de dólares en 2025, con guía de la compañía de aproximadamente 4,100 millones de dólares para 2026. Cobenfy, con apenas 155 millones de dólares en ventas en su primer año completo (2025), compite desde una posición de escala mucho menor, aunque con un mecanismo de acción novedoso que ningún competidor replica actualmente.",
+      "caveat": "Las cifras de Vraylar provienen de agregadores financieros secundarios (Zacks, OpenCapital) y no fueron verificadas directamente en esta investigación contra el Form 10-K o los comunicados de resultados oficiales de AbbVie.",
+      "source_name": "Cobertura secundaria de resultados de AbbVie sobre Vraylar; Bristol-Myers Squibb, comunicado de resultados del cuarto trimestre y año fiscal 2025 (5 de febrero de 2026)",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La industria farmacéutica de gran escala enfrenta una ola de pérdida de exclusividad (loss of exclusivity, LOE) concentrada hacia finales de la década de 2020, y BMS es uno de los casos más expuestos de la industria: sus dos productos más grandes (Eliquis y Opdivo) enfrentan vencimientos de exclusividad escalonados entre 2026 y 2031 en distintas jurisdicciones, mientras Revlimid y Pomalyst, previamente también entre sus productos más grandes, ya muestran una erosión severa por competencia de genéricos desde 2022, acelerada por la entrada genérica sin restricción de volumen a partir del 31 de enero de 2026.",
+      "what_it_means": "Las compañías farmacéuticas con una concentración alta de ingresos en pocos productos de gran tamaño (\"blockbusters\") enfrentan presión para diversificar su cartera mediante adquisiciones (como la compra de Karuna Therapeutics por BMS) y desarrollo interno de nuevas moléculas, antes de que la pérdida de exclusividad de sus productos legado supere la velocidad de crecimiento de su pipeline más reciente.",
+      "effect_on_company": "La guía de BMS para el año fiscal 2026 proyecta una caída del Legacy Portfolio de entre 12% y 16% en el año, parcialmente compensada por un Growth Portfolio que creció 17% en 2025; el resultado neto de esta combinación llevó a una guía de ingresos totales para 2026 originalmente por debajo de los 48,194 millones de dólares reportados en 2025, aunque posteriormente elevada tras un fuerte tercer trimestre.",
+      "is_prediction": true,
+      "source_name": "GlobalData, 'Eliquis sales to fall by 15.2% in 2026 as European patent expiry nears'; Bristol-Myers Squibb, comunicado de resultados del cuarto trimestre y año fiscal 2025 (5 de febrero de 2026)",
+      "confidence": "media"
+    },
+    {
+      "change": "La implementación del programa de negociación de precios de medicamentos de Medicare bajo la Ley de Reducción de la Inflación (IRA) introduce un mecanismo regulatorio nuevo que reduce directamente los precios de los medicamentos más recetados en el canal de Medicare Parte D, con Eliquis entre los primeros diez medicamentos seleccionados y un precio negociado de 231.00 dólares por 30 días (frente a un precio de lista de 521.00 dólares, precio de lista de 2023 usado como referencia por CMS) vigente desde el 1 de enero de 2026.",
+      "what_it_means": "Este mecanismo regulatorio, que se expandirá a más medicamentos cada año a partir de 2027, representa una presión estructural y creciente sobre los precios de los medicamentos de marca más grandes vendidos en EE.UU., afectando de forma desproporcionada a compañías con productos de alto volumen en Medicare Parte D como BMS.",
+      "effect_on_company": "Pese al precio negociado más bajo vigente desde enero de 2026, la guía de BMS para el año fiscal 2026 proyecta que Eliquis seguirá creciendo entre 10% y 15% en ingresos mundiales, lo que sugiere que el efecto de precio se compensa, al menos parcialmente, con volumen y dinámica de mezcla de canales; no se verificó en esta investigación el efecto financiero neto aislado de la negociación de precios sobre los ingresos de Eliquis en 2026.",
+      "is_prediction": true,
+      "source_name": "Centros de Servicios de Medicare y Medicaid (CMS), infografía oficial de precios negociados y precios máximos justos; Bristol-Myers Squibb, comunicado de resultados del cuarto trimestre y año fiscal 2025 (5 de febrero de 2026)",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "El ritmo real de declive de Eliquis y Opdivo en 2027-2028 frente a los distintos calendarios de vencimiento de exclusividad citados por distintas fuentes (2027 a 2031 según el mercado y la jurisdicción).",
+    "La velocidad de erosión de Revlimid y Pomalyst tras la entrada genérica sin restricción de volumen de lenalidomida a partir del 31 de enero de 2026.",
+    "Si Cobenfy logra expandirse más allá de la monoterapia para esquizofrenia -en particular hacia la indicación de psicosis asociada a la enfermedad de Alzheimer- tras el fracaso del ensayo de terapia adjunta ARISE en abril de 2025.",
+    "El efecto acumulado del programa de negociación de precios de Medicare bajo el IRA a medida que se seleccionan más medicamentos de BMS en ciclos futuros a partir de 2027."
+  ]
+}

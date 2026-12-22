@@ -33,6 +33,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "ALB": { officialName: "Albemarle Corporation", aliases: [] },
   "ALL": { officialName: "Allstate", aliases: [] },
   "AMAT": { officialName: "Applied Materials", aliases: [] },
+  "AMGN": { officialName: "Amgen", aliases: [] },
   "AMZN": { officialName: "Amazon", aliases: [] },
   "ANET": { officialName: "Arista Networks", aliases: [] },
   "APO": { officialName: "Apollo Global Management", aliases: [] },
@@ -45,6 +46,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "BAC": { officialName: "Bank of America", aliases: [] },
   "BKNG": { officialName: "Booking Holdings Inc.", aliases: [] },
   "BLK": { officialName: "BlackRock", aliases: [] },
+  "BMY": { officialName: "Bristol Myers Squibb", aliases: [] },
   "BRK-B": { officialName: "Berkshire Hathaway", aliases: ["Berkshire"] },
   "BX": { officialName: "Blackstone Inc.", aliases: [] },
   "C": { officialName: "Citigroup", aliases: [] },
@@ -61,6 +63,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "CPRT": { officialName: "Copart", aliases: [] },
   "CRM": { officialName: "Salesforce", aliases: [] },
   "CSCO": { officialName: "Cisco", aliases: [] },
+  "CVS": { officialName: "CVS Health", aliases: [] },
   "CVX": { officialName: "Chevron Corporation", aliases: ["Chevron"] },
   "D": { officialName: "Dominion Energy", aliases: [] },
   "DAL": { officialName: "Delta Air Lines", aliases: [] },
@@ -70,6 +73,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "EQIX": { officialName: "Equinix", aliases: [] },
   "FCX": { officialName: "Freeport-McMoRan", aliases: [] },
   "GE": { officialName: "GE Aerospace", aliases: ["GE"] },
+  "GILD": { officialName: "Gilead Sciences", aliases: [] },
   // GOOG published alongside GOOGL, 2026-12-08: as predicted in this
   // comment's earlier version, GOOGL's own entry needed no change at all —
   // adding GOOG's entry below made "Google"/"Alphabet" match two published
@@ -141,6 +145,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "PPG": { officialName: "PPG Industries, Inc.", aliases: [] },
   "QCOM": { officialName: "Qualcomm", aliases: [] },
   "RCL": { officialName: "Royal Caribbean Group", aliases: [] },
+  "REGN": { officialName: "Regeneron Pharmaceuticals", aliases: [] },
   "RNR": { officialName: "Renaissancere Holdings Ltd", aliases: [] },
   "ROK": { officialName: "Rockwell Automation", aliases: [] },
   "RTX": { officialName: "RTX Corporation", aliases: [] },

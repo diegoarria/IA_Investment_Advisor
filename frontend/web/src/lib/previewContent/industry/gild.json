@@ -1,0 +1,101 @@
+{
+  "ticker": "GILD",
+  "competitors": [
+    {
+      "segment": "Prevención inyectable del VIH (PrEP de acción prolongada)",
+      "rivals": ["ViiV Healthcare (GSK/Pfizer/Shionogi)"],
+      "note": "ViiV Healthcare, joint venture de GSK, Pfizer y Shionogi, compite directamente con Yeztugo (lenacapavir) de Gilead a través de Apretude (cabotegravir), un inyectable de aplicación bimestral que ya estaba en el mercado cuando Yeztugo recibió la aprobación de la FDA en junio de 2025 para aplicación semestral. Apretude generó aproximadamente 279 millones de libras esterlinas (unos 383 millones de dólares) en ventas durante el año completo 2024 (+90% interanual), una base de ventas considerablemente menor a la proyección de Gilead de aproximadamente 1,000 millones de dólares para el primer año de Yeztugo. Un estudio patrocinado por ViiV Healthcare (la empresa conjunta de VIH de GSK) (CLARITY) encontró que nueve de cada diez participantes prefirieron Apretude sobre Yeztugo, citando en parte reacciones en el sitio de inyección reportadas con el producto de Gilead, mientras que un análisis de comparación indirecta de eficacia (patrocinado por ViiV) encontró eficacia similar entre ambos productos frente a no usar PrEP.",
+      "source_name": "FiercePharma, 'GSK touts study showing acceptability edge for its long-acting PrEP drug amid Gilead showdown'; GSK, comunicados de resultados de ventas de Apretude para el año 2024",
+      "confidence": "media"
+    },
+    {
+      "segment": "Tratamiento del VIH (regímenes orales diarios)",
+      "rivals": ["ViiV Healthcare (GSK/Pfizer/Shionogi)", "Merck"],
+      "note": "En el tratamiento oral del VIH, Biktarvy de Gilead compite con regímenes de ViiV Healthcare (como Dovato y Cabenuva) y, en menor medida, con productos de Merck. Biktarvy mantiene una posición dominante como el régimen de VIH más recetado en Estados Unidos, con ventas de 14,334 millones de dólares en el año fiscal 2025 (+7% interanual), aunque esta investigación no cuantificó de forma independiente la participación de mercado exacta de Biktarvy frente a los regímenes competidores de ViiV o Merck.",
+      "source_name": "Gilead Sciences - comunicado de resultados del cuarto trimestre y año completo 2025, 10 de febrero de 2026",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Terapias celulares CAR-T y anticuerpos biespecíficos en linfomas y leucemias",
+      "rivals": ["Novartis (Kymriah)", "Bristol Myers Squibb (Breyanzi, Abecma)", "fabricantes de anticuerpos biespecíficos"],
+      "note": "Yescarta y Tecartus, las terapias celulares CAR-T de Kite Pharma (subsidiaria de Gilead), compiten con otras terapias CAR-T de Novartis y Bristol Myers Squibb, así como con anticuerpos biespecíficos emergentes para linfomas y leucemias, un mercado de alto costo de desarrollo y manufactura. La franquicia de terapia celular de Gilead cayó 7% en ingresos en el año fiscal 2025, a 1,839 millones de dólares, aunque no se verificó en esta investigación un desglose cuantificado de cuánta de esa caída se debe específicamente a la competencia frente a otros factores (dinámica de precios, demanda clínica).",
+      "source_name": "Gilead Sciences - comunicado de resultados del cuarto trimestre y año completo 2025, 10 de febrero de 2026; FiercePharma, 'Gilead's long-acting PrEP Yeztugo takes off while cell therapy declines continue to haunt sales'",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Cáncer de mama metastásico (conjugados anticuerpo-droga)",
+      "rivals": ["AstraZeneca/Daiichi Sankyo (Enhertu)"],
+      "note": "Trodelvy (sacituzumab govitecán) de Gilead compite en cáncer de mama metastásico con otros conjugados anticuerpo-droga, principalmente Enhertu de AstraZeneca/Daiichi Sankyo. Trodelvy creció 6% en ventas en el año fiscal 2025, a 1,397 millones de dólares, pero la indicación de cáncer de vejiga del medicamento fue retirada, lo que contribuyó a moderar el crecimiento. No se investigó en profundidad en esta ficha la dinámica competitiva detallada frente a Enhertu u otros conjugados anticuerpo-droga.",
+      "source_name": "Yahoo Finance/Gilead, cobertura de resultados de ventas de Trodelvy en el año fiscal 2025",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos totales de Gilead en el año fiscal 2025",
+        "finding": "Gilead reportó ingresos totales de 29,443 millones de dólares en el año fiscal 2025 (terminado el 31 de diciembre de 2025), un incremento de 2% frente a 28,754 millones de dólares en 2024; excluyendo Veklury, las ventas de producto crecieron 4%, a 28,004 millones de dólares, impulsadas principalmente por un mayor crecimiento en los productos de VIH y enfermedad hepática.",
+        "figure_note": "29,443 millones de dólares en 2025 frente a 28,754 millones de dólares en 2024 (+2%); 28,004 millones de dólares en ventas de producto excluyendo Veklury (+4%).",
+        "source_document_date": "2026-02-10",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento acelerado de la franquicia de VIH impulsado por Descovy y el lanzamiento de Yeztugo",
+        "finding": "La franquicia de VIH de Gilead creció 6% en el año fiscal 2025, a 20,752 millones de dólares, con Descovy (usado en tratamiento y PrEP) creciendo 31%, a 2,758 millones de dólares, el crecimiento porcentual más alto entre los productos principales de la compañía, antes incluso de contabilizar el efecto de un año completo de ventas de Yeztugo (lanzado en junio de 2025).",
+        "figure_note": "Franquicia de VIH de 20,752 millones de dólares (+6%); Descovy de 2,758 millones de dólares (+31%).",
+        "source_document_date": "2026-02-10",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "ViiV Healthcare (GSK/Pfizer/Shionogi)",
+      "evidence": "ViiV ha construido una posición establecida en prevención inyectable del VIH con Apretude (279 millones de libras esterlinas, unos 383 millones de dólares, en ventas del año completo 2024, +90% interanual) y cuenta con datos de un estudio patrocinado por ViiV Healthcare (la empresa conjunta de VIH de GSK) que muestran una preferencia de paciente de 9 a 1 sobre Yeztugo. Sin embargo, Gilead tiene la ventaja regulatoria de ofrecer la única opción de PrEP de aplicación semestral aprobada por la FDA, frente a la aplicación bimestral de Apretude.",
+      "caveat": "El estudio de preferencia de paciente (CLARITY) fue patrocinado por ViiV Healthcare, la empresa conjunta de VIH mayoritariamente propiedad de GSK (con Pfizer y Shionogi como accionistas minoritarios), lo que introduce un posible sesgo de patrocinador; no se verificó en esta investigación una cifra de participación de mercado medida de forma independiente entre ambos productos para 2025-2026.",
+      "source_name": "FiercePharma, 'GSK touts study showing acceptability edge for its long-acting PrEP drug amid Gilead showdown'; GSK, comunicados de resultados 2024",
+      "confidence": "media"
+    },
+    {
+      "rival": "Fabricantes de genéricos (Lupin, Cipla, Laurus Labs)",
+      "evidence": "Gilead alcanzó acuerdos de resolución de litigios de patentes con Lupin, Cipla y Laurus Labs que retrasan la entrada de versiones genéricas de Biktarvy en Estados Unidos de diciembre de 2033 a aproximadamente abril de 2036, extendiendo la protección de ingresos del producto más vendido de la compañía por varios años adicionales.",
+      "caveat": "No se verificaron en esta investigación los términos financieros específicos de los acuerdos de resolución (p. ej., pagos a los fabricantes genéricos o condiciones de entrada escalonada), y las fuentes difieren ligeramente sobre la fecha exacta de vencimiento extendida (abril de 2036 frente a noviembre de 2036 según distintas fuentes).",
+      "source_name": "FiercePharma, 'Gilead inks trio of Biktarvy patent settlements, waylaying US copycats until 2036'",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La aprobación de la FDA el 18 de junio de 2025 de Yeztugo (lenacapavir), la primera y única opción de PrEP inyectable semestral, representa un cambio estructural en el mercado de prevención del VIH, que hasta entonces dependía de pastillas diarias (como Truvada o Descovy) o inyecciones bimestrales (Apretude de ViiV), ambas con mayores requisitos de adherencia del paciente.",
+      "what_it_means": "Un intervalo de dosificación más largo puede mejorar significativamente la adherencia al tratamiento preventivo, un factor clínicamente relevante dado que la falta de adherencia a la PrEP oral diaria ha sido identificada como una limitación importante de esa modalidad; esto podría expandir el mercado total de PrEP más allá de quienes ya usan las opciones orales existentes.",
+      "effect_on_company": "Gilead elevó su proyección de ventas de Yeztugo para el primer año de lanzamiento a aproximadamente 1,000 millones de dólares, tras generar aproximadamente 54 millones de dólares en ventas desde el lanzamiento en junio de 2025 hasta el reporte del tercer trimestre de 2025; analistas externos han proyectado ventas máximas (peak sales) de Yeztugo entre 4,500 millones y 8,000 millones de dólares, un rango amplio que refleja incertidumbre sobre la adopción de largo plazo.",
+      "is_prediction": true,
+      "source_name": "Gilead Sciences, comunicado de prensa oficial, 18 de junio de 2025; FiercePharma, 'Gilead cranks up Yeztugo first-year sales forecast to $1B on unprecedented launch trajectory'",
+      "confidence": "media"
+    },
+    {
+      "change": "La controversia pública sobre el precio de lista de Yeztugo (28,218 dólares anuales antes de seguro en EE.UU., frente a aproximadamente 40 dólares en algunos mercados internacionales) ha intensificado el debate sobre el acceso global a innovaciones de prevención del VIH, con organizaciones como ONUSIDA estimando que el precio podría bajar a 25 dólares por persona-año si se compromete una demanda suficientemente grande.",
+      "what_it_means": "La brecha de precios entre mercados desarrollados y en desarrollo para productos de prevención del VIH de alto impacto sigue siendo un tema de debate de política de salud global sin resolución clara, y las decisiones de precio y acceso de Gilead podrían influir en su reputación corporativa y en la velocidad de adopción global del producto, más allá de su impacto financiero directo en Estados Unidos.",
+      "effect_on_company": "Gilead ha respondido con programas de copago y acceso gratuito para personas sin seguro en Estados Unidos, pero no se verificó en esta investigación un compromiso específico, cuantificado y con cronograma claro de Gilead para reducir el precio en mercados de bajos y medianos ingresos más allá de declaraciones generales de la compañía y de activistas pidiendo un precio genérico de 40 dólares anuales a nivel global.",
+      "is_prediction": false,
+      "source_name": "The Advocate, cobertura sobre CVS, Gilead y PrEP4All; Public Citizen, comunicado sobre demandas de precio genérico global para lenacapavir; UNAIDS, comunicado del 18 de junio de 2025",
+      "confidence": "media"
+    },
+    {
+      "change": "La selección de Biktarvy por los Centros de Servicios de Medicare y Medicaid (CMS) en enero de 2026 para el tercer ciclo de negociación de precios bajo la Ley de Reducción de la Inflación (IRA), con un precio máximo justo reportado de 2,600 dólares por suministro mensual (una reducción de aproximadamente 37%) efectivo en 2028, marca la primera vez que un medicamento de la cartera de Gilead es sometido a este proceso de negociación de precios de Medicare.",
+      "what_it_means": "La política de negociación de precios de medicamentos bajo la IRA está comenzando a afectar directamente a medicamentos de gran volumen de ventas en el sector biofarmacéutico más allá de las primeras rondas iniciales (que afectaron a otros fabricantes), lo que representa un precedente regulatorio relevante para la rentabilidad futura de productos maduros y de alto volumen como Biktarvy.",
+      "effect_on_company": "Gilead advirtió que el nuevo precio negociado podría reducir las ventas de Biktarvy en aproximadamente 1,500 millones de dólares una vez implementado en 2028, aunque la compañía dijo esperar que los ingresos totales de la franquicia de VIH continúen creciendo gracias a Descovy y Yeztugo.",
+      "is_prediction": true,
+      "source_name": "CMS, comunicado de prensa, 27 de enero de 2026, 'CMS Announces Selection of Drugs for the Third Cycle of the Medicare Drug Price Negotiation Program'",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Las cifras de ventas del cuarto trimestre y del año completo 2025 de Apretude (ViiV/GSK) y de Yeztugo (Gilead), no disponibles en su totalidad al momento de esta investigación, para evaluar con más precisión la dinámica competitiva de la prevención inyectable del VIH.",
+    "Si la controversia de precio de Yeztugo conduce a reducciones de precio concretas por parte de Gilead, especialmente para mercados internacionales o programas de acceso ampliado en Estados Unidos.",
+    "La implementación efectiva en 2028 del precio negociado de Medicare para Biktarvy y su efecto real sobre los ingresos de la franquicia de VIH de Gilead.",
+    "La evolución de la franquicia de terapia celular de Gilead (Yescarta y Tecartus) frente a la competencia de otras terapias CAR-T y anticuerpos biespecíficos, dada la caída de 7% en ingresos reportada en el año fiscal 2025."
+  ]
+}
