@@ -159,7 +159,8 @@ class TestUserThesisVersioning:
     async def test_create_thesis_version_first_time_has_no_parent(self):
         mock_db = MagicMock()
         with patch("app.core.database.get_supabase", return_value=mock_db), \
-             patch("app.core.database.run_query", new_callable=AsyncMock) as mock_run:
+             patch("app.core.database.run_query", new_callable=AsyncMock) as mock_run, \
+             patch("app.services.vault_events_service.log_vault_event", new_callable=AsyncMock):
             mock_run.side_effect = [
                 SimpleNamespace(data=[]),  # get_user_current_thesis -> none
                 SimpleNamespace(data=[{"id": "t1", "version": 1, "parent_thesis_id": None}]),  # insert
@@ -176,7 +177,8 @@ class TestUserThesisVersioning:
         mock_db = MagicMock()
         prior = {"id": "t1", "version": 1}
         with patch("app.core.database.get_supabase", return_value=mock_db), \
-             patch("app.core.database.run_query", new_callable=AsyncMock) as mock_run:
+             patch("app.core.database.run_query", new_callable=AsyncMock) as mock_run, \
+             patch("app.services.vault_events_service.log_vault_event", new_callable=AsyncMock):
             mock_run.side_effect = [
                 SimpleNamespace(data=[prior]),  # get_user_current_thesis
                 SimpleNamespace(data=[{"id": "t2"}]),  # update is_current=False

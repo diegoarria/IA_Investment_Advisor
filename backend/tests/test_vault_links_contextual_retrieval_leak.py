@@ -1,5 +1,6 @@
-"""Fase 5.1B — prueba de regresión de seguridad, escenario #4 de
-docs/NUVOS_FINANCIAL_INTELLIGENCE_GRAPH_FASE5_1B_VAULT_LINKS_SECURITY_AUDIT.md.
+"""Fase 5.1B / Vault redesign Fase A — prueba de regresión de seguridad,
+escenario #4 de docs/NUVOS_FINANCIAL_INTELLIGENCE_GRAPH_FASE5_1B_VAULT_
+LINKS_SECURITY_AUDIT.md.
 
 Pregunta que esta prueba responde: si una fila de `vault_links` inválida
 llegara a existir (user_id=A, to_ref=<tesis de A>, pero from_item_id
@@ -12,10 +13,19 @@ real de la nota de B en el contexto que Arthur recibe sobre A?
 Deliberadamente NO se usa `create_link()` para sembrar la fila — se
 inserta directamente en el doble de base de datos, exactamente como
 describe el escenario de la auditoría. Esto prueba el comportamiento
-REAL del código de lectura tal como está hoy; no modifica
-`vault_links_service.py` ni `contextual_retrieval_service.py`, y no
-implementa ninguna corrección. Sin Claude, sin red, sin base de datos
-real — mismo patrón de doble de Supabase que test_vault_links_service.py."""
+REAL del código de lectura.
+
+Historial: cuando se escribió originalmente (Fase 5.1B), esta prueba
+documentaba la fuga confirmada — `list_links_for_target` no re-verificaba
+que `from_item_id` siguiera perteneciendo al usuario. Esa brecha fue
+corregida en el Vault redesign Fase A (`vault_links_service.py`:
+`list_links_for_target` y `_resolve_target` ahora filtran por
+`user_id` también en la tabla destino). Esta prueba fue actualizada en
+ese momento para confirmar la corrección en vez de documentar la fuga —
+sigue sembrando la fila exactamente igual (sin pasar por create_link),
+pero ahora afirma que el título de B NO aparece. Sin Claude, sin red, sin
+base de datos real — mismo patrón de doble de Supabase que
+test_vault_links_service.py."""
 import asyncio
 import uuid
 from unittest.mock import AsyncMock, patch
@@ -90,9 +100,10 @@ class _FakeDB:
 class TestVaultLinkOwnershipGapReachesArthursContext:
     """El escenario completo: A autenticado, tesis propia, vínculo
     sembrado directamente (sin pasar por create_link) hacia una nota
-    privada de B."""
+    privada de B. Desde el fix de Fase A, confirma que la fuga YA NO
+    ocurre."""
 
-    def test_an_invalid_vault_link_row_leaks_bs_note_title_into_as_context(self):
+    def test_an_invalid_vault_link_row_no_longer_leaks_bs_note_title_into_as_context(self):
         db = _FakeDB()
         monkeypatch_target = patch.object(vault_links_svc, "get_supabase", lambda: db)
 
@@ -138,17 +149,14 @@ class TestVaultLinkOwnershipGapReachesArthursContext:
 
         assert result.prompt_block is not None
 
-        # ESTA es la aserción que documenta el comportamiento real, no lo
-        # que "debería" pasar: el título de la nota PRIVADA de B aparece
-        # en el bloque de contexto que se arma para A.
-        assert "Nota privada de B: posición secreta en SOFI" in result.prompt_block, (
-            "Se esperaba que el título de la nota de B SÍ apareciera en el "
-            "contexto de A — esto confirma, con una prueba automatizada y "
-            "no sólo por lectura de código, el camino de fuga descrito en "
-            "la auditoría: la validación de ownership de create_link() no "
-            "se repite en la lectura (_fetch_vault_relaciones → "
-            "list_links_for_target), así que una fila inválida que de "
-            "cualquier forma llegara a existir SÍ se expondría."
+        # Desde el fix de Fase A: list_links_for_target ahora re-verifica
+        # user_id en la tabla library_items antes de resolver el item, así
+        # que una fila inválida (sembrada sin pasar por create_link) ya no
+        # puede filtrar el título de B hacia el contexto de A.
+        assert "Nota privada de B: posición secreta en SOFI" not in result.prompt_block, (
+            "El título de la nota privada de B apareció en el contexto de "
+            "A — la corrección de list_links_for_target/_resolve_target "
+            "(Vault redesign Fase A) dejó de aplicarse o se rompió."
         )
 
     def test_create_link_itself_still_rejects_this_exact_cross_user_case(self):

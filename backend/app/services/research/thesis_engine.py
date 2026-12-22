@@ -216,40 +216,57 @@ async def get_user_current_thesis(user_id: str, ticker: str) -> Optional[dict]:
     return res.data[0] if res.data else None
 
 
-async def get_all_user_current_theses(user_id: str) -> list[dict]:
+async def get_all_user_current_theses(user_id: str, limit: Optional[int] = None) -> list[dict]:
     """Fase 4, Incremento 11 (Investment Journal, Parte K) — every ticker
     this user has a CURRENT personal thesis for, most recently created
     first. Every other thesis read in this module is `{ticker}`-scoped;
     this is the one list-across-all-tickers view, so a dedicated journal
     page doesn't force the user to already know which ticker to ask
     about. Returns [] (never fabricates) if the user has never adopted or
-    written a thesis for anything."""
+    written a thesis for anything.
+
+    `limit` (Fase C, Vault Overview/Research — added with a None default
+    so every pre-existing caller, which never passed it, is unaffected):
+    caps the query itself via Postgres LIMIT rather than slicing a fetched
+    list in Python, so an Overview card asking for "top 5 active theses"
+    never pulls the user's entire thesis list just to show five."""
     from app.core.database import get_supabase, run_query
 
     db = get_supabase()
-    res = await run_query(
+    q = (
         db.table("user_investment_theses").select("*")
         .eq("user_id", user_id).eq("is_current", True)
         .order("created_at", desc=True)
     )
+    if limit is not None:
+        q = q.limit(limit)
+    res = await run_query(q)
     return res.data or []
 
 
-async def get_user_thesis_history(user_id: str, ticker: str) -> list[dict]:
+async def get_user_thesis_history(user_id: str, ticker: str, limit: Optional[int] = None) -> list[dict]:
     """Fase 4, Incremento 6 (Historial de valuaciones, Parte E — see
     /Users/diegoarria/.claude/plans/stateful-painting-flurry.md): every
     real version of this user's thesis for `ticker`, most recent first —
     `create_thesis_version` never overwrites, so this is a real, complete
     version history, not a reconstruction. Returns [] (never fabricates a
-    history) if the user has never created a thesis for this ticker."""
+    history) if the user has never created a thesis for this ticker.
+
+    `limit` (Fase C, Vault Research detail — None default, so every
+    pre-existing caller is unaffected): caps via Postgres LIMIT, so a
+    ticker with many personal revisions doesn't force loading its entire
+    version history just to render a detail screen."""
     from app.core.database import get_supabase, run_query
 
     db = get_supabase()
-    res = await run_query(
+    q = (
         db.table("user_investment_theses").select("*")
         .eq("user_id", user_id).eq("ticker", ticker.upper())
         .order("version", desc=True)
     )
+    if limit is not None:
+        q = q.limit(limit)
+    res = await run_query(q)
     return res.data or []
 
 
@@ -282,7 +299,30 @@ async def create_thesis_version(
         "is_current": True,
     }
     res = await run_query(db.table("user_investment_theses").insert(row))
-    return res.data[0] if res.data else {}
+    new_row = res.data[0] if res.data else {}
+
+    # Nuvos Vault, Fase B (Event Intelligence) — direct capture, not
+    # fire-and-forget: awaited here so a logging failure is visible in
+    # this request instead of an orphaned task, per the Fase A
+    # reliability requirement. dedup_key is the new row's own id — this
+    # function is the only INSERT path for user_investment_theses, so
+    # each id is written exactly once and a retry of this exact call is
+    # a safe no-op upsert, never a duplicate Timeline entry.
+    if new_row.get("id"):
+        from app.services.vault_events_service import log_vault_event
+        is_revision = bool(prior)
+        await log_vault_event(
+            user_id,
+            event_type="thesis_reviewed" if is_revision else "thesis_created",
+            title=f"Tesis sobre {ticker.upper()}: versión {new_row['version']}",
+            source_module="research_engine",
+            entity_type="thesis_version",
+            entity_id=new_row["id"],
+            ticker=ticker.upper(),
+            metadata={"version": new_row["version"], "is_revision": is_revision},
+            dedup_key=f"user_investment_theses:{new_row['id']}",
+        )
+    return new_row
 
 
 async def fork_thesis_from_draft(user_id: str, ticker: str) -> Optional[dict]:

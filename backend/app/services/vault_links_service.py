@@ -106,13 +106,25 @@ async def create_link(user_id: str, from_item_id: str, to_type: str, to_ref: str
     return res.data[0]
 
 
-async def _resolve_target(to_type: str, to_ref: str) -> Optional[dict]:
+async def _resolve_target(to_type: str, to_ref: str, user_id: str) -> Optional[dict]:
     """Best-effort: a dangling to_ref (target since deleted) resolves to
     None rather than raising — the link row itself is still real and the
-    caller should still be able to delete it even if its target is gone."""
+    caller should still be able to delete it even if its target is gone.
+
+    Fase 5.1B security audit / Vault redesign Fase A: this is a READ path,
+    so it must independently re-verify that the target still belongs to
+    `user_id` — exactly like `_owns_target` does at write time. Without
+    this filter, a `vault_links` row whose `to_ref` was never validated by
+    `create_link()` (e.g. seeded by anything other than the real write
+    path) would resolve and render another user's thesis/goal content.
+    This mirrors the fix applied below to `list_links_for_target`."""
     db = get_supabase()
     res = await run_query(
-        db.table(_TARGET_TABLE[to_type]).select(_TARGET_SUMMARY_FIELDS[to_type]).eq("id", to_ref).limit(1)
+        db.table(_TARGET_TABLE[to_type])
+        .select(_TARGET_SUMMARY_FIELDS[to_type])
+        .eq("id", to_ref)
+        .eq("user_id", user_id)
+        .limit(1)
     )
     return res.data[0] if res.data else None
 
@@ -128,17 +140,28 @@ async def list_links_for_item(user_id: str, from_item_id: str) -> list[dict]:
     )
     links = res.data or []
     for link in links:
-        link["target"] = await _resolve_target(link["to_type"], link["to_ref"])
+        link["target"] = await _resolve_target(link["to_type"], link["to_ref"], user_id)
     return links
 
 
 async def list_links_for_target(user_id: str, to_type: str, to_ref: str) -> list[dict]:
     """Reverse lookup — every one of THIS user's own library items linked
     to a given thesis version or goal. Powers Portfolio/Radar/Journal
-    surfacing "N notas vinculadas a esta tesis" without a new table: the
-    `user_id` filter on vault_links already scopes this to the caller's
-    own links, so (unlike create_link) no separate ownership check of
-    to_ref is needed here — there is nothing cross-user to leak."""
+    surfacing "N notas vinculadas a esta tesis" without a new table.
+
+    Fase 5.1B security audit / Vault redesign Fase A fix: the `user_id`
+    filter on `vault_links` only guarantees the LINK row belongs to the
+    caller — it does NOT guarantee `from_item_id` still belongs to them,
+    because `to_ref`'s one real ownership check happens at `create_link()`
+    write time, never re-verified on read. A `vault_links` row that ever
+    existed outside that one write path (confirmed reachable in
+    tests/test_vault_links_contextual_retrieval_leak.py, the gap this
+    comment fixes) would otherwise resolve and render another user's
+    private library_item title into Arthur's context
+    (contextual_retrieval_service._fetch_vault_relaciones calls this
+    function directly). The `.eq("user_id", user_id)` below on the
+    library_items lookup is the fix: a from_item_id that doesn't belong to
+    the caller resolves to item=None instead of leaking its title."""
     if to_type not in TO_TYPES:
         raise HTTPException(status_code=400, detail=f"to_type debe ser uno de {TO_TYPES}")
     if not _is_uuid(to_ref):
@@ -156,7 +179,11 @@ async def list_links_for_target(user_id: str, to_type: str, to_ref: str) -> list
     links = res.data or []
     for link in links:
         item_res = await run_query(
-            db.table("library_items").select("id, title, item_type, ticker").eq("id", link["from_item_id"]).limit(1)
+            db.table("library_items")
+            .select("id, title, item_type, ticker")
+            .eq("id", link["from_item_id"])
+            .eq("user_id", user_id)
+            .limit(1)
         )
         link["item"] = item_res.data[0] if item_res.data else None
     return links
