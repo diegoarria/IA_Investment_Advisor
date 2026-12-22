@@ -76,7 +76,7 @@ export default function VaultRelatedPanel({ ticker }: { ticker: string }) {
       )}
 
       <button
-        onClick={() => router.push(`/vault?ticker=${encodeURIComponent(ticker)}`)}
+        onClick={() => router.push(`/vault/guardados?ticker=${encodeURIComponent(ticker)}`)}
         className="flex items-center gap-1 text-[11px] font-semibold"
         style={{ color: "var(--accent-l)" }}
       >

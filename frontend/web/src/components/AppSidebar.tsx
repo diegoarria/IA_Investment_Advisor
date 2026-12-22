@@ -8,7 +8,7 @@ import Image from "next/image";
 import {
   BrainCircuit, Wallet, User, GraduationCap,
   MessageSquare, ChevronLeft, ChevronRight, Plus, X, GripVertical, ArrowRight, Lock, LogOut, Home, ShoppingBag, Menu, Radar,
-  Sparkles, Gauge, Target, Layers,
+  Sparkles, Gauge, Target, Layers, Archive,
 } from "lucide-react";
 
 const COACHING_URL = "https://calendly.com/diego-arria19/sesion-1-1-con-diego-nuvos-ai"; // ← actualiza con tu link real
@@ -65,6 +65,17 @@ const MAIN_NAV: NavItem[] = [
   { href: "/chat",        icon: BrainCircuit,  labelKey: "common.nav.mentor",     minLevel: "basico" },
   { href: "/patrimonio",  icon: Wallet,        labelKey: "common.nav.patrimonio", minLevel: "basico", children: PATRIMONIO_CHILDREN },
   { href: "/subvaluadas", icon: Radar,         labelKey: "common.nav.undervalued", minLevel: "basico" },
+  // Nuvos Vault — Fase D.2: promoted from a Profile-only discoverability
+  // link (profile.vaultLinkTitle) to a real sidebar entry. `href` matches
+  // only the Overview route itself; /vault/guardados (full CRUD) and
+  // /vault/timeline (Fase D.3) are reached FROM Overview's own section
+  // links, not duplicated as sidebar children — deliberately NOT given a
+  // `children` array like Patrimonio above: the generic nav-item renderer
+  // toggles one single shared `patrimonioOpen` boolean for whichever
+  // expandable item is clicked, so a second expandable entry would open
+  // and close in lockstep with Patrimonio's instead of independently.
+  // Same flat-leaf-with-internal-subpages shape as "Explorar ETFs" below.
+  { href: "/vault",       icon: Archive,       labelKey: "common.nav.vault",      minLevel: "basico" },
 ];
 
 // Bitácora ("/journal") is deliberately NOT a sidebar item — it only lives
@@ -448,7 +459,14 @@ export default function AppSidebar({ open, onClose, onOpen, hideMobileTrigger }:
           <nav className="px-2 py-1 space-y-0.5">
             {/* Main draggable nav */}
             {orderedNav.map(({ href, icon: Icon, labelKey, minLevel, children }) => {
-              const active  = children ? children.some((c) => pathname.startsWith(c.href)) : pathname === href;
+              // Fase D.3: Vault now has real subroutes (/vault/guardados,
+              // /vault/timeline) with no sidebar children of their own (see
+              // AppSidebar's own Vault entry comment above) — exact-match
+              // alone never highlighted Vault while visiting one of them.
+              // Scoped to href === "/vault" only, so every other leaf item's
+              // existing exact-match behavior is unchanged.
+              const active  = children ? children.some((c) => pathname.startsWith(c.href))
+                : href === "/vault" ? pathname.startsWith("/vault") : pathname === href;
               const locked  = !isAtLeast(userLevel, minLevel);
               return (
                 <div key={href}>

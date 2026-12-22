@@ -1106,6 +1106,257 @@ export const financialProfileApi = {
   getGoals: () => api.get<{ goals: FinancialGoal[] }>("/api/profile/financial/goals"),
 };
 
+// ───────────────────────────────────────────────────────────────────────
+// Nuvos Vault — Fase D.1. Every field below mirrors backend/app/api/
+// routes/vault.py and its 4 service modules (vault_overview_service.py,
+// vault_events_service.py, vault_research_service.py,
+// vault_connections_service.py) EXACTLY as read from that code — nothing
+// here is inferred from a frontend need. See
+// docs/NUVOS_VAULT_FASE_C_BACKEND_API_COMPLETION_REPORT.md and
+// docs/NUVOS_VAULT_FASE_C1_API_INTEGRITY_VALIDATION_REPORT.md for the
+// full backend contract and the reasoning behind each shape (the
+// items/available split, the compound cursor, personal-vs-global
+// separation in Research, the entity/links shape in Connections).
+//
+// `source_module` tags on Overview sections.
+
+/** A single claim inside a thesis's strengths/critical_variables/
+ * key_risks/invalidation_events — mirrors backend's EvidenceTaggedClaim
+ * dataclass (app/services/research/claim_schema.py) exactly. Already has
+ * a near-identical sibling type below (ThesisVsRealityClaim) for a
+ * different endpoint; kept separate since that one's `source`/`kind` are
+ * required strings while this backend dataclass makes `source`/
+ * `source_date` optional. */
+export interface VaultEvidenceClaim {
+  text: string;
+  kind: "fact" | "inference" | "ai_opinion";
+  source?: string | null;
+  source_date?: string | null;
+  confidence: "low" | "medium" | "high";
+}
+
+/** vault_events table row (migration 135), as returned by both
+ * GET /api/vault/timeline and Overview's recent_activity section —
+ * always the full row (`select("*")` on the backend). */
+export interface VaultEvent {
+  id: string;
+  user_id: string;
+  event_type: string;
+  title: string;
+  description: string | null;
+  source_module: string;
+  entity_type: string | null;
+  entity_id: string | null;
+  ticker: string | null;
+  metadata: Record<string, unknown>;
+  occurred_at: string;
+  created_at: string;
+  dedup_key: string | null;
+}
+
+/** user_investment_theses row (personal, versioned thesis) — full row. */
+export interface VaultUserThesis {
+  id: string;
+  user_id: string;
+  ticker: string;
+  version: number;
+  parent_thesis_id: string | null;
+  forked_from_draft_id: string | null;
+  thesis_summary: string;
+  strengths: VaultEvidenceClaim[];
+  critical_variables: VaultEvidenceClaim[];
+  key_risks: VaultEvidenceClaim[];
+  invalidation_events: VaultEvidenceClaim[];
+  is_current: boolean;
+  created_at: string;
+  edited_at: string | null;
+}
+
+/** research_thesis_drafts row — GLOBAL (Nuvos's own, not owned by any
+ * user; no user_id column exists on this table). Never attribute this
+ * to a specific user in the UI. */
+export interface VaultNuvosThesisDraft {
+  id: string;
+  ticker: string;
+  generated_at: string;
+  based_on_snapshot_id: string | null;
+  thesis_summary: string;
+  strengths: VaultEvidenceClaim[];
+  critical_variables: VaultEvidenceClaim[];
+  key_risks: VaultEvidenceClaim[];
+  invalidation_events: VaultEvidenceClaim[];
+  confidence: "low" | "medium" | "high";
+}
+
+/** company_valuations row (migration 114) — GLOBAL, same reasoning as
+ * VaultNuvosThesisDraft above; this table has no user_id column. */
+export interface VaultCompanyValuation {
+  id: string;
+  ticker: string;
+  intrinsic_value_usd: number | null;
+  currency: string;
+  methodology: string;
+  model_version: string;
+  financial_report_period: string | null;
+  computed_at: string;
+  assumptions: Record<string, unknown> | null;
+  validation_status: "valid" | "insufficient_data" | "failed";
+  error_detail: string | null;
+  is_current: boolean;
+  created_at: string;
+}
+
+/** investment_decisions row — full row, as returned by both
+ * GET /api/vault/decisions and Overview's recent_decisions section. */
+export interface VaultDecision {
+  id: string;
+  user_id: string;
+  action: string;
+  ticker: string;
+  price_at_action: number | null;
+  portfolio_value_at_action: number | null;
+  trigger: string;
+  notes: string | null;
+  quiz_answers: { question: string; answer: string }[] | null;
+  thesis: Record<string, unknown> | null;
+  created_at: string;
+}
+
+/** Overview's saved_items section — a deliberately narrow projection of
+ * library_items (not the full VaultItem shape libraryApi uses), exactly
+ * matching vault_overview_service._recent_saved_items's own `select`. */
+export interface VaultOverviewSavedItem {
+  id: string;
+  item_type: VaultItemType;
+  ticker: string | null;
+  title: string;
+  is_favorite: boolean;
+  created_at: string;
+}
+
+/** Overview's financial_goals section — narrow projection of
+ * user_financial_goals, matching vault_overview_service.
+ * _recent_financial_goals's own `select`. */
+export interface VaultOverviewGoal {
+  id: string;
+  goal_type: string;
+  label: string | null;
+  target_usd: number | null;
+  target_date: string | null;
+  is_primary: boolean;
+  created_at: string;
+}
+
+/** `items: null` + `available: false` means this one source failed to
+ * query right now — NEVER render identically to `items: []` (genuinely
+ * empty). See UnavailableState vs. EmptyState in components/ui/. */
+export interface VaultOverviewSection<T> {
+  items: T[] | null;
+  available: boolean;
+}
+
+export interface VaultOverviewResponse {
+  recent_activity: VaultOverviewSection<VaultEvent>;
+  active_theses: VaultOverviewSection<VaultUserThesis>;
+  recent_decisions: VaultOverviewSection<VaultDecision>;
+  financial_goals: VaultOverviewSection<VaultOverviewGoal>;
+  saved_items: VaultOverviewSection<VaultOverviewSavedItem>;
+  /** false if ANY section above failed — never present a degraded
+   * Overview as a complete one. */
+  complete: boolean;
+  degraded_sources: string[];
+}
+
+export interface VaultTimelineResponse {
+  events: VaultEvent[];
+  /** Opaque compound cursor ("<occurred_at>|<id>") — pass straight back
+   * as `before` on the next call. null means there is nothing more. */
+  next_cursor: string | null;
+}
+
+/** GET /api/vault/research with no `ticker` — every ticker with a
+ * current personal thesis. */
+export interface VaultResearchOverviewResponse {
+  theses: VaultUserThesis[];
+}
+
+/** GET /api/vault/research?ticker=... — personal (my_thesis/
+ * thesis_history/saved_documents) kept under separate keys from global
+ * (nuvos_draft/valuation) — never merge or re-label one as the other. */
+export interface VaultResearchDetailResponse {
+  ticker: string;
+  my_thesis: VaultUserThesis | null;
+  thesis_history: VaultUserThesis[];
+  /** True total version count — may exceed thesis_history.length, which
+   * the backend caps at 20; this is the honest count via a real DB
+   * COUNT, not thesis_history.length. */
+  thesis_history_total: number;
+  nuvos_draft: VaultNuvosThesisDraft | null;
+  valuation: VaultCompanyValuation | null;
+  saved_documents: VaultItem[];
+}
+
+export interface VaultDecisionsResponse {
+  decisions: VaultDecision[];
+  next_cursor: string | null;
+}
+
+/** Exactly vault_connections_service.ALLOWED_ENTITY_TYPES — passing
+ * anything else gets a real 400 from the backend, never a silent empty
+ * result. */
+export type VaultConnectionEntityType = "library_item" | "thesis_version" | "goal" | "investment_decision";
+
+export interface VaultConnectionLibraryItemEntity {
+  id: string; item_type: VaultItemType; ticker: string | null; title: string; created_at: string;
+}
+export interface VaultConnectionThesisVersionEntity {
+  id: string; ticker: string; version: number; thesis_summary: string; is_current: boolean; created_at: string;
+}
+export interface VaultConnectionGoalEntity {
+  id: string; goal_type: string; label: string | null; target_usd: number | null; created_at: string;
+}
+export interface VaultConnectionDecisionEntity {
+  id: string; ticker: string; action: string; trigger: string; created_at: string;
+}
+export type VaultConnectionEntity =
+  | VaultConnectionLibraryItemEntity
+  | VaultConnectionThesisVersionEntity
+  | VaultConnectionGoalEntity
+  | VaultConnectionDecisionEntity;
+
+export interface VaultConnectionsResponse {
+  entity_type: VaultConnectionEntityType;
+  entity_id: string;
+  /** null covers BOTH "doesn't exist" and "belongs to another user" —
+   * indistinguishably, by backend design (vault_connections_service's
+   * own docstring). Never treat null as an error. */
+  entity: VaultConnectionEntity | null;
+  /** Shape depends on entity_type: library_item -> VaultLink[] (via
+   * vault_links_service.list_links_for_item); thesis_version/goal ->
+   * VaultLinkReverseItem[] (via list_links_for_target);
+   * investment_decision -> always [] (no modeled relation — never
+   * fabricate one). Reuses the exact types vaultLinksApi already
+   * defines above, since these are the same backend resolver functions. */
+  links: (VaultLink | VaultLinkReverseItem)[];
+}
+
+export const vaultApi = {
+  getOverview: () => api.get<VaultOverviewResponse>("/api/vault/overview"),
+  getTimeline: (params: {
+    limit?: number; before?: string; ticker?: string; event_type?: string; entity_type?: string;
+  } = {}) => api.get<VaultTimelineResponse>("/api/vault/timeline", { params }),
+  getResearchOverview: (limit?: number) =>
+    api.get<VaultResearchOverviewResponse>("/api/vault/research", { params: { limit } }),
+  getResearchDetail: (ticker: string) =>
+    api.get<VaultResearchDetailResponse>("/api/vault/research", { params: { ticker } }),
+  getDecisions: (params: { limit?: number; before?: string } = {}) =>
+    api.get<VaultDecisionsResponse>("/api/vault/decisions", { params }),
+  getConnections: (entityType: VaultConnectionEntityType, entityId: string) =>
+    api.get<VaultConnectionsResponse>("/api/vault/connections", {
+      params: { entity_type: entityType, entity_id: entityId },
+    }),
+};
+
 export const watchlist = {
   get: () => api.get("/api/watchlist"),
   add: (ticker: string, name?: string) => api.post("/api/watchlist", { ticker, name }),

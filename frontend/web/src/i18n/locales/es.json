@@ -17,7 +17,8 @@
       "journal": "Bitácora",
       "products": "Productos",
       "support": "Soporte",
-      "undervalued": "Nuvos Radar"
+      "undervalued": "Nuvos Radar",
+      "vault": "Vault"
     },
     "login": "Iniciar sesión",
     "createAccount": "Crear cuenta",
@@ -5762,6 +5763,172 @@
       "notesCount_plural": "{{count}} notas guardadas",
       "viewAll": "Ver todo en tu Vault",
       "thesisBadge": "Tu tesis: v{{version}}"
+    },
+    "overview": {
+      "title": "Nuvos Vault",
+      "subtitle": "La memoria financiera personal de tus análisis, tesis y decisiones",
+      "loading": "Cargando tu Vault...",
+      "loadError": "No pudimos cargar tu Vault — intenta de nuevo.",
+      "degradedNotice": "Algunas secciones no se pudieron cargar en este momento. El resto de tu Vault sigue disponible.",
+      "sections": {
+        "activity": {
+          "title": "Actividad reciente",
+          "viewAll": "Ver línea de tiempo",
+          "empty": "Todavía no tienes actividad registrada."
+        },
+        "theses": {
+          "title": "Mis tesis",
+          "viewAll": "Ver todas",
+          "empty": "Aún no has escrito ninguna tesis personal."
+        },
+        "decisions": {
+          "title": "Mis decisiones",
+          "viewAll": "Ver todas",
+          "empty": "Todavía no registras decisiones de inversión."
+        },
+        "goals": {
+          "title": "Mis metas",
+          "viewAll": "Editar metas",
+          "empty": "No tienes metas financieras guardadas.",
+          "primary": "Principal"
+        },
+        "saved": {
+          "title": "Guardados",
+          "manage": "Administrar Guardados",
+          "empty": "No tienes elementos guardados todavía."
+        }
+      }
+    },
+    "timeline": {
+      "title": "Línea de tiempo",
+      "subtitle": "La cronología completa de tu actividad en Nuvos",
+      "loading": "Cargando tu línea de tiempo...",
+      "loadingMore": "Cargando...",
+      "loadError": "No pudimos cargar tu línea de tiempo — intenta de nuevo.",
+      "loadMoreError": "No pudimos cargar más eventos — intenta de nuevo.",
+      "empty": "Ningún evento coincide con estos filtros.",
+      "emptyUnfiltered": "Todavía no tienes actividad registrada.",
+      "loadMore": "Cargar más",
+      "today": "Hoy",
+      "yesterday": "Ayer",
+      "filters": {
+        "tickerPlaceholder": "Filtrar por ticker...",
+        "allEventTypes": "Todos",
+        "entityTypeLabel": "Tipo de entidad",
+        "allEntityTypes": "Todas"
+      },
+      "eventTypes": {
+        "thesis_created": "Tesis creada",
+        "thesis_reviewed": "Tesis revisada",
+        "valuation_viewed": "Valuación",
+        "investment_decision_logged": "Decisión",
+        "financial_goal_created": "Meta creada",
+        "watchlist_added": "Watchlist +",
+        "watchlist_removed": "Watchlist −",
+        "vault_item_saved": "Guardado"
+      },
+      "entityTypes": {
+        "library_item": "Guardado",
+        "thesis_version": "Tesis",
+        "investment_decision": "Decisión",
+        "financial_goal": "Meta financiera",
+        "investment_graph_event": "Watchlist / Valuación"
+      },
+      "connections": {
+        "toggle": "Ver relaciones",
+        "error": "No pudimos cargar las relaciones.",
+        "notFound": "Sin información adicional disponible.",
+        "empty": "Sin relaciones guardadas.",
+        "thesisLink": "Tesis de {{ticker}} — v{{version}}",
+        "goalFallback": "Meta financiera",
+        "itemFallback": "Elemento guardado",
+        "viewFull": "Ver página completa"
+      },
+      "crossNav": {
+        "research": "Ver investigación",
+        "decisions": "Ver decisiones"
+      }
+    },
+    "research": {
+      "title": "Investigación",
+      "subtitle": "Tus tesis personales por empresa",
+      "searchPlaceholder": "Buscar por ticker...",
+      "loading": "Cargando tus tesis...",
+      "loadError": "No pudimos cargar tu investigación — intenta de nuevo.",
+      "empty": "Todavía no has escrito ninguna tesis personal.",
+      "emptySearch": "Ningún ticker coincide con tu búsqueda.",
+      "detail": {
+        "loading": "Cargando investigación...",
+        "loadError": "No pudimos cargar esta investigación — intenta de nuevo.",
+        "decisionsLink": "Ver mis decisiones",
+        "myThesis": {
+          "title": "Mi tesis",
+          "empty": "Todavía no tienes una tesis propia para {{ticker}}.",
+          "createCta": "Crear mi tesis",
+          "current": "Actual",
+          "updatedAt": "Actualizada el {{date}}",
+          "createdAt": "Creada el {{date}}",
+          "strengths": "Fortalezas",
+          "risks": "Riesgos clave",
+          "criticalVariables": "Variables críticas",
+          "invalidation": "Qué invalidaría esta tesis",
+          "history": "Historial de versiones",
+          "moreVersions": "+{{count}} versiones más",
+          "viewConnections": "Ver conexiones"
+        },
+        "nuvos": {
+          "title": "Análisis de Nuvos",
+          "disclaimer": "Análisis global de Nuvos, no tu tesis personal.",
+          "draftEmpty": "Nuvos todavía no tiene un borrador de investigación para {{ticker}}.",
+          "confidence": "Confianza: {{level}}",
+          "generatedAt": "Generado el {{date}}",
+          "valuationEmpty": "Nuvos todavía no tiene una valuación para {{ticker}}.",
+          "valuationInsufficient": "Datos insuficientes para calcular una valuación.",
+          "valuationFailed": "No se pudo calcular una valuación para esta empresa.",
+          "methodology": "Metodología: {{method}}",
+          "computedAt": "Calculado el {{date}}"
+        },
+        "saved": {
+          "title": "Guardados",
+          "manage": "Administrar Guardados",
+          "empty": "No tienes elementos guardados para {{ticker}}."
+        }
+      }
+    },
+    "decisions": {
+      "title": "Decisiones",
+      "subtitle": "El historial cronológico de tus decisiones de inversión",
+      "loading": "Cargando tus decisiones...",
+      "loadError": "No pudimos cargar tus decisiones — intenta de nuevo.",
+      "loadMoreError": "No pudimos cargar más decisiones — intenta de nuevo.",
+      "empty": "Todavía no registras decisiones de inversión.",
+      "loadMore": "Cargar más",
+      "loadingMore": "Cargando...",
+      "researchLink": "Ver investigación de {{ticker}}",
+      "portfolioValue": "Portafolio: {{value}}",
+      "reasoning": {
+        "toggle": "Ver razonamiento",
+        "motivo": "Motivo",
+        "expectativa": "Expectativa",
+        "horizonte": "Horizonte",
+        "conviccion": "Convicción",
+        "invalidaria_la_tesis": "Qué invalidaría la tesis"
+      },
+      "viewConnections": "Ver conexiones"
+    },
+    "connections": {
+      "title": "Conexiones",
+      "subtitle": "Relaciones reales entre tus elementos guardados, tesis, metas y decisiones",
+      "loading": "Cargando conexiones...",
+      "loadError": "No pudimos cargar las conexiones — intenta de nuevo.",
+      "invalidType": "Tipo de elemento no reconocido.",
+      "notFound": "Elemento no disponible",
+      "notFoundDescription": "No pudimos encontrar este elemento, o ya no está disponible.",
+      "viewInGuardados": "Ver en Guardados",
+      "viewInResearch": "Ver en Investigación",
+      "editGoals": "Editar metas",
+      "relatedTitle": "Elementos relacionados",
+      "noRelations": "Todavía no hay elementos vinculados a esto."
     }
   }
 }

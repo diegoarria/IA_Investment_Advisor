@@ -17,7 +17,8 @@
       "journal": "Journal",
       "products": "Products",
       "support": "Support",
-      "undervalued": "Nuvos Radar"
+      "undervalued": "Nuvos Radar",
+      "vault": "Vault"
     },
     "login": "Log in",
     "createAccount": "Create account",
@@ -5762,6 +5763,172 @@
       "notesCount_plural": "{{count}} saved notes",
       "viewAll": "View all in your Vault",
       "thesisBadge": "Your thesis: v{{version}}"
+    },
+    "overview": {
+      "title": "Nuvos Vault",
+      "subtitle": "The personal financial memory of your analyses, theses, and decisions",
+      "loading": "Loading your Vault...",
+      "loadError": "We couldn't load your Vault — try again.",
+      "degradedNotice": "Some sections couldn't be loaded right now. The rest of your Vault is still available.",
+      "sections": {
+        "activity": {
+          "title": "Recent activity",
+          "viewAll": "View timeline",
+          "empty": "You don't have any recorded activity yet."
+        },
+        "theses": {
+          "title": "My theses",
+          "viewAll": "View all",
+          "empty": "You haven't written a personal thesis yet."
+        },
+        "decisions": {
+          "title": "My decisions",
+          "viewAll": "View all",
+          "empty": "You don't have any recorded investment decisions yet."
+        },
+        "goals": {
+          "title": "My goals",
+          "viewAll": "Edit goals",
+          "empty": "You don't have any saved financial goals.",
+          "primary": "Primary"
+        },
+        "saved": {
+          "title": "Saved",
+          "manage": "Manage Saved",
+          "empty": "You don't have any saved items yet."
+        }
+      }
+    },
+    "timeline": {
+      "title": "Timeline",
+      "subtitle": "The complete chronology of your activity in Nuvos",
+      "loading": "Loading your timeline...",
+      "loadingMore": "Loading...",
+      "loadError": "We couldn't load your timeline — try again.",
+      "loadMoreError": "We couldn't load more events — try again.",
+      "empty": "No events match these filters.",
+      "emptyUnfiltered": "You don't have any recorded activity yet.",
+      "loadMore": "Load more",
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "filters": {
+        "tickerPlaceholder": "Filter by ticker...",
+        "allEventTypes": "All",
+        "entityTypeLabel": "Entity type",
+        "allEntityTypes": "All"
+      },
+      "eventTypes": {
+        "thesis_created": "Thesis created",
+        "thesis_reviewed": "Thesis revised",
+        "valuation_viewed": "Valuation",
+        "investment_decision_logged": "Decision",
+        "financial_goal_created": "Goal created",
+        "watchlist_added": "Watchlist +",
+        "watchlist_removed": "Watchlist −",
+        "vault_item_saved": "Saved"
+      },
+      "entityTypes": {
+        "library_item": "Saved item",
+        "thesis_version": "Thesis",
+        "investment_decision": "Decision",
+        "financial_goal": "Financial goal",
+        "investment_graph_event": "Watchlist / Valuation"
+      },
+      "connections": {
+        "toggle": "View relations",
+        "error": "We couldn't load the relations.",
+        "notFound": "No additional information available.",
+        "empty": "No saved relations.",
+        "thesisLink": "{{ticker}} thesis — v{{version}}",
+        "goalFallback": "Financial goal",
+        "itemFallback": "Saved item",
+        "viewFull": "View full page"
+      },
+      "crossNav": {
+        "research": "View research",
+        "decisions": "View decisions"
+      }
+    },
+    "research": {
+      "title": "Research",
+      "subtitle": "Your personal theses by company",
+      "searchPlaceholder": "Search by ticker...",
+      "loading": "Loading your theses...",
+      "loadError": "We couldn't load your research — try again.",
+      "empty": "You haven't written a personal thesis yet.",
+      "emptySearch": "No ticker matches your search.",
+      "detail": {
+        "loading": "Loading research...",
+        "loadError": "We couldn't load this research — try again.",
+        "decisionsLink": "View my decisions",
+        "myThesis": {
+          "title": "My thesis",
+          "empty": "You don't have your own thesis for {{ticker}} yet.",
+          "createCta": "Create my thesis",
+          "current": "Current",
+          "updatedAt": "Updated on {{date}}",
+          "createdAt": "Created on {{date}}",
+          "strengths": "Strengths",
+          "risks": "Key risks",
+          "criticalVariables": "Critical variables",
+          "invalidation": "What would invalidate this thesis",
+          "history": "Version history",
+          "moreVersions": "+{{count}} more versions",
+          "viewConnections": "View connections"
+        },
+        "nuvos": {
+          "title": "Nuvos Analysis",
+          "disclaimer": "Nuvos's global analysis, not your personal thesis.",
+          "draftEmpty": "Nuvos doesn't have a research draft for {{ticker}} yet.",
+          "confidence": "Confidence: {{level}}",
+          "generatedAt": "Generated on {{date}}",
+          "valuationEmpty": "Nuvos doesn't have a valuation for {{ticker}} yet.",
+          "valuationInsufficient": "Insufficient data to compute a valuation.",
+          "valuationFailed": "A valuation could not be computed for this company.",
+          "methodology": "Methodology: {{method}}",
+          "computedAt": "Computed on {{date}}"
+        },
+        "saved": {
+          "title": "Saved",
+          "manage": "Manage Saved",
+          "empty": "You have no saved items for {{ticker}}."
+        }
+      }
+    },
+    "decisions": {
+      "title": "Decisions",
+      "subtitle": "The chronological history of your investment decisions",
+      "loading": "Loading your decisions...",
+      "loadError": "We couldn't load your decisions — try again.",
+      "loadMoreError": "We couldn't load more decisions — try again.",
+      "empty": "You haven't logged any investment decisions yet.",
+      "loadMore": "Load more",
+      "loadingMore": "Loading...",
+      "researchLink": "View research for {{ticker}}",
+      "portfolioValue": "Portfolio: {{value}}",
+      "reasoning": {
+        "toggle": "View reasoning",
+        "motivo": "Reason",
+        "expectativa": "Expectation",
+        "horizonte": "Horizon",
+        "conviccion": "Conviction",
+        "invalidaria_la_tesis": "What would invalidate the thesis"
+      },
+      "viewConnections": "View connections"
+    },
+    "connections": {
+      "title": "Connections",
+      "subtitle": "Real relationships between your saved items, theses, goals and decisions",
+      "loading": "Loading connections...",
+      "loadError": "We could not load the connections — try again.",
+      "invalidType": "Unrecognized item type.",
+      "notFound": "Item unavailable",
+      "notFoundDescription": "We could not find this item, or it is no longer available.",
+      "viewInGuardados": "View in Saved",
+      "viewInResearch": "View in Research",
+      "editGoals": "Edit goals",
+      "relatedTitle": "Related items",
+      "noRelations": "No items are linked to this yet."
     }
   }
 }
