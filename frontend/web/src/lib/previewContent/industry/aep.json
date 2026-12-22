@@ -1,0 +1,94 @@
+{
+  "ticker": "AEP",
+  "competitors": [
+    {
+      "segment": "Compañías holding de servicios eléctricos regulados y verticalmente integradas de gran escala en EE.UU.",
+      "rivals": ["Duke Energy", "Southern Company", "Dominion Energy", "Entergy"],
+      "note": "AEP compite indirectamente con estas compañías por capital de inversores, calificación crediticia y, en algunos casos, por la misma narrativa de inversión ligada al crecimiento de demanda de centros de datos impulsada por inteligencia artificial. Cada una opera en territorios de franquicia regulados distintos (no compiten por los mismos clientes finales, salvo en zonas limítrofes), pero sí compiten por demostrar a reguladores y accionistas la capacidad de ejecutar planes de inversión de capital cada vez más grandes sin deteriorar sus métricas crediticias. Dominion Energy, en particular, atiende el mercado de centros de datos más grande del mundo en Virginia (un pico coincidente de aproximadamente 4 GW en 2025, según su propia presentación ante PJM de enero de 2026) y reportó más de 48 GW de carga de centros de datos contratada hacia diciembre de 2025, una cifra que no es directamente comparable con los 84 GW de carga contratada incremental proyectada por AEP hacia 2031 debido a diferencias de metodología y periodo de medición.",
+      "source_name": "Dominion Energy - presentación ante PJM, enero de 2026; Datacenter Dynamics, 'Dominion Energy adds more than 5GW of contracted data center load to its pipeline' (2026); American Electric Power Co. - comunicado de resultados del tercer trimestre de 2026",
+      "confidence": "media"
+    },
+    {
+      "segment": "Operadores dentro de PJM Interconnection compitiendo por capacidad de generación e interconexión para carga de centros de datos",
+      "rivals": ["Dominion Energy", "Exelon (ComEd, PECO)", "FirstEnergy"],
+      "note": "Dentro de la región de PJM, AEP compite de forma indirecta con otros operadores de transmisión y distribución por la atención regulatoria y por la velocidad de interconexión de nueva generación, en un contexto donde PJM ha alcanzado su límite máximo de precio de capacidad en subastas consecutivas (incluyendo la del año de entrega 2028/2029, en julio de 2026) y quedó por debajo de su requisito de confiabilidad en aproximadamente 6,800 MW. Esta escasez de capacidad regional crea presión competitiva entre los operadores de PJM para asegurar nueva generación propia o contratada antes que sus pares, lo que en parte explica la frustración pública de AEP con el ritmo de interconexión de PJM.",
+      "source_name": "PJM Interconnection - resultados de la subasta de capacidad (Base Residual Auction) para el año de entrega 2028/2029, julio de 2026; S&P Global, cobertura de julio de 2025 sobre precios récord de capacidad de PJM",
+      "confidence": "media"
+    },
+    {
+      "segment": "Compañías de transmisión y distribución ('wires-only') en el mercado desregulado de Texas (ERCOT)",
+      "rivals": ["Oncor Electric Delivery", "CenterPoint Energy"],
+      "note": "AEP Texas opera como empresa de cables únicamente dentro del mercado competitivo de generación de ERCOT, compitiendo con Oncor y CenterPoint por inversión regulada en transmisión y distribución dentro de Texas, en un estado donde AEP ha reportado que la carga contratada creció de 13 GW a 36 GW respaldada por cartas de acuerdo firmadas. Esta investigación no profundizó en una comparación cuantitativa directa entre AEP Texas, Oncor y CenterPoint en términos de participación de inversión o velocidad de interconexión dentro de ERCOT.",
+      "source_name": "American Electric Power Co. - comunicado de resultados del cuarto trimestre de 2025, 12 de febrero de 2026",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Expansión acelerada del plan de inversión de capital de AEP impulsada por demanda de centros de datos",
+        "finding": "El plan de inversión de capital a cinco años de AEP se expandió de 72,000 millones de dólares (anunciado en octubre de 2025, para 2026-2030) a 78,000 millones de dólares (primer trimestre de 2026) y, el 28 de octubre de 2026, a 100,000 millones de dólares para el periodo 2027-2031, con una base tarifaria proyectada en 162,000 millones de dólares hacia 2031 (CAGR superior a 13%), impulsada abrumadoramente por compromisos de carga de clientes de gran consumo, principalmente centros de datos.",
+        "figure_note": "100,000 millones de dólares en inversión de capital para 2027-2031 (frente a 78,000 millones para 2026-2030 anunciado solo tres trimestres antes); base tarifaria proyectada de 162,000 millones de dólares hacia 2031.",
+        "source_document_date": "2026-10-28",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "alta"
+      },
+      {
+        "label": "Carga contratada de centros de datos creciendo de forma sostenida en todo el territorio de AEP",
+        "finding": "AEP reportó 15 GW de nuevos compromisos de carga firmados solo en el tercer trimestre de 2026, dentro de una carga contratada incremental proyectada de 84 GW hacia 2031; en Texas específicamente, la carga contratada creció de 13 GW a 36 GW en un periodo relativamente corto, respaldada por cartas de acuerdo firmadas.",
+        "figure_note": "84 GW de carga contratada incremental proyectada hacia 2031 a nivel de toda la compañía; 36 GW de carga contratada en AEP Texas (frente a 13 GW previamente).",
+        "source_document_date": "2026-10-28",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Dominion Energy",
+      "evidence": "Dominion atiende el mercado de centros de datos más grande del mundo en Virginia, con un pico coincidente de aproximadamente 4 GW en 2025 y más de 48 GW de carga de centros de datos contratada hacia diciembre de 2025, lo que la posiciona como el operador con mayor concentración de demanda de centros de datos dentro de PJM frente a AEP, cuya carga contratada incremental proyectada (84 GW hacia 2031) incluye territorio fuera de PJM (como Texas, dentro de ERCOT).",
+      "caveat": "Las cifras de Dominion (carga contratada acumulada hacia diciembre de 2025) y de AEP (carga contratada incremental proyectada hacia 2031) no son directamente comparables por diferencias de metodología, periodo de medición y mezcla de mercados regulatorios (PJM frente a ERCOT); esta investigación no normalizó ambas cifras a una base comparable.",
+      "source_name": "Dominion Energy - presentación ante PJM, enero de 2026; Datacenter Dynamics, cobertura de 2026 sobre el pipeline de centros de datos de Dominion",
+      "confidence": "media"
+    },
+    {
+      "rival": "PJM Interconnection (como mercado regional, no competidor directo)",
+      "evidence": "El mercado de capacidad de PJM ha alcanzado su límite máximo regulado de precio en subastas consecutivas (incluyendo la del año de entrega 2028/2029 en julio de 2026, a 325 dólares por MW-día), y quedó por debajo de su requisito de confiabilidad en aproximadamente 6,800 MW; esta escasez beneficia a los generadores existentes dentro de PJM pero encarece los costos de capacidad para los clientes minoristas de AEP dentro de esa región, y ha sido citada por el CEO de AEP como motivo para evaluar la membresía de la compañía en PJM y SPP.",
+      "caveat": "No se verificó en esta investigación qué proporción exacta de la carga minorista de AEP está expuesta a los precios de capacidad de PJM frente a los de SPP, donde AEP también opera a través de subsidiarias como PSO y SWEPCo.",
+      "source_name": "PJM Interconnection - resultados de la subasta de capacidad para el año de entrega 2028/2029, julio de 2026; Bloomberg Government, cobertura de mayo de 2026 sobre la evaluación de membresía de AEP en PJM y SPP",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La aprobación por parte de PUCO del tarifario de centros de datos de AEP Ohio (9 de julio de 2025), que exige a nuevos clientes de 25 MW o más comprometerse a pagar al menos 85% de su capacidad suscrita durante hasta 12 años, ha sido descrita por analistas legales y periodísticos como un precedente que podría influir en cómo otros estados y utilidades de EE.UU. diseñan tarifarios para la demanda de infraestructura de la era de la inteligencia artificial.",
+      "what_it_means": "Si otros estados y reguladores adoptan estructuras similares de compra garantizada para clientes de gran consumo, el riesgo de que los costos de nueva infraestructura se trasladen a los clientes residenciales existentes podría reducirse en todo el sector, pero también podría desacelerar el ritmo de nuevos compromisos de carga de centros de datos si los desarrolladores consideran estos términos onerosos, como aparentemente ocurrió en el propio territorio de AEP Ohio.",
+      "effect_on_company": "El pipeline de proyectos de centros de datos propuestos en el territorio de AEP Ohio se redujo en más de la mitad frente a los más de 30 GW de carga propuesta inicialmente, según reportes periodísticos, aunque hacia febrero de 2026 ya existían 5,642 MW de proyectos con Acuerdos de Servicio Eléctrico firmados bajo el nuevo proceso de cuatro pasos.",
+      "is_prediction": true,
+      "source_name": "Power Magazine, 'Regulator Approves AEP Ohio's Landmark Data Center Tariff' (2025); Industrial Info Resources, 'New Ohio Rules Help Rein in Power Demand From State's Data Center Pipeline' (2026); JD Supra, análisis legal de la orden de PUCO (2025)",
+      "confidence": "media"
+    },
+    {
+      "change": "El mercado de capacidad de PJM Interconnection ha alcanzado su límite máximo regulado de precio en subastas consecutivas (incluyendo la del año de entrega 2028/2029, en julio de 2026), reflejando un desequilibrio creciente entre oferta y demanda impulsado en parte por el crecimiento de carga de centros de datos en toda la región, lo que ha llevado a AEP a declarar públicamente que evalúa su membresía en PJM y en el Southwest Power Pool (SPP).",
+      "what_it_means": "La tensión entre el crecimiento acelerado de la demanda de centros de datos y la velocidad con la que los mercados regionales de electricidad (RTOs) pueden interconectar nueva generación se ha convertido en una fuente de fricción estructural en el sector eléctrico estadounidense, con utilidades individuales considerando alternativas como estructuras de generación segregada (ring-fenced) fuera del mercado de capacidad tradicional.",
+      "effect_on_company": "AEP CEO Bill Fehrman declaró en la primavera de 2026 que la compañía está en las 'etapas muy tempranas' de evaluar si permanece en PJM y SPP, sin descartar alternativas como la estructura que usa NiSource en Indiana; no se ha anunciado ninguna decisión final ni cronograma hasta la fecha de esta investigación.",
+      "is_prediction": true,
+      "source_name": "PJM Interconnection - resultados de la subasta de capacidad para el año de entrega 2028/2029, julio de 2026; Bloomberg Government, T&D World y Utility Dive, cobertura de mayo de 2026 sobre la evaluación de membresía de AEP en PJM y SPP",
+      "confidence": "media"
+    },
+    {
+      "change": "Las compañías eléctricas reguladas de EE.UU. con exposición histórica a generación de carbón, incluyendo AEP, enfrentan una tensión creciente entre continuar retirando plantas de carbón por razones de costo y cumplimiento ambiental, y la necesidad de mantener o incluso aumentar la capacidad de generación disponible para atender el crecimiento de demanda impulsado por centros de datos de inteligencia artificial.",
+      "what_it_means": "Esta tensión podría llevar a algunas utilidades, incluida AEP, a desacelerar el ritmo de retiro de plantas de carbón o a invertir en nueva generación de gas natural como puente, en lugar de depender únicamente de energía renovable, para cumplir con los compromisos de carga de corto y mediano plazo con sus clientes de gran consumo.",
+      "effect_on_company": "El plan de inversión de capital de AEP para 2027-2031 incluye aproximadamente 36,000 millones de dólares en generación respaldada por contratos de largo plazo con clientes, sin que esta investigación haya verificado el desglose exacto de esa cifra entre generación de gas natural, renovable u otras fuentes; al mismo tiempo, AEP continúa gestionando la transición de plantas de carbón específicas (como la Unidad 3 de Northeastern Plant, de PSO, que cesó la combustión de carbón el 31 de diciembre de 2025 y continúa operando exclusivamente con gas natural).",
+      "is_prediction": true,
+      "source_name": "American Electric Power Co. - comunicado de resultados del tercer trimestre de 2026, 28 de octubre de 2026; PSO - reporte de progreso anual ante el Departamento de Calidad Ambiental de Oklahoma, 10 de octubre de 2025",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si otros estados dentro del territorio de AEP (Virginia, Indiana, Kentucky, West Virginia, entre otros) adoptan tarifarios de gran carga similares al de AEP Ohio, y en qué términos, dado el precedente regulatorio que este último estableció.",
+    "Los resultados de las próximas subastas de capacidad de PJM y si continúan alcanzando el límite máximo regulado, así como cualquier reforma de PJM o de la FERC en respuesta a la tensión entre demanda de centros de datos y capacidad disponible.",
+    "El desenlace de la evaluación declarada por el CEO de AEP sobre la membresía de la compañía en PJM y SPP.",
+    "Si la carga contratada de centros de datos que respalda el plan de inversión de 100,000 millones de dólares de AEP (84 GW proyectados hacia 2031) se mantiene, crece o se revisa a la baja en los próximos comunicados de resultados trimestrales, y cómo se compara esa trayectoria con la de competidores como Dominion Energy en Virginia."
+  ]
+}

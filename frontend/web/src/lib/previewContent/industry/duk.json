@@ -1,0 +1,87 @@
+{
+  "ticker": "DUK",
+  "competitors": [
+    {
+      "segment": "Utilities eléctricas reguladas de gran escala en Estados Unidos (competencia por capital de inversionistas y evaluación comparativa regulatoria, no por clientes dentro del territorio de servicio)",
+      "rivals": ["Southern Company", "Dominion Energy", "NextEra Energy", "American Electric Power (AEP)"],
+      "note": "Duke Energy no compite directamente por clientes con estas utilities dentro de sus respectivos territorios de servicio exclusivos, ya que cada una opera como monopolio regulado en su propia área geográfica. Sin embargo, sí compite indirectamente por capital de inversionistas, por calificaciones crediticias favorables, y como punto de referencia (benchmark) que las comisiones estatales utilizan al evaluar si el retorno sobre el capital (ROE) solicitado por Duke es razonable frente a utilities comparables. NextEra Energy, a través de su subsidiaria Florida Power & Light (FPL), es el operador regulado más grande de Florida y compite con Duke Energy Florida por la atención regulatoria y por la ubicación de nuevas cargas industriales grandes (incluyendo centros de datos) dentro del estado.",
+      "source_name": "Duke Energy Corporation - comunicados de resultados y presentaciones a inversionistas (análisis comparativo propio de esta investigación, no una fuente primaria única)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Generación de electricidad mayorista e independiente (independent power producers, IPP) que compiten por contratos de suministro de gran escala, incluyendo centros de datos",
+      "rivals": ["NRG Energy", "Vistra Corp", "Constellation Energy"],
+      "note": "En mercados donde grandes clientes industriales o de centros de datos buscan contratos de suministro de energía fuera del esquema tradicional de utility regulada (por ejemplo, acuerdos de compra de energía directos con generadores independientes o nucleares), Duke Energy enfrenta competencia indirecta de generadores mayoristas independientes. Esta investigación no profundizó en casos específicos de clientes de centros de datos dentro del territorio de Duke Energy que hayan optado por contratos de suministro alternativos en lugar del servicio regulado estándar.",
+      "source_name": "Inside Climate News, 'In Its New Carbon Plan, Duke Energy Gambles on Coal as a Shorter-Term Fix for Powering Data Centers' (2 de octubre de 2025)",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos impulsado por recuperación de inversiones en infraestructura y clima favorable",
+        "finding": "Duke Energy reportó ingresos de aproximadamente 9,100 millones de dólares en el tercer trimestre de 2026, un incremento de 6.6% interanual, atribuido principalmente a la recuperación tarifaria de inversiones de infraestructura en sus jurisdicciones de mayor crecimiento y a clima favorable, parcialmente compensado por mayor depreciación, gasto por intereses y tasa impositiva, según el comunicado de resultados del tercer trimestre de 2026.",
+        "figure_note": "Ingresos de aproximadamente 9,100 millones de dólares en el tercer trimestre de 2026, +6.6% interanual; EPS ajustada de 1.99 dólares frente a 1.81 dólares en el mismo trimestre de 2025.",
+        "source_document_date": "2026-11-05",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento de demanda proyectada impulsado por centros de datos y electrificación",
+        "finding": "Duke Energy justifica un programa de construcción de 16 GW de nueva capacidad de generación hacia 2031, y su Plan de Carbono 2025 para las Carolinas (aprobado por la NCUC en noviembre de 2026) fue descrito por cobertura periodística especializada como una apuesta explícita para 'alimentar centros de datos' mediante una combinación de generación de gas natural y el retraso en el retiro de plantas de carbón.",
+        "figure_note": "16 GW de nueva capacidad de generación planeada hacia 2031; aproximadamente 3,841 MW de nueva generación de gas natural aprobada entre 2030 y 2033 en las Carolinas.",
+        "source_document_date": "2025-10-02",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "NextEra Energy (Florida Power & Light)",
+      "evidence": "NextEra Energy, a través de Florida Power & Light, es el operador regulado más grande de Florida y compite con Duke Energy Florida por la atención regulatoria estatal y por la ubicación de nuevas cargas industriales grandes dentro del estado; ambas compañías enfrentan presión similar de crecimiento de demanda de centros de datos y de exposición a huracanes en Florida.",
+      "caveat": "Esta investigación no realizó una comparación cuantitativa directa entre el tamaño, la rentabilidad regulatoria o el ritmo de crecimiento de capex de NextEra/FPL frente a Duke Energy Florida; esta entrada describe un panorama competitivo general, no cifras verificadas de participación de mercado.",
+      "source_name": "Análisis propio de esta investigación basado en la estructura de mercado regulada de Florida; no se identificó una fuente primaria única que compare directamente a Duke Energy Florida con FPL en 2026",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Southern Company, Dominion Energy y otras utilities reguladas del sureste de Estados Unidos",
+      "evidence": "Varias utilities del sureste de Estados Unidos (incluyendo Georgia Power, subsidiaria de Southern Company) enfrentaron costos similares de restauración por los huracanes de 2024 y recurrieron a mecanismos de securitización comparables a los de Duke Energy en las Carolinas y Florida, lo que sugiere un patrón regulatorio compartido en la región para la recuperación de costos de eventos climáticos severos.",
+      "caveat": "Esta investigación no verificó cifras exactas y comparables de costos de restauración entre Duke Energy y estas utilities pares más allá de la referencia general a 'utilities del sureste' en la cobertura de S&P Global Market Intelligence.",
+      "source_name": "S&P Global Market Intelligence, 'Southeast US utilities seek billions in recovery after bruising 2024 hurricanes' (diciembre de 2024)",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Varias utilities reguladas de Estados Unidos, incluyendo Duke Energy, están retrasando el retiro de plantas de carbón y añadiendo nueva generación de gas natural, en lugar de acelerar la transición hacia renovables, citando el crecimiento de demanda de centros de datos y la necesidad de confiabilidad de generación despachable. El Plan de Carbono 2025 de Duke Energy para las Carolinas, aprobado por la NCUC en noviembre de 2026, retrasa el retiro de las plantas Belews Creek, Cliffside y Marshall y añade aproximadamente 3,841 MW de nueva generación de gas natural entre 2030 y 2033.",
+      "what_it_means": "Esta tendencia sectorial sugiere que las comisiones regulatorias en varios estados están priorizando la confiabilidad de corto y mediano plazo sobre los objetivos de descarbonización previamente establecidos, lo que podría beneficiar a utilities con flotas de carbón y gas existentes (como Duke Energy) frente a competidores más dependientes de renovables intermitentes, pero también introduce riesgo de activos varados si las políticas cambian antes de que estas plantas lleguen al final de su vida útil extendida.",
+      "effect_on_company": "Duke Energy obtuvo aprobación regulatoria para retrasar el retiro de carbón y añadir gas natural, lo que respalda su plan de capex de aproximadamente 17,750 millones de dólares para 2026 y su programa de 16 GW de nueva capacidad hacia 2031, pero también generó críticas públicas del gobernador de Carolina del Norte, Josh Stein, y de organizaciones ambientalistas.",
+      "is_prediction": false,
+      "source_name": "WRAL, 'NC approves Duke Energy plan to extend coal use, add natural gas' (noviembre de 2026); Inside Climate News, 'In Its New Carbon Plan, Duke Energy Gambles on Coal as a Shorter-Term Fix for Powering Data Centers' (2 de octubre de 2025)",
+      "confidence": "alta"
+    },
+    {
+      "change": "La securitización de costos de restauración por huracanes y tormentas se ha convertido en un mecanismo regulatorio estándar en varios estados del sureste de Estados Unidos tras los huracanes de 2024, permitiendo a las utilities emitir bonos respaldados por cargos a clientes para recuperar costos de restauración de forma más rápida que mediante casos de tarifas tradicionales.",
+      "what_it_means": "Este mecanismo reduce el riesgo financiero de corto plazo para las utilities afectadas por eventos climáticos severos, al permitirles recuperar costos sin esperar a un caso de tarifas completo, aunque traslada el costo a los clientes a través de cargos específicos en la factura durante varios años.",
+      "effect_on_company": "Duke Energy Carolinas y Duke Energy Progress emitieron 582 millones y 461 millones de dólares, respectivamente, de bonos de recuperación de tormentas en Carolina del Norte en septiembre de 2025 (cargos efectivos desde el 1 de noviembre de 2025), y Carolina del Sur aprobó una orden de financiamiento similar el 1 de agosto de 2025 (cargos efectivos desde el 1 de enero de 2026), lo que según la compañía generará más de 140 millones de dólares en ahorros para los clientes de Duke Energy Carolinas frente a la recuperación tradicional de estos costos.",
+      "is_prediction": false,
+      "source_name": "PSC.sc.gov, 'DEC Storm Securitization Financing Order Hearing'; S&P Global Market Intelligence, 'Southeast US utilities seek billions in recovery after bruising 2024 hurricanes' (diciembre de 2024); Duke Energy Corporation - Form 10-K, año fiscal 2025 (SEC EDGAR)",
+      "confidence": "alta"
+    },
+    {
+      "change": "El crecimiento proyectado de demanda eléctrica de centros de datos de inteligencia artificial se ha convertido en el principal argumento de varias utilities reguladas, incluyendo Duke Energy, para justificar programas de construcción de generación de gran escala y para negociar reglas regulatorias específicas sobre cómo estos grandes clientes deben pagar por la capacidad adicional que requieren.",
+      "what_it_means": "Si el crecimiento de demanda de centros de datos continúa materializándose según lo proyectado, las utilities con planes de generación ya aprobados y en ejecución podrían capturar un crecimiento de base de activos regulados (rate base) significativo durante la próxima década; si la demanda proyectada no se materializa en esa magnitud, estas utilities podrían enfrentar capacidad excedente y presión regulatoria para no trasladar ese costo a los clientes residenciales.",
+      "effect_on_company": "La aprobación regulatoria de noviembre de 2026 del plan de recursos de Duke Energy en Carolina del Norte incluyó explícitamente reglas específicas sobre centros de datos, según cobertura de GCN, lo que sugiere que los reguladores ya están atendiendo este riesgo de concentración de demanda de forma proactiva.",
+      "is_prediction": true,
+      "source_name": "GCN, 'North Carolina approves Duke Energy rate hikes, data center rules' (noviembre de 2026); Inside Climate News, 'In Its New Carbon Plan, Duke Energy Gambles on Coal as a Shorter-Term Fix for Powering Data Centers' (2 de octubre de 2025)",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si el crecimiento de demanda de centros de datos que justifica el programa de construcción de 16 GW de Duke Energy hacia 2031 se materializa según lo proyectado, en comparación con Southern Company, Dominion Energy y NextEra Energy en sus propios territorios.",
+    "Si otras utilities del sureste de Estados Unidos (Georgia Power/Southern Company, FPL/NextEra) obtienen resultados similares o distintos en sus propios casos de tarifas y planes de recursos frente a los de Duke Energy, como referencia comparativa para las comisiones estatales.",
+    "La evolución de las reglas regulatorias específicas sobre centros de datos aprobadas en Carolina del Norte en noviembre de 2026, y si otros estados donde opera Duke Energy (Florida, Indiana, Ohio, Kentucky) adoptan mecanismos similares.",
+    "Si la tendencia sectorial de retrasar el retiro de plantas de carbón y priorizar gas natural sobre renovables se revierte ante un cambio de política federal o estatal antes de que estas plantas lleguen al final de su vida útil extendida."
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "ticker": "SRE",
+  "competitors": [
+    {
+      "segment": "Exportación de gas natural licuado (GNL) desde Estados Unidos",
+      "rivals": ["Cheniere Energy", "NextDecade", "Venture Global LNG"],
+      "note": "Sempra Infrastructure compite con otros grandes exportadores de GNL de Estados Unidos (Cheniere, el mayor operador del país con terminales en Sabine Pass y Corpus Christi; Venture Global LNG, con terminales en Calcasieu Pass y Plaquemines; y NextDecade, desarrollador del proyecto Rio Grande LNG) por contratos de suministro a largo plazo con compradores internacionales y por acceso a capital para financiar la construcción de nuevas terminales. A diferencia de Cheniere, que ya opera múltiples trenes de licuefacción a plena capacidad, Port Arthur LNG de Sempra Infrastructure (Fase 1) aún no había recibido gas de alimentación hacia finales de 2026, con operación comercial proyectada para 2027-2028, lo que sitúa a Sempra en una posición de ejecución más temprana frente a competidores con proyectos ya operativos.",
+      "source_name": "Argus Media, cobertura sobre el avance de Port Arthur LNG hacia el comisionamiento (2026); Oil & Gas Journal, 'Sempra advances Port Arthur LNG Phase 2 with FID, $14 billion investment' (23 de septiembre de 2025)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Transmisión y distribución eléctrica regulada en Texas (ERCOT)",
+      "rivals": ["CenterPoint Energy", "AEP Texas"],
+      "note": "Oncor, en el que Sempra mantiene una participación indirecta del 80.25% a través de Oncor Holdings, opera como la mayor utilidad de transmisión y distribución eléctrica de Texas dentro de su territorio de franquicia regulado, por lo que no compite directamente por clientes con CenterPoint Energy o AEP Texas en las mismas zonas geográficas (cada una opera en territorios de franquicia distintos dentro de ERCOT); la competencia real entre estas utilidades es indirecta, a través de la comparación regulatoria de eficiencia de costos y de calidad de servicio que la PUCT utiliza al evaluar casos de tarifas. El crecimiento de la demanda eléctrica en Texas vinculado a centros de datos y a la expansión de ERCOT beneficia a las tres utilidades de forma similar, sin que esta investigación haya verificado una comparación directa de participación de mercado entre ellas.",
+      "source_name": "Sempra - Form 10-K año fiscal 2025, presentado ante la SEC (SEC EDGAR, CIK 0001032208)",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Distribución de electricidad y gas natural regulados en California",
+      "rivals": ["Pacific Gas & Electric (PG&E)", "Southern California Edison (SCE)"],
+      "note": "SDG&E y SoCalGas no compiten directamente por clientes con PG&E o SCE, ya que cada utilidad opera en territorios de franquicia geográficamente exclusivos dentro de California regulados por la CPUC. Sin embargo, las tres utilidades comparten un marco regulatorio común (incluyendo el marco de responsabilidad por incendios forestales de AB 1054 y la ley de 2025, Senate Bill 254) y compiten indirectamente por la atención regulatoria y legislativa del estado en temas como recuperación de costos de incendios forestales, electrificación y transición energética.",
+      "source_name": "Sempra - Form 10-K año fiscal 2025, presentado ante la SEC (SEC EDGAR, CIK 0001032208)",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Plan de inversión de capital récord de aproximadamente 65,000 millones de dólares para 2026-2030",
+        "finding": "Sempra anunció en febrero de 2026 un plan de inversión de capital de aproximadamente 65,000 millones de dólares para el periodo 2026-2030, un incremento de aproximadamente 17% frente a su plan previo de 56,000 millones de dólares (2025-2029), con hasta 9,000 millones de dólares adicionales de capex potencial incremental hacia 2030, en su mayoría destinado a la expansión de la red eléctrica de Oncor en Texas vinculada al crecimiento de la demanda eléctrica de ERCOT (incluyendo centros de datos).",
+        "figure_note": "Plan de capital de aproximadamente 65,000 millones de dólares para 2026-2030, +17% frente al plan previo de 56,000 millones de dólares; base de activos regulatorios proyectada de 57,000 millones de dólares (2025) a 97,000 millones de dólares (2030).",
+        "source_document_date": "2026-02-26",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "alta"
+      },
+      {
+        "label": "Oncor proyecta un aumento adicional de aproximadamente 20% en su plan base de capital 2027-2031",
+        "finding": "En el comunicado de resultados del tercer trimestre de 2026, Sempra reportó que Oncor proyecta que su plan base de capital para 2027-2031 aumentará aproximadamente 20% frente a su plan base de capital 2026-2030, lo que refleja el crecimiento continuo y acelerado de la demanda eléctrica en el territorio de servicio de Oncor en Texas.",
+        "figure_note": "Incremento proyectado de aproximadamente 20% en el plan base de capital de Oncor para 2027-2031 frente al plan 2026-2030.",
+        "source_document_date": "2026-11-05",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Cheniere Energy",
+      "evidence": "Cheniere es el mayor exportador de GNL de Estados Unidos, con múltiples trenes de licuefacción ya en operación comercial plena en sus terminales de Sabine Pass y Corpus Christi, mientras que Port Arthur LNG de Sempra Infrastructure (Fase 1) aún no había recibido gas de alimentación hacia finales de 2026, con operación comercial proyectada para 2027 (Tren 1) y 2028 (Tren 2). Esto sitúa a Cheniere en una posición de ejecución y de generación de flujo de caja considerablemente más avanzada que Sempra Infrastructure en el segmento de exportación de GNL.",
+      "caveat": "Esta investigación no verificó una comparación cuantitativa directa de costos de producción, contratos de venta a largo plazo o rentabilidad entre Cheniere y Sempra Infrastructure; la comparación se basa principalmente en el estado de avance de los proyectos (operativo frente a en construcción), no en métricas financieras verificadas de ambas compañías.",
+      "source_name": "Argus Media, cobertura sobre el avance de Port Arthur LNG hacia el comisionamiento (2026)",
+      "confidence": "media"
+    },
+    {
+      "rival": "CenterPoint Energy y AEP Texas",
+      "evidence": "Oncor, Sempra Texas y CenterPoint Energy (en el área de Houston) son las utilidades eléctricas reguladas más grandes de Texas, cada una operando en territorios de franquicia exclusivos sin competencia directa por clientes entre sí; todas se benefician del crecimiento de la demanda eléctrica de ERCOT vinculado a centros de datos y electrificación, lo que ha llevado a Oncor a proyectar un aumento de aproximadamente 20% en su plan base de capital 2027-2031 frente a su plan 2026-2030.",
+      "caveat": "Esta investigación no verificó una comparación directa de participación de mercado, tamaño de base de activos regulatorios o calificación crediticia entre Oncor, CenterPoint Energy y AEP Texas; dado que operan en territorios de franquicia separados, el concepto de 'competencia' entre ellas es principalmente regulatorio (comparación de eficiencia de costos ante la PUCT) y no competencia directa por clientes.",
+      "source_name": "Sempra - comunicado de resultados del tercer trimestre de 2026, 5 de noviembre de 2026 (SEC EDGAR, Form 8-K)",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Sempra completó el 12 de noviembre de 2026 la venta de una participación del 45% en Sempra Infrastructure Partners a un consorcio liderado por afiliadas de KKR, con coinversión de Canada Pension Plan Investment Board (CPPIB), por un valor empresarial de aproximadamente 10,000 millones de dólares, cediendo el control mayoritario (65% para el consorcio KKR/CPPIB, 25% retenido por Sempra, 10% para una afiliada de ADIA que ya era accionista previo). Esta transacción se suma a un patrón más amplio en la industria de infraestructura energética de utilidades holding que venden participaciones minoritarias en activos de capital intensivo (GNL, transmisión) a inversionistas institucionales (fondos de pensión, firmas de capital privado) para financiar planes de inversión récord sin depender exclusivamente de deuda o emisión de acciones.",
+      "what_it_means": "Este tipo de 'reciclaje de capital' permite a compañías como Sempra financiar planes de inversión cada vez más grandes (el plan 2026-2030 de Sempra de aproximadamente 65,000 millones de dólares) sin diluir tanto a los accionistas existentes mediante emisión de nuevas acciones ni elevar excesivamente su apalancamiento, a cambio de ceder control operativo y una porción de las utilidades futuras de los activos vendidos a los nuevos socios minoritarios o mayoritarios.",
+      "effect_on_company": "Sempra recibió 4,560 millones de dólares en efectivo al cierre y espera registrar una ganancia contable de aproximadamente 2,800 a 3,300 millones de dólares (2,000 a 2,400 millones de dólares después de impuestos), pero ahora depende de las prioridades de inversión del consorcio liderado por KKR/CPPIB, que controla el 65% de Sempra Infrastructure Partners, para el desarrollo futuro de Port Arthur LNG Fase 2 y otros proyectos de este segmento.",
+      "is_prediction": false,
+      "source_name": "Morningstar/PR Newswire, 'Sempra Completes Sale of 45% Equity Interest in Sempra Infrastructure Partners' (12 de noviembre de 2026); Hydrocarbon Processing, cobertura del cierre de la transacción (12 de noviembre de 2026)",
+      "confidence": "alta"
+    },
+    {
+      "change": "El crecimiento de la demanda eléctrica en Texas, impulsado en parte por centros de datos y la expansión de ERCOT, está llevando a Oncor a proyectar incrementos sucesivos en su plan base de capital: un aumento de aproximadamente 20% en su plan 2027-2031 frente al plan 2026-2030, que a su vez ya reflejaba un incremento significativo sobre planes anteriores de la compañía.",
+      "what_it_means": "Si esta tendencia de crecimiento de demanda eléctrica en Texas continúa, Oncor -y por extensión Sempra Texas- podría requerir aprobación regulatoria de la PUCT para casos de tarifas cada vez mayores con el fin de recuperar estas inversiones, lo que podría generar fricción regulatoria o política si los incrementos tarifarios resultantes son percibidos como excesivos por los reguladores o el público texano.",
+      "effect_on_company": "Sempra proyecta que la base de activos regulatorios combinada de sus utilidades crecerá de 57,000 millones de dólares en 2025 a 97,000 millones de dólares en 2030, impulsada en gran medida por la expansión de Oncor; esta investigación no verificó si el crecimiento adicional de aproximadamente 20% en el plan 2027-2031 de Oncor ya está incorporado en esa proyección de base de activos regulatorios de 97,000 millones de dólares para 2030, dado que ese plan 2027-2031 se anunció después de la guía de febrero de 2026.",
+      "is_prediction": true,
+      "source_name": "Sempra - comunicado de resultados del tercer trimestre de 2026, 5 de noviembre de 2026 (SEC EDGAR, Form 8-K); Sempra - comunicado de resultados del cuarto trimestre y año fiscal 2025, 26 de febrero de 2026",
+      "confidence": "media"
+    },
+    {
+      "change": "California reformó en 2025 (Senate Bill 254) su marco legal de responsabilidad por incendios forestales, creando una Cuenta de Continuación del Fondo de Incendios (Wildfire Fund Continuation Account) para reembolsar reclamos catastróficos de incendios a las grandes utilidades eléctricas de propiedad de inversionistas del estado, incluida SDG&E, si el Fondo de Incendios original creado por AB 1054 en 2019 se agota, preservando a la vez elementos clave de ese marco de 2019 (estándar de prudencia de la CPUC, tope a la responsabilidad en caso de un hallazgo de imprudencia).",
+      "what_it_means": "Esta reforma sugiere que el estado de California continúa ajustando el marco regulatorio de responsabilidad por incendios forestales en respuesta a la experiencia acumulada desde 2019, lo que podría ofrecer mayor certidumbre financiera a las utilidades eléctricas californianas (incluida SDG&E) frente a reclamos catastróficos futuros, pero también indica que el riesgo de incendios forestales sigue siendo lo suficientemente material como para requerir ajustes legislativos recurrentes.",
+      "effect_on_company": "SDG&E, como utilidad eléctrica de Sempra en California, es elegible para ambos fondos (el original de AB 1054 y la nueva Cuenta de Continuación de 2025), mientras que SoCalGas, al ser una utilidad exclusivamente de gas, no es elegible para ninguno de los dos; esta investigación no verificó si la reforma de 2025 cambia de forma material la exposición financiera esperada de Sempra frente al marco de 2019.",
+      "is_prediction": true,
+      "source_name": "Sempra - Form 10-K año fiscal 2025, presentado ante la SEC (SEC EDGAR, CIK 0001032208): https://www.sec.gov/Archives/edgar/data/1032208/000103220826000010/sre-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El calendario real de puesta en marcha comercial de Port Arthur LNG Fase 1 (proyectado para 2027-2028) frente a competidores de GNL de Estados Unidos ya operativos a plena capacidad, como Cheniere Energy.",
+    "Si el consorcio liderado por KKR/CPPIB, que ahora controla el 65% de Sempra Infrastructure Partners, acelera, mantiene o modifica el calendario de desarrollo de Port Arthur LNG Fase 2 y otros proyectos del segmento tras el cierre de la transacción en noviembre de 2026.",
+    "La evolución del plan base de capital de Oncor para 2027-2031 (proyectado con un incremento de aproximadamente 20% frente al plan 2026-2030) y el resultado de los casos de tarifas correspondientes ante la PUCT.",
+    "Cualquier incendio forestal de gran magnitud en el territorio de servicio de SDG&E y el desempeño del nuevo marco legal de responsabilidad por incendios de California (Senate Bill 254, 2025) frente a un reclamo catastrófico real."
+  ]
+}

@@ -59,7 +59,10 @@
 // Refreshed again 2026-12-22: added the 3 Communication Services-batch
 // tickers (CMCSA, T, TMUS) — confirmed published/is_current in production
 // immediately before this update.
-// 140 tickers total (104 + 6 + 4 + 4 + 6 + 5 + 5 + 3 + 3; GOOG below is an
+// Refreshed again 2026-12-22: added the 3 Utilities-batch tickers
+// (DUK, AEP, SRE) — confirmed published/is_current in production
+// immediately before this update.
+// 143 tickers total (104 + 6 + 4 + 4 + 6 + 5 + 5 + 3 + 3 + 3; GOOG below is an
 // additional entry via alias, see its own note).
 // GOOG (Alphabet Class C), added 2026-12-08: unlike the other 104, GOOG has
 // no row of its own in `company_qualitative_content` — it doesn't need one.
@@ -74,15 +77,15 @@
 // already have — removing it would only reintroduce that single point of
 // failure for GOOG, never change what data it shows.
 export const RADAR_CONFIRMED_PUBLISHED_TICKERS = new Set<string>([
-  "AAPL", "ABBV", "ACN", "ADBE", "AES", "ALB", "ALL", "AMAT", "AMGN", "AMZN", "ANET", "APO", "ATO", "AVGO",
+  "AAPL", "ABBV", "ACN", "ADBE", "AEP", "AES", "ALB", "ALL", "AMAT", "AMGN", "AMZN", "ANET", "APO", "ATO", "AVGO",
   "AWK", "AXP", "BA", "BABA", "BAC", "BKNG", "BLK", "BMY", "BRK-B", "BX", "C", "CARR", "CAT", "CDNS", "CEG",
   "CI", "CL", "CMCSA", "CME", "COF", "COIN", "COP", "COST", "CPRT", "CRM", "CSCO", "CVS", "CVX", "D", "DAL", "DIS",
-  "DOW", "DVA", "EQIX", "FCX", "GE", "GILD", "GOOG", "GOOGL", "GS", "HCA", "HD", "HON",
+  "DOW", "DUK", "DVA", "EQIX", "FCX", "GE", "GILD", "GOOG", "GOOGL", "GS", "HCA", "HD", "HON",
   "HOOD", "ICE", "INTC", "INTU", "ISRG", "JBL", "JNJ", "JPM", "KMB", "KMI", "KO", "LIN",
   "LLY", "LOW", "LRCX", "LYB", "MA", "MAR", "MCD", "MDT", "MELI", "META", "MLM", "MPC", "MRK", "MRNA",
   "MRSH", "MS", "MSFT", "NEE", "NFLX", "NKE", "NLY", "NUE", "NVDA", "NVO", "ORA", "ORCL", "ORLY",
   "OTIS", "OXY", "PANW", "PCG", "PEP", "PFE", "PG", "PGR", "PLD", "PLTR", "PPG", "QCOM",
-  "RCL", "REGN", "RNR", "ROK", "RTX", "SBUX", "SCHW", "SHW", "SLB", "SNPS", "SO", "SPG", "T", "TGT", "TMO", "TMUS", "TSLA", "TSM",
+  "RCL", "REGN", "RNR", "ROK", "RTX", "SBUX", "SCHW", "SHW", "SLB", "SNPS", "SO", "SPG", "SRE", "T", "TGT", "TMO", "TMUS", "TSLA", "TSM",
   "TXN", "UBER", "UNH", "UNP", "UPS", "USB", "V", "VEEV", "VST", "VZ", "WFC",
   "WM", "WMT", "WY", "XOM",
 ]);
