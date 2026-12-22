@@ -1,0 +1,101 @@
+{
+  "ticker": "C",
+  "competitors": [
+    {
+      "segment": "Banca de transacciones globales, banca corporativa y de inversión (Services, Markets, Banking)",
+      "rivals": ["JPMorgan Chase", "Bank of America", "Goldman Sachs"],
+      "note": "JPMorgan Chase es el competidor más directo de Citigroup en escala y alcance de banca global, con una rentabilidad considerablemente superior: JPMorgan reportó un ROTCE de aproximadamente 23% en el primer trimestre del año fiscal 2026, frente a 13.1% de Citi en el mismo trimestre y 11.5% en el tercer trimestre. Bank of America (ROTCE de 16% en el primer trimestre del año fiscal 2026) y Goldman Sachs (21.3% en el mismo periodo, con fuerte presencia en banca de inversión y mercados) también superan a Citi en rentabilidad. Citi compite con una huella internacional de banca de transacciones (Treasury and Trade Solutions) que sus pares no igualan en el mismo número de países, pero esa escala no se ha traducido en retornos comparables sobre el capital.",
+      "source_name": "Yahoo Finance, 'Citigroup's Quiet Turnaround: Is the Stock Finally Worth Buying?' (2026, cita cifras de ROTCE del primer trimestre del año fiscal 2026 de Citi, JPMorgan, Bank of America, Goldman Sachs y Wells Fargo)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Banca de consumo y tarjetas de crédito en Estados Unidos (U.S. Personal Banking / U.S. Consumer Cards)",
+      "rivals": ["JPMorgan Chase", "Bank of America", "Wells Fargo", "American Express"],
+      "note": "En banca de consumo y tarjetas de crédito en EE.UU., Citi compite con bancos universales de mayor escala de depósitos minoristas (JPMorgan, Bank of America, Wells Fargo) y con emisores especializados en tarjetas premium (American Express). Citi reorganizó este negocio a inicios del año fiscal 2026, trasladando su banca minorista al segmento Wealth y concentrando tarjetas en un nuevo segmento U.S. Consumer Cards, un reconocimiento implícito de que el negocio de banca minorista tradicional de Citi en EE.UU. es más pequeño en escala que el de sus principales competidores. No se verificó en esta investigación una cifra comparativa exacta de participación de mercado en depósitos o tarjetas de crédito entre Citi y estos competidores.",
+      "source_name": "Citigroup Inc. - Form 8-K (Item 7.01, Exhibit 99.1), presentado ante la SEC el 3 de abril de 2026 (información financiera histórica reexpresada por la reorganización de segmentos de USPB)",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Gestión patrimonial para clientes de alto patrimonio (Wealth)",
+      "rivals": ["Morgan Stanley", "Bank of America (Merrill)", "JPMorgan Private Bank", "UBS"],
+      "note": "El segmento Wealth de Citi (que ahora incluye banca minorista tras la reorganización de 2026) compite con firmas especializadas de gestión patrimonial de mayor escala como Morgan Stanley y Merrill Lynch (Bank of America), así como con la banca privada de JPMorgan y UBS. El segmento Wealth de Citi reportó un ROTCE de 12.1% para el año fiscal 2025 completo y creció aproximadamente 15% en ingresos en el tercer trimestre del año fiscal 2026, pero no se verificó en esta investigación una comparación directa de activos bajo gestión o rentabilidad frente a estos competidores específicos.",
+      "source_name": "Citigroup Inc. - 'Citi at a Glance' resultados completos del año fiscal 2025",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos totales de Citigroup en el año fiscal 2025",
+        "finding": "Citigroup reportó ingresos totales de 85,200 millones de dólares en el año fiscal 2025, un incremento frente a los 80,700 millones de dólares de 2024, impulsado principalmente por el segmento Services (banca de transacciones globales) y por Markets, en un contexto de condiciones de mercado generalmente favorables para la banca de inversión y el trading a nivel de la industria.",
+        "figure_note": "85,200 millones de dólares en ingresos del año fiscal 2025, frente a 80,700 millones de dólares en 2024 (+5.6%); utilidad neta de 14,300 millones de dólares, +13% interanual.",
+        "source_document_date": "2026-01-14",
+        "source_accessed_at": "2026-12-21",
+        "confidence": "alta"
+      },
+      {
+        "label": "Aceleración de ingresos en el tercer trimestre del año fiscal 2026",
+        "finding": "Citigroup reportó su mejor crecimiento de ingresos trimestral reciente en el tercer trimestre del año fiscal 2026, con ingresos de aproximadamente 23,800 millones de dólares (+8% interanual), liderado por el segmento Services (+15%) y Wealth (+15%); la propia compañía describió los resultados como su mejor ingreso trimestral en una década, en un contexto de mejora generalizada de condiciones para los grandes bancos estadounidenses en materia de banca de inversión y trading.",
+        "figure_note": "Ingresos de aproximadamente 23,800 millones de dólares en el tercer trimestre del año fiscal 2026, +8% interanual; utilidad neta de 5,200 millones de dólares.",
+        "source_document_date": "2026-10-13",
+        "source_accessed_at": "2026-12-21",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "JPMorgan Chase",
+      "evidence": "JPMorgan opera con una escala de ingresos y balance considerablemente mayor que Citigroup y reportó un ROTCE de aproximadamente 23% en el primer trimestre del año fiscal 2026, casi el doble del 13.1% reportado por Citi en el mismo trimestre; JPMorgan no ha estado sujeto a las mismas órdenes de consentimiento regulatorio por deficiencias de control interno que Citi ha enfrentado desde 2020, lo que le ha permitido enfocar capital y atención de gestión en crecimiento en lugar de remediación regulatoria.",
+      "caveat": "Esta comparación de ROTCE proviene de una fuente secundaria (Yahoo Finance) que cita cifras de múltiples bancos para el primer trimestre del año fiscal 2026; no se verificó directamente contra los comunicados de resultados primarios de JPMorgan en esta investigación.",
+      "source_name": "Yahoo Finance, 'Citigroup's Quiet Turnaround: Is the Stock Finally Worth Buying?' (2026)",
+      "confidence": "media"
+    },
+    {
+      "rival": "Bank of America",
+      "evidence": "Bank of America reportó un ROTCE de 16% en el primer trimestre del año fiscal 2026, superior al 13.1% de Citi en el mismo periodo, aunque la brecha entre ambos es menor que la que existe frente a JPMorgan o Goldman Sachs. Bank of America también opera una red de banca minorista en EE.UU. de mayor escala de depósitos que la de Citi.",
+      "caveat": "No se verificó en esta investigación una comparación directa y reciente de participación de mercado en depósitos o en banca de transacciones globales entre ambas compañías más allá de la cifra de ROTCE citada.",
+      "source_name": "Yahoo Finance, 'Citigroup's Quiet Turnaround: Is the Stock Finally Worth Buying?' (2026)",
+      "confidence": "media"
+    },
+    {
+      "rival": "Goldman Sachs",
+      "evidence": "Goldman Sachs, con un modelo de negocio más concentrado en banca de inversión y mercados (sin una red minorista de consumo comparable a la de Citi), reportó un ROTCE de 21.3% en el primer trimestre del año fiscal 2026, muy por encima del 13.1% de Citi; esto sugiere que los segmentos Markets y Banking de Citi, aunque rentables (11.6% y 11.3% de ROTCE respectivamente en el año fiscal 2025), no alcanzan el nivel de eficiencia de capital de un competidor más especializado como Goldman Sachs.",
+      "caveat": "La comparación cruza modelos de negocio distintos (Citi es un banco universal diversificado con negocio de consumo, Goldman Sachs está mucho más concentrado en mercados e inversión), lo que limita la comparabilidad directa de la cifra de ROTCE consolidada.",
+      "source_name": "Yahoo Finance, 'Citigroup's Quiet Turnaround: Is the Stock Finally Worth Buying?' (2026); Citigroup Inc. - 'Citi at a Glance' resultados completos del año fiscal 2025 (ROTCE por segmento)",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Citigroup reorganizó su estructura de segmentos a inicios del año fiscal 2026, trasladando su negocio de banca minorista de U.S. Personal Banking (USPB) hacia el segmento Wealth y creando un nuevo segmento U.S. Consumer Cards para el resto del negocio de USPB, según un Form 8-K (Item 7.01, Exhibit 99.1) presentado ante la SEC el 3 de abril de 2026 que reexpresó (recast) los periodos previos.",
+      "what_it_means": "Esta reorganización sugiere que Citi está separando explícitamente su negocio de tarjetas de crédito (potencialmente más rentable y escalable) de la banca minorista tradicional de depósitos y préstamos en EE.UU., posiblemente para dar mayor visibilidad financiera a cada negocio y facilitar decisiones de asignación de capital o incluso una eventual desinversión parcial, aunque esto último no fue confirmado en esta investigación.",
+      "effect_on_company": "Los inversionistas y analistas deberán usar las cifras reexpresadas (recast) a partir del Form 8-K del 3 de abril de 2026 para comparar el desempeño de los segmentos de Citi en periodos anteriores y posteriores a la reorganización, lo que complica temporalmente el análisis de tendencias de largo plazo por segmento.",
+      "is_prediction": false,
+      "source_name": "Citigroup Inc. - Form 8-K (Item 7.01, Exhibit 99.1), presentado ante la SEC el 3 de abril de 2026: https://www.sec.gov/Archives/edgar/data/831001/000110465926039663/c-20260403x8k.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Los reguladores estadounidenses (Reserva Federal y OCC) mantuvieron vigentes las órdenes de consentimiento de 2020 contra Citigroup al menos hasta fin de año en 2026, según reportes de Financial Times, con el principal obstáculo centrado en deficiencias de gobierno de datos para reportes regulatorios, aunque la OCC eliminó en diciembre de 2025 una enmienda de 2024 a la orden original.",
+      "what_it_means": "La resolución completa de las órdenes de consentimiento de Citi se ha extendido más allá de lo que la propia compañía parece haber anticipado en años anteriores, lo que sugiere que la remediación de controles de gobierno de datos en un banco de la escala y complejidad de Citigroup es un proceso más largo y difícil que una simple actualización de sistemas o procesos puntuales.",
+      "effect_on_company": "Mientras las órdenes sigan vigentes, Citigroup enfrenta restricciones (incluyendo la necesidad de aprobación regulatoria para adquisiciones significativas) y continúa incurriendo en costos de remediación plurianuales que no se han desglosado con precisión en esta investigación; esto también representa un riesgo reputacional continuo frente a inversionistas y clientes institucionales.",
+      "is_prediction": true,
+      "source_name": "The Paypers, 'US regulators keep Citi under consent orders until at least year end' (citando Financial Times, diciembre de 2026): https://thepaypers.com/fraud-and-fincrime/news/us-regulators-keep-citi-under-consent-orders-until-at-least-year-end",
+      "confidence": "media"
+    },
+    {
+      "change": "La convergencia gradual del ROTCE de Citigroup hacia el de sus competidores (de 8.8% ajustado en el año fiscal 2025 a 11.5% en el tercer trimestre del año fiscal 2026, con una meta de mediano plazo de 14%-15% para 2031) refleja una tendencia más amplia de la industria bancaria estadounidense hacia una mayor disciplina de capital y eficiencia operativa tras años de presión regulatoria pos-crisis financiera de 2008.",
+      "what_it_means": "Si Citi logra cerrar de forma sostenida la brecha de rentabilidad frente a JPMorgan, Bank of America y Wells Fargo, esto validaría la tesis de 'turnaround' que la CEO Jane Fraser ha promovido desde 2021; si no lo logra, reforzaría la percepción de mercado de que Citi es estructuralmente menos eficiente que sus pares más grandes, posiblemente por su mayor complejidad organizacional internacional y la carga regulatoria derivada de las órdenes de consentimiento.",
+      "effect_on_company": "La valoración de mercado de Citigroup (históricamente con un descuento frente a sus pares en términos de múltiplo de valor en libros) podría converger hacia la de sus competidores si el ROTCE continúa mejorando de forma sostenida, aunque esto es una proyección basada en la tendencia reciente y no una garantía, dado que las metas de mediano y largo plazo de la compañía (11%-13% para 2027-2028, 14%-15% para 2031) aún no se han alcanzado ni confirmado como alcanzables.",
+      "is_prediction": true,
+      "source_name": "Nasdaq, 'Citigroup's Strategic Refocus Targets Higher Returns by 2026'; Citigroup Inc. - comunicado de resultados del tercer trimestre de 2026",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si Citigroup cumple su guía de ROTCE superior a 11% para el año completo 2026, su meta de 11%-13% para 2027-2028 y su meta de mediano plazo de 14%-15% para 2031, y si la brecha frente a JPMorgan, Bank of America y Goldman Sachs continúa cerrándose.",
+    "Cualquier anuncio oficial de la Reserva Federal o la OCC sobre el levantamiento parcial o total de las órdenes de consentimiento de 2020, que seguían vigentes a diciembre de 2026.",
+    "El avance y la fecha definitiva de la oferta pública inicial (IPO) de Banamex y su efecto en la estructura de segmentos y en el capital de Citigroup.",
+    "El efecto de la reorganización de segmentos de 2026 (traslado de banca minorista a Wealth, creación de U.S. Consumer Cards) en la comparabilidad de resultados por segmento en los próximos trimestres."
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "ticker": "CME",
+  "competitors": [
+    {
+      "segment": "Bolsas de derivados (futuros y opciones)",
+      "rivals": ["Intercontinental Exchange (ICE)", "Cboe Global Markets", "Euronext", "Hong Kong Exchanges and Clearing (HKEX)", "Deutsche Börse", "FMX Futures Exchange"],
+      "note": "Según la sección de Competencia del Form 10-K de CME Group para el año fiscal 2025, los competidores en bolsas de derivados incluyen a ICE, Cboe Global Markets, Euronext, HKEX y Deutsche Börse, además de 'nuevos entrantes' explícitamente nombrados como FMX Futures Exchange, plataformas de activos digitales y mercados de predicción. FMX es el competidor más directo y reciente en el negocio central de futuros del Tesoro de CME: fundada por Howard Lutnick (hoy Secretario de Comercio de EE.UU.) antes de asumir ese cargo, comenzó a operar futuros del Tesoro en 2025 y en 2026 presentó ante la CFTC programas de incentivos para creadores de mercado y mecanismos de block trades diseñados para atraer liquidez de los contratos de 10 y 30 años de CME.",
+      "source_name": "CME Group Inc. - Form 10-K año fiscal 2025, presentado ante la SEC el 26 de febrero de 2026, Item 1 (Negocio - Competencia): https://www.sec.gov/Archives/edgar/data/1156375/000115637526000009/cme-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Cámaras de compensación de derivados y valores (clearing)",
+      "rivals": ["ICE", "LCH Group", "OCC", "Cboe Clear", "DTCC / FICC", "HKEX", "Japan Securities Clearing Corporation", "LME Clear", "Eurex Clearing", "ICE Clear Credit (Treasury Clearing Service)"],
+      "note": "CME compite en compensación de derivados con ICE, LCH Group, OCC, Cboe Clear, DTCC, HKEX, Japan Securities Clearing Corporation, LME Clear y Eurex Clearing, según el 10-K de la compañía. En compensación de valores del Tesoro en efectivo, el competidor dominante histórico es FICC (subsidiaria de DTCC); ICE Clear Credit se convirtió en el primer proveedor alternativo a FICC cuando su servicio de compensación de Tesoros en efectivo entró en operación en febrero de 2026, antes que la propia cámara nueva de CME (CME Securities Clearing, lanzada el 7 de diciembre de 2026).",
+      "source_name": "CME Group Inc. - Form 10-K año fiscal 2025 (sección de Competencia); CME Group Inc. - comunicado de prensa oficial, 7 de diciembre de 2026, 'CME Group Launches CME Securities Clearing': https://www.cmegroup.com/media-room/press-releases/2026/12/07/cme-group-launchescmesecuritiesclearingaheadofcentralclearingman.html",
+      "confidence": "media"
+    },
+    {
+      "segment": "Mercados de efectivo de FX y renta fija (BrokerTec y EBS)",
+      "rivals": ["redes de comunicación electrónica (ECNs)", "plataformas propiedad de bancos", "corredores de voz (voice brokers)"],
+      "note": "El negocio de mercados de efectivo de CME (BrokerTec para renta fija, EBS para FX) compite con redes de comunicación electrónica, plataformas propiedad de bancos y corredores de voz, sin que el 10-K de CME nombre firmas específicas en esta categoría; estos mercados de efectivo generaron 283.7 millones de dólares en comisiones de negociación y compensación durante el año fiscal 2025, una fracción pequeña frente a los 4,913.0 millones de dólares de futuros y opciones listados.",
+      "source_name": "CME Group Inc. - Form 10-K año fiscal 2025, presentado ante la SEC el 26 de febrero de 2026: https://www.sec.gov/Archives/edgar/data/1156375/000115637526000009/cme-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Plataformas de mercados de predicción y activos digitales (nuevos entrantes)",
+      "rivals": ["plataformas de mercados de predicción (no nombradas individualmente en el 10-K)", "plataformas de activos digitales/criptoactivos (no nombradas individualmente en el 10-K)"],
+      "note": "El propio 10-K de CME advierte que estos nuevos entrantes pueden 'explotar disparidades regulatorias entre bolsas tradicionales y reguladas y mercados alternativos', y señala litigios en curso sobre el estatus legal de ciertos contratos basados en eventos deportivos que compiten con los productos de CME. Esta investigación no identificó los nombres específicos de las plataformas de mercados de predicción o criptoactivos que CME considera competidores directos, más allá de la descripción genérica del riesgo regulatorio.",
+      "source_name": "CME Group Inc. - Form 10-K año fiscal 2025, presentado ante la SEC el 26 de febrero de 2026, Item 1A (Factores de Riesgo)",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Cuarto año consecutivo de ingresos anuales récord (2025)",
+        "finding": "CME Group reportó ingresos totales de 6,520.6 millones de dólares en el año fiscal 2025, un alza de 6% frente a 6,130.1 millones de dólares en 2024, marcando su cuarto año consecutivo de ingresos anuales récord, con un volumen diario promedio récord de futuros y opciones de 28.1 millones de contratos.",
+        "figure_note": "6,520.6 millones de dólares en 2025 (+6% interanual); ADV récord de 28.1 millones de contratos.",
+        "source_document_date": "2026-02-04",
+        "source_accessed_at": "2026-12-21",
+        "confidence": "alta"
+      },
+      {
+        "label": "Aceleración de crecimiento en el tercer trimestre de 2026",
+        "finding": "CME reportó su ingreso trimestral más alto para un tercer trimestre en su historia: 1,700 millones de dólares (+13% interanual), impulsado por un volumen diario promedio récord para un tercer trimestre de 29.4 millones de contratos y un ingreso récord de datos de mercado de 243 millones de dólares (+20% interanual), lo que sugiere una aceleración del crecimiento frente al ritmo de 2025.",
+        "figure_note": "Ingresos del tercer trimestre de 2026 de 1,700 millones de dólares (+13%); datos de mercado de 243 millones de dólares (+20%); ADV récord de 29.4 millones de contratos.",
+        "source_document_date": "2026-10-21",
+        "source_accessed_at": "2026-12-21",
+        "confidence": "alta"
+      },
+      {
+        "label": "Expansión internacional y de negociación global",
+        "finding": "Aproximadamente 31% del volumen electrónico de futuros y opciones de CME se originó fuera de Estados Unidos en 2025, y aproximadamente 53% de los ingresos de datos de mercado provinieron de fuera de EE.UU., reflejando el crecimiento de la negociación casi las 24 horas y la expansión internacional de la base de clientes de CME.",
+        "figure_note": "~31% del volumen electrónico fuera de EE.UU.; ~53% de los ingresos de datos de mercado fuera de EE.UU. (año fiscal 2025).",
+        "source_document_date": "2026-02-26",
+        "source_accessed_at": "2026-12-21",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "FMX Futures Exchange",
+      "evidence": "FMX es el nuevo entrante más directo al negocio central de CME: comenzó a operar futuros del Tesoro en 2025 -descrito por Bloomberg como 'un golpe' para CME- y en 2026 presentó ante la CFTC programas de incentivos para creadores de mercado en sus contratos de notas a 2, 5 y 10 años, así como un mecanismo de block trades para los contratos de 10 y 30 años efectivo desde el 1 de diciembre de 2026. CME, por su parte, reportó un volumen diario promedio récord de 14.2 millones de contratos de futuros del Tesoro en noviembre de 2026, lo que sugiere que la pérdida de participación visible hasta la fecha ha sido limitada, aunque esta investigación no encontró cifras de participación de mercado de FMX verificadas de forma independiente.",
+      "caveat": "La comparación de fuerza competitiva es direccional: se basa en filings regulatorios de FMX ante la CFTC (que muestran intención y mecanismos, no resultados de volumen capturado) y en cifras de volumen propio de CME, no en una medición independiente de participación de mercado entre ambas bolsas.",
+      "source_name": "Bloomberg, 'Lutnick-Built FMX to Start Treasury Futures Trade in Blow to CME' (16 de mayo de 2025): https://www.bloomberg.com/news/articles/2025-05-16/lutnick-built-fmx-to-start-treasury-futures-trade-in-blow-to-cme ; CME Group, 'Rates Recap' diciembre de 2026: https://www.cmegroup.com/news/2026/2026-12-rates-recap.html",
+      "confidence": "media"
+    },
+    {
+      "rival": "ICE (Intercontinental Exchange)",
+      "evidence": "ICE compite con CME tanto en bolsas de derivados como en compensación, y llegó antes que CME a la compensación alternativa de bonos del Tesoro en efectivo: su servicio ICE Clear Credit Treasury Clearing Service entró en operación en febrero de 2026, aproximadamente diez meses antes del lanzamiento de CME Securities Clearing (7 de diciembre de 2026). Esto posiciona a ICE como el primer retador real al monopolio histórico de FICC en este segmento, con una ventaja de tiempo al mercado sobre CME.",
+      "caveat": "No se verificó en esta investigación el volumen o la participación de mercado que ICE Clear Credit ha capturado desde su lanzamiento en febrero de 2026, ni una comparación directa de ingresos entre los negocios de compensación de Tesoros de ICE y CME.",
+      "source_name": "Securities Finance Times / MarketsMedia, cobertura del lanzamiento de ICE Clear Credit Treasury Clearing Service (febrero de 2026); CME Group Inc. - comunicado de prensa oficial, 7 de diciembre de 2026",
+      "confidence": "media"
+    },
+    {
+      "rival": "Cboe Global Markets",
+      "evidence": "Cboe compite con CME en bolsas de derivados (listado en la sección de Competencia del 10-K de CME) y opera su propia cámara de compensación, Cboe Clear, que también se lista como competidor de CME en compensación de derivados. Esta investigación no encontró un análisis cuantitativo específico de la rivalidad de producto entre CME y Cboe (por ejemplo, superposición de productos de volatilidad o de índices) más allá de su mención conjunta en el 10-K de CME.",
+      "caveat": "La evidencia disponible es limitada a la mención en el 10-K de CME como competidor nombrado; no se profundizó en esta investigación en métricas de participación de mercado específicas entre CME y Cboe.",
+      "source_name": "CME Group Inc. - Form 10-K año fiscal 2025, presentado ante la SEC el 26 de febrero de 2026",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La transición de LIBOR a SOFR como tasa de referencia para préstamos en dólares estadounidenses consolidó a los futuros y opciones de SOFR de CME como el producto de referencia global para cobertura y especulación en tasas de interés de corto plazo, con el futuro de SOFR respaldando el cálculo de CME Term SOFR, descrito por la compañía como el principal benchmark global de referencia para préstamos en dólares.",
+      "what_it_means": "Esta transición, ya consolidada estructuralmente, reforzó el efecto de red de CME en su producto de tasas de interés más importante, dado que la migración regulatoria forzada de LIBOR a SOFR concentró nueva liquidez en los contratos de CME en lugar de fragmentarla entre múltiples proveedores.",
+      "effect_on_company": "Los futuros de SOFR y del Tesoro representan, según la propia descripción de producto de CME, 40% y 57% respectivamente del volumen diario promedio de la suite de productos de tasas de interés de la compañía, que a su vez es la categoría de producto más grande de CME por volumen e ingresos.",
+      "is_prediction": false,
+      "source_name": "CME Group - sitio de productos de Tasas de Interés (cmegroup.com/sofr), consultado el 21 de diciembre de 2026",
+      "confidence": "alta"
+    },
+    {
+      "change": "La entrada de FMX Futures Exchange como nuevo competidor regulado en futuros del Tesoro estadounidense, respaldado por Howard Lutnick (hoy Secretario de Comercio de EE.UU.) antes de asumir ese cargo, representa el primer desafío competitivo directo y de escala real al dominio histórico de CME en ese producto desde hace más de una década, con programas de incentivos para creadores de mercado y mecanismos de block trades presentados ante la CFTC durante 2026.",
+      "what_it_means": "Si un nuevo entrante logra atraer suficiente liquidez inicial en contratos de referencia como los futuros del Tesoro, el efecto de red que históricamente ha protegido a CME podría empezar a trabajar en sentido inverso, fragmentando la liquidez entre dos plataformas en lugar de concentrarla en una sola, lo que a largo plazo podría presionar las tarifas de negociación de ambas bolsas.",
+      "effect_on_company": "Hasta la fecha de esta ficha, CME reportó un volumen diario promedio récord de 14.2 millones de contratos de futuros del Tesoro en noviembre de 2026, sin evidencia pública verificada de una caída de participación de mercado atribuible a FMX; sin embargo, esto es una instantánea temprana y no permite proyectar el efecto de mediano a largo plazo de la competencia de FMX.",
+      "is_prediction": true,
+      "source_name": "Bloomberg, 'Lutnick-Built FMX to Start Treasury Futures Trade in Blow to CME' (16 de mayo de 2025); CFTC, filings de reglas de organización de FMX Futures Exchange (2026); CME Group, 'Rates Recap' diciembre de 2026",
+      "confidence": "media"
+    },
+    {
+      "change": "El mandato de la SEC de compensación centralizada obligatoria para el mercado de bonos del Tesoro estadounidense en efectivo (efectivo el 31 de diciembre de 2026) y repos (efectivo el 30 de junio de 2027) abrió la puerta a nuevos proveedores de compensación que compiten con el dominio histórico de FICC (subsidiaria de DTCC); CME respondió lanzando su propia cámara, CME Securities Clearing, el 7 de diciembre de 2026, mientras que ICE Clear Credit ya había lanzado un servicio competidor en febrero de 2026.",
+      "what_it_means": "El cambio regulatorio convierte un negocio que durante décadas fue esencialmente un monopolio natural de FICC en un mercado donde al menos tres cámaras (FICC, ICE Clear Credit y CME Securities Clearing) competirán por compensar el mismo flujo de operaciones, lo que podría presionar a la baja las tarifas de compensación de Tesoros en el mediano plazo si la competencia se intensifica.",
+      "effect_on_company": "CME Securities Clearing es una apuesta estratégica de la compañía por diversificar sus ingresos de compensación más allá de los derivados listados tradicionales hacia valores del Tesoro en efectivo, aprovechando su alianza de compensación cruzada de larga data con FICC; dado lo reciente del lanzamiento (dos semanas antes de esta ficha), no existen todavía datos de volumen o ingresos que permitan evaluar su impacto financiero real.",
+      "is_prediction": true,
+      "source_name": "CME Group Inc. - comunicado de prensa oficial, 7 de diciembre de 2026, 'CME Group Launches CME Securities Clearing Ahead of Central Clearing Mandate for U.S. Treasury Market': https://www.cmegroup.com/media-room/press-releases/2026/12/07/cme-group-launchescmesecuritiesclearingaheadofcentralclearingman.html",
+      "confidence": "alta"
+    },
+    {
+      "change": "Una falla de infraestructura crítica -la interrupción del centro de datos CyrusOne del 27 de noviembre de 2025, atribuida posteriormente a error humano- detuvo la negociación global de todos los contratos de futuros y opciones de CME durante más de 10 horas, exponiendo la dependencia de la industria de bolsas de derivados en infraestructura física centralizada de terceros.",
+      "what_it_means": "El incidente es un recordatorio de que la resiliencia operativa de la infraestructura de negociación -no solo la ciberseguridad frente a ataques deliberados- es un riesgo sistémico material para cualquier bolsa que concentre un volumen global tan grande en una plataforma centralizada como Globex.",
+      "effect_on_company": "No se verificó en esta investigación el impacto financiero cuantificado de la interrupción en los resultados del cuarto trimestre de 2025 de CME, ni si la compañía ha diversificado su infraestructura de centros de datos desde el incidente; el propio 10-K de CME reconoce que su rol en el mercado global la coloca en mayor riesgo que otras empresas públicas de sufrir interrupciones de este tipo.",
+      "is_prediction": false,
+      "source_name": "Bloomberg, 'CME Data Center Outage Caused by Human Error, CyrusOne Says' (6 de diciembre de 2025): https://www.bloomberg.com/news/articles/2025-12-06/cme-data-center-outage-caused-by-human-error-cyrusone-says",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Si FMX Futures Exchange logra capturar participación de mercado medible y sostenida en futuros del Tesoro frente al dominio histórico de CME, más allá de los programas de incentivos y mecanismos de block trades presentados ante la CFTC en 2026.",
+    "El ritmo de adopción de CME Securities Clearing frente a FICC e ICE Clear Credit en la compensación de valores del Tesoro, una vez que el mandato de compensación obligatoria de la SEC entre plenamente en vigor (31 de diciembre de 2026 para efectivo, 30 de junio de 2027 para repos).",
+    "Si CME diversifica su infraestructura de centros de datos tras la falla de enfriamiento del 27 de noviembre de 2025, y si ocurren interrupciones similares de negociación global en el futuro.",
+    "El resultado de los litigios sobre el estatus legal de contratos basados en eventos deportivos y cualquier avance regulatorio sobre la compensación de activos digitales al contado, que podrían alterar el campo de competencia entre CME y plataformas de mercados de predicción o criptoactivos."
+  ]
+}

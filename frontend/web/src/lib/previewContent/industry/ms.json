@@ -1,0 +1,101 @@
+{
+  "ticker": "MS",
+  "competitors": [
+    {
+      "segment": "Banca de inversión y trading institucional ('bulge-bracket')",
+      "rivals": ["Goldman Sachs", "JPMorgan Chase", "Bank of America"],
+      "note": "Morgan Stanley compite por los mandatos más grandes de suscripción de valores y asesoría en fusiones y adquisiciones junto a estas firmas de escala global comparable. Institutional Securities generó ingresos netos de 33,080 millones de dólares en el año fiscal 2025 (+18% interanual) y de 10,000 millones de dólares en el tercer trimestre de 2026, con el negocio de Equity subiendo aproximadamente 41% interanual en ese trimestre; no se verificó en esta investigación una comparación directa y actualizada de ingresos o participación de mercado de Institutional Securities frente a las divisiones equivalentes de Goldman Sachs, JPMorgan Chase o Bank of America para el mismo periodo.",
+      "source_name": "Morgan Stanley - Form 8-K, comunicado de resultados del tercer trimestre de 2026: https://www.sec.gov/Archives/edgar/data/0000895421/000089542126000288/a3q26msearningsrelease.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Gestión patrimonial: asesoría tradicional, corretaje de autoservicio y plataformas de bajo costo",
+      "rivals": ["Bank of America Merrill Lynch", "UBS", "Charles Schwab", "Fidelity"],
+      "note": "Morgan Stanley Wealth Management enfrenta competencia en dos frentes: de firmas de asesoría tradicional orientadas a clientes de alto patrimonio neto (UBS, Merrill Lynch), y de plataformas de bajo costo y de autoservicio que atienden desde inversionistas minoristas hasta asesores independientes (Charles Schwab, Fidelity). Un análisis de mercado (Nasdaq) describe la ventaja de Schwab como su modelo de bajo costo y amplio alcance, frente a la ventaja de Morgan Stanley en clientes de alto patrimonio neto y ultra alto patrimonio neto con acceso a inversiones institucionales y alternativas. Los activos de clientes basados en comisión (fee-based) de Morgan Stanley crecieron de 2,653,000 a 3,155,000 millones de dólares entre el tercer trimestre de 2025 y el tercer trimestre de 2026; no se verificó una comparación directa de esta métrica frente a Schwab o Fidelity.",
+      "source_name": "Nasdaq, 'MS vs. SCHW: Who Holds the Edge in the Evolving Wealth Landscape?': https://www.nasdaq.com/articles/ms-vs-schw-who-holds-edge-evolving-wealth-landscape",
+      "confidence": "media"
+    },
+    {
+      "segment": "Gestión de activos (asset management)",
+      "rivals": ["BlackRock", "Vanguard", "State Street Global Advisors"],
+      "note": "Investment Management (que incluye las marcas Eaton Vance, Calvert y Parametric, adquiridas junto con Eaton Vance en 2021) opera a una escala de ingresos considerablemente menor que los gestores de activos pasivos y activos más grandes del mundo. Investment Management generó ingresos netos de 6,525 millones de dólares en el año fiscal 2025, frente a decenas de miles de millones de dólares en ingresos anuales de BlackRock; no se verificó en esta investigación una comparación directa de activos bajo gestión (AUM) entre Morgan Stanley Investment Management y BlackRock, Vanguard o State Street para 2025-2026.",
+      "source_name": "Morgan Stanley - suplemento financiero del cuarto trimestre de 2025: https://www.morganstanley.com/about-us-ir/finsup4q2025/finsup4q2025.pdf",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Ingresos récord en el año fiscal 2025 en los tres segmentos",
+        "finding": "Morgan Stanley reportó ingresos netos consolidados de 70,600 millones de dólares en el año fiscal 2025, un alza de 14% frente a 61,800 millones de dólares en 2024, con crecimiento en los tres segmentos: Institutional Securities (+18%, a 33,080 millones de dólares), Wealth Management (+12%, a 31,754 millones de dólares) e Investment Management (+11%, a 6,525 millones de dólares).",
+        "figure_note": "70,600 millones de dólares en ingresos netos consolidados en el año fiscal 2025, frente a 61,800 millones de dólares en 2024 (+14%).",
+        "source_document_date": "2026-01-15",
+        "source_accessed_at": "2026-12-21",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento récord de activos de clientes en Wealth Management, tercer trimestre de 2026",
+        "finding": "Wealth Management reportó ingresos récord de 9,100 millones de dólares en el tercer trimestre de 2026, con entradas netas de activos nuevos récord de 232,400 millones de dólares (más de la mitad vinculadas a flujos relacionados con ofertas públicas iniciales, IPOs) y activos de clientes basados en comisión (fee-based) de 3,155,000 millones de dólares, frente a 2,653,000 millones un año antes.",
+        "figure_note": "Entradas netas de activos nuevos de 232,400 millones de dólares en el tercer trimestre de 2026, frente a 81,000 millones de dólares en el mismo trimestre de 2025.",
+        "source_document_date": "2026-10-16",
+        "source_accessed_at": "2026-12-21",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Goldman Sachs",
+      "evidence": "Goldman Sachs compite directamente con Morgan Stanley por los mandatos más grandes de suscripción de valores y asesoría en fusiones y adquisiciones, con una escala de banca de inversión y trading comparable. No se verificó en esta investigación una cifra actualizada y directa de participación de mercado o de ingresos de la división equivalente de Goldman Sachs para 2025-2026 que permita una comparación cuantitativa precisa frente a Institutional Securities de Morgan Stanley.",
+      "caveat": "Esta es una observación direccional sobre la posición competitiva relativa de ambas firmas en banca de inversión, no una comparación cuantitativa verificada de participación de mercado o ingresos para el mismo periodo.",
+      "source_name": "Morgan Stanley - Form 10-K año fiscal 2025, presentado ante la SEC: https://www.sec.gov/Archives/edgar/data/895421/000089542126000086/ms-20251231.htm",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Charles Schwab",
+      "evidence": "Charles Schwab opera un modelo de plataforma de bajo costo que atiende desde inversionistas minoristas hasta asesores independientes, lo que le da una base de clientes mucho más amplia que la de Morgan Stanley, aunque con un ingreso promedio por cliente considerablemente menor; Morgan Stanley mantiene una ventaja relativa en clientes de alto patrimonio neto y ultra alto patrimonio neto, con acceso a inversiones institucionales y alternativas que Schwab no ofrece de la misma forma, según el análisis de Nasdaq.",
+      "caveat": "Esta comparación proviene de un análisis periodístico (Nasdaq) y no de una cifra de participación de mercado medida de forma independiente o verificada en un documento regulatorio de cualquiera de las dos firmas.",
+      "source_name": "Nasdaq, 'MS vs. SCHW: Who Holds the Edge in the Evolving Wealth Landscape?': https://www.nasdaq.com/articles/ms-vs-schw-who-holds-edge-evolving-wealth-landscape",
+      "confidence": "media"
+    },
+    {
+      "rival": "BlackRock",
+      "evidence": "BlackRock opera a una escala de activos bajo gestión considerablemente mayor que Morgan Stanley Investment Management, cuyos ingresos netos totales en el año fiscal 2025 (6,525 millones de dólares) representan una fracción pequeña de los ingresos anuales de BlackRock; esta brecha de escala limita la capacidad de Morgan Stanley Investment Management para competir en costos en productos de gestión pasiva de bajo margen.",
+      "caveat": "No se verificó en esta investigación una cifra exacta y actualizada de activos bajo gestión (AUM) de BlackRock frente a Morgan Stanley Investment Management para 2025-2026; la comparación se basa en la diferencia de escala de ingresos reportada por Morgan Stanley, no en una comparación directa de AUM entre ambas firmas.",
+      "source_name": "Morgan Stanley - suplemento financiero del cuarto trimestre de 2025: https://www.morganstanley.com/about-us-ir/finsup4q2025/finsup4q2025.pdf",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Reforma regulatoria de los requisitos de capital bancario en Estados Unidos: el 10 de diciembre de 2026, la Reserva Federal, la OCC y la FDIC finalizaron la reforma de Basilea III ('Basel III endgame') para bancos de Categoría I y II, en una votación dividida de la Junta de la Reserva Federal (4 a 3); la regla final sustituye la propuesta original de 2023 -considerablemente más gravosa- por el marco revisado que los reguladores habían propuesto en marzo de 2026, y entrará en vigor el 1 de enero de 2028 con periodos de transición para ciertas disposiciones. De forma separada, el proceso de colchón de capital por estrés (SCB) de 2026 de Morgan Stanley fue pospuesto hasta octubre de 2027, y la firma ya había obtenido en septiembre de 2025 una reducción de su SCB vigente tras un proceso de reconsideración.",
+      "what_it_means": "La versión final de Basilea III es menos gravosa que la propuesta original de 2023: según la propia Reserva Federal, se anticipa que los requisitos de capital disminuyan de forma moderada para los bancos más grandes, lo que liberaría capital que firmas como Morgan Stanley podrían destinar a recompras de acciones, dividendos o expansión de balance en trading y banca de inversión, en lugar del escenario de requisitos más estrictos que contemplaba la propuesta de 2023.",
+      "effect_on_company": "Esta investigación no encontró, al momento de esta ficha, una cifra de impacto específica y propia de Morgan Stanley derivada de la regla final de Basilea III (frente a la estimación agregada de 'disminución moderada' para los bancos más grandes publicada por el regulador); la reducción del SCB obtenida por Morgan Stanley en septiembre de 2025 liberó, según la propia firma, aproximadamente 4,200 millones de dólares de capital, y la firma reportó una razón CET1 estandarizada de 14.9% al cierre del tercer trimestre de 2026, muy por encima de los mínimos regulatorios, lo que respaldó el aumento de dividendo y la reautorización del programa de recompra de 20,000 millones de dólares anunciados en junio de 2026.",
+      "is_prediction": false,
+      "source_name": "Junta de Gobernadores de la Reserva Federal - comunicado de prensa sobre la finalización de la reforma de Basilea III, 10 de diciembre de 2026: https://federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm ; Junta de Gobernadores de la Reserva Federal - comunicado de prensa, 30 de septiembre de 2025: https://www.federalreserve.gov/newsevents/pressreleases/bcreg20250930a.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Desplazamiento estructural de la industria de gestión patrimonial hacia activos basados en comisión (fee-based) y relaciones de asesoría recurrente, en lugar de comisiones por transacción individual (transactional).",
+      "what_it_means": "Este desplazamiento favorece a firmas con relaciones de asesoría de largo plazo y plataformas de cuentas gestionadas bien establecidas, como Morgan Stanley Wealth Management, al generar ingresos más predecibles y recurrentes frente a los ingresos por comisión transaccional, que son más volátiles y dependientes de la actividad de mercado.",
+      "effect_on_company": "Los activos de clientes basados en comisión (fee-based) de Morgan Stanley crecieron de 2,653,000 a 3,155,000 millones de dólares entre el tercer trimestre de 2025 y el tercer trimestre de 2026, y los flujos de activos basados en comisión alcanzaron 80,500 millones de dólares en el tercer trimestre de 2026, frente a 41,900 millones de dólares un año antes, según el comunicado de resultados del tercer trimestre de 2026.",
+      "is_prediction": false,
+      "source_name": "Morgan Stanley - Form 8-K, comunicado de resultados del tercer trimestre de 2026: https://www.sec.gov/Archives/edgar/data/0000895421/000089542126000288/a3q26msearningsrelease.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Posible estabilización o recuperación del ingreso neto por intereses (NII) de Wealth Management tras una fase de recortes de tasas de la Reserva Federal en 2025, apoyada en el crecimiento de saldos de depósitos y préstamos de clientes más que en el nivel absoluto de tasas de interés.",
+      "what_it_means": "Si las tasas de interés de referencia se mantienen estables o suben moderadamente mientras los saldos de depósitos y préstamos de Wealth Management siguen creciendo, el NII de ese segmento podría seguir expandiéndose; si, en cambio, la Reserva Federal retoma una trayectoria de recortes agresivos, el NII podría volver a contraerse como ocurrió en trimestres de 2025, según análisis externo (Zacks).",
+      "effect_on_company": "Morgan Stanley reportó NII de aproximadamente 2,200 millones de dólares en el primer trimestre de 2026, con el crecimiento de saldos de depósitos y préstamos compensando el efecto de los recortes de tasas de 2025, según comentario de la propia gerencia; esta investigación no verificó de forma independiente cifras de NII para trimestres posteriores a abril de 2026 contra un documento primario de Morgan Stanley.",
+      "is_prediction": true,
+      "source_name": "Morgan Stanley - transcripción de la llamada de resultados del primer trimestre de 2026 (The Motley Fool, 15 de abril de 2026); Zacks, análisis de sensibilidad de NII a tasas de interés",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "La resolución final del proceso de colchón de capital por estrés (SCB) de la Reserva Federal para 2026-2027. La reforma de Basilea III ('Basel III endgame') ya se finalizó el 10 de diciembre de 2026 (vigente desde el 1 de enero de 2028); queda por ver el efecto cuantitativo específico que tendrá sobre los requisitos de capital propios de Morgan Stanley una vez la firma publique su propio análisis de impacto.",
+    "Si el crecimiento de activos basados en comisión (fee-based) y de entradas netas de activos nuevos en Wealth Management se mantiene al ritmo récord reportado en el tercer trimestre de 2026, o si refleja en parte flujos puntuales vinculados a ofertas públicas iniciales (IPOs).",
+    "La evolución de la participación de mercado de Morgan Stanley Wealth Management frente a plataformas de bajo costo y asesores independientes (Charles Schwab, Fidelity) y frente a otras firmas de asesoría tradicional (UBS, Merrill Lynch), dado que esta investigación no encontró cifras de participación de mercado verificadas de forma independiente.",
+    "La trayectoria del ingreso neto por intereses (NII) de Wealth Management ante futuros movimientos de tasas de la Reserva Federal, y si el crecimiento de saldos de depósitos y préstamos sigue compensando el efecto de cambios en el nivel de tasas."
+  ]
+}

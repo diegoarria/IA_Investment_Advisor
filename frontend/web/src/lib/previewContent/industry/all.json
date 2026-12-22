@@ -1,0 +1,118 @@
+{
+  "ticker": "ALL",
+  "competitors": [
+    {
+      "segment": "Seguro de auto personal - venta directa/digital de bajo costo",
+      "rivals": [
+        "Progressive",
+        "GEICO (Berkshire Hathaway)"
+      ],
+      "note": "Progressive y GEICO compiten con Allstate principalmente mediante modelos de distribución directa (venta en línea y telefónica sin agente) que permiten una estructura de costos de adquisición más baja y precios más agresivos. Según datos de la NAIC para el año completo 2025, Progressive tenía 18.60% de participación de mercado de seguro de auto personal en EE.UU. y GEICO 11.56%, ambos por encima del 10.15% de Allstate; Progressive superó a State Farm como el mayor asegurador de auto privado de EE.UU. en una base móvil de 12 meses hacia mayo de 2026, el primer cambio de ese tipo desde la Segunda Guerra Mundial según S&P Global Market Intelligence. GEICO, por su parte, ha reducido deliberadamente participación de mercado en años recientes al limitar gasto de mercadeo y endurecer la suscripción de riesgo para restaurar márgenes, según análisis de la industria.",
+      "source_name": "National Association of Insurance Commissioners (NAIC), datos de participación de mercado de auto personal para 2025, citados en Repairer Driven News (31 de marzo de 2026); S&P Global Market Intelligence, 'Progressive now No. 1 US private auto insurer for full 12 months' (28 de mayo de 2026)",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Seguro de auto y vivienda personal - modelo de agente exclusivo",
+      "rivals": [
+        "State Farm"
+      ],
+      "note": "State Farm es el competidor más comparable a Allstate en modelo de distribución (red de agentes exclusivos), y mantenía la mayor o segunda mayor participación de mercado de auto personal en EE.UU. en 2025 (18.64% según datos de la NAIC), muy por encima del 10.15% de Allstate. Allstate fue el segundo mayor asegurador de auto en EE.UU. antes de 2013, cuando fue superado por GEICO, según cobertura de la industria; esto sitúa a Allstate actualmente en cuarto lugar, por detrás de State Farm, Progressive y GEICO.",
+      "source_name": "National Association of Insurance Commissioners (NAIC), datos de participación de mercado de auto personal para 2025, citados en Repairer Driven News (31 de marzo de 2026)",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Seguro de auto no estándar y canal de agente independiente",
+      "rivals": [
+        "Progressive",
+        "Kemper",
+        "Bristol West/Farmers"
+      ],
+      "note": "A través de National General (adquirida en 2021), Allstate compite en el segmento de seguro de auto no estándar y en el canal de agente independiente, donde Progressive también tiene presencia relevante y existen aseguradoras especializadas más pequeñas (como Kemper) enfocadas específicamente en ese segmento de riesgo. No se investigó en profundidad en esta ficha la participación de mercado específica de Allstate/National General dentro del segmento no estándar frente a estos competidores; se incluye como categoría de competencia relevante pero con verificación limitada.",
+      "source_name": "No se identificó en esta investigación una fuente primaria o secundaria específica que cuantifique la participación de mercado de National General dentro del segmento de auto no estándar frente a sus competidores directos.",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Recuperación de la rentabilidad de suscripción tras el ciclo de pérdidas severas de 2022-2023",
+        "finding": "La utilidad neta de Allstate se recuperó fuertemente en el año fiscal 2025, a aproximadamente 10,200 millones de dólares frente a 4,550 millones de dólares en 2024, impulsada en parte por la mejora de la rentabilidad de suscripción de auto tras varios años de aumentos de tarifas en toda la industria de seguro de auto personal en EE.UU., que había enfrentado un ciclo de pérdidas severas en 2022-2023 por inflación de costos de reparación y atención médica.",
+        "figure_note": "Utilidad neta de aproximadamente 10,200 millones de dólares en el año fiscal 2025, frente a 4,550 millones de dólares en 2024; valor en libros por acción diluida +49.9% a 108.45 dólares.",
+        "source_document_date": "2026-02-04",
+        "source_accessed_at": "2026-12-21",
+        "confidence": "alta"
+      },
+      {
+        "label": "Presión persistente sobre el costo subyacente de pérdidas de auto en 2026",
+        "finding": "A pesar de la recuperación general de utilidad, el costo subyacente de pérdidas de auto de Allstate (que excluye catástrofes y reestimaciones de reservas) empeoró en el tercer trimestre de 2026 frente al mismo trimestre de 2025 (89.8 frente a 86.0), lo que sugiere que la inflación de costos de siniestros de auto continúa presionando la rentabilidad subyacente del sector incluso después del ciclo de aumentos de tarifas de 2022-2024, mientras las primas promedio reportadas por Allstate caían.",
+        "figure_note": "Razón subyacente de pérdidas de auto de Allstate de 89.8 en el tercer trimestre de 2026 frente a 86.0 en el mismo trimestre de 2025, y frente a 87.6 en el segundo trimestre de 2026.",
+        "source_document_date": "2026-11-04",
+        "source_accessed_at": "2026-12-21",
+        "confidence": "media"
+      },
+      {
+        "label": "Concentración creciente del mercado de seguro de auto personal en EE.UU.",
+        "finding": "El mercado de seguro de auto personal en EE.UU. se ha concentrado cada vez más en pocos competidores grandes: State Farm, Progressive, GEICO y Allstate concentraban en conjunto 58.95% de la participación de mercado en 2025, lo que un análisis de la industria describe como la línea mayor de P&C más concentrada del país. Esta concentración intensifica la presión competitiva sobre aseguradoras de participación media como Allstate frente a los líderes de precio.",
+        "figure_note": "State Farm (18.64%), Progressive (18.60%), GEICO (11.56%) y Allstate (10.15%) sumaban 58.95% de participación de mercado de auto personal en EE.UU. en 2025, según datos de la NAIC.",
+        "source_document_date": "2026-03-31",
+        "source_accessed_at": "2026-12-21",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Progressive",
+      "evidence": "Progressive superó a State Farm como el mayor asegurador de auto privado de EE.UU. en una base móvil de 12 meses hacia mayo de 2026, ganando 210 puntos base de participación de mercado frente a State Farm durante 2025, según S&P Global Market Intelligence; su modelo de venta directa/digital y de comparación de precios en línea le permite una estructura de costos de adquisición más eficiente que el modelo de agente exclusivo tradicional de Allstate. El propio CEO de Progressive describió el entorno de compra de seguro de auto personal como 'muy favorable' para la compañía de cara a 2026, según cobertura de S&P Global.",
+      "caveat": "La comparación de participación de mercado proviene de datos de la NAIC y estimaciones de S&P Global Market Intelligence sobre una base móvil de 12 meses, no de una cifra anual cerrada y auditada para 2026; esta investigación no verificó una comparación directa de rentabilidad de suscripción (combined ratio) entre Allstate y Progressive para el mismo periodo.",
+      "source_name": "S&P Global Market Intelligence, 'Progressive now No. 1 US private auto insurer for full 12 months' (28 de mayo de 2026); Repairer Driven News, 'State Farm, Progressive hold 37% of auto insurance market share, NAIC data shows' (31 de marzo de 2026)",
+      "confidence": "alta"
+    },
+    {
+      "rival": "GEICO (Berkshire Hathaway)",
+      "evidence": "GEICO ha superado a Allstate en participación de mercado de seguro de auto personal en EE.UU. desde 2013, manteniendo 11.56% frente al 10.15% de Allstate en 2025 según datos de la NAIC, aun cuando GEICO ha reducido deliberadamente su participación de mercado en años recientes al limitar gasto de mercadeo y endurecer la suscripción de riesgo para restaurar márgenes, según análisis de la industria. Esto sugiere que incluso una GEICO en modo de contracción deliberada de volumen mantiene una posición de mercado más fuerte que Allstate.",
+      "caveat": "No se verificó en esta investigación una comparación directa de rentabilidad de suscripción (combined ratio) entre Allstate y GEICO para 2025-2026, ni el efecto exacto de la estrategia de contracción deliberada de GEICO sobre su participación de mercado futura.",
+      "source_name": "National Association of Insurance Commissioners (NAIC), datos de participación de mercado de auto personal para 2025, citados en Repairer Driven News (31 de marzo de 2026)",
+      "confidence": "media"
+    },
+    {
+      "rival": "State Farm",
+      "evidence": "State Farm mantiene la mayor o segunda mayor participación de mercado de seguro de auto personal en EE.UU. (18.64% en datos de la NAIC para 2025, aunque superada por Progressive en una base móvil de 12 meses hacia mayo de 2026) con un modelo de distribución basado en agentes exclusivos similar en estructura al de Allstate, lo que la convierte en el competidor más directamente comparable en modelo de negocio, aunque con una escala considerablemente mayor.",
+      "caveat": "Esta investigación no profundizó en una comparación directa de rentabilidad de suscripción o de exposición a catástrofes entre Allstate y State Farm, más allá de la comparación de participación de mercado reportada por la NAIC.",
+      "source_name": "National Association of Insurance Commissioners (NAIC), datos de participación de mercado de auto personal para 2025, citados en Repairer Driven News (31 de marzo de 2026); S&P Global Market Intelligence (28 de mayo de 2026)",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El mercado de seguro de auto privado en EE.UU. cambió de líder por primera vez desde la Segunda Guerra Mundial en 2026, cuando Progressive superó a State Farm en participación de mercado sobre una base móvil de 12 meses, impulsado por un modelo de distribución directa/digital de menor costo estructural frente al modelo de agente exclusivo tradicional que comparten State Farm y Allstate.",
+      "what_it_means": "La ventaja estructural de costo de los modelos de venta directa (sin comisión de agente, suscripción basada en datos y comparación de precios en línea) se está consolidando como un factor determinante de participación de mercado en seguro de auto personal, lo que presiona a las aseguradoras con modelos de agente exclusivo -como Allstate y State Farm- a innovar en distribución (canal directo propio, canal de agente independiente) o a competir principalmente en servicio y marca en lugar de precio.",
+      "effect_on_company": "Allstate ocupa el cuarto lugar en participación de mercado de auto personal en EE.UU. (10.15% en 2025, según la NAIC), y ha respondido con su estrategia 'Transformative Growth' de diversificación de canales (agente exclusivo, agente independiente vía National General, y canal directo), que según la compañía elevó el nuevo negocio de líneas personales de 5.5 millones de pólizas en 2019 a 11.6 millones en 2025.",
+      "is_prediction": false,
+      "source_name": "S&P Global Market Intelligence, 'Progressive now No. 1 US private auto insurer for full 12 months' (28 de mayo de 2026); National Association of Insurance Commissioners (NAIC), datos de participación de mercado para 2025",
+      "confidence": "alta"
+    },
+    {
+      "change": "El costo de reparación de autos, atención médica y reemplazo de piezas continúa generando inflación de costos de siniestros ('loss cost') en el seguro de auto personal en EE.UU., un patrón que llevó a un ciclo de pérdidas severas en 2022-2023 en toda la industria y que, según datos de Allstate del tercer trimestre de 2026, aún presiona el costo subyacente de pérdidas de auto incluso con primas promedio en declive.",
+      "what_it_means": "Las aseguradoras de auto personal, incluida Allstate, dependen de ajustar tarifas de forma recurrente para mantenerse por delante de la inflación de costos de siniestros, lo que genera un ciclo de suscripción (underwriting cycle) en el que los aumentos de tarifas eventualmente generan presión regulatoria y de competencia de precio, forzando eventualmente una desaceleración o reversión de esos aumentos -como sugiere la caída de primas promedio reportada por Allstate en 2026-.",
+      "effect_on_company": "La razón subyacente de pérdidas de auto de Allstate empeoró de 86.0 en el tercer trimestre de 2025 a 89.8 en el mismo trimestre de 2026, y de 87.6 en el segundo trimestre de 2026, mientras la razón combinada reportada se mantuvo relativamente estable gracias a liberaciones favorables de reservas de años anteriores que no son necesariamente repetibles en trimestres futuros.",
+      "is_prediction": true,
+      "source_name": "Insurance Business America, 'Allstate grows auto policies 3.4% but underlying loss costs are rising as average premiums fall' (noviembre de 2026)",
+      "confidence": "media"
+    },
+    {
+      "change": "Los reguladores de seguros en mercados de alto riesgo climático, como California, están experimentando con marcos regulatorios ('Sustainable Insurance Strategy') que condicionan el acceso de las aseguradoras a aumentos de tarifas a cambio de que dirijan nuevo negocio hacia zonas de alto riesgo que el mercado privado había estado evitando, en un intento de revertir años de retiros de aseguradoras de esos mercados.",
+      "what_it_means": "Este tipo de marco regulatorio representa un intento de equilibrar la necesidad de las aseguradoras de fijar precios que reflejen el riesgo de catástrofe con la necesidad política y social de mantener seguro de vivienda disponible en zonas de alto riesgo; su éxito o fracaso en California podría influir en marcos similares en otros estados con exposición creciente a incendios forestales o huracanes.",
+      "effect_on_company": "Allstate presentó en agosto de 2026 un plan de reingreso muy limitado al mercado de vivienda de California (un mínimo comprometido de 2,064 pólizas nuevas antes de julio de 2029, aproximadamente 0.6% de su libro actual en el estado), condicionado a un aumento de tarifas de 1.4%; al 22 de diciembre de 2026 no se encontró evidencia pública de que el regulador haya aprobado el plan. Esto revertiría solo de forma marginal, y en un plazo de varios años, la pausa de nuevas pólizas que Allstate mantiene en California desde noviembre de 2022.",
+      "is_prediction": true,
+      "source_name": "California Department of Insurance, comunicados de 2026 sobre el 'Sustainable Insurance Strategy'; Insurance Business America, 'Allstate moves to reopen California home insurance market for first time in four years' (2026)",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si Allstate logra revertir su posición de cuarto lugar en participación de mercado de seguro de auto personal en EE.UU. frente a State Farm, Progressive y GEICO mediante el crecimiento de nuevo negocio reportado en 2025-2026.",
+    "Si la razón subyacente de pérdidas de auto de Allstate (underlying combined ratio), que empeoró en el tercer trimestre de 2026, se estabiliza o se acerca a la meta de rango medio de los 90 señalada por la compañía, y si las liberaciones favorables de reservas que sostuvieron la razón combinada reportada continúan disponibles.",
+    "El calendario y la escala real de aprobación del plan de reingreso de Allstate al mercado de seguro de vivienda de California, y si el marco regulatorio 'Sustainable Insurance Strategy' se extiende a otros estados con riesgo climático elevado.",
+    "La evolución de las pérdidas catastróficas trimestrales de Allstate por huracanes, tormentas de viento/granizo e incendios forestales, dado que estas pérdidas fueron considerablemente más altas en el tercer trimestre de 2026 que en el mismo trimestre de 2025."
+  ]
+}
