@@ -1,0 +1,94 @@
+{
+  "ticker": "INTU",
+  "competitors": [
+    {
+      "segment": "Software de preparación de impuestos 'hazlo tú mismo' (DIY) para consumidores",
+      "rivals": ["H&R Block", "IRS Direct File (programa gubernamental, actualmente suspendido)", "IRS Free File (software comercial gratuito para contribuyentes elegibles)"],
+      "note": "TurboTax domina el mercado digital de preparación de impuestos para consumidores en EE.UU., con estimaciones de terceros (no verificadas contra una fuente de participación de mercado medida de forma independiente) de entre 60% y 70% de participación digital, frente a aproximadamente 15% de H&R Block. H&R Block compensa parcialmente con una red física de aproximadamente 9,000 ubicaciones de servicio asistido, un canal que TurboTax no replica directamente. El programa gubernamental IRS Direct File fue suspendido por el Departamento del Tesoro a partir de octubre de 2025 y no estuvo disponible en la temporada de declaración de 2026, lo que reduce temporalmente la amenaza de una alternativa gratuita respaldada por el gobierno; el programa separado IRS Free File, que distribuye software comercial gratuito a contribuyentes elegibles, continúa operando.",
+      "source_name": "Estimaciones de participación de mercado de agregadores de análisis competitivo (Koala Gains, IBISWorld; no verificadas contra una fuente primaria de participación de mercado medida de forma independiente); Federal News Network, 'IRS tells states Direct File 'will not be available' in 2026' (noviembre de 2025)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Software de contabilidad en la nube para pequeñas empresas",
+      "rivals": ["Xero", "FreshBooks", "Wave", "Zoho Books"],
+      "note": "QuickBooks mantiene una posición dominante en el mercado estadounidense de software contable para pequeñas empresas, con una estimación de terceros (no verificada contra una fuente primaria) de alrededor de 62% de la base de usuarios. Xero tiene una presencia internacional más fuerte (particularmente en Australia, Nueva Zelanda y Reino Unido) que en el mercado estadounidense. No se encontraron en esta investigación cifras de participación de mercado específicas y verificadas para Xero, FreshBooks o Wave frente a QuickBooks en Estados Unidos.",
+      "source_name": "Análisis competitivo de terceros sobre el mercado de software contable para pequeñas empresas (no verificado contra una fuente primaria de participación de mercado medida de forma independiente)",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Finanzas personales y monitoreo de crédito",
+      "rivals": ["NerdWallet", "Experian Boost", "Credit Sesame", "herramientas gratuitas de monitoreo de crédito ofrecidas directamente por bancos"],
+      "note": "Credit Karma compite por atención de usuarios y por comisiones de originación de productos financieros (tarjetas, préstamos) con otras plataformas de finanzas personales y con herramientas de monitoreo de crédito gratuitas que bancos y emisores de tarjetas ofrecen directamente a sus propios clientes, lo que reduce la necesidad de que un consumidor use una plataforma de terceros como Credit Karma exclusivamente. No se investigó en profundidad en este análisis una comparación cuantitativa de participación de mercado entre estas plataformas.",
+      "source_name": "No se identificó una fuente primaria o secundaria específica y verificada sobre participación de mercado comparada entre Credit Karma y sus competidores de finanzas personales en esta investigación.",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingreso total en el año fiscal 2025",
+        "finding": "El ingreso neto total de Intuit creció 16% interanual en el año fiscal 2025 (terminado el 31 de julio de 2025), a 18,831 millones de dólares, impulsado por Global Business Solutions (+16%, a 11,100 millones de dólares), Consumer (+10%, a 4,900 millones de dólares) y Credit Karma (+32%, a 2,300 millones de dólares).",
+        "figure_note": "18,831 millones de dólares en el año fiscal 2025, +16% interanual.",
+        "source_document_date": "2025-08-21",
+        "source_accessed_at": "2026-12-21",
+        "confidence": "alta"
+      },
+      {
+        "label": "Aceleración de crecimiento en el primer trimestre del año fiscal 2026",
+        "finding": "Intuit reportó un crecimiento de ingreso de 18% interanual en el primer trimestre del año fiscal 2026 (terminado el 31 de octubre de 2025), a aproximadamente 3,900 millones de dólares, con Credit Karma acelerando a +27% y Global Business Solutions a +18%; la compañía reiteró su guía de ingreso para el año fiscal 2026 completo de entre 20,997 y 21,186 millones de dólares (+12-13%).",
+        "figure_note": "Ingreso de aproximadamente 3,900 millones de dólares en el primer trimestre del año fiscal 2026, +18% interanual.",
+        "source_document_date": "2025-11-20",
+        "source_accessed_at": "2026-12-21",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "H&R Block",
+      "evidence": "H&R Block mantiene una red física de aproximadamente 9,000 ubicaciones de servicio asistido que sustenta su liderazgo en preparación de impuestos asistida presencialmente, un canal que TurboTax no replica directamente; sin embargo, en preparación digital de impuestos para consumidores, estimaciones de terceros sitúan a TurboTax muy por delante, con entre 60% y 70% de participación digital estimada frente a aproximadamente 15% de H&R Block.",
+      "caveat": "Las cifras de participación de mercado citadas provienen de agregadores de análisis competitivo de terceros, no de una fuente primaria de participación de mercado medida de forma independiente (como una encuesta de la industria o un reporte de un organismo regulador), por lo que se tratan con confianza media.",
+      "source_name": "Análisis competitivo de terceros sobre el mercado de software de preparación de impuestos (Koala Gains, IBISWorld; no verificado contra una fuente primaria de participación de mercado medida de forma independiente)",
+      "confidence": "media"
+    },
+    {
+      "rival": "Programa gubernamental IRS Direct File / IRS Free File",
+      "evidence": "El programa gratuito Direct File del IRS, que de haber escalado representaba una amenaza competitiva directa al negocio Consumer de Intuit al ofrecer una alternativa gratuita respaldada por el gobierno, fue suspendido por el Departamento del Tesoro a partir de octubre de 2025 y no estuvo disponible en la temporada de declaración de 2026, sin fecha de relanzamiento anunciada según comunicación del IRS a los estados participantes reportada en noviembre de 2025.",
+      "caveat": "Esta es una decisión de política pública reversible; no se puede establecer con la evidencia disponible si la suspensión es permanente o si un futuro gobierno podría revivir o ampliar un programa similar, lo que mantiene cierta incertidumbre regulatoria sobre esta fuente de competencia.",
+      "source_name": "Federal News Network, 'IRS tells states Direct File 'will not be available' in 2026' (noviembre de 2025); Route Fifty, 'Direct File won't happen in 2026, IRS tells states' (noviembre de 2025)",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El Quinto Circuito de Apelaciones de EE.UU. revocó, el 20 de marzo de 2026, la orden de cese y desistimiento de la FTC de enero de 2024 contra la publicidad de 'gratis' de TurboTax, al sostener por motivos de separación de poderes constitucionales (relacionado con el precedente de la Corte Suprema en SEC v. Jarkesy) que este tipo de reclamo de publicidad engañosa involucra derechos privados que deben adjudicarse ante una corte federal del Artículo III y no ante el juez administrativo interno de la FTC; el tribunal revocó y devolvió el caso en lugar de ordenar su desestimación, que calificó de prematura, y no se pronunció sobre el fondo del caso.",
+      "what_it_means": "El mecanismo mismo que usan agencias regulatorias como la FTC para resolver casos de publicidad engañosa a través de jueces administrativos internos ha quedado foreclosado para este tipo de reclamo: cualquier acción de cumplimiento adicional de la FTC tendría que presentarse ante una corte de distrito federal, no ante su propio proceso administrativo interno. Esto podría afectar no solo a Intuit sino a otras compañías de software financiero y de consumo sujetas a procesos similares; sin embargo, esto no significa que la publicidad de 'gratis' de TurboTax haya sido declarada legal, solo que el proceso usado para sancionarla fue inválido.",
+      "effect_on_company": "A la fecha de esta ficha (diciembre de 2026), Intuit no enfrenta la orden de cese y desistimiento original, pero el riesgo regulatorio y reputacional permanece abierto si la FTC decide reformular el caso ante una corte de distrito federal.",
+      "is_prediction": true,
+      "source_name": "Law360, '5th Circ. Wipes Out FTC's TurboTax 'Deceptive' Ad Ruling' (20 de marzo de 2026)",
+      "confidence": "media"
+    },
+    {
+      "change": "El Departamento del Tesoro de EE.UU. suspendió el programa gratuito de declaración de impuestos del IRS, 'Direct File', a partir de octubre de 2025, por lo que no estuvo disponible durante la temporada de declaración de 2026, según comunicación del IRS a los estados participantes reportada en noviembre de 2025.",
+      "what_it_means": "La disponibilidad de alternativas gratuitas de declaración de impuestos respaldadas por el gobierno depende en gran medida de decisiones de política pública que cambian con cada administración, lo que introduce volatilidad regulatoria para el negocio Consumer de Intuit: una amenaza competitiva puede desaparecer o reaparecer según el resultado de futuras elecciones y decisiones del Tesoro y el IRS.",
+      "effect_on_company": "La suspensión de Direct File reduce, al menos temporalmente, la presión competitiva sobre TurboTax proveniente de una alternativa gratuita respaldada por el gobierno, aunque no se verificó en esta investigación un efecto cuantificado sobre los ingresos o la base de usuarios de TurboTax atribuible específicamente a esta suspensión.",
+      "is_prediction": true,
+      "source_name": "Federal News Network, 'IRS tells states Direct File 'will not be available' in 2026' (noviembre de 2025)",
+      "confidence": "media"
+    },
+    {
+      "change": "Intuit ha adoptado una estrategia corporativa explícita hacia productos de IA agéntica 'done-for-you' (hecho por ti) en contabilidad, nómina y preparación de impuestos, presentada públicamente en julio de 2025 como un 'equipo virtual de agentes de IA' dentro de QuickBooks, Credit Karma y TurboTax.",
+      "what_it_means": "La industria de software financiero y de preparación de impuestos se está moviendo de herramientas que ayudan al usuario a hacer el trabajo manualmente hacia sistemas que automatizan ese trabajo de extremo a extremo; esto podría fortalecer la propuesta de valor de Intuit frente a software tradicional, pero también introduce el riesgo de que actores más pequeños y ágiles especializados en automatización basada en IA generativa compitan directamente por el mismo nicho de automatización, incluyendo posiblemente fuera del ecosistema de Intuit, un riesgo que la propia compañía reconoce explícitamente en su Form 10-K.",
+      "effect_on_company": "El ingreso de Global Business Solutions y Credit Karma aceleró su crecimiento en el primer trimestre del año fiscal 2026 (+18% y +27%, respectivamente) de forma simultánea al despliegue de estas nuevas funciones de IA agéntica, aunque no se puede atribuir con precisión qué parte de esa aceleración se debe específicamente a la IA frente a otros factores de crecimiento.",
+      "is_prediction": true,
+      "source_name": "Intuit Inc. - comunicado de prensa, 'Intuit Introduces Ground-Breaking Virtual Team of AI Agents to Fuel Growth for Businesses' (1 de julio de 2025); Intuit Inc. - Form 10-K año fiscal 2025 (factor de riesgo de competencia e IA)",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si la FTC reformula el caso contra Intuit por la publicidad de 'gratis' de TurboTax ante una corte de distrito federal tras el fallo del Quinto Circuito de marzo de 2026, y el resultado de ese proceso.",
+    "Si el programa IRS Direct File se relanza, se cancela de forma permanente, o es reemplazado por un programa similar en una temporada de impuestos futura.",
+    "La evolución de herramientas de contabilidad y preparación de impuestos basadas en IA generativa fuera del ecosistema de Intuit, y si ganan participación de mercado medible frente a QuickBooks o TurboTax.",
+    "Los primeros resultados completos del año fiscal 2026 bajo la nueva estructura de un único segmento 'Consumer', para evaluar si Intuit continúa desglosando voluntariamente cifras de Credit Karma y TurboTax por separado."
+  ]
+}

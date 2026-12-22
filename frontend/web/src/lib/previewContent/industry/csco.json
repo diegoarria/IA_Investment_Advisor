@@ -1,0 +1,109 @@
+{
+  "ticker": "CSCO",
+  "competitors": [
+    {
+      "segment": "Switching y enrutamiento de redes, incluyendo centros de datos para IA",
+      "rivals": ["Arista Networks", "Nvidia", "Hewlett Packard Enterprise (HPE) / Juniper Networks", "Huawei"],
+      "note": "Cisco mantiene la mayor participación en el mercado total de switching Ethernet (28.7%, con ingresos de 5,400 millones de dólares en el segundo trimestre del año fiscal 2026, +36.2% interanual, según IDC), impulsada principalmente por ventas fuera del centro de datos. Sin embargo, en el subsegmento de switching Ethernet de centro de datos para inteligencia artificial -el de mayor crecimiento-, Arista Networks superó a Cisco en participación de mercado durante 2026 (20.7% frente a 17.8% en el primer trimestre, y 18.7% frente a 18.2% en el segundo trimestre, según IDC), y Nvidia se convirtió en el proveedor número uno por ingresos en ese segmento específico en el primer trimestre de 2026, con 21.5% de participación. HPE, tras completar su adquisición de Juniper Networks por 14,000 millones de dólares el 2 de julio de 2025, formó una nueva unidad de redes centrada en IA que compite directamente con Cisco, particularmente en redes inalámbricas empresariales (WLAN), un segmento donde el Departamento de Justicia de Estados Unidos argumentó que HPE y Cisco juntos controlarían más del 70% del mercado estadounidense. Huawei compite principalmente por precio en mercados de Asia, según el propio Form 10-K de Cisco.",
+      "source_name": "IDC, reportes de mercado de switching Ethernet, 2026 (https://www.idc.com/resource-center/blog/nvidia-becomes-1-in-datacenter-ethernet-switching-as-1q26-market-surges-39-8-to-15-4-billion/); SiliconANGLE, 'HPE closes $14B Juniper acquisition following regulatory approval' (2 de julio de 2025); Cisco Systems, Inc. - Form 10-K año fiscal 2025",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Seguridad empresarial (firewall, SASE, analítica de seguridad)",
+      "rivals": ["Palo Alto Networks", "Fortinet"],
+      "note": "Palo Alto Networks compite con una estrategia de 'platformización' que busca que las empresas consoliden múltiples proveedores de seguridad en una sola arquitectura integrada; según análisis de Zacks (republicado en Nasdaq), sus reservas de firewall de próxima generación crecieron casi 40% interanual en medio de despliegues tempranos de centros de datos de IA. Fortinet compite de forma más directa con Cisco en redes y firewalls, con su negocio de firewall SASE creciendo 34% a más de 2,000 millones de dólares en el segundo trimestre de 2026. Cisco responde con su 'Secure AI Factory' (en alianza con Nvidia) y la integración de Splunk dentro de un 'Agentic SOC', aunque análisis de Futurum Group señalan que la competencia en capacidades de SOC agéntico se está intensificando, con Databricks, Fortinet, Palo Alto Networks y Microsoft moviéndose en direcciones similares. Cisco reportó ingresos de Seguridad de 2,230 millones de dólares en el cuarto trimestre del año fiscal 2026 (+14% interanual), con pedidos de firewall creciendo más de 30%.",
+      "source_name": "Nasdaq (vía Zacks), 'Cisco Expands Secure AI Factory: Can it Outpace PANW & FTNT?'; Futurum Group, 'Can Cisco Widen Splunk's Agentic SOC Capabilities With WideField?'; Cisco Systems, Inc. - comunicado de resultados del cuarto trimestre y año fiscal 2026, 12 de agosto de 2026",
+      "confidence": "media"
+    },
+    {
+      "segment": "Colaboración empresarial (videoconferencia, comunicaciones unificadas)",
+      "rivals": ["Microsoft Teams", "Zoom"],
+      "note": "El portafolio de Colaboración de Cisco (Webex y dispositivos asociados) generó 4,200 millones de dólares en el año fiscal 2025 (+1% interanual), un crecimiento considerablemente más lento que el de Networking, Seguridad y Observabilidad. No se investigó en profundidad en esta ficha la dinámica competitiva específica frente a Microsoft Teams o Zoom en este análisis; se incluye como categoría de competencia relevante pero con baja verificación de evidencia específica más allá de la cifra de ingresos reportada por Cisco.",
+      "source_name": "Cisco Systems, Inc. - comunicado de resultados del cuarto trimestre y año fiscal 2025, 13 de agosto de 2025; no se identificó una fuente primaria o secundaria específica y verificada sobre la dinámica competitiva directa entre Webex y Microsoft Teams/Zoom en esta investigación.",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos en el año fiscal 2025",
+        "finding": "Cisco reportó ingresos totales de 56,700 millones de dólares en el año fiscal 2025 (terminado el 26 de julio de 2025), un crecimiento de 5% interanual, con Seguridad como la categoría de mayor crecimiento (+59%, impulsada por la consolidación de un año completo de Splunk) y Networking como la única categoría en declive (-3%).",
+        "figure_note": "56,700 millones de dólares en el año fiscal 2025, +5% interanual; Networking -3%, Seguridad +59%, Colaboración +1%, Observabilidad +26%.",
+        "source_document_date": "2025-08-13",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "alta"
+      },
+      {
+        "label": "Aceleración de ingresos en el año fiscal 2026 impulsada por infraestructura de IA",
+        "finding": "Cisco cerró el año fiscal 2026 (terminado el 25 de julio de 2026) con ingresos récord de 63,300 millones de dólares (+12% interanual), con pedidos de infraestructura de IA de clientes hiperescala por 9,300 millones de dólares en el año (aproximadamente 4.5 veces el nivel del año fiscal 2025) y aproximadamente 4,000 millones de dólares de ingresos de infraestructura de IA ya reconocidos.",
+        "figure_note": "63,300 millones de dólares en el año fiscal 2026, +12% interanual; pedidos de infraestructura de IA de 9,300 millones de dólares.",
+        "source_document_date": "2026-08-12",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "alta"
+      },
+      {
+        "label": "Continuación de la aceleración en el primer trimestre del año fiscal 2027",
+        "finding": "En el primer trimestre del año fiscal 2027 (terminado el 24 de octubre de 2026), Cisco reportó ingresos de 18,500 millones de dólares (+24% interanual), con ingresos de producto creciendo 32% y Networking liderando el crecimiento por categoría (+43%); la compañía elevó su guía de ingresos para todo el año fiscal 2027 a un rango de 74,800 a 75,800 millones de dólares.",
+        "figure_note": "18,500 millones de dólares en el primer trimestre del año fiscal 2027, +24% interanual; guía de año completo de 74,800 a 75,800 millones de dólares.",
+        "source_document_date": "2026-11-12",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Arista Networks",
+      "evidence": "Arista superó a Cisco en participación de mercado de switching Ethernet de centro de datos durante 2026 (20.7% frente a 17.8% en el primer trimestre, y 18.7% frente a 18.2% en el segundo trimestre, según datos de IDC), y Dell'Oro Group reporta que Arista mantuvo la posición de liderazgo en el mercado total de switching Ethernet de centro de datos durante 2025. Arista opera con una escala de ingresos considerablemente menor que Cisco en el agregado, pero se ha enfocado específicamente en el segmento de mayor crecimiento del mercado (centros de datos de IA).",
+      "caveat": "Las fuentes difieren en el ranking exacto porque miden cosas distintas: la afirmación de Arista y el ranking de Dell'Oro cubren el switching Ethernet de centro de datos total, mientras que el ranking de IDC para el primer trimestre de 2026 coloca a Nvidia en primer lugar por ingresos en ese segmento específico; las cifras de IDC, sin embargo, muestran consistentemente a Arista por delante de Cisco en switching de centro de datos.",
+      "source_name": "Fierce Network, 'AI tailwind keeps Arista at No. 1 spot in data center switching — now Nvidia looms'; Dell'Oro Group, 'Data Center Networking in 2025–2026: Milestones and Opportunities Amid Supply Risk'",
+      "confidence": "media"
+    },
+    {
+      "rival": "Nvidia",
+      "evidence": "Nvidia se convirtió en el proveedor número uno por ingresos en switching Ethernet de centro de datos durante el primer trimestre calendario de 2026, con 2,100 millones de dólares en ingresos (+193% interanual) y 21.5% de participación de mercado, según IDC, que también señaló que la posición de Nvidia enfrentará una respuesta competitiva creciente de Cisco y Arista.",
+      "caveat": "Esta es la primera vez que Nvidia lidera este segmento específico por ingresos, según la fuente citada; no se verificó en esta investigación si esta posición se ha mantenido en trimestres posteriores a la fecha de la fuente (datos del primer trimestre calendario de 2026).",
+      "source_name": "IDC, 'NVIDIA Becomes #1 in Datacenter Ethernet Switching as 1Q26 Market Surges 39.8% to $15.4 Billion': https://www.idc.com/resource-center/blog/nvidia-becomes-1-in-datacenter-ethernet-switching-as-1q26-market-surges-39-8-to-15-4-billion/",
+      "confidence": "alta"
+    },
+    {
+      "rival": "Hewlett Packard Enterprise (HPE) / Juniper Networks",
+      "evidence": "HPE completó la adquisición de Juniper Networks por 14,000 millones de dólares el 2 de julio de 2025, formando una nueva unidad de redes centrada en IA. El propio Departamento de Justicia de Estados Unidos argumentó en su demanda (presentada en enero de 2025, resuelta mediante acuerdo) que la combinación dejaría a HPE y Cisco con más del 70% del mercado estadounidense de equipos de red, particularmente en redes inalámbricas empresariales (WLAN), lo que sitúa a la entidad combinada HPE-Juniper como un competidor de escala comparable a Cisco en ese segmento específico.",
+      "caveat": "No se verificó en esta investigación una cifra actualizada de participación de mercado combinada de HPE-Juniper para 2026, ni el resultado final de reportes posteriores (agosto de 2026) sobre cuestionamientos legales adicionales al acuerdo por parte de fiscales generales estatales.",
+      "source_name": "TechTarget, 'DOJ clears road for HPE's $14B Juniper Networks acquisition'; SiliconANGLE, 'HPE closes $14B Juniper acquisition following regulatory approval' (2 de julio de 2025)",
+      "confidence": "alta"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La demanda de infraestructura de red para centros de datos de inteligencia artificial se convirtió, durante 2025 y 2026, en el principal motor de crecimiento de la industria de redes, con proveedores hiperescala (grandes proveedores de nube) realizando pedidos de gran volumen y alta prioridad que superaron repetidamente las proyecciones iniciales de Cisco.",
+      "what_it_means": "Los proveedores de red que logran capturar pedidos de infraestructura de IA de clientes hiperescala -Cisco, Arista, Nvidia, y en menor medida HPE/Juniper- están viendo una aceleración de ingresos considerablemente mayor que la de sus líneas de negocio tradicionales (campus, ramas empresariales, colaboración), mientras que los proveedores que no logran esa captación quedan más expuestos al crecimiento más lento del mercado de redes empresariales tradicional.",
+      "effect_on_company": "Los pedidos de infraestructura de IA de clientes hiperescala de Cisco crecieron de 1,300 millones de dólares en un solo trimestre (primer trimestre del año fiscal 2026) a 9,300 millones de dólares acumulados en todo el año fiscal 2026 (aproximadamente 4.5 veces el nivel del año fiscal 2025), impulsando ingresos récord de 63,300 millones de dólares (+12% interanual) y una guía elevada para el año fiscal 2027 de 74,800 a 75,800 millones de dólares.",
+      "is_prediction": false,
+      "source_name": "Cisco Systems, Inc. - comunicado de resultados del cuarto trimestre y año fiscal 2026, 12 de agosto de 2026; Cisco Systems, Inc. - comunicado de resultados del primer trimestre del año fiscal 2027, 12 de noviembre de 2026",
+      "confidence": "alta"
+    },
+    {
+      "change": "La industria de seguridad empresarial se está consolidando hacia modelos de 'plataforma única' (platformización), en los que proveedores como Palo Alto Networks, Fortinet y el propio Cisco (a través de la integración de Splunk en su 'Secure AI Factory' y 'Agentic SOC') buscan que las empresas consoliden múltiples herramientas de seguridad dispersas en una sola arquitectura integrada, en lugar de contratar proveedores especializados por función.",
+      "what_it_means": "Esta tendencia favorece a proveedores con portafolios amplios e integrados (networking, seguridad, observabilidad) como Cisco, pero también intensifica la competencia directa entre esos mismos proveedores de plataforma por el mismo presupuesto de seguridad empresarial, y eleva el riesgo de ejecución para Cisco en la integración completa de Splunk dentro de su estrategia de plataforma.",
+      "effect_on_company": "Los ingresos de Seguridad de Cisco crecieron 59% interanual a 8,100 millones de dólares en el año fiscal 2025 (impulsados en gran parte por la consolidación de un año completo de Splunk) y 14% interanual a 2,230 millones de dólares en el cuarto trimestre del año fiscal 2026, con pedidos de firewall creciendo más de 30% en ese trimestre; análisis de Futurum Group señalan, sin embargo, que la competencia en capacidades de 'SOC agéntico' se está intensificando con Databricks, Fortinet, Palo Alto Networks y Microsoft.",
+      "is_prediction": true,
+      "source_name": "Futurum Group, 'Can Cisco Widen Splunk's Agentic SOC Capabilities With WideField?'; Cisco Systems, Inc. - comunicado de resultados del cuarto trimestre y año fiscal 2026, 12 de agosto de 2026",
+      "confidence": "media"
+    },
+    {
+      "change": "La consolidación regulatoria del mercado de redes empresariales avanzó con el cierre, el 2 de julio de 2025, de la adquisición de Juniper Networks por parte de HPE por 14,000 millones de dólares, tras un acuerdo con el Departamento de Justicia de Estados Unidos que había demandado para bloquear la operación por razones de concentración de mercado (HPE y Cisco controlando más del 70% del mercado estadounidense de redes, según el DOJ).",
+      "what_it_means": "La formación de un competidor combinado de mayor escala (HPE-Juniper, con una nueva unidad de redes centrada en IA) reduce el número de proveedores de redes de escala comparable a Cisco, lo que podría intensificar la competencia por grandes cuentas empresariales y gubernamentales en los próximos años, aunque el efecto medible sobre los resultados de Cisco aún no se puede aislar de otros factores de competencia (Arista, Nvidia).",
+      "effect_on_company": "No se verificó en esta investigación un efecto financiero específico y medible sobre los resultados de Cisco atribuible directamente a la fusión HPE-Juniper hasta la fecha de esta investigación (diciembre de 2026); se trata de un cambio estructural de la industria cuyo efecto completo sobre Cisco aún está por observarse en resultados futuros.",
+      "is_prediction": true,
+      "source_name": "TechTarget, 'DOJ clears road for HPE's $14B Juniper Networks acquisition'; SiliconANGLE, 'HPE closes $14B Juniper acquisition following regulatory approval' (2 de julio de 2025)",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Los reportes trimestrales de IDC y Dell'Oro Group sobre participación de mercado en switching Ethernet de centro de datos para IA, para observar si Cisco revierte, estabiliza o continúa perdiendo participación relativa frente a Arista Networks y Nvidia.",
+    "Si el ritmo de crecimiento de pedidos de infraestructura de IA de clientes hiperescala se mantiene en el año fiscal 2027 tras la guía elevada de Cisco (74,800 a 75,800 millones de dólares de ingresos, 7,500 millones de dólares de ingresos de infraestructura de IA esperados), o si refleja un ciclo de inversión que podría normalizarse.",
+    "La evolución competitiva de la unidad combinada HPE-Juniper (centrada en IA) frente a Cisco en redes empresariales, WLAN y campus, y cualquier litigio adicional relacionado con esa fusión.",
+    "La ejecución de la integración de Splunk dentro del 'Agentic SOC' de Cisco frente a la competencia creciente de Palo Alto Networks, Fortinet, Microsoft y Databricks en capacidades de seguridad impulsadas por IA."
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "ticker": "CDNS",
+  "competitors": [
+    {
+      "segment": "Automatización de diseño electrónico (EDA) para diseño y verificación de chips",
+      "rivals": ["Synopsys", "Siemens EDA (Mentor Graphics)"],
+      "note": "Cadence compite en un mercado de EDA dominado históricamente por solo tres proveedores principales: Cadence, Synopsys y Siemens EDA (la división de automatización de diseño electrónico de Siemens, originada en su adquisición de Mentor Graphics en 2017). Synopsys es el competidor de mayor escala de ingresos y, tras completar la adquisición de Ansys el 17 de julio de 2025 por aproximadamente 35,000 millones de dólares, ha ampliado su oferta hacia la simulación multifísica, un área donde Cadence también compite mediante sus propias adquisiciones (BETA CAE en 2024, Hexagon D&E en 2026). No se verificó en esta investigación una cifra exacta de participación de mercado para ninguno de los tres competidores en el segmento de EDA.",
+      "source_name": "Synopsys, Inc. - comunicado de prensa, 'Synopsys Completes Acquisition of Ansys', 17 de julio de 2025: https://news.synopsys.com/2025-07-17-Synopsys-Completes-Acquisition-of-Ansys",
+      "confidence": "media"
+    },
+    {
+      "segment": "Diseño y análisis de sistemas (multifísica / simulación de ingeniería)",
+      "rivals": ["Synopsys (combinado con Ansys)", "Siemens Digital Industries Software"],
+      "note": "Tras la adquisición de Ansys por Synopsys (cerrada el 17 de julio de 2025), el mercado de simulación multifísica y análisis de sistemas quedó con un competidor combinado considerablemente mayor en esta área que Cadence, cuya presencia se ha construido mediante adquisiciones más pequeñas: BETA CAE Systems (completada el 3 de junio de 2024, ingresos anuales de aproximadamente 90 millones de dólares) y el negocio de Diseño e Ingeniería de Hexagon AB (completada el 23 de febrero de 2026, con ingresos de aproximadamente 280 millones de dólares en 2024). Siemens Digital Industries Software también compite en este segmento con su propio portafolio de simulación de ingeniería (Simcenter).",
+      "source_name": "Cadence Design Systems - comunicados de prensa sobre la finalización de las adquisiciones de BETA CAE (3 de junio de 2024) y del negocio de Diseño e Ingeniería de Hexagon AB (23 de febrero de 2026); Synopsys, Inc. - comunicado de prensa sobre la finalización de la adquisición de Ansys, 17 de julio de 2025",
+      "confidence": "media"
+    },
+    {
+      "segment": "Propiedad intelectual de semiconductores (IP) con licencia",
+      "rivals": ["Synopsys", "Arm", "proveedores de IP abierta (ecosistema RISC-V)"],
+      "note": "Cadence licencia IP de semiconductores -incluyendo PHY de alta velocidad (SerDes) e interfaces de memoria adquiridas de Rambus en 2023- en competencia con el portafolio de IP de Synopsys y, para ciertos bloques como núcleos de procesador, con Arm y con iniciativas de IP abierta del ecosistema RISC-V, que reducen la dependencia de algunos diseñadores en IP con licencia propietaria para componentes específicos. No se verificó en esta investigación una comparación cuantitativa de participación de mercado de IP entre Cadence, Synopsys y Arm.",
+      "source_name": "Cadence Design Systems - comunicado de prensa, 'Cadence Completes Acquisition of PHY IP Assets from Rambus', septiembre de 2023",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos totales de Cadence en el año fiscal 2025",
+        "finding": "Los ingresos totales de Cadence crecieron 14% interanual en el año fiscal 2025, de 4,641 millones de dólares a 5,297 millones de dólares, con crecimiento de dos dígitos en sus tres categorías de producto: Core EDA (+13%), IP de semiconductores (+casi 25%) y Diseño y Análisis de Sistemas (+13%), impulsado en parte por demanda de inteligencia artificial, computación de alto rendimiento y automotriz según la propia compañía.",
+        "figure_note": "Ingresos totales de 5,297 millones de dólares en el año fiscal 2025, frente a 4,641 millones de dólares en el año fiscal 2024 (+14%).",
+        "source_document_date": "2026-02-16",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "alta"
+      },
+      {
+        "label": "Consolidación del mercado de EDA y simulación multifísica mediante fusiones y adquisiciones",
+        "finding": "El mercado de EDA y simulación de ingeniería ha experimentado una consolidación significativa entre 2023 y 2026: Synopsys completó la adquisición de Ansys (aproximadamente 35,000 millones de dólares) el 17 de julio de 2025, mientras que Cadence completó las adquisiciones de BETA CAE Systems (3 de junio de 2024) y del negocio de Diseño e Ingeniería de Hexagon AB (23 de febrero de 2026, aproximadamente 2,700 millones de euros), ampliando ambos competidores su alcance hacia el diseño y análisis de sistemas multifísica más allá del núcleo histórico de EDA.",
+        "figure_note": "Adquisición de Ansys por Synopsys: aproximadamente 35,000 millones de dólares, cerrada el 17 de julio de 2025. Adquisición de Hexagon D&E por Cadence: aproximadamente 2,700 millones de euros, cerrada el 23 de febrero de 2026.",
+        "source_document_date": "2026-02-23",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Synopsys",
+      "evidence": "Synopsys es el competidor de mayor escala de Cadence en EDA y, tras completar su adquisición de Ansys el 17 de julio de 2025 por aproximadamente 35,000 millones de dólares, proyecta un mercado total direccionable ampliado de 31,000 millones de dólares y espera entregar las primeras capacidades integradas de EDA y multifísica en la primera mitad de 2026. Como parte de la aprobación regulatoria de la adquisición, EE.UU. exigió que las herramientas combinadas de Synopsys y Ansys permanezcan interoperables con soluciones de competidores, incluyendo las de Cadence.",
+      "caveat": "No se verificó en esta investigación una cifra exacta de participación de mercado de Synopsys frente a Cadence en EDA o en simulación multifísica; la evidencia disponible proviene de comunicados de la propia Synopsys y de análisis de la industria (Futurum Group, Tom's Hardware), no de una medición independiente y verificada de participación de mercado.",
+      "source_name": "Synopsys, Inc. - comunicado de prensa, 'Synopsys Completes Acquisition of Ansys', 17 de julio de 2025: https://news.synopsys.com/2025-07-17-Synopsys-Completes-Acquisition-of-Ansys",
+      "confidence": "media"
+    },
+    {
+      "rival": "Siemens EDA (Mentor Graphics)",
+      "evidence": "Siemens EDA es el tercer proveedor principal del mercado de EDA, operando como división de Siemens Digital Industries Software desde la adquisición de Mentor Graphics por Siemens en 2017. Compite tanto en herramientas de diseño de chips como, mediante el portafolio Simcenter de Siemens, en simulación de ingeniería/multifísica, el mismo terreno donde Cadence ha ampliado su presencia con BETA CAE y Hexagon D&E.",
+      "caveat": "No se investigó en profundidad en este análisis la dinámica competitiva reciente específica entre Cadence y Siemens EDA, ni se verificó una cifra de participación de mercado de Siemens EDA; se incluye como competidor relevante y reconocido de forma generalizada en la industria, pero con menor profundidad de evidencia específica que la disponible para Synopsys.",
+      "source_name": "No se identificó en esta investigación un comunicado primario reciente y específico de Siemens EDA sobre su posición competitiva frente a Cadence; la descripción de la estructura de tres proveedores principales (Cadence, Synopsys, Siemens EDA) proviene de análisis de la industria (Futurum Group) y de la cobertura de la adquisición de Ansys por Synopsys.",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La complejidad creciente del diseño de chips impulsada por la inteligencia artificial -incluyendo chips especializados para entrenamiento e inferencia de IA, diseñados tanto por fabricantes tradicionales de semiconductores como por hiperescaladores- ha aumentado la demanda de herramientas EDA avanzadas, de IP de semiconductores y de capacidad de cómputo acelerado para ejecutar esas herramientas.",
+      "what_it_means": "Los proveedores de EDA como Cadence se benefician de una mayor necesidad de verificación funcional, simulación y herramientas de diseño de bajo nodo conforme los chips de IA se vuelven más complejos, pero también enfrentan presión para invertir en capacidades de inteligencia artificial dentro de sus propias herramientas (EDA asistida por IA) para mantenerse competitivos.",
+      "effect_on_company": "Cadence reportó que la demanda de inteligencia artificial, computación de alto rendimiento (HPC) y automotriz contribuyó explícitamente al crecimiento de ingresos de 14% en el año fiscal 2025 y a un crecimiento de casi 25% en su segmento de IP de semiconductores, según su propio comunicado de resultados.",
+      "is_prediction": false,
+      "source_name": "Cadence Design Systems - comunicado de resultados del cuarto trimestre y año fiscal 2025, 16 de febrero de 2026: https://investor.cadence.com/news/news-details/2026/Cadence-Reports-Fourth-Quarter-and-Fiscal-Year-2025-Financial-Results/default.aspx",
+      "confidence": "alta"
+    },
+    {
+      "change": "La convergencia entre el diseño electrónico (EDA) y la simulación de ingeniería multifísica (análisis estructural, térmico, de fluidos) se ha acelerado mediante grandes adquisiciones: Synopsys completó la compra de Ansys el 17 de julio de 2025, y Cadence completó las adquisiciones de BETA CAE Systems (junio de 2024) y del negocio de Diseño e Ingeniería de Hexagon AB (febrero de 2026), ambas enfocadas en ampliar sus capacidades de análisis de sistemas más allá del diseño de chips hacia el diseño de sistemas físicos completos (vehículos, aeronaves, placas de circuito).",
+      "what_it_means": "El mercado de EDA tradicional se está redefiniendo hacia un mercado más amplio de 'diseño y análisis de sistemas', donde el valor ya no proviene solo del chip individual sino de cómo ese chip interactúa con el sistema físico completo en el que opera (por ejemplo, un vehículo eléctrico o una aeronave), ampliando el mercado total direccionable de los proveedores de EDA pero también intensificando la competencia por adquisiciones de empresas de simulación de ingeniería.",
+      "effect_on_company": "El segmento de Diseño y Análisis de Sistemas de Cadence creció 13% en el año fiscal 2025 y representó aproximadamente 16% de sus ingresos totales, antes de que se completara la adquisición de Hexagon D&E, que la propia compañía espera que aporte aproximadamente 160 millones de dólares de ingresos incrementales en el año fiscal 2026.",
+      "is_prediction": true,
+      "source_name": "Cadence Design Systems - comunicado de prensa sobre la finalización de la adquisición del negocio de Diseño e Ingeniería de Hexagon AB, 23 de febrero de 2026; Synopsys, Inc. - comunicado de prensa, 'Synopsys Completes Acquisition of Ansys', 17 de julio de 2025",
+      "confidence": "media"
+    },
+    {
+      "change": "Los controles de exportación de EE.UU. sobre herramientas EDA avanzadas dirigidas a China se han endurecido en los últimos años, y en julio de 2025 Cadence resolvió una investigación por exportaciones no autorizadas a una entidad china en la Lista de Entidades (NUDT) con penalidades combinadas de más de 140 millones de dólares, lo que ilustra el riesgo regulatorio al que está expuesta toda la industria de EDA dada la relevancia de China como mercado y como destino bajo escrutinio geopolítico.",
+      "what_it_means": "La tensión geopolítica entre EE.UU. y China introduce un riesgo regulatorio estructural para los proveedores de EDA, que dependen de vender herramientas de diseño de semiconductores -tecnología de doble uso con relevancia para capacidades militares y de defensa- en un mercado donde China representa, según el propio Form 10-K de Cadence, 'un porcentaje sustancial' de los ingresos de la industria.",
+      "effect_on_company": "Cadence debe ahora cumplir con dos auditorías externas obligatorias de controles de exportación hasta 2028, además de haber pagado más de 140 millones de dólares en penalidades combinadas en julio de 2025; no se verificó en esta investigación si Synopsys o Siemens EDA han enfrentado resoluciones regulatorias comparables en el mismo periodo.",
+      "is_prediction": false,
+      "source_name": "Bureau of Industry and Security (BIS), comunicado de prensa, 28 de julio de 2025: https://www.bis.gov/press-release/cadence-design-systems-pay-95-million-penalty-bis-unauthorized-exports-chinese-entities-tied-development ; Cadence Design Systems - Form 10-K año fiscal 2025",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "El ritmo de integración de las capacidades combinadas de EDA y multifísica de Synopsys y Ansys anunciadas para la primera mitad de 2026, y la respuesta estratégica de Cadence en diseño y análisis de sistemas tras completar la adquisición de Hexagon D&E.",
+    "Si las restricciones de exportación de EE.UU. sobre herramientas EDA avanzadas dirigidas a China se amplían aún más, y el cumplimiento de Cadence con las auditorías externas obligatorias ordenadas hasta 2028.",
+    "Si la demanda de inteligencia artificial y computación de alto rendimiento que impulsó el crecimiento de ingresos de Cadence en el año fiscal 2025 se mantiene en los próximos trimestres, frente a la guía de ingresos de 5,900 a 6,000 millones de dólares dada para el año fiscal 2026 (antes de la adquisición de Hexagon D&E).",
+    "La evolución de iniciativas de IP abierta (ecosistema RISC-V) y su efecto, si lo hay, en la demanda de IP de semiconductores con licencia propietaria de Cadence."
+  ]
+}

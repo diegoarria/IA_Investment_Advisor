@@ -1,0 +1,88 @@
+{
+  "ticker": "SNPS",
+  "competitors": [
+    {
+      "segment": "Automatización de diseño electrónico (EDA) para semiconductores",
+      "rivals": ["Cadence Design Systems", "Siemens EDA"],
+      "note": "Cadence Design Systems es el competidor más directo de Synopsys en EDA, con ingresos estimados por SemiAnalysis en aproximadamente 5,300 millones de dólares para el año calendario 2025 (frente a aproximadamente 8,000 millones de dólares de Synopsys, incluyendo Ansys). Siemens EDA -la división de automatización de diseño electrónico de Siemens, originada en la adquisición de Mentor Graphics en 2017- es el tercer proveedor principal, con ingresos estimados entre 2,200 y 2,500 millones de dólares, habiendo aproximadamente duplicado sus ingresos desde esa adquisición. Según una presentación del analista Jay Vleeschhouwer (Griffin Securities) en la Design Automation Conference de 2026, estos tres proveedores concentraban en conjunto aproximadamente 90% de los ingresos de la industria de EDA en 2025. No se verificó en esta investigación una cifra oficial de participación de mercado medida de forma independiente por un organismo regulador o de investigación de mercado neutral.",
+      "source_name": "SEMI.org, presentación de Jay Vleeschhouwer (Griffin Securities) en la Design Automation Conference, julio de 2026; SemiAnalysis, 'EDA Market Primer'",
+      "confidence": "media"
+    },
+    {
+      "segment": "Software de simulación de ingeniería (post-adquisición de Ansys)",
+      "rivals": ["Dassault Systèmes (SIMULIA)", "Altair Engineering", "Hexagon AB"],
+      "note": "Tras el cierre de la adquisición de Ansys el 17 de julio de 2025, Synopsys compite en el mercado de software de simulación de ingeniería (análisis estructural, de fluidos y electromagnético) con proveedores como Dassault Systèmes (a través de su plataforma SIMULIA) y Altair Engineering, entre otros. No se investigó en profundidad la dinámica competitiva específica de Synopsys/Ansys en este mercado en esta ficha, dado que la integración es reciente; se incluye como categoría de competencia relevante pero con verificación limitada de evidencia específica sobre participación de mercado relativa.",
+      "source_name": "No se identificó en esta investigación una fuente primaria o secundaria específica y verificada sobre la participación de mercado de Ansys (dentro de Synopsys) frente a Dassault Systèmes o Altair Engineering en software de simulación de ingeniería.",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos de Synopsys impulsado por la adquisición de Ansys y la demanda de diseño de chips de IA",
+        "finding": "Los ingresos totales de Synopsys crecieron 15% en el año fiscal 2025 (a 7,054.2 millones de dólares, con solo un trimestre de contribución de Ansys) y 39% en el año fiscal 2026 (a 9,774 millones de dólares, el primer año completo con Ansys consolidado, que aportó 3,030 millones de dólares); la gerencia de la compañía atribuyó parte del crecimiento orgánico de EDA a la demanda de diseño de silicio personalizado para inteligencia artificial, con un crecimiento orgánico de EDA de doble dígito reportado hacia el cuarto trimestre del año fiscal 2026.",
+        "figure_note": "Ingresos de 7,054.2 millones de dólares (año fiscal 2025, +15%) y 9,774 millones de dólares (año fiscal 2026, +39%); backlog de aproximadamente 14,000 millones de dólares al cierre del año fiscal 2026.",
+        "source_document_date": "2026-12-08",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "alta"
+      },
+      {
+        "label": "Tamaño e industria de EDA en su conjunto",
+        "finding": "Según estimaciones de la firma de análisis SemiAnalysis, los ingresos de la industria de EDA en su conjunto (incluyendo proveedores más pequeños y chinos) ascendieron a aproximadamente 16,000 millones de dólares en 2025 (+6% interanual), con el analista Jay Vleeschhouwer (Griffin Securities) proyectando ingresos de la industria superiores a 17,000 millones de dólares en 2026; la adquisición de Ansys por parte de Synopsys amplió el mercado total direccionable combinado (EDA más simulación de ingeniería) a aproximadamente 31,000 millones de dólares, según la misma fuente.",
+        "figure_note": "Ingresos de la industria de EDA de aproximadamente 16,000 millones de dólares en 2025 (+6%), proyectados por encima de 17,000 millones de dólares en 2026; mercado total direccionable combinado de aproximadamente 31,000 millones de dólares tras la adquisición de Ansys.",
+        "source_document_date": "2026-01-01",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Cadence Design Systems",
+      "evidence": "Cadence es descrito por analistas de la industria como un competidor agresivo de Synopsys, particularmente en segmentos de verificación de chips y diseño asistido por inteligencia artificial; sus ingresos estimados de aproximadamente 5,300 millones de dólares para el año calendario 2025 representan una escala considerable, aunque menor que la de Synopsys tras la adquisición de Ansys (aproximadamente 8,000 millones de dólares según la misma fuente).",
+      "caveat": "Estas cifras de ingresos provienen de estimaciones de una firma de análisis externa (SemiAnalysis) y no de una comparación directa y verificada entre los estados financieros reportados por ambas compañías en sus respectivos 10-K; no se realizó en esta investigación una comparación lado a lado de los ingresos reportados oficialmente por Cadence frente a Synopsys por segmento.",
+      "source_name": "SemiAnalysis, 'EDA Market Primer'",
+      "confidence": "media"
+    },
+    {
+      "rival": "Siemens EDA",
+      "evidence": "Siemens EDA, originada en la adquisición de Mentor Graphics por parte de Siemens en 2017 por aproximadamente 4,500 millones de dólares, ha aproximadamente duplicado sus ingresos desde esa adquisición, alcanzando ingresos estimados entre 2,200 y 2,500 millones de dólares en 2025 según SemiAnalysis. A diferencia de Synopsys y Cadence, Siemens EDA opera como división de un conglomerado industrial más grande (Siemens AG), lo que le da acceso a recursos de capital distintos pero también una prioridad estratégica potencialmente distinta dentro de su matriz.",
+      "caveat": "No se verificó en esta investigación una cifra de ingresos oficial de Siemens EDA reportada de forma separada en los estados financieros consolidados de Siemens AG, dado que la división no cotiza de forma independiente; la cifra citada proviene de una estimación de analista externo.",
+      "source_name": "SemiAnalysis, 'EDA Market Primer'",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La demanda de diseño de chips personalizados para inteligencia artificial (incluyendo silicio diseñado internamente por hyperscalers de la nube) se ha convertido en el principal motor de crecimiento orgánico del segmento de Design Automation de Synopsys, con la gerencia de la compañía reportando crecimiento orgánico de EDA de doble dígito hacia el cuarto trimestre del año fiscal 2026 y ningún indicio de debilitamiento de la demanda relacionada con inversión en infraestructura de IA.",
+      "what_it_means": "La concentración de la demanda en diseño de chips de IA introduce tanto una oportunidad de crecimiento como un riesgo de concentración: si la inversión en infraestructura de IA se desacelerara de forma significativa, el crecimiento orgánico de EDA de Synopsys podría depender en mayor medida de segmentos de semiconductores no relacionados con IA, que mostraron mayor debilidad relativa en años anteriores (como lo ilustra la caída de ingresos de Design IP en el año fiscal 2025 antes de su recuperación en 2026).",
+      "effect_on_company": "El segmento de Design IP de Synopsys, más expuesto a diseño de silicio personalizado para IA, pasó de una caída de ingresos en el año fiscal 2025 a un crecimiento de +29% en el cuarto trimestre del año fiscal 2026 (a 523.4 millones de dólares), según la propia compañía.",
+      "is_prediction": false,
+      "source_name": "Synopsys, Inc. - comunicado oficial de resultados del cuarto trimestre y año fiscal 2026, 8 de diciembre de 2026 (SEC EDGAR, Exhibit 99.1): https://www.sec.gov/Archives/edgar/data/0000883241/000119312526491035/d165275dex991.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "La convergencia entre el software de automatización de diseño electrónico (EDA) y el software de simulación de ingeniería (física, estructuras, fluidos, electromagnetismo), impulsada por la adquisición de Ansys por parte de Synopsys (cerrada el 17 de julio de 2025 por aproximadamente 34,900 millones de dólares), amplía el mercado total direccionable de los proveedores de EDA hacia el diseño de sistemas completos ('silicio a sistemas'), en lugar de limitarse únicamente al diseño de chips semiconductores.",
+      "what_it_means": "Esta convergencia podría redefinir las fronteras competitivas de la industria: proveedores de simulación de ingeniería como Dassault Systèmes o Altair Engineering podrían verse presionados a responder con adquisiciones o alianzas similares, mientras que Synopsys obtiene una posición más amplia a lo largo de todo el ciclo de diseño de productos electrónicos y físicos.",
+      "effect_on_company": "El mercado total direccionable combinado de Synopsys (EDA más simulación de ingeniería) se estima en aproximadamente 31,000 millones de dólares según SemiAnalysis, frente a los aproximadamente 16,000 millones de dólares de la industria de EDA por sí sola en 2025; como condición regulatoria para cerrar la operación, Synopsys tuvo que desinvertir su Optical Solutions Group y el producto PowerArtist de Ansys a Keysight Technologies, lo que indica que los reguladores de competencia identificaron áreas de superposición específica que requerían remedio.",
+      "is_prediction": true,
+      "source_name": "SemiAnalysis, 'EDA Market Primer'; Synopsys, Inc. - comunicado oficial, 10 de octubre de 2025, 'Synopsys Receives Final Regulatory Approval to Close Planned Divestitures of Synopsys Optical Solutions Group and Ansys PowerArtist': https://news.synopsys.com/2025-10-10-Synopsys-Receives-Final-Regulatory-Approval-to-Close-Planned-Divestitures-of-Synopsys-Optical-Solutions-Group-and-Ansys-PowerArtist",
+      "confidence": "media"
+    },
+    {
+      "change": "Los controles de exportación de software de EDA hacia China han introducido volatilidad regulatoria para toda la industria: el 29 de mayo de 2025, la Oficina de Industria y Seguridad (BIS) del Departamento de Comercio de Estados Unidos notificó a Synopsys, Cadence y Siemens EDA que necesitarían licencias para exportar ciertos productos y tecnología de EDA a China, restricción específica que fue rescindida por BIS con efecto inmediato el 2 de julio de 2025, en un contexto reportado como vinculado a negociaciones comerciales entre Estados Unidos y China sobre minerales de tierras raras. Ese episodio de mayo-julio de 2025 no cerró el capítulo regulatorio: el Form 10-K de Synopsys para el año fiscal 2026 (presentado el 17 de diciembre de 2026) revela que BIS mantiene, de forma separada y continua, 'controles sobre software ECAD para empaquetado de semiconductores avanzado que involucra múltiples chips o chiplets', junto con restricciones de ECAD para ciertos circuitos integrados y adiciones a la Entity List -distinguiendo explícitamente estos controles vigentes de 'ciertas restricciones de BIS que fueron impuestas en el tercer trimestre de 2025 y posteriormente rescindidas'.",
+      "what_it_means": "La industria de EDA, dominada por tres proveedores con sede en Estados Unidos y Alemania (Siemens EDA), queda expuesta a decisiones de política comercial y de seguridad nacional de Estados Unidos que pueden imponerse y revertirse en cuestión de semanas -como ocurrió con el episodio de mayo-julio de 2025-, pero también a controles más estructurales y duraderos, como el que afecta específicamente al software ECAD para empaquetado avanzado/chiplets, que según el propio 10-K de Synopsys continúa vigente. Esto genera volatilidad en la guía financiera de las compañías afectadas y potencialmente incentiva a clientes chinos a acelerar el desarrollo de alternativas nacionales de EDA, sin que el riesgo regulatorio se limite a episodios puntuales y reversibles.",
+      "effect_on_company": "Synopsys suspendió temporalmente su guía financiera anual y trimestral tras la notificación de BIS de mayo de 2025, antes de que esa restricción específica fuera rescindida aproximadamente cinco semanas después. Sin embargo, el propio 10-K de Synopsys para el año fiscal 2026 afirma que las restricciones de exportación a China 'impactaron negativamente nuestro negocio en China, incluyendo en nuestro segmento de Design IP, y pueden continuar impactando el inicio de nuevos diseños u otros aspectos de nuestro negocio en China en el futuro', en referencia al conjunto de restricciones vigentes (no únicamente al episodio ya rescindido). No se pudo determinar en esta investigación la fecha exacta de imposición ni el Export Control Classification Number (ECCN) preciso del control de empaquetado avanzado/chiplets, ni el porcentaje exacto de ingresos de Synopsys expuesto a clientes en China.",
+      "is_prediction": false,
+      "source_name": "Yahoo Finance, 'Synopsys suspends annual, quarterly forecasts after US cracks down on China chip software exports' (30 de mayo de 2025): https://finance.yahoo.com/news/synopsys-suspends-annual-quarterly-forecasts-172712413.html ; The Register, 'Gone in 40 days: US drops ban on export of chip design tools to China' (3 de julio de 2025): https://www.theregister.com/2025/07/03/us_eda_export_ban_lifted/ ; Synopsys, Inc. - Form 10-K año fiscal 2026, presentado ante la SEC el 17 de diciembre de 2026 (accession 0000883241-26-000027), sección 'Impact of Global Trade Policy and the Current Geopolitical Environment': https://www.sec.gov/Archives/edgar/data/883241/000088324126000027/snps-20261031.htm",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si el crecimiento orgánico de doble dígito del segmento Design Automation de Synopsys, atribuido por la gerencia a la demanda de diseño de chips de inteligencia artificial, se mantiene de forma estructural o depende de un ciclo de inversión en infraestructura de IA que eventualmente podría desacelerarse.",
+    "La fecha exacta de imposición y el alcance técnico (Export Control Classification Number) del control de BIS sobre software ECAD para empaquetado avanzado de semiconductores/chiplets hacia China, que el Form 10-K de Synopsys para el año fiscal 2026 confirma como vigente y distinto del episodio de mayo-julio de 2025 que sí fue rescindido.",
+    "Si la integración de Ansys genera sinergias de ingresos o costos medibles más allá del crecimiento de ingresos ya explicado por la consolidación contable completa del negocio adquirido.",
+    "El avance de iniciativas de EDA de código abierto (como OpenROAD) y la posibilidad de que grandes hyperscalers desarrollen capacidades internas de EDA para sus cuentas de mayor valor, como fuente de disrupción de largo plazo al modelo de licenciamiento de los tres grandes proveedores de EDA.",
+    "El desempeño relativo de ingresos de Cadence Design Systems y Siemens EDA frente a Synopsys en comunicados de resultados futuros, como indicador de cambios en la estructura concentrada del mercado de EDA."
+  ]
+}

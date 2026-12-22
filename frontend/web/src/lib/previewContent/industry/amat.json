@@ -1,0 +1,94 @@
+{
+  "ticker": "AMAT",
+  "competitors": [
+    {
+      "segment": "Litografía (fotolitografía EUV y DUV)",
+      "rivals": ["ASML Holding"],
+      "note": "ASML sostiene un monopolio efectivo en litografía ultravioleta extrema (EUV), la tecnología crítica para fabricar los nodos de proceso más avanzados de lógica y memoria. Applied Materials no fabrica sistemas de litografía EUV ni DUV y, en su lugar, provee equipos de procesos adyacentes (deposición de máscaras duras, control de defectos, metrología) que complementan el flujo de litografía de sus clientes. Esto significa que Applied Materials no compite directamente con ASML, pero su negocio de procesos adyacentes a la litografía depende en parte del ritmo de adopción de EUV y, eventualmente, de litografía de alta apertura numérica (high-NA EUV) por parte de los mismos clientes.",
+      "source_name": "Nasdaq/Zacks, cobertura de la expansión del negocio de empaquetado avanzado y adyacencias de litografía EUV de Applied Materials (2026); Applied Materials, Inc. - comunicados de resultados trimestrales del año fiscal 2026",
+      "confidence": "media"
+    },
+    {
+      "segment": "Grabado (etch) y deposición de materiales",
+      "rivals": ["Lam Research", "Tokyo Electron"],
+      "note": "Lam Research es el competidor más directo de Applied Materials en equipos de grabado (etch) de alta precisión, un mercado donde ambas compañías compiten por posiciones de liderazgo en nodos de proceso avanzados de lógica y memoria 3D NAND. Tokyo Electron compite en etch, deposición y recubrimiento (coating/developing) con una fuerte presencia histórica en clientes japoneses y coreanos. Un análisis externo (Dr. Robert Castellano, 2026) indica que Applied Materials perdió participación de mercado total frente a Lam Research entre 2024 y 2025, mientras Tokyo Electron también habría perdido participación dentro de su mercado servido en el mismo periodo.",
+      "source_name": "Dr. Robert Castellano, 'Applied Materials Lost Share Across...' (Semiconductor Deep Dive Newsletter, Substack, 2026)",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Control de procesos y metrología/inspección",
+      "rivals": ["KLA Corporation"],
+      "note": "KLA Corporation es el líder dominante en equipos de control de procesos, metrología e inspección de defectos, un segmento donde Applied Materials también participa pero con una posición más secundaria. Un análisis externo (Dr. Robert Castellano, 2026) indica que KLA ganó participación de mercado total en equipos de fabricación de semiconductores (WFE) entre 2024 y 2025, mientras Applied Materials perdió participación en el mismo periodo.",
+      "source_name": "Dr. Robert Castellano, 'Applied Materials Lost Share Across...' (Semiconductor Deep Dive Newsletter, Substack, 2026)",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento récord de ingresos en el año fiscal 2026 impulsado por IA y memoria HBM/DRAM",
+        "finding": "Applied Materials reportó ingresos netos récord de 34,446 millones de dólares en el año fiscal 2026 (terminado el 25 de octubre de 2026), un incremento de 21% frente a los 28,368 millones de dólares del año fiscal 2025, impulsado principalmente por la demanda de equipos para memoria DRAM y HBM (High Bandwidth Memory) ligada a la inversión en infraestructura de inteligencia artificial; la compañía afirmó, en su propio comunicado de resultados, haberse convertido en el proveedor número uno de equipos de empaquetado para HBM -una caracterización propia de la compañía que esta investigación no pudo verificar de forma independiente contra una fuente de mercado neutral- y elevó su guía de crecimiento del negocio de empaquetado avanzado para el año a más de 70%, desde una guía previa de más de 50%.",
+        "figure_note": "34,446 millones de dólares en el año fiscal 2026, +21% frente a 28,368 millones de dólares en el año fiscal 2025. La cifra de ingresos y la guía de crecimiento de empaquetado avanzado provienen directamente del comunicado de resultados (alta confianza); la afirmación de ser 'número uno' en empaquetado para HBM es una caracterización propia de la compañía, no verificada independientemente.",
+        "source_document_date": "2026-11-12",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "media"
+      },
+      {
+        "label": "Caída de la participación de ingresos provenientes de China por controles de exportación",
+        "finding": "La participación de los ingresos de Applied Materials provenientes de China cayó de aproximadamente 37% en el año fiscal 2024 a 30% en el año fiscal 2025 y 27% en el año fiscal 2026, una tendencia que la propia compañía atribuye en parte a restricciones de exportación de EE.UU. más estrictas impuestas desde finales de septiembre de 2025 sobre la venta de equipos de fabricación de semiconductores a entidades chinas.",
+        "figure_note": "Ingresos de China: aproximadamente 37% del total en el año fiscal 2024, 30% en el año fiscal 2025 y 27% en el año fiscal 2026.",
+        "source_document_date": "2026-12-11",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "ASML Holding",
+      "evidence": "ASML sostiene un monopolio efectivo en litografía ultravioleta extrema (EUV), un segmento en el que Applied Materials no participa directamente. Esto limita la capacidad de Applied Materials de capturar el gasto de capital de sus clientes destinado específicamente a litografía, aunque la compañía sí se beneficia de la adopción creciente de EUV a través de su negocio de procesos adyacentes (máscaras duras, control de defectos).",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de ingresos o rentabilidad entre Applied Materials y ASML para el año fiscal 2026; esta es una observación cualitativa sobre la estructura de mercado de la litografía EUV, un segmento altamente concentrado por razones tecnológicas y no solo competitivas.",
+      "source_name": "Nasdaq/Zacks, cobertura de la expansión del negocio de empaquetado avanzado y adyacencias de litografía EUV de Applied Materials (2026)",
+      "confidence": "media"
+    },
+    {
+      "rival": "Lam Research y KLA Corporation",
+      "evidence": "Un análisis externo (Dr. Robert Castellano, 2026) indica que tanto Lam Research como KLA Corporation ganaron participación de mercado total en equipos de fabricación de semiconductores (WFE) entre 2024 y 2025, mientras Applied Materials perdió participación en el mismo periodo (de aproximadamente 20.0% a 17.9%, según esa misma fuente), con una recuperación parcial proyectada para 2026.",
+      "caveat": "Las cifras de participación de mercado citadas provienen de un análisis de un tercero, no de los Form 10-K de las compañías (que no reportan participación de mercado), por lo que se tratan como una interpretación direccional, no como un dato verificado en una fuente primaria.",
+      "source_name": "Dr. Robert Castellano, 'Applied Materials Lost Share Across...' (Semiconductor Deep Dive Newsletter, Substack, 2026); 247wallst.com, 'Applied Materials Faces Market Share Test as Global Chip Equipment Spending Surges 23%' (11 de octubre de 2026): https://247wallst.com/investing/2026/10/11/applied-materials-faces-market-share-test-as-global-chip-equipment-spending-surges-23/",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La inversión en infraestructura de inteligencia artificial ha impulsado un crecimiento acelerado de la demanda de equipos de fabricación de memoria DRAM y, en particular, de memoria de alto ancho de banda (HBM, High Bandwidth Memory), un segmento donde Applied Materials afirma posicionarse como el proveedor número uno de equipos de empaquetado, según su propio comunicado de resultados -una caracterización de la compañía sobre sí misma que no se ha verificado de forma independiente contra una firma de investigación de mercado neutral.",
+      "what_it_means": "El ciclo de gasto de capital de la industria de semiconductores, históricamente ligado a la demanda de dispositivos de consumo (teléfonos, PCs) y a la expansión de capacidad de fundición para lógica avanzada, ahora tiene un motor de crecimiento adicional y de rápido movimiento (infraestructura de IA/centros de datos), lo que ha generado un salto inusualmente grande en el crecimiento de ingresos de Applied Materials en el año fiscal 2026.",
+      "effect_on_company": "Los ingresos de Applied Materials crecieron 21% en el año fiscal 2026 a un récord de 34,446 millones de dólares, tras un crecimiento de apenas 4% en el año fiscal 2025, y la compañía elevó su guía de crecimiento del negocio de empaquetado avanzado para el año a más de 70% (desde más de 50% previamente).",
+      "is_prediction": false,
+      "source_name": "Applied Materials, Inc. - comunicado de resultados del cuarto trimestre y año fiscal 2026, 12 de noviembre de 2026 (SEC EDGAR, Form 8-K, Exhibit 99.1): https://www.sec.gov/Archives/edgar/data/0000006951/000162828026073360/exhibit991q42026earningsre.htm",
+      "confidence": "media"
+    },
+    {
+      "change": "Los controles de exportación de EE.UU. hacia China se han endurecido progresivamente desde finales de septiembre de 2025, cuando la Oficina de Industria y Seguridad (BIS) extendió las restricciones a subsidiarias con al menos 50% de propiedad de entidades chinas ya sancionadas, reduciendo de forma estructural la proporción de ingresos que Applied Materials puede generar en ese mercado.",
+      "what_it_means": "La política comercial y de seguridad nacional de EE.UU. está reconfigurando la mezcla geográfica de ingresos de los proveedores de equipos de semiconductores, obligándolos a depender en mayor medida de clientes en Taiwán, Corea y Estados Unidos para compensar la pérdida estructural de ventas a China; esto introduce un riesgo regulatorio persistente que no está bajo el control directo de la compañía.",
+      "effect_on_company": "La participación de los ingresos de Applied Materials provenientes de China cayó de aproximadamente 37% en el año fiscal 2024 a 27% en el año fiscal 2026, mientras la participación de Taiwán subió de 15% en el año fiscal 2024 a 24% en el año fiscal 2025 (último dato por región disponible en esta investigación), lo que sugiere una recomposición geográfica de la demanda más que una pérdida neta de ingresos totales en el periodo.",
+      "is_prediction": false,
+      "source_name": "Applied Materials, Inc. - Form 10-K año fiscal 2026, presentado ante la SEC el 11 de diciembre de 2026: https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/amat-20261025.htm ; Applied Materials, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC el 12 de diciembre de 2025",
+      "confidence": "alta"
+    },
+    {
+      "change": "La adopción creciente de litografía ultravioleta extrema (EUV) y, eventualmente, de litografía de alta apertura numérica (high-NA EUV) por parte de fundiciones líderes está generando nuevas oportunidades de 'adyacencia de proceso' para Applied Materials -como deposición de máscaras duras y control de defectos- sin que la compañía participe directamente en la venta de los sistemas de litografía, que permanecen dominados por ASML.",
+      "what_it_means": "Si la adopción de EUV y high-NA EUV se acelera en los próximos años, Applied Materials podría capturar una porción creciente del gasto de capital asociado a esos procesos adyacentes, aunque el ritmo exacto de esa adopción depende de decisiones de sus clientes (fundiciones y fabricantes de memoria) que están fuera del control de la compañía.",
+      "effect_on_company": "No se cuantificó en esta investigación un efecto financiero específico y verificado de la adopción de EUV/high-NA EUV sobre los ingresos de Applied Materials; la evidencia disponible es cualitativa y prospectiva, por lo que se marca como una proyección (predicción) y no como un hecho ya materializado.",
+      "is_prediction": true,
+      "source_name": "Nasdaq/Zacks, cobertura de la expansión del negocio de empaquetado avanzado y adyacencias de litografía EUV de Applied Materials (2026)",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "Si el ciclo de inversión en equipos de fabricación de semiconductores ligado a inteligencia artificial y memoria HBM/DRAM se mantiene en los próximos años fiscales o se modera, dado el salto inusualmente grande de 21% en los ingresos de Applied Materials en el año fiscal 2026.",
+    "Cualquier nueva regla de controles de exportación hacia China emitida por BIS, y el porcentaje de ingresos de Applied Materials proveniente de China en cada reporte trimestral.",
+    "Publicaciones periódicas de firmas de investigación de mercado especializadas en equipos de semiconductores (VLSI Research, TechInsights, Gartner) sobre participación de mercado por proveedor, para confirmar o refutar con una fuente de mayor calidad las cifras direccionales de pérdida de participación de Applied Materials citadas en esta ficha.",
+    "El ritmo de adopción de litografía de alta apertura numérica (high-NA EUV) por parte de fundiciones líderes y su efecto en el negocio de procesos adyacentes de Applied Materials."
+  ]
+}
