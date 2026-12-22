@@ -1,0 +1,87 @@
+{
+  "ticker": "SLB",
+  "competitors": [
+    {
+      "segment": "Servicios petroleros integrados de gran escala",
+      "rivals": ["Halliburton", "Baker Hughes"],
+      "note": "Halliburton y Baker Hughes son los competidores más directos de SLB en prácticamente todos sus segmentos de servicios petroleros (perforación, evaluación de yacimientos, producción, equipos submarinos). SLB es la más grande de las tres por ingresos: $35,708 millones de dólares en el año fiscal 2025, frente a $27.7 mil millones de Baker Hughes (prácticamente sin cambio interanual) y $22.2 mil millones de Halliburton (frente a $22.9 mil millones en 2024). Baker Hughes, a diferencia de SLB y Halliburton, tiene una exposición significativa a su segmento de Tecnología Industrial y Energética (IET), que incluye equipos de generación de energía y gas natural licuado, lo que lo hace algo menos dependiente del ciclo puro de exploración y producción que SLB o Halliburton.",
+      "source_name": "SLB N.V. - comunicado de resultados del cuarto trimestre y año completo 2025, 21 de enero de 2026; Halliburton Company - comunicado de resultados del cuarto trimestre 2025, 21 de enero de 2026; Baker Hughes Company - Form 8-K, comunicado de resultados del cuarto trimestre y año completo 2025, 25 de enero de 2026: https://www.sec.gov/Archives/edgar/data/1701605/000170160526000003/earningsreleaseex991123120.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Servicios petroleros especializados de menor escala",
+      "rivals": ["Weatherford International"],
+      "note": "Weatherford International compite con SLB en segmentos más específicos (perforación, terminaciones, producción) pero con una escala considerablemente menor: $4,918 millones de dólares de ingresos en el año fiscal 2025 (-11% interanual, la caída más pronunciada entre las cuatro grandes compañías de servicios petroleros consideradas en esta ficha), frente a los $35.7 mil millones de SLB. Weatherford reportó que sus ingresos en México cayeron más de 50% durante el año, según un resumen de la transcripción de su llamada de resultados, lo que ilustra una vulnerabilidad geográfica más concentrada que la de SLB.",
+      "source_name": "Weatherford International plc - Form 8-K, comunicado de resultados del cuarto trimestre y año completo 2025, 3 de febrero de 2026: https://www.sec.gov/Archives/edgar/data/1603923/000160392326000011/a2025-q4ex991earningsrelea.htm",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Caída de ingresos en el año fiscal 2025 en toda la industria de servicios petroleros",
+        "finding": "Los ingresos del año fiscal 2025 cayeron o se mantuvieron esencialmente planos para las cuatro principales compañías de servicios petroleros: SLB -2% (a $35,708 millones de dólares), Halliburton de $22.9 mil millones a $22.2 mil millones de dólares, Baker Hughes esencialmente sin cambio en $27.7 mil millones de dólares, y Weatherford International -11% (a $4,918 millones de dólares), lo que refleja un ciclo de gasto de capital de exploración y producción más débil en 2025 frente a 2024 en toda la industria.",
+        "figure_note": "SLB $35,708 millones de dólares (-2%); Halliburton $22.2 mil millones de dólares (frente a $22.9 mil millones); Baker Hughes $27.7 mil millones de dólares (sin cambio); Weatherford $4,918 millones de dólares (-11%).",
+        "source_document_date": "2026-02-03",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "alta"
+      },
+      {
+        "label": "Guía de recuperación de ingresos para 2026 condicionada al precio del petróleo",
+        "finding": "SLB proyectó ingresos de $36.9 a $37.7 mil millones de dólares para el año fiscal 2026, una recuperación frente a 2025, pero condicionada explícitamente por la compañía a que el precio del petróleo se mantenga en un rango de 'altos $50 a bajos $60' por barril, lo que subraya la dependencia estructural de toda la industria de servicios petroleros del precio internacional del crudo.",
+        "figure_note": "Guía de ingresos de SLB para el año fiscal 2026: $36.9 a $37.7 mil millones de dólares, asumiendo precios del petróleo en el rango de 'altos $50 a bajos $60' por barril.",
+        "source_document_date": "2026-01-21",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Halliburton",
+      "evidence": "Halliburton tiene una exposición considerablemente mayor al mercado de servicios petroleros de Norteamérica (shale terrestre en EE.UU.) que SLB, con ingresos internacionales de $13.1 mil millones de dólares (-2% interanual) frente a ingresos de Norteamérica de $9.1 mil millones de dólares (-6% interanual) en el año fiscal 2025. SLB, en contraste, obtuvo aproximadamente 82% de sus ingresos fuera de Estados Unidos en 2025, lo que la hace más dependiente de mercados internacionales y costa afuera y menos del ciclo específico del shale estadounidense que ha sido particularmente débil en 2025.",
+      "caveat": "Esta comparación usa el desglose geográfico reportado por cada compañía en sus respectivos comunicados de resultados, pero las categorías geográficas (por ejemplo, 'internacional' en Halliburton frente a 'no Estados Unidos' en SLB) no son necesariamente idénticas en su definición exacta entre ambas compañías.",
+      "source_name": "Halliburton Company - comunicado de resultados del cuarto trimestre 2025, 21 de enero de 2026: https://www.businesswire.com/news/home/20260121200751/en/Halliburton-Announces-Fourth-Quarter-2025-Results ; SLB N.V. - Form 10-K año fiscal 2025: https://www.sec.gov/Archives/edgar/data/87347/000119312526021017/slb-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "rival": "Baker Hughes",
+      "evidence": "Baker Hughes se diferencia de SLB al tener un segmento de Tecnología Industrial y Energética (IET) significativo, que incluye equipos de generación de energía y gas natural licuado (GNL), además de su segmento tradicional de servicios petroleros (OFSE). En el cuarto trimestre de 2025, el segmento IET de Baker Hughes creció 9% interanual mientras que su segmento OFSE (más comparable al negocio central de SLB) cayó 8% interanual, lo que sugiere que Baker Hughes está algo menos expuesto al ciclo puro de exploración y producción que SLB, cuyos ingresos dependen casi en su totalidad de ese ciclo.",
+      "caveat": "No se verificó en esta investigación una comparación directa y exhaustiva de rentabilidad (márgenes) entre SLB y Baker Hughes para 2025; la evidencia disponible se limita a la comparación de ingresos y crecimiento por segmento reportados en los respectivos comunicados de resultados.",
+      "source_name": "Baker Hughes Company - Form 8-K, comunicado de resultados del cuarto trimestre y año completo 2025, 25 de enero de 2026: https://www.sec.gov/Archives/edgar/data/1701605/000170160526000003/earningsreleaseex991123120.htm",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Adopción creciente de inteligencia artificial y tecnología digital en la interpretación de datos de subsuelo, ejemplificada por el lanzamiento de la plataforma Lumi de SLB (IA aplicada a datos de subsuelo) junto con su plataforma Delfi ya establecida, en un esfuerzo de la industria de servicios petroleros por optimizar la productividad de yacimientos con menos intervención manual de ingenieros.",
+      "what_it_means": "Las compañías de servicios petroleros compiten cada vez más no solo en la ejecución física de perforación y producción, sino en qué tan bien sus plataformas de software pueden modelar, predecir y optimizar el comportamiento de los yacimientos antes y durante la operación, lo que podría convertirse en una fuente de diferenciación adicional frente a competidores con menor inversión en digital.",
+      "effect_on_company": "La división Digital de SLB generó $2,660 millones de dólares de ingresos en el año fiscal 2025 (+9% interanual), el crecimiento porcentual más alto entre las cuatro divisiones de la compañía ese año, aunque sigue siendo la división más pequeña en términos absolutos frente a Production Systems ($13,325 millones) y Well Construction ($11,856 millones).",
+      "is_prediction": false,
+      "source_name": "SLB N.V. - Form 10-K año fiscal 2025, Item 1 (Negocio), presentado ante la SEC el 23 de enero de 2026: https://www.sec.gov/Archives/edgar/data/87347/000119312526021017/slb-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "La consolidación de la industria de servicios petroleros continúa, ejemplificada por el cierre de la adquisición de ChampionX por parte de SLB en julio de 2025 (una compañía especializada en químicos de producción y levantamiento artificial), lo que sugiere que las grandes compañías de servicios petroleros buscan crecer vía adquisiciones de nicho en lugar de depender únicamente del crecimiento orgánico en un entorno de gasto de capital de exploración y producción débil.",
+      "what_it_means": "Si el ciclo de gasto petrolero permanece débil, es más probable que las compañías más grandes de la industria (SLB, Halliburton, Baker Hughes) busquen adquisiciones de empresas más pequeñas y especializadas para sumar ingresos y capacidades técnicas, en lugar de competir únicamente bajando precios en un mercado de crecimiento orgánico limitado.",
+      "effect_on_company": "ChampionX generó $1.46 mil millones de dólares de ingresos para SLB durante 2025 y ayudó a que la división Production Systems creciera 12% interanual pese a la caída de ingresos consolidados de la compañía (-2%); SLB espera aproximadamente $400 millones de dólares en sinergias anuales antes de impuestos dentro de tres años del cierre.",
+      "is_prediction": true,
+      "source_name": "SLB N.V. - Form 10-K año fiscal 2025, presentado ante la SEC el 23 de enero de 2026: https://www.sec.gov/Archives/edgar/data/87347/000119312526021017/slb-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "change": "Las iniciativas de 'Nueva Energía' (captura y secuestro de carbono, hidrógeno de bajo carbono, sistemas geotérmicos, minerales críticos como el litio) y de centros de datos (Data Center Solutions) están emergiendo como una categoría de crecimiento adicional para las grandes compañías de servicios petroleros, en paralelo a su negocio central de petróleo y gas, como respuesta parcial a la presión de largo plazo de la transición energética.",
+      "what_it_means": "Si estas líneas de negocio logran escalar de forma significativa en los próximos años, podrían reducir gradualmente la dependencia estructural de compañías como SLB del ciclo de gasto petrolero tradicional; si no logran escalar, seguirán siendo una diversificación menor frente al negocio central de petróleo y gas.",
+      "effect_on_company": "SLB describe su estrategia de crecimiento como apoyada en tres motores -'Core', 'Digital' y 'New Horizons of Growth'- e incluye dentro de este último las iniciativas de Nueva Energía y Data Center Solutions, descrito este último como un negocio de alto crecimiento con potencial de convertirse en un aportante material de ingresos; no se verificó en esta investigación una cifra desglosada de ingresos específicos de estas iniciativas para 2025 más allá de su inclusión cualitativa en el 10-K.",
+      "is_prediction": true,
+      "source_name": "SLB N.V. - Form 10-K año fiscal 2025, Item 1 (Negocio), presentado ante la SEC el 23 de enero de 2026: https://www.sec.gov/Archives/edgar/data/87347/000119312526021017/slb-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "La evolución comparada de ingresos y márgenes trimestrales de SLB frente a Halliburton, Baker Hughes y Weatherford International en cada ciclo de resultados, especialmente si el precio del petróleo se mueve fuera del rango de 'altos $50 a bajos $60' por barril que sustenta la guía de ingresos de SLB para 2026.",
+      "Si SLB logra materializar los aproximadamente $400 millones de dólares anuales en sinergias proyectadas de la integración de ChampionX dentro del plazo de tres años que la compañía se fijó desde el cierre en julio de 2025.",
+    "El avance de las iniciativas de Nueva Energía y Data Center Solutions como fuente de ingresos incremental, y si SLB comienza a desglosar cifras de ingresos específicas para estas líneas de negocio en comunicados futuros.",
+    "Cualquier endurecimiento adicional del régimen de sanciones internacionales sobre Rusia que afecte las operaciones remanentes de SLB en ese país (aproximadamente 4% de los ingresos mundiales de la compañía en 2025)."
+  ]
+}

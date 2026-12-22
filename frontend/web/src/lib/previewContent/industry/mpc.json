@@ -1,0 +1,95 @@
+{
+  "ticker": "MPC",
+  "competitors": [
+    {
+      "segment": "Grandes refinadores independientes de petróleo en Estados Unidos",
+      "rivals": ["Valero Energy", "Phillips 66", "PBF Energy"],
+      "note": "Valero Energy es el competidor más comparable a MPC en escala: operaba aproximadamente 2.23 millones de barriles por día de capacidad de refinación al 1 de enero de 2025 (cerca de 12% de la capacidad nacional de EE.UU.), frente a aproximadamente 2.96 millones de barriles por día de MPC, lo que convierte a Valero en el segundo refinador más grande del país después de MPC. Phillips 66 operaba aproximadamente 1.31 millones de barriles por día antes de cerrar su refinería de Los Ángeles en octubre de 2025, y también tiene una presencia midstream propia (a través de Phillips 66 Partners, ahora fusionada en la compañía) y un negocio químico (CPChem) que MPC no tiene. PBF Energy es considerablemente más pequeña y menos diversificada que las otras tres, sin un segmento midstream propio comparable a MPLX; según la EIA, Chevron superó a PBF Energy como el quinto refinador más grande de EE.UU. al 1 de enero de 2026. Ninguno de estos competidores tiene una ventaja de marca o de cambio de proveedor significativa frente a MPC: la competencia se centra en escala, configuración técnica de las refinerías (capacidad de procesar crudos 'sour'/pesados descontados), ubicación logística y, en el caso de MPC y Phillips 66, en la integración midstream propia.",
+      "source_name": "U.S. Energy Information Administration (EIA), Refinery Capacity Report y nota 'Today in Energy', datos al 1 de enero de 2025 y 1 de enero de 2026: https://www.eia.gov/todayinenergy/detail.php?id=67807",
+      "confidence": "media"
+    },
+    {
+      "segment": "Midstream (ductos, terminales, procesamiento de gas natural y NGLs)",
+      "rivals": ["Enterprise Products Partners", "Energy Transfer", "ONEOK"],
+      "note": "A través de su participación mayoritaria en MPLX, MPC compite indirectamente con grandes operadores midstream independientes como Enterprise Products Partners, Energy Transfer y ONEOK -este último, además, es socio estratégico de MPLX en la construcción de una terminal de exportación de LPG en la Costa del Golfo anunciada en el comunicado de resultados del cuarto trimestre de 2025 de MPC-. A diferencia de estos competidores, MPLX tiene la ventaja de contar con MPC como cliente cautivo garantizado para una parte relevante de sus volúmenes (las refinerías de MPC), lo que le da mayor previsibilidad de ingresos frente a operadores midstream que dependen enteramente de contratos con productores y refinadores terceros. No se investigó en profundidad en esta ficha una comparación cuantitativa de escala o rentabilidad entre MPLX y estos competidores midstream.",
+      "source_name": "Marathon Petroleum Corp. - comunicado de resultados del cuarto trimestre y año completo 2025, 3 de febrero de 2026 (sección de actualización estratégica, proyecto de terminal de exportación de LPG en sociedad con ONEOK)",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Contracción de la capacidad de refinación agregada de EE.UU.",
+        "finding": "La capacidad nacional de refinación de EE.UU. cayó a 18.2 millones de barriles por día calendario al 1 de enero de 2026, aproximadamente 1% menos que un año antes, con 130 refinerías operables en el país (dos menos que en el reporte de 2025 de la EIA); cierres recientes incluyen la refinería de Phillips 66 en Los Ángeles (octubre de 2025, una reducción de 5% de la capacidad de refinación de la región Costa Oeste de EE.UU. según la propia EIA), la refinería de LyondellBasell en Houston y la refinería de Valero en Benicia, California (inicios de 2026). MPC también anunció en noviembre de 2026 la venta de sus refinerías de St. Paul Park y Mandan a CVR Energy, lo que reduciría aún más la capacidad agregada de la industria bajo su operación directa (aunque CVR Energy seguiría operando esos activos).",
+        "figure_note": "18.2 millones de barriles por día calendario de capacidad nacional al 1 de enero de 2026, -1% interanual; 130 refinerías operables, dos menos que en 2025.",
+        "source_document_date": "2026-06-01",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "alta"
+      },
+      {
+        "label": "Entorno de márgenes de refinación en 2026",
+        "finding": "Tras un año fiscal 2025 con márgenes de refinación moderados (16.87 dólares por barril de margen R&M para MPC en el año completo), la industria experimentó un salto pronunciado de márgenes hacia el tercer trimestre de 2026, impulsado en parte por la reducción de capacidad agregada descrita arriba y por utilización de refinación cercana al 100%: MPC reportó EBITDA ajustado del segmento R&M de 34.15 dólares por barril en el tercer trimestre de 2026, frente a 6.37 dólares por barril un año antes, con utilización de capacidad de crudo de 100% y rendimiento total de 3.2 millones de barriles por día.",
+        "figure_note": "EBITDA ajustado R&M de MPC de 34.15 dólares/barril en el tercer trimestre de 2026 frente a 6.37 dólares/barril en el tercer trimestre de 2025; utilización de capacidad de 100%.",
+        "source_document_date": "2026-11-03",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "alta"
+      },
+      {
+        "label": "Demanda de gasolina relativamente estable a ligeramente decreciente en el corto plazo",
+        "finding": "Un análisis de la EIA de marzo de 2025 proyectó una caída de aproximadamente 1% en el consumo de gasolina para motores en 2026, tras no registrar cambio interanual en 2025, atribuida principalmente a mayor eficiencia vehicular y menor crecimiento del empleo; esta investigación no encontró en las fuentes revisadas de la EIA una atribución explícita de esa caída a la adopción de vehículos eléctricos, aunque se considera un factor estructural de largo plazo relevante para la industria.",
+        "figure_note": "Proyección de caída de aproximadamente 1% en el consumo de gasolina para motores en 2026, según análisis de la EIA de marzo de 2025.",
+        "source_document_date": "2025-03-04",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "baja"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Valero Energy",
+      "evidence": "Valero es el competidor de escala más cercana a MPC (aproximadamente 2.23 millones de barriles por día frente a 2.96 millones de barriles por día de MPC al 1 de enero de 2025), pero no cuenta con una sociedad limitada maestra midstream propia comparable en escala a MPLX, lo que le da a MPC una fuente de ingresos fee-based adicional que Valero no replica de la misma forma. Valero cerró su refinería de Benicia, California a inicios de 2026, reduciendo su escala relativa frente a MPC en ese periodo.",
+      "caveat": "No se verificó en esta investigación una comparación directa y actualizada de rentabilidad por barril o retorno sobre capital entre MPC y Valero para el año fiscal 2025 o el tercer trimestre de 2026.",
+      "source_name": "U.S. Energy Information Administration (EIA), Refinery Capacity Report, datos al 1 de enero de 2025 y 1 de enero de 2026",
+      "confidence": "media"
+    },
+    {
+      "rival": "Phillips 66",
+      "evidence": "Phillips 66 es el único competidor directo de MPC que también integra un negocio midstream propio (aunque de menor escala que MPLX) y un negocio petroquímico (CPChem, una empresa conjunta con Chevron) que MPC no tiene, lo que le da una diversificación de ingresos distinta a la de MPC. Sin embargo, Phillips 66 redujo su escala de refinación al cerrar su refinería de Los Ángeles en octubre de 2025 (una reducción de 5% de la capacidad de refinación de la región Costa Oeste de EE.UU., según la EIA), mientras que MPC mantuvo sus 13 refinerías hasta el anuncio de venta de dos de ellas en noviembre de 2026.",
+      "caveat": "No se investigó en profundidad en esta ficha el desempeño financiero específico de Phillips 66 en 2025-2026 más allá del cierre de su refinería de Los Ángeles.",
+      "source_name": "U.S. Energy Information Administration (EIA), Refinery Capacity Report y nota 'Today in Energy', datos al 1 de enero de 2026: https://www.eia.gov/todayinenergy/detail.php?id=67807",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Ola de racionalización de capacidad de refinación en EE.UU.: cierre de refinerías menos competitivas (Phillips 66 en Los Ángeles, LyondellBasell en Houston, Valero en Benicia) ha reducido la capacidad nacional agregada a 18.2 millones de barriles por día calendario al 1 de enero de 2026, con 130 refinerías operables (dos menos que en 2025), según la EIA.",
+      "what_it_means": "Una menor oferta agregada de capacidad de refinación, en un contexto de demanda de productos refinados relativamente estable, tiende a sostener o elevar los márgenes de refinación para los refinadores que permanecen en operación, incluido MPC; esta dinámica ayuda a explicar en parte el salto de márgenes observado en el tercer trimestre de 2026.",
+      "effect_on_company": "MPC se ha beneficiado de este entorno de márgenes más favorable (EBITDA ajustado R&M de 34.15 dólares por barril en el tercer trimestre de 2026, frente a 6.37 dólares por barril un año antes) y, a la vez, participa activamente en la tendencia de racionalización al vender dos de sus 13 refinerías (St. Paul Park y Mandan) a CVR Energy en 2026, concentrando su red restante en activos de mayor escala y complejidad.",
+      "is_prediction": false,
+      "source_name": "U.S. Energy Information Administration (EIA), Refinery Capacity Report, datos al 1 de enero de 2026: https://www.eia.gov/todayinenergy/detail.php?id=67807 ; Marathon Petroleum Corp. - comunicado de resultados del tercer trimestre de 2026, 3 de noviembre de 2026",
+      "confidence": "alta"
+    },
+    {
+      "change": "Expansión de capacidad de diésel renovable en EE.UU. (incluyendo la instalación Martinez Renewables de MPC en California) como respuesta a mandatos de combustibles de bajo carbono en varios estados, particularmente California, aunque el segmento ha enfrentado un entorno de márgenes débil y pérdidas en 2024 y 2025 a nivel de toda la industria.",
+      "what_it_means": "La inversión en diésel renovable representa una apuesta de diversificación de largo plazo hacia combustibles de menor huella de carbono, pero no ha demostrado hasta ahora ser rentable de forma consistente para MPC ni, según cobertura de la industria en general, para otros productores del segmento, debido a la sobrecapacidad relativa frente a la demanda y a la volatilidad de los créditos e incentivos regulatorios que sostienen su economía.",
+      "effect_on_company": "El segmento Renewable Diesel de MPC registró EBITDA ajustado negativo tanto en el año fiscal 2025 (-110 millones de dólares) como en 2024 (-150 millones de dólares), y la guía de capex de 2026 para ese segmento es de 0 dólares a nivel standalone, lo que sugiere una pausa en nueva inversión de capital propio mientras el entorno de márgenes siga siendo desfavorable.",
+      "is_prediction": true,
+      "source_name": "Marathon Petroleum Corp. - comunicado de resultados del cuarto trimestre y año completo 2025, 3 de febrero de 2026 (datos financieros del segmento Renewable Diesel y guía de capex 2026)",
+      "confidence": "media"
+    },
+    {
+      "change": "Adopción creciente de vehículos eléctricos y mejoras de eficiencia vehicular como factor estructural de largo plazo sobre la demanda de gasolina en EE.UU., el principal producto refinado de MPC por volumen.",
+      "what_it_means": "Si la tendencia de electrificación del parque vehicular se acelera en las próximas décadas, la demanda de gasolina podría entrar en un declive estructural y sostenido, reduciendo gradualmente la utilización y rentabilidad de la capacidad de refinación orientada a gasolina en EE.UU., incluida la de MPC; sin embargo, el horizonte de este riesgo es de largo plazo (años a décadas), no inmediato.",
+      "effect_on_company": "En el corto plazo (2025-2026), la demanda de gasolina se ha mantenido relativamente estable según datos de la EIA, con una caída proyectada de solo aproximadamente 1% para 2026 atribuida principalmente a eficiencia vehicular y factores macroeconómicos, no a electrificación; no se encontró en esta investigación evidencia primaria de un efecto medible de los EVs sobre los resultados actuales de MPC.",
+      "is_prediction": true,
+      "source_name": "U.S. Energy Information Administration (EIA), análisis de marzo de 2025 sobre consumo de gasolina 2026, citado por Hydrocarbon Processing (marzo de 2025): https://hydrocarbonprocessing.com/news/2025/02/refinery-closures-and-rising-consumption-will-reduce-us-petroleum-inventories-in-2026/",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "Si el salto de márgenes de refinación observado en el tercer trimestre de 2026 en toda la industria (no solo en MPC) se sostiene en los siguientes trimestres o refleja un pico cíclico ligado a la reducción puntual de capacidad agregada de EE.UU.",
+    "El ritmo y la magnitud de futuros cierres o desinversiones de refinerías menos competitivas en EE.UU. (siguiendo los cierres de Phillips 66 en Los Ángeles y Valero en Benicia, y la venta de St. Paul Park y Mandan por parte de MPC), y su efecto en la oferta agregada de capacidad de refinación.",
+    "Si el segmento Renewable Diesel de MPC y de la industria en general logra revertir sus pérdidas operativas recientes, dado el entorno débil de márgenes de 2024-2025 y la pausa de nueva inversión de capital propio guiada para 2026.",
+    "La evolución de la demanda de gasolina en EE.UU. en los próximos años, como indicador adelantado de presión estructural de largo plazo sobre la capacidad de refinación orientada a gasolina de MPC y sus competidores."
+  ]
+}

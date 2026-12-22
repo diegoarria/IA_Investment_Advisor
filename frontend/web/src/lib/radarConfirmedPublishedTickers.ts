@@ -53,8 +53,11 @@
 // Refreshed again 2026-12-22: added the 5 Healthcare-batch tickers
 // (AMGN, GILD, REGN, BMY, CVS) — confirmed published/is_current in
 // production immediately before this update.
-// 134 tickers total (104 + 6 + 4 + 4 + 6 + 5 + 5; GOOG below is an additional
-// entry via alias, see its own note).
+// Refreshed again 2026-12-22: added the 3 Energy-batch tickers
+// (COP, SLB, MPC) — confirmed published/is_current in production
+// immediately before this update.
+// 137 tickers total (104 + 6 + 4 + 4 + 6 + 5 + 5 + 3; GOOG below is an
+// additional entry via alias, see its own note).
 // GOOG (Alphabet Class C), added 2026-12-08: unlike the other 104, GOOG has
 // no row of its own in `company_qualitative_content` — it doesn't need one.
 // `qualitativeContentApi.get` (src/lib/api.ts) reads GOOGL's real published
@@ -70,13 +73,13 @@
 export const RADAR_CONFIRMED_PUBLISHED_TICKERS = new Set<string>([
   "AAPL", "ABBV", "ACN", "ADBE", "AES", "ALB", "ALL", "AMAT", "AMGN", "AMZN", "ANET", "APO", "ATO", "AVGO",
   "AWK", "AXP", "BA", "BABA", "BAC", "BKNG", "BLK", "BMY", "BRK-B", "BX", "C", "CARR", "CAT", "CDNS", "CEG",
-  "CI", "CL", "CME", "COF", "COIN", "COST", "CPRT", "CRM", "CSCO", "CVS", "CVX", "D", "DAL", "DIS",
+  "CI", "CL", "CME", "COF", "COIN", "COP", "COST", "CPRT", "CRM", "CSCO", "CVS", "CVX", "D", "DAL", "DIS",
   "DOW", "DVA", "EQIX", "FCX", "GE", "GILD", "GOOG", "GOOGL", "GS", "HCA", "HD", "HON",
   "HOOD", "ICE", "INTC", "INTU", "ISRG", "JBL", "JNJ", "JPM", "KMB", "KMI", "KO", "LIN",
-  "LLY", "LOW", "LRCX", "LYB", "MA", "MAR", "MCD", "MDT", "MELI", "META", "MLM", "MRK", "MRNA",
+  "LLY", "LOW", "LRCX", "LYB", "MA", "MAR", "MCD", "MDT", "MELI", "META", "MLM", "MPC", "MRK", "MRNA",
   "MRSH", "MS", "MSFT", "NEE", "NFLX", "NKE", "NLY", "NUE", "NVDA", "NVO", "ORA", "ORCL", "ORLY",
   "OTIS", "OXY", "PANW", "PCG", "PEP", "PFE", "PG", "PGR", "PLD", "PLTR", "PPG", "QCOM",
-  "RCL", "REGN", "RNR", "ROK", "RTX", "SBUX", "SCHW", "SHW", "SNPS", "SO", "SPG", "TGT", "TMO", "TSLA", "TSM",
+  "RCL", "REGN", "RNR", "ROK", "RTX", "SBUX", "SCHW", "SHW", "SLB", "SNPS", "SO", "SPG", "TGT", "TMO", "TSLA", "TSM",
   "TXN", "UBER", "UNH", "UNP", "UPS", "USB", "V", "VEEV", "VST", "VZ", "WFC",
   "WM", "WMT", "WY", "XOM",
 ]);
