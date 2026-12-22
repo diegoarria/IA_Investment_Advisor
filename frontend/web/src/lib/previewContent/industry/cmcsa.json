@@ -1,0 +1,109 @@
+{
+  "ticker": "CMCSA",
+  "competitors": [
+    {
+      "segment": "Banda ancha fija y cable (Connectivity & Platforms)",
+      "rivals": ["Charter Communications (Spectrum, tras fusión con Cox Communications)", "Verizon", "AT&T"],
+      "note": "Charter Communications cerró el 20 de agosto de 2026 su fusión de 34,500 millones de dólares en valor de empresa (21,900 millones de dólares en valor de capital, más aproximadamente 12,600 millones de dólares de deuda neta asumida) con Cox Communications, tras la aprobación de la FCC el 27 de febrero de 2026, creando el mayor proveedor de cable/banda ancha de Estados Unidos, con aproximadamente 37-38 millones de clientes en 45 estados, superando la base de clientes de Comcast. Cox Enterprises retuvo aproximadamente 26% de la compañía combinada, liderada por el CEO de Charter, Chris Winfrey. Verizon y AT&T compiten principalmente con fibra óptica (FiOS y AT&T Fiber) en sus respectivos territorios de superposición con Comcast. No se verificó en esta investigación una cifra exacta y actualizada de participación de mercado de banda ancha fija para Comcast frente a Charter-Cox, Verizon o AT&T a la fecha de esta ficha.",
+      "source_name": "Al Jazeera, 'Charter Communications to buy rival Cox for $21.9bn' (16 de mayo de 2025); AJC, 'FCC approves landmark merger between Cox Communications and Charter' (27 de febrero de 2026); Light Reading, 'Charter-Cox deal is a wrap, with Spectrum brand to take over within a year' (agosto de 2026)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Banda ancha inalámbrica fija (fixed wireless access)",
+      "rivals": ["T-Mobile", "Verizon"],
+      "note": "T-Mobile y Verizon ofrecen banda ancha inalámbrica fija como alternativa de bajo costo y sin necesidad de instalación por cable, dirigida principalmente a segmentos de consumidores sensibles al precio. La propia gerencia de Comcast ha descrito la competencia de banda ancha inalámbrica fija como 'bastante consistente' y relativamente estable en comentarios de resultados citados por cobertura secundaria, en contraste con la competencia de fibra, descrita como más intensa y en expansión hacia más del territorio de cobertura de Comcast.",
+      "source_name": "Broadband Breakfast, 'Comcast Down 181,000 Broadband Subs, in Line with Expectations'; cobertura de la llamada de resultados del cuarto trimestre de 2025 de Comcast (comentario del CFO sobre competencia de fibra y banda ancha inalámbrica fija)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Streaming de video (Peacock)",
+      "rivals": ["Netflix", "Disney+", "Max (Warner Bros. Discovery)", "Amazon Prime Video"],
+      "note": "Peacock alcanzó 48 millones de suscriptores pagados en el tercer trimestre de 2026 (+17% interanual) y su segundo trimestre consecutivo de rentabilidad (261 millones de dólares de utilidad EBITDA ajustada), pero sigue siendo considerablemente más pequeño en suscriptores globales que Netflix, Disney+ y Max. No se verificó en esta investigación una comparación cuantitativa directa y actualizada de suscriptores globales o rentabilidad por suscriptor entre Peacock y estos competidores.",
+      "source_name": "Comcast Corporation - comunicado de resultados del tercer trimestre de 2026, 22 de octubre de 2026",
+      "confidence": "media"
+    },
+    {
+      "segment": "Medios de cable y entretenimiento (tras la separación de Versant)",
+      "rivals": ["Versant Media Group (VSNT)", "Paramount Skydance", "Warner Bros. Discovery"],
+      "note": "Versant Media Group, que opera canales como CNBC, USA Network, Golf Channel, E! y SYFY, se separó de Comcast el 2 de enero de 2026 y ahora compite de forma independiente por audiencia y gasto publicitario en el segmento de cable tradicional, un mercado en declive estructural por el cord-cutting. Comcast ya no consolida los resultados de Versant.",
+      "source_name": "BusinessWire, 'Comcast Announces Completion of Separation of Versant Media Group Inc.' (5 de enero de 2026)",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Pérdida sostenida de clientes de banda ancha residencial",
+        "finding": "Comcast perdió aproximadamente 181,000 clientes de banda ancha residencial en el cuarto trimestre de 2025 y 144,000 clientes netos en el tercer trimestre de 2026 (frente a 91,000 en el mismo trimestre de 2025), terminando este último trimestre con 28.343 millones de clientes; los ingresos de banda ancha doméstica cayeron 4.7% interanual en el tercer trimestre de 2026, a 6,241 millones de dólares.",
+        "figure_note": "144,000 clientes netos perdidos en el tercer trimestre de 2026; ingresos de banda ancha doméstica de 6,241 millones de dólares (-4.7% interanual).",
+        "source_document_date": "2026-10-22",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento de líneas inalámbricas y de Peacock como contrapeso parcial",
+        "finding": "Comcast añadió aproximadamente 368,000 líneas inalámbricas domésticas en el tercer trimestre de 2026 (total de 10.6 millones de líneas) y Peacock alcanzó 48 millones de suscriptores pagados (+17% interanual) con ingresos de aproximadamente 1,800 millones de dólares, parcialmente compensando la caída del negocio de banda ancha y video tradicional.",
+        "figure_note": "10.6 millones de líneas inalámbricas totales; 48 millones de suscriptores pagados de Peacock.",
+        "source_document_date": "2026-10-22",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "alta"
+      },
+      {
+        "label": "Ingresos totales reportados en declive, principalmente por desinversiones, no por deterioro operativo subyacente",
+        "finding": "Los ingresos totales reportados de Comcast cayeron 6.1% interanual en el tercer trimestre de 2026, a 29,298 millones de dólares, pero sobre una base pro forma que ajusta por la separación de Versant (enero de 2026) y la venta de las operaciones alemanas de Sky (cerrada el 31 de mayo de 2026), los ingresos fueron prácticamente planos (+0.5%, de 29,151 a 29,298 millones de dólares), según la propia compañía.",
+        "figure_note": "Ingresos reportados de 29,298 millones de dólares (-6.1% interanual); ingresos pro forma +0.5% interanual.",
+        "source_document_date": "2026-10-22",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Charter Communications (combinada con Cox Communications)",
+      "evidence": "Tras el cierre de su fusión con Cox Communications el 20 de agosto de 2026, Charter (bajo la marca Spectrum) se convirtió en el mayor proveedor de cable/banda ancha de Estados Unidos por número de clientes (aproximadamente 37-38 millones, frente a la base de clientes de banda ancha de Comcast, que terminó el tercer trimestre de 2026 con 28.343 millones de clientes residenciales domésticos). La combinación busca generar aproximadamente 500 millones de dólares en sinergias de costos dentro de tres años del cierre del acuerdo, según cobertura de prensa.",
+      "caveat": "La comparación de clientes totales no es directamente equivalente, ya que la cifra de Comcast corresponde solo a clientes de banda ancha residencial doméstica, mientras que la cifra de Charter-Cox combina clientes de cable, banda ancha e inalámbrico en una base más amplia; no se verificó en esta investigación una comparación de participación de mercado medida de forma homogénea entre ambas compañías.",
+      "source_name": "AZFamily.com, 'Cox customers in Arizona to transition to Spectrum after $34.5B merger' (agosto de 2026); Light Reading, 'Charter-Cox deal is a wrap, with Spectrum brand to take over within a year'",
+      "confidence": "media"
+    },
+    {
+      "rival": "T-Mobile y Verizon (banda ancha inalámbrica fija)",
+      "evidence": "T-Mobile y Verizon han construido negocios de banda ancha inalámbrica fija de crecimiento rápido que compiten por clientes sensibles al precio sin necesidad de instalación por cable, contribuyendo a la pérdida sostenida de clientes de banda ancha residencial de Comcast durante varios trimestres consecutivos (181,000 en el cuarto trimestre de 2025, 144,000 en el tercer trimestre de 2026).",
+      "caveat": "No se verificó en esta investigación una cifra exacta de clientes de banda ancha inalámbrica fija de T-Mobile o Verizon en los mercados donde compiten directamente con Comcast, ni qué proporción de las pérdidas de clientes de Comcast es atribuible específicamente a este tipo de competencia frente a la fibra óptica.",
+      "source_name": "Broadband Breakfast, 'Comcast Down 181,000 Broadband Subs, in Line with Expectations'",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Comcast completó, efectivo el 2 de enero de 2026, la separación de la mayoría de sus canales de cable tradicionales (USA Network, CNBC, MSNBC, E!, Syfy, Golf Channel, Oxygen, además de Fandango y Rotten Tomatoes) en una nueva compañía pública independiente, Versant Media Group Inc. (Nasdaq: VSNT), reteniendo NBC, Telemundo, Universal Pictures, Universal Destinations & Experiences y Peacock.",
+      "what_it_means": "La separación refleja una tendencia más amplia en la industria de medios hacia desagregar activos de cable tradicional -en declive estructural por el cord-cutting- de los activos de streaming, estudios y parques temáticos, que las compañías consideran con mejores perspectivas de crecimiento independiente.",
+      "effect_on_company": "Comcast dejó de consolidar los ingresos de los canales transferidos a Versant a partir de enero de 2026, lo que contribuyó a la caída de 6.1% en los ingresos totales reportados en el tercer trimestre de 2026 frente al año anterior, aunque la compañía señaló que los ingresos pro forma (ajustados por esta separación y por la venta de las operaciones alemanas de Sky) fueron prácticamente planos.",
+      "is_prediction": false,
+      "source_name": "BusinessWire, 'Comcast Announces Completion of Separation of Versant Media Group Inc.' (5 de enero de 2026); BusinessWire, 'VERSANT Begins Trading on Nasdaq Today as Independent Company Following Completion of Comcast Spin Off'",
+      "confidence": "alta"
+    },
+    {
+      "change": "El 29 de junio de 2026, Comcast anunció planes para una segunda y mucho mayor separación corporativa: dividir a la compañía en dos entidades públicas independientes mediante un spin-off libre de impuestos de NBCUniversal y Sky (parques temáticos, estudios Universal, NBC, Telemundo, Peacock, Bravo y Sky), dejando a la Comcast remanente como una compañía centrada exclusivamente en conectividad, banda ancha y servicios inalámbricos sobre una red que pasa por más de 65 millones de hogares y negocios.",
+      "what_it_means": "Esta separación profundiza la tendencia de desagregación de activos de medios y conectividad en la industria, similar a decisiones de otras compañías de telecomunicaciones y medios que han optado por separar negocios de contenido de los de infraestructura de red para que cada uno sea valorado de forma independiente por el mercado; Comcast planea retener hasta 19.9% de NBCUniversal por hasta un año tras la separación, monetizándolo de forma fiscalmente eficiente con el tiempo.",
+      "effect_on_company": "A la fecha de esta investigación (diciembre de 2026), la separación seguía pendiente de aprobación final de la junta, opiniones fiscales, aprobaciones regulatorias y arreglos de financiamiento, con finalización esperada hacia mediados de 2027; Comcast ya suspendió su programa de recompra de acciones desde el 1 de julio de 2026 en preparación para que ambas compañías resultantes inicien con balances de grado de inversión sólidos.",
+      "is_prediction": true,
+      "source_name": "Comcast Corporation - comunicado oficial, 29 de junio de 2026, 'Comcast Announces Plans to Separate Media and Technology Businesses Into Two Leading Public Companies': https://www.nbcuniversal.com/article/comcast-announces-plans-separate-media-and-technology-businesses-two-leading-public-companies",
+      "confidence": "alta"
+    },
+    {
+      "change": "La fusión entre Charter Communications y Cox Communications, aprobada por la FCC el 27 de febrero de 2026 y cerrada el 20 de agosto de 2026, creó un operador de cable/banda ancha combinado (bajo la marca Spectrum) más grande que Comcast por número de clientes, con aproximadamente 37-38 millones de clientes en 45 estados.",
+      "what_it_means": "La consolidación entre operadores de cable regionales busca generar economías de escala frente a la competencia de fibra y banda ancha inalámbrica fija, y reduce el número de grandes operadores independientes de cable en Estados Unidos, lo que podría intensificar la presión competitiva sobre Comcast en los mercados donde se superponga con el territorio combinado de Charter-Cox.",
+      "effect_on_company": "No se verificó en esta investigación un efecto cuantificado y específico de la fusión Charter-Cox sobre los resultados de Comcast más allá de la pérdida general y sostenida de clientes de banda ancha que la compañía ya reportaba antes del cierre de esa fusión.",
+      "is_prediction": true,
+      "source_name": "AJC, 'FCC approves landmark merger between Cox Communications and Charter' (27 de febrero de 2026); Light Reading, 'Charter-Cox deal is a wrap, with Spectrum brand to take over within a year' (agosto de 2026)",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si la separación de NBCUniversal/Sky anunciada el 29 de junio de 2026 se completa en los términos y el cronograma esperados (hacia mediados de 2027), y cómo reaccionan los mercados a la valoración independiente de cada una de las dos compañías resultantes.",
+    "El ritmo de pérdida de clientes de banda ancha residencial de Comcast en los próximos trimestres, frente a la competencia de la compañía combinada Charter-Cox (Spectrum) y de la banda ancha inalámbrica fija de T-Mobile y Verizon.",
+    "Si Peacock mantiene su racha reciente de rentabilidad (dos trimestres consecutivos a octubre de 2026) y continúa cerrando la brecha de escala frente a Netflix, Disney+ y Max.",
+    "El desempeño bursátil de Versant Media Group (VSNT) como compañía independiente desde su debut en enero de 2026, como referencia de cómo podría comportarse la futura NBCUniversal tras su propia separación."
+  ]
+}

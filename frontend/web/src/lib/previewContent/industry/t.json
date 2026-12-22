@@ -1,0 +1,94 @@
+{
+  "ticker": "T",
+  "competitors": [
+    {
+      "segment": "Servicio inalámbrico (wireless) postpago y prepago en Estados Unidos",
+      "rivals": ["Verizon Communications", "T-Mobile US"],
+      "note": "AT&T compite con Verizon y T-Mobile en el servicio inalámbrico, el mercado con mayor escala de ingresos de la compañía (segmento Mobility dentro de Communications). T-Mobile ha ganado participación de mercado en suscriptores postpago en años recientes y reportó resultados de banda ancha fija inalámbrica (fixed wireless access, FWA) descritos por la propia compañía como 'líderes de la industria' hacia octubre de 2026, con una meta declarada de 15 millones de clientes de FWA para 2030. Verizon, por su parte, ha reforzado su posición en fibra mediante la adquisición de Frontier Communications, que amplió su cobertura de fibra a más de 30 millones de hogares y negocios. No se verificó en esta investigación una cifra exacta y comparable de participación de mercado inalámbrico total (en por ciento de suscriptores) entre las tres compañías para 2026.",
+      "source_name": "Broadband Breakfast, 'T-Mobile Posts Industry-Leading Fixed Wireless, Postpaid Phone Adds' (2026); FactSet Insight, 'U.S. wireless operators increase focus on fiber' (8 de julio de 2026)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Banda ancha fija residencial y de negocios (fibra, cable, FWA)",
+      "rivals": ["Comcast (Xfinity)", "Charter Communications (Spectrum)", "Verizon (Fios/Frontier)", "T-Mobile (Fixed Wireless)"],
+      "note": "En banda ancha residencial, AT&T Fiber compite tanto con los operadores de cable tradicionales (Comcast, Charter) como con la fibra de Verizon (ampliada tras su adquisición de Frontier) y con el acceso inalámbrico fijo (FWA) de T-Mobile y el propio Verizon, que ofrece una alternativa de menor costo de despliegue para el competidor pero que ataca directamente la propuesta de valor de la fibra de AT&T en mercados donde ambos coexisten. Ookla reportó que las conexiones combinadas de FWA de Verizon, T-Mobile y AT&T superaron los 17 millones hacia el primer trimestre de 2026, con un crecimiento que, según Open Signal, se habría desacelerado en comparación con 2025.",
+      "source_name": "Ookla, 'U.S. Fixed Wireless Access Crosses 17 Million Connections as Adoption Shifts from Rural to Urban' (27 de agosto de 2026); Open Signal, análisis de octubre de 2026 sobre desaceleración de FWA",
+      "confidence": "media"
+    },
+    {
+      "segment": "Servicio inalámbrico en México (segmento Latin America)",
+      "rivals": ["América Móvil (Telcel)", "Telefónica Movistar México"],
+      "note": "El negocio inalámbrico de AT&T en México es considerablemente más pequeño que su operación en Estados Unidos y compite contra América Móvil, el operador dominante del mercado mexicano. AT&T reclasificó este negocio como 'mantenido para la venta' en sus resultados del tercer trimestre de 2026, lo que sugiere una posible salida futura del mercado mexicano. Esta investigación no profundizó en la dinámica competitiva específica del mercado mexicano más allá de confirmar la reclasificación contable del negocio.",
+      "source_name": "AT&T Inc. - comunicado de resultados del tercer trimestre de 2026, 21 de octubre de 2026",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos de servicio en el tercer trimestre de 2026, el mejor en más de cuatro años",
+        "finding": "AT&T reportó ingresos totales de 32,300 millones de dólares en el tercer trimestre de 2026, un incremento de 5.3% interanual frente a 30,700 millones de dólares en el mismo trimestre de 2025, descrito por la propia compañía como su mejor crecimiento de ingresos de servicio consolidado en más de cuatro años, impulsado por fibra, 5G y banda ancha.",
+        "figure_note": "32,300 millones de dólares en ingresos totales del tercer trimestre de 2026, +5.3% interanual.",
+        "source_document_date": "2026-10-21",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "alta"
+      },
+      {
+        "label": "Adiciones récord de internet impulsadas por fibra y acceso inalámbrico fijo",
+        "finding": "AT&T reportó un récord de 769,000 adiciones netas de internet en el tercer trimestre de 2026, compuestas por 442,000 de fibra y 327,000 de acceso inalámbrico fijo (fixed wireless access), superando los 39 millones de ubicaciones pasadas con fibra y proyectando superar los 40 millones hacia el cierre de 2026.",
+        "figure_note": "769,000 adiciones netas de internet en el tercer trimestre de 2026 (442,000 fibra + 327,000 FWA); más de 39 millones de ubicaciones con fibra pasada.",
+        "source_document_date": "2026-10-21",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "T-Mobile US",
+      "evidence": "T-Mobile ha ganado participación de mercado en suscriptores postpago inalámbricos frente a AT&T y Verizon en años recientes, y ha extendido su ofensiva competitiva a la banda ancha residencial a través de acceso inalámbrico fijo (FWA), reportando 558,000 adiciones netas de banda ancha en el cuarto trimestre de 2025 (495,000 de 5G FWA) y resultados de octubre de 2026 descritos como 'líderes de la industria'. Esto representa una amenaza directa al crecimiento de fibra de AT&T en mercados donde FWA ofrece una alternativa de menor costo para el consumidor.",
+      "caveat": "El ritmo de crecimiento de FWA parece haberse desacelerado en 2026 frente a 2025 según análisis de Open Signal, y parte de esa desaceleración podría ser una estrategia deliberada de T-Mobile y Verizon para limitar la demanda y gestionar capacidad de red, no necesariamente una señal de debilidad competitiva permanente.",
+      "source_name": "Broadband Breakfast, 'T-Mobile Posts Industry-Leading Fixed Wireless, Postpaid Phone Adds' (2026); Open Signal, análisis de octubre de 2026",
+      "confidence": "media"
+    },
+    {
+      "rival": "Verizon Communications",
+      "evidence": "Verizon ha reforzado su posición en fibra mediante la adquisición de Frontier Communications, ampliando su cobertura de fibra a más de 30 millones de hogares y negocios, y según FactSet está tratando la fibra como una prioridad competitiva creciente frente al acceso inalámbrico fijo. Esto sitúa a Verizon como el competidor con la cobertura de fibra combinada (propia más Frontier) potencialmente más amplia frente a AT&T en banda ancha residencial.",
+      "caveat": "Esta investigación no verificó una comparación directa y actualizada (2026) de cobertura de fibra total entre AT&T y Verizon tras la integración de Frontier; la cifra de 30 millones de hogares y negocios de Verizon proviene de cobertura secundaria (FactSet), no de un comunicado primario de Verizon verificado directamente en esta investigación.",
+      "source_name": "FactSet Insight, 'U.S. wireless operators increase focus on fiber' (8 de julio de 2026)",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La consolidación de espectro continúa: en julio de 2026, AT&T cerró la adquisición de licencias de espectro de EchoStar por aproximadamente 23,000 millones de dólares en efectivo (espectro de 3.45 GHz de banda media y 600 MHz de banda baja, cobertura nacional en más de 400 mercados), con un acuerdo de red ampliado que permite a EchoStar operar como operador móvil virtual bajo la marca Boost Mobile usando la red de AT&T.",
+      "what_it_means": "El espectro disponible para nuevas adquisiciones es cada vez más escaso, lo que favorece a los operadores establecidos con capital suficiente para pagar primas elevadas por activos de espectro liberados por competidores en dificultades financieras (como EchoStar/Dish), reforzando potencialmente la posición de los tres grandes operadores (AT&T, Verizon, T-Mobile) frente a nuevos entrantes.",
+      "effect_on_company": "La transacción eleva el apalancamiento de AT&T (razón de deuda neta sobre EBITDA ajustado de 2.68 a 3.13 veces en un solo trimestre) a cambio de capacidad y velocidad adicional de red 5G; la compañía guió un retorno a su rango objetivo de apalancamiento de aproximadamente 2.5 veces durante 2029.",
+      "is_prediction": false,
+      "source_name": "AT&T Inc. - comunicado de cierre de la adquisición de espectro de EchoStar, 28 de julio de 2026 (about.att.com/story/2026/echostar-spectrum.html); Bloomberg, 'AT&T to Buy EchoStar Spectrum Licenses for About $23 Billion' (26 de agosto de 2025)",
+      "confidence": "alta"
+    },
+    {
+      "change": "El acceso inalámbrico fijo (fixed wireless access, FWA) de T-Mobile y Verizon ha emergido como una amenaza sustitutiva directa a la expansión de fibra de AT&T en banda ancha residencial, al ofrecer una alternativa de menor costo de despliegue para el competidor en mercados donde la fibra física no está disponible o es más costosa de instalar.",
+      "what_it_means": "Si el FWA continúa ganando adopción, especialmente en mercados urbanos (donde Ookla reporta que la adopción se está desplazando desde zonas rurales), AT&T podría enfrentar presión de precios o de crecimiento de suscriptores en su negocio de fibra, el principal motor de crecimiento declarado de la compañía.",
+      "effect_on_company": "AT&T reportó 327,000 adiciones netas de FWA propias en el tercer trimestre de 2026 dentro de sus adiciones récord de internet, lo que sugiere que la compañía también participa en este segmento en lugar de competir exclusivamente con fibra, aunque no se verificó en esta investigación si esto representa una estrategia defensiva de largo plazo o una oferta complementaria de corto plazo.",
+      "is_prediction": true,
+      "source_name": "Ookla, 'U.S. Fixed Wireless Access Crosses 17 Million Connections as Adoption Shifts from Rural to Urban' (27 de agosto de 2026); AT&T Inc. - comunicado de resultados del tercer trimestre de 2026, 21 de octubre de 2026",
+      "confidence": "media"
+    },
+    {
+      "change": "AT&T continúa simplificando su portafolio de negocios hacia un enfoque de comunicaciones 'pure-play' centrado en Estados Unidos, tras la escisión de WarnerMedia en 2022, la salida completa de DirecTV (participación minoritaria del 30% vendida a TPG Capital en 2021, seguida de la venta de su participación mayoritaria restante del 70% a TPG, acordada en septiembre de 2024 y cerrada en julio de 2025), y la reclasificación del negocio inalámbrico de México como 'mantenido para la venta' en el tercer trimestre de 2026.",
+      "what_it_means": "Esta tendencia de simplificación sugiere que AT&T busca concentrar capital y atención de gestión en su negocio de comunicaciones estadounidense (Mobility y fibra), reduciendo exposición a negocios internacionales o no estratégicos, en línea con la estrategia declarada de la compañía desde 2022.",
+      "effect_on_company": "La reclasificación del negocio mexicano generó un cargo por deterioro no en efectivo que redujo la utilidad por acción diluida GAAP del tercer trimestre de 2026 a 0.13 dólares, frente a 0.65 dólares de utilidad por acción ajustada; una eventual venta completaría la transición de AT&T hacia un negocio enfocado casi en su totalidad en Estados Unidos.",
+      "is_prediction": true,
+      "source_name": "AT&T Inc. - comunicado de resultados del tercer trimestre de 2026, 21 de octubre de 2026",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si la competencia de acceso inalámbrico fijo (FWA) de T-Mobile y Verizon continúa desacelerando o vuelve a acelerarse, y su efecto medible en las adiciones netas de fibra de AT&T en trimestres futuros.",
+    "El desenlace de la clasificación del negocio inalámbrico de México como 'mantenido para la venta': si se concreta una venta, a quién, y en qué términos.",
+    "Si AT&T logra mantener o mejorar su ritmo de crecimiento de ingresos de servicio (5.3% interanual en el tercer trimestre de 2026, el mejor en más de cuatro años) en los trimestres posteriores al cierre de la adquisición de espectro de EchoStar.",
+    "La evolución de la razón de apalancamiento de AT&T (deuda neta sobre EBITDA ajustado) tras el pico guiado de aproximadamente 3.2 veces, y si la compañía cumple su objetivo declarado de regresar a aproximadamente 2.5 veces durante 2029."
+  ]
+}

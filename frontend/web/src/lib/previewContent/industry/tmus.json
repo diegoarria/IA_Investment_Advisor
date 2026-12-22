@@ -1,0 +1,94 @@
+{
+  "ticker": "TMUS",
+  "competitors": [
+    {
+      "segment": "Servicio inalámbrico móvil nacional con red propia",
+      "rivals": ["Verizon Communications", "AT&T"],
+      "note": "Verizon y AT&T son los otros dos operadores con red propia a nivel nacional en Estados Unidos, junto con T-Mobile. T-Mobile mantiene una ventaja de espectro de banda media (2.5GHz, obtenida mediante la fusión con Sprint en 2020) que sustentó su liderazgo temprano en cobertura y velocidad 5G; Verizon y AT&T respondieron gastando en conjunto 68,000 millones de dólares en espectro de banda C en una subasta de la FCC para intentar cerrar esa brecha. En el tercer trimestre de 2026, T-Mobile reportó 274,000 altas netas de cuentas postpago (total de 35.0 millones) y un ARPA postpago de 155.73 dólares (+4% interanual), mientras que estimaciones de terceros (Recon Analytics) señalan una caída generalizada en las altas netas de teléfonos postpago en todo el sector, incluyendo en T-Mobile (aproximadamente 731,000 altas netas de teléfonos postpago, -27% interanual). No se verificó en esta investigación una cifra de participación de mercado total y actualizada (2026) para los tres operadores.",
+      "source_name": "T-Mobile US, Inc. - comunicado de resultados del tercer trimestre de 2026, 28 de octubre de 2026: https://www.t-mobile.com/news/business/t-mobile-q3-2026-earnings ; Light Reading, 'Carriers moved their bad Q3 numbers out of the spotlight': https://lightreading.com/smartphones-devices/carriers-moved-their-bad-q3-numbers-out-of-the-spotlight",
+      "confidence": "media"
+    },
+    {
+      "segment": "Internet residencial de banda ancha (acceso inalámbrico fijo y fibra)",
+      "rivals": ["Comcast", "Charter Communications"],
+      "note": "T-Mobile compite con proveedores de banda ancha por cable en el mercado de internet residencial a través de su negocio de acceso inalámbrico fijo (FWA), que reutiliza la red y el espectro del servicio móvil, y, desde 2025, también mediante empresas conjuntas de fibra óptica (Lumos con EQT, Metronet con KKR, i3 Broadband con Wren House, y un acuerdo anunciado con Oak Hill para GoNetspeed y Greenlight Networks). Comcast y Charter han respondido ofreciendo sus propios servicios de internet móvil mediante acuerdos de red móvil virtual (MVNO), creando una dinámica de competencia bidireccional entre banda ancha fija y servicio móvil. Estimaciones de terceros (Recon Analytics, vía Light Reading) sitúan la base total de clientes FWA de T-Mobile en aproximadamente 9.8 millones hacia el tercer trimestre de 2026, cifra no confirmada directamente por la compañía, que dejó de divulgar esta métrica de forma explícita en sus comunicados de resultados recientes.",
+      "source_name": "Light Reading, 'Why T-Mobile's FWA growth will slow': https://lightreading.com/fixed-wireless-access/why-t-mobile-s-fwa-growth-will-slow ; Broadband Breakfast, 'T-Mobile posts industry-leading fixed wireless, postpaid phone adds': https://broadbandbreakfast.com/t-mobile-posts-industry-leading-fixed-wireless-postpaid-phone-adds.md",
+      "confidence": "media"
+    },
+    {
+      "segment": "Operadores móviles virtuales (MVNOs) y proveedores de bajo costo",
+      "rivals": ["Mint Mobile", "Visible", "Cricket Wireless", "Boost Mobile"],
+      "note": "Los operadores móviles virtuales, que arriendan capacidad de red de los tres grandes operadores (incluyendo algunas marcas propiedad de T-Mobile, Verizon o AT&T, y otras independientes como Boost Mobile), compiten principalmente en el segmento de precio bajo y presionan el ARPA del mercado en general. No se investigó en profundidad en esta ficha la dinámica competitiva específica entre T-Mobile y los MVNOs independientes, ni una cifra de participación de mercado verificada para este segmento.",
+      "source_name": "No se identificó una fuente primaria o secundaria específica y verificada sobre la dinámica competitiva directa entre T-Mobile y los MVNOs independientes en esta investigación.",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos y utilidad en el tercer trimestre de 2026",
+        "finding": "T-Mobile reportó ingresos de 23,580 millones de dólares (+7.4% interanual) y utilidad neta de 3,460 millones de dólares (+27.3%) en el tercer trimestre de 2026, con utilidad por acción ajustada de 3.22 dólares frente a un consenso de analistas de 2.89 dólares, además de elevar su guía para el año completo.",
+        "figure_note": "Ingresos de 23,580 millones de dólares (+7.4%), utilidad neta de 3,460 millones de dólares (+27.3%), EPS ajustado de 3.22 dólares, en el tercer trimestre de 2026.",
+        "source_document_date": "2026-10-28",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "alta"
+      },
+      {
+        "label": "Desaceleración generalizada en altas netas de teléfonos postpago en el sector",
+        "finding": "Estimaciones de terceros (Recon Analytics) señalan que las altas netas de teléfonos postpago de T-Mobile cayeron aproximadamente 27% interanual en el tercer trimestre de 2026 (a cerca de 731,000), con un aumento en la tasa de cancelación (churn) de teléfonos postpago de aproximadamente 0.89% a 0.98%; T-Mobile no divulgó una cifra oficial de churn de teléfonos en su comunicado de resultados. Esta desaceleración parece ser un fenómeno de todo el sector, no exclusivo de T-Mobile, según análisis de Light Reading sobre los resultados del tercer trimestre de los tres grandes operadores.",
+        "figure_note": "Altas netas de teléfonos postpago de T-Mobile de aproximadamente 731,000 en el tercer trimestre de 2026, -27% interanual (estimación de Recon Analytics, no confirmada directamente por la compañía).",
+        "source_document_date": "2026-10-28",
+        "source_accessed_at": "2026-12-22",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Verizon Communications",
+      "evidence": "Verizon ha gastado fuertemente en espectro de banda C para cerrar la brecha de cobertura y velocidad 5G frente a T-Mobile, pero analistas (Bernstein, en un artículo sin fecha exacta verificada en esta investigación) estimaron la utilización de capacidad de red de Verizon en aproximadamente 83% de su capacidad total disponible, frente a aproximadamente 68% en T-Mobile, lo que sugiere que Verizon podría enfrentar restricciones de capacidad de red antes que T-Mobile si la demanda de datos (incluyendo FWA) sigue creciendo. En el tercer trimestre de 2026, T-Mobile reportó más altas netas de FWA que Verizon (159,000 según Broadband Breakfast), aunque esta cifra no fue confirmada directamente por ninguna de las dos compañías en esta investigación.",
+      "caveat": "Las cifras de utilización de capacidad de red y de altas netas de FWA citadas aquí provienen de estimaciones de analistas y de terceros (Bernstein, Recon Analytics, Broadband Breakfast), no de divulgaciones directas y verificadas de las propias compañías.",
+      "source_name": "NextTV, 'Fixed Wireless Access Could Run Out of Capacity by 2027': https://nexttv.com/news/fixed-wireless-access-could-run-out-of-capacity-by-2027 ; Broadband Breakfast, 'T-Mobile posts industry-leading fixed wireless, postpaid phone adds': https://broadbandbreakfast.com/t-mobile-posts-industry-leading-fixed-wireless-postpaid-phone-adds.md",
+      "confidence": "media"
+    },
+    {
+      "rival": "AT&T",
+      "evidence": "AT&T compite con T-Mobile tanto en servicio móvil como, de forma creciente, en banda ancha de fibra óptica propia (a diferencia de T-Mobile, que ha optado por empresas conjuntas minoritarias del 50% con fondos de private equity para su expansión en fibra). En el tercer trimestre de 2026, AT&T reportó altas netas de FWA de 327,000 según Broadband Breakfast, una cifra que, según esa misma fuente, T-Mobile superó, aunque T-Mobile no divulgó su cifra exacta de forma directa ese trimestre.",
+      "caveat": "No se verificó en esta investigación una comparación directa y actualizada de la estrategia de fibra de AT&T (propiedad total) frente a la de T-Mobile (empresas conjuntas minoritarias) en términos de retorno financiero o velocidad de expansión de cobertura.",
+      "source_name": "Broadband Breakfast, 'T-Mobile posts industry-leading fixed wireless, postpaid phone adds': https://broadbandbreakfast.com/t-mobile-posts-industry-leading-fixed-wireless-postpaid-phone-adds.md",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Convergencia entre servicio inalámbrico móvil y banda ancha fija: T-Mobile ha cerrado o anunciado cinco acuerdos de fibra óptica o de espectro/clientes inalámbricos desde 2025 (UScellular, Lumos, Metronet, i3 Broadband y un acuerdo pendiente con Oak Hill para GoNetspeed y Greenlight Networks), mientras que proveedores de cable como Comcast y Charter han respondido ofreciendo servicio móvil mediante acuerdos MVNO.",
+      "what_it_means": "La frontera tradicional entre operadores inalámbricos y proveedores de banda ancha fija se está difuminando, con cada tipo de proveedor entrando al territorio del otro mediante adquisiciones, empresas conjuntas o acuerdos de reventa de red, lo que intensifica la competencia por el gasto total de telecomunicaciones de los hogares estadounidenses.",
+      "effect_on_company": "T-Mobile ha invertido más de 6,200 millones de dólares combinados en sus empresas conjuntas de fibra con EQT, KKR y Wren House (aproximadamente 950, 4,600 y 671 millones de dólares respectivamente, cada una por una participación del 50%), además de 2,800 millones de dólares en efectivo por el negocio inalámbrico de UScellular, expandiendo su huella de banda ancha residencial más allá de su red inalámbrica tradicional.",
+      "is_prediction": false,
+      "source_name": "T-Mobile US, Inc. - Form 10-Q para el tercer trimestre de 2026, presentado ante la SEC: https://www.sec.gov/Archives/edgar/data/0001283699/000128369926000129/tmus-20260930.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Posible agotamiento de capacidad de red 5G en Estados Unidos hacia 2027, según un reporte del Brattle Group encargado por CTIA (la asociación de la industria inalámbrica), con el servicio de acceso inalámbrico fijo (FWA) señalado como el primero en verse afectado dado que consume considerablemente más datos por cliente que el servicio móvil tradicional.",
+      "what_it_means": "El crecimiento del negocio de FWA de los operadores inalámbricos, incluyendo T-Mobile, no es ilimitado sin inversión de capital adicional en capacidad de red (más espectro desplegado o más sitios celulares); funcionarios de T-Mobile han reconocido que el plan de red actual de la compañía contempla entre 7 y 8 millones de clientes de FWA, un límite que podría requerir ajustarse si la demanda sigue creciendo.",
+      "effect_on_company": "T-Mobile ha comenzado a gestionar la congestión de red imponiendo un límite de uso de 1.2 terabytes mensuales a sus clientes de FWA y dejó de divulgar explícitamente sus altas netas de clientes FWA en comunicados de resultados recientes, lo que podría reflejar una desaceleración deliberada del crecimiento de este negocio para proteger la calidad del servicio móvil.",
+      "is_prediction": true,
+      "source_name": "NextTV, 'Fixed Wireless Access Could Run Out of Capacity by 2027' (reporte de Brattle Group encargado por CTIA): https://nexttv.com/news/fixed-wireless-access-could-run-out-of-capacity-by-2027 ; Light Reading, 'Why T-Mobile's FWA growth will slow': https://lightreading.com/fixed-wireless-access/why-t-mobile-s-fwa-growth-will-slow",
+      "confidence": "media"
+    },
+    {
+      "change": "Desaceleración generalizada en las altas netas de teléfonos postpago en todo el sector inalámbrico estadounidense durante el tercer trimestre de 2026, con un aumento en las tasas de cancelación (churn) de clientes, según estimaciones de terceros (Recon Analytics) que no fueron confirmadas directamente por las compañías en sus comunicados oficiales.",
+      "what_it_means": "El mercado de telefonía móvil postpago en Estados Unidos podría estar acercándose a un punto de saturación, donde el crecimiento de nuevos suscriptores es cada vez más difícil de sostener y la competencia se desplaza hacia la retención de clientes existentes (mediante empaquetamiento de servicios y promociones) en lugar de la adquisición de nuevos clientes.",
+      "effect_on_company": "T-Mobile, al igual que sus competidores, experimentó una caída estimada de 27% interanual en sus altas netas de teléfonos postpago en el tercer trimestre de 2026 según Recon Analytics, aunque la compañía compensó esto con crecimiento en ARPA (+4%) y en su negocio de FWA, lo que sugiere una estrategia de monetización por cliente existente más que de pura adquisición de nuevos suscriptores.",
+      "is_prediction": true,
+      "source_name": "Light Reading, 'Carriers moved their bad Q3 numbers out of the spotlight': https://lightreading.com/smartphones-devices/carriers-moved-their-bad-q3-numbers-out-of-the-spotlight",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si T-Mobile retoma la divulgación explícita de sus altas netas de clientes de acceso inalámbrico fijo (FWA) en comunicados de resultados futuros, y si reporta inversión de capital adicional dirigida a ampliar la capacidad de red más allá del límite de 7 a 8 millones de clientes que sus propios funcionarios han señalado.",
+      "Si Verizon y AT&T logran cerrar la brecha de espectro de banda media frente a T-Mobile mediante la activación de su espectro de banda C, y el efecto de esto en el ARPA y la participación de mercado relativa de los tres operadores.",
+    "Cómo evoluciona la estrategia de convergencia móvil-fija de T-Mobile mediante empresas conjuntas minoritarias de fibra (frente al modelo de propiedad total que usan competidores como AT&T), y si estas empresas conjuntas generan el retorno financiero esperado una vez maduren más allá de 2026.",
+    "Si la desaceleración generalizada en altas netas de teléfonos postpago documentada por estimaciones de terceros en el tercer trimestre de 2026 se profundiza o revierte en trimestres posteriores, y si T-Mobile confirma oficialmente cifras de churn de teléfonos postpago en sus propios comunicados."
+  ]
+}
