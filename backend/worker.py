@@ -3564,6 +3564,31 @@ async def job_reconcile_pending_account_deletions():
         logger.error("job_reconcile_pending_account_deletions failed: %s", e)
 
 
+async def job_vault_reconcile():
+    """Every 15 minutes — Nuvos Vault (D.7.2-III): runs every reconcile_*/
+    prune_* in vault_reconciliation_service.reconcile_all(), indexing
+    investment_decisions/investment_graph_events/library_items/
+    user_investment_theses/user_financial_goals into vault_events (the
+    Vault Timeline) and pruning deleted source rows. Each source already
+    isolates its own failures (D.7.2-I fix to reconcile_all — one
+    source's error never stops the others in the same tick), and every
+    write is dedup_key-idempotent, so a near-instant no-op on every tick
+    where nothing changed — almost always, given today's real usage —
+    is the expected steady state, same shape as
+    job_reconcile_pending_account_deletions above."""
+    from app.services.vault_reconciliation_service import reconcile_all
+    try:
+        result = await reconcile_all()
+        active = {k: v for k, v in result.items() if isinstance(v, dict) and (v.get("processed") or v.get("removed"))}
+        if active:
+            logger.info("job_vault_reconcile: %s", active)
+        errored = {k: v for k, v in result.items() if isinstance(v, dict) and "error" in v}
+        if errored:
+            logger.error("job_vault_reconcile: source(s) failed: %s", errored)
+    except Exception as e:
+        logger.error("job_vault_reconcile failed: %s", e)
+
+
 async def job_refresh_macro_calendar():
     """6:00 AM ET daily — refreshes the Watchlist calendar's macro-economic
     events layer (FOMC, CPI, NFP, GDP, PMIs, jobless claims, etc.) from FMP's
@@ -7690,6 +7715,13 @@ async def main():
     # wipe and the final Auth delete — App Review audit 2026-11-14 point 6,
     # see migration 126. Near-instant no-op when nothing is stuck. ─────────
     scheduler.add_job(job_reconcile_pending_account_deletions, "interval", minutes=15)
+
+    # ── Every 15 min: Nuvos Vault reconciliation (D.7.2-III) — indexes
+    # investment_decisions/investment_graph_events/library_items/
+    # user_investment_theses/user_financial_goals into the Vault Timeline
+    # and prunes deleted source rows. Near-instant no-op when nothing
+    # changed, which is almost always. ───────────────────────────────────
+    scheduler.add_job(job_vault_reconcile, "interval", minutes=15)
 
     # ── Daily 6:00am ET: macro-economic events calendar refresh (Watchlist
     # calendar's macro layer) — before market open, no notification. ─────────

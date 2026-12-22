@@ -4997,3 +4997,1328 @@ ALTER TABLE price_alerts ADD CONSTRAINT price_alerts_range_bounds_check
     OR (target_price_high IS NOT NULL AND target_price_high > target_price)
   );
 
+
+-- ===== 121_portfolio_pulse_snapshots.sql =====
+-- Nuvos Pulse — Fase 6B: infraestructura de fotografías históricas
+-- verificables. Captura EXCLUSIVAMENTE lo observado en el momento de
+-- ejecución (Diego, 2026-11: "no quiero reconstruir artificialmente el
+-- cierre mensual") — `period_key` es solo la clave estable del slot de
+-- captura (ej. '2026-12'), nunca una afirmación de que los datos
+-- corresponden a un cierre histórico exacto. `observed_at` es el único
+-- reloj real: siempre server-side (DEFAULT NOW()), nunca aceptado desde
+-- el cliente.
+--
+-- Solo Supabase Local en esta fase — NO aplicar en producción todavía.
+
+CREATE TABLE IF NOT EXISTS portfolio_pulse_snapshots (
+  id                      UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id                 UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  portfolio_id            TEXT NOT NULL,
+
+  snapshot_type           TEXT NOT NULL CHECK (snapshot_type IN ('month_end', 'on_demand', 'backfill')),
+  period_key              TEXT NOT NULL,              -- slot estable (p.ej. '2026-12') -- NUNCA un cierre histórico reclamado
+  observed_at             TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+  base_currency           TEXT NOT NULL,
+  methodology_version     TEXT NOT NULL,
+
+  total_value_verified    NUMERIC,
+  valuation_coverage_pct  NUMERIC,
+  positions               JSONB NOT NULL DEFAULT '[]',
+  sector_exposure         JSONB,
+  geographic_exposure     JSONB,
+  composition             JSONB,
+  sources                 JSONB NOT NULL DEFAULT '[]',
+  verification_state      TEXT NOT NULL CHECK (verification_state IN ('full', 'partial', 'failed')),
+
+  -- ── Versionado: inmutable salvo estas dos banderas de control ──
+  is_current              BOOLEAN NOT NULL DEFAULT true,
+  supersedes              UUID REFERENCES portfolio_pulse_snapshots(id),
+  -- DEFERRABLE INITIALLY DEFERRED: correct_pulse_snapshot() below sets this
+  -- on the OLD row before the NEW row (the one it points to) exists yet —
+  -- both happen inside one function call/transaction, so the FK only needs
+  -- to hold by COMMIT, not after each individual statement.
+  superseded_by           UUID REFERENCES portfolio_pulse_snapshots(id) DEFERRABLE INITIALLY DEFERRED,
+  original_observed_at    TIMESTAMPTZ NOT NULL,
+  correction_reason       TEXT,
+
+  created_at              TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- Idempotencia real: como mucho UNA fila vigente por slot
+-- (usuario + portafolio + tipo de captura + período).
+CREATE UNIQUE INDEX IF NOT EXISTS uq_pulse_snapshot_current_slot
+  ON portfolio_pulse_snapshots (user_id, portfolio_id, snapshot_type, period_key)
+  WHERE is_current;
+
+CREATE INDEX IF NOT EXISTS idx_pulse_snapshot_lookup
+  ON portfolio_pulse_snapshots (user_id, portfolio_id, period_key DESC) WHERE is_current;
+
+ALTER TABLE portfolio_pulse_snapshots ENABLE ROW LEVEL SECURITY;
+
+-- Solo lectura para el propio usuario. Deliberadamente SIN política de
+-- INSERT/UPDATE/DELETE para el rol `authenticated` — con RLS activo y sin
+-- esa política, esas operaciones quedan denegadas por defecto para
+-- cualquier cliente autenticado. Toda escritura real ocurre únicamente
+-- vía el service role del backend (get_supabase()), que ignora RLS.
+CREATE POLICY portfolio_pulse_snapshots_read_own ON portfolio_pulse_snapshots
+  FOR SELECT USING (user_id = auth.uid());
+
+-- ── RPCs atómicas de escritura (invocadas solo desde el backend, nunca
+--    expuestas como endpoint público) ──────────────────────────────────
+
+-- Inserción idempotente: si ya existe una fila vigente para el slot, la
+-- devuelve sin tocarla (nunca duplica, nunca sobrescribe evidencia
+-- previa). La condición WHERE replica exactamente el predicado del
+-- índice parcial, por lo que ON CONFLICT puede usarlo como árbitro.
+CREATE OR REPLACE FUNCTION capture_pulse_snapshot_if_absent(
+  p_user_id UUID,
+  p_portfolio_id TEXT,
+  p_snapshot_type TEXT,
+  p_period_key TEXT,
+  p_payload JSONB
+) RETURNS portfolio_pulse_snapshots
+LANGUAGE plpgsql
+AS $$
+DECLARE
+  result portfolio_pulse_snapshots;
+  new_id UUID := gen_random_uuid();
+  now_ts TIMESTAMPTZ := NOW();
+BEGIN
+  INSERT INTO portfolio_pulse_snapshots (
+    id, user_id, portfolio_id, snapshot_type, period_key, observed_at,
+    base_currency, methodology_version, total_value_verified,
+    valuation_coverage_pct, positions, sector_exposure, geographic_exposure,
+    composition, sources, verification_state, is_current, original_observed_at
+  )
+  VALUES (
+    new_id, p_user_id, p_portfolio_id, p_snapshot_type, p_period_key, now_ts,
+    p_payload->>'base_currency', p_payload->>'methodology_version',
+    (p_payload->>'total_value_verified')::NUMERIC,
+    (p_payload->>'valuation_coverage_pct')::NUMERIC,
+    COALESCE(p_payload->'positions', '[]'::jsonb),
+    p_payload->'sector_exposure', p_payload->'geographic_exposure', p_payload->'composition',
+    COALESCE(p_payload->'sources', '[]'::jsonb),
+    p_payload->>'verification_state',
+    true, now_ts
+  )
+  ON CONFLICT (user_id, portfolio_id, snapshot_type, period_key) WHERE is_current
+  DO NOTHING;
+
+  SELECT * INTO result FROM portfolio_pulse_snapshots
+    WHERE user_id = p_user_id AND portfolio_id = p_portfolio_id
+      AND snapshot_type = p_snapshot_type AND period_key = p_period_key
+      AND is_current
+    LIMIT 1;
+  RETURN result;
+END;
+$$;
+
+-- Corrección: nunca sobrescribe la fila original. Apaga `is_current` en
+-- la vieja, inserta una nueva fila vigente que preserva
+-- `original_observed_at` sin cambios (no se puede falsificar cuándo fue
+-- la primera observación real), y enlaza ambas direcciones. Las dos
+-- operaciones ocurren en la transacción implícita de esta función — un
+-- fallo a mitad de camino revierte todo, nunca deja el slot sin versión
+-- vigente.
+CREATE OR REPLACE FUNCTION correct_pulse_snapshot(
+  p_old_id UUID,
+  p_payload JSONB,
+  p_reason TEXT
+) RETURNS portfolio_pulse_snapshots
+LANGUAGE plpgsql
+AS $$
+DECLARE
+  old_row portfolio_pulse_snapshots;
+  new_row portfolio_pulse_snapshots;
+  new_id UUID := gen_random_uuid();
+  now_ts TIMESTAMPTZ := NOW();
+BEGIN
+  SELECT * INTO old_row FROM portfolio_pulse_snapshots WHERE id = p_old_id AND is_current FOR UPDATE;
+  IF old_row.id IS NULL THEN
+    RAISE EXCEPTION 'no current snapshot with id % to correct', p_old_id;
+  END IF;
+
+  UPDATE portfolio_pulse_snapshots SET is_current = false, superseded_by = new_id WHERE id = p_old_id;
+
+  INSERT INTO portfolio_pulse_snapshots (
+    id, user_id, portfolio_id, snapshot_type, period_key, observed_at,
+    base_currency, methodology_version, total_value_verified,
+    valuation_coverage_pct, positions, sector_exposure, geographic_exposure,
+    composition, sources, verification_state, is_current,
+    supersedes, original_observed_at, correction_reason
+  )
+  VALUES (
+    new_id, old_row.user_id, old_row.portfolio_id, old_row.snapshot_type, old_row.period_key, now_ts,
+    p_payload->>'base_currency', p_payload->>'methodology_version',
+    (p_payload->>'total_value_verified')::NUMERIC,
+    (p_payload->>'valuation_coverage_pct')::NUMERIC,
+    COALESCE(p_payload->'positions', '[]'::jsonb),
+    p_payload->'sector_exposure', p_payload->'geographic_exposure', p_payload->'composition',
+    COALESCE(p_payload->'sources', '[]'::jsonb),
+    p_payload->>'verification_state',
+    true,
+    p_old_id, old_row.original_observed_at, p_reason
+  )
+  RETURNING * INTO new_row;
+
+  RETURN new_row;
+END;
+$$;
+
+
+-- ===== 122_pulse_snapshot_failed_retry_fix.sql =====
+-- Nuvos Pulse — Fase 6C, §1: corrige un bug real encontrado en la propia
+-- auditoría previa a construir el comparador.
+--
+-- Bug: `capture_pulse_snapshot_if_absent` (migración 121) trataba CUALQUIER
+-- fila vigente del slot como "ya capturado, no reintentar" — incluyendo una
+-- fila con verification_state='failed'. Eso significa que un fallo
+-- transitorio de FMP en el primer intento del mes bloqueaba PERMANENTEMENTE
+-- ese slot mensual: ningún reintento posterior, exitoso o no, podía generar
+-- una versión vigente nueva.
+--
+-- Corrección: una fila vigente 'failed' SÍ puede ser reemplazada
+-- automáticamente por un reintento posterior (se conserva como versión NO
+-- vigente para auditoría, nunca se borra ni se sobrescribe). Una fila
+-- vigente 'full' o 'partial' sigue siendo verdaderamente idempotente —
+-- nunca se reemplaza silenciosamente solo porque alguien volvió a llamar a
+-- la captura ("no reemplazar silenciosamente un snapshot parcial válido").
+CREATE OR REPLACE FUNCTION capture_pulse_snapshot_if_absent(
+  p_user_id UUID,
+  p_portfolio_id TEXT,
+  p_snapshot_type TEXT,
+  p_period_key TEXT,
+  p_payload JSONB
+) RETURNS portfolio_pulse_snapshots
+LANGUAGE plpgsql
+AS $$
+DECLARE
+  existing portfolio_pulse_snapshots;
+  new_id UUID := gen_random_uuid();
+  now_ts TIMESTAMPTZ := NOW();
+  result portfolio_pulse_snapshots;
+BEGIN
+  -- FOR UPDATE: si dos reintentos concurrentes encuentran la misma fila
+  -- 'failed' vigente, el segundo espera a que el primero termine (ver
+  -- comentario más abajo sobre la re-evaluación del WHERE tras el bloqueo).
+  SELECT * INTO existing FROM portfolio_pulse_snapshots
+    WHERE user_id = p_user_id AND portfolio_id = p_portfolio_id
+      AND snapshot_type = p_snapshot_type AND period_key = p_period_key
+      AND is_current
+    FOR UPDATE;
+
+  IF existing.id IS NOT NULL AND existing.verification_state <> 'failed' THEN
+    -- Idempotencia real: una observación ya usable (full o partial) nunca
+    -- se reemplaza porque alguien volvió a llamar a la captura.
+    RETURN existing;
+  END IF;
+
+  IF existing.id IS NOT NULL THEN
+    -- existing.verification_state = 'failed' -- se conserva intacta (nunca
+    -- se borra ni se reescribe) pero deja de ser la vigente; un reintento
+    -- puede superarla. Esto NO es una "corrección" de un dato financiero
+    -- válido -- es recuperación tras un fallo, mismo mecanismo de
+    -- versionado, motivo distinto.
+    UPDATE portfolio_pulse_snapshots SET is_current = false, superseded_by = new_id WHERE id = existing.id;
+  END IF;
+
+  INSERT INTO portfolio_pulse_snapshots (
+    id, user_id, portfolio_id, snapshot_type, period_key, observed_at,
+    base_currency, methodology_version, total_value_verified,
+    valuation_coverage_pct, positions, sector_exposure, geographic_exposure,
+    composition, sources, verification_state, is_current,
+    supersedes, original_observed_at, correction_reason
+  )
+  VALUES (
+    new_id, p_user_id, p_portfolio_id, p_snapshot_type, p_period_key, now_ts,
+    p_payload->>'base_currency', p_payload->>'methodology_version',
+    (p_payload->>'total_value_verified')::NUMERIC,
+    (p_payload->>'valuation_coverage_pct')::NUMERIC,
+    COALESCE(p_payload->'positions', '[]'::jsonb),
+    p_payload->'sector_exposure', p_payload->'geographic_exposure', p_payload->'composition',
+    COALESCE(p_payload->'sources', '[]'::jsonb),
+    p_payload->>'verification_state',
+    true,
+    existing.id,
+    COALESCE(existing.original_observed_at, now_ts),
+    CASE WHEN existing.id IS NOT NULL THEN 'reintento automático tras captura fallida' ELSE NULL END
+  )
+  ON CONFLICT (user_id, portfolio_id, snapshot_type, period_key) WHERE is_current
+  DO NOTHING
+  RETURNING * INTO result;
+
+  IF result.id IS NULL THEN
+    -- Perdimos una carrera real contra otra captura concurrente (solo
+    -- posible cuando existing.id era NULL y dos primeros intentos
+    -- corrieron a la vez) -- la fila vigente que ganó es la respuesta
+    -- correcta para ambos llamadores.
+    SELECT * INTO result FROM portfolio_pulse_snapshots
+      WHERE user_id = p_user_id AND portfolio_id = p_portfolio_id
+        AND snapshot_type = p_snapshot_type AND period_key = p_period_key
+        AND is_current
+      LIMIT 1;
+  END IF;
+
+  RETURN result;
+END;
+$$;
+
+
+-- ===== 123_company_qualitative_content.sql =====
+-- Migration 123: company_qualitative_content — Nuvos's own editorial
+-- content explaining HOW a business works, its competitive advantages,
+-- and its specific risks, with sources/dates/confidence attached.
+--
+-- Deliberately independent of company_valuations/diagnostic_snapshot:
+-- those two are overwritten on every financial recompute (the same
+-- is_current-flip-via-INSERT pattern this table reuses below) — nesting
+-- editorial content inside either would mean a routine backfill run
+-- could silently wipe curated text, exactly the class of bug this
+-- session already hit once with diagnostic_snapshot and fixed by
+-- carrying the prior snapshot forward on a numeric-only recompute.
+-- Editorial content has its own lifecycle (draft -> reviewed ->
+-- published, edited by a human/AI-assisted process, not a financial
+-- model) and must survive recomputes untouched regardless.
+--
+-- Stable identifier: this codebase has no company UUID anywhere — every
+-- financial table (company_valuations, company_valuation_reviews) keys
+-- on TEXT ticker alone. This table does the same, honestly, rather than
+-- inventing a new ID system company_valuations doesn't have. If Nuvos
+-- ever needs to survive a ticker rename, that's a future problem shared
+-- with company_valuations, not something to solve only here.
+--
+-- Never stores a buy/sell recommendation — no field is framed as
+-- "accion_sugerida" or similar; moat/risk entries are analytical
+-- (what the advantage/risk IS and what evidence supports it), not
+-- prescriptive (what a reader should DO about it). This mirrors the
+-- platform-wide "Arthur nunca prescribe" rule.
+--
+-- NOT YET APPLIED — prepared for review per Diego's 2026-11-11
+-- directive. Do not run against production until explicitly approved.
+-- Rollback: DROP TABLE company_qualitative_content; DROP FUNCTION
+-- publish_company_qualitative_content(...); — nothing else references
+-- this table yet.
+
+CREATE TABLE IF NOT EXISTS company_qualitative_content (
+  id                      UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  ticker                  TEXT NOT NULL,
+
+  -- Append-only version counter per ticker. A publish never mutates an
+  -- existing row in place (Diego's explicit "proteccion contra
+  -- modificacion accidental del contenido publicado") — it always
+  -- inserts the next version and flips is_current, same atomic pattern
+  -- as set_current_company_valuation. Rollback = re-publishing an old
+  -- version's content as a new version, or (admin-only, rare) manually
+  -- flipping is_current back to a prior row.
+  version                 INTEGER NOT NULL,
+
+  -- 'draft' -> 'reviewed' -> 'published'. Only 'published' rows are
+  -- readable by anon/authenticated roles (see RLS below) — this is the
+  -- backend-enforced half of "no dependas de que el frontend oculte los
+  -- borradores".
+  review_status           TEXT NOT NULL DEFAULT 'draft'
+                             CHECK (review_status IN ('draft', 'reviewed', 'published')),
+
+  -- Plain-language "how does this company make money" — separate from
+  -- moat/risk, new field not present in the two earlier proposal drafts.
+  business_model_summary  TEXT,
+
+  -- Array of competitive-advantage entries. Each element's expected
+  -- shape (enforced at the application layer, not by Postgres — see
+  -- note below):
+  --   { "type": "network_effect|brand|switching_costs|scale|patents|regulatory",
+  --     "explanation": "...",
+  --     "evidence": "...",
+  --     "weakening_factors": "...",
+  --     "source_name": "...",                 -- e.g. "10-K de Alphabet"
+  --     "source_document_date": "YYYY-MM-DD or null",
+  --     "source_accessed_at": "YYYY-MM-DD or null",
+  --     "confidence": "alta|media|baja" }
+  moat                    JSONB NOT NULL DEFAULT '[]'::jsonb,
+
+  -- Array of business-risk entries (never portfolio/user risk). Shape:
+  --   { "category": "competencia|regulacion|rentabilidad|deuda_liquidez|
+  --                   concentracion_clientes|tecnologia_disrupcion|
+  --                   ejecucion_operativa|riesgo_sectorial",
+  --     "fact_type": "hecho|interpretacion|escenario_hipotetico",
+  --     "explanation": "...",
+  --     "evidence": "...",
+  --     "watch_indicator": "...",
+  --     "uncertainty": "...",
+  --     "source_name": "...",
+  --     "source_document_date": "YYYY-MM-DD or null",
+  --     "source_accessed_at": "YYYY-MM-DD or null",
+  --     "confidence": "alta|media|baja" }
+  risks                   JSONB NOT NULL DEFAULT '[]'::jsonb,
+
+  created_at              TIMESTAMPTZ NOT NULL DEFAULT now(),
+  last_updated_at         TIMESTAMPTZ NOT NULL DEFAULT now(),
+  -- Human email, or "ai_draft:<model-id>" when a draft is AI-generated
+  -- and not yet touched by a human — never silently blank.
+  updated_by              TEXT NOT NULL,
+  published_at            TIMESTAMPTZ,
+  published_by            TEXT,
+
+  -- TRUE marks the latest version for this ticker regardless of
+  -- review_status (mirrors company_valuations' is_current semantics
+  -- exactly: "what's live", with visibility separately gated by
+  -- review_status via RLS, not by is_current itself).
+  is_current              BOOLEAN NOT NULL DEFAULT TRUE,
+
+  -- Cheap, real Postgres-level sanity checks. Full JSON-schema
+  -- validation (every required key present, enum values correct per
+  -- entry) is NOT something Postgres enforces natively without an
+  -- extension (e.g. pg_jsonschema, not installed in this project) — that
+  -- validation happens at the application layer (the editorial
+  -- tool/endpoint that writes rows), same division of labor this
+  -- codebase already uses for diagnostic_snapshot's shape. This CHECK
+  -- only guarantees the two fields are genuinely JSON arrays, not
+  -- objects/strings/null, which is the cheapest check that actually
+  -- prevents a malformed write from corrupting the column's basic type.
+  CHECK (jsonb_typeof(moat) = 'array'),
+  CHECK (jsonb_typeof(risks) = 'array'),
+
+  UNIQUE (ticker, version)
+);
+
+-- Exactly one current version per ticker at a time; every prior version
+-- stays in the table as history (append-only, never deleted) — same
+-- proven precedent as idx_company_valuations_current.
+CREATE UNIQUE INDEX IF NOT EXISTS idx_company_qualitative_content_current
+  ON company_qualitative_content (ticker) WHERE is_current;
+
+CREATE INDEX IF NOT EXISTS idx_company_qualitative_content_ticker_version
+  ON company_qualitative_content (ticker, version DESC);
+
+ALTER TABLE company_qualitative_content ENABLE ROW LEVEL SECURITY;
+
+-- Public/guest/free/premium reads: ONLY published, current rows. A
+-- draft or a superseded version is never visible through this policy
+-- regardless of any frontend filtering bug — the backend (Postgres
+-- itself) is the actual enforcement point, per Diego's explicit
+-- instruction.
+CREATE POLICY company_qualitative_content_read_published
+  ON company_qualitative_content
+  FOR SELECT
+  USING (review_status = 'published' AND is_current = TRUE);
+
+-- No INSERT/UPDATE/DELETE policy for anon/authenticated roles at all:
+-- every write (draft creation, review, publish) goes exclusively
+-- through the backend's service_role key, which bypasses RLS entirely —
+-- identical posture to company_valuations and company_valuation_reviews.
+-- This is Nuvos's own editorial content, never user-generated, so there
+-- is no authenticated-user write path to design at all, by design.
+
+-- Atomic "publish a new version as current" — same crash-safety
+-- reasoning as set_current_company_valuation: a plain UPDATE-then-INSERT
+-- from application code has a window where a crash mid-way leaves the
+-- ticker with zero current rows. This function commits both steps
+-- together or neither. Intended caller: the backend's editorial
+-- publish endpoint, after a human has moved review_status to
+-- 'published' — NOT called directly from an AI-drafting job (drafts are
+-- inserted as plain non-current or first-ever rows via ordinary INSERT
+-- with is_current=false until a human publishes them; see PASO 4).
+CREATE OR REPLACE FUNCTION publish_company_qualitative_content(
+  p_ticker TEXT,
+  p_business_model_summary TEXT,
+  p_moat JSONB,
+  p_risks JSONB,
+  p_updated_by TEXT
+) RETURNS company_qualitative_content
+LANGUAGE plpgsql
+AS $$
+DECLARE
+  v_row company_qualitative_content;
+  v_next_version INTEGER;
+BEGIN
+  SELECT COALESCE(MAX(version), 0) + 1 INTO v_next_version
+    FROM company_qualitative_content WHERE ticker = p_ticker;
+
+  UPDATE company_qualitative_content SET is_current = FALSE
+    WHERE ticker = p_ticker AND is_current = TRUE;
+
+  INSERT INTO company_qualitative_content (
+    ticker, version, review_status, business_model_summary, moat, risks,
+    updated_by, published_at, published_by, is_current
+  ) VALUES (
+    p_ticker, v_next_version, 'published', p_business_model_summary, p_moat, p_risks,
+    p_updated_by, now(), p_updated_by, TRUE
+  ) RETURNING * INTO v_row;
+
+  RETURN v_row;
+END;
+$$;
+
+
+-- ===== 124_qualitative_content_execute_hardening.sql =====
+-- Migration 124: defense-in-depth hardening for publish_company_qualitative_content
+-- (migration 123, already applied to production).
+--
+-- CONTEXT: an isolated-environment security audit (2026-11-12) confirmed the
+-- live function is SECURITY INVOKER (prosecdef=false, the safe Postgres
+-- default) and empirically verified that anon/authenticated CANNOT actually
+-- create, modify, or corrupt any row through it today — every write attempt
+-- is blocked by RLS (no INSERT/UPDATE policy exists for those roles), tested
+-- both against a fresh ticker and against an existing published row. This is
+-- NOT a live breach.
+--
+-- However, Postgres grants EXECUTE on every new function to PUBLIC by
+-- default unless explicitly revoked, and the live grants confirm anon and
+-- authenticated do have EXECUTE today. Relying solely on RLS to stop a role
+-- that can already invoke the write path is fragile defense-in-depth: a
+-- future RLS policy change, a FORCE ROW LEVEL SECURITY toggle, or a new
+-- SECURITY DEFINER wrapper around this function could silently reopen the
+-- door. The correct posture is "anon/authenticated should never have been
+-- able to call this at all" — this migration closes that gap directly,
+-- without touching the function's logic or any existing data.
+--
+-- NOT YET APPLIED — prepared for review. Do not run until explicitly
+-- approved, same discipline as every other migration this session.
+
+REVOKE EXECUTE ON FUNCTION publish_company_qualitative_content(
+  TEXT, TEXT, JSONB, JSONB, TEXT
+) FROM PUBLIC, anon, authenticated;
+
+-- service_role already bypasses RLS/grants as the backend's own role; no
+-- explicit GRANT needed for it to keep working exactly as today.
+
+-- Secondary hardening: lock the function's search_path explicitly. Not
+-- exploitable today (SECURITY INVOKER means it already runs with the
+-- CALLER's search_path/privileges, not an elevated one), but locking it
+-- costs nothing and removes any ambiguity if this function is ever changed
+-- to SECURITY DEFINER in the future without someone re-auditing this file.
+ALTER FUNCTION publish_company_qualitative_content(
+  TEXT, TEXT, JSONB, JSONB, TEXT
+) SET search_path = public, pg_temp;
+
+-- Rollback: GRANT EXECUTE ON FUNCTION publish_company_qualitative_content(
+--   TEXT, TEXT, JSONB, JSONB, TEXT
+-- ) TO PUBLIC; ALTER FUNCTION publish_company_qualitative_content(
+--   TEXT, TEXT, JSONB, JSONB, TEXT
+-- ) RESET search_path;
+
+
+-- ===== 125_qualitative_content_safe_draft_default.sql =====
+-- Migration 125 (PROPOSED ONLY — NOT applied anywhere, not authorized for
+-- production in this pass; Diego's authorization for the 2026-11-12
+-- hardening round was explicitly scoped to migration 124 only).
+--
+-- Design-trap fix, not a security fix: company_qualitative_content.is_current
+-- has DEFAULT TRUE. Inserting a new draft row (review_status='draft') for a
+-- ticker that already has a published current version, without explicitly
+-- setting is_current=false, immediately fails with a unique-constraint
+-- violation (23505) against the partial unique index
+-- idx_company_qualitative_content_current (ticker) WHERE is_current — a
+-- loud, safe failure (never silent corruption), but an easy trap for future
+-- application code that forgets to set is_current=FALSE explicitly on a
+-- draft insert.
+--
+-- Isolated-environment testing (2026-11-12, disposable Docker Postgres 15,
+-- replicating Supabase's real default-privilege provisioning for
+-- anon/authenticated/service_role, destroyed after testing, never touched
+-- production) confirmed this change is safe:
+--   - A draft insert with NO explicit is_current, for a ticker that already
+--     has a published current version, now succeeds cleanly at is_current=
+--     FALSE instead of raising 23505.
+--   - publish_company_qualitative_content() is unaffected: it ALWAYS sets
+--     is_current=TRUE explicitly in its own INSERT, regardless of the
+--     column's default — confirmed its behavior is byte-for-byte identical
+--     before and after this change (old current row flips to false, new
+--     version becomes current, full history preserved).
+--   - A forced publish failure (NULL updated_by) still leaves the prior
+--     current version completely untouched, before and after this change.
+--   - Concurrent publish attempts to the same ticker still resolve to
+--     exactly one is_current=TRUE row, before and after this change (the
+--     only failure mode observed is a (ticker, version) duplicate-key error
+--     on simultaneous publishes to the SAME ticker — a "fail loud, never
+--     corrupt" race, same accepted pattern as this session's FMP budget
+--     counter; this migration does not change that behavior either way).
+--   - RLS read visibility (draft/reviewed private, published+current
+--     public) is unaffected, as expected for a column-default-only change.
+--
+-- Rollback: ALTER TABLE company_qualitative_content
+--   ALTER COLUMN is_current SET DEFAULT TRUE;
+
+ALTER TABLE company_qualitative_content
+  ALTER COLUMN is_current SET DEFAULT FALSE;
+
+
+-- ===== 126_pending_account_deletions.sql =====
+-- Migration 126 — PROPOSED ONLY, not applied anywhere by this session, not
+-- authorized for production in this pass. Run manually against local dev
+-- first, then production, same as every other migration in this repo.
+--
+-- Audit 2026-11-14 (App Review prep), point 6: Supabase Auth (GoTrue) and
+-- Postgres are two separate systems, not one ACID transaction — proven for
+-- real against local Supabase in tests/test_delete_account_integration.py.
+-- If DELETE /api/auth/account dies between the atomic delete_user_data RPC
+-- and the final admin.delete_user() call (process crash, deploy restart,
+-- network drop), the user's data is gone but their Auth identity — and
+-- their ability to retry, since logging in now needs a profile row that no
+-- longer exists for a fresh onboarding, but their email is still "taken" —
+-- is stuck in limbo until they themselves hit "Eliminar cuenta" again.
+--
+-- This table is a plain crash marker: written right before the destructive
+-- work starts, so a periodic reconciliation job (worker.py's
+-- job_reconcile_pending_account_deletions, every 15 min) can find any
+-- marker older than a grace window and finish the deletion itself — the
+-- user never has to notice or retry. ON DELETE CASCADE means a normal,
+-- fully-successful deletion removes this row for free (it dies along with
+-- the auth.users row in the very last step), so this table only ever
+-- holds rows for deletions that are either in-flight or stuck.
+CREATE TABLE IF NOT EXISTS pending_account_deletions (
+  user_id      UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
+  requested_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- RLS: service-role only. No end user ever reads or writes this table
+-- directly — it's an internal bookkeeping detail of the deletion endpoint
+-- and the reconciliation job, not state they can observe.
+ALTER TABLE pending_account_deletions ENABLE ROW LEVEL SECURITY;
+
+GRANT ALL ON pending_account_deletions TO service_role;
+
+-- Rollback: DROP TABLE IF EXISTS pending_account_deletions;
+
+
+-- ===== 126_qualitative_content_leadership_industry.sql =====
+-- Migration 126 (PREPARED ONLY — NOT applied anywhere, NOT authorized for
+-- production in this pass). Diego, 2026-11-16: extend
+-- company_qualitative_content (migrations 123/124/125, already live) so
+-- Radar 2.0's Fase 3 ("Conocer a quienes dirigen") and Fase 4 ("Entender
+-- la industria") can eventually read real backend-versioned content
+-- instead of the local-only previewContent/leadership|industry/*.json
+-- fixtures built today.
+--
+-- WHY two nullable columns on the EXISTING table, not two new tables:
+-- leadership/industry content shares every lifecycle property moat/risks
+-- already has — one row per (ticker, version), draft->reviewed->published,
+-- is_current, the same RLS policy, the same publish RPC's crash-safety
+-- (flip old row to not-current and insert the new one atomically). Two new
+-- tables would duplicate all of that machinery for zero real benefit and
+-- would reopen the exact "which table is authoritative for this ticker
+-- right now" question migration 123 already solved once. Per Diego's own
+-- instruction ("Priorizar reutilización y simplicidad. No crear una
+-- nueva arquitectura innecesaria"), this is the simpler, already-proven
+-- path. Both columns are NULLABLE so every existing row (GOOGL v1/v2/v3,
+-- and the older COST/JPM/NVDA/MCD drafts) keeps working unchanged with
+-- leadership/industry simply absent — no backfill, no default value
+-- that could look like real content.
+--
+-- Shape mirrors previewContent/leadership/googl.json and
+-- previewContent/industry/googl.json exactly (read 2026-11-16, the real
+-- local fixtures already built and researched for all 5 pilots):
+--   leadership: { "ceo": {name, role_explanation, since, source_name,
+--                          source_document_date, source_accessed_at, confidence},
+--                 "capital_allocation": {fiscal_year, operating_cash_flow,
+--                          capex, capex_prior_year, fcf_reported_ttm,
+--                          buybacks, buybacks_prior_year, dividends_paid,
+--                          dividends_paid_prior_year, long_term_debt_current,
+--                          long_term_debt_prior, debt_direction,
+--                          acquisition_note, note, source_name,
+--                          source_document_date, source_accessed_at, confidence},
+--                 "decisions": [ {decision, outcome, uncertainty, source_name,
+--                          source_document_date, source_accessed_at, confidence} ],
+--                 "incentive_alignment": { last_confirmed_total_compensation: {...},
+--                          compensation_2025_verified, compensation_2025_note,
+--                          psu_award: {...}, direct_ownership: {...} },
+--                 "watch": ["...", "..."] }
+--   industry:   { "competitors": [ {segment, rivals[], note, source_name, confidence} ],
+--                 "market_growth": { <sector key>: {finding, figure_note,
+--                          source_document_date, source_accessed_at, confidence}, ...,
+--                          "distinction_note" },
+--                 "competitive_strength": [ {rival, evidence, caveat, source_name, confidence} ],
+--                 "industry_shifts": [ {change, what_it_means, effect_on_company,
+--                          is_prediction, source_name, confidence} ],
+--                 "watch": ["...", "..."] }
+--
+-- Every numeric field that's company-specific (capex, buybacks, etc.) and
+-- every CEO/capital-allocation/competitor claim already carries its own
+-- source_name/source_document_date/confidence at the application layer,
+-- same discipline moat/risks already use — this migration does not add
+-- Postgres-level JSON-schema enforcement for the SAME reason migration 123
+-- didn't for moat/risks (no pg_jsonschema extension installed; structural
+-- validation lives in qualitative_content_service.py, see
+-- validate_qualitative_entries's new leadership/industry checks added
+-- alongside this migration).
+--
+-- Rollback: ALTER TABLE company_qualitative_content
+--   DROP COLUMN IF EXISTS leadership, DROP COLUMN IF EXISTS industry;
+-- (Safe — both are nullable additive columns; dropping them loses no
+-- moat/risks/business_model_summary history.)
+
+ALTER TABLE company_qualitative_content
+  ADD COLUMN IF NOT EXISTS leadership JSONB,
+  ADD COLUMN IF NOT EXISTS industry   JSONB;
+
+-- Cheap type-shape guard, same philosophy as the existing moat/risks
+-- CHECKs (jsonb_typeof(moat)='array') — these two are OBJECTS, not
+-- arrays, so the check mirrors that but for 'object', and only applies
+-- when the column is non-null (a draft legitimately created before this
+-- migration, or one that simply doesn't have leadership/industry content
+-- yet, stores NULL here — never an empty object standing in for "no
+-- content", same "null means honestly absent" discipline used
+-- everywhere else in this table).
+ALTER TABLE company_qualitative_content
+  ADD CONSTRAINT company_qualitative_content_leadership_is_object
+    CHECK (leadership IS NULL OR jsonb_typeof(leadership) = 'object'),
+  ADD CONSTRAINT company_qualitative_content_industry_is_object
+    CHECK (industry IS NULL OR jsonb_typeof(industry) = 'object');
+
+-- No RLS change needed — the existing policy (review_status='published'
+-- AND is_current=TRUE) already governs the whole row, these two columns
+-- included, automatically. No change to publish_company_qualitative_content()
+-- either in THIS migration (see note below) — see the follow-up function
+-- replacement that adds the two new parameters, kept as its own
+-- CREATE OR REPLACE so this migration's column-add stays a pure additive
+-- step that could be applied alone if leadership/industry parameters
+-- aren't ready yet.
+
+-- publish_company_qualitative_content(): extended with 2 new REQUIRED
+-- JSONB parameters (p_leadership, p_industry — no DEFAULT). Diego,
+-- 2026-11-16, real dry-run finding: giving these two DEFAULT NULL made
+-- the 7-param function callable with only 5 arguments too, so Postgres
+-- could no longer tell a bare 5-argument call apart from the original
+-- 5-param function — "function ... is not unique". Dropping the DEFAULT
+-- removes that overlap: a 5-argument call can now only match the
+-- original 5-param function (unchanged, untouched by this migration),
+-- while a 7-argument call only matches this one. This is NOT a NOT NULL
+-- constraint on the parameter — a caller can still legitimately pass a
+-- literal NULL for p_leadership/p_industry, it just can no longer OMIT
+-- them from the call. qualitative_content_service.py::publish_version()
+-- already always passes both keys explicitly (even as None when there's
+-- no real content yet), so the real app code path is unaffected.
+CREATE OR REPLACE FUNCTION publish_company_qualitative_content(
+  p_ticker TEXT,
+  p_business_model_summary TEXT,
+  p_moat JSONB,
+  p_risks JSONB,
+  p_updated_by TEXT,
+  p_leadership JSONB,
+  p_industry JSONB
+) RETURNS company_qualitative_content
+LANGUAGE plpgsql
+AS $$
+DECLARE
+  v_row company_qualitative_content;
+  v_next_version INTEGER;
+BEGIN
+  SELECT COALESCE(MAX(version), 0) + 1 INTO v_next_version
+    FROM company_qualitative_content WHERE ticker = p_ticker;
+
+  UPDATE company_qualitative_content SET is_current = FALSE
+    WHERE ticker = p_ticker AND is_current = TRUE;
+
+  INSERT INTO company_qualitative_content (
+    ticker, version, review_status, business_model_summary, moat, risks,
+    leadership, industry, updated_by, published_at, published_by, is_current
+  ) VALUES (
+    p_ticker, v_next_version, 'published', p_business_model_summary, p_moat, p_risks,
+    p_leadership, p_industry, p_updated_by, now(), p_updated_by, TRUE
+  ) RETURNING * INTO v_row;
+
+  RETURN v_row;
+END;
+$$;
+
+-- Migration 124's hardening (REVOKE EXECUTE FROM PUBIC/anon/authenticated,
+-- locked search_path) applies to the NEW function signature automatically
+-- in Postgres only if re-stated, since CREATE OR REPLACE on a function
+-- with added DEFAULT parameters is still technically a new overload
+-- resolution target for the grant system in some Postgres versions — redo
+-- both grants explicitly here so this migration can never accidentally
+-- reopen the PUBLIC-execute gap migration 124 closed.
+REVOKE EXECUTE ON FUNCTION publish_company_qualitative_content(
+  TEXT, TEXT, JSONB, JSONB, TEXT, JSONB, JSONB
+) FROM PUBLIC, anon, authenticated;
+
+ALTER FUNCTION publish_company_qualitative_content(
+  TEXT, TEXT, JSONB, JSONB, TEXT, JSONB, JSONB
+) SET search_path = public, pg_temp;
+
+
+-- ===== 127_user_radar_theses.sql =====
+-- Nuvos Radar 2.0 — Fase 7 "Mi tesis": persistencia privada real.
+-- Diego, 2026-11-17: "una tesis actual por usuario y empresa, con
+-- posibilidad de edición" — MVP deliberadamente sin historial de
+-- versiones (a diferencia de portfolio_pulse_snapshots o
+-- company_qualitative_content, que sí versionan). `answers` es JSONB
+-- libre que espeja exactamente el shape real de ConstruirTesisPreview.tsx
+-- (ThesisAnswers: q1..q6, q5Own) — nunca reinterpretado ni enriquecido
+-- por IA, solo lo que el usuario eligió/escribió.
+--
+-- Mismo patrón RLS ya probado en watchlist (ver backend/app/api/routes/
+-- watchlist.py): toda escritura real ocurre vía el service role del
+-- backend (get_supabase()), con user_id SIEMPRE derivado del token
+-- verificado (get_current_user_id) — nunca aceptado del cliente. La
+-- política RLS "FOR ALL USING (auth.uid() = user_id)" es una segunda
+-- capa de defensa (relevante si esta tabla se consultara alguna vez con
+-- la clave anon/authenticated en vez de service_role), no el único
+-- mecanismo de autorización.
+--
+-- SOLO preparación — NO aplicar en Supabase real sin autorización
+-- explícita de Diego (igual que la migración 126 y sus 2 rondas de
+-- dry-run antes de aplicarse).
+
+CREATE TABLE IF NOT EXISTS user_radar_theses (
+  id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id         UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  ticker          TEXT NOT NULL,
+  answers         JSONB NOT NULL,
+  schema_version  INTEGER NOT NULL DEFAULT 1,
+  created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (user_id, ticker)
+);
+
+CREATE INDEX IF NOT EXISTS idx_user_radar_theses_user ON user_radar_theses(user_id);
+
+ALTER TABLE user_radar_theses ENABLE ROW LEVEL SECURITY;
+
+-- Mismo patrón que watchlist: una sola política cubre las 4 operaciones,
+-- siempre acotada a la fila propia. El backend real escribe vía
+-- service_role (que ignora RLS); esta política es la barrera si algo
+-- alguna vez consulta la tabla con una clave anon/authenticated.
+CREATE POLICY "Users manage own radar thesis" ON user_radar_theses
+  FOR ALL USING (auth.uid() = user_id);
+
+
+-- ===== 128_qualitative_content_summary_fields.sql =====
+-- Migration 128 (PREPARED ONLY — NOT applied to production in this pass,
+-- per Diego's explicit scope for this step: "resuelve el esquema... No
+-- migres todavía los JSON, no publiques empresas, no ejecutes cambios en
+-- producción ni hagas deploy").
+--
+-- CONTEXT: the local dev fixtures at frontend/web/src/lib/previewContent/
+-- (*.json, 80 tickers researched for the Radar 7-phase journey) carry 7
+-- fields that company_qualitative_content (migrations 123/124/125/126)
+-- has no column for:
+--   sells_summary, sells_summary_en          -- "qué vende" plain-language
+--   customers_summary, customers_summary_en  -- "quiénes son sus clientes"
+--   moat_summary, moat_summary_en            -- plain-language moat recap
+--     (separate from the existing `moat` JSONB array of structured
+--     advantage entries — this is the short prose summary a reader sees
+--     first, same relationship business_model_summary already has to
+--     nothing else on this table)
+--   business_model_summary_en                -- English translation of the
+--     one summary field that DOES already have a Spanish column
+--     (business_model_summary, migration 123) but never got an _en twin
+--
+-- Only 10 of the 80 tickers are published today; this migration does not
+-- change that — it only makes room for the other 70 to eventually carry
+-- the same level of editorial detail the dev preview already has,
+-- including English, once content is actually synced (separate,
+-- not-yet-authorized step) and reviewed/published per ticker as usual.
+--
+-- WHY 7 plain nullable TEXT columns, not a JSONB blob: every other
+-- "plain-language prose" field on this table (business_model_summary) is
+-- already its own TEXT column, not nested in a JSONB structure — these 7
+-- are the same kind of content (free-form prose, one value per ticker
+-- version, no sub-structure to query by), so the simplest consistent
+-- choice is to match that existing convention exactly rather than invent
+-- a second shape for the same kind of data. TEXT (not VARCHAR(n)): same
+-- type already used for business_model_summary, and real content varies
+-- widely in length (business_model_summary_en runs up to ~6,200 chars for
+-- at least one ticker in the 80-fixture set) — a length cap here would be
+-- an arbitrary new constraint this table has never had.
+--
+-- Safety: every new column is NULLABLE with NO default value. In
+-- Postgres, adding a nullable column with no default (or a constant
+-- non-volatile default, which this migration doesn't even use) is a
+-- metadata-only change — it does not rewrite a single existing row or
+-- touch any existing data. The 10 currently-published rows (and every
+-- draft/superseded version beneath them) come out of this migration
+-- byte-for-byte identical except for the 7 new columns reading NULL,
+-- exactly like `leadership`/`industry` did for every pre-migration-126 row.
+--
+-- Deliberately NOT part of this migration (separate, later, explicitly
+-- authorized steps): no change to publish_company_qualitative_content()
+-- or create_draft()/mark_reviewed()/publish_version() in
+-- qualitative_content_service.py to read/write these 7 columns, no RLS
+-- change (none needed — the existing
+-- company_qualitative_content_read_published policy already covers the
+-- whole row, these columns included, automatically, same reasoning
+-- migration 126 used for leadership/industry), and no backfill of any
+-- ticker's content.
+--
+-- Rollback: ALTER TABLE company_qualitative_content
+--   DROP COLUMN IF EXISTS business_model_summary_en,
+--   DROP COLUMN IF EXISTS sells_summary,
+--   DROP COLUMN IF EXISTS sells_summary_en,
+--   DROP COLUMN IF EXISTS customers_summary,
+--   DROP COLUMN IF EXISTS customers_summary_en,
+--   DROP COLUMN IF EXISTS moat_summary,
+--   DROP COLUMN IF EXISTS moat_summary_en;
+-- (Safe — all 7 are nullable additive columns; dropping them loses no
+-- business_model_summary/moat/risks/leadership/industry history.)
+
+ALTER TABLE company_qualitative_content
+  ADD COLUMN IF NOT EXISTS business_model_summary_en TEXT,
+  ADD COLUMN IF NOT EXISTS sells_summary              TEXT,
+  ADD COLUMN IF NOT EXISTS sells_summary_en           TEXT,
+  ADD COLUMN IF NOT EXISTS customers_summary          TEXT,
+  ADD COLUMN IF NOT EXISTS customers_summary_en       TEXT,
+  ADD COLUMN IF NOT EXISTS moat_summary               TEXT,
+  ADD COLUMN IF NOT EXISTS moat_summary_en            TEXT;
+
+
+-- ===== 129_qualitative_content_publish_rpc_summary_fields.sql =====
+-- Migration 129 (PREPARED ONLY — NOT applied anywhere, NOT authorized for
+-- production in this pass; same posture as migration 128). Diego,
+-- 2026-11-29/30, "Etapa A" of extending Nuvos Radar to the ~80-ticker
+-- catalog: migration 128 added 7 nullable TEXT columns
+-- (business_model_summary_en, sells_summary[_en], customers_summary[_en],
+-- moat_summary[_en]) to company_qualitative_content, but
+-- publish_company_qualitative_content() (last replaced in migration 126)
+-- never learned to accept or persist them — publishing a draft that HAS
+-- these 7 fields would silently publish a row with them NULL, exactly the
+-- kind of silent-data-loss bug this table's whole design (migrations
+-- 123-126) has been careful to avoid elsewhere.
+--
+-- WHY no DEFAULT on the 7 new parameters (same reasoning migration 126
+-- used for p_leadership/p_industry): giving them a DEFAULT NULL would let
+-- this 14-argument function also be called with only 7 arguments, which
+-- Postgres could then no longer tell apart from the EXISTING 7-param
+-- overload (migration 126's version) — "function ... is not unique".
+-- Dropping the DEFAULT keeps every existing call signature (5-arg
+-- original, 7-arg migration-126 version) resolving to exactly the
+-- function it always did, untouched by this migration, while only a
+-- genuine 14-argument call reaches this new overload.
+-- qualitative_content_service.py::publish_version() already always passes
+-- all 14 keys explicitly (even as None for a row from before these columns
+-- existed), so the real app code path is unaffected either way.
+--
+-- Safety for the 10 already-published tickers: this migration does not
+-- touch any existing row. It only adds a new function overload; the
+-- 5-param and 7-param overloads from migrations 123/126 remain exactly as
+-- they were, byte for byte, still callable by anything that still calls
+-- them with those arities. No currently-published row is rewritten by
+-- this migration — publishing again later (whenever that happens) is a
+-- separate, explicit, later action.
+--
+-- Rollback:
+--   DROP FUNCTION IF EXISTS publish_company_qualitative_content(
+--     TEXT, TEXT, JSONB, JSONB, TEXT, JSONB, JSONB, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT);
+-- (Safe — drops only this new 14-param overload; the 5-param and 7-param
+-- overloads used by every row published before this migration are
+-- untouched.)
+
+CREATE OR REPLACE FUNCTION publish_company_qualitative_content(
+  p_ticker TEXT,
+  p_business_model_summary TEXT,
+  p_moat JSONB,
+  p_risks JSONB,
+  p_updated_by TEXT,
+  p_leadership JSONB,
+  p_industry JSONB,
+  p_business_model_summary_en TEXT,
+  p_sells_summary TEXT,
+  p_sells_summary_en TEXT,
+  p_customers_summary TEXT,
+  p_customers_summary_en TEXT,
+  p_moat_summary TEXT,
+  p_moat_summary_en TEXT
+) RETURNS company_qualitative_content
+LANGUAGE plpgsql
+AS $$
+DECLARE
+  v_row company_qualitative_content;
+  v_next_version INTEGER;
+BEGIN
+  SELECT COALESCE(MAX(version), 0) + 1 INTO v_next_version
+    FROM company_qualitative_content WHERE ticker = p_ticker;
+
+  UPDATE company_qualitative_content SET is_current = FALSE
+    WHERE ticker = p_ticker AND is_current = TRUE;
+
+  INSERT INTO company_qualitative_content (
+    ticker, version, review_status, business_model_summary, moat, risks,
+    leadership, industry, updated_by, published_at, published_by, is_current,
+    business_model_summary_en, sells_summary, sells_summary_en,
+    customers_summary, customers_summary_en, moat_summary, moat_summary_en
+  ) VALUES (
+    p_ticker, v_next_version, 'published', p_business_model_summary, p_moat, p_risks,
+    p_leadership, p_industry, p_updated_by, now(), p_updated_by, TRUE,
+    p_business_model_summary_en, p_sells_summary, p_sells_summary_en,
+    p_customers_summary, p_customers_summary_en, p_moat_summary, p_moat_summary_en
+  ) RETURNING * INTO v_row;
+
+  RETURN v_row;
+END;
+$$;
+
+-- Migration 124's hardening (REVOKE EXECUTE FROM PUBLIC/anon/authenticated,
+-- locked search_path) — redo explicitly for this new 14-param overload,
+-- same reasoning migration 126 used: CREATE OR REPLACE introducing a new
+-- overload is a new grant-resolution target, not something the original
+-- REVOKE/ALTER automatically covers.
+REVOKE EXECUTE ON FUNCTION publish_company_qualitative_content(
+  TEXT, TEXT, JSONB, JSONB, TEXT, JSONB, JSONB, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT
+) FROM PUBLIC, anon, authenticated;
+
+ALTER FUNCTION publish_company_qualitative_content(
+  TEXT, TEXT, JSONB, JSONB, TEXT, JSONB, JSONB, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT
+) SET search_path = public, pg_temp;
+
+
+-- ===== 130_company_valuations_sotp_estimate.sql =====
+-- Migration 130: company_valuations.sotp_estimate
+--
+-- Adds a column to persist the complementary Sum-of-the-Parts (SOTP)
+-- conglomerate valuation (app/services/valuation/sotp_engine.py) alongside
+-- the existing GQV/residual-income fields on the SAME row. Purely
+-- additive, nullable, no default — mirrors the discipline of migration
+-- 128 (company_qualitative_content's 7 summary fields).
+--
+-- `sotp_estimate` NEVER replaces `intrinsic_value_usd`/`assumptions`/
+-- `validation_status` — those keep coming from whichever engine
+-- (fundamental_analysis_service.py's routing) normally computes them.
+-- This column is additive context only, written exclusively by
+-- sotp_engine.persist_sotp_estimate(), which updates ONLY this column.
+--
+-- NOT APPLIED to production as part of this change — file only, pending
+-- Diego's explicit go-ahead to run it.
+
+ALTER TABLE company_valuations
+  ADD COLUMN IF NOT EXISTS sotp_estimate JSONB;
+
+
+-- ===== 131_user_annual_returns.sql =====
+-- Perfil — Rendimientos anuales del usuario.
+-- Diego, 2026-12-15: dentro de "Perfil", el usuario puede registrar el
+-- rendimiento (%) de CADA año en el que ha invertido, incluyendo años
+-- pasados (p.ej. si empezó en 2012, puede cargar 2012..hoy), y la app
+-- calcula el rendimiento anual promedio sobre ese período.
+--
+-- Una fila por (user_id, year) — el usuario edita/reemplaza el valor de
+-- un año ya cargado en vez de acumular duplicados. return_pct es un
+-- NUMERIC (no float) para evitar el típico error de redondeo binario en
+-- un valor que el usuario ve y edita tal cual lo tecleó.
+--
+-- Aplicada a producción, 2026-12-15.
+--
+-- Mismo patrón RLS ya usado en user_radar_theses (migración 127): toda
+-- escritura real ocurre vía el service role del backend
+-- (get_fresh_supabase(), con el token del request — ver
+-- app/services/annual_returns_service.py), con user_id SIEMPRE derivado
+-- del token verificado (get_current_user_id), nunca aceptado del
+-- cliente. La política RLS es la segunda capa de defensa.
+
+CREATE TABLE IF NOT EXISTS user_annual_returns (
+  id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id     UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  year        INTEGER NOT NULL,
+  return_pct  NUMERIC(8,3) NOT NULL,
+  note        TEXT,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (user_id, year)
+);
+
+CREATE INDEX IF NOT EXISTS idx_user_annual_returns_user ON user_annual_returns(user_id);
+
+ALTER TABLE user_annual_returns ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Users manage own annual returns" ON user_annual_returns
+  FOR ALL USING (auth.uid() = user_id);
+
+
+-- ===== 132_library_entity_refs.sql =====
+-- Migration 132: library_items.entity_refs — Nuvos Vault, Fase 1
+--
+-- Purely additive. Adds one nullable-with-default JSONB column to the
+-- existing library_items table (migration 027) so a saved item can
+-- reference more than one ticker (e.g. a future ETF/company comparison),
+-- without touching the existing single `ticker` column that every current
+-- row and every current reader (library.py, the mobile note screen)
+-- already depends on.
+--
+-- Shape enforced at the application layer (app/api/routes/library.py):
+--   entity_refs: [{"type": "ticker", "value": "AAPL"}, ...]
+-- `type` is deliberately a single value today ("ticker" — Nuvos already
+-- treats equities and ETFs as the same kind of ticker everywhere else in
+-- the schema, e.g. investment_graph_events.ticker; no reason to invent a
+-- distinction here). Left as TEXT so the set can widen later (the same
+-- additive-CHECK pattern migration 116 used) without a destructive change.
+--
+-- No existing row changes shape: DEFAULT '[]' backfills every row that
+-- predates this migration to an empty list, which is a no-op for readers
+-- that don't yet know this column exists.
+--
+-- Rollback: `ALTER TABLE library_items DROP COLUMN entity_refs;` — safe,
+-- since nothing written here is referenced by any other table yet.
+
+ALTER TABLE library_items
+  ADD COLUMN IF NOT EXISTS entity_refs JSONB NOT NULL DEFAULT '[]'::jsonb;
+
+COMMENT ON COLUMN library_items.entity_refs IS
+  'Array of {"type":"ticker","value":"<TICKER>"} — additional entity associations beyond the primary `ticker` column. Validated in app/api/routes/library.py, not by a DB constraint (kept widenable without a migration).';
+
+
+-- ===== 133_vault_links.sql =====
+-- Migration 133: vault_links — Nuvos Financial Intelligence Graph, Fase 1
+--
+-- Deliberately NOT a generic graph-edge table. Fase 0's architecture
+-- review (docs/NUVOS_FINANCIAL_INTELLIGENCE_GRAPH_FASE0.md) found that
+-- most relations Nuvos needs (position<->thesis, thesis<->graph events)
+-- already resolve for free by shared ticker — investment_graph_events,
+-- user_investment_theses and library_items all key off (user_id, ticker)
+-- already. A relations table only earns its keep for the cases a shared
+-- ticker can't express. Of the three approved in this Fase 1 (thesis
+-- version, financial goal, multi-ticker comparison), only the first two
+-- have real content to point at today:
+--   - user_investment_theses has real rows with a real UUID per version.
+--   - user_financial_goals has real rows with a real UUID.
+--   - A "multi-company/multi-ETF comparison" item does not exist yet —
+--     ETF Intelligence has no persistence at all (Fase 0 §2.5) and no
+--     library_items content type represents a comparison today. Adding
+--     a to_type value for it now would be exactly the kind of
+--     structure-with-no-functional-path this project's quality bar
+--     rejects. DEFERRED to whichever phase first builds comparison
+--     persistence — adding a CHECK value then is the same one-line
+--     additive pattern migration 116 used, not a new migration shape.
+--
+-- Ownership integrity for from_item_id/to_ref is enforced in
+-- app/services/vault_links_service.py (a cross-table ownership check
+-- can't be expressed in a CHECK constraint), not just by RLS — RLS alone
+-- would let a user link their own library_item to a to_ref UUID that
+-- happens to belong to someone else's thesis/goal row, since to_ref is
+-- just a TEXT value with no FK (it has to be TEXT because it can point at
+-- two different tables depending on to_type).
+
+CREATE TABLE IF NOT EXISTS vault_links (
+  id           UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id      UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  from_item_id UUID NOT NULL REFERENCES library_items(id) ON DELETE CASCADE,
+  to_type      TEXT NOT NULL CHECK (to_type IN ('thesis_version', 'goal')),
+  to_ref       TEXT NOT NULL,  -- user_investment_theses.id or user_financial_goals.id, as text
+  created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (from_item_id, to_type, to_ref)
+);
+
+CREATE INDEX IF NOT EXISTS idx_vault_links_user_from ON vault_links (user_id, from_item_id);
+CREATE INDEX IF NOT EXISTS idx_vault_links_user_to   ON vault_links (user_id, to_type, to_ref);
+
+ALTER TABLE vault_links ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS vault_links_self ON vault_links;
+CREATE POLICY vault_links_self ON vault_links
+  FOR ALL USING (user_id = auth.uid()) WITH CHECK (user_id = auth.uid());
+
+COMMENT ON TABLE vault_links IS
+  'Narrow-scope relations for Nuvos Vault: library_item -> thesis_version | goal. Multi-ticker comparison links deferred until comparison content exists (see Fase 0 doc). Ownership across from_item_id/to_ref is enforced in vault_links_service.py, not by a DB constraint.';
+
+
+-- ===== 134_llm_usage_retrieval_meta.sql =====
+-- Migration 134: llm_usage_log.retrieval_meta — Nuvos Financial
+-- Intelligence Graph, Fase 4B (Arthur Contextual Intelligence)
+--
+-- Prepared per Diego's Fase 4B authorization (2026-12-18): a nullable,
+-- additive JSONB column — never applied to remote Supabase from this
+-- environment; staged here for whoever runs migrations against the real
+-- project. No existing row is touched (DEFAULT NULL, no backfill).
+--
+-- Purpose: diagnostics for the NEW contextual-retrieval engine
+-- (app/services/contextual_retrieval_service.py) — NOT a second cost/
+-- budget system. The $ cost of any extra tokens the retrieved context
+-- adds to a chat turn is already captured by this same table's existing
+-- columns (input_tokens/cache_*_tokens/cost_usd) on the SAME row, because
+-- it's part of the same Claude `system` the turn already sends — see
+-- docs/NUVOS_FINANCIAL_INTELLIGENCE_GRAPH_FASE4A.md §6. This column only
+-- answers "what did the retrieval engine do for this turn", never "what
+-- did it cost" (that's already answered by cost_usd on the same row).
+--
+-- Content is diagnostic only, deliberately bounded and never the
+-- retrieved content itself:
+--   {
+--     "categories_queried": ["thesis_vigente:AAPL", "notas_guardadas:AAPL"],
+--     "items_returned": {"thesis_vigente": 1, "notas_guardadas": 2},
+--     "estimated_tokens": 410,
+--     "truncated": false,
+--     "latency_ms": 182.4,
+--     "errors": []
+--   }
+-- Never: thesis text, note bodies, conversation content, or any other
+-- field that isn't one of the five diagnostic keys above — enforced in
+-- code by ContextualRetrievalResult.to_diagnostics() (see
+-- contextual_retrieval_service.py), which is the ONLY place this column's
+-- value is ever constructed.
+--
+-- Written only on the row for a turn where the retrieval engine actually
+-- ran (Fase 4C's job — this engine is not wired into chat.py yet, Fase
+-- 4B is deliberately isolated). Every other endpoint's row keeps
+-- retrieval_meta = NULL, as it does today implicitly (the column doesn't
+-- exist yet for them either).
+
+ALTER TABLE llm_usage_log
+  ADD COLUMN IF NOT EXISTS retrieval_meta JSONB;
+
+COMMENT ON COLUMN llm_usage_log.retrieval_meta IS
+  'Fase 4B (Financial Intelligence Graph) — diagnostic-only metadata from app.services.contextual_retrieval_service for this turn: categories_queried, items_returned, estimated_tokens, truncated, latency_ms, errors. Never conversation/thesis/document content. NULL for every row that did not go through contextual retrieval (all rows, until Fase 4C wires it in).';
+
+
+-- ===== 135_vault_events.sql =====
+-- Migration 135: vault_events — Nuvos Vault redesign, Fase A (Data Foundation)
+--
+-- A generic ACTIVITY INDEX, not a new source of truth. Every event here
+-- points back at a row that already exists somewhere else (library_items,
+-- vault_links, user_investment_theses, investment_decisions,
+-- user_financial_goals, chat_history, investment_graph_events, ...) via
+-- entity_type/entity_id — this table never copies the original content,
+-- only enough to render a Timeline row without a join (title/description/
+-- ticker/metadata).
+--
+-- Deliberately NOT an extension of investment_graph_events (migration
+-- 042): that table is ticker-centric (its "entity" is always a ticker)
+-- and already has 4 production consumers (Bitácora in Mi Perfil, Wrapped,
+-- Monthly Report, compute_metrics) with a fixed semantics. Adding a
+-- generic entity_type/entity_id to it would risk those consumers for no
+-- benefit — vault_events can read investment_graph_events as one of its
+-- sources instead, the same way it reads any other source table.
+--
+-- Ownership: as with vault_links and library_items, RLS below is defense
+-- in depth / documentation only — the backend always connects via
+-- service_role (app/core/database.py get_supabase()), which bypasses RLS
+-- entirely. The real ownership guarantee is `.eq("user_id", user_id)` in
+-- every query in app/services/vault_events_service.py, and — critically —
+-- a second re-check against the ORIGINAL table whenever entity_id is used
+-- to resolve real content (never trust that the entity_id stored here is
+-- still owned by this row's user_id; the vault_links Fase 5.1B audit is
+-- the reason this discipline exists: ownership checked at write time was
+-- never enough on its own).
+--
+-- Idempotency: dedup_key is nullable (not every caller has a natural
+-- dedup key yet — Fase A ships no production caller), but when present it
+-- is unique per user, so a retried write is a no-op, never a duplicate
+-- Timeline row.
+
+CREATE TABLE IF NOT EXISTS vault_events (
+  id            UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id       UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  event_type    TEXT NOT NULL,
+  title         TEXT NOT NULL,
+  description   TEXT,
+  source_module TEXT NOT NULL,
+  entity_type   TEXT,
+  entity_id     UUID,
+  ticker        TEXT,
+  metadata      JSONB NOT NULL DEFAULT '{}'::jsonb,
+  occurred_at   TIMESTAMPTZ NOT NULL,
+  created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  dedup_key     TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_vault_events_user_time   ON vault_events (user_id, occurred_at DESC);
+CREATE INDEX IF NOT EXISTS idx_vault_events_user_ticker ON vault_events (user_id, ticker) WHERE ticker IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_vault_events_user_entity ON vault_events (user_id, entity_type, entity_id) WHERE entity_id IS NOT NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS idx_vault_events_user_dedup ON vault_events (user_id, dedup_key) WHERE dedup_key IS NOT NULL;
+
+ALTER TABLE vault_events ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS vault_events_self ON vault_events;
+CREATE POLICY vault_events_self ON vault_events
+  FOR ALL USING (user_id = auth.uid()) WITH CHECK (user_id = auth.uid());
+
+COMMENT ON TABLE vault_events IS
+  'Nuvos Vault activity index (Vault redesign Fase A) — points at rows in other tables via entity_type/entity_id, never duplicates their content. Not wired into any production write path yet (Fase A ships the table + service + tests only; capture integration is a later phase). Ownership must be re-verified against the original table on every read that resolves entity_id, never trusted from this row alone.';
+
+-- Rollback: `DROP TABLE IF EXISTS vault_events;` — no other table
+-- references vault_events (it only points outward via entity_id, never
+-- the reverse), so dropping it is always safe and has zero effect on any
+-- other table or feature.
+
+
+-- ===== 136_library_items_favorites_search.sql =====
+-- Migration 136: library_items favorites, archiving, and real full-text search
+-- Nuvos Vault redesign, Fase A (Data Foundation).
+--
+-- Purely additive to library_items (migration 027) — no existing column,
+-- index, policy, or row is touched or backfilled.
+--
+-- is_favorite / archived_at: support the Vault UI's favorite/archive
+-- actions without any new table — these are per-item flags on the item's
+-- own row, consistent with how the item already stores everything else
+-- about itself. archived_at is a nullable timestamp (not a boolean) so an
+-- "unarchive" has its original archive time available if ever needed, and
+-- so list queries can order/filter by it directly.
+--
+-- search_vector: this project's first real Postgres full-text search
+-- column anywhere (confirmed via repo-wide grep — no tsvector/GIN/pg_trgm
+-- usage exists today). It replaces library.py's current full-table-scan,
+-- in-Python substring search (`_item_matches_query`, up to 500 rows per
+-- user pulled into the app just to filter in memory) with an indexed
+-- query. GENERATED ALWAYS keeps it in sync automatically on every
+-- insert/update — no application code has to remember to maintain it.
+-- 'spanish' config matches the product's primary language; English
+-- titles/notes still get partial matches since unaccent/stemming still
+-- splits on word boundaries.
+
+ALTER TABLE library_items
+  ADD COLUMN IF NOT EXISTS is_favorite  BOOLEAN NOT NULL DEFAULT false,
+  ADD COLUMN IF NOT EXISTS archived_at  TIMESTAMPTZ,
+  ADD COLUMN IF NOT EXISTS search_vector tsvector
+    GENERATED ALWAYS AS (
+      to_tsvector('spanish', coalesce(title, '') || ' ' || coalesce(body, ''))
+    ) STORED;
+
+CREATE INDEX IF NOT EXISTS idx_library_items_search_vector
+  ON library_items USING GIN (search_vector);
+
+CREATE INDEX IF NOT EXISTS idx_library_user_favorite
+  ON library_items (user_id, is_favorite) WHERE is_favorite = true;
+
+CREATE INDEX IF NOT EXISTS idx_library_user_archived
+  ON library_items (user_id, archived_at);
+
+COMMENT ON COLUMN library_items.is_favorite IS
+  'Vault redesign Fase A: user-toggled favorite, surfaced in the Vault Overview area.';
+COMMENT ON COLUMN library_items.archived_at IS
+  'Vault redesign Fase A: NULL = active/visible by default; set = archived (soft, user-reversible, item still fully readable/linkable).';
+COMMENT ON COLUMN library_items.search_vector IS
+  'Vault redesign Fase A: generated tsvector over title+body for GIN-indexed full-text search, replacing the previous in-memory Python substring filter in library.py.';
+
+-- Rollback: `ALTER TABLE library_items DROP COLUMN is_favorite, DROP COLUMN archived_at, DROP COLUMN search_vector;`
+-- (dropping search_vector also drops its GIN index automatically; the
+-- other two indexes would need an explicit DROP INDEX first if rolling
+-- back only those columns).
+
+
+-- ===== 137_vault_reconciliation_state.sql =====
+-- Migration 137: vault_reconciliation_state — Nuvos Vault redesign, Fase B
+-- (Event Intelligence).
+--
+-- Internal job bookkeeping, not user data: one row per reconciliation
+-- "stream" (a forward watermark scan, or a deletion-prune sweep, over one
+-- source table), tracking exactly where that stream left off so a
+-- restart resumes instead of rescanning everything or skipping rows.
+--
+-- Deliberately keyed by (occurred_at, id) rather than a single
+-- timestamp: a plain "WHERE occurred_at > last_watermark" misses rows
+-- that share the exact same occurred_at as the watermark row (real with
+-- batched/backfilled writes), and reprocessing by "WHERE occurred_at >=
+-- last_watermark" would re-emit the watermark row itself forever. The
+-- (occurred_at, id) pair gives a strict total order to page through
+-- safely either way.
+--
+-- No RLS: this table holds no user content, only job cursors
+-- (source_key, a timestamp, a UUID). It is never filtered by user_id and
+-- never read by any user-facing endpoint — only by
+-- vault_reconciliation_service.py, which always runs under service_role
+-- regardless. RLS would add a policy with no real access pattern to
+-- protect.
+
+CREATE TABLE IF NOT EXISTS vault_reconciliation_state (
+  source_key       TEXT PRIMARY KEY,
+  last_occurred_at TIMESTAMPTZ,
+  last_id          UUID,
+  rows_processed   BIGINT NOT NULL DEFAULT 0,
+  updated_at       TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+COMMENT ON TABLE vault_reconciliation_state IS
+  'Nuvos Vault, Fase B — per-source watermark/cursor for vault_reconciliation_service.py. One row per reconciliation stream (e.g. "investment_decisions", "library_items:prune"). Not user data, no RLS by design.';
+
+-- Rollback: `DROP TABLE IF EXISTS vault_reconciliation_state;` — safe at
+-- any time; the worst case is the next reconciliation run rescans every
+-- source table from the beginning (idempotent via vault_events'
+-- dedup_key, just slower), never data loss or duplication.
+

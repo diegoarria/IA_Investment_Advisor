@@ -241,6 +241,29 @@ async def save_item(body: LibraryItemCreate, user_id: str = Depends(get_current_
             )
         )
 
+    # Nuvos Vault, D.7.2-II — direct capture of the Vault Timeline's own
+    # vault_item_saved event, awaited (not fire-and-forget): distinct from
+    # the per-ticker investment_graph_events "vault_item_saved" fired
+    # above (that one powers "Tu historia con esta empresa" and is keyed
+    # by ticker, not by this item), and from reconcile_library_items,
+    # which indexes the same library_items row the same way — both use
+    # the identical dedup_key so whichever path runs first, the other is a
+    # safe no-op upsert, never a duplicate Timeline entry. Only title is
+    # copied, never body (potentially long/private free text).
+    if item_id:
+        from app.services.vault_events_service import log_vault_event
+        await log_vault_event(
+            user_id,
+            event_type="vault_item_saved",
+            title=body.title.strip() or "(sin título)",
+            source_module="library",
+            entity_type="library_item",
+            entity_id=item_id,
+            ticker=primary_ticker,
+            metadata={"item_type": body.item_type},
+            dedup_key=f"library_items:{item_id}",
+        )
+
     return {"id": item_id}
 
 

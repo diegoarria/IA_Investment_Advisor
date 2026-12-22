@@ -104,7 +104,26 @@ async def add_goal(body: GoalCreate, user_id: str = Depends(get_current_user_id)
             "is_primary":  body.is_primary,
         })
     )
-    return {"id": res.data[0]["id"] if res.data else None}
+    goal_id = res.data[0]["id"] if res.data else None
+
+    # Nuvos Vault, Fase B — direct capture, awaited (not fire-and-forget).
+    # No label/target_usd in the title: a goal label is free text the user
+    # chose and target_usd can be sensitive — the goal_type (an enum, e.g.
+    # "retirement") is descriptive enough for a Timeline row without
+    # echoing anything the user typed.
+    if goal_id:
+        from app.services.vault_events_service import log_vault_event
+        await log_vault_event(
+            user_id,
+            event_type="financial_goal_created",
+            title=f"Nueva meta financiera: {body.goal_type}",
+            source_module="profile_financial",
+            entity_type="goal",
+            entity_id=goal_id,
+            metadata={"goal_type": body.goal_type, "is_primary": body.is_primary},
+            dedup_key=f"user_financial_goals:{goal_id}",
+        )
+    return {"id": goal_id}
 
 
 @router.delete("/goals/{goal_id}")

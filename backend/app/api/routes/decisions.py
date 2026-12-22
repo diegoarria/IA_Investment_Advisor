@@ -14,24 +14,69 @@ router = APIRouter(prefix="/decisions", tags=["decisions"])
 _TTL_BIAS = 3600  # 1 hour
 
 
-async def _get_decisions(user_id: str, limit: int = 100) -> list[dict]:
+async def _fetch_decisions_or_raise(user_id: str, limit: int = 100, before: str | None = None) -> list[dict]:
+    """Core query — RAISES on failure, unlike _get_decisions below. Fase
+    C.1: Vault Overview needs to tell "no decisions yet" (empty list)
+    apart from "couldn't query decisions right now" (a real error), and
+    _get_decisions's own swallow-and-log contract (next docstring) makes
+    those two cases indistinguishable to any caller of it. This function
+    is that query's actual logic, factored out so _get_decisions can wrap
+    it (preserving its exact existing behavior for its 4 pre-existing
+    callers) while vault_overview_service calls this one directly and
+    lets a real failure propagate as an exception.
+
+    `before` is a stable compound cursor ("<created_at>|<id>", as
+    previously returned by _get_decisions_page's next_cursor) — several
+    decisions can share the exact same created_at (manual batch entry,
+    quick successive buy/sell logging), and filtering on created_at
+    alone would risk skipping or repeating rows at a page boundary tie.
+    A bare ISO string (no "|") is also accepted for forward
+    compatibility."""
     db = get_supabase()
+    q = (
+        db.table("investment_decisions")
+        .select("*")
+        .eq("user_id", user_id)
+    )
+    if before:
+        ts, sep, bid = before.partition("|")
+        if sep and bid:
+            q = q.or_(f"created_at.lt.{ts},and(created_at.eq.{ts},id.lt.{bid})")
+        else:
+            q = q.lt("created_at", ts)
+    result = await run_query(
+        q.order("created_at", desc=True).order("id", desc=True).limit(limit)
+    )
+    return result.data or []
+
+
+async def _get_decisions(user_id: str, limit: int = 100, before: str | None = None) -> list[dict]:
+    """Swallows any failure and returns [] — a real DB error has always
+    been indistinguishable here from "user has no decision history" for
+    this function's own callers (the /decisions route, bias analysis,
+    the mentor bias context, monthly_report_service,
+    investor_progress_service): a bug here must never surface as a
+    broken journal/bias feature (2026-08-26 full-sweep audit). This
+    contract is intentionally UNCHANGED by Fase C.1 — see
+    _fetch_decisions_or_raise above for the one caller (Vault Overview)
+    that needs the opposite: a real failure to actually propagate."""
     try:
-        result = await run_query(
-            db.table("investment_decisions")
-            .select("*")
-            .eq("user_id", user_id)
-            .order("created_at", desc=True)
-            .limit(limit)
-        )
-        return result.data or []
+        return await _fetch_decisions_or_raise(user_id, limit=limit, before=before)
     except Exception as exc:
-        # A real DB error was indistinguishable from "user has no decision
-        # history" — feeds the Diario de Decisiones feature and bias
-        # detection, so a real bug here silently presented as an empty
-        # journal (2026-08-26 full-sweep audit).
         logger.error("_get_decisions(%s) failed: %s", user_id, exc)
         return []
+
+
+async def _get_decisions_page(user_id: str, limit: int = 50, before: str | None = None) -> tuple[list[dict], str | None]:
+    """Fase C — pagination wrapper around _get_decisions for the Vault
+    Decisions view, matching investment_graph.py's (page, next_cursor)
+    idiom. Kept separate from _get_decisions itself so every existing
+    caller of that function (get_decisions route, bias analysis, the
+    mentor bias context, monthly_report_service, investor_progress_service)
+    keeps its exact current plain-list contract untouched."""
+    rows = await _get_decisions(user_id, limit=limit, before=before)
+    next_cursor = f"{rows[-1]['created_at']}|{rows[-1]['id']}" if len(rows) == limit else None
+    return rows, next_cursor
 
 
 async def _log_decision(user_id: str, decision: dict) -> dict:
@@ -57,7 +102,32 @@ async def _log_decision(user_id: str, decision: dict) -> dict:
         "created_at":     datetime.utcnow().isoformat(),
     }
     result = await run_query(db.table("investment_decisions").insert(row))
-    return result.data[0] if result.data else row
+    new_row = result.data[0] if result.data else row
+
+    # Nuvos Vault, D.7.2-II — direct capture, awaited (not fire-and-forget):
+    # a failure here is visible within this request instead of an orphaned
+    # task, and never breaks the decision itself (log_vault_event never
+    # raises). Uses the same dedup_key as reconcile_investment_decisions so
+    # whichever path writes first, the other is a safe no-op upsert, never
+    # a duplicate Timeline entry. Deliberately excludes notes/thesis/
+    # quiz_answers — free text the user typed, potentially sensitive
+    # reasoning — same exclusion the reconciler already applies.
+    decision_id = new_row.get("id")
+    if decision_id:
+        from app.services.vault_events_service import log_vault_event
+        await log_vault_event(
+            user_id,
+            event_type="investment_decision_logged",
+            title=f"Decisión registrada: {row['action']} {row['ticker']}",
+            source_module="decisions",
+            entity_type="investment_decision",
+            entity_id=decision_id,
+            ticker=row["ticker"],
+            metadata={"action": row["action"], "trigger": row["trigger"]},
+            occurred_at=row.get("created_at"),
+            dedup_key=f"investment_decisions:{decision_id}",
+        )
+    return new_row
 
 
 @router.post("/log")
