@@ -20,6 +20,7 @@ from app.services.valuation.reit_ffo_engine import (
     compute_relative_pffo_valuation,
     compute_historical_pffo_band,
     compute_peer_pffo_multiples,
+    check_structural_rerating,
     _sum_matched_tags,
     GAIN_LOSS_ON_SALE_TAGS,
     MAINTENANCE_CAPEX_TAGS,
@@ -513,6 +514,28 @@ def test_historical_pffo_band_custom_tag_skips_sec_lookup(monkeypatch):
     r = compute_historical_pffo_band("FAKE", years=5)
     assert r["periods_used"] == 5
     assert sec_calls == []  # never looked up — not a standard us-gaap concept
+
+
+def test_check_structural_rerating_fires_above_full_historical_band():
+    # Reproduces the real VTR case: live multiple above every historical
+    # observation used to build the own-history anchor.
+    hist = [(0, 13.02), (1, 15.5), (2, 18.0), (3, 22.09)]
+    notice = check_structural_rerating(30.24, hist)
+    assert notice is not None
+    assert "30.24x" in notice
+    assert "13.02x" in notice and "22.09x" in notice
+
+
+def test_check_structural_rerating_silent_within_band():
+    hist = [(0, 13.02), (1, 15.5), (2, 18.0), (3, 22.09)]
+    assert check_structural_rerating(18.0, hist) is None  # inside the band
+    assert check_structural_rerating(22.09, hist) is None  # exactly at the max — not ABOVE it
+
+
+def test_check_structural_rerating_none_on_missing_inputs():
+    assert check_structural_rerating(None, [(0, 13.02)]) is None
+    assert check_structural_rerating(30.0, []) is None
+    assert check_structural_rerating(0.0, [(0, 13.02)]) is None  # falsy multiple, never fabricated
 
 
 def test_peer_pffo_multiples_skips_failures_and_self_ticker(monkeypatch):

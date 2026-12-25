@@ -1897,7 +1897,7 @@ def get_fundamental_analysis(ticker: str, _compute_peer_dependent_data: bool = T
             from app.services.valuation.reit_ffo_engine import (
                 compute_ffo, compute_affo, compute_historical_pffo_band,
                 compute_peer_pffo_multiples, compute_relative_pffo_valuation,
-                REIT_SUBINDUSTRY_PEERS,
+                check_structural_rerating, REIT_SUBINDUSTRY_PEERS,
             )
 
             _reit_latest_income = income[-1] if income else {}
@@ -1966,6 +1966,17 @@ def get_fundamental_analysis(ticker: str, _compute_peer_dependent_data: bool = T
                 ffo_affo_detail["historical_band_periods_excluded_negative_da"] = (
                     _hist_band.get("periods_excluded_negative_da") or []
                 )
+
+                # Fase 3C, Part D — see reit_ffo_engine.check_structural_
+                # rerating's own docstring for the full rationale (never
+                # ticker-specific, never changes the calculation or MOS).
+                _rerating_notice = check_structural_rerating(
+                    ffo_affo_detail.get("current_pffo_multiple"),
+                    _hist_band.get("historical_pffo_multiples", []),
+                )
+                ffo_affo_detail["structural_rerating_flag"] = _rerating_notice is not None
+                if _rerating_notice:
+                    ffo_affo_detail["notes"].append(_rerating_notice)
         except Exception as e:
             logger.warning("get_fundamental_analysis(%s): reit_ffo_engine failed, REIT shows no FFO/AFFO: %s", ticker, e)
             ffo_affo_detail = {}
@@ -1984,6 +1995,17 @@ def get_fundamental_analysis(ticker: str, _compute_peer_dependent_data: bool = T
                 "un valor intrínseco vía múltiplo P/FFO (historial propio + comparables de su sub-industria), "
                 "no un DCF tradicional."
             )
+            # Fase 3C Part D — surface the structural-re-rating disclosure
+            # (computed above, generic/never ticker-specific) in the
+            # user-facing note too, not just ffo_affo.notes, since this is
+            # what the diagnostic card's sectorModelNote actually renders.
+            if ffo_affo_detail.get("structural_rerating_flag"):
+                detalle += (
+                    " ⚠️ Advertencia adicional: el múltiplo P/FFO actual de este REIT supera todo su rango "
+                    "histórico propio usado por el modelo — puede ser una revalorización estructural real del "
+                    "sector, no necesariamente una sobrevaloración. El Fair Value/MOS mostrado debe leerse con "
+                    "esa cautela, no como una certeza."
+                )
         elif ffo_affo_detail.get("ffo") is not None:
             detalle = (
                 "Este es un REIT (fideicomiso de inversión inmobiliaria) — su flujo de caja real se mide con "

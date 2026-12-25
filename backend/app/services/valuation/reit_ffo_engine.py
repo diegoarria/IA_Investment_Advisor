@@ -710,3 +710,33 @@ def compute_relative_pffo_valuation(
         "confidence": "valid",
         "notes": notes,
     }
+
+
+def check_structural_rerating(
+    current_pffo_multiple: Optional[float],
+    historical_pffo_multiples: list[tuple[int, float]],
+) -> Optional[str]:
+    """Fase 3C, Part D (Fase 3A audit — VTR/WELL). Never ticker-specific:
+    fires for ANY REIT whose LIVE P/FFO multiple exceeds the ENTIRE
+    historical band used to build its own-history anchor. Never changes
+    the calculation or the MOS (no clipping, no engine change) — this is
+    purely a disclosed caveat, since a pure reversion-to-own-history
+    model can't tell "overvalued" apart from "the market structurally
+    re-rated this stock." Confirmed on VTR (30.24x live vs. a 13.02x-
+    22.09x historical band) and WELL (63.68x live vs. 20.13x-41.40x),
+    both real, clean data with no bug behind either case.
+
+    Returns the disclosure string, or None when the live multiple is
+    within (or below) its own historical band, or when either input is
+    missing (never fabricated off partial data)."""
+    hist_vals = [m for _, m in historical_pffo_multiples]
+    if not hist_vals or not current_pffo_multiple or current_pffo_multiple <= max(hist_vals):
+        return None
+    return (
+        f"⚠️ El múltiplo P/FFO actual ({current_pffo_multiple}x) supera todo el rango histórico propio "
+        f"usado por este modelo ({min(hist_vals):.2f}x–{max(hist_vals):.2f}x, {len(hist_vals)} "
+        "períodos reales). Esto puede reflejar una revalorización estructural real del sector "
+        "(por ejemplo, una recuperación o un cambio de ciclo) que un modelo de reversión al "
+        "propio pasado no está capturando. El resultado de Fair Value/MOS mostrado NO debe "
+        "leerse como una certeza de sobrevaloración."
+    )
