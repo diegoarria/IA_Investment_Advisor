@@ -120,6 +120,45 @@ def _prior_annual(entries: list[dict], ref: dict) -> dict | None:
     return max(ks, key=lambda x: x.get("filed", "")) if ks else None
 
 
+def get_annual_concept_value(ticker: str, concept: str, period_end: str) -> float | None:
+    """Real SEC primary-source lookup for ONE us-gaap concept at ONE
+    fiscal-year-end date (YYYY-MM-DD) — annual (form 10-K, fp "FY")
+    entries only, matched by exact `end` date. Built for cross-validating
+    a third-party provider's as-reported figure against the actual filed
+    number (Fase 3C, reit_ffo_engine.py's historical D&A guard — FMP's
+    as-reported feed confirmed, against this exact API, to misreport
+    `Depreciation` for several REITs in specific fiscal years: a sign
+    flip for PLD FY2019/FY2022, a wrong magnitude entirely for INVH
+    FY2017/FY2021/FY2022/FY2024).
+
+    Returns None (never fabricated, never a stand-in) when: the ticker
+    has no CIK mapping in SEC's own ticker file, the concept has no
+    companyconcept data for this filer at all (e.g. it's a one-off
+    custom/extension XBRL tag, not a real us-gaap element — SEC's API
+    only resolves standard us-gaap concepts), or no annual entry matches
+    that exact period end. When a period was restated in a later filing,
+    the EARLIEST-filed annual entry for that period end is used — the
+    original reported figure, not a later comparative overwrite."""
+    cik = get_cik(ticker)
+    if not cik:
+        return None
+    entries = _fetch_concept(cik, concept)
+    if not entries:
+        return None
+    candidates = [
+        e for e in entries
+        if e.get("form") == "10-K" and e.get("fp") == "FY" and e.get("end") == period_end
+    ]
+    if not candidates:
+        return None
+    chosen = min(candidates, key=lambda e: e.get("filed", ""))
+    try:
+        v = float(chosen["val"])
+        return None if (math.isnan(v) or math.isinf(v)) else v
+    except Exception:
+        return None
+
+
 def _val_at(entries: list[dict], ref: dict | None) -> float | None:
     """Extract value matching the reference entry (by accession, then by end+fp+form)."""
     if not ref or not entries:

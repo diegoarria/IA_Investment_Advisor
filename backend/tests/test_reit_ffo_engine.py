@@ -270,6 +270,18 @@ def _fake_period(date, net_income, eps, da, gain_loss=0):
     }
 
 
+@pytest.fixture(autouse=True)
+def _no_live_sec_lookup(monkeypatch):
+    # Fase 3C's SEC EDGAR cross-validation makes a real network call by
+    # default — every test in this module gets a safe no-op stand-in
+    # (None = "no correction available") unless it explicitly overrides
+    # this to exercise the real correction path.
+    monkeypatch.setattr(
+        "app.services.sec_edgar_service.get_annual_concept_value",
+        lambda ticker, concept, period_end: None,
+    )
+
+
 def test_historical_pffo_band_builds_real_multiples_from_5_periods(monkeypatch):
     # 5 periods, flat $2/share FFO-ish inputs so the per-period math is
     # easy to hand-check; prices step up each year so the resulting
@@ -413,6 +425,94 @@ def test_historical_pffo_band_all_negative_da_yields_no_observations(monkeypatch
     assert r["historical_pffo_multiples"] == []
     assert r["periods_used"] == 0
     assert len(r["periods_excluded_negative_da"]) == 5
+
+
+def test_historical_pffo_band_sec_edgar_corrects_negative_da(monkeypatch):
+    # Reproduces the REAL PLD finding (Fase 3C): SEC EDGAR's own filed
+    # figure for FY2022 is +1,812,777,000 — the exact same magnitude as
+    # FMP's reported -1,812,777,000, just sign-flipped. When SEC data is
+    # available, the period must be CORRECTED and INCLUDED (never just
+    # excluded) — recovering real history instead of discarding it.
+    dates = ["2020-12-31", "2021-12-31", "2022-12-31", "2023-12-31", "2024-12-31", "2025-12-31"]
+    periods = [_fake_period(d, net_income=200.0, eps=2.0, da=50.0) for d in dates]
+    periods[dates.index("2022-12-31")] = _fake_period("2022-12-31", net_income=200.0, eps=2.0, da=-1_812_777_000.0)
+    prices = {d: 20.0 for d in dates}
+
+    monkeypatch.setattr(
+        "app.services.valuation.reit_ffo_engine.fetch_as_reported_statement_series",
+        lambda ticker, statement, limit=6: periods,
+    )
+    monkeypatch.setattr(
+        "app.services.financial_data_service.get_historical_prices_near_dates",
+        lambda ticker, ds: prices,
+    )
+    monkeypatch.setattr(
+        "app.services.sec_edgar_service.get_annual_concept_value",
+        lambda ticker, concept, period_end: 1_812_777_000.0 if period_end == "2022-12-31" else None,
+    )
+
+    r = compute_historical_pffo_band("FAKE", years=6)
+    assert r["periods_used"] == 6  # all 6 — the bad period was fixed, not dropped
+    assert r["periods_excluded_negative_da"] == []
+    assert r["periods_corrected_sec_edgar"] == ["2022-12-31"]
+    assert any("SEC EDGAR" in n for n in r["notes"])
+    assert all(m > 0 for _, m in r["historical_pffo_multiples"])
+
+
+def test_historical_pffo_band_sec_edgar_unavailable_still_excludes(monkeypatch):
+    # When SEC has no CIK/concept data for this ticker (the default
+    # autouse stub), the existing negative-D&A exclusion guard is the
+    # fallback — confirmed unaffected by the new SEC-correction code path.
+    dates = ["2020-12-31", "2021-12-31", "2022-12-31", "2023-12-31", "2024-12-31", "2025-12-31"]
+    periods = [_fake_period(d, net_income=200.0, eps=2.0, da=50.0) for d in dates]
+    periods[dates.index("2022-12-31")] = _fake_period("2022-12-31", net_income=200.0, eps=2.0, da=-1_800_000.0)
+    prices = {d: 20.0 for d in dates}
+
+    monkeypatch.setattr(
+        "app.services.valuation.reit_ffo_engine.fetch_as_reported_statement_series",
+        lambda ticker, statement, limit=6: periods,
+    )
+    monkeypatch.setattr(
+        "app.services.financial_data_service.get_historical_prices_near_dates",
+        lambda ticker, ds: prices,
+    )
+
+    r = compute_historical_pffo_band("FAKE", years=6)
+    assert r["periods_used"] == 5
+    assert r["periods_excluded_negative_da"] == ["2022-12-31"]
+    assert r["periods_corrected_sec_edgar"] == []
+
+
+def test_historical_pffo_band_custom_tag_skips_sec_lookup(monkeypatch):
+    # A one-off filer-specific extension tag (e.g. SPG's own D&A tag name)
+    # has no real us-gaap concept SEC can resolve — the cross-validation
+    # must never attempt (or fabricate) a lookup for it.
+    sec_calls = []
+    dates = ["2021-12-31", "2022-12-31", "2023-12-31", "2024-12-31", "2025-12-31"]
+    periods = []
+    for d in dates:
+        p = _fake_period(d, net_income=200.0, eps=2.0, da=50.0)
+        del p["data"]["depreciationandamortization"]
+        p["data"]["depreciationandamortizationcashflows"] = 50.0  # SPG's one-off tag
+        periods.append(p)
+    prices = {d: 20.0 for d in dates}
+
+    monkeypatch.setattr(
+        "app.services.valuation.reit_ffo_engine.fetch_as_reported_statement_series",
+        lambda ticker, statement, limit=6: periods,
+    )
+    monkeypatch.setattr(
+        "app.services.financial_data_service.get_historical_prices_near_dates",
+        lambda ticker, ds: prices,
+    )
+    monkeypatch.setattr(
+        "app.services.sec_edgar_service.get_annual_concept_value",
+        lambda ticker, concept, period_end: sec_calls.append((ticker, concept, period_end)),
+    )
+
+    r = compute_historical_pffo_band("FAKE", years=5)
+    assert r["periods_used"] == 5
+    assert sec_calls == []  # never looked up — not a standard us-gaap concept
 
 
 def test_peer_pffo_multiples_skips_failures_and_self_ticker(monkeypatch):

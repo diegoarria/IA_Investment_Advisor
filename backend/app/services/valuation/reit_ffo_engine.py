@@ -150,6 +150,19 @@ DEPRECIATION_AMORTIZATION_TAGS = (
     "depreciationdepletionandamortizationexcludinglargedispositionsdiscontinuedoperations",
 )
 
+# Maps an internal (lowercased) D&A tag to the STANDARD us-gaap XBRL
+# concept name SEC EDGAR's companyconcept API expects — only tags
+# confirmed to be real, filer-agnostic us-gaap taxonomy elements, never
+# a one-off custom/extension tag (SPG/FRT/EPR/etc. above), which SEC's
+# API simply has no data for (see `get_annual_concept_value`'s own
+# graceful None return in that case).
+_DA_TAG_TO_SEC_CONCEPT = {
+    "depreciation": "Depreciation",
+    "depreciationandamortization": "DepreciationAndAmortization",
+    "depreciationdepletionandamortization": "DepreciationDepletionAndAmortization",
+    "depreciationamortizationandaccretionnet": "DepreciationAmortizationAndAccretionNet",
+}
+
 # Net-income-attributable-to-common tag names, observed on
 # `income-statement-as-reported` across the 5 Fase 0 pilots (2026-12-25,
 # Fase 4b historical-band build) — ordered by preference, NOT summed like
@@ -480,6 +493,7 @@ def compute_historical_pffo_band(ticker: str, years: int = 6) -> dict:
     (confirmed on O: FY2016 is simply absent from FMP's own filing
     series) thinning the usable count below the floor."""
     from app.services.financial_data_service import get_historical_prices_near_dates
+    from app.services.sec_edgar_service import get_annual_concept_value
 
     income_periods = fetch_as_reported_statement_series(ticker, "income-statement-as-reported", limit=years)
     cashflow_periods = fetch_as_reported_statement_series(ticker, "cash-flow-statement-as-reported", limit=years)
@@ -501,6 +515,7 @@ def compute_historical_pffo_band(ticker: str, years: int = 6) -> dict:
     multiples: list[tuple[int, float]] = []
     skipped = []
     excluded_negative_da = []
+    sec_corrections = []
     idx = 0
     for p in income_periods:
         date = p["date"]
@@ -520,12 +535,31 @@ def compute_historical_pffo_band(ticker: str, years: int = 6) -> dict:
             if tag in income_data and _num(income_data[tag]):
                 eps = _num(income_data[tag])
                 break
-        da, _ = _sum_matched_tags(cashflow_data, DEPRECIATION_AMORTIZATION_TAGS)
+        da, da_tags = _sum_matched_tags(cashflow_data, DEPRECIATION_AMORTIZATION_TAGS)
 
         if hist_price is None or net_income is None or not eps or da is None:
             skipped.append(date)
             idx += 1
             continue
+
+        # SEC EDGAR cross-validation (Fase 3C): FMP's as-reported feed is
+        # confirmed (PLD FY2019/FY2022 sign-flipped; INVH FY2017/2021/
+        # 2022/2024 wrong magnitude entirely) to intermittently misreport
+        # this exact figure for some REITs/years. When exactly one
+        # STANDARD (non-custom) us-gaap D&A tag matched above, SEC's own
+        # companyconcept API — the real filed number, not a third-party
+        # re-extraction — is checked and, if available, REPLACES FMP's
+        # value here (never just flagged/excluded) since it's ground
+        # truth, not a heuristic. Returns None (left as FMP reported it)
+        # whenever the ticker has no SEC CIK mapping, the concept is a
+        # one-off custom tag with no SEC data, or no matching period
+        # exists — never fabricated, never a silent no-op either (logged
+        # below in `sec_corrections`).
+        if len(da_tags) == 1 and da_tags[0] in _DA_TAG_TO_SEC_CONCEPT:
+            sec_da = get_annual_concept_value(ticker, _DA_TAG_TO_SEC_CONCEPT[da_tags[0]], date)
+            if sec_da is not None and sec_da != da:
+                sec_corrections.append((date, da, sec_da))
+                da = sec_da
 
         # Historical-integrity guard: D&A is a GAAP add-back and cannot be
         # negative. A handful of REIT as-reported filings (confirmed on PLD
@@ -558,16 +592,23 @@ def compute_historical_pffo_band(ticker: str, years: int = 6) -> dict:
     notes = [f"{len(multiples)} de {len(dates)} períodos reales usados para la banda histórica de P/FFO."]
     if skipped:
         notes.append(f"Períodos omitidos (datos insuficientes ese año): {', '.join(skipped)}.")
+    if sec_corrections:
+        notes.append(
+            "D&A corregido con SEC EDGAR (fuente primaria, no FMP): "
+            + "; ".join(f"{d} ({fmp_val:,.0f} → {sec_val:,.0f})" for d, fmp_val, sec_val in sec_corrections)
+            + "."
+        )
     if excluded_negative_da:
         notes.append(
             f"Períodos excluidos del ancla histórica por D&A negativo (valor contablemente imposible, "
-            f"no sustituido por cero): {', '.join(excluded_negative_da)}."
+            f"no sustituido por cero, sin corrección SEC disponible): {', '.join(excluded_negative_da)}."
         )
 
     result = {
         "historical_pffo_multiples": multiples,
         "periods_used": len(multiples),
         "periods_excluded_negative_da": excluded_negative_da,
+        "periods_corrected_sec_edgar": [d for d, _, _ in sec_corrections],
         "notes": notes,
     }
     if len(multiples) < _MIN_HISTORICAL_PFFO_YEARS:
