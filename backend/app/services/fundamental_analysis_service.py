@@ -1870,22 +1870,158 @@ def get_fundamental_analysis(ticker: str, _compute_peer_dependent_data: bool = T
         # a real economic distortion (buildings typically appreciate, not
         # depreciate, over a REIT's holding period), so NOPAT/reinvestment
         # built on GAAP D&A systematically understates cash-generating
-        # power. FFO/AFFO is the standard REIT-specific metric — not built
-        # yet (future-phase work, see the Fase 1 plan's "fuera de alcance"),
-        # so this shows a clear message instead of silently misapplying the
-        # FCF-DCF, per the brief's explicit rule for DCF-inappropriate
-        # companies. `dcf` stays None — same downstream handling already in
-        # place for "insufficient data" (see format_fundamental_analysis_
-        # for_prompt's `dcf is None` branch).
-        sector_model_note = {
-            "sector_type": "reit",
-            "detalle": (
+        # power. FFO/AFFO is the standard REIT-specific metric.
+        #
+        # Fase 2 (2026-12-25) of the standalone REIT engine initiative (see
+        # docs/NUVOS_RADAR_FFO_AFFO_REIT_ENGINE_PLAN.md): `reit_ffo_engine`
+        # (Fase 1, same date) computes REAL FFO/AFFO numbers here instead
+        # of just showing a "not built yet" message.
+        #
+        # Fase 4b (2026-12-25): the P/FFO fair-value multiple itself —
+        # blending this REIT's own historical P/FFO band (real own-
+        # history, `compute_historical_pffo_band`) with real peer
+        # comparables from the same GICS REIT sub-industry
+        # (`compute_peer_pffo_multiples`, `REIT_SUBINDUSTRY_PEERS`). This
+        # is what finally lets `dcf["scenarios"]` carry a real number —
+        # `_primary_scenarios`'s existing legacy-DCF branch (`dcf.get(
+        # "scenarios")`) and `_methodology_label`'s pre-existing
+        # `"reit_ffo_affo"` branch (dead code until now, since `source`
+        # could never be `"dcf"` for a REIT before this) both pick this
+        # up with zero changes on their end. Still never fabricated: if
+        # neither a real own-history band nor real peer multiples exist,
+        # `compute_relative_pffo_valuation` itself returns
+        # `insufficient_data` and `dcf["scenarios"]` stays `None`, exactly
+        # like before this Fase.
+        ffo_affo_detail = {}
+        try:
+            from app.services.valuation.reit_ffo_engine import (
+                compute_ffo, compute_affo, compute_historical_pffo_band,
+                compute_peer_pffo_multiples, compute_relative_pffo_valuation,
+                REIT_SUBINDUSTRY_PEERS,
+            )
+
+            _reit_latest_income = income[-1] if income else {}
+            _reit_latest_net_income = ni_valid[-1] if ni_valid else None
+            _reit_latest_da = _num(_reit_latest_income.get("Depreciation And Amortization"))
+
+            _ffo_result = compute_ffo(ticker, _reit_latest_net_income, _reit_latest_da)
+            _affo_result = compute_affo(_ffo_result, ticker=ticker)
+
+            ffo_affo_detail = {
+                "ffo": _ffo_result.get("ffo"),
+                "ffo_confidence": _ffo_result.get("confidence"),
+                "ffo_per_share": (
+                    round(_ffo_result["ffo"] / shares_out, 2)
+                    if _ffo_result.get("ffo") is not None and shares_out else None
+                ),
+                "affo": _affo_result.get("affo"),
+                "affo_confidence": _affo_result.get("confidence"),
+                "affo_per_share": (
+                    round(_affo_result["affo"] / shares_out, 2)
+                    if _affo_result.get("affo") is not None and shares_out else None
+                ),
+                "notes": (_ffo_result.get("notes") or []) + (_affo_result.get("notes") or []),
+            }
+            _ffo_per_share = ffo_affo_detail["ffo_per_share"]
+            if _ffo_per_share and _ffo_per_share > 0 and price:
+                ffo_affo_detail["current_pffo_multiple"] = round(price / _ffo_per_share, 2)
+
+            _reit_pffo_valuation = None
+            if _ffo_per_share and _ffo_per_share > 0:
+                _hist_band = compute_historical_pffo_band(ticker)
+                _reit_peer_group = REIT_SUBINDUSTRY_PEERS.get(_fin_industry, [])
+                # CRITICAL recursion guard — REIT sub-industry peer groups
+                # are mutual (O's peer list includes FRT, FRT's own peer
+                # list includes O right back), so computing peer P/FFO
+                # unconditionally here recurses without bound: get_
+                # fundamental_analysis(O) -> peer FRT -> FRT's OWN REIT
+                # branch computes ITS peers -> peer O -> ... (confirmed
+                # live, hit Python's real recursion limit). Gating on
+                # `_compute_peer_dependent_data` is the exact same
+                # recursion-cut-at-depth-1 convention this function's own
+                # docstring already documents for Consensus/industry-
+                # benchmarks/relative-valuation — a peer's own analysis
+                # must never try to fetch ITS peers' analyses too.
+                _peer_result = (
+                    compute_peer_pffo_multiples(ticker, _reit_peer_group)
+                    if _reit_peer_group and _compute_peer_dependent_data
+                    else {"peer_pffo_multiples": [], "peers_used": [], "notes": []}
+                )
+                _reit_pffo_valuation = compute_relative_pffo_valuation(
+                    _hist_band["historical_pffo_multiples"], _ffo_per_share,
+                    peer_pffo_multiples=_peer_result["peer_pffo_multiples"],
+                )
+                ffo_affo_detail["pffo_valuation"] = _reit_pffo_valuation
+                ffo_affo_detail["notes"] = (
+                    ffo_affo_detail["notes"] + _hist_band.get("notes", [])
+                    + _peer_result.get("notes", []) + (_reit_pffo_valuation.get("notes") or [])
+                )
+                # Structured (not just prose) history-quality signal for
+                # company_diagnostic_service._reit_simplicity_score (Fase
+                # 3C) — carried separately from `pffo_valuation` itself
+                # since compute_relative_pffo_valuation's own return has
+                # no concept of "how many real periods backed this,"
+                # only the blended multiple it produced from them.
+                ffo_affo_detail["historical_band_periods_used"] = _hist_band.get("periods_used")
+                ffo_affo_detail["historical_band_periods_excluded_negative_da"] = (
+                    _hist_band.get("periods_excluded_negative_da") or []
+                )
+        except Exception as e:
+            logger.warning("get_fundamental_analysis(%s): reit_ffo_engine failed, REIT shows no FFO/AFFO: %s", ticker, e)
+            ffo_affo_detail = {}
+            _reit_pffo_valuation = None
+
+        _reit_fair_value = (
+            _reit_pffo_valuation.get("fair_value_per_share")
+            if _reit_pffo_valuation and _reit_pffo_valuation.get("confidence") == "valid" else None
+        )
+
+        if _reit_fair_value is not None:
+            detalle = (
                 "Este es un REIT (fideicomiso de inversión inmobiliaria) — su flujo de caja real se mide con "
                 "FFO/AFFO, no con el DCF estándar de flujo de caja libre, que distorsiona su valor por cómo la "
-                "depreciación contable trata las propiedades. Nuvos AI todavía no tiene un modelo FFO/AFFO "
-                "dedicado; el valor intrínseco no se muestra para evitar un número engañoso."
-            ),
-        }
+                "depreciación contable trata las propiedades. Nuvos AI calcula FFO/AFFO reales para este REIT y "
+                "un valor intrínseco vía múltiplo P/FFO (historial propio + comparables de su sub-industria), "
+                "no un DCF tradicional."
+            )
+        elif ffo_affo_detail.get("ffo") is not None:
+            detalle = (
+                "Este es un REIT (fideicomiso de inversión inmobiliaria) — su flujo de caja real se mide con "
+                "FFO/AFFO, no con el DCF estándar de flujo de caja libre, que distorsiona su valor por cómo la "
+                "depreciación contable trata las propiedades. Nuvos AI ya calcula FFO/AFFO reales para este "
+                "REIT (ver abajo); el valor intrínseco vía múltiplo P/FFO no se pudo calcular por falta de "
+                "historial propio o comparables suficientes este período."
+            )
+        else:
+            detalle = (
+                "Este es un REIT (fideicomiso de inversión inmobiliaria) — su flujo de caja real se mide con "
+                "FFO/AFFO, no con el DCF estándar de flujo de caja libre, que distorsiona su valor por cómo la "
+                "depreciación contable trata las propiedades. No fue posible calcular FFO/AFFO para este REIT "
+                "con los datos disponibles; el valor intrínseco no se muestra para evitar un número engañoso."
+            )
+        sector_model_note = {"sector_type": "reit", "detalle": detalle, "ffo_affo": ffo_affo_detail or None}
+
+        # Fase 4b: when a real P/FFO fair value exists, populate the SAME
+        # legacy-DCF `scenarios` shape `_primary_scenarios` (company_
+        # diagnostic_service.py) already knows how to read (`dcf["scenarios"
+        # ]["base"]["intrinsic_value_per_share"]`, etc.) — ±12% bear/bull
+        # band around the blended P/FFO base, same disclosed-band
+        # convention `_fallback_relative_scenarios` already uses for a
+        # single-multiple relative valuation (this IS one: P/FFO, not an
+        # earnings multiple). `None` whenever Fase 4b itself couldn't
+        # produce a `valid` result — never a fabricated fallback number.
+        _reit_scenarios = None
+        _reit_margin_of_safety_pct = None
+        if _reit_fair_value is not None:
+            _reit_bear = round(_reit_fair_value * 0.88, 2)
+            _reit_bull = round(_reit_fair_value * 1.12, 2)
+            _reit_scenarios = {
+                "pessimistic": {"intrinsic_value_per_share": _reit_bear},
+                "base": {"intrinsic_value_per_share": _reit_fair_value},
+                "optimistic": {"intrinsic_value_per_share": _reit_bull},
+            }
+            _reit_margin_of_safety_pct = calc_margin_of_safety(_reit_fair_value, price)
+
         # Diego, 2026-10-03: "los valores intrinsecos se muestran siempre
         # siempre siempre" -- `dcf` used to stay `None` entirely for every
         # REIT (see the block comment above: a deliberate guardrail against
@@ -1900,12 +2036,14 @@ def get_fundamental_analysis(ticker: str, _compute_peer_dependent_data: bool = T
         # real to work with instead of 404ing outright.
         dcf = {
             "sector": sector, "current_price": price,
-            "scenarios": None, "fair_value_range": None,
-            "margin_of_safety_pct": None, "confidence_score": None, "confidence_meter": None,
+            "scenarios": _reit_scenarios, "fair_value_range": None,
+            "margin_of_safety_pct": _reit_margin_of_safety_pct, "confidence_score": None, "confidence_meter": None,
             "shares_outstanding": round(shares_out, 0) if shares_out else None,
             "total_debt": round(total_debt, 0), "cash": round(cash_latest, 0),
-            "nuvos_fair_value": None,
-            "dcf_unavailable_reason": sector_model_note["detalle"],
+            "nuvos_fair_value": _reit_fair_value,
+            "dcf_unavailable_reason": None if _reit_fair_value is not None else sector_model_note["detalle"],
+            "sector_model_note": sector_model_note,
+            "ffo_affo": ffo_affo_detail or None,
         }
 
     elif avg_fcf_margin and avg_fcf_margin > 0 and not _fcf_margin_unreliable_thin_mixed and latest_rev and shares_out and price:
@@ -3209,7 +3347,15 @@ def get_fundamental_analysis(ticker: str, _compute_peer_dependent_data: bool = T
     # read). `gqv_fair_value` was already attached to that minimal dict in
     # the fallback branch above — skipping this legacy-DCF-shaped
     # post-processing doesn't touch it.
-    if dcf and dcf.get("scenarios"):
+    # REITs populate `dcf["scenarios"]` (from the FFO/AFFO P/FFO engine) in a
+    # deliberately minimal shape — just enough for `_primary_scenarios`/
+    # `_methodology_label` to read a real "reit_ffo_affo" fair value. None of
+    # the legacy-DCF machinery below (GQV, shadow dual-track, growth_buildup,
+    # confidence_score, historical/relative valuation, etc.) is computed for
+    # REITs, so this whole block must not run for them — it would KeyError on
+    # fields like `expected_value_per_share` that only the legacy DCF/GQV
+    # path sets.
+    if dcf and dcf.get("scenarios") and (dcf.get("sector_model_note") or {}).get("sector_type") != "reit":
         # Confidence Meter — computed once here, generically, for whichever
         # methodology produced `dcf` (FCF DCF or Justified P/B both populate
         # the same "confidence_score"/"fair_value_range" keys).
@@ -3585,6 +3731,21 @@ def get_fundamental_analysis(ticker: str, _compute_peer_dependent_data: bool = T
         # longer has to depend on the legacy DCF having run at all.
         "business_quality_score": business_quality_score,
         "financial_strength_score": financial_strength_score,
+        # Fase 12B, 2026-12-23: raw fundamentals already computed above for
+        # the financial-sector routing guard / DCF inputs — exposed here so
+        # company_valuation_service.persist_valuation can persist them as a
+        # byproduct of this same fetch, with zero additional provider calls.
+        # `book_value`/`shares_outstanding`/`market_cap` reuse the exact same
+        # local variables the DCF/financial-sector logic above already uses;
+        # `enterprise_value` mirrors the ev_ebitda calculation's own formula
+        # (market_cap + total_debt - cash) rather than introducing a second one.
+        "book_value": round(book_value_trend[-1], 0) if book_value_trend and book_value_trend[-1] is not None else None,
+        "shares_outstanding_latest": round(shares_out, 0) if shares_out else None,
+        "market_cap": round(market_cap, 0) if market_cap else None,
+        "enterprise_value": (
+            round(market_cap + total_debt - cash_latest, 0)
+            if market_cap is not None and total_debt is not None and cash_latest is not None else None
+        ),
     }
 
 
@@ -3828,6 +3989,7 @@ def format_fundamental_analysis_for_prompt(data: dict) -> str:
     # today's change — Arthur's chat context has been silently missing
     # their real fundamentals this whole time. The GQV branch below fixes
     # that population too, not just REITs.
+    _dcf_is_reit = dcf and (dcf.get("sector_model_note") or {}).get("sector_type") == "reit"
     if dcf and ("projection_years" in dcf or dcf.get("scenarios") is not None):
         lines.append("")
         if "projection_years" in dcf:
@@ -3839,6 +4001,23 @@ def format_fundamental_analysis_for_prompt(data: dict) -> str:
                 f"crecimiento terminal {dcf['terminal_growth_pct']}% [ajustado por sector: {dcf.get('sector') or 'N/D'}], "
                 f"deuda {_fmt_money(dcf['total_debt'])}, "
                 f"caja {_fmt_money(dcf['cash'])}, acciones en circulación hoy {dcf['shares_outstanding']:,.0f}):"
+            )
+        elif _dcf_is_reit:
+            # REITs use the FFO/AFFO + P/FFO relative-multiple model (see
+            # reit_ffo_engine.py), NOT a cash-flow DCF or the financial-
+            # sector's Residual Income model — a third, minimal `dcf` shape
+            # with no projection_years/base_fcf/book_value_per_share keys.
+            _ffo = dcf.get("ffo_affo") or {}
+            _pffo = _ffo.get("pffo_valuation") or {}
+            lines.append(
+                f"Valoración calculada con el modelo FFO/AFFO + múltiplo P/FFO para REITs "
+                f"(NO es un DCF de flujo de caja libre tradicional — los REITs se valoran por FFO/AFFO, "
+                f"la depreciación GAAP distorsiona sus utilidades porque los inmuebles tienden a apreciarse, no depreciarse): "
+                f"FFO por acción {_fmt_money(_ffo.get('ffo_per_share'))}, AFFO por acción {_fmt_money(_ffo.get('affo_per_share'))}, "
+                f"múltiplo P/FFO usado {_pffo.get('pffo_multiple_used') or 'N/D'}x "
+                f"(historial propio + comparables reales del mismo sub-sector REIT), "
+                f"deuda {_fmt_money(dcf.get('total_debt'))}, "
+                f"caja {_fmt_money(dcf.get('cash'))}, acciones en circulación hoy {dcf['shares_outstanding']:,.0f}):"
             )
         else:
             # Financial-sector companies (banks/insurers/consumer lenders) use
@@ -3863,64 +4042,75 @@ def format_fundamental_analysis_for_prompt(data: dict) -> str:
                 f"deuda {_fmt_money(dcf.get('total_debt'))}, "
                 f"caja {_fmt_money(dcf.get('cash'))}, acciones en circulación hoy {dcf['shares_outstanding']:,.0f}):"
             )
-        wd = dcf.get("wacc_details") or {}
-        if wd.get("method") == "capm":
-            lines.append(
-                f"WACC calculado con CAPM real: Beta {wd['beta']}, tasa libre de riesgo (bono Tesoro 10 años) "
-                f"{wd['risk_free_rate_pct']}%, prima de riesgo de mercado {wd['equity_risk_premium_pct']}% → "
-                f"costo de equity {wd['cost_of_equity_pct']}%. Costo de deuda {wd['cost_of_debt_pct']}% "
-                f"(neto de escudo fiscal, tasa efectiva {wd['tax_rate_pct']}%). Ponderación: "
-                f"{wd['equity_weight_pct']}% equity / {wd['debt_weight_pct']}% deuda (por valor de mercado)."
-            )
+        if _dcf_is_reit:
+            # No WACC/growth-buildup/stage1-growth narrative for REITs — the
+            # P/FFO multiple model has none of those inputs, and fabricating
+            # placeholder growth/discount-rate language here would be a lie.
+            # Scenarios only carry `intrinsic_value_per_share` (bear/bull are
+            # a disclosed ±12% band around the P/FFO base value, same
+            # convention as `_fallback_relative_scenarios`).
+            for name, label in [("pessimistic", "Pesimista"), ("base", "Base"), ("optimistic", "Optimista")]:
+                s = dcf["scenarios"][name]
+                lines.append(f"  - {label}: valor intrínseco/acción ${s['intrinsic_value_per_share']}")
         else:
-            lines.append(
-                f"WACC: no se pudo calcular con CAPM real (falta beta o tasa libre de riesgo en vivo) — "
-                f"se usó una tasa proxy por sector como respaldo. Dilo explícitamente si el usuario pregunta cómo se calculó."
-            )
-        gb = dcf.get("growth_buildup") or {}
-        if gb:
-            lines.append(
-                f"Cómo se construyó la tasa de crecimiento del NEGOCIO (ingresos/FCF totales) en el escenario base "
-                f"(NUNCA solo el CAGR histórico — esto es real, no una estimación): CAGR histórico de ingresos "
-                f"{gb['historical_growth_pct']}% + ajuste por moat (ROIC promedio real de {gb['avg_roic_pct']}%"
-                f"{', sostenido — evidencia real de ventaja competitiva duradera' if gb.get('avg_roic_pct') and gb['avg_roic_pct'] >= 25 else ''}): "
-                f"+{gb['moat_adjustment_pct']}pp "
-                f"= **{gb['quality_adjusted_growth_pct']}% tasa de crecimiento ajustada por calidad** (antes de aplicar "
-                f"el multiplicador de cada escenario pesimista/base/optimista). El TAM/crecimiento de la industria NO "
-                f"está en este cálculo (no hay fuente de datos limpia) — usa tu conocimiento general de la industria "
-                f"para ajustar cualitativamente hacia arriba o abajo en tu narrativa, dejando claro que esa parte es tu juicio."
-            )
-            if gb.get("buyback_rate_pct", 0) > 0:
+            wd = dcf.get("wacc_details") or {}
+            if wd.get("method") == "capm":
                 lines.append(
-                    f"Recompras reales (Fase 6 — NUNCA se asume que las acciones en circulación se mantienen constantes): "
-                    f"CAGR de FCF por acción real {gb['fcf_per_share_cagr_pct']}% creciendo más rápido que el FCF total "
-                    f"→ tasa de reducción anual de acciones implícita {gb['buyback_rate_pct']}%/año (capada en 5%/año). "
-                    f"Esto se proyecta hacia adelante como una REDUCCIÓN GRADUAL del conteo de acciones (no como un boost al "
-                    f"crecimiento del negocio, para no contar el mismo efecto dos veces): acciones hoy {dcf['shares_outstanding']:,.0f} "
-                    f"→ acciones proyectadas promedio durante el horizonte de 10 años {dcf['projected_shares_outstanding']:,.0f} "
-                    f"— este es el denominador real usado en el valor intrínseco por acción de abajo, no el conteo actual."
+                    f"WACC calculado con CAPM real: Beta {wd['beta']}, tasa libre de riesgo (bono Tesoro 10 años) "
+                    f"{wd['risk_free_rate_pct']}%, prima de riesgo de mercado {wd['equity_risk_premium_pct']}% → "
+                    f"costo de equity {wd['cost_of_equity_pct']}%. Costo de deuda {wd['cost_of_debt_pct']}% "
+                    f"(neto de escudo fiscal, tasa efectiva {wd['tax_rate_pct']}%). Ponderación: "
+                    f"{wd['equity_weight_pct']}% equity / {wd['debt_weight_pct']}% deuda (por valor de mercado)."
                 )
             else:
                 lines.append(
-                    "Recompras: no hay evidencia real de una tasa de recompra sostenida en los datos disponibles — se usa el "
-                    "conteo de acciones actual sin proyectar reducción."
+                    f"WACC: no se pudo calcular con CAPM real (falta beta o tasa libre de riesgo en vivo) — "
+                    f"se usó una tasa proxy por sector como respaldo. Dilo explícitamente si el usuario pregunta cómo se calculó."
                 )
-        for name, label in [("pessimistic", "Pesimista"), ("base", "Base"), ("optimistic", "Optimista")]:
-            s = dcf["scenarios"][name]
-            lines.append(
-                f"  - {label}: crecimiento FCF año 1 {s['stage1_growth_pct']}%, tasa de descuento {s['discount_rate_pct']}% "
-                f"→ valor intrínseco/acción ${s['intrinsic_value_per_share']}"
-            )
-            if "revenue_year1" in s:
+            gb = dcf.get("growth_buildup") or {}
+            if gb:
                 lines.append(
-                    f"      Proyección de ingresos ({label.lower()}, crecimiento {s['revenue_growth_pct']}%→"
-                    f"{dcf['terminal_growth_pct']}%): año 1 {_fmt_money(s['revenue_year1'])}, "
-                    f"año {dcf['projection_years']} (último año proyectado) {_fmt_money(s['revenue_year5'])}"
+                    f"Cómo se construyó la tasa de crecimiento del NEGOCIO (ingresos/FCF totales) en el escenario base "
+                    f"(NUNCA solo el CAGR histórico — esto es real, no una estimación): CAGR histórico de ingresos "
+                    f"{gb['historical_growth_pct']}% + ajuste por moat (ROIC promedio real de {gb['avg_roic_pct']}%"
+                    f"{', sostenido — evidencia real de ventaja competitiva duradera' if gb.get('avg_roic_pct') and gb['avg_roic_pct'] >= 25 else ''}): "
+                    f"+{gb['moat_adjustment_pct']}pp "
+                    f"= **{gb['quality_adjusted_growth_pct']}% tasa de crecimiento ajustada por calidad** (antes de aplicar "
+                    f"el multiplicador de cada escenario pesimista/base/optimista). El TAM/crecimiento de la industria NO "
+                    f"está en este cálculo (no hay fuente de datos limpia) — usa tu conocimiento general de la industria "
+                    f"para ajustar cualitativamente hacia arriba o abajo en tu narrativa, dejando claro que esa parte es tu juicio."
                 )
+                if gb.get("buyback_rate_pct", 0) > 0:
+                    lines.append(
+                        f"Recompras reales (Fase 6 — NUNCA se asume que las acciones en circulación se mantienen constantes): "
+                        f"CAGR de FCF por acción real {gb['fcf_per_share_cagr_pct']}% creciendo más rápido que el FCF total "
+                        f"→ tasa de reducción anual de acciones implícita {gb['buyback_rate_pct']}%/año (capada en 5%/año). "
+                        f"Esto se proyecta hacia adelante como una REDUCCIÓN GRADUAL del conteo de acciones (no como un boost al "
+                        f"crecimiento del negocio, para no contar el mismo efecto dos veces): acciones hoy {dcf['shares_outstanding']:,.0f} "
+                        f"→ acciones proyectadas promedio durante el horizonte de 10 años {dcf['projected_shares_outstanding']:,.0f} "
+                        f"— este es el denominador real usado en el valor intrínseco por acción de abajo, no el conteo actual."
+                    )
+                else:
+                    lines.append(
+                        "Recompras: no hay evidencia real de una tasa de recompra sostenida en los datos disponibles — se usa el "
+                        "conteo de acciones actual sin proyectar reducción."
+                    )
+            for name, label in [("pessimistic", "Pesimista"), ("base", "Base"), ("optimistic", "Optimista")]:
+                s = dcf["scenarios"][name]
                 lines.append(
-                    f"      Proyección de FCF ({label.lower()}): año 1 {_fmt_money(s['fcf_year1'])}, "
-                    f"año {dcf['projection_years']} (último año proyectado, base del valor terminal) {_fmt_money(s['fcf_year5'])}"
+                    f"  - {label}: crecimiento FCF año 1 {s['stage1_growth_pct']}%, tasa de descuento {s['discount_rate_pct']}% "
+                    f"→ valor intrínseco/acción ${s['intrinsic_value_per_share']}"
                 )
+                if "revenue_year1" in s:
+                    lines.append(
+                        f"      Proyección de ingresos ({label.lower()}, crecimiento {s['revenue_growth_pct']}%→"
+                        f"{dcf['terminal_growth_pct']}%): año 1 {_fmt_money(s['revenue_year1'])}, "
+                        f"año {dcf['projection_years']} (último año proyectado) {_fmt_money(s['revenue_year5'])}"
+                    )
+                    lines.append(
+                        f"      Proyección de FCF ({label.lower()}): año 1 {_fmt_money(s['fcf_year1'])}, "
+                        f"año {dcf['projection_years']} (último año proyectado, base del valor terminal) {_fmt_money(s['fcf_year5'])}"
+                    )
         conf = dcf.get("confidence_score")
         if conf is not None:
             vol = dcf.get("fcf_volatility_cv")

@@ -244,6 +244,46 @@ def _fallback_relative_scenarios(dcf: dict, data: dict) -> Optional[dict]:
     }
 
 
+def _reit_simplicity_score(ffo_affo: dict) -> Optional[int]:
+    """Fase 3C: the diagnostic card's `simplicity` pillar was `None` for
+    EVERY REIT (confirmed live for INVH/O/AVB during the Fase 3A audit)
+    because its only two inputs — `uncertainty_profile`/`reality_gate_
+    pass_rate` — are exclusive to the DCF/GQV path and never populated
+    for REITs (deliberately: forcing REIT confidence through those
+    fields was explicitly ruled out, Fase 3B Section C). This is a THIRD,
+    REIT-specific path, same "disclosed new heuristic" discipline as the
+    peer-count-based `fallback_simplicity` already used for the
+    relative-valuation fallback above — anchored in confidence signals
+    `reit_ffo_engine.py` itself already computes (ffo_confidence, the
+    P/FFO anchor's own confidence, and how many real historical periods
+    backed it vs. how many had to be data-integrity-excluded), never in
+    a number invented for this function alone.
+
+    Returns None (never fabricated) when `pffo_valuation` itself isn't
+    valid — that's the actual signal for "is there a real FFO/AFFO Fair
+    Value behind this card at all" (confirmed live: VTR/WELL have
+    `ffo_confidence == "under_review"` — a real, disclosed FFO caveat —
+    but a fully `valid` `pffo_valuation` already feeding `scenarios`;
+    gating on `ffo_confidence` instead would wrongly return None for
+    REITs whose Fair Value the rest of this function already shows)."""
+    pffo = ffo_affo.get("pffo_valuation") or {}
+    if pffo.get("confidence") != "valid":
+        return None
+    periods_used = ffo_affo.get("historical_band_periods_used") or 0
+    excluded = len(ffo_affo.get("historical_band_periods_excluded_negative_da") or [])
+    # Lower disclosed baseline when the underlying FFO itself needed
+    # review (VTR/WELL today) vs. a clean "valid" FFO — never silently
+    # treated as equally confident.
+    base = 35 if ffo_affo.get("ffo_confidence") == "valid" else 25
+    # More real, clean historical periods behind the anchor -> higher
+    # confidence; each data-integrity exclusion (Fase 3B's negative-D&A
+    # guard — SEC-corrected periods are NOT excluded, so they don't
+    # penalize this) lowers it. Capped below the primary DCF/GQV engine's
+    # own typical range, same convention as the relative-valuation
+    # fallback's cap at 72.
+    return round(min(75, base + periods_used * 5 - excluded * 8))
+
+
 def _pillar_scores(data: dict, scenarios: dict, fallback_simplicity: Optional[int] = None) -> Optional[dict]:
     # Read from the unconditional top-level keys (real, always computed),
     # not `thesis_scores` — that dict is only built when the LEGACY DCF
@@ -330,7 +370,13 @@ def _badges(*, data: dict, scenarios: dict, dcf: dict, lang: str = "es") -> list
     market_cap = shares_out * price if shares_out and price else None
     avg_roic = (dcf.get("growth_buildup") or {}).get("avg_roic_pct")
     mos = scenarios.get("margin_of_safety_pct")
-    moat_duration_bucket = ((dcf.get("nuvos_fair_value") or {}).get("moat_duration") or {}).get("bucket")
+    # `dcf["nuvos_fair_value"]` is a dict on the DCF/GQV path but a plain
+    # float (the REIT's own FFO/AFFO fair value per share, see
+    # fundamental_analysis_service.py's REIT branch) on the REIT path —
+    # newly reachable now that Fase 3C lets REITs past the pillar-score
+    # gate above, so this guard is required, not optional.
+    _nuvos_fv = dcf.get("nuvos_fair_value")
+    moat_duration_bucket = ((_nuvos_fv or {}).get("moat_duration") or {}).get("bucket") if isinstance(_nuvos_fv, dict) else None
     earnings_state = ((dcf.get("gqv_fair_value") or {}).get("earnings_state") or {}).get("state")
     industry_benchmarks = dcf.get("industry_benchmarks") or {}
     latest_om = (data.get("operating_margin_trend") or [None])[-1] if data.get("operating_margin_trend") else None
@@ -692,7 +738,7 @@ def build_financial_trends(data: dict) -> Optional[dict]:
     }
 
 
-def build_company_diagnostic(ticker: str, data: dict, lang: str = "es") -> Optional[dict]:
+def build_company_diagnostic(ticker: str, data: dict, lang: str = "es", skip_comparables: bool = False) -> Optional[dict]:
     """Single entry point. `data` is an already-fetched `get_fundamental_
     analysis(ticker)` result — the CALLER fetches it once (the route also
     needs the same `data` for `generate_company_diagnostic_narrative`'s
@@ -703,7 +749,28 @@ def build_company_diagnostic(ticker: str, data: dict, lang: str = "es") -> Optio
     attaches those after calling `ai_service.generate_company_diagnostic_
     narrative()`. Returns None (never a fabricated partial card) when the
     underlying data can't support a real diagnosis (no fair value
-    scenarios, missing pillar inputs, etc.)."""
+    scenarios, missing pillar inputs, etc.).
+
+    `skip_comparables` (2026-12-09, Fase 2 selective-recovery cost audit —
+    Diego: "no realizar llamadas innecesarias a Yahoo, FMP ni otros
+    proveedores para comparables"): OFF by default, so every existing
+    caller (the live `/company-diagnostic` route, Arthur, the thesis
+    engine) is completely unaffected and keeps getting the full card,
+    competitor/sector comparison included. The ONLY intended caller of
+    `True` is `rebuild_diagnostic_snapshot_fields_only` (company_
+    valuation_service.py), which only ever persists SELECTIVE_RECOVERY_
+    SAFE_FIELDS (financialTrends/revenueBreakdown/financialHealth/
+    roicAdjustedForBuybacks) — none of those depend on competitorComparison,
+    sectorComparison, priceHistoryContext, or fairValueChart, all four of
+    which were being computed in full (real peer fetches against Yahoo/
+    FMP) and then silently discarded before persistence. When True, those
+    four fields are skipped entirely (set to None here, same as the
+    existing "no real peer found" honest-omission case already handles)
+    instead of computed-then-thrown-away; everything else below (scenario/
+    pillar-score gating, financialTrends/revenueBreakdown/financialHealth/
+    roicAdjustedForBuybacks, the `valuation` dict's own fields) is
+    unchanged — those are exactly the fields this flag exists to let
+    callers get WITHOUT paying for the comparables work."""
     # Every early return below logs WHY before bailing — this endpoint's
     # only failure signal used to be a generic 404 ("no hay suficientes
     # datos"), identical whether the real cause was missing DCF, no GQV/
@@ -741,6 +808,14 @@ def build_company_diagnostic(ticker: str, data: dict, lang: str = "es") -> Optio
             bool(dcf.get("relative_valuation")),
         )
         return None
+
+    # Fase 3C: REITs reach here via the legacy-DCF branch of
+    # `_primary_scenarios` (scenarios IS truthy, current_price IS set —
+    # the block above is skipped entirely), so `fallback_simplicity`
+    # would otherwise stay None forever for every REIT. Never overrides
+    # a fallback the relative-valuation path above already set.
+    if fallback_simplicity is None and (dcf.get("sector_model_note") or {}).get("sector_type") == "reit":
+        fallback_simplicity = _reit_simplicity_score((dcf.get("sector_model_note") or {}).get("ffo_affo") or {})
 
     rv_peer_count = scenarios.get("_peer_count") or 0
     pillar_scores = _pillar_scores(data, scenarios, fallback_simplicity=fallback_simplicity)
@@ -874,12 +949,19 @@ def build_company_diagnostic(ticker: str, data: dict, lang: str = "es") -> Optio
             logger.warning("company_diagnostic(%s): fair_value_chart not computable: %s", ticker, e)
         return _phc_out, _fvc_out
 
-    from app.core.fmp_budget import submit_with_context
-    _price_history_future = submit_with_context(_DIAG_ENRICHMENT_POOL, _price_history_task)
-    _competitor_future = submit_with_context(_DIAG_ENRICHMENT_POOL, _competitor_comparison, ticker, data, dcf, scenarios, sector, industry, lang)
-    _sector_future = submit_with_context(_DIAG_ENRICHMENT_POOL, _sector_comparison, ticker, data, dcf, sector, industry, lang)
+    _price_history_future = _competitor_future = _sector_future = None
+    if skip_comparables:
+        # Never submitted to the pool at all — not just discarded after
+        # computing — so no real network call (Yahoo price history, FMP/
+        # Yahoo peer fetches) is ever issued for these 4 fields.
+        price_history_context, fair_value_chart = None, None
+    else:
+        from app.core.fmp_budget import submit_with_context
+        _price_history_future = submit_with_context(_DIAG_ENRICHMENT_POOL, _price_history_task)
+        _competitor_future = submit_with_context(_DIAG_ENRICHMENT_POOL, _competitor_comparison, ticker, data, dcf, scenarios, sector, industry, lang)
+        _sector_future = submit_with_context(_DIAG_ENRICHMENT_POOL, _sector_comparison, ticker, data, dcf, sector, industry, lang)
 
-    price_history_context, fair_value_chart = _price_history_future.result()
+        price_history_context, fair_value_chart = _price_history_future.result()
     # Same reliability guard the backfill write path applies before
     # persisting to `company_valuations` (company_valuation_service.py's
     # _anomaly_review_reason) — a gap closed 2026-10-27: AXON's live-built
@@ -999,9 +1081,12 @@ def build_company_diagnostic(ticker: str, data: dict, lang: str = "es") -> Optio
     # price_history_context/fair_value_chart and all the CPU-only dict
     # formatting in between — .result() here usually just collects an
     # already-finished (or nearly finished) computation instead of waiting
-    # for it to start.
-    competitor_comparison = _competitor_future.result()
-    sector_comparison = _sector_future.result()
+    # for it to start. `skip_comparables=True` never submitted either
+    # future (both stayed None) — same honest omission as "no real peer
+    # found", just decided up front instead of discovered after a real
+    # fetch.
+    competitor_comparison = _competitor_future.result() if _competitor_future else None
+    sector_comparison = _sector_future.result() if _sector_future else None
 
     return {
         "ticker": ticker.upper(),

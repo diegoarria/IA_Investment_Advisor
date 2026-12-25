@@ -1,5 +1,6 @@
 from app.services.company_diagnostic_service import (
     _primary_scenarios, _pillar_scores, _score_label, _badges, _fmt_money, _fmt_pct,
+    _reit_simplicity_score, build_company_diagnostic,
 )
 
 
@@ -172,6 +173,128 @@ class TestBadges:
     def test_never_raises_on_missing_market_cap_inputs(self):
         badges = _badges(data={}, scenarios={}, dcf={})
         assert badges == []
+
+    def test_never_raises_when_nuvos_fair_value_is_a_float_not_a_dict(self):
+        # Fase 3C regression: `dcf["nuvos_fair_value"]` is a plain float
+        # (the REIT's own FFO/AFFO fair value per share) on the REIT path,
+        # not the DCF/GQV dict shape (`{"moat_duration": {...}}`) this
+        # function otherwise expects — confirmed live, crashed with
+        # AttributeError before the isinstance guard was added.
+        data = {"total_debt": 500_000_000, "net_cash": 0, "operating_margin_trend": [10.0]}
+        scenarios = {"current_price": 100.0, "margin_of_safety_pct": 0.0}
+        dcf = {
+            "shares_outstanding": 100_000_000, "growth_buildup": {"avg_roic_pct": 5.0},
+            "industry_benchmarks": {}, "nuvos_fair_value": 97.97,
+        }
+        badges = _badges(data=data, scenarios=scenarios, dcf=dcf)
+        assert badges == []
+
+
+class TestReitSimplicityScore:
+    def test_none_when_pffo_valuation_not_valid(self):
+        # No real FFO/AFFO Fair Value behind the card at all — nothing to score.
+        assert _reit_simplicity_score({"ffo_confidence": "valid", "pffo_valuation": {"confidence": "insufficient_data"}}) is None
+        assert _reit_simplicity_score({}) is None
+
+    def test_scores_valid_pffo_with_valid_ffo_higher_than_under_review(self):
+        # VTR/WELL confirmed live: ffo_confidence="under_review" but
+        # pffo_valuation.confidence="valid" still feeds a real Fair Value —
+        # must score lower than a ticker with a clean "valid" FFO, never
+        # treated as equally confident, but never None either.
+        clean = _reit_simplicity_score({
+            "ffo_confidence": "valid",
+            "pffo_valuation": {"confidence": "valid"},
+            "historical_band_periods_used": 7,
+            "historical_band_periods_excluded_negative_da": [],
+        })
+        under_review = _reit_simplicity_score({
+            "ffo_confidence": "under_review",
+            "pffo_valuation": {"confidence": "valid"},
+            "historical_band_periods_used": 7,
+            "historical_band_periods_excluded_negative_da": [],
+        })
+        assert clean is not None and under_review is not None
+        assert clean > under_review
+
+    def test_excluded_periods_lower_the_score(self):
+        no_exclusions = _reit_simplicity_score({
+            "ffo_confidence": "valid", "pffo_valuation": {"confidence": "valid"},
+            "historical_band_periods_used": 7, "historical_band_periods_excluded_negative_da": [],
+        })
+        with_exclusions = _reit_simplicity_score({
+            "ffo_confidence": "valid", "pffo_valuation": {"confidence": "valid"},
+            "historical_band_periods_used": 7,
+            "historical_band_periods_excluded_negative_da": ["2022-12-31", "2019-12-31"],
+        })
+        assert with_exclusions < no_exclusions
+
+    def test_capped_below_primary_engine_range(self):
+        score = _reit_simplicity_score({
+            "ffo_confidence": "valid", "pffo_valuation": {"confidence": "valid"},
+            "historical_band_periods_used": 50, "historical_band_periods_excluded_negative_da": [],
+        })
+        assert score <= 75
+
+
+def _minimal_reit_data(**overrides):
+    """Minimal get_fundamental_analysis()-shaped dict for a REIT on the
+    legacy-DCF `scenarios` branch (the shape Fase 4b populates for a real
+    P/FFO Fair Value) — same convention as
+    test_financial_trends_persistence._minimal_data_with_trends."""
+    base = {
+        "company_name": "Test REIT", "sector": "Real Estate", "exchange": "NYSE",
+        "business_quality_score": 73, "financial_strength_score": 35,
+        # REITs still carry a real (if economically distorted by non-cash
+        # depreciation) GAAP P/E from the generic data source — real
+        # REITs confirmed live to have this populated, so the unrelated
+        # "all 3 P/E fields None" gate elsewhere in this function doesn't
+        # fire for them in practice; this fixture matches that.
+        "pe_ratio": 45.2, "total_debt": 5_000_000_000, "net_cash": 0,
+        "segments": [],
+        "dcf": {
+            "current_price": 28.29,
+            "gqv_fair_value": None,
+            "scenarios": {
+                "pessimistic": {"intrinsic_value_per_share": 34.6},
+                "base": {"intrinsic_value_per_share": 39.33},
+                "optimistic": {"intrinsic_value_per_share": 44.1},
+            },
+            "current_price_top": None, "margin_of_safety_pct": 39.0,
+            "nuvos_fair_value": 39.33,  # REIT shape: a float, not a dict
+            "growth_buildup": {"avg_roic_pct": None},
+            "sector_model_note": {
+                "sector_type": "reit",
+                "detalle": "Este es un REIT — su flujo de caja real se mide con FFO/AFFO.",
+                "ffo_affo": {
+                    "ffo_confidence": "valid",
+                    "pffo_valuation": {"confidence": "valid", "fair_value_per_share": 39.33},
+                    "historical_band_periods_used": 7,
+                    "historical_band_periods_excluded_negative_da": [],
+                },
+            },
+        },
+    }
+    base.update(overrides)
+    return base
+
+
+class TestBuildCompanyDiagnosticReit:
+    def test_reit_diagnostic_no_longer_returns_none(self):
+        # Fase 3A confirmed this returned None for every REIT (INVH/O/AVB)
+        # before Fase 3C — the simplicity pillar had no REIT-specific
+        # fallback. This locks in the fix end-to-end, not just the helper.
+        data = _minimal_reit_data()
+        result = build_company_diagnostic("TESTREIT", data, skip_comparables=True)
+        assert result is not None
+        assert result["sectorModelNote"]["sector_type"] == "reit"
+
+    def test_reit_diagnostic_still_none_without_valid_pffo_valuation(self):
+        # Genuine insufficient_data REIT (e.g. a real data gap) must still
+        # return None — the fallback must never fabricate a score.
+        data = _minimal_reit_data()
+        data["dcf"]["sector_model_note"]["ffo_affo"]["pffo_valuation"] = {"confidence": "insufficient_data"}
+        result = build_company_diagnostic("TESTREIT", data, skip_comparables=True)
+        assert result is None
 
 
 class TestFallbackRelativeScenarios:
