@@ -26,9 +26,35 @@ export interface RadarCompanyCatalogEntry {
 
 export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "AAPL": { officialName: "Apple Inc.", aliases: ["Apple"] },
+  // ETN/ABB/LHX/TDG/CSX/PWR/HEI, 2026-12-24 (Nuvos Radar 200, Fase 2A,
+  // Lote 5 Industrials & Aerospace). ABB and HEI are NOT in UNIVERSE —
+  // ABB for a real, confirmed data-staleness reason (Nuvos's own FMP
+  // feed has no ABB balance-sheet data newer than 2023-06-30, see its
+  // previewContent dossier), HEI for a pure curation gap (fresh data
+  // confirmed available). None of these 7 are in
+  // radarConfirmedPublishedTickers.ts yet.
+  "ABB": { officialName: "ABB Ltd", aliases: [] },
   "ABBV": { officialName: "AbbVie", aliases: [] },
+  // VRTX/ABT/SYK/IDXX, 2026-12-24 (Nuvos Radar 200, Fase 2A): officialName
+  // taken directly from backend's UNIVERSE (screener.py); empty aliases,
+  // same "no inventar alias" policy as the other 53 without a confirmed
+  // one. Added here ONLY — these 4 are NOT in
+  // radarConfirmedPublishedTickers.ts yet and must not be added there
+  // until this lote is actually approved/published; this entry alone
+  // does not make them resolvable as published (findMissingCatalogEntries
+  // only flags missing entries for tickers already in that other file).
+  "ABT": { officialName: "Abbott Laboratories", aliases: [] },
   "ACN": { officialName: "Accenture", aliases: [] },
   "ADBE": { officialName: "Adobe Inc.", aliases: ["Adobe"] },
+  // MU/ASML/NXPI/ADI/MRVL/KLAC/CRWD/SNDK/FTNT, 2026-12-24 (Nuvos Radar
+  // 200, Fase 2A, Lote 2 Technology & Semiconductors): same discipline
+  // as the VRTX/ABT/SYK/IDXX entries above — officialName from
+  // screener.py UNIVERSE where present, no invented aliases. ASML is
+  // the one exception: it is NOT in UNIVERSE (documented gap, see its
+  // previewContent dossier), so its officialName here is sourced
+  // independently (ASML's own legal name) rather than from that file.
+  // None of these 9 are in radarConfirmedPublishedTickers.ts yet.
+  "ADI": { officialName: "Analog Devices", aliases: [] },
   "AEP": { officialName: "American Electric Power", aliases: [] },
   "AES": { officialName: "AES Corporation", aliases: [] },
   "ALB": { officialName: "Albemarle Corporation", aliases: [] },
@@ -37,7 +63,22 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "AMGN": { officialName: "Amgen", aliases: [] },
   "AMZN": { officialName: "Amazon", aliases: [] },
   "ANET": { officialName: "Arista Networks", aliases: [] },
+  // NU/FISV/SPGI/MSCI/AON/ITUB, 2026-12-24 (Nuvos Radar 200, Fase 2A,
+  // Lote 3 Financials): same discipline as the prior two lotes. NU and
+  // ITUB are NOT in UNIVERSE (same documented gap as ASML) — their
+  // officialName here is sourced independently. None of these 6 are in
+  // radarConfirmedPublishedTickers.ts yet.
+  "AON": { officialName: "Aon plc", aliases: [] },
+  // CCJ/SCCO/WMB/ENB/APD/VALE/OKE, 2026-12-25 (Nuvos Radar 200, Fase
+  // 2A, Lote 6 Energy, Materials & Infrastructure). CCJ, SCCO, ENB, and
+  // VALE are NOT in UNIVERSE (foreign-domiciled, same documented gap as
+  // ASML/NU/ITUB/ABB) — officialName sourced independently. OKE already
+  // had an editorial Fase 13 "APPROVED WITH DISCLOSURE" verdict that
+  // never produced real persisted content (same SYK/IDXX pattern).
+  // None of these 7 are in radarConfirmedPublishedTickers.ts yet.
+  "APD": { officialName: "Air Products", aliases: [] },
   "APO": { officialName: "Apollo Global Management", aliases: [] },
+  "ASML": { officialName: "ASML Holding N.V.", aliases: [] },
   "ATO": { officialName: "Atmos Energy", aliases: [] },
   "AVGO": { officialName: "Broadcom", aliases: [] },
   "AWK": { officialName: "American Water Works", aliases: [] },
@@ -45,38 +86,64 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "BA": { officialName: "Boeing", aliases: [] },
   "BABA": { officialName: "Alibaba", aliases: [] },
   "BAC": { officialName: "Bank of America", aliases: [] },
+  // Lote 8 Real Estate, International & Other, Fase 2A, 2026-12-25
+  // (INVH, INFY, BCO, DEO) — FINAL lote of the 50-company plan. INVH
+  // and BCO present in screener.py's UNIVERSE; INFY and DEO absent
+  // (curation gap only). INVH's zero-rows REIT/FFO-AFFO gap is a
+  // confirmed structural engineering limitation, not a bug.
+  "BCO": { officialName: "Brinks Co", aliases: [] },
   "BKNG": { officialName: "Booking Holdings Inc.", aliases: [] },
   "BLK": { officialName: "BlackRock", aliases: [] },
   "BMY": { officialName: "Bristol Myers Squibb", aliases: [] },
   "BRK-B": { officialName: "Berkshire Hathaway", aliases: ["Berkshire"] },
+  // Lote 1 Consumer & Retail, Fase 2A, 2026-12-25 (ROST, TJX, YUM, CMG,
+  // EBAY, KR, BURL, DRI): all 8 present in screener.py's UNIVERSE, no
+  // identity-sourcing caveat needed. YUM is a documented special case —
+  // zero rows ever in company_valuations (see its dossier/tests).
+  "BURL": { officialName: "Burlington Stores Inc", aliases: [] },
   "BX": { officialName: "Blackstone Inc.", aliases: [] },
   "C": { officialName: "Citigroup", aliases: [] },
   "CARR": { officialName: "Carrier Global", aliases: [] },
   "CAT": { officialName: "Caterpillar Inc.", aliases: ["Caterpillar"] },
   "CBRE": { officialName: "CBRE Group", aliases: [] },
+  "CCJ": { officialName: "Cameco Corporation", aliases: [] },
   "CDNS": { officialName: "Cadence Design Systems", aliases: [] },
   "CEG": { officialName: "Constellation Energy", aliases: [] },
   "CI": { officialName: "Cigna", aliases: [] },
   "CL": { officialName: "Colgate-Palmolive Company", aliases: [] },
   "CMCSA": { officialName: "Comcast", aliases: [] },
   "CME": { officialName: "CME Group", aliases: [] },
+  "CMG": { officialName: "Chipotle Mexican Grill", aliases: [] },
   "COF": { officialName: "Capital One", aliases: [] },
   "COIN": { officialName: "Coinbase", aliases: [] },
   "COP": { officialName: "ConocoPhillips", aliases: [] },
   "COST": { officialName: "Costco", aliases: [] },
   "CPRT": { officialName: "Copart", aliases: [] },
   "CRM": { officialName: "Salesforce", aliases: [] },
+  "CRWD": { officialName: "CrowdStrike", aliases: [] },
   "CSCO": { officialName: "Cisco", aliases: [] },
+  "CSX": { officialName: "CSX Corporation", aliases: [] },
   "CVS": { officialName: "CVS Health", aliases: [] },
   "CVX": { officialName: "Chevron Corporation", aliases: ["Chevron"] },
   "D": { officialName: "Dominion Energy", aliases: [] },
   "DAL": { officialName: "Delta Air Lines", aliases: [] },
+  "DEO": { officialName: "Diageo plc", aliases: [] },
   "DIS": { officialName: "Walt Disney Company (The)", aliases: ["Disney"] },
   "DOW": { officialName: "Dow Inc.", aliases: [] },
+  "DRI": { officialName: "Darden Restaurants", aliases: [] },
   "DUK": { officialName: "Duke Energy", aliases: [] },
   "DVA": { officialName: "DaVita", aliases: [] },
+  "EBAY": { officialName: "eBay Inc.", aliases: [] },
+  "ENB": { officialName: "Enbridge Inc.", aliases: [] },
   "EQIX": { officialName: "Equinix", aliases: [] },
+  "ETN": { officialName: "Eaton Corporation", aliases: [] },
   "FCX": { officialName: "Freeport-McMoRan", aliases: [] },
+  "FISV": { officialName: "Fiserv", aliases: [] },
+  // Lote 7 Media, Entertainment & Consumer, Fase 2A, 2026-12-25
+  // (SPOT, OMC, FOXA, TTWO, PM): all 5 present in screener.py's
+  // UNIVERSE, no identity-sourcing caveat needed for any of them.
+  "FOXA": { officialName: "Fox Corporation (Class A)", aliases: [] },
+  "FTNT": { officialName: "Fortinet", aliases: [] },
   "GE": { officialName: "GE Aerospace", aliases: ["GE"] },
   "GILD": { officialName: "Gilead Sciences", aliases: [] },
   // GOOG published alongside GOOGL, 2026-12-08: as predicted in this
@@ -98,18 +165,26 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "GS": { officialName: "Goldman Sachs", aliases: [] },
   "HCA": { officialName: "HCA Healthcare", aliases: [] },
   "HD": { officialName: "Home Depot (The)", aliases: ["Home Depot"] },
+  "HEI": { officialName: "HEICO Corporation", aliases: [] },
   "HON": { officialName: "Honeywell Technologies", aliases: [] },
   "HOOD": { officialName: "Robinhood Markets", aliases: ["Robinhood"] },
   "ICE": { officialName: "Intercontinental Exchange", aliases: [] },
+  "IDXX": { officialName: "Idexx Laboratories", aliases: [] },
+  "INFY": { officialName: "Infosys Limited", aliases: [] },
   "INTC": { officialName: "Intel", aliases: [] },
   "INTU": { officialName: "Intuit", aliases: [] },
+  "INVH": { officialName: "Invitation Homes", aliases: [] },
   "ISRG": { officialName: "Intuitive Surgical", aliases: [] },
+  "ITUB": { officialName: "Itaú Unibanco Holding", aliases: [] },
   "JBL": { officialName: "Jabil", aliases: [] },
   "JNJ": { officialName: "Johnson & Johnson", aliases: [] },
   "JPM": { officialName: "JPMorgan Chase", aliases: ["JPMorgan"] },
+  "KLAC": { officialName: "KLA Corporation", aliases: [] },
   "KMB": { officialName: "Kimberly-Clark Corporation", aliases: [] },
   "KMI": { officialName: "Kinder Morgan", aliases: [] },
   "KO": { officialName: "Coca-Cola Company (The)", aliases: ["Coca-Cola"] },
+  "KR": { officialName: "Kroger", aliases: [] },
+  "LHX": { officialName: "L3Harris Technologies", aliases: [] },
   "LIN": { officialName: "Linde plc", aliases: [] },
   "LLY": { officialName: "Lilly (Eli)", aliases: [] },
   "LOW": { officialName: "Lowe's", aliases: [] },
@@ -126,15 +201,22 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "MRK": { officialName: "Merck & Co.", aliases: ["Merck"] },
   "MRNA": { officialName: "Moderna", aliases: [] },
   "MRSH": { officialName: "Marsh McLennan", aliases: [] },
+  "MRVL": { officialName: "Marvell Technology", aliases: [] },
   "MS": { officialName: "Morgan Stanley", aliases: [] },
+  "MSCI": { officialName: "MSCI Inc.", aliases: [] },
   "MSFT": { officialName: "Microsoft", aliases: [] },
+  "MU": { officialName: "Micron Technology", aliases: [] },
   "NEE": { officialName: "NextEra Energy", aliases: [] },
   "NFLX": { officialName: "Netflix", aliases: [] },
   "NKE": { officialName: "Nike, Inc.", aliases: ["Nike"] },
   "NLY": { officialName: "Annaly Capital Management Inc", aliases: [] },
+  "NU": { officialName: "Nu Holdings Ltd.", aliases: [] },
   "NUE": { officialName: "Nucor Corporation", aliases: [] },
   "NVDA": { officialName: "Nvidia", aliases: ["NVIDIA"] },
   "NVO": { officialName: "Novo Nordisk", aliases: [] },
+  "NXPI": { officialName: "NXP Semiconductors", aliases: [] },
+  "OKE": { officialName: "Oneok", aliases: [] },
+  "OMC": { officialName: "Omnicom Group", aliases: [] },
   "ORA": { officialName: "Ormat Technologies Inc", aliases: [] },
   "ORCL": { officialName: "Oracle Corporation", aliases: ["Oracle"] },
   "ORLY": { officialName: "O'Reilly Automotive, Inc.", aliases: [] },
@@ -146,29 +228,40 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "PFE": { officialName: "Pfizer", aliases: [] },
   "PG": { officialName: "The Procter & Gamble Company", aliases: [] },
   "PGR": { officialName: "Progressive Corporation", aliases: [] },
+  "PM": { officialName: "Philip Morris International", aliases: [] },
   "PLD": { officialName: "Prologis", aliases: [] },
   "PLTR": { officialName: "Palantir Technologies", aliases: ["Palantir"] },
   "PPG": { officialName: "PPG Industries, Inc.", aliases: [] },
+  "PWR": { officialName: "Quanta Services", aliases: [] },
   "QCOM": { officialName: "Qualcomm", aliases: [] },
   "RCL": { officialName: "Royal Caribbean Group", aliases: [] },
   "REGN": { officialName: "Regeneron Pharmaceuticals", aliases: [] },
   "RNR": { officialName: "Renaissancere Holdings Ltd", aliases: [] },
   "ROK": { officialName: "Rockwell Automation", aliases: [] },
+  "ROST": { officialName: "Ross Stores", aliases: [] },
   "RTX": { officialName: "RTX Corporation", aliases: [] },
   "SBUX": { officialName: "Starbucks Corporation", aliases: [] },
+  "SCCO": { officialName: "Southern Copper Corporation", aliases: [] },
   "SCHW": { officialName: "Charles Schwab Corporation", aliases: [] },
   "SHW": { officialName: "The Sherwin-Williams Company", aliases: [] },
   "SLB": { officialName: "Schlumberger", aliases: [] },
+  "SNDK": { officialName: "Sandisk", aliases: [] },
   "SNPS": { officialName: "Synopsys", aliases: [] },
   "SO": { officialName: "Southern Company", aliases: [] },
   "SPG": { officialName: "Simon Property Group", aliases: [] },
+  "SPGI": { officialName: "S&P Global", aliases: [] },
+  "SPOT": { officialName: "Spotify", aliases: [] },
   "SRE": { officialName: "Sempra", aliases: [] },
+  "SYK": { officialName: "Stryker Corporation", aliases: [] },
   "T": { officialName: "AT&T", aliases: [] },
+  "TDG": { officialName: "TransDigm Group", aliases: [] },
   "TGT": { officialName: "Target Corporation", aliases: [] },
+  "TJX": { officialName: "TJX Companies", aliases: [] },
   "TMO": { officialName: "Thermo Fisher Scientific", aliases: [] },
   "TMUS": { officialName: "T-Mobile US", aliases: [] },
   "TSLA": { officialName: "Tesla, Inc.", aliases: ["Tesla"] },
   "TSM": { officialName: "TSMC", aliases: [] },
+  "TTWO": { officialName: "Take-Two Interactive", aliases: [] },
   "TXN": { officialName: "Texas Instruments", aliases: [] },
   "UBER": { officialName: "Uber", aliases: [] },
   "UNH": { officialName: "UnitedHealth Group", aliases: ["UnitedHealth"] },
@@ -176,14 +269,18 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "UPS": { officialName: "United Parcel Service", aliases: [] },
   "USB": { officialName: "U.S. Bancorp", aliases: [] },
   "V": { officialName: "Visa Inc.", aliases: ["Visa"] },
+  "VALE": { officialName: "Vale S.A.", aliases: [] },
   "VEEV": { officialName: "Veeva Systems", aliases: [] },
+  "VRTX": { officialName: "Vertex Pharmaceuticals", aliases: [] },
   "VST": { officialName: "Vistra Corp.", aliases: [] },
   "VZ": { officialName: "Verizon", aliases: [] },
   "WFC": { officialName: "Wells Fargo", aliases: [] },
   "WM": { officialName: "Waste Management", aliases: [] },
+  "WMB": { officialName: "Williams Companies", aliases: [] },
   "WMT": { officialName: "Walmart", aliases: [] },
   "WY": { officialName: "Weyerhaeuser", aliases: [] },
   "XOM": { officialName: "ExxonMobil", aliases: [] },
+  "YUM": { officialName: "Yum! Brands", aliases: [] },
 };
 
 // Dev-time guard against the two catalogs drifting apart (Diego: "no

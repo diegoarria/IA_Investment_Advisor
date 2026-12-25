@@ -65,8 +65,33 @@
 // Refreshed again 2026-12-22: added the 1 Real Estate-batch ticker
 // (CBRE) — confirmed published/is_current in production immediately
 // before this update.
-// 144 tickers total (104 + 6 + 4 + 4 + 6 + 5 + 5 + 3 + 3 + 3 + 1; GOOG below
-// is an additional entry via alias, see its own note).
+// Refreshed again 2026-12-25: added the 47 tickers published this session
+// as part of the Nuvos Radar 200 Fase 2C rollout (Healthcare: ABT, IDXX,
+// SYK, VRTX; Technology: ADI, ASML, CRWD, FTNT, KLAC, MRVL, MU, NXPI,
+// SNDK; Financials: AON, FISV, ITUB, MSCI, NU, SPGI; Industrials &
+// Aerospace: CSX, ETN, HEI, LHX, PWR, TDG; Energy/Materials/Infra: APD,
+// CCJ, ENB, OKE, SCCO, VALE, WMB; Media/Entertainment/Consumer: FOXA, OMC,
+// PM, SPOT, TTWO; Consumer & Retail: BURL, CMG, DRI, EBAY, KR, ROST, TJX;
+// Real Estate/International: BCO, DEO, INFY) — confirmed published/
+// is_current in production immediately before this update, each with
+// exactly 2 rows (v1 draft superseded, v2 published/is_current=true), no
+// anomalies. ABB, YUM, and INVH were explicitly excluded from this batch
+// (real, confirmed technical blockers — data staleness, zero valuation
+// rows, and no REIT/FFO-AFFO model respectively) and have zero rows in
+// company_qualitative_content; they must NOT be added here until those
+// are resolved and a separate publish is authorized.
+// Refreshed again 2026-12-25: added YUM. Its zero-rows blocker was
+// root-caused (never reached by the paused 927-ticker backfill, not a
+// silent pipeline failure) and resolved — a real valuation was computed
+// and persisted (validation_status=valid, intrinsic_value_usd=287.39),
+// then its qualitative content went through create_draft -> mark_reviewed
+// -> publish_version (v1 reviewed superseded, v2 published/is_current=
+// true) — confirmed published/is_current in production immediately
+// before this update. ABB and INVH remain excluded (ABB: data-provider
+// staleness, unfixable now; INVH: no REIT/FFO-AFFO model, future
+// initiative) — do NOT add them here.
+// 193 tickers total (144 + 47 + 1 new - 0 removed; GOOG below is an
+// additional entry via alias, see its own note, not counted in the 48).
 // GOOG (Alphabet Class C), added 2026-12-08: unlike the other 104, GOOG has
 // no row of its own in `company_qualitative_content` — it doesn't need one.
 // `qualitativeContentApi.get` (src/lib/api.ts) reads GOOGL's real published
@@ -80,17 +105,19 @@
 // already have — removing it would only reintroduce that single point of
 // failure for GOOG, never change what data it shows.
 export const RADAR_CONFIRMED_PUBLISHED_TICKERS = new Set<string>([
-  "AAPL", "ABBV", "ACN", "ADBE", "AEP", "AES", "ALB", "ALL", "AMAT", "AMGN", "AMZN", "ANET", "APO", "ATO", "AVGO",
-  "AWK", "AXP", "BA", "BABA", "BAC", "BKNG", "BLK", "BMY", "BRK-B", "BX", "C", "CARR", "CAT", "CBRE", "CDNS", "CEG",
-  "CI", "CL", "CMCSA", "CME", "COF", "COIN", "COP", "COST", "CPRT", "CRM", "CSCO", "CVS", "CVX", "D", "DAL", "DIS",
-  "DOW", "DUK", "DVA", "EQIX", "FCX", "GE", "GILD", "GOOG", "GOOGL", "GS", "HCA", "HD", "HON",
-  "HOOD", "ICE", "INTC", "INTU", "ISRG", "JBL", "JNJ", "JPM", "KMB", "KMI", "KO", "LIN",
-  "LLY", "LOW", "LRCX", "LYB", "MA", "MAR", "MCD", "MDT", "MELI", "META", "MLM", "MPC", "MRK", "MRNA",
-  "MRSH", "MS", "MSFT", "NEE", "NFLX", "NKE", "NLY", "NUE", "NVDA", "NVO", "ORA", "ORCL", "ORLY",
-  "OTIS", "OXY", "PANW", "PCG", "PEP", "PFE", "PG", "PGR", "PLD", "PLTR", "PPG", "QCOM",
-  "RCL", "REGN", "RNR", "ROK", "RTX", "SBUX", "SCHW", "SHW", "SLB", "SNPS", "SO", "SPG", "SRE", "T", "TGT", "TMO", "TMUS", "TSLA", "TSM",
-  "TXN", "UBER", "UNH", "UNP", "UPS", "USB", "V", "VEEV", "VST", "VZ", "WFC",
-  "WM", "WMT", "WY", "XOM",
+  "AAPL", "ABBV", "ABT", "ACN", "ADBE", "ADI", "AEP", "AES", "ALB", "ALL", "AMAT", "AMGN", "AMZN", "ANET", "AON",
+  "APD", "APO", "ASML", "ATO", "AVGO", "AWK", "AXP", "BA", "BABA", "BAC", "BCO", "BKNG", "BLK", "BMY", "BRK-B",
+  "BURL", "BX", "C", "CARR", "CAT", "CBRE", "CCJ", "CDNS", "CEG", "CI", "CL", "CMCSA", "CME", "CMG", "COF", "COIN",
+  "COP", "COST", "CPRT", "CRM", "CRWD", "CSCO", "CSX", "CVS", "CVX", "D", "DAL", "DEO", "DIS", "DOW", "DRI", "DUK",
+  "DVA", "EBAY", "ENB", "EQIX", "ETN", "FCX", "FISV", "FOXA", "FTNT", "GE", "GILD", "GOOG", "GOOGL", "GS", "HCA",
+  "HD", "HEI", "HON", "HOOD", "ICE", "IDXX", "INFY", "INTC", "INTU", "ISRG", "ITUB", "JBL", "JNJ", "JPM", "KLAC",
+  "KMB", "KMI", "KO", "KR", "LHX", "LIN", "LLY", "LOW", "LRCX", "LYB", "MA", "MAR", "MCD", "MDT", "MELI", "META",
+  "MLM", "MPC", "MRK", "MRNA", "MRSH", "MRVL", "MS", "MSCI", "MSFT", "MU", "NEE", "NFLX", "NKE", "NLY", "NU", "NUE",
+  "NVDA", "NVO", "NXPI", "OKE", "OMC", "ORA", "ORCL", "ORLY", "OTIS", "OXY", "PANW", "PCG", "PEP", "PFE", "PG",
+  "PGR", "PLD", "PLTR", "PM", "PPG", "PWR", "QCOM", "RCL", "REGN", "RNR", "ROK", "ROST", "RTX", "SBUX", "SCCO",
+  "SCHW", "SHW", "SLB", "SNDK", "SNPS", "SO", "SPG", "SPGI", "SPOT", "SRE", "SYK", "T", "TDG", "TGT", "TJX", "TMO",
+  "TMUS", "TSLA", "TSM", "TTWO", "TXN", "UBER", "UNH", "UNP", "UPS", "USB", "V", "VALE", "VEEV", "VRTX", "VST", "VZ",
+  "WFC", "WM", "WMB", "WMT", "WY", "XOM", "YUM",
 ]);
 
 export function isConfirmedPublishedTicker(ticker: string | null): boolean {
