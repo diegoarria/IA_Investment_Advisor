@@ -90,8 +90,17 @@
 // before this update. ABB and INVH remain excluded (ABB: data-provider
 // staleness, unfixable now; INVH: no REIT/FFO-AFFO model, future
 // initiative) — do NOT add them here.
-// 193 tickers total (144 + 47 + 1 new - 0 removed; GOOG below is an
-// additional entry via alias, see its own note, not counted in the 48).
+// Refreshed again 2026-12-26: added the final 7 tickers (ABNB, GM, LULU,
+// ADP, DE, PNC, HSY) picked to close out the Nuvos Radar 200 target.
+// ABNB/GM/LULU/ADP/PNC/HSY were published this session (draft -> reviewed
+// -> published, v2, is_current=true, confirmed via mark_reviewed/
+// publish_version's own return values immediately before this update).
+// DE was already published (v2, is_current=true) from an earlier session
+// but had never been added to this list or to radarCompanyCatalog.ts —
+// both gaps closed now. All 7 already had a real, valid persisted
+// valuation (company_valuations, validation_status=valid) before their
+// editorial content was authorized, same ordering discipline as prior
+// batches. 200 tickers total (193 + 7 new - 0 removed).
 // GOOG (Alphabet Class C), added 2026-12-08: unlike the other 104, GOOG has
 // no row of its own in `company_qualitative_content` — it doesn't need one.
 // `qualitativeContentApi.get` (src/lib/api.ts) reads GOOGL's real published
@@ -105,19 +114,20 @@
 // already have — removing it would only reintroduce that single point of
 // failure for GOOG, never change what data it shows.
 export const RADAR_CONFIRMED_PUBLISHED_TICKERS = new Set<string>([
-  "AAPL", "ABBV", "ABT", "ACN", "ADBE", "ADI", "AEP", "AES", "ALB", "ALL", "AMAT", "AMGN", "AMZN", "ANET", "AON",
-  "APD", "APO", "ASML", "ATO", "AVGO", "AWK", "AXP", "BA", "BABA", "BAC", "BCO", "BKNG", "BLK", "BMY", "BRK-B",
-  "BURL", "BX", "C", "CARR", "CAT", "CBRE", "CCJ", "CDNS", "CEG", "CI", "CL", "CMCSA", "CME", "CMG", "COF", "COIN",
-  "COP", "COST", "CPRT", "CRM", "CRWD", "CSCO", "CSX", "CVS", "CVX", "D", "DAL", "DEO", "DIS", "DOW", "DRI", "DUK",
-  "DVA", "EBAY", "ENB", "EQIX", "ETN", "FCX", "FISV", "FOXA", "FTNT", "GE", "GILD", "GOOG", "GOOGL", "GS", "HCA",
-  "HD", "HEI", "HON", "HOOD", "ICE", "IDXX", "INFY", "INTC", "INTU", "ISRG", "ITUB", "JBL", "JNJ", "JPM", "KLAC",
-  "KMB", "KMI", "KO", "KR", "LHX", "LIN", "LLY", "LOW", "LRCX", "LYB", "MA", "MAR", "MCD", "MDT", "MELI", "META",
-  "MLM", "MPC", "MRK", "MRNA", "MRSH", "MRVL", "MS", "MSCI", "MSFT", "MU", "NEE", "NFLX", "NKE", "NLY", "NU", "NUE",
-  "NVDA", "NVO", "NXPI", "OKE", "OMC", "ORA", "ORCL", "ORLY", "OTIS", "OXY", "PANW", "PCG", "PEP", "PFE", "PG",
-  "PGR", "PLD", "PLTR", "PM", "PPG", "PWR", "QCOM", "RCL", "REGN", "RNR", "ROK", "ROST", "RTX", "SBUX", "SCCO",
-  "SCHW", "SHW", "SLB", "SNDK", "SNPS", "SO", "SPG", "SPGI", "SPOT", "SRE", "SYK", "T", "TDG", "TGT", "TJX", "TMO",
-  "TMUS", "TSLA", "TSM", "TTWO", "TXN", "UBER", "UNH", "UNP", "UPS", "USB", "V", "VALE", "VEEV", "VRTX", "VST", "VZ",
-  "WFC", "WM", "WMB", "WMT", "WY", "XOM", "YUM",
+  "AAPL", "ABBV", "ABNB", "ABT", "ACN", "ADBE", "ADI", "ADP", "AEP", "AES", "ALB", "ALL", "AMAT", "AMGN", "AMZN",
+  "ANET", "AON", "APD", "APO", "ASML", "ATO", "AVGO", "AWK", "AXP", "BA", "BABA", "BAC", "BCO", "BKNG", "BLK",
+  "BMY", "BRK-B", "BURL", "BX", "C", "CARR", "CAT", "CBRE", "CCJ", "CDNS", "CEG", "CI", "CL", "CMCSA", "CME",
+  "CMG", "COF", "COIN", "COP", "COST", "CPRT", "CRM", "CRWD", "CSCO", "CSX", "CVS", "CVX", "D", "DAL", "DE",
+  "DEO", "DIS", "DOW", "DRI", "DUK", "DVA", "EBAY", "ENB", "EQIX", "ETN", "FCX", "FISV", "FOXA", "FTNT", "GE",
+  "GILD", "GM", "GOOG", "GOOGL", "GS", "HCA", "HD", "HEI", "HON", "HOOD", "HSY", "ICE", "IDXX", "INFY", "INTC",
+  "INTU", "ISRG", "ITUB", "JBL", "JNJ", "JPM", "KLAC", "KMB", "KMI", "KO", "KR", "LHX", "LIN", "LLY", "LOW",
+  "LRCX", "LULU", "LYB", "MA", "MAR", "MCD", "MDT", "MELI", "META", "MLM", "MPC", "MRK", "MRNA", "MRSH", "MRVL",
+  "MS", "MSCI", "MSFT", "MU", "NEE", "NFLX", "NKE", "NLY", "NU", "NUE", "NVDA", "NVO", "NXPI", "OKE", "OMC",
+  "ORA", "ORCL", "ORLY", "OTIS", "OXY", "PANW", "PCG", "PEP", "PFE", "PG", "PGR", "PLD", "PLTR", "PM", "PNC",
+  "PPG", "PWR", "QCOM", "RCL", "REGN", "RNR", "ROK", "ROST", "RTX", "SBUX", "SCCO", "SCHW", "SHW", "SLB", "SNDK",
+  "SNPS", "SO", "SPG", "SPGI", "SPOT", "SRE", "SYK", "T", "TDG", "TGT", "TJX", "TMO", "TMUS", "TSLA", "TSM",
+  "TTWO", "TXN", "UBER", "UNH", "UNP", "UPS", "USB", "V", "VALE", "VEEV", "VRTX", "VST", "VZ", "WFC", "WM",
+  "WMB", "WMT", "WY", "XOM", "YUM",
 ]);
 
 export function isConfirmedPublishedTicker(ticker: string | null): boolean {

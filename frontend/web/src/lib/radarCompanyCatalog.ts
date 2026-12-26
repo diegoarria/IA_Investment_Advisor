@@ -35,6 +35,16 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   // radarConfirmedPublishedTickers.ts yet.
   "ABB": { officialName: "ABB Ltd", aliases: [] },
   "ABBV": { officialName: "AbbVie", aliases: [] },
+  // ABNB/GM/LULU/ADP/DE/PNC/HSY, 2026-12-26 (Nuvos Radar 200 — final 7
+  // tickers to reach 200 published companies). DE was already published
+  // (v2, is_current=true) from an earlier session but never added here —
+  // added now alongside the other 6 to close that gap. officialName
+  // taken directly from each company's own 10-K cover page / SEC EDGAR
+  // filer name. ABNB's "Airbnb" alias is confirmed in backend's
+  // company_names.py; the other 6 are NOT in that file, so they get an
+  // empty aliases array per the same "no inventar alias" policy as the
+  // other unconfirmed-alias tickers.
+  "ABNB": { officialName: "Airbnb, Inc.", aliases: ["Airbnb"] },
   // VRTX/ABT/SYK/IDXX, 2026-12-24 (Nuvos Radar 200, Fase 2A): officialName
   // taken directly from backend's UNIVERSE (screener.py); empty aliases,
   // same "no inventar alias" policy as the other 53 without a confirmed
@@ -55,6 +65,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   // independently (ASML's own legal name) rather than from that file.
   // None of these 9 are in radarConfirmedPublishedTickers.ts yet.
   "ADI": { officialName: "Analog Devices", aliases: [] },
+  "ADP": { officialName: "Automatic Data Processing, Inc.", aliases: [] },
   "AEP": { officialName: "American Electric Power", aliases: [] },
   "AES": { officialName: "AES Corporation", aliases: [] },
   "ALB": { officialName: "Albemarle Corporation", aliases: [] },
@@ -127,6 +138,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "CVX": { officialName: "Chevron Corporation", aliases: ["Chevron"] },
   "D": { officialName: "Dominion Energy", aliases: [] },
   "DAL": { officialName: "Delta Air Lines", aliases: [] },
+  "DE": { officialName: "Deere & Company", aliases: [] },
   "DEO": { officialName: "Diageo plc", aliases: [] },
   "DIS": { officialName: "Walt Disney Company (The)", aliases: ["Disney"] },
   "DOW": { officialName: "Dow Inc.", aliases: [] },
@@ -146,6 +158,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "FTNT": { officialName: "Fortinet", aliases: [] },
   "GE": { officialName: "GE Aerospace", aliases: ["GE"] },
   "GILD": { officialName: "Gilead Sciences", aliases: [] },
+  "GM": { officialName: "General Motors Company", aliases: [] },
   // GOOG published alongside GOOGL, 2026-12-08: as predicted in this
   // comment's earlier version, GOOGL's own entry needed no change at all —
   // adding GOOG's entry below made "Google"/"Alphabet" match two published
@@ -168,6 +181,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "HEI": { officialName: "HEICO Corporation", aliases: [] },
   "HON": { officialName: "Honeywell Technologies", aliases: [] },
   "HOOD": { officialName: "Robinhood Markets", aliases: ["Robinhood"] },
+  "HSY": { officialName: "The Hershey Company", aliases: [] },
   "ICE": { officialName: "Intercontinental Exchange", aliases: [] },
   "IDXX": { officialName: "Idexx Laboratories", aliases: [] },
   "INFY": { officialName: "Infosys Limited", aliases: [] },
@@ -188,6 +202,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "LIN": { officialName: "Linde plc", aliases: [] },
   "LLY": { officialName: "Lilly (Eli)", aliases: [] },
   "LOW": { officialName: "Lowe's", aliases: [] },
+  "LULU": { officialName: "lululemon athletica inc.", aliases: [] },
   "LRCX": { officialName: "Lam Research", aliases: [] },
   "LYB": { officialName: "LyondellBasell Industries N.V.", aliases: [] },
   "MA": { officialName: "Mastercard", aliases: [] },
@@ -228,6 +243,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "PFE": { officialName: "Pfizer", aliases: [] },
   "PG": { officialName: "The Procter & Gamble Company", aliases: [] },
   "PGR": { officialName: "Progressive Corporation", aliases: [] },
+  "PNC": { officialName: "The PNC Financial Services Group, Inc.", aliases: [] },
   "PM": { officialName: "Philip Morris International", aliases: [] },
   "PLD": { officialName: "Prologis", aliases: [] },
   "PLTR": { officialName: "Palantir Technologies", aliases: ["Palantir"] },

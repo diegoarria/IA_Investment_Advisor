@@ -107,8 +107,8 @@ describe("resolveCompanyQuery — 51/51 documented aliases", () => {
   );
 
   const withOwnCatalogAliasEntry = ALL_104.filter((t) => RADAR_COMPANY_CATALOG[t].aliases.length > 0);
-  it("24 tickers carry a non-redundant alias entry in radarCompanyCatalog.ts (23 of the original 104 + GOOG, published 2026-12-08); the other 28 of the 51 confirmed aliases have text identical to their official name, already covered by officialName matching, so intentionally not duplicated", () => {
-    expect(withOwnCatalogAliasEntry.length).toBe(24);
+  it("25 tickers carry a non-redundant alias entry in radarCompanyCatalog.ts (23 of the original 104 + GOOG, published 2026-12-08, + ABNB, published 2026-12-26); the other 27 of the 51 confirmed aliases have text identical to their official name, already covered by officialName matching, so intentionally not duplicated", () => {
+    expect(withOwnCatalogAliasEntry.length).toBe(25);
   });
 });
 
