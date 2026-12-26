@@ -63,6 +63,7 @@ from app.services.valuation.earnings_normalization_engine import (
 from app.services.valuation.dcf_recovery_engine import (
     compute_recovery_dcf,
     compute_single_period_fcf_value,
+    compute_growth_runway_fcf_value,
 )
 from app.services.valuation.dual_track_blend_engine import blend_tracks
 
@@ -311,11 +312,34 @@ def compute_shadow_dual_track(
             else "recovery DCF not applicable (thin WACC spread or non-positive normalized margin)"
         )
     else:
-        fcf_track_value = compute_single_period_fcf_value(fcf_per_share_today=fcf_per_share_today, wacc_pct=wacc_pct)
-        fcf_note = (
-            "single-period Gordon (no capex supercycle detected)" if fcf_track_value is not None
-            else "WACC too close to/below terminal growth"
+        # 2026-12-25, SPOT real-world audit (AlphaSpread-style DCF
+        # request) — a real, positive `growth_pct` is already a required
+        # input to the capex-supercycle branch above, but was never used
+        # here: a company with no elevated-capex year still just had
+        # TODAY's FCF/share capitalized at a flat terminal rate, skipping
+        # its own real multi-year growth runway entirely (confirmed live
+        # for SPOT: ~15.5% quality-adjusted growth vs. a flat 3% terminal
+        # assumption). Prefer the explicit multi-year runway
+        # (`compute_growth_runway_fcf_value`) whenever `growth_pct` is a
+        # real number; fall back to the single-period shortcut only when
+        # it isn't (same "degrade honestly" pattern as the rest of this
+        # function) — never a behavior change for a ticker with no real
+        # growth signal to project from.
+        runway = (
+            compute_growth_runway_fcf_value(
+                fcf_per_share_today=fcf_per_share_today, growth_pct=growth_pct, wacc_pct=wacc_pct,
+            )
+            if growth_pct is not None else None
         )
+        if runway is not None:
+            fcf_track_value = runway.fair_value_per_share
+            fcf_note = "multi-year growth runway (real quality-adjusted growth faded to terminal, no capex supercycle detected)"
+        else:
+            fcf_track_value = compute_single_period_fcf_value(fcf_per_share_today=fcf_per_share_today, wacc_pct=wacc_pct)
+            fcf_note = (
+                "single-period Gordon (no capex supercycle detected, no real growth input available)" if fcf_track_value is not None
+                else "WACC too close to/below terminal growth"
+            )
 
     if sbc_per_share is not None and fcf_note:
         fcf_note += " (owner earnings: real FCF/share net of stock-based comp)"

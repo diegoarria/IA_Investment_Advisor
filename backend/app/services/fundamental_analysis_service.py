@@ -2875,12 +2875,49 @@ def get_fundamental_analysis(ticker: str, _compute_peer_dependent_data: bool = T
                         wall_street_value_pct=analyst_estimates.revenue_growth_next_year_pct if analyst_estimates else None,
                         business_quality_value_pct=growth_engine_result.quality_adjusted_growth_pct * 100,
                     )
+                    # 2026-12-25, SPOT real-world audit — operating_margin_anchor
+                    # is a recency-weighted average across ALL available years,
+                    # so a company with a genuine, recent, structural margin
+                    # inflection (SPOT: -5.6% in 2022 -> +12.8% in 2025, driven
+                    # by 2023's cost restructuring, not a cyclical blip) still
+                    # gets its terminal margin dragged down by its own loss
+                    # years years after they stopped being representative —
+                    # unlike revenue_growth_1 above, which already has a real
+                    # forward counterweight (wall_street + business_quality).
+                    # Fix: when growth_engine_deterioration's own operating_margin
+                    # factor (first-half-of-history vs. second-half-of-history,
+                    # >=4 real years, already computed at the top of this
+                    # function, zero new fetching) independently confirms a REAL
+                    # structural improvement — not a single noisy year — feed the
+                    # latest actual reported margin in as this dimension's
+                    # business_quality signal, exactly the role business_quality
+                    # already plays for growth. No signal, no override: a company
+                    # without a confirmed "mejorando" direction gets business_
+                    # quality_value_pct=None here, same as before this fix.
+                    _om_deterioration_factor = next(
+                        (f for f in growth_engine_deterioration.factors if f.name == "operating_margin"), None
+                    )
+                    _latest_om_raw = next((v for v in reversed(operating_margin_trend) if v is not None), None)
+                    margin_business_quality_pct = (
+                        _latest_om_raw
+                        if _om_deterioration_factor is not None
+                        and _om_deterioration_factor.direction == "mejorando"
+                        and _latest_om_raw is not None
+                        else None
+                    )
                     margin_assumption = compute_weighted_assumption(
                         dimension="terminal_operating_margin",
                         historical_value_pct=operating_margin_anchor * 100,
                         industry_value_pct=(industry_benchmarks or {}).get("median_operating_margin_pct"),
                         wall_street_value_pct=None,
-                        business_quality_value_pct=None,
+                        business_quality_value_pct=margin_business_quality_pct,
+                        business_quality_reason=(
+                            f"Margen operativo en mejora estructural real (primera mitad del historial vs. "
+                            f"segunda mitad: {_om_deterioration_factor.change_pct:+.1f}%) — se usa el margen "
+                            f"real del último año reportado ({_latest_om_raw:.1f}%) en vez de solo el promedio "
+                            "histórico ponderado, que todavía arrastra años que ya no representan el negocio."
+                            if margin_business_quality_pct is not None else None
+                        ),
                     )
                     roic_assumption = compute_weighted_assumption(
                         dimension="terminal_roic",

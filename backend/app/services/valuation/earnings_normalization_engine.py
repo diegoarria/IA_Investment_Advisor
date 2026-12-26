@@ -43,6 +43,7 @@ from dataclasses import dataclass, field
 from typing import Optional
 
 from app.services.financial_data_service import get_quarterly_income_detail, get_annual_cashflow_detail
+from app.services.valuation.dcf_engine import recency_weighted_average
 from app.services.fundamental_analysis_service import _is_financial_sector, _is_asset_light_financial_industry
 
 # A quarter's effective tax rate is only trusted as evidence of the
@@ -187,7 +188,27 @@ def capex_supercycle_state(ticker: str, sector: Optional[str] = None,
 
     normal_years = [y for y in years if not y["elevated"]]
     elevated_years = [y for y in years if y["elevated"]]
-    normalized_margin = statistics.mean(y["fcf_margin"] for y in normal_years) if normal_years else None
+    # 2026-12-25, SPOT real-world audit — this used to be a flat,
+    # unweighted mean across every "normal" (non-elevated-capex) year.
+    # For a company with a genuine, recent margin inflection but low,
+    # consistently "normal" capex throughout (so capex_ratio never trips
+    # the elevated-year filter either way — confirmed live for SPOT: FCF
+    # margin ran 4.16/6.48/2.30/2.85/0.18/5.09/14.57/16.71% across its 8
+    # available years, 2024-2025's real post-"Year of Efficiency" jump
+    # diluted by 6 older, no-longer-representative years down to a flat
+    # 6.54% average vs. a real current run-rate above 16%), that silently
+    # anchors a forward FCF/DCF track on a stale base. Switched to
+    # dcf_engine.recency_weighted_average (oldest=1, newest=n) — the
+    # exact same real, already-proven technique
+    # fundamental_analysis_service.py's own avg_fcf_margin/
+    # operating_margin_anchor already use for this identical problem,
+    # not a new invented formula. Index preserved from the real
+    # chronological order of `years` (oldest-first, confirmed from
+    # get_annual_cashflow_detail's own ordering) even after the
+    # elevated-year filter above removes some entries.
+    normalized_margin = recency_weighted_average(
+        [(i, y["fcf_margin"]) for i, y in enumerate(years) if not y["elevated"]]
+    )
 
     return CapexSupercycleResult(
         applicable=True,

@@ -32,6 +32,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Optional
 
+from app.services.valuation.dcf_engine import _fade
+
 # Real bug found running the Fase 2 shadow-mode validation batch (2026-09-01):
 # a naive `wacc_pct > terminal_growth_pct` check lets WACC sit arbitrarily
 # close to terminal growth, and `1 / (wacc - g)` blows up near that
@@ -156,3 +158,86 @@ def compute_single_period_fcf_value(
         return None
     fcf_next = fcf_per_share_today * (1 + terminal_g)
     return round(fcf_next / (wacc - terminal_g), 2)
+
+
+@dataclass
+class GrowthRunwayFcfResult:
+    fcf_per_share_projection: list[float] = field(default_factory=list)
+    terminal_value: Optional[float] = None
+    pv_explicit_years: Optional[float] = None
+    pv_terminal_value: Optional[float] = None
+    fair_value_per_share: Optional[float] = None
+
+
+def compute_growth_runway_fcf_value(
+    *,
+    fcf_per_share_today: float,
+    growth_pct: float,
+    wacc_pct: float,
+    terminal_growth_pct: float = 3.0,
+    years: int = 10,
+) -> Optional[GrowthRunwayFcfResult]:
+    """2026-12-25, SPOT real-world audit (AlphaSpread-style DCF request) —
+    `compute_single_period_fcf_value` above capitalizes TODAY's FCF/share
+    at a flat terminal growth rate with no explicit growth runway at all,
+    even when a real, positive `growth_pct` (the same quality-adjusted
+    growth figure the GQV engine itself computes from real historical
+    CAGR) is available. For a company still compounding well above its
+    long-run terminal rate — confirmed live for SPOT: quality-adjusted
+    growth ~15.5% vs. a flat 3% terminal assumption — that single-period
+    shortcut skips the entire high-growth phase a real DCF (AlphaSpread's
+    own included) would explicitly project and discount year by year,
+    structurally understating the FCF track for exactly the companies
+    this matters most for.
+
+    Same `_fade` linear-fade mechanism `dcf_engine.project_driver_based_
+    dcf` already uses for operating margin/reinvestment rate (reused via
+    import, not reimplemented) applied to the growth RATE itself: year 1
+    grows at the real `growth_pct`, fading linearly down to
+    `terminal_growth_pct` by year `years` (`_PROJECTION_YEARS`'s own
+    10-year convention), then a standard Gordon terminal value on the
+    final year's FCF/share, each explicit year discounted back at the
+    real WACC. Deliberately simpler than `compute_recovery_dcf` above (no
+    revenue/margin decomposition, no depressed/recovery staging) — those
+    exist specifically to model a capex-supercycle RECOVERY, which isn't
+    this function's job; this one projects an already-healthy FCF/share
+    base forward at its own real growth trajectory, the AlphaSpread-style
+    multi-year runway this module's `compute_single_period_fcf_value`
+    never had.
+
+    Same real minimum-spread and positive-FCF guards as every other
+    function in this module, for the same reasons (see
+    `compute_recovery_dcf`'s docstring). Returns None (never a fabricated
+    runway) whenever `growth_pct` itself is not a real number — callers
+    should fall back to `compute_single_period_fcf_value` in that case,
+    same "degrade honestly, never silently skip a lever" discipline as
+    everywhere else in this pipeline."""
+    if fcf_per_share_today is None or fcf_per_share_today <= 0:
+        return None
+    if growth_pct is None:
+        return None
+    wacc = wacc_pct / 100.0
+    terminal_g = terminal_growth_pct / 100.0
+    growth = growth_pct / 100.0
+    if wacc - terminal_g < _MIN_WACC_TERMINAL_SPREAD_PP / 100.0:
+        return None
+
+    fcfs: list[float] = []
+    fcf = fcf_per_share_today
+    for yr in range(1, years + 1):
+        yr_growth = _fade(growth, terminal_g, yr, years)
+        fcf = fcf * (1 + yr_growth)
+        fcfs.append(fcf)
+
+    terminal_value = fcfs[-1] * (1 + terminal_g) / (wacc - terminal_g)
+    pv_explicit = sum(f / (1 + wacc) ** (i + 1) for i, f in enumerate(fcfs))
+    pv_terminal = terminal_value / (1 + wacc) ** years
+    fair_value = pv_explicit + pv_terminal
+
+    return GrowthRunwayFcfResult(
+        fcf_per_share_projection=[round(f, 2) for f in fcfs],
+        terminal_value=round(terminal_value, 2),
+        pv_explicit_years=round(pv_explicit, 2),
+        pv_terminal_value=round(pv_terminal, 2),
+        fair_value_per_share=round(fair_value, 2),
+    )
