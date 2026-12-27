@@ -1,0 +1,47 @@
+{
+  "ticker": "APTV",
+  "ceo": {
+    "name": "Kevin Clark",
+    "role_explanation": "Es presidente de la junta directiva (Chair) y director ejecutivo (CEO) de Aptiv PLC, confirmado vigente contra el comunicado de resultados del cuarto trimestre de 2025 (febrero de 2026), donde se le cita textualmente como 'chair and chief executive officer'. Un perfil de Yahoo Finance lo listó con el título adicional de 'President of Intelligent Systems', pero esta investigación no pudo confirmar si se trata de un dato preciso o de una extracción desactualizada/incorrecta de ese agregador -debe tratarse con cautela y confianza media-.",
+    "since": "no verificado con precisión en esta investigación — Kevin Clark ha sido CEO de Aptiv durante varios años; la fecha exacta de inicio no fue confirmada contra una fuente primaria en esta investigación",
+    "source_name": "Aptiv PLC - comunicado de resultados del cuarto trimestre de 2025, febrero de 2026 (news.aptiv.com/releases); perfil de Yahoo Finance (fuente secundaria, confianza media)",
+    "confidence": "media"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año calendario, terminado el 31 de diciembre de 2025) y 2026 en curso",
+    "source_name": "Aptiv PLC - 8-K del tercer trimestre de 2026 (SEC EDGAR, CIK 0001521332); comunicado de resultados del cuarto trimestre de 2025",
+    "note": "Esta investigación verificó que Aptiv recibió un dividendo de aproximadamente 1,900 millones de dólares de Versigent al momento de la escisión del 1 de abril de 2026, que un resumen de terceros (MarkLines) indica se habría usado en parte para redimir deuda pendiente (confianza media, no verificado directamente contra el 10-K). No se verificaron en esta investigación las cifras exactas de dividendo por acción, recompra de acciones, gasto de capital (capex) o deuda de largo plazo posteriores a la escisión -se recomienda obtenerlas directamente del Form 10-K del año fiscal 2025 o del Form 10-Q más reciente de Aptiv antes de tratarlas como hechos verificados-.",
+    "capex": "no verificado en esta investigación",
+    "long_term_debt": "no verificado en esta investigación — solo se confirmó el dividendo de separación de aproximadamente 1,900 millones de dólares recibido de Versigent",
+    "dividends_paid": "no verificado en esta investigación",
+    "buybacks": "no verificado en esta investigación"
+  },
+  "decisions": [
+    {
+      "decision": "Separación del negocio de Sistemas de Distribución Eléctrica (EDS) hacia la nueva compañía pública independiente Versigent PLC (NYSE: VGNT), completada el 1 de abril de 2026 mediante una distribución de 1 acción de Versigent por cada 3 acciones de Aptiv.",
+      "outcome": "Aptiv recibió un dividendo de aproximadamente 1,900 millones de dólares de Versigent al momento de la separación; los segmentos restantes de Aptiv fueron renombrados ('Advanced Safety and User Experience' a 'Intelligent Systems', 'Engineered Components Group' a 'Engineered Components'); la guía de ingresos de operaciones continuas para 2026 (12,650-12,750 millones de dólares) excluye ahora a Versigent.",
+      "uncertainty": "No se verificó en esta investigación el uso específico y completo de los fondos del dividendo de separación más allá de la indicación de MarkLines sobre redención de deuda.",
+      "source_name": "MarkLines (marklines.com/en/news/348744); Barchart (barchart.com/story/news/37247205); Aptiv PLC - 8-K del tercer trimestre de 2026 (SEC EDGAR, CIK 0001521332)"
+    },
+    {
+      "decision": "Reducción sustancial de la participación de Aptiv en Motional (empresa conjunta de vehículos autónomos con Hyundai), de 50% a aproximadamente 15% de participación accionaria común, en 2024, dejando de asignar capital a la empresa conjunta.",
+      "outcome": "Hyundai invirtió aproximadamente 1,000 millones de dólares adicionales y obtuvo control mayoritario; Motional dejó de ser un motor relevante del negocio principal de Aptiv; Motional se encuentra ahora en una fase de reestructuración bajo un nuevo CEO (Laura Major) con un posible lanzamiento comercial en Las Vegas hacia fines de 2026, no confirmado de forma independiente en esta investigación.",
+      "uncertainty": "No se verificó en esta investigación si el lanzamiento comercial público de Motional en Las Vegas ya ocurrió al cierre de 2026.",
+      "source_name": "Axios, 'Motional retools for the robotaxi race' (axios.com/2026/11/25/motional-robotaxi-uber-hyundai)"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación (Summary Compensation Table) de Kevin Clark directamente desde el Form DEF 14A más reciente de Aptiv presentado ante la SEC. Se recomienda confirmarla directamente contra el Form DEF 14A definitivo más reciente de Aptiv en SEC EDGAR (CIK 0001521332) antes de tratarla como un hecho verificado.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Aptiv en SEC EDGAR (CIK 0001521332)",
+    "source_name": "No disponible — ninguna fuente de compensación fue verificada en esta investigación",
+    "source_document_date": "no disponible",
+    "source_accessed_at": "2026-12-27"
+  },
+  "watch": [
+    "Confirmar directamente contra el Form DEF 14A definitivo de Aptiv la compensación exacta de Kevin Clark como CEO, y aclarar el título adicional de 'President of Intelligent Systems' reportado por un agregador de datos.",
+    "Pulir las cifras exactas de concentración de clientes (GM/Stellantis/VW/Ford), deuda posterior a la escisión, y la causa de la caída de utilidad operativa GAAP del año fiscal 2025 directamente contra el Form 10-K.",
+    "Si el lanzamiento comercial público de Motional en Las Vegas ya ocurrió al cierre de 2026.",
+    "El uso completo de los fondos del dividendo de separación de aproximadamente 1,900 millones de dólares recibido de Versigent."
+  ]
+}

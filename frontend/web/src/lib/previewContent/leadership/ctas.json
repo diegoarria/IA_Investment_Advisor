@@ -1,0 +1,46 @@
+{
+  "ticker": "CTAS",
+  "ceo": {
+    "name": "Todd Schneider",
+    "role_explanation": "Es director ejecutivo (CEO) de Cintas Corporation, confirmado vigente en el comunicado de resultados del cuarto trimestre del año fiscal 2026 (15 de julio de 2026), donde se le cita como 'President and Chief Executive Officer'. Sin embargo, efectivo el 1 de agosto de 2026, Cintas dividió los cargos de CEO y presidente: Jim Rozakis (vicepresidente ejecutivo y director de operaciones desde 2023, en la compañía desde 1999) fue nombrado presidente y director de operaciones (President and COO), mientras Schneider se mantiene como CEO pero ya no ostenta el título de presidente.",
+    "since": "no verificado con precisión la fecha exacta de inicio como CEO en esta investigación",
+    "source_name": "Cintas Corporation - comunicado de resultados del cuarto trimestre del año fiscal 2026, 15 de julio de 2026 (Businesswire); Form 8-K, 3 de agosto de 2026 (SEC EDGAR, CIK 723254)",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (año fiscal terminado el 31 de mayo de 2026)",
+    "source_name": "Cintas Corporation - comunicado de resultados del cuarto trimestre del año fiscal 2026, 15 de julio de 2026 (Businesswire); corroborado por Zacks, WTOP",
+    "note": "Cintas reportó ingresos totales de 11,260 millones de dólares en el año fiscal 2026 (+8.9%), utilidad por acción diluida de 4.91 dólares (+11.6%), utilidad por acción diluida ajustada de 4.94 dólares (+12.3%) y margen bruto récord de 50.7%. La guía para el año fiscal 2027 proyecta ingresos de 12,100 a 12,250 millones de dólares y utilidad por acción diluida ajustada de 5.36 a 5.50 dólares. Esta investigación NO verificó las cifras exactas de gasto de capital (capex), dividendo por acción o monto de recompra de acciones directamente contra el balance general o el estado de flujo de efectivo del Form 10-K del año fiscal 2026 -se recomienda confirmarlas antes de tratarlas como hechos verificados-.",
+    "capex": "no verificado en esta investigación — requiere revisar directamente el estado de flujo de efectivo del Form 10-K del año fiscal 2026 de Cintas en SEC EDGAR (CIK 723254)",
+    "long_term_debt": "no verificado en esta investigación — requiere revisar directamente el balance general del Form 10-K del año fiscal 2026",
+    "dividends_paid": "no verificado en esta investigación",
+    "buybacks": "no verificado en esta investigación"
+  },
+  "decisions": [
+    {
+      "decision": "División de los cargos de CEO y presidente efectiva el 1 de agosto de 2026: Jim Rozakis nombrado presidente y director de operaciones (salario base de 900,000 dólares más un paquete de incentivos de largo plazo vinculado a la promoción), mientras Todd Schneider se mantiene como CEO sin el título de presidente. D. Brock Denton también fue promovido de vicepresidente senior a vicepresidente ejecutivo, asesor jurídico general, en la misma fecha.",
+      "outcome": "La compañía enmarca el cambio como 'clarificación de responsabilidades ejecutivas'; no se encontró evidencia de que esté vinculado a un desempeño negativo. El cambio ocurre a mitad del litigio antimonopolio activo sobre la adquisición de UniFirst.",
+      "uncertainty": "El encuadre de este cambio como relevante para el riesgo de ejecución del litigio de UniFirst es una inferencia de esta investigación, no una declaración de la propia compañía.",
+      "source_name": "Cintas Corporation - Form 8-K, 3 de agosto de 2026 (SEC EDGAR, CIK 723254); ASI Central, sahmcapital.com, printandpromomarketing.com"
+    },
+    {
+      "decision": "Persecución de la adquisición de UniFirst Corporation como una decisión de asignación de capital: acuerdo de fusión firmado el 10 de marzo de 2026 por aproximadamente 5,500 millones de dólares (155.00 dólares en efectivo más 0.7720 acciones de Cintas por cada acción de UniFirst), tras un intento fallido anterior terminado el 24 de marzo de 2025.",
+      "outcome": "Los accionistas de UniFirst aprobaron el acuerdo el 11 de junio de 2026 (más de 99% de los votos), pero la FTC, 7 estados y el Distrito de Columbia presentaron una demanda federal el 2-3 de diciembre de 2026 buscando bloquearlo permanentemente; Cintas pagaría una cuota de terminación inversa de 350 millones de dólares si el acuerdo es bloqueado. El resultado permanece sin resolver al 27 de diciembre de 2026.",
+      "uncertainty": "El resultado del litigio antimonopolio es totalmente desconocido; esta investigación no encontró eventos posteriores al 11 de diciembre de 2026.",
+      "source_name": "FTC.gov, comunicado de prensa; Bloomberg Government; IndustryWeek, marzo de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación (Summary Compensation Table) de Todd Schneider directamente desde el Form DEF 14A más reciente de Cintas presentado ante la SEC. Se recomienda confirmarla directamente contra el Form DEF 14A definitivo más reciente de Cintas en SEC EDGAR (CIK 723254) antes de tratarla como un hecho verificado.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Cintas en SEC EDGAR (CIK 723254)",
+    "source_name": "No disponible — ninguna fuente de compensación fue verificada en esta investigación",
+    "source_document_date": "no disponible",
+    "source_accessed_at": "2026-12-27"
+  },
+  "watch": [
+    "El resultado del litigio antimonopolio sobre la adquisición de UniFirst (caso 1:26-cv-15330, Distrito de Massachusetts), incluyendo cualquier evento posterior al 11 de diciembre de 2026 no capturado en esta investigación.",
+    "Si la división de cargos CEO/presidente de agosto de 2026 conduce a cambios adicionales en el liderazgo de Cintas.",
+    "Confirmar directamente contra el Form 10-K del año fiscal 2026 las cifras exactas de gasto de capital, dividendo por acción y recompra de acciones."
+  ]
+}

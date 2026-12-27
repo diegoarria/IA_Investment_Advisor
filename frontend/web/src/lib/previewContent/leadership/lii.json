@@ -1,0 +1,54 @@
+{
+  "ticker": "LII",
+  "ceo": {
+    "name": "Alok Maskara",
+    "role_explanation": "Es el director ejecutivo (Chief Executive Officer) de Lennox International desde el 9 de mayo de 2022. Antes de unirse a Lennox, se desempeñó durante aproximadamente cinco años como director ejecutivo de Luxfer Holdings PLC. Confirmado como CEO vigente mediante una comunicación de Lennox del 2 de noviembre de 2026 sobre una transición de liderazgo en el segmento Building Climate Solutions, en la que se le cita textualmente como 'Chief Executive Officer of Lennox'; no se encontró ningún reporte de salida o sucesión durante 2026.",
+    "since": "2022-05-09",
+    "source_name": "PR Newswire, anuncio original de nombramiento de Alok Maskara como CEO de Lennox International, 2022; Finviz, comunicación de Lennox sobre transición de liderazgo en Building Climate Solutions, 2 de noviembre de 2026 (finviz.com/news/413571)",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año calendario, terminado el 31 de diciembre de 2025)",
+    "source_name": "Lennox International Inc. - comunicado de resultados del cuarto trimestre y año completo 2025, 28 de enero de 2026 (investor.lennox.com/node/29756)",
+    "note": "Durante el año fiscal 2025, Lennox recompró 482 millones de dólares en acciones (150 millones de dólares solo en el cuarto trimestre) y aumentó su dividendo en un porcentaje de dos dígitos en mayo de 2025, aunque la cifra exacta por acción no se verificó de forma independiente contra el Form 10-K en esta investigación. El flujo de caja operativo cayó a 757 millones de dólares frente a 946 millones de dólares en 2024, incluso mientras la compañía sostuvo ese ritmo de recompras -una combinación que vale la pena vigilar si la generación de caja sigue debilitándose en 2026-. Una estimación de flujo de caja libre de aproximadamente 640 millones de dólares y una razón de deuda neta a EBITDA ajustado de aproximadamente 0.6x circulan en análisis de terceros, pero NO se verificaron de forma independiente contra el estado de flujo de efectivo ni el balance general del Form 10-K en esta investigación; se recomienda confirmarlas directamente contra la presentación primaria antes de tratarlas como hechos de alta confianza. A partir del cuarto trimestre de 2025, Lennox cambió su método contable de inventario de LIFO a FIFO, lo que afecta la comparabilidad interanual de cifras de margen y costo de ventas.",
+    "capex": "no verificado de forma independiente en esta investigación",
+    "long_term_debt": "no verificado de forma independiente en esta investigación; una estimación de terceros de deuda neta a EBITDA ajustado de aproximadamente 0.6x no fue confirmada contra el balance general del Form 10-K",
+    "dividends_paid": "aumento de dividendo de un porcentaje de dos dígitos anunciado en mayo de 2025; cifra exacta por acción no verificada de forma independiente",
+    "buybacks": "482 millones de dólares en costo agregado durante el año fiscal 2025 (150 millones de dólares solo en el cuarto trimestre)"
+  },
+  "decisions": [
+    {
+      "decision": "Sostener un ritmo de recompra de acciones de 482 millones de dólares durante el año fiscal 2025 mientras el flujo de caja operativo de la compañía cayó a 757 millones de dólares, frente a 946 millones de dólares en 2024.",
+      "outcome": "No se verificó en esta investigación si el ritmo de recompras se moderó o se mantuvo durante los trimestres de 2026 en los que la compañía recortó dos veces su guía de utilidad por acción por inflación de costos arancelarios; esta es una pregunta abierta relevante para evaluar la disciplina de asignación de capital de la gerencia frente al deterioro de la rentabilidad.",
+      "uncertainty": "No se obtuvo en esta investigación el desglose de recompras por trimestre durante 2026 ni una confirmación directa contra el Form 10-K o los Forms 10-Q del año de si las recompras se financiaron con flujo de caja operativo, deuda adicional, o ambos.",
+      "source_name": "Lennox International Inc. - comunicado de resultados del cuarto trimestre y año completo 2025, 28 de enero de 2026"
+    },
+    {
+      "decision": "Cambio del método contable de inventario de LIFO a FIFO, efectivo a partir del cuarto trimestre de 2025.",
+      "outcome": "El cambio afecta la comparabilidad interanual de los márgenes brutos y de segmento reportados por la compañía a partir de ese trimestre; esta investigación no cuantificó el efecto numérico específico de este cambio contable en los resultados reportados de 2025 o 2026.",
+      "uncertainty": "No se verificó en esta investigación la razón específica que dio la gerencia para este cambio contable, ni su efecto exacto en dólares sobre el costo de ventas reportado.",
+      "source_name": "Lennox International Inc. - comunicado de resultados del cuarto trimestre y año completo 2025, 28 de enero de 2026"
+    },
+    {
+      "decision": "Dos recortes sucesivos de la guía de utilidad por acción ajustada para el año completo 2026 (del rango inicial de 23.00-24.00 dólares a aproximadamente 23.50 dólares en la llamada del segundo trimestre, y finalmente a 21.00-21.50 dólares con los resultados del tercer trimestre de 2026), atribuidos por el CEO Alok Maskara a inflación de costos arancelarios (aranceles de metales de la Sección 232) y a presión competitiva acentuada en el mercado residencial.",
+      "outcome": "El segundo recorte, el más severo, coincidió con una caída de 7% interanual en la utilidad por acción ajustada del tercer trimestre de 2026 (6.84 dólares) que no cumplió con el consenso de analistas en aproximadamente 3.9%, y con una compresión de margen de 490 puntos base en el segmento Home Comfort Solutions.",
+      "uncertainty": "No se verificó en esta investigación si la gerencia considera estos recortes como un ajuste ya completo a la nueva realidad de costos arancelarios, o si existe riesgo de un tercer recorte en trimestres futuros si los aranceles o la inflación de costos persisten o se intensifican.",
+      "source_name": "Lennox International Inc. - Form 8-K / comunicado de resultados del tercer trimestre 2026, SEC EDGAR CIK 0001069202 (sec.gov/Archives/edgar/data/0001069202/000106920226000094/lii-20260930xexx991pressre.htm), 28 de octubre de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se verificó en esta investigación la Tabla Resumen de Compensación (Summary Compensation Table) directamente desde el Form DEF 14A más reciente de Lennox International presentado ante la SEC. No se encontró en esta investigación una cifra de compensación total del CEO Alok Maskara para 2025 o 2026, ni un análisis independiente de si su compensación está vinculada a métricas de desempeño que se hayan deteriorado durante 2026 (como la utilidad por acción ajustada, recortada dos veces durante el año). Se recomienda confirmar esta información directamente contra el Form DEF 14A definitivo de Lennox International antes de tratarla como un hecho verificado.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Lennox International en SEC EDGAR (CIK 0001069202)",
+    "source_name": "no aplica — dato no encontrado en esta investigación",
+    "source_document_date": "no aplica",
+    "source_accessed_at": "2026-12-27"
+  },
+  "watch": [
+    "Si la guía de utilidad por acición ajustada para el año completo 2026 (21.00-21.50 dólares, tras dos recortes) se mantiene estable en el reporte de resultados del cuarto trimestre de 2026, o si sufre un tercer recorte.",
+    "La evolución de los aranceles de la Sección 232 sobre metales y su efecto trimestral sobre el margen del segmento Home Comfort Solutions.",
+    "Si el ritmo de recompra de acciones se modera dado que el flujo de caja operativo cayó en el año fiscal 2025, o si la compañía mantiene el mismo ritmo pese al deterioro de rentabilidad en 2026.",
+    "Confirmar directamente contra el Form 10-K y el Form DEF 14A de Lennox las cifras de deuda neta a EBITDA, capex, dividendo por acción exacto y compensación del CEO, ninguna de las cuales fue verificada de forma independiente en esta investigación.",
+    "Cualquier comentario de gerencia en llamadas de resultados futuras que separe de forma explícita y cuantificada el efecto de la transición de refrigerantes A2L/VRF del efecto de los aranceles e inflación de costos general sobre los resultados de la compañía."
+  ]
+}

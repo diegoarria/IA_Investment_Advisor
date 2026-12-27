@@ -1,0 +1,41 @@
+{
+  "ticker": "TXT",
+  "ceo": {
+    "name": "Lisa Atherton",
+    "role_explanation": "Presidenta y CEO de Textron Inc. desde el 4 de enero de 2026, tras 18 años en la compañía, incluyendo su rol previo como presidenta y CEO de Bell, el segmento de rotoraves de Textron. Sucedió a Scott Donnelly, quien pasó a presidente ejecutivo de la junta directiva (Executive Chairman) en la misma fecha. En el mismo anuncio, Danny Maldonado se convirtió en presidente y CEO de Bell (sucediendo a Atherton en ese rol) y Jörg Rautenstrauch en CEO de Textron Specialized Vehicles.",
+    "since": "2026-01-04",
+    "source_name": "Textron Investor Relations, comunicado de prensa 'Textron Announces Appointment of Lisa Atherton as its President and CEO and as a Member of the Board Effective January 4, 2026, Scott Donnelly Appointed Executive Chairman of the Board', 22 de octubre de 2025: https://investor.textron.com/news-releases/news-details/2025/Textron-Announces-Appointment-of-Lisa-Atherton-as-its-President-and-CEO-and-as-a-Member-of-the-Board-Effective-January-4-2026-Scott-Donnelly-Appointed-Executive-Chairman-of-the-Board/default.aspx",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año fiscal terminado a finales de diciembre de 2025)",
+    "source_name": "Textron 'Reports Fourth Quarter 2025 Results, Announces 2026 Financial Outlook', BusinessWire, 28 de enero de 2026: https://www.businesswire.com/news/home/20260128825352/en",
+    "note": "Textron reportó ingresos totales de 14,800 millones de dólares en el año fiscal 2025 (+8% interanual, el nivel más alto en la historia de la compañía) y una utilidad por acción ajustada de 6.10 dólares (frente a 5.48 dólares en 2024). La guía para el año fiscal 2026 proyecta ingresos de aproximadamente 15,500 millones de dólares y una utilidad por acción ajustada de entre 6.40 y 6.60 dólares. Esta investigación NO verificó directamente contra el Form 10-K o el proxy (DEF 14A) de Textron el gasto de capital (capex), el pago de dividendos, el ritmo de recompra de acciones, ni el nivel de deuda de la compañía para el año fiscal 2025; estas cifras requieren una revisión directa del Form 10-K más reciente de Textron en SEC EDGAR antes de tratarse como hechos verificados.",
+    "capex": "no verificado en esta investigación — requiere revisión directa del Form 10-K de Textron en SEC EDGAR",
+    "long_term_debt": "no verificado en esta investigación — requiere revisión directa del Form 10-K de Textron en SEC EDGAR",
+    "dividends_paid": "no verificado en esta investigación — requiere revisión directa del Form 10-K de Textron en SEC EDGAR",
+    "buybacks": "no verificado en esta investigación — requiere revisión directa del Form 10-K de Textron en SEC EDGAR"
+  },
+  "decisions": [
+    {
+      "decision": "Transición de liderazgo efectiva el 4 de enero de 2026: Lisa Atherton (presidenta y CEO de Bell desde hacía 18 años en la compañía) asumió como presidenta y CEO de Textron, sucediendo a Scott Donnelly, quien pasó a presidente ejecutivo de la junta directiva. Simultáneamente, Danny Maldonado se convirtió en presidente y CEO de Bell, y Jörg Rautenstrauch en CEO de Textron Specialized Vehicles.",
+      "outcome": "Esta investigación no verificó el efecto medible de la transición en el desempeño operativo de Textron más allá de los resultados del año fiscal 2025 y la guía del año fiscal 2026, que fueron anunciados por la compañía antes de que Atherton asumiera formalmente el cargo.",
+      "uncertainty": "No se verificó en esta investigación la compensación de Atherton como CEO, ni el detalle completo de la estructura de incentivos asociada a su nombramiento; estos datos requieren revisión directa del Form DEF 14A más reciente de Textron.",
+      "source_name": "Textron Investor Relations, comunicado de prensa del 22 de octubre de 2025 sobre el nombramiento de Lisa Atherton: https://investor.textron.com/news-releases/news-details/2025/Textron-Announces-Appointment-of-Lisa-Atherton-as-its-President-and-CEO-and-as-a-Member-of-the-Board-Effective-January-4-2026-Scott-Donnelly-Appointed-Executive-Chairman-of-the-Board/default.aspx"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se verificó en esta investigación la Tabla Resumen de Compensación (Summary Compensation Table) de Lisa Atherton ni de Scott Donnelly directamente desde el Form DEF 14A más reciente de Textron presentado ante la SEC. Se recomienda confirmar esta información directamente contra el DEF 14A definitivo antes de tratarla como un hecho verificado.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Textron en SEC EDGAR",
+    "source_name": "No disponible — no verificado en esta investigación",
+    "source_document_date": "2026-12-27",
+    "source_accessed_at": "2026-12-27"
+  },
+  "watch": [
+    "La finalización de la Revisión Crítica de Diseño (CDR) del programa MV-75, reportada como dirigida al tercer trimestre de 2026, y cualquier anuncio posterior de Hito C o decisión de producción del Ejército de EE. UU.",
+    "Confirmar directamente contra el Form DEF 14A definitivo de Textron la compensación exacta de Lisa Atherton como CEO y su estructura de incentivos, dado que esta investigación no verificó esos datos.",
+    "Confirmar directamente contra el Form 10-K más reciente de Textron el gasto de capital, pago de dividendos, ritmo de recompra de acciones y nivel de deuda de la compañía para el año fiscal 2025, ninguno de los cuales fue verificado en esta investigación.",
+    "El efecto de la transición de liderazgo de enero de 2026 (Atherton como CEO de Textron, Maldonado como CEO de Bell, Rautenstrauch como CEO de Textron Specialized Vehicles) en la estrategia y ejecución de la compañía en los próximos reportes trimestrales."
+  ]
+}

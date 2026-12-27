@@ -1,0 +1,64 @@
+{
+  "ticker": "LII",
+  "competitors": [
+    {
+      "segment": "Climatización residencial y comercial en Norteamérica",
+      "rivals": ["Carrier Global", "Trane Technologies", "Daikin (propietaria de Goodman)", "Rheem"],
+      "note": "Carrier, Trane, Daikin/Goodman y Rheem son los rivales más frecuentemente citados de Lennox en climatización residencial y comercial. Un ejecutivo de Carrier declaró en septiembre de 2026 que su compañía estima haber ganado aproximadamente 30 puntos base de participación de mercado residencial pese a una política de precios agresiva. Sin embargo, las estimaciones de participación de mercado del sector son altamente inconsistentes entre firmas de investigación de terceros (GMI, Mordor Intelligence, entre otras): algunos reportes citan a Daikin con aproximadamente 13% de participación en Norteamérica, otros a Carrier con aproximadamente 21% solo en Estados Unidos, y la concentración de los cinco principales jugadores se ha citado tanto en 78% como en 35-40% según distintos reportes. No existe un conjunto de datos único y consistente entre fuentes, por lo que no debe presentarse ninguna cifra específica de participación de mercado de Lennox frente a sus pares como un hecho confirmado.",
+      "source_name": "ACHR News, cobertura de comentarios ejecutivos de Carrier sobre participación de mercado residencial, septiembre de 2026; múltiples firmas de investigación de mercado (GMI, Mordor Intelligence) con cifras inconsistentes entre sí, consultadas diciembre de 2026",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos de Lennox en 2026 pese al deterioro de rentabilidad",
+        "finding": "Lennox reportó ingresos del tercer trimestre de 2026 de aproximadamente 1,570-1,600 millones de dólares (+10.2% interanual), impulsados en parte por el crecimiento de 24% del segmento Building Climate Solutions, mientras el segmento Home Comfort Solutions creció apenas 3% en ingresos pero sufrió una caída de 18% en utilidad de segmento. Esto muestra una divergencia entre el crecimiento de ingresos consolidado y el deterioro de la rentabilidad subyacente, impulsado principalmente por aranceles e inflación de costos.",
+        "figure_note": "Ingresos del tercer trimestre de 2026 de aproximadamente 1,570-1,600 millones de dólares (+10.2%); utilidad por acción ajustada de 6.84 dólares (-7% interanual).",
+        "source_document_date": "2026-10-28",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Recortes sucesivos de guía de utilidad por acción para el año completo 2026",
+        "finding": "La guía de utilidad por acción ajustada de Lennox para el año completo 2026 fue recortada dos veces durante el año: primero de un rango inicial de 23.00-24.00 dólares a aproximadamente 23.50 dólares en la llamada del segundo trimestre, y después a un rango final de 21.00-21.50 dólares con los resultados del tercer trimestre, reportados el 28 de octubre de 2026. La guía de flujo de caja libre para el año completo también fue reducida a 700-750 millones de dólares, desde 750-850 millones de dólares.",
+        "figure_note": "Guía de utilidad por acción ajustada para 2026: de 23.00-24.00 dólares (guía inicial) a 21.00-21.50 dólares (guía final, tras dos recortes).",
+        "source_document_date": "2026-10-28",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Carrier Global",
+      "evidence": "Un ejecutivo de Carrier declaró, según ACHR News (septiembre de 2026), que la compañía estima haber ganado aproximadamente 30 puntos base de participación de mercado residencial pese a mantener una política de precios agresiva, en un contexto que el propio CEO de Lennox, Alok Maskara, describió como de 'presión competitiva acentuada' en la llamada de resultados del tercer trimestre de 2026.",
+      "caveat": "Esta es una cifra autorreportada por un ejecutivo de Carrier, no verificada de forma independiente contra datos de participación de mercado de una fuente neutral; no existe un dato equivalente y verificado sobre la variación de participación de mercado de Lennox en el mismo periodo.",
+      "source_name": "ACHR News, cobertura de comentarios ejecutivos de Carrier, septiembre de 2026",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Transición regulatoria obligatoria a refrigerantes de bajo potencial de calentamiento global (A2L): mandato residencial efectivo desde el 1 de enero de 2025, y mandato separado y posterior para sistemas comerciales de flujo de refrigerante variable (VRF) efectivo desde el 1 de enero de 2026.",
+      "what_it_means": "Todo el sector de climatización enfrenta el mismo ciclo de reemplazo de producto y posible efecto de pre-compra/post-compra de inventario en la base instalada, no solo Lennox; la velocidad y calidad de ejecución de cada fabricante en esta transición podría ser un diferenciador competitivo, aunque esta investigación no encontró datos comparativos verificados entre fabricantes sobre quién ejecutó más rápido.",
+      "effect_on_company": "Lennox completó su transición de producto residencial (R-454B para equipos ducteados, R-32 para minisplits) a tiempo para el mandato de 2025, y continúa dando servicio a la base instalada previa a 2025 con repuestos y refrigerante R-410A heredado; no se confirmó en esta investigación un vínculo causal cuantificado entre esta transición específicamente y las variaciones de volumen y margen de Lennox en 2025-2026, que parecen estar más ligadas a aranceles e inflación de costos.",
+      "is_prediction": false,
+      "source_name": "Materiales comerciales de Lennox sobre refrigerantes de próxima generación; cobertura de prensa especializada en climatización (ACHR News), 2026",
+      "confidence": "media"
+    },
+    {
+      "change": "Aranceles de metales bajo la Sección 232 de la política comercial de Estados Unidos, que elevaron las expectativas de inflación de costos de Lennox de aproximadamente 2% a aproximadamente 5% durante 2026 y generaron un impacto de 45-47 millones de dólares en un solo trimestre (tercer trimestre de 2026).",
+      "what_it_means": "La política arancelaria sobre materias primas metálicas afecta a todo el sector de fabricación de equipos de climatización, no solo a Lennox, aunque la magnitud del efecto en cada competidor no fue comparada de forma independiente en esta investigación.",
+      "effect_on_company": "El impacto arancelario fue la causa principal citada por la gerencia de Lennox para los dos recortes de guía de utilidad por acción durante 2026 y para la compresión de 490 puntos base en el margen del segmento Home Comfort Solutions en el tercer trimestre.",
+      "is_prediction": false,
+      "source_name": "Lennox International Inc. - Form 8-K / comunicado de resultados del tercer trimestre 2026, SEC EDGAR CIK 0001069202, 28 de octubre de 2026",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Si la transición regulatoria A2L/VRF genera efectos de demanda medibles y separables de los efectos arancelarios en los próximos reportes trimestrales de Lennox y de sus competidores.",
+    "La evolución de los aranceles de la Sección 232 sobre metales durante 2027 y su efecto sobre toda la industria de climatización, no solo sobre Lennox.",
+    "Si alguna firma de investigación de mercado neutral publica una cifra de participación de mercado residencial de climatización en Norteamérica que concilie las estimaciones actualmente inconsistentes entre fuentes (Lennox, Carrier, Daikin, Rheem)."
+  ]
+}

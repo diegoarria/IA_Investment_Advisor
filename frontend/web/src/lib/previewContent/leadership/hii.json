@@ -1,0 +1,47 @@
+{
+  "ticker": "HII",
+  "ceo": {
+    "name": "Christopher D. Kastner",
+    "role_explanation": "Es presidente y director ejecutivo (President and CEO) de Huntington Ingalls Industries desde enero de 2022, habiendo ocupado previamente los cargos de director de operaciones (COO) y director financiero (CFO) de la compañía. Bajo su gestión, HII ha reportado crecimiento de ingresos en los tres segmentos (Newport News Shipbuilding, Ingalls Shipbuilding y Mission Technologies) y un backlog récord, aunque también enfrenta hallazgos de la GAO sobre sobrecostos y retrasos en los programas de submarinos clase Virginia y Columbia.",
+    "since": "2022-01-01",
+    "source_name": "Virginia Business (30 de agosto de 2026); comunicados de prensa de HII",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año calendario, terminado el 31 de diciembre de 2025)",
+    "source_name": "HII - comunicado de resultados del cuarto trimestre y año completo 2025, 5 de febrero de 2026 (Form 8-K, SEC EDGAR, CIK 1501585)",
+    "note": "La investigación que sustenta esta ficha confirmó ingresos totales de 12,484 millones de dólares (+8.2%), utilidad operativa de 657 millones de dólares (margen 5.3%), utilidad neta de 605 millones de dólares (frente a 550 millones de dólares en 2024), utilidad por acción diluida de 15.39 dólares, y flujo de caja libre de 800 millones de dólares (frente a solo 40 millones de dólares en 2024) para el año fiscal 2025. NO se investigaron en este pase cifras exactas de dividendos pagados, recompras de acciones o gasto de capital (capex) — se recomienda que quien finalice esta ficha las obtenga directamente del Item 5 y el estado de flujo de efectivo del Form 10-K más reciente de HII antes de poblar los campos de capex/dividendos/recompras con cifras específicas.",
+    "capex": "no investigado en este pase — requiere confirmación directa contra el Form 10-K de HII",
+    "long_term_debt": "no investigado en este pase — requiere confirmación directa contra el Form 10-K de HII",
+    "dividends_paid": "no investigado en este pase — requiere confirmación directa contra el Form 10-K de HII",
+    "buybacks": "no investigado en este pase — requiere confirmación directa contra el Form 10-K de HII"
+  },
+  "decisions": [
+    {
+      "decision": "Bajo la gestión de Kastner, HII continuó ejecutando los programas de submarinos Virginia y Columbia-class y los contratos de portaaviones clase Ford pese a sobrecostos y retrasos documentados por la GAO, en lugar de renegociar fundamentalmente el alcance de los programas.",
+      "outcome": "La Marina y HII-NNS están trabajando en una 'estrategia de construcción alternativa agresiva' para recuperar hasta 12 meses de cronograma en el programa Columbia, según el informe de la GAO de diciembre de 2026; no se verificó en esta investigación el resultado final de esa estrategia ni su efecto en los márgenes futuros de Newport News Shipbuilding.",
+      "uncertainty": "No se localizó una respuesta pública directa de Kastner o de HII al informe específico de la GAO de diciembre de 2026 en esta investigación.",
+      "source_name": "Informe de la GAO de diciembre de 2026, cobertura de USNI News y Defense News, 22 de diciembre de 2026"
+    },
+    {
+      "decision": "Transición del puesto de director financiero: Nicolas Schuck sucederá a Tom Stiehle como EVP y CFO de HII, efectivo el 1 de marzo de 2027.",
+      "outcome": "El cambio no afecta al CEO (Kastner continúa en el cargo) ni se encontró evidencia de que esté vinculado a un desempeño financiero deficiente; se trata de una sucesión planificada.",
+      "uncertainty": "No se investigaron en esta ficha los motivos específicos ni la trayectoria profesional completa de Nicolas Schuck más allá del anuncio de la sucesión.",
+      "source_name": "HII - comunicado de prensa, 20 de octubre de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación de Christopher Kastner directamente desde el Form DEF 14A más reciente de HII presentado ante la SEC. No se debe tratar ninguna cifra de compensación como un hecho verificado hasta confirmarla directamente contra ese documento.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Huntington Ingalls Industries en SEC EDGAR (CIK 1501585)",
+    "source_name": "No aplica — campo no verificado en esta investigación",
+    "source_document_date": "2026-12-27",
+    "source_accessed_at": "2026-12-27"
+  },
+  "watch": [
+    "El seguimiento de los hallazgos de la GAO de diciembre de 2026 sobre los programas Virginia y Columbia, y cualquier respuesta pública de HII o de la Marina sobre la 'estrategia de construcción alternativa agresiva' para recuperar cronograma.",
+    "La transición de director financiero de Tom Stiehle a Nicolas Schuck, efectiva el 1 de marzo de 2027, y si trae consigo algún cambio en la estrategia de asignación de capital de la compañía.",
+    "Confirmar directamente contra el Form 10-K más reciente de HII las cifras de dividendos, recompras, capex y deuda de largo plazo, que no fueron investigadas en este pase.",
+    "El porcentaje exacto de ingresos de HII provenientes del gobierno de Estados Unidos, que debe confirmarse contra la nota de concentración de clientes del Form 10-K más reciente."
+  ]
+}

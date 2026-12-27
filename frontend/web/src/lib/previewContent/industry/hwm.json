@@ -1,0 +1,79 @@
+{
+  "ticker": "HWM",
+  "competitors": [
+    {
+      "segment": "Titanio, forjas de precisión, anillos laminados y fundición de inversión",
+      "rivals": ["Precision Castparts (unidad de Berkshire Hathaway)"],
+      "note": "Precision Castparts, propiedad de Berkshire Hathaway desde 2016, es nombrado explícitamente en el Form 10-K de Howmet del año fiscal 2025 como competidor dominante en titanio, forjas de precisión, anillos laminados y fundición de inversión. Su respaldo de capital de un conglomerado con bolsillos profundos lo convierte en un rival con capacidad de inversión sostenida en capacidad de forja y fundición.",
+      "source_name": "Howmet Aerospace Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000004281): https://www.sec.gov/Archives/edgar/data/4281/000000428126000012/hwm-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Forjas de precisión",
+      "rivals": ["Aubert & Duval", "Doncasters", "Consolidated Precision Products", "Weber Metals", "Forgital", "Frisa"],
+      "note": "Aubert & Duval es copropiedad de Airbus, Safran y Tikehau Capital, lo que ilustra una dinámica particular del sector: algunos fabricantes de aeronaves y motores participan directamente en la propiedad de proveedores de forjas de precisión, una forma de integración vertical parcial que no aplica a los otros rivales nombrados (Doncasters, Consolidated Precision Products, Weber Metals, Forgital, Frisa), todos ellos proveedores independientes especializados nombrados explícitamente en el Form 10-K de Howmet.",
+      "source_name": "Howmet Aerospace Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000004281): https://www.sec.gov/Archives/edgar/data/4281/000000428126000012/hwm-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Titanio y forjas de precisión (proveedor ruso)",
+      "rivals": ["VSMPO"],
+      "note": "VSMPO (VSMPO-AVISMA) es nombrado en el Form 10-K de Howmet como competidor en titanio y forjas de precisión. Esta investigación no encontró en el texto revisado del 10-K una mención explícita de sanciones específicas contra este proveedor vinculadas al conflicto Rusia-Ucrania; el 10-K sí vincula ese conflicto con volatilidad general en los precios globales del titanio, pero no con una sanción directa a VSMPO. Cualquier narrativa sobre sanciones a VSMPO debe tratarse como no verificada de forma independiente.",
+      "source_name": "Howmet Aerospace Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000004281): https://www.sec.gov/Archives/edgar/data/4281/000000428126000012/hwm-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos y utilidad por acción ajustada en el tercer trimestre de 2026",
+        "finding": "Howmet reportó ingresos de 2,700 millones de dólares en el tercer trimestre de 2026 (+29% interanual, +25% orgánico, el resto por adquisiciones) y utilidad por acción ajustada de 1.46 dólares (+54% interanual), elevando su guía de ingresos para el año completo 2026 a un rango de 10,290 a 10,310 millones de dólares, frente a ingresos de aproximadamente 8,300 millones de dólares en el año fiscal 2025 (+11% interanual).",
+        "figure_note": "Ingresos del tercer trimestre de 2026 de 2,700 millones de dólares (+29%); utilidad por acción ajustada de 1.46 dólares (+54%); guía de ingresos para el año completo 2026 de 10,290 a 10,310 millones de dólares.",
+        "source_document_date": "2026-10-29",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Mix de ventas por mercado en el año fiscal 2025",
+        "finding": "El mix de ventas de Howmet por mercado en 2025 fue: Aeroespacial Comercial 53%, Aeroespacial Defensa 17%, Transporte Comercial 15%, Turbinas de Gas 11% y Otro 4%, es decir, aproximadamente 70% del ingreso total combinado entre aeroespacial comercial y de defensa, según el Form 10-K del año fiscal 2025 de la compañía.",
+        "figure_note": "Aeroespacial Comercial 53%; Aeroespacial Defensa 17%; Transporte Comercial 15%; Turbinas de Gas 11%; Otro 4%.",
+        "source_document_date": "2026-02-12",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Precision Castparts (Berkshire Hathaway)",
+      "evidence": "Precision Castparts es considerado el competidor más directo y mejor capitalizado de Howmet en titanio, forjas de precisión, anillos laminados y fundición de inversión, respaldado por el capital de Berkshire Hathaway desde su adquisición en 2016.",
+      "caveat": "Esta investigación no verificó cifras de participación de mercado exacta de Howmet frente a Precision Castparts por segmento específico; la comparación se basa en la mención explícita de ambos como competidores directos en el Form 10-K de Howmet, no en un análisis independiente de cuota de mercado.",
+      "source_name": "Howmet Aerospace Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000004281): https://www.sec.gov/Archives/edgar/data/4281/000000428126000012/hwm-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El sector de forjas, fundición y productos de titanio aeroespacial enfrenta una escasez estructural de capacidad —forjas, fundición, titanio y mano de obra calificada— según comentario de Aviation Week.",
+      "what_it_means": "Esta escasez de capacidad tiene un efecto doble: por un lado, limita cuánto pueden crecer proveedores establecidos como Howmet para satisfacer el aumento de tasas de producción de Boeing y Airbus; por otro, ha permitido la entrada o el crecimiento de nuevos rivales especializados (como Forgital y Consolidated Precision Products) que compiten por la misma capacidad escasa, en lugar de reforzar exclusivamente la posición de los proveedores ya calificados.",
+      "effect_on_company": "No se cuantificó en esta investigación el efecto específico de esta escasez de capacidad en los ingresos o márgenes de Howmet; se trata de contexto cualitativo de la industria, no de un dato financiero medido directamente de los reportes de la compañía.",
+      "is_prediction": false,
+      "source_name": "Comentario de Aviation Week sobre capacidad de forja y fundición aeroespacial (fuente de prensa secundaria, fecha exacta no confirmada con precisión en esta investigación)",
+      "confidence": "media"
+    },
+    {
+      "change": "El aumento gradual de las tasas de producción de Boeing (737 MAX: 38 a 42 unidades por mes desde octubre de 2025, con meta de 47 y luego 52 unidades por mes a inicios de 2027) y la meta de Airbus de 70 a 75 unidades de la familia A320 por mes para fines de 2027.",
+      "what_it_means": "Un aumento sostenido en las tasas de producción de aeronaves comerciales se traduce, con cierto rezago, en mayor demanda de componentes de motor por parte de los fabricantes de motores que son clientes de Howmet (RTX/Pratt & Whitney y GE Aerospace), aunque la meta de Airbus está limitada principalmente por escasez de motores geared turbofan de Pratt & Whitney, no por la capacidad de Howmet.",
+      "effect_on_company": "Howmet no vende directamente a Boeing o Airbus, por lo que el efecto sobre sus ingresos es indirecto, vía la demanda de componentes de motor de sus clientes OEM; el propio Form 10-K de Howmet reconoce que las tasas de producción de Boeing han tenido y se espera que sigan teniendo un impacto material en su desempeño financiero.",
+      "is_prediction": true,
+      "source_name": "Howmet Aerospace Inc. - Form 10-K año fiscal 2025 (SEC EDGAR); cobertura de prensa financiera sobre anuncios de tasa de producción de Boeing (27 de mayo de 2026) y metas de Airbus para 2027",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Cualquier ganancia o pérdida de programa de motor o estructura de Howmet frente a Precision Castparts, Aubert & Duval, u otros rivales nombrados en su Form 10-K.",
+    "El ritmo real de aumento de las tasas de producción de Boeing y Airbus frente a las metas anunciadas (47 y luego 52 unidades por mes para el 737 MAX a inicios de 2027; 70 a 75 unidades por mes para la familia A320 de Airbus para fines de 2027), y su efecto medible en la demanda de componentes de motor de los clientes OEM de Howmet.",
+    "Confirmar si existe o no un riesgo de sanciones específico sobre VSMPO-AVISMA que afecte la disponibilidad o el precio del titanio para toda la industria, dato no verificado de forma independiente en esta investigación.",
+    "La evolución de la escasez estructural de capacidad de forja, fundición y mano de obra calificada en el sector, y si esta abre espacio sostenido a nuevos entrantes o si refuerza la posición de los proveedores ya calificados como Howmet."
+  ]
+}

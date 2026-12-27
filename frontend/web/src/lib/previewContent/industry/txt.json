@@ -1,0 +1,70 @@
+{
+  "ticker": "TXT",
+  "competitors": [
+    {
+      "segment": "Jets de negocios y turbohélices",
+      "rivals": ["Gulfstream (General Dynamics)", "Bombardier", "Dassault Falcon", "Embraer"],
+      "note": "Textron Aviation (Cessna Citation, Beechcraft King Air) compite en el segmento de aviación de negocios con Gulfstream (unidad de General Dynamics, enfocada en jets de cabina grande de largo alcance), Bombardier (jets Global y Challenger), Dassault (jets Falcon) y Embraer (jets ejecutivos). No se verificó en esta investigación una cifra de participación de mercado exacta y consistente entre fuentes para ninguna de estas compañías en los segmentos específicos donde compite Textron Aviation.",
+      "source_name": "No disponible — comparación cualitativa basada en el conocimiento general del sector, no verificada con una fuente de participación de mercado específica en esta investigación",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Rotoraves militares y comerciales",
+      "rivals": ["Sikorsky (Lockheed Martin)", "Airbus Helicopters", "Leonardo"],
+      "note": "Bell compite con Sikorsky (unidad de Lockheed Martin) en programas militares de rotoraves -Bell venció a Sikorsky en la competencia FLRAA/MV-75 en 2022- y con Airbus Helicopters y Leonardo en los mercados comercial e internacional militar. Las entregas de helicópteros comerciales de Bell cayeron de 44 a 30 unidades interanualmente en el tercer trimestre de 2025, lo que sugiere presión de demanda o competitiva en ese sub-segmento incluso mientras el trabajo militar del MV-75 crece.",
+      "source_name": "Textron Q3 2025 earnings release, BusinessWire, 23 de octubre de 2025",
+      "confidence": "media"
+    },
+    {
+      "segment": "Sistemas de defensa y vehículos no tripulados",
+      "rivals": ["AeroVironment", "General Dynamics Land Systems"],
+      "note": "Textron Systems compite con AeroVironment y General Dynamics Land Systems en sistemas no tripulados y vehículos robóticos de combate. Se encontraron señales indirectas y no concluyentes sobre si el Ejército de EE. UU. canceló un programa más amplio de vehículo de combate robótico (RCV) en 2025 y posteriormente seleccionó el Ripsaw de Textron; esta secuencia específica NO se verificó de forma independiente en esta investigación y requiere confirmación adicional antes de presentarse como un hecho establecido.",
+      "source_name": "No disponible — secuencia del programa RCV/Ripsaw no verificada de forma independiente en esta investigación",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos totales de Textron en el año fiscal 2025",
+        "finding": "Textron reportó ingresos totales de 14,800 millones de dólares en el año fiscal 2025 (+8% interanual), el nivel más alto en la historia de la compañía, impulsado por la recuperación de Textron Aviation tras la huelga de 2024 y por el crecimiento del trabajo militar en Bell vinculado al programa MV-75.",
+        "figure_note": "Ingresos totales de 14,800 millones de dólares (+8% interanual); utilidad por acción ajustada de 6.10 dólares (frente a 5.48 dólares en 2024).",
+        "source_document_date": "2026-01-28",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Sikorsky (Lockheed Martin)",
+      "evidence": "Bell venció a Sikorsky en la competencia del programa FLRAA (ahora MV-75) del Ejército de EE. UU. en 2022, pese a que Sikorsky contaba con rotoraves militares ya certificados en producción, lo que demuestra que la certificación existente no garantiza por sí sola ganar un programa de reemplazo de próxima generación.",
+      "caveat": "No se verificó en esta investigación el efecto de esta derrota en el negocio general de Sikorsky/Lockheed Martin más allá del propio programa FLRAA/MV-75, ni una comparación de participación de mercado más amplia entre Bell y Sikorsky en rotoraves militares o comerciales.",
+      "source_name": "No disponible — hecho de dominio público sobre el resultado de la competencia FLRAA de 2022, no verificado contra una fuente primaria específica en esta investigación",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El Ejército de EE. UU. aceleró el calendario del programa MV-75 (FLRAA), adelantando la entrega del primer prototipo a inicios del año fiscal 2027, frente a un calendario originalmente más lento.",
+      "what_it_means": "Una aceleración del calendario por parte del cliente gubernamental puede generar presión de ejecución adicional sobre el contratista (Bell/Textron), que debe adaptar su ritmo de producción e integración de proveedores (como los sistemas de Collins Aerospace/RTX adjudicados en abril de 2026) a un calendario más agresivo del que originalmente se había planificado.",
+      "effect_on_company": "El backlog de Bell creció 1,300 millones de dólares en el tercer trimestre de 2025, casi en su totalidad por la adjudicación del MV-75, concentrando una porción significativa del crecimiento de backlog de la compañía en un único programa sujeto a riesgo de calendario.",
+      "is_prediction": false,
+      "source_name": "RTX, comunicado de prensa sobre contratos de Collins Aerospace para el MV-75, 13 de abril de 2026: https://www.rtx.com/news/news-center/2026/04/13/bell-selects-five-rtx-systems-for-u-s-armys-future-long-range-assault-aircraft ; Textron Q3 2025 earnings release, BusinessWire, 23 de octubre de 2025",
+      "confidence": "media"
+    },
+    {
+      "change": "Posible cancelación o reestructuración de un programa más amplio de vehículo de combate robótico (RCV) del Ejército de EE. UU. en 2025, con una selección posterior reportada del Ripsaw de Textron -secuencia no verificada de forma independiente en esta investigación.",
+      "what_it_means": "Si se confirma, este cambio representaría una consolidación de la estrategia de vehículos robóticos de combate del Ejército en torno a un proveedor específico, lo que sería relevante para la posición competitiva de Textron Systems frente a General Dynamics Land Systems en este nicho.",
+      "effect_on_company": "No se cuantificó en esta investigación un efecto medible en los ingresos de Textron Systems derivado específicamente de esta secuencia; se trata de una señal a verificar, no de un hecho confirmado.",
+      "is_prediction": true,
+      "source_name": "No disponible — secuencia no verificada de forma independiente en esta investigación; requiere confirmación adicional",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "La finalización de la Revisión Crítica de Diseño (CDR) del programa MV-75, reportada como dirigida al tercer trimestre de 2026, y cualquier anuncio posterior de Hito C o decisión de producción del Ejército de EE. UU.",
+    "Confirmar de forma independiente la secuencia reportada de cancelación del programa RCV del Ejército y la selección del Ripsaw de Textron, dado que esta investigación no pudo verificarla con fuentes directas y concluyentes.",
+    "Las entregas trimestrales de helicópteros comerciales de Bell frente a Airbus Helicopters y Leonardo, para determinar si la caída interanual observada en el tercer trimestre de 2025 refleja una tendencia sostenida o un evento puntual."
+  ]
+}

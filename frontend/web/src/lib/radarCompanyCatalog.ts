@@ -81,7 +81,19 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "AES": { officialName: "AES Corporation", aliases: [] },
   "ALB": { officialName: "Albemarle Corporation", aliases: [] },
   "ALL": { officialName: "Allstate", aliases: [] },
+  // AME/AOS/APTV/CMI/CTAS/CW/HII/HWM/JCI/LII/TDY/TXT, Radar 200 -> 300
+  // expansion Lote 5 (Industriales/Aeroespacial), 2026-12-27. All 12
+  // present in screener.py's UNIVERSE; none have a confirmed alias in
+  // company_names.py, so all get an empty aliases array per the same "no
+  // inventar alias" policy as the rest of this catalog. GD, LMT, and NOC
+  // were part of Lote 5's original 15-ticker research list but were found
+  // to already be published from an earlier Radar batch (not part of this
+  // expansion) — they are deliberately NOT added here or to
+  // radarConfirmedPublishedTickers.ts as part of this lote; adding their
+  // own missing catalog entries is a separate, pre-existing gap out of
+  // this lote's scope.
   "AMAT": { officialName: "Applied Materials", aliases: [] },
+  "AME": { officialName: "AMETEK, Inc.", aliases: [] },
   "AMGN": { officialName: "Amgen", aliases: [] },
   "AMZN": { officialName: "Amazon", aliases: [] },
   "ANET": { officialName: "Arista Networks", aliases: [] },
@@ -91,6 +103,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   // officialName here is sourced independently. None of these 6 are in
   // radarConfirmedPublishedTickers.ts yet.
   "AON": { officialName: "Aon plc", aliases: [] },
+  "AOS": { officialName: "A. O. Smith Corporation", aliases: [] },
   // CCJ/SCCO/WMB/ENB/APD/VALE/OKE, 2026-12-25 (Nuvos Radar 200, Fase
   // 2A, Lote 6 Energy, Materials & Infrastructure). CCJ, SCCO, ENB, and
   // VALE are NOT in UNIVERSE (foreign-domiciled, same documented gap as
@@ -101,6 +114,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "APD": { officialName: "Air Products", aliases: [] },
   "APO": { officialName: "Apollo Global Management", aliases: [] },
   "APP": { officialName: "AppLovin", aliases: [] },
+  "APTV": { officialName: "Aptiv PLC", aliases: [] },
   "ASML": { officialName: "ASML Holding N.V.", aliases: [] },
   "ATO": { officialName: "Atmos Energy", aliases: [] },
   "AVGO": { officialName: "Broadcom", aliases: [] },
@@ -165,6 +179,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "CMCSA": { officialName: "Comcast", aliases: [] },
   "CME": { officialName: "CME Group", aliases: [] },
   "CMG": { officialName: "Chipotle Mexican Grill", aliases: [] },
+  "CMI": { officialName: "Cummins Inc.", aliases: [] },
   "COF": { officialName: "Capital One", aliases: [] },
   "COIN": { officialName: "Coinbase", aliases: [] },
   "COP": { officialName: "ConocoPhillips", aliases: [] },
@@ -176,8 +191,10 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "CRWD": { officialName: "CrowdStrike", aliases: [] },
   "CSCO": { officialName: "Cisco", aliases: [] },
   "CSX": { officialName: "CSX Corporation", aliases: [] },
+  "CTAS": { officialName: "Cintas Corporation", aliases: [] },
   "CVS": { officialName: "CVS Health", aliases: [] },
   "CVX": { officialName: "Chevron Corporation", aliases: ["Chevron"] },
+  "CW": { officialName: "Curtiss-Wright Corporation", aliases: [] },
   "D": { officialName: "Dominion Energy", aliases: [] },
   "DAL": { officialName: "Delta Air Lines", aliases: [] },
   "DBX": { officialName: "Dropbox Inc", aliases: [] },
@@ -249,12 +266,14 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "HCA": { officialName: "HCA Healthcare", aliases: [] },
   "HD": { officialName: "Home Depot (The)", aliases: ["Home Depot"] },
   "HEI": { officialName: "HEICO Corporation", aliases: [] },
+  "HII": { officialName: "Huntington Ingalls Industries, Inc.", aliases: [] },
   "HON": { officialName: "Honeywell Technologies", aliases: [] },
   "HOOD": { officialName: "Robinhood Markets", aliases: ["Robinhood"] },
   "HQY": { officialName: "Healthequity Inc", aliases: [] },
   "HRL": { officialName: "Hormel Foods Corporation", aliases: [] },
   "HSY": { officialName: "The Hershey Company", aliases: [] },
   "HUM": { officialName: "Humana", aliases: [] },
+  "HWM": { officialName: "Howmet Aerospace Inc.", aliases: [] },
   "ICE": { officialName: "Intercontinental Exchange", aliases: [] },
   "IDXX": { officialName: "Idexx Laboratories", aliases: [] },
   "ILMN": { officialName: "Illumina Inc", aliases: [] },
@@ -267,6 +286,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "ISRG": { officialName: "Intuitive Surgical", aliases: [] },
   "ITUB": { officialName: "Itaú Unibanco Holding", aliases: [] },
   "JBL": { officialName: "Jabil", aliases: [] },
+  "JCI": { officialName: "Johnson Controls International plc", aliases: [] },
   "JNJ": { officialName: "Johnson & Johnson", aliases: [] },
   "JPM": { officialName: "JPMorgan Chase", aliases: ["JPMorgan"] },
   "KDP": { officialName: "Keurig Dr Pepper Inc.", aliases: [] },
@@ -277,6 +297,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "KR": { officialName: "Kroger", aliases: [] },
   "LH": { officialName: "Labcorp", aliases: [] },
   "LHX": { officialName: "L3Harris Technologies", aliases: [] },
+  "LII": { officialName: "Lennox International Inc.", aliases: [] },
   "LIN": { officialName: "Linde plc", aliases: [] },
   "LLY": { officialName: "Lilly (Eli)", aliases: [] },
   "LOW": { officialName: "Lowe's", aliases: [] },
@@ -370,6 +391,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "SYY": { officialName: "Sysco Corporation", aliases: [] },
   "T": { officialName: "AT&T", aliases: [] },
   "TDG": { officialName: "TransDigm Group", aliases: [] },
+  "TDY": { officialName: "Teledyne Technologies Incorporated", aliases: [] },
   "TGT": { officialName: "Target Corporation", aliases: [] },
   "TJX": { officialName: "TJX Companies", aliases: [] },
   "TMO": { officialName: "Thermo Fisher Scientific", aliases: [] },
@@ -380,6 +402,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "TTD": { officialName: "Trade Desk (The)", aliases: [] },
   "TTWO": { officialName: "Take-Two Interactive", aliases: [] },
   "TXN": { officialName: "Texas Instruments", aliases: [] },
+  "TXT": { officialName: "Textron Inc.", aliases: [] },
   "UBER": { officialName: "Uber", aliases: [] },
   "UNH": { officialName: "UnitedHealth Group", aliases: ["UnitedHealth"] },
   "UNP": { officialName: "Union Pacific Corporation", aliases: [] },

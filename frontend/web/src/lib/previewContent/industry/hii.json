@@ -1,0 +1,63 @@
+{
+  "ticker": "HII",
+  "competitors": [
+    {
+      "segment": "Construcción de submarinos nucleares",
+      "rivals": ["General Dynamics (Electric Boat)"],
+      "note": "Electric Boat, división de General Dynamics, es el único verdadero par de HII en construcción naval, pero la relación es híbrida entre competidor y socio de equipo (teaming partner): ambas compañías alternan el ensamblaje final en la clase Virginia desde principios de la década de 2000, y colaboran en la clase Columbia desde 2017 (NNS fabrica aproximadamente 22% del trabajo modular, mientras el ensamblaje final ocurre únicamente en Electric Boat). No existe ningún otro astillero estadounidense que construya submarinos o portaaviones de propulsión nuclear, lo que convierte a este sector en efectivamente un mercado de dos jugadores para buques nucleares.",
+      "source_name": "The Defense Post, cobertura de modificaciones de contrato de incentivo de la Marina para los programas Virginia/Columbia, 30 de julio de 2026",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Buques de combate de superficie y anfibios",
+      "rivals": ["Otros astilleros estadounidenses de menor escala (no identificados individualmente en esta investigación)"],
+      "note": "Ingalls Shipbuilding enfrenta una competencia más amplia -aunque todavía limitada- que la de Newport News Shipbuilding en el segmento de buques de combate de superficie y anfibios, dado que estos programas no requieren la misma certificación de propulsión nuclear que los portaaviones y submarinos. Esta investigación no identificó ni verificó nombres específicos de competidores de Ingalls en este segmento.",
+      "source_name": "No verificado de forma independiente en esta investigación; se recomienda una búsqueda dedicada si se requiere mayor detalle sobre competidores de Ingalls.",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos y backlog récord en 2025-2026",
+        "finding": "HII reportó ingresos totales de 12,484 millones de dólares en el año fiscal 2025 (+8.2% interanual, crecimiento en los tres segmentos) y una cartera de pedidos (backlog) que alcanzó un récord de 86,200 millones de dólares al tercer trimestre de 2026, con la compañía afirmando haber asegurado aproximadamente 90% de sus ingresos de construcción naval esperados hasta 2030. Solo en el tercer trimestre de 2026 la compañía recibió adjudicaciones de contrato por 32,400 millones de dólares.",
+        "figure_note": "Ingresos de 12,484 millones de dólares en 2025 (+8.2%); backlog de 86,200 millones de dólares al tercer trimestre de 2026.",
+        "source_document_date": "2026-10-29",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "General Dynamics (Electric Boat)",
+      "evidence": "Electric Boat y HII/Newport News Shipbuilding son los únicos dos constructores de submarinos nucleares en Estados Unidos, operando bajo un modelo híbrido de competencia y colaboración (alternancia de ensamblaje final en la clase Virginia, asociación modular en la clase Columbia desde 2017). En 2026, la Marina otorgó modificaciones de contrato de incentivo combinadas por 76,600 millones de dólares a ambas compañías para los programas Virginia y Columbia.",
+      "caveat": "No se trata de una competencia de participación de mercado en el sentido tradicional -ambas compañías trabajan en los mismos programas de forma coordinada por la Marina-, por lo que no existe una cifra de 'cuota de mercado' comparable entre HII y Electric Boat; es más preciso describirlos como socios obligados dentro de una base industrial de dos astilleros que como rivales que compiten por los mismos contratos.",
+      "source_name": "The Defense Post, cobertura de modificaciones de contrato de incentivo de la Marina para los programas Virginia/Columbia, 30 de julio de 2026",
+      "confidence": "alta"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Un informe de la GAO de diciembre de 2026 documentó retrasos de varios años y miles de millones de dólares de sobrecosto en los programas de submarinos Virginia y Columbia, sin que el desempeño de costo/cronograma hubiera mejorado hasta julio de 2026.",
+      "what_it_means": "La base industrial de construcción naval nuclear de Estados Unidos -compuesta únicamente por HII/Newport News Shipbuilding y Electric Boat- enfrenta restricciones estructurales de capacidad de proveedores, instalaciones y mano de obra que afectan a ambos astilleros, no solo a HII, lo que puede intensificar el escrutinio del Congreso y de la Marina sobre toda la base industrial.",
+      "effect_on_company": "La Marina está trabajando con HII-NNS en una 'estrategia de construcción alternativa agresiva' para recuperar hasta 12 meses de cronograma en el programa Columbia; no se cuantificó en esta investigación el efecto financiero exacto de esta estrategia en los márgenes futuros de HII.",
+      "is_prediction": false,
+      "source_name": "Oficina de Rendición de Cuentas del Gobierno de Estados Unidos (GAO), informe de diciembre de 2026, cobertura de USNI News y Defense News, 22 de diciembre de 2026",
+      "confidence": "alta"
+    },
+    {
+      "change": "La ley de reconciliación de 2025 destinó, según un ensayo de USNI Proceedings de agosto de 2026, más de 30,000 millones de dólares a construcción naval en términos amplios, representando un viento de cola presupuestario para el sector.",
+      "what_it_means": "Un aumento del financiamiento disponible para construcción naval podría ayudar a abordar algunas de las restricciones de capacidad e infraestructura que han contribuido a los sobrecostos y retrasos documentados por la GAO, aunque no elimina los desafíos estructurales de mano de obra calificada ni los riesgos de ejecución de programas específicos.",
+      "effect_on_company": "No se cuantificó en esta investigación qué proporción específica de este financiamiento corresponde directamente a contratos de HII frente a otros constructores navales o a inversión general en infraestructura de astilleros.",
+      "is_prediction": true,
+      "source_name": "USNI Proceedings, ensayo sobre financiamiento de construcción naval, agosto de 2026",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El seguimiento de los hallazgos de la GAO de diciembre de 2026 sobre los programas Virginia y Columbia, y cualquier actualización de cronograma o costo en reportes futuros de la GAO o la Marina.",
+    "Cómo evoluciona la ejecución de los fondos de la ley de reconciliación de 2025 destinados a construcción naval, y su efecto en la capacidad de proveedores e infraestructura de astillero tanto para HII como para Electric Boat.",
+    "Cualquier cambio en la doctrina de tamaño de flota de la Marina de Estados Unidos que pudiera afectar la demanda de largo plazo de portaaviones, submarinos o buques de combate de superficie."
+  ]
+}

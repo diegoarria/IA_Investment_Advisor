@@ -1,0 +1,78 @@
+{
+  "ticker": "JCI",
+  "competitors": [
+    {
+      "segment": "HVAC comercial",
+      "rivals": ["Carrier Global", "Trane Technologies"],
+      "note": "Carrier Global y Trane Technologies son los competidores más directos de Johnson Controls en sistemas de HVAC comercial, ambos reportando también carteras de pedidos (backlog) récord sobre la misma tendencia de demanda de centros de datos impulsados por inteligencia artificial durante 2026. Carrier Global reportó órdenes de HVAC comercial creciendo más de 50% en la primera mitad de 2026 y un backlog récord de aproximadamente 8,000 millones de dólares; Trane Technologies reportó ingresos orgánicos del cuarto trimestre +4% impulsados por fortaleza en HVAC comercial y servicios. Las estimaciones de fragmentación del mercado varían ampliamente entre fuentes y no se reconciliaron en esta investigación.",
+      "source_name": "Carrier Global y Trane Technologies, comunicados de resultados del año fiscal/calendario 2026",
+      "confidence": "media"
+    },
+    {
+      "segment": "Controles y automatización de edificios",
+      "rivals": ["Honeywell Building Technologies"],
+      "note": "Honeywell Building Technologies compite con la plataforma digital OpenBlue de Johnson Controls en software de automatización y controles de edificios. No se encontró en esta investigación una cifra de participación de mercado comparable y verificable para este segmento específico.",
+      "source_name": "No se encontró una fuente primaria con datos cuantitativos comparables en esta investigación",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de backlog impulsado por demanda de centros de datos de inteligencia artificial",
+        "finding": "El backlog (cartera de pedidos) de Johnson Controls alcanzó niveles récord sucesivos a lo largo del año fiscal 2026: 18,200 millones de dólares en el primer trimestre, 20,000 millones en el segundo trimestre, y 23,000 millones de dólares en el cuarto trimestre (reportado hacia el 27 de octubre de 2026) -un crecimiento de aproximadamente 26% en tres trimestres-. Las órdenes de HVAC crecieron aproximadamente 44% interanual atribuibles a proyectos de centros de datos según cobertura de prensa especializada, y las órdenes en la región Americas crecieron aproximadamente 56% en el primer trimestre del año fiscal 2026 impulsadas principalmente por proyectos de centros de datos.",
+        "figure_note": "Backlog de 18,200 millones de dólares (primer trimestre del año fiscal 2026) a 23,000 millones de dólares (cuarto trimestre del año fiscal 2026); órdenes de HVAC +44% interanual atribuibles a centros de datos.",
+        "source_document_date": "2026-10-27",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Restricción de oferta, no de demanda",
+        "finding": "El director financiero de Johnson Controls afirmó en la llamada de resultados del primer trimestre del año fiscal 2026 que 'la principal restricción realmente no es la demanda', es decir, la compañía enfrenta limitaciones de capacidad de manufactura para enfriadoras y plataformas de enfriamiento líquido (como la YORK YDAM y la Silent-Aire CDU) frente a una demanda de centros de datos que supera la capacidad actual de producción.",
+        "figure_note": "Comentario textual del CFO en la llamada de resultados del primer trimestre del año fiscal 2026.",
+        "source_document_date": "2026-02-04",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Carrier Global",
+      "evidence": "Carrier Global es considerado uno de los competidores más directos de Johnson Controls en HVAC comercial, reportando órdenes creciendo más de 50% en la primera mitad de 2026 y un backlog récord de aproximadamente 8,000 millones de dólares sobre la misma tendencia de demanda de centros de datos.",
+      "caveat": "No se verificó en esta investigación una cifra de participación de mercado exacta y consistente entre fuentes para Johnson Controls frente a Carrier Global en el segmento específico de HVAC para centros de datos.",
+      "source_name": "Carrier Global, comunicados de resultados del año fiscal/calendario 2026",
+      "confidence": "media"
+    },
+    {
+      "rival": "Trane Technologies",
+      "evidence": "Trane Technologies reportó ingresos orgánicos del cuarto trimestre +4% impulsados por fortaleza en HVAC comercial y servicios, compitiendo directamente con Johnson Controls por proyectos de centros de datos y edificios comerciales.",
+      "caveat": "No se verificó en esta investigación una cifra de participación de mercado exacta y consistente entre fuentes para Johnson Controls frente a Trane Technologies.",
+      "source_name": "Trane Technologies, comunicado de resultados del cuarto trimestre de 2026",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La demanda de enfriamiento para centros de datos impulsados por inteligencia artificial se ha convertido en el motor de crecimiento dominante en HVAC comercial durante 2026, con Johnson Controls, Carrier Global y Trane Technologies reportando todos backlogs récord sobre esta misma tendencia.",
+      "what_it_means": "El sector de HVAC comercial está siendo reconfigurado por un nuevo tipo de cliente (operadores de centros de datos/hiperescaladores) con necesidades de enfriamiento de muy alta densidad, distintas de las de un edificio de oficinas tradicional, lo que favorece a proveedores con productos especializados (enfriadoras de alta densidad, plataformas de enfriamiento líquido) sobre aquellos sin esa capacidad técnica.",
+      "effect_on_company": "El backlog de Johnson Controls creció de 18,200 millones de dólares a 23,000 millones de dólares entre el primer y cuarto trimestre del año fiscal 2026, con órdenes de HVAC +44% interanual atribuibles a centros de datos; la compañía lanzó productos específicos (YORK YDAM, Silent-Aire CDU) para capturar esta demanda, pero su propio CFO reconoce que la capacidad de manufactura, no la demanda, es la restricción actual.",
+      "is_prediction": false,
+      "source_name": "Johnson Controls, comunicados de resultados trimestrales del año fiscal 2026; cobertura de Bloomberg ('Data Centers Power HVAC Growth as Residential Air Conditioning Sales Lag', 2026-02-05)",
+      "confidence": "alta"
+    },
+    {
+      "change": "Consolidación de portafolio entre los grandes fabricantes de HVAC/sistemas de edificios: Johnson Controls salió del negocio residencial/comercial ligero (vendido a Bosch, 2025) para enfocarse exclusivamente en edificios comerciales/institucionales.",
+      "what_it_means": "Los grandes conglomerados de sistemas de edificios están simplificando sus portafolios hacia los segmentos de mayor margen y crecimiento (comercial/institucional, incluyendo centros de datos) y saliendo de negocios residenciales más fragmentados y de menor margen.",
+      "effect_on_company": "Johnson Controls recibió aproximadamente 5,000 millones de dólares en ingresos netos en efectivo de la venta a Bosch, usados para financiar una recompra acelerada de acciones de 5,000 millones de dólares, y quedó como un proveedor puramente enfocado en edificios comerciales/institucionales.",
+      "is_prediction": false,
+      "source_name": "Johnson Controls, comunicado de prensa sobre el cierre de la venta a Bosch (2025-08-01)",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Si Carrier Global o Trane Technologies ganan o pierden proyectos específicos de centros de datos frente a Johnson Controls en reportes trimestrales futuros.",
+    "Cualquier cifra de participación de mercado de HVAC comercial más consistente y verificable que surja de fuentes independientes, dado que las estimaciones actuales varían ampliamente entre fuentes.",
+    "El ritmo de expansión de capacidad de manufactura de Johnson Controls para enfriadoras de alta densidad y plataformas de enfriamiento líquido, dado que la propia compañía reconoce estar limitada por oferta, no por demanda."
+  ]
+}

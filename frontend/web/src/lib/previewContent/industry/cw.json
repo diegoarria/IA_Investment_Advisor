@@ -1,0 +1,48 @@
+{
+  "ticker": "CW",
+  "competitors": [
+    {
+      "segment": "Componentes navales nucleares/electrónica de defensa",
+      "rivals": ["BWX Technologies", "Moog Inc.", "Mercury Systems", "L3Harris", "Teledyne", "Leonardo DRS", "Flowserve", "Woodward"],
+      "note": "BWX Technologies es descrito en una única fuente de baja confianza (un blog) como un posible rival/co-operador en componentes nucleares navales, a veces trabajando junto a Curtiss-Wright en contratos de la Marina en lugar de competir puramente -esta afirmación necesita una fuente mejor antes de citarse con confianza alta-. Moog Inc. compite en control de movimiento/actuación (solapamiento con el segmento Aerospace & Industrial de Curtiss-Wright). Mercury Systems compite en electrónica de defensa/procesamiento de señales de alto desempeño (solapamiento con Defense Electronics). L3Harris, Teledyne, Leonardo DRS, Flowserve y Woodward aparecen en listas de pares/competidores de agregadores de mercado pero no fueron evidenciados individualmente con afirmaciones a nivel de programa específico en esta investigación.",
+      "source_name": "Fuente de blog no identificada (BWX Technologies); listas de pares de agregadores de mercado (confianza baja para el resto)",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento récord de la cartera de pedidos ligado a la expansión de construcción naval de Estados Unidos",
+        "finding": "Curtiss-Wright reportó una cartera de pedidos récord de 4,100 millones de dólares (+18% interanual) al cierre del año fiscal 2025, reflejando una expansión más amplia de la construcción naval de Estados Unidos, con el programa clase Columbia reemplazando a los submarinos clase Ohio (SSBN).",
+        "figure_note": "Cartera de pedidos del año fiscal 2025: 4,100 millones de dólares (+18%).",
+        "source_document_date": "2026-02-11",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "BWX Technologies",
+      "evidence": "BWX Technologies es mencionado como un posible rival/co-operador de Curtiss-Wright en componentes nucleares navales, a veces trabajando en conjunto en contratos de la Marina en lugar de competir directamente.",
+      "caveat": "Esta afirmación proviene de una única fuente de blog, no de una fuente primaria o de múltiples fuentes corroborantes -debe tratarse con confianza baja hasta encontrar mejor sustento-.",
+      "source_name": "Fuente de blog no identificada (confianza baja, no verificada de forma independiente)",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Escasez estructural de capacidad de forja/fundición/mano de obra calificada en la industria de construcción naval de Estados Unidos ha generado presión de precios a favor de proveedores establecidos como Curtiss-Wright, pero también ha permitido la entrada de algunos nuevos competidores.",
+      "what_it_means": "El sector de componentes navales nucleares/de defensa enfrenta cuellos de botella de capacidad que benefician a proveedores con relaciones de programa establecidas, pero la escasez misma crea incentivos para que la Marina de Estados Unidos busque diversificar su base de proveedores a mediano/largo plazo.",
+      "effect_on_company": "Curtiss-Wright se beneficia actualmente de adjudicaciones de contratos crecientes (aproximadamente 225 millones de dólares de BPMI y más de 140 millones de dólares de Electric Boat en noviembre de 2026), pero esta investigación no verificó cuánto de este crecimiento depende de la escasez de capacidad de la industria frente a ganancias de participación de mercado específicas.",
+      "is_prediction": false,
+      "source_name": "Aviation Week (fuente secundaria, fecha no confirmada con precisión en esta investigación)",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Encontrar una fuente mejor y más reciente para la relación entre Curtiss-Wright y BWX Technologies en componentes nucleares navales antes de tratarla como un hecho con confianza alta.",
+    "Si la escasez de capacidad de forja/fundición en la industria naval de Estados Unidos se mantiene o se alivia, y su efecto en las adjudicaciones de contrato futuras de Curtiss-Wright.",
+    "El porcentaje actual de ventas de Curtiss-Wright relacionado con programas de defensa de Estados Unidos, no verificado con una cifra actualizada en esta investigación."
+  ]
+}

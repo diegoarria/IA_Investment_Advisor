@@ -1,0 +1,48 @@
+{
+  "ticker": "CTAS",
+  "competitors": [
+    {
+      "segment": "Renta de uniformes y servicios de instalaciones",
+      "rivals": ["UniFirst Corporation", "Aramark/Vestis Corporation", "400+ competidores regionales/locales más pequeños"],
+      "note": "UniFirst es actualmente el objetivo de una adquisición de 5,500 millones de dólares por parte de Cintas (firmada el 10 de marzo de 2026), pero esa transacción está siendo impugnada por la FTC, 7 estados, el Distrito de Columbia y la Oficina de Competencia de Canadá desde diciembre de 2026 -el resultado permanece sin resolver-. Vestis Corporation es la unidad de uniformes escindida de Aramark en 2023 (detalle no reconfirmado de forma independiente en esta investigación). Un Form 10-K de UniFirst de aproximadamente 2010-2011 (fuente desactualizada) describe una estructura de mercado con 'top 4' firmas concentrando aproximadamente 40% del volumen y más de 400 competidores regionales dividiendo el resto.",
+      "source_name": "FTC.gov, comunicado de prensa sobre la demanda de diciembre de 2026; UniFirst Corporation - Form 10-K circa 2010-2011 (fuente desactualizada)",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento orgánico sostenido de Cintas en el año fiscal 2026",
+        "finding": "Cintas reportó ingresos de 11,260 millones de dólares en el año fiscal 2026 (+8.9%, orgánico +8.3%), consistente con varios años de crecimiento orgánico de un solo dígito medio-alto. La compañía caracteriza su mercado direccionable como teniendo oportunidades de crecimiento 'prácticamente infinitas' según un comentario reportado por Webull en 2026 -una afirmación de la propia compañía, no una verificación independiente del tamaño de mercado-.",
+        "figure_note": "Ingresos del año fiscal 2026: 11,260 millones de dólares (+8.9%, orgánico +8.3%).",
+        "source_document_date": "2026-07-15",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "UniFirst Corporation",
+      "evidence": "UniFirst es el objetivo de la adquisición de 5,500 millones de dólares de Cintas, firmada el 10 de marzo de 2026 y aprobada por los accionistas de UniFirst el 11 de junio de 2026 (más de 99% de los votos), tras un intento anterior fallido terminado el 24 de marzo de 2025.",
+      "caveat": "La adquisición está siendo activamente impugnada por la FTC, 7 estados, el Distrito de Columbia y la Oficina de Competencia de Canadá desde diciembre de 2026; si el acuerdo se bloquea, la posición competitiva relativa de Cintas frente a UniFirst permanecerá sin cambios en lugar de consolidarse.",
+      "source_name": "Bloomberg Government, 'Cintas to Buy Uniform Maker UniFirst in $5.5 Billion Deal'; FTC.gov, comunicado de prensa de diciembre de 2026",
+      "confidence": "alta"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La FTC, 7 estados y el Distrito de Columbia presentaron una demanda federal el 2-3 de diciembre de 2026 (caso 1:26-cv-15330, Distrito de Massachusetts) buscando bloquear la adquisición de UniFirst por Cintas, argumentando que la industria de renta de uniformes ya está lo suficientemente concentrada como para que una mayor consolidación reduzca la competencia; la Oficina de Competencia de Canadá se opone por separado.",
+      "what_it_means": "Este es un evento estructural importante para toda la industria: los reguladores antimonopolio de dos países están cuestionando directamente si el sector de renta de uniformes/servicios de instalaciones puede seguir consolidándose entre sus jugadores más grandes.",
+      "effect_on_company": "El acuerdo de 5,500 millones de dólares de Cintas permanece sin cerrar; Cintas pagaría una cuota de terminación inversa de 350 millones de dólares si el acuerdo es bloqueado, y perdería acceso a sinergias operativas objetivo de aproximadamente 375 millones de dólares en 4 años.",
+      "is_prediction": false,
+      "source_name": "FTC.gov, comunicado de prensa; Cooley, análisis legal del 10 de diciembre de 2026; Boston Globe, 4 de diciembre de 2026",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Actividad en el expediente del caso 1:26-cv-15330 (Distrito de Massachusetts) y cualquier evento posterior al 11 de diciembre de 2026 no capturado en esta investigación.",
+    "Si la Oficina de Competencia de Canadá llega a una resolución independiente de la del proceso estadounidense.",
+    "Confirmar de forma independiente los detalles y la fecha exacta de la escisión de Vestis Corporation de Aramark en 2023."
+  ]
+}

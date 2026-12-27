@@ -1,0 +1,41 @@
+{
+  "ticker": "HWM",
+  "ceo": {
+    "name": "John C. Plant",
+    "role_explanation": "Es el Presidente Ejecutivo (Executive Chairman) y director ejecutivo (CEO) de Howmet Aerospace Inc. desde la escisión de la compañía de Arconic Inc. el 1 de abril de 2020. Previamente se desempeñó como director ejecutivo de Arconic Inc. antes de la escisión, dando continuidad de liderazgo a través de la transición corporativa. Confirmado vigente en el comunicado de resultados del tercer trimestre de 2026 (29 de octubre de 2026) y en la lista de 'executive officers' del Form 10-K del año fiscal 2025 (presentado el 12 de febrero de 2026).",
+    "since": "2020-04-01",
+    "source_name": "Howmet Aerospace Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000004281), sección de executive officers: https://www.sec.gov/Archives/edgar/data/4281/000000428126000012/hwm-20251231.htm",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año calendario, terminado el 31 de diciembre de 2025) y acumulado 2026",
+    "source_name": "Howmet Aerospace Inc. - comunicado de resultados del tercer trimestre de 2026, 29 de octubre de 2026 (fuente secundaria: Morningstar/PR Newswire): https://www.morningstar.com/news/pr-newswire/20261029cl83378/howmet-aerospace-reports-third-quarter-2026-results",
+    "note": "Howmet reportó ingresos de aproximadamente 8,300 millones de dólares en el año fiscal 2025 (+11% interanual) y utilidad neta GAAP de aproximadamente 1,500 millones de dólares (EPS de 3.71 dólares). Junto con los resultados del tercer trimestre de 2026 (29 de octubre de 2026), el consejo de administración elevó el dividendo 17% a 0.14 dólares por acción y amplió la autorización de recompra de acciones en 5,000 millones de dólares adicionales, para una autorización total de aproximadamente 5,400 millones de dólares. Estas cifras de dividendo y recompra provienen de cobertura de prensa financiera (Morningstar/PR Newswire) que reproduce el comunicado de resultados de la compañía, no de una lectura directa del Form 8-K correspondiente presentado ante la SEC; se recomienda confirmarlas directamente contra ese Form 8-K antes de tratarlas como un hecho verificado de forma independiente. No se investigó en este trabajo el desglose de capex ni el balance de deuda de largo plazo completo para el año fiscal 2025 frente a 2024 más allá de una cifra agregada de deuda total de aproximadamente 3,050 millones de dólares (una disminución neta de 265 millones de dólares frente a 2024) y efectivo de aproximadamente 742 millones de dólares al cierre de 2025, mencionadas en el comunicado de resultados correspondiente.",
+    "capex": "no verificado en esta investigación — requiere revisar directamente el estado de flujo de efectivo del Form 10-K del año fiscal 2025 de Howmet en SEC EDGAR (CIK 0000004281)",
+    "long_term_debt": "deuda total de aproximadamente 3,050 millones de dólares al cierre de 2025 (disminución neta de 265 millones de dólares frente a 2024); no se verificó el desglose completo de deuda de largo plazo frente a corto plazo directamente contra el balance general del Form 10-K",
+    "dividends_paid": "dividendo elevado 17% a 0.14 dólares por acción, anunciado junto con los resultados del tercer trimestre de 2026 (29 de octubre de 2026); cifra proveniente de cobertura de prensa financiera, no verificada directamente contra el Form 8-K de la SEC",
+    "buybacks": "autorización de recompra de acciones ampliada en 5,000 millones de dólares adicionales, para una autorización total de aproximadamente 5,400 millones de dólares, anunciada junto con los resultados del tercer trimestre de 2026; cifra proveniente de cobertura de prensa financiera, no verificada directamente contra el Form 8-K de la SEC"
+  },
+  "decisions": [
+    {
+      "decision": "Elevar el dividendo 17% a 0.14 dólares por acción y ampliar la autorización de recompra de acciones en 5,000 millones de dólares adicionales (autorización total de aproximadamente 5,400 millones de dólares), anunciado junto con los resultados del tercer trimestre de 2026.",
+      "outcome": "Esta decisión de asignación de capital se dio en un contexto de crecimiento acelerado de ingresos (ingresos del tercer trimestre de 2026 de 2,700 millones de dólares, +29% interanual) y de una guía de ingresos para el año completo 2026 elevada a un rango de 10,290 a 10,310 millones de dólares, sugiriendo confianza de la administración en la trayectoria de crecimiento del negocio aeroespacial comercial y de defensa.",
+      "uncertainty": "Esta cifra proviene de cobertura de prensa financiera (Morningstar/PR Newswire) que reproduce el comunicado de resultados de la compañía, no de una lectura directa y verificada del Form 8-K correspondiente presentado ante la SEC; se recomienda confirmarla directamente antes de tratarla como un hecho verificado de forma independiente.",
+      "source_name": "Howmet Aerospace Inc. - comunicado de resultados del tercer trimestre de 2026, 29 de octubre de 2026 (Morningstar/PR Newswire): https://www.morningstar.com/news/pr-newswire/20261029cl83378/howmet-aerospace-reports-third-quarter-2026-results"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se investigó en este trabajo la compensación total de John C. Plant como CEO ni la estructura de incentivos de Howmet Aerospace directamente desde la Tabla Resumen de Compensación (Summary Compensation Table) del Form DEF 14A más reciente de la compañía presentado ante la SEC. Se recomienda confirmar esta información directamente contra el Form DEF 14A definitivo antes de tratarla como un hecho verificado.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Howmet Aerospace en SEC EDGAR (CIK 0000004281)",
+    "source_name": "no aplica — no se encontró una fuente de compensación en esta investigación",
+    "source_document_date": "no verificado",
+    "source_accessed_at": "2026-12-27"
+  },
+  "watch": [
+    "Confirmar directamente contra el Form 8-K correspondiente de Howmet Aerospace presentado ante la SEC las cifras exactas de dividendo (0.14 dólares por acción, +17%) y de autorización de recompra de acciones (aproximadamente 5,400 millones de dólares en total) anunciadas junto con los resultados del tercer trimestre de 2026.",
+    "Confirmar la compensación total de John C. Plant como CEO y su estructura de incentivos directamente contra el Form DEF 14A definitivo más reciente de la compañía, dato no investigado en este trabajo.",
+    "El desempeño de Patrick Winterlich como EVP y CFO desde el 1 de diciembre de 2025, dado que es un nombramiento reciente sin un historial extenso aún observable en los resultados reportados de la compañía.",
+    "El cumplimiento de las obligaciones mutuas de indemnización entre Howmet, Arconic Corporation y Alcoa Corporation derivadas de la escisión de 2020, actualmente calificadas como 'not material' por la propia compañía."
+  ]
+}

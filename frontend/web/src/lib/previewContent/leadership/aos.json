@@ -1,0 +1,47 @@
+{
+  "ticker": "AOS",
+  "ceo": {
+    "name": "Stephen M. Shafer",
+    "role_explanation": "Es presidente y director ejecutivo (President and CEO) de A. O. Smith Corporation desde julio de 2025, en sucesión de Kevin Wheeler. Previamente se desempeñó como presidente y director de operaciones (President/COO) desde marzo de 2024; antes en su carrera trabajó en 3M, McKinsey, Ford y la NASA. El 1 de julio de 2026 también asumió la presidencia de la junta directiva (Chairman), convirtiéndose en el undécimo CEO en la historia de la compañía en ostentar ambos cargos, tras el retiro de Kevin Wheeler como presidente ejecutivo de la junta en esa misma fecha.",
+    "since": "2025-07-01",
+    "source_name": "A. O. Smith Corporation - página de liderazgo (aosmith.com/about-us-leadership/stephen-shafer.html); cobertura de MarketScreener sobre cambios ejecutivos, 2026",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año calendario, terminado el 31 de diciembre de 2025)",
+    "source_name": "A. O. Smith Corporation - comunicado de resultados del cuarto trimestre y año completo 2025, 29 de enero de 2026 (aosmith.gcs-web.com/node/22736)",
+    "note": "AOS reportó ventas netas de 3,830 millones de dólares en el año fiscal 2025, utilidad neta de 546.2 millones de dólares (+2%), utilidad por acción diluida de 3.85 dólares (récord, +6%), flujo de caja libre de 546 millones de dólares (+15%, ~100% de conversión) y 597 millones de dólares de capital total devuelto a accionistas (401 millones de dólares en recompras de 5.9 millones de acciones). El dividendo trimestral se fijó en 0.36 dólares por acción en enero de 2026 (86 años consecutivos de pago de dividendos según cifra de la compañía, no verificada de forma independiente en esta investigación). Para 2026, la compañía anunció que los ingresos de la venta de 81% de su negocio de China a CPE (anunciada el 27 de octubre de 2026, valor total esperado superior a 500 millones de dólares) se destinarán principalmente a recompras de acciones.",
+    "capex": "no verificado en esta investigación — requiere revisar directamente el estado de flujo de efectivo del Form 10-K del año fiscal 2025 de AOS en SEC EDGAR (CIK 0000091142)",
+    "long_term_debt": "no verificado en esta investigación — requiere revisar directamente el balance general del Form 10-K del año fiscal 2025 o del Form 10-Q más reciente",
+    "dividends_paid": "dividendo trimestral de 0.36 dólares por acción aprobado en enero de 2026; la compañía describe 86 años consecutivos de pago de dividendos (cifra no verificada de forma independiente contra la página de historial de dividendos de la propia compañía)",
+    "buybacks": "401 millones de dólares en recompras de 5.9 millones de acciones durante el año fiscal 2025, dentro de 597 millones de dólares de capital total devuelto a accionistas; aproximadamente 200 millones de dólares en recompras proyectadas para 2026 según transcripción de llamada de resultados (confianza menor, no verificado contra un comunicado/8-K primario)"
+  },
+  "decisions": [
+    {
+      "decision": "Acuerdo definitivo anunciado el 27 de octubre de 2026 para vender una participación de 81% del negocio de China a CPE, valorando la unidad en aproximadamente 400 millones de dólares sobre base libre de efectivo y deuda, con un valor total esperado superior a 500 millones de dólares incluyendo un acuerdo de licencia de marca a largo plazo; AOS retiene 19% de participación más regalías.",
+      "outcome": "Se espera repatriar aproximadamente 80 millones de dólares de efectivo atrapado en China; la unidad se clasificará como mantenida para la venta/operación discontinua a partir del cuarto trimestre de 2026; el cierre se espera en la primera mitad de 2027, sujeto a aprobación regulatoria. Asesores: Goldman Sachs (financiero), Latham & Watkins (legal).",
+      "uncertainty": "No se verificaron en esta investigación los términos exactos del proceso de aprobación regulatoria ni si el acuerdo cerrará tal como está estructurado.",
+      "source_name": "SEC Form 8-K, 27 de octubre de 2026 (SEC EDGAR, CIK 0000091142, sec.gov/Archives/edgar/data/0000091142/000009114226000100/cpetoacquiremajorityinte.htm); BizTimes y Smart Water Magazine, octubre de 2026"
+    },
+    {
+      "decision": "Nombramiento de Stephen Shafer como CEO (julio de 2025, sucediendo a Kevin Wheeler) y posterior elevación a presidente de la junta directiva (Chairman) el 1 de julio de 2026, junto con la transición de CFO de Charles Lauber a Carrie Anderson.",
+      "outcome": "Dos cambios de alta dirección en rápida sucesión ocurren de forma concurrente con la ejecución de la divestitura de China, el cambio estructural más relevante de la compañía en 2026.",
+      "uncertainty": "No se confirmó en esta investigación la fecha exacta de término de la transición de Lauber a Anderson, ni evidencia de que estos cambios de liderazgo estén vinculados a desempeño negativo.",
+      "source_name": "aosmith.com/about-us-leadership/stephen-shafer.html; MarketScreener/Finviz, 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación (Summary Compensation Table) de Stephen M. Shafer directamente desde el Form DEF 14A más reciente de A. O. Smith presentado ante la SEC. Se recomienda confirmarla directamente contra el Form DEF 14A definitivo más reciente de AOS en SEC EDGAR (CIK 0000091142) antes de tratarla como un hecho verificado.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de A. O. Smith en SEC EDGAR (CIK 0000091142)",
+    "source_name": "No disponible — ninguna fuente de compensación fue verificada en esta investigación",
+    "source_document_date": "no disponible",
+    "source_accessed_at": "2026-12-27"
+  },
+  "watch": [
+    "Confirmar directamente contra el Form DEF 14A definitivo de AOS la compensación exacta de Stephen M. Shafer como CEO.",
+    "El cierre de la venta de 81% del negocio de China a CPE (esperado en la primera mitad de 2027, sujeto a aprobación regulatoria) y el uso efectivo de los ingresos para recompras de acciones.",
+    "La fecha exacta de término de la transición de CFO de Charles Lauber a Carrie Anderson.",
+    "Confirmar directamente contra la página de historial de dividendos de AOS la cifra de 86 años consecutivos de pago de dividendos."
+  ]
+}

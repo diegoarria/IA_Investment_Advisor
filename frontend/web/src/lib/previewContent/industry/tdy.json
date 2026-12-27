@@ -1,0 +1,71 @@
+{
+  "ticker": "TDY",
+  "competitors": [
+    {
+      "segment": "Instrumentación de prueba y medición",
+      "rivals": ["Keysight Technologies"],
+      "note": "Keysight Technologies es citado de forma recurrente por agregadores de inteligencia competitiva como uno de los rivales más directos de Teledyne en instrumentación de prueba y medición (segmento Instrumentation). No se encontró en esta investigación una fuente primaria -la propia sección de 'Competition' del Form 10-K de Teledyne- que confirme esta comparación de forma definitiva; se recomienda verificarla directamente antes de tratarla con confianza alta.",
+      "source_name": "Agregadores de inteligencia competitiva (Craft.co, CB Insights), consultados diciembre de 2026",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Instrumentación industrial y de automatización",
+      "rivals": ["Emerson Electric (incluyendo National Instruments)", "AMETEK", "Sensata Technologies"],
+      "note": "Emerson Electric adquirió National Instruments en octubre de 2023 por aproximadamente 8,200 millones de dólares, por lo que 'NI' ahora forma parte de Emerson y no debe presentarse como un rival independiente de Teledyne. AMETEK y Sensata Technologies compiten en nichos de instrumentación y sensores que se superponen parcialmente con los segmentos Instrumentation y Digital Imaging de Teledyne. Las listas de competidores de distintos agregadores (Craft.co, CB Insights, Owler) difieren significativamente entre sí en metodología y nombres incluidos.",
+      "source_name": "Cobertura de la adquisición de National Instruments por Emerson Electric, octubre de 2023; agregadores de inteligencia competitiva consultados diciembre de 2026",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ventas totales y por segmento en el año fiscal 2025",
+        "finding": "Las ventas netas totales de Teledyne crecieron 7.9% en el año fiscal 2025, a 6,115.4 millones de dólares frente a 5,670.0 millones de dólares en 2024, con las adquisiciones contribuyendo 270.1 millones de dólares de ese crecimiento. El segmento Aerospace and Defense Electronics creció 36.3% (el más rápido), impulsado por las adquisiciones de Qioptiq y Micropac, mientras que Engineered Systems se contrajo -0.9%, el único segmento en declive.",
+        "figure_note": "Ventas totales de 6,115.4 millones de dólares (+7.9%); Digital Imaging 3,163.9 millones de dólares (+3.0%); Instrumentation 1,457.1 millones de dólares (+5.4%); Aerospace and Defense Electronics 1,058.7 millones de dólares (+36.3%); Engineered Systems 435.7 millones de dólares (-0.9%).",
+        "source_document_date": "2026-01-21",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Guía de ingresos y utilidad por acción para el año fiscal 2026",
+        "finding": "Teledyne proyectó, junto con sus resultados del cuarto trimestre de 2025, ventas de aproximadamente 6,370 millones de dólares y utilidad por acción no-GAAP de aproximadamente 23.65 dólares para el año fiscal 2026, antes de la contribución del acuerdo pendiente por Varex Imaging (anunciado meses después, el 10 de agosto de 2026).",
+        "figure_note": "Guía 2026: ventas ~6,370 millones de dólares; EPS no-GAAP ~23.65 dólares.",
+        "source_document_date": "2026-01-21",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Emerson Electric (incluyendo National Instruments desde octubre de 2023)",
+      "evidence": "Emerson Electric absorbió a National Instruments en una adquisición de aproximadamente 8,200 millones de dólares en octubre de 2023, consolidando capacidades de instrumentación y automatización que compiten parcialmente con los segmentos Instrumentation y Digital Imaging de Teledyne.",
+      "caveat": "No se verificó en esta investigación una cifra de participación de mercado específica para Teledyne frente a Emerson/NI en ningún nicho concreto; la comparación es cualitativa, basada en la superposición de categorías de producto, no en datos de participación medidos.",
+      "source_name": "Cobertura de la adquisición de National Instruments por Emerson Electric, octubre de 2023 (agregadores de inteligencia competitiva, consultados diciembre de 2026)",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Teledyne ha mantenido un ritmo activo de adquisiciones durante 2025-2026: FLIR Systems (2021, previa al periodo analizado pero aún integrándose), DD-Scientific Holdings Limited (cerrada el 14 de enero de 2026, ~53.0 millones de dólares), y un acuerdo definitivo pendiente por Varex Imaging (anunciado el 10 de agosto de 2026, ~1,100 millones de dólares, cierre esperado a inicios de 2027).",
+      "what_it_means": "El sector de instrumentación y sensado especializado continúa consolidándose mediante adquisiciones de nicho, con Teledyne como uno de los adquirentes más activos; esto le permite sumar capacidades técnicas (imagen médica e industrial vía Varex) sin depender únicamente de crecimiento orgánico.",
+      "effect_on_company": "Las adquisiciones contribuyeron 270.1 millones de dólares al crecimiento de ventas del año fiscal 2025; el acuerdo de Varex Imaging, si cierra como está previsto a inicios de 2027, sumaría capacidades de imagen médica e industrial que Teledyne no tenía previamente en esa escala.",
+      "is_prediction": false,
+      "source_name": "Teledyne Technologies Inc. - comunicados de prensa sobre DD-Scientific (14 de enero de 2026) y Varex Imaging (10 de agosto de 2026)",
+      "confidence": "alta"
+    },
+    {
+      "change": "Posible disminución futura del gasto de defensa general de Estados Unidos como resultado de un mayor énfasis en la reducción del déficit y la deuda federal, según lenguaje histórico de riesgo de los Forms 10-K de Teledyne.",
+      "what_it_means": "Si se materializa, una menor apropiación presupuestaria para defensa podría desplazar las adjudicaciones de contratos hacia criterios de precio por encima del desempeño pasado, afectando potencialmente los márgenes del segmento Aerospace and Defense Electronics.",
+      "effect_on_company": "No se cuantificó en esta investigación un efecto específico ya materializado sobre Teledyne; se trata de un riesgo prospectivo reconocido de forma histórica por la propia compañía, no de un efecto medido en resultados financieros recientes.",
+      "is_prediction": true,
+      "source_name": "Teledyne Technologies Inc. - Forms 10-K históricos presentados ante la SEC (CIK 0001094285)",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Confirmar directamente contra la sección de 'Competition' del Form 10-K más reciente de Teledyne la lista precisa de competidores por segmento, en lugar de depender de agregadores externos que difieren entre sí.",
+    "El cierre del acuerdo pendiente por Varex Imaging (esperado a inicios de 2027) y su efecto en la posición competitiva de Teledyne en imagen médica e industrial.",
+    "El porcentaje de ventas vinculado a contratos del gobierno de Estados Unidos en el Form 10-K del año fiscal 2025, no confirmado de forma independiente en esta investigación."
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "ticker": "TDY",
+  "ceo": {
+    "name": "George C. Bobb III",
+    "role_explanation": "Es presidente y director ejecutivo (President and CEO) de Teledyne Technologies desde el 28 de abril de 2025, nombrado con efecto inmediato tras haberse desempeñado como presidente y director de operaciones (President and COO) desde 2008 dentro de la compañía. Sucedió a Edwin Roks, quien se había desempeñado como CEO desde aproximadamente enero de 2024 y se retiró, permaneciendo como asesor especial del presidente ejecutivo de la junta, Robert Mehrabian, hasta el 31 de agosto de 2025. Materiales de resultados del cuarto trimestre de 2025 (enero de 2026) confirman a George Bobb como presidente y CEO, por lo que se mantiene vigente en el cargo a la fecha de esta ficha.",
+    "since": "2025-04-28",
+    "source_name": "Teledyne Technologies Inc. - comunicado de prensa, 'Teledyne Appoints George Bobb as Chief Executive Officer', 28 de abril de 2025: https://www.businesswire.com/news/home/20250428441020/en; govconwire.com/articles/teledyne-george-bobb-edwin-roks-retirement",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año fiscal terminado el 28 de diciembre de 2025) y evolución durante 2026",
+    "source_name": "Teledyne Technologies Inc. - comunicado de resultados del cuarto trimestre y año completo 2025, 21 de enero de 2026; comunicado de resultados del segundo trimestre de 2026, 22 de julio de 2026",
+    "note": "Teledyne financió su mayor adquisición histórica, FLIR Systems (2021, aproximadamente 8,000-8,200 millones de dólares), con una combinación de efectivo y deuda nueva, lo que elevó su apalancamiento significativamente en ese momento. Desde entonces ha seguido un patrón de pago disciplinado de deuda: la deuda de largo plazo cayó de 2,648.7 millones de dólares al cierre del año fiscal 2024 a 2,025.3 millones de dólares al cierre del año fiscal 2025, y la compañía pagó un vencimiento adicional de 450.0 millones de dólares en el segundo trimestre de 2026, dejando una deuda total de 2,027.0 millones de dólares y deuda neta de 1,686.9 millones de dólares al 28 de junio de 2026, con un ratio de apalancamiento consolidado reportado de 1.1x -un nivel moderado, no elevado-. Esta capacidad de pago de deuda ha permitido a la compañía seguir adquiriendo: completó DD-Scientific Holdings Limited el 14 de enero de 2026 (aproximadamente 53.0 millones de dólares en efectivo) y anunció el 10 de agosto de 2026 un acuerdo definitivo, aún PENDIENTE a la fecha de hoy, para adquirir Varex Imaging por aproximadamente 1,100 millones de dólares en efectivo, con cierre esperado a inicios de 2027. No se verificaron en esta investigación cifras exactas de dividendo por acción, recompras de acciones, o gasto de capital (capex) para los años fiscales 2025 o 2026 -se recomienda confirmarlas directamente contra el Form 10-K más reciente antes de tratarlas como hechos verificados.",
+    "capex": "no verificado en esta investigación -requiere confirmación directa contra el estado de flujo de efectivo del Form 10-K más reciente",
+    "long_term_debt": "2,025.3 millones de dólares al cierre del año fiscal 2025 (frente a 2,648.7 millones de dólares al cierre de 2024); deuda total de 2,027.0 millones de dólares y deuda neta de 1,686.9 millones de dólares al 28 de junio de 2026, con un ratio de apalancamiento consolidado de 1.1x",
+    "dividends_paid": "no verificado en esta investigación",
+    "buybacks": "no verificado en esta investigación"
+  },
+  "decisions": [
+    {
+      "decision": "Adquisición de FLIR Systems, cerrada en 2021 por aproximadamente 8,000-8,200 millones de dólares incluyendo deuda neta, en efectivo y acciones -la mayor operación en la historia de la compañía-, integrada en el segmento Digital Imaging como 'Teledyne FLIR' (imagen térmica, con aplicación en el programa de Sistema Integrado de Aumento Visual del ejército de Estados Unidos).",
+      "outcome": "Digital Imaging se convirtió en el segmento más grande de Teledyne, con 3,163.9 millones de dólares en ventas en el año fiscal 2025 (aproximadamente 52% del total de la compañía). La deuda asumida para financiar el acuerdo ha sido pagada de forma disciplinada hasta un ratio de apalancamiento de 1.1x hacia mediados de 2026.",
+      "uncertainty": "No se verificó en esta investigación el desempeño de margen específico de la unidad FLIR de forma aislada frente al resto de Digital Imaging durante un año fiscal completo posterior al cierre.",
+      "source_name": "Teledyne Technologies Inc. - comunicado de la adquisición de FLIR Systems, 2021 (businesswire.com/news/home/20210514005348/en); defensenews.com, 19 de mayo de 2021"
+    },
+    {
+      "decision": "Adquisición de DD-Scientific Holdings Limited, completada el 14 de enero de 2026 por aproximadamente 53.0 millones de dólares en efectivo, sumando sensores electroquímicos y de gas industrial.",
+      "outcome": "Bolt-on de menor tamaño dentro del patrón de adquirente en serie de Teledyne; no se verificó en esta investigación su contribución específica a las ventas o margen de 2026 de forma aislada.",
+      "uncertainty": "Operación pequeña frente a FLIR o al acuerdo pendiente de Varex Imaging; detalles de integración no verificados en esta investigación.",
+      "source_name": "Teledyne Technologies Inc. - comunicado de prensa, 14 de enero de 2026 (businesswire.com/news/home/20260114499296/en; nasdaq.com/press-release/teledyne-acquires-dd-scientific-2026-01-14)"
+    },
+    {
+      "decision": "Acuerdo definitivo anunciado el 10 de agosto de 2026 para adquirir Varex Imaging por aproximadamente 1,100 millones de dólares en efectivo (18.90 dólares por acción), sumando fuentes de rayos X, detectores digitales y software de imagen médica e industrial.",
+      "outcome": "PENDIENTE a la fecha de esta ficha (27 de diciembre de 2026); cierre esperado a inicios de 2027, sujeto a condiciones regulatorias y de cierre habituales. No debe presentarse como una adquisición ya completada.",
+      "uncertainty": "No se verificó en esta investigación cómo se financiará el acuerdo (efectivo disponible, deuda nueva, o una combinación), ni el ratio de apalancamiento resultante una vez que cierre.",
+      "source_name": "citybiz.co/article/886275; medicaldesignandoutsourcing.com/teledyne-to-acquire-varex-in-1-1-billion-deal; lw.com/en/news/2026/08/latham-advises-teledyne...; ainvest.com/news/teledyne-sees-deal-close-early-2027-2608"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se verificó en esta investigación la Tabla Resumen de Compensación (Summary Compensation Table) directamente desde el Form DEF 14A más reciente de Teledyne presentado ante la SEC. Tampoco se confirmó de forma independiente el título exacto actual y la fecha de finalización del contrato de Robert Mehrabian como presidente ejecutivo de la junta más allá de una extensión reportada en 2023 hasta diciembre de 2026. Se recomienda confirmar ambos puntos directamente contra el Form DEF 14A definitivo más reciente antes de tratarlos como hechos verificados.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación -requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Teledyne en SEC EDGAR (CIK 0001094285)",
+    "source_name": "No aplica -dato no encontrado en esta investigación",
+    "source_document_date": "2026-12-27",
+    "source_accessed_at": "2026-12-27"
+  },
+  "watch": [
+    "El cierre del acuerdo pendiente por Varex Imaging (anunciado el 10 de agosto de 2026, aproximadamente 1,100 millones de dólares en efectivo), esperado a inicios de 2027, y cómo se financia.",
+    "El ratio de apalancamiento de Teledyne en los trimestres posteriores al cierre de Varex Imaging, dado el patrón histórico de re-apalancamiento temporal tras cada adquisición grande.",
+    "Confirmar directamente contra el Form DEF 14A definitivo de Teledyne la compensación exacta de George Bobb como CEO y el título/fecha de finalización exactos de Robert Mehrabian como presidente ejecutivo de la junta.",
+    "El desempeño del segmento Engineered Systems (el más débil en el año fiscal 2025, -0.9%) en los próximos reportes trimestrales, para ver si los retrasos en adjudicación de contratos se revierten.",
+    "El porcentaje de ventas vinculado a contratos del gobierno de Estados Unidos en el Form 10-K del año fiscal 2025, no confirmado de forma independiente en esta investigación (última cifra confirmada: 24.5% en el año fiscal 2023)."
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "ticker": "CMI",
+  "competitors": [
+    {
+      "segment": "Generación eléctrica (generadores de respaldo, incluidos centros de datos)",
+      "rivals": ["Caterpillar", "Rolls-Royce Power Systems (MTU)", "Kohler/SDMO", "Generac", "Mitsubishi Heavy Industries", "INNIO"],
+      "note": "Caterpillar es descrito como el rival más directo de Cummins en generación eléctrica. Rolls-Royce Power Systems (marca MTU) es mencionado por fuentes de mercado como ganando tracción en generadores para centros de datos e hiperescala impulsados por IA. Las cifras de participación de mercado específicas (por ejemplo, 15%-17% de Cummins en generadores para centros de datos en 2025) provienen de una única fuente de terceros no auditada (MarketsandMarkets), que además contiene un error factual en la misma página (ubica incorrectamente a Rolls-Royce como empresa con sede en Estados Unidos) — deben tratarse con confianza baja/media.",
+      "source_name": "MarketsandMarkets (fuente de terceros, no auditada), 2026",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Motores para transporte por carretera (on-highway)",
+      "rivals": ["Daimler Truck", "PACCAR", "Volvo Group", "Detroit Diesel/Daimler"],
+      "note": "Daimler Truck y PACCAR tienen una relación dual con Cummins: son tanto clientes de motores como socios de la empresa conjunta Amplify Cell Technologies (cada uno con 30% de participación, formada en junio de 2024 junto con EVE Energy como socio tecnológico con 10%), para la construcción de una planta de celdas de batería de 21 GWh en Mississippi. Ambas compañías también desarrollan capacidad propia de motores, lo que introduce un riesgo de integración vertical a largo plazo frente a Cummins.",
+      "source_name": "Formación de la empresa conjunta Amplify Cell Technologies, junio de 2024",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento récord del segmento Power Systems impulsado por demanda de centros de datos",
+        "finding": "El segmento Power Systems de Cummins reportó ingresos de 7,500 millones de dólares en el año fiscal 2025 (+16% interanual, cifra récord), y continuó acelerando en 2026: ingresos +19% interanual en el primer trimestre de 2026 (aproximadamente 2,000 millones de dólares) y un récord de 2,300 millones de dólares en el segundo trimestre de 2026, en un mercado de generadores diésel de alta potencia que la propia compañía describe como 'con restricción de oferta' (supply-constrained), con órdenes pendientes que se extienden hasta la segunda mitad de 2028.",
+        "figure_note": "Power Systems: 7,500 millones de dólares en el año fiscal 2025 (+16%); 2,000 millones de dólares en el primer trimestre de 2026 (+19%); 2,300 millones de dólares (récord) en el segundo trimestre de 2026.",
+        "source_document_date": "2026-09-10",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Recorte de guía para el año completo 2026 por debilidad de demanda de camionetas pickup",
+        "finding": "Pese al crecimiento de Power Systems, Cummins recortó su guía de crecimiento para el año completo 2026 (de 10%-13% a aproximadamente 10% de crecimiento de ingresos, y de 18%-18.5% a aproximadamente 18.2% de margen EBITDA) junto con los resultados del tercer trimestre de 2026 (5 de noviembre de 2026, ingresos de 9,400 millones de dólares, +13% interanual), citando debilidad en la demanda de camionetas pickup (light-duty) en Norteamérica.",
+        "figure_note": "Guía de crecimiento de ingresos para el año completo 2026 recortada de 10%-13% a aproximadamente 10%; guía de margen EBITDA recortada de 18%-18.5% a aproximadamente 18.2%.",
+        "source_document_date": "2026-11-05",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Caterpillar",
+      "evidence": "Caterpillar es el competidor más directo y frecuentemente citado de Cummins en generación eléctrica, compitiendo en generadores diésel para aplicaciones industriales, de respaldo y, de forma creciente, de centros de datos.",
+      "caveat": "No se verificó en esta investigación una cifra de participación de mercado exacta y consistente entre fuentes para Cummins frente a Caterpillar en el segmento de generación de respaldo o centros de datos.",
+      "source_name": "Análisis de mercado de terceros (MarketsandMarkets, 2026) — no verificado de forma independiente",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Rolls-Royce Power Systems (MTU)",
+      "evidence": "Rolls-Royce Power Systems, bajo la marca MTU, es mencionado por fuentes de mercado como ganando tracción específicamente en generadores para centros de datos e infraestructura de inteligencia artificial, un segmento de rápido crecimiento donde Cummins también está invirtiendo capital (450 millones de dólares para 20 gigavatios de capacidad adicional).",
+      "caveat": "La fuente que menciona esta dinámica (MarketsandMarkets) contiene un error factual en la misma página al ubicar incorrectamente a Rolls-Royce como empresa con sede en Estados Unidos (en realidad es británica) — debe tratarse con cautela y confianza baja.",
+      "source_name": "MarketsandMarkets (fuente de terceros, no auditada), 2026",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La EPA finalizó el 18 de diciembre de 2026 revisiones a la norma de bajas emisiones de NOx de 2027 para camiones pesados, manteniendo el límite de 35 mg/hp-hr pero añadiendo una opción de flexibilidad de cumplimiento mediante cuota por motor, revirtiendo la ampliación de garantía a 10 años/450,000 millas y eliminando penalizaciones por derate relacionadas con fluido de escape diésel.",
+      "what_it_means": "La norma final es menos estricta de lo que una versión anterior habría exigido, lo que podría reducir el costo de cumplimiento para toda la industria de motores diésel pesados, pero introduce incertidumbre regulatoria adicional dado que está políticamente cuestionada por una coalición de grupos ambientalistas liderada por NRDC que la considera ilegal.",
+      "effect_on_company": "Cummins expresó públicamente su beneplácito con la norma final; su motor X15 diseñado para cumplirla entraría en producción limitada en enero de 2027 con rampa a producción completa en el cuarto trimestre de 2027, aunque una fuente sugiere que la compañía planea mantener la mayoría de su producción de 2027 en plataformas heredadas -tensión no resuelta entre fuentes-.",
+      "is_prediction": false,
+      "source_name": "EPA.gov; cobertura de ccjdigital, fleetowner y truckinginfo, diciembre de 2026",
+      "confidence": "alta"
+    },
+    {
+      "change": "La demanda de generación de respaldo ligada a centros de datos e inteligencia artificial está elevando estructuralmente los ingresos del segmento Power Systems de Cummins, con órdenes pendientes que se extienden hasta la segunda mitad de 2028 en un mercado de generadores diésel de alta potencia descrito como 'con restricción de oferta'.",
+      "what_it_means": "El crecimiento de la demanda de infraestructura de IA está creando un ciclo de inversión de capital intensivo para los fabricantes de generadores de alta potencia, beneficiando a quienes puedan ampliar capacidad de manufactura más rápido, pero también generando riesgo si la construcción de centros de datos se desacelera tras el ciclo actual de gasto de capital en IA.",
+      "effect_on_company": "Cummins anunció una inversión de 450 millones de dólares para ampliar su capacidad de motores y generadores de alto caballaje en 20 gigavatios, y su mensaje de día de analistas apunta a ingresos totales de entre 45,000 y 50,000 millones de dólares para 2030.",
+      "is_prediction": false,
+      "source_name": "Motley Fool, cobertura de resultados del primer y segundo trimestre de 2026 (2026-05-28, 2026-09-10); Finimize; Barchart",
+      "confidence": "media"
+    },
+    {
+      "change": "Cummins detuvo nueva actividad comercial de electrolizadores dentro de su segmento Accelera tras una revisión estratégica del cuarto trimestre de 2025, citando un mercado de hidrógeno más débil y de adopción más lenta de lo esperado.",
+      "what_it_means": "La transición hacia el hidrógeno como combustible de cero emisiones para transporte pesado y generación eléctrica se está materializando más lentamente de lo que varios fabricantes, incluido Cummins, habían proyectado hace algunos años, lo que podría llevar a una reasignación de capital de la industria hacia otras tecnologías (baterías, motores de combustión más limpios) en el corto a mediano plazo.",
+      "effect_on_company": "Cummins registró 458 millones de dólares en cargos relacionados con electrolizadores en el año fiscal 2025, incluyendo un deterioro de plusvalía de 210 millones de dólares en el tercer trimestre de 2025, y divistió por separado su negocio de celdas de combustible de baja presión a Alstom.",
+      "is_prediction": false,
+      "source_name": "Cummins Inc. - Form 10-K año fiscal 2025 y Form 10-Q tercer trimestre 2026 (SEC EDGAR); gasworld, rbnenergy, 2026",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Si el crecimiento del segmento Power Systems ligado a centros de datos se mantiene conforme la capacidad de 20 gigavatios anunciada entra en operación, o si se desacelera si el ciclo de gasto de capital en infraestructura de IA pierde impulso.",
+    "Cualquier litigio futuro contra la norma de bajas emisiones de NOx de 2027 de la EPA finalizada el 18 de diciembre de 2026.",
+    "El avance de la construcción de la planta de baterías de la empresa conjunta Amplify Cell Technologies en Mississippi, dado que no se encontró una actualización verificada de 2026 sobre su progreso.",
+    "Si Daimler Truck o PACCAR anuncian una expansión significativa de su capacidad propia de motores que reduzca su dependencia de Cummins como proveedor."
+  ]
+}

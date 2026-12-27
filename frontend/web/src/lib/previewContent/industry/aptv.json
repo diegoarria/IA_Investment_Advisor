@@ -1,0 +1,55 @@
+{
+  "ticker": "APTV",
+  "competitors": [
+    {
+      "segment": "Electrónica automotriz, ADAS y conectividad",
+      "rivals": ["Bosch", "Continental AG", "Magna International", "Visteon", "Lear Corporation", "BorgWarner", "Valeo", "DENSO"],
+      "note": "Bosch (privada) es generalmente descrita como el mayor proveedor Tier 1 automotriz a nivel global. Continental AG completó su propia escisión de un negocio similar al de EDS (llamado Aumovio) en 2025, un paralelo interesante a la escisión de Versigent de Aptiv, aunque esta investigación no verificó los detalles de Aumovio de forma independiente -debe confirmarse por separado antes de citarse como evidencia comparativa-. Visteon es un especialista en electrónica de cabina (cockpit electronics), él mismo una escisión de Ford.",
+      "source_name": "Conocimiento general de la industria automotriz de Tier 1; no verificado con cifras de participación de mercado específicas en esta investigación",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Sistemas de distribución eléctrica/arneses de cableado (negocio ahora escindido como Versigent)",
+      "rivals": ["Yazaki", "Leoni", "Sumitomo"],
+      "note": "Versigent PLC (NYSE: VGNT), la compañía escindida de Aptiv el 1 de abril de 2026, ahora compite de forma independiente contra estos fabricantes de arneses de cableado/distribución eléctrica. Versigent ya NO es parte de Aptiv y no debe incluirse en las cifras financieras de Aptiv.",
+      "source_name": "MarkLines (marklines.com/en/news/348744)",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Divergencia regional: debilidad en Europa, fortaleza en Norteamérica",
+        "finding": "En el tercer trimestre de 2026, los ingresos ajustados de Aptiv en Europa cayeron -5% mientras que los de Norteamérica crecieron +5%, mostrando una divergencia geográfica relevante en la demanda automotriz.",
+        "figure_note": "Europa: -5%; Norteamérica: +5% (tercer trimestre de 2026).",
+        "source_document_date": "2026-10-22",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Continental AG",
+      "evidence": "Continental completó su propia escisión de un negocio de distribución eléctrica (Aumovio) en 2025, un movimiento estructural paralelo al de Aptiv con Versigent, sugiriendo una tendencia más amplia de la industria hacia la separación de negocios de electrónica/distribución eléctrica de los negocios de sistemas más avanzados.",
+      "caveat": "No se verificaron en esta investigación los detalles específicos de la escisión de Aumovio ni una comparación financiera directa con la escisión de Versigent de Aptiv.",
+      "source_name": "No verificado de forma independiente en esta investigación — requiere confirmación directa antes de citarse como evidencia comparativa",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Aptiv completó la escisión de su negocio de Sistemas de Distribución Eléctrica (EDS) hacia la nueva compañía pública Versigent PLC el 1 de abril de 2026, en lo que podría ser parte de una tendencia más amplia de la industria de proveedores Tier 1 automotrices separando negocios de distribución eléctrica/arneses de los negocios de electrónica/software más avanzados (Continental hizo algo similar con Aumovio en 2025, aunque esto no fue verificado de forma independiente en esta investigación).",
+      "what_it_means": "Los proveedores Tier 1 automotrices parecen estar simplificando sus portafolios para enfocar capital e inversión en electrónica de mayor margen y crecimiento (ADAS, software-defined vehicle) separándose de negocios de distribución eléctrica más maduros y de menor margen.",
+      "effect_on_company": "La guía de ingresos de operaciones continuas de Aptiv para el año fiscal 2026 (12,650-12,750 millones de dólares) refleja ahora solo el negocio de electrónica/componentes de ingeniería, excluyendo a Versigent.",
+      "is_prediction": false,
+      "source_name": "MarkLines (marklines.com/en/news/348744); Aptiv PLC - 8-K del tercer trimestre de 2026 (SEC EDGAR, CIK 0001521332)",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Confirmar directamente los detalles de la escisión de Aumovio de Continental AG antes de usarla como comparación con la escisión de Versigent de Aptiv.",
+    "Si la divergencia regional entre Europa (-5%) y Norteamérica (+5%) se mantiene o se revierte en reportes trimestrales futuros.",
+    "Cualquier cifra de participación de mercado específica para Aptiv frente a Bosch, Continental, Magna o Visteon en electrónica automotriz, no verificada en esta investigación."
+  ]
+}

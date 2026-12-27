@@ -1,0 +1,47 @@
+{
+  "ticker": "JCI",
+  "ceo": {
+    "name": "Joakim Weidemanis",
+    "role_explanation": "Es el presidente y director ejecutivo (President and CEO) de Johnson Controls International plc desde el 12 de marzo de 2025, cuando sucedió a George Oliver. Antes de unirse a Johnson Controls, Weidemanis se desempeñó en roles ejecutivos en Danaher y, anteriormente, en Mettler Toledo y ABB. Bajo su gestión, la compañía ejecutó dos desinversiones mayores -la venta del negocio de HVAC residencial y comercial ligero a Bosch (cerrada el 1 de agosto de 2025) y la venta de ADT México (cerrada en el primer trimestre del año fiscal 2026)- y ha orientado la estrategia de la compañía hacia la demanda de enfriamiento para centros de datos de inteligencia artificial.",
+    "since": "2025-03-12",
+    "source_name": "Johnson Controls, comunicado de prensa sobre el nombramiento de Joakim Weidemanis como CEO (febrero de 2025) y confirmación de su continuidad en el cargo en el comunicado de prensa del 2 de noviembre de 2026",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año fiscal terminado el 30 de septiembre de 2025) y trayectoria del año fiscal 2026",
+    "source_name": "Johnson Controls, comunicado de resultados del cuarto trimestre/año completo del año fiscal 2025 (2025-11-05) y comunicado de prensa sobre la nueva autorización de recompra (2026-12-09)",
+    "note": "Johnson Controls generó ingresos de 23,600 millones de dólares en el año fiscal 2025 (+3% reportado, +6% orgánico) y utilidad por acción ajustada de 3.76 dólares (+17% interanual), con conversión de flujo de caja libre de 102%. La venta del negocio de HVAC residencial y comercial ligero a Bosch (cerrada el 1 de agosto de 2025, 8,100 millones de dólares de valor total de transacción, aproximadamente 5,000 millones de dólares de ingresos netos en efectivo para Johnson Controls) financió una recompra acelerada de acciones (ASR) de 5,000 millones de dólares. El dividendo trimestral se incrementó 8% a 0.40 dólares por acción (1.60 dólares anualizados). El 9 de diciembre de 2026, la junta directiva aprobó una nueva autorización de recompra de 9,000 millones de dólares, que reemplaza una autorización de 2025 de la que quedaban 3,200 millones de dólares al cierre del año fiscal 2026. La deuda de largo plazo bruta era de 9,195 millones de dólares al cierre del año fiscal 2025, bajando a 8,613 millones de dólares hacia el segundo trimestre del año fiscal 2026 según el Form 10-Q correspondiente; no se verificó de forma independiente en esta investigación una calificación crediticia (Moody's/S&P/Fitch) para la compañía.",
+    "capex": "no verificado de forma independiente en esta investigación",
+    "long_term_debt": "9,195 millones de dólares (deuda de largo plazo bruta) al cierre del año fiscal 2025 (30 de septiembre de 2025); 8,613 millones de dólares hacia el segundo trimestre del año fiscal 2026 (31 de marzo de 2026)",
+    "dividends_paid": "dividendo trimestral incrementado 8% a 0.40 dólares por acción (1.60 dólares anualizados)",
+    "buybacks": "recompra acelerada de acciones (ASR) de 5,000 millones de dólares en 2025, financiada con los ingresos netos de la venta a Bosch; nueva autorización de recompra de 9,000 millones de dólares aprobada el 9 de diciembre de 2026"
+  },
+  "decisions": [
+    {
+      "decision": "Venta del negocio de HVAC residencial y comercial ligero (Residential & Light Commercial) al grupo Bosch, cerrada el 1 de agosto de 2025, en una transacción valuada en 8,100 millones de dólares en total (aproximadamente 6,700 millones de dólares correspondientes a la participación de Johnson Controls), incluyendo el negocio norteamericano de HVAC ducteado y la participación de Johnson Controls en la empresa conjunta de HVAC residencial con Hitachi (que conservó los activos de aire acondicionado tipo ductless en Shimizu, Japón).",
+      "outcome": "La transacción generó ingresos netos en efectivo de aproximadamente 5,000 millones de dólares para Johnson Controls, usados para financiar una recompra acelerada de acciones (ASR) de 5,000 millones de dólares, y dejó a la compañía como un proveedor enfocado exclusivamente en sistemas de edificios comerciales e institucionales, en lugar de un portafolio mixto residencial/comercial.",
+      "uncertainty": "No se verificó en esta investigación el efecto exacto de esta desinversión en los márgenes consolidados de la compañía más allá de la cifra de ingresos netos recibidos, ni se confirmó directamente contra el Form 10-K la estructura exacta de los segmentos reportados tras la transacción (Americas/EMEA/APAC) frente a la estructura previa de cuatro segmentos.",
+      "source_name": "Johnson Controls, comunicado de prensa sobre el cierre de la venta a Bosch (2025-08-01); ACHR News, cobertura de la transacción"
+    },
+    {
+      "decision": "Venta del negocio de seguridad ADT México, con ingresos netos de 207 millones de dólares, cerrada en el primer trimestre del año fiscal 2026.",
+      "outcome": "Continuación de la simplificación de portafolio de la compañía hacia sistemas de edificios comerciales/institucionales, alejándose de negocios de seguridad residencial/regional no esenciales.",
+      "uncertainty": "No se verificó en esta investigación el efecto de esta venta en los ingresos o márgenes del segmento correspondiente más allá de la cifra de ingresos netos reportada.",
+      "source_name": "Johnson Controls, comunicado de resultados del primer trimestre del año fiscal 2026 (~2026-02-04)"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se verificó en esta investigación la Tabla Resumen de Compensación (Summary Compensation Table) directamente desde el Form DEF 14A más reciente de Johnson Controls presentado ante la SEC. No se encontró en esta investigación una cifra de compensación total de Joakim Weidemanis como CEO. Se recomienda confirmar directamente contra el Form DEF 14A definitivo de Johnson Controls antes de tratar cualquier cifra de compensación como un hecho verificado.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Johnson Controls en SEC EDGAR",
+    "source_name": "no disponible — pendiente de verificación directa contra el Form DEF 14A definitivo",
+    "source_document_date": "no verificado",
+    "source_accessed_at": "2026-12-27"
+  },
+  "watch": [
+    "Confirmar la estructura exacta de los segmentos reportados por Johnson Controls (Americas/EMEA/APAC) directamente contra el texto del Form 10-K del año fiscal 2025, dado que esta investigación no leyó el texto completo del 10-K para verificar los límites exactos de cada segmento.",
+    "El resultado de la aprobación judicial del acuerdo de 10 millones de dólares con el estado de Wisconsin por litigio PFAS/AFFF de Tyco Fire Products, y cualquier desarrollo en el litigio multidistrital (MDL) relacionado que permanece activo y sin resolver.",
+    "Si la razón deuda neta/capitalización neta de la compañía (afirmación de terceros no verificada, de 35.6% a 42.4% tras la recompra acelerada de 2025) se confirma o se corrige contra el estado financiero completo de la compañía.",
+    "Detalles de los 'dos nombramientos clave' al equipo de liderazgo anunciados por la compañía el 2 de noviembre de 2026, no identificados en esta investigación."
+  ]
+}

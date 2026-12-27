@@ -1,0 +1,70 @@
+{
+  "ticker": "AME",
+  "competitors": [
+    {
+      "segment": "Instrumentación de procesos, prueba y medición, y productos electromecánicos industriales",
+      "rivals": ["Honeywell", "Fortive", "Teledyne"],
+      "note": "Honeywell, Fortive y Teledyne son descritos como los competidores más directos de AMETEK en sus nichos de instrumentación y productos electromecánicos, según comparaciones de agregadores de mercado. No se verificó en esta investigación una cifra de participación de mercado exacta y consistente entre fuentes.",
+      "source_name": "cbinsights.com, páginas de comparación de empresas (fuente indicativa, no auditada)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Tecnología industrial diversificada (competencia periférica)",
+      "rivals": ["Roper Technologies", "Danaher"],
+      "note": "Roper Technologies (más orientada a software) y Danaher (más enfocada en ciencias de la vida) compiten de forma más periférica con AMETEK, sin solaparse directamente en la mayoría de los nichos de instrumentación o electromecánicos de AMETEK.",
+      "source_name": "cbinsights.com, páginas de comparación de empresas (fuente indicativa, no auditada)",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Ola de consolidación en la industria de instrumentación 2025-2026",
+        "finding": "AMETEK cerró su mayor adquisición histórica (Indicor Instrumentation, aproximadamente 5,000 millones de dólares) el 26 de agosto de 2026, encima del acuerdo con FARO Technologies (aproximadamente 920 millones de dólares de valor empresarial, cerrado el 21 de julio de 2025) y dos adquisiciones 'bolt-on' adicionales (LKC Technologies, First Aviation Services) en 2026, posicionando a AMETEK simultáneamente como adquirente activo y como dato representativo de una ola de consolidación más amplia en el sector de instrumentación.",
+        "figure_note": "Adquisición de Indicor Instrumentation por aproximadamente 5,000 millones de dólares (cerrada 2026-08-26); adquisición de FARO Technologies por aproximadamente 920 millones de dólares de valor empresarial (cerrada 2025-07-21).",
+        "source_document_date": "2026-08-26",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Teledyne",
+      "evidence": "Teledyne es mencionado de forma consistente entre los competidores más directos de AMETEK en instrumentación de prueba y medición especializada, incluyendo nichos de imagen y sensores.",
+      "caveat": "No se verificó en esta investigación una cifra de participación de mercado específica que compare a AMETEK con Teledyne en algún nicho particular.",
+      "source_name": "cbinsights.com, páginas de comparación de empresas (fuente indicativa, no auditada)",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Honeywell",
+      "evidence": "Honeywell es un competidor diversificado de mayor escala absoluta que AMETEK en instrumentación industrial y de procesos, aunque AMETEK mantiene posiciones de nicho especializadas dentro de segmentos específicos.",
+      "caveat": "No se verificó en esta investigación una comparación directa de márgenes o participación de mercado entre AMETEK y Honeywell en los nichos de instrumentación de procesos.",
+      "source_name": "cbinsights.com, páginas de comparación de empresas (fuente indicativa, no auditada)",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Una ola intensa de consolidación en la industria de instrumentación durante 2025-2026, con AMETEK como protagonista tanto en el lado comprador (adquisiciones de FARO e Indicor) como en el dato representativo de la tendencia más amplia del sector.",
+      "what_it_means": "El sector de instrumentación especializada parece estar atravesando una fase de consolidación donde los jugadores de mayor escala (como AMETEK) absorben negocios de nicho más pequeños, lo que podría reducir el número de proveedores independientes disponibles para los clientes finales a mediano plazo.",
+      "effect_on_company": "AMETEK cerró su mayor adquisición histórica (Indicor, ~5,000 millones de dólares) en agosto de 2026, además del acuerdo con FARO (2025) y dos adquisiciones 'bolt-on' adicionales en 2026, elevando su deuda neta de 2,080 millones de dólares (2024) a 2,280 millones de dólares (2025).",
+      "is_prediction": false,
+      "source_name": "news.bloomberglaw.com/mergers-and-acquisitions/ametek-to-buy-indicor-instrumentation-for-about-5-billion; investors.ametek.com/node/26746",
+      "confidence": "alta"
+    },
+    {
+      "change": "Demanda robusta en instrumentación de interconexión eléctrica aeroespacial/defensa (EMG) y de análisis/procesos (EIG) durante el año fiscal 2025, con EMG (+8.8%) superando a EIG (+5.6%).",
+      "what_it_means": "Esto sugiere un ciclo de capex robusto actualmente en ambos mercados finales de AMETEK, aunque debe tratarse como un dato histórico, no como una proyección hacia adelante, dado que no se verificó comentario prospectivo específico de la compañía sobre la duración esperada de este ciclo.",
+      "effect_on_company": "Ventas netas totales de 7,400 millones de dólares en el año fiscal 2025 (+7%), con crecimiento en ambos segmentos operativos.",
+      "is_prediction": false,
+      "source_name": "AMETEK Inc. - comunicado de resultados del cuarto trimestre y año completo 2025, 3 de febrero de 2026",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si el ritmo de adquisiciones de AMETEK se modera en 2027 tras el cierre de la adquisición de Indicor (su mayor acuerdo histórico), dado el aumento de deuda neta asociado.",
+    "El desempeño de margen de Indicor y FARO tras su integración, frente a los márgenes heredados de AMETEK.",
+    "Confirmar directamente contra el Form 10-K del año fiscal 2025/2026 el desglose de ingresos por mercado final (aeroespacial/defensa vs. procesos industriales) y cualquier lenguaje de concentración de clientes gubernamentales o de controles de exportación (ITAR) no verificado en esta investigación."
+  ]
+}

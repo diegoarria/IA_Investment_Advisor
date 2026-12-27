@@ -1,0 +1,48 @@
+{
+  "ticker": "CMI",
+  "ceo": {
+    "name": "Jennifer Rumsey",
+    "role_explanation": "Es presidenta y directora ejecutiva (President and CEO) de Cummins Inc. desde el 1 de agosto de 2022, y presidenta de la junta directiva (Chair) desde el 1 de agosto de 2023, en sucesión de Tom Linebarger. Confirmada vigente en el comunicado de resultados del primer trimestre de 2026 (5 de mayo de 2026) y en la carta a accionistas incluida en el proxy de 2026, ambos firmados como 'Chair and CEO'.",
+    "since": "2022-08-01",
+    "source_name": "Cummins Inc. - página de liderazgo del sitio de relaciones con inversionistas (investor.cummins.com) y comunicado de resultados del primer trimestre de 2026, 5 de mayo de 2026 (businesswire.com)",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año calendario, terminado el 31 de diciembre de 2025) y primer trimestre de 2026",
+    "source_name": "Cummins Inc. - comunicado de resultados del cuarto trimestre y año completo 2025 (5 de febrero de 2026) y del primer trimestre de 2026 (5 de mayo de 2026), businesswire.com/investor.cummins.com",
+    "note": "Cummins reportó ingresos totales de 33,700 millones de dólares en el año fiscal 2025 (-1% frente a 2024), utilidad neta GAAP de 2,800 millones de dólares (8.4% de las ventas) y utilidad por acción diluida de 20.50 dólares. El comunicado de resultados del primer trimestre de 2026 señala que la compañía devolvió 519 millones de dólares a los accionistas únicamente en ese trimestre, pero esta investigación no desglosó esa cifra entre dividendos y recompras de acciones, ni verificó el monto exacto de dividendo por acción, la autorización de recompra vigente, el gasto de capital (capex) o el nivel de deuda de largo plazo directamente contra el Form 10-K del año fiscal 2025 o el DEF 14A más reciente de la compañía (SEC EDGAR, CIK 0000026172). Se recomienda confirmar estas cifras directamente antes de tratarlas como hechos verificados con confianza alta, siguiendo la misma disciplina aplicada en la ficha de referencia de Booking Holdings para su cifra de compensación del CEO no verificada.",
+    "capex": "no verificado en esta investigación — requiere revisar directamente el estado de flujo de efectivo del Form 10-K del año fiscal 2025 de Cummins en SEC EDGAR (CIK 0000026172)",
+    "long_term_debt": "no verificado en esta investigación — requiere revisar directamente el balance general del Form 10-K del año fiscal 2025 o del Form 10-Q más reciente",
+    "dividends_paid": "no desglosado de forma independiente en esta investigación; la compañía reportó haber devuelto 519 millones de dólares a los accionistas en el primer trimestre de 2026 (cifra combinada de dividendos y recompras, según el comunicado de resultados del 5 de mayo de 2026)",
+    "buybacks": "no desglosado de forma independiente en esta investigación — ver nota sobre los 519 millones de dólares devueltos a accionistas en el primer trimestre de 2026"
+  },
+  "decisions": [
+    {
+      "decision": "Revisión estratégica del negocio de electrolizadores dentro del segmento Accelera en el cuarto trimestre de 2025, que culminó en la decisión de detener nueva actividad comercial de electrolizadores citando un mercado de hidrógeno más débil y de adopción más lenta de lo esperado, honrando compromisos existentes con clientes en lugar de vender el negocio.",
+      "outcome": "La compañía registró 458 millones de dólares en cargos relacionados con electrolizadores en el año fiscal 2025, incluyendo un deterioro de plusvalía de 210 millones de dólares en el tercer trimestre de 2025. Por separado, Cummins divistió su negocio de celdas de combustible de baja presión (activos de Hydrogenics) a Alstom, con un pago neto de Cummins a la contraparte de aproximadamente 175 millones de dólares vinculado a un acuerdo de liquidación.",
+      "uncertainty": "Esta investigación confirmó los hechos de los cargos y la divestitura contra el Form 10-K del año fiscal 2025 y el Form 10-Q del tercer trimestre de 2026, además de cobertura de prensa especializada (gasworld, rbnenergy); no se verificó el detalle completo de los compromisos comerciales existentes que la compañía continúa honrando tras detener nueva actividad comercial.",
+      "source_name": "Cummins Inc. - Form 10-K año fiscal 2025 y Form 10-Q tercer trimestre 2026 (SEC EDGAR, CIK 0000026172); gasworld, rbnenergy, 2026"
+    },
+    {
+      "decision": "Inversión de 450 millones de dólares anunciada para ampliar la capacidad de motores y generadores de alto caballaje en 20 gigavatios, en respuesta a la demanda de generación de respaldo ligada a centros de datos e inteligencia artificial dentro del segmento Power Systems.",
+      "outcome": "El segmento Power Systems generó ingresos récord de 2,300 millones de dólares en el segundo trimestre de 2026 (+15% interanual aproximadamente según cifras del tercer trimestre de 2026), en un mercado descrito por la propia compañía como 'con restricción de oferta' (supply-constrained) y con órdenes pendientes que se extienden hasta la segunda mitad de 2028.",
+      "uncertainty": "No se verificó en esta investigación el calendario exacto de puesta en marcha de la capacidad adicional anunciada, ni si los 450 millones de dólares cubren la totalidad de la ampliación de 20 gigavatios o son solo una primera fase.",
+      "source_name": "Motley Fool, cobertura de resultados del segundo trimestre de 2026 (2026-09-10); Cummins Inc. - comunicado de resultados del tercer trimestre de 2026, 5 de noviembre de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación (Summary Compensation Table) de Jennifer Rumsey directamente desde el Form DEF 14A más reciente de Cummins presentado ante la SEC. No se encontró ni se verificó una cifra de compensación total del CEO en esta investigación. Se recomienda confirmarla directamente contra el Form DEF 14A definitivo más reciente de Cummins en SEC EDGAR (CIK 0000026172) antes de tratarla como un hecho verificado.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Cummins en SEC EDGAR (CIK 0000026172)",
+    "source_name": "No disponible — ninguna fuente de compensación fue verificada en esta investigación",
+    "source_document_date": "no disponible",
+    "source_accessed_at": "2026-12-27"
+  },
+  "watch": [
+    "Confirmar directamente contra el Form DEF 14A definitivo de Cummins la compensación exacta de Jennifer Rumsey como CEO y su estructura.",
+    "Confirmar directamente contra el Form 10-K del año fiscal 2025 o el Form 10-Q más reciente las cifras exactas de dividendo por acción, autorización y ritmo de recompra de acciones, gasto de capital y nivel de deuda de largo plazo, dado que esta investigación solo encontró la cifra combinada de 519 millones de dólares devueltos a accionistas en el primer trimestre de 2026.",
+    "El avance de la construcción de la planta de baterías de la empresa conjunta Amplify Cell Technologies en Mississippi, con producción prevista para 2027 — no se encontró una actualización verificada de 2026 sobre su progreso.",
+    "Si el recorte de guía de crecimiento para el año completo 2026 (anunciado con los resultados del tercer trimestre de 2026) refleja una debilidad de demanda de camionetas pickup transitoria o más duradera en Norteamérica.",
+    "Cualquier litigio futuro contra la norma de bajas emisiones de NOx de 2027 de la EPA finalizada el 18 de diciembre de 2026, dada la oposición pública de una coalición de grupos ambientalistas liderada por NRDC."
+  ]
+}

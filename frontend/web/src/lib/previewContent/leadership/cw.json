@@ -1,0 +1,40 @@
+{
+  "ticker": "CW",
+  "ceo": {
+    "name": "Lynn Bamford",
+    "role_explanation": "Es presidenta de la junta directiva (Chair) y directora ejecutiva (CEO) de Curtiss-Wright Corporation al día de hoy (27 de diciembre de 2026), cargo que ha ostentado desde 2021-01-01 (Chair desde 2022-05). Confirmada vigente en los comunicados de resultados más recientes. SUCESIÓN CONFIRMADA: Kevin M. Rayment (vicepresidente ejecutivo y director de operaciones desde 2021, con 35 años en la compañía desde que se unió en 2004) se convertirá en presidente y CEO efectivo el 1 de enero de 2027, con Bamford pasando a presidenta ejecutiva de la junta (Executive Chair), según un Form 8-K fechado el 21-22 de septiembre de 2026.",
+    "since": "2021-01-01",
+    "source_name": "Curtiss-Wright Corporation - Form 8-K sobre sucesión de CEO, 21-22 de septiembre de 2026 (SEC EDGAR, sec.gov/Archives/edgar/data/0000026324/000162828026062997/ex991_ceosuccession.htm)",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año calendario, terminado el 31 de diciembre de 2025)",
+    "source_name": "Curtiss-Wright Corporation - comunicado de resultados del cuarto trimestre y año completo 2025, 11-12 de febrero de 2026 (Businesswire)",
+    "note": "Curtiss-Wright reportó ventas de 3,500 millones de dólares en el año fiscal 2025 (+12%), utilidad operativa de 634 millones de dólares (margen de 18.1%), flujo de caja libre de 554 millones de dólares (111% de conversión), y recompras de acciones de 465 millones de dólares. La deuda total de principal disminuyó de 1,047.5 millones de dólares (2024) a 957.5 millones de dólares (2025) -una combinación saludable de desapalancamiento, recompras y reinversión, a diferencia de la tensión entre recompras agresivas y deuda creciente observada en otras compañías de este lote-. Esta investigación NO encontró ni verificó la cifra exacta de utilidad neta, el monto de dividendos pagados, o la compensación del CEO.",
+    "capex": "no verificado en esta investigación",
+    "long_term_debt": "deuda total de principal de 957.5 millones de dólares al 31 de diciembre de 2025 (frente a 1,047.5 millones de dólares al 31 de diciembre de 2024)",
+    "dividends_paid": "no verificado en esta investigación",
+    "buybacks": "465 millones de dólares en recompras de acciones durante el año fiscal 2025"
+  },
+  "decisions": [
+    {
+      "decision": "Anuncio de sucesión de CEO: Kevin M. Rayment reemplazará a Lynn Bamford como presidente y CEO efectivo el 1 de enero de 2027, con Bamford pasando a presidenta ejecutiva de la junta (Executive Chair).",
+      "outcome": "Rayment es un ejecutivo interno con 35 años en la compañía (se unió en 2004), habiendo sido vicepresidente ejecutivo y director de operaciones desde 2021 -esto sugiere una transición de continuidad planificada, no una señal de desempeño negativo-.",
+      "uncertainty": "No se encontró evidencia en esta investigación de que el relevo esté vinculado a un desempeño negativo de la compañía bajo Bamford; tampoco se verificó si Rayment anunciará cambios de estrategia tras asumir el cargo.",
+      "source_name": "Curtiss-Wright Corporation - Form 8-K, 21-22 de septiembre de 2026 (SEC EDGAR, sec.gov/Archives/edgar/data/0000026324/000162828026062997/ex991_ceosuccession.htm)"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación (Summary Compensation Table) de Lynn Bamford directamente desde el Form DEF 14A más reciente de Curtiss-Wright presentado ante la SEC, ni la estructura de compensación planeada para Kevin Rayment como CEO entrante. Se recomienda confirmar ambos puntos directamente contra el Form DEF 14A definitivo más reciente de Curtiss-Wright en SEC EDGAR (CIK 26324) antes de tratarlos como hechos verificados.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Curtiss-Wright en SEC EDGAR (CIK 26324)",
+    "source_name": "No disponible — ninguna fuente de compensación fue verificada en esta investigación",
+    "source_document_date": "no disponible",
+    "source_accessed_at": "2026-12-27"
+  },
+  "watch": [
+    "La transición operativa de Kevin Rayment como nuevo CEO a partir del 1 de enero de 2027, y cualquier cambio de estrategia que anuncie.",
+    "Confirmar directamente contra el Form DEF 14A definitivo de Curtiss-Wright la compensación exacta de Lynn Bamford y la estructura de compensación planeada para Rayment.",
+    "El porcentaje actual de ventas de Curtiss-Wright relacionado con programas de defensa de Estados Unidos, dado que solo se verificó una cifra desactualizada del año fiscal 2017 (~33%)."
+  ]
+}

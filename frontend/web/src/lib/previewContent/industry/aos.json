@@ -1,0 +1,56 @@
+{
+  "ticker": "AOS",
+  "competitors": [
+    {
+      "segment": "Calentadores de agua residenciales y comerciales",
+      "rivals": ["Rheem", "Bradford White", "Rinnai", "Navien"],
+      "note": "Rheem (parte de un grupo industrial privado más grande), Bradford White y los especialistas en calentadores sin tanque Rinnai y Navien son los competidores más citados de AOS. Las cifras de participación de mercado son inconsistentes entre fuentes (Statista muestra a AOS cerca de 50% en calentadores comerciales en 2020, Rheem ~25%, Bradford White ~16%; IBISWorld usa una categoría NAICS distinta que no necesariamente refleja los ingresos corporativos totales de cada competidor) y no fueron reconciliadas de forma independiente en esta investigación.",
+      "source_name": "Statista, datos de mercado de calentadores de agua comerciales (2017-2020); IBISWorld, 'Water Heater Manufacturing in the US' (2025/2026)",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Debilidad sostenida de la demanda en China a lo largo de 2026",
+        "finding": "Las ventas en moneda local de China cayeron -17% en el primer trimestre de 2026, -28% en el segundo trimestre de 2026 y -17% en el tercer trimestre de 2026, atribuidas por la administración a demanda débil de consumo (especialmente en el segmento premium) y al vencimiento de subsidios gubernamentales que habían sostenido las ventas de 2024/inicios de 2025.",
+        "figure_note": "Caídas de ventas en moneda local de China de -17% (T1 2026), -28% (T2 2026) y -17% (T3 2026).",
+        "source_document_date": "2026-10-27",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Rheem",
+      "evidence": "Rheem es consistentemente citado como el competidor más directo de AOS en calentadores de agua residenciales y comerciales en Estados Unidos, operando como parte de un grupo industrial privado más grande.",
+      "caveat": "No se verificó en esta investigación una cifra de participación de mercado exacta y consistente entre fuentes para AOS frente a Rheem en 2025-2026; las estimaciones disponibles (Statista 2020, IBISWorld 2025) usan metodologías y periodos distintos.",
+      "source_name": "Statista, datos de mercado de calentadores de agua comerciales (2017-2020)",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "A. O. Smith anunció el 27 de octubre de 2026 un acuerdo definitivo para vender una participación de 81% de su negocio de China a CPE, tras años de ventas en declive en esa región, reteniendo solo una participación de 19% más regalías.",
+      "what_it_means": "Este es un dato representativo de una tendencia más amplia de fabricantes industriales occidentales replanteando su exposición al mercado chino de electrodomésticos/calentadores de agua tras años de debilidad de consumo y el vencimiento de subsidios gubernamentales que habían sostenido artificialmente la demanda.",
+      "effect_on_company": "El valor total esperado de la transacción supera los 500 millones de dólares, con ingresos destinados principalmente a recompras de acciones; el negocio de China se clasificará como operación discontinua a partir del cuarto trimestre de 2026.",
+      "is_prediction": false,
+      "source_name": "SEC Form 8-K, 27 de octubre de 2026 (SEC EDGAR, CIK 0000091142); BizTimes y Smart Water Magazine, octubre de 2026",
+      "confidence": "alta"
+    },
+    {
+      "change": "Inflación de costos de acero y aranceles elevó la guía de costos de AOS para el año completo 2026, de aproximadamente 10% a aproximadamente 15% interanual en inflación del precio del acero entre las llamadas de resultados de enero y abril de 2026.",
+      "what_it_means": "La industria de fabricación de electrodomésticos pesados/calentadores de agua en Estados Unidos enfrenta presión de costos de insumos creciente en 2026, lo que podría comprimir márgenes en toda la industria si los fabricantes no logran trasladar completamente estos costos a precios.",
+      "effect_on_company": "El aumento total estimado de costo de bienes vendidos (COGS) para 2026 es de aproximadamente 3%, proveniente de flete, materiales y aranceles.",
+      "is_prediction": false,
+      "source_name": "Transcripciones de llamadas de resultados del cuarto trimestre de 2025 y primer trimestre de 2026 (Fool.com)",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El cierre de la venta de 81% del negocio de China a CPE (esperado en la primera mitad de 2027, sujeto a aprobación regulatoria).",
+    "Si la inflación de costos de acero/aranceles para 2026 se modera o se mantiene elevada en comentarios de la compañía en reportes trimestrales futuros.",
+    "Cualquier cifra de participación de mercado más reciente y mejor reconciliada entre fuentes para AOS frente a Rheem, Bradford White, Rinnai y Navien."
+  ]
+}
