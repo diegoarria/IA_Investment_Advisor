@@ -1,0 +1,103 @@
+{
+  "ticker": "ILMN",
+  "competitors": [
+    {
+      "segment": "Secuenciación de nueva generación de menor costo (China)",
+      "rivals": ["BGI Genomics", "MGI Tech (incluyendo Complete Genomics y MGI Americas)"],
+      "note": "BGI Genomics y su subsidiaria MGI son los competidores chinos más directos de Illumina en instrumentos de secuenciación de menor costo, y han sido objeto de litigios de patentes prolongados con Illumina (medidas cautelares en Estados Unidos, Reino Unido, Alemania, España, Finlandia y Suecia entre 2020 y 2021 por infracción de patentes de la química de secuenciación por síntesis de Illumina). Analistas de mercado señalan que la propuesta BIOSECURE Act en Estados Unidos buscaría restringir específicamente a BGI, MGI y otras dos compañías en el mercado estadounidense, lo que de aprobarse beneficiaría la posición competitiva de Illumina en ese mercado.",
+      "source_name": "BioSpace, 'Illumina Wins Patent Infringement Suit against BGI in the UK' (enero de 2021): https://www.biospace.com/illumina-wins-patent-infringement-suit-against-bgi-in-the-uk",
+      "confidence": "media"
+    },
+    {
+      "segment": "Secuenciación de lectura larga (long-read sequencing)",
+      "rivals": ["Oxford Nanopore Technologies", "Pacific Biosciences (PacBio)"],
+      "note": "Oxford Nanopore y Pacific Biosciences ofrecen tecnologías de secuenciación de lectura larga, una alternativa tecnológica a la secuenciación de lectura corta (short-read) en la que Illumina es dominante; estas tecnologías no siempre compiten de forma directa y excluyente, ya que algunos laboratorios las utilizan de forma complementaria a las plataformas de Illumina para ciertas aplicaciones (por ejemplo, detección de variantes estructurales complejas), pero representan una vía de adopción de tecnología alternativa que reduce la dependencia exclusiva de la base instalada de Illumina.",
+      "source_name": "GenomeWeb, 'Unknown Effects of China Retaliation Cloud Illumina's 2025 Expectations After 2024 Revenue' (cobertura de análisis competitivo, 2025): https://www.genomeweb.com/sequencing/unknown-effects-china-retaliation-cloud-illuminas-2025-expectations-after-2024-revenue",
+      "confidence": "media"
+    },
+    {
+      "segment": "Instrumentación y herramientas de ciencias de la vida",
+      "rivals": ["Thermo Fisher Scientific"],
+      "note": "Thermo Fisher Scientific es un proveedor diversificado de instrumentación y reactivos de ciencias de la vida que también compite en secuenciación, con una base de clientes superpuesta con la de Illumina en laboratorios de investigación y diagnóstico clínico; a diferencia de Illumina, Thermo Fisher no depende exclusivamente de la secuenciación como línea de negocio principal.",
+      "source_name": "GenomeWeb, 'Unknown Effects of China Retaliation Cloud Illumina's 2025 Expectations After 2024 Revenue': https://www.genomeweb.com/sequencing/unknown-effects-china-retaliation-cloud-illuminas-2025-expectations-after-2024-revenue",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Ingresos esencialmente planos en el año fiscal 2025, con crecimiento ex-China",
+        "finding": "Illumina reportó ingresos totales de 4,343 millones de dólares en el año fiscal 2025 (terminado el 28 de diciembre de 2025), esencialmente planos frente a 4,332 millones de dólares en el año fiscal 2024, mientras que los ingresos excluyendo China crecieron a aproximadamente 4,100 millones de dólares (+2% interanual), lo que implica que el negocio en China presionó a la baja el resultado consolidado. La compañía guio a ingresos totales de entre 4,500 y 4,600 millones de dólares para el año fiscal 2026, incluyendo un beneficio de 1.5 a 2.0 puntos porcentuales proveniente de la adquisición de SomaLogic.",
+        "figure_note": "Ingresos totales de 4,343 millones de dólares en 2025 (+0.3% frente a 4,332 millones de dólares en 2024); ingresos ex-China de aproximadamente 4,100 millones de dólares (+2%); guía de ingresos de 4,500-4,600 millones de dólares para 2026.",
+        "source_document_date": "2026-02-05",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Expansión de margen operativo pese a ingresos planos",
+        "finding": "A pesar del crecimiento esencialmente nulo de ingresos entre 2024 y 2025, Illumina reportó un margen operativo GAAP de 18.6% y no-GAAP de 23.1% en el año fiscal 2025, con utilidad por acción diluida GAAP de 5.45 dólares y no-GAAP de 4.84 dólares, lo que sugiere esfuerzos de control de costos y eficiencia operativa que compensaron parcialmente la falta de crecimiento de la línea superior de ingresos.",
+        "figure_note": "Margen operativo GAAP de 18.6% y no-GAAP de 23.1%; EPS diluido GAAP de 5.45 dólares y no-GAAP de 4.84 dólares en el año fiscal 2025.",
+        "source_document_date": "2026-02-05",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "BGI / MGI",
+      "evidence": "BGI y su subsidiaria MGI representan la amenaza competitiva de menor costo más directa para Illumina, habiendo estado sujetas a medidas cautelares por infracción de patentes en múltiples jurisdicciones (Estados Unidos, Reino Unido, Alemania, España, Finlandia, Suecia) entre 2020 y 2021, lo que ha limitado su capacidad de vender instrumentos directamente en algunos de esos mercados, incluyendo Estados Unidos.",
+      "caveat": "Esta investigación no verificó el estado actual (2025-2026) de todas las medidas cautelares ni si BGI/MGI han logrado licencias, acuerdos o nuevas vías de entrada a mercados donde antes estaban restringidos; tampoco se cuantificó la participación de mercado específica de BGI/MGI en secuenciación de nueva generación a nivel global.",
+      "source_name": "BioSpace, 'Illumina Wins Patent Infringement Suit against BGI in the UK' (enero de 2021): https://www.biospace.com/illumina-wins-patent-infringement-suit-against-bgi-in-the-uk",
+      "confidence": "media"
+    },
+    {
+      "rival": "Oxford Nanopore Technologies",
+      "evidence": "Oxford Nanopore ofrece una tecnología de secuenciación de lectura larga fundamentalmente distinta a la secuenciación por síntesis de lectura corta de Illumina, lo que le permite competir no reemplazando directamente las plataformas de Illumina sino ofreciendo una alternativa complementaria para aplicaciones específicas (por ejemplo, ensamblaje de genomas completos o detección de variantes estructurales), reduciendo potencialmente la dependencia exclusiva de los clientes en la tecnología de Illumina.",
+      "caveat": "Esta investigación no verificó cifras de ingresos o participación de mercado específicas de Oxford Nanopore frente a Illumina, ni el grado real de sustitución (frente a complementariedad) entre ambas tecnologías en la práctica de los laboratorios clientes.",
+      "source_name": "GenomeWeb, 'Unknown Effects of China Retaliation Cloud Illumina's 2025 Expectations After 2024 Revenue': https://www.genomeweb.com/sequencing/unknown-effects-china-retaliation-cloud-illuminas-2025-expectations-after-2024-revenue",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Illumina completó la escisión de GRAIL el 24 de junio de 2024, tras años de litigio regulatorio con la Unión Europea y la FTC estadounidense derivado de la adquisición original de 2021, poniendo fin a la incursión de la compañía en el mercado de detección temprana de cáncer mediante biopsia líquida como negocio propio consolidado.",
+      "what_it_means": "El sector de secuenciación genómica queda con una separación más clara entre los proveedores de instrumentos y reactivos de secuenciación (como Illumina) y las compañías de diagnóstico basadas en esa tecnología (como GRAIL, ahora independiente), reduciendo el riesgo regulatorio de concentración vertical que había generado la adquisición original.",
+      "effect_on_company": "Illumina reporta desde entonces resultados financieros que corresponden exclusivamente a su negocio central de secuenciación, sin la carga de integración de GRAIL ni el riesgo regulatorio asociado a esa adquisición específica, aunque retiene una participación minoritaria de aproximadamente 14.5% en GRAIL.",
+      "is_prediction": false,
+      "source_name": "MedTech Dive, 'Illumina completes Grail spinoff' (24-25 de junio de 2024): https://www.medtechdive.com/news/illumina-completes-grail-spinoff/719716/",
+      "confidence": "alta"
+    },
+    {
+      "change": "Illumina anunció en 2025 la adquisición de SomaLogic, una compañía de proteómica propiedad de Standard BioTools, por 350 millones de dólares en efectivo más hasta 75 millones de dólares adicionales condicionados a desempeño, con cierre esperado en la primera mitad de 2026.",
+      "what_it_means": "El sector de herramientas de ciencias de la vida muestra una tendencia hacia la integración de tecnologías 'ómicas' complementarias (genómica, proteómica) dentro de un mismo proveedor, permitiendo a compañías como Illumina ofrecer un conjunto más amplio de capacidades analíticas a sus clientes de investigación y diagnóstico más allá de la secuenciación de ADN.",
+      "effect_on_company": "Illumina incorporó a SomaLogic en su guía de ingresos para el año fiscal 2026 (4,500 a 4,600 millones de dólares), atribuyendo entre 1.5 y 2.0 puntos porcentuales de ese crecimiento guiado a la contribución esperada de la adquisición, aunque el cierre de la transacción permanecía sujeto a aprobación regulatoria al momento de esta investigación.",
+      "is_prediction": false,
+      "source_name": "Investing.com, 'Illumina Q2 2025 slides: revenue declines 3% while margins expand, SomaLogic acquisition announced' (2025); Illumina, Inc. - comunicado de resultados del cuarto trimestre y año completo 2025, 5 de febrero de 2026",
+      "confidence": "media"
+    },
+    {
+      "change": "La propuesta BIOSECURE Act en el Congreso de Estados Unidos buscaría restringir a BGI, MGI y otras dos compañías chinas de participar en ciertos contratos y actividades comerciales relacionadas con datos genómicos en el mercado estadounidense.",
+      "what_it_means": "Si se aprueba, esta legislación reduciría la presión competitiva de los proveedores chinos de menor costo sobre Illumina específicamente en el mercado estadounidense, aunque no afectaría necesariamente la competencia de BGI/MGI en otras regiones donde Illumina también opera.",
+      "effect_on_company": "Esta investigación no verificó el estado legislativo actual (2025-2026) del BIOSECURE Act ni si ha sido aprobado, por lo que su efecto sobre Illumina permanece prospectivo y no cuantificado.",
+      "is_prediction": true,
+      "source_name": "GenomeWeb, 'Unknown Effects of China Retaliation Cloud Illumina's 2025 Expectations After 2024 Revenue': https://www.genomeweb.com/sequencing/unknown-effects-china-retaliation-cloud-illuminas-2025-expectations-after-2024-revenue",
+      "confidence": "baja"
+    },
+    {
+      "change": "Crecimiento continuo de la adopción de tecnologías de secuenciación de lectura larga (Oxford Nanopore, PacBio) como complemento o alternativa parcial a la secuenciación de lectura corta dominante de Illumina, en aplicaciones como el ensamblaje de genomas completos y la detección de variantes estructurales complejas.",
+      "what_it_means": "El mercado de secuenciación se está diversificando tecnológicamente más allá del dominio histórico de la lectura corta de Illumina, lo que podría erosionar gradualmente la posición de la compañía en segmentos de investigación que valoran las capacidades específicas de la lectura larga.",
+      "effect_on_company": "Esta investigación no cuantificó el efecto medible de esta tendencia sobre los ingresos o la participación de mercado de Illumina hasta la fecha; se trata de una tendencia tecnológica prospectiva reconocida en cobertura de prensa especializada, no de un efecto ya medido en los resultados financieros reportados de la compañía.",
+      "is_prediction": true,
+      "source_name": "GenomeWeb, 'Unknown Effects of China Retaliation Cloud Illumina's 2025 Expectations After 2024 Revenue': https://www.genomeweb.com/sequencing/unknown-effects-china-retaliation-cloud-illuminas-2025-expectations-after-2024-revenue",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "El desglose de ingresos de Illumina en China frente a ex-China en cada reporte trimestral, y cualquier desarrollo formal relacionado con la posible inclusión de Illumina en la lista de entidades no confiables de China.",
+    "El avance legislativo del BIOSECURE Act en el Congreso de Estados Unidos y su eventual efecto en la competencia de BGI/MGI en el mercado estadounidense.",
+    "El cierre efectivo de la adquisición de SomaLogic (prevista para la primera mitad de 2026) y su contribución real a los ingresos de Illumina en el año fiscal 2026 frente a la guía de 1.5-2.0 puntos porcentuales.",
+    "La evolución de la participación de mercado de tecnologías de lectura larga (Oxford Nanopore, PacBio) frente a la secuenciación de lectura corta de Illumina en aplicaciones de investigación.",
+    "El estado final del litigio de Illumina contra la multa por 'gun-jumping' de la Comisión Europea y de los litigios de patentes pendientes contra BGI/MGI en jurisdicciones donde aún no se ha resuelto el caso."
+  ]
+}

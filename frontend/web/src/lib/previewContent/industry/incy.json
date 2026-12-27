@@ -1,0 +1,101 @@
+{
+  "ticker": "INCY",
+  "competitors": [
+    {
+      "segment": "Inhibidores de JAK para mielofibrosis",
+      "rivals": ["Ojjaara (momelotinib, GSK)", "Inrebic (fedratinib, Bristol Myers Squibb)", "Vonjo (pacritinib, Sobi)"],
+      "note": "JAKAFI sigue siendo, según análisis de mercado, el estándar de cuidado dominante en mielofibrosis de mayor riesgo y no tiene restricciones de línea de tratamiento en esa indicación. Ojjaara (GSK) es considerado por analistas la mayor amenaza de corto plazo porque fue aprobado para mielofibrosis con anemia sin restricción de línea de tratamiento -un subgrupo de pacientes donde los inhibidores de JAK, incluido JAKAFI, tienen aproximadamente 50% de riesgo de empeorar la anemia-, aunque Ojjaara no superó a JAKAFI en el ensayo comparativo directo SIMPLIFY-1. Inrebic (Bristol Myers Squibb) y Vonjo (Sobi) son otros inhibidores de JAK aprobados para mielofibrosis que compiten por una porción menor del mercado.",
+      "source_name": "Zacks Investment Research, 'Incyte (INCY) Banks on Opzelura as Jakafi Faces Competition' (artículo de análisis de mercado, consultado diciembre de 2026): https://www.zacks.com/stock/news/2216446/incyte-incy-banks-on-opzelura-as-jakafi-faces-competition ; Investing.com, cobertura sobre la ventaja de anemia de Ojjaara frente a JAKAFI",
+      "confidence": "media"
+    },
+    {
+      "segment": "Competencia genérica futura de ruxolitinib (post-2028)",
+      "rivals": ["Fabricantes de genéricos no identificados públicamente por nombre en las fuentes consultadas"],
+      "note": "Varios fabricantes de genéricos ya presentaron solicitudes abreviadas de nuevo medicamento (ANDA) o una solicitud 505(b)(2) para versiones genéricas de ruxolitinib, y Incyte ha demandado a varios de ellos, según su propio Form 10-K del año fiscal 2025. La fecha mínima estimada de exclusividad de mercado para JAKAFI/JAKAVI es 2028 en Estados Unidos, la Unión Europea y Japón.",
+      "source_name": "Incyte Corporation - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000879169): https://www.sec.gov/Archives/edgar/data/879169/000087916926000010/incy-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Dermatología inflamatoria (dermatitis atópica y vitiligo)",
+      "rivals": ["Dupixent (dupilumab, Sanofi/Regeneron)", "Rinvoq (upadacitinib, AbbVie)"],
+      "note": "OPZELURA (crema de ruxolitinib) compite en dermatitis atópica con biológicos inyectables de mayor escala como Dupixent y con inhibidores de JAK orales como Rinvoq, aunque estos actúan por vías de administración distintas (tópica frente a inyectable u oral). En vitiligo, OPZELURA fue el primer tratamiento de repigmentación aprobado por la FDA, por lo que esta investigación no identificó un competidor directo aprobado de la misma categoría terapéutica para esa indicación específica; esta ausencia de competencia directa en vitiligo no fue verificada de forma exhaustiva contra una búsqueda específica de aprobaciones recientes de la FDA para esa indicación.",
+      "source_name": "Conocimiento general de la industria dermatológica y del panorama competitivo de dermatitis atópica/vitiligo, no verificado de forma exhaustiva contra fuentes primarias (reportes de resultados de Sanofi/Regeneron o AbbVie) en esta investigación",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Enfermedad de injerto contra huésped (GVHD) crónica",
+      "rivals": ["JAKAFI (ruxolitinib, el propio producto de Incyte, ya aprobado para GVHD)", "Rezurock (belumosudil, Sanofi)"],
+      "note": "NIKTIMVO (axatilimab) de Incyte compite en GVHD crónica tras el fracaso de al menos dos líneas previas de terapia sistémica con otros tratamientos aprobados para la misma línea de tratamiento, incluyendo Rezurock (belumosudil), aunque esta investigación no verificó de forma independiente cifras de participación de mercado entre estos productos ni confirmó el propietario actual de Rezurock contra una fuente primaria.",
+      "source_name": "Conocimiento general de la industria de GVHD, no verificado de forma exhaustiva contra fuentes primarias en esta investigación",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos totales y diversificación de producto en el año fiscal 2025",
+        "finding": "Incyte reportó ingresos totales de 5,141.2 millones de dólares en el año fiscal 2025 (+21.2% frente a 4,241.2 millones de dólares en 2024), impulsados por ingresos netos de producto de 4,354.3 millones de dólares (JAKAFI: 3,092.5 millones, +10.8%; OPZELURA: 678.5 millones, +33.5%; NIKTIMVO: 151.6 millones, primer año completo reportado; ZYNYZ: 66.3 millones, frente a solo 3.2 millones en 2024), ingresos por regalías de 636.9 millones de dólares y 150.0 millones de dólares en ingresos de colaboración, que incluyeron un pago de 100.0 millones de dólares de Eli Lilly en el cuarto trimestre.",
+        "figure_note": "Ingresos totales de 5,141.2 millones de dólares (+21.2%); JAKAFI de 3,092.5 millones de dólares (+10.8%); OPZELURA de 678.5 millones de dólares (+33.5%); NIKTIMVO de 151.6 millones de dólares (primer año completo).",
+        "source_document_date": "2026-02-10",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Recuperación de la utilidad neta en el año fiscal 2025",
+        "finding": "La utilidad neta de Incyte se disparó a 1,286.7 millones de dólares en el año fiscal 2025 (utilidad por acción diluida de 6.41 dólares) frente a solo 32.6 millones de dólares en 2024. Esta recuperación se explica en gran parte por un efecto de comparación: el gasto de investigación y desarrollo de 2024 incluyó un cargo no recurrente de 679.4 millones de dólares por investigación y desarrollo en proceso adquirida de Escient Pharmaceuticals, que deprimió la utilidad neta de ese año; el gasto de investigación y desarrollo total cayó de 2,606.8 millones de dólares en 2024 a 2,050.2 millones de dólares en 2025.",
+        "figure_note": "Utilidad neta de 1,286.7 millones de dólares en 2025 frente a 32.6 millones de dólares en 2024; gasto de investigación y desarrollo de 2,050.2 millones de dólares en 2025 frente a 2,606.8 millones de dólares en 2024 (este último incluyó un cargo no recurrente de 679.4 millones de dólares).",
+        "source_document_date": "2026-02-10",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "GSK (Ojjaara/momelotinib)",
+      "evidence": "Ojjaara fue aprobado por la FDA para mielofibrosis con anemia sin restricción de línea de tratamiento, un segmento de pacientes donde JAKAFI y otros inhibidores de JAK presentan un riesgo documentado de empeorar la anemia en aproximadamente 50% de los casos, según cobertura de prensa especializada en biotecnología. Sin embargo, Ojjaara no demostró superioridad frente a JAKAFI en el ensayo clínico comparativo directo SIMPLIFY-1, lo que según análisis de mercado reduce la probabilidad de que se convierta en el estándar de cuidado amplio del segmento.",
+      "caveat": "Esta investigación no verificó cifras de participación de mercado específicas de Ojjaara frente a JAKAFI en mielofibrosis con anemia, ni confirmó directamente contra reportes de resultados de GSK el volumen de ventas de Ojjaara.",
+      "source_name": "Zacks Investment Research e Investing.com, cobertura sobre la competencia de Ojjaara frente a JAKAFI (artículos de análisis de mercado, consultados diciembre de 2026)",
+      "confidence": "media"
+    },
+    {
+      "rival": "Fabricantes de genéricos de ruxolitinib (post-2028)",
+      "evidence": "El propio Form 10-K de Incyte revela que varios fabricantes de genéricos ya presentaron solicitudes ANDA o una solicitud 505(b)(2) para versiones genéricas de ruxolitinib antes de la expiración de su exclusividad de mercado en 2028, y que Incyte los ha demandado para defender sus patentes.",
+      "caveat": "No se verificó en esta investigación el estado procesal actual de estos litigios de patente ni se identificaron por nombre los fabricantes de genéricos involucrados, dado que el Form 10-K no los nombra en el extracto revisado.",
+      "source_name": "Incyte Corporation - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000879169): https://www.sec.gov/Archives/edgar/data/879169/000087916926000010/incy-20251231.htm",
+      "confidence": "alta"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La fecha mínima estimada de exclusividad de mercado de JAKAFI/JAKAVI (ruxolitinib) es 2028 en Estados Unidos, la Unión Europea y Japón, con la patente de composición de materia para el fosfato de ruxolitinib expirando a finales de 2028 en Estados Unidos y a mediados de 2028 en la Unión Europea y Japón.",
+      "what_it_means": "Una vez expirada la exclusividad, se espera la entrada de versiones genéricas de ruxolitinib, lo que típicamente provoca una caída material y relativamente rápida en el precio y volumen de ventas del producto de marca en la industria farmacéutica, dado que varios fabricantes de genéricos ya han iniciado el proceso regulatorio para entrar al mercado en esa fecha.",
+      "effect_on_company": "Dado que JAKAFI representa la mayoría sustancial de los ingresos totales de Incyte (aproximadamente 60% en el año fiscal 2025), la compañía ha señalado públicamente que espera que las ventas de JAKAFI declinen después de 2028, y está invirtiendo en diversificación de ingresos (OPZELURA, NIKTIMVO, adquisiciones como Vega Therapeutics) antes de esa fecha.",
+      "is_prediction": false,
+      "source_name": "Incyte Corporation - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000879169): https://www.sec.gov/Archives/edgar/data/879169/000087916926000010/incy-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "El cambio de director ejecutivo en junio de 2025 (de Hervé Hoppenot a Bill Meury, un ejecutivo con historial de vender compañías biotecnológicas a adquirentes de mayor escala) ocurrió en medio de frustración de algunos inversionistas por el alto gasto de investigación y desarrollo de Incyte sin un plan claro de reemplazo de ingresos tras la expiración de la exclusividad de JAKAFI en 2028.",
+      "what_it_means": "El cambio de liderazgo podría anticipar una estrategia corporativa distinta frente al reto del 'patent cliff', ya sea mediante adquisiciones más agresivas (como la de Vega Therapeutics en 2026) para diversificar el pipeline, o eventualmente mediante la venta de la propia Incyte a un adquirente de mayor escala, según especula un analista de RBC Capital Markets citado por Biopharma Dive.",
+      "effect_on_company": "Bajo la gestión de Meury, Incyte cerró la adquisición de Vega Therapeutics por hasta 2,000 millones de dólares en julio de 2026, su primera operación de fusiones y adquisiciones relevante reportada bajo el nuevo liderazgo.",
+      "is_prediction": true,
+      "source_name": "Biopharma Dive, 'Incyte replaces CEO Hervé Hoppenot with Bill Meury' (26 de junio de 2025): https://www.biopharmadive.com/news/incyte-ceo-replace-herve-hoppenot-bill-meury/751727/",
+      "confidence": "media"
+    },
+    {
+      "change": "El crecimiento acelerado de OPZELURA (+33.5% en el año fiscal 2025, a 678.5 millones de dólares) y el lanzamiento de NIKTIMVO (151.6 millones de dólares en su primer año completo reportado) como fuentes de ingresos distintas de JAKAFI, en un contexto donde ambas aún representan una fracción menor de los ingresos totales de la compañía frente a JAKAFI.",
+      "what_it_means": "La industria biofarmacéutica ha normalizado la práctica de que compañías con un producto dominante cercano a su 'patent cliff' inviertan agresivamente en diversificar su portafolio con nuevas indicaciones y productos antes de que esa exclusividad expire, en lugar de depender de extensiones de patente o litigio como única defensa.",
+      "effect_on_company": "Incyte ha elevado su guía de ingresos netos de producto para 2026 a un rango de 4,770 a 4,940 millones de dólares, con JAKAFI proyectado entre 3,220 y 3,270 millones de dólares y OPZELURA entre 750 y 790 millones de dólares, lo que sugiere que la compañía espera que JAKAFI siga creciendo moderadamente hasta el año previo a la expiración de su exclusividad.",
+      "is_prediction": false,
+      "source_name": "Incyte Corporation - comunicado de resultados del cuarto trimestre y año completo 2025, 10 de febrero de 2026: https://www.businesswire.com/news/home/20260210471010/en/Incyte-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El resultado de los litigios de patente de Incyte contra fabricantes de genéricos de ruxolitinib antes de la expiración de exclusividad de JAKAFI en 2028, y cualquier acuerdo de licencia anticipada (settlement) que pudiera adelantar o retrasar la entrada de genéricos.",
+    "El ritmo de crecimiento de OPZELURA y NIKTIMVO frente a la guía de 2026 de Incyte (OPZELURA: 750-790 millones de dólares; JAKAFI: 3,220-3,270 millones de dólares), como indicador de si la diversificación de ingresos avanza a un ritmo suficiente para compensar el declive esperado de JAKAFI después de 2028.",
+    "La evolución de la posición de Ojjaara (GSK) en mielofibrosis con anemia frente a JAKAFI en reportes de resultados trimestrales de GSK.",
+    "Cualquier anuncio adicional de adquisiciones o licencias de Incyte bajo la gestión de Bill Meury, dado su historial previo de operaciones de fusiones y adquisiciones en biotecnología."
+  ]
+}

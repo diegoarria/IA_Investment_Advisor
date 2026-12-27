@@ -1,0 +1,109 @@
+{
+  "ticker": "IQV",
+  "competitors": [
+    {
+      "segment": "Organizaciones de investigación clínica por contrato (CRO)",
+      "rivals": ["ICON plc", "Parexel", "Pharmaceutical Product Development (PPD)"],
+      "note": "ICON plc, Parexel y Pharmaceutical Product Development (PPD, hoy parte de Thermo Fisher Scientific) son nombrados explícitamente como competidores en el Item 1 (Negocio) del Form 10-K del año fiscal 2025 de IQVIA en el segmento de ejecución de ensayos clínicos (R&DS). A diferencia de estos CRO tradicionales, IQVIA combina este negocio con un activo propietario de datos de salud del mundo real a gran escala (más de 1,200 millones de registros de pacientes, unos 150,000 proveedores de datos), lo que la compañía presenta como una diferenciación frente a competidores de CRO puro.",
+      "source_name": "IQVIA Holdings Inc. - Form 10-K año fiscal 2025, presentado ante la SEC el 17 de febrero de 2026 (CIK 0001478242), Item 1 (Negocio): https://www.sec.gov/Archives/edgar/data/1478242/000162828026008322/iqv-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Datos de salud del mundo real y análisis",
+      "rivals": ["Optum Insight (UnitedHealth Group)", "Oracle Health", "Aetion", "Panalgo", "IBM"],
+      "note": "Optum Insight, Oracle Health, Aetion, Panalgo e IBM son nombrados explícitamente en el Item 1 del Form 10-K de IQVIA como competidores en el segmento de datos de salud del mundo real y análisis (parte de TAS). Optum Insight, respaldado por la aseguradora UnitedHealth Group, tiene una ventaja de datos verticalmente integrada a partir de los reclamos de seguro de salud de UnitedHealth, de naturaleza distinta a la red de aproximadamente 150,000 proveedores de datos externos de IQVIA. Esta investigación no verificó de forma independiente cuál de las dos fuentes de datos es más amplia o valiosa para casos de uso de analítica comercial farmacéutica.",
+      "source_name": "IQVIA Holdings Inc. - Form 10-K año fiscal 2025, presentado ante la SEC el 17 de febrero de 2026 (CIK 0001478242), Item 1 (Negocio): https://www.sec.gov/Archives/edgar/data/1478242/000162828026008322/iqv-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Consultoría y servicios tecnológicos adyacentes",
+      "rivals": ["Accenture", "Cognizant", "Deloitte", "Infosys", "McKinsey"],
+      "note": "Accenture, Cognizant, Deloitte, Infosys y McKinsey son nombrados explícitamente en el Item 1 del Form 10-K de IQVIA como competidores en servicios de consultoría y análisis comercial para la industria farmacéutica, un segmento donde grandes consultoras tecnológicas con capacidades crecientes de inteligencia artificial generativa compiten directamente con las ofertas de Technology & Analytics Solutions de IQVIA.",
+      "source_name": "IQVIA Holdings Inc. - Form 10-K año fiscal 2025, presentado ante la SEC el 17 de febrero de 2026 (CIK 0001478242), Item 1 (Negocio): https://www.sec.gov/Archives/edgar/data/1478242/000162828026008322/iqv-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Analítica de datos de consumo adyacente",
+      "rivals": ["NielsenIQ", "Relx"],
+      "note": "NielsenIQ y Relx son nombrados explícitamente en el Item 1 del Form 10-K de IQVIA entre sus competidores, en un segmento más amplio de analítica de datos que se superpone parcialmente con las capacidades de información y análisis de IQVIA, aunque ninguna de las dos empresas tiene como negocio principal los ensayos clínicos o los datos de salud específicamente. Esta investigación no profundizó en el grado real de superposición competitiva entre IQVIA y estas dos compañías.",
+      "source_name": "IQVIA Holdings Inc. - Form 10-K año fiscal 2025, presentado ante la SEC el 17 de febrero de 2026 (CIK 0001478242), Item 1 (Negocio): https://www.sec.gov/Archives/edgar/data/1478242/000162828026008322/iqv-20251231.htm",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos totales y por segmento en el año fiscal 2025",
+        "finding": "IQVIA reportó ingresos totales de 16,310 millones de dólares en el año fiscal 2025 (+5.9% interanual reportado, +4.8% a tipo de cambio constante). Por segmento (bajo la estructura de tres segmentos vigente en 2025): Research & Development Solutions generó 8,896 millones de dólares (+4.3%), Technology & Analytics Solutions generó 6,626 millones de dólares (+7.6%) y Contract Sales & Medical Solutions generó 788 millones de dólares (+9.7%).",
+        "figure_note": "Ingresos totales de 16,310 millones de dólares (+5.9% reportado); R&DS 8,896 millones de dólares (+4.3%); TAS 6,626 millones de dólares (+7.6%); CSMS 788 millones de dólares (+9.7%).",
+        "source_document_date": "2026-02-05",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Señales de demanda del ciclo de financiamiento biotecnológico hacia finales de 2025",
+        "finding": "Hacia el tercer trimestre de 2025, IQVIA reportó un backlog contratado de 32,400 millones de dólares en su segmento R&DS (+4.1% interanual), con 8,100 millones de dólares esperados a convertirse en ingresos durante los siguientes doce meses, y una relación de libro a facturación (book-to-bill) de 1.15x en el trimestre (1.12x en los últimos doce meses). El CEO Ari Bousbib citó un crecimiento interanual de 13% en reservas netas de nuevo negocio y un aumento de aproximadamente 20% en volumen de solicitudes de propuesta (RFP), señales de una recuperación en la demanda de servicios de investigación clínica tras periodos previos de financiamiento biotecnológico más débil.",
+        "figure_note": "Backlog R&DS de 32,400 millones de dólares (+4.1% interanual); book-to-bill de 1.15x en el trimestre y 1.12x en los últimos doce meses; reservas netas +13% interanual y RFP +20% interanual según comentario del CEO.",
+        "source_document_date": "2025-10-28",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Guía de ingresos y utilidad para el año fiscal 2026",
+        "finding": "IQVIA guio ingresos de entre 17,150 y 17,350 millones de dólares para el año fiscal 2026 (un crecimiento implícito de aproximadamente 5% a 6% frente a 2025), EBITDA ajustado de entre 3,975 y 4,025 millones de dólares, y utilidad por acción diluida ajustada de entre 12.55 y 12.85 dólares.",
+        "figure_note": "Guía de ingresos 2026: 17,150-17,350 millones de dólares; EBITDA ajustado: 3,975-4,025 millones de dólares; utilidad por acción diluida ajustada: 12.55-12.85 dólares.",
+        "source_document_date": "2026-02-05",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "ICON plc",
+      "evidence": "ICON plc es uno de los competidores directos más relevantes de IQVIA en el segmento de organizaciones de investigación clínica por contrato (CRO) a nivel global, nombrado explícitamente en el Form 10-K de IQVIA. A diferencia de ICON, que opera predominantemente como un CRO puro, IQVIA combina la ejecución de ensayos clínicos con un activo propietario de datos de salud del mundo real a una escala (más de 1,200 millones de registros de pacientes, unos 150,000 proveedores de datos) que, según la descripción de la propia IQVIA en su 10-K, un CRO tradicional no posee de forma comparable.",
+      "caveat": "Esta investigación no verificó una cifra de participación de mercado exacta y consistente entre fuentes entre IQVIA, ICON, Parexel y otros CRO grandes en el segmento de investigación clínica por contrato en 2025-2026.",
+      "source_name": "IQVIA Holdings Inc. - Form 10-K año fiscal 2025, presentado ante la SEC el 17 de febrero de 2026 (CIK 0001478242), Item 1 (Negocio): https://www.sec.gov/Archives/edgar/data/1478242/000162828026008322/iqv-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "rival": "Optum Insight (UnitedHealth Group)",
+      "evidence": "Optum Insight representa un tipo distinto de ventaja competitiva en el segmento de datos de salud: al estar respaldado por la aseguradora UnitedHealth Group, tiene acceso directo a una base masiva de datos de reclamos de seguro de salud de pacientes asegurados en Estados Unidos, una fuente de datos verticalmente integrada y de naturaleza distinta a la red de aproximadamente 150,000 proveedores de datos externos que utiliza IQVIA. Optum Insight es nombrado explícitamente como competidor en el Form 10-K de IQVIA.",
+      "caveat": "Esta investigación no verificó de forma independiente cuál de las dos compañías tiene una base de datos más amplia, profunda o valiosa para casos de uso específicos de analítica comercial farmacéutica o diseño de ensayos clínicos; ambas fuentes de datos tienen fortalezas estructuralmente distintas (reclamos de seguro frente a datos agregados de múltiples proveedores) que no fueron comparadas cuantitativamente en esta investigación.",
+      "source_name": "IQVIA Holdings Inc. - Form 10-K año fiscal 2025, presentado ante la SEC el 17 de febrero de 2026 (CIK 0001478242), Item 1 (Negocio): https://www.sec.gov/Archives/edgar/data/1478242/000162828026008322/iqv-20251231.htm",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "IQVIA reorganizó su estructura de segmentos reportables de tres (Technology & Analytics Solutions, Research & Development Solutions, Contract Sales & Medical Solutions) a solo dos (Commercial Solutions y Research & Development Solutions), efectivo el 1 de enero de 2026, fusionando CSMS dentro de un nuevo segmento 'Commercial Solutions' y trasladando 674 millones de dólares de ingresos de la línea Real-World Late Phase desde TAS hacia R&DS.",
+      "what_it_means": "La reorganización refleja una tendencia más amplia en la industria de CRO y datos de salud hacia ofrecer servicios de datos, análisis y comercialización de forma integrada en lugar de como líneas de negocio separadas, en paralelo a la ejecución de ensayos clínicos.",
+      "effect_on_company": "Simplifica la presentación externa de resultados de IQVIA, pero implica que las cifras por segmento de 2025 y anteriores no serán directamente comparables con las que la compañía reporte a partir del primer trimestre de 2026 bajo la nueva estructura recast.",
+      "is_prediction": false,
+      "source_name": "IQVIA Holdings Inc. - Comunicado de resultados del cuarto trimestre y año completo 2025, 5 de febrero de 2026: https://ir.iqvia.com/press-releases/press-release-details/2026/IQVIA-Reports-Fourth-Quarter-and-Full-Year-2025-Results-Issues-Full-Year-2026-Guidance/default.aspx",
+      "confidence": "alta"
+    },
+    {
+      "change": "Recuperación observada en el ciclo de financiamiento biotecnológico y en el gasto de investigación y desarrollo de grandes farmacéuticas hacia finales de 2025, reflejada en un crecimiento de 13% interanual en reservas netas de nuevo negocio y de aproximadamente 20% en volumen de solicitudes de propuesta (RFP) para el segmento R&DS de IQVIA, tras periodos previos de financiamiento biotecnológico más débil en la industria.",
+      "what_it_means": "La demanda de servicios de investigación clínica por contrato está estrechamente ligada a los ciclos de financiamiento de capital de riesgo para biotecnología y a los presupuestos de investigación y desarrollo de las grandes farmacéuticas, un patrón reconocido explícitamente como riesgo (y oportunidad) en el propio Form 10-K de IQVIA.",
+      "effect_on_company": "Las cifras de reservas y backlog de IQVIA hacia el tercer trimestre de 2025 (backlog de R&DS de 32,400 millones de dólares, +4.1% interanual; book-to-bill de 1.12x en los últimos doce meses) respaldaron una guía de crecimiento de ingresos de aproximadamente 5% a 6% para el año fiscal 2026.",
+      "is_prediction": true,
+      "source_name": "IQVIA Holdings Inc. - Comunicado de resultados del tercer trimestre de 2025, 28 de octubre de 2025: https://www.sec.gov/Archives/edgar/data/1478242/000162828025046554/iqv-q3x2025earningspressre.htm",
+      "confidence": "media"
+    },
+    {
+      "change": "El avance de soluciones de inteligencia artificial generativa aplicadas al diseño de ensayos clínicos y a la analítica de datos de salud, reconocido explícitamente como riesgo en el propio Form 10-K de IQVIA, que advierte que podría enfrentar competencia si 'soluciones alternativas de inteligencia artificial evolucionan más rápido o son más rentables que nuestras ofertas'.",
+      "what_it_means": "Si startups nativas de inteligencia artificial o competidores establecidos con mayores capacidades de IA logran ofrecer servicios de diseño de ensayos o analítica de datos de salud de forma más rápida o económica, podrían desagregar partes de la cadena de valor de datos y análisis de IQVIA que hoy dependen de su escala de datos acumulada.",
+      "effect_on_company": "Esta investigación no identificó un efecto ya medido y cuantificado de la inteligencia artificial generativa en los ingresos o la participación de mercado de IQVIA; el riesgo está reconocido de forma prospectiva por la propia compañía en su 10-K, sin que se haya materializado un efecto financiero reportado hasta la fecha de esta investigación.",
+      "is_prediction": true,
+      "source_name": "IQVIA Holdings Inc. - Form 10-K año fiscal 2025, Item 1A (Factores de Riesgo), presentado ante la SEC el 17 de febrero de 2026 (CIK 0001478242): https://www.sec.gov/Archives/edgar/data/1478242/000162828026008322/iqv-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El primer Form 10-Q de IQVIA bajo la nueva estructura de dos segmentos (Commercial Solutions y Research & Development Solutions), esperado para el primer trimestre de 2026, y su efecto en la comparabilidad de las cifras históricas por segmento.",
+    "La continuidad de la recuperación en reservas netas y volumen de RFP del segmento R&DS observada hacia finales de 2025, como indicador del ciclo de financiamiento biotecnológico y de los presupuestos de investigación y desarrollo de las grandes farmacéuticas.",
+    "Cualquier lanzamiento de productos de inteligencia artificial nativa dirigidos específicamente al diseño de ensayos clínicos o a la analítica de datos de salud por parte de startups o de competidores establecidos (Optum Insight, Oracle Health, Accenture, entre otros nombrados en el 10-K de IQVIA).",
+    "La trayectoria de la relación de apalancamiento neto de IQVIA (3.63 veces el EBITDA ajustado al cierre de 2025) en los próximos reportes trimestrales frente al ritmo de recompras de acciones de la compañía."
+  ]
+}

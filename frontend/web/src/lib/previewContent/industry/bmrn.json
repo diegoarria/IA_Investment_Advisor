@@ -1,0 +1,116 @@
+{
+  "ticker": "BMRN",
+  "competitors": [
+    {
+      "segment": "Acondroplasia (terapia dirigida al crecimiento óseo)",
+      "rivals": ["Ascendis Pharma (TransCon CNP / navepegritide)"],
+      "note": "Voxzogo de BioMarin es, hasta donde identificó esta investigación, la única terapia aprobada específicamente para acondroplasia en varios mercados principales, pero Ascendis Pharma desarrolla TransCon CNP (navepegritide) como competidor directo en el mismo mecanismo (análogo del péptido natriurético tipo C). Dado que Voxzogo representó aproximadamente 29% de los ingresos totales de BioMarin en 2025 (927 millones de dólares de 3,221 millones de dólares), la entrada exitosa de un competidor directo en esta indicación tendría un efecto material sobre los ingresos consolidados de la compañía.",
+      "source_name": "BioMarin Pharmaceutical Inc. - Comunicado de resultados del cuarto trimestre y año completo 2025, 23 de febrero de 2026: https://www.biomarin.com/news/press-releases/biomarin-reports-fourth-quarter-and-full-year-2025-financial-and-operating-results/",
+      "confidence": "media"
+    },
+    {
+      "segment": "Hemofilia A (terapias profilácticas no genéticas, que desplazaron a Roctavian)",
+      "rivals": ["Roche (Hemlibra)", "Sanofi (Altuviiio)", "Novo Nordisk (Alhemo)"],
+      "note": "Según cobertura de Fierce Pharma sobre la decisión de BioMarin de retirar Roctavian del mercado estadounidense en 2026, la adopción comercial limitada de esta terapia génica se atribuyó en parte a la competencia de terapias profilácticas no genéticas ya establecidas y de administración recurrente (Hemlibra de Roche, Altuviiio de Sanofi, Alhemo de Novo Nordisk), que los pacientes y médicos prefirieron frente a una terapia génica de dosis única con menor certeza sobre durabilidad del efecto y mayores obstáculos de reembolso.",
+      "source_name": "Fierce Pharma, 'BioMarin pulls hemophilia gene therapy Roctavian, taking $240M hit after divestiture efforts flounder' (febrero de 2026): https://www.fiercepharma.com/pharma/biomarin-officially-pulls-plug-hemophilia-gene-therapy-roctavian-taking-119m-write-after",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Terapia génica de dosis única para hemofilia A/B (categoría más amplia)",
+      "rivals": ["CSL Behring / Pfizer (Hemgenix, aprobada para hemofilia B)", "Pfizer (Beqvez, hemofilia B)"],
+      "note": "Hemgenix y Beqvez son terapias génicas de dosis única aprobadas para hemofilia B (no A), por lo que no compiten directamente con Roctavian por la misma indicación exacta, pero enfrentan un modelo comercial estructuralmente similar (pago único, incertidumbre de reembolso) dentro de la misma categoría terapéutica de terapia génica para trastornos de coagulación. Esta investigación no cuantificó el desempeño comercial actualizado de Hemgenix o Beqvez en 2025-2026 para determinar si enfrentan el mismo patrón de adopción limitada que Roctavian.",
+      "source_name": "Fierce Pharma, cobertura de la industria de terapia génica para hemofilia, 2025-2026 (no se verificó un artículo específico con cifras de ventas de Hemgenix/Beqvez en esta investigación)",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Enfermedad de Fabry y enfermedad de Pompe (adquiridas vía Amicus Therapeutics, pendiente de cierre)",
+      "rivals": ["Sanofi (Fabrazyme, para Fabry)", "Sanofi (Lumizyme/Myozyme, para Pompe)"],
+      "note": "De cerrarse la adquisición de Amicus Therapeutics anunciada el 19 de diciembre de 2025, BioMarin incorporaría Galafold (Fabry) y Pombiliti más Opfolda (Pompe) a su portafolio, entrando a competir en indicaciones donde Sanofi ya mantiene terapias de reemplazo enzimático establecidas (Fabrazyme para Fabry, Lumizyme/Myozyme para Pompe). Esta investigación no verificó el estatus de cierre de la adquisición a la fecha de este análisis ni datos de participación de mercado específicos entre estos competidores.",
+      "source_name": "Bloomberg, 'BioMarin to Buy Amicus in $4.8 Billion Bet on Rare Diseases' (19 de diciembre de 2025): https://www.bloomberg.com/news/articles/2025-12-19/biomarin-to-buy-amicus-in-4-8-billion-bet-on-rare-disease-drugs",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Fenilcetonuria (PKU)",
+      "rivals": ["Versiones genéricas de sapropterina (compitiendo con Kuvan)"],
+      "note": "Kuvan perdió su exclusividad de mercado en Estados Unidos a finales de 2020 y hoy compite directamente con versiones genéricas de sapropterina, lo que explica la caída de 17% interanual en sus ingresos a 100 millones de dólares en 2025. Palynziq, el otro producto de BioMarin para PKU (con un mecanismo de acción distinto, enzimático), no enfrenta esta misma competencia genérica y creció 22% interanual en el mismo periodo.",
+      "source_name": "BioMarin Pharmaceutical Inc. - Comunicado de resultados del cuarto trimestre y año completo 2025, 23 de febrero de 2026: https://www.biomarin.com/news/press-releases/biomarin-reports-fourth-quarter-and-full-year-2025-financial-and-operating-results/",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos totales y de Voxzogo en el año fiscal 2025",
+        "finding": "BioMarin reportó ingresos totales de 3,221 millones de dólares en el año fiscal 2025 (+13% frente a 2,854 millones de dólares en 2024). Voxzogo, para acondroplasia, fue el principal motor de crecimiento con 927 millones de dólares (+26% interanual), de los cuales aproximadamente 73% provino de fuera de Estados Unidos; la compañía guio ingresos de Voxzogo de entre 975 millones y 1,025 millones de dólares para 2026. El segmento de Terapias Enzimáticas (Vimizim, Naglazyme, Aldurazyme, Brineura, Palynziq) creció 9% interanual a 2,105 millones de dólares, con Palynziq como el producto de mayor crecimiento dentro del segmento (+22%).",
+        "figure_note": "Ingresos totales de 3,221 millones de dólares (+13%); Voxzogo de 927 millones de dólares (+26%); Terapias Enzimáticas de 2,105 millones de dólares (+9%).",
+        "source_document_date": "2026-02-23",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Caída de la utilidad neta total pese al crecimiento de ingresos",
+        "finding": "A pesar del crecimiento de 13% en ingresos totales en 2025, la utilidad neta GAAP de BioMarin cayó de 427 millones de dólares en 2024 a 349 millones de dólares en 2025. Esta caída coincidió con cargos relacionados con el retiro de Roctavian del mercado (aproximadamente 240 millones de dólares) y con cargos de investigación y desarrollo en proceso adquirida (IPR&D) vinculados a la adquisición de Inozyme Pharma (estimados en 221 millones de dólares según cobertura de prensa especializada sobre los resultados del tercer trimestre de 2025), aunque esta investigación no desglosó de forma independiente y verificada contra el estado de resultados completo del Form 10-K cuánto de la caída de utilidad neta se explica por cada uno de estos factores específicamente.",
+        "figure_note": "Utilidad neta GAAP de 349 millones de dólares en 2025 frente a 427 millones de dólares en 2024, pese a ingresos totales de 3,221 millones de dólares (+13%); flujo de caja operativo de 828 millones de dólares en 2025.",
+        "source_document_date": "2026-02-23",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "media"
+      },
+      {
+        "label": "Contracción de Roctavian hasta su retiro del mercado",
+        "finding": "Roctavian generó únicamente 36 millones de dólares en ventas en 2025 (+38% frente a 26 millones de dólares en 2024, pero sobre una base muy pequeña desde su aprobación en 2023), muy por debajo de las expectativas comerciales originales para una terapia génica aprobada para hemofilia A severa. BioMarin decidió retirarlo voluntariamente del mercado estadounidense en 2026 tras un esfuerzo fallido por encontrar un comprador calificado.",
+        "figure_note": "Ventas de Roctavian de 36 millones de dólares en 2025 frente a 26 millones de dólares en 2024, seguido de un retiro voluntario del mercado estadounidense anunciado en febrero de 2026 con cargos de aproximadamente 240 millones de dólares.",
+        "source_document_date": "2026-02-23",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Ascendis Pharma (TransCon CNP / navepegritide)",
+      "evidence": "Ascendis Pharma desarrolla TransCon CNP como terapia competidora de Voxzogo para acondroplasia, utilizando un mecanismo relacionado (análogo del péptido natriurético tipo C) con un perfil de dosificación potencialmente distinto. Dado que Voxzogo representa aproximadamente 29% de los ingresos totales de BioMarin, esta es la amenaza competitiva de producto único más material identificada para la compañía en esta investigación.",
+      "caveat": "Esta investigación no verificó el estatus regulatorio actualizado (fase de desarrollo, fecha estimada de aprobación o lanzamiento) de TransCon CNP de Ascendis Pharma, ni datos comparativos de eficacia o seguridad entre ambas terapias.",
+      "source_name": "BioMarin Pharmaceutical Inc. - Comunicado de resultados del cuarto trimestre y año completo 2025, 23 de febrero de 2026 (contexto de ingresos de Voxzogo); esta investigación no verificó una fuente primaria específica sobre el estatus de TransCon CNP de Ascendis Pharma",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Terapias profilácticas no genéticas para hemofilia A (Hemlibra de Roche, Altuviiio de Sanofi, Alhemo de Novo Nordisk)",
+      "evidence": "Estas terapias, ya establecidas en el mercado y de administración recurrente (no de dosis única), desplazaron la adopción de Roctavian de BioMarin hasta el punto de forzar su retiro voluntario del mercado estadounidense en 2026, según cobertura de Fierce Pharma de la decisión anunciada en el reporte de resultados del cuarto trimestre de 2025 de BioMarin.",
+      "caveat": "Esta investigación no cuantificó la participación de mercado específica de cada una de estas tres terapias competidoras en el tratamiento profiláctico de hemofilia A, más allá de la atribución cualitativa de la cobertura de prensa sobre el fracaso comercial de Roctavian.",
+      "source_name": "Fierce Pharma, 'BioMarin pulls hemophilia gene therapy Roctavian, taking $240M hit after divestiture efforts flounder' (febrero de 2026): https://www.fiercepharma.com/pharma/biomarin-officially-pulls-plug-hemophilia-gene-therapy-roctavian-taking-119m-write-after",
+      "confidence": "alta"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El retiro de Roctavian de BioMarin del mercado estadounidense en 2026, tras un intento fallido de venderlo a un comprador calificado, se suma a una serie de desafíos comerciales bien documentados en toda la categoría de terapia génica de dosis única para hemofilia a nivel de la industria farmacéutica (no exclusivos de BioMarin), vinculados a la resistencia de los pagadores a costos elevados por adelantado y a la incertidumbre sobre la durabilidad del efecto terapéutico a largo plazo.",
+      "what_it_means": "El sector de terapia génica para enfermedades raras enfrenta un reto estructural de modelo comercial: el pago único no encaja fácilmente en sistemas de reembolso diseñados para tratamientos crónicos recurrentes, lo que puede limitar el retorno de la inversión en investigación y desarrollo de nuevas terapias génicas de dosis única en toda la industria, no solo para BioMarin.",
+      "effect_on_company": "BioMarin registró cargos de aproximadamente 240 millones de dólares asociados al retiro de Roctavian del mercado, incluyendo un cargo por obsolescencia de inventario de 119.2 millones de dólares en el cuarto trimestre de 2025; esta investigación no verificó si la compañía mantiene programas de terapia génica en etapas más tempranas de desarrollo tras esta salida del mercado.",
+      "is_prediction": false,
+      "source_name": "Fierce Pharma, 'BioMarin pulls hemophilia gene therapy Roctavian, taking $240M hit after divestiture efforts flounder' (febrero de 2026): https://www.fiercepharma.com/pharma/biomarin-officially-pulls-plug-hemophilia-gene-therapy-roctavian-taking-119m-write-after",
+      "confidence": "alta"
+    },
+    {
+      "change": "Consolidación mediante fusiones y adquisiciones dentro del sector de enfermedades raras: BioMarin completó la adquisición de Inozyme Pharma en 2025 (aproximadamente 270 millones de dólares) y anunció, el 19 de diciembre de 2025, un acuerdo para adquirir Amicus Therapeutics por aproximadamente 4,800 millones de dólares, la transacción más grande en la historia de BioMarin según cobertura de prensa especializada.",
+      "what_it_means": "Las compañías de biotecnología especializadas en enfermedades raras enfrentan presión para ampliar sus portafolios mediante adquisiciones -en lugar de depender exclusivamente de desarrollo interno- dado el alto riesgo y costo de llevar nuevas terapias huérfanas desde investigación hasta comercialización, y dado que una base de ingresos diversificada entre más productos reduce la dependencia de un solo medicamento de alto crecimiento.",
+      "effect_on_company": "De cerrarse la adquisición de Amicus Therapeutics según lo planeado en el segundo trimestre de 2026, BioMarin incrementaría materialmente su apalancamiento (financiando aproximadamente 3,700 millones de dólares de la transacción con deuda no convertible nueva) a cambio de diversificar su portafolio hacia las enfermedades de Fabry y Pompe; esta investigación no verificó si la transacción ya se cerró a la fecha de este análisis.",
+      "is_prediction": false,
+      "source_name": "Bloomberg, 'BioMarin to Buy Amicus in $4.8 Billion Bet on Rare Diseases' (19 de diciembre de 2025): https://www.bloomberg.com/news/articles/2025-12-19/biomarin-to-buy-amicus-in-4-8-billion-bet-on-rare-disease-drugs ; Fierce Pharma, 'BioMarin inks $270M Inozyme buyout, bagging phase 3 prospect in first M&A move of the Sabry era': https://www.fiercebiotech.com/biotech/biomarin-inks-270m-inozyme-buyout-bagging-phase-3-prospect-first-ma-move-sabry-era",
+      "confidence": "alta"
+    },
+    {
+      "change": "Presión de un inversionista activista (Elliott Investment Management) sobre BioMarin desde finales de 2023, que llevó a un acuerdo de cooperación con incorporación de nuevos miembros a la junta directiva y la creación de un comité de revisión, coincidiendo con la transición de CEO de Jean-Jacques Bienaimé a Alexander Hardy.",
+      "what_it_means": "La presencia de inversionistas activistas en compañías biotecnológicas de tamaño mediano-grande como BioMarin refleja un escrutinio creciente sobre la asignación de capital, el enfoque del pipeline de investigación y desarrollo, y potencialmente sobre decisiones estratégicas como fusiones, adquisiciones o desinversión de activos de bajo desempeño comercial (como ocurrió posteriormente con Roctavian).",
+      "effect_on_company": "Esta investigación no verificó el detalle actualizado del acuerdo de cooperación entre BioMarin y Elliott Investment Management a la fecha de este análisis (diciembre de 2026), ni si Elliott mantiene actualmente su posición accionaria original de más de 1,000 millones de dólares reportada en 2023.",
+      "is_prediction": false,
+      "source_name": "Endpoints News, 'Activist investor Elliott buys $1B+ stake in BioMarin as CEO change nears' (noviembre de 2023): https://endpts.com/activist-investor-elliott-buys-1b-stake-in-biomarin-as-ceo-change-nears/ ; BioSpace, 'BioMarin and Elliott Investment Strike Deal, Add New Board Seats': https://www.biospace.com/biomarin-and-elliott-investment-strike-deal-add-new-board-seats",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El estatus de cierre de la adquisición de Amicus Therapeutics (anunciada el 19 de diciembre de 2025, cierre esperado en el segundo trimestre de 2026) y su efecto en la diversificación del portafolio y el apalancamiento de BioMarin.",
+    "El avance clínico y regulatorio de TransCon CNP (navepegritide) de Ascendis Pharma como competidor directo de Voxzogo en acondroplasia, dado que Voxzogo representa aproximadamente 29% de los ingresos totales de BioMarin.",
+    "El desempeño comercial de otras terapias génicas de dosis única para hemofilia (Hemgenix, Beqvez) como referencia de si el reto comercial de Roctavian fue específico de BioMarin o estructural de toda la categoría de terapia génica para trastornos de coagulación.",
+    "El detalle actualizado del acuerdo de cooperación entre BioMarin y el inversionista activista Elliott Investment Management, y cualquier nueva posición o demanda pública de ese inversionista."
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "ticker": "RVTY",
+  "competitors": [
+    {
+      "segment": "Herramientas de ciencias de la vida (reactivos, instrumentos, software para descubrimiento de fármacos e investigación)",
+      "rivals": ["Thermo Fisher Scientific", "Danaher Corporation", "Agilent Technologies", "Bio-Techne"],
+      "note": "El propio Form 10-K de Revvity no nombra competidores específicos: describe genéricamente que la compañía compite con rivales que van 'desde multinacionales de gran tamaño con líneas de productos amplias hasta firmas pequeñas y especializadas'. Los nombres listados aquí (Thermo Fisher Scientific, Danaher, Agilent, Bio-Techne) provienen de conocimiento general de la industria de herramientas de ciencias de la vida, no de una comparación directa divulgada por Revvity ni de cifras de participación de mercado verificadas en esta investigación.",
+      "source_name": "Revvity, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000031791), Item 1 Negocio - Competencia: https://www.sec.gov/Archives/edgar/data/31791/000003179126000012/revv-20251228.htm",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Diagnóstico (instrumentos, reactivos, plataformas de ensayos para hospitales y laboratorios clínicos)",
+      "rivals": ["Roche Diagnostics", "Abbott Laboratories", "Siemens Healthineers"],
+      "note": "De forma similar al segmento de Ciencias de la Vida, Revvity no nombra competidores específicos de Diagnóstico en su Form 10-K. Los nombres listados aquí corresponden a grandes proveedores de diagnóstico in vitro conocidos en la industria (Roche Diagnostics, Abbott, Siemens Healthineers), pero esta investigación no verificó cifras de participación de mercado específicas de Revvity frente a ellos, ni una comparación directa divulgada por la propia compañía.",
+      "source_name": "Revvity, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000031791), Item 1 Negocio - Competencia: https://www.sec.gov/Archives/edgar/data/31791/000003179126000012/revv-20251228.htm",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos totales y por segmento en el año fiscal 2025",
+        "finding": "Revvity reportó ingresos totales de 2,856.1 millones de dólares en el año fiscal 2025 (+4% frente a 2,755.0 millones de dólares en 2024, de los cuales aproximadamente 3% fue crecimiento orgánico y 1% efecto cambiario favorable). El segmento de Diagnóstico aportó 1,425 millones de dólares (+5% reportado, +4% orgánico, frente a 1,356 millones de dólares en 2024), y el segmento de Ciencias de la Vida aportó 1,431 millones de dólares (+2% reportado, +2% orgánico, frente a 1,399 millones de dólares en 2024), según el comunicado de resultados del cuarto trimestre y año completo 2025 de la compañía.",
+        "figure_note": "Ingresos totales de 2,856.1 millones de dólares (+4%, +3% orgánico); Diagnóstico 1,425 millones de dólares (+5%, +4% orgánico); Ciencias de la Vida 1,431 millones de dólares (+2%, +2% orgánico).",
+        "source_document_date": "2026-02-02",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Guía de la compañía para el año fiscal 2026",
+        "finding": "Revvity proyectó ingresos totales de entre 2,960 y 2,990 millones de dólares para el año fiscal 2026, con crecimiento orgánico de ingresos de 2% a 3% y utilidad ajustada por acción de entre 5.35 y 5.45 dólares, según el comunicado de resultados del cuarto trimestre y año completo 2025 de la compañía, presentado el 2 de febrero de 2026.",
+        "figure_note": "Guía de ingresos 2026: 2,960-2,990 millones de dólares; crecimiento orgánico guiado de 2%-3%; utilidad ajustada por acción guiada de 5.35-5.45 dólares.",
+        "source_document_date": "2026-02-02",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "media"
+      },
+      {
+        "label": "Deterioro del margen del segmento de Diagnóstico vinculado parcialmente a cambios de política en China",
+        "finding": "El margen del segmento de Diagnóstico de Revvity cayó 194 puntos básicos en el año fiscal 2025, en parte debido a un cambio en la mezcla de productos relacionado con cambios en la política de pruebas de diagnóstico en China, según el Form 10-K del año fiscal 2025 de la compañía. Esto ocurre en un contexto más amplio de normalización de la demanda en el sector de herramientas de ciencias de la vida tras los niveles elevados de actividad relacionados con la pandemia de COVID-19 en años anteriores, un patrón reportado de forma generalizada por otras compañías del sector (como Thermo Fisher Scientific e Illumina) en 2023-2024, aunque esta investigación no confirmó directamente contra fuentes primarias de esas otras compañías la magnitud comparativa de ese efecto de normalización.",
+        "figure_note": "Margen del segmento de Diagnóstico: -194 puntos básicos en el año fiscal 2025, parcialmente atribuido a cambios de política de pruebas de diagnóstico en China.",
+        "source_document_date": "2026-02-24",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Thermo Fisher Scientific",
+      "evidence": "Thermo Fisher Scientific es considerado por conocimiento general de la industria como el proveedor de herramientas de ciencias de la vida de mayor tamaño a nivel global, con ingresos sustancialmente mayores a los de Revvity (2,856.1 millones de dólares en el año fiscal 2025). Esta investigación no verificó cifras de ingresos de Thermo Fisher directamente contra su propio 10-K ni una comparación de participación de mercado específica entre ambas compañías.",
+      "caveat": "Revvity no nombra a Thermo Fisher como competidor en su propio Form 10-K; esta comparación proviene de conocimiento general de la industria, no de una fuente primaria verificada en esta investigación.",
+      "source_name": null,
+      "confidence": "baja"
+    },
+    {
+      "rival": "Competidores de mayor tamaño en general (no nombrados por la compañía)",
+      "evidence": "El Form 10-K del año fiscal 2025 de Revvity establece textualmente, en su sección de competencia del Item 1, que la compañía espera que la participación de mercado de los competidores de mayor tamaño crezca a través de la consolidación del sector, lo que sugiere que la propia compañía se percibe en una posición de escala relativamente menor frente a algunos rivales.",
+      "caveat": "El 10-K no cuantifica esta expectativa con una cifra de participación de mercado ni identifica a los competidores específicos a los que se refiere.",
+      "source_name": "Revvity, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000031791), Item 1 Negocio - Competencia: https://www.sec.gov/Archives/edgar/data/31791/000003179126000012/revv-20251228.htm",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Transformación completa del portafolio de la compañía entre 2022 y 2023: venta de los negocios Applied, Food y Enterprise Services de PerkinElmer a New Mountain Capital por hasta 2,450 millones de dólares (cierre el 13 de marzo de 2023) y renombramiento del negocio remanente de ciencias de la vida y diagnóstico a Revvity, con cambio de símbolo bursátil de PKI a RVTY el 16 de mayo de 2023.",
+      "what_it_means": "La compañía pasó de ser un conglomerado diversificado con negocios de pruebas aplicadas, alimentos y servicios empresariales, además de ciencias de la vida y diagnóstico, a una compañía enfocada exclusivamente en herramientas de investigación y diagnóstico de salud, un movimiento consistente con una tendencia más amplia en el sector de simplificación de portafolio hacia segmentos de mayor crecimiento y margen.",
+      "effect_on_company": "Los ingresos de la compañía continuadora (Revvity) fueron de 2,856.1 millones de dólares en el año fiscal 2025, frente a 2,755.0 millones de dólares en 2024; esta investigación no comparó estas cifras directamente contra los ingresos consolidados del PerkinElmer anterior a la separación, dado que los negocios vendidos ya no forman parte de las operaciones continuas reportadas.",
+      "is_prediction": false,
+      "source_name": "Revvity, Inc. - Form 8-K presentado ante la SEC el 16 de marzo de 2023 (CIK 0000031791): https://www.sec.gov/Archives/edgar/data/31791/000119312523071549/d475595d8k.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Cambios en la política de pruebas de diagnóstico en China que afectaron la mezcla de productos y contribuyeron a una caída de 194 puntos básicos en el margen del segmento de Diagnóstico de Revvity en el año fiscal 2025, junto con una disminución de efectivo de 96.8 millones de dólares atribuida principalmente al momento de los cobros en China.",
+      "what_it_means": "El mercado chino de diagnóstico está sujeto a cambios regulatorios y de política de reembolso/adquisición de pruebas que pueden alterar de forma material la mezcla de productos vendidos y el margen de las compañías de diagnóstico con exposición relevante a ese mercado.",
+      "effect_on_company": "El margen del segmento de Diagnóstico de Revvity cayó 194 puntos básicos en el año fiscal 2025, parcialmente atribuido a este factor, según el propio Form 10-K de la compañía; el impacto exacto en ingresos no se desglosa en dólares en el documento revisado.",
+      "is_prediction": false,
+      "source_name": "Revvity, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000031791): https://www.sec.gov/Archives/edgar/data/31791/000003179126000012/revv-20251228.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Expansión de colaboraciones de la compañía en secuenciación genómica neonatal e inteligencia artificial aplicada al descubrimiento de fármacos, incluyendo un estudio de secuenciación del genoma neonatal con RTI International (abril de 2024), un acuerdo de secuenciación diagnóstica neonatal con Element Biosciences (enero de 2025), la expansión del trabajo con Genomics England en el Generation Study (marzo de 2025), y una colaboración de descubrimiento de fármacos con inteligencia artificial con Eli Lilly (enero de 2026).",
+      "what_it_means": "El sector de diagnóstico neonatal y de herramientas de ciencias de la vida está incorporando de forma creciente secuenciación genómica de mayor escala y herramientas de inteligencia artificial en flujos de trabajo de investigación y diagnóstico, lo que representa tanto una oportunidad de crecimiento como una posible fuente de disrupción tecnológica si competidores desarrollan capacidades equivalentes o superiores con mayor rapidez.",
+      "effect_on_company": "Esta investigación no cuantificó el efecto en ingresos o márgenes de estas colaboraciones específicas; se presentan como indicadores cualitativos de la dirección estratégica de la compañía en tamizaje neonatal e inteligencia artificial, no como resultados financieros medidos.",
+      "is_prediction": true,
+      "source_name": "Wikipedia, artículo 'Revvity' (consultado diciembre de 2026, citando comunicados de la compañía y cobertura de prensa sobre cada colaboración): https://en.wikipedia.org/wiki/Revvity",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "La magnitud y continuidad del efecto de los cambios de política de pruebas de diagnóstico en China sobre el margen del segmento de Diagnóstico de Revvity en reportes trimestrales futuros.",
+    "Si Revvity cumple su guía de ingresos para el año fiscal 2026 (2,960-2,990 millones de dólares, con 2%-3% de crecimiento orgánico) presentada el 2 de febrero de 2026.",
+    "Nuevos movimientos de consolidación entre competidores de mayor tamaño en el sector de herramientas de ciencias de la vida y diagnóstico, dado que la propia Revvity reconoce en su Form 10-K que espera que la participación de estos competidores crezca.",
+    "El desarrollo de las colaboraciones de secuenciación genómica neonatal y de inteligencia artificial aplicada al descubrimiento de fármacos anunciadas entre 2024 y 2026, y si se traducen en ingresos medibles para la compañía."
+  ]
+}

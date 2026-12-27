@@ -1,0 +1,101 @@
+{
+  "ticker": "BDX",
+  "competitors": [
+    {
+      "segment": "Jeringas, agujas hipodérmicas y dispositivos de acceso vascular",
+      "rivals": ["Medtronic", "B. Braun"],
+      "note": "Según análisis de investigación de mercado de terceros (iData Research), Medtronic compite de cerca con BD en el mercado de jeringas y agujas y tiene un desempeño fuerte en el segmento de catéteres de diálisis, mientras que BD mantiene la mayor participación en el mercado de dispositivos y accesorios de acceso vascular, atribuida a sus negocios de catéteres IV periféricos y de jeringas y agujas. No se verificó en esta investigación una cifra de participación de mercado exacta y consistente entre fuentes.",
+      "source_name": "iData Research, análisis de mercado de dispositivos de acceso vascular e infusión (consultado diciembre de 2026): https://idataresearch.com/?p=79909",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Terapia de infusión (bombas y sets de infusión)",
+      "rivals": ["Baxter", "ICU Medical (sucesora de Hospira)", "B. Braun"],
+      "note": "iData Research identifica a ICU Medical, Baxter y B. Braun como los principales competidores de BD en infusión, describiendo a BD como la competidora líder en el mercado estadounidense de este segmento. Este mismo segmento (sistemas de infusión Alaris de BD) ha sido objeto de múltiples retiros de producto clasificados por la FDA entre 2025 y 2026, lo que representa un riesgo reputacional y de participación de mercado frente a estos rivales.",
+      "source_name": "iData Research, análisis de mercado de dispositivos de infusión (consultado diciembre de 2026): https://idataresearch.com/?p=79909",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Diagnóstico y herramientas de ciencias de la vida (negocio remanente de BD Life Sciences tras la separación de Biosciences and Diagnostic Solutions)",
+      "rivals": ["Thermo Fisher Scientific", "Danaher"],
+      "note": "Tras la separación del negocio de Biosciences and Diagnostic Solutions hacia Waters Corporation (completada el 9 de febrero de 2026), el segmento remanente de BD Life Sciences se centra en manejo de especímenes y continúa compitiendo de forma tangencial con compañías de ciencias de la vida y diagnóstico como Thermo Fisher Scientific y Danaher, aunque el alcance de esta competencia se redujo tras la salida del negocio de citometría de flujo y biociencias hacia Waters. Un reporte de Financial Times de 2025 (citado por MPO Magazine) señaló que BD había conversado con rivales incluyendo Thermo Fisher Scientific y Danaher sobre un posible acuerdo relacionado con su negocio de ciencias de la vida antes de optar finalmente por la combinación con Waters Corporation.",
+      "source_name": "MPO Magazine, perfil corporativo de BD citando cobertura de Financial Times (2025): https://www.mpo-mag.com/top-company-profile/bd/?cyear=2023",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Dispositivos quirúrgicos, de manejo de heridas y urológicos (BD Interventional)",
+      "rivals": ["Medtronic", "Smiths Group", "Cardinal Health"],
+      "note": "El segmento BD Interventional se formó principalmente a partir de la adquisición de C.R. Bard en 2017 y compite en dispositivos quirúrgicos, de manejo de heridas y urológicos/críticos. Un listado de compañías similares de un agregador de datos corporativos (Craft.co) nombra a Smiths Group, B. Braun, Cardinal Health, Baxter y Zimmer Biomet como compañías comparables a BD, aunque esta es una lista de similitud general y no un análisis competitivo directo por segmento.",
+      "source_name": "Craft.co, listado de compañías similares a Becton, Dickinson and Company (consultado diciembre de 2026): https://craft.co/becton-dickinson/competitors",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos y margen operativo récord en el año fiscal 2025",
+        "finding": "BD reportó ingresos totales de aproximadamente 21,800 millones de dólares en el año fiscal 2025 (terminado el 30 de septiembre de 2025), un incremento de 8.2% frente al año anterior (+7.7% a tipo de cambio neutral ajustado, +2.9% orgánico), con EPS GAAP de 5.82 dólares (-0.7% interanual) y EPS diluida ajustada de 14.40 dólares (+9.6% interanual), además de un margen operativo ajustado récord de 25% para el año completo.",
+        "figure_note": "Ingresos de aproximadamente 21,800 millones de dólares (+8.2% reportado, +7.7% FXN ajustado, +2.9% orgánico); EPS GAAP de 5.82 dólares; EPS ajustada diluida de 14.40 dólares; margen operativo ajustado de 25%.",
+        "source_document_date": "2025-11-25",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Contracción de ingresos y guía de utilidad de 'New BD' tras la separación del negocio de Biosciences and Diagnostic Solutions",
+        "finding": "Tras completar la separación de su negocio de Biosciences and Diagnostic Solutions (combinado con Waters Corporation) el 9 de febrero de 2026, BD pasó a reportar bajo una nueva estructura de cinco segmentos ('New BD': Medical Essentials, Connected Care, BioPharma Systems, BD Interventional y BD Life Sciences) a partir del 1 de octubre de 2025, y redujo su guía de EPS ajustada diluida para el año fiscal 2026 completo a un rango de 12.35 a 12.65 dólares, frente a la guía previa de 14.75 a 15.05 dólares. En el primer trimestre del año fiscal 2026, los ingresos de New BD fueron de 5,300 millones de dólares (+1.6% reportado, +0.4% a tipo de cambio neutral, +2.5% a tipo de cambio neutral excluyendo el negocio separado).",
+        "figure_note": "Guía de EPS ajustada diluida del año fiscal 2026 completo de 12.35 a 12.65 dólares (frente a 14.75-15.05 dólares previo); ingresos del primer trimestre del año fiscal 2026 de 5,300 millones de dólares (+1.6% reportado).",
+        "source_document_date": "2026-02-09",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Medtronic",
+      "evidence": "Según análisis de investigación de mercado de terceros (iData Research), Medtronic compite de cerca con BD en el mercado de jeringas y agujas y tiene un desempeño fuerte en el segmento de catéteres de diálisis, mientras que BD mantiene la mayor participación general en el mercado de dispositivos de acceso vascular.",
+      "caveat": "Esta investigación no verificó cifras de participación de mercado exactas y consistentes entre fuentes para BD frente a Medtronic en estos segmentos específicos más allá del análisis cualitativo de iData Research, un agregador de investigación de mercado de terceros.",
+      "source_name": "iData Research, análisis de mercado de dispositivos de acceso vascular (consultado diciembre de 2026): https://idataresearch.com/?p=79909",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Waters Corporation (vía el negocio combinado Waters Advanced Diagnostics)",
+      "evidence": "Tras la separación del negocio de Biosciences and Diagnostic Solutions de BD (completada el 9 de febrero de 2026), ese negocio se combinó con el negocio clínico de Waters Corporation bajo el nombre Waters Advanced Diagnostics, quedando como una compañía competidora separada e independiente de BD en biociencias y diagnóstico, en lugar de como una unidad propia de BD. Según cobertura de S&P Global Market Intelligence, se esperaba que los ingresos de Waters subieran de forma relevante tras la combinación, mientras que los ingresos reportados de BD caerían al excluir el negocio separado.",
+      "caveat": "Esta investigación no pudo acceder directamente al comunicado de prensa primario de BD o Waters sobre la finalización de la transacción (error HTTP 403 al intentar consultar news.bd.com), por lo que los detalles específicos de la transacción (valor exacto, proporción de acciones) se basan en cobertura de prensa financiera corroborante, no en una lectura directa del comunicado oficial.",
+      "source_name": "S&P Global Market Intelligence, 'BD revenue to fall post-spin-off as margins edge higher, Waters sales to jump' (febrero de 2026): https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/02/bd-revenue-to-fall-post-spin-off-as-margins-edge-higher-waters-sales-to-jump",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "BD completó el 9 de febrero de 2026 la separación de su negocio de Biosciences and Diagnostic Solutions (aproximadamente 3,400 millones de dólares en ventas de 2024), combinándolo con Waters Corporation bajo el nombre Waters Advanced Diagnostics, tras anunciar la intención de hacerlo el 5 de febrero de 2025 como resultado de una revisión integral de portafolio iniciada a principios de 2024.",
+      "what_it_means": "El sector de tecnología médica y diagnóstico ha mostrado una tendencia reciente hacia la separación de negocios de diagnóstico y ciencias de la vida de portafolios de dispositivos médicos más amplios, en busca de un enfoque estratégico más específico por parte de cada compañía resultante; BD mismo ya había separado previamente su negocio de diabetes como embecta en 2022.",
+      "effect_on_company": "BD pasó a reportar bajo una nueva estructura de cinco segmentos ('New BD') a partir del 1 de octubre de 2025 y redujo su guía de EPS ajustada diluida para el año fiscal 2026 completo a un rango de 12.35 a 12.65 dólares (frente a 14.75-15.05 dólares previo), reflejando la exclusión del negocio separado de la guía.",
+      "is_prediction": false,
+      "source_name": "BD - Comunicado de resultados del primer trimestre del año fiscal 2026, 9 de febrero de 2026: https://investors.bd.com/news-events/press-releases/detail/936/bd-reports-first-quarter-fiscal-2026-financial-results",
+      "confidence": "alta"
+    },
+    {
+      "change": "Retiros de producto recurrentes de los sistemas de infusión Alaris de BD entre 2025 y 2026, incluyendo un aviso de retiro urgente actualizado el 12 de diciembre de 2025 (problemas de precisión de flujo y bolo, más de 33 millones de unidades en comercio según el registro de la FDA) y un retiro Clase I de sets de infusión (Z-2180-2025) iniciado el 8 de julio de 2025.",
+      "what_it_means": "El sector de dispositivos médicos de infusión enfrenta un escrutinio regulatorio continuo por parte de la FDA sobre la precisión y seguridad de los sistemas de administración de medicamentos, lo que puede derivar en costos de cumplimiento y riesgo reputacional incluso para fabricantes establecidos con participación de mercado líder.",
+      "effect_on_company": "BD mantuvo el proceso de retiro activo según referencias a cartas de cliente con fecha de agosto de 2026, lo que indica que la resolución completa de estos retiros se extendió por varios trimestres; esta investigación no cuantificó el efecto financiero directo de estos eventos sobre los resultados de BD.",
+      "is_prediction": false,
+      "source_name": "U.S. Food and Drug Administration (FDA), registros de retiro de dispositivos médicos Alaris: https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/becton-dickinson-bdcarefusion-303-recalls-alaris-infusion-pumps-due-compatibility-issues-cardinal",
+      "confidence": "alta"
+    },
+    {
+      "change": "Consolidación continua en el sector de ciencias de la vida y diagnóstico, en el que compañías como Thermo Fisher Scientific y Danaher compiten por negocios de biociencias y herramientas de diagnóstico que algunas compañías de dispositivos médicos más amplias (como BD) han optado por separar o combinar con especialistas del sector (como Waters Corporation) en lugar de mantener de forma interna.",
+      "what_it_means": "La separación de BD de su negocio de Biosciences and Diagnostic Solutions hacia Waters sugiere que, al menos en la valoración de la propia dirección de BD, una compañía especializada en ciencias de la vida (Waters) podría gestionar ese negocio con mayor enfoque estratégico que una compañía diversificada de dispositivos médicos, lo que podría reflejar una tendencia sectorial más amplia hacia la especialización de portafolios.",
+      "effect_on_company": "Un reporte de Financial Times de 2025 (citado por MPO Magazine) señaló que BD había conversado con rivales incluyendo Thermo Fisher Scientific y Danaher sobre un posible acuerdo relacionado con su negocio de ciencias de la vida antes de optar finalmente por la combinación con Waters Corporation, lo que sugiere que BD evaluó múltiples alternativas estratégicas antes de decidir la estructura final de la transacción.",
+      "is_prediction": true,
+      "source_name": "MPO Magazine, perfil corporativo de BD citando cobertura de Financial Times (2025): https://www.mpo-mag.com/top-company-profile/bd/?cyear=2023",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "La resolución completa (cierre o terminación) de los retiros de producto abiertos de la FDA relacionados con los sistemas de infusión Alaris de BD, y si surge alguna acción regulatoria adicional durante el año fiscal 2026.",
+    "El cumplimiento de 'New BD' con su guía de ingresos y EPS ajustada para el año fiscal 2026 completo (12.35 a 12.65 dólares por acción) en los reportes trimestrales restantes del año, como indicador de si la reducción de guía reflejó únicamente el cambio de portafolio o también un deterioro operativo adicional.",
+    "El desempeño relativo del negocio combinado Waters Advanced Diagnostics (bajo propiedad de Waters Corporation) frente al negocio remanente de BD Life Sciences de BD, como referencia de si la separación generó el valor esperado para ambas compañías por separado.",
+    "Confirmar directamente contra el comunicado de prensa primario de BD o de Waters Corporation los detalles exactos de la transacción de separación (proporción de acciones, valor de la transacción, uso específico de los recursos), dado que esta investigación no pudo acceder directamente a esas fuentes primarias (error HTTP 403 en news.bd.com) y se basó en cobertura de prensa financiera corroborante."
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "ticker": "GEHC",
+  "competitors": [
+    {
+      "segment": "Equipo de imagenología médica (tomografía computarizada, resonancia magnética, ultrasonido, rayos X)",
+      "rivals": ["Siemens Healthineers", "Philips Healthcare", "United Imaging", "Mindray", "Canon Medical"],
+      "note": "El propio Form 10-K del año fiscal 2025 de GE HealthCare nombra textualmente a Siemens Healthineers, Philips Healthcare, United Imaging, Mindray y Canon como competidores en equipo de imagenología, señalando que la competencia se centra principalmente en costo-efectividad, precio, servicio, desempeño del producto e innovación tecnológica. United Imaging y Mindray, ambas con sede en China, son particularmente relevantes dado que las políticas de localización y adquisición basada en volumen del gobierno chino favorecen a fabricantes domésticos. No se verificó en esta investigación una cifra de participación de mercado exacta y consistente entre fuentes para ninguna de estas compañías frente a GE HealthCare.",
+      "source_name": "GE HealthCare Technologies Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001932393), Item 1 (Negocio): https://www.sec.gov/Archives/edgar/data/1932393/000193239326000007/gehc-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Diagnóstico farmacéutico (medios de contraste y agentes radiofarmacéuticos de imagenología)",
+      "rivals": ["Bayer", "Bracco", "Guerbet", "Curium"],
+      "note": "En el segmento de Pharmaceutical Diagnostics (PDx), GE HealthCare compite con Bayer, Bracco, Guerbet y Curium, según su propio Form 10-K. Este es un negocio que opera bajo regulación estrictamente farmacéutica (a diferencia del equipo de imagenología tradicional), con requisitos de cadena de suministro y farmacovigilancia propios de medicamentos. No se verificó en esta investigación una cifra de participación de mercado específica para GE HealthCare frente a estos competidores en PDx.",
+      "source_name": "GE HealthCare Technologies Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001932393), Item 1 (Negocio): https://www.sec.gov/Archives/edgar/data/1932393/000193239326000007/gehc-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Servicio y mantenimiento sobre la base instalada de equipo médico",
+      "rivals": ["Organizaciones de servicio independientes (ISOs)"],
+      "note": "Más allá de los fabricantes de equipo original, GE HealthCare identifica explícitamente a las organizaciones de servicio independientes (ISOs) como un competidor creciente específicamente para su negocio de servicio y mantenimiento sobre la base instalada, advirtiendo que las leyes de 'derecho a reparación' (right-to-repair) podrían fortalecer la capacidad de las ISOs de competir por estos contratos, lo que amenaza directamente uno de los componentes de ingreso recurrente más defendibles del negocio de GE HealthCare.",
+      "source_name": "GE HealthCare Technologies Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001932393), Item 1A (Factores de Riesgo): https://www.sec.gov/Archives/edgar/data/1932393/000193239326000007/gehc-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos en el año fiscal 2025, con avance en todos los segmentos",
+        "finding": "GE HealthCare reportó ingresos totales de 20,625 millones de dólares en el año fiscal 2025, un incremento de 4.8% frente a 2024 (crecimiento orgánico de 3.5%), con ingresos por segmento de 9,245 millones de dólares en Imaging, 5,354 millones de dólares en Advanced Visualization Solutions (AVS), 3,086 millones de dólares en Patient Care Solutions (PCS) y 2,900 millones de dólares en Pharmaceutical Diagnostics (PDx), según el comunicado de resultados del cuarto trimestre y año completo 2025 presentado como anexo a un Form 8-K ante la SEC.",
+        "figure_note": "Ingresos totales de 20,625 millones de dólares (+4.8% reportado, +3.5% orgánico); Imaging 9,245 millones de dólares, AVS 5,354 millones de dólares, PCS 3,086 millones de dólares, PDx 2,900 millones de dólares.",
+        "source_document_date": "2026-02-04",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Compresión del margen de Adjusted EBIT por el impacto de aranceles en 2025",
+        "finding": "A pesar del crecimiento de ingresos, el margen de Adjusted EBIT de GE HealthCare cayó de 16.3% en 2024 a 15.3% en 2025 (-100 puntos base), con la propia compañía atribuyendo esta caída principalmente a un impacto estimado de aproximadamente 265 millones de dólares por aranceles sobre el Adjusted EBIT del año completo 2025, y señalando que sus acciones de mitigación no compensarían completamente ese costo adicional.",
+        "figure_note": "Margen de Adjusted EBIT de 15.3% (2025) frente a 16.3% (2024); impacto estimado de aranceles de aproximadamente 265 millones de dólares sobre el Adjusted EBIT del año completo 2025.",
+        "source_document_date": "2026-02-04",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Siemens Healthineers",
+      "evidence": "Siemens Healthineers es, junto con Philips Healthcare, uno de los competidores de escala global más comparable a GE HealthCare en equipo de imagenología médica (CT, MRI, ultrasonido), nombrado explícitamente en el Form 10-K de GE HealthCare como competidor directo en ese segmento.",
+      "caveat": "No se verificó en esta investigación una cifra de participación de mercado exacta y consistente entre fuentes para GE HealthCare frente a Siemens Healthineers en ningún segmento o geografía específica en 2025-2026; tampoco se comparó directamente el crecimiento orgánico de ingresos de ambas compañías en el mismo periodo.",
+      "source_name": "GE HealthCare Technologies Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001932393), Item 1 (Negocio): https://www.sec.gov/Archives/edgar/data/1932393/000193239326000007/gehc-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "rival": "United Imaging y Mindray (fabricantes con sede en China)",
+      "evidence": "United Imaging y Mindray representan un riesgo competitivo de naturaleza distinta a Siemens Healthineers o Philips: ambas son fabricantes domésticos chinos que se benefician directamente de las políticas de localización de producción y de adquisición basada en volumen (volume-based procurement) que el gobierno chino aplica a equipo médico, lo que las posiciona favorablemente frente a fabricantes extranjeros como GE HealthCare específicamente dentro de China. El propio Form 10-K de GE HealthCare advierte que la compañía 'podría perder participación de mercado' si no logra localizar adecuadamente sus productos u operaciones en ese país.",
+      "caveat": "No se verificó en esta investigación una cifra cuantitativa del efecto real de estas políticas sobre los ingresos de GE HealthCare en China hasta la fecha, ni el porcentaje de ingresos totales de la compañía generado en ese país.",
+      "source_name": "GE HealthCare Technologies Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001932393), Item 1A (Factores de Riesgo): https://www.sec.gov/Archives/edgar/data/1932393/000193239326000007/gehc-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "China ha implementado y continúa reforzando requisitos de localización de producción y procesos de adquisición basada en volumen (volume-based procurement) para equipo médico destinado a hospitales públicos, en un esfuerzo gubernamental por contener costos de salud.",
+      "what_it_means": "Los fabricantes extranjeros de equipo médico, incluido GE HealthCare, enfrentan presión de precio y de acceso a mercado en China, mientras que fabricantes domésticos como United Imaging y Mindray se benefician de estas políticas, lo que puede acelerar una pérdida relativa de participación de mercado para compañías no chinas en ese país si no logran adaptar su cadena de producción localmente.",
+      "effect_on_company": "El propio Form 10-K de GE HealthCare reconoce este riesgo explícitamente y advierte que la compañía 'podría perder participación de mercado' en China si no logra localizar productos u operaciones adecuadamente; no se cuantificó en esta investigación el efecto medible de estas políticas sobre los ingresos reportados de GE HealthCare en China hasta la fecha.",
+      "is_prediction": false,
+      "source_name": "GE HealthCare Technologies Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001932393), Item 1A (Factores de Riesgo): https://www.sec.gov/Archives/edgar/data/1932393/000193239326000007/gehc-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Un cambio en la política comercial y arancelaria de Estados Unidos durante 2025 afectó materialmente la rentabilidad de fabricantes de tecnología médica con cadenas de suministro globales, incluido GE HealthCare.",
+      "what_it_means": "El sector de tecnología médica, que depende de componentes y manufactura distribuidos globalmente, enfrenta un entorno de costos más volátil e impredecible vinculado a decisiones de política comercial, obligando a las compañías a invertir en acciones de mitigación (reubicación de producción, ajustes de precio) que no necesariamente compensan el costo adicional por completo.",
+      "effect_on_company": "GE HealthCare declaró textualmente en su Form 10-K que 'los aranceles impactaron materialmente nuestra rentabilidad y flujos de efectivo en 2025', con un impacto estimado de aproximadamente 265 millones de dólares sobre el Adjusted EBIT del año completo 2025, contribuyendo a una caída de 100 puntos base en el margen de Adjusted EBIT (de 16.3% a 15.3%) pese al crecimiento de ingresos.",
+      "is_prediction": false,
+      "source_name": "GE HealthCare Technologies Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001932393), Item 1A (Factores de Riesgo): https://www.sec.gov/Archives/edgar/data/1932393/000193239326000007/gehc-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "El sector de tecnología médica avanza hacia soluciones de imagenología empresarial basadas en la nube y habilitadas por inteligencia artificial, además de una expansión hacia entornos de cuidado ambulatorio (outpatient) fuera del hospital tradicional.",
+      "what_it_means": "Los fabricantes de equipo médico buscan capturar nuevas fuentes de ingreso recurrente de software y servicios digitales, más allá de la venta de hardware de capital, y extender su alcance hacia centros de atención ambulatoria, un segmento de crecimiento que la industria describe como significativo pero que aún no está maduro a la misma escala que el mercado hospitalario tradicional.",
+      "effect_on_company": "GE HealthCare completó en marzo de 2026 la adquisición de Intelerad (2,300 millones de dólares) específicamente para construir una oferta de imagenología en la nube habilitada por inteligencia artificial y para expandirse hacia el cuidado ambulatorio, un mercado que la propia compañía describe como una oportunidad superior a 2,000 millones de dólares a nivel mundial; el éxito de esta apuesta estratégica no se puede evaluar todavía dado lo reciente del cierre del trato.",
+      "is_prediction": true,
+      "source_name": "GE HealthCare - comunicado de prensa 'GE HealthCare Completes Intelerad Acquisition' (18 de marzo de 2026): https://www.gehealthcare.com/en/about/newsroom/press-releases/ge-healthcare-completes-intelerad-acquisition-accelerating-shift-to-cloud-first-enterprise-solutions-to-deliver-precision-care",
+      "confidence": "media"
+    },
+    {
+      "change": "Las leyes de 'derecho a reparación' (right-to-repair) continúan avanzando en distintas jurisdicciones, lo que podría fortalecer la capacidad legal y técnica de las organizaciones de servicio independientes (ISOs) de dar mantenimiento a equipo médico de capital sin depender del fabricante original.",
+      "what_it_means": "Si estas leyes se expanden, los fabricantes de equipo médico de capital -incluido GE HealthCare- podrían perder parte del control exclusivo sobre los contratos de servicio y mantenimiento de su base instalada, un componente de ingreso recurrente que hoy depende en parte de la dificultad práctica de que terceros den servicio al equipo sin el respaldo del fabricante original.",
+      "effect_on_company": "El propio Form 10-K de GE HealthCare reconoce explícitamente que las leyes de derecho a reparación 'podrían fortalecer aún más la capacidad de las ISOs' de competir por contratos de servicio sobre su base instalada; no se cuantificó en esta investigación el efecto medible de estas leyes sobre los ingresos de servicio de GE HealthCare hasta la fecha.",
+      "is_prediction": true,
+      "source_name": "GE HealthCare Technologies Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001932393), Item 1A (Factores de Riesgo): https://www.sec.gov/Archives/edgar/data/1932393/000193239326000007/gehc-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "La evolución de los ingresos y la participación de mercado de GE HealthCare en China frente a United Imaging y Mindray, dado el entorno de localización y adquisición basada en volumen reforzado por el gobierno chino.",
+    "El efecto medible de la política arancelaria de Estados Unidos sobre el margen de Adjusted EBIT de GE HealthCare en cada reporte trimestral de 2026, frente a la guía original de 15.8%-16.1% dada en febrero de 2026 y su posible revisión posterior.",
+    "El avance de las leyes de derecho a reparación en distintas jurisdicciones y su efecto medible, si lo hay, en la capacidad de las ISOs de captar contratos de servicio sobre la base instalada de GE HealthCare.",
+    "El desempeño real de Intelerad dentro del segmento Imaging tras su integración, frente a la proyección de ingresos (~270 millones de dólares) y margen de EBITDA ajustado (superior a 30%) comunicada por la compañía al cierre de la adquisición en marzo de 2026."
+  ]
+}

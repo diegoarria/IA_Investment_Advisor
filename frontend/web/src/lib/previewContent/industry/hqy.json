@@ -1,0 +1,94 @@
+{
+  "ticker": "HQY",
+  "competitors": [
+    {
+      "segment": "Custodia y administración de cuentas de ahorro para la salud (HSA)",
+      "rivals": ["Fidelity Investments", "Optum Bank", "Webster Bank"],
+      "note": "El propio Form 10-K de HealthEquity identifica explícitamente a Fidelity Investments -una gestora de fondos de inversión con fuerte reconocimiento de marca de cara al consumidor- y a custodios bancarios tradicionales como Optum Bank (filial de UnitedHealth Group) y Webster Bank como competidores directos en la custodia y administración de HSA. El 10-K también señala que algunos competidores ofrecen HSA con comisiones reducidas o sin comisión, lo que les ha permitido ganar participación de mercado en ciertos segmentos.",
+      "source_name": "HealthEquity, Inc. - Form 10-K, año fiscal 2026, presentado ante la SEC (CIK 0001428336): https://www.sec.gov/Archives/edgar/data/1428336/000142833626000010/hqy-20260131.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Administración de otras cuentas de beneficios dirigidas por el consumidor (FSA, HRA, COBRA)",
+      "rivals": ["WEX Inc.", "Alight Solutions"],
+      "note": "Más allá de la custodia de HSA, HealthEquity compite por contratos de administración de cuentas de gastos flexibles (FSA), cuentas de reembolso de salud (HRA) y administración de continuación de cobertura COBRA con otros administradores de beneficios de terceros (third-party administrators). Esta investigación no verificó de forma independiente, directamente contra el 10-K de HealthEquity, si WEX Inc. y Alight Solutions son nombrados explícitamente como competidores en ese segmento específico; se incluyen aquí como competidores ampliamente reconocidos en la industria de administración de beneficios dirigidos por el consumidor, con confianza baja al no haberse confirmado contra una fuente primaria de HealthEquity.",
+      "source_name": "No verificado directamente contra una presentación regulatoria de HealthEquity; inferencia basada en conocimiento general de la industria de administración de beneficios dirigidos por el consumidor, pendiente de confirmación contra el Form 10-K de la compañía",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Distribución mayorista a través de planes de salud, corredores y asesores de beneficios",
+      "rivals": ["Otros administradores de HSA/CDB que compiten por los mismos Network Partners"],
+      "note": "HealthEquity depende de una red de más de 200 'Network Partners' (planes de salud, corredores y asesores de beneficios) como canal principal para llegar a empleadores. Estos mismos socios de distribución pueden, en teoría, ofrecer o recomendar las soluciones de HSA/CDB de administradores competidores a sus clientes empleadores, lo que convierte la relación con esos canales en un campo de competencia indirecta además de la competencia directa por el miembro final.",
+      "source_name": "Materiales públicos de HealthEquity para corredores y asesores de beneficios (materiales de la propia compañía, no una presentación regulatoria): https://healthequity.com/benefits-advisors ; https://healthequity.com/brokers/",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de cuentas HSA, activos de HSA e ingresos totales en el año fiscal 2026",
+        "finding": "HealthEquity administraba 10.6 millones de HSA con 36,500 millones de dólares en activos de HSA al 31 de enero de 2026, además de 7.2 millones de cuentas CDB complementarias. Los ingresos totales del año fiscal 2026 (terminado el 31 de enero de 2026) fueron de 1,310 millones de dólares, un incremento de 9% frente a 1,200 millones de dólares en el año fiscal 2025, y la utilidad neta fue de 215.2 millones de dólares frente a 96.7 millones de dólares el año anterior.",
+        "figure_note": "10.6 millones de HSA y 36,500 millones de dólares en activos de HSA al cierre del año fiscal 2026; ingresos de 1,310 millones de dólares (+9%); utilidad neta de 215.2 millones de dólares (frente a 96.7 millones de dólares en el año fiscal 2025).",
+        "source_document_date": "2026-03-17",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento acelerado de los ingresos custodiales ligado al entorno de tasas de interés",
+        "finding": "Los ingresos custodiales de HealthEquity -generados por el efectivo de HSA colocado con bancos socios- crecieron 41% en el año fiscal 2025, hasta 545.4 millones de dólares, impulsados principalmente por un mayor rendimiento anualizado promedio sobre ese efectivo y por un mayor saldo diario promedio. Para el tercer trimestre del año fiscal 2027 (terminado el 31 de octubre de 2026), los ingresos custodiales fueron de 178.0 millones de dólares, frente a 159.1 millones de dólares en el mismo trimestre del año fiscal 2026 (+12%), lo que indica que el crecimiento custodial, aunque continúa, se ha moderado en el margen frente al salto de 41% observado en el año fiscal 2025.",
+        "figure_note": "Ingresos custodiales de 545.4 millones de dólares en el año fiscal 2025 (+41% interanual); 178.0 millones de dólares en el tercer trimestre del año fiscal 2027 frente a 159.1 millones de dólares en el mismo trimestre del año fiscal 2026 (+12%).",
+        "source_document_date": "2026-12-09",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Fidelity Investments",
+      "evidence": "Fidelity Investments compite en la custodia de HSA aprovechando un reconocimiento de marca financiera muy superior al de HealthEquity entre el público general, al ser una de las gestoras de fondos de inversión e intermediarias financieras más conocidas de Estados Unidos. El propio 10-K de HealthEquity nombra a Fidelity como competidor directo en este segmento.",
+      "caveat": "Esta investigación no verificó una cifra de participación de mercado exacta de Fidelity en el segmento específico de custodia de HSA frente a HealthEquity; Fidelity opera en un conjunto de negocios financieros mucho más amplio que el de HealthEquity, por lo que no existe una comparación financiera directa de ingresos o utilidad entre ambas entidades en este segmento específico.",
+      "source_name": "HealthEquity, Inc. - Form 10-K, año fiscal 2026, presentado ante la SEC (CIK 0001428336): https://www.sec.gov/Archives/edgar/data/1428336/000142833626000010/hqy-20260131.htm",
+      "confidence": "media"
+    },
+    {
+      "rival": "Optum Bank",
+      "evidence": "Optum Bank, filial de UnitedHealth Group, compite en la custodia de HSA con la ventaja de pertenecer a un grupo que también opera uno de los mayores administradores de beneficios de salud y aseguradoras del país (UnitedHealthcare), lo que le permite potencialmente ofrecer HSA de forma integrada a empleadores que ya son clientes de seguros de salud de UnitedHealth. El propio 10-K de HealthEquity nombra a Optum Bank como competidor directo.",
+      "caveat": "Esta investigación no verificó una cifra de participación de mercado exacta de Optum Bank en custodia de HSA frente a HealthEquity, ni el grado real en que UnitedHealth Group aprovecha la venta cruzada entre sus seguros de salud y Optum Bank para HSA.",
+      "source_name": "HealthEquity, Inc. - Form 10-K, año fiscal 2026, presentado ante la SEC (CIK 0001428336): https://www.sec.gov/Archives/edgar/data/1428336/000142833626000010/hqy-20260131.htm",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Crecimiento sostenido de los activos de HSA a nivel de toda la industria estadounidense, impulsado por la adopción creciente de planes de salud con deducible alto (high-deductible health plans, HDHP) por parte de empleadores, que son el requisito legal para que un empleado sea elegible para una HSA.",
+      "what_it_means": "A medida que más empleadores migran a planes HDHP para controlar costos de seguro de salud, crece la base total de empleados elegibles para abrir una HSA, ampliando el mercado direccionable total para administradores como HealthEquity, Fidelity y los custodios bancarios competidores.",
+      "effect_on_company": "HealthEquity ha crecido su número de HSA de 8.7 millones (enero de 2024) a 10.6 millones (enero de 2026) y sus activos de HSA de 23,200 millones de dólares (septiembre de 2023, al anunciarse la adquisición de BenefitWallet) a 36,500 millones de dólares (enero de 2026), un crecimiento que combina adopción orgánica de HDHP y adquisiciones de carteras de competidores (BenefitWallet, Further).",
+      "is_prediction": false,
+      "source_name": "Comunicado de resultados del cuarto trimestre y año completo del año fiscal 2026 de HealthEquity (17 de marzo de 2026): https://www.sec.gov/Archives/edgar/data/1428336/000142833626000009/hqyq4fy26earningsrelease.htm ; cobertura de Willkie sobre la adquisición de BenefitWallet (septiembre de 2023): https://www.willkie.com/news/2023/09/willkie-advises-healthequity-in-acquisition-of-benefitwallet-hsa-portfolio",
+      "confidence": "alta"
+    },
+    {
+      "change": "Transición continua de una parte creciente de los contratos de efectivo de HSA ('HSA cash') hacia acuerdos de 'Enhanced Rates' con instituciones bancarias socias, según describe la propia HealthEquity en sus presentaciones más recientes.",
+      "what_it_means": "Estos acuerdos de tasa mejorada podrían permitir a HealthEquity sostener o aumentar el rendimiento anualizado promedio que obtiene sobre el efectivo de HSA incluso si las tasas de interés de referencia de la Reserva Federal bajan, lo que reduciría -aunque no eliminaría- la sensibilidad de los ingresos custodiales de la compañía a recortes de tasas.",
+      "effect_on_company": "HealthEquity señala en su Form 10-Q del tercer trimestre del año fiscal 2027 que espera que su rendimiento anualizado promedio sobre el efectivo de HSA siga aumentando durante ese año fiscal a medida que los acuerdos existentes transiten hacia contratos de Enhanced Rates, asumiendo que el entorno de tasas actual continúe; esta es una expectativa prospectiva de la propia compañía, no un resultado ya materializado y medido en su totalidad.",
+      "is_prediction": true,
+      "source_name": "HealthEquity, Inc. - Form 10-Q, tercer trimestre del año fiscal 2027, terminado el 31 de octubre de 2026, presentado ante la SEC: https://www.sec.gov/Archives/edgar/data/0001428336/000142833626000049/hqy-20261031.htm",
+      "confidence": "media"
+    },
+    {
+      "change": "Transición de liderazgo ejecutivo en HealthEquity: Scott Cutler asumió como presidente y CEO el 6 de enero de 2025, sucediendo a Jon Kessler, quien lideró la compañía desde 2014.",
+      "what_it_means": "Un cambio de CEO en una empresa de la escala de HealthEquity puede introducir ajustes en la estrategia de asignación de capital, en el ritmo de adquisiciones, o en las prioridades tecnológicas y comerciales de la compañía, aunque el periodo transcurrido desde el cambio (poco más de un año fiscal completo al momento de esta ficha) es todavía relativamente corto para evaluar un patrón de decisiones claramente distinto al de la gestión anterior.",
+      "effect_on_company": "En el primer año fiscal completo bajo Cutler (año fiscal 2026), HealthEquity reportó un crecimiento de ingresos de 9% y más que duplicó su utilidad neta frente al año fiscal 2025, aunque esta investigación no establece una relación causal directa entre el cambio de liderazgo y esa mejora, dado que factores estructurales como el entorno de tasas de interés también contribuyeron de forma sustancial al crecimiento de los ingresos custodiales.",
+      "is_prediction": false,
+      "source_name": "HealthEquity, Inc. - Form 8-K presentado ante la SEC el 12 de noviembre de 2024 (CIK 0001428336): https://www.sec.gov/Archives/edgar/data/1428336/000142833624000104/hqy-20241111.htm ; comunicado de resultados del cuarto trimestre y año completo del año fiscal 2026 (17 de marzo de 2026)",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El avance o estancamiento de propuestas legislativas en el Congreso de Estados Unidos relacionadas con la expansión o restricción del tratamiento fiscal de las HSA, y su efecto potencial en la elegibilidad y adopción de HSA a nivel nacional.",
+    "El efecto medible, trimestre a trimestre, de la migración de contratos de HSA cash hacia acuerdos de 'Enhanced Rates' sobre el rendimiento anualizado promedio reportado por HealthEquity, especialmente en un escenario de posibles recortes de tasas de interés por parte de la Reserva Federal.",
+    "Cualquier nueva adquisición de carteras de HSA de competidores por parte de HealthEquity bajo el liderazgo de Scott Cutler, y el ritmo de integración de adquisiciones previas (BenefitWallet, Further).",
+    "La evolución de la estrategia de precios de competidores como Fidelity Investments, Optum Bank y Webster Bank (comisiones reducidas o sin comisión) y su efecto en la participación de mercado relativa de HealthEquity."
+  ]
+}

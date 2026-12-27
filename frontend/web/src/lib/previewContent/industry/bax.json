@@ -1,0 +1,103 @@
+{
+  "ticker": "BAX",
+  "competitors": [
+    {
+      "segment": "Terapia de infusión intravenosa (bombas, sets de administración, soluciones IV)",
+      "rivals": ["B. Braun", "Becton Dickinson (BD)", "ICU Medical"],
+      "note": "B. Braun, Becton Dickinson e ICU Medical son considerados los competidores más directos de Baxter en bombas de infusión, equipos de administración y soluciones IV. Según un análisis de iData Research de 2021 citado por fuentes de investigación de mercado, estos tres actores junto con Baxter representaban en conjunto más de 50% de las ventas de la industria de terapia IV a nivel global. En 2025, Otsuka Pharmaceutical adquirió una participación mayoritaria en el negocio combinado de soluciones IV de ICU Medical, un movimiento de consolidación relevante en el sector.",
+      "source_name": "iData Research, análisis de la industria de terapia IV citado por fuentes de investigación de mercado secundarias (consultado diciembre de 2026): https://idataresearch.com/?p=79909",
+      "confidence": "media"
+    },
+    {
+      "segment": "Equipo de cuidado conectado (camas hospitalarias inteligentes, monitoreo de pacientes)",
+      "rivals": ["Hillrom (adquirida por Baxter en 2021)", "Stryker", "GE HealthCare", "Philips"],
+      "note": "Baxter compite en camas hospitalarias inteligentes y sistemas de monitoreo de pacientes con fabricantes de equipo hospitalario de mayor escala como Stryker, GE HealthCare y Philips. Baxter adquirió Hillrom en 2021 para fortalecer su posición en este segmento (conocido ahora como Healthcare Systems & Technologies), pero esta investigación no verificó una cifra de participación de mercado específica para Baxter frente a estos competidores en 2025-2026.",
+      "source_name": "No se identificó una fuente primaria específica para esta comparación de participación de mercado en esta investigación; la existencia del segmento Healthcare Systems & Technologies y la adquisición de Hillrom están confirmadas en el Form 10-K del año fiscal 2025 de Baxter, presentado ante la SEC (CIK 0000010456): https://www.sec.gov/Archives/edgar/data/10456/000162828026007733/bax-20251231.htm",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Farmacéuticos inyectables especializados y anestésicos inhalados",
+      "rivals": ["Fresenius Kabi", "Pfizer Hospital (inyectables genéricos)"],
+      "note": "El segmento Pharmaceuticals de Baxter (farmacéuticos inyectables especializados, anestésicos inhalados y servicios de compuesto de medicamentos) compite con otros fabricantes de inyectables hospitalarios genéricos y de marca, como Fresenius Kabi. Esta investigación no verificó cifras de participación de mercado específicas para este segmento.",
+      "source_name": "No se identificó una fuente primaria específica para esta comparación en esta investigación; el contenido del segmento Pharmaceuticals está confirmado en el Form 10-K del año fiscal 2025 de Baxter, presentado ante la SEC (CIK 0000010456): https://www.sec.gov/Archives/edgar/data/10456/000162828026007733/bax-20251231.htm",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Ventas de operaciones continuas y pérdida neta en el año fiscal 2025 tras la venta de Kidney Care",
+        "finding": "Las ventas netas de operaciones continuas de Baxter (excluyendo Kidney Care/Vantive, reportado como operación discontinuada tras su venta a Carlyle Group el 31 de enero de 2025) fueron de aproximadamente 11,244 millones de dólares en el año fiscal 2025, un incremento de aproximadamente 5.7% frente a 2024 en base reportada, según datos de una fuente de terceros derivada de los estados financieros públicos de Baxter. Pese a este crecimiento de ingresos, Baxter reportó una pérdida neta GAAP de aproximadamente 957 millones de dólares en 2025 (frente a una pérdida neta de aproximadamente 649 millones de dólares en 2024), explicada en parte por un cargo de deterioro de plusvalía de 485 millones de dólares relacionado con la unidad de reporte Front Line Care y una provisión de valuación de 330 millones de dólares sobre activos fiscales diferidos en Estados Unidos, ambos reconocidos en el cuarto trimestre de 2025.",
+        "figure_note": "Ventas de operaciones continuas de aproximadamente 11,244 millones de dólares en 2025 (+5.7% frente a 2024); pérdida neta GAAP de aproximadamente 957 millones de dólares en 2025 frente a aproximadamente 649 millones de dólares en 2024.",
+        "source_document_date": "2026-02-11",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "media"
+      },
+      {
+        "label": "Guía de crecimiento de ventas para el año fiscal 2026",
+        "finding": "Junto con sus resultados del cuarto trimestre de 2025, Baxter guio un crecimiento de ventas reportadas de operaciones continuas de entre 0% (plano) y 1% para el año fiscal 2026, un ritmo notablemente más moderado que el crecimiento de 5.7% reportado en 2025, en un contexto de recuperación post-divestitura y de posibles efectos residuales de los problemas de calidad de sus plataformas de bombas de infusión.",
+        "figure_note": "Guía de crecimiento de ventas reportadas de operaciones continuas: 0% a 1% para el año fiscal 2026.",
+        "source_document_date": "2026-02-11",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "B. Braun y Becton Dickinson (BD)",
+      "evidence": "B. Braun y BD son descritos por fuentes de investigación de mercado como los actores con mayor participación de mercado en la industria global de terapia IV junto con Baxter, con BD descrito en algunas fuentes como el líder de participación de mercado en esa industria. Ambas compañías, junto con ICU Medical, representaban en conjunto más de 50% de las ventas de la industria según un análisis de iData Research de 2021.",
+      "caveat": "Esta cifra de participación de mercado proviene de un análisis de 2021 citado por fuentes secundarias de investigación de mercado, no actualizada ni confirmada de forma independiente contra fuentes primarias en esta investigación; no se dispone de una comparación directa y verificada de participación de mercado entre Baxter y estos competidores para 2025-2026.",
+      "source_name": "iData Research, análisis de la industria de terapia IV citado por Mordor Intelligence, 'IV Bags Companies: Leaders, Top & Emerging Players and Strategic Moves' (consultado diciembre de 2026): https://www.mordorintelligence.com/industry-reports/iv-bags-market/companies",
+      "confidence": "media"
+    },
+    {
+      "rival": "Carlyle Group (como propietario de Vantive, el negocio de Kidney Care divestido)",
+      "evidence": "Tras la venta del negocio de Kidney Care de Baxter a Carlyle Group en enero de 2025, Vantive opera como una entidad independiente especializada en diálisis peritoneal y hemodiálisis, respaldada por capital privado. Esta separación significa que Baxter ya no compite directamente en el segmento de cuidado renal, un cambio estructural relevante frente a su posicionamiento histórico en ese mercado.",
+      "caveat": "No se verificó en esta investigación si existe algún acuerdo comercial residual, de suministro o de transición entre Baxter y Vantive tras la separación, ni el desempeño financiero de Vantive como entidad independiente bajo Carlyle.",
+      "source_name": "Baxter International Inc., comunicado de prensa sobre el acuerdo definitivo de venta a Carlyle, 14 de agosto de 2024: https://investor.baxter.com/investors/events-and-news/news/press-release-details/2024/Baxter-Announces-Definitive-Agreement-to-Divest-Its-Vantive-Kidney-Care-Segment-to-Carlyle-for-3.8-Billion/default.aspx",
+      "confidence": "alta"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Baxter completó la venta de su negocio de Kidney Care (diálisis peritoneal y hemodiálisis) a Carlyle Group por 3,800 millones de dólares, cerrada el 31 de enero de 2025, separando ese negocio bajo el nombre Vantive y reorganizando sus operaciones continuas en tres segmentos: Medical Products & Therapies, Healthcare Systems & Technologies y Pharmaceuticals.",
+      "what_it_means": "El sector de dispositivos médicos y cuidado hospitalario ha visto una tendencia de compañías diversificadas que se desprenden de negocios específicos para enfocar capital y atención de gestión en un portafolio más concentrado, en parte como respuesta a presiones de apalancamiento financiero tras adquisiciones previas (en el caso de Baxter, la adquisición de Hillrom en 2021 había incrementado significativamente su deuda).",
+      "effect_on_company": "Baxter destinó sustancialmente todos los ingresos netos después de impuestos de la venta (aproximadamente 3,300 millones de dólares) al pago de deuda, reduciendo su deuda total de aproximadamente 13,449 millones de dólares (2024) a aproximadamente 9,780 millones de dólares (2025), pero también eliminó una fuente de ingresos diversificada (cuidado renal) de su negocio continuo.",
+      "is_prediction": false,
+      "source_name": "Baxter International Inc., comunicado de prensa sobre el acuerdo definitivo de venta a Carlyle, 14 de agosto de 2024: https://investor.baxter.com/investors/events-and-news/news/press-release-details/2024/Baxter-Announces-Definitive-Agreement-to-Divest-Its-Vantive-Kidney-Care-Segment-to-Carlyle-for-3.8-Billion/default.aspx ; Baxter International Inc. - Form 10-K año fiscal 2025, SEC EDGAR",
+      "confidence": "alta"
+    },
+    {
+      "change": "Transición de liderazgo ejecutivo en Baxter: José Almeida se retiró de los cargos de presidente de la junta, presidente ejecutivo y CEO en febrero de 2025, y Andrew Hider -previamente CEO de la compañía de automatización industrial ATS Corporation- se incorporó como nuevo presidente y CEO hacia finales de agosto de 2025, tras un periodo de liderazgo interino de Brent Shafer.",
+      "what_it_means": "El sector de dispositivos médicos ha visto varias transiciones de liderazgo en compañías que atraviesan procesos de reestructuración de portafolio, con juntas directivas buscando ejecutivos con experiencia en eficiencia operativa y manufactura (el perfil de Hider en automatización industrial) tras periodos de desinversión y simplificación de portafolio.",
+      "effect_on_company": "Bajo el liderazgo de Hider, Baxter anunció en noviembre de 2025 un recorte del dividendo trimestral de aproximadamente 94% para acelerar el desapalancamiento, una señal de un enfoque de gestión financiera más conservador en el corto plazo frente a la administración anterior.",
+      "is_prediction": false,
+      "source_name": "Baxter International Inc., 'Baxter Announces CEO Retirement and Appointment of COO', 2 de febrero de 2025, y 'Baxter Appoints Andrew Hider Chief Executive Officer', 6 de julio de 2025: https://www.businesswire.com/news/home/20250202404090/en/Baxter-Announces-CEO-Retirement-and-Appointment-of-COO ; https://www.businesswire.com/news/home/20250706840140/en/Baxter-Appoints-Andrew-Hider-Chief-Executive-Officer",
+      "confidence": "alta"
+    },
+    {
+      "change": "Múltiples retiros de productos (recalls) clasificados por la FDA en las plataformas de bombas de infusión Novum IQ y Sigma Spectrum de Baxter durante 2025 y 2026, incluyendo un retiro de Clase I por subdosificación con lesiones graves y muertes reportadas.",
+      "what_it_means": "El sector de bombas de infusión enfrenta un escrutinio regulatorio constante por parte de la FDA dado el riesgo directo a la seguridad del paciente que representan fallas de software, hardware o manufactura en estos dispositivos; retiros de Clase I (el nivel más grave) pueden derivar en mayor supervisión regulatoria, litigios y, potencialmente, pérdida de confianza clínica que beneficie a competidores con historiales de calidad más limpios en el corto plazo.",
+      "effect_on_company": "Baxter enfrentó un retiro de Clase I de las bombas Novum IQ Large Volume Pump clasificado por la FDA el 22 de diciembre de 2025 (con 79 lesiones graves y dos muertes reportadas por la compañía hasta el 27 de junio de 2025) y un retiro de Clase I relacionado con software de las bombas Sigma Spectrum clasificado en enero de 2026; no se cuantificó en esta investigación el efecto financiero directo de estos eventos en los ingresos o la reputación de Baxter frente a hospitales clientes.",
+      "is_prediction": false,
+      "source_name": "FDA, comunicaciones de retiro de dispositivos médicos: 'Early Alert: Infusion Pump Issue - Baxter' (actualizado el 22 de diciembre de 2025) y 'Early Alert: Infusion Pump Software Issue - Baxter' (actualizado el 5 de enero de 2026): https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-infusion-pump-issue-baxter",
+      "confidence": "alta"
+    },
+    {
+      "change": "Interrupción prolongada de la cadena de suministro de soluciones IV en Estados Unidos tras el daño causado por el huracán Helene a la planta de Baxter en North Cove, Carolina del Norte, en septiembre de 2024, que suministraba aproximadamente 60% de las soluciones IV del país; la producción no regresó a niveles previos al huracán hasta aproximadamente cinco meses después.",
+      "what_it_means": "El sector de manufactura de productos médicos básicos de alto volumen (como soluciones IV estériles) muestra vulnerabilidad a interrupciones de suministro concentradas geográficamente, lo que ha generado discusión en el sector hospitalario sobre la necesidad de diversificación de proveedores y de capacidad de manufactura distribuida para productos críticos de bajo margen pero alta dependencia clínica.",
+      "effect_on_company": "La interrupción forzó a algunos hospitales a cancelar procedimientos electivos durante la escasez y obligó a Baxter a priorizar la restauración de sus líneas de manufactura de mayor volumen primero; esta investigación no verificó si Baxter ha anunciado planes concretos de diversificación geográfica de su capacidad de manufactura de soluciones IV como resultado directo de este evento.",
+      "is_prediction": false,
+      "source_name": "American Hospital Association (AHA), '8 of 10 Baxter manufacturing lines restarted' (20 de diciembre de 2024): https://www.aha.org/news/headline/2024-12-20-8-10-baxter-manufacturing-lines-restarted ; Becker's Hospital Review, 'Baxter IV plant restores pre-hurricane production'",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "El efecto financiero y reputacional de los retiros de Clase I de las plataformas de bombas de infusión Novum IQ y Sigma Spectrum de Baxter en reportes trimestrales futuros, incluyendo posibles litigios relacionados con las lesiones graves y muertes ya reportadas.",
+    "Si Baxter anuncia planes de diversificación geográfica de su capacidad de manufactura de soluciones IV tras la interrupción causada por el huracán Helene en 2024-2025.",
+    "El desempeño financiero de Vantive (el negocio de Kidney Care divestido) como entidad independiente bajo Carlyle Group, y cualquier efecto competitivo indirecto sobre Baxter.",
+    "El ritmo de desapalancamiento de Baxter frente a su objetivo declarado de apalancamiento neto de aproximadamente 3.0 veces, y si la compañía restaura su dividendo una vez alcanzado ese objetivo.",
+    "El efecto de la consolidación entre Otsuka Pharmaceutical e ICU Medical (anunciada en 2025) en la dinámica competitiva del mercado de terapia IV frente a Baxter, B. Braun y BD."
+  ]
+}

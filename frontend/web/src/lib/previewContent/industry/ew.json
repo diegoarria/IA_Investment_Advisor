@@ -1,0 +1,102 @@
+{
+  "ticker": "EW",
+  "competitors": [
+    {
+      "segment": "Reemplazo Transcatéter de Válvula Aórtica (TAVR)",
+      "rivals": ["Medtronic (plataforma Evolut)", "Abbott"],
+      "note": "Medtronic es el competidor más directo de Edwards en TAVR a través de su familia de válvulas Evolut, y Abbott participa con una presencia de mercado considerablemente menor. Según un análisis de GlobalData publicado en junio de 2026, Edwards mantenía una participación de mercado global de TAVR de aproximadamente 66%, frente a aproximadamente 28% de Medtronic y 2.9% de Abbott, en un mercado global de TAVR valuado en 7,000 millones de dólares en 2025 y proyectado a alcanzar 13,800 millones de dólares para 2035. Esta rivalidad tiene un historial de litigio de propiedad intelectual significativo: un jurado otorgó a Edwards 74 millones de dólares en 2010 y 392.5 millones de dólares en 2014 contra Medtronic por infracción de patentes relacionadas con la tecnología CoreValve.",
+      "source_name": "GlobalData, 'Medtronic to increase share in TAVR market after positive Evolut trial results, says GlobalData' (2 de junio de 2026): https://www.globaldata.com/media/medical-devices/medtronic-to-increase-share-in-tavr-market-after-positive-evolut-trial-results-says-globaldata/",
+      "confidence": "media"
+    },
+    {
+      "segment": "Terapias Transcatéter Mitral y Tricúspide (TMTT)",
+      "rivals": ["Abbott (TriClip, MitraClip)", "Medtronic"],
+      "note": "En TMTT, una categoría terapéutica más nueva que el TAVR, Abbott compite con sus propios dispositivos de reparación de válvula mitral y tricúspide (MitraClip, TriClip), y el propio Form 10-K de Edwards reconoce que TMTT compite además por capacidad de laboratorio de cateterismo hospitalario con otras tecnologías nuevas, no solo con productos de la misma categoría terapéutica. Las ventas de TMTT de Edwards crecieron 56.4% en el año fiscal 2025 a 550.6 millones de dólares, un ritmo de crecimiento considerablemente más alto que el de TAVR, lo que refleja la etapa más temprana de adopción de esta categoría.",
+      "source_name": "Edwards Lifesciences Corp. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001099800), sección de Factores de Riesgo (Item 1A): https://www.sec.gov/Archives/edgar/data/1099800/000109980026000009/ew-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Estructural Quirúrgico (válvulas de tejido para cirugía)",
+      "rivals": ["Medtronic", "Abbott"],
+      "note": "En el segmento quirúrgico tradicional (válvulas de tejido como INSPIRIS y KONECT), Edwards compite con las carteras de válvulas quirúrgicas de Medtronic y Abbott; este segmento creció a un ritmo considerablemente más lento (+4.9% interanual en el año fiscal 2025) que TAVR y TMTT, consistente con una categoría de producto más madura dentro de la cardiología estructural, parcialmente presionada por la migración continua de procedimientos quirúrgicos hacia alternativas transcatéter menos invasivas.",
+      "source_name": "Cobertura de prensa especializada citando el comunicado de resultados del cuarto trimestre y año completo 2025 de Edwards Lifesciences (Yahoo Finance, 'Edwards reports strong 2025 despite Q4 EPS miss', 11 de febrero de 2026): https://finance.yahoo.com/news/edwards-reports-strong-2025-despite-124418404.html",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ventas netas totales y por grupo de producto en el año fiscal 2025",
+        "finding": "Edwards reportó ventas netas totales de 6,067.6 millones de dólares en el año fiscal 2025 (+11.5% frente a 5,439.5 millones de dólares en 2024, ambas cifras de operaciones continuas). Por grupo de producto, TAVR generó aproximadamente 4,490 millones de dólares (+9.3% frente a aproximadamente 4,100 millones de dólares en 2024, 74% de las ventas netas totales), TMTT generó 550.6 millones de dólares (+56.4% frente a 352.1 millones de dólares en 2024, 9% de las ventas netas totales) y Estructural Quirúrgico generó más de 1,000 millones de dólares (+4.9% interanual, 17% de las ventas netas totales).",
+        "figure_note": "Ventas netas totales de 6,067.6 millones de dólares (+11.5%); TAVR de aproximadamente 4,490 millones de dólares (+9.3%); TMTT de 550.6 millones de dólares (+56.4%); Estructural Quirúrgico de más de 1,000 millones de dólares (+4.9%).",
+        "source_document_date": "2026-02-25",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento del mercado global de TAVR y proyección a 2035",
+        "finding": "Según un análisis de GlobalData, el mercado global de TAVR se valuó en 7,000 millones de dólares en 2025 y se proyecta que alcance 13,800 millones de dólares para 2035, lo que implicaría una tasa de crecimiento anual compuesta considerable durante la próxima década, impulsada por la expansión hacia poblaciones de pacientes de menor riesgo quirúrgico y el envejecimiento demográfico en mercados desarrollados.",
+        "figure_note": "Mercado global de TAVR de 7,000 millones de dólares en 2025, proyectado a 13,800 millones de dólares para 2035.",
+        "source_document_date": "2026-06-02",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "media"
+      },
+      {
+        "label": "Guía de crecimiento de TMTT para 2026",
+        "finding": "Edwards guio un crecimiento de ventas de TMTT de 35% a 45% en 2026, hasta un rango de 740 a 780 millones de dólares, frente a los 550.6 millones de dólares de 2025, y la propia gerencia de la compañía ha mencionado una expectativa de ingresos de TMTT de 2,000 millones de dólares para el año 2030 en comunicaciones con inversionistas, según cobertura de prensa especializada.",
+        "figure_note": "Guía de ventas de TMTT de 740 a 780 millones de dólares para 2026 (+35% a +45% frente a 550.6 millones de dólares en 2025); objetivo de gerencia de 2,000 millones de dólares para 2030.",
+        "source_document_date": "2026-02-10",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Medtronic",
+      "evidence": "Medtronic es el competidor más grande de Edwards en TAVR a través de su plataforma Evolut, con una participación de mercado global estimada de aproximadamente 28% frente a aproximadamente 66% de Edwards, según análisis de GlobalData de junio de 2026. Datos de seguimiento a largo plazo de Evolut reportados en febrero de 2026 mostraron tasas de reintervención más altas a seis y siete años frente a cirugía, en lo que se interpretó como un contrapunto favorable a Edwards; sin embargo, un ensayo comparativo directo (SMART) favoreció a Evolut en pacientes con anillos aórticos pequeños, lo que podría inclinar a Medtronic a ganar participación en ese subsegmento específico, incluyendo pacientes mujeres.",
+      "caveat": "El propio director ejecutivo de Edwards declaró en la conferencia de resultados del tercer trimestre de 2026 que era prematuro afirmar si los datos de Evolut estaban desplazando participación de mercado de forma medible; esta investigación no verificó una cifra de participación de mercado trimestral actualizada y consistente entre fuentes primarias de ambas compañías.",
+      "source_name": "GlobalData, 'Medtronic to increase share in TAVR market after positive Evolut trial results, says GlobalData' (2 de junio de 2026): https://www.globaldata.com/media/medical-devices/medtronic-to-increase-share-in-tavr-market-after-positive-evolut-trial-results-says-globaldata/",
+      "confidence": "media"
+    },
+    {
+      "rival": "Abbott",
+      "evidence": "Abbott mantiene una participación de mercado considerablemente menor en TAVR (aproximadamente 2.9% según GlobalData) frente a Edwards y Medtronic, pero es un competidor relevante en TMTT a través de sus dispositivos de reparación de válvula mitral y tricúspide (MitraClip, TriClip), una categoría terapéutica donde Edwards compite con EVOQUE, PASCAL y SAPIEN M3.",
+      "caveat": "No se verificó en esta investigación una cifra de participación de mercado específica de Abbott en TMTT frente a las plataformas de Edwards, ni una comparación cuantitativa de crecimiento de ingresos entre ambas compañías en esta categoría.",
+      "source_name": "GlobalData, 'Medtronic to increase share in TAVR market after positive Evolut trial results, says GlobalData' (2 de junio de 2026): https://www.globaldata.com/media/medical-devices/medtronic-to-increase-share-in-tavr-market-after-positive-evolut-trial-results-says-globaldata/",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Edwards completó la venta de su negocio de Cuidado Crítico (monitoreo hemodinámico y de signos vitales) a Becton, Dickinson and Company (BD) por 4,200 millones de dólares en efectivo el 3 de septiembre de 2024, convirtiéndose en un negocio de 'puro juego' enfocado exclusivamente en enfermedades estructurales del corazón.",
+      "what_it_means": "La operación elimina la diversificación de ingresos que Edwards tenía previamente entre cardiología estructural y monitoreo de cuidados críticos, concentrando el desempeño financiero futuro de la compañía por completo en el ciclo de adopción, competencia y reembolso de TAVR, TMTT y Estructural Quirúrgico, sin el colchón de un negocio no relacionado con menor volatilidad de crecimiento.",
+      "effect_on_company": "La utilidad neta reportada de Edwards para el año fiscal 2024 incluyó 2,773.7 millones de dólares de utilidad de operaciones discontinuadas, principalmente la ganancia de esta venta, lo que hace que la comparación de utilidad neta total entre 2024 y 2025 no sea directamente comparable sin ajustar por este efecto puntual.",
+      "is_prediction": false,
+      "source_name": "BD, 'BD Completes Acquisition of Critical Care from Edwards Lifesciences' (3 de septiembre de 2024): https://news.bd.com/2024-09-03-BD-Completes-Acquisition-of-Critical-Care-from-Edwards-Lifesciences",
+      "confidence": "alta"
+    },
+    {
+      "change": "La publicación de datos clínicos de seguimiento a largo plazo que comparan las plataformas TAVR de Edwards y Medtronic, incluyendo datos de Evolut a seis y siete años reportados en febrero de 2026 (que mostraron tasas de reintervención más altas frente a cirugía) y un ensayo comparativo directo (SMART) que favoreció a Evolut en pacientes con anillos aórticos pequeños.",
+      "what_it_means": "La evidencia clínica de largo plazo se está convirtiendo en un factor de diferenciación competitiva cada vez más relevante en TAVR conforme el procedimiento se expande hacia poblaciones de pacientes de menor riesgo y mayor expectativa de vida, donde la durabilidad de la válvula y las tasas de reintervención a varios años ganan peso frente a los resultados de corto plazo.",
+      "effect_on_company": "El propio director ejecutivo de Edwards reconoció en la conferencia de resultados del tercer trimestre de 2026 que la compañía puede esperar perder algo de participación de mercado de forma gradual conforme la competencia se intensifica, y que espera que el crecimiento futuro del TAVR provenga principalmente de la expansión del mercado total y no de ganancias de participación frente a Medtronic.",
+      "is_prediction": true,
+      "source_name": "GlobalData, 'Medtronic to increase share in TAVR market after positive Evolut trial results, says GlobalData' (2 de junio de 2026): https://www.globaldata.com/media/medical-devices/medtronic-to-increase-share-in-tavr-market-after-positive-evolut-trial-results-says-globaldata/",
+      "confidence": "media"
+    },
+    {
+      "change": "Edwards guio un crecimiento de ventas de TMTT de 35% a 45% en 2026 (hasta 740-780 millones de dólares) y ha comunicado una expectativa de gerencia de 2,000 millones de dólares de ingresos de TMTT para el año 2030, consistente con una inversión deliberada en esta categoría terapéutica más nueva.",
+      "what_it_means": "TMTT representa la principal apuesta de crecimiento de Edwards fuera de su negocio central de TAVR, en una categoría terapéutica (reparación y reemplazo de válvula mitral y tricúspide por vía transcatéter) que según análisis de mercado se encuentra en una etapa de adopción considerablemente más temprana que TAVR, con menor historial de decisiones de cobertura de pagadores establecido.",
+      "effect_on_company": "Las ventas de TMTT de Edwards crecieron 56.4% en el año fiscal 2025 a 550.6 millones de dólares, el ritmo de crecimiento más alto entre los tres grupos de producto de la compañía, aunque partiendo de una base de ingresos considerablemente menor que TAVR (9% de las ventas netas totales de 2025 frente a 74% de TAVR).",
+      "is_prediction": true,
+      "source_name": "Edwards Lifesciences Corp. - comunicado de resultados del cuarto trimestre y año completo 2025, 10 de febrero de 2026, citado en cobertura de prensa especializada (Yahoo Finance): https://finance.yahoo.com/news/edwards-reports-strong-2025-despite-124418404.html",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "La evolución trimestral de la participación de mercado de TAVR entre Edwards y Medtronic en reportes de resultados futuros, y si los datos del ensayo SMART favorables a Evolut en anillos aórticos pequeños se traducen en una pérdida de participación medible para Edwards en ese subsegmento.",
+    "El avance del crecimiento de TMTT frente a la guía de 740-780 millones de dólares para 2026, y si la categoría mantiene el ritmo de crecimiento necesario para alcanzar el objetivo de gerencia de 2,000 millones de dólares para 2030.",
+    "Si los cargos de 186.9 millones de dólares por deterioro de valor y 325.4 millones de dólares por 'acuerdo de propiedad intelectual y ciertos gastos de litigio' registrados en 2025 resultan ser puntuales o recurrentes en los resultados de 2026, y la contraparte específica de ese gasto de propiedad intelectual, no verificada en esta investigación.",
+    "Cualquier decisión de cobertura de pagadores gubernamentales o privados (como CMS en Estados Unidos) relacionada con TAVR o TMTT que pueda expandir o restringir las poblaciones de pacientes elegibles para estos procedimientos."
+  ]
+}

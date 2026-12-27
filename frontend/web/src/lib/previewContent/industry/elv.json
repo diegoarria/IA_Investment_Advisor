@@ -1,0 +1,102 @@
+{
+  "ticker": "ELV",
+  "competitors": [
+    {
+      "segment": "Grandes aseguradores de salud diversificados (Medicare Advantage, Medicaid managed care, seguro comercial)",
+      "rivals": ["UnitedHealth Group", "CVS Health (Aetna)", "Cigna", "Humana"],
+      "note": "UnitedHealth Group es el mayor asegurador de salud de Estados Unidos por ingresos y membresía, con una unidad de servicios de salud (Optum) de escala comparable o superior a Carelon. CVS Health, propietaria de Aetna, combina seguro médico con una cadena de farmacias minoristas y un gestor de beneficios de farmacia (PBM) propio, de forma similar a cómo Elevance Health combina Health Benefits con CarelonRx. Cigna compite principalmente en seguro comercial y PBM (Express Scripts). Humana está fuertemente concentrada en Medicare Advantage, el mismo segmento donde Elevance Health y sus pares enfrentaron presión de costos y de cambios en el modelo de ajuste de riesgo de CMS durante 2025.",
+      "source_name": "Elevance Health, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001156039), sección de Factores de Riesgo (Item 1A): https://www.sec.gov/Archives/edgar/data/1156039/000115603926000013/elv-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Licenciatarios regionales independientes de Blue Cross Blue Shield",
+      "rivals": ["Blue Cross Blue Shield of Kansas City", "Otros licenciatarios estatales de BCBS fuera de los 14 estados de Elevance Health"],
+      "note": "La marca Blue Cross Blue Shield está licenciada a múltiples aseguradoras regionales independientes entre sí que no compiten directamente fuera de sus territorios asignados, pero que ilustran que Elevance Health no controla en exclusiva la marca BCBS: por ejemplo, Blue Cross Blue Shield of Kansas City (una entidad distinta de Elevance Health) atiende ciertos condados de Missouri que el plan Anthem Blue Cross Blue Shield de Elevance Health no cubre bajo esa marca.",
+      "source_name": "Elevance Health, Inc. - Form 10-K año fiscal 2024, presentado ante la SEC (CIK 0001156039): https://www.sec.gov/Archives/edgar/data/1156039/000115603925000010/elv-20241231.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Gestión de beneficios de farmacia (PBM) y servicios de salud",
+      "rivals": ["CVS Caremark (CVS Health)", "Express Scripts (Cigna)", "Optum Rx (UnitedHealth Group)"],
+      "note": "CarelonRx, el segmento de servicios farmacéuticos de Elevance Health, compite con los tres grandes gestores de beneficios de farmacia integrados verticalmente dentro de los otros grandes aseguradores de salud (CVS Caremark, Express Scripts y Optum Rx), que en conjunto dominan el mercado de PBM en Estados Unidos. No se verificó en esta investigación una cifra de participación de mercado específica de CarelonRx frente a estos competidores.",
+      "source_name": "Elevance Health, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001156039): https://www.sec.gov/Archives/edgar/data/1156039/000115603926000013/elv-20251231.htm",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos y membresía en el año fiscal 2025",
+        "finding": "Elevance Health reportó ingresos operativos totales de 197,584 millones de dólares en el año fiscal 2025, un incremento de 12.8% frente a 175,204 millones de dólares en 2024, impulsado en parte por el crecimiento de los segmentos CarelonRx y Carelon Services tras la incorporación de adquisiciones recientes (Paragon Healthcare en marzo de 2024, CareBridge a finales de 2024). La membresía médica total fue de aproximadamente 45.2 millones al 31 de diciembre de 2025.",
+        "figure_note": "Ingresos operativos totales de 197,584 millones de dólares en 2025 (+12.8% frente a 2024); membresía médica de aproximadamente 45.2 millones al cierre de 2025.",
+        "source_document_date": "2026-02-06",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Deterioro de rentabilidad pese al crecimiento de ingresos",
+        "finding": "A pesar del crecimiento de 12.8% en ingresos totales en 2025, la utilidad neta atribuible a los accionistas de Elevance Health cayó 5.3% (de aproximadamente 5,980 millones de dólares en 2024 a 5,662 millones de dólares en 2025), explicada por un incremento de 150 puntos base en el índice de gasto en beneficios (de 88.5% a 90.0%), vinculado a mayores tendencias de costo médico y utilización en Medicaid (tras el proceso de redeterminación de elegibilidad) y Medicare Advantage, y a cambios en la morbilidad del mercado Individual (ACA) parcialmente relacionados con el vencimiento de créditos fiscales de prima mejorados el 31 de diciembre de 2025.",
+        "figure_note": "Utilidad neta de aproximadamente 5,662 millones de dólares en 2025 frente a 5,980 millones de dólares en 2024 (-5.3%), pese a ingresos operativos totales de 197,584 millones de dólares (+12.8%); benefit expense ratio de 90.0% en 2025 frente a 88.5% en 2024.",
+        "source_document_date": "2026-02-06",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "UnitedHealth Group",
+      "evidence": "UnitedHealth Group es considerado el competidor más directo y de mayor escala de Elevance Health a nivel de todo el sector de managed care, con una unidad de servicios de salud (Optum) que compite con Carelon en gestión de cuidado, PBM (Optum Rx frente a CarelonRx) y analítica. Ambas compañías, junto con CVS Health/Aetna, Cigna y Humana, enfrentaron una presión de costos y utilización similar en Medicaid y Medicare Advantage durante 2025, según cobertura de prensa especializada en salud.",
+      "caveat": "Esta investigación no comparó cifras exactas de membresía, ingresos o índice de gasto en beneficios entre Elevance Health y UnitedHealth Group para el año fiscal 2025; no se verificó de forma independiente cuál de las dos compañías tuvo un desempeño relativo mejor o peor durante el año.",
+      "source_name": "Elevance Health, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001156039), sección de Factores de Riesgo (Item 1A): https://www.sec.gov/Archives/edgar/data/1156039/000115603926000013/elv-20251231.htm",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Humana",
+      "evidence": "Humana, al estar fuertemente concentrada en Medicare Advantage, comparte con Elevance Health la exposición directa a los cambios en el modelo de ajuste de riesgo versión 28 de CMS y a la presión de utilización en ese segmento específico, descritos en el Form 10-K de Elevance Health como un factor de riesgo sectorial.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa entre el desempeño de Medicare Advantage de Elevance Health y el de Humana para el año fiscal 2025.",
+      "source_name": "Elevance Health, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001156039): https://www.sec.gov/Archives/edgar/data/1156039/000115603926000013/elv-20251231.htm",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El proceso de redeterminación de elegibilidad de Medicaid (Medicaid redeterminations), reanudado en 2023 tras el fin de la emergencia de salud pública por COVID-19, continuó reduciendo la membresía de Medicaid de los grandes aseguradores durante 2025, dejando una base de beneficiarios remanente con mayor acuidad médica promedio que la base previa a la redeterminación.",
+      "what_it_means": "El sector de managed care enfrenta una fase de normalización de membresía de Medicaid posterior a la pandemia, en la que los beneficiarios que permanecen inscritos tienden a tener necesidades de salud más intensas en promedio (porque los beneficiarios más sanos o con menor necesidad de cobertura son los que con mayor probabilidad perdieron elegibilidad), lo que eleva el costo médico promedio por miembro retenido.",
+      "effect_on_company": "Elevance Health identificó este proceso de redeterminación como un factor que contribuyó al incremento de 150 puntos base en su índice de gasto en beneficios (de 88.5% a 90.0%) entre 2024 y 2025, y la propia CEO Gail Boudreaux señaló en comentarios de resultados trimestrales que esperaba que los beneficiarios desinscritos regresaran a un ritmo más lento que el previsto al inicio del proceso de desenrolamiento.",
+      "is_prediction": false,
+      "source_name": "Elevance Health, Inc. - Form 10-K año fiscal 2025 (SEC EDGAR); FierceHealthcare, cobertura de resultados trimestrales de 2025: https://www.fiercehealthcare.com/payers/elevance-health-lowers-2025-guidance-amid-cost-pressures-aca-medicaid-markets",
+      "confidence": "alta"
+    },
+    {
+      "change": "Los Centros de Servicios de Medicare y Medicaid (CMS) implementaron el modelo de riesgo versión 28, que modificó los puntajes de ajuste de riesgo para numerosos beneficiarios de Medicare Advantage, limitando el crecimiento de la fórmula de pago a los aseguradores participantes.",
+      "what_it_means": "El sector de Medicare Advantage enfrenta un entorno de tarifas gubernamentales más restrictivo, en el que los aseguradores tienen menor margen para absorber tendencias de costo y utilización elevadas sin afectar su rentabilidad, dado que las licitaciones (bids) de Medicare se fijan aproximadamente seis meses antes de que inicie el año contractual y no pueden ajustarse retroactivamente si los costos reales superan lo proyectado.",
+      "effect_on_company": "Elevance Health reconoce en su Form 10-K que este cambio limita el crecimiento de tarifas en su segmento de Medicare Advantage dentro de Health Benefits; no se cuantificó en esta investigación el efecto específico en dólares sobre los resultados de la compañía.",
+      "is_prediction": false,
+      "source_name": "Elevance Health, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001156039), sección de Factores de Riesgo (Item 1A): https://www.sec.gov/Archives/edgar/data/1156039/000115603926000013/elv-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Los créditos fiscales de prima mejorados (enhanced premium tax credits) del mercado Individual (ACA), que habían reducido el costo de las primas para los compradores de cobertura individual, vencieron el 31 de diciembre de 2025.",
+      "what_it_means": "Si estos créditos no se extienden o reemplazan, es probable que una proporción de compradores del mercado Individual -particularmente los de menor riesgo médico relativo- abandonen la cobertura al enfrentar primas más altas, lo que podría deteriorar aún más la mezcla de riesgo (morbilidad) de los aseguradores que permanecen activos en ese mercado, incluyendo a Elevance Health.",
+      "effect_on_company": "Elevance Health señaló en su Form 10-K que cambios en la morbilidad del mercado Individual, parcialmente vinculados a estos créditos fiscales, ya contribuyeron a tendencias de costo médico elevadas durante 2025; el efecto de la expiración efectiva el 31 de diciembre de 2025 sobre los resultados de 2026 es, por definición, un efecto prospectivo que esta investigación no pudo verificar con datos reales aún no reportados por la compañía.",
+      "is_prediction": true,
+      "source_name": "Elevance Health, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001156039): https://www.sec.gov/Archives/edgar/data/1156039/000115603926000013/elv-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "change": "Elevance Health anunció que dejará de ofrecer planes de Medicare Parte D independiente a partir de 2026, una decisión de reducción de alcance en un segmento de Medicare que ha enfrentado presión de márgenes a nivel sectorial.",
+      "what_it_means": "Varios aseguradores del sector han reevaluado su participación en líneas de negocio de Medicare con rentabilidad estructuralmente más débil o más expuestas a cambios regulatorios de tarifas, priorizando segmentos con mejor perfil de riesgo-retorno.",
+      "effect_on_company": "No se cuantificó en esta investigación el efecto esperado en ingresos o membresía de esta salida para Elevance Health, más allá de la mención textual en el Form 10-K del año fiscal 2025.",
+      "is_prediction": false,
+      "source_name": "Elevance Health, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001156039): https://www.sec.gov/Archives/edgar/data/1156039/000115603926000013/elv-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si el índice de gasto en beneficios de Elevance Health converge hacia la guía reportada por prensa para el año completo 2026 (aproximadamente 90.2% más/menos 50 puntos base), o si la presión de costos en Medicaid y Medicare Advantage se intensifica más allá de lo esperado por la propia compañía.",
+    "El efecto medible del vencimiento de los créditos fiscales de prima mejorados del mercado Individual (ACA) el 31 de diciembre de 2025 sobre la morbilidad, membresía e ingresos de Elevance Health en los reportes de 2026.",
+    "Cualquier cambio adicional de CMS al modelo de ajuste de riesgo o a la tasa de pago anual de Medicare Advantage (rate notice), y las decisiones de legislaturas estatales sobre tarifas de Medicaid managed care en los 14 estados donde Elevance Health opera bajo la marca Blue Cross Blue Shield.",
+    "El desempeño relativo de Elevance Health frente a UnitedHealth Group, CVS Health/Aetna, Cigna y Humana en cada reporte trimestral de 2026, como señal de si la presión de costos sectorial se está resolviendo de forma pareja o si algunos competidores están gestionándola mejor que otros."
+  ]
+}

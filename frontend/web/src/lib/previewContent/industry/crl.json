@@ -1,0 +1,94 @@
+{
+  "ticker": "CRL",
+  "competitors": [
+    {
+      "segment": "Organizaciones de investigación por contrato (CROs) de servicio completo para desarrollo no clínico/preclínico",
+      "rivals": ["Labcorp Drug Development / Fortrea", "Eurofins Scientific", "WuXi AppTec", "SGS"],
+      "note": "Charles River no nombra competidores específicos por nombre en la sección de Factores de Riesgo de su Form 10-K del año fiscal 2025, que únicamente los describe de forma genérica por tipo (por ejemplo, 'una compañía pública en China' o 'una entidad sin fines de lucro financiada por el gobierno'). Fuentes secundarias de análisis de mercado (Mordor Intelligence, CB Insights) identifican a Labcorp (cuyo negocio de CRO fue escindido como Fortrea en 2023), Eurofins Scientific, WuXi AppTec y SGS como competidores frecuentemente citados en el mercado de CROs preclínicas, pero esta investigación no verificó estas afirmaciones directamente contra una fuente primaria de Charles River ni confirmó cifras de participación de mercado específicas para cada uno.",
+      "source_name": "Form 10-K año fiscal 2025 de Charles River Laboratories (SEC EDGAR, CIK 0001100682), sección de Factores de Riesgo; Mordor Intelligence, 'Preclinical CRO Companies: Leaders, Top & Emerging Players' (consultado diciembre de 2026): https://www.mordorintelligence.com/industry-reports/precilinical-cro-market/companies",
+      "confidence": "media"
+    },
+    {
+      "segment": "Suministro de modelos de investigación / primates no humanos",
+      "rivals": ["Inotiv, Inc."],
+      "note": "Inotiv es un competidor relevante en el suministro de modelos de investigación y primates no humanos para estudios preclínicos, y enfrentó una exposición similar a la de Charles River en la crisis de suministro de macacos camboyanos: Inotiv divulgó en una presentación ante la SEC que su proveedor principal de macacos en Camboya fue objeto de la misma investigación del Departamento de Justicia de Estados Unidos sobre tráfico ilegal de primates, según cobertura de prensa especializada citada en el reporte Law360 de 2023 sobre la demanda colectiva contra Charles River.",
+      "source_name": "Law360, 'Pharma Co. Hid Nonhuman Primate Imports, New Suit Says' (2023), citando la divulgación de Inotiv ante la SEC: https://law360.com/articles/1679974",
+      "confidence": "media"
+    },
+    {
+      "segment": "Entidades gubernamentales y sin fines de lucro en evaluación de seguridad regulatoria",
+      "rivals": ["Entidades sin fines de lucro financiadas por gobiernos (no identificadas por nombre)"],
+      "note": "El propio Form 10-K de Charles River reconoce que 'enfrenta un amplio rango de competidores de diferentes tamaños y capacidades en cada uno de sus tres segmentos de negocio' y describe a algunos competidores en DSA como entidades sin fines de lucro financiadas por el gobierno, sin identificarlas por nombre específico en el texto revisado en esta investigación.",
+      "source_name": "Form 10-K año fiscal 2025 de Charles River Laboratories, presentado ante la SEC (CIK 0001100682): https://www.sec.gov/Archives/edgar/data/1100682/000110068226000022/crl-20251227.htm",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Caída de ingresos totales y orgánicos en el año fiscal 2025, reflejo de la desaceleración del financiamiento de biotecnología",
+        "finding": "Charles River reportó ingresos totales de 4,015.4 millones de dólares en el año fiscal 2025, una caída de 0.9% frente a aproximadamente 4,051.7 millones de dólares en 2024 (-1.6% en términos orgánicos). El segmento DSA (59.8% del total) cayó 2.0% interanual a 2,402.9 millones de dólares, y el segmento de Manufacturing Solutions (19.1% del total) cayó 0.4% a 766.4 millones de dólares; el único segmento que creció fue RMS (21.1% del total), con un alza de 2.0% a 846.1 millones de dólares.",
+        "figure_note": "Ingresos totales de 4,015.4 millones de dólares (-0.9%); DSA de 2,402.9 millones de dólares (-2.0%); RMS de 846.1 millones de dólares (+2.0%); Manufacturing Solutions de 766.4 millones de dólares (-0.4%).",
+        "source_document_date": "2026-02-18",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Estabilización incipiente de la demanda biofarmacéutica y guía de 2026",
+        "finding": "La gerencia de Charles River describió en el comunicado de resultados del cuarto trimestre de 2025 una 'estabilización del entorno de demanda biofarmacéutica', respaldada por reservas (bookings) del segmento DSA más fuertes en el cuarto trimestre, y se mostró 'cautelosamente optimista' de que las tendencias positivas de demanda continúen en 2026. La guía de 2026 proyecta un crecimiento de ingresos reportados de entre 0.0% y 1.5%, y un crecimiento de ingresos orgánicos de entre -1.0% y aproximadamente plano (excluyendo el efecto de las desinversiones planeadas), con un retorno al crecimiento orgánico proyectado recién en la segunda mitad de 2026 tanto para la compañía consolidada como para el segmento DSA específicamente.",
+        "figure_note": "Guía de ingresos reportados 2026: 0.0% a +1.5%; guía de ingresos orgánicos 2026: -1.0% a aproximadamente plano; EPS no-GAAP guiado de 10.70 a 11.20 dólares (crecimiento de aproximadamente 4% a 9%).",
+        "source_document_date": "2026-02-18",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Inotiv, Inc.",
+      "evidence": "Inotiv compite en el suministro de modelos de investigación, incluyendo primates no humanos, y enfrentó una exposición regulatoria similar a la de Charles River durante la crisis de suministro de macacos camboyanos de 2022-2023, cuando divulgó ante la SEC que su proveedor principal en Camboya era objeto de la misma investigación del Departamento de Justicia sobre tráfico ilegal de primates.",
+      "caveat": "Esta investigación no verificó cifras comparativas de ingresos, márgenes o participación de mercado entre Charles River e Inotiv en el segmento de modelos de investigación; Inotiv es significativamente más pequeña que Charles River en ingresos totales según conocimiento general del sector, pero esta cifra no se confirmó de forma independiente en esta investigación.",
+      "source_name": "Law360, 'Pharma Co. Hid Nonhuman Primate Imports, New Suit Says' (2023): https://law360.com/articles/1679974",
+      "confidence": "media"
+    },
+    {
+      "rival": "Labcorp Drug Development / Fortrea",
+      "evidence": "Fuentes secundarias de análisis de mercado identifican a Labcorp (cuyo negocio de CRO de desarrollo de fármacos fue escindido como la compañía independiente Fortrea en 2023) como uno de los competidores más citados de Charles River en servicios de desarrollo no clínico y clínico externalizado.",
+      "caveat": "Esta afirmación proviene de fuentes secundarias de análisis de mercado (Mordor Intelligence, CB Insights), no de una declaración directa de Charles River o de Fortrea/Labcorp; no se verificó una cifra de participación de mercado específica ni una comparación financiera directa entre ambas compañías en esta investigación.",
+      "source_name": "Mordor Intelligence, 'Preclinical CRO Companies: Leaders, Top & Emerging Players and Strategic Moves' (consultado diciembre de 2026): https://www.mordorintelligence.com/industry-reports/precilinical-cro-market/companies",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Desaceleración prolongada del financiamiento de capital de riesgo en biotecnología y de los presupuestos de investigación y desarrollo de la industria farmacéutica desde el auge de financiamiento de 2021, que redujo la demanda de servicios de desarrollo no clínico externalizado durante varios años consecutivos en toda la industria de CROs.",
+      "what_it_means": "Las CROs enfocadas en servicios preclínicos y de descubrimiento, como Charles River, dependen de que sus clientes biofarmacéuticos tengan acceso a capital para financiar programas de investigación y desarrollo; cuando ese financiamiento se contrae, las empresas biotecnológicas y farmacéuticas reducen o retrasan estudios externalizados, afectando directamente los ingresos de las CROs.",
+      "effect_on_company": "Los ingresos totales de Charles River cayeron 0.9% en el año fiscal 2025 (-1.6% orgánico) frente a 2024, con el segmento DSA (el más expuesto a este ciclo) cayendo 2.0% interanual; la gerencia proyecta un retorno al crecimiento orgánico recién en la segunda mitad de 2026.",
+      "is_prediction": false,
+      "source_name": "Charles River Laboratories International, Inc. - Comunicado de resultados del cuarto trimestre y año completo 2025, 18 de febrero de 2026: https://www.sec.gov/Archives/edgar/data/1100682/000110068226000020/crl4q25earningsrelease.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Escrutinio regulatorio y reputacional intensificado sobre la cadena de suministro de primates no humanos (NHP) utilizados en estudios de toxicología de la industria de CROs, derivado de la investigación del Departamento de Justicia de Estados Unidos y el USFWS sobre el tráfico ilegal de macacos camboyanos iniciada en noviembre de 2022, que afectó tanto a Charles River como a al menos otro proveedor de modelos de investigación (Inotiv).",
+      "what_it_means": "Toda la industria de CROs que depende de primates no humanos para estudios de toxicología regulatoria enfrenta un riesgo estructural de concentración geográfica de proveedores (tras la suspensión de exportaciones desde China en 2020, Camboya se convirtió en una fuente clave, y esa concentración quedó expuesta a riesgo legal y de suministro).",
+      "effect_on_company": "Charles River suspendió temporalmente importaciones de NHP camboyanos durante la investigación, la cual su Form 10-K del año fiscal 2025 describe como 'ahora cerrada'; la compañía recibió autorización CITES del USFWS en noviembre de 2025 para reanudar esas importaciones y, en enero de 2026, adquirió activos de un proveedor camboyano (K.F. (Cambodia) Ltd.) para integrar verticalmente esa cadena de suministro.",
+      "is_prediction": false,
+      "source_name": "Form 10-K año fiscal 2025 de Charles River Laboratories, presentado ante la SEC (CIK 0001100682): https://www.sec.gov/Archives/edgar/data/1100682/000110068226000022/crl-20251227.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Presión creciente de inversionistas activistas sobre compañías de CROs y ciencias de la vida que atraviesan desaceleraciones cíclicas de ingresos, ejemplificada por el acuerdo de cooperación de mayo de 2025 entre Charles River y Elliott Investment Management, que resultó en cambios de junta directiva y una revisión estratégica integral.",
+      "what_it_means": "Cuando el ciclo de financiamiento biofarmacéutico se desacelera y los ingresos y la valoración de mercado de las CROs caen, estas compañías se vuelven más susceptibles a campañas de inversionistas activistas que exigen cambios de gobierno corporativo, revisiones estratégicas o incluso ventas totales del negocio.",
+      "effect_on_company": "Charles River amplió su junta directiva a once miembros (incluyendo a un directivo de Elliott), creó un Comité de Planeación Estratégica y Asignación de Capital, y como resultado de esa revisión anunció un plan de desinversión de negocios que representan aproximadamente 7% de sus ingresos anuales y el cierre o consolidación de aproximadamente 12 sitios adicionales durante los próximos dos años.",
+      "is_prediction": false,
+      "source_name": "Charles River Laboratories International, Inc. - Form 8-K, 7 de mayo de 2025: https://www.sec.gov/Archives/edgar/data/1100682/000095010325005798/dp228602_ex9901.htm",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Si la 'estabilización' de la demanda biofarmacéutica citada por la gerencia de Charles River en el comunicado de resultados del cuarto trimestre de 2025 se traduce efectivamente en un retorno al crecimiento orgánico en la segunda mitad de 2026, como proyecta la propia compañía.",
+    "El resultado final del plan de desinversión de negocios (~7% de ingresos anuales) y cierre o consolidación de ~12 sitios adicionales derivado de la revisión estratégica liderada por el Comité de Planeación Estratégica y Asignación de Capital (con participación de un directivo de Elliott Investment Management).",
+    "El efecto medible, si lo hay, de la integración vertical de la cadena de suministro de NHP de Charles River (adquisición de activos de K.F. (Cambodia) Ltd. en enero de 2026) sobre la estabilidad futura del suministro de primates no humanos para el segmento DSA.",
+    "Confirmar directamente contra fuentes primarias (Fortrea, Eurofins, WuXi AppTec, SGS, Inotiv) cifras de ingresos y participación de mercado específicas en el segmento de CROs preclínicas, dado que esta investigación se apoyó en fuentes secundarias de análisis de mercado para identificar competidores, ya que el propio Form 10-K de Charles River no los nombra explícitamente."
+  ]
+}

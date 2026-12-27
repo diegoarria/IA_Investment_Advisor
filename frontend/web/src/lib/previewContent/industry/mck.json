@@ -1,0 +1,94 @@
+{
+  "ticker": "MCK",
+  "competitors": [
+    {
+      "segment": "Distribución farmacéutica mayorista a nivel nacional en EE. UU.",
+      "rivals": ["Cencora, Inc. (antes AmerisourceBergen)", "Cardinal Health, Inc."],
+      "note": "El propio Form 10-K de McKesson identifica textualmente a Cencora, Inc. y a Cardinal Health, Inc. como sus principales competidores en distribución, mayoreo (wholesaling) y logística farmacéutica. Las tres compañías son comúnmente descritas en análisis del sector como los 'Big Three' de la distribución farmacéutica en EE. UU., operando a una escala de ingresos de orden de magnitud similar y bajo marcos regulatorios y decretos de consentimiento comparables derivados del litigio nacional de opioides. Esta investigación no verificó una cifra de participación de mercado exacta y consistente entre fuentes para McKesson frente a Cencora y Cardinal Health en el año fiscal 2026.",
+      "source_name": "McKesson Corporation - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0000927653), Item 1 Negocio: https://www.sec.gov/Archives/edgar/data/927653/000092765326000069/mck-20260331.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Distribución y venta de productos médico-quirúrgicos en entornos de atención no aguda",
+      "rivals": ["Cardinal Health, Inc. (división médica)", "Henry Schein, Inc."],
+      "note": "McKesson describe su segmento Medical-Surgical Solutions como 'un proveedor líder' (a leading provider) de suministros médico-quirúrgicos a entornos de atención no aguda en EE. UU., con más de 336,000 clientes, pero no afirma ser el mayor proveedor del segmento ni cuantifica su participación de mercado frente a competidores. Este segmento está, además, en proceso de separación planeada en una compañía independiente, con un acuerdo definitivo de abril de 2026 para que fondos de Apollo Global Management adquieran una participación minoritaria.",
+      "source_name": "McKesson Corporation - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0000927653), Item 1 Negocio: https://www.sec.gov/Archives/edgar/data/927653/000092765326000069/mck-20260331.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Distribución y servicios de práctica oncológica especializada",
+      "rivals": ["Cardinal Health (Specialty Solutions)", "Cencora (World Courier / especialidad)"],
+      "note": "El segmento Oncology & Multispecialty de McKesson, que incluye el soporte a la red U.S. Oncology Network, PRISM Vision, SCRI y Ontada, es descrito en el Form 10-K como apoyo a 'una de las redes más grandes del país' (one of the nation's largest networks) de prácticas oncológicas, sin cuantificar su participación de mercado frente a las divisiones de especialidad de Cardinal Health o Cencora. Este fue el segmento de mayor crecimiento relativo de McKesson en FY2026, con ingresos de 48,423 millones de dólares (+31% frente a 36,862 millones de dólares en FY2025).",
+      "source_name": "McKesson Corporation - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0000927653), Item 1 Negocio: https://www.sec.gov/Archives/edgar/data/927653/000092765326000069/mck-20260331.htm",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos totales y por segmento en el año fiscal 2026",
+        "finding": "McKesson reportó ingresos totales de 403,430 millones de dólares en el año fiscal 2026 (terminado el 31 de marzo de 2026), un incremento de 12% frente a 359,051 millones de dólares en FY2025. El segmento North American Pharmaceutical (83.4% de los ingresos) creció de 304,507 millones de dólares a 336,652 millones de dólares; el segmento Oncology & Multispecialty (12.0% de los ingresos) creció de 36,862 millones de dólares a 48,423 millones de dólares (+31%, el mayor crecimiento relativo entre los segmentos); Prescription Technology Solutions (1.4%) creció de 5,216 millones de dólares a 5,805 millones de dólares; y Medical-Surgical Solutions (2.9%) creció modestamente de 11,380 millones de dólares a 11,507 millones de dólares. El propio Form 10-K atribuye el crecimiento principalmente a mayores volúmenes de clientes minoristas de cuentas nacionales, crecimiento en soluciones para proveedores y ventas de farmacéuticos especializados, y crecimiento de volumen en soluciones tecnológicas de prescripción.",
+        "figure_note": "Ingresos totales de 403,430 millones de dólares (+12%); Oncology & Multispecialty de 48,423 millones de dólares (+31%, el segmento de mayor crecimiento relativo); North American Pharmaceutical de 336,652 millones de dólares (+11%).",
+        "source_document_date": "2026-05-08",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Márgenes estructuralmente delgados pese al crecimiento de ingresos",
+        "finding": "A pesar del crecimiento de ingresos de 12% en FY2026, el margen bruto de McKesson se mantuvo prácticamente estable en aproximadamente 3.6% (14,550 millones de dólares de utilidad bruta frente a 403,430 millones de dólares de ingresos, comparado con 13,323 millones de dólares frente a 359,051 millones de dólares en FY2025), consistente con la naturaleza estructural de bajo margen del negocio de distribución mayorista de medicamentos en todo el sector, no exclusiva de McKesson.",
+        "figure_note": "Margen bruto de aproximadamente 3.6% en FY2026 y en FY2025; utilidad neta atribuible a McKesson de 4,762 millones de dólares (margen neto ~1.2%) en FY2026 frente a 3,295 millones de dólares (margen neto ~0.9%) en FY2025.",
+        "source_document_date": "2026-05-08",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Cencora, Inc.",
+      "evidence": "Cencora (antes AmerisourceBergen) es, junto con Cardinal Health, uno de los dos competidores nombrados explícitamente por McKesson en su propio Form 10-K como principal rival en distribución, mayoreo y logística farmacéutica, operando a una escala de ingresos de orden de magnitud similar a McKesson dentro del oligopolio de tres grandes distribuidores del sector en EE. UU.",
+      "caveat": "Esta investigación no verificó cifras de ingresos, participación de mercado o crecimiento comparable de Cencora para el mismo periodo fiscal, dado que el año fiscal de Cencora no necesariamente coincide con el de McKesson (31 de marzo); no se realizó en esta investigación una comparación directa de cifras financieras entre ambas compañías.",
+      "source_name": "McKesson Corporation - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0000927653), Item 1 Negocio: https://www.sec.gov/Archives/edgar/data/927653/000092765326000069/mck-20260331.htm",
+      "confidence": "media"
+    },
+    {
+      "rival": "Cardinal Health, Inc.",
+      "evidence": "Cardinal Health es el otro competidor nombrado explícitamente por McKesson como principal rival en distribución, mayoreo y logística farmacéutica, y también enfrentó litigios y acuerdos de conciliación relacionados con opioides de naturaleza similar a los de McKesson como parte del litigio nacional conjunto contra los grandes distribuidores farmacéuticos de EE. UU.",
+      "caveat": "Esta investigación no verificó cifras de ingresos, participación de mercado o crecimiento comparable de Cardinal Health para el mismo periodo fiscal, ni comparó directamente los términos de los acuerdos de conciliación por opioides de Cardinal Health frente a los de McKesson.",
+      "source_name": "McKesson Corporation - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0000927653), Item 1 Negocio: https://www.sec.gov/Archives/edgar/data/927653/000092765326000069/mck-20260331.htm",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Separación planeada del segmento Medical-Surgical Solutions de McKesson en una compañía independiente, con un acuerdo definitivo del 20 de abril de 2026 para que fondos de Apollo Global Management adquieran aproximadamente 13% de participación minoritaria mediante aproximadamente 1,250 millones de dólares en acciones preferentes convertibles.",
+      "what_it_means": "La separación refleja una tendencia más amplia entre grandes distribuidores de salud de enfocar sus negocios principales (en el caso de McKesson, distribución farmacéutica y oncología especializada) separando segmentos de menor escala relativa o con dinámicas de negocio distintas, como productos médico-quirúrgicos para atención no aguda.",
+      "effect_on_company": "McKesson ya reconoció 77 millones de dólares en gastos de venta, generales y administrativos relacionados con la separación durante FY2026, además de costos adicionales dentro del segmento y a nivel corporativo; la transacción con Apollo permanece sujeta a aprobaciones regulatorias y condiciones de cierre habituales, por lo que su efecto final en la estructura de la compañía aún no se ha materializado por completo.",
+      "is_prediction": false,
+      "source_name": "McKesson Corporation - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0000927653): https://www.sec.gov/Archives/edgar/data/927653/000092765326000069/mck-20260331.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Persistencia y evolución del litigio nacional de opioides contra los grandes distribuidores farmacéuticos de EE. UU. (McKesson, Cencora y Cardinal Health), con acuerdos de conciliación ya alcanzados con la mayoría de las entidades gubernamentales pero reclamaciones activas de algunos demandantes que no se resuelven por acuerdo.",
+      "what_it_means": "El sector de distribución farmacéutica mayorista en EE. UU. continúa operando bajo un marco de mayor escrutinio regulatorio y de cumplimiento de sustancias controladas derivado de este litigio, incluyendo decretos de consentimiento de tribunales estatales, lo que eleva de forma estructural el costo de cumplimiento para los tres grandes distribuidores del sector.",
+      "effect_on_company": "McKesson mantenía un pasivo acumulado de 5,700 millones de dólares al 31 de marzo de 2026 por acuerdos de conciliación relacionados con opioides, pagadero principalmente en cuotas anuales hasta 2038, con aproximadamente 601 millones de dólares estimados a pagar en los próximos doce meses; el propio Form 10-K aclara que no todos los procedimientos relacionados con opioides se han resuelto mediante acuerdo.",
+      "is_prediction": false,
+      "source_name": "McKesson Corporation - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0000927653), Item 1A Factores de Riesgo y notas financieras: https://www.sec.gov/Archives/edgar/data/927653/000092765326000069/mck-20260331.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Crecimiento significativamente más rápido del segmento de especialidad y oncología (Oncology & Multispecialty, +31% interanual en FY2026) frente al negocio de distribución farmacéutica tradicional (North American Pharmaceutical, +11% interanual), dentro de la propia estructura de ingresos de McKesson.",
+      "what_it_means": "Dentro del sector de distribución de salud, los segmentos de medicamentos especializados y de alto costo (incluyendo oncología) están creciendo más rápido que la distribución farmacéutica tradicional de menor margen, lo que puede reflejar una tendencia sectorial más amplia hacia terapias especializadas de mayor valor por unidad, aunque esta investigación no comparó esta dinámica de crecimiento directamente contra los segmentos de especialidad de Cencora o Cardinal Health.",
+      "effect_on_company": "El segmento Oncology & Multispecialty de McKesson pasó de representar 10.3% a 12.0% de los ingresos totales de la compañía entre FY2025 y FY2026, incrementando su peso relativo dentro de la mezcla de ingresos de la compañía.",
+      "is_prediction": false,
+      "source_name": "McKesson Corporation - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0000927653), estado de resultados por segmento: https://www.sec.gov/Archives/edgar/data/927653/000092765326000069/mck-20260331.htm",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "El cierre efectivo de la transacción con Apollo Global Management para la separación del segmento Medical-Surgical Solutions, sujeta a aprobaciones regulatorias pendientes al momento de esta investigación, y si otros grandes distribuidores de salud siguen una estrategia similar de separación de segmentos no centrales.",
+    "La evolución del pasivo acumulado de McKesson por acuerdos de conciliación relacionados con opioides frente al calendario de pagos programados hasta 2038, y cualquier nuevo litigio de opioides no cubierto por los acuerdos ya alcanzados, tanto para McKesson como para Cencora y Cardinal Health.",
+    "Si el crecimiento diferenciado del segmento Oncology & Multispecialty de McKesson (+31% en FY2026) frente al negocio tradicional de distribución farmacéutica (+11%) se mantiene en los próximos años fiscales, y cómo se compara con el crecimiento de los segmentos de especialidad equivalentes de Cencora y Cardinal Health (no verificado en esta investigación).",
+    "Cualquier legislación federal o estatal de reforma de precios de medicamentos o cambios en políticas de reembolso de salud que puedan afectar los volúmenes o márgenes de distribución de los tres grandes distribuidores farmacéuticos de EE. UU. por igual."
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "ticker": "DGX",
+  "competitors": [
+    {
+      "segment": "Laboratorios de referencia comerciales nacionales",
+      "rivals": ["Laboratory Corporation of America Holdings (Labcorp)"],
+      "note": "El propio Form 10-K de Quest Diagnostics identifica a Laboratory Corporation of America Holdings (Labcorp) como su mayor competidor comercial de laboratorio clínico. Ambas compañías operan redes nacionales de laboratorios de alto volumen, centros de servicio al paciente y logística de recolección de muestras de escala comparable, formando lo que análisis de mercado de terceros (no verificados de forma independiente contra una fuente primaria) describen como un duopolio que concentra aproximadamente 40% del mercado estadounidense de laboratorios de referencia, con participaciones individuales estimadas de entre 18% y 22% para cada compañía según distintas fuentes.",
+      "source_name": "Quest Diagnostics Incorporated - Form 10-K año fiscal 2025, presentado ante la SEC el 26 de febrero de 2026 (CIK 0001022079), Item 1A (Factores de Riesgo): https://www.sec.gov/Archives/edgar/data/1022079/000102207926000015/dgx-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Laboratorios hospitalarios (in-house e outreach)",
+      "rivals": ["Laboratorios propios de sistemas hospitalarios"],
+      "note": "Los laboratorios hospitalarios manejan, según estimaciones de terceros no verificadas de forma independiente en esta investigación, aproximadamente la mitad del volumen total de pruebas de laboratorio en Estados Unidos, lo que los convierte en un competidor relevante frente a laboratorios comerciales independientes como Quest Diagnostics y Labcorp, particularmente para pruebas ordenadas dentro del propio sistema hospitalario. Quest Diagnostics ha respondido a esta dinámica adquiriendo negocios de laboratorio externo (outreach) de sistemas hospitalarios (por ejemplo, University Hospitals en Ohio, enero de 2025) y ofreciendo servicios de gestión operativa de laboratorio hospitalario bajo su modelo 'Co-Lab' (por ejemplo, con los 21 hospitales de Corewell Health desde enero de 2026), convirtiendo a algunos de estos competidores potenciales en socios comerciales.",
+      "source_name": "Fuentes secundarias de mercado sobre volumen de pruebas de laboratorio hospitalario en Estados Unidos (no verificadas de forma independiente contra una fuente primaria en esta investigación); Quest Diagnostics, comunicados de prensa sobre adquisiciones y empresas conjuntas con sistemas hospitalarios (2025-2026)",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Nuevos entrantes en pruebas de laboratorio clínico",
+      "rivals": ["Empleadores con programas de pruebas propios", "Agencias gubernamentales"],
+      "note": "El propio Form 10-K de Quest Diagnostics reconoce textualmente que 'nuevos actores han comenzado a ofrecer servicios de pruebas de laboratorio clínico (por ejemplo, empleadores; agencias gubernamentales)', lo que indica que las barreras de entrada a segmentos específicos del mercado de pruebas de laboratorio no son absolutas, incluso si replicar una red nacional multiestatal a la escala de Quest o Labcorp requiere una inversión de capital y cumplimiento regulatorio considerable.",
+      "source_name": "Quest Diagnostics Incorporated - Form 10-K año fiscal 2025, presentado ante la SEC el 26 de febrero de 2026 (CIK 0001022079), Item 1A (Factores de Riesgo): https://www.sec.gov/Archives/edgar/data/1022079/000102207926000015/dgx-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos y volumen de órdenes de prueba en el año fiscal 2025",
+        "finding": "Quest Diagnostics reportó ingresos netos totales de 11,035 millones de dólares en el año fiscal 2025 (+11.8% frente a 9,872 millones de dólares en 2024), con un crecimiento del volumen total de órdenes de prueba (requisition volume) de 12.3% interanual, pero un crecimiento orgánico de ese mismo volumen de solo 3.4%, lo que implica que aproximadamente 8.9 puntos porcentuales del crecimiento total provinieron de adquisiciones (cifra derivada). El ingreso por orden de prueba creció apenas 0.1% interanual, según el comunicado de resultados del cuarto trimestre y año completo 2025 del 10 de febrero de 2026.",
+        "figure_note": "Ingresos de 11,035 millones de dólares (+11.8%); volumen total de órdenes de prueba +12.3%; volumen orgánico +3.4%; ingreso por orden de prueba +0.1%.",
+        "source_document_date": "2026-02-10",
+        "source_accessed_at": "2026-12-23",
+        "confidence": "alta"
+      },
+      {
+        "label": "Guía de crecimiento para el año fiscal 2026",
+        "finding": "Quest Diagnostics guio ingresos netos de entre 11,700 y 11,820 millones de dólares para el año fiscal 2026 (crecimiento de 6.0% a 7.1% frente a 2025) y utilidad por acción diluida ajustada de entre 10.50 y 10.70 dólares, frente a 9.85 dólares en 2025 (crecimiento implícito de aproximadamente 6.6% a 8.6%), según el mismo comunicado de resultados del 10 de febrero de 2026.",
+        "figure_note": "Guía de ingresos de 11,700 a 11,820 millones de dólares (+6.0% a +7.1%); utilidad por acción diluida ajustada guiada de 10.50 a 10.70 dólares.",
+        "source_document_date": "2026-02-10",
+        "source_accessed_at": "2026-12-23",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Laboratory Corporation of America Holdings (Labcorp)",
+      "evidence": "Labcorp es identificado por el propio Form 10-K de Quest Diagnostics como su mayor competidor comercial de laboratorio clínico, operando una red nacional de laboratorios, centros de servicio al paciente y logística de recolección de muestras de escala comparable a la de Quest Diagnostics. Análisis de mercado de terceros estiman participaciones de mercado individuales similares entre ambas compañías (aproximadamente 18% a 22% cada una, según distintas fuentes no verificadas de forma independiente en esta investigación).",
+      "caveat": "No se verificó en esta investigación una cifra de crecimiento de ingresos o volumen de Labcorp para el año fiscal 2025 directamente contra sus propios comunicados de resultados, por lo que no se pudo comparar directamente el ritmo de crecimiento reciente de ambas compañías en esta ficha.",
+      "source_name": "Quest Diagnostics Incorporated - Form 10-K año fiscal 2025, presentado ante la SEC el 26 de febrero de 2026 (CIK 0001022079), Item 1A (Factores de Riesgo): https://www.sec.gov/Archives/edgar/data/1022079/000102207926000015/dgx-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El Congreso de Estados Unidos ha retrasado repetidamente los recortes de tarifas de Medicare bajo la Protecting Access to Medicare Act (PAMA) entre 2021 y 2025, y la Consolidated Appropriations Act de 2026, firmada el 3 de febrero de 2026, retrasó nuevamente los recortes programados para 2026, estableciendo una ventana de reporte de datos de pagadores privados del 1 de mayo al 31 de julio de 2026 (basada en datos recolectados entre el 1 de enero y el 30 de junio de 2025) que determinará las tarifas del Clinical Laboratory Fee Schedule a partir de 2027.",
+      "what_it_means": "La industria de pruebas de laboratorio clínico en Estados Unidos opera bajo un marco regulatorio de reembolso de Medicare (PAMA) cuyas fallas estructurales -reconocidas por el propio Form 10-K de Quest Diagnostics- generan incertidumbre recurrente sobre el calendario y la magnitud de futuros recortes de tarifas, en lugar de una resolución permanente del mecanismo de fijación de precios.",
+      "effect_on_company": "Quest Diagnostics reconoce en su propio Form 10-K que 'las fallas estructurales de PAMA todavía deben abordarse para mitigar futuros recortes excesivos', y que los recortes de los primeros tres años de implementación de PAMA 'excedieron ampliamente las proyecciones originales de ahorro a 10 años'; no se cuantificó en esta investigación el efecto financiero específico y ya materializado de estos recortes sobre los ingresos de Quest Diagnostics en el año fiscal 2025.",
+      "is_prediction": false,
+      "source_name": "Quest Diagnostics Incorporated - Form 10-K año fiscal 2025, presentado ante la SEC el 26 de febrero de 2026 (CIK 0001022079), Item 1A (Factores de Riesgo): https://www.sec.gov/Archives/edgar/data/1022079/000102207926000015/dgx-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Los sistemas hospitalarios en Estados Unidos han mostrado una tendencia reciente a vender o asociarse con laboratorios comerciales independientes para la gestión de sus operaciones de laboratorio, en lugar de operarlas exclusivamente de forma interna. Quest Diagnostics ha participado activamente en esta tendencia mediante adquisiciones de negocios de laboratorio externo (University Hospitals en Ohio, enero de 2025; activos de laboratorio de Fresenius Medical Care, agosto de 2025) y empresas conjuntas de gestión operativa (Diagnostic Lab of Michigan con Corewell Health, enero de 2026, bajo el modelo 'Co-Lab' aplicado a los 21 hospitales de esa red).",
+      "what_it_means": "Esta tendencia convierte a algunos competidores potenciales (laboratorios hospitalarios internos) en socios comerciales de los grandes laboratorios comerciales nacionales, lo que podría consolidar gradualmente una mayor proporción del volumen de pruebas de laboratorio de Estados Unidos bajo la gestión operativa de compañías como Quest Diagnostics y Labcorp, incluso cuando la propiedad del activo sigue compartida o en manos del sistema hospitalario.",
+      "effect_on_company": "Estas transacciones han sido una fuente sustancial del crecimiento de ingresos de Quest Diagnostics en 2024-2025 (incluyendo la adquisición de LifeLabs en Canadá por aproximadamente 1,350 millones de dólares canadienses en agosto de 2024), aunque el crecimiento orgánico del volumen de órdenes de prueba de la compañía (excluyendo estas transacciones) fue de solo 3.4% en 2025, frente a un crecimiento total de 12.3%.",
+      "is_prediction": false,
+      "source_name": "Quest Diagnostics, comunicados de prensa sobre adquisiciones y empresas conjuntas con sistemas hospitalarios (2025-2026): https://newsroom.questdiagnostics.com/home",
+      "confidence": "media"
+    },
+    {
+      "change": "Competidores de escala comparable (Labcorp) y nuevos entrantes (empleadores, agencias gubernamentales) continúan operando en un mercado que el propio Form 10-K de Quest Diagnostics describe como 'fragmentado y altamente competitivo', sin que la escala de los dos grandes laboratorios comerciales nacionales haya consolidado el mercado de forma decisiva.",
+      "what_it_means": "La industria de pruebas de laboratorio clínico en Estados Unidos no muestra, según el propio reconocimiento de la compañía, una tendencia clara hacia una mayor concentración de mercado en manos de los laboratorios comerciales más grandes, lo que limita la capacidad de estos de ejercer poder de fijación de precios frente a pagadores y clientes institucionales.",
+      "effect_on_company": "El ingreso por orden de prueba de Quest Diagnostics creció apenas 0.1% interanual en 2025, una cifra consistente con un entorno de precios limitado por la combinación de presión regulatoria de pagadores gubernamentales (PAMA) y competencia de mercado, según el comunicado de resultados del cuarto trimestre y año completo 2025 del 10 de febrero de 2026.",
+      "is_prediction": false,
+      "source_name": "Quest Diagnostics Incorporated - Form 10-K año fiscal 2025, presentado ante la SEC el 26 de febrero de 2026 (CIK 0001022079), Item 1A (Factores de Riesgo): https://www.sec.gov/Archives/edgar/data/1022079/000102207926000015/dgx-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El calendario de recolección de datos de pagadores privados (mayo a julio de 2026) que determinará las tarifas de Medicare del Clinical Laboratory Fee Schedule a partir de 2027, y si el Congreso de Estados Unidos avanza con una reforma más permanente de PAMA (por ejemplo, la propuesta RESULTS Act).",
+      "Si Quest Diagnostics y Labcorp continúan ganando participación de mercado frente a laboratorios hospitalarios internos mediante adquisiciones de negocios de laboratorio externo y acuerdos de gestión operativa ('Co-Lab'), y el efecto de esa tendencia en el crecimiento orgánico futuro de ambas compañías.",
+    "El crecimiento orgánico del volumen de órdenes de prueba de Quest Diagnostics (3.4% en 2025) frente a su crecimiento total (12.3%, impulsado por adquisiciones) en reportes trimestrales futuros, como señal de la salud subyacente del negocio base frente al crecimiento inorgánico.",
+    "La apertura planeada de la instalación de aproximadamente 100,000 pies cuadrados en Southfield, Michigan, vinculada a la empresa conjunta con Corewell Health, que la compañía espera para el primer trimestre de 2027."
+  ]
+}

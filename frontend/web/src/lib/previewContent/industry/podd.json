@@ -1,0 +1,101 @@
+{
+  "ticker": "PODD",
+  "competitors": [
+    {
+      "segment": "Bombas de insulina tradicionales con tubo (tubed)",
+      "rivals": ["Medtronic Diabetes", "Tandem Diabetes Care"],
+      "note": "Medtronic Diabetes (una división de Medtronic plc que, según el propio Form 10-K de Insulet, está siendo separada en una nueva compañía pública independiente) y Tandem Diabetes Care fabrican bombas de insulina tradicionales que requieren un tubo conectando la bomba externa a una cánula o aguja, a diferencia del diseño sin tubo de Omnipod. Ambas compañías son nombradas explícitamente como competidores directos en la sección de Factores de Riesgo del Form 10-K del año fiscal 2025 de Insulet.",
+      "source_name": "Insulet Corporation - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001145197), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1145197/000114519726000028/podd-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Nuevos entrantes en sistemas de entrega automatizada de insulina (AID)",
+      "rivals": ["Beta Bionics"],
+      "note": "Beta Bionics es nombrado explícitamente como competidor en el Form 10-K de Insulet. Según cobertura especializada en dispositivos médicos (MedTech Dive), el mercado también espera la entrada eventual de Medtronic y Tandem Diabetes Care a nuevos formatos de bomba tipo parche (patch pump), con algunos lanzamientos potencialmente dentro del año siguiente a los artículos revisados en esta investigación (2025-2026), aunque sin autorización de la FDA confirmada para diabetes tipo 2 en las fuentes consultadas.",
+      "source_name": "MedTech Dive, cobertura sobre competencia en bombas de insulina tipo parche: https://medtechdive.com/news/tandem-insulet-earnings-type-2-diabetes/732402 ; Insulet Corporation - Form 10-K año fiscal 2025 (SEC EDGAR)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Terapia alternativa de menor costo",
+      "rivals": ["Inyecciones múltiples diarias (MDI) con plumas inteligentes (smart pens)"],
+      "note": "El propio Form 10-K de Insulet describe la terapia de inyecciones múltiples diarias, incluyendo plumas inteligentes, como una alternativa sustancialmente más económica a los sistemas de bomba de insulina como Omnipod, lo que representa una barrera estructural a la adopción de bombas entre pacientes sensibles al costo o sin cobertura de seguro adecuada.",
+      "source_name": "Insulet Corporation - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001145197), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1145197/000114519726000028/podd-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Proveedores de sensores de monitoreo continuo de glucosa (CGM) - complementadores, no competidores directos",
+      "rivals": ["Dexcom", "Abbott"],
+      "note": "Dexcom (sensores G6 y G7) y Abbott (FreeStyle Libre 2 Plus) no compiten directamente con Insulet en la venta de bombas de insulina, sino que actúan como proveedores de datos de glucosa que Omnipod 5 integra de forma inalámbrica para su función de entrega automatizada de insulina. La naturaleza exacta de los términos comerciales o contractuales entre Insulet y estos proveedores de CGM no se verificó en esta investigación más allá de la integración técnica descrita en el Form 10-K.",
+      "source_name": "Insulet Corporation - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001145197): https://www.sec.gov/Archives/edgar/data/1145197/000114519726000028/podd-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos de Omnipod e internacional en el año fiscal 2025",
+        "finding": "Insulet reportó ingresos totales de 2,708.1 millones de dólares en el año fiscal 2025, un incremento de 30.7% frente a 2024 (29.5% a tipo de cambio constante), marcando su décimo año consecutivo de crecimiento de al menos 20% a tipo de cambio constante. Los ingresos de Omnipod crecieron 31.6% (30.3% a tipo de cambio constante), con los ingresos internacionales de Omnipod creciendo 44.1% (39.3% a tipo de cambio constante) a 754.3 millones de dólares, superando el crecimiento de 27.2% del negocio de Omnipod en Estados Unidos.",
+        "figure_note": "Ingresos totales de 2,708.1 millones de dólares (+30.7%); ingresos internacionales de Omnipod de 754.3 millones de dólares (+44.1%, +39.3% a tipo de cambio constante) frente a ingresos de Omnipod en Estados Unidos de 1,919.8 millones de dólares (+27.2%).",
+        "source_document_date": "2026-02-18",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Caída de la utilidad neta pese al crecimiento de ingresos y de la utilidad operativa",
+        "finding": "A pesar del crecimiento de 30.7% en ingresos totales y de una mejora en la utilidad operativa GAAP (de 308.9 millones de dólares en 2024 a 473.8 millones de dólares en 2025, equivalente a 17.5% de margen operativo), la utilidad neta GAAP de Insulet cayó de 418.3 millones de dólares en 2024 a 247.1 millones de dólares en 2025. La caída se explica por dos factores no operativos: la ausencia en 2025 de un beneficio fiscal de 182.5 millones de dólares por liberación de una provisión de valuación de activos fiscales diferidos (registrado en 2024), y una pérdida de 123.9 millones de dólares por extinción de deuda al recomprar notas convertibles senior en 2025.",
+        "figure_note": "Utilidad neta de 247.1 millones de dólares en 2025 frente a 418.3 millones de dólares en 2024, pese a que la utilidad operativa GAAP subió de 308.9 millones de dólares a 473.8 millones de dólares en el mismo periodo; la brecha se explica por la ausencia de un beneficio fiscal no recurrente de 182.5 millones de dólares registrado en 2024 y una pérdida de 123.9 millones de dólares por extinción de deuda en 2025.",
+        "source_document_date": "2026-02-18",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Medtronic Diabetes",
+      "evidence": "Medtronic Diabetes está en proceso de ser separada de Medtronic plc en una nueva compañía pública independiente, según reconoce el propio Form 10-K de Insulet. Medtronic aún no cuenta, según las fuentes revisadas en esta investigación, con autorización de la FDA para un sistema de entrega automatizada de insulina en diabetes tipo 2, el segmento donde Insulet actualmente opera en solitario con Omnipod 5.",
+      "caveat": "Esta investigación no verificó la fecha de cierre de la separación de Medtronic Diabetes ni evaluó si la nueva compañía independiente tendrá mayor o menor capacidad de inversión y enfoque competitivo frente a la división integrada dentro de Medtronic plc; es posible que la separación acelere o retrase la capacidad de Medtronic de competir en el segmento de diabetes tipo 2.",
+      "source_name": "Insulet Corporation - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001145197), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1145197/000114519726000028/podd-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "rival": "Tandem Diabetes Care",
+      "evidence": "Según cobertura especializada en dispositivos médicos (MedTech Dive, Drug Delivery Business), Tandem Diabetes Care no contaba, al momento de las fuentes revisadas, con autorización de la FDA para diabetes tipo 2 y estaba conduciendo un ensayo clínico aleatorizado y controlado de su sistema Control IQ en ese uso; el CEO de Tandem estimó la penetración de bombas de insulina entre pacientes con diabetes tipo 2 insulino-dependiente en Estados Unidos en aproximadamente 5%, lo que sugiere un mercado amplio aún sin penetrar para ambas compañías.",
+      "caveat": "La cifra de penetración de 5% y la declaración sobre el estado del ensayo clínico de Tandem provienen de cobertura de prensa especializada citando declaraciones de ejecutivos, no de una fuente primaria regulatoria verificada de forma independiente en esta investigación, y podrían estar desactualizadas al momento de la publicación de esta ficha.",
+      "source_name": "MedTech Dive, cobertura sobre Tandem e Insulet en diabetes tipo 2: https://medtechdive.com/news/tandem-insulet-earnings-type-2-diabetes/732402",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La FDA autorizó a Omnipod 5 en agosto de 2024 para su uso en diabetes tipo 2, convirtiéndolo -según caracterización de la propia Insulet y de cobertura especializada- en el primer y único sistema de entrega automatizada de insulina autorizado tanto para diabetes tipo 1 como tipo 2 en Estados Unidos.",
+      "what_it_means": "El mercado total direccionable de sistemas de entrega automatizada de insulina se expande significativamente más allá de la población de diabetes tipo 1, dado que la diabetes tipo 2 insulino-dependiente afecta a una población mucho mayor; directivos de la industria describen la penetración actual de bombas en ese segmento como 'de un solo dígito medio', sugiriendo un espacio de crecimiento considerable si la adopción de sistemas AID se extiende a ese grupo de pacientes.",
+      "effect_on_company": "Insulet ha presentado la expansión hacia diabetes tipo 2 como un motor de crecimiento central en su guía de 2026 (crecimiento de ingresos totales de 20% a 22% a tipo de cambio constante), y describe estar invirtiendo en marketing directo al consumidor y en expansión del equipo comercial hacia endocrinólogos y médicos de atención primaria de alta prescripción para capturar esta oportunidad.",
+      "is_prediction": false,
+      "source_name": "Drug Delivery Business, 'Insulet leadership talks patch pump competition, expanding Type 2 diabetes market': https://www.drugdeliverybusiness.com/insulet-leadership-talks-patch-pump-competition-expanding-type-2-diabetes-market/ ; MedTech Dive: https://www.medtechdive.com/news/insulet-omnipod-5-type-2-diabetes/725312/",
+      "confidence": "media"
+    },
+    {
+      "change": "Medtronic plc está en proceso de separar su división de diabetes (Medtronic Diabetes) en una nueva compañía pública independiente, según reconoce el propio Form 10-K de Insulet dentro de sus factores de riesgo de competencia.",
+      "what_it_means": "Una separación corporativa de este tipo puede, en teoría, permitir que la nueva compañía de diabetes independiente enfoque mejor su inversión y estrategia competitiva en el mercado de bombas de insulina sin la distracción de otras líneas de negocio de Medtronic plc, lo que podría intensificar la competencia frente a Insulet; alternativamente, podría generar disrupción operativa de corto plazo durante la transición.",
+      "effect_on_company": "No se cuantificó en esta investigación un efecto ya medido sobre los resultados de Insulet; se trata de un factor de riesgo prospectivo reconocido por la propia compañía en su Form 10-K, no de un efecto ya observado en resultados financieros reportados.",
+      "is_prediction": true,
+      "source_name": "Insulet Corporation - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001145197), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1145197/000114519726000028/podd-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "change": "Competidores de Insulet (Medtronic, Tandem Diabetes Care) podrían obtener autorización de la FDA para sistemas de entrega automatizada de insulina en diabetes tipo 2 en un plazo relativamente próximo, según cobertura especializada que cita ensayos clínicos en curso (incluyendo el ensayo aleatorizado y controlado de Tandem para su sistema Control IQ en ese uso).",
+      "what_it_means": "La ventana de exclusividad regulatoria actual de Insulet en el segmento de diabetes tipo 2 del mercado AID es temporal por naturaleza; si uno o más competidores obtienen autorización de la FDA para ese uso, el mercado de diabetes tipo 2 -actualmente dominado en solitario por Omnipod 5- se volvería significativamente más competitivo.",
+      "effect_on_company": "No se verificó en esta investigación ninguna autorización de la FDA ya otorgada a un competidor para diabetes tipo 2 al momento de esta revisión; el efecto sobre Insulet es, por tanto, prospectivo y no un hecho financiero ya materializado.",
+      "is_prediction": true,
+      "source_name": "MedTech Dive, cobertura sobre competencia en bombas de insulina tipo parche: https://medtechdive.com/news/tandem-insulet-earnings-type-2-diabetes/732402",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "Si Medtronic, Tandem Diabetes Care o Beta Bionics obtienen autorización de la FDA para sistemas de entrega automatizada de insulina en diabetes tipo 2, lo que erosionaría la exclusividad regulatoria actual de Insulet en ese segmento.",
+    "El avance y eventual cierre de la separación de la división de diabetes de Medtronic en una compañía pública independiente, y su efecto en la intensidad competitiva frente a Insulet.",
+    "La evolución de la penetración real de bombas de insulina entre pacientes con diabetes tipo 2 insulino-dependiente en Estados Unidos, actualmente descrita por directivos de la industria como 'de un solo dígito medio', como indicador del tamaño real de la oportunidad de crecimiento para Insulet.",
+    "Confirmar con una fuente primaria (reporte de resultados trimestrales o 10-Q) si el crecimiento de ingresos de Insulet en el segmento de diabetes tipo 2 se desglosa de forma independiente en reportes futuros, dado que actualmente la compañía no reporta esta cifra de forma separada y verificada en el Form 10-K revisado en esta investigación."
+  ]
+}

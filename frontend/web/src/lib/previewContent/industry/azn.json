@@ -1,0 +1,110 @@
+{
+  "ticker": "AZN",
+  "competitors": [
+    {
+      "segment": "Oncología (grandes farmacéuticas globales)",
+      "rivals": ["Roche", "Merck & Co.", "Bristol Myers Squibb", "Pfizer"],
+      "note": "AstraZeneca compite en oncología -su segmento más grande, con aproximadamente 25,600 millones de dólares en ingresos en el año fiscal 2025 (+14%)- contra otras grandes farmacéuticas con portafolios oncológicos extensos, incluyendo Roche (donde el propio CEO de AstraZeneca, Pascal Soriot, trabajó antes de unirse a la compañía), Merck & Co. (con Keytruda, uno de los medicamentos de mayor venta a nivel global) y Bristol Myers Squibb. No se verificó en esta investigación una cifra de participación de mercado exacta y consistente entre fuentes para AstraZeneca frente a estos competidores en oncología.",
+      "source_name": "AstraZeneca, resultados del año completo y cuarto trimestre de 2025 (comunicado del 10 de febrero de 2026), cifra de ingresos de oncología citada en cobertura de prensa especializada (American Pharmaceutical Review, Yahoo Finance)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Conjugados anticuerpo-fármaco (ADC) en oncología",
+      "rivals": ["Daiichi Sankyo (socio de colaboración, no solo competidor)", "Gilead Sciences (Trodelvy)", "Seagen / Pfizer"],
+      "note": "Enhertu, uno de los productos oncológicos de más rápido crecimiento de AstraZeneca, se desarrolla y comercializa en colaboración con Daiichi Sankyo bajo un acuerdo en el que ambas compañías comparten el desarrollo y AstraZeneca reconoce ingresos de forma distinta según la región; las ventas combinadas de Enhertu alcanzaron aproximadamente 2,289 millones de dólares en el primer semestre de 2025 (frente a 1,772 millones de dólares en el mismo periodo de 2024), según un Form 6-K de AstraZeneca. En el mismo segmento de conjugados anticuerpo-fármaco, Trodelvy de Gilead Sciences compite directamente en algunos tipos de cáncer de mama.",
+      "source_name": "ASTRAZENECA PLC - Form 6-K, segundo trimestre y primer semestre de 2025, presentado ante la SEC: https://www.sec.gov/Archives/edgar/data/901832/000110465925071432/azn-20250630x6k.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Enfermedades cardiovasculares-renales-metabólicas (CVRM) y competencia de genéricos",
+      "rivals": ["Fabricantes de medicamentos genéricos (tras pérdida de exclusividad)", "Novo Nordisk y Eli Lilly (en el segmento más amplio de metabolismo/obesidad)"],
+      "note": "Farxiga, el principal medicamento de AstraZeneca en el segmento CVRM, enfrenta ya competencia de genéricos en algunos mercados tras la invalidación judicial de su patente en el Reino Unido en 2026, con ventas cayendo 19% interanual a aproximadamente 1,800 millones de dólares en el segundo trimestre de 2026. AstraZeneca no tiene en su portafolio un producto de pérdida de peso GLP-1 aprobado y comercializado a la escala de Novo Nordisk (Wegovy/Ozempic) o Eli Lilly (Zepbound/Mounjaro) al momento de esta investigación, lo que la posiciona como un competidor potencial más limitado en ese subsegmento específico de rápido crecimiento.",
+      "source_name": "Cobertura de resultados trimestrales de AstraZeneca, segundo trimestre de 2026 (fuente secundaria, no verificada de forma independiente contra un Form 6-K primario en esta investigación)",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Negociación de precios y pagadores gubernamentales en Estados Unidos",
+      "rivals": ["Centers for Medicare & Medicaid Services (CMS), como contraparte regulatoria, no competidor comercial directo"],
+      "note": "CMS seleccionó Farxiga entre los primeros 10 medicamentos sujetos a negociación de precios de Medicare bajo la Ley de Reducción de la Inflación (IRA), fijando un precio negociado de 178.50 dólares por suministro de 30 días (-68%) efectivo en 2026; AstraZeneca impugnó la constitucionalidad del programa ante la Corte Suprema de Estados Unidos (expediente No. 25-348, petición presentada el 19 de septiembre de 2025), sin que esta investigación haya confirmado de forma completamente independiente el resultado final de esa petición contra el expediente público de la Corte.",
+      "source_name": "Centers for Medicare & Medicaid Services (CMS), 'Medicare Drug Price Negotiation Program: Negotiated Prices for Initial Price Applicability Year 2026' (15 de agosto de 2024): https://www.cms.gov/newsroom/fact-sheets/medicare-drug-price-negotiation-program-negotiated-prices-initial-price-applicability-year-2026",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos totales y por segmento en el año fiscal 2025",
+        "finding": "AstraZeneca reportó ingresos totales de aproximadamente 58,700 millones de dólares en el año fiscal 2025 (+8% a tipo de cambio constante, +9% como reportado frente a 2024), con ventas de producto de aproximadamente 55,600 millones de dólares (+9%) e ingresos por alianzas de aproximadamente 3,070 millones de dólares. Oncología, el segmento más grande, generó aproximadamente 25,600 millones de dólares (+14% interanual). El gasto en investigación y desarrollo fue de aproximadamente 14,230 millones de dólares (+4.8% frente a 2024), y la utilidad por acción núcleo (core EPS) fue de 9.16 dólares (+11% interanual).",
+        "figure_note": "Ingresos totales de 58,700 millones de dólares (+9% reportado); oncología de 25,600 millones de dólares (+14%); I+D de 14,230 millones de dólares (+4.8%); core EPS de 9.16 dólares (+11%).",
+        "source_document_date": "2026-02-10",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Guía de crecimiento para 2026 y ambición de ingresos para 2030",
+        "finding": "AstraZeneca guio en febrero de 2026 un crecimiento de ingresos totales de un dígito medio a alto (mid-to-high single-digit) y un crecimiento de utilidad por acción núcleo de doble dígito bajo (low double-digit) a tipo de cambio constante para el año fiscal 2026. Separadamente, en mayo de 2024 la compañía estableció una ambición -guía corporativa, no un resultado garantizado- de alcanzar 80,000 millones de dólares en ingresos totales para 2030, frente a 45,800 millones de dólares en 2023, apoyada en el lanzamiento de hasta 20 nuevos medicamentos.",
+        "figure_note": "Guía 2026: crecimiento de ingresos de dígito medio a alto y core EPS de doble dígito bajo a tipo de cambio constante. Ambición 2030: 80,000 millones de dólares en ingresos totales (anunciada en mayo de 2024, no garantizada).",
+        "source_document_date": "2024-05-21",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Merck & Co. (Keytruda)",
+      "evidence": "Merck & Co. comercializa Keytruda, uno de los medicamentos de mayor venta a nivel global en inmuno-oncología, compitiendo de forma directa en varios tipos de cáncer donde AstraZeneca también tiene presencia con Imfinzi (que registró ingresos de aproximadamente 2,716 millones de dólares en el primer semestre de 2025, según un Form 6-K de AstraZeneca).",
+      "caveat": "No se verificó en esta investigación una comparación directa y actualizada de participación de mercado entre Imfinzi y Keytruda en indicaciones de cáncer específicas compartidas por ambos productos.",
+      "source_name": "ASTRAZENECA PLC - Form 6-K, segundo trimestre y primer semestre de 2025, presentado ante la SEC: https://www.sec.gov/Archives/edgar/data/901832/000110465925071432/azn-20250630x6k.htm",
+      "confidence": "media"
+    },
+    {
+      "rival": "Fabricantes de genéricos (tras pérdida de exclusividad de Farxiga)",
+      "evidence": "Tras la confirmación de la Corte de Apelaciones del Reino Unido en 2026 de la invalidación de la patente británica de Farxiga, y con el medicamento seleccionado para negociación de precios de Medicare en Estados Unidos (precio negociado de 178.50 dólares por suministro de 30 días, -68%, efectivo en 2026), las ventas de Farxiga cayeron 19% interanual a aproximadamente 1,800 millones de dólares en el segundo trimestre de 2026, con competencia genérica citada como factor.",
+      "caveat": "Esta investigación no identificó a un fabricante específico de genéricos como el principal beneficiario de la pérdida de exclusividad de Farxiga en el Reino Unido, ni verificó de forma independiente la cifra de ventas del segundo trimestre de 2026 contra un Form 6-K primario.",
+      "source_name": "Cobertura de resultados trimestrales de AstraZeneca y análisis de patentes de DelveInsight (13 de junio de 2025): https://delveinsight.com/blog/navigating-the-loss-of-exclusivity",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "AstraZeneca anunció el 29 de septiembre de 2025 una 'Estructura de Cotización Armonizada' mediante la cual sus acciones ordinarias comenzaron a cotizar directamente en la Bolsa de Nueva York (NYSE) desde el 2 de febrero de 2026, reemplazando los ADRs que cotizaban en Nasdaq desde 2020, sin alterar su condición de compañía con sede, domicilio fiscal y cotización primaria en el Reino Unido (continúa en el índice FTSE 100).",
+      "what_it_means": "Varias grandes farmacéuticas y otras empresas británicas han buscado ampliar o trasladar su presencia bursátil hacia Estados Unidos en años recientes, en lo que analistas han descrito como una señal de debilitamiento relativo de la Bolsa de Londres como plaza de cotización preferida para compañías globales de gran capitalización, aunque AstraZeneca enmarcó el cambio explícitamente como una ampliación de su base de inversionistas, no como una salida del Reino Unido.",
+      "effect_on_company": "AstraZeneca mantiene su domicilio fiscal, sede corporativa y cotización primaria en el Reino Unido; el cambio añade una cotización directa en Estados Unidos que, según la compañía, otorga igual peso a sus listados en Londres, Estocolmo y Nueva York. Esta investigación no cuantificó un efecto medible en la liquidez de negociación o en la valoración de la acción derivado específicamente de este cambio.",
+      "is_prediction": false,
+      "source_name": "Bloomberg, 'AstraZeneca Boosts US Listing In Latest Pivot Away From UK' (29 de septiembre de 2025): https://www.bloomberg.com/news/articles/2025-09-29/astrazeneca-to-list-shares-in-us-but-retain-uk-base",
+      "confidence": "alta"
+    },
+    {
+      "change": "El gobierno de Estados Unidos amenazó en 2025 con aranceles de hasta 200% sobre importaciones farmacéuticas y ordenó una investigación sobre el sector, lo que llevó a varias grandes farmacéuticas -incluyendo AstraZeneca (50,000 millones de dólares), Roche, Johnson & Johnson (55,000 millones de dólares) y Eli Lilly (50,000 millones de dólares)- a anunciar compromisos de inversión en manufactura estadounidense durante 2025.",
+      "what_it_means": "La industria farmacéutica global enfrenta presión de política comercial en Estados Unidos que está reconfigurando decisiones de localización de manufactura, con varias compañías anunciando compromisos de inversión de magnitud comparable de forma casi simultánea durante 2025, lo que sugiere una respuesta sectorial coordinada a la amenaza arancelaria más que decisiones aisladas de cada compañía.",
+      "effect_on_company": "AstraZeneca comprometió 50,000 millones de dólares para manufactura e investigación en Estados Unidos para 2030, incluyendo una nueva planta en Virginia, con el objetivo -no garantizado- de elevar la participación de ingresos generados en Estados Unidos a 50% para 2030 desde aproximadamente 42% en el momento del anuncio.",
+      "is_prediction": true,
+      "source_name": "Bloomberg, 'Astra Pledges $50 Billion on US Manufacturing, Development' (21 de julio de 2025): https://www.bloomberg.com/news/articles/2025-07-21/astra-vows-to-spend-50-billion-on-us-manufacturing-development",
+      "confidence": "media"
+    },
+    {
+      "change": "Los primeros 10 medicamentos seleccionados para negociación de precios de Medicare bajo la Ley de Reducción de la Inflación (IRA) de Estados Unidos, incluyendo Farxiga de AstraZeneca, tienen precios negociados efectivos desde 2026, con reducciones de precio de hasta 68% en el caso de Farxiga (178.50 dólares por suministro de 30 días).",
+      "what_it_means": "El sector farmacéutico estadounidense enfrenta un cambio estructural en la forma en que se fijan los precios de los medicamentos más vendidos de Medicare, pasando de precios de lista fijados unilateralmente por el fabricante a precios negociados directamente con el gobierno federal, un cambio que se expandirá a más medicamentos en ciclos de selección futuros.",
+      "effect_on_company": "El precio negociado de Farxiga entra en vigor en 2026 y reduce directamente los ingresos por unidad que AstraZeneca puede capturar de ese medicamento en el mercado de Medicare en Estados Unidos; AstraZeneca impugnó sin éxito -según cobertura de prensa no confirmada de forma completamente independiente en esta investigación- la constitucionalidad del programa ante la Corte Suprema de Estados Unidos.",
+      "is_prediction": false,
+      "source_name": "Centers for Medicare & Medicaid Services (CMS), 'Medicare Drug Price Negotiation Program: Negotiated Prices for Initial Price Applicability Year 2026' (15 de agosto de 2024): https://www.cms.gov/newsroom/fact-sheets/medicare-drug-price-negotiation-program-negotiated-prices-initial-price-applicability-year-2026",
+      "confidence": "alta"
+    },
+    {
+      "change": "AstraZeneca estableció en mayo de 2024 una ambición de 80,000 millones de dólares en ingresos totales para 2030 (frente a 45,800 millones de dólares en 2023), apoyada en el lanzamiento de hasta 20 nuevos medicamentos, varios con potencial de superar 5,000 millones de dólares en ventas anuales en su punto máximo, junto con un objetivo de margen operativo núcleo de al menos la gama media de los 30% más allá de 2026.",
+      "what_it_means": "Esta es una guía corporativa de largo plazo (ambición), no un resultado financiero garantizado ni un compromiso contractual con inversionistas; algunos analistas (por ejemplo, Bernstein, según cobertura de prensa de mayo de 2024) señalaron en su momento que el consenso de mercado para 2030 era superior al objetivo de la propia compañía, y advirtieron sobre un posible intercambio (trade-off) entre crecimiento de ingresos y margen operativo.",
+      "effect_on_company": "El progreso hacia esta ambición depende de la ejecución exitosa del pipeline de 20 nuevos medicamentos y de que ninguno de los riesgos de patente, regulatorios o de competencia descritos en esta ficha se materialice de forma significativa antes de 2030; esta investigación no encontró una actualización pública de 2025 o 2026 sobre el avance medible de la compañía hacia la cifra de 80,000 millones de dólares específicamente.",
+      "is_prediction": true,
+      "source_name": "Bloomberg, 'Astra Aims to Almost Double Sales to $80 Billion by 2030' (21 de mayo de 2024): https://www.bloomberg.com/news/articles/2024-05-21/astrazeneca-aims-for-80-billion-in-sales-by-2030",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "El resultado final confirmado de la petición de AstraZeneca ante la Corte Suprema de Estados Unidos (expediente No. 25-348) sobre el programa de negociación de precios de Medicare bajo la IRA, y si futuros ciclos de selección de medicamentos incluyen otros productos de AstraZeneca (Tagrisso, Imfinzi, Calquence).",
+      "Si el gobierno de Estados Unidos llega a implementar los aranceles de hasta 200% sobre importaciones farmacéuticas amenazados en 2025, y el avance medible de AstraZeneca hacia su objetivo de elevar la participación de ingresos en Estados Unidos a 50% para 2030.",
+    "El progreso medible de AstraZeneca hacia su ambición de 80,000 millones de dólares en ingresos totales para 2030, incluyendo el ritmo real de lanzamiento de los hasta 20 nuevos medicamentos previstos.",
+    "La evolución de las fechas de vencimiento de exclusividad de patente de Tagrisso y otros medicamentos del portafolio de AstraZeneca en jurisdicciones clave (Estados Unidos, Unión Europea), dado que las fuentes secundarias consultadas en esta investigación no coinciden en fechas exactas.",
+    "Cualquier anuncio formal de AstraZeneca sobre sucesión del CEO Pascal Soriot, quien ha ocupado el cargo desde octubre de 2012."
+  ]
+}

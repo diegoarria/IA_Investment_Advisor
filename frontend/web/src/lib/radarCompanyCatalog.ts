@@ -106,19 +106,35 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "AVGO": { officialName: "Broadcom", aliases: [] },
   "AWK": { officialName: "American Water Works", aliases: [] },
   "AXP": { officialName: "American Express", aliases: [] },
+  // Nuvos Radar 200 -> 300 expansion, Lote 2 Salud/Farma/Biotech, 2026-12-26
+  // (23 tickers: AZN, BAX, BDX, BIIB, BMRN, BSX, CRL, DGX, DHR, DXCM, ELV,
+  // EW, GEHC, HQY, HUM, ILMN, INCY, IQV, LH, MCK, PODD, RMD, RVTY).
+  // officialName taken directly from backend's own UNIVERSE (screener.py)
+  // — all 23 are present there. aliases are empty for all 23: none of them
+  // has a confirmed entry in backend's company_names.py, so no alias was
+  // invented, same "no inventar alias" policy as the rest of this catalog.
+  // KVUE was deliberately EXCLUDED from this lote and is NOT added here:
+  // Kenvue was acquired by Kimberly-Clark and delisted 2026-11-02, so it
+  // is no longer a tradable/researchable ticker (Diego's own decision).
+  "AZN": { officialName: "AstraZeneca", aliases: [] },
   "BA": { officialName: "Boeing", aliases: [] },
   "BABA": { officialName: "Alibaba", aliases: [] },
   "BAC": { officialName: "Bank of America", aliases: [] },
+  "BAX": { officialName: "Baxter International", aliases: [] },
   // Lote 8 Real Estate, International & Other, Fase 2A, 2026-12-25
   // (INVH, INFY, BCO, DEO) — FINAL lote of the 50-company plan. INVH
   // and BCO present in screener.py's UNIVERSE; INFY and DEO absent
   // (curation gap only). INVH's zero-rows REIT/FFO-AFFO gap is a
   // confirmed structural engineering limitation, not a bug.
   "BCO": { officialName: "Brinks Co", aliases: [] },
+  "BDX": { officialName: "Becton Dickinson", aliases: [] },
+  "BIIB": { officialName: "Biogen", aliases: [] },
   "BKNG": { officialName: "Booking Holdings Inc.", aliases: [] },
   "BLK": { officialName: "BlackRock", aliases: [] },
+  "BMRN": { officialName: "BioMarin Pharmaceutical Inc", aliases: [] },
   "BMY": { officialName: "Bristol Myers Squibb", aliases: [] },
   "BRK-B": { officialName: "Berkshire Hathaway", aliases: ["Berkshire"] },
+  "BSX": { officialName: "Boston Scientific", aliases: [] },
   // Lote 1 Consumer & Retail, Fase 2A, 2026-12-25 (ROST, TJX, YUM, CMG,
   // EBAY, KR, BURL, DRI): all 8 present in screener.py's UNIVERSE, no
   // identity-sourcing caveat needed. YUM is a documented special case —
@@ -143,6 +159,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "COP": { officialName: "ConocoPhillips", aliases: [] },
   "COST": { officialName: "Costco", aliases: [] },
   "CPRT": { officialName: "Copart", aliases: [] },
+  "CRL": { officialName: "Charles River Laboratories", aliases: [] },
   "CRM": { officialName: "Salesforce", aliases: [] },
   "CRWD": { officialName: "CrowdStrike", aliases: [] },
   "CSCO": { officialName: "Cisco", aliases: [] },
@@ -155,6 +172,8 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "DE": { officialName: "Deere & Company", aliases: [] },
   "DELL": { officialName: "Dell Technologies", aliases: [] },
   "DEO": { officialName: "Diageo plc", aliases: [] },
+  "DGX": { officialName: "Quest Diagnostics", aliases: [] },
+  "DHR": { officialName: "Danaher Corporation", aliases: [] },
   "DIS": { officialName: "Walt Disney Company (The)", aliases: ["Disney"] },
   "DOCU": { officialName: "DocuSign Inc", aliases: [] },
   "DOW": { officialName: "Dow Inc.", aliases: [] },
@@ -163,10 +182,13 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "DUK": { officialName: "Duke Energy", aliases: [] },
   "DUOL": { officialName: "Duolingo", aliases: [] },
   "DVA": { officialName: "DaVita", aliases: [] },
+  "DXCM": { officialName: "Dexcom", aliases: [] },
   "EBAY": { officialName: "eBay Inc.", aliases: [] },
+  "ELV": { officialName: "Elevance Health", aliases: [] },
   "ENB": { officialName: "Enbridge Inc.", aliases: [] },
   "EQIX": { officialName: "Equinix", aliases: [] },
   "ETN": { officialName: "Eaton Corporation", aliases: [] },
+  "EW": { officialName: "Edwards Lifesciences", aliases: [] },
   "FCX": { officialName: "Freeport-McMoRan", aliases: [] },
   "FFIV": { officialName: "F5, Inc.", aliases: [] },
   "FISV": { officialName: "Fiserv", aliases: [] },
@@ -176,6 +198,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "FOXA": { officialName: "Fox Corporation (Class A)", aliases: [] },
   "FTNT": { officialName: "Fortinet", aliases: [] },
   "GE": { officialName: "GE Aerospace", aliases: ["GE"] },
+  "GEHC": { officialName: "GE HealthCare", aliases: [] },
   "GILD": { officialName: "Gilead Sciences", aliases: [] },
   "GM": { officialName: "General Motors Company", aliases: [] },
   // GOOG published alongside GOOGL, 2026-12-08: as predicted in this
@@ -201,13 +224,18 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "HEI": { officialName: "HEICO Corporation", aliases: [] },
   "HON": { officialName: "Honeywell Technologies", aliases: [] },
   "HOOD": { officialName: "Robinhood Markets", aliases: ["Robinhood"] },
+  "HQY": { officialName: "Healthequity Inc", aliases: [] },
   "HSY": { officialName: "The Hershey Company", aliases: [] },
+  "HUM": { officialName: "Humana", aliases: [] },
   "ICE": { officialName: "Intercontinental Exchange", aliases: [] },
   "IDXX": { officialName: "Idexx Laboratories", aliases: [] },
+  "ILMN": { officialName: "Illumina Inc", aliases: [] },
+  "INCY": { officialName: "Incyte", aliases: [] },
   "INFY": { officialName: "Infosys Limited", aliases: [] },
   "INTC": { officialName: "Intel", aliases: [] },
   "INTU": { officialName: "Intuit", aliases: [] },
   "INVH": { officialName: "Invitation Homes", aliases: [] },
+  "IQV": { officialName: "IQVIA", aliases: [] },
   "ISRG": { officialName: "Intuitive Surgical", aliases: [] },
   "ITUB": { officialName: "Itaú Unibanco Holding", aliases: [] },
   "JBL": { officialName: "Jabil", aliases: [] },
@@ -218,6 +246,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "KMI": { officialName: "Kinder Morgan", aliases: [] },
   "KO": { officialName: "Coca-Cola Company (The)", aliases: ["Coca-Cola"] },
   "KR": { officialName: "Kroger", aliases: [] },
+  "LH": { officialName: "Labcorp", aliases: [] },
   "LHX": { officialName: "L3Harris Technologies", aliases: [] },
   "LIN": { officialName: "Linde plc", aliases: [] },
   "LLY": { officialName: "Lilly (Eli)", aliases: [] },
@@ -228,6 +257,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "MA": { officialName: "Mastercard", aliases: [] },
   "MAR": { officialName: "Marriott International, Inc.", aliases: [] },
   "MCD": { officialName: "McDonald's", aliases: [] },
+  "MCK": { officialName: "McKesson Corporation", aliases: [] },
   "MDT": { officialName: "Medtronic", aliases: [] },
   "MELI": { officialName: "MercadoLibre", aliases: ["Mercado Libre"] },
   "META": { officialName: "Meta Platforms", aliases: ["Meta"] },
@@ -269,6 +299,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "PM": { officialName: "Philip Morris International", aliases: [] },
   "PLD": { officialName: "Prologis", aliases: [] },
   "PLTR": { officialName: "Palantir Technologies", aliases: ["Palantir"] },
+  "PODD": { officialName: "Insulet Corporation", aliases: [] },
   "PPG": { officialName: "PPG Industries, Inc.", aliases: [] },
   "PTC": { officialName: "PTC Inc.", aliases: [] },
   "PWR": { officialName: "Quanta Services", aliases: [] },
@@ -276,11 +307,13 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "RCL": { officialName: "Royal Caribbean Group", aliases: [] },
   "RDDT": { officialName: "Reddit", aliases: [] },
   "REGN": { officialName: "Regeneron Pharmaceuticals", aliases: [] },
+  "RMD": { officialName: "ResMed", aliases: [] },
   "RNR": { officialName: "Renaissancere Holdings Ltd", aliases: [] },
   "ROK": { officialName: "Rockwell Automation", aliases: [] },
   "ROKU": { officialName: "Roku Inc", aliases: [] },
   "ROST": { officialName: "Ross Stores", aliases: [] },
   "RTX": { officialName: "RTX Corporation", aliases: [] },
+  "RVTY": { officialName: "Revvity", aliases: [] },
   "SBUX": { officialName: "Starbucks Corporation", aliases: [] },
   "SCCO": { officialName: "Southern Copper Corporation", aliases: [] },
   "SCHW": { officialName: "Charles Schwab Corporation", aliases: [] },

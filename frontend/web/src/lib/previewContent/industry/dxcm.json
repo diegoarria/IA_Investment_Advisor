@@ -1,0 +1,111 @@
+{
+  "ticker": "DXCM",
+  "competitors": [
+    {
+      "segment": "Monitoreo continuo de glucosa (CGM) bajo prescripción médica",
+      "rivals": ["Abbott (FreeStyle Libre)", "Medtronic (sistemas que integran el sensor Instinct de Abbott)"],
+      "note": "Abbott, con su sistema FreeStyle Libre, es el competidor más directo y de mayor escala de DexCom en el mercado de CGM, liderando la participación de mercado tanto en Estados Unidos como, de forma más marcada, a nivel internacional (Europa, Asia-Pacífico, Medio Oriente/África). Medtronic compite en el segmento de sistemas de administración automatizada de insulina, pero su sistema MiniMed Go utiliza el sensor Instinct fabricado por Abbott en lugar de tecnología propia de CGM, lo que posiciona a Medtronic más como un competidor en administración de insulina que como un fabricante independiente de sensores de glucosa frente a DexCom.",
+      "source_name": "Cobertura de mercado de GlobalData citada en análisis de prensa especializada en tecnología médica, 2026 (participación de mercado de CGM en EE.UU. y a nivel internacional); DrugDeliveryBusiness.com, cobertura del sistema MiniMed Go de Medtronic con sensor Instinct de Abbott (enero de 2026): https://www.hcplive.com/view/integrating-every-facet-of-insulin-delivery-with-medtronic-s-minimed-go",
+      "confidence": "media"
+    },
+    {
+      "segment": "Monitoreo de glucosa sin receta (OTC) / mercado de bienestar",
+      "rivals": ["Abbott (Lingo, Libre Rio)"],
+      "note": "Abbott ha lanzado sus propios productos de monitoreo de glucosa sin receta -Lingo, dirigido a consumidores sin diabetes interesados en el seguimiento de glucosa por bienestar general, y Libre Rio, dirigido más directamente a personas con diabetes tipo 2 que no usan insulina- compitiendo de forma directa con Stelo de DexCom en ambos subsegmentos del mercado sin receta. Este segmento es considerablemente más nuevo que el de CGM bajo prescripción médica (Stelo se lanzó en agosto de 2024) y no se dispone en esta investigación de cifras de participación de mercado específicas para el segmento OTC.",
+      "source_name": "MedtechDive.com, cobertura del lanzamiento de productos CGM sin receta de Abbott y DexCom: https://medtechdive.com/news/abbott-dexcom-over-the-counter-cgm-launch/719928/",
+      "confidence": "media"
+    },
+    {
+      "segment": "Administración de insulina integrada (bombas y plumas inteligentes)",
+      "rivals": ["Insulet", "Tandem Diabetes Care", "Medtronic"],
+      "note": "DexCom no fabrica bombas de insulina propias, sino que integra sus sensores con sistemas de administración de insulina de terceros, incluyendo las bombas de Insulet (Omnipod) y Tandem Diabetes Care, y desde marzo de 2025 la pluma inteligente NovoPen Echo de Novo Nordisk. Medtronic, en cambio, fabrica tanto su propio sistema de administración de insulina (bombas MiniMed, pluma inteligente InPen) como integra sensores de Abbott, lo que la posiciona como un competidor verticalmente integrado frente al modelo de DexCom de depender de socios externos de administración de insulina.",
+      "source_name": "DrugDeliveryBusiness.com, cobertura de la integración de DexCom con NovoPen Echo de Novo Nordisk (marzo de 2025): https://drugdeliverybusiness.com/dexcom-integrates-cgm-novo-nordisk-pens-15-days",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos y clientes activos en el año fiscal 2025",
+        "finding": "DexCom reportó ingresos totales preliminares de aproximadamente 4,662 millones de dólares en el año fiscal 2025, un incremento de aproximadamente 16% sobre 2024 (15% en términos orgánicos, excluyendo efecto cambiario de 17.1 millones de dólares), impulsado principalmente por el crecimiento de clientes activos: la compañía cerró 2025 con aproximadamente 3.5 millones de clientes activos de CGM a nivel mundial (excluyendo Stelo), un incremento de más de 20% frente al cierre de 2024, con inicios de pacientes nuevos (new patient starts) reportados como récord durante el año.",
+        "figure_note": "Ingresos totales de aproximadamente 4,662 millones de dólares (+16% reportado, +15% orgánico); aproximadamente 3.5 millones de clientes activos al cierre de 2025 (+20% frente a 2024).",
+        "source_document_date": "2026-02-12",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Guía de crecimiento para el año fiscal 2026 por debajo de las expectativas de analistas",
+        "finding": "DexCom guió ingresos totales de 5,160 a 5,250 millones de dólares para el año fiscal 2026, lo que representaría un crecimiento de aproximadamente 11-13% frente a 2025; el punto medio de esta guía quedó por debajo del consenso de analistas compilado por LSEG (London Stock Exchange Group), de aproximadamente 5,240 millones de dólares, lo que generó una reacción negativa del mercado pese al sólido desempeño de todo el año 2025.",
+        "figure_note": "Guía de ingresos 2026 de 5,160-5,250 millones de dólares (+11-13% frente a 2025) frente a un consenso de analistas de aproximadamente 5,240 millones de dólares.",
+        "source_document_date": "2026-02-12",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "media"
+      },
+      {
+        "label": "Expansión del mercado direccionable hacia diabetes tipo 2 sin insulina",
+        "finding": "Un análisis de mercado citado en cobertura de prensa especializada estima que solo aproximadamente 12% de los 30 millones de pacientes con diabetes tipo 2 sin uso de insulina en Estados Unidos utilizan actualmente CGM, lo que sugiere un mercado direccionable considerablemente más amplio que la base actual de usuarios si la cobertura de reembolso (particularmente de Medicare y aseguradoras privadas) se amplía para este segmento; sin embargo, este es un análisis de un tercero (Zacks), no una proyección oficial de DexCom, y no se verificó en esta investigación la metodología exacta detrás de la cifra de 12%.",
+        "figure_note": "Aproximadamente 12% de 30 millones de pacientes de diabetes tipo 2 sin insulina en EE.UU. usan CGM actualmente, según un análisis de terceros.",
+        "source_document_date": "2026-01-01",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "baja"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Abbott",
+      "evidence": "Abbott lidera el mercado de CGM tanto en Estados Unidos (aproximadamente 48.5% de participación frente a 44.7% de DexCom según un modelo de GlobalData para 2025) como, de forma considerablemente más marcada, a nivel internacional (Europa, Asia-Pacífico, Medio Oriente/África), donde la participación de mercado de DexCom es sustancialmente menor que la de Abbott. Abbott también ha lanzado sus propios productos sin receta (Lingo y Libre Rio) para competir directamente con Stelo de DexCom en el segmento de consumo más amplio.",
+      "caveat": "Las cifras de participación de mercado de CGM varían sustancialmente entre fuentes secundarias consultadas en esta investigación (un análisis cita 74% de participación para DexCom en 2024, sustancialmente distinto del 44.7% reportado por otro modelo para 2025), por lo que ninguna cifra específica debe tratarse como definitiva sin verificación contra una fuente primaria (los propios reportes de ingresos segmentados de Abbott o DexCom).",
+      "source_name": "Cobertura de mercado de GlobalData citada en análisis de prensa especializada en tecnología médica, 2026: participación de mercado de CGM en EE.UU. y a nivel internacional",
+      "confidence": "media"
+    },
+    {
+      "rival": "Medtronic",
+      "evidence": "Medtronic compite en el segmento de administración automatizada de insulina con su sistema MiniMed Go (que integra el sensor Instinct de Abbott, no un sensor propio) y su pluma inteligente InPen, posicionándose como un competidor verticalmente integrado en administración de insulina más que como un fabricante independiente de tecnología de sensores de glucosa frente a DexCom.",
+      "caveat": "No se verificó en esta investigación una cifra de participación de mercado específica de Medtronic en el segmento de CGM o de administración de insulina integrada frente a DexCom; la cobertura de prensa revisada describe la estrategia de producto de Medtronic sin cuantificar su participación de mercado relativa.",
+      "source_name": "HCPLive.com, cobertura del sistema MiniMed Go de Medtronic (enero de 2026): https://www.hcplive.com/view/integrating-every-facet-of-insulin-delivery-with-medtronic-s-minimed-go",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Extensión del Programa de Licitación Competitiva (Competitive Bidding Program) de CMS en Estados Unidos a los monitores continuos de glucosa (CGM) y a las bombas de infusión de insulina, con el pago fijado al percentil 75 de las ofertas ganadoras en lugar del método previo de oferta ganadora máxima; la siguiente ronda de licitación que incluye CGM comenzará el 1 de enero de 2028, con contratos adjudicados hacia finales de 2027.",
+      "what_it_means": "Este cambio regulatorio podría reducir de forma significativa las tarifas de reembolso de Medicare para dispositivos de CGM a partir de 2028, afectando a toda la industria (DexCom, Abbott y Medtronic por igual) y no a una sola compañía de forma aislada; la Asociación Americana de Diabetes y otras organizaciones han pedido al Congreso bloquear o retrasar la inclusión de CGM en este programa.",
+      "effect_on_company": "Esta investigación no encontró comentario específico de DexCom sobre el efecto cuantitativo esperado de este cambio en sus propios ingresos de Medicare; el resultado dependerá del proceso de licitación de 2027, que aún no se había producido a la fecha de esta investigación (diciembre de 2026).",
+      "is_prediction": true,
+      "source_name": "DLA Piper, 'CMS DMEPOS Competitive Bidding Program Redux' (18 de diciembre de 2025): https://www.dlapiper.com/en/insights/publications/2025/12/cms-dmepos-competitive-bidding-program-redux",
+      "confidence": "media"
+    },
+    {
+      "change": "Resolución, el 20 de diciembre de 2024, de todo el litigio global de patentes entre DexCom y Abbott mediante un acuerdo de conciliación y licencia cruzada mundial, libre de regalías, con un compromiso mutuo de no demandarse hasta diciembre de 2034.",
+      "what_it_means": "El fin de la disputa de patentes entre los dos mayores fabricantes de CGM reduce el riesgo de litigio como barrera competitiva entre ambas compañías específicamente, permitiéndoles enfocar recursos en el desarrollo de producto y la expansión comercial en lugar de en procesos legales prolongados; no necesariamente elimina el riesgo de litigio de patentes frente a otros competidores o nuevos entrantes al mercado de CGM.",
+      "effect_on_company": "DexCom no está obligada a pagar regalías bajo este acuerdo, según los términos revelados en su Form 10-K del año fiscal 2024; esta investigación no cuantificó el ahorro en gastos legales que esta resolución pudo haber generado para DexCom en sus resultados de 2025.",
+      "is_prediction": false,
+      "source_name": "DexCom, Inc. - Form 10-K año fiscal 2024, presentado ante la SEC (CIK 0001093557): https://www.sec.gov/Archives/edgar/data/1093557/000109355725000036/dxcm-20241231.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Expansión de los sistemas de CGM hacia el mercado sin receta médica (OTC): DexCom lanzó Stelo en agosto de 2024 como el primer CGM sin receta en Estados Unidos, y Abbott respondió con sus propios productos Lingo (dirigido a consumidores sin diabetes interesados en bienestar general) y Libre Rio (dirigido a personas con diabetes tipo 2 sin uso de insulina).",
+      "what_it_means": "El sector de CGM está ampliando su mercado direccionable más allá de los usuarios intensivos de insulina (diabetes tipo 1 y tipo 2 con insulina) hacia personas con diabetes tipo 2 sin insulina, personas con prediabetes, y consumidores sin diagnóstico de diabetes interesados en el monitoreo de glucosa como herramienta de bienestar general, lo que podría representar un mercado considerablemente más grande que la base histórica de usuarios de CGM si la adopción y el reembolso se expanden en los próximos años.",
+      "effect_on_company": "DexCom esperaba que Stelo representara aproximadamente 1% de sus ingresos totales en 2025, según comentario del entonces CEO Kevin Sayer en la llamada de resultados del segundo trimestre de 2025; no se verificó en esta investigación la cifra real de ingresos de Stelo para el año completo 2025 frente a esta expectativa inicial.",
+      "is_prediction": false,
+      "source_name": "MedtechDive.com, cobertura del lanzamiento de productos CGM sin receta de DexCom y Abbott: https://www.medtechdive.com/news/dexcom-over-the-counter-cgm/709615/",
+      "confidence": "media"
+    },
+    {
+      "change": "Integración creciente de los datos de CGM con sistemas de administración de insulina de terceros, incluyendo bombas de insulina (Insulet, Tandem Diabetes Care, Medtronic) y, más recientemente, plumas de insulina inteligentes (NovoPen Echo de Novo Nordisk, integrada con DexCom desde marzo de 2025; InPen de Medtronic, integrado con el sensor Instinct de Abbott mediante el sistema MiniMed Go lanzado en enero de 2026).",
+      "what_it_means": "El sector se está moviendo de dispositivos de monitoreo pasivo hacia ecosistemas conectados de administración de insulina semiautomatizada o automatizada, en los que el valor del sensor de CGM depende cada vez más de su capacidad de integrarse con múltiples sistemas de administración de insulina de distintos fabricantes, en lugar de funcionar como un producto aislado.",
+      "effect_on_company": "DexCom ha sumado integraciones con plumas inteligentes de Novo Nordisk además de sus integraciones previas con bombas de Insulet y Tandem, ampliando los casos de uso de sus sensores; no se verificó en esta investigación un efecto cuantificado de estas integraciones en los ingresos o en la retención de clientes de DexCom.",
+      "is_prediction": false,
+      "source_name": "DrugDeliveryBusiness.com, cobertura de la integración de DexCom con NovoPen Echo de Novo Nordisk (marzo de 2025) y del sistema MiniMed Go de Medtronic (enero de 2026): https://drugdeliverybusiness.com/dexcom-integrates-cgm-novo-nordisk-pens-15-days",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El resultado del proceso de licitación competitiva de CMS para CGM (adjudicación esperada hacia finales de 2027, vigencia en 2028) y su efecto cuantificado, si se revela, en las tarifas de reembolso de Medicare para DexCom, Abbott y Medtronic.",
+    "La evolución de la participación de mercado de CGM de DexCom frente a Abbott en Estados Unidos y a nivel internacional en los próximos reportes de terceros (dado que las cifras disponibles varían sustancialmente entre fuentes y no fueron verificadas contra una fuente primaria en esta investigación).",
+    "El desempeño comercial real de Stelo frente a los productos competidores de Abbott (Lingo y Libre Rio) en el segmento de CGM sin receta, y si DexCom alcanza o supera su propia expectativa inicial de que Stelo represente aproximadamente 1% de los ingresos totales en 2025.",
+    "La estrategia de expansión internacional de DexCom bajo el nuevo CEO Jake Leach, anunciada como prioridad temprana en la conferencia J.P. Morgan Healthcare de enero de 2026, dado que la participación de mercado de la compañía fuera de Estados Unidos es sustancialmente menor que la de Abbott.",
+    "Si el margen bruto no-GAAP de DexCom se recupera hacia el rango de 63-64% guiado para el año fiscal 2026 tras la contracción observada en 2025 por mayores costos de flete, aranceles y envíos acelerados."
+  ]
+}

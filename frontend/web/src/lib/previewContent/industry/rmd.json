@@ -1,0 +1,95 @@
+{
+  "ticker": "RMD",
+  "competitors": [
+    {
+      "segment": "Dispositivos CPAP/APAP y máscaras para apnea del sueño (competidores globales establecidos)",
+      "rivals": ["Philips (Respironics)", "Fisher & Paykel Healthcare", "DeVilbiss Healthcare"],
+      "note": "Philips (a través de su división Respironics) es el competidor histórico más directo de ResMed en dispositivos de terapia de presión positiva de las vías respiratorias. Philips sufrió un retiro masivo de dispositivos en 2021 por degradación de espuma, lo que, según el propio Form 10-K de ResMed, generó 'incrementos sustanciales en la demanda' de los productos de ResMed; el mismo documento advierte que la eventual reintroducción de productos por parte de Philips podría reducir esa demanda incremental, lo que sugiere que, a la fecha del 10-K del año fiscal 2026, Philips aún no había recuperado plenamente su posición previa en el mercado estadounidense. Fisher & Paykel Healthcare y DeVilbiss Healthcare son identificados también como competidores primarios en el mismo Form 10-K, aunque sin cifras de participación de mercado comparativas.",
+      "source_name": "ResMed Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0000943819), sección de Negocio (Item 1) y Factores de Riesgo (Item 1A): https://www.sec.gov/Archives/edgar/data/943819/000094381926000047/rmd-20260630.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Fabricantes regionales y de menor escala",
+      "rivals": ["Apex Medical Corporation", "BMC Medical Co. Ltd.", "React Health Corporation", "Jiangsu Yuyue Medical Equipment & Supply Co., Ltd.", "Löwenstein Medical SE & Co. KG"],
+      "note": "El Form 10-K de ResMed nombra a estos fabricantes, junto con otros competidores regionales y nuevos entrantes no identificados individualmente, como parte del panorama competitivo del segmento de Salud del Sueño y la Respiración. No se verificó en esta investigación cifras de participación de mercado específicas para ninguno de estos competidores frente a ResMed.",
+      "source_name": "ResMed Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0000943819), sección de Negocio (Item 1): https://www.sec.gov/Archives/edgar/data/943819/000094381926000047/rmd-20260630.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Terapias farmacológicas y alternativas no basadas en dispositivos para la OSA",
+      "rivals": ["Fármacos inyectables agonistas del receptor GLP-1 aprobados para el tratamiento de la OSA en pacientes con obesidad", "Procedimientos quirúrgicos", "Dispositivos de estimulación nerviosa", "Aparatos dentales"],
+      "note": "El propio Form 10-K de ResMed reconoce que ya existen fármacos inyectables para pérdida de peso aprobados específicamente para el tratamiento de la OSA en pacientes con obesidad y OSA moderada a severa (con versiones orales en desarrollo), y que la adopción de estos fármacos 'podría impactar nuestras ventas actuales o futuras'. Este es un tema genuinamente debatido: existe preocupación de mercado de que estos fármacos reduzcan la demanda de CPAP, pero también se ha planteado la tesis de que el tratamiento de la OSA puede complementar la terapia farmacológica contra la obesidad en lugar de sustituirla. Esta investigación no encontró una cuantificación numérica verificada del efecto neto de estos fármacos sobre los ingresos de ResMed a la fecha.",
+      "source_name": "ResMed Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0000943819), sección de Negocio (Item 1) y Factores de Riesgo (Item 1A): https://www.sec.gov/Archives/edgar/data/943819/000094381926000047/rmd-20260630.htm",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos, márgenes y utilidad neta en el año fiscal 2026",
+        "finding": "ResMed reportó ingresos netos totales de 5,653 millones de dólares en el año fiscal 2026 (terminado el 30 de junio de 2026), un incremento de 10% frente a 5,146 millones de dólares en el año fiscal 2025 (+8% a tipo de cambio constante). El margen bruto mejoró a 61.1% (frente a 59.4% en el año fiscal 2025) y la utilidad operativa GAAP fue de 1,887 millones de dólares (margen operativo de 33.4%, frente a 1,685 millones de dólares y 32.7% en el año fiscal 2025). La utilidad neta fue de 1,523 millones de dólares (10.43 dólares por acción diluida) frente a 1,401 millones de dólares (9.51 dólares por acción diluida) en el año fiscal 2025.",
+        "figure_note": "Ingresos de 5,653 millones de dólares (+10%); margen bruto de 61.1% (vs. 59.4%); utilidad operativa GAAP de 1,887 millones de dólares (margen de 33.4%, vs. 32.7%); utilidad neta de 1,523 millones de dólares (vs. 1,401 millones de dólares).",
+        "source_document_date": "2026-08-13",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento por segmento y geografía en el año fiscal 2026",
+        "finding": "Dentro del segmento de Salud del Sueño y la Respiración, los ingresos por dispositivos (Devices) fueron de 2,892 millones de dólares (+9% interanual) y los ingresos por máscaras y otros productos (Masks and other) fueron de 2,085 millones de dólares (+13% interanual). El segmento de Software de Cuidado Residencial generó 676 millones de dólares (+5% interanual). Por geografía, la región Américas generó 3,281 millones de dólares (+9%) y el resto del mundo generó 1,697 millones de dólares (+13%), según el Form 10-K del año fiscal 2026 de ResMed.",
+        "figure_note": "Dispositivos: 2,892 millones de dólares (+9%); máscaras y otros: 2,085 millones de dólares (+13%); software: 676 millones de dólares (+5%); Américas: 3,281 millones de dólares (+9%); resto del mundo: 1,697 millones de dólares (+13%).",
+        "source_document_date": "2026-08-13",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Philips (Respironics)",
+      "evidence": "Philips es el competidor de mayor relevancia histórica de ResMed en dispositivos de presión positiva de las vías respiratorias. Tras su retiro masivo de dispositivos en 2021 por degradación de espuma, ResMed reconoce en su propio Form 10-K del año fiscal 2026 haber experimentado 'incrementos sustanciales en la demanda' de sus productos, y advierte que la eventual reintroducción de productos por parte de Philips podría reducir esa demanda incremental hacia adelante.",
+      "caveat": "Esta investigación no verificó de forma independiente, con fuentes primarias de Philips o de la FDA, el estado exacto a diciembre de 2026 de las restricciones regulatorias de Philips Respironics en EE. UU., ni cifras de participación de mercado específicas ganadas o perdidas por ResMed como resultado del retiro de Philips; toda la información proviene del Form 10-K de ResMed, la parte potencialmente beneficiada por la ausencia de Philips en el mercado.",
+      "source_name": "ResMed Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0000943819), sección de Factores de Riesgo (Item 1A): https://www.sec.gov/Archives/edgar/data/943819/000094381926000047/rmd-20260630.htm",
+      "confidence": "media"
+    },
+    {
+      "rival": "Fisher & Paykel Healthcare",
+      "evidence": "Fisher & Paykel Healthcare es identificado en el Form 10-K de ResMed como uno de sus principales competidores en dispositivos y máscaras de terapia de presión positiva de las vías respiratorias.",
+      "caveat": "No se verificó en esta investigación ninguna cifra comparativa de ingresos, crecimiento o participación de mercado entre ResMed y Fisher & Paykel Healthcare; esta investigación no consultó directamente los reportes financieros de Fisher & Paykel Healthcare.",
+      "source_name": "ResMed Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0000943819), sección de Negocio (Item 1): https://www.sec.gov/Archives/edgar/data/943819/000094381926000047/rmd-20260630.htm",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Existencia confirmada, a nivel regulatorio, de fármacos inyectables agonistas del receptor GLP-1 aprobados específicamente para el tratamiento de la OSA en pacientes con obesidad y OSA moderada a severa, con versiones orales en desarrollo.",
+      "what_it_means": "El sector de tratamiento de la apnea del sueño ahora incluye una vía de tratamiento farmacológico formalmente aprobada como alternativa o complemento a los dispositivos de presión positiva de las vías respiratorias, en pacientes cuya OSA está asociada a obesidad.",
+      "effect_on_company": "El propio Form 10-K de ResMed reconoce que la adopción de estos fármacos 'podría impactar nuestras ventas actuales o futuras'; sin embargo, los ingresos del segmento de dispositivos de ResMed crecieron 9% interanual en el año fiscal 2026, lo que no muestra, hasta la fecha, una desaceleración atribuible de forma verificada a estos fármacos. El efecto neto de largo plazo sigue siendo genuinamente debatido, incluyendo la tesis de que el tratamiento de la OSA puede complementar la terapia GLP-1 en lugar de sustituirla.",
+      "is_prediction": true,
+      "source_name": "ResMed Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0000943819): https://www.sec.gov/Archives/edgar/data/943819/000094381926000047/rmd-20260630.htm",
+      "confidence": "media"
+    },
+    {
+      "change": "ResMed completó la adquisición de Noctrix Health en junio de 2026 y acordó, el 30 de junio de 2026, la venta de su negocio de software MatrixCare por 490 millones de dólares en efectivo, reconfigurando su segmento de Software de Cuidado Residencial.",
+      "what_it_means": "La compañía está reorientando su cartera de software de cuidado residencial, desinvirtiendo en un negocio (MatrixCare) mientras adquiere capacidades en una nueva área clínica (Noctrix Health), lo que sugiere un enfoque más selectivo dentro de ese segmento en lugar de una expansión generalizada.",
+      "effect_on_company": "El segmento de Software de Cuidado Residencial de ResMed generó 676 millones de dólares (+5% interanual, aproximadamente 12% de los ingresos totales) en el año fiscal 2026, una cifra que se reducirá hacia adelante una vez se complete la venta de MatrixCare; esta investigación no verificó si esa venta ya se cerró efectivamente a diciembre de 2026.",
+      "is_prediction": false,
+      "source_name": "ResMed Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0000943819), sección de eventos subsecuentes: https://www.sec.gov/Archives/edgar/data/943819/000094381926000047/rmd-20260630.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Riesgo prospectivo, reconocido por la propia ResMed, de que Philips reintroduzca productos de terapia de presión positiva de las vías respiratorias en el mercado tras su retiro masivo de 2021, lo que podría revertir parte de la demanda incremental que ResMed ha capturado desde entonces.",
+      "what_it_means": "Si Philips recupera plenamente su capacidad de vender nuevos dispositivos CPAP/BiPAP en EE. UU., el panorama competitivo del sector podría volver a un estado más parecido al previo a 2021, con mayor presión de precios y participación de mercado para ResMed.",
+      "effect_on_company": "No se verificó en esta investigación el estado exacto a diciembre de 2026 de las restricciones regulatorias de Philips Respironics ni si la compañía ya ha reintroducido productos de forma relevante en el mercado estadounidense; el propio Form 10-K de ResMed solo confirma que este riesgo permanece vigente y reconocido explícitamente por la compañía a la fecha de su presentación (13 de agosto de 2026).",
+      "is_prediction": true,
+      "source_name": "ResMed Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0000943819), sección de Factores de Riesgo (Item 1A): https://www.sec.gov/Archives/edgar/data/943819/000094381926000047/rmd-20260630.htm",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Cualquier anuncio de Philips sobre el levantamiento total o parcial de sus restricciones regulatorias con la FDA y su reintroducción de nuevos dispositivos CPAP/BiPAP en el mercado estadounidense.",
+    "Cualquier cuantificación, por parte de ResMed o de fuentes independientes (estudios clínicos, analistas, datos de mercado), del efecto neto -positivo o negativo- de la adopción de fármacos GLP-1 sobre la demanda de terapia CPAP.",
+    "El cierre efectivo de la venta de MatrixCare (acordada el 30 de junio de 2026 por 490 millones de dólares) y su efecto proforma en los ingresos y márgenes del segmento de Software de Cuidado Residencial.",
+    "Cifras de participación de mercado específicas y verificadas de forma independiente para ResMed frente a Philips, Fisher & Paykel Healthcare y fabricantes chinos, no encontradas en esta investigación.",
+    "El efecto de las restricciones chinas sobre imanes de tierras raras y de posibles cambios arancelarios sobre los costos de manufactura de ResMed en próximos trimestres."
+  ]
+}

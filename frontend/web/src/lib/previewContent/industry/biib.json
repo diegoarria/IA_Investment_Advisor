@@ -1,0 +1,118 @@
+{
+  "ticker": "BIIB",
+  "competitors": [
+    {
+      "segment": "Esclerosis múltiple (EM) - terapias inyectables, orales y de infusión",
+      "rivals": ["Novartis (KESIMPTA)", "Roche/Genentech (OCREVUS)", "Sanofi (AUBAGIO, LEMTRADA)"],
+      "note": "KESIMPTA de Novartis, una terapia autoadministrable por inyección subcutánea mensual, ha sido identificada por análisis de la industria como la única terapia de EM lanzada recientemente en trayectoria de desafiar el liderazgo de mercado de OCREVUS de Roche, con más de 150,000 pacientes tratados a agosto de 2025 y aprobación en más de 92 países. Esta dinámica es relevante para Biogen de forma indirecta: la compañía no vende OCREVUS directamente, pero recibe una regalía sobre sus ventas globales (1,414.9 millones de dólares en 2025) a través de un acuerdo de colaboración con Genentech, por lo que una pérdida de participación de mercado de OCREVUS frente a KESIMPTA afectaría ese flujo de ingresos de Biogen. Las propias franquicias de EM de Biogen (TECFIDERA, TYSABRI, VUMERITY) compiten además directamente con AUBAGIO y LEMTRADA de Sanofi en el segmento oral e infusión.",
+      "source_name": "BioCentury, 'MS market dynamics: Ocrevus still king as Kesimpta sales boom' (marzo de 2025): https://www.biocentury.com/article/655276/ms-market-dynamics-ocrevus-still-king-as-kesimpta-sales-boom",
+      "confidence": "media"
+    },
+    {
+      "segment": "Enfermedad de Alzheimer - anticuerpos monoclonales anti-amiloide",
+      "rivals": ["Eli Lilly (KISUNLA / donanemab)"],
+      "note": "KISUNLA de Eli Lilly compite directamente con LEQEMBI de Biogen y Eisai en el tratamiento del Alzheimer temprano sintomático. Las diferencias principales son de dosificación (KISUNLA cada cuatro semanas frente a LEQEMBI cada dos semanas, aunque LEQEMBI también cuenta con una formulación subcutánea semanal de mantenimiento ya aprobada), de perfil de seguridad (KISUNLA es percibido como de perfil de seguridad menos favorable en eventos de ARIA, con un requisito de cinco resonancias magnéticas cerebrales antes de las infusiones frente a cuatro para LEQEMBI) y de precio (KISUNLA con precio de lista de 32,000 dólares anuales frente a 26,500 dólares de LEQEMBI).",
+      "source_name": "FiercePharma, cobertura de la aprobación y competencia de Kisunla frente a Leqembi: https://www.fiercepharma.com/pharma/game-lillys-alzheimers-drug-kisunla-challenger-biogen-and-eisais-leqembi-gains-full-fda-nod",
+      "confidence": "media"
+    },
+    {
+      "segment": "Erosión genérica y biosimilar de la franquicia heredada de esclerosis múltiple",
+      "rivals": ["Múltiples fabricantes de genéricos de dimetilfumarato (TECFIDERA)", "Fabricante del biosimilar de natalizumab (TYSABRI)"],
+      "note": "El propio Form 10-K de Biogen reconoce que existen múltiples entrantes genéricos de TECFIDERA en Norteamérica, Brasil y varios países europeos, y que un biosimilar de TYSABRI fue aprobado en EE.UU. y la Unión Europea en 2023. Esta investigación no identificó los nombres específicos de cada fabricante genérico o biosimilar individual citados en el 10-K.",
+      "source_name": "Biogen Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000875045): https://www.sec.gov/Archives/edgar/data/875045/000087504526000013/biib-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Atrofia muscular espinal (AME)",
+      "rivals": ["Roche (EVRYSDI)", "Novartis (ZOLGENSMA)"],
+      "note": "EVRYSDI de Roche, un medicamento oral, se ha convertido en el líder de ventas del mercado de AME tras la aprobación de una versión en tableta en febrero de 2025, según análisis de BioCentury, desplazando a SPINRAZA de Biogen, cuyas ventas cayeron de 424 millones de dólares en el primer trimestre de 2025 a 356 millones de dólares en el cuarto trimestre del mismo año. ZOLGENSMA de Novartis, una terapia génica de dosis única con un precio de aproximadamente 2.1 millones de dólares por paciente, representa una amenaza más limitada según la misma cobertura dado su costo elevado, pero Novartis recibió en noviembre de 2025 la aprobación de la FDA para una versión intratecal que cubre a pacientes de dos años en adelante, ampliando su población elegible.",
+      "source_name": "BioCentury, 'Small molecule Evrysdi overtakes new modalities to dominate SMA market': https://www.biocentury.com/article/653329/small-molecule-evrysdi-overtakes-new-modalities-to-dominate-sma-market",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento modesto de ingresos totales pese a la caída de la franquicia de esclerosis múltiple",
+        "finding": "Biogen reportó ingresos totales de 9,891 millones de dólares en el año fiscal 2025, un crecimiento de apenas 2.2% frente a 9,676 millones de dólares en 2024, resultado de una franquicia de EM que cayó 7% interanual (de 4,350 a 4,039 millones de dólares) compensada por el crecimiento del segmento de enfermedades raras (+8%, de 1,988 a 2,154 millones de dólares) y de los 'productos de crecimiento' de la compañía (SKYCLARYS, QALSODY, ZURZUVAE, VUMERITY, SPINRAZA y la participación de Biogen en LEQEMBI), que en conjunto generaron 3,300 millones de dólares en 2025 (+19% interanual).",
+        "figure_note": "Ingresos totales de 9,891 millones de dólares (+2.2%); franquicia de EM de 4,039 millones de dólares (-7%); enfermedades raras de 2,154 millones de dólares (+8%); productos de crecimiento de 3,300 millones de dólares (+19%).",
+        "source_document_date": "2026-02-06",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Caída de la utilidad neta pese al crecimiento de ingresos",
+        "finding": "Pese al crecimiento de 2.2% en ingresos totales, la utilidad neta atribuible a Biogen Inc. cayó 20.8% interanual en 2025, de 1,632.2 a 1,292.9 millones de dólares, lo que indica que el deterioro de la franquicia heredada de EM y el aumento de los costos de comercialización de LEQEMBI (la participación de Biogen en el gasto de ventas y mercadotecnia de la colaboración con Eisai creció de 323.5 a 350.8 millones de dólares) están superando en magnitud a los ahorros de costos generados por el programa de reestructuración 'Fit for Growth' y al crecimiento de los productos nuevos.",
+        "figure_note": "Utilidad neta de 1,292.9 millones de dólares en 2025 frente a 1,632.2 millones de dólares en 2024 (-20.8%), pese a ingresos totales de 9,891 millones de dólares (+2.2%).",
+        "source_document_date": "2026-02-06",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Desaceleración del crecimiento de LEQEMBI entre trimestres",
+        "finding": "Las ventas de mercado (in-market sales) de LEQEMBI crecieron 74% interanual en el primer trimestre de 2026 (a 168 millones de dólares), pero el ritmo de crecimiento se desaceleró a 15% interanual en el segundo trimestre de 2026 (a 184 millones de dólares), lo que sugiere que, aunque el producto sigue en expansión, el ritmo de adopción no ha sido lineal ni necesariamente sostenido al nivel más alto observado a inicios de 2026.",
+        "figure_note": "Ventas de LEQEMBI de 134 millones de dólares en el cuarto trimestre de 2025 (+54%), 168 millones de dólares en el primer trimestre de 2026 (+74%), y 184 millones de dólares en el segundo trimestre de 2026 (+15%).",
+        "source_document_date": "2026-07-01",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Eli Lilly (KISUNLA)",
+      "evidence": "KISUNLA representa un competidor directo y de naturaleza equivalente a LEQEMBI -ambos anticuerpos monoclonales anti-amiloide aprobados por la FDA para Alzheimer temprano sintomático-, a diferencia de los riesgos de desintermediación tecnológica que enfrentan otras industrias; la diferenciación entre ambos productos se da principalmente en dosificación, perfil de seguridad y precio, no en la existencia de una barrera estructural que excluya a uno u otro del mercado.",
+      "caveat": "No se verificó en esta investigación una cifra de participación de mercado exacta y consistente entre fuentes para LEQEMBI frente a KISUNLA en 2025-2026; una fuente de análisis de mercado (GlobalData, con interés comercial en el sector) proyecta que ambos productos podrían alcanzar ventas globales de aproximadamente 2,900 y 2,300 millones de dólares respectivamente para 2033, una proyección de largo plazo no verificada de forma independiente.",
+      "source_name": "FiercePharma, cobertura de la aprobación y competencia de Kisunla frente a Leqembi: https://www.fiercepharma.com/pharma/game-lillys-alzheimers-drug-kisunla-challenger-biogen-and-eisais-leqembi-gains-full-fda-nod",
+      "confidence": "media"
+    },
+    {
+      "rival": "Roche (EVRYSDI)",
+      "evidence": "EVRYSDI, un medicamento oral para atrofia muscular espinal, superó a SPINRAZA de Biogen como la terapia líder en ventas del mercado de AME tras la aprobación de su formulación en tableta en febrero de 2025, según análisis de BioCentury; SPINRAZA requiere inyección intratecal (punción lumbar), una vía de administración considerablemente menos conveniente que la vía oral de EVRYSDI.",
+      "caveat": "No se verificó en esta investigación una cifra de participación de mercado exacta en dólares para EVRYSDI frente a SPINRAZA en 2025; Roche reportó ventas globales de EVRYSDI de 1,760 millones de francos suizos (aproximadamente 2,000 millones de dólares) según la misma cobertura, una cifra considerablemente mayor a los ingresos trimestrales de SPINRAZA de Biogen, aunque las dos cifras no necesariamente cubren periodos o metodologías de reporte idénticas.",
+      "source_name": "BioCentury, 'Small molecule Evrysdi overtakes new modalities to dominate SMA market': https://www.biocentury.com/article/653329/small-molecule-evrysdi-overtakes-new-modalities-to-dominate-sma-market",
+      "confidence": "alta"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Expansión del Programa de Negociación de Precios de Medicamentos de Medicare bajo la Ley de Reducción de la Inflación hacia un tercer ciclo de negociación (precios aplicables desde 2028), que ya evalúa a TYSABRI de Biogen como el medicamento número 32 en la lista de los 50 con mayor elegibilidad por gasto combinado de Medicare Partes B y D, aunque no fue uno de los 15 medicamentos finalmente seleccionados para ese ciclo.",
+      "what_it_means": "El sector biofarmacéutico en EE.UU. enfrenta una presión de precios regulatoria creciente y de alcance ampliado con cada ciclo sucesivo del programa, lo que introduce incertidumbre sobre si productos de alto gasto en Medicare -incluso los de empresas medianas como Biogen- podrían ser seleccionados en ciclos futuros conforme crezca su gasto relativo o cambie el umbral de corte.",
+      "effect_on_company": "TYSABRI no fue seleccionado para negociación en el tercer ciclo, por lo que no hay un efecto de precio negociado inmediato sobre Biogen derivado de este programa; sin embargo, su aparición en el puesto 32 de la lista de elegibilidad indica que el producto está dentro del rango de vigilancia del programa para ciclos futuros.",
+      "is_prediction": false,
+      "source_name": "Centros de Servicios de Medicare y Medicaid (CMS), 'Fact Sheet: Medicare Top 50 Negotiation-Eligible Drug List, Initial Price Applicability Year 2028': https://www.cms.gov/files/document/factsheet-medicare-top-50-negotiation-eligible-drug-list-ipay-2028.pdf",
+      "confidence": "alta"
+    },
+    {
+      "change": "Maduración simultánea de biosimilares y genéricos contra múltiples franquicias biológicas y de molécula pequeña heredadas de Biogen: múltiples genéricos de TECFIDERA, un biosimilar de TYSABRI (aprobado en 2023), y biosimilares de RITUXAN ya disponibles en el mercado estadounidense a precios más bajos, estos últimos relevantes para Biogen de forma indirecta por su participación en las utilidades de RITUXAN en EE.UU. bajo el acuerdo de colaboración con Genentech.",
+      "what_it_means": "El sector biofarmacéutico enfrenta una compresión de ingresos acelerada una vez que un producto biológico o de molécula pequeña pierde exclusividad regulatoria o de patente, incluyendo productos en los que una compañía solo participa de forma indirecta a través de regalías o participación de utilidades, no únicamente productos de marca propia.",
+      "effect_on_company": "La franquicia de EM de Biogen cayó 14% interanual en el cuarto trimestre de 2025 (a 917 millones de dólares), y la disponibilidad de biosimilares de RITUXAN a menor precio introduce presión adicional sobre uno de los componentes del acuerdo de colaboración con Genentech, que en conjunto representó 1,860.6 millones de dólares de ingresos para Biogen en 2025.",
+      "is_prediction": false,
+      "source_name": "Biogen Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000875045): https://www.sec.gov/Archives/edgar/data/875045/000087504526000013/biib-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Formación de un mercado competitivo de múltiples jugadores en anticuerpos anti-amiloide para Alzheimer temprano, con LEQEMBI (Biogen/Eisai) y KISUNLA (Eli Lilly) ya aprobados y comercializándose simultáneamente, cada uno con ventajas y desventajas diferenciadas de dosificación, seguridad y precio.",
+      "what_it_means": "El mercado de tratamientos modificadores de la enfermedad de Alzheimer, que durante años no tuvo terapias aprobadas con evidencia robusta de efecto clínico, ahora cuenta con al menos dos opciones comerciales viables, lo que podría acelerar la adopción general de este tipo de terapia por parte de médicos y pagadores al normalizar la categoría, pero también fragmenta la demanda entre dos proveedores en lugar de beneficiar a uno solo.",
+      "effect_on_company": "Las ventas de mercado de LEQEMBI siguen creciendo (74% interanual en el primer trimestre de 2026, aunque desacelerando a 15% interanual en el segundo trimestre de 2026), pero su contribución en dólares sigue siendo pequeña en relación con los ingresos totales de Biogen (184 millones de dólares en el segundo trimestre de 2026 frente a ingresos totales de 9,891 millones de dólares en todo el año 2025), por lo que el efecto financiero neto del Alzheimer en los resultados consolidados de Biogen hasta la fecha ha sido limitado pese al interés de mercado en la categoría.",
+      "is_prediction": true,
+      "source_name": "FiercePharma, cobertura de la aprobación y competencia de Kisunla frente a Leqembi: https://www.fiercepharma.com/pharma/game-lillys-alzheimers-drug-kisunla-challenger-biogen-and-eisais-leqembi-gains-full-fda-nod ; Biogen Inc., comunicados de resultados trimestrales 2025-2026",
+      "confidence": "media"
+    },
+    {
+      "change": "Reorientación estratégica de Biogen hacia enfermedades raras mediante adquisiciones (Reata Pharmaceuticals en 2023, Human Immunology Biosciences en 2024), en un contexto en que su franquicia histórica de esclerosis múltiple enfrenta erosión estructural por genéricos y biosimilares.",
+      "what_it_means": "Varias compañías biofarmacéuticas con franquicias maduras en terapias de alto volumen de pacientes (como la EM) han buscado diversificarse hacia enfermedades raras, donde los precios por paciente son más altos, la competencia suele ser menor y las vías regulatorias de medicamento huérfano ofrecen protección de mercado adicional, aunque los mercados de pacientes son considerablemente más pequeños en términos absolutos.",
+      "effect_on_company": "El segmento de enfermedades raras de Biogen creció 8% interanual en 2025 (de 1,988 a 2,154 millones de dólares), impulsado principalmente por SKYCLARYS (+36%) y QALSODY, mientras SPINRAZA -también dentro del segmento- cayó por la competencia de EVRYSDI y ZOLGENSMA, mostrando que incluso dentro de la estrategia de diversificación hacia enfermedades raras, ciertos productos del propio segmento enfrentan la misma dinámica competitiva que la franquicia de EM.",
+      "is_prediction": false,
+      "source_name": "Biogen Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000875045): https://www.sec.gov/Archives/edgar/data/875045/000087504526000013/biib-20251231.htm",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "La evolución de futuros ciclos del Programa de Negociación de Precios de Medicamentos de Medicare y si TYSABRI u otros productos de Biogen son eventualmente seleccionados.",
+    "El ritmo de crecimiento trimestral de las ventas de mercado de LEQEMBI frente a KISUNLA de Eli Lilly, y si la desaceleración observada entre el primer y segundo trimestre de 2026 continúa o se revierte.",
+    "El estado de la resubmisión de SPINRAZA de alta dosis ante la FDA tras el rechazo de septiembre de 2025, y su efecto potencial en la trayectoria de SPINRAZA frente a EVRYSDI de Roche y ZOLGENSMA de Novartis.",
+    "Si el crecimiento del segmento de enfermedades raras y de los 'productos de crecimiento' de Biogen (SKYCLARYS, QALSODY, LEQEMBI, VUMERITY, +19% combinado en 2025) logra compensar por completo la caída de la franquicia heredada de EM antes de que esta se estabilice en niveles más bajos.",
+    "Confirmar directamente contra el Item 1A (Factores de Riesgo) del Form 10-K del año fiscal 2025 de Biogen el texto completo de los riesgos de competencia, concentración de producto y regulación de precios, dado que esta investigación no pudo acceder al texto completo de esa sección específica del documento."
+  ]
+}
