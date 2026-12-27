@@ -1,0 +1,88 @@
+{
+  "ticker": "DLTR",
+  "competitors": [
+    {
+      "segment": "Tiendas de descuento de precio fijo / multi-precio",
+      "rivals": ["Five Below", "Dollar General"],
+      "note": "Five Below compite directamente con el formato de multi-precio de Dollar Tree, operando un modelo de precios escalonados (históricamente hasta 5 dólares, ahora expandido) enfocado en un público más joven. Dollar General, aunque de mayor tamaño y con un surtido más amplio de abarrotes, compite por el mismo consumidor de valor en zonas rurales y suburbanas de Estados Unidos. El propio Form 10-K de Dollar Tree describe el sector de retail de valor como 'altamente competitivo' y señala que no existen barreras económicas significativas para la entrada de nuevos competidores.",
+      "source_name": "Dollar Tree, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000935703): https://www.sec.gov/Archives/edgar/data/935703/000093570326000025/dltr-20260131.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Retail de descuento de gran formato",
+      "rivals": ["Walmart", "Target"],
+      "note": "El Form 10-K de Dollar Tree reconoce textualmente que algunos competidores tienen mayores recursos que la compañía, lo que incluye a minoristas de gran formato como Walmart, que ha ampliado agresivamente su propio surtido de bajo precio y puede ejercer presión de precios sobre los consumidores de valor que también visitan tiendas de dólar. A diferencia de Dollar Tree, estos competidores no están enfocados exclusivamente en el segmento de precio fijo/multi-precio, pero capturan parte del mismo gasto discrecional del consumidor de bajos ingresos.",
+      "source_name": "Dollar Tree, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000935703): https://www.sec.gov/Archives/edgar/data/935703/000093570326000025/dltr-20260131.htm",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ventas netas y ventas de tiendas comparables en el año fiscal 2025, ya como compañía de una sola bandera",
+        "finding": "Dollar Tree reportó ventas netas de operaciones continuas de 19,395.7 millones de dólares en el año fiscal 2025 (terminado el 31 de enero de 2026), un incremento de 10.4% frente al año anterior, con un crecimiento de ventas de tiendas comparables de 5.3% para el año completo (un vigésimo año consecutivo de crecimiento positivo, según la propia compañía). El cuarto trimestre fiscal registró ventas netas de aproximadamente 5,450 millones de dólares (+9.0%) y un crecimiento de ventas de tiendas comparables de 5.0%.",
+        "figure_note": "Ventas netas de 19,395.7 millones de dólares (+10.4%) y ventas de tiendas comparables de +5.3% para el año fiscal 2025 completo; ventas netas del cuarto trimestre de aproximadamente 5,450 millones de dólares (+9.0%) con ventas comparables de +5.0%.",
+        "source_name": "Dollar Tree, Inc. - Comunicado de resultados del cuarto trimestre y año completo del año fiscal 2025, 16 de marzo de 2026: https://www.businesswire.com/news/home/20260316378072/en/",
+        "source_document_date": "2026-03-16",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Expansión del formato multi-precio (Dollar Tree 3.0) como motor de crecimiento",
+        "finding": "Durante el año fiscal 2025, Dollar Tree convirtió o agregó aproximadamente 2,400 tiendas al formato de multi-precio, llevando el total a aproximadamente 5,300 tiendas de las casi 9,000 que opera en Estados Unidos. El formato multi-precio representó aproximadamente 16% de las ventas del cuarto trimestre fiscal. La compañía planea abrir 400 tiendas nuevas y cerrar 75 en el año fiscal 2026, con más artículos en el rango de 3 a 5 dólares.",
+        "figure_note": "Aproximadamente 5,300 de casi 9,000 tiendas convertidas al formato multi-precio al cierre del año fiscal 2025; aproximadamente 16% de las ventas del cuarto trimestre fiscal provinieron de ese formato.",
+        "source_document_date": "2026-03-01",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Five Below",
+      "evidence": "Five Below opera un modelo de precios escalonados que se superpone cada vez más con el formato de multi-precio de Dollar Tree (Dollar Tree 3.0), compitiendo por un segmento similar de consumidores que buscan artículos de descubrimiento a precios accesibles pero no estrictamente de 1 dólar. Esta investigación no encontró una comparación cuantitativa directa y verificada de ventas de tiendas comparables entre ambas compañías para el año fiscal 2025.",
+      "caveat": "No se verificó en esta investigación una cifra de participación de mercado o de crecimiento de ventas comparables de Five Below para el periodo equivalente, por lo que no es posible establecer de forma concluyente si una compañía ha ganado participación frente a la otra.",
+      "source_name": "Dollar Tree, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000935703): https://www.sec.gov/Archives/edgar/data/935703/000093570326000025/dltr-20260131.htm",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Walmart",
+      "evidence": "Walmart representa un competidor de mayores recursos según el propio reconocimiento del Form 10-K de Dollar Tree, con capacidad de ejercer presión de precios sobre el mismo consumidor de valor que visita tiendas de dólar, aunque Walmart no está enfocado exclusivamente en el segmento de precio fijo/multi-precio.",
+      "caveat": "No se verificó en esta investigación una cifra cuantitativa del efecto competitivo directo de Walmart sobre las ventas de Dollar Tree; se trata de un riesgo competitivo reconocido cualitativamente por la propia compañía, no de un efecto medido.",
+      "source_name": "Dollar Tree, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000935703): https://www.sec.gov/Archives/edgar/data/935703/000093570326000025/dltr-20260131.htm",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Dollar Tree completó la venta de la totalidad de su negocio Family Dollar a 1959 Holdings, LLC (respaldada por Brigade Capital Management y Macellum Capital Management) el 5 de julio de 2025, por un precio base de aproximadamente 1,007.5 millones de dólares en efectivo, convirtiéndose en una compañía de una sola bandera tras haber operado ambos segmentos desde la adquisición de Family Dollar en 2015 por aproximadamente 9,000 millones de dólares.",
+      "what_it_means": "El sector de retail de descuento de valor fijo en Estados Unidos pierde la combinación de dos banderas bajo un mismo operador corporativo, con Family Dollar pasando a manos de propietarios de capital privado enfocados en su reestructuración, mientras Dollar Tree concentra capital y atención de gestión exclusivamente en su marca principal.",
+      "effect_on_company": "Dollar Tree reporta los resultados de Family Dollar como operaciones discontinuadas en todos los periodos presentados a partir del Form 10-K del año fiscal 2025, y registra un beneficio fiscal estimado de aproximadamente 425 millones de dólares vinculado a las pérdidas de la venta; la compañía mantiene obligaciones de indemnización por ciertos pasivos previos a la venta y provee servicios de transición a Family Dollar por 18 meses.",
+      "is_prediction": false,
+      "source_name": "Dollar Tree, Inc. - Form 8-K y comunicado de prensa 'Dollar Tree Completes Sale of Family Dollar Business' (7 de julio de 2025): https://corporate.dollartree.com/news-media/press-releases/detail/288",
+      "confidence": "alta"
+    },
+    {
+      "change": "La Corte Suprema de Estados Unidos dictaminó el 20 de febrero de 2026 que ciertos aranceles impuestos bajo la Ley de Poderes Económicos de Emergencia Internacional (IEEPA) eran ilegales, tras lo cual se impusieron nuevos aranceles temporales bajo la Sección 122, generando incertidumbre sobre la disponibilidad y el calendario de posibles reembolsos a importadores.",
+      "what_it_means": "El sector de retail de valor, que depende estructuralmente de importaciones de bajo costo (particularmente desde China), enfrenta un periodo de incertidumbre regulatoria sobre el régimen arancelario aplicable, lo que complica la planificación de precios y márgenes para compañías con alta exposición a importaciones directas.",
+      "effect_on_company": "Dollar Tree, que obtiene aproximadamente 40% de sus compras de valor minorista de importaciones directas (mayoritariamente de China), reconoce en su propio Form 10-K que mayores costos arancelarios compensaron parcialmente las ganancias de margen bruto durante el año fiscal 2025, sin cuantificar el efecto en dólares en las fuentes consultadas en esta investigación.",
+      "is_prediction": false,
+      "source_name": "Dollar Tree, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000935703): https://www.sec.gov/Archives/edgar/data/935703/000093570326000025/dltr-20260131.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Expansión continua del modelo de multi-precio en el sector de tiendas de dólar, con Dollar Tree convirtiendo aproximadamente 2,400 tiendas adicionales al formato Dollar Tree 3.0 durante el año fiscal 2025 (total de aproximadamente 5,300 tiendas) y planes de seguir expandiéndolo en el año fiscal 2026.",
+      "what_it_means": "El modelo histórico de precio único de 1 dólar que definió al sector durante décadas está siendo reemplazado gradualmente por modelos de precios escalonados en toda la industria, en parte como respuesta a presiones inflacionarias de costos que hicieron insostenible mantener un precio de entrada fijo sin sacrificar márgenes o calidad de producto.",
+      "effect_on_company": "El formato multi-precio representó aproximadamente 16% de las ventas del cuarto trimestre fiscal 2025 de Dollar Tree, contribuyendo al crecimiento de ventas de tiendas comparables de 5.3% para el año completo, aunque cobertura de prensa de consumo reporta confusión entre una parte de los clientes núcleo con la nueva estructura de precios.",
+      "is_prediction": true,
+      "source_name": "RetailTouchPoints, 'Dollar Tree Plans 325 Net-New Stores in 2026, Doubles Down on Multi-Price Assortment' (marzo de 2026): https://www.retailtouchpoints.com/news/dollar-tree-plans-325-net-new-stores-in-2026-doubles-down-on-multi-price-assortment/617889/",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Cualquier resolución definitiva sobre el régimen arancelario aplicable a importaciones chinas tras el fallo de la Corte Suprema de Estados Unidos del 20 de febrero de 2026, y su efecto medible en el margen bruto de Dollar Tree en reportes trimestrales futuros.",
+    "Si el crecimiento de ventas de tiendas comparables de Dollar Tree se sostiene en el rango guiado de 3% a 4% para el año fiscal 2026 pese a la confusión de clientes reportada con la estrategia de multi-precio.",
+    "El desempeño de Family Dollar bajo la propiedad de 1959 Holdings, LLC (Brigade Capital Management y Macellum Capital Management) como indicador indirecto de si la venta resolvió los problemas estructurales del segmento o simplemente los trasladó a un nuevo propietario.",
+    "La evolución comparativa de Five Below y otros competidores de precios escalonados frente al formato multi-precio de Dollar Tree, dado que esta investigación no encontró una comparación cuantitativa directa entre ambas compañías."
+  ]
+}

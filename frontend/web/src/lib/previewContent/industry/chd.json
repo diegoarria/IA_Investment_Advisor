@@ -1,0 +1,94 @@
+{
+  "ticker": "CHD",
+  "competitors": [
+    {
+      "segment": "Grandes compañías globales de productos de consumo (cuidado del hogar y cuidado personal)",
+      "rivals": ["Procter & Gamble", "Unilever", "Colgate-Palmolive", "Reckitt Benckiser", "Kimberly-Clark"],
+      "note": "El propio Form 10-K de Church & Dwight reconoce que la compañía enfrenta competencia intensa de compañías de productos de consumo considerablemente más grandes, tanto en Estados Unidos como en el extranjero. Estas compañías compiten en categorías superpuestas con las marcas de poder de Church & Dwight (por ejemplo, detergentes y cuidado bucal) y disponen de presupuestos de marketing e investigación y desarrollo sustancialmente mayores. No se verificó en esta investigación una cifra de participación de mercado exacta y consistente entre fuentes para Church & Dwight frente a cada uno de estos competidores en categorías específicas.",
+      "source_name": "Church & Dwight Co., Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000313927), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/313927/000119312526048139/chd-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Marca propia (private label) y genéricos",
+      "rivals": ["Productos de marca propia de minoristas (Walmart, Target, otros)", "Fabricantes genéricos"],
+      "note": "El Form 10-K de Church & Dwight identifica explícitamente a los productos de marca propia y genéricos como una fuente de competencia creciente, señalando que los consumidores están migrando hacia ellos (trading down), con las categorías de kits de diagnóstico (como pruebas de embarazo, relevante para la marca First Response) y analgésicos orales identificadas como áreas de presión particularmente aguda. Esta dinámica es distinta de la competencia entre marcas establecidas, ya que compite directamente por el precio y por el espacio en anaquel que los propios minoristas clientes de Church & Dwight (como Walmart) controlan.",
+      "source_name": "Church & Dwight Co., Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000313927), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/313927/000119312526048139/chd-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Fabricantes locales en mercados internacionales",
+      "rivals": ["Fabricantes locales en China"],
+      "note": "El Form 10-K de Church & Dwight identifica a los fabricantes locales en China como competidores particularmente fuertes en esa geografía, dentro del segmento Consumer International (aproximadamente 18% de las ventas netas consolidadas de 2025). No se verificó en esta investigación el nombre de fabricantes locales específicos ni una cifra de participación de mercado para Church & Dwight en el mercado chino.",
+      "source_name": "Church & Dwight Co., Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000313927), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/313927/000119312526048139/chd-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ventas netas y ventas orgánicas en el año fiscal 2025",
+        "finding": "Church & Dwight reportó ventas netas totales de 6,203.2 millones de dólares en el año fiscal 2025, un incremento de 1.6% frente a 6,107.1 millones de dólares en 2024, con un crecimiento de ventas orgánicas de solo 0.7%, un ritmo considerablemente más lento que el crecimiento orgánico de 4.6% reportado en 2024. Por segmento, Consumer Domestic (la mayor parte del negocio) tuvo un crecimiento orgánico negativo de 0.5% en 2025, mientras Consumer International creció 5.5% orgánicamente y Specialty Products Division creció 2.6% orgánicamente.",
+        "figure_note": "Ventas netas totales de 6,203.2 millones de dólares (+1.6% reportado, +0.7% orgánico) en 2025; Consumer Domestic -0.5% orgánico, Consumer International +5.5% orgánico, Specialty Products Division +2.6% orgánico.",
+        "source_document_date": "2026-01-30",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Contracción del margen bruto reportado por cargos de salida de negocios",
+        "finding": "El margen bruto reportado de Church & Dwight cayó a 44.7% en el año fiscal 2025 (-1.0 punto porcentual frente a 2024), afectado principalmente por cargos de un solo evento relacionados con la salida de los negocios de Flawless, Spinbrush y las regaderas de Waterpik, y por la ausencia de un reembolso de aranceles que había beneficiado al cuarto trimestre de 2024. El margen bruto ajustado se mantuvo prácticamente plano en 45.2%, lo que indica que la mitigación de costos logró compensar la inflación y la presión arancelaria del año sin lograr una expansión de margen subyacente.",
+        "figure_note": "Margen bruto reportado de 44.7% (-1.0 pp) y margen bruto ajustado de 45.2% (plano) en el año fiscal 2025.",
+        "source_document_date": "2026-01-30",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Procter & Gamble / Unilever / Colgate-Palmolive / Reckitt Benckiser",
+      "evidence": "Estas compañías compiten con Church & Dwight en categorías superpuestas de cuidado del hogar y cuidado personal (detergentes, cuidado bucal, higiene) y disponen de ingresos totales, presupuestos de marketing y capacidades de investigación y desarrollo considerablemente mayores que Church & Dwight, que concentra su estrategia en un número reducido de 'marcas de poder' en lugar de competir en todas las categorías de cuidado del hogar y personal. El propio Form 10-K de Church & Dwight reconoce enfrentar competencia intensa de este tipo de compañías.",
+      "caveat": "No se verificó en esta investigación una cifra de participación de mercado directa, exacta y consistente entre fuentes para Church & Dwight frente a cada uno de estos competidores en categorías específicas; esta investigación no tuvo acceso a datos sindicados de participación de mercado (Circana, NielsenIQ).",
+      "source_name": "Church & Dwight Co., Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000313927), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/313927/000119312526048139/chd-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "rival": "Productos de marca propia (private label)",
+      "evidence": "El Form 10-K de Church & Dwight identifica específicamente a los kits de diagnóstico (categoría relevante para la marca First Response de la compañía) y a los analgésicos orales como categorías donde la migración de consumidores hacia productos de marca propia y genéricos es particularmente aguda, lo que representa una presión competitiva directa sobre esas líneas de negocio específicas de Church & Dwight.",
+      "caveat": "No se verificó en esta investigación el efecto cuantitativo medible (en ventas o participación de mercado) de esta migración específicamente sobre First Response o sobre la categoría de analgésicos orales de Church & Dwight; el 10-K reconoce el riesgo de forma cualitativa sin cuantificarlo.",
+      "source_name": "Church & Dwight Co., Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000313927), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/313927/000119312526048139/chd-20251231.htm",
+      "confidence": "alta"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Church & Dwight completó durante 2025 una reestructuración considerable de su portafolio de marcas: adquirió Touchland (desinfectante de manos, 656.0 millones de dólares al cierre más hasta 159.0 millones de dólares contingentes), vendió su negocio de vitaminas, minerales y suplementos (VitaFusion y L'il Critters, venta cerrada el 31 de diciembre de 2025) y anunció la salida de los negocios de Flawless, Spinbrush y las regaderas de Waterpik hacia inicios de 2026.",
+      "what_it_means": "La compañía está concentrando su portafolio en un número reducido de 'marcas de poder' de mayor margen y crecimiento más rápido, desinvirtiendo en líneas de negocio que aparentemente no cumplían con ese perfil (categorías con fuerte presión de marca propia, como vitaminas y ciertos dispositivos de cuidado personal), en lugar de mantener un portafolio ampliamente diversificado.",
+      "effect_on_company": "Las ventas netas reportadas de 2025 (6,203.2 millones de dólares, +1.6%) incluyen tanto la contribución de Touchland como la pérdida de ventas de los negocios en salida (aproximadamente 118.0 millones de dólares de ventas netas de 2025 provenientes de Flawless, Spinbrush y las regaderas de Waterpik); la guía de la compañía para 2026 anticipa una caída de ventas reportadas de aproximadamente 0.5% a 1.5% como consecuencia directa de estas salidas de negocio, pese a una expectativa de crecimiento orgánico de 3% a 4%.",
+      "is_prediction": false,
+      "source_name": "Church & Dwight Co., Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000313927): https://www.sec.gov/Archives/edgar/data/313927/000119312526048139/chd-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "La migración continua de consumidores hacia productos de marca propia y genéricos, reconocida explícitamente por Church & Dwight en su Form 10-K, con énfasis en categorías de kits de diagnóstico y analgésicos orales como áreas de presión particularmente aguda.",
+      "what_it_means": "El sector de productos de consumo empaquetados enfrenta una presión estructural de 'trading down' hacia alternativas más económicas, especialmente en categorías donde la diferenciación funcional entre marca y producto genérico es percibida como menor por el consumidor.",
+      "effect_on_company": "Church & Dwight reconoce este riesgo de forma explícita en su propio 10-K como un factor que podría reducir las ventas y la participación de mercado de categorías específicas de su portafolio; no se cuantificó en esta investigación el efecto medible ya ocurrido en ventas o márgenes atribuible específicamente a esta dinámica.",
+      "is_prediction": true,
+      "source_name": "Church & Dwight Co., Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000313927), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/313927/000119312526048139/chd-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "change": "Presión arancelaria (tariffs) sobre los costos de insumos y productos terminados de Church & Dwight, reconocida como riesgo en el Form 10-K y como factor de presión sobre el margen bruto ajustado en comunicados de resultados de 2025, mitigada en parte durante el año mediante acciones de la compañía que permitieron mantener el margen bruto ajustado prácticamente plano en 45.2%.",
+      "what_it_means": "El sector de productos de consumo con cadenas de suministro internacionales enfrenta un riesgo de costos vinculado a la política comercial y arancelaria de Estados Unidos y otros países, que puede trasladarse parcialmente a precios al consumidor o absorberse en el margen, dependiendo de la capacidad de mitigación de cada compañía.",
+      "effect_on_company": "El margen bruto reportado de Church & Dwight cayó 1.0 punto porcentual en 2025 (a 44.7%), aunque la compañía atribuye esa caída principalmente a cargos de salida de negocios y a la ausencia de un reembolso arancelario que había beneficiado a 2024, más que a un deterioro estructural nuevo por aranceles; el margen bruto ajustado se mantuvo plano en 45.2%, y la guía de 2026 anticipa una expansión de aproximadamente 100 puntos base en el margen bruto ajustado.",
+      "is_prediction": false,
+      "source_name": "Church & Dwight Co., Inc. - Form 10-K año fiscal 2025 (SEC EDGAR); comunicado de resultados del cuarto trimestre y año completo 2025, Form 8-K presentado ante la SEC el 30 de enero de 2026: https://www.sec.gov/Archives/edgar/data/313927/000119312526030474/chd-ex99_1.htm",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El desempeño de ventas orgánicas por segmento de Church & Dwight en los próximos trimestres tras la reestructuración de portafolio de 2025 (Touchland, VitaFusion/L'il Critters, Flawless, Spinbrush, regaderas de Waterpik), frente a la guía de 2026 de crecimiento orgánico de 3% a 4%.",
+    "Cualquier dato sindicado de participación de mercado (Circana, NielsenIQ) que se haga público para las marcas de poder de Church & Dwight (Arm & Hammer, OxiClean, Batiste, TheraBreath, Hero, Waterpik, Touchland) frente a competidores de marca y de marca propia.",
+    "La evolución de la política arancelaria de Estados Unidos y su efecto medible en el margen bruto ajustado de Church & Dwight en comunicados de resultados futuros, frente a la guía de expansión de aproximadamente 100 puntos base para 2026.",
+    "El desempeño real de ventas de Touchland tras su integración completa en el portafolio de marcas de poder, frente a la expectativa de acreción de 3% en utilidad en efectivo para 2026 citada en cobertura de prensa del anuncio original de la adquisición."
+  ]
+}

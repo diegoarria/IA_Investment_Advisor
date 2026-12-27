@@ -1,0 +1,104 @@
+{
+  "ticker": "BBY",
+  "competitors": [
+    {
+      "segment": "Minoristas multicanal y de comercio electrónico a gran escala",
+      "rivals": ["Amazon", "Walmart", "Costco", "Target"],
+      "note": "El Form 10-K del año fiscal 2026 de Best Buy identifica a minoristas multicanal y negocios de comercio electrónico como una categoría explícita de competencia. Amazon y Walmart operan a una escala considerablemente mayor que Best Buy en ingresos totales y en infraestructura logística propia, lo que les permite competir agresivamente en precio y velocidad de entrega para categorías de electrónica de consumo que también vende Best Buy. No se verificó en esta investigación una cifra de participación de mercado exacta y consistente entre fuentes para Best Buy frente a estos competidores en electrónica de consumo en Estados Unidos para 2025-2026.",
+      "source_name": "Best Buy Co., Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0000764478), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/764478/000076447826000009/bby-20260131.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Fabricantes con venta directa al consumidor",
+      "rivals": ["Apple", "Samsung"],
+      "note": "Apple y Samsung, los dos mayores proveedores de Best Buy por volumen de compra (parte del aproximadamente 55% de la mercancía comprada concentrada en cinco proveedores de marca, según el mismo Form 10-K), también operan sus propios canales de venta directa al consumidor (tiendas Apple, Samsung.com), lo que los convierte simultáneamente en proveedores clave y en competidores parciales por la misma transacción de venta final.",
+      "source_name": "Best Buy Co., Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0000764478): https://www.sec.gov/Archives/edgar/data/764478/000076447826000009/bby-20260131.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Soporte técnico y garantías extendidas",
+      "rivals": ["Asurion", "Garantías de fabricante"],
+      "note": "El negocio de soporte técnico y protección de producto de Best Buy (Geek Squad, membresías My Best Buy Plus y My Best Buy Total) compite con proveedores de garantías extendidas de terceros como Asurion y con las garantías propias de los fabricantes, que no requieren una membresía de pago adicional a Best Buy. No se verificó en esta investigación una cifra de participación de mercado específica de Best Buy en este segmento frente a Asurion u otros proveedores de garantías.",
+      "source_name": "Best Buy Co., Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0000764478), sección de Factores de Riesgo (menciona 'proveedores de servicios tecnológicos' como categoría de competencia, sin nombrar a Asurion explícitamente): https://www.sec.gov/Archives/edgar/data/764478/000076447826000009/bby-20260131.htm",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Vendedores externos dentro del propio ecosistema de Best Buy",
+      "rivals": ["Vendedores de Best Buy Marketplace"],
+      "note": "El propio Form 10-K del año fiscal 2026 de Best Buy reconoce una presión competitiva creciente de los vendedores externos que participan en su propio mercado de terceros, Best Buy Marketplace, lanzado en el año fiscal 2026 dentro del segmento Domestic; estos vendedores pueden competir por el mismo tráfico de clientes y, en algunos casos, por precio, dentro de la propia plataforma de Best Buy.",
+      "source_name": "Best Buy Co., Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0000764478), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/764478/000076447826000009/bby-20260131.htm",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Ventas comparables e ingresos estables en el año fiscal 2026 tras una caída el año anterior",
+        "finding": "Best Buy reportó ingresos totales de 41,691 millones de dólares en el año fiscal 2026 (+0.4% frente a 41,528 millones de dólares en el año fiscal 2025), con ventas comparables subiendo 0.5% tras una caída de 2.3% en el año fiscal 2025, y utilidad neta de 1,069 millones de dólares frente a 927 millones de dólares el año anterior, según el Form 10-K del año fiscal 2026 presentado ante la SEC.",
+        "figure_note": "Ingresos de 41,691 millones de dólares (+0.4%); ventas comparables +0.5% (tras -2.3% en el año fiscal 2025); utilidad neta de 1,069 millones de dólares frente a 927 millones de dólares.",
+        "source_name": "Best Buy Co., Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0000764478): https://www.sec.gov/Archives/edgar/data/764478/000076447826000009/bby-20260131.htm",
+        "source_document_date": "2026-03-18",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Repunte de ventas comparables en el tercer trimestre del año fiscal 2027, primero bajo el nuevo CEO",
+        "finding": "Best Buy reportó ventas comparables de +6.1% en el tercer trimestre del año fiscal 2027 (reportado el 24 de noviembre de 2026), el ritmo más alto en cinco años, impulsado principalmente por las categorías de computación y gaming, con utilidad por acción diluida de 1.66 dólares frente a 0.66 dólares un año antes. La compañía elevó su guía de ventas comparables para todo el año fiscal 2027 a un rango de 3.4% a 4.0% y su guía de utilidad por acción ajustada a un rango de 6.90 a 7.05 dólares, aunque su propia guía para el cuarto trimestre (2.0% a 4.0%) es más moderada que el ritmo del tercer trimestre.",
+        "figure_note": "Ventas comparables +6.1% en el tercer trimestre del año fiscal 2027; utilidad por acción diluida de 1.66 dólares frente a 0.66 dólares; guía de ventas comparables para todo el año elevada a 3.4%-4.0%.",
+        "source_name": "Best Buy Co., Inc. - Comunicado de resultados del tercer trimestre del año fiscal 2027, 24 de noviembre de 2026 (Business Wire): https://www.businesswire.com/news/home/20251124907696/en",
+        "source_document_date": "2026-11-24",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Amazon",
+      "evidence": "Amazon representa el riesgo competitivo estructural más citado para Best Buy en el fenómeno de 'showrooming' (consumidores que prueban productos en tiendas Best Buy pero los compran después en Amazon a un precio potencialmente menor), dada la escala, el alcance logístico y la agresividad de precios de Amazon en electrónica de consumo.",
+      "caveat": "No se verificó en esta investigación una cifra cuantitativa reciente (2025-2026) del efecto específico del 'showrooming' en las ventas de Best Buy, ni una cifra de participación de mercado exacta de Amazon frente a Best Buy en electrónica de consumo en Estados Unidos.",
+      "source_name": "Best Buy Co., Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0000764478), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/764478/000076447826000009/bby-20260131.htm",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Walmart",
+      "evidence": "Walmart compite directamente con Best Buy en categorías de electrónica de consumo y electrodomésticos de menor precio, aprovechando su red de tiendas de mayor tamaño y su infraestructura de cumplimiento de pedidos en línea para ofrecer precios competitivos y entrega rápida.",
+      "caveat": "No se verificó en esta investigación una cifra de participación de mercado específica y actualizada de Walmart frente a Best Buy en electrónica de consumo; esta evaluación se basa en la categoría general de competencia de 'minoristas multicanal' identificada en el Form 10-K de Best Buy, sin una cifra cuantitativa comparativa directa entre ambas compañías.",
+      "source_name": "Best Buy Co., Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0000764478), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/764478/000076447826000009/bby-20260131.htm",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Best Buy lanzó en el año fiscal 2026 un mercado de terceros (Best Buy Marketplace) dentro de su segmento Domestic, sumándose a una tendencia más amplia del sector minorista (ya adoptada por Amazon, Walmart y Target) de permitir que vendedores externos listen productos dentro de la plataforma propia del minorista a cambio de comisión, sin que este último tenga que invertir en inventario propio.",
+      "what_it_means": "El sector minorista de electrónica de consumo avanza hacia modelos híbridos de inventario propio más mercado de terceros y publicidad digital (retail media), en los que los ingresos por comisión y publicidad ganan peso relativo frente a la venta tradicional de inventario propio.",
+      "effect_on_company": "Best Buy planea añadir más vendedores a su Marketplace durante el año fiscal 2027 y continuar expandiendo su red de publicidad Best Buy Ads (750 socios publicitarios al cierre del año fiscal 2026, casi el doble que el año anterior, con cobros por publicidad de poco más de 900 millones de dólares, un incremento de más de 7% interanual); no se verificó en esta investigación una cifra de ingresos específica generada hasta la fecha por Best Buy Marketplace en sí.",
+      "is_prediction": false,
+      "source_name": "Best Buy Co., Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0000764478): https://www.sec.gov/Archives/edgar/data/764478/000076447826000009/bby-20260131.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Aranceles de Estados Unidos sobre electrónica de consumo importada desde China y otros países asiáticos aumentaron durante 2025, lo que llevó a Best Buy a recortar su guía de ventas y utilidad para ese año, y la compañía continúa advirtiendo sobre el riesgo de mayores costos de componentes de memoria para el año fiscal 2027.",
+      "what_it_means": "El sector minorista de electrónica de consumo, que depende fuertemente de cadenas de suministro globales (particularmente de Asia), sigue expuesto a la volatilidad de la política comercial de Estados Unidos, lo que puede traducirse en mayores precios al consumidor final o en compresión de márgenes para los minoristas si no logran trasladar completamente esos costos.",
+      "effect_on_company": "Best Buy reconoce en su Form 10-K del año fiscal 2026 la dependencia de importaciones de proveedores desde China, México y el sudeste asiático como factor de riesgo, aunque la compañía importa directamente solo entre 1% y 3% de su propio surtido; no se verificó en esta investigación el efecto cuantitativo actualizado (fin de 2026) de los aranceles en los márgenes reportados de la compañía.",
+      "is_prediction": true,
+      "source_name": "PYMNTS, 'Best Buy: Tariffs Could Cut Comparable Sales by 1 Point' (2025): https://www.pymnts.com/earnings/2025/best-buy-tariffs-could-cut-comparable-sales-1-point/ ; Best Buy Co., Inc. - Form 10-K año fiscal 2026, presentado ante la SEC: https://www.sec.gov/Archives/edgar/data/764478/000076447826000009/bby-20260131.htm",
+      "confidence": "media"
+    },
+    {
+      "change": "Best Buy rediseñó su programa de membresías en niveles diferenciados (My Best Buy gratuito, My Best Buy Plus y My Best Buy Total, este último sustituyendo a la marca anterior 'Totaltech'), en línea con una tendencia más amplia del sector minorista hacia programas de suscripción y lealtad pagados.",
+      "what_it_means": "Los minoristas buscan generar ingresos recurrentes y aumentar la frecuencia de compra mediante programas de membresía de pago, una estrategia también empleada por competidores como Amazon (Prime) y Walmart (Walmart+).",
+      "effect_on_company": "El propio Form 10-K del año fiscal 2026 de Best Buy reconoce presión de márgenes derivada de estas ofertas de membresía y un 'apetito decreciente del consumidor' por My Best Buy Plus y My Best Buy Total, lo que sugiere que la estrategia no ha generado el nivel de adopción o rentabilidad que la compañía buscaba, a diferencia del éxito más establecido de programas comparables de competidores de mayor escala.",
+      "is_prediction": false,
+      "source_name": "Best Buy Co., Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0000764478), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/764478/000076447826000009/bby-20260131.htm",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Si el repunte de ventas comparables de +6.1% del tercer trimestre del año fiscal 2027 se sostiene en el cuarto trimestre y en el año fiscal 2028, dado que la propia guía de la compañía para el cuarto trimestre (2.0% a 4.0%) es más moderada.",
+    "El desempeño de ingresos del nuevo mercado de terceros Best Buy Marketplace y de la red de publicidad Best Buy Ads frente al negocio tradicional de venta de inventario propio.",
+    "El efecto medible y actualizado (año fiscal 2027) de los aranceles de Estados Unidos sobre electrónica de consumo importada en los márgenes de Best Buy, y la evolución de los costos de componentes de memoria mencionados por la compañía como riesgo.",
+    "La evolución de la tasa de adopción de las membresías My Best Buy Plus y My Best Buy Total tras el reconocimiento explícito de la compañía de un 'apetito decreciente del consumidor' por ellas.",
+    "El estado y la estrategia futura del negocio Best Buy Health bajo el nuevo CEO Jason Bonfig, tras el cargo por deterioro de 118 millones de dólares reconocido en el año fiscal 2026."
+  ]
+}

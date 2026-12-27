@@ -1,0 +1,101 @@
+{
+  "ticker": "CLX",
+  "competitors": [
+    {
+      "segment": "Productos de limpieza doméstica y desinfección",
+      "rivals": ["Procter & Gamble", "Reckitt Benckiser", "Church & Dwight"],
+      "note": "Clorox compite en limpieza doméstica y desinfección (blanqueadores, toallitas, limpiadores de superficie) contra conglomerados de productos de consumo con portafolios propios de limpieza (por ejemplo, Lysol de Reckitt Benckiser, Mr. Clean de Procter & Gamble, Arm & Hammer de Church & Dwight), además de una presión creciente y explícitamente reconocida por la propia gerencia de Clorox de marcas propias (private label) de minoristas, particularmente en la categoría de blanqueador.",
+      "source_name": "The Clorox Company, transcripción de la llamada de resultados del primer trimestre del año fiscal 2026 (The Motley Fool, 4 de noviembre de 2025): https://www.fool.com/earnings/call-transcripts/2025/11/04/clorox-clx-q1-2026-earnings-call-transcript",
+      "confidence": "media"
+    },
+    {
+      "segment": "Bolsas y envolturas de plástico para el hogar",
+      "rivals": ["S.C. Johnson (Ziploc)", "Marcas propias de minoristas"],
+      "note": "La marca Glad de Clorox (bolsas de basura, envolturas, contenedores) compite con Ziploc de S.C. Johnson y con marcas propias de minoristas; cabe destacar que Glad se fabrica bajo una alianza de manufactura con The Procter & Gamble Company, que licencia la marca a Clorox, una estructura de negocio particular en la que un competidor de productos de consumo (P&G) es simultáneamente socio de fabricación de Clorox para esta categoría específica. La gerencia de Clorox señaló en noviembre de 2025 mayor competencia promocional en bolsas de basura.",
+      "source_name": "The Clorox Company, transcripción de la llamada de resultados del primer trimestre del año fiscal 2026 (The Motley Fool, 4 de noviembre de 2025): https://www.fool.com/earnings/call-transcripts/2025/11/04/clorox-clx-q1-2026-earnings-call-transcript",
+      "confidence": "media"
+    },
+    {
+      "segment": "Filtración de agua para consumo doméstico",
+      "rivals": ["Marcas propias de minoristas", "ZeroWater", "PUR (Helen of Troy)"],
+      "note": "La marca Brita de Clorox enfrenta presión de marca propia, identificada explícitamente por la gerencia de Clorox como un área de monitoreo cercano junto con blanqueador, además de competidores de marca como PUR (propiedad de Helen of Troy) y ZeroWater en el segmento de filtración de agua por jarra y grifo.",
+      "source_name": "The Clorox Company, transcripción de la llamada de resultados del primer trimestre del año fiscal 2026 (The Motley Fool, 4 de noviembre de 2025): https://www.fool.com/earnings/call-transcripts/2025/11/04/clorox-clx-q1-2026-earnings-call-transcript",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Higiene de manos y piel (desinfectantes, jabones)",
+      "rivals": ["Reckitt Benckiser (Dettol)", "Procter & Gamble (Safeguard)"],
+      "note": "Con la adquisición de GOJO Industries (Purell) completada el 1 de abril de 2026, Clorox se convirtió en un jugador directo en higiene de manos y piel tanto en canales B2B como minoristas, donde Purell ya ocupaba la posición de liderazgo en participación de mercado antes de la adquisición; esta categoría también incluye competidores como Dettol de Reckitt Benckiser. No se verificó en esta investigación una cifra de participación de mercado específica y consistente entre fuentes para Purell/Clorox Purell frente a estos competidores tras la adquisición.",
+      "source_name": "Clorox, comunicado de adquisición de GOJO Industries (22 de enero de 2026): https://investors.thecloroxcompany.com/news/news-details/2026/Clorox-Announces-Acquisition-of-GOJO-Industries-Makers-of-Purell-Market-Leader-in-Skin-Health-and-Hygiene/",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Caída de ventas netas y utilidad por acción en el año fiscal 2026, explicada por un efecto de comparación con el adelanto de pedidos del año fiscal 2025",
+        "finding": "Clorox reportó ventas netas de 6,720 millones de dólares en el año fiscal 2026, una caída de 5% frente a los 7,104 millones de dólares del año fiscal 2025. Esta caída se explica principalmente porque, en el cuarto trimestre del año fiscal 2025, los minoristas habían adelantado pedidos antes de una transición de sistema ERP (planificación de recursos empresariales) en Estados Unidos, lo que infló las ventas netas de ese año en aproximadamente 3.5 a 4 puntos porcentuales y la utilidad por acción en entre 85 y 95 centavos, un efecto que no se repitió en el año fiscal 2026. La utilidad por acción diluida cayó 26% interanual, de 6.52 dólares en el año fiscal 2025 a 4.81 dólares en el año fiscal 2026.",
+        "figure_note": "Ventas netas de 6,720 millones de dólares en el año fiscal 2026 (-5%) frente a 7,104 millones de dólares en el año fiscal 2025; utilidad por acción diluida de 4.81 dólares (-26%) frente a 6.52 dólares.",
+        "source_document_date": "2026-08-03",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Aumento del apalancamiento financiero tras la adquisición de GOJO Industries",
+        "finding": "La deuda de largo plazo de Clorox subió de 2,484 millones de dólares al cierre del año fiscal 2025 a 3,981 millones de dólares al cierre del año fiscal 2026, un incremento que coincide temporalmente con la adquisición en efectivo de GOJO Industries por 2,250 millones de dólares, completada el 1 de abril de 2026. Según datos de terceros (GuruFocus), la razón deuda sobre EBITDA de Clorox se ubicaba en 3.29 veces hacia marzo de 2026, un nivel 56% por encima de la mediana histórica de 10 años de la compañía (2.11 veces según la misma fuente).",
+        "figure_note": "Deuda de largo plazo de 3,981 millones de dólares (año fiscal 2026) frente a 2,484 millones de dólares (año fiscal 2025); razón deuda sobre EBITDA de 3.29 veces hacia marzo de 2026 según GuruFocus.",
+        "source_document_date": "2026-08-03",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Procter & Gamble",
+      "evidence": "Procter & Gamble es un competidor de escala significativamente mayor a Clorox en múltiples categorías de productos de consumo, y mantiene una relación de negocio particular con Clorox: fabrica Glad (bolsas y envolturas) bajo una alianza que licencia la marca Glad a Clorox, siendo simultáneamente un competidor en otras categorías de limpieza doméstica (por ejemplo, Mr. Clean) y un socio de manufactura en Glad.",
+      "caveat": "No se verificó en esta investigación una cifra de participación de mercado comparativa directa entre Procter & Gamble y Clorox en las categorías donde ambas compiten, ni se profundizó en los términos económicos específicos de la alianza de manufactura de Glad.",
+      "source_name": "The Clorox Company, Form 10-K año fiscal 2025, descripción del segmento Household y la alianza de manufactura de Glad (SEC EDGAR, CIK 0000021076): https://www.sec.gov/Archives/edgar/data/21076/000002107625000039/clx-20250630_d2.htm",
+      "confidence": "media"
+    },
+    {
+      "rival": "Marcas propias de minoristas (private label)",
+      "evidence": "La propia gerencia de Clorox reconoció en las llamadas de resultados del primer y segundo trimestre del año fiscal 2026 un aumento de actividad de marca propia específicamente en blanqueador y filtros Brita, aunque la ganancia de participación de marca propia fue modesta en el trimestre más reciente reportado (aproximadamente 0.1 puntos porcentuales, según comentario de la entonces CEO Linda Rendle en febrero de 2026).",
+      "caveat": "No se encontró en esta investigación una medición independiente de terceros (por ejemplo, Nielsen o Circana) de la participación de mercado exacta de marca propia por categoría en 2026; las cifras disponibles provienen únicamente de comentario cualitativo de la propia gerencia en llamadas de resultados.",
+      "source_name": "The Clorox Company, transcripciones de las llamadas de resultados del primer y segundo trimestre del año fiscal 2026 (The Motley Fool): https://www.fool.com/earnings/call-transcripts/2025/11/04/clorox-clx-q1-2026-earnings-call-transcript ; https://www.fool.com/earnings/call-transcripts/2026/02/03/clorox-clx-q2-2026-earnings-call-transcript/",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Clorox completó la adquisición de GOJO Industries (fabricante de Purell) por 2,250 millones de dólares en efectivo el 1 de abril de 2026, expandiendo su presencia hacia la categoría de higiene de manos y piel tanto en canales B2B como minoristas, donde Purell ya ocupaba la posición de liderazgo en participación de mercado.",
+      "what_it_means": "La adquisición representa una diversificación de Clorox hacia una categoría adyacente a su negocio histórico de limpieza y desinfección, con exposición directa al canal institucional/B2B (hospitales, oficinas, instalaciones comerciales) donde Clorox ya tenía presencia parcial a través de CloroxPro, pero en menor escala que la que aporta GOJO.",
+      "effect_on_company": "La adquisición contribuyó aproximadamente 10 puntos porcentuales al crecimiento de ventas netas del cuarto trimestre del año fiscal 2026 y Clorox proyecta que aporte aproximadamente 9.5 puntos porcentuales de crecimiento de ventas netas en el año fiscal 2027; la deuda de largo plazo de la compañía subió de 2,484 millones de dólares a 3,981 millones de dólares entre el cierre de los años fiscales 2025 y 2026, un incremento que coincide temporalmente con el financiamiento de esta adquisición.",
+      "is_prediction": false,
+      "source_name": "The Clorox Company, comunicado de anuncio (22 de enero de 2026) y de finalización (1 de abril de 2026) de la adquisición de GOJO Industries: https://investors.thecloroxcompany.com/news/news-details/2026/Clorox-Announces-Acquisition-of-GOJO-Industries-Makers-of-Purell-Market-Leader-in-Skin-Health-and-Hygiene/",
+      "confidence": "alta"
+    },
+    {
+      "change": "Transición de liderazgo ejecutivo: la CEO y presidenta de la junta, Linda Rendle, solicitó el 26 de mayo de 2026 iniciar un proceso de búsqueda de sucesor por motivos de salud; la junta nombró a Fabian Garcia (previamente presidente de la división de cuidado personal de Unilever) como nuevo CEO, efectivo el 5 de enero de 2027.",
+      "what_it_means": "El nombramiento de un ejecutivo externo con trayectoria en una compañía de productos de consumo de escala global (Unilever) en lugar de un sucesor interno sugiere que la junta directiva de Clorox buscó una perspectiva externa, posiblemente para abordar los desafíos identificados en este periodo: presión de marca propia, la transición del sistema ERP, y la integración de GOJO Industries.",
+      "effect_on_company": "El efecto operativo y estratégico de la transición no puede evaluarse hasta que Fabian Garcia asuma el cargo el 5 de enero de 2027 y comunique sus prioridades; esta investigación no encontró declaraciones públicas detalladas de Garcia sobre su visión estratégica para Clorox al momento de esta investigación.",
+      "is_prediction": true,
+      "source_name": "Cobertura de prensa especializada citando comunicados de The Clorox Company (Finviz, Happi, MassMarketRetailers), mayo-diciembre de 2026: https://happi.com/breaking-news/unilevers-fabian-garcia-heading-to-the-clorox-company",
+      "confidence": "media"
+    },
+    {
+      "change": "La transición del sistema ERP (planificación de recursos empresariales) en Estados Unidos, ejecutada durante los años fiscales 2025 y 2026, causó una pérdida de participación de mercado mayor a la anticipada por la propia Clorox, particularmente en agosto de 2025.",
+      "what_it_means": "Proyectos de modernización tecnológica de esta escala conllevan riesgo de ejecución significativo para compañías de consumo masivo con cadenas de suministro complejas, como ya lo había demostrado el ciberataque de 2023 que interrumpió los mismos sistemas de procesamiento de pedidos que la transición del ERP buscaba modernizar.",
+      "effect_on_company": "Clorox reportó recuperación solo parcial de la participación de mercado perdida hacia septiembre y octubre de 2025, según comentario de la gerencia en la llamada de resultados del primer trimestre del año fiscal 2026; no se verificó en esta investigación si la recuperación se completó en su totalidad hacia finales del año fiscal 2026.",
+      "is_prediction": false,
+      "source_name": "The Clorox Company, transcripción de la llamada de resultados del primer trimestre del año fiscal 2026 (The Motley Fool, 4 de noviembre de 2025): https://www.fool.com/earnings/call-transcripts/2025/11/04/clorox-clx-q1-2026-earnings-call-transcript",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "La transición formal de liderazgo a Fabian Garcia como nuevo CEO el 5 de enero de 2027 y cualquier cambio de estrategia que anuncie, incluyendo su visión sobre la integración de GOJO Industries y la respuesta a la presión de marca propia.",
+    "El resultado del litigio Clorox v. Cognizant (380 millones de dólares, presentado en julio de 2025) relacionado con el ciberataque de agosto de 2023, y cualquier recuperación de seguros adicional que Clorox reconozca en reportes financieros futuros.",
+    "La evolución de la razón deuda sobre EBITDA de Clorox en los reportes trimestrales del año fiscal 2027 tras el incremento de apalancamiento asociado a la adquisición de GOJO Industries, y si la compañía logra las sinergias de costos de al menos 50 millones de dólares anuales proyectadas.",
+    "Si la presión de marca propia en categorías como blanqueador y filtros Brita se intensifica o se estabiliza en mediciones de participación de mercado de terceros (Nielsen, Circana) aún no identificadas en esta investigación."
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "ticker": "EL",
+  "competitors": [
+    {
+      "segment": "Grupos de belleza de prestigio multimarca de escala global",
+      "rivals": ["L'Oréal Group (división de lujo/prestigio)", "LVMH Beauty (Dior, Guerlain, Sephora)", "Shiseido", "Coty"],
+      "note": "L'Oréal Group, a través de su división de lujo, es considerado el competidor más directo de Estée Lauder en belleza de prestigio a escala global, con una diversificación adicional hacia belleza masiva que Estée Lauder no tiene. LVMH Beauty (Dior, Guerlain) y su plataforma de distribución Sephora representan un competidor integrado verticalmente en distribución. Shiseido compite con fuerza particular en el mercado japonés y asiático. En marzo de 2026, Estée Lauder confirmó conversaciones de fusión con la española Puig -que no está en esta lista de rivales tradicionales sino que habría pasado a ser parte del propio grupo- con el objetivo explícito de competir de forma más directa con L'Oréal; esas conversaciones terminaron sin acuerdo en mayo de 2026.",
+      "source_name": "Euronews, 'Estée Lauder and Puig in $35bn merger talks to combine major beauty brands' (24 de marzo de 2026): https://www.euronews.com/2026/03/24/estee-lauder-and-puig-in-35bn-merger-talks-to-combine-major-beauty-brands",
+      "confidence": "media"
+    },
+    {
+      "segment": "Marcas independientes de belleza ('indie beauty') y belleza directa al consumidor",
+      "rivals": ["Marcas independientes con fuerte distribución en redes sociales y comercio electrónico (no identificadas de forma específica y verificada en esta investigación)"],
+      "note": "El crecimiento sostenido de marcas independientes más pequeñas con distribución directa a través de redes sociales y comercio electrónico representa una presión competitiva estructural sobre las marcas de prestigio tradicionales de mayor escala como las del portafolio de Estée Lauder, al fragmentar la atención del consumidor y, en algunos casos, ofrecer productos de calidad percibida similar a precios más bajos o con narrativas de marca más directas. Esta investigación no identificó ni verificó marcas específicas ni cifras de participación de mercado de este segmento frente a Estée Lauder.",
+      "source_name": "No se identificó una fuente primaria específica y verificada para esta nota en esta investigación; se reporta como riesgo estructural cualitativo del sector, consistente con los cargos de deterioro de marcas del propio portafolio de Estée Lauder (TOM FORD, Dr.Jart+, Too Faced) en el año fiscal 2025",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Canal de travel retail y distribución mayorista tradicional",
+      "rivals": ["Operadores de duty-free y grandes almacenes que negocian condiciones de distribución con múltiples marcas de belleza de prestigio simultáneamente"],
+      "note": "Si bien no son competidores directos por participación de mercado de consumidor final, los operadores de travel retail y grandes almacenes tienen poder de negociación sobre espacio de exhibición y condiciones comerciales entre las distintas marcas de belleza de prestigio que buscan colocación preferente, lo que indirectamente intensifica la competencia entre Estée Lauder y rivales como L'Oréal y LVMH Beauty por ese espacio limitado, especialmente en un contexto de exceso de inventario y contracción de demanda en el canal desde 2022-2023.",
+      "source_name": "Moodie Davitt Report, cobertura de resultados del primer trimestre del año fiscal 2026 de Estée Lauder (octubre-noviembre de 2025): https://moodiedavittreport.com/the-estee-lauder-companies-hails-pivotal-year-as-q1-travel-retail-rebound-drives-growth",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Contracción de ventas netas en el año fiscal 2025 y retorno al crecimiento en el primer trimestre del año fiscal 2026",
+        "finding": "Estée Lauder reportó ventas netas de 14,326 millones de dólares en el año fiscal 2025 (terminado el 30 de junio de 2025), una caída de 8% frente a 15,608 millones de dólares en el año fiscal 2024. En el primer trimestre del año fiscal 2026 (terminado el 30 de septiembre de 2025), la compañía reportó un retorno al crecimiento, con ventas netas orgánicas de 3,455 millones de dólares (+3% interanual), impulsado por Asia-Pacífico (+9% a 873 millones de dólares) y China continental (+9% a 532 millones de dólares), aunque la propia compañía atribuyó parte de ese crecimiento a una base de comparación baja del año anterior.",
+        "figure_note": "Ventas netas de 14,326 millones de dólares en el año fiscal 2025 (-8%); ventas netas orgánicas de 3,455 millones de dólares en el primer trimestre del año fiscal 2026 (+3%), con Asia-Pacífico +9% y China continental +9%.",
+        "source_document_date": "2025-10-30",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Pérdida neta en el año fiscal 2025 pese a la mejora de margen bruto por iniciativas de reestructuración",
+        "finding": "A pesar de la caída de ventas, el margen bruto de Estée Lauder subió de 71.7% a 74.0% en el año fiscal 2025, un beneficio que la compañía atribuyó a eficiencias operativas del plan 'Profit Recovery and Growth Plan' (PRGP), que redujo los costos no relacionados con el consumidor (non-consumer-facing costs) en 6% durante el año. Sin embargo, la compañía reportó una pérdida neta diluida por acción de -3.15 dólares (frente a una utilidad de 1.08 dólares el año anterior), dado que los cargos de reestructuración y los cargos por deterioro de marcas (incluyendo 375 millones de dólares relacionados con Dr.Jart+) superaron el beneficio de margen bruto.",
+        "figure_note": "Margen bruto de 74.0% en el año fiscal 2025 frente a 71.7% en el año fiscal 2024; pérdida neta diluida por acción de -3.15 dólares frente a utilidad de 1.08 dólares el año anterior.",
+        "source_document_date": "2025-08-20",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "L'Oréal Group",
+      "evidence": "L'Oréal es considerado el competidor más directo de Estée Lauder en belleza de prestigio a escala global, con una diversificación adicional hacia belleza masiva (mass beauty) que amortigua su exposición a la volatilidad específica del segmento de prestigio y del canal de travel retail frente a la que enfrenta Estée Lauder. La propia Estée Lauder buscó, mediante las conversaciones de fusión con Puig en 2026, cerrar parte de esa brecha de escala frente a L'Oréal, aunque esas conversaciones terminaron sin acuerdo.",
+      "caveat": "Esta investigación no verificó cifras de ventas, margen o participación de mercado específicas y actualizadas de L'Oréal para 2025-2026 que permitan una comparación cuantitativa directa y consistente con las cifras de Estée Lauder reportadas en esta ficha.",
+      "source_name": "Euronews, 'Estée Lauder and Puig in $35bn merger talks to combine major beauty brands' (24 de marzo de 2026), que cita la estrategia de competir más directamente con L'Oréal como motivación de las conversaciones: https://www.euronews.com/2026/03/24/estee-lauder-and-puig-in-35bn-merger-talks-to-combine-major-beauty-brands",
+      "confidence": "media"
+    },
+    {
+      "rival": "Puig (tras el fracaso de las conversaciones de fusión)",
+      "evidence": "Puig, dueña de marcas como Jean Paul Gaultier, Nina Ricci y Dr. Barbara Sturm, permanece como una compañía independiente tras el fracaso en mayo de 2026 de las conversaciones de fusión con Estée Lauder, lo que significa que Estée Lauder no logró la consolidación de escala que buscaba frente a L'Oréal y que Puig continúa operando como un competidor separado en fragancias y belleza de prestigio en lugar de integrarse al portafolio de Estée Lauder.",
+      "caveat": "Esta investigación no verificó si, tras el fracaso del acuerdo, Puig o Estée Lauder han entablado conversaciones con otros actores de la industria como alternativa a la fusión fallida entre ellas.",
+      "source_name": "Bloomberg Law, 'Puig Falls After Estee Lauder Deal Fails Amid Tilbury Strain' (mayo de 2026)",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Contracción prolongada y severa de la demanda en el canal de travel retail (venta libre de impuestos) y en el mercado de China continental desde 2022-2023, seguida de señales de recuperación parcial -aunque posiblemente impulsada por base de comparación baja- en el primer trimestre del año fiscal 2026 de Estée Lauder.",
+      "what_it_means": "El sector de belleza de prestigio depende en gran medida de la demanda del consumidor chino, tanto dentro de China continental como a través de compras de viajeros en el canal de travel retail internacional; una recuperación sostenida de esta demanda es un factor determinante para el desempeño de toda la industria, no solo de Estée Lauder.",
+      "effect_on_company": "Estée Lauder reportó ventas netas orgánicas de 873 millones de dólares en Asia-Pacífico (+9%) y 532 millones de dólares en China continental (+9%) en el primer trimestre del año fiscal 2026, un crecimiento que la propia compañía atribuyó principalmente a una base de comparación baja del año anterior debido a un entorno minorista desafiante, no necesariamente a una recuperación estructural sostenida de la demanda subyacente.",
+      "is_prediction": false,
+      "source_name": "Moodie Davitt Report, cobertura de resultados del primer trimestre del año fiscal 2026 de Estée Lauder: https://moodiedavittreport.com/the-estee-lauder-companies-hails-pivotal-year-as-q1-travel-retail-rebound-drives-growth",
+      "confidence": "alta"
+    },
+    {
+      "change": "Ampliación repetida del plan de reestructuración 'Profit Recovery and Growth Plan' (PRGP) de Estée Lauder, de una reducción inicial estimada de 3%-5% de posiciones globales (febrero de 2024) a una reducción neta total estimada de entre 9,000 y 10,000 puestos de trabajo tras una ampliación anunciada en mayo de 2026.",
+      "what_it_means": "La magnitud y las sucesivas ampliaciones del plan de reestructuración de Estée Lauder son indicativas de la severidad estructural de la caída de demanda que afectó al segmento de belleza de prestigio dependiente de China y travel retail, más allá de un ajuste cíclico típico, y sugieren que otras compañías del sector con exposición similar a esos canales podrían enfrentar presiones comparables.",
+      "effect_on_company": "Estée Lauder aprobó cargos de reestructuración y otros cargos acumulados de aproximadamente 1,748 millones de dólares a través del año fiscal 2026, con todas las iniciativas del PRGP esperadas para ser aprobadas al cierre del año fiscal 2026 y completadas al cierre del año fiscal 2027.",
+      "is_prediction": false,
+      "source_name": "Retail Dive, 'Estée Lauder to cut 3,000 more jobs as CEO pushes overhaul' (mayo de 2026): https://www.retaildive.com/news/estee-lauder-cut-3000-more-jobs-ceo-pushes-overhaul/819068/ ; Bloomberg Law, 'Estée Lauder Approves ~$1.75b in Restructuring Charges' (julio de 2026)",
+      "confidence": "alta"
+    },
+    {
+      "change": "Intentos de consolidación entre grandes grupos de belleza de prestigio para competir con rivales de mayor escala combinada, ejemplificados por las conversaciones de fusión entre Estée Lauder y Puig anunciadas en marzo de 2026 (que habrían creado un grupo de aproximadamente 20,000 millones de dólares en ventas anuales) y que terminaron sin acuerdo en mayo de 2026.",
+      "what_it_means": "El fracaso de estas conversaciones, atribuido en parte a desacuerdos sobre la compensación de talento clave (la maquilladora Charlotte Tilbury) dentro del trato, ilustra que la consolidación en el sector de belleza de prestigio enfrenta obstáculos de ejecución específicos más allá de la lógica estratégica de escala, y que el camino hacia una mayor escala combinada para competir con L'Oréal sigue siendo incierto para Estée Lauder.",
+      "effect_on_company": "Estée Lauder permanece como una compañía independiente de escala similar a la que tenía antes de las conversaciones, sin la ganancia de escala y diversificación de marcas de fragancia que una combinación con Puig habría representado; la compañía declaró que continúa evaluando adquisiciones y desinversiones potenciales de forma independiente.",
+      "is_prediction": true,
+      "source_name": "Bloomberg Law, 'Puig Falls After Estee Lauder Deal Fails Amid Tilbury Strain' (mayo de 2026)",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si la recuperación de ventas de Estée Lauder en Asia-Pacífico y China continental observada en el primer trimestre del año fiscal 2026 se sostiene más allá del efecto de base de comparación baja, o si se trata de una recuperación cíclica temporal.",
+    "Si Estée Lauder anuncia nuevas ampliaciones al alcance o calendario del PRGP en reportes trimestrales futuros, dado el patrón de ampliaciones sucesivas observado desde febrero de 2024 hasta mayo de 2026.",
+    "Si se reanudan conversaciones de fusión o adquisición entre Estée Lauder y Puig, o entre Estée Lauder y otro actor de la industria de belleza de prestigio, tras el fracaso de las conversaciones de mayo de 2026.",
+    "La evolución de la participación de mercado relativa de Estée Lauder frente a L'Oréal, LVMH Beauty y Shiseido en el segmento de belleza de prestigio, dato que esta investigación no logró verificar de forma cuantitativa y consistente entre fuentes para 2025-2026."
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "ticker": "AZO",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "competitors": [
+    {
+      "segment": "Minoristas especializados de partes automotrices (DIY y comercial)",
+      "rivals": ["O'Reilly Automotive", "Advance Auto Parts"],
+      "note": "O'Reilly Automotive es el competidor más directo de AutoZone, con una red de tiendas de tamaño comparable y, según cobertura de prensa especializada (Zacks, 2026), una posición de liderazgo consolidada específicamente en el segmento comercial (DIFM), reportando crecimiento de doble dígito en su negocio profesional. Advance Auto Parts ha perdido participación tras cerrar tiendas y desinvertir en activos (incluyendo Worldpac) durante 2024 y 2025; un análisis de terceros (Finterra/Workboat Markets) sostiene que AutoZone capturó parte de esos clientes desplazados, aunque esta cifra no fue verificada de forma independiente contra una segunda fuente.",
+      "source_name": "Zacks, 'Zacks Industry Outlook: O'Reilly and Advance Auto Parts' (2026): https://www.zacks.com/stock/news/2990304/zacks-industry-outlook-oreilly-and-advance-auto-parts",
+      "confidence": "media"
+    },
+    {
+      "segment": "Minoristas generalistas y comercio electrónico",
+      "rivals": ["Walmart", "Amazon"],
+      "note": "Minoristas generalistas como Walmart venden partes y accesorios automotrices básicos como categoría adicional dentro de una oferta mucho más amplia, mientras que plataformas de comercio electrónico como Amazon compiten en partes de bajo involucramiento técnico (filtros, limpiaparabrisas, accesorios) donde la necesidad de asesoría especializada en tienda es menor. Esta investigación no encontró ni verificó una cifra de participación de mercado específica de Walmart o Amazon dentro de la categoría de partes automotrices de reemplazo.",
+      "source_name": "IBISWorld, 'Auto Parts Retailing in the US' (perfil de industria, consultado diciembre de 2026): https://www.ibisworld.com/united-states/industry/auto-parts-retailing-in-the-us/1012",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos y utilidad del año fiscal 2026",
+        "finding": "AutoZone reportó ingresos netos de 20,340 millones de dólares en el año fiscal 2026 (año terminado el 29 de agosto de 2026), un incremento de 7.4% frente al año fiscal 2025, con utilidad neta de aproximadamente 2,570 millones de dólares (+3.0%) y utilidad por acción diluida de 152.55 dólares (+5.3%). Las ventas comerciales domésticas (DIFM) crecieron a un ritmo superior al de la compañía en su conjunto, 10.6% interanual, hasta 5,760 millones de dólares.",
+        "figure_note": "Ingresos de 20,340 millones de dólares (+7.4%); utilidad neta de aproximadamente 2,570 millones de dólares (+3.0%); ventas comerciales domésticas de 5,760 millones de dólares (+10.6%).",
+        "source_name": "AutoZone, Inc. - Comunicado de resultados del cuarto trimestre y año fiscal 2026 completo, Exhibit 99.1 del Form 8-K (SEC EDGAR, CIK 0000866787): https://www.sec.gov/Archives/edgar/data/0000866787/000117184326006159/exh_991.htm",
+        "source_document_date": "2026-09-22",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento general de la industria de partes automotrices en Estados Unidos",
+        "finding": "Según estimaciones de IBISWorld, la industria de venta al detalle de partes automotrices en Estados Unidos alcanzó aproximadamente 77,100 millones de dólares en 2026, con una tasa de crecimiento anual compuesta de apenas 0.2% entre 2021 y 2026, lo que sugiere que el crecimiento de ingresos de AutoZone (+7.4% en el año fiscal 2026) proviene principalmente de ganancia de participación de mercado y expansión de tiendas, más que del crecimiento del mercado total.",
+        "figure_note": "Tamaño de mercado estimado de 77,100 millones de dólares en 2026, con una tasa de crecimiento anual compuesta de 0.2% entre 2021 y 2026, según IBISWorld.",
+        "source_document_date": "2026-01-01",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "O'Reilly Automotive",
+      "evidence": "O'Reilly Automotive es descrito por cobertura de prensa especializada (Zacks, 2026) como el líder dominante del segmento comercial (DIFM) de la industria, con crecimiento de doble dígito en su negocio profesional durante 2026, mientras mantiene crecimiento de un dígito medio en su negocio DIY. AutoZone, por contraste, declara el crecimiento comercial como su 'prioridad de crecimiento principal' precisamente por tener una posición menos consolidada en ese segmento.",
+      "caveat": "No se verificó en esta investigación una cifra de participación de mercado exacta y consistente entre fuentes para O'Reilly Automotive frente a AutoZone en el segmento comercial; la estimación de 4%-5% de participación de AutoZone en el mercado comercial fragmentado proviene de un único análisis de terceros (Finterra/Workboat Markets) y debe tratarse con cautela.",
+      "source_name": "Zacks, 'Zacks Industry Outlook: O'Reilly and Advance Auto Parts' (2026): https://www.zacks.com/stock/news/2990304/zacks-industry-outlook-oreilly-and-advance-auto-parts",
+      "confidence": "media"
+    },
+    {
+      "rival": "Advance Auto Parts",
+      "evidence": "Advance Auto Parts cerró tiendas y desinvirtió en activos (incluyendo la venta de Worldpac) durante 2024 y 2025, un periodo de contracción estructural para esa compañía; un análisis de terceros (Finterra/Workboat Markets, 2026) sostiene que AutoZone capturó parte de los clientes desplazados por esos cierres, mientras Advance Auto Parts mantiene un objetivo declarado de alcanzar 60 centros de distribución tipo 'hub' hacia mediados de 2027 como parte de su propio plan de recuperación.",
+      "caveat": "Esta investigación no verificó de forma independiente, contra una fuente primaria de Advance Auto Parts, el estado actual de su plan de recuperación ni una cifra cuantificada de clientes o ingresos transferidos específicamente hacia AutoZone como resultado de los cierres de tiendas de Advance.",
+      "source_name": "Finterra/Workboat Markets, 'The Share Cannibal: A Deep Dive into AutoZone's (AZO) Market Dominance' (2026): https://markets.financialcontent.com/workboat/article/finterra-2026-3-3-the-share-cannibal-a-deep-dive-into-autozones-azo-market-dominance-2026-feature",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Reembolsos de aranceles de importación recibidos por AutoZone durante el año fiscal 2026, que beneficiaron el margen bruto en 48 puntos básicos para el año completo y 145 puntos básicos en el cuarto trimestre, tras un periodo previo en que los costos arancelarios habían presionado los márgenes del sector de partes automotrices importadas.",
+      "what_it_means": "La política arancelaria estadounidense sobre partes automotrices importadas introduce volatilidad en los márgenes brutos del sector que no refleja necesariamente cambios en la demanda subyacente o en la eficiencia operativa de los minoristas, y puede generar efectos retroactivos (como reembolsos) que distorsionan la comparación de márgenes entre trimestres.",
+      "effect_on_company": "El margen bruto de AutoZone subió a 53.3% en el cuarto trimestre del año fiscal 2026 (+182 puntos básicos), impulsado principalmente por el beneficio puntual de los reembolsos de aranceles y un impacto no monetario de LIFO, no por una mejora operativa estructural, según advertencia explícita de analistas que cubren la compañía de no extrapolar ese nivel de margen hacia trimestres futuros.",
+      "is_prediction": false,
+      "source_name": "AutoZone, Inc. - Comunicado de resultados del cuarto trimestre y año fiscal 2026 completo, Exhibit 99.1 del Form 8-K (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/0000866787/000117184326006159/exh_991.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Una demanda colectiva propuesta (Thiele v. AutoZone, Inc.) presentada el 16 de diciembre de 2026 ante una corte federal de Illinois, alegando que AutoZone trasladó costos de aranceles IEEPA a los precios al consumidor y retuvo aproximadamente 127.6 millones de dólares en reembolsos sin devolverlos a los clientes.",
+      "what_it_means": "El manejo de reembolsos de aranceles por parte de minoristas que importan inventario (no solo AutoZone) podría convertirse en un foco de litigio de consumidores en el sector de partes automotrices y otros sectores minoristas dependientes de importaciones, si los tribunales determinan que los reembolsos debían transferirse a los consumidores que pagaron precios más altos durante la vigencia de los aranceles.",
+      "effect_on_company": "La demanda está en una etapa procesal temprana (diez días antes de la fecha de esta investigación) y no existe una clase certificada ni una determinación de responsabilidad; no se cuantificó en esta investigación un efecto financiero medible en AutoZone más allá de la cifra alegada en la demanda.",
+      "is_prediction": true,
+      "source_name": "OpenClassActions, 'AutoZone Tariff Refund Class Action Lawsuit' (resumen de litigio, consultado diciembre de 2026): https://openclassactions.com/lawsuits/tariffs/autozone-tariff-refund-class-action-lawsuit.php",
+      "confidence": "baja"
+    },
+    {
+      "change": "La expansión de la red de tiendas Mega-Hub de AutoZone, de 142 al cierre del segundo trimestre del año fiscal 2026 a 172 al cierre del año (39 nuevas durante el año), con un objetivo declarado de alcanzar aproximadamente 300 Mega-Hubs en un horizonte de tres años, como parte de la estrategia de la compañía para fortalecer su posición en el segmento comercial (DIFM).",
+      "what_it_means": "El sector de partes automotrices está consolidando distribución alrededor de redes de centros de alto surtido ('hub-and-spoke') que permiten a los minoristas especializados competir en tiempos de entrega frente a talleres mecánicos, una tendencia que favorece a las cadenas con mayor escala de capital para construir esta infraestructura frente a cadenas regionales más pequeñas.",
+      "effect_on_company": "Las ventas comerciales domésticas de AutoZone crecieron 10.6% interanual en el año fiscal 2026, un ritmo superior al crecimiento total de la compañía (+7.4%), coincidiendo con la expansión de la red de Mega-Hubs; no se verificó en esta investigación una relación causal directa y cuantificada entre la apertura de Mega-Hubs específicos y el crecimiento de ventas comerciales en las zonas correspondientes.",
+      "is_prediction": false,
+      "source_name": "AutoZone, Inc. - Comunicado de resultados del cuarto trimestre y año fiscal 2026 completo (SEC EDGAR); Supply Chain Dive, cobertura sobre la red de distribución doméstica de AutoZone: https://www.supplychaindive.com/news/autozone-hones-in-on-domestic-distribution-network/831931/",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El desarrollo procesal de la demanda colectiva propuesta Thiele v. AutoZone, Inc. (presentada el 16 de diciembre de 2026) y cualquier litigio similar contra otros minoristas de partes automotrices relacionado con el manejo de reembolsos de aranceles.",
+    "El margen bruto reportado por AutoZone en los próximos trimestres del año fiscal 2027, para confirmar si regresa a un nivel más cercano al 52% sin el beneficio puntual de los reembolsos de aranceles y el impacto de LIFO observados en el año fiscal 2026.",
+    "El ritmo de apertura de tiendas Mega-Hub de AutoZone frente a su objetivo declarado de aproximadamente 300 en tres años, y su efecto medible en el crecimiento de ventas comerciales (DIFM) frente a O'Reilly Automotive en reportes trimestrales futuros.",
+    "Cualquier cambio en la política arancelaria estadounidense sobre partes automotrices importadas que afecte el costo de inventario de todo el sector, no solo de AutoZone.",
+    "La evolución de la tasa de adopción de vehículos eléctricos en Estados Unidos y su efecto de mediano a largo plazo en la demanda de partes de reemplazo mecánicas tradicionales (frenos, correas, sistemas de escape) para todo el sector de partes automotrices."
+  ]
+}

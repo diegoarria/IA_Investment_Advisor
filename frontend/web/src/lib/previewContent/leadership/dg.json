@@ -1,0 +1,51 @@
+{
+  "ticker": "DG",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "ceo": {
+    "name": "Todd Vasos (en transición a Jerry W. \"JJ\" Fleeman Jr., efectivo el 1 de enero de 2027)",
+    "role_explanation": "Todd Vasos se desempeña actualmente como presidente y director ejecutivo (President and CEO) de Dollar General, cargo que ocupa desde octubre de 2023, cuando regresó a la compañía tras un mandato previo como CEO entre 2015 y 2022 (había sido sucedido por Jeffery Owen en 2022, quien dejó el cargo antes de completar un año). El 24 de marzo de 2026, la junta directiva de Dollar General anunció que Jerry W. 'JJ' Fleeman Jr., actual director ejecutivo de Ahold Delhaize USA, sucederá a Vasos como CEO efectivo el 1 de enero de 2027. Vasos permanecerá en la compañía como asesor senior (Senior Advisor) hasta el 2 de abril de 2027, y se espera que continúe como miembro de la junta directiva tras la transición. Al momento de esta investigación (26 de diciembre de 2026), Vasos sigue siendo el CEO en funciones; la transición a Fleeman aún no se había completado.",
+    "since": "2023-10-01",
+    "source_name": "Business Wire, 'Dollar General Corporation Appoints Jerry W. \"JJ\" Fleeman Jr. as Chief Executive Officer' (24 de marzo de 2026): https://www.businesswire.com/news/home/20260324256477/en/ ; cobertura corroborante de Bloomberg, Retail Dive y Nasdaq/RTTNews sobre la sucesión y el regreso previo de Vasos como CEO en 2023",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año fiscal terminado el 30 de enero de 2026)",
+    "source_name": "Dollar General Corporation, comunicado de resultados del cuarto trimestre y año completo 2025 (12 de marzo de 2026): https://www.businesswire.com/news/home/20260312957701/en/",
+    "note": "En el año fiscal 2025, Dollar General reportó ingresos netos (net sales) de 42,700 millones de dólares (+5.2% frente a 40,600 millones de dólares en el año fiscal 2024), con crecimiento de ventas en tiendas comparables de 3.0% para el año completo y de 4.3% en el cuarto trimestre. El flujo de caja operativo aumentó 21.3% a 3,600 millones de dólares, y el gasto neto por intereses disminuyó 15.9% a 231 millones de dólares. El gasto de capital (capex) total en adiciones a propiedad y equipo fue de 1,200 millones de dólares, destinado principalmente a mejoras de tiendas existentes, remodelaciones y reubicaciones, además de gasto en distribución y transporte; la guía de capex para el año fiscal 2026 es de 1,400 a 1,500 millones de dólares, incluyendo iniciativas estratégicas. Como estaba planeado, la compañía no recompró acciones bajo su programa de recompra durante el año fiscal 2025. La junta directiva declaró un dividendo trimestral en efectivo de 0.59 dólares por acción el 11 de marzo de 2026, y la compañía señaló que su intención actual es continuar con dividendos regulares en efectivo, aunque el monto queda a discreción de la junta. Un trimestre reciente (no identificado con precisión en esta investigación como corresponde exactamente al cuarto trimestre o a otro periodo del año fiscal 2025) incluyó cargos de 232 millones de dólares asociados a una revisión del portafolio de tiendas, principalmente por cierres de tiendas y deterioro (impairment) del formato pOpshelf, según cobertura de medios especializados en la industria de supermercados; esta investigación no confirmó el número exacto de tiendas cerradas ni el trimestre exacto directamente contra el Form 10-K. Esta investigación no obtuvo la cifra de deuda total o deuda de largo plazo al cierre del año fiscal 2025 directamente de una fuente primaria verificada (el 10-K no fue leído en su totalidad en esta investigación), por lo que ese dato no se reporta aquí con confianza alta.",
+    "capex": "1,200 millones de dólares en adiciones a propiedad y equipo durante el año fiscal 2025; guía de 1,400 a 1,500 millones de dólares para el año fiscal 2026, según el comunicado de resultados del cuarto trimestre y año completo 2025",
+    "long_term_debt": "no verificado en esta investigación — requiere revisar directamente el balance general del Form 10-K del año fiscal 2025 de Dollar General en SEC EDGAR",
+    "dividends_paid": "dividendo trimestral en efectivo de 0.59 dólares por acción declarado el 11 de marzo de 2026; la compañía indicó su intención de continuar pagos regulares, a discreción de la junta directiva",
+    "buybacks": "sin recompras de acciones durante el año fiscal 2025, de forma planeada, según el comunicado de resultados de la compañía"
+  },
+  "decisions": [
+    {
+      "decision": "Nombramiento de Jerry W. 'JJ' Fleeman Jr., entonces CEO de Ahold Delhaize USA, como sucesor de Todd Vasos como director ejecutivo de Dollar General, efectivo el 1 de enero de 2027, anunciado el 24 de marzo de 2026.",
+      "outcome": "Las acciones de Dollar General cayeron tras el anuncio, según cobertura de Bloomberg; la compañía señaló que Vasos permanecerá como asesor senior hasta el 2 de abril de 2027 y se espera que continúe en la junta directiva. Al momento de esta investigación la transición efectiva no se había completado, por lo que no puede evaluarse aún el desempeño de Fleeman en el cargo.",
+      "uncertainty": "Esta investigación no encontró el razonamiento interno completo de la junta directiva para la elección de Fleeman, cuya experiencia previa es en una cadena de supermercados (Ahold Delhaize USA) y no en el formato de descuento de tienda pequeña específico de Dollar General; tampoco se verificó si existieron otros candidatos internos considerados para el puesto.",
+      "source_name": "Business Wire, 'Dollar General Corporation Appoints Jerry W. \"JJ\" Fleeman Jr. as Chief Executive Officer' (24 de marzo de 2026): https://www.businesswire.com/news/home/20260324256477/en/ ; Bloomberg, 'Dollar General Falls After Naming CEO' (24 de marzo de 2026)"
+    },
+    {
+      "decision": "Continuidad de la pausa en recompras de acciones durante el año fiscal 2025, de forma planeada, mientras la compañía reportó un aumento de 21.3% en flujo de caja operativo (a 3,600 millones de dólares) y priorizó inversión en remodelaciones de tienda (programas Project Renovate y Project Elevate) y apertura de nuevas tiendas.",
+      "outcome": "La compañía reorientó capital hacia el crecimiento de su red física (aproximadamente 4,700-4,730 proyectos de bienes raíces planeados para el año fiscal 2026, incluyendo cerca de 450 nuevas tiendas en Estados Unidos) en lugar de devolver capital a accionistas vía recompras, en un periodo en que la compañía también venía de atravesar una recuperación de ventas en tiendas comparables tras años de desempeño más débil.",
+      "uncertainty": "Esta investigación no verificó si existe una autorización de recompra de acciones vigente y sin utilizar, ni el monto remanente de dicha autorización, para Dollar General al cierre del año fiscal 2025.",
+      "source_name": "Dollar General Corporation, comunicado de resultados del cuarto trimestre y año completo 2025 (12 de marzo de 2026): https://www.businesswire.com/news/home/20260312957701/en/ ; Chain Store Age, cobertura del plan de bienes raíces 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación (Summary Compensation Table) del Form DEF 14A más reciente de Dollar General presentado ante la SEC. No se encontró ni se intentó estimar una cifra de compensación total para Todd Vasos como CEO; dado que la compañía está en medio de una transición de liderazgo hacia Jerry W. 'JJ' Fleeman Jr. (efectiva el 1 de enero de 2027), cualquier cifra de compensación de Vasos para el año fiscal 2025 debería revisarse junto con los términos de su transición a asesor senior, y la compensación de Fleeman como nuevo CEO aún no ha sido divulgada en un proxy definitivo al momento de esta investigación.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Dollar General en SEC EDGAR",
+    "source_name": "No aplica — no se identificó una fuente primaria verificada en esta investigación",
+    "source_document_date": "2026-12-26",
+    "source_accessed_at": "2026-12-26"
+  },
+  "watch": [
+    "La transición efectiva de director ejecutivo de Todd Vasos a Jerry W. 'JJ' Fleeman Jr., programada para el 1 de enero de 2027, y cualquier cambio de estrategia, equipo directivo o prioridades de capital que anuncie Fleeman tras asumir el cargo.",
+    "Confirmar directamente contra el Form DEF 14A definitivo de Dollar General la compensación de Todd Vasos para el año fiscal 2025 y los términos financieros de su transición a asesor senior (Senior Advisor) hasta abril de 2027.",
+    "Confirmar directamente contra el balance general del Form 10-K del año fiscal 2025 la cifra de deuda total y deuda de largo plazo de Dollar General, no verificada de forma primaria en esta investigación.",
+    "Si Dollar General reanuda recompras de acciones en el año fiscal 2026 dado el fuerte crecimiento de flujo de caja operativo reportado en 2025, o si continúa priorizando inversión en apertura y remodelación de tiendas.",
+    "El número exacto y el trimestre específico de tiendas cerradas bajo la revisión de portafolio que generó cargos de 232 millones de dólares, no confirmado directamente contra el Form 10-K en esta investigación."
+  ]
+}

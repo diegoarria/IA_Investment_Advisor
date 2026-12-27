@@ -1,0 +1,95 @@
+{
+  "ticker": "FND",
+  "competitors": [
+    {
+      "segment": "Cadenas de mejoras para el hogar de gran escala",
+      "rivals": ["Home Depot", "Lowe's"],
+      "note": "Home Depot y Lowe's venden superficies duras para pisos como una categoría dentro de un catálogo mucho más amplio de productos para el hogar, con una escala absoluta de ventas e ingresos muy superior a la de Floor & Decor en el negocio conjunto. Ambas cadenas fueron señaladas por analistas de terceros como beneficiarias potenciales de la salida del mercado de LL Flooring en 2024, junto con Floor & Decor. No se verificó en esta investigación una cifra de ventas o participación de mercado específica de la categoría de pisos de Home Depot o Lowe's de forma independiente.",
+      "source_name": "IWF Atlanta, 'Who Wins Now that LL Flooring Has Lost?': https://iwfatlanta.com/industry-trends/who-wins-now-that-ll-flooring-has-lost/",
+      "confidence": "media"
+    },
+    {
+      "segment": "Minoristas especializados de superficies duras para pisos",
+      "rivals": ["The Tile Shop", "LL Flooring (liquidada en 2024)"],
+      "note": "LL Flooring (anteriormente Lumber Liquidators), con aproximadamente 900 millones de dólares en ventas anuales antes de su salida, se declaró en quiebra bajo el Capítulo 11 en agosto de 2024 y liquidó la totalidad de sus operaciones tras no encontrar comprador, eliminando a un competidor especializado directo de Floor & Decor en el segmento de pisos de madera y laminado. The Tile Shop sigue operando como minorista especializado de menor escala, principalmente en la categoría de porcelanato y cerámica. Esta investigación no verificó de forma independiente cuánta participación de mercado de LL Flooring fue efectivamente capturada por Floor & Decor frente a otros competidores tras la liquidación.",
+      "source_name": "ABC News / Associated Press, 'LL Flooring, formerly Lumber Liquidators, is going out of business and closing all of its stores' (septiembre de 2024): https://abcnews.go.com/US/wireStory/ll-flooring-lumber-liquidators-business-closing-stores-113459991",
+      "confidence": "media"
+    },
+    {
+      "segment": "Distribuidores de materiales de construcción orientados a clientes Pro",
+      "rivals": ["Distribuidores regionales de materiales de piso para contratistas (no identificados individualmente en esta investigación)"],
+      "note": "Los clientes profesionales (Pro, principalmente contratistas e instaladores) de Floor & Decor también pueden abastecerse de distribuidores de materiales de construcción especializados que atienden exclusivamente al segmento Pro sin un componente minorista DIY. El segmento Pro representó aproximadamente 55% de las ventas de Floor & Decor en el tercer trimestre fiscal 2026, lo que convierte a este canal de distribución alternativo en un competidor relevante para la estrategia de crecimiento de la compañía centrada en Pro, aunque esta investigación no identificó competidores específicos nombrados en esta categoría ni cifras de participación de mercado verificadas.",
+      "source_name": "Floor & Decor Holdings, Inc. - Comunicado de resultados del tercer trimestre fiscal 2026 (30 de octubre de 2026), vía Business Wire",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ventas netas impulsado por nuevas tiendas, con ventas comparables negativas",
+        "finding": "Floor & Decor reportó ventas netas de 4,684.1 millones de dólares en el año fiscal 2025 (+5.1% frente a 4,455.8 millones de dólares en 2024), un crecimiento impulsado principalmente por la apertura de nuevas tiendas, ya que las ventas en tiendas comparables cayeron 1.8% en el año (explicadas por una caída de 3.5% en transacciones comparables, parcialmente compensada por un aumento de 1.8% en el ticket promedio), en un contexto de bajas ventas de vivienda existente en Estados Unidos. La tendencia de ventas comparables continuó negativa pero con mejora gradual en los primeros tres trimestres del año fiscal 2026, con una caída de 1.4% en el tercer trimestre fiscal 2026 y el primer mes positivo (+0.4% en septiembre de 2026) desde enero de 2026.",
+        "figure_note": "Ventas netas de 4,684.1 millones de dólares en el año fiscal 2025 (+5.1%); ventas comparables de -1.8% en el año fiscal 2025 y -1.4% en el tercer trimestre fiscal 2026, con septiembre de 2026 regresando a +0.4%.",
+        "source_document_date": "2026-10-30",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Desaceleración del ritmo de apertura de tiendas hacia el objetivo de largo plazo de 500 tiendas",
+        "finding": "Floor & Decor mantiene un objetivo de largo plazo de 500 tiendas de formato almacén en Estados Unidos, frente a 282 tiendas de formato almacén más cinco design studios al 24 de septiembre de 2026 (fin del tercer trimestre fiscal 2026) en 39 estados. La compañía moderó su guía de apertura de tiendas de 20 planeadas para el año fiscal 2026 a entre 10 y 15 planeadas para el año fiscal 2027, una desaceleración que la propia compañía describe como un ajuste temporal de ritmo (pacing) y que analistas de terceros vinculan a un desempeño más débil de las cohortes de tiendas más recientes frente a cohortes de años anteriores en un entorno macroeconómico de tasas hipotecarias elevadas.",
+        "figure_note": "282 tiendas de formato almacén más 5 design studios en 39 estados (24 de septiembre de 2026), frente a un objetivo de largo plazo de 500 tiendas; ritmo de apertura reducido de 20 (año fiscal 2026) a 10-15 (año fiscal 2027) tiendas planeadas.",
+        "source_document_date": "2026-10-30",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Home Depot / Lowe's",
+      "evidence": "Home Depot y Lowe's compiten con Floor & Decor en la categoría de superficies duras para pisos desde una posición de escala absoluta de ingresos y base de clientes muy superior a la de Floor & Decor en el negocio conjunto, aunque la categoría de pisos representa una porción menor de sus respectivos negocios totales frente a la especialización completa de Floor & Decor. Un análisis de terceros (Koala Gains) señala que estos competidores de gran escala pueden igualar ventajas de abastecimiento directo similares a las de Floor & Decor dado su propio tamaño.",
+      "caveat": "Esta investigación no verificó una cifra específica de ventas o participación de mercado de la categoría de pisos de Home Depot o Lowe's de forma independiente, por lo que la comparación de fortaleza competitiva es cualitativa y no está respaldada por cifras exactas y comparables entre las tres compañías.",
+      "source_name": "Koala Gains, 'Floor & Decor Holdings, Inc. (FND) Business & Moat Analysis' (análisis de terceros, consultado diciembre de 2026): https://koalagains.com/stocks/NYSE/FND/business-and-moat",
+      "confidence": "baja"
+    },
+    {
+      "rival": "LL Flooring (liquidada en 2024)",
+      "evidence": "La salida completa del mercado de LL Flooring (anteriormente Lumber Liquidators) en 2024, tras su declaración de quiebra bajo el Capítulo 11 y posterior liquidación total de operaciones al no encontrar comprador, eliminó a un competidor especializado directo con aproximadamente 900 millones de dólares en ventas anuales previas a su salida. Analistas de terceros señalaron a Floor & Decor, Home Depot y Lowe's como los beneficiarios más citados de esta salida.",
+      "caveat": "Esta investigación no encontró una cifra de participación de mercado post-liquidación verificada de forma independiente que confirme cuánto de las ventas de LL Flooring fue efectivamente capturado por Floor & Decor; una fuente (Wikiwand) sugiere que LL Flooring pudo evitar la liquidación completa mediante una adquisición de último momento por su fundador original, lo que contradice la cobertura de prensa de 2024 que describe una liquidación completa, por lo que este punto se trata con cautela.",
+      "source_name": "ABC News / Associated Press, 'LL Flooring, formerly Lumber Liquidators, is going out of business and closing all of its stores' (septiembre de 2024): https://abcnews.go.com/US/wireStory/ll-flooring-lumber-liquidators-business-closing-stores-113459991",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Reducción sostenida de la dependencia del sector de superficies duras para pisos del abastecimiento chino, acelerada por la exposición arancelaria: Floor & Decor redujo su participación de recepciones de mercancía proveniente de China de aproximadamente 50% en el año fiscal 2018 a 18% en el año fiscal 2024 y a solo 3% en el cuarto trimestre fiscal 2025 (frente a 12.5% un año antes), colocando su última orden de compra a China para laminado y vinilo -su categoría más grande- a inicios del año fiscal 2025.",
+      "what_it_means": "El sector de superficies duras para pisos en Estados Unidos ha diversificado su cadena de abastecimiento fuera de China de forma acelerada en respuesta a la exposición arancelaria, lo que puede reducir la vulnerabilidad futura a cambios en la política comercial entre Estados Unidos y China, pero también puede implicar costos de transición y renegociación con nuevos proveedores en otros países.",
+      "effect_on_company": "Floor & Decor reportó en el segundo trimestre fiscal 2026 un aumento de utilidades impulsado en gran parte por reembolsos únicos de aranceles pagados bajo la Ley de Poderes Económicos Internacionales de Emergencia (IEEPA), tras un proceso de reembolso derivado de litigio relacionado con la Corte Suprema de Estados Unidos; la compañía también formó un Comité Directivo de Aranceles (Tariff Steering Committee) para negociar con proveedores y realizar ajustes modestos de precios al consumidor.",
+      "is_prediction": false,
+      "source_name": "Floor & Decor Holdings, Inc. - Transcripción de la llamada de resultados del cuarto trimestre fiscal 2025 (19 de febrero de 2026), según cobertura de Insider Monkey y MarketBeat: https://www.insidermonkey.com/blog/floor-decor-holdings-inc-nysefnd-q4-2025-earnings-call-transcript-1699697/ ; Wood Floor Business, 'Tariff Refunds Fuel Floor & Decor Earnings Jump in Q2': https://www.woodfloorbusiness.com/news/article/15831453/floor-decor-q2-earnings-jump-517-on-tariff-refunds",
+      "confidence": "alta"
+    },
+    {
+      "change": "Debilidad prolongada del mercado de vivienda existente en Estados Unidos, vinculada a tasas hipotecarias elevadas, que ha deprimido la demanda de remodelación de vivienda en todo el sector de mejoras para el hogar y superficies duras para pisos.",
+      "what_it_means": "Mientras las tasas hipotecarias se mantengan elevadas y las ventas de vivienda existente permanezcan débiles, los minoristas de remodelación de vivienda -incluyendo a Floor & Decor y sus competidores- probablemente seguirán dependiendo de la apertura de nuevas tiendas y de la expansión de segmentos como Pro para compensar ventas comparables débiles o negativas, en lugar de un crecimiento orgánico impulsado por mayor actividad de remodelación.",
+      "effect_on_company": "Floor & Decor atribuyó explícitamente la caída de 1.8% en ventas comparables del año fiscal 2025 a bajas ventas de vivienda existente, y continuó reportando ventas comparables negativas en los primeros tres trimestres del año fiscal 2026 (aunque con mejora gradual, llegando a +0.4% en septiembre de 2026); la compañía también moderó su ritmo de apertura de tiendas para el año fiscal 2027 en este contexto.",
+      "is_prediction": false,
+      "source_name": "Floor & Decor Holdings, Inc. - Comunicado de resultados del cuarto trimestre y año completo fiscal 2025 (19 de febrero de 2026) y comunicado de resultados del tercer trimestre fiscal 2026 (30 de octubre de 2026), vía Business Wire: https://www.businesswire.com/news/home/20260219903153/en",
+      "confidence": "alta"
+    },
+    {
+      "change": "Crecimiento acelerado del segmento de clientes profesionales (Pro) como motor principal de ventas para los minoristas de superficies duras para pisos, frente a una demanda DIY más débil vinculada al ciclo de vivienda.",
+      "what_it_means": "A medida que la demanda DIY se debilita por la caída en ventas de vivienda existente, los minoristas del sector -incluyendo Floor & Decor- están reorientando inversión hacia programas de lealtad, servicio y precios diferenciados para contratistas e instaladores profesionales, que representan compras más frecuentes y de mayor volumen independientemente del ciclo de compra-venta de vivienda (ya que dependen más de proyectos de renovación y nueva construcción contratados).",
+      "effect_on_company": "La penetración de clientes Pro de Floor & Decor subió aproximadamente cinco puntos porcentuales a 55% de las ventas en el tercer trimestre fiscal 2026, con ventas Pro de septiembre de 2026 creciendo 9% interanual, y la compañía planea el lanzamiento nacional de un programa de lealtad digital Pro en el primer trimestre fiscal 2027 tras un piloto en mercados seleccionados.",
+      "is_prediction": true,
+      "source_name": "Floor & Decor Holdings, Inc. - Transcripción de la llamada de resultados del tercer trimestre fiscal 2026 (30 de octubre de 2026), según cobertura de StockStory: https://stockstory.org/us/stocks/nyse/fnd/news/earnings-call/fnd-q3-deep-dive-cautious-outlook-as-macro-headwinds-weigh-on-store-expansion-and-demand",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "La trayectoria de las ventas comparables trimestrales de Floor & Decor frente a las tasas hipotecarias en Estados Unidos y los datos de ventas de vivienda existente publicados por la Asociación Nacional de Agentes Inmobiliarios (NAR), para determinar si la mejora gradual observada hacia septiembre de 2026 (+0.4%) se sostiene.",
+    "Si el ritmo de apertura de tiendas de formato almacén se mantiene en el rango reducido de 10 a 15 para el año fiscal 2027, o si la compañía retoma un ritmo más agresivo hacia su objetivo de largo plazo de 500 tiendas.",
+    "Cualquier cambio adicional en las tasas arancelarias de Estados Unidos sobre productos de superficies duras para pisos importados, y si Floor & Decor recibe reembolsos arancelarios adicionales o enfrenta nuevos costos arancelarios netos en periodos futuros tras los reembolsos IEEPA reportados en el segundo trimestre fiscal 2026.",
+    "El efecto medible del lanzamiento nacional planeado del programa de lealtad digital Pro (primer trimestre fiscal 2027) en la penetración y retención de clientes profesionales frente a distribuidores de materiales de construcción y otros competidores orientados a Pro.",
+    "Confirmar directamente contra fuentes primarias (Form 10-K completo, Form DEF 14A) cifras no verificadas en esta investigación: el gasto de capital real del año fiscal 2025, la política de dividendos y recompra de acciones de la compañía, y la compensación total del nuevo CEO Bradley Paulsen."
+  ]
+}

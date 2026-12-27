@@ -1,0 +1,99 @@
+{
+  "ticker": "DPZ",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "competitors": [
+    {
+      "segment": "Cadenas de pizza (quick-service pizza)",
+      "rivals": ["Pizza Hut (Yum! Brands)", "Papa John's International", "Little Caesars (propiedad privada)"],
+      "note": "Domino's compite directamente con otras grandes cadenas de pizza por el gasto del consumidor en entrega y recolección en tienda. Domino's es la cadena de pizza más grande del mundo por número de tiendas (más de 22,100 al cierre del año fiscal 2025), frente a Pizza Hut (marca de Yum! Brands) y Papa John's, ambas de menor escala global; Little Caesars es de propiedad privada y no reporta cifras financieras públicas, por lo que no se verificó en esta investigación una comparación directa de ingresos o participación de mercado frente a esta última.",
+      "source_name": "Domino's Pizza, Inc. - Comunicado de resultados del cuarto trimestre y año completo 2025, 23 de febrero de 2026: https://ir.dominos.com/node/24181",
+      "confidence": "media"
+    },
+    {
+      "segment": "Plataformas agregadoras de pedidos y entrega",
+      "rivals": ["DoorDash", "Uber Eats", "Grubhub"],
+      "note": "Las plataformas agregadoras de entrega reducen la fricción para que los consumidores comparen precios entre restaurantes y cadenas de comida rápida, incluida la categoría de pizza, lo que introduce presión competitiva indirecta sobre Domino's incluso cuando la compañía mantiene su propia alianza con una de ellas (Uber Eats, desde julio de 2023). El Form 10-K de Domino's reconoce como riesgo la relación cada vez mayor entre franquiciatarios y estas plataformas agregadoras.",
+      "source_name": "Domino's Pizza, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC el 23 de febrero de 2026 (CIK 0001286681), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1286681/000119312526062321/0001193125-26-062321-index.html",
+      "confidence": "media"
+    },
+    {
+      "segment": "Comida rápida en general (quick-service restaurants)",
+      "rivals": ["Cadenas de hamburguesas, pollo y comida mexicana de servicio rápido"],
+      "note": "Más allá de la categoría de pizza, Domino's compite de forma más amplia por el gasto discrecional del consumidor en comida rápida y entrega a domicilio frente a cualquier otra cadena de restaurantes de servicio rápido, especialmente en periodos de desaceleración del gasto discrecional. Esta investigación no verificó cifras específicas de participación de Domino's dentro del gasto total en comida rápida en Estados Unidos.",
+      "source_name": "Domino's Pizza, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC el 23 de febrero de 2026 (CIK 0001286681): https://www.sec.gov/Archives/edgar/data/1286681/000119312526062321/0001193125-26-062321-index.html",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos, utilidad y ventas en mismas tiendas en el año fiscal 2025",
+        "finding": "Domino's reportó ingresos consolidados de 4,940 millones de dólares en el año fiscal 2025 (+5.0% frente a 2024), utilidad de operación de 954 millones de dólares (+8.5%) y utilidad neta de 601.7 millones de dólares (+3.0%), con utilidad por acción diluida de 17.57 dólares (+5.3%). Las ventas en mismas tiendas de Estados Unidos crecieron 3.0% para el año completo (tiendas franquiciadas +3.0%, tiendas operadas por la compañía +1.5%) y las ventas en mismas tiendas internacionales crecieron 1.9% excluyendo efecto cambiario. El crecimiento de ventas globales (global retail sales) fue de 5.4% excluyendo efecto cambiario para el año.",
+        "figure_note": "Ingresos de 4,940 millones de dólares (+5.0%); ventas en mismas tiendas de Estados Unidos +3.0%; ventas en mismas tiendas internacionales +1.9% (excluyendo efecto cambiario); ventas globales +5.4% (excluyendo efecto cambiario).",
+        "source_name": "Domino's Pizza, Inc. - Comunicado de resultados del cuarto trimestre y año completo 2025, 23 de febrero de 2026: https://ir.dominos.com/node/24181",
+        "source_document_date": "2026-02-23",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento neto de tiendas y expansión internacional en 2025",
+        "finding": "Domino's añadió 776 tiendas netas a nivel global durante el año fiscal 2025 (172 netas en Estados Unidos, con solo siete cierres de tiendas en el país, y 604 netas a nivel internacional), impulsado principalmente por la expansión en China e India, que en conjunto abrieron casi 600 tiendas netas combinadas, según la carta a los accionistas del año fiscal 2025 de la compañía.",
+        "figure_note": "776 tiendas netas globales en 2025 (172 en Estados Unidos, 604 internacionales); China e India abrieron casi 600 tiendas netas combinadas.",
+        "source_name": "Domino's Pizza, Inc. - Carta a los accionistas del cuarto trimestre y año completo 2025, 23 de febrero de 2026: https://ir.dominos.com/node/24181",
+        "source_document_date": "2026-02-23",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Pizza Hut (Yum! Brands)",
+      "evidence": "Pizza Hut es el competidor histórico más directo de Domino's en el segmento de pizza de servicio rápido a nivel global, operando bajo la estructura corporativa de Yum! Brands. Domino's reportó más de 22,100 tiendas a nivel global al cierre del año fiscal 2025, manteniendo su posición como la cadena de pizza más grande del mundo por número de tiendas.",
+      "caveat": "Esta investigación no verificó una cifra actualizada y comparable del número total de tiendas de Pizza Hut a nivel global para contrastarla directamente contra las más de 22,100 tiendas de Domino's, ni una cifra de ventas en mismas tiendas de Pizza Hut para el mismo periodo.",
+      "source_name": "Domino's Pizza, Inc. - Comunicado de resultados del cuarto trimestre y año completo 2025, 23 de febrero de 2026: https://ir.dominos.com/node/24181",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Agregadores de entrega (DoorDash, Uber Eats, Grubhub)",
+      "evidence": "Domino's resistió durante años integrarse con agregadores de entrega de terceros en Estados Unidos para mantener control total de la experiencia de entrega, pero finalmente anunció una alianza estratégica con Uber Eats en julio de 2023, bajo la cual Domino's conserva el control de la entrega usando sus propios repartidores mientras Uber Eats actúa como canal adicional de descubrimiento. Este diseño contrasta con el de otras cadenas que ceden la logística de entrega por completo a los agregadores.",
+      "caveat": "Esta investigación no encontró cifras públicas que desglosen qué proporción de los pedidos digitales de Domino's proviene específicamente de Uber Eats frente a los canales propios de la compañía (app, sitio web), ni una comparación directa frente a la estrategia de aggregator de Pizza Hut o Papa John's.",
+      "source_name": "Domino's Pizza, Inc. - comunicado 'Domino's Introduces a New Way to Order Using Uber Eats Marketplace', julio de 2023: https://ir.dominos.com/node/21916",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La adopción creciente de alianzas entre cadenas de comida rápida y plataformas agregadoras de entrega de terceros, incluyendo la alianza de Domino's con Uber Eats (desde julio de 2023) y la extensión de ese tipo de alianzas a mercados internacionales (por ejemplo, la incorporación de Uber Direct por parte de Domino's Pizza Enterprises en Australia y Nueva Zelanda desde marzo de 2025 para horarios de entrega extendidos).",
+      "what_it_means": "El sector de comida rápida y entrega está migrando hacia un modelo híbrido en el que las cadenas conservan su propia infraestructura de repartidores para el grueso del volumen, pero utilizan agregadores externos como canal adicional de descubrimiento y para cubrir demanda incremental en horarios de alta demanda o extendidos, en lugar de un modelo de todo-propio o todo-agregador.",
+      "effect_on_company": "Domino's reportó crecimiento significativo en el conteo de pedidos ('order counts') tanto en entrega como en recolección en tienda durante el segundo trimestre de 2026, aunque la cobertura de prensa disponible no desglosó qué proporción de ese crecimiento provino específicamente de pedidos vía Uber Eats frente a canales propios.",
+      "is_prediction": false,
+      "source_name": "Restaurant Dive, cobertura de resultados del segundo trimestre de 2026 de Domino's: https://www.restaurantdive.com/news/dominos-order-count-growth-up-q2-aggregators/825688/ ; Uber Newsroom, 'Domino's and Uber enter regional partnership...Australia and New Zealand': https://www.uber.com/en-AU/newsroom/dominosdirect",
+      "confidence": "media"
+    },
+    {
+      "change": "La expansión acelerada de Domino's en mercados internacionales de alto crecimiento, particularmente China e India, que en conjunto representaron casi 600 de las 776 tiendas netas añadidas por la compañía a nivel global en el año fiscal 2025, operadas a través de franquiciatarios maestros externos.",
+      "what_it_means": "El crecimiento futuro de tiendas de Domino's depende de forma creciente de la ejecución de un número reducido de franquiciatarios maestros internacionales en mercados de alto crecimiento poblacional, en lugar de la apertura directa de tiendas operadas por la compañía o por franquiciatarios individuales como en Estados Unidos.",
+      "effect_on_company": "El franquiciatario maestro internacional más grande de Domino's operaba 3,524 tiendas en 12 mercados al cierre del año fiscal 2025, equivalente a aproximadamente 24% del total de tiendas internacionales de la compañía, según el Form 10-K del mismo periodo.",
+      "is_prediction": false,
+      "source_name": "Domino's Pizza, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC el 23 de febrero de 2026 (CIK 0001286681), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1286681/000119312526062321/0001193125-26-062321-index.html",
+      "confidence": "alta"
+    },
+    {
+      "change": "La transición de CEO de Domino's, efectiva el 1 de octubre de 2026, de Russell Weiner (CEO desde 2018, ahora presidente ejecutivo designado de la junta) a Joe Jordan (anteriormente director de operaciones y presidente de Domino's Estados Unidos), con cobertura de prensa especializada indicando que el nuevo CEO planea dar mayor prioridad a la innovación.",
+      "what_it_means": "Un cambio de liderazgo en la compañía de pizza más grande del mundo puede señalar ajustes en la estrategia operativa, tecnológica o de asignación de capital del sector en los próximos años, aunque la transición fue planificada con varios meses de anticipación y no representa una salida abrupta del CEO anterior.",
+      "effect_on_company": "Esta investigación no verificó cambios concretos de estrategia ya implementados por Jordan más allá de declaraciones generales de prensa sobre priorizar la innovación; el efecto medible de la transición sobre los resultados operativos de Domino's aún no se puede evaluar dado que el cambio ocurrió recientemente.",
+      "is_prediction": true,
+      "source_name": "Domino's Pizza, Inc. - comunicado 'Domino's Announces CEO Succession Plan', 22 de junio de 2026: https://ir.dominos.com/node/24661 ; Entrepreneur, cobertura de octubre de 2026: https://www.entrepreneur.com/business-news/heres-what-this-franchises-new-ceo-wants-to-change",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El desglose de pedidos y ventas de Domino's originados específicamente en la alianza con Uber Eats frente a los canales digitales propios de la compañía, no disponible públicamente de forma desglosada en la información revisada en esta investigación.",
+    "La evolución de la concentración de tiendas internacionales entre franquiciatarios maestros (el más grande operaba aproximadamente 24% de las tiendas internacionales de Domino's al cierre del año fiscal 2025), y el desempeño financiero reportado por operadores que cotizan en bolsa por separado, como DPC Dash en China.",
+    "Cualquier cambio de estrategia operativa, tecnológica o de relación con agregadores de entrega que el nuevo CEO, Joe Jordan, introduzca desde su rol efectivo desde el 1 de octubre de 2026.",
+    "El ritmo de crecimiento de ventas en mismas tiendas de Domino's en Estados Unidos frente a la guía de la compañía para 2026 (aproximadamente 3%), y frente al desempeño de competidores directos como Pizza Hut y Papa John's."
+  ]
+}

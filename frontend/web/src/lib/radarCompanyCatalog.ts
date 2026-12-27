@@ -117,10 +117,17 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   // Kenvue was acquired by Kimberly-Clark and delisted 2026-11-02, so it
   // is no longer a tradable/researchable ticker (Diego's own decision).
   "AZN": { officialName: "AstraZeneca", aliases: [] },
+  // AZO/BBY/CASY/CELH/CHD/CLX/CROX/DECK/DG/DKS/DLTR/DPZ/EL/ELF/EXPE/FND,
+  // Radar 200 -> 300 expansion Lote 3 (Consumo Parte A), 2026-12-27. All
+  // 16 present in screener.py's UNIVERSE; none have a confirmed alias in
+  // company_names.py, so all get an empty aliases array per the same "no
+  // inventar alias" policy as the rest of this catalog.
+  "AZO": { officialName: "AutoZone, Inc.", aliases: [] },
   "BA": { officialName: "Boeing", aliases: [] },
   "BABA": { officialName: "Alibaba", aliases: [] },
   "BAC": { officialName: "Bank of America", aliases: [] },
   "BAX": { officialName: "Baxter International", aliases: [] },
+  "BBY": { officialName: "Best Buy Co., Inc.", aliases: [] },
   // Lote 8 Real Estate, International & Other, Fase 2A, 2026-12-25
   // (INVH, INFY, BCO, DEO) — FINAL lote of the 50-company plan. INVH
   // and BCO present in screener.py's UNIVERSE; INFY and DEO absent
@@ -143,14 +150,18 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "BX": { officialName: "Blackstone Inc.", aliases: [] },
   "C": { officialName: "Citigroup", aliases: [] },
   "CARR": { officialName: "Carrier Global", aliases: [] },
+  "CASY": { officialName: "Casey's General Stores, Inc.", aliases: [] },
   "CAT": { officialName: "Caterpillar Inc.", aliases: ["Caterpillar"] },
   "CBRE": { officialName: "CBRE Group", aliases: [] },
   "CCJ": { officialName: "Cameco Corporation", aliases: [] },
   "CDNS": { officialName: "Cadence Design Systems", aliases: [] },
   "CDW": { officialName: "CDW Corporation", aliases: [] },
   "CEG": { officialName: "Constellation Energy", aliases: [] },
+  "CELH": { officialName: "Celsius Holdings, Inc.", aliases: [] },
+  "CHD": { officialName: "Church & Dwight Co., Inc.", aliases: [] },
   "CI": { officialName: "Cigna", aliases: [] },
   "CL": { officialName: "Colgate-Palmolive Company", aliases: [] },
+  "CLX": { officialName: "The Clorox Company", aliases: [] },
   "CMCSA": { officialName: "Comcast", aliases: [] },
   "CME": { officialName: "CME Group", aliases: [] },
   "CMG": { officialName: "Chipotle Mexican Grill", aliases: [] },
@@ -161,6 +172,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "CPRT": { officialName: "Copart", aliases: [] },
   "CRL": { officialName: "Charles River Laboratories", aliases: [] },
   "CRM": { officialName: "Salesforce", aliases: [] },
+  "CROX": { officialName: "Crocs, Inc.", aliases: [] },
   "CRWD": { officialName: "CrowdStrike", aliases: [] },
   "CSCO": { officialName: "Cisco", aliases: [] },
   "CSX": { officialName: "CSX Corporation", aliases: [] },
@@ -170,13 +182,18 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "DAL": { officialName: "Delta Air Lines", aliases: [] },
   "DBX": { officialName: "Dropbox Inc", aliases: [] },
   "DE": { officialName: "Deere & Company", aliases: [] },
+  "DECK": { officialName: "Deckers Outdoor Corporation", aliases: [] },
   "DELL": { officialName: "Dell Technologies", aliases: [] },
   "DEO": { officialName: "Diageo plc", aliases: [] },
+  "DG": { officialName: "Dollar General Corporation", aliases: [] },
   "DGX": { officialName: "Quest Diagnostics", aliases: [] },
   "DHR": { officialName: "Danaher Corporation", aliases: [] },
   "DIS": { officialName: "Walt Disney Company (The)", aliases: ["Disney"] },
+  "DKS": { officialName: "DICK'S Sporting Goods, Inc.", aliases: [] },
+  "DLTR": { officialName: "Dollar Tree, Inc.", aliases: [] },
   "DOCU": { officialName: "DocuSign Inc", aliases: [] },
   "DOW": { officialName: "Dow Inc.", aliases: [] },
+  "DPZ": { officialName: "Domino's Pizza, Inc.", aliases: [] },
   "DRI": { officialName: "Darden Restaurants", aliases: [] },
   "DT": { officialName: "Dynatrace Inc", aliases: [] },
   "DUK": { officialName: "Duke Energy", aliases: [] },
@@ -184,14 +201,18 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "DVA": { officialName: "DaVita", aliases: [] },
   "DXCM": { officialName: "Dexcom", aliases: [] },
   "EBAY": { officialName: "eBay Inc.", aliases: [] },
+  "EL": { officialName: "The Estée Lauder Companies Inc.", aliases: [] },
+  "ELF": { officialName: "e.l.f. Beauty, Inc.", aliases: [] },
   "ELV": { officialName: "Elevance Health", aliases: [] },
   "ENB": { officialName: "Enbridge Inc.", aliases: [] },
   "EQIX": { officialName: "Equinix", aliases: [] },
   "ETN": { officialName: "Eaton Corporation", aliases: [] },
   "EW": { officialName: "Edwards Lifesciences", aliases: [] },
+  "EXPE": { officialName: "Expedia Group, Inc.", aliases: [] },
   "FCX": { officialName: "Freeport-McMoRan", aliases: [] },
   "FFIV": { officialName: "F5, Inc.", aliases: [] },
   "FISV": { officialName: "Fiserv", aliases: [] },
+  "FND": { officialName: "Floor & Decor Holdings, Inc.", aliases: [] },
   // Lote 7 Media, Entertainment & Consumer, Fase 2A, 2026-12-25
   // (SPOT, OMC, FOXA, TTWO, PM): all 5 present in screener.py's
   // UNIVERSE, no identity-sourcing caveat needed for any of them.

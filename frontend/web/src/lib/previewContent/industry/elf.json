@@ -1,0 +1,112 @@
+{
+  "ticker": "ELF",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "competitors": [
+    {
+      "segment": "Cosméticos masivos (mass cosmetics) en Estados Unidos",
+      "rivals": ["L'Oréal (Maybelline)", "Revlon", "marcas privadas de minoristas"],
+      "note": "L'Oréal, a través de su marca Maybelline, es el competidor dominante en el mercado masivo de cosméticos de Estados Unidos, con escala global y presupuestos de marketing muy superiores a los de e.l.f. Beauty. Hacia agosto de 2023, e.l.f. Cosmetics alcanzó la posición número 3 en ese mercado con aproximadamente 9.5% de participación, detrás de L'Oréal y Maybelline, según datos de Nielsen citados en cobertura de medios de ese periodo. No se verificó en esta investigación una cifra de participación de mercado actualizada al año fiscal 2026 para L'Oréal/Maybelline frente a e.l.f.",
+      "source_name": "Cobertura de prensa que cita datos de Nielsen sobre la participación de mercado de e.l.f. Cosmetics en el mercado masivo de cosméticos de Estados Unidos, agosto de 2023 (consultado diciembre de 2026)",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Marcas de belleza emergentes de redes sociales",
+      "rivals": ["marcas de belleza independientes de rápido crecimiento (nombres específicos no verificados en esta investigación)"],
+      "note": "e.l.f. Beauty construyó originalmente su crecimiento en marketing viral de bajo costo relativo en redes sociales (TikTok, Instagram), una estrategia que un número creciente de marcas más pequeñas ha replicado para competir por el mismo espacio limitado de anaquel en minoristas masivos como Target y Walmart. La desaceleración del crecimiento orgánico de e.l.f. (excluyendo rhode) durante el año fiscal 2026 -cayendo a cifras de un dígito bajo o negativas en trimestres específicos- es consistente con, aunque no prueba de forma definitiva, una mayor fragmentación competitiva en este segmento.",
+      "source_name": "The Motley Fool, 'Why e.l.f. Beauty Stock Is Crashing Today' (6 de noviembre de 2025): https://www.fool.com/investing/2025/11/06/why-elf-beauty-stock-is-crashing-today",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Cuidado de la piel de precio más alto / marcas de celebridades (rhode)",
+      "rivals": ["otras marcas de cuidado de la piel fundadas por celebridades o creadores de contenido (nombres específicos no verificados en esta investigación)"],
+      "note": "Rhode, la marca de cuidado de la piel fundada por Hailey Bieber y adquirida por e.l.f. Beauty en agosto de 2025, compite en un segmento de precio más alto (prestige-adjacent) distinto al del negocio histórico de e.l.f., principalmente a través de Sephora y canales de venta directa al consumidor. Esta investigación no identificó de forma exhaustiva a los competidores directos de rhode en ese segmento específico.",
+      "source_name": "NBC News, 'E.l.f. Beauty to acquire Hailey Bieber skin care brand Rhode in up to $1 billion deal' (28 de mayo de 2025): https://www.nbcnews.com/business/business-news/elf-beauty-acquire-hailey-bieber-skincare-brand-rhode-1-billion-deal-rcna209586",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Minoristas como punto de acceso al consumidor",
+      "rivals": ["Target", "Walmart", "Amazon", "Sephora"],
+      "note": "Target, Walmart, Amazon y Sephora no son competidores de producto, pero actúan como un punto de concentración crítico de acceso al consumidor: juntos representaron aproximadamente 52% de los ingresos netos de e.l.f. Beauty en el año fiscal 2026 (Target ~18%, Walmart ~13%, Amazon ~11%, Sephora ~10%), lo que les da poder de negociación significativo sobre espacio de anaquel, términos comerciales y visibilidad de producto frente a marcas competidoras.",
+      "source_name": "e.l.f. Beauty, Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0001600033): https://www.sec.gov/Archives/edgar/data/0001600033/000160003326000020/elf-20260331.htm",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos netos totales del año fiscal 2026, impulsado principalmente por la adquisición de rhode",
+        "finding": "e.l.f. Beauty reportó ingresos netos de aproximadamente 1,636.5 millones de dólares en el año fiscal 2026 (terminado el 31 de marzo de 2026), un incremento de 25% frente al año fiscal 2025. Rhode (adquirida el 5 de agosto de 2025) aportó aproximadamente 390 millones de dólares en ingresos durante el año (un crecimiento de marca de 80%), mientras que el crecimiento orgánico de las marcas preexistentes de la compañía se desaceleró de forma marcada: las ventas orgánicas (excluyendo rhode) cayeron aproximadamente 3% interanual en el segundo trimestre fiscal y crecieron solo aproximadamente 1% en el cuarto trimestre fiscal.",
+        "figure_note": "Ingresos netos totales de 1,636.5 millones de dólares (+25% interanual); contribución de rhode de aproximadamente 390 millones de dólares; crecimiento orgánico excluyendo rhode de aproximadamente -3% (segundo trimestre fiscal) a +1% (cuarto trimestre fiscal).",
+        "source_document_date": "2026-05-20",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento de la categoría de belleza masiva en Estados Unidos",
+        "finding": "La categoría de belleza masiva en Estados Unidos alcanzó 54,500 millones de dólares en los primeros nueve meses de 2025, un incremento de 5% interanual, según datos de Circana citados en cobertura de la industria; Circana también ha descrito una convergencia entre belleza masiva y de prestigio, con consumidores moviéndose hacia productos masivos con una percepción de mayor calidad (premium-feeling).",
+        "figure_note": "Mercado de belleza masiva de Estados Unidos de 54,500 millones de dólares en los primeros nueve meses de 2025 (+5% interanual).",
+        "source_document_date": "2025-10-01",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "media"
+      },
+      {
+        "label": "Incremento sostenido de la tasa arancelaria efectiva de la compañía sobre su cadena de suministro concentrada en China",
+        "finding": "La tasa arancelaria efectiva promedio de e.l.f. Beauty subió de aproximadamente 25% en el año fiscal 2025 a aproximadamente 55% en el año fiscal 2026, según comentario del equipo directivo en sus reportes trimestrales, erosionando el margen bruto en al menos 165 puntos base en el segundo trimestre fiscal 2026 frente al mismo trimestre del año anterior.",
+        "figure_note": "Tasa arancelaria efectiva de aproximadamente 55% (año fiscal 2026) frente a aproximadamente 25% (año fiscal 2025); caída de margen bruto de 165 puntos base en el segundo trimestre fiscal 2026.",
+        "source_document_date": "2025-11-06",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "L'Oréal (Maybelline)",
+      "evidence": "L'Oréal, a través de Maybelline, mantiene una posición de liderazgo en el mercado masivo de cosméticos de Estados Unidos por delante de e.l.f. Cosmetics, con escala global y recursos de marketing muy superiores; hacia agosto de 2023, e.l.f. ocupaba la posición número 3 en ese mercado con aproximadamente 9.5% de participación, detrás de L'Oréal y Maybelline.",
+      "caveat": "No se verificó en esta investigación una cifra de participación de mercado actualizada al año fiscal 2026 para ninguna de las dos compañías; la cifra citada tiene más de dos años de antigüedad al momento de esta investigación.",
+      "source_name": "Cobertura de prensa que cita datos de Nielsen, agosto de 2023 (consultado diciembre de 2026)",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Minoristas concentrados (Target, Walmart, Amazon, Sephora)",
+      "evidence": "Estos cuatro minoristas en conjunto representaron aproximadamente 52% de los ingresos netos de e.l.f. Beauty en el año fiscal 2026, lo que les otorga poder de negociación considerable sobre los términos comerciales y el espacio de anaquel de la compañía frente a marcas competidoras, aunque la concentración individual de Target y Walmart ha disminuido de forma sostenida frente a años anteriores (Target de ~25% en el año fiscal 2024 a ~18% en el año fiscal 2026; Walmart de participaciones superiores a 25-30% a finales de la década de 2010 a ~13% en el año fiscal 2026).",
+      "caveat": "La disminución de la concentración individual por cliente no necesariamente implica una disminución del poder de negociación agregado de los minoristas masivos como categoría frente a e.l.f. Beauty, dado que la concentración combinada de los cuatro principales clientes se mantenía en aproximadamente 52% de los ingresos netos en el año fiscal 2026.",
+      "source_name": "e.l.f. Beauty, Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0001600033): https://www.sec.gov/Archives/edgar/data/0001600033/000160003326000020/elf-20260331.htm",
+      "confidence": "alta"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Incremento sostenido de aranceles de importación de Estados Unidos sobre bienes fabricados en China, que elevó la tasa arancelaria efectiva promedio de e.l.f. Beauty de aproximadamente 25% en el año fiscal 2025 a aproximadamente 55% en el año fiscal 2026.",
+      "what_it_means": "Las compañías de belleza masiva con cadenas de suministro fuertemente concentradas en China, como e.l.f. Beauty, enfrentan presión de costos estructural que compañías con cadenas de suministro más diversificadas geográficamente podrían no enfrentar en la misma magnitud (comparación no verificada de forma exhaustiva en esta investigación).",
+      "effect_on_company": "El margen bruto de e.l.f. Beauty cayó aproximadamente 165 puntos base en el segundo trimestre del año fiscal 2026 frente al mismo trimestre del año anterior, atribuido principalmente a mayores costos arancelarios; la compañía proyectó una mejora secuencial a un margen bruto de aproximadamente 71% en la segunda mitad del año fiscal 2026, asumiendo una tasa arancelaria de aproximadamente 45% para ese periodo.",
+      "is_prediction": false,
+      "source_name": "Nasdaq/Zacks, 'ELF's Gross Margin Falls 165 bps: Are Tariffs the Main Drag Now?' (6 de noviembre de 2025): https://www.nasdaq.com/articles/elfs-gross-margin-falls-165-bps-are-tariffs-main-drag-now",
+      "confidence": "alta"
+    },
+    {
+      "change": "Convergencia entre belleza masiva (mass) y de prestigio (prestige), con consumidores moviéndose hacia productos masivos con una percepción de mayor calidad, según datos de Circana citados en cobertura de la industria.",
+      "what_it_means": "Esta tendencia podría beneficiar a compañías de belleza masiva capaces de posicionar productos con una percepción de calidad superior sin necesariamente subir mucho el precio, pero también intensifica la competencia dentro del segmento masivo conforme más marcas intentan capturar ese mismo posicionamiento.",
+      "effect_on_company": "No se cuantificó en esta investigación un efecto directo y medible de esta tendencia específicamente sobre los resultados financieros de e.l.f. Beauty; la adquisición de rhode (en un segmento de precio más alto) podría interpretarse como parte de una estrategia de la compañía para capturar valor en ambos extremos del espectro de precios, pero esta es una interpretación de esta investigación, no una afirmación explícita de la compañía confirmada en las fuentes consultadas.",
+      "is_prediction": true,
+      "source_name": "Cobertura de la industria citando datos de Circana sobre belleza masiva en Estados Unidos, 2025 (consultado diciembre de 2026)",
+      "confidence": "baja"
+    },
+    {
+      "change": "Desaceleración del crecimiento orgánico de las marcas históricas de e.l.f. Beauty (excluyendo rhode) durante el año fiscal 2026, con ventas orgánicas cayendo aproximadamente 3% interanual en el segundo trimestre fiscal y creciendo solo aproximadamente 1% en el cuarto trimestre fiscal, frente a los ritmos históricos de crecimiento de dos dígitos de la compañía.",
+      "what_it_means": "Si esta desaceleración refleja una saturación más amplia del mercado masivo estadounidense o una pérdida de impulso específica de e.l.f. Cosmetics (en lugar de un efecto temporal de comparación difícil frente a trimestres anteriores excepcionalmente fuertes), podría indicar que el modelo de crecimiento basado en redes sociales que impulsó a e.l.f. durante la última década está madurando.",
+      "effect_on_company": "Las acciones de e.l.f. Beauty cayeron aproximadamente 33% el día del reporte de resultados del segundo trimestre fiscal 2026 (6 de noviembre de 2025), reflejando la preocupación del mercado sobre esta desaceleración orgánica y la guía hacia adelante de la compañía.",
+      "is_prediction": true,
+      "source_name": "The Motley Fool, 'Why e.l.f. Beauty Stock Is Crashing Today' (6 de noviembre de 2025): https://www.fool.com/investing/2025/11/06/why-elf-beauty-stock-is-crashing-today",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Si el crecimiento orgánico de las marcas históricas de e.l.f. Beauty (excluyendo rhode) se recupera, se estabiliza o se profundiza durante el año fiscal 2027, frente a la guía de la propia compañía de un crecimiento total de ingresos netos de aproximadamente 12% a 14% para ese año.",
+      "La evolución de la tasa arancelaria efectiva de la compañía y cualquier avance concreto en la diversificación de su cadena de suministro fuera de China en reportes trimestrales futuros.",
+    "Actualizaciones de participación de mercado de e.l.f. Cosmetics frente a L'Oréal/Maybelline y otras marcas masivas en datos de Nielsen o Circana citados en comunicados de resultados futuros, dado que la cifra más reciente localizada en esta investigación (9.5% de participación, posición número 3) data de agosto de 2023.",
+    "El desempeño de rhode dentro de la estructura consolidada de e.l.f. Beauty, y si la compañía termina pagando el monto contingente (earnout) de hasta 200 millones de dólares adicionales ligado al desempeño de la marca durante los próximos tres años."
+  ]
+}

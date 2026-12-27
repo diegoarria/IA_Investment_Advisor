@@ -122,6 +122,14 @@
 // acquired by Kimberly-Clark and delisted 2026-11-02, so it is no longer a
 // tradable/researchable ticker (Diego's own decision, 2026-12-26). 244
 // tickers total (221 + 23 new - 0 removed).
+// Refreshed again 2026-12-27: added 16 tickers from the Radar 200 -> 300
+// expansion's Lote 3 Consumo Parte A (AZO, BBY, CASY, CELH, CHD, CLX,
+// CROX, DECK, DG, DKS, DLTR, DPZ, EL, ELF, EXPE, FND) — each independently
+// re-verified directly against production Supabase (version=2,
+// review_status='published', is_current=true, non-empty
+// business_model_summary) immediately before this update, not inferred
+// from the earlier editorial-review approval alone. 260 tickers total
+// (244 + 16 new - 0 removed).
 // GOOG (Alphabet Class C), added 2026-12-08: unlike the other 104, GOOG has
 // no row of its own in `company_qualitative_content` — it doesn't need one.
 // `qualitativeContentApi.get` (src/lib/api.ts) reads GOOGL's real published
@@ -136,14 +144,15 @@
 // failure for GOOG, never change what data it shows.
 export const RADAR_CONFIRMED_PUBLISHED_TICKERS = new Set<string>([
   "AAPL", "ABBV", "ABNB", "ABT", "ACN", "ADBE", "ADI", "ADP", "ADSK", "AEP", "AES", "ALB", "ALL", "AMAT", "AMGN",
-  "AMZN", "ANET", "AON", "APD", "APO", "APP", "ASML", "ATO", "AVGO", "AWK", "AXP", "AZN", "BA", "BABA", "BAC",
-  "BAX", "BCO", "BDX", "BIIB", "BKNG", "BLK", "BMRN", "BMY", "BRK-B", "BSX", "BURL", "BX", "C", "CARR", "CAT",
-  "CBRE", "CCJ", "CDNS", "CDW", "CEG", "CI", "CL", "CMCSA", "CME", "CMG", "COF", "COIN", "COP", "COST", "CPRT",
-  "CRL", "CRM", "CRWD", "CSCO", "CSX", "CVS", "CVX", "D", "DAL", "DBX", "DE", "DELL", "DEO", "DGX", "DHR",
-  "DIS", "DOCU", "DOW", "DRI", "DT", "DUK", "DUOL", "DVA", "DXCM", "EBAY", "ELV", "ENB", "EQIX", "ETN", "EW",
-  "FCX", "FFIV", "FISV", "FOXA", "FTNT", "GE", "GEHC", "GILD", "GM", "GOOG", "GOOGL", "GRMN", "GS", "HCA", "HD",
-  "HEI", "HON", "HOOD", "HQY", "HSY", "HUM", "ICE", "IDXX", "ILMN", "INCY", "INFY", "INTC", "INTU", "IQV", "ISRG",
-  "ITUB", "JBL", "JNJ", "JPM", "KLAC", "KMB", "KMI", "KO", "KR", "LH", "LHX", "LIN", "LLY", "LOW", "LRCX",
+  "AMZN", "ANET", "AON", "APD", "APO", "APP", "ASML", "ATO", "AVGO", "AWK", "AXP", "AZN", "AZO", "BA", "BABA",
+  "BAC", "BAX", "BBY", "BCO", "BDX", "BIIB", "BKNG", "BLK", "BMRN", "BMY", "BRK-B", "BSX", "BURL", "BX", "C",
+  "CARR", "CASY", "CAT", "CBRE", "CCJ", "CDNS", "CDW", "CEG", "CELH", "CHD", "CI", "CL", "CLX", "CMCSA", "CME",
+  "CMG", "COF", "COIN", "COP", "COST", "CPRT", "CRL", "CRM", "CROX", "CRWD", "CSCO", "CSX", "CVS", "CVX", "D",
+  "DAL", "DBX", "DE", "DECK", "DELL", "DEO", "DG", "DGX", "DHR", "DIS", "DKS", "DLTR", "DOCU", "DOW", "DPZ",
+  "DRI", "DT", "DUK", "DUOL", "DVA", "DXCM", "EBAY", "EL", "ELF", "ELV", "ENB", "EQIX", "ETN", "EW", "EXPE",
+  "FCX", "FFIV", "FISV", "FND", "FOXA", "FTNT", "GE", "GEHC", "GILD", "GM", "GOOG", "GOOGL", "GRMN", "GS", "HCA",
+  "HD", "HEI", "HON", "HOOD", "HQY", "HSY", "HUM", "ICE", "IDXX", "ILMN", "INCY", "INFY", "INTC", "INTU", "IQV",
+  "ISRG", "ITUB", "JBL", "JNJ", "JPM", "KLAC", "KMB", "KMI", "KO", "KR", "LH", "LHX", "LIN", "LLY", "LOW", "LRCX",
   "LULU", "LYB", "MA", "MAR", "MCD", "MCK", "MDT", "MELI", "META", "MLM", "MPC", "MRK", "MRNA", "MRSH", "MRVL",
   "MS", "MSCI", "MSFT", "MSI", "MU", "NEE", "NFLX", "NKE", "NLY", "NU", "NUE", "NVDA", "NVO", "NXPI", "OKE",
   "OMC", "ORA", "ORCL", "ORLY", "OTIS", "OXY", "PANW", "PCG", "PEP", "PFE", "PG", "PGR", "PINS", "PLD", "PLTR",

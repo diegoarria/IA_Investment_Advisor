@@ -1,0 +1,92 @@
+{
+  "ticker": "CROX",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "competitors": [
+    {
+      "segment": "Calzado casual / zuecos y sandalias de espuma",
+      "rivals": ["Skechers", "Birkenstock Holding plc", "Deckers Brands (marca Hoka y UGG)"],
+      "note": "Crocs, Inc. compite en calzado casual con compañías que también ofrecen productos de comodidad y estilo de vida informal, aunque ninguna replica exactamente el producto base de zueco de espuma moldeada Croslite de Crocs. Birkenstock, que salió a bolsa en 2023, compite de forma más directa en el segmento de calzado de comodidad con un posicionamiento de marca premium. No se verificó en esta investigación una cifra de participación de mercado exacta y consistente entre fuentes para ninguna de estas compañías frente a Crocs, Inc.",
+      "source_name": "Yahoo Finance / Barchart, cobertura de resultados del tercer trimestre de 2025 de Crocs, Inc.: https://finance.yahoo.com/news/crocs-q3-sales-dip-heydude-123453245.html",
+      "confidence": "media"
+    },
+    {
+      "segment": "Calzado casual/informal (segmento específico de HEYDUDE)",
+      "rivals": ["Skechers", "Marcas de calzado casual/informal de menor escala"],
+      "note": "HEYDUDE compite en el segmento de calzado casual e informal, donde ha enfrentado una desaceleración de demanda más pronunciada que la marca Crocs desde su adquisición en 2022, con ingresos cayendo 13.3% en el año fiscal 2025. La compañía atribuye parte de esta debilidad a una demanda más suave del consumidor estadounidense y a presión competitiva en la categoría, según cobertura de resultados trimestrales de 2025, aunque no se verificó en esta investigación una cifra de participación de mercado específica para HEYDUDE frente a competidores.",
+      "source_name": "Crocs, Inc. - Comunicado de resultados del cuarto trimestre y año completo 2025, 12 de febrero de 2026: https://investors.crocs.com/news-and-events/press-releases/press-release-details/2026/Crocs-Inc--Reports-Fourth-Quarter-and-Full-Year-2025-Results-Issues-First-Quarter-and-Full-Year-2026-Outlook/",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Ingresos totales del año fiscal 2025 con divergencia marcada entre marcas",
+        "finding": "Crocs, Inc. reportó ingresos totales de 4,040.6 millones de dólares en el año fiscal 2025, una caída de 1.5% frente a 2024 (-1.7% a tipo de cambio constante). Esta cifra consolidada oculta una divergencia significativa entre marcas: los ingresos de la marca Crocs crecieron 1.5% a 3,325.8 millones de dólares, mientras los ingresos de la marca HEYDUDE cayeron 13.3% a 714.8 millones de dólares.",
+        "figure_note": "Ingresos totales de 4,040.6 millones de dólares (-1.5%); marca Crocs 3,325.8 millones de dólares (+1.5%); marca HEYDUDE 714.8 millones de dólares (-13.3%).",
+        "source_name": "Crocs, Inc. - Comunicado de resultados del cuarto trimestre y año completo 2025, 12 de febrero de 2026: https://investors.crocs.com/news-and-events/press-releases/press-release-details/2026/Crocs-Inc--Reports-Fourth-Quarter-and-Full-Year-2025-Results-Issues-First-Quarter-and-Full-Year-2026-Outlook/",
+        "source_document_date": "2026-02-12",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Pérdida neta GAAP impulsada por cargos de deterioro no monetarios, no por deterioro operativo generalizado",
+        "finding": "Crocs, Inc. registró una pérdida neta GAAP de 81.2 millones de dólares en el año fiscal 2025 (pérdida diluida por acción GAAP de 1.50 dólares), frente a una utilidad neta GAAP positiva en 2024, impulsada casi en su totalidad por cargos de deterioro no monetarios de 737 millones de dólares sobre la marca comercial y el goodwill de HEYDUDE reconocidos en el segundo trimestre de 2025. La utilidad operativa ajustada, que excluye estos cargos no monetarios, fue de 900.7 millones de dólares (margen ajustado de 22.3%) y la utilidad diluida por acción ajustada fue de 12.51 dólares.",
+        "figure_note": "Utilidad operativa GAAP de 149.5 millones de dólares (frente a 1,022 millones de dólares en 2024) y pérdida neta GAAP de 81.2 millones de dólares, frente a una utilidad operativa ajustada de 900.7 millones de dólares (margen de 22.3%) y utilidad diluida por acción ajustada de 12.51 dólares.",
+        "source_name": "Crocs, Inc. - Comunicado de resultados del cuarto trimestre y año completo 2025, 12 de febrero de 2026: https://investors.crocs.com/news-and-events/press-releases/press-release-details/2026/Crocs-Inc--Reports-Fourth-Quarter-and-Full-Year-2025-Results-Issues-First-Quarter-and-Full-Year-2026-Outlook/",
+        "source_document_date": "2026-02-12",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "HEYDUDE (marca hermana dentro del mismo portafolio corporativo)",
+      "evidence": "Aunque HEYDUDE no es un competidor externo sino una marca propia de Crocs, Inc., su desempeño divergente frente a la marca Crocs dentro del mismo año fiscal 2025 (ingresos de HEYDUDE -13.3% frente a Crocs brand +1.5%) ilustra que la fortaleza de marca y el moat de la compañía no son generalizables a todo su portafolio: HEYDUDE sufrió cargos de deterioro de 737 millones de dólares en 2025 por una demanda más débil y persistente.",
+      "caveat": "Esta comparación es intra-portafolio, no frente a un competidor externo; no refleja necesariamente pérdida de participación de mercado de HEYDUDE frente a rivales específicos como Skechers, sino una combinación de debilidad de categoría, ejecución de marca y contexto macroeconómico no completamente desglosada en las fuentes revisadas en esta investigación.",
+      "source_name": "Crocs, Inc. - Comunicado de resultados del cuarto trimestre y año completo 2025, 12 de febrero de 2026: https://investors.crocs.com/news-and-events/press-releases/press-release-details/2026/Crocs-Inc--Reports-Fourth-Quarter-and-Full-Year-2025-Results-Issues-First-Quarter-and-Full-Year-2026-Outlook/",
+      "confidence": "alta"
+    },
+    {
+      "rival": "Birkenstock Holding plc",
+      "evidence": "Birkenstock compite en el segmento de calzado de comodidad con un posicionamiento de marca premium, habiendo salido a bolsa en 2023; representa un competidor relevante en el espacio de calzado casual de alto reconocimiento de marca, aunque con un modelo de producto y posicionamiento de precio distinto al de Crocs.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de ingresos, márgenes o participación de mercado entre Crocs, Inc. y Birkenstock Holding plc; esta entrada se basa en conocimiento general del panorama competitivo del sector, no en una fuente primaria consultada específicamente para esta comparación.",
+      "source_name": "No se identificó una fuente primaria específica para esta comparación en esta investigación; entrada basada en el panorama competitivo general del sector de calzado casual",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Imposición de aranceles de Estados Unidos sobre importaciones de calzado desde países de manufactura relevantes para Crocs, Inc. (incluyendo China y, según fuentes de terceros no verificadas de forma independiente en esta investigación, Vietnam), con un impacto directo reportado por la compañía de 230 puntos base sobre el margen bruto ajustado en el tercer trimestre de 2025 y una guía de impacto adicional de aproximadamente 300 puntos base para el cuarto trimestre de 2025.",
+      "what_it_means": "El sector de calzado depende estructuralmente de manufactura por contrato fuera de Estados Unidos, lo que expone a compañías como Crocs, Inc. a cambios en política arancelaria de forma directa sobre sus márgenes brutos, con una capacidad limitada de trasladar completamente estos costos a los consumidores sin afectar la demanda.",
+      "effect_on_company": "El margen bruto ajustado de Crocs, Inc. cayó a 58.5% en el tercer trimestre de 2025 (-110 puntos base interanual), y el margen bruto consolidado del año fiscal 2025 completo fue de 58.3%, frente a 58.8% en 2024, según el comunicado de resultados del cuarto trimestre y año completo 2025 de la compañía.",
+      "is_prediction": false,
+      "source_name": "Crocs, Inc. - Comunicado de resultados del cuarto trimestre y año completo 2025, 12 de febrero de 2026: https://investors.crocs.com/news-and-events/press-releases/press-release-details/2026/Crocs-Inc--Reports-Fourth-Quarter-and-Full-Year-2025-Results-Issues-First-Quarter-and-Full-Year-2026-Outlook/",
+      "confidence": "alta"
+    },
+    {
+      "change": "Desaceleración persistente de la marca HEYDUDE desde su adquisición en 2022, culminando en cargos de deterioro de 737 millones de dólares sobre su marca comercial y goodwill en el segundo trimestre de 2025, y una guía de la propia compañía de caída adicional de 7% a 9% en ingresos de HEYDUDE para el año fiscal 2026.",
+      "what_it_means": "Las adquisiciones de marcas de calzado de estilo de vida realizadas durante periodos de alta valoración (HEYDUDE fue adquirida por aproximadamente 2,500 millones de dólares en 2022) conllevan el riesgo de que la demanda del consumidor por ese estilo específico no sea sostenible en el largo plazo, un riesgo que se ha materializado de forma concreta y medible en los resultados financieros de Crocs, Inc.",
+      "effect_on_company": "HEYDUDE pasó de ser un motor de crecimiento al momento de la adquisición a representar una fuente de cargos no monetarios que redujeron la utilidad operativa GAAP consolidada de Crocs, Inc. de 1,022 millones de dólares en 2024 a 149.5 millones de dólares en 2025, y llevaron a la compañía a una pérdida neta GAAP de 81.2 millones de dólares para el año completo.",
+      "is_prediction": false,
+      "source_name": "Crocs, Inc. - Comunicado de resultados del cuarto trimestre y año completo 2025, 12 de febrero de 2026: https://investors.crocs.com/news-and-events/press-releases/press-release-details/2026/Crocs-Inc--Reports-Fourth-Quarter-and-Full-Year-2025-Results-Issues-First-Quarter-and-Full-Year-2026-Outlook/",
+      "confidence": "alta"
+    },
+    {
+      "change": "Expansión de colaboraciones de marca de alto perfil para la marca Crocs, incluyendo una asociación global plurianual con LEGO Group anunciada en enero de 2026 (con múltiples lanzamientos de producto a lo largo de 2026, incluyendo el mayor surtido con licencia de charms Jibbitz de la compañía hasta la fecha) y el relanzamiento de la colaboración con Peanuts (Snoopy) en enero de 2026.",
+      "what_it_means": "El sector de calzado de estilo de vida depende cada vez más de colaboraciones de marca y de contenido de edición limitada para generar atención mediática y demanda incremental más allá del producto base, una dinámica que Crocs, Inc. ha utilizado de forma activa para la marca Crocs, pero que no se ha replicado con el mismo éxito para la marca HEYDUDE.",
+      "effect_on_company": "La marca Crocs creció ingresos 1.5% en el año fiscal 2025 pese a una caída general de ingresos consolidados de 1.5%, lo que sugiere que estas colaboraciones contribuyen a sostener demanda para esa marca específica; no se cuantificó en esta investigación el efecto de ingresos atribuible exclusivamente a estas colaboraciones de 2026 frente al resto del negocio de la marca Crocs.",
+      "is_prediction": true,
+      "source_name": "LEGO Group, comunicado de prensa sobre la asociación con Crocs, 23 de enero de 2026: https://www.lego.com/en-au/aboutus/news/2026/january/the-lego-group-and-crocs-enter-multi-year-global-partnership ; Detroit News, cobertura de la colaboración Peanuts x Crocs, enero de 2026",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "La trayectoria de ingresos de HEYDUDE en reportes trimestrales futuros frente a la guía de la propia compañía para el año fiscal 2026 (caída de 7% a 9%), y cualquier cargo de deterioro adicional sobre los activos intangibles remanentes de esa marca.",
+    "Cualquier cambio en la política arancelaria de Estados Unidos sobre importaciones de calzado desde países de manufactura relevantes para Crocs, Inc. (China, y según fuentes no verificadas de forma independiente, Vietnam), y su efecto medible en el margen bruto reportado por la compañía en cada trimestre de 2026.",
+    "El efecto medible de las colaboraciones de marca de 2026 (LEGO, Peanuts) en los ingresos de la marca Crocs frente a la guía de la compañía de crecimiento plano a +2% para esa marca en el año fiscal 2026.",
+    "La estabilidad de la función financiera de Crocs, Inc. bajo el nuevo CFO Patraic Reagan (en el cargo desde septiembre de 2025) y cualquier cambio en la estrategia de asignación de capital de la compañía."
+  ]
+}

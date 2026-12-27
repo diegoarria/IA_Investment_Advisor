@@ -1,0 +1,106 @@
+{
+  "ticker": "DG",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "competitors": [
+    {
+      "segment": "Cadenas de descuento de formato pequeño ('dollar stores')",
+      "rivals": ["Dollar Tree", "Family Dollar (marca de Dollar Tree)"],
+      "note": "Dollar Tree (incluyendo su marca Family Dollar) es el competidor más directo de Dollar General en el formato de descuento de tienda pequeña. Datos de Placer.ai de principios de 2026 muestran que Dollar General captó 12.4% de las visitas a tienda desde un radio de media milla, frente a 7.3% de Dollar Tree, y que la huella de Dollar Tree se inclina hacia el oeste de Estados Unidos mientras Dollar General mantiene presencia más fuerte en comunidades rurales y en el este del país, según cobertura de GlobeSt de mayo de 2026. No se verificó en esta investigación una cifra de participación de mercado exacta y consistente entre fuentes para ambas cadenas.",
+      "source_name": "GlobeSt, 'Dollar General Outpaces Dollar Tree as Hyper-Local Footprint Becomes a Competitive Edge' (29 de mayo de 2026): https://www.globest.com/amp/2026/05/29/dollar-general-outpaces-dollar-tree-as-hyper-local-footprint-becomes-a-competitive-edge/",
+      "confidence": "media"
+    },
+    {
+      "segment": "Minoristas de descuento de mayor formato",
+      "rivals": ["Walmart", "Target"],
+      "note": "Walmart compite con Dollar General principalmente a través de su huella existente, que ya incluye presencia en muchas zonas rurales, y mediante una estrategia de 'infilling' (añadir tiendas en ubicaciones donde está subrepresentada) además de usar sus tiendas como puntos de cumplimiento para entrega el mismo día en regiones rurales. Target, de formato más grande, generalmente no compite de forma directa en los mercados más pequeños donde Dollar General concentra su huella.",
+      "source_name": "eMarketer, 'The battle over rural online shoppers heats up between Dollar General, Amazon, and Walmart' (2026, consultado diciembre de 2026): https://www.emarketer.com/content/rural-ecommerce-delivery-walmart-amazon-dollar-general",
+      "confidence": "media"
+    },
+    {
+      "segment": "Comercio electrónico y entrega a domicilio en zonas rurales",
+      "rivals": ["Amazon", "Walmart (entrega a domicilio)"],
+      "note": "Amazon y Walmart han expandido capacidades de entrega a domicilio en zonas rurales, el mismo territorio donde Dollar General ha construido su ventaja de densidad de tiendas físicas. Esto representa un riesgo competitivo de naturaleza distinta a la competencia tienda-contra-tienda tradicional: en lugar de abrir una tienda física cerca del cliente rural, estos competidores llevan el producto directamente a su domicilio, lo que podría erosionar la ventaja de cercanía física de Dollar General en el largo plazo si la adopción de compra en línea crece en estos mercados.",
+      "source_name": "eMarketer, 'The battle over rural online shoppers heats up between Dollar General, Amazon, and Walmart' (2026, consultado diciembre de 2026): https://www.emarketer.com/content/rural-ecommerce-delivery-walmart-amazon-dollar-general",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos netos y ventas en tiendas comparables en el año fiscal 2025",
+        "finding": "Dollar General reportó ingresos netos (net sales) de 42,700 millones de dólares en el año fiscal 2025 (+5.2% frente a 40,600 millones de dólares en el año fiscal 2024), con crecimiento de ventas en tiendas comparables de 3.0% para el año completo (reflejando aumentos de 1.6% en tráfico de clientes y 1.4% en monto promedio de transacción) y de 4.3% en el cuarto trimestre específicamente (2.6% de tráfico y 1.7% de tamaño de transacción), con crecimiento en las cuatro categorías principales de mercancía (consumibles, temporada, productos para el hogar y ropa).",
+        "figure_note": "Ingresos netos de 42,700 millones de dólares (+5.2%); ventas en tiendas comparables +3.0% en el año completo y +4.3% en el cuarto trimestre.",
+        "source_document_date": "2026-03-12",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Desaceleración leve en el crecimiento de ventas en tiendas comparables durante el tercer trimestre del año fiscal 2026",
+        "finding": "En el tercer trimestre del año fiscal 2026 (trimestre terminado el 30 de octubre de 2026), Dollar General reportó un crecimiento de ventas en tiendas comparables de 3.1%, ligeramente por debajo del consenso de analistas de aproximadamente 3.2%, impulsado por un aumento de 1.6% en el monto promedio de transacción y 1.4% en tráfico de clientes -lo que la compañía describió como el sexto trimestre consecutivo de crecimiento de tráfico-. El margen bruto mejoró a 30.6% frente a 29.9% en el mismo trimestre del año anterior, y la utilidad operativa aumentó 11.9% a 476.5 millones de dólares. La compañía elevó su guía de ventas en tiendas comparables para el año completo a un rango de 2.6%-2.9% (desde 2.5%-2.9% previamente) y su guía de utilidad por acción diluida a 7.90-8.00 dólares (desde 7.80-8.00 dólares).",
+        "figure_note": "Ventas en tiendas comparables +3.1% en el tercer trimestre del año fiscal 2026 (vs. consenso de ~3.2%); margen bruto 30.6% (vs. 29.9% un año antes); utilidad operativa +11.9% a 476.5 millones de dólares.",
+        "source_document_date": "2026-12-04",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Dollar Tree",
+      "evidence": "Dollar Tree (incluyendo Family Dollar) añadió más de 300 tiendas en el año previo a mediados de 2026, con tendencias de tráfico en tiendas comparables de plano a modestamente positivas, pero mostró una captura de visitas desde un radio cercano (7.3%) menor a la de Dollar General (12.4%), según datos de Placer.ai citados por GlobeSt en mayo de 2026.",
+      "caveat": "El análisis de Placer.ai interpreta esta dinámica como una expansión general de la categoría de descuento más que como competencia de suma cero entre ambas cadenas; esta investigación no verificó una cifra de participación de mercado exacta y consistente entre fuentes para ninguna de las dos compañías.",
+      "source_name": "GlobeSt, 'Dollar General Outpaces Dollar Tree as Hyper-Local Footprint Becomes a Competitive Edge' (29 de mayo de 2026): https://www.globest.com/amp/2026/05/29/dollar-general-outpaces-dollar-tree-as-hyper-local-footprint-becomes-a-competitive-edge/",
+      "confidence": "media"
+    },
+    {
+      "rival": "Walmart",
+      "evidence": "Walmart ya cuenta con una huella de tiendas sólida, incluyendo en zonas rurales, y compite mediante una estrategia de 'infilling' para añadir tiendas donde está subrepresentada, además de usar sus tiendas existentes como puntos de cumplimiento para entrega el mismo día en regiones rurales, el mismo territorio donde Dollar General ha concentrado históricamente su ventaja de densidad de tiendas pequeñas.",
+      "caveat": "No se verificó en esta investigación una cifra cuantitativa del efecto medible de la expansión de entrega a domicilio de Walmart sobre el tráfico o las ventas de Dollar General en mercados rurales específicos.",
+      "source_name": "eMarketer, 'The battle over rural online shoppers heats up between Dollar General, Amazon, and Walmart' (2026, consultado diciembre de 2026): https://www.emarketer.com/content/rural-ecommerce-delivery-walmart-amazon-dollar-general",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Dollar General ha apostado por remodelaciones de tiendas existentes (programas Project Renovate, remodelación completa para tiendas con siete o más años desde su última intervención, y Project Elevate, actualizaciones más ligeras de mercadería y presentación) como un motor de crecimiento adicional a la apertura de tiendas nuevas, con aproximadamente 2,000 remodelaciones bajo Project Renovate y 2,250 bajo Project Elevate planeadas para el año fiscal 2026, junto con cerca de 450 nuevas tiendas en Estados Unidos.",
+      "what_it_means": "El crecimiento futuro de ventas de Dollar General depende cada vez más de mejorar el desempeño de tiendas ya existentes (mediante remodelación) y no solo de abrir tiendas nuevas, lo que sugiere que la compañía ve límites o rendimientos decrecientes en la expansión pura de su red física en su territorio actual.",
+      "effect_on_company": "En el año fiscal 2025, la compañía remodeló 2,000 tiendas bajo Project Renovate y 2,254 bajo Project Elevate, además de abrir 581 nuevas tiendas en Estados Unidos y 8 en México, según cobertura de medios especializados en la industria de retail citando comunicados de resultados trimestrales de la compañía.",
+      "is_prediction": false,
+      "source_name": "Nasdaq, 'Dollar General Bets on Remodels as Its Next Growth Engine' (2026, consultado diciembre de 2026): https://www.nasdaq.com/articles/dollar-general-bets-remodels-its-next-growth-engine",
+      "confidence": "media"
+    },
+    {
+      "change": "El cliente principal de las cadenas de descuento sigue bajo presión financiera, pero clientes de ingreso medio y alto han aumentado su actividad de compra en tiendas de descuento como Dollar General y Dollar Tree, en un contexto de incertidumbre económica y aranceles sobre importaciones.",
+      "what_it_means": "La categoría de descuento de tienda pequeña puede estar beneficiándose de una dinámica de 'trade-down' (clientes de mayor ingreso que buscan ahorrar) que amplía la base de clientes potenciales más allá del segmento de bajo ingreso tradicional de estas cadenas, aunque esta dinámica también podría revertirse si las condiciones macroeconómicas mejoran para el consumidor de ingreso medio y alto.",
+      "effect_on_company": "El entonces CEO de Dollar General, Todd Vasos, declaró en 2025 que, aunque el cliente principal de la compañía sigue financieramente constreñido, se ha visto mayor actividad de clientes de ingreso medio y alto migrando hacia las tiendas; una encuesta propia de la compañía mostró que 25% de los clientes reportaron tener menos ingreso que un año antes.",
+      "is_prediction": false,
+      "source_name": "NPR, 'One company forecasting a better year ahead? Dollar General' (3 de junio de 2025): https://www.npr.org/2025/06/03/nx-s1-5422266/dollar-general-earnings-prices-tariffs",
+      "confidence": "media"
+    },
+    {
+      "change": "Expansión de capacidades de entrega a domicilio de Walmart y Amazon en zonas rurales de Estados Unidos, el mismo territorio donde Dollar General ha construido su ventaja histórica de densidad de tiendas físicas.",
+      "what_it_means": "Si la adopción de compra en línea y entrega a domicilio sigue creciendo en mercados rurales, la ventaja de cercanía física que Dollar General ha construido durante décadas podría erosionarse gradualmente, dado que un cliente rural ya no necesitaría visitar una tienda física para obtener productos a bajo costo de forma conveniente.",
+      "effect_on_company": "Esta investigación no cuantificó un efecto medible y verificado de esta dinámica sobre el tráfico o las ventas reales de Dollar General hasta la fecha; se trata de una tendencia de la industria identificada por cobertura especializada, no de un efecto ya reflejado en los resultados financieros reportados de la compañía.",
+      "is_prediction": true,
+      "source_name": "eMarketer, 'The battle over rural online shoppers heats up between Dollar General, Amazon, and Walmart' (2026, consultado diciembre de 2026): https://www.emarketer.com/content/rural-ecommerce-delivery-walmart-amazon-dollar-general",
+      "confidence": "baja"
+    },
+    {
+      "change": "Dollar General ha expandido su desarrollo de marcas privadas, con Clover Valley como su marca de mayor venta (más de 2,300 millones de dólares en ventas al detalle en el año fiscal 2023, según cobertura de medios especializados en supermercados) y un enfoque declarado 'Food First' en la expansión de nuevos productos de marca privada, señalando en enero de 2025 que más de la mitad de las canastas de compra de sus clientes incluyen al menos un producto de marca privada.",
+      "what_it_means": "El crecimiento de marcas privadas puede ayudar a Dollar General a mejorar márgenes brutos frente a marcas nacionales y a ofrecer precios más bajos a un cliente sensible al precio, en un contexto de presión de costos por aranceles e inflación de alimentos.",
+      "effect_on_company": "La compañía planeó añadir aproximadamente 100 nuevos productos de marca privada para el primer trimestre de 2025, más de la mitad bajo la marca Clover Valley, según su propio comunicado de enero de 2025; esta investigación no verificó directamente contra el 10-K la participación exacta de marcas privadas en las ventas o el margen bruto total de la compañía.",
+      "is_prediction": false,
+      "source_name": "Business Wire, 'Dollar General Enhances Efforts to Help Customers Stretch Budgets in the New Year' (23 de enero de 2025): https://www.businesswire.com/news/home/20250123540343/en/",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "La transición de director ejecutivo de Todd Vasos a Jerry W. 'JJ' Fleeman Jr., programada para el 1 de enero de 2027, y cualquier cambio de estrategia competitiva o de asignación de capital que anuncie Fleeman.",
+    "Si la ventaja de densidad de tiendas rurales de Dollar General frente a Dollar Tree se mantiene o se erosiona conforme avanza la expansión de entrega a domicilio de Walmart y Amazon en esos mismos mercados.",
+    "El efecto medible de aranceles sobre importaciones (particularmente desde China) en el margen bruto de Dollar General en reportes trimestrales futuros, y si la compañía efectivamente evita trasladar ese costo a precios al consumidor como ha señalado públicamente que intenta hacer.",
+    "Si la migración de clientes de ingreso medio y alto hacia tiendas de descuento como Dollar General se sostiene o se revierte conforme cambien las condiciones macroeconómicas generales.",
+    "Cualquier nueva citación o multa de OSHA contra Dollar General, dado su historial recurrente de violaciones de seguridad laboral y su inclusión en el Programa de Infractores Severos de la agencia."
+  ]
+}

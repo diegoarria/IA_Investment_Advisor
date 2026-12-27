@@ -1,0 +1,115 @@
+{
+  "ticker": "DKS",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "competitors": [
+    {
+      "segment": "Minoristas especializados en artículos deportivos",
+      "rivals": ["Academy Sports + Outdoors", "Bass Pro Shops / Cabela's"],
+      "note": "Academy Sports + Outdoors es el competidor especializado más directamente comparable a DICK'S en Estados Unidos, aunque considerablemente menor en escala: según datos de csimarket, Academy reportó ingresos de los últimos doce meses de aproximadamente 6,140 millones de dólares frente a aproximadamente 19,200 millones de dólares de DICK'S (aproximadamente un tercio del tamaño de DICK'S en esa métrica). Bass Pro Shops y su marca hermana Cabela's (de propiedad privada, por lo que no reportan cifras públicas verificables) compiten principalmente en el segmento de caza, pesca y actividades al aire libre, un área que DICK'S también atiende a través de su marca Public Lands.",
+      "source_name": "csimarket.com, 'DKS Competitors' (datos de ingresos comparados entre pares públicos, consultado diciembre de 2026): https://csimarket.com/stocks/DKS-Competitors",
+      "confidence": "media"
+    },
+    {
+      "segment": "Minoristas generales con sección de artículos deportivos",
+      "rivals": ["Walmart", "Target", "Amazon"],
+      "note": "Walmart y Target venden artículos deportivos y ropa deportiva básica como parte de un surtido mucho más amplio, compitiendo principalmente en precio y conveniencia más que en la experiencia especializada o el servicio que ofrece DICK'S; Amazon compite en comercio electrónico con un catálogo amplio de artículos deportivos de múltiples marcas. Esta investigación no verificó una cifra de participación de mercado específica de ninguno de estos competidores generales dentro de la categoría de artículos deportivos.",
+      "source_name": "IBISWorld, 'Sporting Goods Stores in the US' (perfil de industria, consultado diciembre de 2026): https://www.ibisworld.com/united-states/industry/sporting-goods-stores/1079/",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Marcas deportivas con venta directa al consumidor (DTC)",
+      "rivals": ["Nike", "Under Armour"],
+      "note": "Nike, el mayor proveedor de mercancía de DICK'S (aproximadamente 31% de las compras consolidadas de mercancía en el año fiscal 2025), compite parcialmente con su propio cliente minorista a través de canales de venta directa al consumidor (tiendas propias de Nike y su plataforma de comercio electrónico), lo que introduce una dinámica de dependencia y competencia simultánea poco común frente a proveedores tradicionales sin presencia DTC relevante.",
+      "source_name": "DICK'S Sporting Goods, Inc. - Form 10-K del año fiscal 2025, presentado ante la SEC (CIK 0001089063), sección 'Merchandising and Purchasing' (vía síntesis de terceros del contenido del documento, no verificado directamente contra el PDF primario en esta investigación): https://www.sec.gov/Archives/edgar/data/1089063/000108906326000007/dks-20260131.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Calzado y ropa deportiva especializada (post-adquisición de Foot Locker)",
+      "rivals": ["JD Sports Fashion", "Finish Line (marca retirada, absorbida por JD Sports)"],
+      "note": "A través de su adquisición de Foot Locker (completada el 8 de septiembre de 2025), DICK'S compite ahora más directamente en el segmento global de calzado deportivo especializado contra JD Sports Fashion, un minorista británico con presencia relevante en Norteamérica y Europa. Esta investigación no verificó cifras de participación de mercado específicas entre Foot Locker (bajo DICK'S) y JD Sports en este segmento.",
+      "source_name": "StreetInsider, cobertura del cierre de la adquisición de Foot Locker por DICK'S Sporting Goods, septiembre de 2025: https://www.streetinsider.com/Basic+Content/Dicks+Sporting+Goods+completes+%242.4+billion+Foot+Locker+deal/25306486.html",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos impulsado por la adquisición de Foot Locker y ventas comparables positivas en el año fiscal 2025",
+        "finding": "DICK'S reportó ventas netas de 17,215 millones de dólares en el año fiscal 2025 (terminado el 31 de enero de 2026), un incremento de 28.1% frente a 13,443 millones de dólares en el año fiscal 2024, impulsado principalmente por la incorporación de aproximadamente 3,100 millones de dólares en ventas de Foot Locker tras la adquisición completada el 8 de septiembre de 2025, y por un crecimiento de ventas comparables de 4.5% en el negocio DICK'S durante el año completo.",
+        "figure_note": "Ventas netas de 17,215 millones de dólares (+28.1%), de los cuales aproximadamente 3,100 millones de dólares provinieron de la consolidación de Foot Locker; ventas comparables del negocio DICK'S de +4.5% en el año completo.",
+        "source_name": "DICK'S Sporting Goods, Inc. - Comunicado de resultados del cuarto trimestre y año completo del año fiscal 2025, 12 de marzo de 2026 (s27.q4cdn.com)",
+        "source_document_date": "2026-03-12",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Caída de la utilidad neta total pese al crecimiento de ingresos, atribuida a costos de adquisición e integración",
+        "finding": "Pese al crecimiento de ingresos de 28.1% en el año fiscal 2025, la utilidad neta GAAP total de DICK'S cayó 27% a 849 millones de dólares (9.97 dólares por acción diluida), frente a 1,165 millones de dólares (14.05 dólares por acción diluida) en el año fiscal 2024, una caída que la compañía atribuye en parte a 307.3 millones de dólares en costos relacionados con la adquisición de Foot Locker. En términos no-GAAP, la utilidad neta del año completo fue de 1,184 millones de dólares (+2% interanual), lo que sugiere que, excluyendo los costos de adquisición e integración, el desempeño operativo subyacente de la compañía combinada se mantuvo positivo.",
+        "figure_note": "Utilidad neta GAAP de 849 millones de dólares en el año fiscal 2025 (-27% frente a 1,165 millones de dólares en 2024); utilidad neta no-GAAP de 1,184 millones de dólares (+2%); 307.3 millones de dólares en costos de adquisición relacionados con Foot Locker.",
+        "source_name": "DICK'S Sporting Goods, Inc. - Comunicado de resultados del cuarto trimestre y año completo del año fiscal 2025, 12 de marzo de 2026 (s27.q4cdn.com)",
+        "source_document_date": "2026-03-12",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Academy Sports + Outdoors",
+      "evidence": "Academy Sports + Outdoors es considerado el competidor especializado más directamente comparable a DICK'S, pero opera a una escala considerablemente menor: aproximadamente 6,140 millones de dólares en ingresos de los últimos doce meses frente a aproximadamente 19,200 millones de dólares de DICK'S, según datos de csimarket citados en esta investigación (aproximadamente un tercio del tamaño de DICK'S en esa métrica).",
+      "caveat": "Estas cifras provienen de una fuente secundaria (csimarket) que agrega datos financieros de pares públicos rastreados, no de una comparación directa verificada contra los Form 10-K de ambas compañías en esta investigación; la cifra de ingresos de DICK'S (19,200 millones de dólares) corresponde a los últimos doce meses reportados por csimarket, que puede diferir ligeramente del año fiscal completo de 17,215 millones de dólares reportado directamente por la compañía.",
+      "source_name": "csimarket.com, 'DKS Competitors' (consultado diciembre de 2026): https://csimarket.com/stocks/DKS-Competitors",
+      "confidence": "media"
+    },
+    {
+      "rival": "Nike (como proveedor con canal de venta directa al consumidor)",
+      "evidence": "Nike representa simultáneamente el mayor proveedor de DICK'S (aproximadamente 31% de las compras consolidadas de mercancía en el año fiscal 2025, frente a aproximadamente 17% en el año fiscal 2021) y un competidor parcial a través de su propio canal de venta directa al consumidor, lo que crea una relación de dependencia y competencia simultánea poco común en la industria minorista.",
+      "caveat": "Esta investigación no verificó directamente el texto completo del Form 10-K del año fiscal 2025 de DICK'S contra el documento primario en SEC EDGAR; la cifra de 31% proviene de una síntesis de terceros sobre el contenido del 10-K. Tampoco se cuantificó en esta investigación qué proporción de las ventas de Nike a nivel global corresponde a su canal DTC frente a mayoristas como DICK'S.",
+      "source_name": "DICK'S Sporting Goods, Inc. - Form 10-K del año fiscal 2025 (vía síntesis de terceros, no verificado directamente contra el PDF primario): https://www.sec.gov/Archives/edgar/data/1089063/000108906326000007/dks-20260131.htm",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "DICK'S completó la adquisición de Foot Locker, Inc. por aproximadamente 2,400 millones de dólares el 8 de septiembre de 2025, consolidando una cadena global de más de 2,400 tiendas en 20 países (bajo las marcas Foot Locker, Champs Sports, WSS, Kids Foot Locker y atmos) dentro de su portafolio como unidad de negocio independiente.",
+      "what_it_means": "La transacción representa una consolidación relevante en la industria minorista de artículos deportivos y calzado, combinando al minorista de artículos deportivos más grande de Estados Unidos con una cadena global de calzado deportivo que había atravesado dificultades de desempeño en los años previos a la adquisición.",
+      "effect_on_company": "La consolidación de Foot Locker añadió aproximadamente 3,100 millones de dólares en ventas al año fiscal 2025 de DICK'S (contribuyendo a un crecimiento de ingresos de 28.1%), pero también 307.3 millones de dólares en costos de adquisición que contribuyeron a una caída de 27% en la utilidad neta GAAP total del mismo año.",
+      "is_prediction": false,
+      "source_name": "DICK'S Sporting Goods, Inc. - comunicado de prensa sobre el cierre de la adquisición de Foot Locker, 8 de septiembre de 2025: https://s27.q4cdn.com/812551136/files/doc_news/DICKS-Sporting-Goods-Completes-Acquisition-of-Foot-Locker-2025.pdf",
+      "confidence": "alta"
+    },
+    {
+      "change": "Expansión continua del formato de tienda experiencial 'House of Sport' y del formato intermedio 'Field House' en la industria de retail físico de artículos deportivos, aunque con una meta de mediano plazo recortada de 75-100 tiendas House of Sport para 2027 (meta original de la compañía) a aproximadamente 67 tiendas para el cierre de ese año.",
+      "what_it_means": "El sector de retail físico de artículos deportivos muestra una tendencia hacia formatos de tienda más grandes y experienciales (que incorporan servicios como muros de escalada y simuladores de golf) como respuesta a la competencia del comercio electrónico, aunque el ritmo de expansión de este tipo de formatos puede ser más lento de lo originalmente proyectado por los propios minoristas.",
+      "effect_on_company": "DICK'S terminó el año fiscal 2025 con 35 tiendas House of Sport, con planes de abrir aproximadamente 14 adicionales durante el año fiscal 2026 además de aproximadamente 22 tiendas Field House adicionales, según comentario de ejecutivos de la compañía en la conferencia de resultados del cuarto trimestre de 2025.",
+      "is_prediction": false,
+      "source_name": "Chain Store Age, cobertura de la conferencia de resultados del cuarto trimestre de 2025 de DICK'S Sporting Goods, marzo de 2026: https://chainstoreage.com/dicks-posts-record-sales-execs-detail-foot-locker-store-pilot-initiative",
+      "confidence": "media"
+    },
+    {
+      "change": "Aumento de la dependencia de DICK'S de un solo proveedor clave, Nike, que pasó de representar aproximadamente 17% de las compras consolidadas de mercancía en el año fiscal 2021 a aproximadamente 31% en el año fiscal 2025, en parte por la consolidación de las compras de Foot Locker (que también depende fuertemente de Nike).",
+      "what_it_means": "La concentración creciente en un solo proveedor incrementa la exposición de DICK'S a decisiones comerciales unilaterales de Nike (por ejemplo, cambios en asignación de inventario o en su propia estrategia de venta directa al consumidor), en un contexto donde DICK'S no mantiene contratos de compra de largo plazo con ningún proveedor.",
+      "effect_on_company": "Esta investigación no cuantificó un efecto financiero específico ya materializado de esta mayor concentración en Nike sobre los resultados de DICK'S; se trata de una tendencia estructural de dependencia creciente reconocida en los propios Form 10-K de la compañía a lo largo de los años, no de un evento puntual con impacto financiero medido.",
+      "is_prediction": false,
+      "source_name": "DICK'S Sporting Goods, Inc. - Form 10-K del año fiscal 2025 y Form 10-K del año fiscal 2021 (vía síntesis de terceros del contenido de ambos documentos, no verificado directamente contra los PDF primarios en esta investigación): https://www.sec.gov/Archives/edgar/data/1089063/000108906326000007/dks-20260131.htm",
+      "confidence": "media"
+    },
+    {
+      "change": "Posibles aranceles sobre calzado y ropa deportiva importada bajo la administración Trump, mencionados en cobertura de prensa sobre la adquisición de Foot Locker en 2025 como factor de contexto relevante para la industria.",
+      "what_it_means": "Una parte significativa del calzado e indumentaria deportiva vendida por DICK'S y Foot Locker se fabrica fuera de Estados Unidos, por lo que cambios en política arancelaria podrían afectar los costos de mercancía de la industria en su conjunto.",
+      "effect_on_company": "Esta investigación no cuantificó un efecto específico y verificado de aranceles sobre los márgenes brutos o costos de mercancía reportados por DICK'S en el año fiscal 2025; la mención en cobertura de prensa fue contextual, no una cifra de impacto financiero medida y reportada por la propia compañía.",
+      "is_prediction": true,
+      "source_name": "WJLA / KOMO News, cobertura de la adquisición de Foot Locker por DICK'S Sporting Goods, mayo de 2025: https://wjla.com/news/nation-world/dicks-sporting-goods-to-acquire-struggling-footwear-chain-foot-locker-for-24-billion-trump-tariffs-champs-sports-wss-sports-consumers-retail-industry",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "El desempeño financiero específico de Foot Locker como segmento dentro de los reportes trimestrales de DICK'S conforme avanza la integración, y si los 307.3 millones de dólares en costos de adquisición reportados para el año fiscal 2025 disminuyen en el año fiscal 2026.",
+    "Si la concentración de compras de mercancía en Nike (aproximadamente 31% en el año fiscal 2025) continúa aumentando o se estabiliza en futuros Form 10-K de la compañía, y cualquier cambio en la estrategia de distribución directa al consumidor de Nike.",
+    "Si la meta recortada de aproximadamente 67 tiendas House of Sport para el cierre de 2027 (frente a la meta original de 75-100) se mantiene o se ajusta nuevamente en futuros reportes trimestrales.",
+    "El efecto medible -si lo hay- de cambios en política arancelaria sobre los márgenes brutos de DICK'S y Foot Locker en reportes financieros futuros.",
+    "La evolución de la participación de mercado relativa entre DICK'S/Foot Locker y Academy Sports + Outdoors, JD Sports Fashion y otros competidores especializados conforme se completa la integración de Foot Locker."
+  ]
+}

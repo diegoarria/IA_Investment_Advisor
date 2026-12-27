@@ -1,0 +1,110 @@
+{
+  "ticker": "EXPE",
+  "competitors": [
+    {
+      "segment": "Agencias de viajes en línea (OTAs) globales",
+      "rivals": ["Booking Holdings", "Trip.com Group"],
+      "note": "Booking Holdings es el competidor más directo de Expedia Group a nivel global en el modelo de agencia de viajes en línea, operando un portafolio de marcas propio (Booking.com, Priceline, Agoda, KAYAK, OpenTable) que compite segmento por segmento con el de Expedia Group. Booking Holdings opera a una escala considerablemente mayor: reservas brutas de aproximadamente 186,100 millones de dólares en el año fiscal 2025 frente a 119,590 millones de dólares de Expedia Group en el mismo periodo (Expedia Group a aproximadamente 64% de la escala de Booking), aunque ambas compañías reportaron un crecimiento similar de noches de habitación reservadas (+8% interanual cada una). Trip.com Group es el competidor dominante en Asia, un mercado donde ni Expedia Group ni Booking Holdings tienen la posición de liderazgo que mantienen en Norteamérica y Europa, respectivamente.",
+      "source_name": "Expedia Group, Inc. - Comunicado de resultados del cuarto trimestre y año completo 2025, 12 de febrero de 2026; Booking Holdings Inc. - Form 10-K año fiscal 2025 (SEC EDGAR)",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Alojamiento alternativo (short-term rentals)",
+      "rivals": ["Airbnb"],
+      "note": "Vrbo, una de las tres marcas insignia de Expedia Group, compite directamente con Airbnb en el segmento de alojamiento vacacional de casa completa (alternative accommodation). A diferencia de Airbnb, que nació específicamente en este segmento, Vrbo forma parte de un portafolio más amplio de marcas de Expedia Group que también incluye hoteles tradicionales (a través de Expedia y Hotels.com). Esta investigación no verificó una cifra de participación de mercado directamente comparable entre Vrbo y Airbnb en el segmento de alojamiento alternativo.",
+      "source_name": "Expedia Group, Inc. - Form 10-K año fiscal 2025 (SEC EDGAR), Item 1 Business",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Búsqueda con IA y motores de búsqueda",
+      "rivals": ["Google"],
+      "note": "El propio Form 10-K de Expedia Group reconoce que la compañía genera 'una porción significativa' de su tráfico web desde motores de búsqueda como Google, y advierte textualmente que 'Google ha utilizado su posición de mercado en búsquedas para promover sus propios servicios de viaje, potencialmente desintermediando nuestra plataforma'. El mismo documento advierte que 'la rápida aparición y adopción de inteligencia artificial generativa y agéntica probablemente intensificará aún más la competencia' por los servicios de Expedia Group, reconociendo el riesgo de que el comportamiento del consumidor se desplace hacia plataformas de IA donde la compañía carece de presencia significativa.",
+      "source_name": "Expedia Group, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001324424), Item 1A Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1324424/000132442426000008/expe-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Proveedores de tecnología de distribución de viaje (B2B)",
+      "rivals": ["Sabre", "Amadeus"],
+      "note": "El segmento B2B de Expedia Group (que provee la API 'Rapid', plantillas de marca blanca y el programa TAAP a aerolíneas, agencias de viaje presenciales, minoristas en línea, empresas de gestión de viajes corporativos e instituciones financieras) compite con proveedores de tecnología de distribución de viaje establecidos como Sabre y Amadeus, aunque el Form 10-K de Expedia Group no nombra explícitamente a estos competidores en el texto revisado en esta investigación; se incluyen aquí como competidores de categoría ampliamente reconocidos en la industria de tecnología de viaje, no verificados de forma independiente contra una fuente primaria de Expedia Group.",
+      "source_name": "Inferencia de categoría de industria; no confirmado contra una fuente primaria de Expedia Group en esta investigación",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Reserva directa por proveedores de viaje",
+      "rivals": ["Aerolíneas", "Cadenas hoteleras"],
+      "note": "Al igual que otras agencias de viaje en línea, Expedia Group compite con proveedores de servicios de viaje que incentivan la reserva directa en sus propios canales (por ejemplo, a través de programas de lealtad de cadenas hoteleras) para evitar pagar comisiones a las OTAs, un riesgo de competencia estructural reconocido de forma general en el sector.",
+      "source_name": "Expedia Group, Inc. - Form 10-K año fiscal 2025 (SEC EDGAR), Item 1A Factores de Riesgo",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de reservas brutas, ingresos y noches de habitación en el año fiscal 2025",
+        "finding": "Expedia Group reportó reservas brutas totales de 119,590 millones de dólares en el año fiscal 2025 (+8% frente a 110,921 millones de dólares en 2024), ingresos totales de 14,733 millones de dólares (+8% frente a 13,691 millones de dólares en 2024) y 415.4 millones de noches de habitación reservadas (+8% interanual), con reservas brutas de alojamiento (lodging) creciendo 9% a 87,265 millones de dólares frente a un crecimiento de apenas 4% en reservas no relacionadas con alojamiento (32,325 millones de dólares).",
+        "figure_note": "Reservas brutas de 119,590 millones de dólares (+8%); ingresos de 14,733 millones de dólares (+8%); noches de habitación de 415.4 millones (+8%).",
+        "source_name": "Expedia Group, Inc. - Comunicado de resultados del cuarto trimestre y año completo 2025, 12 de febrero de 2026: https://www.sec.gov/Archives/edgar/data/1324424/000132442426000008/expe-20251231.htm",
+        "source_document_date": "2026-02-12",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "El segmento B2B creció consistentemente más rápido que el B2C durante 2025, pero la propia compañía advirtió una moderación hacia finales de 2026",
+        "finding": "Las reservas brutas del segmento B2B de Expedia Group crecieron de forma consistentemente más rápida que las del segmento B2C en cada trimestre del año fiscal 2025 (aproximadamente +14% en el primer trimestre, +17% en el segundo, +26% en el tercero y +24% en el cuarto, frente a crecimientos de entre +1% y +7% del segmento B2C en los mismos trimestres), con ingresos del segmento B2B de 4,842 millones de dólares para el año completo. Sin embargo, en la llamada de resultados del tercer trimestre de 2026 (4 de noviembre de 2026), tras el nombramiento de un nuevo director financiero y un nuevo presidente de B2B el 11 de mayo de 2026, la propia compañía advirtió a los analistas que el crecimiento del segmento B2B -que según cobertura de Skift fue de 19% interanual en reservas brutas y 23% en ingresos en el tercer trimestre de 2026- se moderaría en el cuarto trimestre de 2026 frente al ritmo de trimestres anteriores.",
+        "figure_note": "Crecimiento trimestral de reservas brutas B2B en 2025: aproximadamente +14%, +17%, +26% y +24% (T1 a T4); crecimiento B2C en el mismo periodo: aproximadamente +1%, +1%, +7% y +5%. Crecimiento B2B reportado para el tercer trimestre de 2026: +19% en reservas brutas y +23% en ingresos, con moderación esperada para el cuarto trimestre de 2026 según la propia compañía.",
+        "source_document_date": "2026-11-04",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Booking Holdings",
+      "evidence": "Booking Holdings opera a una escala considerablemente mayor que Expedia Group: reservas brutas de aproximadamente 186,100 millones de dólares en el año fiscal 2025 frente a 119,590 millones de dólares de Expedia Group (Expedia Group a aproximadamente 64% de la escala de Booking), y un margen de utilidad neta de 20.1% frente a 8.8% de Expedia Group en el mismo periodo, según los respectivos Forms 10-K y comunicados de resultados de ambas compañías.",
+      "caveat": "Ambas compañías reportaron un crecimiento similar de noches de habitación reservadas en el año fiscal 2025 (+8% interanual cada una), lo que sugiere que, pese a la brecha de escala y rentabilidad, Expedia Group no está perdiendo participación relativa de forma medible en esta métrica específica; sin embargo, las metodologías de cálculo de reservas brutas y noches de habitación de ambas compañías no son necesariamente equivalentes entre sí.",
+      "source_name": "Expedia Group, Inc. - Comunicado de resultados del cuarto trimestre y año completo 2025, 12 de febrero de 2026; Booking Holdings Inc. - Form 10-K año fiscal 2025 (SEC EDGAR)",
+      "confidence": "alta"
+    },
+    {
+      "rival": "Google",
+      "evidence": "Google representa un riesgo competitivo de naturaleza distinta a las OTAs tradicionales: el propio Form 10-K de Expedia Group reconoce que la compañía depende de motores de búsqueda como Google para una porción significativa de su tráfico, y advierte que Google ha usado su posición de mercado en búsquedas para promover sus propios servicios de viaje, lo que podría desintermediar la plataforma de Expedia Group. El 10-K también identifica la adopción de inteligencia artificial generativa y agéntica como un factor que probablemente intensificará esta competencia.",
+      "caveat": "Esta investigación no verificó una cifra cuantitativa del efecto real, hasta la fecha, de las funciones de búsqueda con IA de Google en el tráfico o las reservas de Expedia Group; se trata de un riesgo prospectivo reconocido por la propia compañía, no de un efecto ya medido y reportado en resultados financieros.",
+      "source_name": "Expedia Group, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001324424), Item 1A Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1324424/000132442426000008/expe-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Continuación del cambio de modelo de ingresos de agencia hacia comerciante en toda la industria de agencias de viaje en línea: las reservas brutas de Expedia Group bajo el modelo comerciante crecieron 13% interanual en el año fiscal 2025 (a 71,583 millones de dólares) frente a un crecimiento de apenas 1% en el modelo de agencia (48,007 millones de dólares), un patrón similar al reportado por Booking Holdings en el mismo periodo (modelo comerciante subiendo de 63% a 70% de las reservas brutas totales de esa compañía).",
+      "what_it_means": "Bajo el modelo de comerciante, la compañía cobra el pago del viajero directamente y lo transfiere al proveedor del servicio de viaje, lo que puede implicar mayor control sobre la experiencia de pago y potencialmente mayores ingresos reconocidos por transacción, pero también mayor exposición a riesgos de procesamiento de pagos, fraude y capital de trabajo que el modelo de agencia tradicional.",
+      "effect_on_company": "El cambio hacia el modelo comerciante contribuyó al crecimiento de reservas brutas totales de Expedia Group de 8% en el año fiscal 2025; esta investigación no cuantificó el efecto específico de este cambio en los márgenes de la compañía más allá del crecimiento agregado de reservas brutas.",
+      "is_prediction": false,
+      "source_name": "Expedia Group, Inc. - Comunicado de resultados del cuarto trimestre y año completo 2025, 12 de febrero de 2026, tabla de métricas de tendencia",
+      "confidence": "alta"
+    },
+    {
+      "change": "El avance de agentes de inteligencia artificial generativa y agéntica de grandes plataformas tecnológicas (reconocido explícitamente en el Form 10-K de Expedia Group como un riesgo que 'probablemente intensificará aún más la competencia'), junto con la dependencia estructural de la compañía del tráfico proveniente de motores de búsqueda como Google.",
+      "what_it_means": "Si estos agentes de IA evolucionan hacia plataformas de reserva completas dentro de sus propios productos, podrían desintermediar a las agencias de viaje en línea tradicionales como Expedia Group, capturando parte del valor que hoy generan estas compañías a través de comisiones y relaciones directas con el cliente.",
+      "effect_on_company": "Expedia Group reconoce este riesgo explícitamente en su propio Form 10-K como una amenaza potencial a su tráfico y reservas futuras; esta investigación no encontró una cifra cuantificada del efecto real hasta la fecha en los resultados financieros de la compañía.",
+      "is_prediction": true,
+      "source_name": "Expedia Group, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001324424), Item 1A Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1324424/000132442426000008/expe-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "change": "Reorganización de liderazgo en Expedia Group efectiva el 11 de mayo de 2026: unificación de las organizaciones de B2B y suministro global (hoteles, alojamiento vacacional, aire, actividades, renta de autos y seguros) bajo un nuevo presidente de B2B y director comercial (Alfonso Paredes), el mismo día en que la compañía cambió de director financiero (Derek Andersen, previamente CFO de Snap Inc., reemplazó a Scott Schenkel).",
+      "what_it_means": "La consolidación de B2B y suministro bajo un solo liderazgo sugiere que Expedia Group busca simplificar cómo sus socios B2B interactúan con la compañía y capturar más valor del segmento de crecimiento más rápido de la empresa, en un momento en que ese segmento representa una porción cada vez mayor de los ingresos totales.",
+      "effect_on_company": "Pese a esta reorganización, en la llamada de resultados del tercer trimestre de 2026 (4 de noviembre de 2026) la propia compañía advirtió a los analistas que el crecimiento del segmento B2B se moderaría en el cuarto trimestre de 2026 frente al ritmo de trimestres anteriores, lo que sugiere que la reorganización no ha evitado -al menos hasta la fecha de esta investigación- una desaceleración en el ritmo de crecimiento de ese segmento.",
+      "is_prediction": false,
+      "source_name": "Expedia Group, comunicado de prensa 'Expedia Group Unifies B2B and Supply Under Alfonso Paredes' (mayo de 2026), ir.expediagroup.com; Barchart, 'Expedia Group Appoints Derek Andersen as Chief Financial Officer' (abril de 2026); Skift, 'The Pressures on Expedia B2B' (23 de noviembre de 2026): https://skift.com/2026/11/23/the-pressures-on-expedia-b2b/",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El avance de capacidades de reserva de viajes dentro de productos de IA de terceros (Google, OpenAI u otros) y su efecto medible -si lo hay- en el tráfico directo y las reservas brutas de Expedia Group en reportes trimestrales futuros.",
+    "Si la moderación del crecimiento del segmento B2B advertida por la propia compañía para el cuarto trimestre de 2026 se confirma en los resultados reportados, y cómo evoluciona la ejecución de la nueva organización unificada de B2B y suministro bajo Alfonso Paredes.",
+    "La continuidad del cambio de modelo de agencia hacia comerciante en Expedia Group (de 1% a 13% de crecimiento interanual entre ambos modelos en 2025) y su efecto en los márgenes y en la exposición a riesgos de procesamiento de pagos de la compañía.",
+    "La brecha de rentabilidad entre Expedia Group (margen de utilidad neta de 8.8% en el año fiscal 2025) y Booking Holdings (20.1% en el mismo periodo), y si esta brecha se reduce o se amplía en los próximos años.",
+    "Confirmar directamente contra el Form DEF 14A definitivo de Expedia Group la compensación exacta de Ariane Gorin como CEO para 2025, dado que las cifras disponibles en esta investigación provienen de agregadores de terceros, no de una lectura directa del documento primario."
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "ticker": "CASY",
+  "competitors": [
+    {
+      "segment": "Cadenas nacionales de tiendas de conveniencia",
+      "rivals": ["7-Eleven", "Circle K (Alimentation Couche-Tard)"],
+      "note": "Casey's es descrita por cobertura de prensa especializada en retail como la tercera cadena de tiendas de conveniencia más grande de Estados Unidos por número de tiendas, detrás de 7-Eleven y Circle K, ambas con redes sustancialmente más grandes a nivel nacional e internacional. A diferencia de estas cadenas, Casey's ha construido una propuesta diferenciada centrada en alimentos preparados (particularmente pizza) y una presencia concentrada en comunidades pequeñas del Medio Oeste, en lugar de competir principalmente en escala de combustible o ubicaciones urbanas de alto tráfico.",
+      "source_name": "Fortune, 'Casey's gas station pizza chain Fortune 500 Gen Z Texas' (29 de agosto de 2026): https://fortune.com/2026/08/29/caseys-gas-station-pizza-chain-fortune-500-gen-z-texas/",
+      "confidence": "media"
+    },
+    {
+      "segment": "Cadenas de pizza dedicadas",
+      "rivals": ["Papa John's", "Marco's Pizza", "Pizza Hut", "Domino's"],
+      "note": "Según análisis de Bank of America Research citado por PMQ Pizza Magazine en 2026, el negocio de pizza de Casey's se ubica como la quinta cadena de pizza más grande de Estados Unidos por ventas de alimentos preparados y bebidas dispensadas, posicionándose entre Papa John's y Marco's Pizza por número de puntos de venta con oferta de pizza, aunque un columnista de la misma publicación ha cuestionado si una tienda de conveniencia con programa de pizza debería considerarse una 'cadena de pizza' en el mismo sentido que competidores dedicados exclusivamente a ese formato.",
+      "source_name": "PMQ Pizza Magazine, 'Should We Consider Casey's the Fifth-Largest Pizza Chain? Many People Think So' (2026): https://www.pmq.com/should-we-consider-caseys-the-fifth-largest-pizza-chain-many-people-think-so/",
+      "confidence": "media"
+    },
+    {
+      "segment": "Minoristas no tradicionales y tiendas de descuento",
+      "rivals": ["Dollar General", "Dollar Tree / Family Dollar", "supermercados regionales"],
+      "note": "El propio Form 10-K de Casey's identifica a las tiendas de descuento ('dollar stores'), supermercados y farmacias como competidores directos en comunidades pequeñas, señalando que algunos de estos minoristas no tradicionales utilizan precios promocionales agresivos. No se verificó en esta investigación una cifra de participación de mercado exacta de Casey's frente a Dollar General u otras cadenas de descuento específicas en sus mercados geográficos de operación.",
+      "source_name": "Casey's General Stores, Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0000726958), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/0000726958/000072695826000046/casy-20260430.htm",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos, utilidad neta y EBITDA en el año fiscal 2026",
+        "finding": "Casey's reportó ingresos totales de 17,561.1 millones de dólares en el año fiscal 2026 (terminado el 30 de abril de 2026), utilidad neta de 714.4 millones de dólares (+30.7% frente a 546.5 millones de dólares en el año fiscal 2025) y EBITDA de 1,483.6 millones de dólares (+23.6% frente a 1,200.0 millones de dólares en el año fiscal 2025), impulsados por un crecimiento de ventas mismas tiendas internas de 4.2% para el año completo -liderado por alimentos preparados y bebidas no alcohólicas- y por la contribución de las tiendas CEFCO adquiridas en el año fiscal anterior.",
+        "figure_note": "Ingresos de 17,561.1 millones de dólares; utilidad neta de 714.4 millones de dólares (+30.7%); EBITDA de 1,483.6 millones de dólares (+23.6%); ventas mismas tiendas internas +4.2% para el año fiscal 2026.",
+        "source_document_date": "2026-06-09",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Volumen de combustible y margen de combustible en el año fiscal 2026 y primer trimestre del año fiscal 2027",
+        "finding": "Casey's vendió 3,515,197 miles de galones de combustible en el año fiscal 2026 (+10.0% interanual, impulsado en parte por las tiendas CEFCO adquiridas), con un margen de combustible de 42.57 centavos por galón y un precio promedio de venta al menudeo de 3.02 dólares por galón. En el primer trimestre del año fiscal 2027 (terminado el 31 de octubre de 2026), el margen de combustible subió a 43.5 centavos por galón, pero el volumen de galones mismas tiendas cayó 1.4% interanual, lo que sugiere una moderación en la demanda de combustible pese a la expansión continua de la red de tiendas.",
+        "figure_note": "3,515,197 miles de galones vendidos en el año fiscal 2026 (+10.0%); margen de combustible de 42.57 centavos/galón (año fiscal 2026) frente a 43.5 centavos/galón (primer trimestre del año fiscal 2027), con galones mismas tiendas en descenso de 1.4% en ese trimestre.",
+        "source_document_date": "2026-12-08",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "7-Eleven / Circle K",
+      "evidence": "7-Eleven y Circle K operan las dos redes de tiendas de conveniencia más grandes de Estados Unidos, con presencia nacional e internacional sustancialmente mayor que la de Casey's, que se concentra principalmente en el Medio Oeste y, de forma creciente, Texas. Casey's compite no en escala absoluta frente a estas cadenas, sino en una propuesta diferenciada de alimentos preparados (particularmente pizza) y en una estrategia de ubicación en comunidades pequeñas (aproximadamente 71% de sus tiendas en comunidades con menos de 20,000 habitantes) donde estas cadenas nacionales tienen menor presencia.",
+      "caveat": "No se verificó en esta investigación una cifra comparativa exacta de ingresos, número de tiendas o participación de mercado de 7-Eleven o Circle K frente a Casey's a nivel nacional de Estados Unidos.",
+      "source_name": "Fortune, 'Casey's gas station pizza chain Fortune 500 Gen Z Texas' (29 de agosto de 2026): https://fortune.com/2026/08/29/caseys-gas-station-pizza-chain-fortune-500-gen-z-texas/",
+      "confidence": "media"
+    },
+    {
+      "rival": "Buc-ee's",
+      "evidence": "Buc-ee's, una cadena de tiendas de conveniencia de gran formato ('travel centers') con fuerte presencia en Texas, representa un competidor relevante para la expansión de Casey's en ese estado, aunque opera un formato de tienda distinto (ubicaciones de mucho mayor tamaño orientadas a viajeros de carretera) al formato tradicional de Casey's.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de desempeño financiero o participación de mercado entre Buc-ee's y Casey's en Texas; la cobertura de prensa consultada describe la dinámica competitiva de forma cualitativa.",
+      "source_name": "AOL/cobertura de prensa, 'Buc-ee's Keeps Quiet As Rival Makes Major Push On Gulf Coast With New Unexpected Locations' (2026): https://www.aol.com/lifestyle/buc-ees-keeps-quiet-rival-104732164.html",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Expansión estratégica explícita de Casey's hacia Texas, un mercado donde la compañía solo operaba aproximadamente 170 tiendas frente a una población estatal de 30 millones de personas al momento de los comentarios del CEO en 2026, impulsada por la adquisición de Fikes Wholesale/CEFCO (198 tiendas, año fiscal 2025) y el acuerdo de agosto de 2026 para adquirir las 24 tiendas de Pak-A-Sak en el oeste de Texas.",
+      "what_it_means": "El sector de tiendas de conveniencia del sur de Estados Unidos, tradicionalmente dominado por cadenas como Buc-ee's y operadores regionales independientes, enfrenta la entrada de un operador del Medio Oeste con una propuesta de alimentos preparados diferenciada, lo que podría intensificar la competencia en ese mercado geográfico específico.",
+      "effect_on_company": "Casey's ha hecho de Texas un pilar explícito de su nuevo plan estratégico de tres años anunciado en junio de 2026 (objetivo de al menos 400 tiendas adicionales), aunque esta investigación no cuantificó qué proporción específica de ese objetivo corresponde a Texas frente a otros mercados.",
+      "is_prediction": false,
+      "source_name": "ConvenienceStoreDive, 'Casey's picks up pace on CEFCO rebrands as Texas ambitions grow' (2026): https://www.cstoredive.com/news/caseys-picks-up-pace-on-cefco-rebrands-as-texas-ambitions-grow/829989/",
+      "confidence": "alta"
+    },
+    {
+      "change": "Desaceleración del volumen de combustible mismas tiendas (-1.4% interanual en el primer trimestre del año fiscal 2027, terminado el 31 de octubre de 2026) pese a que el margen de combustible por galón subió a 43.5 centavos, frente a un crecimiento de 10.0% en galones totales vendidos durante todo el año fiscal 2026 (impulsado en parte por tiendas adquiridas).",
+      "what_it_means": "La demanda de combustible por tienda existente podría estar moderándose en el sector de tiendas de conveniencia, posiblemente reflejando mayor eficiencia de combustible en vehículos, cambios en patrones de viaje, o competencia de precio en el segmento de combustible, mientras el margen por galón se mantiene relativamente resiliente.",
+      "effect_on_company": "Casey's ha elevado su guía de crecimiento de ventas mismas tiendas internas (de alimentos preparados y mercancía) para el año fiscal 2027 a un rango de 3%-4.5%, lo que sugiere que la compañía está compensando la moderación en volumen de combustible con el crecimiento de su oferta de alimentos preparados y bebidas, consistente con su estrategia histórica de diferenciación.",
+      "is_prediction": true,
+      "source_name": "Casey's General Stores, Inc., comunicado de resultados del primer trimestre del año fiscal 2027, 8 de diciembre de 2026: https://www.nasdaq.com/press-release/caseys-announces-second-quarter-results-2025-12-09",
+      "confidence": "media"
+    },
+    {
+      "change": "Casey's superó la meta de su plan estratégico de tres años 2023-2026 (más de 500 tiendas agregadas frente a un objetivo original de 350, impulsado en gran medida por la adquisición de Fikes Wholesale/CEFCO) y anunció un nuevo plan estratégico de tres años el 24 de junio de 2026 con el objetivo de agregar al menos 400 tiendas adicionales mediante una mezcla equitativa de adquisiciones y construcción de tiendas nuevas.",
+      "what_it_means": "El crecimiento vía adquisición de cadenas regionales más pequeñas se ha consolidado como el motor de crecimiento primario de Casey's, en un sector de tiendas de conveniencia que sigue fragmentado a nivel regional en Estados Unidos y que ofrece oportunidades continuas de consolidación para operadores con acceso a capital.",
+      "effect_on_company": "Casey's planea abrir al menos 120 tiendas en el año fiscal 2027 mediante una mezcla de adquisiciones y construcción nueva, como parte del nuevo plan estratégico de tres años; la compañía también expandió su programa de recompra de acciones a 1,000 millones de dólares en junio de 2026, indicando que la expansión por adquisición no ha desplazado por completo el retorno de capital a accionistas.",
+      "is_prediction": false,
+      "source_name": "ConvenienceStoreDive, cobertura del nuevo plan estratégico de tres años de Casey's (2026): https://www.cstoredive.com/news/caseys-open-80-new-stores-fiscal-2026/750348/",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "El ritmo de apertura y adquisición de tiendas de Casey's en Texas (incluyendo la integración de la adquisición acordada de Pak-A-Sak) frente al objetivo de al menos 400 tiendas adicionales del nuevo plan estratégico de tres años anunciado en junio de 2026.",
+    "Si la moderación del volumen de combustible mismas tiendas observada en el primer trimestre del año fiscal 2027 (-1.4% interanual) se mantiene o se revierte en trimestres subsecuentes, y su efecto en la guía de crecimiento de EBITDA de la compañía.",
+    "Cualquier cifra cuantitativa verificable de participación de mercado de Casey's frente a competidores nombrados (7-Eleven, Circle K, Buc-ee's, Dollar General) que no se pudo confirmar de forma independiente en esta investigación.",
+    "El desempeño financiero específico de las tiendas CEFCO (Texas) una vez completada su integración de marca a Casey's, y si el ritmo de rebranding reportado por prensa especializada en 2026 se ha completado."
+  ]
+}

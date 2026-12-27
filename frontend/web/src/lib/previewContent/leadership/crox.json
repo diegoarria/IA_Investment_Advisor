@@ -1,0 +1,57 @@
+{
+  "ticker": "CROX",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "ceo": {
+    "name": "Andrew Rees",
+    "role_explanation": "Es el presidente y director ejecutivo (President and CEO) de Crocs, Inc. La compañía lo cita en el comunicado de resultados del cuarto trimestre y año completo 2025 comentando que la compañía terminó 2025 con un trimestre navideño mejor de lo esperado y que entra en 2026 con más confianza en sus motores de crecimiento, habiendo identificado y accionado 100 millones de dólares en ahorros de costos para 2026.",
+    "since": "no verificado con una fecha exacta en esta investigación — Andrew Rees aparece consistentemente como CEO de Crocs, Inc. en comunicados de resultados desde 2025 y en cobertura de prensa previa; se recomienda confirmar la fecha exacta de su nombramiento directamente contra el Form DEF 14A o un Form 8-K primario de la SEC",
+    "source_name": "Crocs, Inc. - Comunicado de resultados del cuarto trimestre y año completo 2025, 12 de febrero de 2026: https://investors.crocs.com/news-and-events/press-releases/press-release-details/2026/Crocs-Inc--Reports-Fourth-Quarter-and-Full-Year-2025-Results-Issues-First-Quarter-and-Full-Year-2026-Outlook/",
+    "confidence": "media"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año calendario, terminado el 31 de diciembre de 2025)",
+    "source_name": "Crocs, Inc. - Comunicado de resultados del cuarto trimestre y año completo 2025, 12 de febrero de 2026: https://investors.crocs.com/news-and-events/press-releases/press-release-details/2026/Crocs-Inc--Reports-Fourth-Quarter-and-Full-Year-2025-Results-Issues-First-Quarter-and-Full-Year-2026-Outlook/",
+    "note": "Crocs, Inc. reportó ingresos totales de 4,040.6 millones de dólares en el año fiscal 2025 (-1.5% frente a 2024), una utilidad operativa GAAP de 149.5 millones de dólares (frente a 1,022 millones de dólares en 2024) y una pérdida neta GAAP de 81.2 millones de dólares (pérdida diluida por acción GAAP de 1.50 dólares), una caída marcada explicada casi en su totalidad por cargos de deterioro no monetarios de 737 millones de dólares sobre la marca comercial y el goodwill de HEYDUDE reconocidos en el segundo trimestre de 2025, no por un deterioro generalizado del negocio operativo subyacente (la utilidad operativa ajustada fue de 900.7 millones de dólares, un margen ajustado de 22.3%, y la utilidad diluida por acción ajustada fue de 12.51 dólares). Durante 2025, la compañía recompró aproximadamente 6.5 millones de acciones por un costo de 577 millones de dólares (582.3 millones de dólares incluyendo impuestos de consumo según el estado de flujo de efectivo), con 747 millones de dólares de autorización remanente al cierre del año. El gasto de capital (capex) guiado para 2026 es de 70 a 80 millones de dólares, reflejando la naturaleza de capital ligero (asset-light) del modelo de manufactura tercerizada de la compañía. Los préstamos de largo plazo cerraron 2025 en 1,230.9 millones de dólares (frente a 1,349 millones de dólares en 2024), y el efectivo y equivalentes cerraron en 130.4 millones de dólares (frente a 180.5 millones de dólares en 2024). El comunicado de resultados no menciona el pago de dividendos en efectivo; esta investigación no confirmó si Crocs, Inc. paga actualmente un dividendo regular, y se recomienda verificar directamente contra el Form 10-K del año fiscal 2025 o la página de relación con inversionistas de la compañía antes de asumir que no existe.",
+    "capex": "guía de 70 a 80 millones de dólares para el año fiscal 2026, según el comunicado de resultados del cuarto trimestre y año completo 2025; no se reportó la cifra exacta de capex real para el año fiscal 2025 en esta investigación",
+    "long_term_debt": "1,230.9 millones de dólares al 31 de diciembre de 2025, frente a 1,349 millones de dólares al 31 de diciembre de 2024",
+    "dividends_paid": "no verificado en esta investigación — el comunicado de resultados del cuarto trimestre y año completo 2025 no menciona pago de dividendos; se recomienda confirmar directamente contra el Form 10-K del año fiscal 2025 si la compañía mantiene un programa de dividendos",
+    "buybacks": "aproximadamente 577 millones de dólares en costo agregado durante 2025 (582.3 millones de dólares incluyendo impuestos de consumo, según el estado de flujo de efectivo) por aproximadamente 6.5 millones de acciones, con 747 millones de dólares de autorización remanente al cierre del año"
+  },
+  "decisions": [
+    {
+      "decision": "Reconocimiento de cargos de deterioro no monetarios de 737 millones de dólares sobre la marca comercial de vida indefinida (430 millones de dólares) y el goodwill (307 millones de dólares) de la unidad reportable HEYDUDE, en el trimestre terminado el 30 de junio de 2025, tras una demanda más débil y persistente de la marca adquirida en 2022.",
+      "outcome": "El cargo de deterioro llevó a una utilidad operativa GAAP consolidada de solo 149.5 millones de dólares en el año fiscal 2025 (frente a 1,022 millones de dólares en 2024) y a una pérdida neta GAAP de 81.2 millones de dólares para el año completo, a pesar de que la utilidad operativa ajustada (que excluye estos cargos no monetarios) fue de 900.7 millones de dólares, un margen de 22.3%. El cargo no afecta el flujo de caja de la compañía, que generó 710.4 millones de dólares de flujo operativo y 659.2 millones de dólares de flujo de caja libre en el mismo año.",
+      "uncertainty": "No se verificó en esta investigación si existe riesgo de deterioro adicional sobre el valor en libros remanente de los activos intangibles de HEYDUDE tras este reconocimiento, ni se leyó directamente la nota de deterioro de activos del Form 10-K del año fiscal 2025 de la compañía en SEC EDGAR.",
+      "source_name": "Crocs, Inc. - Comunicado de resultados del cuarto trimestre y año completo 2025, 12 de febrero de 2026: https://investors.crocs.com/news-and-events/press-releases/press-release-details/2026/Crocs-Inc--Reports-Fourth-Quarter-and-Full-Year-2025-Results-Issues-First-Quarter-and-Full-Year-2026-Outlook/"
+    },
+    {
+      "decision": "Continuar con un programa activo de recompra de acciones (aproximadamente 577 millones de dólares en 2025) a pesar de la pérdida neta GAAP del año y de la desaceleración de HEYDUDE, en lugar de priorizar exclusivamente la reducción de deuda de largo plazo.",
+      "outcome": "Los préstamos de largo plazo de la compañía cayeron de 1,349 millones de dólares a 1,230.9 millones de dólares entre el cierre de 2024 y 2025, una reducción moderada que ocurrió en paralelo con las recompras, financiadas aparentemente por el flujo de caja libre de 659.2 millones de dólares generado en el año; la posición de efectivo y equivalentes también cayó de 180.5 millones de dólares a 130.4 millones de dólares en el mismo periodo.",
+      "uncertainty": "No se verificó en esta investigación el desglose exacto de cómo la compañía asignó su flujo de caja libre entre recompras, reducción de deuda y otros usos, ni se confirmó si existen covenants financieros específicos que limiten la flexibilidad de recompra de la compañía dado el nivel de apalancamiento remanente de la adquisición de HEYDUDE.",
+      "source_name": "Crocs, Inc. - Comunicado de resultados del cuarto trimestre y año completo 2025, 12 de febrero de 2026: https://investors.crocs.com/news-and-events/press-releases/press-release-details/2026/Crocs-Inc--Reports-Fourth-Quarter-and-Full-Year-2025-Results-Issues-First-Quarter-and-Full-Year-2026-Outlook/"
+    },
+    {
+      "decision": "Nombramiento de Patraic Reagan, previamente CFO de SharkNinja, Inc., como EVP y director financiero (CFO) de Crocs, Inc., anunciado el 29 de agosto de 2025 (con inicio el 22 de septiembre de 2025), tras la renuncia efectiva inmediata de la CFO anterior, Susan Healy, el 28 de agosto de 2025.",
+      "outcome": "El cambio de liderazgo financiero ocurrió en un contexto de presión de márgenes por aranceles y de la desaceleración de HEYDUDE; no se dispone en esta investigación de resultados financieros suficientes bajo el mandato completo de Reagan (iniciado en septiembre de 2025) para evaluar el efecto de este cambio en la gestión financiera de la compañía más allá del trimestre de transición.",
+      "uncertainty": "No se verificó en esta investigación el motivo específico de la renuncia de Susan Healy más allá de lo reportado por cobertura de prensa especializada (que no detalla una razón explícita proporcionada por la propia compañía), ni se confirmó directamente contra un Form 8-K primario de la SEC en esta investigación la fecha exacta de cada nombramiento.",
+      "source_name": "CFO Dive, 'Crocs appoints Nike alum CFO amid tariffs' (1 de septiembre de 2025): https://www.cfodive.com/news/crocs-appoints-nike-alum-cfo-chair-tariffs/759034/"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se verificó en esta investigación la Tabla Resumen de Compensación (Summary Compensation Table) directamente desde el Form DEF 14A más reciente de Crocs, Inc. presentado ante la SEC. No se encontró en esta investigación una cifra de compensación total del CEO Andrew Rees para el año fiscal 2025 proveniente de una fuente primaria o de cobertura de prensa verificada. Por lo tanto, esta cifra NO se incluye en ninguna parte de esta ficha, y se recomienda confirmarla directamente contra el Form DEF 14A definitivo de Crocs, Inc. en SEC EDGAR antes de tratar cualquier cifra de compensación como un hecho verificado.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Crocs, Inc. en SEC EDGAR (CIK 0001334036)",
+    "source_name": "no aplica — no se encontró una fuente verificable de compensación del CEO en esta investigación",
+    "source_document_date": "no aplica",
+    "source_accessed_at": "2026-12-26"
+  },
+  "watch": [
+    "Confirmar directamente contra el Form DEF 14A definitivo de Crocs, Inc. la compensación exacta de Andrew Rees como CEO para el año fiscal 2025 y su estructura (salario, bono, adjudicaciones de acciones vinculadas o no a desempeño), y la fecha exacta en que asumió el cargo de CEO.",
+    "Si Crocs, Inc. reconocerá cargos de deterioro adicionales sobre los activos intangibles remanentes de HEYDUDE en 2026, dado que la guía de la propia compañía anticipa una caída adicional de 7% a 9% en los ingresos de esa marca.",
+    "La estabilidad de la función financiera bajo el nuevo CFO Patraic Reagan (en el cargo desde septiembre de 2025) a lo largo de los reportes trimestrales de 2026.",
+    "Si Crocs, Inc. mantiene o modera el ritmo de recompra de acciones bajo la autorización remanente de 747 millones de dólares dado el contexto de presión de márgenes por aranceles y de caída de ingresos de HEYDUDE.",
+    "Confirmar directamente contra el Form 10-K del año fiscal 2025 si la compañía mantiene actualmente un programa de dividendos en efectivo, dado que esta investigación no encontró mención de dividendos en el comunicado de resultados del cuarto trimestre y año completo 2025."
+  ]
+}

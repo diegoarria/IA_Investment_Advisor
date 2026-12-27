@@ -1,0 +1,107 @@
+{
+  "ticker": "CELH",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "competitors": [
+    {
+      "segment": "Bebidas energéticas tradicionales de gran escala",
+      "rivals": ["Monster Beverage Corporation", "Red Bull (de propiedad privada)"],
+      "note": "Monster Beverage Corporation es el competidor público más directo de Celsius Holdings en la categoría de bebidas energéticas de Estados Unidos, mientras Red Bull, de propiedad privada, es históricamente el líder global de la categoría por volumen de ventas. Cobertura periodística especializada sugiere que ambas marcas perdieron participación de mercado en 2025 frente a Celsius y Alani Nu a medida que los consumidores se inclinaron hacia energéticos 'limpios' o funcionales frente a energéticos 'extremos' tradicionales, aunque esta investigación no verificó una cifra de participación de mercado específica de Monster o Red Bull proveniente de una fuente de seguimiento de mercado independiente (Nielsen, Circana).",
+      "source_name": "FoodNavigator-USA, 'Celsius now controls a fifth of the US energy drink market' (8 de mayo de 2026): https://www.foodnavigator-usa.com/Article/2026/05/08/celsius-dominates-the-us-energy-drink-market-while-setting-its-sights-on-europe/",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Bebidas energéticas funcionales y orientadas a segmentos específicos",
+      "rivals": ["Otras marcas emergentes de energéticos 'limpios' o funcionales (no identificadas de forma específica y verificada en esta investigación)"],
+      "note": "La categoría de energéticos funcionales u orientados a fitness que Celsius y Alani Nu ayudaron a popularizar ha atraído entrada de nuevas marcas más pequeñas que compiten por espacio de anaquel y atención del consumidor dentro del mismo segmento; esta investigación no identificó nombres específicos de competidores emergentes verificados con cifras de participación de mercado o ingresos comparables.",
+      "source_name": "No se identificó una fuente primaria específica con nombres verificados de competidores emergentes en esta investigación (27 de diciembre de 2026).",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Canibalización interna dentro del propio portafolio de marcas de Celsius",
+      "rivals": ["CELSIUS (marca propia)", "Alani Nu (marca propia)", "Rockstar (marca propia)"],
+      "note": "Dado que Celsius Holdings ahora posee tres marcas de energéticos dentro de la misma categoría (CELSIUS, Alani Nu y Rockstar) distribuidas por el mismo socio (PepsiCo), existe el riesgo de que el crecimiento de una marca del portafolio (Alani Nu, +24% interanual en el tercer trimestre de 2026) ocurra parcialmente a costa de otra marca del mismo portafolio (CELSIUS, -6% interanual en el mismo periodo) en lugar de representar exclusivamente ganancia de participación de mercado frente a competidores externos como Monster o Red Bull.",
+      "source_name": "Grafa, 'Celsius Holdings Q3 2026: Record Revenue $847 Million' (5 de noviembre de 2026), citando el comunicado de resultados de la compañía: https://grafa.com/en/news/united-states/celsius-holdings-q3-2026-record-revenue-847-million",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos del año fiscal 2025 impulsado por la adquisición de Alani Nu",
+        "finding": "Celsius Holdings reportó ingresos totales de 2,515.3 millones de dólares en el año fiscal 2025, un incremento de 86% frente a 1,355.6 millones de dólares en 2024. La adquisición de Alani Nu, cerrada el 1 de abril de 2025, aportó 1,001.9 millones de dólares de ese total entre el segundo y el cuarto trimestre, lo que implica que una parte sustancial del crecimiento reportado proviene de la adquisición y no exclusivamente de crecimiento orgánico de la marca CELSIUS original.",
+        "figure_note": "Ingresos de 2,515.3 millones de dólares en 2025 (+86% frente a 2024); Alani Nu aportó 1,001.9 millones de dólares de ese total.",
+        "source_name": "Celsius Holdings, Inc., comunicado de resultados del cuarto trimestre y año completo 2025 (26 de febrero de 2026): https://www.businesswire.com/news/home/20260226726066/en/Celsius-Holdings-Reports-Full-Year-2025-and-Fourth-Quarter-Financial-Results",
+        "source_document_date": "2026-02-26",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Ingresos récord en el tercer trimestre de 2026 con desaceleración de la marca CELSIUS original",
+        "finding": "Celsius Holdings reportó ingresos récord de 847.2 millones de dólares en el tercer trimestre de 2026 (+16.8% frente a 725.1 millones de dólares en el mismo trimestre de 2025), con Alani Nu (410.1 millones de dólares, +24%) superando por primera vez a la marca CELSIUS (356.8 millones de dólares, -6%) como la marca de mayor ingreso del portafolio, y Rockstar aportando 80.3 millones de dólares. La compañía reconoció que entre 20 y 25 millones de dólares de ese ingreso correspondieron a pedidos adelantados desde el cuarto trimestre y advirtió una desaceleración esperada del crecimiento reportado en el trimestre siguiente.",
+        "figure_note": "Ingresos de 847.2 millones de dólares (+16.8% interanual); Alani Nu 410.1 millones de dólares (+24%), CELSIUS 356.8 millones de dólares (-6%), Rockstar 80.3 millones de dólares; margen bruto de 46.8% frente a 51.3% un año antes.",
+        "source_name": "Grafa, 'Celsius Holdings Q3 2026: Record Revenue $847 Million' (5 de noviembre de 2026), citando el comunicado de resultados de la compañía: https://grafa.com/en/news/united-states/celsius-holdings-q3-2026-record-revenue-847-million",
+        "source_document_date": "2026-11-05",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Monster Beverage Corporation",
+      "evidence": "Monster Beverage Corporation es considerado el competidor público más directo de Celsius Holdings dentro de la categoría de bebidas energéticas de Estados Unidos, con una trayectoria de mercado más larga y una base de distribución propia a través de un acuerdo con Coca-Cola. Cobertura periodística sugiere que Monster perdió participación de mercado en 2025 frente al crecimiento combinado de Celsius y Alani Nu, pero esta investigación no verificó una cifra de participación de mercado específica de Monster proveniente de una fuente primaria o de seguimiento de mercado independiente.",
+      "caveat": "No se comparó en esta investigación el crecimiento de ingresos reportado por Monster Beverage Corporation en 2025-2026 directamente contra el de Celsius Holdings; la afirmación de pérdida de participación de Monster proviene de cobertura periodística sin una fuente de datos de mercado primaria claramente identificada.",
+      "source_name": "FoodNavigator-USA, 'Celsius now controls a fifth of the US energy drink market' (8 de mayo de 2026): https://www.foodnavigator-usa.com/Article/2026/05/08/celsius-dominates-the-us-energy-drink-market-while-setting-its-sights-on-europe/",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Red Bull",
+      "evidence": "Red Bull, de propiedad privada, es históricamente el líder global de la categoría de bebidas energéticas por volumen de ventas, aunque no divulga cifras financieras públicas verificables de la misma forma que una compañía cotizada. Cobertura periodística sugiere que Red Bull también perdió participación de mercado en Estados Unidos en 2025 frente al crecimiento de Celsius y Alani Nu, pero esta afirmación no se verificó de forma independiente en esta investigación.",
+      "caveat": "Al ser una compañía de propiedad privada, no existen estados financieros públicos verificables de Red Bull para contrastar contra las cifras de Celsius Holdings en esta investigación.",
+      "source_name": "FoodNavigator-USA, 'Celsius now controls a fifth of the US energy drink market' (8 de mayo de 2026): https://www.foodnavigator-usa.com/Article/2026/05/08/celsius-dominates-the-us-energy-drink-market-while-setting-its-sights-on-europe/",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Ampliación del acuerdo estratégico entre Celsius Holdings y PepsiCo anunciada el 29 de agosto de 2025: PepsiCo invirtió 585 millones de dólares adicionales en acciones preferentes convertibles de Celsius (elevando su participación a aproximadamente 11% sobre una base de conversión total), amplió la distribución a Alani Nu y Rockstar en Estados Unidos y Canadá, y nombró a Celsius como su 'capitán de categoría' estratégico de energéticos en el mercado estadounidense; como parte de la misma operación, Celsius adquirió la marca Rockstar en Estados Unidos y Canadá de PepsiCo.",
+      "what_it_means": "El sector de bebidas energéticas en Estados Unidos avanza hacia una mayor concentración de distribución a través de las grandes redes de embotellado y entrega directa a tienda de PepsiCo y Coca-Cola, en lugar de que cada marca de energéticos mantenga redes de distribución independientes, lo que eleva las barreras de entrada para marcas nuevas sin un socio de distribución de esa escala.",
+      "effect_on_company": "Celsius Holdings profundizó su dependencia de PepsiCo como distribuidor único para prácticamente todo su volumen norteamericano a cambio de mayor inversión de capital de PepsiCo y de un rol formal de liderazgo de categoría frente a los minoristas; la transición generó 246.7 millones de dólares en costos de terminación de distribuidores y transición reportados en el tercer trimestre de 2025.",
+      "is_prediction": false,
+      "source_name": "PepsiCo, comunicado de prensa 'Celsius Holdings and PepsiCo Strengthen Long-Term Strategic Partnership' (29 de agosto de 2025): https://www.pepsico.com/newsroom/press-releases/2025/celsius-holdings-and-pepsico-strengthen-long-term-strategic-partnership",
+      "confidence": "alta"
+    },
+    {
+      "change": "Adquisición de Alani Nu por Celsius Holdings (anunciada el 20 de febrero de 2025, cerrada el 1 de abril de 2025) por un valor nominal de 1,800 millones de dólares, consolidando dos de las marcas de energéticos funcionales de más rápido crecimiento de Estados Unidos bajo una sola compañía matriz.",
+      "what_it_means": "La categoría de bebidas energéticas funcionales u orientadas a fitness, que antes tenía a CELSIUS y Alani Nu como competidores directos entre sí, pasó a consolidarse bajo un mismo portafolio corporativo, lo que reduce el número de jugadores independientes relevantes en ese segmento específico de la categoría general de energéticos.",
+      "effect_on_company": "Alani Nu aportó 1,001.9 millones de dólares de ingresos entre el segundo y el cuarto trimestre de 2025, y para el tercer trimestre de 2026 se convirtió en la marca de mayor ingreso del portafolio de Celsius, superando a la marca CELSIUS original por primera vez.",
+      "is_prediction": false,
+      "source_name": "Bloomberg, 'Celsius to Buy Energy Drink Rival Alani Nu for $1.8 Billion, Stock Surges' (20 de febrero de 2025): https://www.bloomberg.com/news/articles/2025-02-20/celsius-to-buy-energy-drink-rival-alani-nu-for-1-8-billion-stock-surges",
+      "confidence": "alta"
+    },
+    {
+      "change": "Desaceleración y posible canibalización interna de la marca CELSIUS original (-6% interanual en ingresos en el tercer trimestre de 2026) en simultáneo con el fuerte crecimiento de Alani Nu (+24% interanual) dentro del mismo portafolio corporativo.",
+      "what_it_means": "Dentro de un portafolio multimarca bajo una misma compañía matriz, el crecimiento de una marca puede ocurrir en parte a costa de otra marca del mismo portafolio y no exclusivamente de la competencia externa, lo que complica medir si Celsius Holdings está ganando participación de mercado neta frente a Monster, Red Bull y otros competidores o principalmente redistribuyendo ventas entre sus propias marcas.",
+      "effect_on_company": "El margen bruto de Celsius Holdings cayó de 51.3% a 46.8% interanual en el tercer trimestre de 2026, y la compañía advirtió que espera una desaceleración del crecimiento reportado en el cuarto trimestre de 2026 tras reconocer pedidos adelantados de entre 20 y 25 millones de dólares en el tercer trimestre.",
+      "is_prediction": true,
+      "source_name": "Grafa, 'Celsius Holdings Q3 2026: Record Revenue $847 Million' (5 de noviembre de 2026), citando el comunicado de resultados de la compañía: https://grafa.com/en/news/united-states/celsius-holdings-q3-2026-record-revenue-847-million",
+      "confidence": "media"
+    },
+    {
+      "change": "Presión de un inversionista activista (Jason Savage, con una participación reportada de aproximadamente 4.7% del capital de Celsius) que pidió públicamente en agosto de 2026 la salida de John Fieldly como CEO y de otros ejecutivos, seguida de una reorganización de las operaciones de Estados Unidos en tres unidades de marca anunciada en noviembre de 2026 y el nombramiento de una nueva presidenta para la división Alani Nu en diciembre de 2026.",
+      "what_it_means": "La presión de inversionistas activistas sobre compañías de consumo de rápido crecimiento tras una fase de fuerte apalancamiento y adquisiciones no es inusual en el sector cuando los resultados reportados (como la caída de utilidad neta de 2025 pese al crecimiento de ingresos) generan dudas sobre la ejecución de la estrategia de crecimiento por adquisiciones.",
+      "effect_on_company": "Celsius Holdings no reemplazó a Fieldly tras la presión pública del inversionista activista, pero sí ejecutó cambios de liderazgo (salida del presidente y director de operaciones Eric Hanson en agosto de 2026, nombramiento de un nuevo director comercial, y creación de presidencias de división para cada marca del portafolio).",
+      "is_prediction": false,
+      "source_name": "FoodNavigator, 'Celsius Holdings announces leadership changes' (11 de agosto de 2026): https://www.foodnavigator.com/Article/2026/08/11/celsius-holdings-announces-leadership-changes/",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si la desaceleración de la marca CELSIUS original (-6% interanual en el tercer trimestre de 2026) se revierte o se profundiza en reportes futuros, y si refleja canibalización interna por Alani Nu o pérdida de participación frente a Monster y Red Bull.",
+    "El desenlace de la presión del inversionista activista Jason Savage sobre el liderazgo de Celsius Holdings, y si la reorganización en tres unidades de marca (noviembre de 2026) estabiliza la ejecución operativa de la compañía.",
+    "Si Celsius Holdings reduce su deuda de largo plazo (861 millones de dólares al tercer trimestre de 2025) en los próximos trimestres a medida que se completa la integración de Alani Nu y Rockstar.",
+    "Cualquier cifra de participación de mercado de Monster Beverage Corporation o Red Bull en 2026 proveniente de una fuente de seguimiento de mercado independiente (Nielsen, Circana) que permita contrastar de forma más rigurosa las cifras de participación reportadas por la propia Celsius Holdings."
+  ]
+}
