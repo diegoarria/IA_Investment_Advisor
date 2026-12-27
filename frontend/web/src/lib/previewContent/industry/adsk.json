@@ -1,0 +1,93 @@
+{
+  "ticker": "ADSK",
+  "competitors": [
+    {
+      "segment": "Diseño mecánico y manufactura (MCAD)",
+      "rivals": ["Dassault Systèmes (SOLIDWORKS, CATIA)", "PTC (Creo, Windchill)", "Siemens (NX, Solid Edge)"],
+      "note": "En la familia de producto de manufactura (MFG) de Autodesk, que incluye Fusion e Inventor, los competidores más directos son Dassault Systèmes, PTC y Siemens. Un ranking de analistas independientes (ABI Research, diciembre de 2023) calificó a Siemens en primer lugar general dentro de su evaluación de proveedores de software CAD mecánico basado en SaaS, a PTC como el mayor innovador, a Autodesk en tercer lugar y a Dassault Systèmes en cuarto lugar general, aunque Dassault Systèmes lideró en participación de mercado implementada debido a la amplia base de usuarios de SOLIDWORKS y CATIA.",
+      "source_name": "ABI Research, 'Siemens, PTC, Autodesk and Dassault Systèmes Named Market Leaders in ABI Research's MCAD SaaS Solution Supplier Competitive Ranking' (diciembre de 2023): https://abiresearch.com/press/siemens-ptc-autodesk-and-dassault-systemes-named-market-leaders-in-abi-researchs-mcad-saas-solution-supplier-competitive-ranking",
+      "confidence": "media"
+    },
+    {
+      "segment": "Arquitectura, ingeniería, construcción y operaciones (AECO) / infraestructura civil",
+      "rivals": ["Bentley Systems", "Trimble"],
+      "note": "En la familia AECO de Autodesk (que incluye Revit), Bentley Systems es descrito por perfiles de analistas de mercado como un competidor cercano en el segmento de ingeniería civil, mientras que Trimble opera de forma amplia en construcción e ingeniería combinando hardware de topografía (equipos de medición en campo) con software, un modelo de negocio distinto al de software puro de Autodesk. Esta investigación no verificó cifras de participación de mercado específicas de Bentley o Trimble frente a Autodesk en el segmento AECO.",
+      "source_name": "Marketing91, perfil de competidores de Autodesk (consultado diciembre de 2026): https://marketing91.com/autodesk-competitors",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Medios y entretenimiento (animación y efectos visuales)",
+      "rivals": ["Adobe", "herramientas de código abierto (p. ej. Blender)"],
+      "note": "La familia M&E de Autodesk (Maya, 3ds Max) fue la de menor crecimiento entre sus cuatro familias de producto en el año fiscal 2026 (+5% interanual, frente a crecimiento de doble dígito en AECO, AutoCAD/AutoCAD LT y MFG), lo que es consistente con un segmento de mercado más maduro y con presión de alternativas de menor costo o de código abierto en algunos segmentos de animación y efectos visuales. Esta investigación no verificó de forma directa un listado de competidores específicos de Autodesk en M&E ni cifras de participación de mercado para este segmento.",
+      "source_name": "Autodesk, Inc. - comunicado de resultados del cuarto trimestre y año fiscal 2026, 26 de febrero de 2026: https://www.barchart.com/story/news/452149/autodesk-inc-announces-fiscal-2026-fourth-quarter-results",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Software de diseño nativo de la nube / colaborativo",
+      "rivals": ["Proveedores nativos de la nube no identificados individualmente por nombre en las fuentes consultadas"],
+      "note": "El propio Form 10-K de Autodesk reconoce que la industria ha transitado de licencias perpetuas hacia suscripciones y tecnologías habilitadas en la nube, lo que reduce las barreras de entrada para competidores nativos de la nube. Esta investigación, basada en un resumen de terceros del lenguaje de riesgo del 10-K (no en una lectura directa y completa del Item 1A original), no pudo confirmar menciones explícitas por nombre a competidores nativos de la nube específicos.",
+      "source_name": "Autodesk, Inc. - Form 10-K, sección de Factores de Riesgo (Item 1A), según resumen de Quiver Quantitative: https://quiverquant.com/riskfactors/ADSK",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos y facturación en el año fiscal 2026",
+        "finding": "Autodesk reportó ingresos netos totales de 7,206 millones de dólares en el año fiscal 2026 (terminado el 31 de enero de 2026), un incremento de 18% interanual, y facturación total de 7,771 millones de dólares (+30% interanual). Por familia de producto, AECO creció 22% a 3,583 millones de dólares, AutoCAD y AutoCAD LT creció 14% a 1,787 millones de dólares, MFG creció 16% a 1,379 millones de dólares, y M&E creció 5% a 332 millones de dólares, según el comunicado de resultados del cuarto trimestre y año fiscal 2026.",
+        "figure_note": "Ingresos netos totales de 7,206 millones de dólares (+18%); facturación total de 7,771 millones de dólares (+30%); AECO +22%, AutoCAD/AutoCAD LT +14%, MFG +16%, M&E +5%.",
+        "source_document_date": "2026-02-26",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Guía de ingresos para el año fiscal 2027",
+        "finding": "Autodesk emitió una guía de ingresos de entre 8,100 y 8,170 millones de dólares para el año fiscal 2027, lo que implicaría un crecimiento interanual de aproximadamente 12% a 13% frente a los 7,206 millones de dólares del año fiscal 2026, según la guía proporcionada junto con el comunicado de resultados del cuarto trimestre y año fiscal 2026.",
+        "figure_note": "Guía de ingresos del año fiscal 2027: 8,100 a 8,170 millones de dólares, frente a 7,206 millones de dólares en el año fiscal 2026.",
+        "source_document_date": "2026-02-26",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Dassault Systèmes",
+      "evidence": "Según el ranking de ABI Research de diciembre de 2023, Dassault Systèmes (a través de SOLIDWORKS y CATIA) lideró en participación de mercado implementada dentro de la evaluación de proveedores de software CAD mecánico basado en SaaS, aunque quedó en cuarto lugar general en la calificación combinada del mismo análisis, detrás de Siemens, PTC y Autodesk.",
+      "caveat": "Esta es una evaluación cualitativa de un solo analista de mercado (ABI Research) basada en criterios propios de participación de mercado, innovación e implementación; no se verificó en esta investigación una cifra de ingresos o de participación de mercado medida de forma independiente y consistente entre múltiples fuentes para Dassault Systèmes frente a Autodesk.",
+      "source_name": "ABI Research, 'Siemens, PTC, Autodesk and Dassault Systèmes Named Market Leaders in ABI Research's MCAD SaaS Solution Supplier Competitive Ranking' (diciembre de 2023): https://abiresearch.com/press/siemens-ptc-autodesk-and-dassault-systemes-named-market-leaders-in-abi-researchs-mcad-saas-solution-supplier-competitive-ranking",
+      "confidence": "media"
+    },
+    {
+      "rival": "Siemens",
+      "evidence": "El mismo ranking de ABI Research calificó a Siemens en primer lugar general entre los cuatro líderes de mercado evaluados (Siemens, PTC, Autodesk, Dassault Systèmes) en software CAD mecánico basado en SaaS, con una brecha de apenas 0.1% frente a Autodesk en la evaluación específica de implementación, atribuida por el propio análisis a que más usuarios optan por AutoCAD e Inventor de Autodesk en ese criterio particular.",
+      "caveat": "La brecha de 0.1% reportada corresponde a un criterio específico de implementación dentro de la metodología propia de ABI Research, no necesariamente a una medición agregada de participación de mercado total entre Siemens y Autodesk; no se verificó de forma independiente en esta investigación.",
+      "source_name": "ABI Research, 'Siemens, PTC, Autodesk and Dassault Systèmes Named Market Leaders in ABI Research's MCAD SaaS Solution Supplier Competitive Ranking' (diciembre de 2023): https://abiresearch.com/press/siemens-ptc-autodesk-and-dassault-systemes-named-market-leaders-in-abi-researchs-mcad-saas-solution-supplier-competitive-ranking",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La industria del software de diseño ha transitado, según el propio Form 10-K de Autodesk, de licencias perpetuas y productos instalados localmente hacia suscripciones y tecnologías habilitadas en la nube.",
+      "what_it_means": "Este cambio reduce las barreras de entrada para competidores más pequeños y nativos de la nube que pueden ofrecer herramientas de colaboración en tiempo real sin la carga de mantener software heredado de escritorio, intensificando la competencia potencial frente a proveedores establecidos como Autodesk.",
+      "effect_on_company": "Autodesk reconoce explícitamente este riesgo en su Form 10-K, identificando la competencia existente y creciente junto con el cambio tecnológico acelerado como un factor de riesgo principal; los ingresos recurrentes de la compañía (97% de ingresos netos en los años fiscales 2025 y 2026) dependen de que los clientes continúen renovando suscripciones en este entorno más competitivo.",
+      "is_prediction": false,
+      "source_name": "Autodesk, Inc. - Form 10-K, sección de Factores de Riesgo (Item 1A), según resumen de Quiver Quantitative: https://quiverquant.com/riskfactors/ADSK",
+      "confidence": "media"
+    },
+    {
+      "change": "Presión de un inversionista activista (Starboard Value LP) desde 2024 por recortes de costos y mejoras de margen en toda la industria del software empresarial, no exclusiva de Autodesk, que en el caso de Autodesk derivó en el recorte de aproximadamente 1,350 empleados (cerca de 9% de su plantilla) anunciado en febrero de 2025.",
+      "what_it_means": "Compañías de software maduras con márgenes considerados subóptimos por inversionistas activistas enfrentan presión creciente para priorizar rentabilidad y eficiencia operativa sobre crecimiento de ingresos a cualquier costo, lo que puede derivar en recortes de plantilla, cambios de liderazgo o reestructuraciones across the sector.",
+      "effect_on_company": "Autodesk ejecutó recortes de plantilla en febrero de 2025 y autorizó recompras adicionales de acciones (5,000 millones de dólares adicionales en noviembre de 2024) en respuesta directa a la presión de Starboard; esta investigación no confirmó si estos cambios produjeron una mejora de margen operativo sostenida y medible en los resultados del año fiscal 2026 más allá de las cifras de ingresos y facturación ya reportadas.",
+      "is_prediction": false,
+      "source_name": "Bloomberg Law, 'Autodesk CEO Says Focused on Cost Cuts After Starboard Pressure' (27 de noviembre de 2024): https://news.bloomberglaw.com/esg/autodesk-ceo-says-focused-on-cost-cuts-after-starboard-pressure ; Bloomberg, 'Autodesk to Cut Jobs as it Targets Higher Profits' (27 de febrero de 2025): https://www.bloomberg.com/news/articles/2025-02-27/autodesk-to-cut-jobs-in-focus-on-boosting-profitability",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Confirmar directamente contra el Item 1A (Factores de Riesgo) completo del Form 10-K del año fiscal 2026 de Autodesk en SEC EDGAR si la compañía menciona por nombre a competidores nativos de la nube específicos, dado que esta investigación solo pudo verificar el riesgo a través de un resumen de terceros.",
+      "Si la familia de producto M&E (medios y entretenimiento) de Autodesk continúa creciendo por debajo del resto de las familias de producto (+5% en el año fiscal 2026 frente a crecimiento de doble dígito en AECO, AutoCAD/AutoCAD LT y MFG) en reportes trimestrales futuros, y si esto refleja presión competitiva estructural en ese segmento.",
+    "El cumplimiento de la guía de ingresos del año fiscal 2027 (8,100 a 8,170 millones de dólares) de Autodesk en sus próximos reportes trimestrales.",
+    "La evolución de la disputa entre Autodesk y el inversionista activista Starboard Value LP, y si la presión por mejoras de margen continúa derivando en cambios operativos o de liderazgo adicionales."
+  ]
+}

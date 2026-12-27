@@ -1,0 +1,108 @@
+{
+  "ticker": "ROKU",
+  "competitors": [
+    {
+      "segment": "Dispositivos y sistemas operativos de streaming de TV",
+      "rivals": ["Amazon Fire TV", "Google TV / Android TV", "Apple TV"],
+      "note": "El propio Form 10-K de Roku identifica a Amazon, Apple y Google como grandes compañías que ofrecen dispositivos de streaming que compiten directamente con los de Roku, señalando que estas compañías pueden subsidiar el costo de sus propios dispositivos con recursos financieros de otras líneas de negocio (por ejemplo, comercio electrónico en el caso de Amazon, o publicidad y búsqueda en el caso de Google), lo que presiona los precios y márgenes de Dispositivos de Roku. Google, además, licencia su sistema operativo Google TV/Android TV a fabricantes de televisores, compitiendo con Roku también en la capa de sistema operativo integrado en TVs, no solo en dispositivos externos.",
+      "source_name": "Roku, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001428439), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1428439/000162828026008114/roku-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Sistemas operativos integrados en televisores (smart TV OS)",
+      "rivals": ["Samsung (Tizen)", "LG (webOS)", "Walmart/Vizio (SmartCast / WatchFree+)", "Comcast/Charter (Xumo)"],
+      "note": "Roku compite contra fabricantes de televisores que integran sus propios sistemas operativos de streaming en lugar de licenciar Roku OS. El 10-K de Roku nombra explícitamente a Walmart como competidor creciente, citando su adquisición de Vizio y sus productos de marca Onn., además de a Comcast y Charter a través de su empresa conjunta Xumo, LLC. Samsung (con Tizen) y LG (con webOS) no se nombran explícitamente en el extracto del 10-K revisado en esta investigación, pero son ampliamente reconocidos en cobertura de la industria como operadores de sistemas operativos de TV propios que compiten con el modelo de licenciamiento de Roku OS a fabricantes terceros.",
+      "source_name": "Roku, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001428439), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1428439/000162828026008114/roku-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Publicidad en TV conectada (connected TV advertising)",
+      "rivals": ["Amazon (Fire TV / Amazon Ads)", "Google/YouTube", "The Trade Desk", "Fox Corporation (Tubi)"],
+      "note": "Roku compite por presupuesto publicitario de TV conectada contra plataformas 'muy grandes, con más experiencia publicitaria y recursos financieros', según el lenguaje textual del propio 10-K de la compañía; estas incluyen a Amazon y Google, que operan sus propios sistemas operativos de TV con inventario publicitario propio, así como a plataformas de streaming gratuito con publicidad de otros grupos de medios, incluyendo Tubi, propiedad de Fox Corporation -la misma compañía que acordó adquirir a Roku en junio de 2026-.",
+      "source_name": "Roku, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001428439), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1428439/000162828026008114/roku-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Contenido propio gratuito con publicidad (FAST channels)",
+      "rivals": ["Tubi (Fox Corporation)", "Pluto TV (Paramount)", "Amazon Freevee", "Samsung TV Plus"],
+      "note": "The Roku Channel compite en el segmento de canales gratuitos con publicidad (FAST, free ad-supported streaming TV) contra Tubi, Pluto TV, Amazon Freevee y Samsung TV Plus, entre otros. Según datos de Nielsen's The Gauge citados por la propia Roku, The Roku Channel se ubicó como la aplicación de streaming gratuito con publicidad número 2 en Estados Unidos (solo detrás de YouTube) y como la aplicación de streaming número 5 en general a finales de 2025.",
+      "source_name": "Roku Advertising, 'Nielsen's Gauge: 45% Growth Pushes The Roku Channel's TV Share to 3%' (consultado diciembre de 2026): https://advertising.roku.com/learn/resources/nielsen-gauge-45-growth-pushes-the-roku-channels-tv-share-to-3",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos, horas de streaming y hogares de streaming en el año fiscal 2025",
+        "finding": "Roku reportó ingreso neto total de 4,737.3 millones de dólares en el año fiscal 2025 (+15% frente a 4,112.9 millones de dólares en 2024), con el segmento Plataforma creciendo aproximadamente 18% interanual hasta cerca de 4,100 millones de dólares y el segmento Dispositivos prácticamente plano en 592.4 millones de dólares. Las horas de streaming totalizaron 145,600 millones en 2025 (+15% frente a 127,100 millones en 2024), y la compañía anunció en abril de 2026 haber superado los 100 millones de hogares de streaming a nivel global, con dispositivos Roku presentes en más de la mitad de los hogares con banda ancha de Estados Unidos.",
+        "figure_note": "Ingreso neto total de 4,737.3 millones de dólares (+15%); ingreso de Plataforma de aproximadamente 4,100 millones de dólares (+18%); 145,600 millones de horas de streaming (+15%); más de 100 millones de hogares de streaming globales (anunciado en abril de 2026).",
+        "source_document_date": "2026-04-16",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Primera utilidad neta anual positiva de la compañía, con el segmento Dispositivos aún en pérdida bruta estructural",
+        "finding": "Roku reportó utilidad neta de 88.4 millones de dólares en el año fiscal 2025, revirtiendo una pérdida neta de 129.4 millones de dólares en 2024 -la primera utilidad neta anual positiva de la compañía en el periodo analizado en esta investigación-, impulsada por el crecimiento de Plataforma, mientras el segmento Dispositivos continuó operando con pérdida bruta de 82.0 millones de dólares (margen de -14%), una dinámica que el propio 10-K reconoce como estrategia deliberada para hacer crecer la base de usuarios.",
+        "figure_note": "Utilidad neta de 88.4 millones de dólares en 2025 frente a una pérdida neta de 129.4 millones de dólares en 2024; pérdida bruta de Dispositivos de 82.0 millones de dólares (margen de -14%) en el mismo año.",
+        "source_document_date": "2026-02-13",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Amazon (Fire TV)",
+      "evidence": "Amazon es identificado explícitamente en el 10-K de Roku como una compañía que ofrece dispositivos de streaming competidores y que puede subsidiar el costo de sus propios dispositivos con recursos financieros de otras líneas de negocio (como su negocio de comercio electrónico), lo que presiona los precios y márgenes de Dispositivos de Roku.",
+      "caveat": "No se verificó en esta investigación una cifra de participación de mercado exacta y consistente entre fuentes de Amazon Fire TV frente a Roku en hogares de streaming en 2025-2026; el propio 10-K no proporciona estas cifras comparativas.",
+      "source_name": "Roku, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001428439), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1428439/000162828026008114/roku-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "rival": "Google (Google TV / Android TV)",
+      "evidence": "Google es identificado en el 10-K de Roku como competidor en dispositivos de streaming, y adicionalmente licencia su sistema operativo Google TV/Android TV a fabricantes de televisores, compitiendo con el modelo de licenciamiento de Roku OS; un artículo de 9to5Google (abril de 2026) señaló que Google TV no ha compartido una cifra comparable de hogares de streaming a la de Roku, lo que dificulta una comparación directa de escala entre ambas plataformas.",
+      "caveat": "La ausencia de una cifra pública comparable de Google TV, señalada por cobertura de prensa especializada en tecnología, limita cualquier comparación cuantitativa directa de escala entre Roku y Google TV en esta investigación.",
+      "source_name": "Roku, Inc. - Form 10-K año fiscal 2025 (SEC EDGAR); 9to5Google, cobertura del hito de 100 millones de hogares de streaming de Roku, 16 de abril de 2026: https://9to5google.com/2026/04/16/roku-100-million-milestone/",
+      "confidence": "media"
+    },
+    {
+      "rival": "Walmart (Vizio / Onn.)",
+      "evidence": "El 10-K de Roku reconoce textualmente 'increased competition from Walmart', en referencia a la adquisición de Vizio por parte de Walmart y a sus productos de marca Onn., que incluyen tanto dispositivos de streaming como televisores con sistema operativo propio, compitiendo con Roku en un segmento de precio accesible donde Roku también compite de forma relevante.",
+      "caveat": "No se cuantificó en esta investigación el efecto medible de la competencia de Walmart/Vizio en la participación de mercado o en los ingresos de Roku hasta la fecha; se trata de un riesgo reconocido cualitativamente por la propia compañía.",
+      "source_name": "Roku, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001428439), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1428439/000162828026008114/roku-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Fox Corporation anunció el 15 de junio de 2026 un acuerdo para adquirir Roku en una transacción de efectivo y acciones valorada en aproximadamente 22,000 millones de dólares, dándole a Fox el control del sistema operativo de Roku, su negocio de publicidad en TV conectada y su plataforma de distribución de suscripciones.",
+      "what_it_means": "La operación refleja una tendencia más amplia de consolidación en el sector de streaming y TV conectada, en la que grandes grupos de medios tradicionales (Fox, dueño de Tubi) buscan control directo sobre la capa de distribución y publicidad de TV conectada en lugar de depender de plataformas de terceros como Roku, Amazon o Google para llegar a los espectadores.",
+      "effect_on_company": "Los accionistas de ambas compañías aprobaron la transacción el 14 de octubre de 2026, y el Departamento de Justicia de Estados Unidos cerró su investigación antitrust sin objeción sustancial según un comunicado actualizado el 6 de noviembre de 2026, concluyendo que la entrada de proveedores de streaming gratuito con publicidad haría improbable un riesgo sustancial a la competencia. El cierre sigue pendiente de condiciones habituales y posibles autorizaciones regulatorias no estadounidenses, proyectado para la primera mitad de 2027; de completarse, Roku dejaría de cotizar como compañía independiente.",
+      "is_prediction": false,
+      "source_name": "Fox Corporation, comunicado de prensa 'Fox Corporation announces $22B acquisition of Roku in landmark streaming and live TV deal', 15 de junio de 2026: https://www.foxbusiness.com/markets/fox-corporation-announces-22b-acquisition-roku-landmark-streaming-live-tv-deal ; U.S. Department of Justice, comunicado actualizado el 6 de noviembre de 2026: https://www.justice.gov/opa/pr/statement-department-justice-antitrust-division-closing-its-investigation-merger-fox-and",
+      "confidence": "alta"
+    },
+    {
+      "change": "El consumo de streaming en la plataforma de Roku superó al de la TV de transmisión abierta (broadcast) en Estados Unidos durante varios meses consecutivos en 2025, según datos reportados por la propia compañía.",
+      "what_it_means": "El sector de TV conectada continúa ganando terreno estructural frente a la TV lineal tradicional, lo que respalda el argumento de crecimiento de largo plazo del mercado publicitario de streaming en el que compite Roku, aunque este cambio también beneficia a todos los competidores de TV conectada (Amazon, Google, Samsung, LG, Walmart/Vizio), no exclusivamente a Roku.",
+      "effect_on_company": "Roku reportó 145,600 millones de horas de streaming en el año fiscal 2025 (+15% interanual) y cerró el año con The Roku Channel representando un 3% récord de todo el consumo de TV en Estados Unidos, lo que respalda el crecimiento del segmento Plataforma (+18% interanual) como motor principal del negocio.",
+      "is_prediction": false,
+      "source_name": "Business Wire / Roku, 'Streaming on Roku Surpasses Broadcast Viewership in the U.S. for Third Consecutive Month', 3 de septiembre de 2025: https://www.businesswire.com/news/home/20250903777548/en/Streaming-on-Roku-Surpasses-Broadcast-Viewership-in-the-U.S.-for-Third-Consecutive-Month",
+      "confidence": "media"
+    },
+    {
+      "change": "Grandes minoristas y proveedores de cable (Walmart a través de Vizio y Onn., Comcast/Charter a través de Xumo) han entrado o se han expandido en el segmento de sistemas operativos de TV de precio accesible, compitiendo directamente con el modelo de licenciamiento de Roku OS a fabricantes de TV.",
+      "what_it_means": "El sector de sistemas operativos de TV conectada enfrenta una fragmentación creciente en el segmento de precio accesible, con jugadores que pueden subsidiar el costo del sistema operativo o del hardware aprovechando otras líneas de negocio (venta minorista en el caso de Walmart, suscripciones de cable/internet en el caso de Comcast/Charter), una dinámica similar a la que Roku enfrenta frente a Amazon y Google mencionada en su propio 10-K.",
+      "effect_on_company": "Roku reconoce textualmente en su 10-K enfrentar 'increased competition from Walmart'; no se cuantificó en esta investigación el efecto medible de esta competencia en la participación de mercado de Roku hasta la fecha.",
+      "is_prediction": true,
+      "source_name": "Roku, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001428439), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1428439/000162828026008114/roku-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El estado final del cierre de la adquisición de Roku por parte de Fox Corporation: accionistas y el Departamento de Justicia de Estados Unidos ya dieron su visto bueno; queda pendiente confirmar autorizaciones regulatorias no estadounidenses restantes y la fecha de cierre efectiva, proyectada para la primera mitad de 2027.",
+      "La evolución de la participación relativa de hogares de streaming de Roku frente a Amazon Fire TV, Google TV, Walmart/Vizio, Samsung y LG en reportes de analistas de terceros, dado que ninguna cifra de participación de mercado exacta y consistente entre fuentes se verificó en esta investigación.",
+    "Si el segmento de Dispositivos de Roku continúa operando con margen bruto negativo de forma sostenible frente a competidores con mayor capacidad de subsidio (Amazon, Google, Walmart), o si esta dinámica se modera en los próximos trimestres.",
+    "El crecimiento continuo de The Roku Channel frente a otros canales gratuitos con publicidad (FAST), en particular frente a Tubi -propiedad de Fox Corporation, la misma compañía que acordó adquirir a Roku-, lo que podría generar dinámicas de integración o reposicionamiento de contenido tras el cierre de la transacción."
+  ]
+}

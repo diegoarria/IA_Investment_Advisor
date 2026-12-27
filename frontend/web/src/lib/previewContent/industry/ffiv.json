@@ -1,0 +1,101 @@
+{
+  "ticker": "FFIV",
+  "competitors": [
+    {
+      "segment": "Controladores de entrega de aplicaciones (ADC) - BIG-IP",
+      "rivals": ["Citrix", "Broadcom"],
+      "note": "F5 nombra explícitamente a Citrix y a Broadcom como competidores de su línea BIG-IP en la sección de Competencia de su Form 10-K del año fiscal 2025. Citrix (hoy parte de Cloud Software Group) ha competido históricamente con F5 en entrega de aplicaciones empresariales y acceso remoto seguro; Broadcom, tras adquisiciones de infraestructura de red y seguridad, también compite en este segmento. Esta investigación no verificó cifras de participación de mercado exactas entre F5 y estos competidores.",
+      "source_name": "F5, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001048695), sección de Competencia: https://www.sec.gov/Archives/edgar/data/1048695/000104869525000157/ffiv-20250930.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Aplicaciones nativas de contenedores y APIs - NGINX",
+      "rivals": ["Amazon Web Services", "Google Cloud Platform", "Envoy (código abierto)", "HAProxy (código abierto)"],
+      "note": "F5 identifica a los grandes proveedores de nube pública (AWS, Google Cloud Platform) y a proyectos de código abierto (Envoy, HAProxy) como competidores de su línea NGINX, orientada a aplicaciones modernas basadas en contenedores y microservicios. A diferencia de BIG-IP, este es un segmento donde la competencia incluye alternativas gratuitas de código abierto, lo que puede limitar el poder de fijación de precios de F5 en esta línea.",
+      "source_name": "F5, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001048695), sección de Competencia: https://www.sec.gov/Archives/edgar/data/1048695/000104869525000157/ffiv-20250930.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Seguridad de aplicaciones",
+      "rivals": ["Akamai", "Cisco", "Cloudflare", "Fortinet", "Juniper Networks", "Palo Alto Networks", "Radware", "Thales (Imperva)"],
+      "note": "F5 compite en seguridad de aplicaciones con un grupo amplio de proveedores especializados en ciberseguridad y redes, según su propio Form 10-K. Este es uno de los segmentos de mayor presión competitiva para F5, dado el número de rivales establecidos con escala propia (Cisco, Palo Alto Networks, Fortinet) y proveedores de nube con capacidades de seguridad nativas (Cloudflare, Akamai).",
+      "source_name": "F5, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001048695), sección de Competencia: https://www.sec.gov/Archives/edgar/data/1048695/000104869525000157/ffiv-20250930.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "F5 Distributed Cloud Services (SaaS multicloud)",
+      "rivals": ["Akamai", "Cloudflare", "Fastly", "Broadcom", "Cisco", "Aviatrix", "Proveedores de nube pública en general"],
+      "note": "En su portafolio SaaS más reciente, F5 compite con proveedores de entrega de contenido y seguridad en el borde (Akamai, Cloudflare, Fastly) y con proveedores de nube pública en general. Este es el segmento donde F5 reportó una caída de ingresos interanual en el año fiscal 2025 (de 193.2 a 175.6 millones de dólares dentro de software SaaS y servicios gestionados), lo que sugiere presión competitiva real y no solo teórica en este frente.",
+      "source_name": "F5, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001048695), sección de Competencia y desglose de ingresos: https://www.sec.gov/Archives/edgar/data/1048695/000104869525000157/ffiv-20250930.htm",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos totales en el año fiscal 2025, impulsado principalmente por sistemas (hardware)",
+        "finding": "F5 reportó ingresos totales netos de 3,088.1 millones de dólares en el año fiscal 2025, un incremento de 9.7% frente a 2,816.1 millones de dólares en el año fiscal 2024. El crecimiento estuvo impulsado de forma desproporcionada por el segmento de sistemas (hardware), que creció 31% interanual (de 537.3 a 705.6 millones de dólares), mientras que el segmento de SaaS y servicios gestionados dentro de software cayó de 193.2 a 175.6 millones de dólares en el mismo periodo.",
+        "figure_note": "Ingresos totales de 3,088.1 millones de dólares (+9.7%); sistemas de 705.6 millones de dólares (+31%); SaaS y servicios gestionados de 175.6 millones de dólares (-9.1% interanual, frente a 193.2 millones en 2024).",
+        "source_document_date": "2025-11-17",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Guía de crecimiento moderado para el año fiscal 2026 tras el incidente de ciberseguridad",
+        "finding": "F5 guió a un crecimiento de ingresos totales de entre 0% y 4% para el año fiscal 2026, con efectos de demanda esperados de forma más pronunciada en la primera mitad del año antes de normalizarse en la segunda mitad, según su comunicado de resultados del cuarto trimestre del año fiscal 2025. La propia compañía vinculó parte de esta disrupción de corto plazo al 'Cyber Incident' revelado en octubre de 2025, declarando que su prioridad inmediata es apoyar a los clientes mientras evalúan y protegen sus propios entornos.",
+        "figure_note": "Guía de crecimiento de ingresos de 0% a 4% para el año fiscal 2026, frente al crecimiento de 9.7% reportado en el año fiscal 2025.",
+        "source_document_date": "2025-10-27",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Cloudflare",
+      "evidence": "Cloudflare compite con F5 tanto en seguridad de aplicaciones como en F5 Distributed Cloud Services, posicionándose como un proveedor nativo de la nube con un modelo de entrega basado en una red global propia, de forma similar en concepto a la 'F5 Global Network' de F5 pero con una base de clientes históricamente más orientada a empresas digitales nativas y pequeñas y medianas empresas además de grandes corporativos.",
+      "caveat": "Esta investigación no verificó cifras comparativas de ingresos o participación de mercado específicas entre F5 y Cloudflare en los segmentos donde compiten directamente; ambas compañías reportan métricas de negocio distintas (F5 por categoría de producto, Cloudflare por tipo de cliente y producto) que no son directamente comparables sin un análisis más profundo no realizado en esta investigación.",
+      "source_name": "F5, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001048695), sección de Competencia: https://www.sec.gov/Archives/edgar/data/1048695/000104869525000157/ffiv-20250930.htm",
+      "confidence": "media"
+    },
+    {
+      "rival": "Proveedores de nube pública (AWS, Google Cloud Platform)",
+      "evidence": "El propio Form 10-K de F5 identifica a los grandes proveedores de nube pública como una categoría de competencia estructural y creciente, advirtiendo que 'new cloud infrastructures are enabling the emergence of new competitors including large cloud providers who offer their own application delivery and security functionality'. Esto representa un riesgo de naturaleza distinta a la competencia tradicional de proveedores de ADC independientes, ya que los proveedores de nube pueden ofrecer funcionalidad equivalente integrada de forma nativa en la misma plataforma de infraestructura que el cliente ya utiliza.",
+      "caveat": "Esta investigación no cuantificó qué proporción de la base de clientes de F5 ha migrado o está en proceso de migrar hacia funcionalidad nativa de proveedores de nube pública, ni encontró una cifra pública que mida el efecto directo de esta competencia sobre los ingresos ya reportados de F5.",
+      "source_name": "F5, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001048695), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1048695/000104869525000157/ffiv-20250930.htm",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Transición estructural del sector de entrega de aplicaciones desde equipos físicos (hardware) dedicados instalados en centros de datos propios hacia modelos de software por suscripción, SaaS y funcionalidad nativa integrada en plataformas de nube pública.",
+      "what_it_means": "Los proveedores tradicionales de hardware de entrega y seguridad de aplicaciones, como F5, enfrentan presión para migrar su mezcla de ingresos hacia modelos recurrentes de software y SaaS, mientras compiten con proveedores de nube que ofrecen funcionalidad equivalente integrada de forma nativa sin necesidad de un producto de terceros adicional.",
+      "effect_on_company": "En el año fiscal 2025, el crecimiento de ingresos de F5 estuvo impulsado desproporcionadamente por el segmento de sistemas (hardware, +31% interanual) en lugar de por SaaS y servicios gestionados (que cayó 9.1% interanual), lo que sugiere que, al menos en ese periodo, la transición hacia modelos de mayor valor recurrente no avanzó de forma lineal para la compañía.",
+      "is_prediction": false,
+      "source_name": "F5, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001048695), desglose de ingresos y Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1048695/000104869525000157/ffiv-20250930.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Divulgación, el 15 de octubre de 2025, de un incidente de ciberseguridad ('Cyber Incident') en el que un actor de amenazas sofisticado mantuvo acceso persistente a sistemas de F5 y exfiltró código fuente de BIG-IP e información de vulnerabilidades no divulgadas, con el Departamento de Justicia de Estados Unidos permitiendo retrasar la divulgación pública por razones de seguridad nacional.",
+      "what_it_means": "Un incidente de esta naturaleza en una compañía cuyo negocio principal es vender infraestructura de seguridad a terceros plantea un riesgo reputacional particular: clientes empresariales que confían en BIG-IP para proteger sus propias aplicaciones podrían cuestionar la seguridad del propio proveedor, incluso si, como declaró F5, no hay evidencia de que el software de la cadena de suministro haya sido modificado.",
+      "effect_on_company": "F5 guió a un crecimiento de ingresos de apenas 0% a 4% para el año fiscal 2026, vinculando explícitamente parte de esa desaceleración esperada a los efectos de demanda del incidente, concentrados principalmente en la primera mitad del año fiscal; la compañía declaró que, a la fecha de su Form 10-K, el incidente no había tenido un impacto material en sus operaciones, aunque advirtió que podría continuar teniendo un efecto adverso.",
+      "is_prediction": true,
+      "source_name": "F5, Inc. - Form 8-K presentado ante la SEC el 15 de octubre de 2025 (CIK 0001048695): https://www.sec.gov/Archives/edgar/data/1048695/000104869525000149/ffiv-20251015.htm ; F5, Inc. - comunicado de resultados del cuarto trimestre del año fiscal 2025, 27 de octubre de 2025: https://www.businesswire.com/news/home/20251027662955/en/",
+      "confidence": "alta"
+    },
+    {
+      "change": "Consolidación continua del sector de seguridad y entrega de redes mediante adquisiciones de gran escala por parte de proveedores diversificados (por ejemplo, la adquisición de activos de redes de VMware/Citrix por parte de Broadcom), que compiten simultáneamente en múltiples segmentos donde F5 también participa (ADC y seguridad de aplicaciones).",
+      "what_it_means": "La consolidación entre competidores diversificados de mayor escala puede aumentar la presión de precios y la capacidad de estos rivales de ofrecer paquetes integrados (bundling) de productos de red, seguridad y entrega de aplicaciones, lo que podría erosionar la propuesta de valor de productos más especializados como los de F5.",
+      "effect_on_company": "Esta investigación no cuantificó un efecto directo y medido de la consolidación de competidores (como Broadcom) sobre los ingresos o la participación de mercado de F5 en el año fiscal 2025; se trata de una dinámica estructural del sector reconocida de forma general en análisis de la industria, no de un efecto ya confirmado en los resultados financieros reportados de F5.",
+      "is_prediction": true,
+      "source_name": "F5, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001048695), sección de Competencia: https://www.sec.gov/Archives/edgar/data/1048695/000104869525000157/ffiv-20250930.htm",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "El efecto medible del 'Cyber Incident' de octubre de 2025 en la demanda y los ingresos de F5 durante el año fiscal 2026, frente a la guía de crecimiento de 0% a 4% dada por la propia compañía.",
+    "Si el segmento de SaaS y servicios gestionados de F5 retoma el crecimiento en los próximos trimestres, o si la compañía sigue dependiendo desproporcionadamente del crecimiento de sistemas (hardware) para sostener el crecimiento de ingresos totales.",
+    "Cualquier expansión significativa de funcionalidad nativa de entrega y seguridad de aplicaciones por parte de los principales proveedores de nube pública (AWS, Google Cloud, Microsoft Azure) que pueda sustituir directamente a productos de F5 como BIG-IP o NGINX.",
+    "Confirmar si A10 Networks u otros proveedores especializados de ADC son considerados competidores directos por F5 en secciones del Form 10-K no revisadas completamente en esta investigación."
+  ]
+}

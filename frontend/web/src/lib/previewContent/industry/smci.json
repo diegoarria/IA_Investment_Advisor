@@ -1,0 +1,87 @@
+{
+  "ticker": "SMCI",
+  "competitors": [
+    {
+      "segment": "Fabricantes de servidores de marca (OEM) de gran escala para infraestructura de IA",
+      "rivals": ["Dell Technologies", "Hewlett Packard Enterprise (HPE)", "Lenovo"],
+      "note": "Dell, HPE y Lenovo son fabricantes de servidores de marca (OEM) con operaciones corporativas totales mucho más grandes y diversificadas que Supermicro (que depende casi en su totalidad de servidores e infraestructura de centros de datos), lo que les da mayor capacidad de absorber compresión de margen en su segmento de servidores de IA. Según datos de IDC, Dell desplazó a Supermicro del primer lugar en participación de ingresos del mercado de servidores en trimestres recientes de 2025-2026, mientras que Lenovo se ubicó consistentemente en tercer o cuarto lugar. Dell y HPE presentaron nuevos sistemas de IA a escala de rack basados en Nvidia en la conferencia GTC 2026, según análisis de Futurum Group, en un movimiento que ese mismo análisis especula podría beneficiarse de la crisis legal y de gobernanza que ha enfrentado Supermicro.",
+      "source_name": "IDC, 'Worldwide Quarterly Server Tracker' (comunicados de marzo y junio de 2026): https://www.idc.com/?p=115711 ; Futurum Group, 'Will Supermicro's Legal Crisis Shift Server Market Share to New Dell and HPE GPU Platforms?': https://futurumgroup.com/insights/will-supermicros-legal-crisis-shift-server-market-share-to-new-dell-and-hpe-gpu-platforms/",
+      "confidence": "media"
+    },
+    {
+      "segment": "Fabricantes de diseño original (ODMs) para hiperescaladores de nube",
+      "rivals": ["IEIT Systems (Inspur)", "otros ODMs directos no identificados individualmente en esta investigación"],
+      "note": "Los ODMs directos (fabricantes que construyen servidores a medida directamente para hiperescaladores de nube sin marca propia visible al mercado) han sido históricamente un competidor relevante en volumen, aunque su participación de ingresos de mercado se redujo de 64.1% en el primer trimestre de 2025 a 50.2% en el primer trimestre de 2026, conforme fabricantes de marca (OEM) como Dell capturan una proporción creciente de los despliegues de infraestructura de IA, según datos de IDC. IEIT Systems se ubicó en cuarto lugar de participación de mercado en los periodos reportados por IDC en 2025-2026.",
+      "source_name": "IDC, 'Worldwide Quarterly Server Tracker' (comunicados de marzo y junio de 2026): https://www.idc.com/?p=115711",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos de Supermicro impulsado por demanda de infraestructura de IA en el año fiscal 2025",
+        "finding": "Supermicro reportó ingresos netos de aproximadamente 22,000 millones de dólares en el año fiscal 2025 (terminado el 30 de junio de 2025), un incremento de 47% frente a los 15,000 millones de dólares del año fiscal 2024, impulsado principalmente por la demanda de servidores con GPU, soluciones de computación de alto rendimiento (HPC) y sistemas a escala de rack para cargas de trabajo de IA, según el propio Form 10-K del año fiscal 2025 presentado ante la SEC. Para el año fiscal 2026, la compañía guió hacia ingresos netos de al menos 33,000 millones de dólares, lo que implicaría un crecimiento adicional de al menos 50% si se cumple la guía.",
+        "figure_note": "Ingresos netos de aproximadamente 22,000 millones de dólares en el año fiscal 2025 (+47% frente a 15,000 millones de dólares en el año fiscal 2024); guía de al menos 33,000 millones de dólares para el año fiscal 2026.",
+        "source_document_date": "2025-08-05",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Comoditización del mercado de servidores de IA y compresión generalizada de márgenes",
+        "finding": "El mercado de servidores de IA ha mostrado señales de comoditización creciente durante 2025, con fabricantes compitiendo de forma agresiva en precio para ganar contratos de diseño (design wins) de hiperescaladores de nube. El margen bruto GAAP de Supermicro cayó de 13.8% en el año fiscal 2024 a 11.1% en el año fiscal 2025, y cobertura de prensa financiera describe márgenes brutos no-GAAP trimestrales cayendo a un rango de 9%-10% hacia finales de 2025. Al mismo tiempo, el mercado total de servidores (que incluye infraestructura de IA) sigue registrando tasas de crecimiento interanual muy elevadas en participantes de mayor escala como Dell, que creció 244.1% interanual en el primer trimestre del año fiscal 2026 según IDC.",
+        "figure_note": "Margen bruto GAAP de Supermicro de 11.1% en el año fiscal 2025 frente a 13.8% en el año fiscal 2024; crecimiento interanual de ingresos de Dell en el mercado de servidores de 244.1% en el primer trimestre del año fiscal 2026, según IDC.",
+        "source_document_date": "2026-06-15",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Dell Technologies",
+      "evidence": "Según datos de IDC, Dell desplazó a Supermicro del primer lugar en participación de ingresos del mercado total de servidores en el primer trimestre del año fiscal 2026 (reportado en junio de 2026), con 16.5% de participación y un crecimiento interanual de 244.1%, impulsado por récord de pedidos de servidores de IA, frente al 7.6% de participación de Supermicro (con un crecimiento interanual de 128.9% en el mismo periodo). En el trimestre anterior (cuarto trimestre de 2025, reportado en marzo de 2026), ambas compañías estaban más cerca en participación: Dell con 10.0% y Supermicro con 9.3%.",
+      "caveat": "Estas cifras de participación de mercado corresponden al mercado total de servidores (no exclusivamente al segmento de servidores de IA con GPU), por lo que no reflejan con precisión la posición competitiva de ambas compañías únicamente dentro de la infraestructura de IA; Dell es una compañía de tecnología mucho más grande y diversificada que Supermicro en conjunto, lo que no se refleja en esta comparación de un solo segmento de negocio.",
+      "source_name": "IDC, 'Worldwide Quarterly Server Tracker', comunicado de junio de 2026: https://www.idc.com/?p=115711",
+      "confidence": "alta"
+    },
+    {
+      "rival": "Hewlett Packard Enterprise (HPE)",
+      "evidence": "HPE se ubicó en quinto lugar de participación de ingresos del mercado de servidores en los periodos reportados por IDC en 2025-2026 (3.0%-3.1% de participación), muy por debajo de Dell y Supermicro, pero con un crecimiento interanual de 17.2% en el primer trimestre del año fiscal 2026. HPE presentó nuevos sistemas de IA a escala de rack basados en Nvidia en la conferencia GTC 2026, lo que un análisis de Futurum Group interpreta como un intento de capturar participación de mercado frente a Supermicro, especialmente en un contexto en que esta última enfrenta una investigación del Departamento de Justicia.",
+      "caveat": "La tesis de que HPE (o Dell) ganarán participación de mercado de forma relevante frente a Supermicro como resultado directo de la crisis legal de esta última es una proyección de un analista externo (Futurum Group), no un hecho ya medido en los datos de participación de mercado de IDC disponibles al momento de esta investigación.",
+      "source_name": "Futurum Group, 'Will Supermicro's Legal Crisis Shift Server Market Share to New Dell and HPE GPU Platforms?' (marzo de 2026): https://futurumgroup.com/insights/will-supermicros-legal-crisis-shift-server-market-share-to-new-dell-and-hpe-gpu-platforms/ ; IDC, 'Worldwide Quarterly Server Tracker', comunicado de marzo de 2026: https://www.idc.com/?p=110729",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El mercado de servidores de IA se está comoditizando, con una intensa competencia de precios entre fabricantes para ganar contratos de diseño (design wins) de hiperescaladores de nube, lo que ha comprimido los márgenes brutos de los integradores de servidores de forma generalizada.",
+      "what_it_means": "Los fabricantes de servidores de IA, incluyendo Supermicro, han tenido que elegir entre defender márgenes o defender participación de mercado, y la cobertura de prensa financiera de 2025 sugiere que la mayoría ha optado por priorizar volumen y participación sobre rentabilidad en el corto plazo, apostando a que la escala de manufactura y las inversiones en infraestructura propia generarán eficiencias de costo en el mediano plazo.",
+      "effect_on_company": "El margen bruto GAAP de Supermicro cayó de 13.8% en el año fiscal 2024 a 11.1% en el año fiscal 2025, con cobertura de prensa reportando márgenes brutos no-GAAP trimestrales en un rango de 9%-10% hacia finales de 2025; la administración de la compañía ha señalado inversión en capacidad de manufactura en Estados Unidos y en refrigeración líquida directa (DLC) como palancas para revertir esta tendencia en el mediano plazo.",
+      "is_prediction": false,
+      "source_name": "Super Micro Computer, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC: https://www.sec.gov/Archives/edgar/data/1375365/000137536525000027/smci-20250630.htm ; SiliconANGLE, cobertura de resultados de 2025",
+      "confidence": "alta"
+    },
+    {
+      "change": "Los fabricantes de servidores de marca (OEM), como Dell y HPE, están capturando una proporción creciente de los despliegues de infraestructura de IA frente a los fabricantes de diseño original (ODMs) directos, cuya participación de ingresos de mercado se redujo de 64.1% en el primer trimestre de 2025 a 50.2% en el primer trimestre de 2026, según datos de IDC.",
+      "what_it_means": "Esto sugiere que los clientes de infraestructura de IA (incluyendo hiperescaladores y neoclouds) están valorando cada vez más las soluciones integradas de marca y servicio de soporte de largo plazo frente a configuraciones puramente a medida de ODMs, lo que podría favorecer a competidores con mayor reconocimiento de marca corporativa y redes de soporte global más amplias que Supermicro.",
+      "effect_on_company": "Supermicro, aunque no es técnicamente un ODM puro (opera bajo su propia marca), compite en un espacio donde la diferenciación frente a OEMs de mayor escala como Dell y HPE se ha vuelto más difícil; su participación de mercado se redujo de 9.3% en el cuarto trimestre de 2025 a 7.6% en el primer trimestre del año fiscal 2026, aunque en términos absolutos sus ingresos siguieron creciendo de forma acelerada (+128.9% interanual en el mismo periodo).",
+      "is_prediction": false,
+      "source_name": "IDC, 'Worldwide Quarterly Server Tracker' (comunicados de marzo y junio de 2026): https://www.idc.com/?p=115711",
+      "confidence": "media"
+    },
+    {
+      "change": "La crisis de gobernanza y controles contables de Supermicro en 2024 (renuncia de su auditor Ernst & Young, retraso en la presentación de reportes, advertencia de Nasdaq sobre riesgo de deslistado) fue resuelta en cuanto a la presentación de todos los reportes atrasados dentro del plazo otorgado y en cuanto a la ausencia de hallazgos de fraude por parte de un comité especial independiente, pero la compañía enfrenta ahora una investigación separada en curso del Departamento de Justicia sobre posibles ventas de productos controlados para exportación a partes restringidas.",
+      "what_it_means": "El sector de infraestructura de IA, que depende en gran medida de la confianza de clientes corporativos y gubernamentales de largo plazo (contratos plurianuales, cadenas de suministro sensibles a controles de exportación), es particularmente sensible a riesgos de reputación y cumplimiento regulatorio; competidores como Dell y HPE no enfrentan actualmente investigaciones similares conocidas por esta investigación.",
+      "effect_on_company": "Un análisis externo (Futurum Group) especula que esta crisis legal podría facilitar que Dell y HPE ganen participación de mercado frente a Supermicro, aunque esto no está confirmado como un efecto ya medido en los datos de participación de mercado de IDC disponibles al momento de esta investigación; Supermicro continúa creciendo sus ingresos de forma acelerada pese a estos procesos no resueltos por completo.",
+      "is_prediction": true,
+      "source_name": "Futurum Group, 'Will Supermicro's Legal Crisis Shift Server Market Share to New Dell and HPE GPU Platforms?' (marzo de 2026): https://futurumgroup.com/insights/will-supermicros-legal-crisis-shift-server-market-share-to-new-dell-and-hpe-gpu-platforms/ ; Supermicro, comunicado sobre la acusación formal sustitutiva del DOJ (diciembre de 2026): https://www.morningstar.com/news/business-wire/20261208912724/supermicro-issues-statement-on-us-department-of-justice-superseding-indictment",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "La evolución de la participación de ingresos de Supermicro frente a Dell, HPE, Lenovo e IEIT Systems en cada reporte trimestral de IDC, para confirmar si la tendencia de pérdida de participación observada entre el cuarto trimestre de 2025 y el primer trimestre del año fiscal 2026 se mantiene o se revierte.",
+    "El resultado final de la investigación del Departamento de Justicia sobre posibles ventas a partes restringidas, y si esto afecta de forma medible la disposición de hiperescaladores o clientes gubernamentales a firmar nuevos contratos con Supermicro.",
+    "Si las inversiones de Supermicro en capacidad de manufactura propia en Estados Unidos y en refrigeración líquida directa (DLC) logran revertir la tendencia de compresión de margen bruto observada entre los años fiscales 2023 y 2025.",
+    "Cualquier cambio en la hoja de ruta de GPUs de Nvidia (por ejemplo, la sucesora de la plataforma Blackwell) que pudiera alterar de forma significativa la demanda o los plazos de entrega de los sistemas de Supermicro y de sus competidores."
+  ]
+}

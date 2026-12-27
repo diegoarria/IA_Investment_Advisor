@@ -66,6 +66,17 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   // None of these 9 are in radarConfirmedPublishedTickers.ts yet.
   "ADI": { officialName: "Analog Devices", aliases: [] },
   "ADP": { officialName: "Automatic Data Processing, Inc.", aliases: [] },
+  // Nuvos Radar 200 -> 300 expansion, Lote 1 Tecnología, 2026-12-26 (21
+  // tickers: ADSK, APP, CDW, DBX, DELL, DOCU, DT, DUOL, FFIV, GRMN, MSI,
+  // PINS, PTC, RDDT, ROKU, SNAP, SMCI, TTD, WDAY, ZBRA, ZETA). officialName
+  // taken directly from backend's own UNIVERSE (screener.py) — all 21 are
+  // present there, so no SEC EDGAR fallback was needed. aliases are empty
+  // for all 21 except SMCI, whose "Super Micro" alias is confirmed in
+  // backend's company_names.py (same "no inventar alias" policy as the
+  // rest of this catalog). WDAY and APP's editorial dossiers (6 files:
+  // main+leadership+industry each) received explicit human review before
+  // this integration step, per Diego's own instruction.
+  "ADSK": { officialName: "Autodesk", aliases: [] },
   "AEP": { officialName: "American Electric Power", aliases: [] },
   "AES": { officialName: "AES Corporation", aliases: [] },
   "ALB": { officialName: "Albemarle Corporation", aliases: [] },
@@ -89,6 +100,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   // None of these 7 are in radarConfirmedPublishedTickers.ts yet.
   "APD": { officialName: "Air Products", aliases: [] },
   "APO": { officialName: "Apollo Global Management", aliases: [] },
+  "APP": { officialName: "AppLovin", aliases: [] },
   "ASML": { officialName: "ASML Holding N.V.", aliases: [] },
   "ATO": { officialName: "Atmos Energy", aliases: [] },
   "AVGO": { officialName: "Broadcom", aliases: [] },
@@ -119,6 +131,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "CBRE": { officialName: "CBRE Group", aliases: [] },
   "CCJ": { officialName: "Cameco Corporation", aliases: [] },
   "CDNS": { officialName: "Cadence Design Systems", aliases: [] },
+  "CDW": { officialName: "CDW Corporation", aliases: [] },
   "CEG": { officialName: "Constellation Energy", aliases: [] },
   "CI": { officialName: "Cigna", aliases: [] },
   "CL": { officialName: "Colgate-Palmolive Company", aliases: [] },
@@ -138,18 +151,24 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "CVX": { officialName: "Chevron Corporation", aliases: ["Chevron"] },
   "D": { officialName: "Dominion Energy", aliases: [] },
   "DAL": { officialName: "Delta Air Lines", aliases: [] },
+  "DBX": { officialName: "Dropbox Inc", aliases: [] },
   "DE": { officialName: "Deere & Company", aliases: [] },
+  "DELL": { officialName: "Dell Technologies", aliases: [] },
   "DEO": { officialName: "Diageo plc", aliases: [] },
   "DIS": { officialName: "Walt Disney Company (The)", aliases: ["Disney"] },
+  "DOCU": { officialName: "DocuSign Inc", aliases: [] },
   "DOW": { officialName: "Dow Inc.", aliases: [] },
   "DRI": { officialName: "Darden Restaurants", aliases: [] },
+  "DT": { officialName: "Dynatrace Inc", aliases: [] },
   "DUK": { officialName: "Duke Energy", aliases: [] },
+  "DUOL": { officialName: "Duolingo", aliases: [] },
   "DVA": { officialName: "DaVita", aliases: [] },
   "EBAY": { officialName: "eBay Inc.", aliases: [] },
   "ENB": { officialName: "Enbridge Inc.", aliases: [] },
   "EQIX": { officialName: "Equinix", aliases: [] },
   "ETN": { officialName: "Eaton Corporation", aliases: [] },
   "FCX": { officialName: "Freeport-McMoRan", aliases: [] },
+  "FFIV": { officialName: "F5, Inc.", aliases: [] },
   "FISV": { officialName: "Fiserv", aliases: [] },
   // Lote 7 Media, Entertainment & Consumer, Fase 2A, 2026-12-25
   // (SPOT, OMC, FOXA, TTWO, PM): all 5 present in screener.py's
@@ -175,6 +194,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   // duplicated analysis) — this catalog entry only affects search/alias
   // resolution, not content or market data.
   "GOOG": { officialName: "Alphabet Inc. (Class C)", aliases: ["Alphabet", "Google"] },
+  "GRMN": { officialName: "Garmin", aliases: [] },
   "GS": { officialName: "Goldman Sachs", aliases: [] },
   "HCA": { officialName: "HCA Healthcare", aliases: [] },
   "HD": { officialName: "Home Depot (The)", aliases: ["Home Depot"] },
@@ -220,6 +240,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "MS": { officialName: "Morgan Stanley", aliases: [] },
   "MSCI": { officialName: "MSCI Inc.", aliases: [] },
   "MSFT": { officialName: "Microsoft", aliases: [] },
+  "MSI": { officialName: "Motorola Solutions", aliases: [] },
   "MU": { officialName: "Micron Technology", aliases: [] },
   "NEE": { officialName: "NextEra Energy", aliases: [] },
   "NFLX": { officialName: "Netflix", aliases: [] },
@@ -243,17 +264,21 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "PFE": { officialName: "Pfizer", aliases: [] },
   "PG": { officialName: "The Procter & Gamble Company", aliases: [] },
   "PGR": { officialName: "Progressive Corporation", aliases: [] },
+  "PINS": { officialName: "Pinterest", aliases: [] },
   "PNC": { officialName: "The PNC Financial Services Group, Inc.", aliases: [] },
   "PM": { officialName: "Philip Morris International", aliases: [] },
   "PLD": { officialName: "Prologis", aliases: [] },
   "PLTR": { officialName: "Palantir Technologies", aliases: ["Palantir"] },
   "PPG": { officialName: "PPG Industries, Inc.", aliases: [] },
+  "PTC": { officialName: "PTC Inc.", aliases: [] },
   "PWR": { officialName: "Quanta Services", aliases: [] },
   "QCOM": { officialName: "Qualcomm", aliases: [] },
   "RCL": { officialName: "Royal Caribbean Group", aliases: [] },
+  "RDDT": { officialName: "Reddit", aliases: [] },
   "REGN": { officialName: "Regeneron Pharmaceuticals", aliases: [] },
   "RNR": { officialName: "Renaissancere Holdings Ltd", aliases: [] },
   "ROK": { officialName: "Rockwell Automation", aliases: [] },
+  "ROKU": { officialName: "Roku Inc", aliases: [] },
   "ROST": { officialName: "Ross Stores", aliases: [] },
   "RTX": { officialName: "RTX Corporation", aliases: [] },
   "SBUX": { officialName: "Starbucks Corporation", aliases: [] },
@@ -261,6 +286,8 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "SCHW": { officialName: "Charles Schwab Corporation", aliases: [] },
   "SHW": { officialName: "The Sherwin-Williams Company", aliases: [] },
   "SLB": { officialName: "Schlumberger", aliases: [] },
+  "SMCI": { officialName: "Supermicro", aliases: ["Super Micro"] },
+  "SNAP": { officialName: "Snap", aliases: [] },
   "SNDK": { officialName: "Sandisk", aliases: [] },
   "SNPS": { officialName: "Synopsys", aliases: [] },
   "SO": { officialName: "Southern Company", aliases: [] },
@@ -277,6 +304,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "TMUS": { officialName: "T-Mobile US", aliases: [] },
   "TSLA": { officialName: "Tesla, Inc.", aliases: ["Tesla"] },
   "TSM": { officialName: "TSMC", aliases: [] },
+  "TTD": { officialName: "Trade Desk (The)", aliases: [] },
   "TTWO": { officialName: "Take-Two Interactive", aliases: [] },
   "TXN": { officialName: "Texas Instruments", aliases: [] },
   "UBER": { officialName: "Uber", aliases: [] },
@@ -290,6 +318,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "VRTX": { officialName: "Vertex Pharmaceuticals", aliases: [] },
   "VST": { officialName: "Vistra Corp.", aliases: [] },
   "VZ": { officialName: "Verizon", aliases: [] },
+  "WDAY": { officialName: "Workday, Inc.", aliases: [] },
   "WFC": { officialName: "Wells Fargo", aliases: [] },
   "WM": { officialName: "Waste Management", aliases: [] },
   "WMB": { officialName: "Williams Companies", aliases: [] },
@@ -297,6 +326,8 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "WY": { officialName: "Weyerhaeuser", aliases: [] },
   "XOM": { officialName: "ExxonMobil", aliases: [] },
   "YUM": { officialName: "Yum! Brands", aliases: [] },
+  "ZBRA": { officialName: "Zebra Technologies", aliases: [] },
+  "ZETA": { officialName: "Zeta Global Holdings Corp", aliases: [] },
 };
 
 // Dev-time guard against the two catalogs drifting apart (Diego: "no

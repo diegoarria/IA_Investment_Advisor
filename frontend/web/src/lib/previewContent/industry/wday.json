@@ -1,0 +1,101 @@
+{
+  "ticker": "WDAY",
+  "competitors": [
+    {
+      "segment": "Gestión de capital humano y financiera empresarial (grandes proveedores legados)",
+      "rivals": ["Oracle", "SAP"],
+      "note": "El propio Form 10-K del año fiscal 2026 de Workday identifica a Oracle y SAP como sus principales competidores en gestión financiera y de capital humano, describiéndolos como proveedores bien establecidos con relaciones de largo plazo con clientes y socios, capaces de ofrecer aplicaciones financieras y de HCM agrupadas (bundled). Estimaciones de terceros (6sense) sugieren que Workday lidera en participación de instalación de HCM (aproximadamente 22.8%, frente a 10.9% de SAP HCM y 10.9% de Oracle PeopleSoft), pero sigue siendo el retador en gestión financiera (ERP) frente a la base instalada mucho mayor de ambos competidores; estas cifras son estimaciones modeladas de un proveedor de datos de terceros, no cifras auditadas, y no se verificaron de forma independiente en esta investigación.",
+      "source_name": "Workday, Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0001327811), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1327811/000132781126000014/wday-20260131.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Plataformas de flujo de trabajo empresarial y experiencia del empleado",
+      "rivals": ["ServiceNow", "Microsoft"],
+      "note": "El 10-K de Workday nombra a ServiceNow y Microsoft dentro de un grupo más amplio de competidores adicionales (junto con ADP, Coupa, Dayforce, Anaplan y UKG, entre otros). ServiceNow ha expandido sus capacidades de flujo de trabajo hacia funciones adyacentes de recursos humanos y gestión de servicios de TI que se solapan parcialmente con la oferta de Workday, mientras que Microsoft compite principalmente a través de Dynamics 365. No se verificó en esta investigación una cifra de participación de mercado específica para ServiceNow o Microsoft frente a Workday en los segmentos directamente comparables.",
+      "source_name": "Workday, Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0001327811), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1327811/000132781126000014/wday-20260131.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Nómina y gestión de la fuerza laboral",
+      "rivals": ["ADP", "UKG", "Dayforce"],
+      "note": "ADP, UKG y Dayforce (anteriormente Ceridian) son competidores nombrados explícitamente en el 10-K de Workday en el segmento de nómina y gestión de la fuerza laboral, un área donde estos proveedores especializados tienen una presencia histórica más profunda que Workday en ciertos mercados, particularmente en nómina de Estados Unidos. No se verificó en esta investigación una comparación cuantitativa de participación de mercado entre estos proveedores y Workday en nómina específicamente.",
+      "source_name": "Workday, Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0001327811), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1327811/000132781126000014/wday-20260131.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Modelos de lenguaje de gran escala y agentes de IA genéricos",
+      "rivals": ["OpenAI", "Anthropic", "Google", "Microsoft Copilot"],
+      "note": "El propio 10-K de Workday reconoce a los modelos de lenguaje de gran escala de propósito general y a los agentes de IA genéricos como una categoría de competencia nueva y creciente, distinta de los proveedores tradicionales de software empresarial, que podría reducir la necesidad de aplicaciones especializadas si estas herramientas logran replicar flujos de trabajo de RR.HH. y finanzas. De forma notable, en noviembre de 2026 Workday anunció una asociación con Anthropic, lo que sugiere que la compañía trata a algunos de estos actores como socios de plataforma además de competidores potenciales.",
+      "source_name": "Workday, Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0001327811), sección de Factores de Riesgo; comunicado de resultados del tercer trimestre del año fiscal 2027, 24 de noviembre de 2026",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos y respaldo de suscripción en el año fiscal 2026",
+        "finding": "Workday reportó ingresos totales de 9,552 millones de dólares en el año fiscal 2026 (+13.1% interanual) e ingresos por suscripción de 8,833 millones de dólares (+14.5% interanual). El respaldo de ingresos por suscripción (subscription revenue backlog) total alcanzó 28,101 millones de dólares (+12.2% interanual), y el respaldo a 12 meses fue de 8,833 millones de dólares (+15.8% interanual), según el comunicado de resultados del cuarto trimestre y año completo del año fiscal 2026.",
+        "figure_note": "Ingresos totales de 9,552 millones de dólares (+13.1%); ingresos por suscripción de 8,833 millones de dólares (+14.5%); respaldo total de suscripción de 28,101 millones de dólares (+12.2%).",
+        "source_document_date": "2026-02-24",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Guía de ingresos por debajo de expectativas y posterior recuperación",
+        "finding": "Para el año fiscal 2027, Workday inicialmente guio ingresos por suscripción de 9,925 a 9,950 millones de dólares (crecimiento de 12% a 13%), una cifra por debajo de la expectativa de analistas de aproximadamente 10,000 millones de dólares, atribuida por la compañía a un cierre más lento de contratos empresariales grandes en gobierno, educación superior, salud y partes del mercado comercial. Hacia el tercer trimestre del año fiscal 2027 (reportado el 24 de noviembre de 2026), la compañía elevó su guía de ingresos por suscripción de año completo a aproximadamente 9,958 millones de dólares y su guía de margen operativo no-GAAP a 31.5%, sugiriendo una mejora frente a la cautela inicial.",
+        "figure_note": "Guía inicial de ingresos por suscripción para el año fiscal 2027 de 9,925-9,950 millones de dólares, elevada a aproximadamente 9,958 millones de dólares hacia el tercer trimestre; guía de margen operativo no-GAAP elevada de aproximadamente 30.0% a 31.5%.",
+        "source_document_date": "2026-11-24",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Oracle",
+      "evidence": "Oracle compite con Workday tanto en gestión financiera (ERP, incluyendo NetSuite para empresas medianas) como en gestión de capital humano (Oracle HCM, heredera de PeopleSoft), con una base instalada de clientes considerablemente mayor en ERP que la de Workday. Estimaciones de terceros (6sense) ubican la participación de instalación de Oracle PeopleSoft en HCM en aproximadamente 10.9%, frente a aproximadamente 22.8% de Workday en ese mismo segmento, aunque estas cifras son modeladas y no auditadas.",
+      "caveat": "Esta comparación de participación de instalación no es equivalente a participación de ingresos ni a tasas de ganancia (win rates) en nuevos contratos, y no se verificó de forma independiente contra una fuente primaria en esta investigación.",
+      "source_name": "6sense, 'Workday Market Share' (estimaciones de terceros, consultado diciembre de 2026): https://6sense.com/tech/human-capital-management/workday-market-share",
+      "confidence": "baja"
+    },
+    {
+      "rival": "SAP",
+      "evidence": "SAP SuccessFactors compite directamente con Workday en HCM y SAP mantiene una base instalada considerablemente mayor en gestión financiera (ERP) a nivel global, particularmente entre grandes corporaciones multinacionales con sistemas SAP heredados. Un estudio de compradores de Futurum Research de agosto de 2025 encontró que SAP SuccessFactors (25.5% de menciones) fue el segundo proveedor de software de recursos humanos más citado, detrás de Workday (27.9%) y por encima de Oracle HCM (23.3%).",
+      "caveat": "El estudio de Futurum mide consideración y menciones de compradores encuestados, no participación de mercado real medida por ingresos ni tasas de conversión a contrato cerrado.",
+      "source_name": "Futurum Research, estudio de compradores de software de recursos humanos, agosto de 2025: https://futurumgroup.com/press-release/workday-sap-successfactors-oracle-hcm-dominate-hr-employee-experience-market",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La migración acelerada de la industria de software empresarial de HCM y finanzas hacia agentes de inteligencia artificial integrados en los flujos de trabajo (IA 'agéntica'), con Workday lanzando y expandiendo su plataforma Illuminate desde 2025, respaldada por una serie de adquisiciones (HiredScore, Evisort, Sana, Pipedream) y una asociación anunciada con Anthropic en noviembre de 2026.",
+      "what_it_means": "Los proveedores de software empresarial de HCM y finanzas están reposicionando sus plataformas no solo como sistemas de registro de datos, sino como entornos donde agentes de IA ejecutan tareas de forma autónoma o semiautónoma (por ejemplo, procesamiento de nómina, conciliación financiera, selección de candidatos), lo que podría cambiar la propuesta de valor del software empresarial de 'herramienta que usan los empleados' a 'fuerza de trabajo digital que opera dentro de reglas definidas por la empresa'.",
+      "effect_on_company": "Workday reportó que sus productos de IA generaron cerca de 150 millones de dólares en nuevo valor anual de contrato (ACV) en el tercer trimestre del año fiscal 2027, más del triple que el mismo periodo del año anterior, con más de 2,200 clientes núcleo que ya habían comprado al menos un producto de IA; sin embargo, firmas de analistas como Forrester han advertido sobre la necesidad de que los clientes empresariales establezcan prácticas rigurosas de gestión de costos (FinOps) para controlar el gasto potencialmente volátil de ejecutar agentes de IA a escala.",
+      "is_prediction": false,
+      "source_name": "Workday, Inc. - comunicado de resultados del tercer trimestre del año fiscal 2027, 24 de noviembre de 2026; Forrester, 'Workday Rising 2025: A CIO's Reality Check On The Vendor's Heavy Bets On AI': https://www.forrester.com/blogs/workday-rising-2025-a-cios-reality-check-on-the-vendors-heavy-bets-on-ai",
+      "confidence": "media"
+    },
+    {
+      "change": "Desaceleración en el cierre de contratos empresariales grandes y nuevos reportada por Workday en su llamada de resultados del cuarto trimestre del año fiscal 2026 (febrero de 2026), concentrada en los sectores de gobierno, educación superior, salud y partes del mercado comercial, en un contexto macroeconómico de tasas de interés más altas y ciclos de decisión de tecnología más cautelosos entre grandes organizaciones, según cobertura de Reuters citada en análisis de mercado.",
+      "what_it_means": "Si esta desaceleración refleja una tendencia sectorial más amplia (no exclusiva de Workday) hacia ciclos de venta más largos para software empresarial de alto valor, podría afectar de forma similar a competidores como Oracle, SAP y ServiceNow en sus propios segmentos de grandes contratos, aunque esta investigación no verificó cifras comparables de desaceleración de ventas para estos competidores en el mismo periodo.",
+      "effect_on_company": "La guía inicial de ingresos por suscripción de Workday para el año fiscal 2027 (9,925-9,950 millones de dólares) quedó por debajo de la expectativa de analistas de aproximadamente 10,000 millones de dólares, y la guía de margen operativo no-GAAP (aproximadamente 30.0%) también quedó por debajo del consenso de analistas (31.2%), lo que contribuyó a una caída en el precio de la acción tras el reporte de febrero de 2026; hacia el tercer trimestre del año fiscal 2027, la compañía había elevado ambas guías, sugiriendo una recuperación parcial.",
+      "is_prediction": false,
+      "source_name": "Invezz, 'Workday stock tumbles on cautious forecast as AI anxiety deepens' (25 de febrero de 2026): https://invezz.com/news/2026/02/25/workday-stock-tumbles-on-cautious-forecast-as-ai-anxiety-deepens/ ; comunicado de resultados del cuarto trimestre y año completo del año fiscal 2026 y del tercer trimestre del año fiscal 2027 de Workday",
+      "confidence": "media"
+    },
+    {
+      "change": "Consolidación de inestabilidad de liderazgo ejecutivo en el sector de software empresarial de gran capitalización, ejemplificada por el regreso de Aneel Bhusri como CEO de Workday el 9 de febrero de 2026, apenas dos años después de haber cedido el cargo a Carl Eschenbach.",
+      "what_it_means": "Forrester describió este movimiento como una señal de 'consolidación estratégica' más que un cambio radical de dirección, sugiriendo que el regreso de un cofundador a un cargo ejecutivo activo -en lugar de simplemente supervisar desde la presidencia de la junta- puede ser una respuesta de gobierno corporativo a presión de inversionistas durante periodos de transición estratégica (en este caso, hacia la IA agéntica) combinados con desempeño bursátil débil.",
+      "effect_on_company": "No se cuantificó en esta investigación el efecto directo de este cambio de liderazgo en los resultados financieros de Workday más allá de la coincidencia temporal con la guía de ingresos cautelosa de febrero de 2026 y su posterior elevación hacia noviembre de 2026; esta es, en parte, una interpretación de un analista externo (Forrester), no un hecho financiero medido de forma independiente.",
+      "is_prediction": true,
+      "source_name": "Forrester, 'Hello Again! Bhusri Is Back Behind The Workday Wheel': https://www.forrester.com/blogs/hello-again-bhusri-is-back-behind-the-workday-wheel",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "Si la guía elevada de ingresos por suscripción y margen operativo no-GAAP de Workday para el año fiscal 2027 (reportada en noviembre de 2026) se sostiene en los trimestres restantes bajo el liderazgo de Aneel Bhusri, confirmando una recuperación del ritmo de cierre de contratos empresariales grandes.",
+      "La evolución de la adopción de productos de IA de Workday (ACV generado por Illuminate, número de clientes núcleo con al menos un producto de IA) frente al avance de agentes de IA genéricos de terceros (OpenAI, Anthropic, Google, Microsoft) que podrían competir directamente con flujos de trabajo de HCM y finanzas.",
+    "Cualquier estudio de participación de mercado o de tasas de ganancia (win rates) de Workday frente a Oracle, SAP y ServiceNow basado en datos verificables (ingresos reportados, cifras de contratos cerrados) en lugar de encuestas de consideración de compradores.",
+    "El nivel de apalancamiento de Workday tras la emisión de bonos senior de 2,500 millones de dólares de octubre de 2026 y el ritmo de recompras de acciones bajo la autorización de 4,000 millones de dólares de agosto de 2026."
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "ticker": "PINS",
+  "competitors": [
+    {
+      "segment": "Redes sociales y descubrimiento basado en feed",
+      "rivals": ["Meta (Instagram, Facebook)", "Snap", "Reddit", "X"],
+      "note": "Meta, a través de Instagram, es el competidor más directo de Pinterest por presupuesto publicitario y atención del usuario en el segmento de contenido visual, con una base de usuarios y un conjunto de datos de segmentación publicitaria considerablemente más grandes, según el propio Form 10-K de Pinterest, que nombra explícitamente a Meta, Snap, Reddit y X como competidores. A diferencia de Instagram o Facebook, que se organizan alrededor de un feed social de personas conocidas, Pinterest se posiciona como herramienta de planificación de proyectos futuros, un matiz de posicionamiento que no elimina la competencia directa por presupuesto publicitario.",
+      "source_name": "Pinterest, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001506293), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1506293/000150629326000021/pins-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Video de formato corto",
+      "rivals": ["TikTok"],
+      "note": "TikTok compite por el tiempo de atención del usuario con contenido de video de entretenimiento de formato corto, un formato distinto al de imágenes estáticas y 'Pins' guardables de Pinterest, pero que compite por el mismo presupuesto general de publicidad de marcas orientadas a consumidores jóvenes (la base de usuarios de Pinterest es más de 50% Generación Z, según su propio 10-K). El Form 10-K de Pinterest nombra explícitamente a TikTok como competidor.",
+      "source_name": "Pinterest, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001506293), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1506293/000150629326000021/pins-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Búsqueda y compras con inteligencia artificial generativa",
+      "rivals": ["Google (AI Mode / Google Shopping)", "Amazon (asistente Rufus)", "OpenAI"],
+      "note": "Google, Amazon y OpenAI representan un tipo de competencia distinto al de las redes sociales tradicionales: cada uno controla un punto de entrada de búsqueda o compra con escala mucho mayor que Pinterest, y ha incorporado capacidades de IA generativa (el modo de compras con IA de Google, el asistente Rufus de Amazon, capacidades de compras de OpenAI) que podrían capturar directamente el caso de uso de 'descubrir qué comprar sin saber exactamente qué buscar' que Pinterest también atiende. El Form 10-K de Pinterest nombra explícitamente a Google, Amazon y OpenAI como competidores.",
+      "source_name": "Pinterest, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001506293), sección de Factores de Riesgo; The Next Web, análisis de amenazas de IA a Pinterest (2026): https://thenextweb.com/news/pinterest-billion-revenue-visual-search-advertising",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos y usuarios activos mensuales en el año fiscal 2025",
+        "finding": "Pinterest reportó ingresos totales de 4,221.8 millones de dólares en el año fiscal 2025 (+16% frente a 3,646.2 millones de dólares en 2024, +15% a tipo de cambio constante) y 619 millones de usuarios activos mensuales globales al cierre de 2025 (+12% interanual), con el crecimiento de ingresos desproporcionadamente impulsado por mercados internacionales: Europa creció 31% a 775.0 millones de dólares y el resto del mundo creció 62% a 273.6 millones de dólares, frente a un crecimiento de 10% en Estados Unidos y Canadá (3,173.1 millones de dólares), según el Form 10-K del año fiscal 2025 de Pinterest.",
+        "figure_note": "Ingresos totales de 4,221.8 millones de dólares (+16%); 619 millones de MAU globales (+12%); crecimiento de ingresos de 10% (EE. UU./Canadá), 31% (Europa) y 62% (resto del mundo).",
+        "source_document_date": "2026-02-12",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Brecha de monetización internacional (ARPU) pese al crecimiento de usuarios",
+        "finding": "A pesar de que el crecimiento de usuarios e ingresos de Pinterest proviene en mayor proporción de mercados internacionales, el ingreso promedio por usuario (ARPU) sigue siendo muy desigual: 30.84 dólares en Estados Unidos y Canadá frente a 5.12 dólares en Europa y apenas 0.83 dólares en el resto del mundo durante el año fiscal 2025, lo que implica que la expansión internacional de Pinterest, aunque crece más rápido porcentualmente, genera mucho menos ingreso por usuario que su mercado histórico principal.",
+        "figure_note": "ARPU de 30.84 dólares (EE. UU./Canadá), 5.12 dólares (Europa) y 0.83 dólares (resto del mundo) en el año fiscal 2025.",
+        "source_document_date": "2026-02-12",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Meta (Instagram)",
+      "evidence": "Instagram y Facebook compiten directamente con Pinterest por presupuesto de publicidad digital de marcas de moda, hogar y belleza, con una base de usuarios y capacidades de segmentación publicitaria considerablemente más grandes que las de Pinterest, según el propio Form 10-K de Pinterest, que reconoce explícitamente que varios competidores cuentan con mayores recursos y bases de usuarios más amplias.",
+      "caveat": "No se verificó en esta investigación una cifra comparativa de participación de mercado publicitario digital entre Pinterest y Meta; el 10-K de Pinterest no cuantifica la brecha de escala más allá de la afirmación cualitativa.",
+      "source_name": "Pinterest, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001506293), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1506293/000150629326000021/pins-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "rival": "Google (AI Mode / búsqueda con IA)",
+      "evidence": "Google representa un riesgo competitivo de naturaleza distinta a las redes sociales tradicionales: al controlar el principal punto de entrada de búsqueda para muchos usuarios, sus capacidades de compras con IA (AI Mode) podrían permitir completar el descubrimiento y la decisión de compra dentro de la propia interfaz de Google, reduciendo la necesidad de visitar Pinterest. Este riesgo está reconocido de forma cualitativa por el propio Pinterest como parte de su factor de riesgo de IA generativa en el Form 10-K, y análisis de prensa especializada (The Next Web) lo identifica como una de las principales amenazas de IA a la estrategia de Pinterest.",
+      "caveat": "No se verificó en esta investigación una cifra cuantitativa del efecto real de las funciones de IA de Google en el tráfico o los ingresos de Pinterest hasta la fecha; se trata de un riesgo prospectivo, no de un efecto ya medido y reportado en resultados financieros.",
+      "source_name": "Pinterest, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001506293), sección de Factores de Riesgo; The Next Web (2026): https://thenextweb.com/news/pinterest-billion-revenue-visual-search-advertising",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El avance de asistentes de compra basados en inteligencia artificial generativa de plataformas mucho más grandes que Pinterest -el modo de compras con IA de Google, el asistente Rufus de Amazon y las capacidades de compras de OpenAI- hacia capacidades de descubrimiento de producto a partir de intención visual o vaga, el caso de uso central que Pinterest también atiende.",
+      "what_it_means": "Si estos asistentes de IA de plataformas con muchos más recursos capturan una parte relevante del comportamiento de 'descubrir qué comprar sin saber exactamente qué buscar', podrían desintermediar a plataformas de descubrimiento visual más pequeñas como Pinterest, capturando el valor publicitario y de intención de compra que hoy fluye hacia Pinterest.",
+      "effect_on_company": "Pinterest respondió lanzando su propio asistente de compras ('Pinterest Assistant') y un nuevo formato publicitario ('Visual Search Ads', septiembre de 2026); no se cuantificó en esta investigación el efecto medible de la competencia de IA de terceros en los resultados financieros de Pinterest reportados hasta el año fiscal 2025.",
+      "is_prediction": true,
+      "source_name": "The Next Web, análisis sobre amenazas de IA a la estrategia de Pinterest (2026): https://thenextweb.com/news/pinterest-billion-revenue-visual-search-advertising ; Pinterest, Inc. - Form 10-K año fiscal 2025 (SEC EDGAR)",
+      "confidence": "media"
+    },
+    {
+      "change": "Pinterest anunció en enero de 2026 una reestructuración que recortaría hasta 15% de su fuerza laboral, reasignando recursos hacia roles de inteligencia artificial y acelerando su transformación de ventas y productos de IA generativa.",
+      "what_it_means": "Varias compañías de tecnología y medios digitales han reestructurado personal en 2025-2026 citando la reasignación de recursos hacia inteligencia artificial, lo que refleja una tendencia sectorial más amplia de reducir plantillas en funciones tradicionales para financiar inversión en infraestructura y productos de IA.",
+      "effect_on_company": "Pinterest reportó cargos de reestructuración de entre 35 y 45 millones de dólares y una caída del precio de la acción de más de 8% tras el anuncio, según cobertura de prensa (Fast Company); la compañía espera completar la reestructuración hacia el 30 de septiembre de 2026.",
+      "is_prediction": false,
+      "source_name": "CBS News, 'Pinterest cites artificial intelligence in laying off 15% of workforce' (enero de 2026): https://www.cbsnews.com/news/pinterest-layoffs-workforce-artificial-intelligence",
+      "confidence": "media"
+    },
+    {
+      "change": "El fondo activista Elliott Investment Management -ya tercer mayor accionista de Pinterest con una participación de 4.8%, según datos de LSEG- anunció el 3 de marzo de 2026 una inversión estratégica de 1,000 millones de dólares, que lo convertiría en el mayor accionista de la compañía, vinculada a un nuevo programa de recompra de acciones de 3,500 millones de dólares.",
+      "what_it_means": "La entrada de capital activista en Pinterest, en un contexto de acción débil del precio de la acción, resultados decepcionantes y recortes de personal recientes, sugiere presión externa creciente sobre la dirección de la compañía para priorizar retornos de capital a accionistas y disciplina de costos junto con la apuesta por IA, un patrón consistente con la 'larga historia' de Elliott de impulsar recortes de costos y cambios de liderazgo en otras compañías, según TechCrunch.",
+      "effect_on_company": "Las acciones de Pinterest subieron entre aproximadamente 5% y 9% en operaciones previas a la apertura del mercado tras el anuncio, según distintas fuentes de prensa financiera; la estructura exacta de la inversión (capital nuevo frente a notas convertibles) no se confirmó de forma consistente entre fuentes en esta investigación.",
+      "is_prediction": false,
+      "source_name": "TechCrunch, 'Activist investor Elliott takes a $1B stake in Pinterest, betting on AI-driven growth' (3 de marzo de 2026): https://techcrunch.com/2026/03/03/activist-investor-elliot-takes-a-1b-stake-in-pinterest-betting-on-ai-driven-growth",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El crecimiento de usuarios activos mensuales y de ARPU de Pinterest por región frente al crecimiento reportado por Meta, Snap y otros rivales nombrados en su 10-K, en cada publicación de resultados trimestrales futura.",
+    "La adopción medible de asistentes de compra de IA de terceros (Google AI Mode, Amazon Rufus, OpenAI) frente al crecimiento de Pinterest Assistant y Visual Search Ads propios de Pinterest.",
+    "El cumplimiento del cronograma de la reestructuración de personal de enero de 2026 (finalización esperada hacia el 30 de septiembre de 2026) y su efecto medible en el crecimiento de usuarios, ingresos y productos de IA en los reportes trimestrales de 2026.",
+    "La estructura final confirmada de la inversión estratégica de 1,000 millones de dólares de Elliott Investment Management y el ritmo de ejecución del nuevo programa de recompra de acciones de 3,500 millones de dólares frente al flujo de caja operativo real de la compañía."
+  ]
+}

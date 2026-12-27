@@ -1,0 +1,94 @@
+{
+  "ticker": "DBX",
+  "competitors": [
+    {
+      "segment": "Almacenamiento en la nube y sincronización de archivos agrupado (bundled) dentro de ecosistemas más amplios",
+      "rivals": ["Google (Google Drive / Workspace)", "Microsoft (OneDrive / Microsoft 365)", "Apple (iCloud)", "Amazon"],
+      "note": "El propio Form 10-K del año fiscal 2025 de Dropbox nombra a Microsoft, Amazon, Apple y Google como competidores y advierte que estos ofrecen, o pueden ofrecer en el futuro, productos o servicios de menor precio o gratuitos, y que pueden combinar (bundle) ofertas de productos más amplias; el texto de riesgo de competencia leído en esta investigación no nombra explícitamente a los productos Google Drive, OneDrive o iCloud por su nombre comercial, aunque sí nombra a las compañías matrices. Estos competidores integran almacenamiento en la nube de forma gratuita o incluida dentro de suscripciones de productividad o sistemas operativos más amplios (Google Workspace, Microsoft 365, el ecosistema de dispositivos Apple), lo que reduce el incentivo de un usuario nuevo a pagar por almacenamiento independiente como el de Dropbox.",
+      "source_name": "Dropbox, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001467623), sección de Negocio (Item 1) y Factores de Riesgo (Item 1A): https://www.sec.gov/Archives/edgar/data/1467623/000146762326000008/dbx-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Colaboración, gestión documental y flujos de trabajo empresarial",
+      "rivals": ["Box", "Adobe", "Atlassian", "Slack (ahora parte de Salesforce)", "DocuSign"],
+      "note": "Box es considerado el competidor más directo de Dropbox en el segmento de almacenamiento y colaboración de archivos orientado a empresas, con un posicionamiento similar de seguridad y administración centralizada para equipos grandes. Adobe, Atlassian, Slack y DocuSign compiten en segmentos adyacentes (firma electrónica, gestión de documentos, mensajería de equipos) que se solapan parcialmente con las funciones de colaboración de Dropbox, según nombra el propio Form 10-K de la compañía en su sección de Negocio.",
+      "source_name": "Dropbox, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001467623), sección de Negocio (Item 1): https://www.sec.gov/Archives/edgar/data/1467623/000146762326000008/dbx-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Búsqueda universal e inteligencia artificial para el conocimiento de la empresa (donde compite Dash)",
+      "rivals": ["Glean", "Notion (Notion AI)", "Microsoft Copilot", "Guru"],
+      "note": "Dash, el producto de búsqueda universal potenciado por inteligencia artificial de Dropbox, compite en un mercado más nuevo y fragmentado de herramientas de búsqueda e inteligencia artificial para el conocimiento corporativo. El propio Form 10-K de Dropbox nombra explícitamente a Glean, Notion y Guru como competidores en mercados más estrechos; Microsoft Copilot, aunque no se confirmó su mención textual exacta en la sección leída del 10-K, es ampliamente reconocido en cobertura de la industria como un competidor relevante de Dash dado el acceso de Microsoft a su base instalada de Microsoft 365. Dropbox apenas comenzó a lanzar capacidades de Dash integradas en sus planes de Teams en el cuarto trimestre de 2025, sin divulgar aún métricas específicas de adopción.",
+      "source_name": "Dropbox, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001467623), sección de Negocio (Item 1): https://www.sec.gov/Archives/edgar/data/1467623/000146762326000008/dbx-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Ingresos totales e usuarios pagados en descenso en el año fiscal 2025",
+        "finding": "Dropbox reportó ingresos totales de 2,521 millones de dólares en el año fiscal 2025, una caída de 1.1% frente a 2024 (aproximadamente plano, +0.2%, excluyendo FormSwift, un producto que la compañía planea discontinuar hacia finales de 2026), y una base de usuarios pagados de 18.08 millones al cierre de 2025 frente a 18.22 millones al cierre de 2024. La compañía guio ingresos de entre 2,485 y 2,500 millones de dólares para el año fiscal 2026, lo que implicaría una tercera caída interanual consecutiva considerando también el descenso de 2025 frente a 2024.",
+        "figure_note": "Ingresos de 2,521 millones de dólares en 2025 (-1.1% interanual); usuarios pagados de 18.08 millones (2025) frente a 18.22 millones (2024); guía de ingresos de 2,485 a 2,500 millones de dólares para 2026.",
+        "source_document_date": "2026-02-19",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Mejora de margen operativo pese a ingresos decrecientes, impulsada por reestructuración de costos",
+        "finding": "A pesar de la caída de ingresos, el margen operativo GAAP de Dropbox mejoró de 19.1% en 2024 a 27.3% en 2025, en parte porque el margen de 2024 estuvo afectado por aproximadamente 47.2 millones de dólares en gastos de reducción de personal que no se repitieron en la misma magnitud en 2025. El flujo de caja libre no apalancado aumentó de 871.6 millones de dólares en 2024 a 1,016 millones de dólares en 2025.",
+        "figure_note": "Margen operativo GAAP de 27.3% (2025) frente a 19.1% (2024); flujo de caja libre no apalancado de 1,016 millones de dólares (2025) frente a 871.6 millones de dólares (2024).",
+        "source_document_date": "2026-02-19",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Google / Microsoft / Apple (almacenamiento gratuito agrupado)",
+      "evidence": "El propio Form 10-K de Dropbox reconoce que estos competidores tienen mayor reconocimiento de marca, presupuestos de marketing más grandes y mayores recursos financieros y técnicos que Dropbox, y que ofrecen o pueden ofrecer productos de almacenamiento gratuitos o de menor precio agrupados dentro de ecosistemas más amplios (sistemas operativos, suites de productividad). La caída de usuarios pagados de Dropbox de 18.22 a 18.08 millones entre 2024 y 2025 es consistente con la presión competitiva de estas alternativas gratuitas.",
+      "caveat": "No se verificó en esta investigación una cifra de participación de mercado exacta y consistente entre fuentes para Dropbox frente a Google Drive, OneDrive o iCloud específicamente en el segmento de almacenamiento y sincronización de archivos; la caída de usuarios pagados de Dropbox es consistente con, pero no prueba de forma aislada, una pérdida de participación frente a estos competidores específicos (también podría reflejar la salida de usuarios de bajo valor o la madurez general del mercado de almacenamiento en la nube de consumo).",
+      "source_name": "Dropbox, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001467623), sección de Factores de Riesgo (Item 1A): https://www.sec.gov/Archives/edgar/data/1467623/000146762326000008/dbx-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "rival": "Box",
+      "evidence": "Box es ampliamente reconocido en cobertura de la industria como el competidor más directo de Dropbox en el segmento de almacenamiento y colaboración de archivos orientado a empresas, compitiendo con un posicionamiento similar de seguridad, cumplimiento normativo y administración centralizada. Ambas compañías son de tamaño considerablemente menor que Microsoft o Google en el mercado de productividad empresarial en general.",
+      "caveat": "No se verificó en esta investigación una comparación directa de ingresos, usuarios pagados o métricas de crecimiento entre Dropbox y Box para el año fiscal 2025, por lo que no se puede afirmar con certeza cuál de las dos compañías ha ganado o perdido participación relativa en este segmento específico durante el periodo.",
+      "source_name": "Dropbox, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001467623), sección de Negocio (Item 1): https://www.sec.gov/Archives/edgar/data/1467623/000146762326000008/dbx-20251231.htm",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El almacenamiento en la nube se ha convertido en un producto cada vez más genérico (commodity), con grandes volúmenes de almacenamiento gratuito o de muy bajo costo disponibles como parte de ecosistemas más amplios de productividad y de sistemas operativos (Google Workspace, Microsoft 365, iCloud), reduciendo el poder de fijación de precios de proveedores especializados de almacenamiento como Dropbox y Box.",
+      "what_it_means": "Las compañías cuyo negocio principal históricamente fue el almacenamiento y la sincronización de archivos enfrentan presión estructural para diferenciarse mediante funciones de colaboración, seguridad o inteligencia artificial, en lugar de competir únicamente en capacidad de almacenamiento o precio, dado que competidores de mucho mayor escala pueden ofrecer el almacenamiento básico de forma esencialmente gratuita.",
+      "effect_on_company": "Dropbox reconoce esta dinámica en su propio Form 10-K al señalar que competidores como Microsoft, Amazon, Apple y Google ofrecen o pueden ofrecer productos gratuitos o de menor precio; la caída de usuarios pagados de Dropbox de 18.22 a 18.08 millones entre 2024 y 2025, junto con una caída de ingresos totales de 1.1%, es consistente con esta presión estructural, aunque la compañía atribuye gran parte de la caída de ingresos a la salida planificada del negocio FormSwift.",
+      "is_prediction": false,
+      "source_name": "Dropbox, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001467623): https://www.sec.gov/Archives/edgar/data/1467623/000146762326000008/dbx-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "change": "El avance de herramientas de búsqueda e inteligencia artificial para el conocimiento corporativo (Microsoft Copilot, Glean, Notion AI) como nueva capa de diferenciación en el mercado de productividad, desplazando parte del valor competitivo desde el almacenamiento de archivos puro hacia la capacidad de encontrar, organizar y actuar sobre la información dispersa en múltiples aplicaciones.",
+      "what_it_means": "Las compañías de almacenamiento y colaboración que no logren incorporar capacidades de inteligencia artificial competitivas corren el riesgo de ser percibidas como infraestructura genérica (commodity) de bajo margen, mientras que el valor agregado y la disposición a pagar se desplazan hacia las capas de búsqueda, organización e inteligencia artificial construidas sobre esa infraestructura.",
+      "effect_on_company": "Dropbox respondió lanzando Dash, su producto de búsqueda universal potenciado por inteligencia artificial, con un despliegue inicial de capacidades integradas en sus planes de Teams apenas en el cuarto trimestre de 2025; la compañía no ha divulgado aún métricas específicas de adopción, tasa de uso o ingresos de Dash, y ha señalado que planea invertir de forma material en su desarrollo durante 2026, lo que la propia compañía advierte que implicará que 2026 no sea un año de expansión de margen.",
+      "is_prediction": true,
+      "source_name": "Dropbox, Inc. - Comunicado de resultados del cuarto trimestre y año completo 2025, 19 de febrero de 2026: https://www.businesswire.com/news/home/20260219141837/en ; Dropbox, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC: https://www.sec.gov/Archives/edgar/data/1467623/000146762326000008/dbx-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "change": "Reestructuraciones recurrentes de personal en la industria de software como servicio (SaaS) de productividad, con Dropbox ejecutando dos rondas de reducción de personal (abril de 2023 y octubre de 2024) como parte de una reorientación de inversión hacia inteligencia artificial, un patrón observado en múltiples compañías de software durante este periodo según cobertura de prensa.",
+      "what_it_means": "El sector de software de productividad ha atravesado una fase de recalibración de costos tras años de crecimiento acelerado, redirigiendo recursos desde funciones tradicionales hacia el desarrollo de capacidades de inteligencia artificial, lo que puede reflejar tanto disciplina financiera como incertidumbre sobre qué tan rápido los nuevos productos de IA generarán ingresos suficientes para justificar la inversión.",
+      "effect_on_company": "Dropbox redujo su plantilla total a 2,113 empleados al cierre de 2025 (desde niveles significativamente más altos antes de las reestructuraciones de 2023 y 2024), lo que contribuyó a una mejora del margen operativo GAAP de 19.1% a 27.3% entre 2024 y 2025, pero introduce riesgo de ejecución y de retención de talento clave mientras la compañía desarrolla Dash con una organización más reducida.",
+      "is_prediction": false,
+      "source_name": "NBC News / The Register, cobertura de la reducción de personal de Dropbox de octubre de 2024: https://www.nbcnews.com/business/business-news/dropbox-slashes-20-percent-global-workforce-rcna178050 ; Dropbox, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Las primeras métricas de adopción, tasa de uso (attach rate) o ingresos de Dash que Dropbox comparta en la segunda mitad de 2026, como señal de si el producto de inteligencia artificial de la compañía puede competir de forma relevante frente a Microsoft Copilot, Glean y Notion AI.",
+    "Si la base de usuarios pagados de Dropbox continúa descendiendo en 2026 más allá de la caída de 18.22 a 18.08 millones observada entre 2024 y 2025, y si la guía de ingresos de 2,485 a 2,500 millones de dólares para el año fiscal 2026 se cumple.",
+    "Cualquier anuncio adicional de expansión de almacenamiento gratuito o agrupado (bundled) por parte de Google, Microsoft o Apple que pueda intensificar la presión competitiva sobre Dropbox y Box.",
+    "Si Dropbox ejecuta rondas adicionales de reducción de personal más allá de las de 2023 y 2024, dado el patrón recurrente observado y la necesidad de invertir en el desarrollo de Dash sin que 2026 sea, según la propia guía de la compañía, un año de expansión de margen."
+  ]
+}

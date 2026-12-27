@@ -1,0 +1,109 @@
+{
+  "ticker": "ZBRA",
+  "competitors": [
+    {
+      "segment": "Escaneo de códigos de barras y computación móvil empresarial",
+      "rivals": ["Honeywell (Honeywell Productivity Solutions)", "Datalogic"],
+      "note": "Honeywell, a través de su división de soluciones de productividad, y Datalogic son los competidores más directos y de mayor escala de Zebra en escáneres de códigos de barras de mano y computación móvil resistente (rugged) para entornos industriales y de retail. VDC Research identifica a estos dos junto con Zebra, Newland AIDC y Code Corporation como los principales fabricantes globales de escáneres de mano en su reporte de noviembre de 2025, aunque las cifras exactas de participación de mercado de ese reporte están detrás de un muro de pago y no se verificaron en esta investigación.",
+      "source_name": "VDC Research, 'Handheld Barcode Scanner Market Report' (noviembre de 2025): https://www.vdcresearch.com/Coverage/AIDC/reports/25-Handheld-Barcode-Scanners.html",
+      "confidence": "media"
+    },
+    {
+      "segment": "Impresión de códigos de barras y etiquetas",
+      "rivals": ["SATO Holdings Corporation", "Honeywell"],
+      "note": "SATO es un fabricante japonés mencionado de forma recurrente junto con Zebra y Honeywell en listados de mercado de sistemas de gestión de activos e impresión de etiquetas, aunque esta investigación no obtuvo una cifra de participación de mercado específica y verificada para el segmento de impresoras entre estas compañías.",
+      "source_name": "Listados de mercado de terceros sobre el mercado de sistemas de gestión de activos (2021-2025, agregadores de reportes de investigación de mercado), consultados diciembre de 2026",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Identificación por radiofrecuencia (RFID)",
+      "rivals": ["Impinj", "Honeywell", "SATO"],
+      "note": "Impinj ocupa una posición distinta a la de Zebra en el ecosistema RFID: es principalmente un proveedor de chips y plataformas de lectores RAIN RFID, mientras que Zebra vende lectores, antenas y etiquetas RFID como parte de su portafolio de hardware más amplio, lo que hace que la relación entre ambas compañías sea tanto competitiva (en lectores) como potencialmente complementaria (chips de Impinj dentro de hardware de otros fabricantes). Esta investigación no verificó cifras de participación de mercado específicas para ninguna de las dos compañías en el segmento RFID.",
+      "source_name": "CB Insights, perfiles comparativos de Impinj y Zebra Technologies (agregador de terceros, consultado diciembre de 2026): https://www.cbinsights.com/compare/impinj-vs-zebra-technologies",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Visión de máquina industrial",
+      "rivals": ["Cognex Corporation", "Keyence Corporation"],
+      "note": "Zebra entró al segmento de visión de máquina mediante la adquisición de Matrox Imaging en 2022 (881 millones de dólares) y la adquisición acordada de Photoneo en diciembre de 2024 (aproximadamente 60 millones de euros, especializada en visión 3D), compitiendo en ese segmento con fabricantes especializados como Cognex y Keyence, que tienen una trayectoria más larga y, según cobertura de mercado general, una posición más establecida en visión de máquina industrial pura. Esta investigación no verificó cifras de participación de mercado específicas para Zebra frente a Cognex o Keyence en visión de máquina.",
+      "source_name": "Zebra Technologies Corporation - Form 10-K año fiscal 2024, SEC EDGAR (CIK 0000877212), descripción de la adquisición de Matrox y Photoneo: https://www.sec.gov/Archives/edgar/data/877212/000087721225000027/zbra-20241231.htm",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Recuperación de ventas netas tras la caída de 2023 por desabastecimiento del canal de distribución",
+        "finding": "Las ventas netas de Zebra cayeron 20.7% en el año fiscal 2023 (de 5,781 millones de dólares en 2022 a 4,584 millones de dólares), atribuida por la propia compañía a una disminución generalizada de la demanda de clientes y a la reducción de inventarios por parte de distribuidores (destocking). Las ventas se recuperaron 8.7% en 2024 (a 4,981 millones de dólares) y 8.3% en 2025 (a 5,396 millones de dólares, con 6.2% de crecimiento orgánico), según los comunicados de resultados anuales de la compañía.",
+        "figure_note": "Ventas netas: 5,781 millones de dólares (2022) → 4,584 millones de dólares (2023, -20.7%) → 4,981 millones de dólares (2024, +8.7%) → 5,396 millones de dólares (2025, +8.3%, 6.2% orgánico).",
+        "source_document_date": "2026-02-12",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Guía de crecimiento de ventas netas para el año fiscal 2026, impulsada principalmente por adquisiciones",
+        "finding": "Zebra guio un crecimiento de ventas netas de entre 9% y 13% para el año fiscal 2026, señalando que aproximadamente entre 7 y 10 puntos porcentuales de ese rango provienen de adquisiciones recientes (principalmente Elo Touch Solutions y Photoneo) y efecto cambiario, no de crecimiento orgánico del negocio base.",
+        "figure_note": "Guía de crecimiento de ventas netas de 9% a 13% para 2026, con aproximadamente 7 a 10 puntos porcentuales atribuibles a adquisiciones y efecto cambiario; crecimiento esperado de ventas del primer trimestre de 2026 de entre 11% y 15% interanual.",
+        "source_document_date": "2026-02-12",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Honeywell",
+      "evidence": "Honeywell compite con Zebra en escaneo de códigos de barras y computación móvil a través de su división de soluciones de productividad (Honeywell Productivity Solutions and Services), pero forma parte de un conglomerado industrial mucho más grande y diversificado, con recursos financieros considerablemente mayores a los de Zebra en su totalidad. Datos históricos de VDC Research (2017, no vigentes) ubicaban a Honeywell y Zebra combinados con 53.7% de participación de mercado en escáneres de mano, frente a más de 60% en 2011.",
+      "caveat": "Esta investigación no obtuvo una cifra de participación de mercado vigente y específica para 2025-2026 que distinga a Honeywell de Zebra individualmente, ni una comparación de crecimiento de ventas netas entre ambas compañías en el segmento AIDC específico, dado que Honeywell reporta esta división como parte de un conglomerado con múltiples negocios no comparables directamente.",
+      "source_name": "VDC Research, cifra histórica de 2017 citada en cobertura de mercado AIDC (MMH, Modern Materials Handling); no vigente, solo como referencia de contexto",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Datalogic",
+      "evidence": "Datalogic es un fabricante italiano de escáneres de códigos de barras y sistemas de visión de máquina que compite directamente con Zebra en varios de sus segmentos de producto, siendo listado de forma recurrente junto con Zebra y Honeywell como uno de los principales fabricantes globales de hardware AIDC según VDC Research.",
+      "caveat": "No se verificó en esta investigación una cifra de ingresos, crecimiento o participación de mercado específica de Datalogic frente a Zebra en 2025-2026.",
+      "source_name": "VDC Research, 'Handheld Barcode Scanner Market Report' (noviembre de 2025): https://www.vdcresearch.com/Coverage/AIDC/reports/25-Handheld-Barcode-Scanners.html",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El ciclo de desabastecimiento y reabastecimiento del canal de distribución (destocking/restocking) que afectó severamente a Zebra en 2023 (-20.7% en ventas netas) y que se revirtió en 2024-2025 (+8.7% y +8.3%, respectivamente).",
+      "what_it_means": "La industria de hardware AIDC es sensible a los ciclos de gasto de capital de sus clientes finales en retail y logística, y a decisiones de gestión de inventario de los distribuidores que amplifican tanto las caídas como las recuperaciones de demanda reportada por los fabricantes, más allá de la demanda real de uso final.",
+      "effect_on_company": "Zebra experimentó una caída de ventas netas de 20.7% en 2023 seguida de dos años consecutivos de recuperación (+8.7% en 2024, +8.3% en 2025), aunque esta investigación no determinó si la recuperación refleja demanda de uso final sostenible o incluye nuevamente un componente de reabastecimiento de canal.",
+      "is_prediction": false,
+      "source_name": "Zebra Technologies Corporation - Forms 10-K de los años fiscales 2023, 2024 y 2025, SEC EDGAR (CIK 0000877212)",
+      "confidence": "alta"
+    },
+    {
+      "change": "Consolidación de Zebra hacia visión de máquina y soluciones de autoservicio mediante adquisiciones (Matrox Imaging en 2022, Photoneo acordada en 2024, Elo Touch Solutions en 2025), ampliando su mercado direccionable más allá del escaneo y la impresión tradicional de códigos de barras.",
+      "what_it_means": "El sector de identificación y captura de datos se está expandiendo hacia adyacencias como la visión de máquina industrial (relevante para automatización de calidad y robótica) y las pantallas táctiles/kioscos de autoservicio, lo que amplía el universo de competidores potenciales de Zebra más allá de los fabricantes tradicionales de hardware AIDC hacia especialistas como Cognex y Keyence en visión de máquina.",
+      "effect_on_company": "El CEO de Zebra, Bill Burns, declaró en el anuncio de la adquisición de Elo Touch Solutions que la operación ampliaría el mercado direccionable de la compañía en aproximadamente 8,000 millones de dólares; esta investigación no verificó de forma independiente esa cifra de mercado direccionable más allá de la declaración de la propia compañía.",
+      "is_prediction": true,
+      "source_name": "Zebra Technologies Corporation - Form 8-K sobre la adquisición de Elo Touch Solutions, 5 de agosto de 2025, SEC EDGAR (CIK 0000877212): https://www.sec.gov/Archives/edgar/data/877212/000110465925073878/tm2522351d1_ex99-1.htm",
+      "confidence": "media"
+    },
+    {
+      "change": "Reclasificación de los segmentos reportables de Zebra a partir del cuarto trimestre de 2025, de 'Enterprise Visibility & Mobility' (EVM) y 'Asset Intelligence & Tracking' (AIT) a 'Connected Frontline' y 'Asset Visibility & Automation', respectivamente.",
+      "what_it_means": "El cambio de nomenclatura sugiere un posicionamiento de marca más orientado hacia la automatización y la visibilidad de activos en tiempo real (términos que resuenan con narrativas de inteligencia artificial y automatización industrial) en lugar de la terminología más técnica y orientada a hardware de los nombres anteriores.",
+      "effect_on_company": "Esta investigación no verificó si el cambio de nombre de segmentos acompañó un cambio en la composición de productos reportados dentro de cada segmento, o si fue exclusivamente un cambio de etiqueta de cara a inversionistas y clientes.",
+      "is_prediction": false,
+      "source_name": "Zebra Technologies Corporation - comunicado de resultados del tercer trimestre de 2025, 28 de octubre de 2025: https://www.businesswire.com/news/home/20251028143531/en",
+      "confidence": "media"
+    },
+    {
+      "change": "Viento en contra de precios de memoria (memory pricing) sobre el margen bruto de Zebra esperado a partir del segundo trimestre de 2026, que la compañía planea compensar mediante aumentos de precio, acciones de cadena de suministro y la salida de su negocio de robótica.",
+      "what_it_means": "Los fabricantes de hardware electrónico empresarial, incluido Zebra, siguen expuestos a la volatilidad de precios de componentes de semiconductores y memoria en su cadena de suministro, un riesgo estructural del sector de hardware que puede comprimir márgenes incluso cuando la demanda final es sólida.",
+      "effect_on_company": "Zebra guio un margen EBITDA ajustado de aproximadamente 22% para el año fiscal 2026 pese a este viento en contra señalado por la propia gerencia en su comunicado de resultados del cuarto trimestre y año completo 2025.",
+      "is_prediction": true,
+      "source_name": "Zebra Technologies Corporation - comunicado de resultados del cuarto trimestre y año completo 2025, 12 de febrero de 2026: https://www.businesswire.com/news/home/20260212723597/en/Zebra-Technologies-Announces-Fourth-Quarter-and-Full-Year-2025-Results",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Si la recuperación de ventas netas de Zebra en 2024-2025 (+8.7% y +8.3%) se sostiene en 2026 bajo una base de comparación más exigente, o si refleja en parte un nuevo ciclo de reabastecimiento de canal que podría no repetirse.",
+    "El efecto real del viento en contra de precios de memoria sobre el margen bruto de Zebra a partir del segundo trimestre de 2026, y si las medidas de mitigación anunciadas (aumentos de precio, acciones de cadena de suministro, salida de robótica) son suficientes para sostener el margen EBITDA ajustado guiado de aproximadamente 22%.",
+    "El estado de cierre e integración de la adquisición de Photoneo (visión 3D, acordada en diciembre de 2024) y el progreso de las sinergias de EBITDA proyectadas para la adquisición de Elo Touch Solutions (25 millones de dólares para el tercer año).",
+    "Si Zebra o algún competidor (Honeywell, Datalogic, Cognex, Keyence) publican cifras de participación de mercado verificables en escaneo, computación móvil, impresión, RFID o visión de máquina que permitan confirmar o refutar las afirmaciones de liderazgo de mercado citadas por fuentes de investigación de mercado como VDC Research."
+  ]
+}

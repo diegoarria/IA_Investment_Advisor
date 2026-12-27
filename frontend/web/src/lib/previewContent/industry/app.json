@@ -1,0 +1,110 @@
+{
+  "ticker": "APP",
+  "competitors": [
+    {
+      "segment": "Mediación e intermediación de anuncios in-app (ad mediation)",
+      "rivals": ["Unity Software (LevelPlay, antes ironSource)", "Google (AdMob)", "Meta (Audience Network)"],
+      "note": "El propio Form 10-K de AppLovin nombra a Meta, Google, Amazon y Unity Software, además de varias compañías privadas, como competidores, señalando explícitamente que 'varias de las cuales son también nuestros socios y clientes'. Según documentación técnica de Unity, su plataforma de mediación LevelPlay incluye a ironSource Ads, Unity Ads, AppLovin, Google AdMob y Pangle, entre otras, como redes mediadas, clasificando a AppLovin como una red 'no-bidding' (sin subasta en tiempo real) dentro de su sistema, mientras que AdMob se clasifica como híbrida y Meta Audience Network como exclusivamente de subasta (bidding-only). Un reporte de Pocketgamer.biz (no verificado de forma independiente) afirma que MAX, AdMob y LevelPlay representarían en conjunto más del 90% de la mediación publicitaria de videojuegos móviles a nivel global, con MAX ostentando por sí sola más del 50% de participación.",
+      "source_name": "AppLovin Corporation - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001751008): https://www.sec.gov/Archives/edgar/data/1751008/000175100826000010/app-20251231.htm ; Unity Technologies, documentación de LevelPlay sobre redes mediadas: https://docs.unity.com/grow/levelplay/platform/fundamentals/mediated-networks",
+      "confidence": "media"
+    },
+    {
+      "segment": "Plataformas de distribución de aplicaciones móviles (app stores)",
+      "rivals": ["Apple (App Store)", "Google (Play Store)"],
+      "note": "El propio 10-K de AppLovin describe a Apple y Google como plataformas de las que el ecosistema de aplicaciones móviles depende de forma estructural para la distribución, y señala que estas plataformas son, en ciertos aspectos, competidores directos (por ejemplo, a través de sus propias soluciones publicitarias AdMob de Google), con amplia discrecionalidad para cambiar e interpretar sus términos de servicio y políticas de privacidad (incluyendo el marco de transparencia de seguimiento ATT de Apple y el retiro de la iniciativa Privacy Sandbox de Google en octubre de 2025).",
+      "source_name": "AppLovin Corporation - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001751008), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1751008/000175100826000010/app-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Medición y atribución publicitaria (ad measurement/attribution)",
+      "rivals": ["Singular", "AppsFlyer"],
+      "note": "Adjust, la unidad de medición y atribución publicitaria de AppLovin (adquirida previamente e integrada al portafolio), compite en el segmento de plataformas de medición de atribución móvil con proveedores especializados como Singular y AppsFlyer. Esta investigación no verificó de forma independiente cifras de participación de mercado específicas de Adjust frente a estos rivales; esta categoría de competencia no aparece desglosada de forma explícita y nombrada en el Form 10-K de AppLovin consultado en esta investigación.",
+      "source_name": "No verificado de forma independiente contra una fuente primaria en esta investigación; inferencia basada en la descripción pública del negocio de Adjust dentro del portafolio de AppLovin.",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Distribución y publicidad en televisión conectada (CTV)",
+      "rivals": ["Roku", "Amazon (Fire TV / Amazon Ads)"],
+      "note": "Wurl, la unidad de distribución y publicidad en CTV de AppLovin, compite con plataformas de distribución y monetización de contenido en streaming como Roku y los servicios publicitarios de Amazon vinculados a Fire TV. El propio Form 10-K de AppLovin nombra a Amazon como competidor general de la compañía, aunque no desglosa de forma específica y nombrada la competencia de Wurl dentro del segmento de CTV en el texto consultado en esta investigación.",
+      "source_name": "AppLovin Corporation - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001751008): https://www.sec.gov/Archives/edgar/data/1751008/000175100826000010/app-20251231.htm",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos y rentabilidad tras la concentración en el negocio publicitario",
+        "finding": "AppLovin reportó ingresos totales de 5,480.7 millones de dólares en el año fiscal 2025, un incremento de 70% frente a los 3,224.1 millones de dólares de 2024, impulsado principalmente por Axon Ads Manager. El EBITDA ajustado fue de 4,510 millones de dólares, un incremento de 87% interanual. La utilidad operativa subió de 1,911.0 millones de dólares (margen de ~59%) en 2024 a 4,151.9 millones de dólares (margen de ~76%) en 2025, y la utilidad neta casi se duplicó, de 1,579.8 millones de dólares a 3,333.8 millones de dólares, en parte como resultado de la venta del negocio de apps propio de menor margen cerrada el 30 de junio de 2025.",
+        "figure_note": "Ingresos de 5,480.7 millones de dólares (+70%); EBITDA ajustado de 4,510 millones de dólares (+87%); utilidad operativa de 4,151.9 millones de dólares (margen de ~76% frente a ~59% en 2024); utilidad neta de 3,333.8 millones de dólares (frente a 1,579.8 millones de dólares en 2024).",
+        "source_document_date": "2026-02-19",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Concentración del mercado de mediación publicitaria móvil en tres plataformas principales",
+        "finding": "Según análisis de la industria (Pocketgamer.biz), la plataforma MAX de AppLovin ostentaría individualmente más del 50% de participación en el mercado de mediación publicitaria de videojuegos móviles a nivel global, y MAX junto con sus dos competidores más cercanos (LevelPlay de Unity y AdMob de Google) representarían en conjunto más del 90% del mercado combinado. Esta alta concentración sugiere un mercado con pocas alternativas de escala comparable para editores de aplicaciones que buscan maximizar sus ingresos publicitarios mediante mediación.",
+        "figure_note": "MAX: >50% de participación individual; MAX + LevelPlay + AdMob combinados: >90% del mercado de mediación de videojuegos móviles, según análisis de Pocketgamer.biz (no verificado de forma independiente contra una fuente regulatoria o de investigación de mercado primaria).",
+        "source_document_date": "2025-01-01",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Unity Software (LevelPlay)",
+      "evidence": "Unity Software, a través de su plataforma de mediación LevelPlay (que incorporó la tecnología de ironSource tras la fusión de ambas compañías), es uno de los dos competidores más cercanos de MAX en la mediación publicitaria de videojuegos móviles, con una participación de mercado combinada con AdMob y MAX que superaría el 90% del mercado total según análisis de la industria. La documentación técnica de Unity clasifica a la red publicitaria de AppLovin como 'no-bidding' (sin subasta en tiempo real) dentro de su propio sistema de mediación, lo que sugiere una integración parcial y no plenamente recíproca entre ambas plataformas rivales.",
+      "caveat": "No se verificó en esta investigación una cifra de participación de mercado exacta y consistente entre fuentes independientes para Unity/LevelPlay frente a AppLovin/MAX; las cifras disponibles provienen de análisis de la industria (Pocketgamer.biz) y de documentación propia de cada compañía, no de una medición de mercado independiente y auditada.",
+      "source_name": "Pocketgamer.biz, 'Nine facts about the mediation space in 2025': https://www.pocketgamer.biz/nine-facts-about-the-mediation-space-in-2025 ; Unity Technologies, documentación de LevelPlay: https://docs.unity.com/grow/levelplay/platform/fundamentals/mediated-networks",
+      "confidence": "media"
+    },
+    {
+      "rival": "Google (AdMob / Play Store)",
+      "evidence": "Google representa un riesgo competitivo de doble naturaleza para AppLovin: por un lado, AdMob es una de las plataformas de mediación publicitaria más grandes del sector, con una participación de mercado relevante junto a MAX y LevelPlay; por otro lado, Google controla la Play Store, una de las plataformas de distribución de aplicaciones móviles de las que depende estructuralmente el ecosistema de AppLovin, y en octubre de 2025 retiró su iniciativa Privacy Sandbox, un cambio de política con efectos potenciales sobre la disponibilidad de datos de seguimiento para todo el sector de ad-tech, incluyendo a AppLovin.",
+      "caveat": "El propio Form 10-K de AppLovin reconoce a Google como competidor, socio y plataforma de distribución simultáneamente, lo que introduce una tensión estructural difícil de resumir en una sola cifra de 'fortaleza competitiva'; esta investigación no cuantificó el efecto medible del retiro de Privacy Sandbox en los resultados de AppLovin.",
+      "source_name": "AppLovin Corporation - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001751008): https://www.sec.gov/Archives/edgar/data/1751008/000175100826000010/app-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Consolidación continua del mercado de mediación publicitaria móvil en torno a tres plataformas dominantes (MAX de AppLovin, LevelPlay de Unity y AdMob de Google), que representarían en conjunto más del 90% del mercado según análisis de la industria, con AppLovin ostentando la mayor participación individual.",
+      "what_it_means": "Un mercado altamente concentrado en pocas plataformas de mediación puede traducirse en mayor poder de negociación de esas plataformas frente a editores y anunciantes, pero también concentra el riesgo regulatorio y reputacional: cualquier escrutinio sobre las prácticas de una de las plataformas dominantes (como la investigación de la SEC sobre AppLovin) tiene un efecto desproporcionado sobre la estructura general del sector.",
+      "effect_on_company": "AppLovin, como la plataforma con mayor participación individual reportada, concentra tanto el beneficio de la escala (datos de subasta que alimentan a Axon) como el riesgo de ser el principal foco de escrutinio regulatorio y de vendedores en corto dentro del sector.",
+      "is_prediction": false,
+      "source_name": "Pocketgamer.biz, 'Nine facts about the mediation space in 2025': https://www.pocketgamer.biz/nine-facts-about-the-mediation-space-in-2025",
+      "confidence": "media"
+    },
+    {
+      "change": "Endurecimiento progresivo de las políticas de privacidad y seguimiento publicitario de las grandes plataformas tecnológicas: el marco de transparencia de seguimiento de aplicaciones (ATT) de Apple, vigente desde 2021, y el retiro por parte de Google de su iniciativa Privacy Sandbox en octubre de 2025.",
+      "what_it_means": "El sector de ad-tech móvil enfrenta una tendencia estructural de largo plazo hacia menor disponibilidad de identificadores de seguimiento individuales (como IDFA), lo que obliga a las plataformas de mediación y optimización publicitaria como AppLovin a depender cada vez más de señales agregadas o de modelos de inteligencia artificial entrenados con datos de primera parte (first-party) en lugar de seguimiento directo entre apps.",
+      "effect_on_company": "El propio 10-K de AppLovin reconoce que el impacto de ATT ha sido 'relativamente moderado en los resultados agregados hasta la fecha', pero advierte que el impacto futuro es incierto; la compañía no cuantificó en el texto consultado el efecto específico del retiro de Privacy Sandbox en sus resultados.",
+      "is_prediction": true,
+      "source_name": "AppLovin Corporation - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001751008), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1751008/000175100826000010/app-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Escrutinio creciente de vendedores en corto y de reguladores sobre las prácticas de recolección y uso de datos de las plataformas de ad-tech móvil, ejemplificado por los reportes de Fuzzy Panda, Culper Research y Muddy Waters sobre AppLovin en febrero-marzo de 2025 y la investigación activa de la SEC confirmada en febrero de 2026.",
+      "what_it_means": "El sector de ad-tech móvil, que depende en gran medida de la recolección y modelado de datos de comportamiento de usuarios para optimizar la segmentación publicitaria, enfrenta un nivel de escrutinio externo creciente sobre si estas prácticas de datos cumplen con los términos de servicio de las plataformas de distribución (Apple, Google) y con regulaciones de privacidad más amplias.",
+      "effect_on_company": "AppLovin enfrenta tanto una demanda colectiva de valores activa (con audiencia sobre la moción de desestimación programada para marzo de 2026) como una investigación de la SEC descrita por el propio regulador como 'todavía activa y en curso' en febrero de 2026; ninguna de las alegaciones de los vendedores en corto ha derivado, hasta donde pudo verificar esta investigación, en un hallazgo confirmado de un regulador o tribunal.",
+      "is_prediction": false,
+      "source_name": "Bloomberg, 'SEC Says Probe Involving AppLovin Is Still Active and Ongoing' (20 de febrero de 2026): https://www.bloomberg.com/news/articles/2026-02-20/sec-says-probe-involving-applovin-is-still-active-and-ongoing ; AppLovin Corporation - Form 10-K año fiscal 2025 (SEC EDGAR)",
+      "confidence": "alta"
+    },
+    {
+      "change": "Tendencia de las plataformas de ad-tech móvil hacia la especialización en publicidad pura, separándose de los negocios de desarrollo de aplicaciones y videojuegos propios, ejemplificada por la venta de AppLovin de su negocio de apps y estudios de videojuegos a Tripledot Studios en junio de 2025.",
+      "what_it_means": "Las compañías de ad-tech que antes combinaban desarrollo de apps propio con publicidad (un modelo híbrido común en el sector de videojuegos móviles) se están reposicionando como proveedores de infraestructura publicitaria pura, posiblemente para evitar conflictos de interés percibidos (competir con sus propios clientes editores) y para capturar los márgenes estructuralmente más altos del negocio publicitario frente al desarrollo de videojuegos.",
+      "effect_on_company": "El margen operativo de AppLovin subió de ~59% en 2024 a ~76% en 2025 tras esta reorganización, y la compañía ahora opera bajo un único segmento operativo centrado exclusivamente en publicidad (Axon, MAX, Adjust, Wurl).",
+      "is_prediction": false,
+      "source_name": "Pocketgamer.biz, 'AppLovin to sell all of Apps business for $900m after ad revenue grows 75%': https://pocketgamer.biz/applovin-to-sell-all-of-apps-business-for-900m-after-ad-revenue-grows-75/ ; AppLovin Corporation - Form 10-K año fiscal 2025 (SEC EDGAR)",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "El estado y resolución de la investigación activa de la SEC sobre las prácticas de recolección de datos de AppLovin, confirmada como 'todavía activa y en curso' en febrero de 2026.",
+    "La resolución de la moción de desestimación de la demanda colectiva de valores ante la Corte de Distrito del Norte de California, con audiencia programada para marzo de 2026.",
+    "Cualquier cambio adicional en las políticas de privacidad y seguimiento de Apple o Google (más allá del marco ATT vigente y el retiro de Privacy Sandbox en octubre de 2025) y su efecto medible en el rendimiento de Axon y MAX.",
+    "Si la red publicitaria de AppLovin logra en el futuro integrarse como 'bidder' dentro de LevelPlay, la plataforma de mediación de su competidor Unity, lo que indicaría una mayor interoperabilidad entre plataformas rivales.",
+    "La evolución de la participación de mercado de MAX frente a LevelPlay y AdMob en próximos análisis de la industria, dado que las cifras actuales (>50% individual, >90% combinado) provienen de fuentes comerciales no verificadas de forma independiente en esta investigación."
+  ]
+}

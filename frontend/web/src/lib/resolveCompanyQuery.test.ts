@@ -107,8 +107,8 @@ describe("resolveCompanyQuery — 51/51 documented aliases", () => {
   );
 
   const withOwnCatalogAliasEntry = ALL_104.filter((t) => RADAR_COMPANY_CATALOG[t].aliases.length > 0);
-  it("25 tickers carry a non-redundant alias entry in radarCompanyCatalog.ts (23 of the original 104 + GOOG, published 2026-12-08, + ABNB, published 2026-12-26); the other 27 of the 51 confirmed aliases have text identical to their official name, already covered by officialName matching, so intentionally not duplicated", () => {
-    expect(withOwnCatalogAliasEntry.length).toBe(25);
+  it("26 tickers carry a non-redundant alias entry in radarCompanyCatalog.ts (23 of the original 104 + GOOG, published 2026-12-08, + ABNB, published 2026-12-26, + SMCI's confirmed \"Super Micro\" alias, published 2026-12-26 as part of the Radar 200->300 Lote 1 Tecnología batch); the other 27 of the 51 confirmed aliases have text identical to their official name, already covered by officialName matching, so intentionally not duplicated", () => {
+    expect(withOwnCatalogAliasEntry.length).toBe(26);
   });
 });
 
@@ -150,14 +150,22 @@ describe("resolveCompanyQuery — ambiguous queries never guess", () => {
 });
 
 describe("resolveCompanyQuery — partial/fuzzy matches never auto-redirect", () => {
-  // "App"/"Mc" are short enough to also look like a plausible ticker
+  // "Appl"/"Mc" are short enough to also look like a plausible ticker
   // shape by themselves (same ambiguity the backend's own
   // _resolve_quick_ticker documents) — the one guarantee that actually
   // matters is asserted here: never "resolved" to a specific company.
-  // Whether the caller sees "not_found" or "not_published" for text this
-  // generic is secondary to that.
-  it('"App" (a prefix of "Apple") never resolves to a specific company', () => {
-    expect(resolveCompanyQuery("App").status).not.toBe("resolved");
+  // Whether the caller sees "not_found"/"not_published"/"ambiguous" for
+  // text this generic is secondary to that.
+  //
+  // This used to test "App" itself, which is correct behavior to keep
+  // documenting EXCEPT that "App" is now also AppLovin's own real,
+  // published ticker symbol (added 2026-12-26) — so "App" now correctly
+  // resolves via exact-ticker-match precedence, same discipline as any
+  // other real ticker symbol. "Appl" (not an actual ticker, still a
+  // prefix of both "Apple" and "AppLovin") preserves the original intent
+  // without asserting something now false.
+  it('"Appl" (a prefix of "Apple" and "AppLovin", not an actual ticker) never resolves to a specific company', () => {
+    expect(resolveCompanyQuery("Appl").status).not.toBe("resolved");
   });
   it('"Mc" (a prefix of "McDonald\'s") never resolves to a specific company', () => {
     expect(resolveCompanyQuery("Mc").status).not.toBe("resolved");

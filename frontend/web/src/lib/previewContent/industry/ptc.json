@@ -1,0 +1,94 @@
+{
+  "ticker": "PTC",
+  "competitors": [
+    {
+      "segment": "PLM (Product Lifecycle Management) empresarial para grandes fabricantes",
+      "rivals": ["Siemens AG (Teamcenter)", "Dassault Systèmes SA (ENOVIA)"],
+      "note": "Siemens (con su plataforma Teamcenter) y Dassault Systèmes (con ENOVIA, parte de su suite 3DEXPERIENCE) son consistentemente ubicados en el primer o segundo lugar por participación de mercado en PLM empresarial en la mayoría de los análisis de terceros revisados en esta investigación. PTC (con Windchill) compite directamente en este mismo segmento y fue ubicada, junto con Siemens y Dassault Systèmes, entre los tres líderes de mercado en el ranking competitivo de ABI Research 'PLM for Large Manufacturers'. Las estimaciones de participación de mercado específicas (ABI Research estimó 16.9% para PTC en 2023) difieren sustancialmente de otras fuentes secundarias (MarketsandMarkets estimó 2.5%-3.5% para PTC en 2025), por lo que ninguna cifra debe tomarse como precisa sin verificación adicional contra la metodología completa de cada firma.",
+      "source_name": "ABI Research, 'PTC, Siemens, and Dassault Systèmes Take the Lead in ABI Research's PLM for Large Manufacturers Competitive Ranking' (consultado diciembre de 2026): https://abiresearch.com/press/ptc-siemens-and-dassault-systemes-take-the-lead-in-abi-researchs-plm-for-large-manufacturers-competitive-ranking",
+      "confidence": "media"
+    },
+    {
+      "segment": "CAD (diseño asistido por computadora) mecánico y MCAD SaaS",
+      "rivals": ["Autodesk", "Dassault Systèmes SA (SOLIDWORKS/CATIA)", "Siemens AG (NX)"],
+      "note": "En la categoría de software MCAD (CAD mecánico), incluyendo ofertas SaaS, ABI Research nombró a Siemens, PTC (con Creo), Autodesk y Dassault Systèmes como líderes de mercado en su ranking competitivo, y señaló que Dassault tenía la mayor participación de mercado específicamente en esta categoría. Autodesk compite con fuerza particular en diseño CAD de propósito general pero tiene relativamente menor presencia en PLM empresarial de gran escala frente a PTC, Siemens y Dassault Systèmes.",
+      "source_name": "ABI Research, 'Siemens, PTC, Autodesk and Dassault Systèmes Named Market Leaders in ABI Research's MCAD SaaS Solution Supplier Competitive Ranking' (consultado diciembre de 2026): https://abiresearch.com/press/siemens-ptc-autodesk-and-dassault-systemes-named-market-leaders-in-abi-researchs-mcad-saas-solution-supplier-competitive-ranking",
+      "confidence": "media"
+    },
+    {
+      "segment": "Internet industrial de las cosas (IIoT) y conectividad industrial",
+      "rivals": ["TPG (como nuevo propietario de ThingWorx y Kepware tras la desinversión de PTC)"],
+      "note": "PTC vendió sus negocios ThingWorx (plataforma IIoT) y Kepware (conectividad industrial) al fondo de capital privado TPG, cerrando la transacción el 16 de marzo de 2026 por 600 millones de dólares en efectivo más hasta 125 millones de dólares de contraprestación contingente. Esto significa que PTC dejó de competir directamente en el segmento de plataformas IIoT como proveedor propio, aunque firmó un acuerdo de largo plazo con el comprador para mantener funcionando productos de PTC que dependen de tecnología ThingWorx (como Windchill Navigate). Esta investigación no identificó qué otros proveedores de IIoT (como PTC Kepware/ThingWorx bajo su nueva propiedad, AWS IoT, Siemens Mindsphere/Insights Hub, o Microsoft Azure IoT) compiten ahora más directamente en ese espacio sin la participación de PTC como propietario del producto.",
+      "source_name": "PTC Inc. - Form 8-K presentado ante la SEC sobre el cierre de la venta de ThingWorx/Kepware a TPG (marzo de 2026): https://www.sec.gov/Archives/edgar/data/857005/000119312526107315/ptc-ex99_1.htm",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos y ARR de PTC en el año fiscal 2025",
+        "finding": "PTC reportó ingresos totales de 2,739 millones de dólares en el año fiscal 2025 (terminado el 30 de septiembre de 2025), un incremento de 19% frente a 2,298 millones de dólares en el año fiscal 2024 (+18% a tipo de cambio constante). El ARR (annualized run rate) cerró el año fiscal 2025 en 2,478 millones de dólares, un incremento de 10% como reportado (+8.5% a tipo de cambio constante) frente a 2,255 millones de dólares en el año fiscal 2024. Aproximadamente 95% de los ingresos del año fiscal 2025 fueron recurrentes, reflejando un negocio de suscripción maduro.",
+        "figure_note": "Ingresos de 2,739 millones de dólares (+19% interanual); ARR de 2,478 millones de dólares (+10% interanual); EPS GAAP de 6.14 dólares; flujo de caja operativo y libre récord (+16% interanual).",
+        "source_document_date": "2025-11-21",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Desaceleración del crecimiento de ARR 'core' tras excluir los negocios desinvertidos",
+        "finding": "Según un análisis de terceros de los resultados anuales de PTC, el crecimiento del ARR correspondiente al negocio central (core) de la compañía -excluyendo ThingWorx y Kepware, negocios que PTC vendió a TPG en marzo de 2026- se desaceleró a 8.5% interanual, pese a una expansión de margen operativo reportada de 48%. Esta cifra de ARR 'core' reexpresado no fue verificada de forma independiente en esta investigación contra un comunicado primario de PTC, ya que proviene de un análisis de terceros (Panabee).",
+        "figure_note": "Crecimiento de ARR 'core' (excluyendo ThingWorx/Kepware) de 8.5% interanual según análisis de terceros, frente al crecimiento de ARR consolidado reportado de 10% en el Form 10-K del año fiscal 2025.",
+        "source_document_date": "2025-12-01",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "baja"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Siemens AG (Teamcenter / Siemens Digital Industries Software)",
+      "evidence": "Siemens es ubicado consistentemente como líder o cerca del liderazgo en participación de mercado de PLM y en el segmento MCAD SaaS en los rankings de ABI Research revisados en esta investigación, compitiendo directamente con Windchill (PLM) y Creo (CAD) de PTC en cuentas de grandes fabricantes industriales.",
+      "caveat": "Las estimaciones de participación de mercado específicas entre PTC y Siemens difieren sustancialmente según la fuente de análisis (por ejemplo, ABI Research frente a APPS Run the World), por lo que no existe una cifra única y consistente de qué tan por delante está Siemens de PTC en ingresos de PLM o CAD.",
+      "source_name": "ABI Research, rankings competitivos de PLM y MCAD SaaS (consultado diciembre de 2026): https://abiresearch.com/blog/best-product-lifecycle-management-software-comparison",
+      "confidence": "media"
+    },
+    {
+      "rival": "Dassault Systèmes SA (CATIA / ENOVIA / SOLIDWORKS)",
+      "evidence": "Dassault Systèmes es ubicado por ABI Research con la mayor participación de mercado específicamente en la categoría MCAD SaaS, y es nombrado junto con Siemens como uno de los dos competidores de mayor escala frente a PTC en PLM empresarial para grandes fabricantes.",
+      "caveat": "Un análisis de mercado más amplio (APPS Run the World), que cubre un alcance distinto de software de ingeniería, ubicó a Dassault Systèmes con 16.5% de participación de mercado, una cifra que no es directamente comparable con las estimaciones de ABI Research dado el alcance de mercado diferente que cada firma mide.",
+      "source_name": "ABI Research, 'Best Product Lifecycle Management Software Comparison' (consultado diciembre de 2026): https://abiresearch.com/blog/best-product-lifecycle-management-software-comparison",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La transición estructural de la industria de software PLM/CAD de modelos de licencia perpetua hacia modelos de suscripción y SaaS (software como servicio) entregado en la nube, reconocida explícitamente por PTC en su Form 10-K como una tendencia de demanda creciente de los clientes.",
+      "what_it_means": "Los proveedores de PLM/CAD deben invertir en rearquitecturar sus productos hacia plataformas nativas de la nube mientras migran a su base instalada de clientes (tradicionalmente en licencias perpetuas on-premise) hacia contratos de suscripción recurrente, un proceso que puede tomar varios años y que PTC ya completó en gran medida -con 95% de ingresos recurrentes en el año fiscal 2025- pero que expone a la compañía al riesgo de perder clientes si su oferta SaaS no es tan competitiva como la de rivales como Siemens, Dassault Systèmes o Autodesk.",
+      "effect_on_company": "PTC reportó que aproximadamente 95% de sus ingresos del año fiscal 2025 fueron recurrentes, lo que sugiere que la transición de su propia base de clientes hacia suscripción está en una etapa avanzada; no se verificó en esta investigación qué porcentaje específico de ese ARR corresponde a arquitecturas SaaS nativas de la nube frente a suscripciones híbridas.",
+      "is_prediction": false,
+      "source_name": "PTC Inc. - Form 10-K año fiscal 2025, presentado ante la SEC el 21 de noviembre de 2025 (CIK 0000857005), Item 1A (Factores de Riesgo): https://www.sec.gov/Archives/edgar/data/857005/000119312525291326/ptc-20250930.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "La venta de los negocios ThingWorx (IoT industrial) y Kepware (conectividad industrial) de PTC al fondo TPG, cerrada el 16 de marzo de 2026, que redujo el alcance de PTC en el mercado de Internet industrial de las cosas (IIoT) para concentrarse en su negocio central de CAD/PLM.",
+      "what_it_means": "El mercado de IIoT/conectividad industrial puede reconfigurarse bajo la nueva propiedad de TPG para estos activos, mientras que los proveedores de PLM como PTC, Siemens y Dassault Systèmes podrían optar cada vez más por asociarse con plataformas IoT especializadas de terceros en lugar de desarrollar y mantener sus propias plataformas IoT propietarias, si la decisión de PTC de desinvertir refleja una tendencia de la industria hacia la especialización en lugar de la integración vertical completa.",
+      "effect_on_company": "PTC recibió aproximadamente 375 millones de dólares en ingresos netos después de impuestos de la venta, que planeó destinar principalmente a recompras de acciones, y firmó un acuerdo de largo plazo con el comprador para mantener funcionando productos de PTC (como Windchill Navigate) que dependen de tecnología ThingWorx; no se verificó en esta investigación si esta decisión refleja una tendencia más amplia de la industria o es específica a la estrategia de PTC bajo el CEO Neil Barua.",
+      "is_prediction": true,
+      "source_name": "PTC Inc. - Form 8-K presentado ante la SEC sobre el cierre de la venta de ThingWorx/Kepware a TPG (marzo de 2026): https://www.sec.gov/Archives/edgar/data/857005/000119312526107315/ptc-ex99_1.htm",
+      "confidence": "media"
+    },
+    {
+      "change": "Exposición continua de la demanda de software PLM/CAD a los ciclos de inversión de capital (capex) del sector de manufactura discreta, incluyendo sensibilidad a aranceles, interrupciones de cadena de suministro y tasas de interés elevadas, reconocida explícitamente por PTC como factor de riesgo en su Form 10-K.",
+      "what_it_means": "A diferencia de categorías de software con demanda más defensiva (como ciberseguridad o cumplimiento regulatorio obligatorio), el gasto en software PLM/CAD de nuevos asientos o expansiones de capacidad puede estar correlacionado con el apetito de inversión de capital de los fabricantes industriales, lo que introduce cierta cliclicidad en el crecimiento de ARR de proveedores como PTC, Siemens y Dassault Systèmes durante desaceleraciones manufactureras globales.",
+      "effect_on_company": "PTC identifica textualmente en su Form 10-K que tarifas, interrupciones de cadena de suministro, tasas de interés elevadas y volatilidad cambiaria podrían llevar a sus clientes industriales a retrasar o reducir compras; no se cuantificó en esta investigación el efecto histórico medido de desaceleraciones manufactureras pasadas sobre el ARR o los ingresos de PTC.",
+      "is_prediction": false,
+      "source_name": "PTC Inc. - Form 10-K año fiscal 2025, presentado ante la SEC el 21 de noviembre de 2025 (CIK 0000857005), Item 1A (Factores de Riesgo): https://www.sec.gov/Archives/edgar/data/857005/000119312525291326/ptc-20250930.htm",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "El efecto medible de la venta de ThingWorx y Kepware a TPG (cerrada el 16 de marzo de 2026) sobre el ARR 'core' reexpresado de PTC y sobre la percepción de clientes que dependían de integraciones IoT entre Windchill y ThingWorx, una vez la compañía publique resultados trimestrales completos posteriores a la desinversión.",
+    "Cualquier cambio en los rankings competitivos de firmas de análisis de mercado (ABI Research u otras) entre PTC, Siemens y Dassault Systèmes en PLM empresarial y CAD/MCAD SaaS en 2026-2027.",
+    "El ritmo de adopción de arquitecturas SaaS nativas de la nube por parte de PTC frente a sus competidores, y si la compañía divulga en reportes futuros qué porcentaje de su ARR corresponde específicamente a SaaS puro frente a suscripciones híbridas.",
+    "Indicadores de actividad manufacturera global (como el PMI manufacturero de ISM) como señal adelantada de posible desaceleración o aceleración de la demanda de software PLM/CAD en el sector de manufactura discreta."
+  ]
+}

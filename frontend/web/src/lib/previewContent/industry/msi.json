@@ -1,0 +1,101 @@
+{
+  "ticker": "MSI",
+  "competitors": [
+    {
+      "segment": "Comunicaciones de radio móvil terrestre (LMR)",
+      "rivals": ["L3Harris Technologies", "Hytera", "Airbus", "JVCKenwood Corporation"],
+      "note": "El Form 10-K del año fiscal 2024 de Motorola Solutions nombra explícitamente a Airbus, Hytera, L3Harris Technologies y JVCKenwood Corporation como competidores en comunicaciones LMR. Hytera, con sede en China, enfrenta restricciones regulatorias específicas en Estados Unidos: la FCC la designó en 2021 como un riesgo inaceptable para la seguridad nacional e incluida en su 'Covered List', y en noviembre de 2022 la FCC votó para ampliar la prohibición de venta e importación de sus equipos cuando se destinen a seguridad pública, seguridad de instalaciones gubernamentales o vigilancia de infraestructura crítica. Por separado, órdenes de la Comisión de Comercio Internacional de Estados Unidos (ITC) contra ciertos productos de Hytera por infracción de patentes de Motorola Solutions entraron en vigor el 16 de enero de 2019, y en enero de 2025 Hytera se declaró culpable de un cargo de conspiración criminal para robar secretos comerciales. L3Harris, por su parte, no enfrenta estas restricciones y compite de forma más directa con Motorola Solutions en contratos de LMR en Estados Unidos y mercados aliados.",
+      "source_name": "Motorola Solutions, Inc. - Form 10-K año fiscal 2024, presentado ante la SEC (CIK 0000068505), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/68505/000006850525000012/msi-20241231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Video de seguridad y control de acceso",
+      "rivals": ["Axon Enterprise", "Hikvision", "Dahua Technology"],
+      "note": "El Form 10-K de Motorola Solutions nombra a Axon Enterprise, entre otros, como competidor en Video. Hikvision y Dahua Technology, ambas con sede en China, también enfrentan restricciones de la FCC similares a las de Hytera en Estados Unidos (incluidas en la 'Covered List' y sujetas a prohibiciones de venta e importación para ciertos usos de seguridad pública e infraestructura crítica), aunque esta investigación no verificó si el propio 10-K de Motorola Solutions las nombra explícitamente como competidoras directas en Video; se incluyen aquí con base en cobertura de prensa general sobre restricciones de la FCC a fabricantes chinos de equipos de video vigilancia, no en el texto verificado del 10-K.",
+      "source_name": "Motorola Solutions, Inc. - Form 10-K año fiscal 2024, presentado ante la SEC (CIK 0000068505), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/68505/000006850525000012/msi-20241231.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Software de Command Center (centro de mando)",
+      "rivals": ["Axon Enterprise", "Hexagon"],
+      "note": "El Form 10-K de Motorola Solutions nombra explícitamente a Axon Enterprise y Hexagon, entre otros, como competidores en software de Command Center, que unifica voz, video, datos y analítica para agencias de seguridad pública. Este segmento creció 15% para Motorola Solutions en el año fiscal 2025 según su comunicado de resultados del cuarto trimestre, el ritmo de crecimiento más alto entre las tres categorías de tecnología de la compañía (Mission Critical Networks +7%, Video Security & Access Control +10%, Command Center +15%).",
+      "source_name": "Motorola Solutions, Inc. - Form 10-K año fiscal 2024, presentado ante la SEC (CIK 0000068505), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/68505/000006850525000012/msi-20241231.htm",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos y backlog récord en el año fiscal 2025",
+        "finding": "Motorola Solutions reportó ingresos récord de 11,700 millones de dólares en el año fiscal 2025, un incremento de 8% frente a 2024, con el segmento Products and Systems Integration alcanzando 7,300 millones de dólares (+5%) y crecimiento por tecnología de +7% en Mission Critical Networks, +10% en Video Security & Access Control y +15% en Command Center para el año completo. El backlog terminó el año en un récord de 15,700 millones de dólares, un incremento de 1,000 millones de dólares interanual, y la compañía proyectó ingresos de aproximadamente 12,700 millones de dólares para 2026.",
+        "figure_note": "Ingresos de 11,700 millones de dólares en 2025 (+8%); backlog récord de 15,700 millones de dólares (+1,000 millones de dólares interanual); guía de aproximadamente 12,700 millones de dólares para 2026.",
+        "source_document_date": "2026-02-11",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Composición por segmento y producto en el año fiscal 2024",
+        "finding": "En el año fiscal 2024, el segmento Products and Systems Integration generó 6,900 millones de dólares (64% de las ventas netas consolidadas), de los cuales LMR representó 83% y Video 17%; el segmento Software and Services generó 3,900 millones de dólares (36% de las ventas netas consolidadas), de los cuales LMR representó 60%. El gobierno de Estados Unidos representó aproximadamente 9% de las ventas netas consolidadas de 2024, y aproximadamente 28% de los ingresos de ese año provinieron de fuera de Norteamérica.",
+        "figure_note": "Products and Systems Integration: 6,900 millones de dólares (64%, LMR 83% / Video 17%); Software and Services: 3,900 millones de dólares (36%, LMR 60%); gobierno de EE.UU. ~9% de ventas netas; ~28% de ingresos fuera de Norteamérica.",
+        "source_document_date": "2025-02-14",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "L3Harris Technologies",
+      "evidence": "L3Harris es nombrado explícitamente en el Form 10-K de Motorola Solutions como competidor en comunicaciones LMR, y es generalmente considerado por cobertura de prensa especializada en defensa y seguridad pública como el competidor más directo de Motorola Solutions en contratos de radio móvil terrestre para agencias gubernamentales y militares en Estados Unidos, sin las restricciones regulatorias que enfrentan competidores chinos como Hytera.",
+      "caveat": "Esta investigación no obtuvo una cifra de participación de mercado exacta y verificada de forma independiente para Motorola Solutions frente a L3Harris específicamente en el mercado de LMR, ni un desglose de contratos ganados o perdidos entre ambas compañías en años recientes.",
+      "source_name": "Motorola Solutions, Inc. - Form 10-K año fiscal 2024, presentado ante la SEC (CIK 0000068505), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/68505/000006850525000012/msi-20241231.htm",
+      "confidence": "media"
+    },
+    {
+      "rival": "Hytera",
+      "evidence": "Hytera, con sede en China, enfrenta restricciones regulatorias significativas en Estados Unidos que limitan su capacidad de competir en ese mercado: fue designada por la FCC en 2021 como riesgo inaceptable para la seguridad nacional e incluida en su 'Covered List'; en noviembre de 2022 la FCC votó para ampliar la prohibición de venta e importación de sus equipos para usos de seguridad pública, seguridad de instalaciones gubernamentales y vigilancia de infraestructura crítica; y en enero de 2025 Hytera se declaró culpable de un cargo de conspiración criminal para robar secretos comerciales, en un caso relacionado con litigio de patentes previo con Motorola Solutions (cuyas órdenes de exclusión de importación de la ITC contra Hytera entraron en vigor el 16 de enero de 2019).",
+      "caveat": "La prohibición de la FCC sobre Hytera es parcial (cubre ciertos usos, no todo el mercado estadounidense) y prospectiva (no retira equipo ya instalado), por lo que Hytera continúa siendo un competidor viable para Motorola Solutions en mercados internacionales fuera de Estados Unidos; esta investigación no cuantificó la participación de mercado global de Hytera frente a Motorola Solutions.",
+      "source_name": "Comisión Federal de Comunicaciones de Estados Unidos (FCC), acciones de 2021 y 2022; cobertura corroborante de TechCrunch, 'FCC bans sales of new Huawei, ZTE, Hikvision, Hytera and Dahua equipment' (28 de noviembre de 2022): https://techcrunch.com/2022/11/28/fcc-huawei-zte-hikvision-hytera-dahua-ban/",
+      "confidence": "media"
+    },
+    {
+      "rival": "Axon Enterprise",
+      "evidence": "Axon Enterprise es nombrado explícitamente en el Form 10-K de Motorola Solutions como competidor tanto en Video como en software de Command Center, dos de los segmentos de más rápido crecimiento de Motorola Solutions en el año fiscal 2025 (+10% y +15%, respectivamente). Axon ha expandido su propio portafolio más allá de su producto histórico de armas de descarga eléctrica (Tasers) hacia cámaras corporales, software de gestión de evidencia y, más recientemente, drones y herramientas de inteligencia artificial para agencias de seguridad pública, posicionándose como un competidor creciente en los segmentos de software y analítica de Motorola Solutions.",
+      "caveat": "Esta investigación no obtuvo una cifra de participación de mercado exacta y verificada de forma independiente para Motorola Solutions frente a Axon Enterprise en Video o Command Center, ni datos financieros propios de Axon Enterprise verificados directamente en esta investigación.",
+      "source_name": "Motorola Solutions, Inc. - Form 10-K año fiscal 2024, presentado ante la SEC (CIK 0000068505), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/68505/000006850525000012/msi-20241231.htm",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Acciones regulatorias de la FCC de Estados Unidos contra proveedores chinos de equipos de radio móvil terrestre y video vigilancia (Hytera, Hikvision, Dahua, entre otros), incluyendo su designación en la 'Covered List' (2021) y la ampliación de la prohibición de venta e importación de sus equipos para ciertos usos de seguridad pública e infraestructura crítica (noviembre de 2022).",
+      "what_it_means": "El sector de comunicaciones de seguridad pública y video vigilancia enfrenta un escrutinio regulatorio creciente en Estados Unidos específicamente dirigido a proveedores de origen chino por preocupaciones de seguridad nacional, lo que reduce la competencia viable de esos proveedores específicos en contratos gubernamentales estadounidenses, aunque no los elimina como competidores en mercados internacionales.",
+      "effect_on_company": "Esta dinámica regulatoria beneficia de forma relativa la posición competitiva de Motorola Solutions frente a Hytera específicamente en el mercado estadounidense de seguridad pública e infraestructura crítica; esta investigación no cuantificó el efecto medible en ingresos o participación de mercado de Motorola Solutions atribuible directamente a estas restricciones regulatorias.",
+      "is_prediction": false,
+      "source_name": "Comisión Federal de Comunicaciones de Estados Unidos (FCC), acciones de 2021 y 2022; TechCrunch, 'FCC bans sales of new Huawei, ZTE, Hikvision, Hytera and Dahua equipment' (28 de noviembre de 2022): https://techcrunch.com/2022/11/28/fcc-huawei-zte-hikvision-hytera-dahua-ban/",
+      "confidence": "alta"
+    },
+    {
+      "change": "Iniciativas gubernamentales para migrar comunicaciones de seguridad pública desde redes LMR tradicionales hacia redes de banda ancha móvil pública, reconocidas como riesgo explícito en el propio Form 10-K de Motorola Solutions.",
+      "what_it_means": "Si las agencias de seguridad pública llegan a considerar la banda ancha móvil pública como una alternativa adecuada para sus necesidades de comunicación de misión crítica, el sector de LMR tradicional -que representó una mayoría de las ventas de ambos segmentos reportables de Motorola Solutions en el año fiscal 2024- podría enfrentar una desaceleración estructural de demanda en favor de proveedores de infraestructura de banda ancha.",
+      "effect_on_company": "Motorola Solutions reconoce explícitamente en su 10-K que esta migración 'podría afectar adversamente' sus ventas de LMR Communications; esta investigación no verificó si la compañía misma participa como proveedor de infraestructura o servicios dentro de redes de banda ancha pública (lo que podría mitigar parcialmente este riesgo), ni cuantificó el ritmo actual de adopción de banda ancha por agencias de seguridad pública en Estados Unidos u otros mercados clave.",
+      "is_prediction": true,
+      "source_name": "Motorola Solutions, Inc. - Form 10-K año fiscal 2024, presentado ante la SEC (CIK 0000068505), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/68505/000006850525000012/msi-20241231.htm",
+      "confidence": "media"
+    },
+    {
+      "change": "Expansión del sector de seguridad pública hacia tecnología contra drones (counter-UAS) y comunicaciones para drones, ejemplificada por el acuerdo de Motorola Solutions para adquirir D-Fend Solutions por 1,500 millones de dólares (anunciado el 1 de junio de 2026, completado según la propia compañía el 20 de agosto de 2026) y por una adquisición previa (no verificada directamente en esta investigación) de Silvus Technologies, proveedor de comunicaciones para drones, por aproximadamente 4,400 millones de dólares.",
+      "what_it_means": "El sector de seguridad pública y empresarial está ampliando su definición de 'misión crítica' más allá de la comunicación de voz y el video tradicional hacia la gestión de amenazas de drones no autorizados y el uso operativo de drones propios por agencias de seguridad, un área de crecimiento relativamente nueva donde los competidores tradicionales de LMR (L3Harris, Hytera, Airbus) también podrían buscar expandirse.",
+      "effect_on_company": "Motorola Solutions busca posicionarse con capacidades tanto de drones como de defensa contra drones dentro de su portafolio de seguridad pública, según cobertura de prensa financiera sobre el acuerdo de D-Fend Solutions; esta investigación no verificó de forma independiente el monto ni la fecha exacta de la adquisición de Silvus Technologies, ni cuantificó el tamaño total del mercado de tecnología contra drones para seguridad pública.",
+      "is_prediction": true,
+      "source_name": "Motorola Solutions, Inc. - comunicado de prensa 'Motorola Solutions Completes Acquisition of D-Fend Solutions' (20 de agosto de 2026): https://www.motorolasolutions.com/newsroom/press-releases/motorola-solutions-completes-acquisition-of-dfend-solutions.html",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El efecto medible, si lo hay, de las restricciones de la FCC contra Hytera, Hikvision y Dahua en la participación de mercado de Motorola Solutions en contratos de seguridad pública estadounidenses en reportes futuros.",
+    "El ritmo de adopción de redes de banda ancha móvil pública por agencias de seguridad pública como alternativa a las redes LMR tradicionales, y su efecto en el crecimiento de la línea de negocio LMR Communications de Motorola Solutions.",
+    "La integración y el desempeño de las adquisiciones recientes de Motorola Solutions en tecnología contra drones (D-Fend Solutions) y comunicaciones para drones (Silvus Technologies, no verificada directamente en esta investigación) dentro de su portafolio de seguridad pública.",
+    "El crecimiento relativo de Axon Enterprise en video de seguridad y software de Command Center frente al crecimiento reportado por Motorola Solutions en esos mismos segmentos (+10% y +15% respectivamente en el año fiscal 2025)."
+  ]
+}

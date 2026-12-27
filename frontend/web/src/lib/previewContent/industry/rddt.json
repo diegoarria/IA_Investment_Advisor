@@ -1,0 +1,95 @@
+{
+  "ticker": "RDDT",
+  "competitors": [
+    {
+      "segment": "Redes sociales y plataformas de contenido/comunidad generalistas",
+      "rivals": ["Meta (Facebook, Instagram)", "X (antes Twitter)", "Discord", "Pinterest", "Snap"],
+      "note": "Reddit compite por tiempo de atención del usuario y por presupuestos de publicidad digital con redes sociales generalistas que, a diferencia de Reddit, están organizadas principalmente alrededor del grafo social de amigos/seguidores (Meta, X, Snap) o alrededor de contenido visual (Pinterest) en lugar de comunidades temáticas pseudónimas. Discord compite más directamente por el modelo de comunidades de interés específico, aunque con una estructura basada en servidores privados/semiprivados en lugar de contenido públicamente indexable por motores de búsqueda, que es una fuente clave de descubrimiento para Reddit.",
+      "source_name": "Reddit, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001713445), sección de Negocio (Item 1) y Factores de Riesgo (Item 1A): https://www.sec.gov/Archives/edgar/data/1713445/000171344526000022/rddt-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Motores de búsqueda y descubrimiento de contenido asistido por IA",
+      "rivals": ["Google (Search, AI Overviews)", "Microsoft Bing/Copilot", "Asistentes de IA de terceros (ChatGPT, Claude, Perplexity)"],
+      "note": "Google representa una relación dual para Reddit: es simultáneamente un canal clave de descubrimiento de tráfico (muchos usuarios llegan a Reddit vía resultados de búsqueda) y un socio de licenciamiento de datos pagado (acuerdo reportado en aproximadamente 60 millones de dólares anuales desde febrero de 2024), pero también un competidor potencial en la medida en que sus funciones de IA generativa (AI Overviews) puedan responder preguntas de los usuarios citando contenido de Reddit sin que el usuario visite el sitio, reduciendo el tráfico de referencia. El propio Form 10-K de Reddit reconoce el riesgo de cambios en algoritmos de búsqueda como factor de riesgo explícito.",
+      "source_name": "Reddit, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC, sección de Factores de Riesgo (Item 1A); Fortune, 'Reddit's $60M deal with Google' (23 de febrero de 2024)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Compradores de datos de entrenamiento de IA generativa (mercado de licenciamiento de contenido)",
+      "rivals": ["Google", "OpenAI", "Anthropic (como contraparte en disputa, no como socio licenciante)"],
+      "note": "Reddit participa en un mercado emergente de licenciamiento de datos para entrenamiento de modelos de IA generativa, donde compite -junto con otros proveedores de contenido humano a gran escala (por ejemplo, editoriales de noticias, Stack Overflow, Getty Images en el caso de imágenes)- por establecer el valor comercial de su corpus de datos frente a empresas de IA que de otro modo podrían intentar obtener ese contenido mediante extracción no autorizada ('scraping'). La demanda de Reddit contra Anthropic en junio de 2025 ilustra esta tensión: Reddit alega que Anthropic accedió a su contenido sin pagar licencia, a diferencia de Google y OpenAI, que sí firmaron acuerdos pagados.",
+      "source_name": "Bloomberg, 'Reddit Sues Anthropic, Says AI Company Exploited User Data' (4 de junio de 2025): https://www.bloomberg.com/news/articles/2025-06-04/reddit-sues-anthropic-says-ai-company-exploited-user-data",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos, usuarios y primera utilidad neta anual positiva en el año fiscal 2025",
+        "finding": "Reddit reportó ingresos totales de aproximadamente 2,200 millones de dólares en el año fiscal 2025 (+69% interanual), de los cuales los ingresos por publicidad fueron de aproximadamente 2,100 millones de dólares (+74%) y los de 'Other revenue' (que incluye licenciamiento de datos) fueron de 140 millones de dólares (+22%). La compañía reportó su primera utilidad neta anual positiva como empresa pública, de aproximadamente 529.7 millones de dólares, frente a una pérdida neta de aproximadamente 484 millones de dólares en 2024. Los usuarios diarios activos únicos (DAUq) alcanzaron 121.4 millones en el cuarto trimestre de 2025 (+19% interanual), con crecimiento internacional (+28%) superando al de Estados Unidos (+9%).",
+        "figure_note": "Ingresos totales de 2,200 millones de dólares (+69%); ingresos publicitarios de 2,100 millones de dólares (+74%); 'Other revenue' de 140 millones de dólares (+22%); utilidad neta de 529.7 millones de dólares (frente a pérdida neta de 484 millones de dólares en 2024); DAUq de 121.4 millones en el cuarto trimestre (+19%).",
+        "source_document_date": "2026-02-05",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Contracción del valor contractual restante de los acuerdos de licenciamiento de datos pese al crecimiento del 'Other revenue'",
+        "finding": "Pese a que el 'Other revenue' de Reddit (que incluye licenciamiento de datos) creció 22% interanual en 2025, el valor contractual restante ('remaining performance obligations') de sus acuerdos de licenciamiento cayó aproximadamente 64% interanual, de 173.1 millones de dólares a 62.4 millones de dólares, según un análisis de cobertura financiera de mediados de 2025 que cita presentaciones de la propia compañía. La compañía reconoce que sus dos principales acuerdos de licenciamiento se acercan al final de su vigencia actual.",
+        "figure_note": "Valor contractual restante de licenciamiento de datos: 173.1 millones de dólares (periodo anterior) frente a 62.4 millones de dólares (periodo más reciente reportado), una caída de aproximadamente 64%.",
+        "source_document_date": "2025-08-15",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Google",
+      "evidence": "Google tiene una relación dual con Reddit: es el principal canal de descubrimiento de tráfico orgánico hacia Reddit (vía resultados de búsqueda) y, desde febrero de 2024, un socio de licenciamiento de datos pagado (acuerdo reportado en aproximadamente 60 millones de dólares anuales), pero sus funciones de IA generativa en la búsqueda (AI Overviews) representan un riesgo reconocido explícitamente en el Form 10-K de Reddit de reducir el tráfico de referencia tradicional si los usuarios obtienen respuestas directamente en la página de resultados de Google sin visitar Reddit.",
+      "caveat": "No se verificó en esta investigación una cifra cuantitativa del efecto real y ya materializado de las funciones de IA de Google sobre el tráfico de Reddit; se trata de un riesgo prospectivo reconocido por la propia compañía, no de un efecto medido en resultados financieros reportados hasta la fecha de esta investigación.",
+      "source_name": "Reddit, Inc. - Form 10-K año fiscal 2025 (SEC EDGAR), sección de Factores de Riesgo (Item 1A)",
+      "confidence": "media"
+    },
+    {
+      "rival": "Anthropic",
+      "evidence": "A diferencia de Google y OpenAI, que firmaron acuerdos de licenciamiento pagados con Reddit, Anthropic no pagó por una licencia de datos según la demanda presentada por Reddit en junio de 2025 ante la Corte Superior de San Francisco, que alega acceso no autorizado al contenido de Reddit más de 100,000 veces desde julio de 2024 pese a declaraciones previas de Anthropic de haber dejado de hacerlo.",
+      "caveat": "Esta es la posición legal de Reddit como demandante en un litigio activo cuyo resultado no fue verificado en esta investigación; Anthropic declaró públicamente que no está de acuerdo con las acusaciones y planea defenderse, por lo que los hechos alegados no deben tratarse como establecidos judicialmente.",
+      "source_name": "Bloomberg, 'Reddit Sues Anthropic, Says AI Company Exploited User Data' (4 de junio de 2025): https://www.bloomberg.com/news/articles/2025-06-04/reddit-sues-anthropic-says-ai-company-exploited-user-data",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El licenciamiento de contenido humano generado por usuarios a empresas de inteligencia artificial generativa surgió como una nueva categoría de ingreso para plataformas de contenido, con Reddit firmando acuerdos reportados con Google (febrero de 2024) y OpenAI (mayo de 2024).",
+      "what_it_means": "Las plataformas con grandes corpus de contenido humano único y actualizado en tiempo real -en lugar de contenido estático o ya ampliamente disponible en internet- ganaron una fuente de ingreso adicional al convertirse en proveedores de datos de entrenamiento para modelos de IA, en un momento en que los desarrolladores de estos modelos buscan activamente datos no contaminados por contenido generado por la propia IA.",
+      "effect_on_company": "Reddit reportó 140 millones de dólares en 'Other revenue' (que incluye licenciamiento de datos) en el año fiscal 2025 (+22% interanual), aunque el valor contractual restante de estos acuerdos cayó aproximadamente 64% interanual y los dos acuerdos principales se acercan al final de su vigencia, lo que introduce incertidumbre sobre la continuidad de esta fuente de ingreso en su forma y magnitud actuales.",
+      "is_prediction": false,
+      "source_name": "Reddit, Inc. - Comunicado de resultados del cuarto trimestre y año completo 2025, 5 de febrero de 2026; fourweekmba.com, análisis de valor contractual restante (2025)",
+      "confidence": "alta"
+    },
+    {
+      "change": "La disputa legal entre proveedores de contenido y empresas de IA sobre el uso no autorizado de datos para entrenamiento, ejemplificada por la demanda de Reddit contra Anthropic presentada en junio de 2025, que cobertura de TechCrunch describe como la primera vez que una gran empresa tecnológica demanda legalmente a un proveedor de modelos de IA por sus prácticas de datos de entrenamiento.",
+      "what_it_means": "El sector de licenciamiento de datos para IA podría evolucionar hacia un entorno de mayor enforcement legal activo por parte de los proveedores de contenido, en lugar de depender únicamente de acuerdos comerciales voluntarios, lo que podría tanto proteger como encarecer el acceso a datos de entrenamiento de alta calidad para las empresas de IA generativa.",
+      "effect_on_company": "Si Reddit logra establecer un precedente legal favorable, podría fortalecer su posición de negociación frente a futuros socios de licenciamiento y disuadir el acceso no autorizado a su contenido; sin embargo, el resultado del litigio no fue verificado en esta investigación, y un resultado desfavorable podría debilitar el argumento comercial de Reddit de que su contenido requiere licenciamiento pagado.",
+      "is_prediction": true,
+      "source_name": "Bloomberg, 'Reddit Sues Anthropic, Says AI Company Exploited User Data' (4 de junio de 2025); TechCrunch, cobertura del mismo día",
+      "confidence": "media"
+    },
+    {
+      "change": "La integración de funciones de respuesta directa con IA generativa en motores de búsqueda (como AI Overviews de Google) y en asistentes conversacionales, que pueden resumir o citar contenido de plataformas como Reddit sin que el usuario visite el sitio original.",
+      "what_it_means": "El modelo tradicional de descubrimiento de contenido mediante clics hacia el sitio de origen está siendo parcialmente sustituido por respuestas generadas directamente dentro de la interfaz del motor de búsqueda o asistente de IA, lo que representa un riesgo estructural de desintermediación para plataformas de contenido que dependen de tráfico de búsqueda, reconocido explícitamente como riesgo en el Form 10-K de Reddit.",
+      "effect_on_company": "No se verificó en esta investigación una cifra cuantitativa del efecto ya materializado de esta tendencia sobre el tráfico o los DAUq de Reddit; la compañía continuó reportando crecimiento de DAUq de 19% interanual en el cuarto trimestre de 2025, lo que no muestra evidencia clara de desintermediación medible hasta esa fecha, aunque esto no descarta un efecto futuro distinto.",
+      "is_prediction": true,
+      "source_name": "Reddit, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC, sección de Factores de Riesgo (Item 1A)",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El resultado del litigio Reddit contra Anthropic, presentado en junio de 2025, cuyo estado de resolución no fue verificado en esta investigación.",
+    "Si Reddit logra renovar sus dos principales acuerdos de licenciamiento de datos (reportados como Google y OpenAI) en condiciones favorables antes de que expiren, dado que su valor contractual restante cayó aproximadamente 64% interanual.",
+    "El efecto medible -si lo hay- de las funciones de respuesta directa con IA (Google AI Overviews, asistentes conversacionales) sobre el tráfico de descubrimiento y los DAUq de Reddit en reportes trimestrales futuros.",
+    "Cualquier nueva protesta o cierre coordinado de subreddits por parte de moderadores voluntarios, dado el historial de 2023 relacionado con cambios en el acceso a la API de Reddit.",
+    "El ritmo de ejecución del programa de recompra de acciones de hasta 1,000 millones de dólares anunciado el 5 de febrero de 2026 y su efecto en el conteo de acciones en circulación."
+  ]
+}

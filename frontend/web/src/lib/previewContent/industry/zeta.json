@@ -1,0 +1,94 @@
+{
+  "ticker": "ZETA",
+  "competitors": [
+    {
+      "segment": "Plataformas de marketing en la nube de grandes empresas tecnológicas",
+      "rivals": ["Salesforce (Marketing Cloud / Agentforce Marketing)", "Adobe (Experience Cloud / Campaign / Marketo Engage)", "Oracle"],
+      "note": "Estos competidores ofrecen suites de marketing empresarial como parte de portafolios de software mucho más amplios (gestión de relación con clientes, comercio, analítica), lo que les permite empaquetar y subsidiar cruzadamente funcionalidades de marketing frente a Zeta, que es un proveedor más enfocado. Un directorio de comparación de software (G2) agrupa de forma consistente a Zeta junto a estos tres competidores dentro de la categoría de plataformas de marketing, sin que esta investigación haya verificado cifras de participación de mercado específicas entre ellos.",
+      "source_name": "G2, 'Top 10 Zeta Marketing Platform Alternatives & Competitors' (consultado diciembre de 2026): https://www.g2.com/products/zeta-marketing-platform/competitors/alternatives",
+      "confidence": "media"
+    },
+    {
+      "segment": "Proveedores especializados de compromiso y automatización de clientes",
+      "rivals": ["Braze", "Klaviyo"],
+      "note": "Braze y Klaviyo compiten con Zeta en el segmento de automatización de campañas y compromiso del cliente, particularmente en segmentos de mercado medio y de comercio electrónico. En una comparación directa de reseñas de usuarios en G2, el producto de Braze recibió una calificación general más alta que la Zeta Marketing Platform; un listado de alternativas de terceros (sin metodología de participación de mercado declarada) ubica a Braze y Klaviyo como las dos primeras alternativas sugeridas frente a Zeta.",
+      "source_name": "G2, 'Braze vs. Zeta Marketing Platform Comparison' (consultado diciembre de 2026): https://g2.com/compare/braze-vs-zeta-marketing-platform",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Plataformas de compra programática de publicidad (adyacente)",
+      "rivals": ["The Trade Desk"],
+      "note": "The Trade Desk no es un competidor directo de la Zeta Marketing Platform en automatización de marketing propietario de marca, pero compite de forma adyacente por presupuestos de publicidad digital a través de su plataforma de demanda (demand-side platform, DSP) para la compra programática de anuncios, incluyendo televisión conectada (CTV), uno de los canales que Zeta también atiende dentro de su propia plataforma.",
+      "source_name": "Investigación de esta ficha basada en descripciones de categoría de mercado de directorios de software y cobertura de la industria martech/adtech (sin una fuente primaria única verificada en esta investigación)",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos de Zeta Global, 2023 a 2025",
+        "finding": "Zeta Global reportó ingresos totales de 1,305 millones de dólares en el año fiscal 2025 (+30% frente a 1,006 millones de dólares en 2024, que a su vez había crecido +38% frente a 2023), según comunicados de resultados de la propia compañía del 25 de febrero de 2025 y del 24 de febrero de 2026. La compañía describió el cuarto trimestre de 2025 como su decimoctavo trimestre consecutivo de superar y elevar su propia guía ('beat and raise').",
+        "figure_note": "Ingresos de 1,305 millones de dólares en 2025 (+30%) frente a 1,006 millones de dólares en 2024 (+38% frente a 2023).",
+        "source_document_date": "2026-02-24",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Mejora de la rentabilidad GAAP y de la retención neta de ingresos",
+        "finding": "La pérdida neta GAAP de Zeta se redujo de 187 millones de dólares en 2023 (26% de ingresos) a 70 millones de dólares en 2024 (7% de ingresos), con la compañía guiando hacia utilidad neta GAAP positiva de año completo por primera vez en 2026 tras reportar utilidad neta GAAP positiva de 6.5 millones de dólares en el cuarto trimestre de 2025. La retención neta de ingresos (net revenue retention) alcanzó un récord de 120% en 2025 frente a 114% en 2024, y el flujo de caja libre creció 78% interanual a 165 millones de dólares (margen de 12.6%).",
+        "figure_note": "Pérdida neta GAAP de 187 millones de dólares (2023, 26% de ingresos) a 70 millones de dólares (2024, 7% de ingresos); retención neta de ingresos de 120% (2025) frente a 114% (2024); flujo de caja libre de 165 millones de dólares en 2025 (+78%).",
+        "source_document_date": "2026-02-24",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Salesforce / Adobe / Oracle",
+      "evidence": "Estos proveedores operan suites de software empresarial mucho más amplias que la de Zeta, lo que les da mayor escala financiera y capacidad de empaquetar funcionalidades de marketing junto con otros productos (gestión de relación con clientes, comercio electrónico, bases de datos). Directorios de comparación de software los listan de forma consistente como alternativas directas a Zeta en la categoría de plataformas de marketing.",
+      "caveat": "Esta investigación no encontró ni verificó cifras de ingresos específicamente atribuibles al segmento de marketing de Salesforce, Adobe u Oracle, de forma comparable a las cifras de ingresos totales reportadas por Zeta, por lo que no es posible establecer una comparación de participación de mercado cuantitativa confiable entre estas compañías y Zeta a partir de las fuentes consultadas.",
+      "source_name": "G2, 'Top 10 Zeta Marketing Platform Alternatives & Competitors' (consultado diciembre de 2026): https://www.g2.com/products/zeta-marketing-platform/competitors/alternatives",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Braze",
+      "evidence": "Braze recibió una calificación general de usuarios más alta que la Zeta Marketing Platform en una comparación directa de reseñas en G2, y aparece consistentemente como la alternativa mejor posicionada frente a Zeta en listados de terceros centrados en compromiso de clientes.",
+      "caveat": "Las calificaciones de reseñas de usuarios en plataformas como G2 reflejan satisfacción reportada por usuarios de software, no participación de mercado, ingresos relativos ni tasas de crecimiento; esta investigación no verificó cifras financieras directamente comparables entre Braze (compañía pública desde 2021) y Zeta en el mismo periodo.",
+      "source_name": "G2, 'Braze vs. Zeta Marketing Platform Comparison' (consultado diciembre de 2026): https://g2.com/compare/braze-vs-zeta-marketing-platform",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Expansión y fragmentación continua de las leyes estatales de privacidad de datos en Estados Unidos (CCPA/CPRA en California, y leyes similares en Virginia, Colorado y Connecticut, entre otros estados), incluyendo la entrada en vigor de la 'California Delete Act' en 2026, que obligará a corredores de datos a eliminar datos de consumidores de California a solicitud a través de un portal estatal centralizado.",
+      "what_it_means": "El sector martech/adtech, cuyo modelo de negocio depende en distintos grados del uso de datos de consumidores de primera y terceras partes, enfrenta un entorno regulatorio de cumplimiento cada vez más costoso y fragmentado entre estados, lo que puede favorecer a proveedores con mayor escala legal y de cumplimiento frente a competidores más pequeños, pero también presiona los márgenes de todos los participantes del sector, incluyendo a Zeta.",
+      "effect_on_company": "Zeta reconoce en su Form 10-K estar sujeta a estas leyes y a la nueva obligación de la 'California Delete Act' a partir de 2026; esta investigación no cuantificó el costo de cumplimiento específico que Zeta ha incurrido o espera incurrir como resultado de esta ley.",
+      "is_prediction": false,
+      "source_name": "Zeta Global Holdings Corp. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001851003), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1851003/000119312526068598/zeta-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "change": "Litigio de valores en curso contra Zeta Global derivado del reporte de la firma de posiciones cortas Culper Research de noviembre de 2024, que alegó prácticas de 'granjas de consentimiento' de datos; un juez de la Corte de Distrito de EE.UU. para el Distrito Sur de Nueva York negó en su totalidad la moción de desestimación de Zeta respecto de la demanda enmendada, y el caso avanzó a la etapa de descubrimiento según cobertura de julio de 2026.",
+      "what_it_means": "Más allá del efecto específico en Zeta, este episodio refleja un escrutinio creciente de inversionistas y firmas de posiciones cortas sobre las prácticas de adquisición de datos de consumidores de las compañías martech/adtech que dependen de datos de terceros, lo que podría anticipar un mayor escrutinio similar sobre otros proveedores del sector con modelos de datos comparables.",
+      "effect_on_company": "El litigio permanece sin resolver a la fecha de esta investigación; no se encontró evidencia de acuerdo (settlement), sentencia definitiva o desestimación final, ni de una investigación formal abierta por la SEC relacionada con estas alegaciones.",
+      "is_prediction": false,
+      "source_name": "Labaton Keller Sucharow, página de caso 'Davoodi v. Zeta Global Holdings Corp.' (actualizada el 8 de julio de 2026): https://www.labaton.com/Cases/Davoodi-v-Zeta-Global-Holdings-Corp",
+      "confidence": "alta"
+    },
+    {
+      "change": "Expansión de la inteligencia artificial generativa y predictiva como componente central de las plataformas de marketing de todo el sector (no exclusiva de Zeta), con competidores de gran escala (Salesforce, Adobe) y especializados (Braze, Klaviyo) incorporando capacidades similares de personalización y automatización impulsadas por IA.",
+      "what_it_means": "La diferenciación competitiva en el sector martech se está desplazando cada vez más hacia la calidad y escala de los datos propietarios que alimentan los modelos de IA de cada proveedor (en el caso de Zeta, el 'SuperGraph'), y no solo hacia la disponibilidad de funcionalidades de IA en sí, que se están volviendo un estándar de la categoría en lugar de un diferenciador exclusivo.",
+      "effect_on_company": "Zeta ha posicionado su portafolio de patentes (más de 150 patentes y solicitudes, incluyendo aproximadamente 39 otorgadas, enfocadas en aprendizaje automático e IA) y la escala de su grafo de identidad como su respuesta a esta tendencia; esta investigación no cuantificó el gasto relativo en investigación y desarrollo de IA de Zeta frente a sus competidores de mayor escala financiera.",
+      "is_prediction": true,
+      "source_name": "Zeta Global Holdings Corp. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001851003): https://www.sec.gov/Archives/edgar/data/1851003/000119312526068598/zeta-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El avance y eventual resolución del litigio de valores 'In re Zeta Global Holdings Corporation Securities Litigation' (SDNY), incluyendo cualquier acuerdo, sentencia, o anuncio de investigación formal de la SEC relacionada con las alegaciones del reporte de Culper Research de noviembre de 2024.",
+    "La entrada en vigor efectiva de la 'California Delete Act' en 2026 y cualquier nueva ley estatal de privacidad de datos en EE.UU. que pueda afectar el modelo de datos de terceros de Zeta de forma más amplia que a competidores con menor dependencia de datos de corredores (data brokers).",
+    "Cifras de participación de mercado o de crecimiento comparable directamente verificadas entre Zeta y sus competidores de nicho con reporte público (Braze, Klaviyo) en cada temporada de resultados trimestrales, dado que esta investigación no encontró una comparación cuantitativa confiable más allá de calificaciones de reseñas de usuarios.",
+    "Si la mejora sostenida de la rentabilidad GAAP de Zeta (pérdida neta decreciente desde 2023, utilidad neta positiva en el cuarto trimestre de 2025, guía de utilidad neta GAAP positiva de año completo para 2026) se mantiene frente a un entorno competitivo de plataformas de mucha mayor escala financiera."
+  ]
+}

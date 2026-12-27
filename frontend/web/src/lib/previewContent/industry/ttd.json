@@ -1,0 +1,94 @@
+{
+  "ticker": "TTD",
+  "competitors": [
+    {
+      "segment": "Plataformas de inventario propio ('walled gardens') con capacidades de DSP",
+      "rivals": ["Amazon DSP", "Google (DV360 / Google Ads Manager)", "Meta"],
+      "note": "Amazon, Google y Meta operan su propio inventario publicitario masivo (Prime Video y sitios de Amazon, YouTube y búsqueda de Google, Facebook e Instagram) y, a diferencia de The Trade Desk, no son plataformas puramente 'independientes': también venden su propio espacio publicitario. El propio Form 10-K de The Trade Desk identifica a Google como proveedor de inventario y competidor directo, sin nombrar explícitamente a Amazon en la sección de Factores de Riesgo revisada en esta investigación (no se leyó el documento completo de 347,130 caracteres). Según datos de Guideline citados por AdExchanger, Amazon pasó de menos de 10% a casi 20% de participación de mercado en aproximadamente quince meses, mientras The Trade Desk se mantuvo relativamente estancada en el mismo periodo.",
+      "source_name": "The Trade Desk, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001671933), sección de Factores de Riesgo (Item 1A): https://www.sec.gov/Archives/edgar/data/1671933/000167193326000014/ttd-20251231.htm ; AdExchanger, 'Why Amazon Is Gaining Ground In CTV And The Trade Desk Is Losing Its Lead'",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Otras DSPs independientes o de menor escala",
+      "rivals": ["DSPs independientes más pequeñas (no identificadas por nombre en las fuentes consultadas)"],
+      "note": "Un análisis citado por PPC Land estima que las tres principales DSPs (sin nombrar explícitamente cuáles en la cita disponible, aunque el contexto de la cobertura apunta a The Trade Desk, Amazon y Google/DV360) concentraban más de 90% del mercado en el primer trimestre de 2026, frente a 70% en 2022, lo que indica una consolidación competitiva significativa del sector que ha reducido el espacio para DSPs independientes de menor escala.",
+      "source_name": "PPC Land, 'Amazon, Google and Meta are eating the ad market and the data proves it' (citando datos de concentración de mercado, 2026): https://ppc.land/amazon-google-and-meta-are-eating-the-ad-market-and-the-data-proves-it/",
+      "confidence": "media"
+    },
+    {
+      "segment": "Agencias de medios y herramientas de compra internas (in-housing)",
+      "rivals": ["Equipos de compra programática internos de grandes anunciantes y agencias"],
+      "note": "El propio Form 10-K de The Trade Desk advierte sobre el riesgo de que grandes anunciantes o agencias desarrollen o fortalezcan capacidades internas de compra programática ('in-housing'), reduciendo su dependencia de DSPs externas como The Trade Desk; esta investigación no cuantificó el alcance real de esta tendencia en 2025-2026 más allá del reconocimiento cualitativo del riesgo en el propio 10-K.",
+      "source_name": "The Trade Desk, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001671933), sección de Factores de Riesgo (Item 1A): https://www.sec.gov/Archives/edgar/data/1671933/000167193326000014/ttd-20251231.htm",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Desaceleración del crecimiento de ingresos en el año fiscal 2025 frente a 2024",
+        "finding": "The Trade Desk reportó ingresos totales de 2,896 millones de dólares en el año fiscal 2025 (+18% frente a 2,445 millones de dólares en 2024), una desaceleración notable frente al crecimiento de 26% registrado en 2024, según el comunicado de resultados del cuarto trimestre y año completo 2025 del 25 de febrero de 2026. El gasto bruto gestionado en la plataforma (gross spend) fue de aproximadamente 13,400 millones de dólares en 2025 frente a 12,000 millones de dólares en 2024.",
+        "figure_note": "Ingresos de 2,896 millones de dólares en 2025 (+18%) frente a 2,445 millones de dólares en 2024 (+26%); gasto bruto de 13,400 millones de dólares frente a 12,000 millones de dólares.",
+        "source_document_date": "2026-02-25",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Primera caída interanual de ingresos en el tercer trimestre de 2026 desde la salida a bolsa en 2016",
+        "finding": "En el tercer trimestre de 2026, The Trade Desk reportó ingresos de 736 millones de dólares frente a 739 millones de dólares en el mismo trimestre de 2025 (-0.5%), la primera caída interanual de ingresos desde su salida a bolsa en 2016, según cobertura de PPC Land y Digiday. La utilidad neta cayó a 38 millones de dólares desde 116 millones de dólares, y el margen de EBITDA ajustado se contrajo a 36% desde 43%; la compañía recortó 15% de su plantilla durante el trimestre.",
+        "figure_note": "Ingresos de 736 millones de dólares (-0.5%) en el tercer trimestre de 2026 frente a 739 millones de dólares en el mismo trimestre de 2025; margen de EBITDA ajustado de 36% frente a 43%.",
+        "source_document_date": "2026-11-01",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Amazon DSP",
+      "evidence": "Según un análisis de datos de Guideline citado por AdExchanger, Amazon pasó de representar menos de 10% a casi 20% de participación de mercado en aproximadamente quince meses, mientras The Trade Desk se mantuvo relativamente estancada en participación durante el mismo periodo. Reportes adicionales (eMarketer, MediaPost) describen a Amazon ofreciendo descuentos agresivos e igualaciones de gasto de hasta 10%, lo que habría presionado a The Trade Desk a ajustar sus propias tarifas, y señalan a Amazon ganando participación específicamente en video conectado (CTV) y retail media, dos áreas centrales de crecimiento para The Trade Desk.",
+      "caveat": "Las cifras de participación de mercado citadas provienen de analistas externos (Guideline) y no de una medición estandarizada de la industria ni de una divulgación directa de ninguna de las dos compañías; un comentario de Digiday matiza que el DSP de Amazon se usa mayoritariamente para comprar inventario de Amazon Prime Video y muy poco del 'open internet' más amplio, lo que sugiere que la naturaleza de la competencia entre ambas plataformas no es completamente equivalente.",
+      "source_name": "AdExchanger, 'Why Amazon Is Gaining Ground In CTV And The Trade Desk Is Losing Its Lead' (2026): https://www.adexchanger.com/on-tv-and-video/why-amazon-is-gaining-ground-in-ctv-and-the-trade-desk-is-losing-its-lead/",
+      "confidence": "media"
+    },
+    {
+      "rival": "Google (DV360 / búsqueda)",
+      "evidence": "Google es identificado en el propio Form 10-K de The Trade Desk como proveedor relevante de inventario publicitario (a través de YouTube y otras propiedades) y, simultáneamente, como competidor directo a través de su propia plataforma de compra (DV360) y de sus propiedades publicitarias. Un análisis citado por PPC Land estima que, junto con Amazon y Meta, Google forma parte de un grupo de plataformas que ha incrementado su participación conjunta del gasto publicitario digital de forma sostenida entre 2022 y 2026.",
+      "caveat": "No se verificó en esta investigación una cifra de participación de mercado específica y aislada de Google frente a The Trade Desk en el segmento de DSPs independientes, dado que las fuentes consultadas tienden a agregar a Google con Amazon y Meta bajo la categoría general de 'walled gardens'.",
+      "source_name": "The Trade Desk, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001671933), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1671933/000167193326000014/ttd-20251231.htm ; PPC Land, 'Amazon, Google and Meta are eating the ad market and the data proves it'",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Consolidación acelerada del mercado de compra programática en torno a un número reducido de plataformas dominantes: un análisis citado por PPC Land estima que las principales DSPs concentraban más de 90% del mercado en el primer trimestre de 2026, frente a 70% en 2022.",
+      "what_it_means": "El sector de publicidad programática está pasando de un ecosistema más fragmentado, con múltiples DSPs independientes compitiendo por participación, a uno dominado por pocas plataformas de gran escala, muchas de las cuales (Amazon, Google, Meta) también poseen inventario publicitario propio, a diferencia de The Trade Desk.",
+      "effect_on_company": "The Trade Desk, como una de las pocas DSPs independientes de gran escala restantes, enfrenta una competencia cada vez más concentrada en lugar de un conjunto disperso de rivales pequeños; esta investigación no cuantificó si la consolidación ha beneficiado o perjudicado de forma neta a la posición relativa de la compañía dentro de ese grupo reducido de plataformas dominantes.",
+      "is_prediction": false,
+      "source_name": "PPC Land, 'Amazon, Google and Meta are eating the ad market and the data proves it' (2026): https://ppc.land/amazon-google-and-meta-are-eating-the-ad-market-and-the-data-proves-it/",
+      "confidence": "media"
+    },
+    {
+      "change": "Migración acelerada y forzada de la base de clientes de The Trade Desk desde su interfaz anterior (Solimar) hacia su nueva plataforma potenciada por inteligencia artificial, Kokai, incluyendo el bloqueo de creación de nuevas campañas en Solimar hacia fines de 2025 y el anuncio de su retiro definitivo.",
+      "what_it_means": "La industria de la publicidad programática está incorporando cada vez más inteligencia artificial en la toma de decisiones de compra (optimización de pujas, segmentación de audiencias, asignación de presupuesto), una tendencia que no es exclusiva de The Trade Desk pero en la que la compañía ha apostado fuertemente con Kokai como su principal diferenciador de producto frente a competidores.",
+      "effect_on_company": "La transición generó fricción y resistencia documentada de agencias durante 2025 (fallas técnicas reportadas, resistencia a la adopción forzada), aunque The Trade Desk reportó en su comunicado de resultados del cuarto trimestre de 2025 que prácticamente todos los clientes ya operaban en Kokai, y que la plataforma superó a Solimar en sus propias encuestas internas de satisfacción tras una actualización llamada 'Zuma'.",
+      "is_prediction": false,
+      "source_name": "AdExchanger, 'It's Official: The Trade Desk Sunsets Solimar'; PPC Land, 'TTD Forces Kokai Adoption Amid Platform Resistance'; Digiday, 'Media Buying Briefing: Two years later, media buyers still aren't fully sold on The Trade Desk's Kokai platform' (2025-2026)",
+      "confidence": "media"
+    },
+    {
+      "change": "Adopción de identificadores de publicidad basados en datos de primera parte cifrados (como Unified ID 2.0 de The Trade Desk) como alternativa a las cookies de terceros, en un contexto de restricciones crecientes de navegadores a la identificación tradicional de usuarios.",
+      "what_it_means": "El sector de la publicidad digital ha tenido que adaptarse a un entorno de identificación de usuarios más fragmentado y restringido, lo que ha abierto espacio para múltiples soluciones de identidad alternativa compitiendo entre sí, en lugar de un estándar único dominante.",
+      "effect_on_company": "The Trade Desk ha promovido UID2 como su propuesta de identidad de código abierto, pero esta investigación no encontró cifras cuantitativas e independientes sobre el alcance real o la escala de adopción de UID2 en el mercado más allá de contenido de socios comerciales (Experian, Adobe) con interés directo en promover la herramienta; un análisis de Experian de 2026 describe la tendencia más amplia de la industria como un alejamiento de la dependencia de cualquier identificador único hacia un mosaico de señales de identidad inconsistentes entre sí.",
+      "is_prediction": false,
+      "source_name": "Experian, 'UID2: Ask the Expert with The Trade Desk' (blog de socio comercial, 2026): https://www.experian.com/blogs/marketing-forward/uid2-ask-the-expert-with-the-trade-desk/",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "La evolución de la participación de mercado de The Trade Desk frente a Amazon DSP, Google/DV360 y Meta en análisis de terceros (Guideline, Morningstar) en los próximos trimestres, dado que las cifras disponibles en esta investigación describen a Amazon ganando terreno mientras The Trade Desk se mantiene relativamente estancada.",
+      "Si la compañía retoma el crecimiento interanual de ingresos tras la primera caída reportada en el tercer trimestre de 2026, y el efecto real de los recortes de plantilla de 15% anunciados ese mismo trimestre.",
+    "El efecto medible (más allá de encuestas internas de la propia The Trade Desk) de la finalización de la migración de clientes de Solimar a Kokai en la retención de clientes y el gasto publicitario gestionado en la plataforma durante 2026-2027.",
+    "La escala real de adopción de Unified ID 2.0 (UID2) en el mercado más amplio de publicidad programática, dado que esta investigación solo encontró contenido promocional de socios comerciales, no una medición independiente de alcance o impresiones basadas en UID2."
+  ]
+}

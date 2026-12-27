@@ -1,0 +1,101 @@
+{
+  "ticker": "DUOL",
+  "competitors": [
+    {
+      "segment": "Apps de aprendizaje de idiomas gratuitas",
+      "rivals": ["Miles de apps gratuitas de aprendizaje de idiomas (sin marca individual dominante identificada)"],
+      "note": "El propio Form 10-K de Duolingo del año fiscal 2025 estima la existencia de miles de apps gratuitas de aprendizaje de idiomas y productos gratuitos disponibles en al menos 50 idiomas, lo que la compañía identifica como evidencia de barreras de entrada bajas en el sector. No se identificó en esta investigación una app gratuita individual con una base de usuarios comparable a la de Duolingo (más de 130 millones de usuarios activos mensuales al cierre de 2025).",
+      "source_name": "Duolingo, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001562088), Item 1A, Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1562088/000162828026012494/duol-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Apps de aprendizaje de idiomas de pago / suscripción",
+      "rivals": ["Babbel", "Rosetta Stone", "Busuu", "Memrise", "Pimsleur"],
+      "note": "Rosetta Stone es descrito en análisis de la industria como el líder histórico de la era pre-app del sector, que migró a un modelo de suscripción pero ha perdido participación relevante frente a Duolingo y Babbel, manteniendo una posición más fuerte en los segmentos de clientes empresariales y gubernamentales que en el segmento de consumidor individual. Babbel se describe como enfocado en aprendices dispuestos a pagar desde el inicio (sin nivel gratuito tan amplio como el de Duolingo), con una base estimada de aproximadamente 15 millones de usuarios activos según una fuente de análisis de modelo de negocio de terceros, cifra no verificada de forma independiente en esta investigación. No se encontraron datos públicos de ingresos o base de usuarios verificados para Babbel, Rosetta Stone, Busuu o Pimsleur.",
+      "source_name": "Análisis de la industria de terceros sobre el panorama competitivo de apps de aprendizaje de idiomas (consultado diciembre de 2026, fuente de blog de modelo de negocio, no verificada de forma independiente): https://canvasbusinessmodel.com/blogs/competitors/duolingo-competitive-landscape",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Herramientas de inteligencia artificial generativa de propósito general",
+      "rivals": ["ChatGPT (OpenAI)", "Google Gemini", "otros chatbots de IA generativa"],
+      "note": "Herramientas de inteligencia artificial generativa de propósito general como ChatGPT pueden ofrecer práctica conversacional de idiomas sin estar diseñadas específicamente como un producto de aprendizaje de idiomas, lo que representa una forma de competencia estructuralmente distinta a las apps de idiomas tradicionales. El propio Form 10-K de Duolingo reconoce de forma general, en su sección de Factores de Riesgo, que la tecnología de inteligencia artificial generativa podría permitir que un nuevo producto competidor escale rápidamente, aunque el texto revisado en esta investigación no nombra explícitamente a ChatGPT o a otros chatbots específicos como competidores directos dentro del propio 10-K.",
+      "source_name": "Duolingo, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001562088), Item 1A, Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1562088/000162828026012494/duol-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Herramientas de traducción automática y dispositivos de traducción",
+      "rivals": ["Herramientas de traducción automática (p. ej. Google Translate)", "dispositivos portátiles de traducción"],
+      "note": "El propio Form 10-K de Duolingo identifica a las herramientas de traducción y a los dispositivos portátiles de traducción como un riesgo competitivo distinto: si estas herramientas reducen la percepción de necesidad de aprender un idioma de forma activa (por ejemplo, si un viajero prefiere usar traducción instantánea en lugar de aprender el idioma), esto podría reducir el interés general en productos de aprendizaje de idiomas como Duolingo.",
+      "source_name": "Duolingo, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001562088), Item 1A, Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1562088/000162828026012494/duol-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de usuarios, reservas e ingresos en el año fiscal 2025",
+        "finding": "Duolingo reportó más de 130 millones de usuarios activos mensuales (MAU) al cierre del año fiscal 2025, con aproximadamente 9% de penetración de suscripción paga sobre esa base (frente a aproximadamente 8.5% un año antes, según cobertura de resultados de terceros). Los ingresos totales del año fiscal 2025 fueron de 1,037.6 millones de dólares (+39% frente a 748.0 millones de dólares en 2024), y las reservas totales fueron de 1,158.4 millones de dólares (+33% interanual), de las cuales las reservas por suscripción fueron 996.3 millones de dólares (+36%).",
+        "figure_note": "MAU superior a 130 millones; penetración de suscripción paga de aproximadamente 9%; ingresos totales de 1,037.6 millones de dólares (+39%); reservas totales de 1,158.4 millones de dólares (+33%).",
+        "source_document_date": "2026-02-27",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Guía de crecimiento para el año fiscal 2026 con prioridad en usuarios sobre monetización",
+        "finding": "La administración de Duolingo guió para el año fiscal 2026 un crecimiento de usuarios activos diarios de aproximadamente 20%, crecimiento de reservas de 10% a 12%, crecimiento de ingresos de 15% a 18%, y un margen de EBITDA ajustado de aproximadamente 25% (frente a 29.5% en 2025), lo que implica una compresión de margen deliberada en el corto plazo a cambio de priorizar el crecimiento de la base de usuarios.",
+        "figure_note": "Guía 2026: crecimiento de DAU de aproximadamente 20%; crecimiento de reservas de 10%-12%; crecimiento de ingresos de 15%-18%; margen de EBITDA ajustado de aproximadamente 25%.",
+        "source_document_date": "2026-02-26",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Herramientas de IA generativa de propósito general (ChatGPT, Google Gemini)",
+      "evidence": "Estas herramientas pueden ofrecer práctica conversacional de idiomas de forma gratuita o a bajo costo sin depender del conjunto de datos propietario ni de la mecánica de gamificación de Duolingo, lo que las convierte en un competidor de naturaleza estructuralmente distinta a las apps de aprendizaje de idiomas tradicionales. La controversia pública de 2025 sobre la estrategia 'AI-first' de Duolingo refleja la tensión del mercado y de los propios usuarios respecto al papel de la inteligencia artificial generativa en el aprendizaje de idiomas, aunque esta controversia fue principalmente de relaciones públicas y no necesariamente un indicador directo y medido de pérdida de usuarios frente a estas herramientas.",
+      "caveat": "No se verificó en esta investigación una cifra cuantitativa del efecto real de ChatGPT, Gemini u otras herramientas de IA generativa en el crecimiento de usuarios o en las reservas de Duolingo hasta la fecha; se trata de un riesgo estructural reconocido de forma general por la propia compañía en su Form 10-K, no de un efecto ya medido y reportado en resultados financieros específicos.",
+      "source_name": "Duolingo, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001562088), Item 1A, Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1562088/000162828026012494/duol-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "rival": "Rosetta Stone",
+      "evidence": "Rosetta Stone es descrito en análisis de la industria como el competidor de mayor presencia histórica en segmentos de clientes empresariales y gubernamentales (frente al segmento de consumidor individual, donde Duolingo domina), habiendo perdido participación de mercado relevante en el segmento de consumidor frente a Duolingo y Babbel en los últimos años.",
+      "caveat": "No se encontraron cifras de ingresos, base de usuarios o participación de mercado verificadas de forma independiente para Rosetta Stone en esta investigación; la caracterización de pérdida de participación proviene de análisis cualitativo de terceros, no de datos financieros públicos comparables.",
+      "source_name": "Análisis de la industria de terceros sobre el panorama competitivo de apps de aprendizaje de idiomas (consultado diciembre de 2026): https://canvasbusinessmodel.com/blogs/competitors/duolingo-competitive-landscape",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El CEO de Duolingo, Luis von Ahn, anunció en abril de 2025 una estrategia 'AI-first' para la compañía, generando una controversia pública significativa (llamados a boicot, eliminación de la app por parte de usuarios, campaña de 'unfollow' masivo en redes sociales) que von Ahn reconoció públicamente haber manejado mal en su comunicación inicial.",
+      "what_it_means": "El episodio refleja una tensión más amplia en el sector de edtech y en el mercado laboral en general sobre el papel de la inteligencia artificial generativa en la sustitución de trabajo humano (en este caso, contratistas) y sobre cómo las compañías comunican públicamente sus estrategias de adopción de IA sin generar una reacción negativa de usuarios o empleados.",
+      "effect_on_company": "Duolingo afirmó públicamente no haber despedido a ningún empleado de tiempo completo como resultado de esta estrategia; el precio de la acción de la compañía no mostró una caída inmediata y claramente atribuible a este episodio específico según análisis de mercado de mediados de 2025, aunque no se encontró cobertura periodística posterior a septiembre de 2026 que confirme si hubo algún efecto de más largo plazo sobre el crecimiento de usuarios o la percepción de marca.",
+      "is_prediction": false,
+      "source_name": "Fortune, 'Duolingo CEO outlines plan to become an AI-first company, but he didn't expect the backlash' (9 de junio de 2025): https://fortune.com/2025/06/09/duolingo-ceo-surprised-backlash-ai-first-company-announcement/",
+      "confidence": "alta"
+    },
+    {
+      "change": "Proliferación de herramientas de inteligencia artificial generativa de propósito general (como ChatGPT) capaces de ofrecer práctica conversacional de idiomas sin ser productos de aprendizaje de idiomas dedicados, lo que el propio Form 10-K de Duolingo reconoce de forma general como un riesgo de que nuevos competidores puedan escalar rápidamente usando esta tecnología.",
+      "what_it_means": "El sector de aprendizaje de idiomas podría enfrentar una redefinición de qué constituye un 'competidor': no solo otras apps de idiomas dedicadas, sino herramientas de propósito general que los usuarios podrían usar como sustituto parcial o complementario sin pagar por una suscripción específica de aprendizaje de idiomas.",
+      "effect_on_company": "No se cuantificó en esta investigación un efecto medible y específico de esta tendencia sobre los resultados financieros de Duolingo hasta la fecha; la compañía ha respondido en parte integrando sus propias funciones de inteligencia artificial generativa dentro de su producto (como 'Duolingo Max' y la función 'Video Call'), lo que también ha incrementado sus costos de infraestructura de IA y contribuido a la leve compresión de margen bruto observada en 2025 (72.2% frente a 72.8% en 2024).",
+      "is_prediction": true,
+      "source_name": "Duolingo, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001562088), Item 1A, Factores de Riesgo, y MD&A sobre márgenes: https://www.sec.gov/Archives/edgar/data/1562088/000162828026012494/duol-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "change": "Duolingo continuó priorizando el crecimiento de usuarios sobre la monetización de corto plazo durante 2025, guiando para 2026 un crecimiento de usuarios activos diarios de aproximadamente 20% junto con una compresión deliberada del margen de EBITDA ajustado (de aproximadamente 29.5% en 2025 a aproximadamente 25% guiado para 2026).",
+      "what_it_means": "La compañía parece estar apostando a que una base de usuarios más grande generará, con el tiempo, mayores oportunidades de monetización (mediante conversión a suscripción paga, publicidad o nuevos productos), en lugar de maximizar la rentabilidad de corto plazo sobre su base de usuarios actual.",
+      "effect_on_company": "Esta estrategia implica que los inversionistas deben evaluar a Duolingo con base en el crecimiento de su base de usuarios y en la evolución futura de su tasa de conversión a suscripción paga (actualmente alrededor de 9% de los usuarios activos mensuales), más que únicamente en el crecimiento de ingresos o margen de corto plazo.",
+      "is_prediction": true,
+      "source_name": "Duolingo, Inc. - comunicado de resultados del cuarto trimestre y año completo 2025, 26 de febrero de 2026: https://investors.duolingo.com/news-releases/news-release-details/duolingo-reports-fourth-quarter-and-full-year-2025-results",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si la controversia de 'AI-first' de 2025 tuvo algún efecto medible de más largo plazo sobre el crecimiento de usuarios, la tasa de conversión a suscripción paga, o la percepción de marca de Duolingo, dado que esta investigación no encontró cobertura periodística posterior a septiembre de 2026 que actualizara el estado de esta controversia.",
+    "La evolución de la tasa de penetración de suscripción paga sobre usuarios activos mensuales (actualmente aproximadamente 9%) en reportes trimestrales futuros, como indicador de si la estrategia de priorizar crecimiento de usuarios sobre monetización está generando los resultados de conversión esperados por la administración.",
+    "Cualquier anuncio de productos de aprendizaje de idiomas integrados directamente en plataformas de IA generativa de propósito general (OpenAI, Google) que pudieran competir de forma más directa y medible con la app de Duolingo.",
+    "Cifras de ingresos, base de usuarios o participación de mercado verificadas de forma independiente para competidores como Babbel y Rosetta Stone, dado que esta investigación no encontró datos públicos confiables para ninguno de los dos."
+  ]
+}

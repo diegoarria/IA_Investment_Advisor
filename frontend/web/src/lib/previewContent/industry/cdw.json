@@ -1,0 +1,102 @@
+{
+  "ticker": "CDW",
+  "competitors": [
+    {
+      "segment": "Revendedores de soluciones TI (VARs) de Norteamérica",
+      "rivals": ["Insight Enterprises", "SHI International", "TD SYNNEX", "Softchoice"],
+      "note": "Insight Enterprises y SHI International son identificados de forma consistente por fuentes de mercado de terceros (CB Insights, Gartner Peer Insights) como los competidores más directos de CDW en el segmento de revendedores de soluciones TI (value-added resellers, VARs) que atienden a clientes corporativos, del sector público y educativo. SHI International reporta más de 17,000 clientes corporativos, empresariales, del sector público y académicos según fuentes de mercado. El propio Form 10-K de CDW no nombra competidores específicos en su sección de Factores de Riesgo, describiendo únicamente categorías amplias de competencia (otros revendedores, fabricantes con venta directa, proveedores de servicios/integradores de sistemas, proveedores de nube, comercio electrónico y minoristas de suministros de oficina).",
+      "source_name": "CB Insights, perfil de competidores y alternativas de CDW Corporation (consultado diciembre de 2026): https://www.cbinsights.com/company/cdw-corporation/alternatives-competitors",
+      "confidence": "media"
+    },
+    {
+      "segment": "Fabricantes con venta directa al cliente final",
+      "rivals": ["Dell Technologies", "Apple", "Cisco", "HP Inc.", "Lenovo", "Microsoft"],
+      "note": "El propio Form 10-K de CDW identifica a fabricantes que venden directamente a los clientes finales como una categoría de competencia explícita, y advierte que Apple, Cisco, Dell, HP Inc., Lenovo y Microsoft -que en conjunto representan una porción significativa de las ventas de CDW como socios proveedores- también podrían competir con CDW vendiendo directamente, lo que crea una relación dual de proveedor y competidor potencial. No se verificó en esta investigación una cifra cuantitativa de qué proporción de las compras de TI empresariales a nivel de mercado se realiza de forma directa frente a través de revendedores como CDW.",
+      "source_name": "CDW Corporation - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001402057), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1402057/000140205726000011/cdw-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Mercados de proveedores hyperscale (cloud marketplaces)",
+      "rivals": ["AWS Marketplace", "Google Cloud Marketplace", "Microsoft Marketplace"],
+      "note": "El Form 10-K de CDW cita explícitamente a AWS Marketplace, Google Cloud Marketplace y Microsoft Marketplace como una amenaza competitiva creciente y de naturaleza distinta a la de los revendedores tradicionales: estos marketplaces permiten a los clientes comprar software y servicios de nube directamente de los hyperscalers o de terceros, sin pasar por un revendedor como CDW, lo que podría reducir el rol histórico de intermediación de la compañía, particularmente en categorías de software y servicios en la nube.",
+      "source_name": "CDW Corporation - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001402057), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1402057/000140205726000011/cdw-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Proveedores de servicios, integradores de sistemas y consultoría TI",
+      "rivals": ["Accenture", "IBM Consulting", "Deloitte", "Presidio"],
+      "note": "Fuentes de mercado de terceros listan a grandes firmas de consultoría e integración de sistemas (Accenture, IBM Consulting, Deloitte) como competidores de CDW en proyectos de implementación y transformación digital de mayor escala, especialmente cuando el componente de servicios profesionales supera al de reventa de hardware/software. El propio 10-K de CDW agrupa a 'grandes proveedores de servicios y system integrators' como una categoría de competencia, sin nombrar firmas específicas.",
+      "source_name": "Business Strategy Hub, 'CDW Competitors and Alternatives' (análisis de mercado de terceros, consultado diciembre de 2026): https://bstrategyhub.com/cdw-competitors-and-alternatives/",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ventas netas y compresión de márgenes en el año fiscal 2025",
+        "finding": "CDW reportó ventas netas totales de 22,424.1 millones de dólares en el año fiscal 2025, un incremento de 6.8% frente a 20,999 millones de dólares en 2024, impulsado por crecimiento en los cuatro segmentos reportados: Corporativo (+6.8%), Pequeña Empresa (+13.3%), Público (+4.6%) y Otro/Reino Unido y Canadá (+9.7%). Sin embargo, el margen bruto se comprimió de 21.9% a 21.7% y el margen operativo de 7.9% a 7.4%, principalmente por tasas más bajas en ciertas categorías de hardware, lo que resultó en una utilidad operativa prácticamente plana (+0.3%) y una utilidad neta que cayó 1.0% interanual pese al crecimiento de ventas.",
+        "figure_note": "Ventas netas de 22,424.1 millones de dólares (+6.8%); margen bruto 21.7% (frente a 21.9% en 2024); margen operativo 7.4% (frente a 7.9%); utilidad neta de 1,066.6 millones de dólares (-1.0%).",
+        "source_document_date": "2026-02-04",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Guía de la compañía sobre crecimiento del mercado de TI direccionable para 2026",
+        "finding": "Durante el comunicado de resultados del cuarto trimestre y año completo 2025 (4 de febrero de 2026), la CEO Christine Leahy indicó que CDW continúa apuntando a un crecimiento que exceda el crecimiento del mercado de TI direccionable de EE.UU. en 200 a 300 puntos básicos durante 2026, sin que la compañía diera una cifra de guía numérica formal y pública para ventas o utilidad en el comunicado mismo según las fuentes revisadas en esta investigación.",
+        "figure_note": "Objetivo cualitativo de superar el crecimiento del mercado de TI direccionable de EE.UU. en 200 a 300 puntos básicos durante 2026; esta investigación no verificó una cifra de guía numérica formal para ventas o utilidad de 2026 directamente contra el comunicado de resultados o una presentación a inversionistas.",
+        "source_document_date": "2026-02-04",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Insight Enterprises",
+      "evidence": "Insight Enterprises es considerado el competidor más directo de CDW en el segmento de revendedores de soluciones TI (VARs) a nivel de mercado, con un enfoque similar en transformación de nube, centros de datos y fuerza laboral conectada, según fuentes de mercado de terceros (CB Insights, Business Strategy Hub). Insight Enterprises es una empresa pública que cotiza bajo el ticker NSIT, lo que permite comparaciones directas de resultados financieros trimestrales frente a CDW.",
+      "caveat": "Esta investigación no obtuvo ni verificó cifras específicas de ventas netas, márgenes o crecimiento de Insight Enterprises para 2025 directamente de sus propios comunicados de resultados o presentaciones ante la SEC; la comparación de participación relativa entre ambas compañías no se cuantificó de forma independiente en esta investigación.",
+      "source_name": "CB Insights, perfil de competidores y alternativas de CDW Corporation (consultado diciembre de 2026): https://www.cbinsights.com/company/cdw-corporation/alternatives-competitors",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Mercados de proveedores hyperscale (AWS, Google Cloud, Microsoft)",
+      "evidence": "A diferencia de los VARs tradicionales, los marketplaces de los principales proveedores de nube representan un riesgo competitivo de naturaleza estructural distinta: en lugar de competir ofreciendo servicios de implementación similares a los de CDW, controlan un canal de compra directo entre el cliente final y el software/servicio de nube, lo que podría reducir el valor del rol de intermediación de CDW en esas categorías específicas. Este riesgo está reconocido explícitamente en el Form 10-K de CDW como un factor de riesgo competitivo.",
+      "caveat": "No se verificó en esta investigación una cifra cuantitativa del efecto real de los marketplaces hyperscale en las ventas o márgenes de CDW hasta la fecha; se trata de un riesgo prospectivo reconocido por la propia compañía, no de un efecto ya medido y reportado en resultados financieros específicos de CDW.",
+      "source_name": "CDW Corporation - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001402057), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1402057/000140205726000011/cdw-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El avance de mercados de proveedores hyperscale (AWS Marketplace, Google Cloud Marketplace, Microsoft Marketplace) y de modelos de consumo basados en la nube, 'as a service' e inteligencia artificial, que permiten a los clientes comprar software y servicios directamente sin pasar por un revendedor tradicional como CDW.",
+      "what_it_means": "El sector de distribución y reventa de TI enfrenta una transición estructural en la que el valor de la escala logística tradicional (centros de distribución, inventario físico) se reduce para categorías de software y servicios en la nube, mientras que el valor de los servicios de implementación, integración y asesoría especializada puede volverse relativamente más importante.",
+      "effect_on_company": "CDW reconoce en su propio Form 10-K que estos marketplaces representan una amenaza creciente a su rol de intermediación, aunque la compañía sigue derivando el 90.4% de sus ventas netas de 2025 de hardware y software combinados (71.6% hardware, 18.7% software) frente a solo 9.1% de servicios, lo que sugiere que la transición hacia un modelo más orientado a servicios aún está en etapas tempranas en el mix de ingresos reportado.",
+      "is_prediction": true,
+      "source_name": "CDW Corporation - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001402057): https://www.sec.gov/Archives/edgar/data/1402057/000140205726000011/cdw-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "change": "Cambio en la presentación de segmentos de CDW de Corporativo/Pequeña Empresa/Público (usado en 2025) a Comercial/Gobierno/Educación a partir del año fiscal 2026.",
+      "what_it_means": "Este cambio de presentación sugiere una reorganización interna de la forma en que CDW agrupa y reporta sus canales de cliente, posiblemente para reflejar con mayor granularidad el peso relativo de gobierno y educación (que en 2025, combinados dentro del segmento Público, representaron 11.6% y 13.9% de las ventas netas totales respectivamente) frente al negocio comercial/corporativo.",
+      "effect_on_company": "Este cambio afectará la comparabilidad directa de las métricas por segmento entre los resultados de 2025 (reportados bajo Corporativo/Pequeña Empresa/Público) y los de 2026 en adelante (reportados bajo Comercial/Gobierno/Educación); no se verificó en esta investigación el detalle completo de cómo se remapearán las cifras históricas bajo la nueva estructura.",
+      "is_prediction": false,
+      "source_name": "CDW Corporation - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001402057): https://www.sec.gov/Archives/edgar/data/1402057/000140205726000011/cdw-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Compresión de márgenes brutos y operativos en todo el sector de distribución/reventa de TI durante 2025: el margen bruto de CDW cayó de 21.9% a 21.7% y el margen operativo de 7.9% a 7.4%, principalmente por tasas más bajas en ciertas categorías de hardware.",
+      "what_it_means": "Esta compresión de márgenes, reconocida directamente por CDW en su propio Form 10-K, es consistente con un entorno de mayor presión de precios en el sector de reventa de hardware TI, posiblemente vinculado a la intensificación de la competencia de marketplaces hyperscale y a cambios en los incentivos y protección de precio otorgados por los fabricantes.",
+      "effect_on_company": "La utilidad operativa de CDW se mantuvo prácticamente plana (+0.3%) en 2025 pese al crecimiento de ventas netas de 6.8%, y la utilidad neta cayó 1.0% interanual, lo que ilustra el efecto directo de la compresión de márgenes sobre la rentabilidad total de la compañía incluso en un año de crecimiento de ingresos.",
+      "is_prediction": false,
+      "source_name": "CDW Corporation - comunicado de resultados del cuarto trimestre y año completo 2025, 4 de febrero de 2026: https://www.businesswire.com/news/home/20260204268884/en/CDW-Reports-Fourth-Quarter-and-Full-Year-2025-Earnings",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "El avance medible (si lo hay) de los marketplaces hyperscale (AWS Marketplace, Google Cloud Marketplace, Microsoft Marketplace) sobre el mix de ventas de CDW entre hardware, software y servicios en reportes trimestrales futuros.",
+    "Resultados comparados de CDW frente a Insight Enterprises (ticker NSIT) en crecimiento de ventas y márgenes, como indicador direccional de ganancia o pérdida de participación relativa en el segmento de revendedores de soluciones TI.",
+    "La evolución de la compresión de márgenes brutos y operativos observada en 2025, y si se estabiliza, se profundiza o se revierte en los resultados trimestrales de 2026.",
+    "El remapeo completo de las métricas por segmento de CDW bajo la nueva estructura Comercial/Gobierno/Educación que entra en vigor en el año fiscal 2026, y su efecto en la comparabilidad de los datos históricos reportados en esta ficha.",
+    "La resolución de la investigación del Departamento de Justicia de EE.UU. sobre el Programa E-Rate (Solicitud Civil de Investigación fechada el 11 de junio de 2024), que podría afectar la relación de CDW con clientes del sector educativo."
+  ]
+}

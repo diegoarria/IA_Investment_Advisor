@@ -1,0 +1,101 @@
+{
+  "ticker": "DOCU",
+  "competitors": [
+    {
+      "segment": "Firma electrónica (eSignature) global",
+      "rivals": ["Adobe (Adobe Acrobat Sign)"],
+      "note": "Docusign nombra explícitamente a Adobe, a través de su producto Adobe Acrobat Sign, como su 'competidor global primario para eSignature' en su propio Form 10-K del año fiscal 2026. A diferencia de Docusign, Adobe distribuye la firma electrónica como parte de un paquete de productividad documental más amplio (Acrobat/Document Cloud), lo que le permite potencialmente agrupar (bundle) la funcionalidad de firma con herramientas de edición y gestión de PDF ya ampliamente instaladas en empresas.",
+      "source_name": "Docusign, Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0001261333), sección 'Our Competition': https://www.sec.gov/Archives/edgar/data/1261333/000126133326000021/docu-20260131.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Firma electrónica de nicho y proveedores emergentes",
+      "rivals": ["Dropbox Sign", "PandaDoc"],
+      "note": "Docusign describe en su 10-K competir con 'vendedores enfocados en industrias particulares, regiones o productos específicos', así como con 'otras compañías de software global que han incorporado o pueden optar por incorporar una capacidad de firma electrónica en sus productos'. Dropbox Sign (anteriormente HelloSign) y PandaDoc son ejemplos de proveedores de firma electrónica y gestión de documentos ampliamente citados en cobertura de mercado como competidores de nicho frente a Docusign, aunque no se encuentran nombrados explícitamente en el 10-K de Docusign; esta investigación no verificó cifras de participación de mercado de estos proveedores frente a Docusign.",
+      "source_name": "Docusign, Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0001261333), sección 'Our Competition' (categoría general, sin nombrar a Dropbox Sign ni PandaDoc específicamente): https://www.sec.gov/Archives/edgar/data/1261333/000126133326000021/docu-20260131.htm",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Gestión del ciclo de vida de contratos (CLM) y analítica de contratos",
+      "rivals": ["Proveedores especializados de CLM y analítica de contratos (no nombrados individualmente en el 10-K)"],
+      "note": "Docusign reconoce en su propio 10-K que compite con 'vendedores enfocados en gestión del ciclo de vida de contratos y analítica de contratos', una categoría adyacente a eSignature hacia la cual la compañía ha expandido su propia oferta a través de IAM (Navigator, Maestro, Agreement Desk). El 10-K no nombra proveedores específicos de CLM en esta categoría.",
+      "source_name": "Docusign, Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0001261333), sección 'Our Competition': https://www.sec.gov/Archives/edgar/data/1261333/000126133326000021/docu-20260131.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Proveedores de LLM, plataformas de datos y asistentes de IA empresarial",
+      "rivals": ["Microsoft (como socio tecnológico, no competidor nombrado)", "Proveedores de grandes modelos de lenguaje (LLM) y plataformas de datos, sin nombrar individualmente"],
+      "note": "El propio Form 10-K de Docusign advierte que la compañía 'puede competir cada vez más con proveedores de LLMs, compañías de plataformas de datos y otras compañías de software empresarial'. Es importante notar que, en el mismo 10-K, Microsoft aparece explícitamente como socio tecnológico estratégico de Docusign (integraciones con Microsoft 365, Copilot Studio) y no como competidor nombrado; esta investigación no encontró lenguaje del 10-K que describa a Microsoft como amenaza competitiva directa, a diferencia de cobertura de analistas externos que a veces especula sobre el riesgo de que Microsoft incorpore firma electrónica nativamente en sus propias suites.",
+      "source_name": "Docusign, Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0001261333), sección 'Our Competition' y sección 'Strengthening Our Omnichannel Go-To-Market': https://www.sec.gov/Archives/edgar/data/1261333/000126133326000021/docu-20260131.htm",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Desaceleración de crecimiento de reservas e ingresos en el año fiscal 2026",
+        "finding": "Docusign reportó ingresos totales de aproximadamente 3,220 millones de dólares en el año fiscal 2026 (+8% interanual) y reservas (billings) de aproximadamente 3,400 millones de dólares (+10% interanual, incluyendo un efecto cambiario positivo de aproximadamente 1.1 puntos porcentuales), un ritmo de crecimiento considerablemente menor al observado durante el auge de demanda de la pandemia de COVID-19, y consistente con la maduración del mercado central de eSignature.",
+        "figure_note": "Ingresos de 3,220 millones de dólares (+8%); billings de 3,400 millones de dólares (+10%); ARR de 3,272 millones de dólares al 31 de enero de 2026 frente a 3,030 millones de dólares al 31 de enero de 2025.",
+        "source_document_date": "2026-03-17",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Adopción de IAM como motor de crecimiento incremental",
+        "finding": "Los clientes que usan la plataforma IAM representaban aproximadamente 10.8% del ARR total de Docusign al cierre del año fiscal 2026, y cerca de 200 millones de acuerdos de clientes que optaron por participar han sido ingeridos en Navigator, el repositorio de acuerdos potenciado por IA de la compañía, según su propio Form 10-K.",
+        "figure_note": "IAM representaba aproximadamente 10.8% del ARR al cierre del año fiscal 2026; cerca de 200 millones de acuerdos ingeridos en Navigator (cifra acumulada, no anual).",
+        "source_document_date": "2026-03-18",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Adobe (Adobe Acrobat Sign)",
+      "evidence": "Adobe es el competidor global primario de Docusign para eSignature, nombrado explícitamente en el propio 10-K de Docusign. Adobe distribuye Acrobat Sign dentro de su suite más amplia de Document Cloud, lo que le permite potencialmente agrupar (bundle) la funcionalidad de firma con herramientas de PDF y edición de documentos ya ampliamente adoptadas en entornos empresariales, una ventaja de distribución estructuralmente distinta a la de Docusign, cuyo producto principal sigue siendo la firma y gestión de acuerdos de forma más especializada.",
+      "caveat": "No se verificó en esta investigación una cifra de participación de mercado exacta y consistente entre fuentes para Docusign frente a Adobe Acrobat Sign específicamente en el segmento de eSignature; el propio 10-K de Docusign no provee esta cifra comparativa.",
+      "source_name": "Docusign, Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0001261333), sección 'Our Competition': https://www.sec.gov/Archives/edgar/data/1261333/000126133326000021/docu-20260131.htm",
+      "confidence": "alta"
+    },
+    {
+      "rival": "Proveedores de LLM y asistentes de IA empresarial",
+      "evidence": "Docusign reconoce en su propio 10-K que estos proveedores 'pueden alterar fundamentalmente el mercado para nuestros servicios de maneras impredecibles y reducir la demanda de clientes', y que competidores en general 'pueden incorporar IA en sus productos de forma más rápida o más exitosa' que Docusign. Al mismo tiempo, Docusign ha habilitado, en fase beta, que su propia plataforma IAM se conecte con asistentes de IA de terceros (Anthropic Claude, Gemini Enterprise, GitHub Copilot, Copilot Studio, Agentforce) a través de un servidor MCP, lo que sugiere una estrategia de coexistencia e integración en lugar de competencia directa frontal, al menos en la fase actual.",
+      "caveat": "No se verificó en esta investigación una cifra cuantitativa del efecto real, hasta la fecha, de la competencia de proveedores de LLM en el negocio de Docusign; se trata de un riesgo prospectivo reconocido por la propia compañía, no de un efecto ya medido en resultados financieros reportados.",
+      "source_name": "Docusign, Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0001261333), secciones 'Our Competition' y 'Accelerating Product Innovation': https://www.sec.gov/Archives/edgar/data/1261333/000126133326000021/docu-20260131.htm",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La categoría de software en la que compite Docusign se ha ampliado de 'firma electrónica' (eSignature) a 'Gestión Inteligente de Acuerdos' (IAM), una categoría de software que la propia Docusign describe haber creado, que incorpora repositorio de acuerdos con IA (Navigator), automatización de flujos de trabajo sin programación (Maestro) e inteligencia de acuerdos (Agreement Desk).",
+      "what_it_means": "El mercado central de eSignature muestra señales de maduración y comoditización (crecimiento de ingresos desacelerándose a un dígito alto, con competidores como Adobe ofreciendo capacidades similares empaquetadas con otras herramientas), lo que empuja a Docusign a expandirse hacia capacidades de mayor valor agregado y potencialmente mayor defensibilidad (datos de acuerdos, automatización, analítica) para sostener el crecimiento.",
+      "effect_on_company": "Los clientes que usan IAM representaban aproximadamente 10.8% del ARR total de Docusign al cierre del año fiscal 2026; la compañía no ha divulgado en su 10-K una meta pública de qué proporción del ARR espera que IAM represente en el mediano plazo.",
+      "is_prediction": false,
+      "source_name": "Docusign, Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0001261333), secciones 'Overview' y 'Accelerating Product Innovation': https://www.sec.gov/Archives/edgar/data/1261333/000126133326000021/docu-20260131.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "El avance de agentes de inteligencia artificial generativa y asistentes empresariales (Microsoft Copilot, Google Gemini, Anthropic Claude, entre otros) hacia capacidades que podrían incorporar flujos de firma y gestión de acuerdos directamente dentro de sus propias interfaces, en lugar de que el usuario dependa de una plataforma dedicada como Docusign.",
+      "what_it_means": "Si estos asistentes de IA evolucionan hacia ofrecer flujos de firma de documentos nativos y suficientemente confiables (en términos de validez legal y seguridad), podrían reducir la necesidad de una plataforma especializada de terceros para transacciones de firma más simples, aunque es menos claro que puedan replicar fácilmente las capacidades más complejas de gestión del ciclo de vida de acuerdos que Docusign ha construido bajo IAM.",
+      "effect_on_company": "Docusign reconoce este riesgo explícitamente en su propio 10-K como una amenaza competitiva prospectiva; al mismo tiempo, la compañía ha optado por integrarse con varios de estos mismos asistentes de IA de terceros a través de un servidor MCP en fase beta, en lugar de tratarlos exclusivamente como competidores.",
+      "is_prediction": true,
+      "source_name": "Docusign, Inc. - Form 10-K año fiscal 2026 (SEC EDGAR), secciones de Factores de Riesgo y 'Accelerating Product Innovation': https://www.sec.gov/Archives/edgar/data/1261333/000126133326000021/docu-20260131.htm",
+      "confidence": "media"
+    },
+    {
+      "change": "Consolidación de capacidades adyacentes mediante adquisiciones dirigidas por IA: Docusign anunció en noviembre de 2026 la adquisición de Suplari, una compañía de inteligencia de compras (procurement) impulsada por IA previamente propiedad de Microsoft, para conectar términos contractuales con datos de gasto y proveedores.",
+      "what_it_means": "El sector de software de gestión de acuerdos y contratos está consolidando capacidades de IA adyacentes (procurement, analítica de gasto) dentro de plataformas más amplias, en lugar de que estas sigan siendo herramientas independientes, una tendencia consistente con la propia estrategia de expansión de Docusign hacia IAM.",
+      "effect_on_company": "Las capacidades resultantes de la adquisición de Suplari son, según cobertura de prensa especializada, desarrollo planificado de producto dentro de IAM, es decir, aún no están disponibles ni generan ingresos medibles al momento de esta investigación.",
+      "is_prediction": false,
+      "source_name": "Docusign, Inc. - comunicado de prensa 'Docusign Acquires Suplari to Accelerate AI-Powered Contract Management for Procurement', 3 de noviembre de 2026: https://www.docusign.com/company/news-center/docusign-acquires-suplari-to-accelerate-aipowered-contract-management-for-procurement",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si el crecimiento de ingresos y reservas de Docusign continúa desacelerándose o se estabiliza en un rango de un dígito alto a medida que el mercado central de eSignature madura, y si la adopción de IAM (10.8% del ARR al cierre del año fiscal 2026) logra compensar esa desaceleración en reportes trimestrales futuros.",
+    "Cualquier anuncio de Adobe, Microsoft, Google u otros proveedores de software empresarial o de LLM sobre la incorporación nativa de capacidades de firma de documentos o gestión de acuerdos dentro de sus propias suites o asistentes de IA, que compita directamente con Docusign.",
+    "El cierre, precio de compra y la integración efectiva de la adquisición de Suplari (anunciada el 3 de noviembre de 2026) dentro de la plataforma IAM de Docusign.",
+    "Si Docusign necesita reducir o ajustar su modelo de precios frente a presión competitiva de Adobe u otros rivales, según el propio riesgo reconocido en su Form 10-K del año fiscal 2026."
+  ]
+}

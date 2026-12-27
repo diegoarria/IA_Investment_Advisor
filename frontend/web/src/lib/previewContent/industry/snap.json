@@ -1,0 +1,109 @@
+{
+  "ticker": "SNAP",
+  "competitors": [
+    {
+      "segment": "Redes sociales y mensajería visual de gran escala",
+      "rivals": ["Meta (Instagram, Facebook, Threads, WhatsApp)"],
+      "note": "Meta es el competidor más directo y con mayores recursos de Snap: Instagram compite por el mismo tipo de contenido visual efímero y de formato corto (Stories, Reels), y el propio Form 10-K de Snap reconoce que la función Stories de Instagram 'largely mimics our Stories feature and may be directly competitive'. Meta tiene una base de usuarios y una escala publicitaria considerablemente mayores que Snap, lo que le permite invertir más en desarrollo de producto y en adquisición de anunciantes.",
+      "source_name": "Snap Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001564408), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1564408/000156440826000013/snap-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Video de formato corto y entretenimiento móvil",
+      "rivals": ["ByteDance (TikTok)", "Alphabet (YouTube)"],
+      "note": "TikTok y YouTube Shorts compiten directamente por el tiempo de atención de los usuarios jóvenes de Snapchat, un segmento demográfico central para el modelo de negocio de Snap. El Form 10-K de Snap nombra explícitamente a ByteDance (incluyendo TikTok) y a Alphabet (incluyendo Google y YouTube) entre sus competidores directos por usuarios y por gasto publicitario.",
+      "source_name": "Snap Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001564408), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1564408/000156440826000013/snap-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Otras plataformas sociales y de contenido",
+      "rivals": ["Apple", "Pinterest", "Reddit", "X (antes Twitter)"],
+      "note": "Snap identifica a estas compañías como parte de un conjunto más amplio de competidores por atención del usuario y gasto publicitario, aunque con grados de superposición directa con el producto de Snapchat menores que Meta, ByteDance o Alphabet.",
+      "source_name": "Snap Inc. - Form 10-Q segundo trimestre 2025, presentado ante la SEC (CIK 0001564408): https://www.sec.gov/Archives/edgar/data/1564408/000156440825000052/snap-20250630.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Distribución y plataformas móviles (gatekeepers de acceso)",
+      "rivals": ["Apple (App Store)", "Google (Google Play)"],
+      "note": "Apple y Google no son competidores de producto en el sentido tradicional, pero actúan como guardianes de acceso (gatekeepers) de los que depende la distribución de Snapchat: ambos tienen autoridad de aprobación sobre si destacar los productos de Snap en sus tiendas de aplicaciones, según el propio Form 10-K de Snap, lo que los convierte en un factor competitivo estructural distinto al de un rival de producto directo.",
+      "source_name": "Snap Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001564408), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1564408/000156440826000013/snap-20251231.htm",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de usuarios e ingresos en el año fiscal 2025",
+        "finding": "Snap reportó un promedio de 474 millones de usuarios activos diarios (DAUs) en el trimestre terminado el 31 de diciembre de 2025 y 946 millones de usuarios activos mensuales (MAUs) globales en el mismo trimestre (+51 millones, o +6%, interanual). Los ingresos totales del año fiscal 2025 fueron de 5,931 millones de dólares (+11% frente a 5,361 millones de dólares en 2024), impulsados principalmente por ingresos de publicidad de aproximadamente 5,186 millones de dólares.",
+        "figure_note": "DAUs promedio de 474 millones (Q4 2025); MAUs de 946 millones (+6% interanual, Q4 2025); ingresos totales de 5,931 millones de dólares (+11% interanual, año completo 2025).",
+        "source_document_date": "2026-02-05",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Mejora de rentabilidad sin alcanzar aún utilidad neta GAAP anual positiva",
+        "finding": "Snap redujo su pérdida neta anual de aproximadamente 698 millones de dólares en 2024 a 460.5 millones de dólares en 2025, y generó flujo de caja libre positivo de 437 millones de dólares frente a 219 millones de dólares en 2024, con utilidad neta trimestral positiva de 45 millones de dólares en el cuarto trimestre de 2025 (frente a 9 millones de dólares en el mismo trimestre de 2024). No obstante, la compañía mantuvo una pérdida neta GAAP para el año completo y un déficit acumulado de 13,900 millones de dólares al cierre de 2025, reflejo de más de una década de pérdidas desde su fundación.",
+        "figure_note": "Pérdida neta anual de 460.5 millones de dólares en 2025 (frente a ~698 millones de dólares en 2024); flujo de caja libre de 437 millones de dólares (frente a 219 millones de dólares en 2024); déficit acumulado de 13,900 millones de dólares al 31 de diciembre de 2025.",
+        "source_document_date": "2026-02-05",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Meta (Instagram)",
+      "evidence": "Instagram, propiedad de Meta, ha replicado funciones clave de Snapchat (Stories) y compite directamente por el mismo tipo de contenido visual efímero y de formato corto, con una base de usuarios y escala publicitaria considerablemente mayores que las de Snap. El propio Form 10-K de Snap reconoce textualmente que la función Stories de Instagram 'largely mimics our Stories feature and may be directly competitive'.",
+      "caveat": "No se verificó en esta investigación una cifra de participación de mercado exacta y consistente entre fuentes para Snapchat frente a Instagram en tiempo de uso o en ingresos publicitarios entre el público joven (Gen Z), el segmento demográfico central para ambas plataformas.",
+      "source_name": "Snap Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001564408), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1564408/000156440826000013/snap-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "rival": "ByteDance (TikTok)",
+      "evidence": "TikTok compite directamente por el tiempo de atención de los usuarios jóvenes, el segmento demográfico núcleo de Snapchat, mediante un formato de video corto altamente adictivo basado en un algoritmo de recomendación de contenido. Snap nombra explícitamente a ByteDance (incluyendo TikTok) entre sus competidores en su Form 10-K.",
+      "caveat": "No se verificó en esta investigación el efecto medible de TikTok sobre el crecimiento de usuarios o ingresos de Snap en periodos específicos; tampoco se evaluó en esta investigación el efecto de incertidumbres regulatorias sobre la propiedad o disponibilidad de TikTok en Estados Unidos sobre la dinámica competitiva de Snap, dado que ese tema no fue investigado de forma independiente aquí.",
+      "source_name": "Snap Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001564408), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1564408/000156440826000013/snap-20251231.htm",
+      "confidence": "media"
+    },
+    {
+      "rival": "Apple / Google (App Store / Google Play)",
+      "evidence": "Apple y Google controlan la distribución de Snapchat a través de sus tiendas de aplicaciones y sistemas operativos móviles, con autoridad de aprobación sobre si destacar o no los productos de Snap, lo que los convierte en un factor competitivo estructural de naturaleza distinta a la de un rival de producto directo, según el propio Form 10-K de Snap.",
+      "caveat": "Esta investigación no encontró evidencia de restricciones materiales actuales de Apple o Google sobre la distribución de Snapchat; el riesgo descrito es de naturaleza prospectiva y estructural, no un evento ya materializado con efecto financiero medido.",
+      "source_name": "Snap Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001564408), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/1564408/000156440826000013/snap-20251231.htm",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Desaceleración estructural del crecimiento de usuarios de Snapchat a medida que la compañía se acerca a tasas de penetración de mercado cercanas al máximo entre usuarios jóvenes en mercados desarrollados, según reconoce el propio Form 10-K de Snap.",
+      "what_it_means": "El crecimiento futuro de usuarios de Snap dependerá cada vez más de usuarios de mayor edad dentro de sus mercados históricos o de la expansión en mercados en desarrollo, segmentos donde la compañía enfrenta una dinámica competitiva distinta a la de su base núcleo original de adolescentes y adultos jóvenes.",
+      "effect_on_company": "Snap reportó un crecimiento de MAUs globales de +6% interanual en el cuarto trimestre de 2025 (946 millones), un ritmo de crecimiento moderado consistente con una fase de madurez en mercados desarrollados; no se desglosó en esta investigación el crecimiento específico por grupo de edad o por región.",
+      "is_prediction": false,
+      "source_name": "Snap Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001564408): https://www.sec.gov/Archives/edgar/data/1564408/000156440826000013/snap-20251231.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Debilidad persistente en el negocio de grandes clientes publicitarios (large customers) en Norteamérica, con crecimiento proveniente principalmente de pequeñas y medianas empresas anunciantes, según comentario del propio CEO de Snap en la llamada de resultados del cuarto trimestre de 2025.",
+      "what_it_means": "El sector de publicidad digital muestra una divergencia entre el gasto de grandes anunciantes de marca (brand advertisers), más sensible a la escala y a métricas de alcance masivo donde Meta y Google tienen ventaja, y el gasto de pequeñas y medianas empresas, más sensible a herramientas de autoservicio y segmentación de nicho.",
+      "effect_on_company": "El propio CEO de Snap reconoció en la llamada de resultados del cuarto trimestre de 2025 que la compañía 'continúa enfrentando ciertos vientos en contra en el negocio de grandes clientes de Norteamérica', lo que sugiere que el crecimiento de ingresos de Snap depende de forma desproporcionada del segmento de pequeñas y medianas empresas frente a competidores con mayor penetración entre grandes marcas.",
+      "is_prediction": false,
+      "source_name": "Snap Inc., transcripción de la llamada de resultados del cuarto trimestre de 2025: https://s25.q4cdn.com/442043304/files/doc_financials/2025/q4/SNAP-INC-Q4-2025-Quarterly-Earnings-Call-Q-A-Transcript.pdf",
+      "confidence": "media"
+    },
+    {
+      "change": "Snap refinanció una parte significativa de su deuda convertible mediante la emisión de nuevas notas senior no convertibles en 2025 (1,500 millones de dólares en febrero y 550 millones de dólares adicionales posteriormente), una tendencia que varias compañías tecnológicas de crecimiento con deuda convertible próxima a vencer han seguido en un entorno de tasas de interés más altas que durante la década de 2010.",
+      "what_it_means": "El refinanciamiento con deuda no convertible a tasas fijas más altas (6.875% en el caso de Snap) reduce el riesgo de dilución futura por conversión de deuda en acciones, pero incrementa el gasto por intereses recurrente de la compañía, un trade-off relevante para compañías tecnológicas que todavía no alcanzan rentabilidad GAAP consistente.",
+      "effect_on_company": "El gasto por intereses de Snap aumentó 31 millones de dólares en el cuarto trimestre de 2025 frente al año anterior, vinculado a estas nuevas emisiones de notas de alto rendimiento, según la llamada de resultados del cuarto trimestre de 2025.",
+      "is_prediction": false,
+      "source_name": "Snap Inc., comunicado de prensa sobre la fijación de precio de la oferta de notas senior con vencimiento en 2033 (11 de febrero de 2025): https://investor.snap.com/news/news-details/2025/Snap-Announces-Pricing-of-Upsized-Offering-of-1.5-Billion-of-Senior-Notes-Due-2033/default.aspx",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El crecimiento de usuarios activos diarios y mensuales de Snap por grupo de edad y región en próximos reportes trimestrales, como indicador de si la desaceleración en mercados desarrollados se compensa con expansión en mercados en desarrollo o en segmentos de mayor edad.",
+    "El desempeño del negocio de grandes clientes publicitarios de Norteamérica frente al de pequeñas y medianas empresas en próximos reportes trimestrales, y si la debilidad reconocida por el CEO en el cuarto trimestre de 2025 persiste o se revierte.",
+    "Cualquier cambio de política de Apple App Store o Google Play Store que afecte la distribución o monetización de Snapchat, dado que la compañía no tiene control sobre estas plataformas de distribución.",
+    "El efecto neto de las refinanciaciones de deuda de 2025 sobre el gasto por intereses total anual de Snap y su trayectoria hacia una utilidad neta GAAP anual consistentemente positiva.",
+    "El desempeño comercial del lanzamiento al consumidor de Specs (nueva generación de Spectacles) como posible nueva fuente de ingresos fuera de la publicidad, dado que esta investigación no encontró cifras específicas de ingresos o unidades vendidas para este producto."
+  ]
+}

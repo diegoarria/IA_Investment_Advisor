@@ -1,0 +1,108 @@
+{
+  "ticker": "GRMN",
+  "competitors": [
+    {
+      "segment": "Fitness y wearables de salud",
+      "rivals": ["Apple", "Google (incluyendo Fitbit)", "Samsung", "Huawei", "Xiaomi", "Oura", "Whoop"],
+      "note": "El propio Form 10-K del año fiscal 2025 de Garmin nombra explícitamente a Apple, Google, Huawei, Samsung, Oura, Whoop y Xiaomi como competidores en el mercado de wearables de fitness. Apple y el ecosistema Google/Android tienen una ventaja estructural de integración directa con los sistemas operativos móviles más usados del mundo, mientras que Oura y Whoop compiten en el nicho de anillos y bandas de seguimiento de salud sin pantalla tradicional. El segmento fitness se convirtió en el de mayor ingreso de Garmin en el año fiscal 2025 (33% del total, +33% interanual), precisamente el segmento más expuesto a esta competencia directa de electrónica de consumo masivo.",
+      "source_name": "Garmin Ltd. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001121788), Item 1: https://www.sec.gov/Archives/edgar/data/1121788/000119312526056028/grmn-20251227.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Outdoor y comunicación satelital",
+      "rivals": ["Suunto", "Polar", "Coros", "Apple (en relojes de aventura)"],
+      "note": "En el segmento outdoor, Garmin compite con fabricantes especializados en relojes de aventura y deportes de resistencia como Suunto, Polar y Coros, además de una creciente superposición con Apple en funciones de seguimiento de actividad al aire libre. El comunicador satelital inReach de Garmin, que permite comunicación en zonas sin cobertura celular, es un diferenciador relevante en este segmento frente a wearables de consumo masivo que dependen de conectividad celular o Wi-Fi. El segmento outdoor generó 2,054.1 millones de dólares en el año fiscal 2025 (28% del ingreso total, +5% interanual, impulsado por relojes de aventura), manteniendo ingresos récord para el año completo pese a ceder el primer lugar como segmento de mayor ingreso a fitness.",
+      "source_name": "Garmin Ltd. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001121788), Item 1 e Item 7: https://www.sec.gov/Archives/edgar/data/1121788/000119312526056028/grmn-20251227.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Aviónica y navegación aérea",
+      "rivals": ["Honeywell", "Collins Aerospace (RTX)", "Avidyne"],
+      "note": "En aviación, Garmin compite principalmente con proveedores de aviónica establecidos como Honeywell y Collins Aerospace (una unidad de RTX, antes Rockwell Collins), que dominan históricamente el mercado de aviación comercial y de negocios de mayor tamaño, mientras que Garmin ha construido una posición fuerte en aviación general (aeronaves privadas pequeñas) con productos OEM y de posventa. El segmento aviación generó 987.2 millones de dólares en el año fiscal 2025 (14% del ingreso total, +13% interanual, impulsado por productos OEM y de posventa), alcanzando ingresos récord para el año completo.",
+      "source_name": "Garmin Ltd. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001121788), Item 7: https://www.sec.gov/Archives/edgar/data/1121788/000119312526056028/grmn-20251227.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Electrónica marina",
+      "rivals": ["Raymarine (marca de FLIR/Teledyne)", "Furuno", "Simrad/Lowrance (marca de Navico, propiedad de Brunswick)"],
+      "note": "En electrónica marina, Garmin compite con Raymarine, Furuno y las marcas del grupo Navico (Simrad y Lowrance, propiedad de Brunswick Corporation) en chartplotters, sonares y sistemas de navegación para embarcaciones. El segmento marino generó 1,182.6 millones de dólares en el año fiscal 2025 (16% del ingreso total, +10% interanual, liderado por chartplotters), alcanzando ingresos récord para el año completo.",
+      "source_name": "Garmin Ltd. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001121788), Item 7: https://www.sec.gov/Archives/edgar/data/1121788/000119312526056028/grmn-20251227.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Auto OEM (controladores de dominio para fabricantes de automóviles)",
+      "rivals": ["Continental", "Bosch", "Visteon", "Aptiv"],
+      "note": "En auto OEM, Garmin compite con proveedores de electrónica automotriz de mayor escala como Continental, Bosch, Visteon y Aptiv por contratos de sistemas integrados y controladores de dominio con fabricantes de automóviles; el programa más relevante conocido de Garmin en este segmento es con BMW. El ingreso de auto OEM fue de 664.7 millones de dólares en el año fiscal 2025 (9% del ingreso total, +9% interanual), aunque cayó 3% específicamente en el cuarto trimestre de 2025 debido al fin de vida de programas heredados con fabricantes de automóviles, parcialmente compensado por el programa más reciente de controlador de dominio con BMW.",
+      "source_name": "Garmin Ltd. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001121788), Item 7: https://www.sec.gov/Archives/edgar/data/1121788/000119312526056028/grmn-20251227.htm",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Ingresos récord en los cinco segmentos de negocio en el año fiscal 2025",
+        "finding": "Garmin reportó ventas netas consolidadas de 7,245.5 millones de dólares en el año fiscal 2025, un incremento de 15% frente a 6,296.9 millones de dólares en 2024, con los cinco segmentos de negocio (fitness, outdoor, aviación, marino y auto OEM) alcanzando ingresos récord para el año completo. El segmento fitness creció 33% interanual a 2,357.0 millones de dólares, convirtiéndose en el segmento de mayor ingreso y desplazando a outdoor (2,054.1 millones de dólares, +5%), que había sido el segmento líder en 2024.",
+        "figure_note": "Ventas netas consolidadas de 7,245.5 millones de dólares (+15%); fitness 2,357.0 millones de dólares (+33%, 33% del total); outdoor 2,054.1 millones de dólares (+5%, 28% del total); marino 1,182.6 millones de dólares (+10%, 16% del total); aviación 987.2 millones de dólares (+13%, 14% del total); auto OEM 664.7 millones de dólares (+9%, 9% del total).",
+        "source_document_date": "2026-02-13",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      },
+      {
+        "label": "Guía de crecimiento de ingresos para el año fiscal 2026",
+        "finding": "Garmin guio a ingresos consolidados de aproximadamente 7,900 millones de dólares para el año fiscal 2026, un incremento de 9% frente a los 7,245.5 millones de dólares del año fiscal 2025, según su comunicado de resultados del cuarto trimestre y año completo 2025.",
+        "figure_note": "Guía de ingresos de aproximadamente 7,900 millones de dólares para 2026 (+9% frente a 2025).",
+        "source_document_date": "2026-02-13",
+        "source_accessed_at": "2026-12-26",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Apple",
+      "evidence": "Apple es nombrado explícitamente como competidor en el factor de riesgo de wearables del Form 10-K del año fiscal 2025 de Garmin. Apple tiene una ventaja estructural de integración directa con el ecosistema iOS y una base de usuarios de iPhone mucho mayor que la base de usuarios de dispositivos Garmin, lo que le permite empaquetar funciones de salud y fitness (Apple Watch) junto con su ecosistema de hardware y servicios más amplio.",
+      "caveat": "Esta investigación no verificó una cifra de participación de mercado específica y consistente entre fuentes para Garmin frente a Apple en el mercado global de wearables de fitness y salud para 2025-2026; Garmin mantiene posiciones de liderazgo reconocidas en nichos especializados (navegación outdoor con GPS dedicado, comunicación satelital inReach) donde Apple no compite directamente de la misma forma.",
+      "source_name": "Garmin Ltd. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001121788), Item 1: https://www.sec.gov/Archives/edgar/data/1121788/000119312526056028/grmn-20251227.htm",
+      "confidence": "media"
+    },
+    {
+      "rival": "Honeywell y Collins Aerospace (RTX)",
+      "evidence": "En el segmento de aviación, Honeywell y Collins Aerospace (unidad de RTX) son proveedores de aviónica de mayor escala que dominan históricamente segmentos de aviación comercial y de negocios de mayor tamaño, mientras que Garmin ha construido una posición de liderazgo reconocida en aviación general (aeronaves privadas pequeñas), donde el segmento de aviación de Garmin generó 987.2 millones de dólares en ingresos récord en el año fiscal 2025 (+13% interanual).",
+      "caveat": "Esta investigación no verificó una cifra de participación de mercado específica para Garmin frente a Honeywell o Collins Aerospace en aviación general, ni evaluó la superposición competitiva directa entre Garmin y estos proveedores en segmentos de aviación comercial de mayor escala, donde Garmin tiene una presencia menor.",
+      "source_name": "Garmin Ltd. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001121788), Item 7: https://www.sec.gov/Archives/edgar/data/1121788/000119312526056028/grmn-20251227.htm",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Garmin estimó en abril de 2025 un costo arancelario bruto adicional de aproximadamente 100 millones de dólares para el año fiscal 2025, derivado de un arancel base de 10% sobre productos fabricados fuera de Estados Unidos y un arancel incremental entonces de 145% sobre productos importados directamente desde China, en el contexto de la política arancelaria de Estados Unidos de 2025.",
+      "what_it_means": "El sector de electrónica de consumo y dispositivos GPS enfrenta un entorno de costos de manufactura e importación más volátil e incierto, donde las compañías con cadenas de suministro concentradas en Asia (incluyendo Taiwán y China) deben decidir entre absorber costos arancelarios adicionales, trasladarlos a precios al consumidor, o acelerar la diversificación de proveedores.",
+      "effect_on_company": "Garmin mantuvo su guía de utilidad por acción pro forma de 7.80 dólares para el año completo 2025 pese al costo arancelario estimado, indicando que el beneficio esperado de tipo de cambio y mitigaciones planeadas compensarían el impacto en utilidades; el CEO comentó que 'todo está sobre la mesa' respecto a posibles aumentos de precio, y la compañía asumió una reducción modesta de demanda como consecuencia.",
+      "is_prediction": false,
+      "source_name": "Garmin Ltd. - Transcripción de la llamada de resultados del primer trimestre de 2025 (mayo de 2025): https://www8.garmin.com/aboutGarmin/invRelations/reports/2025_Q1_Earnings_Call_Transcript.pdf",
+      "confidence": "media"
+    },
+    {
+      "change": "El avance de grandes plataformas tecnológicas (Apple, Google, Samsung) hacia funciones de salud y fitness cada vez más sofisticadas dentro de sus ecosistemas de wearables de consumo masivo, compitiendo de forma creciente en el mismo terreno que Garmin ha ocupado tradicionalmente con relojes deportivos especializados.",
+      "what_it_means": "El mercado de wearables de fitness y salud se está consolidando alrededor de ecosistemas de plataforma (iOS, Android/Wear OS) en lugar de dispositivos especializados independientes, lo que podría presionar a fabricantes especializados como Garmin a diferenciarse más claramente por profundidad de funciones deportivas y de resistencia, duración de batería, o nichos no cubiertos por las plataformas masivas (como navegación outdoor y comunicación satelital).",
+      "effect_on_company": "El segmento fitness de Garmin, el más expuesto a esta dinámica, se convirtió paradójicamente en el segmento de mayor ingreso de la compañía en el año fiscal 2025 (33% del total, +33% interanual), lo que sugiere que Garmin ha logrado hasta ahora crecer pese a -y posiblemente capturando demanda dentro de- esta competencia creciente, aunque esta investigación no cuantificó participación de mercado relativa ni evaluó la sostenibilidad de este crecimiento frente a futuros lanzamientos de productos de Apple, Google o Samsung.",
+      "is_prediction": true,
+      "source_name": "Garmin Ltd. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001121788), Item 1 e Item 7: https://www.sec.gov/Archives/edgar/data/1121788/000119312526056028/grmn-20251227.htm",
+      "confidence": "media"
+    },
+    {
+      "change": "Programas de auto OEM con fabricantes de automóviles llegando al fin de su ciclo de vida (end-of-life), reflejado en la caída de 3% del ingreso de auto OEM específicamente en el cuarto trimestre de 2025, parcialmente compensada por el programa más reciente de controlador de dominio con BMW.",
+      "what_it_means": "El negocio de auto OEM de Garmin depende de ganar y renovar contratos específicos con fabricantes de automóviles de forma recurrente, ya que los programas individuales tienen ciclos de vida finitos ligados a generaciones de modelos de vehículos; la pérdida de ingresos de programas que terminan debe ser compensada activamente con la incorporación de nuevos programas para mantener el crecimiento del segmento.",
+      "effect_on_company": "El segmento auto OEM de Garmin generó 664.7 millones de dólares en el año fiscal 2025 completo (+9% interanual, 9% del ingreso total), pero mostró una caída de 3% específicamente en el cuarto trimestre, lo que ilustra la volatilidad trimestral ligada a la transición entre programas de clientes individuales.",
+      "is_prediction": false,
+      "source_name": "Garmin Ltd. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0001121788), Item 7: https://www.sec.gov/Archives/edgar/data/1121788/000119312526056028/grmn-20251227.htm",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Cualquier actualización de la estimación de costo arancelario de Garmin en reportes trimestrales posteriores a abril de 2025, y si la compañía implementa aumentos de precio en respuesta a costos arancelarios persistentes.",
+    "El crecimiento interanual del segmento fitness de Garmin en cada reporte trimestral frente al crecimiento reportado de wearables por Apple y Samsung, como señal direccional de si Garmin mantiene su ritmo de crecimiento frente a la competencia de plataformas masivas.",
+    "La evolución del segmento auto OEM conforme programas heredados con fabricantes de automóviles llegan a su fin, frente al ritmo de incorporación de nuevos programas más allá de BMW.",
+    "Verificar una cifra de participación de mercado específica y consistente entre fuentes para Garmin frente a sus competidores en cada uno de sus cinco segmentos, dato que esta investigación no pudo confirmar de forma independiente."
+  ]
+}
