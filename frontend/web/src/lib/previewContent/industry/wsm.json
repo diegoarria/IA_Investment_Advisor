@@ -1,0 +1,101 @@
+{
+  "ticker": "WSM",
+  "competitors": [
+    {
+      "segment": "Minoristas de muebles y decoración de precio premium",
+      "rivals": ["RH (Restoration Hardware)", "Arhaus"],
+      "note": "RH y Arhaus compiten directamente con Pottery Barn y West Elm en el segmento de muebles y decoración de precio premium para el hogar. Según cobertura de prensa financiera de finales de 2025, RH reportó un crecimiento de ingresos de 9% en su trimestre más reciente frente a 4.6% de Williams-Sonoma y 8% de Arhaus en periodos comparables, y RH declaró públicamente que su participación de mercado subió de 12 a 28 'puntos' en dos años, una métrica propia de la compañía que no está estandarizada ni fue verificada de forma independiente en esta investigación.",
+      "source_name": "Cobertura de prensa financiera sobre resultados trimestrales de RH, finales de 2025 (vía Stocktwits, citando el comunicado de resultados de RH): https://stocktwits.com/news-articles/markets/equity/rh-outgrows-competition-in-tough-economy-yet-stock-stalls-ceo-says-investors-reward-companies-that-set-low-expectations-and-barely-beat-them/cLICW9zREFh",
+      "confidence": "media"
+    },
+    {
+      "segment": "Comercio electrónico de catálogo masivo para el hogar",
+      "rivals": ["Wayfair"],
+      "note": "Wayfair compite con Williams-Sonoma ofreciendo un catálogo de productos para el hogar mucho más amplio a precios generalmente más bajos, a través de un modelo de comercio electrónico puro sin red de tiendas físicas propias comparable. Según datos de CSIMarket del segundo trimestre de 2026, dentro de una canasta limitada de competidores públicos del sector, Wayfair representó aproximadamente 27.5% de los ingresos combinados de los últimos doce meses, frente a aproximadamente 17.1% de Williams-Sonoma y aproximadamente 3.0% de Arhaus; esta cifra excluye competidores privados relevantes como Crate & Barrel e IKEA y no representa el mercado total de artículos para el hogar.",
+      "source_name": "CSIMarket, análisis de competencia sectorial de Williams-Sonoma (consultado diciembre de 2026): https://csimarket.com/stocks/competitionSEG2.php?code=WSM",
+      "confidence": "media"
+    },
+    {
+      "segment": "Cadenas de mercado medio y minoristas de mercado masivo",
+      "rivals": ["Crate & Barrel (propiedad privada)", "IKEA", "Target", "Walmart"],
+      "note": "Crate & Barrel compite directamente por un cliente de perfil similar al de West Elm y Pottery Barn en diseño de mercado medio, pero al ser una compañía de propiedad privada no reporta cifras financieras públicas comparables. IKEA, Target y Walmart compiten por el gasto discrecional en el hogar a precios significativamente más bajos, atrayendo al segmento de consumidores más sensible al precio que normalmente no compra en las marcas premium de Williams-Sonoma.",
+      "source_name": "Owler, lista de competidores de Williams-Sonoma, Inc. (fuente de agregación de terceros, no verificada de forma independiente): https://www.owler.com/company/williams-sonomainc/competitors",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Proveedores comerciales directos (B2B) y especificadores de diseño",
+      "rivals": ["Proveedores de mobiliario comercial y hospitalidad independientes"],
+      "note": "En su división de negocio a negocio (B2B), Williams-Sonoma compite con proveedores especializados de mobiliario comercial y hospitalidad por contratos de especificación de producto con diseñadores de interiores, hoteles y otros negocios comerciales. Esta investigación no identificó una lista verificada de competidores específicos en este segmento B2B ni cifras de participación de mercado, dado que la mayoría de la cobertura disponible sobre Williams-Sonoma se enfoca en su negocio de consumo final (retail y e-commerce).",
+      "source_name": "WILLIAMS SONOMA INC - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000719955), Item 1 (Business): https://www.sec.gov/Archives/edgar/data/719955/000071995526000059/wsm-20260201.htm",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos netos e ingresos comparables por marca en el año fiscal 2025",
+        "finding": "Williams-Sonoma reportó ingresos netos totales de 7,806.8 millones de dólares en el año fiscal 2025 (+1.2% frente a 7,711.5 millones de dólares en el año fiscal 2024) y un crecimiento de ingresos comparables por marca de 3.5% a nivel compañía, con un crecimiento comparable de 6.4% en el canal de tiendas físicas y de 2.2% en comercio electrónico, según el comunicado de resultados del cuarto trimestre y año completo del año fiscal 2025 (18 de marzo de 2026).",
+        "figure_note": "Ingresos netos totales de 7,806.8 millones de dólares (+1.2%); crecimiento comparable por marca de 3.5% (tiendas +6.4%, comercio electrónico +2.2%).",
+        "source_document_date": "2026-03-18",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Aceleración del crecimiento de ingresos comparables en los primeros tres trimestres del año fiscal 2026, con desaceleración en Pottery Barn",
+        "finding": "En el tercer trimestre del año fiscal 2026 (terminado el 1 de noviembre de 2026), Williams-Sonoma reportó ingresos netos de 1,990 millones de dólares (+5.8% interanual) y un crecimiento de ingresos comparables por marca de 5.1%, con la marca Williams Sonoma creciendo 6.8%, West Elm 7.0% y Pottery Barn apenas 1.8% (frente a 5.1% en el segundo trimestre del mismo año fiscal), reflejando una estrategia deliberada de la compañía de privilegiar ventas a precio completo sobre promociones en esa marca específica.",
+        "figure_note": "Ingresos netos de 1,990 millones de dólares (+5.8%); comparable por marca +5.1% (Williams Sonoma +6.8%, West Elm +7.0%, Pottery Barn +1.8%).",
+        "source_document_date": "2026-11-23",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "RH (Restoration Hardware)",
+      "evidence": "RH es considerado el competidor más directo de Williams-Sonoma en el segmento de muebles y decoración de precio premium, y ha reportado tasas de crecimiento de ingresos superiores a las de Williams-Sonoma en periodos recientes (9% frente a 4.6% en el trimestre comparado a finales de 2025), además de declarar públicamente ganancias de participación de mercado.",
+      "caveat": "La cifra de participación de mercado de RH ('12 a 28 puntos' en dos años) es una métrica propia de la compañía, no estandarizada ni auditada de forma independiente, por lo que no debe interpretarse como una medición objetiva de participación de mercado total del sector frente a Williams-Sonoma.",
+      "source_name": "Cobertura de prensa financiera sobre resultados trimestrales de RH, finales de 2025 (vía Stocktwits): https://stocktwits.com/news-articles/markets/equity/rh-outgrows-competition-in-tough-economy-yet-stock-stalls-ceo-says-investors-reward-companies-that-set-low-expectations-and-barely-beat-them/cLICW9zREFh",
+      "confidence": "media"
+    },
+    {
+      "rival": "Wayfair",
+      "evidence": "Wayfair representa un riesgo competitivo de naturaleza distinta al de RH o Crate & Barrel: en lugar de competir en diseño de marca exclusiva, compite por volumen y amplitud de catálogo a precios generalmente más bajos, con un modelo de comercio electrónico puro. Según CSIMarket, Wayfair generó aproximadamente 27.5% de los ingresos combinados de los últimos doce meses dentro de una canasta limitada de competidores públicos del sector al segundo trimestre de 2026, la proporción más alta de ese grupo, frente a aproximadamente 17.1% de Williams-Sonoma.",
+      "caveat": "Esta cifra de participación de ingresos se limita a una canasta de competidores públicos y no incluye a competidores privados relevantes (Crate & Barrel, IKEA), por lo que no representa la participación de mercado total del sector de artículos para el hogar en Estados Unidos.",
+      "source_name": "CSIMarket, análisis de competencia sectorial de Williams-Sonoma (consultado diciembre de 2026): https://csimarket.com/stocks/competitionSEG2.php?code=WSM",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Los aranceles de la Sección 232 sobre muebles tapizados, gabinetes de cocina y tocadores importados, vigentes desde septiembre de 2025 (hasta 25% sobre la mayoría de las categorías), con un incremento programado a 30% y 50% respectivamente que la Casa Blanca retrasó un año adicional (de enero de 2026 a enero de 2027) según un comunicado de diciembre de 2025.",
+      "what_it_means": "La industria de muebles y artículos para el hogar en Estados Unidos enfrenta un régimen arancelario más estricto y cambiante sobre productos importados, lo que presiona a todos los minoristas del sector con abastecimiento extranjero significativo a absorber mayores costos, trasladar precios al consumidor, o acelerar la diversificación de su cadena de suministro hacia fabricación doméstica o países con menor carga arancelaria.",
+      "effect_on_company": "Williams-Sonoma abastece el 81% de sus productos en el extranjero (19% de China, 16% de Vietnam, 15% de India y 31% del resto del mundo, según su Form 10-K del año fiscal 2025), lo que la expone directamente a este régimen arancelario; esta investigación no encontró una cuantificación oficial reciente de la compañía sobre el efecto en dólares o puntos de margen de estos aranceles específicos.",
+      "is_prediction": false,
+      "source_name": "Casa Blanca, comunicado sobre ajuste de aranceles a madera, materiales de madera y sus derivados (diciembre de 2025): https://www.whitehouse.gov/fact-sheets/2025/12/fact-sheet-president-donald-j-trump-adjusts-imports-of-timber-lumber-and-their-derivative-products-into-the-united-states/",
+      "confidence": "alta"
+    },
+    {
+      "change": "La aceleración del crecimiento del canal de comercio electrónico de Williams-Sonoma en los primeros trimestres del año fiscal 2026 (crecimiento comparable de comercio electrónico reportado en 6.5% en el segundo trimestre y 6.8% en el tercer trimestre según una fuente, aunque otra fuente de menor calidad reporta una cifra distinta de 1.9% para el tercer trimestre, por lo que la cifra exacta no está confirmada de forma consistente entre fuentes), frente al crecimiento comparable de comercio electrónico de apenas 2.2% reportado para el año fiscal 2025 completo.",
+      "what_it_means": "Si la aceleración reportada en comercio electrónico se confirma de forma consistente, representaría un cambio relevante frente al crecimiento más moderado de ese canal durante el año fiscal 2025, en un sector donde competidores como Wayfair operan modelos de comercio electrónico puro y donde el canal digital es generalmente percibido como el de mayor crecimiento estructural a largo plazo para minoristas de artículos para el hogar.",
+      "effect_on_company": "Esta investigación no pudo confirmar con una cifra única y consistente el crecimiento exacto de comercio electrónico de Williams-Sonoma en el tercer trimestre del año fiscal 2026 debido a cifras conflictivas entre fuentes (6.8% según Digital Commerce 360, citando directamente a un ejecutivo de la compañía en la llamada de resultados, frente a 1.9% según un agregador de datos de menor confiabilidad); se recomienda verificar la cifra exacta directamente contra la transcripción oficial de la llamada de resultados o el Form 10-Q del tercer trimestre del año fiscal 2026 antes de tratarla como un hecho confirmado.",
+      "is_prediction": false,
+      "source_name": "Digital Commerce 360, 'Williams Sonoma online sales Q3 FY26' (23 de noviembre de 2026), citando comentarios del director financiero Jeff Howie en la llamada de resultados: https://www.digitalcommerce360.com/2026/11/23/williams-sonoma-online-sales-q3-fy26/",
+      "confidence": "baja"
+    },
+    {
+      "change": "El crecimiento reportado de aproximadamente 9% en el negocio de negocio a negocio (B2B) de Williams-Sonoma en el tercer trimestre del año fiscal 2026, según una sola fuente agregadora de datos cuya fiabilidad no se confirmó de forma independiente, y sin comentario corroborante encontrado en la cobertura de la llamada de resultados de analistas especializados en comercio minorista.",
+      "what_it_means": "Si se confirmara, un crecimiento de doble dígito bajo en el negocio B2B representaría una fuente de diversificación de ingresos relevante frente a la dependencia tradicional de Williams-Sonoma del consumidor final, dado que los clientes comerciales (hospitalidad, diseño de interiores) pueden tener ciclos de demanda distintos a los del consumidor minorista sensible a tasas hipotecarias y al mercado de vivienda.",
+      "effect_on_company": "Esta investigación no pudo verificar de forma independiente la cifra de crecimiento de 9% del negocio B2B más allá de su mención en una sola fuente agregadora (Fintool), cuyos otros datos resultaron inconsistentes frente a fuentes de mayor calidad en esta misma investigación; no se encontró comentario específico sobre B2B en la cobertura de prensa especializada ni en los comunicados oficiales de la compañía revisados.",
+      "is_prediction": false,
+      "source_name": "Fintool, resumen de resultados del tercer trimestre del año fiscal 2026 de Williams-Sonoma (fuente de agregación de datos, confiabilidad no verificada de forma independiente): https://fintool.com/app/research/companies/WSM/earnings/Q3%202026",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "Cualquier nueva proclamación presidencial que modifique el calendario de incrementos arancelarios de la Sección 232 sobre muebles tapizados, gabinetes de cocina y tocadores antes del 1 de enero de 2027.",
+    "Verificar directamente contra el Form 10-Q del tercer trimestre del año fiscal 2026 o la transcripción oficial de la llamada de resultados la cifra exacta de crecimiento comparable de comercio electrónico y de crecimiento del negocio B2B, dado que las fuentes secundarias consultadas en esta investigación presentan cifras conflictivas para ambos indicadores.",
+    "El desempeño comparado de ingresos entre Williams-Sonoma, RH, Arhaus y Wayfair en cada publicación de resultados trimestrales, como señal direccional de ganancia o pérdida de participación relativa dentro del sector de artículos para el hogar.",
+    "La recuperación o continuidad de la desaceleración del crecimiento comparable de Pottery Barn bajo el nuevo liderazgo de marca nombrado en mayo de 2026."
+  ]
+}

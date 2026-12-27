@@ -1,0 +1,109 @@
+{
+  "ticker": "SAM",
+  "competitors": [
+    {
+      "segment": "Hard seltzer",
+      "rivals": ["White Claw (Mark Anthony Brands)", "Truly es marca propia de Boston Beer"],
+      "note": "White Claw, marca de la compañía privada Mark Anthony Brands, es el líder de participación de mercado en la categoría de hard seltzer en Estados Unidos. Truly Hard Seltzer, la marca de hard seltzer de Boston Beer, mantiene la segunda posición de participación de mercado en la categoría, pero la propia gerencia de Boston Beer la ha descrito en comentarios de resultados de 2026 como un 'débil número dos' que continúa perdiendo participación de mercado pese a inversión adicional en comercialización, incluyendo patrocinio de la selección masculina de fútbol de Estados Unidos y activaciones ligadas al Mundial de 2026.",
+      "source_name": "The Fool, transcripción de la llamada de resultados del primer trimestre de 2026 de Boston Beer (1 de mayo de 2026): https://www.fool.com/earnings/call-transcripts/2026/05/01/boston-beer-sam-q1-2026-earnings-transcript/",
+      "confidence": "media"
+    },
+    {
+      "segment": "Spirits listos para beber (RTD) / vodka seltzer",
+      "rivals": ["High Noon (E&J Gallo)"],
+      "note": "High Noon, marca de la compañía privada E&J Gallo, es un competidor de rápido crecimiento en la categoría de spirits RTD (bebidas espirituosas listas para beber) con base de vodka, un segmento en el que Boston Beer compite con Sun Cruiser, lanzada en 2024 y descrita por la propia compañía como la quinta marca de spirits RTD más vendida de Estados Unidos. Sun Cruiser ha sido uno de los principales motores de crecimiento de Boston Beer durante 2025 y 2026, compensando parcialmente la debilidad de Twisted Tea y Truly, pero esta investigación no verificó una cifra de participación de mercado directa entre Sun Cruiser y High Noon.",
+      "source_name": "The Boston Beer Company, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000949870): https://www.sec.gov/Archives/edgar/data/949870/000119312526067467/sam-20251227.htm",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Cerveza tradicional (volumen y distribución a gran escala)",
+      "rivals": ["Anheuser-Busch InBev", "Molson Coors", "Constellation Brands (importación de Corona/Modelo)"],
+      "note": "Boston Beer compite por espacio en anaquel, presupuesto de comercialización y capacidad de distribución con cerveceros considerablemente más grandes. El propio Form 10-K de Boston Beer identifica explícitamente a AB InBev y Molson Coors como los dos mayores cerveceros de Estados Unidos, con recursos financieros, de comercialización y redes de distribución considerablemente mayores a los de la compañía. Constellation Brands, importador y licenciatario de las marcas mexicanas Corona y Modelo en Estados Unidos, ha ganado participación en el segmento de cerveza importada en años recientes, aunque esta investigación no verificó cifras específicas de esa ganancia de participación frente a Boston Beer.",
+      "source_name": "The Boston Beer Company, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000949870), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/949870/000119312526067467/sam-20251227.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Té de malta aromatizado (flavored malt beverage, FMB)",
+      "rivals": ["Smirnoff Ice (Diageo)", "Twisted Tea es marca propia de Boston Beer"],
+      "note": "Twisted Tea, lanzada en 2001, es descrita por la propia Boston Beer como la marca de FMB más vendida de Estados Unidos desde 2022, con una participación de mercado reportada por la gerencia de la compañía de más de 85% dentro de la subcategoría de té de malta aromatizado específicamente, aunque sus volúmenes también se debilitaron durante 2025 y 2026 según los comunicados de resultados trimestrales. Esta investigación no identificó un competidor de FMB de tamaño comparable que dispute esa posición de liderazgo específica de Twisted Tea dentro de la subcategoría de té de malta.",
+      "source_name": "Barchart, 'SAM Q2 Deep Dive: SunCruiser Gains, Twisted Tea Headwinds Shape Boston Beer's Outlook' (cobertura de la llamada de resultados del segundo trimestre de 2026): https://www.barchart.com/story/news/3448441/sam-q2-deep-dive-suncruiser-gains-twisted-tea-headwinds-shape-boston-beers-outlook",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Contracción de ingresos y volumen en el año fiscal 2025",
+        "finding": "Boston Beer reportó ingresos netos de 1,965.0 millones de dólares en el año fiscal 2025, una caída de 2.4% frente a 2,012.9 millones de dólares en 2024, impulsada por menor volumen: los embarques cayeron 4.7% y las depleciones (ventas de distribuidores a minoristas) cayeron 4% en el año, parcialmente compensadas por mejor mezcla de producto y precios más altos.",
+        "figure_note": "Ingresos netos de 1,965.0 millones de dólares (-2.4%); depleciones -4%; embarques -4.7% en el año fiscal 2025.",
+        "source_document_date": "2026-02-24",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Expansión de margen bruto y utilidad neta pese a la caída de ingresos",
+        "finding": "Pese a la caída de ingresos de 2.4% en 2025, el margen bruto de Boston Beer subió a 48.5% frente a 44.4% en 2024, y la utilidad neta subió a 108.5 millones de dólares frente a 59.7 millones de dólares en 2024, según el Form 10-K del año fiscal 2025 de la compañía. Esta mejora de rentabilidad en un contexto de caída de volumen sugiere eficiencias de costos y una mejor mezcla de producto, más que un crecimiento del negocio subyacente.",
+        "figure_note": "Margen bruto de 48.5% (vs. 44.4% en 2024); utilidad neta de 108.5 millones de dólares (vs. 59.7 millones de dólares en 2024).",
+        "source_document_date": "2026-02-24",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Continuación de la debilidad de volumen durante 2026",
+        "finding": "Los resultados del tercer trimestre de 2026 de Boston Beer (reportados el 22 de octubre de 2026) mostraron ingresos netos de 520.1 millones de dólares, una caída de 3.2% interanual, con embarques -4.9% y depleciones -5% en el trimestre, por debajo del consenso de analistas de aproximadamente 523 millones de dólares según Zacks. La compañía elevó, sin embargo, el extremo inferior de su guía de utilidad por acción ajustada para el año completo 2026 a un rango de 9.00 a 10.50 dólares (frente al rango anterior de 8.50 a 10.50 dólares), impulsada por mejoras de margen más que por crecimiento de ingresos.",
+        "figure_note": "Ingresos netos del tercer trimestre de 2026 de 520.1 millones de dólares (-3.2%); depleciones -5%; embarques -4.9%; guía de utilidad por acción ajustada para el año completo elevada a 9.00-10.50 dólares.",
+        "source_document_date": "2026-10-22",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "White Claw (Mark Anthony Brands)",
+      "evidence": "White Claw es el líder de participación de mercado en hard seltzer en Estados Unidos, categoría en la que Truly Hard Seltzer (marca de Boston Beer) mantiene la segunda posición. La propia gerencia de Boston Beer ha descrito a Truly como un 'débil número dos' frente a White Claw en comentarios de resultados de 2026, señalando que la marca continúa perdiendo participación de mercado pese a inversión adicional en comercialización.",
+      "caveat": "Esta investigación no obtuvo una cifra de participación de mercado exacta y verificada de forma independiente (por ejemplo, de datos de Nielsen o Circana) comparando a White Claw frente a Truly; la caracterización de 'débil número dos' proviene de comentarios de la propia gerencia de Boston Beer en llamadas de resultados, no de una medición independiente de participación de mercado verificada en esta investigación.",
+      "source_name": "The Fool, transcripción de la llamada de resultados del primer trimestre de 2026 de Boston Beer (1 de mayo de 2026): https://www.fool.com/earnings/call-transcripts/2026/05/01/boston-beer-sam-q1-2026-earnings-transcript/",
+      "confidence": "media"
+    },
+    {
+      "rival": "Anheuser-Busch InBev y Molson Coors",
+      "evidence": "El propio Form 10-K de Boston Beer identifica explícitamente a AB InBev y Molson Coors como los dos mayores cerveceros de Estados Unidos, con recursos financieros, de comercialización y redes de distribución considerablemente mayores a los de la compañía, lo que representa una desventaja estructural de escala para Boston Beer en el segmento de cerveza tradicional y en la competencia general por espacio en anaquel y presupuesto de comercialización.",
+      "caveat": "No se verificó en esta investigación una cifra de participación de mercado exacta entre Boston Beer, AB InBev y Molson Coors; el propio Form 10-K no proporciona la posición exacta de Boston Beer en el ranking general de cerveceros de Estados Unidos más allá de identificar a los dos líderes del mercado.",
+      "source_name": "The Boston Beer Company, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000949870), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/949870/000119312526067467/sam-20251227.htm",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La categoría de hard seltzer, que impulsó buena parte del crecimiento de Boston Beer entre 2019 y 2021, ha registrado caídas de volumen a nivel de toda la industria desde la segunda mitad de 2021, con depleciones de la propia compañía cayendo 5% en 2022, 6% en 2023, 2% en 2024 y 4% en 2025.",
+      "what_it_means": "El crecimiento explosivo que caracterizó a la categoría de hard seltzer en su pico (2020-2021) dio paso a una fase de contracción estructural de varios años, lo que ha obligado a productores como Boston Beer a diversificar hacia otras categorías (spirits RTD, FMB) para compensar la debilidad de hard seltzer en lugar de depender de ese segmento como motor de crecimiento.",
+      "effect_on_company": "Truly Hard Seltzer, la marca de hard seltzer de Boston Beer, continúa perdiendo participación de mercado dentro de la categoría pese a mantener la segunda posición, según comentarios de la propia gerencia de la compañía en 2026; Boston Beer ha compensado parcialmente esta debilidad con el crecimiento de Sun Cruiser (spirits RTD) y Angry Orchard (sidra).",
+      "is_prediction": false,
+      "source_name": "The Boston Beer Company, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000949870): https://www.sec.gov/Archives/edgar/data/949870/000119312526067467/sam-20251227.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Crecimiento de la categoría de spirits listos para beber (RTD), en particular de vodka seltzer, impulsado por marcas como High Noon (E&J Gallo) y, en el caso de Boston Beer, Sun Cruiser, lanzada en 2024.",
+      "what_it_means": "Los consumidores de bebidas alcohólicas listas para beber muestran una preferencia creciente por productos con base de spirits (vodka, tequila) frente a hard seltzer con base de malta, lo que ha llevado a productores de bebidas malteadas tradicionales a expandirse hacia esta subcategoría para capturar esa demanda.",
+      "effect_on_company": "Boston Beer describe a Sun Cruiser como la quinta marca de spirits RTD más vendida de Estados Unidos y uno de los principales motores de crecimiento de la compañía durante 2025 y 2026, compensando parcialmente la debilidad de Twisted Tea y Truly, según los comunicados de resultados trimestrales de la compañía.",
+      "is_prediction": false,
+      "source_name": "Barchart, 'SAM Q2 Deep Dive: SunCruiser Gains, Twisted Tea Headwinds Shape Boston Beer's Outlook': https://www.barchart.com/story/news/3448441/sam-q2-deep-dive-suncruiser-gains-twisted-tea-headwinds-shape-boston-beers-outlook",
+      "confidence": "media"
+    },
+    {
+      "change": "Presión arancelaria sobre insumos importados (aluminio para latas, lúpulo y manzanas denominados en euros), con un costo estimado de aproximadamente 11 millones de dólares en 2025 y una proyección de 20 a 30 millones de dólares para 2026, basada en los aranceles vigentes antes de un fallo de la Corte Suprema de Estados Unidos del 20 de febrero de 2026.",
+      "what_it_means": "La industria de bebidas alcohólicas listas para beber, que depende de insumos importados como aluminio y ciertos ingredientes agrícolas, enfrenta un entorno de costos más volátil vinculado a la política comercial de Estados Unidos, lo que puede presionar márgenes si los productores no logran trasladar esos costos a precios sin afectar la demanda del consumidor.",
+      "effect_on_company": "Boston Beer reconoce este riesgo explícitamente en su Form 10-K del año fiscal 2025, proyectando un incremento del costo de aranceles de 2025 a 2026, y reconoce no haber cubierto (hedged) su exposición cambiaria a compras de lúpulo y manzanas en euros.",
+      "is_prediction": true,
+      "source_name": "The Boston Beer Company, Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000949870): https://www.sec.gov/Archives/edgar/data/949870/000119312526067467/sam-20251227.htm",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Las cifras de participación de mercado por categoría (hard seltzer, FMB, spirits RTD) que terceros (Nielsen, Circana) reporten comparando a Boston Beer frente a White Claw, High Noon y otros competidores directos en los próximos trimestres.",
+    "Si la nueva gerencia de Phil Hodges, CEO desde el 23 de noviembre de 2026, logra estabilizar las tendencias de volumen de Twisted Tea y Truly que él mismo identificó como su prioridad al asumir el cargo.",
+    "El resultado de las mociones posteriores al juicio y de cualquier apelación en la disputa con Ardagh Metal Packaging (sentencia enmendada de aproximadamente 191 millones de dólares al 26 de mayo de 2026).",
+    "El efecto real del fallo de la Corte Suprema de Estados Unidos del 20 de febrero de 2026 sobre la proyección de costo de aranceles de Boston Beer para 2026 (originalmente estimada en 20 a 30 millones de dólares)."
+  ]
+}

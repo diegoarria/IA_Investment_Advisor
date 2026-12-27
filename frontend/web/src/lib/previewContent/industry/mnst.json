@@ -1,0 +1,106 @@
+{
+  "ticker": "MNST",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "competitors": [
+    {
+      "segment": "Bebidas energéticas tradicionales de gran escala",
+      "rivals": ["Red Bull (de propiedad privada)", "Keurig Dr Pepper (marcas propias y bajo licencia)"],
+      "note": "Red Bull, de propiedad privada austriaca, es el competidor histórico más directo de Monster Energy a nivel global en el segmento de bebidas energéticas tradicionales. Keurig Dr Pepper ha ganado terreno en la categoría: según cobertura de FoodNavigator de junio de 2026, está cerca de alcanzar una participación de mercado de dos dígitos en solo cuatro años. Según datos de Goldman Sachs citados por Yahoo Finance/C-Store Dive, los cinco principales competidores de la categoría de bebidas energéticas concentran en conjunto más de 90% de las ventas, y Monster posee la mayor participación de mercado en dólares entre ellos, aunque esta investigación no encontró una cifra exacta de esa participación proveniente de una fuente primaria de seguimiento de mercado (Nielsen o Circana).",
+      "source_name": "FoodNavigator, 'Monster chases global energy drink growth with Coca-Cola distribution muscle' (8 de junio de 2026): https://www.foodnavigator.com/Article/2026/06/08/monster-uses-coca-cola-network-to-expand-energy-drinks-globally/; Yahoo Finance, '5 charts showing the changing energy drink landscape', citando datos de Goldman Sachs",
+      "confidence": "media"
+    },
+    {
+      "segment": "Bebidas energéticas funcionales/fitness y energéticos orientados a mujeres",
+      "rivals": ["Celsius Holdings (CELSIUS, Alani Nu, Rockstar en Estados Unidos y Canadá)"],
+      "note": "Celsius Holdings es el competidor que ha crecido más rápido y de forma más disruptiva frente a Monster en los últimos años, construyendo un portafolio multimarca (CELSIUS, más Alani Nu desde abril de 2025 y Rockstar en EE.UU./Canadá desde agosto de 2025) que, según la propia Celsius, alcanzó aproximadamente una quinta parte del mercado de bebidas energéticas de Estados Unidos en el primer trimestre de 2026. Monster respondió lanzando su propia marca orientada a mujeres, FLRT, en marzo de 2026, para disputar específicamente el espacio que Alani Nu capturó primero. Ambas compañías dependen, además, del mismo gigante de bebidas como socio de distribución parcial: PepsiCo distribuye el portafolio de Celsius en Norteamérica, mientras Coca-Cola distribuye el de Monster a nivel global.",
+      "source_name": "FoodNavigator-USA, 'Celsius now controls a fifth of the US energy drink market' (8 de mayo de 2026): https://www.foodnavigator-usa.com/Article/2026/05/08/celsius-dominates-the-us-energy-drink-market-while-setting-its-sights-on-europe/; FoodNavigator, 'Monster chases global energy drink growth with Coca-Cola distribution muscle' (8 de junio de 2026)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Distribución global de bebidas (socios/competidores indirectos)",
+      "rivals": ["The Coca-Cola Company (socio de distribución de Monster)", "PepsiCo (socio de distribución de Celsius Holdings)"],
+      "note": "Tanto Monster como su principal rival disruptivo, Celsius Holdings, dependen de una de las dos grandes compañías globales de bebidas carbonatadas para su distribución: Monster de Coca-Cola desde 2015, y Celsius de PepsiCo desde 2022 (ampliado en 2025 para incluir Alani Nu y Rockstar). Esto convierte la rivalidad Monster-Celsius en una competencia que, en parte, se libra también a través de las dos redes de distribución más grandes del mundo de bebidas, cada una con un interés financiero directo (vía participación accionaria) en el éxito de su marca de energéticos asociada.",
+      "source_name": "FoodNavigator, 'Monster chases global energy drink growth with Coca-Cola distribution muscle' (8 de junio de 2026); PepsiCo, comunicado de prensa 'Celsius Holdings and PepsiCo Strengthen Long-Term Strategic Partnership' (29 de agosto de 2025)",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos de Monster Beverage en el año fiscal 2025 y el tercer trimestre de 2026",
+        "finding": "Monster Beverage reportó ingresos netos totales de 8,290 millones de dólares en el año fiscal 2025 (+10.7% frente a 7,490 millones de dólares en 2024), con utilidad operativa de aproximadamente 2,420 millones de dólares (+25.3%) y utilidad neta de aproximadamente 1,910 millones de dólares (+26.3%). El cuarto trimestre de 2025 (2,130 millones de dólares, +17.6%) fue el primero en superar 2,000 millones de dólares en ingresos trimestrales en la historia de la compañía. En el tercer trimestre de 2026, los ingresos alcanzaron 2,560 millones de dólares (+16.7% interanual, o +16.3% a tipo de cambio constante), con ventas internacionales de 1,200 millones de dólares (47% del total, +28.1% interanual) creciendo mucho más rápido que el segmento doméstico.",
+        "figure_note": "Ingresos de 8,290 millones de dólares en el año fiscal 2025 (+10.7%); ingresos de 2,560 millones de dólares en el tercer trimestre de 2026 (+16.7%); ventas internacionales de 1,200 millones de dólares en el mismo trimestre (+28.1%, 47% del total).",
+        "source_document_date": "2026-11-05",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Tamaño de la categoría global de bebidas energéticas y participación de Estados Unidos",
+        "finding": "Según comentarios públicos de la administración de Monster citados en cobertura de FoodNavigator de junio de 2026, la categoría de bebidas energéticas de Estados Unidos se estima en 26,900 millones de dólares, lo que representa aproximadamente 31% de un mercado global de bebidas energéticas de 89,400 millones de dólares, lo que sugiere que buena parte del crecimiento futuro de la categoría a nivel mundial podría provenir de mercados fuera de Estados Unidos, consistente con el fuerte crecimiento internacional ya reportado por Monster (+28.1% interanual en el tercer trimestre de 2026).",
+        "figure_note": "Categoría de Estados Unidos estimada en 26,900 millones de dólares, aproximadamente 31% de un mercado global de 89,400 millones de dólares.",
+        "source_document_date": "2026-06-08",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "media"
+      },
+      {
+        "label": "Compresión de margen bruto y crecimiento de gastos operativos por encima de ingresos en el tercer trimestre de 2026",
+        "finding": "A pesar del crecimiento de ingresos de 16.7% en el tercer trimestre de 2026, el margen bruto de Monster cayó a 54.7% desde 55.7% un año antes, y los gastos operativos crecieron 24% interanual (a aproximadamente 682 millones de dólares), un ritmo más rápido que el crecimiento de ingresos. El mercado reaccionó negativamente: las acciones de Monster cayeron aproximadamente 5.4% inmediatamente después de la publicación del reporte, pese a que los ingresos superaron las expectativas de consenso de los analistas.",
+        "figure_note": "Margen bruto de 54.7% (frente a 55.7% un año antes); gastos operativos de aproximadamente 682 millones de dólares (+24% interanual) frente a crecimiento de ingresos de 16.7%; caída de aproximadamente 5.4% en el precio de la acción tras el reporte.",
+        "source_document_date": "2026-11-05",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Celsius Holdings",
+      "evidence": "Celsius Holdings es considerado el competidor que más ha disputado el crecimiento de Monster en los últimos años, con un portafolio combinado (CELSIUS, Alani Nu y Rockstar) que alcanzó, según la propia Celsius, aproximadamente una quinta parte del mercado de bebidas energéticas de Estados Unidos en el primer trimestre de 2026. Monster respondió específicamente a Alani Nu -el competidor más disruptivo en el segmento femenino- lanzando su propia marca FLRT en marzo de 2026.",
+      "caveat": "Esta investigación no encontró una cifra de participación de mercado de Monster Energy específica y verificada frente a Celsius proveniente de una fuente de seguimiento de mercado independiente (Nielsen o Circana); tampoco se encontró el desempeño comercial medido de FLRT desde su lanzamiento. Además, las cifras de participación de mercado de Celsius usan denominadores distintos entre fuentes (una quinta parte del mercado total de energéticos en una fuente, frente a aproximadamente 9% de la categoría de listos para beber en otra), lo que dificulta establecer con precisión el efecto neto sobre Monster.",
+      "source_name": "FoodNavigator-USA, 'Celsius now controls a fifth of the US energy drink market' (8 de mayo de 2026); FoodNavigator, 'Monster chases global energy drink growth with Coca-Cola distribution muscle' (8 de junio de 2026)",
+      "confidence": "media"
+    },
+    {
+      "rival": "Keurig Dr Pepper",
+      "evidence": "Keurig Dr Pepper ha ganado participación de mercado de forma constante en la categoría de bebidas energéticas, acercándose a una participación de dos dígitos en solo cuatro años, según cobertura de FoodNavigator de junio de 2026, lo que la convierte en un competidor de crecimiento rápido adicional a Celsius dentro de la misma categoría en la que Monster es líder histórico.",
+      "caveat": "No se verificó en esta investigación la cifra exacta de participación de mercado de Keurig Dr Pepper en la categoría de energéticos al cierre de 2026, ni el efecto medible y aislado de ese crecimiento sobre la participación específica de Monster frente a otros competidores.",
+      "source_name": "FoodNavigator, 'Monster chases global energy drink growth with Coca-Cola distribution muscle' (8 de junio de 2026): https://www.foodnavigator.com/Article/2026/06/08/monster-uses-coca-cola-network-to-expand-energy-drinks-globally/",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Consolidación de la distribución de la categoría de bebidas energéticas en torno a las dos grandes redes de distribución de bebidas carbonatadas: Coca-Cola (socio global de Monster desde 2015) y PepsiCo (socio de Celsius Holdings desde 2022, ampliado en 2025 para incluir Alani Nu y Rockstar), ambas con participaciones accionarias directas en la compañía de energéticos que distribuyen.",
+      "what_it_means": "La categoría de bebidas energéticas de gran escala depende cada vez más de la infraestructura logística y el poder de negociación con minoristas de estos dos gigantes de bebidas, lo que eleva las barreras de entrada para marcas más pequeñas que no logren asegurar un acuerdo de distribución comparable, y alinea los incentivos financieros de Coca-Cola y PepsiCo con el desempeño de sus respectivas marcas de energéticos asociadas.",
+      "effect_on_company": "Monster se beneficia de su alianza de larga data con Coca-Cola (desde 2015) para su expansión internacional (ventas fuera de Estados Unidos creciendo 28.1% interanual en el tercer trimestre de 2026, ya 47% del total), pero enfrenta ahora a un rival (Celsius) que cuenta con un respaldo de distribución y de capital de escala comparable a través de PepsiCo, una dinámica que antes no existía de forma tan directa.",
+      "is_prediction": false,
+      "source_name": "FoodNavigator, 'Monster chases global energy drink growth with Coca-Cola distribution muscle' (8 de junio de 2026); PepsiCo, comunicado de prensa 'Celsius Holdings and PepsiCo Strengthen Long-Term Strategic Partnership' (29 de agosto de 2025)",
+      "confidence": "media"
+    },
+    {
+      "change": "Escrutinio regulatorio y de litigios crecientes sobre el contenido de cafeína y el mercadeo de bebidas energéticas dirigido a menores de edad, con casos activos reportados en diciembre de 2026 (demanda de la Oficina del Fiscal de San Francisco contra Monster Energy, y el caso de muerte por negligencia 'Bledsoe' documentado por STAT News).",
+      "what_it_means": "La categoría de bebidas energéticas en su conjunto enfrenta un riesgo estructural de litigios y de posibles cambios regulatorios futuros sobre límites de cafeína o restricciones de mercadeo, un riesgo que no es exclusivo de Monster pero que afecta de forma más directa a compañías cuyo negocio está concentrado casi en su totalidad en esta única categoría de producto.",
+      "effect_on_company": "Esta investigación no verificó el estado procesal actual de la demanda de San Francisco ni del caso Bledsoe al 27 de diciembre de 2026, ni cuantificó un efecto financiero medible de estos litigios sobre los resultados reportados de Monster hasta la fecha.",
+      "is_prediction": true,
+      "source_name": "RTTNews, 'San Francisco Sues Monster Energy For Marketing To Kids'; STAT News, 'Monster Energy Drink Injury Lawsuit Funded Studies' (14 de diciembre de 2026): https://www.statnews.com/2026/12/14/monster-energy-drink-injury-lawsuit-funded-studies/",
+      "confidence": "media"
+    },
+    {
+      "change": "Expansión del segmento de bebidas energéticas funcionales/fitness y orientadas a públicos específicos (mujeres, consumidores 'fitness'), impulsada originalmente por Celsius y Alani Nu, a la que Monster respondió con el lanzamiento de FLRT en marzo de 2026.",
+      "what_it_means": "La categoría de bebidas energéticas se está fragmentando más allá de la propuesta tradicional (energía genérica asociada a deportes extremos o gaming) hacia subsegmentos definidos por funcionalidad percibida (ingredientes 'limpios', bajo o sin azúcar) y por perfil demográfico del consumidor, lo que obliga a los jugadores establecidos como Monster a lanzar marcas adicionales en lugar de depender exclusivamente de su marca insignia.",
+      "effect_on_company": "Monster lanzó FLRT en marzo de 2026 como respuesta directa a esta tendencia; esta investigación no encontró cifras de desempeño comercial verificadas para FLRT en los reportes trimestrales posteriores de la compañía, por lo que no se puede evaluar todavía si esta respuesta ha sido efectiva.",
+      "is_prediction": false,
+      "source_name": "FoodNavigator, 'Monster chases global energy drink growth with Coca-Cola distribution muscle' (8 de junio de 2026): https://www.foodnavigator.com/Article/2026/06/08/monster-uses-coca-cola-network-to-expand-energy-drinks-globally/",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El desempeño comercial medido de FLRT (lanzada en marzo de 2026) frente a Alani Nu en reportes trimestrales futuros de Monster, dado que no se encontró una cifra desglosada de ingresos o participación de mercado para esa marca en esta investigación.",
+    "Cualquier cifra de participación de mercado de Monster Energy en Estados Unidos publicada por una fuente de seguimiento de mercado independiente (Nielsen, Circana) que permita comparar de forma más precisa su posición frente a Celsius Holdings y Keurig Dr Pepper.",
+    "El margen bruto y el crecimiento de gastos operativos de Monster en reportes trimestrales futuros frente al crecimiento de ingresos, para determinar si la compresión de margen del tercer trimestre de 2026 (54.7% frente a 55.7%) es un evento puntual o una tendencia sostenida.",
+    "El desenlace de la demanda de la Oficina del Fiscal de San Francisco contra Monster Energy y del caso de muerte por negligencia 'Bledsoe' documentado por STAT News en diciembre de 2026.",
+    "Confirmar directamente contra el Form 10-K o el proxy statement más reciente de Monster Beverage en SEC EDGAR la participación accionaria exacta y actual de The Coca-Cola Company en la compañía, dado que las fuentes secundarias consultadas ofrecen cifras que varían entre aproximadamente 19.5% y 20.9%."
+  ]
+}

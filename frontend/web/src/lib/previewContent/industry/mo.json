@@ -1,0 +1,95 @@
+{
+  "ticker": "MO",
+  "competitors": [
+    {
+      "segment": "Cigarrillos convencionales en Estados Unidos",
+      "rivals": ["Reynolds American (British American Tobacco)", "ITG Brands"],
+      "note": "Reynolds American, subsidiaria estadounidense de British American Tobacco (propietaria de marcas como Newport, Camel y Natural American Spirit), es el principal competidor directo de Altria en el mercado estadounidense de cigarrillos. Marlboro de Altria mantuvo una participación de mercado de aproximadamente 59.6%-60% del segmento premium de cigarrillos en EE.UU. durante 2026, pero su participación sobre el total de la categoría (incluyendo descuento) cayó a 40.5% en el año completo 2025 (-1.2 puntos porcentuales frente a 2024), con cifras trimestrales de 2026 mostrando caídas similares de aproximadamente 1.4-1.5 puntos porcentuales interanuales. No se verificó en esta investigación la participación de mercado específica de Reynolds American o Newport frente a Marlboro en el mismo periodo.",
+      "source_name": "Zacks Investment Research / Motley Fool, análisis de participación de mercado basados en reportes trimestrales de Altria, 2025-2026: https://finviz.com/news/318748/can-altrias-marlboro-brand-power-sustain-its-market-share ; Altria Group, Inc., comunicado de resultados del cuarto trimestre y año completo 2025, 28 de enero de 2026: https://www.businesswire.com/news/home/20260128069961/en/",
+      "confidence": "media"
+    },
+    {
+      "segment": "Cigarrillos electrónicos / vapeo",
+      "rivals": ["JUUL Labs", "Vapeadores desechables ilícitos de origen chino (marcas no autorizadas por la FDA)"],
+      "note": "El dispositivo NJOY ACE de Altria perdió su capacidad de comercializarse en Estados Unidos desde el 31 de marzo de 2026 tras una orden de la Comisión de Comercio Internacional de EE.UU. (ITC) de enero de 2026 que determinó infracción de patentes de JUUL Labs en los dispositivos importados. Simultáneamente, cobertura de prensa especializada (Reuters, citada en análisis de la industria) señala un mercado ilícito de vapeadores desechables no autorizados por la FDA, mayormente de origen chino, que la FDA ha tenido dificultades para controlar, lo que representa competencia estructural adicional para cualquier producto de vapeo legal y autorizado como NJOY ACE. No se verificó en esta investigación una cifra cuantitativa del tamaño de ese mercado ilícito.",
+      "source_name": "Vaping360, 'ITC Orders NJOY ACE Off US Market' (enero de 2026): https://vaping360.com/vape-news/8348/itc-orders-njoy-ace-off-us-market ; Reuters, cobertura citada en análisis de retirada del plan de prohibición de mentol de la FDA (2025)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Productos orales de nicotina sin humo (bolsitas/pouches)",
+      "rivals": ["Philip Morris International (ZYN)", "Swedish Match (propiedad de Philip Morris International desde 2022)"],
+      "note": "Altria compite en el segmento de bolsitas de nicotina orales con su marca on! frente a ZYN, la marca líder de este segmento en EE.UU. y propiedad de Philip Morris International desde su adquisición de Swedish Match en 2022 (nótese que Philip Morris International es una compañía completamente independiente de Altria desde la escisión de 2008, pese a que ambas descienden de la misma Philip Morris Companies original). Este segmento ha sido uno de los de mayor crecimiento dentro de la categoría de productos de nicotina sin humo en EE.UU. en los últimos años. No se verificó en esta investigación una cifra de participación de mercado específica de on! frente a ZYN en 2025-2026.",
+      "source_name": "No verificado contra una fuente primaria específica en esta investigación; relación corporativa entre Philip Morris International y Swedish Match/ZYN confirmada por cobertura pública de la adquisición de 2022",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Declive de ingresos y volúmenes de Altria en el año fiscal 2025",
+        "finding": "Altria reportó ingresos netos totales de 23,279 millones de dólares en el año fiscal 2025, una caída de 3.1% frente a 2024, con ingresos netos de impuestos al consumo de aproximadamente 20,100 millones de dólares (-1.5%). Los ingresos netos del segmento de productos fumables cayeron 3.4% a 20,485 millones de dólares, y los embarques domésticos de cigarrillos cayeron 7.9% en el cuarto trimestre de 2025 y 10% en el año completo 2025, una de las caídas anuales más pronunciadas reportadas por la compañía en años recientes.",
+        "figure_note": "Ingresos netos totales de 23,279 millones de dólares (-3.1%); ingresos del segmento fumable de 20,485 millones de dólares (-3.4%); embarques domésticos de cigarrillos -10% en el año completo 2025.",
+        "source_document_date": "2026-01-28",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Deterioro del negocio NJOY tras la orden de la ITC",
+        "finding": "El negocio de NJOY (e-vapor) tuvo ingresos netos negativos de 13 millones de dólares para el año completo 2025 (afectados por devoluciones) pese a 21 millones de dólares en el cuarto trimestre, y Altria registró cargos no monetarios por deterioro de plusvalía e intangibles de NJOY de aproximadamente 2,200 millones de dólares para el año completo 2025 (1,300 millones de dólares solo en el cuarto trimestre), derivados de la orden de la ITC de enero de 2026 que sacó al dispositivo ACE importado del mercado estadounidense desde el 31 de marzo de 2026 por infracción de patentes de JUUL Labs.",
+        "figure_note": "Ingresos netos de NJOY de -13 millones de dólares en el año completo 2025; cargos de deterioro de aproximadamente 2,200 millones de dólares.",
+        "source_document_date": "2026-01-28",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Reynolds American (British American Tobacco)",
+      "evidence": "Reynolds American, propietaria de Newport (la segunda marca de cigarrillos más vendida en EE.UU.) y Camel, es el principal competidor de escala comparable a Altria en el mercado estadounidense de cigarrillos. Marlboro de Altria mantiene una participación de mercado considerablemente mayor en el segmento premium (aproximadamente 59.6%-60% en 2026) que cualquier marca individual de Reynolds American, según análisis de participación de mercado de Zacks y Motley Fool basados en reportes de Altria.",
+      "caveat": "Esta investigación no tuvo acceso directo a los reportes de participación de mercado de Reynolds American o de su matriz British American Tobacco para contrastar de forma independiente estas cifras; las cifras de participación citadas provienen únicamente de reportes y análisis centrados en Altria, no de una comparación directa entre ambas compañías con fuentes de ambos lados verificadas.",
+      "source_name": "Zacks Investment Research / Motley Fool, análisis de participación de mercado de Marlboro, 2025-2026: https://finviz.com/news/318748/can-altrias-marlboro-brand-power-sustain-its-market-share",
+      "confidence": "media"
+    },
+    {
+      "rival": "Mercado ilícito de vapeadores desechables",
+      "evidence": "Cobertura de prensa especializada (Reuters, citada en análisis de 2025 sobre la retirada del plan de prohibición de mentol de la FDA) describe un mercado ilícito próspero de productos de vapor desechables no autorizados por la FDA, que la agencia ha tenido dificultades para controlar. Este mercado representa un riesgo competitivo estructural para cualquier producto de vapeo legal y autorizado, incluyendo el ahora suspendido NJOY ACE de Altria, al competir con precios más bajos sin los costos de cumplimiento regulatorio que sí enfrenta un producto autorizado por la FDA.",
+      "caveat": "No se verificó en esta investigación una cifra cuantitativa del tamaño de este mercado ilícito ni su efecto medible específico sobre las ventas de NJOY antes de la suspensión del producto en marzo de 2026; se trata de un argumento cualitativo recogido en cobertura de prensa, no de un dato de mercado medido de forma independiente.",
+      "source_name": "Reuters, cobertura citada en análisis de 2025 sobre la retirada del plan de prohibición de mentol de la FDA (fuente secundaria, no verificada directamente contra el artículo original de Reuters en esta investigación)",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La administración Trump retiró formalmente, a principios de 2025, la propuesta de regla de la FDA (iniciada bajo la administración Biden) para prohibir los cigarrillos mentolados y los cigarros con sabor en Estados Unidos.",
+      "what_it_means": "Esta retirada elimina, en el corto a mediano plazo, uno de los riesgos regulatorios más materiales que enfrentaba toda la industria tabacalera estadounidense, dado que los cigarrillos mentolados representan una porción relevante del mercado de cigarrillos y una prohibición habría forzado a consumidores de ese segmento a migrar a cigarrillos no mentolados, a productos de riesgo reducido, o a mercados ilícitos.",
+      "effect_on_company": "Altria se beneficia de la eliminación (al menos temporal) de este riesgo regulatorio específico, aunque la compañía no cuantificó públicamente, en las fuentes consultadas en esta investigación, qué proporción de sus ingresos de productos fumables proviene específicamente de cigarrillos mentolados.",
+      "is_prediction": false,
+      "source_name": "Reuters, cobertura recogida por Yahoo News, 'Trump FDA officially withdraws long-delayed menthol cigarette ban' (2025): https://www.yahoo.com/news/trump-fda-officially-withdraws-long-215943205.html",
+      "confidence": "alta"
+    },
+    {
+      "change": "Determinación de la Comisión de Comercio Internacional de EE.UU. (ITC) de enero de 2026 de que los dispositivos de cigarrillo electrónico NJOY ACE importados infringían patentes de JUUL Labs, resultando en la salida del producto del mercado estadounidense desde el 31 de marzo de 2026.",
+      "what_it_means": "Este episodio ilustra que las disputas de propiedad intelectual entre competidores del sector de productos de riesgo potencialmente reducido pueden anular, de forma abrupta, años de inversión e infraestructura regulatoria (incluida una autorización de comercialización de la FDA ya obtenida), representando un riesgo legal distinto al riesgo regulatorio tradicional (impuestos, restricciones de marketing) que históricamente ha dominado el análisis de riesgo de la industria tabacalera.",
+      "effect_on_company": "Altria registró cargos no monetarios por deterioro de plusvalía e intangibles de NJOY de aproximadamente 2,200 millones de dólares para el año completo 2025, y su guía de resultados para 2026 asume explícitamente que el dispositivo ACE no regresa al mercado estadounidense durante ese año, revirtiendo buena parte del progreso de la estrategia de diversificación 'smoke-free' de la compañía desde la adquisición de NJOY en 2023.",
+      "is_prediction": false,
+      "source_name": "Vaping360, 'ITC Orders NJOY ACE Off US Market' (enero de 2026): https://vaping360.com/vape-news/8348/itc-orders-njoy-ace-off-us-market ; Altria Group, Inc., comunicado de resultados del cuarto trimestre y año completo 2025, 28 de enero de 2026: https://www.businesswire.com/news/home/20260128069961/en/",
+      "confidence": "alta"
+    },
+    {
+      "change": "Aceleración del 'trade-down' (migración del consumidor hacia marcas de descuento) dentro de la categoría de cigarrillos en Estados Unidos: la participación de mercado del segmento de descuento subió a 33.8%-34.1% en 2025-2026, con la propia marca de descuento de Altria, Basic, ganando participación (+2.3 puntos porcentuales interanual a 2.9% en el segundo trimestre de 2026).",
+      "what_it_means": "El consumidor estadounidense de cigarrillos muestra sensibilidad creciente al precio, posiblemente vinculada a presiones macroeconómicas más amplias sobre el ingreso disponible de los hogares, lo que erosiona gradualmente el poder de fijación de precios que las marcas premium como Marlboro han ejercido históricamente sobre la categoría completa.",
+      "effect_on_company": "Marlboro mantuvo su liderazgo dentro del segmento premium (aproximadamente 59.6%-60% de participación en 2026, estable o en ligero aumento interanual), pero su participación sobre el total de la categoría cayó a 40.5% en el año completo 2025 (-1.2 puntos porcentuales) y continuó bajando en los primeros trimestres de 2026; Altria ha intentado capturar parte de esta migración de consumidores a través de su propia marca de descuento, Basic, en lugar de perder a esos consumidores frente a marcas de descuento de competidores.",
+      "is_prediction": false,
+      "source_name": "Zacks Investment Research / Motley Fool, análisis de participación de mercado de Marlboro y Basic basados en reportes trimestrales de Altria, 2025-2026: https://finviz.com/news/318748/can-altrias-marlboro-brand-power-sustain-its-market-share",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si Altria logra una vía regulatoria para reintroducir una versión modificada del dispositivo NJOY ACE al mercado estadounidense tras la orden de la ITC de enero de 2026, y en qué plazo, dado que la guía de 2026 de la compañía asume su ausencia durante todo el año.",
+    "La continuidad o reversión de la retirada de la propuesta de prohibición de cigarrillos mentolados de la FDA bajo administraciones futuras, y el estado procesal de la litigación relacionada (las fuentes consultadas en esta investigación presentan información contradictoria sobre si esa litigación permanece activa).",
+    "Si el ritmo de 'trade-down' hacia marcas de descuento dentro de la categoría de cigarrillos en EE.UU. continúa acelerándose, y si esto erosiona de forma sostenida el poder de fijación de precios histórico de Marlboro sobre el total de la categoría más allá del segmento premium.",
+    "El crecimiento del mercado ilícito de vapeadores desechables no autorizados por la FDA y su efecto, si lo hay, sobre la demanda de productos de nicotina legales y autorizados en Estados Unidos.",
+    "Confirmar directamente contra el Form 10-K del año fiscal 2025 de Altria el porcentaje exacto y actualizado de su participación de inversión en Anheuser-Busch InBev, dado que esta investigación solo pudo verificar la cifra de aproximadamente 8% a través de cobertura de prensa relacionada con la venta parcial de 2024 y comentario posterior de 2026, no directamente contra la nota de inversiones del 10-K más reciente."
+  ]
+}

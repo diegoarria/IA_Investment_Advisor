@@ -1,0 +1,111 @@
+{
+  "ticker": "MGM",
+  "competitors": [
+    {
+      "segment": "Resorts integrados en el Las Vegas Strip",
+      "rivals": ["Caesars Entertainment", "Wynn Resorts", "Las Vegas Sands (histórico en el Strip, ahora enfocada en Asia)", "The Venetian Las Vegas (bajo propiedad de Apollo/VICI Properties desde 2022)"],
+      "note": "Caesars Entertainment es el competidor más directo de MGM Resorts en el Las Vegas Strip, con un portafolio comparable de múltiples propiedades conectadas (Caesars Palace, Paris, Planet Hollywood, entre otras) y un programa de lealtad propio (Caesars Rewards). Wynn Resorts compite en el segmento de lujo de alto gasto por visitante. MGM Resorts opera aproximadamente 37,000 habitaciones y suites en el Strip, cerca de una cuarta parte del inventario total del mercado, lo que la posiciona como el mayor operador individual, aunque esta investigación no verificó una cifra de participación de mercado exacta y consistente entre fuentes frente a Caesars o Wynn para 2025-2026.",
+      "note_en": "Caesars Entertainment is MGM Resorts' most direct competitor on the Las Vegas Strip, with a comparable portfolio of multiple connected properties (Caesars Palace, Paris, Planet Hollywood, among others) and its own loyalty program (Caesars Rewards). Wynn Resorts competes in the high-spend luxury segment. MGM Resorts operates roughly 37,000 rooms and suites on the Strip, nearly a quarter of total market inventory, positioning it as the largest single operator, though this investigation did not verify a precise, cross-source-consistent market-share figure versus Caesars or Wynn for 2025-2026.",
+      "source_name": "Review-Journal, cobertura de inventario de habitaciones del Las Vegas Strip (mayo de 2024); cobertura general de prensa especializada en juego sobre la estructura competitiva del Strip",
+      "confidence": "media"
+    },
+    {
+      "segment": "Casinos de Macau",
+      "rivals": ["Sands China (Las Vegas Sands)", "Wynn Macau", "Galaxy Entertainment", "SJM Holdings", "Melco Resorts"],
+      "note": "MGM China compite con otros cinco concesionarios de juego en Macau bajo concesiones de diez años otorgadas por el gobierno de la Región Administrativa Especial de Macau en diciembre de 2022, vigentes del 1 de enero de 2023 al 31 de diciembre de 2032. MGM China reportó ingresos netos de 4,462 millones de dólares en el año fiscal 2025 (+11% frente a 2024); esta investigación no verificó una cifra de participación de mercado exacta de MGM China frente a sus cinco competidores en el mercado de Macau para 2025-2026.",
+      "note_en": "MGM China competes with five other gaming concessionaires in Macau under ten-year concessions granted by the Macau Special Administrative Region government in December 2022, running from January 1, 2023 to December 31, 2032. MGM China reported net revenues of $4,462 million in fiscal 2025 (+11% versus 2024); this investigation did not verify a precise market-share figure for MGM China versus its five Macau competitors for 2025-2026.",
+      "source_name": "ASGAM / AGBrief, cobertura de las concesiones de juego de Macau otorgadas en diciembre de 2022; MGM Resorts International - comunicado de resultados del cuarto trimestre y año completo 2025, Exhibit 99.1 de un Form 8-K ante la SEC: https://www.sec.gov/Archives/edgar/data/789570/000078957026000013/mgmexhibit991q42025er.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Apuestas deportivas y casino en línea (iGaming) en Estados Unidos",
+      "rivals": ["DraftKings", "FanDuel (propiedad de Flutter Entertainment)", "Caesars Sportsbook", "Fanatics Sportsbook"],
+      "note": "BetMGM, la empresa conjunta al 50% entre MGM Resorts y Entain plc, compite en el mercado estadounidense de apuestas deportivas en línea y casino en línea (iGaming) contra DraftKings y FanDuel, generalmente considerados los dos líderes del mercado por participación. En 2025, DraftKings intentó adquirir Entain, lo que habría afectado directamente la estructura de propiedad de BetMGM; MGM Resorts señaló públicamente que buscaría mayor control de BetMGM si esa operación se concretaba. Esta investigación no verificó cifras actualizadas y consistentes entre fuentes de participación de mercado de BetMGM frente a DraftKings y FanDuel para 2025-2026.",
+      "note_en": "BetMGM, the 50% joint venture between MGM Resorts and Entain plc, competes in the U.S. online sports-betting and online-casino (iGaming) market against DraftKings and FanDuel, generally considered the market's two share leaders. In 2025, DraftKings attempted to acquire Entain, which would have directly affected BetMGM's ownership structure; MGM Resorts publicly signaled it would seek greater control of BetMGM if that deal went through. This investigation did not verify updated, cross-source-consistent BetMGM market-share figures versus DraftKings and FanDuel for 2025-2026.",
+      "source_name": "Front Office Sports, 'MGM Seeks Full Control of BetMGM' (2026); Gambling Insider, 'MGM Resorts intends to gain full control of BetMGM'",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos consolidados y divergencia por segmento en el año fiscal 2025",
+        "finding": "MGM Resorts reportó ingresos netos consolidados de 17,538 millones de dólares en el año fiscal 2025 (+2% frente a 17,241 millones de dólares en 2024), con un desempeño divergente por segmento: Las Vegas Strip Resorts cayó 4% a 8,442 millones de dólares, Regional Operations creció 1% a 3,772 millones de dólares, MGM China creció 11% a 4,462 millones de dólares, y MGM Digital (excluyendo BetMGM) creció 19% a 654 millones de dólares. La utilidad neta total atribuible a MGM Resorts cayó de 747 millones de dólares en 2024 a 206 millones de dólares en 2025 pese al crecimiento de ingresos.",
+        "finding_en": "MGM Resorts reported consolidated net revenues of $17,538 million in fiscal 2025 (+2% versus $17,241 million in 2024), with divergent segment performance: Las Vegas Strip Resorts fell 4% to $8,442 million, Regional Operations grew 1% to $3,772 million, MGM China grew 11% to $4,462 million, and MGM Digital (excluding BetMGM) grew 19% to $654 million. Total net income attributable to MGM Resorts fell from $747 million in 2024 to $206 million in 2025 despite revenue growth.",
+        "figure_note": "Ingresos consolidados de 17,538 millones de dólares (+2%); Las Vegas Strip Resorts -4%; Regional Operations +1%; MGM China +11%; MGM Digital +19%; utilidad neta atribuible de 206 millones de dólares frente a 747 millones de dólares en 2024.",
+        "source_document_date": "2026-02-05",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "BetMGM: retorno a utilidad operativa de la participación de MGM Resorts en el cuarto trimestre de 2025",
+        "finding": "La participación de MGM Resorts en la utilidad operativa de BetMGM (reportada como ingreso o pérdida de afiliadas no consolidadas) fue de 29.3 millones de dólares en el cuarto trimestre de 2025, frente a una pérdida de 42.3 millones de dólares en el mismo trimestre de 2024, lo que representa una mejora interanual relevante. Además, BetMGM North America Venture distribuyó 135 millones de dólares a MGM Resorts durante el cuarto trimestre de 2025, equivalente a más del 20% de la inversión de efectivo acumulada de MGM Resorts en la venture, con distribuciones futuras esperadas según el propio comunicado de resultados.",
+        "finding_en": "MGM Resorts' share of BetMGM's operating income (reported as unconsolidated-affiliate income or loss) was $29.3 million in the fourth quarter of 2025, versus a $42.3 million loss in the same 2024 quarter, representing a meaningful year-over-year improvement. Additionally, BetMGM North America Venture distributed $135 million to MGM Resorts during the fourth quarter of 2025, equal to more than 20% of MGM Resorts' cumulative cash investment in the venture, with future distributions expected per the earnings release itself.",
+        "figure_note": "Participación en utilidad operativa de BetMGM: 29.3 millones de dólares (Q4 2025) frente a -42.3 millones de dólares (Q4 2024); distribución de efectivo de 135 millones de dólares a MGM Resorts en el cuarto trimestre de 2025.",
+        "source_document_date": "2026-02-05",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Caesars Entertainment",
+      "evidence": "Caesars Entertainment es considerado el competidor más directo de MGM Resorts en el Las Vegas Strip, con un portafolio comparable de múltiples propiedades conectadas y un programa de lealtad propio (Caesars Rewards) que compite directamente con MGM Rewards por la misma base de visitantes frecuentes. Esta investigación no obtuvo una comparación financiera directa y actualizada entre los ingresos del segmento Las Vegas de Caesars frente a Las Vegas Strip Resorts de MGM Resorts para el año fiscal 2025.",
+      "caveat": "No se verificó en esta investigación una cifra de ingresos o EBITDAR del segmento de Las Vegas de Caesars Entertainment para el año fiscal 2025 que permita una comparación cuantitativa directa con el segmento equivalente de MGM Resorts.",
+      "source_name": "Cobertura general de prensa especializada en juego sobre la estructura competitiva del Las Vegas Strip (no se identificó una fuente primaria específica y verificada en esta investigación para esta comparación)",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Entain plc (socio en BetMGM)",
+      "evidence": "Entain plc, la contraparte británica de MGM Resorts en la empresa conjunta BetMGM, reportó en su propia actualización de negocio para el año fiscal 2025 que BetMGM alcanzó ingresos netos de 2,800 millones de dólares, un crecimiento de 33% interanual, descrito por Entain como una 'inflexión de EBITDA' tras años de pérdidas operativas en la venture. Esto corrobora, desde la perspectiva del socio minoritario de la estructura 50/50, la mejora de rentabilidad de BetMGM reportada también por MGM Resorts en su comunicado de resultados del cuarto trimestre de 2025.",
+      "caveat": "La cifra de 2,800 millones de dólares en ingresos netos de BetMGM para 2025 proviene de la actualización de negocio de Entain plc (el socio de la venture), no de un desglose directo y equivalente en los estados financieros de MGM Resorts, que no reporta a BetMGM como un segmento propio sino como participación en afiliadas no consolidadas; esta investigación no reconcilió ambas cifras entre sí de forma independiente.",
+      "source_name": "Entain plc, actualización de negocio de BetMGM para el año fiscal 2025 (publicada en entaingroup.com, 2026): https://www.entaingroup.com/news-insights/latest-news/2026/2025-betmgm-fy-update/",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El avance de la expansión del juego online (apuestas deportivas e iGaming) en un número creciente de estados de Estados Unidos, con BetMGM compitiendo contra DraftKings y FanDuel por participación de mercado, mientras MGM Resorts busca mayor control sobre esa venture tras el intento fallido de DraftKings de adquirir a Entain plc en 2025.",
+      "what_it_means": "El negocio tradicional de casinos físicos enfrenta una migración estructural de una porción del gasto en juego hacia plataformas digitales, lo que obliga a los operadores tradicionales como MGM Resorts a competir también en el espacio digital, frecuentemente a través de empresas conjuntas con socios tecnológicos o de apuestas en lugar de construir esa capacidad internamente desde cero.",
+      "what_it_means_en": "The traditional brick-and-mortar casino business faces a structural migration of a portion of gaming spend toward digital platforms, forcing traditional operators like MGM Resorts to also compete in the digital space, frequently through joint ventures with technology or betting partners rather than building that capability internally from scratch.",
+      "effect_on_company": "MGM Resorts reportó una mejora relevante en la rentabilidad de su participación en BetMGM en el cuarto trimestre de 2025 (29.3 millones de dólares de utilidad operativa frente a una pérdida de 42.3 millones de dólares en el mismo trimestre de 2024) y recibió distribuciones de efectivo de 135 millones de dólares de la venture en ese trimestre; sin embargo, la estructura de propiedad 50/50 con Entain plc sigue vigente al cierre de esta investigación, limitando la captura exclusiva de ese valor por parte de MGM Resorts.",
+      "effect_on_company_en": "MGM Resorts reported a meaningful improvement in the profitability of its BetMGM stake in the fourth quarter of 2025 ($29.3 million operating income versus a $42.3 million loss in the same 2024 quarter) and received $135 million in cash distributions from the venture that quarter; however, the 50/50 ownership structure with Entain plc remains in place as of this research, limiting MGM Resorts' exclusive capture of that value.",
+      "is_prediction": false,
+      "source_name": "MGM Resorts International - comunicado de resultados del cuarto trimestre y año completo 2025, Exhibit 99.1 de un Form 8-K ante la SEC: https://www.sec.gov/Archives/edgar/data/789570/000078957026000013/mgmexhibit991q42025er.htm; Front Office Sports, 'MGM Seeks Full Control of BetMGM'",
+      "confidence": "alta"
+    },
+    {
+      "change": "El avance de proyectos de resorts integrados fuera de Estados Unidos, particularmente la primera licencia de resort integrado otorgada en Japón (abril de 2023, a la empresa conjunta MGM-Orix para el proyecto de Osaka), con apertura ahora proyectada para finales de 2030 según reportes recientes, frente a estimaciones previas de la segunda mitad de la década de 2020.",
+      "what_it_means": "La legalización e implementación de resorts integrados en nuevos mercados asiáticos representa una vía de crecimiento de largo plazo para operadores globales de casino como MGM Resorts, pero conlleva riesgos regulatorios, de ejecución y de financiamiento específicos de cada nuevo mercado, además de plazos de desarrollo de varios años antes de generar ingresos.",
+      "what_it_means_en": "The legalization and rollout of integrated resorts in new Asian markets represents a long-term growth avenue for global casino operators like MGM Resorts, but it carries market-specific regulatory, execution, and financing risks, along with multi-year development timelines before generating revenue.",
+      "effect_on_company": "MGM Resorts, a través de su empresa conjunta con Orix, mantiene la única licencia de resort integrado otorgada hasta la fecha en Japón, lo que le da una posición de primer entrante en ese mercado si el proyecto se concreta según lo planeado; sin embargo, el retraso de la fecha de apertura proyectada (de la segunda mitad de la década de 2020 a finales de 2030) y las estimaciones de costo no reconciliadas entre fuentes (entre 8,100 y 9,390 millones de dólares) introducen incertidumbre sobre el retorno y el calendario final de esta inversión.",
+      "effect_on_company_en": "MGM Resorts, through its joint venture with Orix, holds the only integrated-resort license granted to date in Japan, giving it a first-mover position in that market if the project proceeds as planned; however, the delayed projected opening date (from the second half of the 2020s to late 2030) and cost estimates not reconciled across sources (between $8.1 billion and $9.39 billion) introduce uncertainty about the return and final timeline of this investment.",
+      "is_prediction": true,
+      "source_name": "Casino.org, 'MGM Resorts Wins First Casino License in Japan With $8.1B Osaka Bay Resort' y 'MGM CEO Touts Visually Stunning Casino at $9B Osaka Resort'; cobertura relacionada de Inside Asian Gaming y Yogonet (2023-2026)",
+      "confidence": "media"
+    },
+    {
+      "change": "El aumento de la tarifa mensual de licencia de marca entre MGM China y su matriz MGM Resorts, de 1.75% a 3.5% de los ingresos netos consolidados ajustados mensuales de MGM China, efectivo desde el 1 de enero de 2026, con un tope anual de 157 millones de dólares fijado para 2027 y acompañado de un dividendo especial de aproximadamente 349-350 millones de dólares declarado por MGM China a sus propios accionistas.",
+      "what_it_means": "El sector de juego en Macau enfrenta costos contractuales crecientes vinculados a acuerdos de licencia de marca entre subsidiarias locales y sus matrices globales, lo que puede comprimir márgenes en las subsidiarias locales mientras genera ingresos adicionales para la matriz, en este caso MGM Resorts.",
+      "what_it_means_en": "Macau's gaming sector faces rising contractual costs tied to brand-licensing agreements between local subsidiaries and their global parents, which can compress margins at local subsidiaries while generating additional revenue for the parent — in this case, MGM Resorts.",
+      "effect_on_company": "Los pagos por la tarifa de licencia de marca de MGM China a MGM Resorts subieron de 78.1 millones de dólares en 2025 a 122.8 millones de dólares en los primeros nueve meses de 2026, lo que representa un ingreso adicional para MGM Resorts como matriz, aunque un costo creciente para MGM China como subsidiaria; el dividendo especial de MGM China (de aproximadamente 349-350 millones de dólares a todos sus accionistas, de los cuales MGM Resorts posee aproximadamente 56%) le daría a MGM Resorts un ingreso adicional de aproximadamente 200 millones de dólares.",
+      "effect_on_company_en": "MGM China's brand-license-fee payments to MGM Resorts rose from $78.1 million in 2025 to $122.8 million in the first nine months of 2026, representing additional revenue for MGM Resorts as parent, though a rising cost for MGM China as subsidiary; MGM China's special dividend (approximately $349-350 million to all its shareholders, of which MGM Resorts owns roughly 56%) would give MGM Resorts additional income of roughly $200 million.",
+      "is_prediction": false,
+      "source_name": "Inside Asian Gaming (ASGAM), 'MGM China agrees lower annual cap on 2027 license fee payment to parent MGM Resorts, issues US$349 million special dividend' (noviembre de 2026): https://asgam.com/2026/11/25/mgm-china-agrees-lower-annual-cap-on-2027-license-fee-payment-to-parent-mgm-resorts-issues-us349-million-special-dividend/",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El desenlace final del intento de MGM Resorts de obtener mayor control sobre BetMGM tras la oferta fallida de DraftKings por Entain plc en 2025, confirmado como aún 50/50 al 5 de febrero de 2026.",
+    "El avance de construcción, costo final y fecha de apertura del proyecto de resort integrado en Osaka, Japón (proyectada para finales de 2030 según reportes recientes, con estimaciones de costo no reconciliadas entre 8,100 y 9,390 millones de dólares).",
+    "La evolución de la tarifa de licencia de marca entre MGM China y MGM Resorts (tope de 157 millones de dólares fijado para 2027) y su efecto en los márgenes de MGM China frente al ingreso adicional que genera para MGM Resorts como matriz.",
+    "Si la divergencia de desempeño entre segmentos observada en 2025 (Las Vegas Strip Resorts a la baja, MGM China y MGM Digital al alza) continúa en 2026-2027, y si la recuperación de rentabilidad de BetMGM observada en el cuarto trimestre de 2025 se sostiene en trimestres futuros."
+  ],
+  "watch_en": [
+    "The final outcome of MGM Resorts' push for greater control over BetMGM following DraftKings' failed bid for Entain plc in 2025, confirmed as still 50/50 as of February 5, 2026.",
+    "Construction progress, final cost, and opening date of the Osaka, Japan integrated-resort project (projected for late 2030 per recent reporting, with cost estimates not reconciled between $8.1 billion and $9.39 billion).",
+    "The evolution of the brand-license fee between MGM China and MGM Resorts (a $157 million cap set for 2027) and its effect on MGM China's margins versus the additional revenue it generates for parent MGM Resorts.",
+    "Whether the 2025 segment-performance divergence (Las Vegas Strip Resorts down, MGM China and MGM Digital up) continues into 2026-2027, and whether the BetMGM profitability recovery seen in the fourth quarter of 2025 holds in future quarters."
+  ]
+}

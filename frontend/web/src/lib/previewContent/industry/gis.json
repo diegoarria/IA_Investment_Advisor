@@ -1,0 +1,110 @@
+{
+  "ticker": "GIS",
+  "competitors": [
+    {
+      "segment": "Cereales y alimentos para el desayuno",
+      "rivals": ["Kellanova", "WK Kellogg Co", "Post Holdings"],
+      "note": "General Mills compite en cereales listos para comer a través de marcas como Cheerios y en el mercado internacional a través de Cereal Partners Worldwide (CPW), su empresa conjunta con Nestlé. Kellanova (la ex-Kellogg Company tras su escisión de WK Kellogg Co) y Post Holdings son los competidores directos más relevantes en Estados Unidos. En el año fiscal 2026, el propio comunicado de resultados de General Mills reportó una pérdida no monetaria por deterioro de plusvalía en CPW relacionada con el mercado australiano, además de pérdidas por la venta de ciertos activos de esa empresa conjunta, lo que sugiere presión competitiva o de demanda en algunos mercados internacionales de cereal.",
+      "source_name": "General Mills, Inc. - Comunicado de resultados del cuarto trimestre y año completo del año fiscal 2026, 1 de julio de 2026 (resumen de empresas conjuntas): https://s29.q4cdn.com/993087495/files/doc_financials/2026/q4/GMI-F26-Q4-Press-Release-For-Website-1.pdf",
+      "confidence": "media"
+    },
+    {
+      "segment": "Alimentos y snacks para mascotas",
+      "rivals": ["Mars Petcare", "Nestlé Purina PetCare", "Hill's Pet Nutrition (Colgate-Palmolive)", "The J.M. Smucker Company (Milk-Bone, 9Lives)"],
+      "note": "General Mills compite en alimentos y snacks para mascotas a través de Blue Buffalo y las marcas adquiridas de Whitebridge Pet Brands (Tiki Pets, Cloud Star) en 2025, frente a competidores considerablemente más grandes y establecidos en la categoría como Mars Petcare y Nestlé Purina PetCare. El propio evento de deterioro de plusvalía de 1,500 millones de dólares que General Mills registró en su unidad reportable North America Pet en el cuarto trimestre del año fiscal 2026, junto con una caída de 3% en las ventas netas orgánicas del segmento en el año, sugiere que la compañía ha enfrentado más dificultad competitiva o de demanda de la anticipada al momento de sus adquisiciones recientes en esta categoría.",
+      "source_name": "General Mills, Inc. - Comunicado de resultados del cuarto trimestre y año completo del año fiscal 2026, 1 de julio de 2026, Nota 3 de los estados financieros: https://s29.q4cdn.com/993087495/files/doc_financials/2026/q4/GMI-F26-Q4-Press-Release-For-Website-1.pdf",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Productos de marca propia (private label)",
+      "rivals": ["Marcas propias de minoristas (private label)"],
+      "note": "El propio Form 10-K del año fiscal 2026 de General Mills identifica a los fabricantes de productos de marca propia como competidores relevantes que compiten ofreciendo precios más bajos que las marcas establecidas, en un contexto de consumidor financieramente presionado que, según el comunicado de resultados de la compañía, compró una mayor proporción de productos en promoción durante el año fiscal 2026.",
+      "source_name": "General Mills, Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0000040704), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/0000040704/000162828026046466/gis-20260531.htm",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Alimentos empaquetados diversificados (snacks, horneados, comida mexicana)",
+      "rivals": ["Mondelez International", "Conagra Brands", "The Kraft Heinz Company"],
+      "note": "Fuera de cereales y mascotas, General Mills compite en categorías como snacks (Nature Valley), productos horneados (Pillsbury, Betty Crocker) y comida mexicana empaquetada (Old El Paso) contra otras grandes compañías de alimentos empaquetados de consumo diversificadas como Mondelez, Conagra y Kraft Heinz. No se verificó en esta investigación una cifra de participación de mercado específica y consistente entre fuentes para ninguna de estas categorías.",
+      "source_name": "General Mills, Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0000040704): https://www.sec.gov/Archives/edgar/data/0000040704/000162828026046466/gis-20260531.htm",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Caída de ventas netas totales y orgánicas en el año fiscal 2026, con una desaceleración del consumo",
+        "finding": "General Mills reportó ventas netas totales de 18,424.6 millones de dólares en el año fiscal 2026, una caída de 5% frente a 19,486.6 millones de dólares en el año fiscal 2025, que incluyó un lastre de 6 puntos por el efecto neto de desinversiones (principalmente los negocios de yogurt) y un beneficio de 2 puntos por la 53ª semana del año fiscal. Las ventas netas orgánicas cayeron 2%, atribuidas por la propia compañía a un sentimiento de consumidor más débil y a una volatilidad significativa que impulsó una mayor proporción de compras en promoción, lo que indica una desaceleración más amplia en el consumo de alimentos empaquetados en Estados Unidos, no exclusiva de General Mills.",
+        "figure_note": "Ventas netas totales de 18,424.6 millones de dólares (-5%) y ventas netas orgánicas -2% en el año fiscal 2026.",
+        "source_document_date": "2026-07-01",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Colapso de la utilidad operativa reportada por cargos de deterioro, no por deterioro operativo subyacente",
+        "finding": "La utilidad operativa reportada de General Mills cayó 73% a 885.8 millones de dólares en el año fiscal 2026, pero esta caída se explica casi en su totalidad por 1,802.9 millones de dólares en cargos no monetarios de deterioro de plusvalía e intangibles de marca y una pérdida de valuación de 1,032 millones de dólares relacionada con la venta planeada del negocio de Brasil, parcialmente compensados por una ganancia de 1,049.4 millones de dólares en las desinversiones de yogurt. La utilidad operativa ajustada, que excluye estos efectos no recurrentes, fue de 2,811.5 millones de dólares, una caída más moderada de 16% en moneda constante, impulsada principalmente por menor utilidad bruta ajustada en dólares.",
+        "figure_note": "Utilidad operativa reportada de 885.8 millones de dólares (-73%) frente a utilidad operativa ajustada de 2,811.5 millones de dólares (-16% en moneda constante) en el año fiscal 2026.",
+        "source_document_date": "2026-07-01",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Mars Petcare / Nestlé Purina PetCare",
+      "evidence": "En la categoría de mascotas, General Mills ha crecido principalmente a través de adquisiciones (Blue Buffalo, y más recientemente Whitebridge Pet Brands por 1,400 millones de dólares en 2025) frente a competidores considerablemente más grandes y de trayectoria más larga en la categoría, como Mars Petcare y Nestlé Purina PetCare. El deterioro de plusvalía de 1,500 millones de dólares que General Mills registró en su unidad reportable North America Pet en el cuarto trimestre del año fiscal 2026, junto con una caída de 3% en las ventas netas orgánicas del segmento, es evidencia de que la compañía ha enfrentado más presión competitiva o de demanda de la anticipada al momento de sus adquisiciones.",
+      "caveat": "No se verificó en esta investigación una cifra de participación de mercado específica y consistente entre fuentes para General Mills frente a Mars Petcare o Nestlé Purina PetCare en alimentos o snacks para mascotas en Estados Unidos.",
+      "source_name": "General Mills, Inc. - Comunicado de resultados del cuarto trimestre y año completo del año fiscal 2026, 1 de julio de 2026, Nota 3 de los estados financieros: https://s29.q4cdn.com/993087495/files/doc_financials/2026/q4/GMI-F26-Q4-Press-Release-For-Website-1.pdf",
+      "confidence": "alta"
+    },
+    {
+      "rival": "Productos de marca propia (private label)",
+      "evidence": "El propio Form 10-K del año fiscal 2026 de General Mills reconoce a los productos de marca propia como un riesgo competitivo explícito, en un año en que las ventas netas orgánicas del segmento North America Retail (el mayor de la compañía) cayeron 3%, atribuido en parte a un consumidor financieramente presionado que compró una mayor proporción de productos en promoción. El segmento sí mantuvo o ganó participación en libras en 65% de sus diez categorías prioritarias en Estados Unidos durante el año fiscal 2026, lo que sugiere que la presión de marca propia no ha sido uniforme en todas las categorías.",
+      "caveat": "No se verificó en esta investigación una cifra de participación de mercado agregada de productos de marca propia frente a las marcas de General Mills a nivel de toda la industria de alimentos empaquetados de consumo en Estados Unidos.",
+      "source_name": "General Mills, Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0000040704); comunicado de resultados del cuarto trimestre y año completo del año fiscal 2026, 1 de julio de 2026",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Un cambio hacia un comportamiento de consumo más sensible al precio en Estados Unidos, con una mayor proporción de compras de alimentos empaquetados realizadas en promoción, que General Mills atribuye explícitamente a un consumidor financieramente presionado y a volatilidad significativa en el entorno macroeconómico durante el año fiscal 2026.",
+      "what_it_means": "El sector de alimentos empaquetados de consumo en Estados Unidos enfrenta una desaceleración del crecimiento de categoría más amplia que la de una sola compañía, lo que presiona tanto el volumen como el mix de precios de los grandes fabricantes de marca frente a alternativas de menor precio.",
+      "effect_on_company": "General Mills reportó una caída de 2% en ventas netas orgánicas consolidadas en el año fiscal 2026 y espera que el crecimiento de categoría en el año fiscal 2027 sea consistente con las tendencias recientes y por debajo de su tasa de crecimiento histórica de largo plazo, según su propia guía.",
+      "is_prediction": false,
+      "source_name": "General Mills, Inc. - Comunicado de resultados del cuarto trimestre y año completo del año fiscal 2026, 1 de julio de 2026: https://s29.q4cdn.com/993087495/files/doc_financials/2026/q4/GMI-F26-Q4-Press-Release-For-Website-1.pdf",
+      "confidence": "alta"
+    },
+    {
+      "change": "Una ola de deterioros de plusvalía y activos intangibles de marca en el sector de alimentos empaquetados de consumo, vinculada por las propias compañías a un alza de tasas de descuento provocada por la caída de capitalizaciones de mercado y múltiplos de valuación más bajos en la industria.",
+      "what_it_means": "Cuando varias compañías del sector cotizan a múltiplos de valuación más bajos de forma simultánea, las pruebas de deterioro de plusvalía (que usan esas valuaciones de mercado como referencia) pueden disparar cargos contables significativos incluso sin un deterioro proporcional en el desempeño operativo subyacente, lo que puede generar grandes pérdidas netas reportadas en un sector tradicionalmente considerado de bajo riesgo y alta estabilidad.",
+      "effect_on_company": "General Mills registró 1,802.9 millones de dólares en cargos de deterioro de plusvalía e intangibles de marca en el año fiscal 2026 -principalmente en su unidad reportable North America Pet-, atribuidos explícitamente por la compañía a 'un incremento en las tasas de descuento' derivado de 'una disminución sostenida en la capitalización de mercado y el precio de la acción... que refleja una mayor incertidumbre macroeconómica y menores múltiplos de mercado en nuestra industria'.",
+      "is_prediction": false,
+      "source_name": "General Mills, Inc. - Comunicado de resultados del cuarto trimestre y año completo del año fiscal 2026, 1 de julio de 2026, Nota 3 de los estados financieros: https://s29.q4cdn.com/993087495/files/doc_financials/2026/q4/GMI-F26-Q4-Press-Release-For-Website-1.pdf",
+      "confidence": "alta"
+    },
+    {
+      "change": "Reconfiguración continua de portafolios entre las grandes compañías de alimentos empaquetados de consumo, saliendo de categorías o geografías de menor crecimiento (yogurt, ciertos mercados de Latinoamérica) para enfocar el capital en categorías consideradas de mayor crecimiento, como mascotas y snacks.",
+      "what_it_means": "El sector de alimentos empaquetados de consumo en Estados Unidos atraviesa una fase de reasignación activa de portafolio -ventas y adquisiciones de marcas y negocios enteros- en lugar de crecimiento orgánico amplio, lo que concentra el capital de las compañías en menos categorías pero potencialmente más competidas.",
+      "effect_on_company": "General Mills vendió sus negocios de yogurt de Estados Unidos y Canadá en los años fiscales 2026 y 2025, respectivamente, y firmó en el cuarto trimestre del año fiscal 2026 un acuerdo definitivo para vender su negocio en Brasil, mientras había adquirido Whitebridge Pet Brands por 1,400 millones de dólares en el año fiscal 2025 para reforzar su presencia en mascotas.",
+      "is_prediction": false,
+      "source_name": "General Mills, Inc. - Comunicado de resultados del cuarto trimestre y año completo del año fiscal 2026, 1 de julio de 2026, Notas 2 y 3 de los estados financieros: https://s29.q4cdn.com/993087495/files/doc_financials/2026/q4/GMI-F26-Q4-Press-Release-For-Website-1.pdf",
+      "confidence": "alta"
+    },
+    {
+      "change": "Posible presión regulatoria y de costos derivada de aranceles comerciales impuestos o amenazados por Estados Unidos y sus socios comerciales, identificada como factor de riesgo por General Mills para sus resultados futuros.",
+      "what_it_means": "Las compañías de alimentos empaquetados con operaciones internacionales (General Mills generó aproximadamente 20% de sus ventas netas del año fiscal 2026 fuera de Estados Unidos) enfrentan un riesgo de costos de insumos más altos y de interrupciones de cadena de suministro si la política arancelaria se endurece, lo que podría trasladarse a precios al consumidor más altos y presionar la demanda.",
+      "effect_on_company": "General Mills identifica explícitamente los aranceles impuestos y amenazados como un factor que podría afectar sus predicciones de ventas netas, utilidades y ahorros de costos futuros, según las declaraciones prospectivas de su comunicado de resultados del cuarto trimestre y año completo del año fiscal 2026; esta investigación no cuantificó un efecto específico en dólares atribuible a aranceles en los resultados ya reportados del año fiscal 2026.",
+      "is_prediction": true,
+      "source_name": "General Mills, Inc. - Comunicado de resultados del cuarto trimestre y año completo del año fiscal 2026, 1 de julio de 2026 (declaraciones prospectivas); Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0000040704): https://www.sec.gov/Archives/edgar/data/0000040704/000162828026046466/gis-20260531.htm",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si otras grandes compañías de alimentos empaquetados de consumo (Kellanova, Conagra, Kraft Heinz, Mondelez) reportan deterioros de plusvalía comparables en los próximos trimestres, lo que confirmaría o refutaría la hipótesis de una compresión de múltiplos a nivel sectorial más que un problema específico de General Mills.",
+      "La evolución del gasto del consumidor estadounidense en alimentos empaquetados y la proporción de compras realizadas en promoción, frente a la guía de General Mills para el año fiscal 2027 (ventas netas orgánicas entre -1.5% y +0.5%).",
+    "El desempeño competitivo de Blue Buffalo y las marcas de Whitebridge Pet Brands frente a Mars Petcare y Nestlé Purina PetCare en los próximos trimestres, tras el reconocimiento de deterioro de plusvalía en la unidad de mascotas de General Mills.",
+    "Cualquier reporte de datos de participación de mercado sindicados (Circana, NielsenIQ) que cuantifique de forma independiente la presión de productos de marca propia sobre las categorías de General Mills.",
+    "El cierre efectivo de la venta del negocio de Brasil a 3corações y si General Mills anuncia desinversiones adicionales de mercados o categorías de menor crecimiento bajo el liderazgo de la futura CEO, Dana McNabb."
+  ]
+}

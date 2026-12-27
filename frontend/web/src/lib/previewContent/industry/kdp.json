@@ -1,0 +1,94 @@
+{
+  "ticker": "KDP",
+  "competitors": [
+    {
+      "segment": "Bebidas de refresco (sodas, aguas saborizadas, bebidas no alcohólicas) en Estados Unidos",
+      "rivals": ["The Coca-Cola Company", "PepsiCo"],
+      "note": "The Coca-Cola Company y PepsiCo son considerablemente más grandes que KDP a nivel global en bebidas de refresco, con redes de distribución y portafolios de marca mucho más amplios fuera de Estados Unidos. Dr Pepper es ampliamente descrita en cobertura de la industria como la tercera marca de refresco más vendida en Estados Unidos, detrás de Coca-Cola y Pepsi. Una estimación de terceros (IBISWorld) sitúa la participación de KDP en aproximadamente 21.7% de los ingresos de la industria de producción de refrescos en Estados Unidos; esta investigación no verificó una cifra de participación de mercado equivalente y directamente comparable para Coca-Cola o PepsiCo en la misma industria y periodo.",
+      "source_name": "IBISWorld, perfil de mercado de Keurig Dr Pepper Inc. (consultado diciembre de 2026): https://www.ibisworld.com/us/company/keurig-dr-pepper-inc/429027",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Café (tostado y molido, cápsulas de un solo uso) a nivel global",
+      "rivals": ["Nestlé", "Starbucks (negocio minorista y de consumo en el hogar)", "Lavazza"],
+      "note": "Tras el cierre de la adquisición de JDE Peet's el 1 de abril de 2026, KDP se convirtió en un competidor de escala global comparable a Nestlé (ampliamente reconocida como la mayor compañía de café del mundo por ingresos antes de esa consolidación) en el negocio de café tostado y molido y cápsulas, particularmente en mercados europeos donde JDE Peet's tenía presencia histórica fuerte (marcas Jacobs, L'OR, Douwe Egberts, Senseo). KDP y Nestlé USA además mantienen una relación de licenciamiento conjunta para fabricar y distribuir cápsulas K-Cup de la marca Starbucks en Estados Unidos y Canadá, lo que hace de Nestlé simultáneamente un socio de licenciamiento y un competidor de KDP en distintos segmentos del negocio de café.",
+      "source_name": "Licensing International, 'Keurig Dr Pepper and Nestlé USA Extend Strategic Partnership' (consultado diciembre de 2026): https://licensinginternational.org/news/keurig-dr-pepper-and-nestle-usa-extend-strategic-partnership/",
+      "confidence": "media"
+    },
+    {
+      "segment": "Sistemas de café de un solo uso (brewers y cápsulas compatibles) en Estados Unidos y Canadá",
+      "rivals": ["Fabricantes de cápsulas genéricas compatibles con K-Cup", "Nespresso (Nestlé)"],
+      "note": "KDP describe al sistema Keurig como el sistema de preparación de café de un solo uso líder en Estados Unidos y Canadá. Sin embargo, desde la expiración de la patente original del K-Cup en septiembre de 2012, fabricantes de cápsulas genéricas compatibles han entrado al mercado, lo que KDP ha intentado contrarrestar mediante el diseño de cafeteras de segunda generación (Keurig 2.0) orientadas a aceptar preferentemente cápsulas licenciadas; esta estrategia es objeto de litigio antimonopolio activo (ver sección de riesgos de la ficha principal). Una demanda de un minorista (Bed Bath & Beyond) alegó una participación de mercado de Keurig de hasta 80% en ventas de cápsulas de café, cifra que proviene de una alegación de la parte demandante, no de una medición de mercado independiente verificada en esta investigación.",
+      "source_name": "Semafor, 'Our favorite monopolists: How Keurig kept its grip on coffee pods' (17 de diciembre de 2025): https://www.semafor.com/article/12/17/2025/our-favorite-monopolists-how-keurig-kept-its-grip-on-coffee-pods",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Ingresos netos de KDP, año fiscal 2025 completo (previo a la consolidación de JDE Peet's)",
+        "finding": "KDP reportó ingresos netos de 16,604 millones de dólares en el año fiscal 2025 completo (+8.2% frente a 2024, +8.6% a tipo de cambio constante), con el segmento U.S. Refreshment Beverages aportando 10,400 millones de dólares (+11.9%) y U.S. Coffee aportando 4,000 millones de dólares (+0.6%). La utilidad operativa GAAP subió 38.0% a 3,600 millones de dólares y la utilidad operativa ajustada subió 4.9% a 4,200 millones de dólares (25.0% de los ingresos).",
+        "figure_note": "Ingresos netos de 16,604 millones de dólares (+8.2%); U.S. Refreshment Beverages de 10,400 millones de dólares (+11.9%); U.S. Coffee de 4,000 millones de dólares (+0.6%).",
+        "source_document_date": "2026-02-24",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Ingresos netos de KDP, tercer trimestre de 2026 (con JDE Peet's ya consolidada)",
+        "finding": "Tras el cierre de la adquisición de JDE Peet's el 1 de abril de 2026, KDP reportó ingresos netos de 7,340 millones de dólares en el tercer trimestre de 2026 (+70.6% interanual), de los cuales JDE Peet's aportó aproximadamente 2,600 millones de dólares; excluyendo JDE Peet's, los ingresos netos del negocio preexistente de KDP crecieron 8.6% en el mismo trimestre, con un crecimiento de volumen y mezcla de 6.5% y un efecto de precio neto favorable de 2.1%. El segmento U.S. Refreshment Beverages fue de aproximadamente 3,000 millones de dólares (+10.9%) y U.S. Coffee (negocio preexistente de KDP, sin JDE Peet's) fue de 1,018 millones de dólares (+2.7%). La compañía reafirmó su guía de ingresos netos de 25,900 a 26,400 millones de dólares para el año fiscal 2026 completo.",
+        "figure_note": "Ingresos netos consolidados de 7,340 millones de dólares (+70.6%); aportación de JDE Peet's de aproximadamente 2,600 millones de dólares; crecimiento del negocio preexistente de KDP excluyendo JDE Peet's de 8.6%.",
+        "source_document_date": "2026-11-03",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "The Coca-Cola Company / PepsiCo",
+      "evidence": "Coca-Cola y PepsiCo operan a una escala global considerablemente mayor que KDP en bebidas de refresco, con presencia internacional mucho más amplia; Dr Pepper es descrita en cobertura de la industria como la tercera marca de refresco más vendida en Estados Unidos. Esta investigación no verificó cifras de participación de mercado directamente comparables entre las tres compañías en 2025-2026 provenientes de una fuente de seguimiento de mercado independiente (Nielsen, Circana).",
+      "caveat": "La estimación de 21.7% de participación de KDP en la industria de producción de refrescos de Estados Unidos proviene de IBISWorld, un proveedor de datos de mercado de terceros, no de una divulgación directa de la compañía ni de una medición independiente verificada en esta investigación.",
+      "source_name": "IBISWorld, perfil de mercado de Keurig Dr Pepper Inc.: https://www.ibisworld.com/us/company/keurig-dr-pepper-inc/429027",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Nestlé",
+      "evidence": "Nestlé es ampliamente reconocida en cobertura de la industria del café como la mayor compañía de café del mundo por ingresos antes de la consolidación de JDE Peet's dentro de KDP; tras el cierre de esa adquisición el 1 de abril de 2026, KDP se convirtió en un competidor de escala global comparable a Nestlé en café, particularmente en Europa. Nestlé y KDP (vía Nestlé USA) también mantienen una relación de licenciamiento conjunta para cápsulas K-Cup de la marca Starbucks en Estados Unidos y Canadá, lo que convierte a Nestlé en socio y competidor simultáneamente según el segmento del negocio de café.",
+      "caveat": "Esta investigación no verificó una cifra de participación de mercado global de café directamente comparable entre KDP (post-JDE Peet's) y Nestlé para 2025-2026; la descripción de Nestlé como líder mundial de café proviene de cobertura general de la industria, no de una medición de mercado específica y reciente verificada en esta investigación.",
+      "source_name": "Licensing International, 'Keurig Dr Pepper and Nestlé USA Extend Strategic Partnership': https://licensinginternational.org/news/keurig-dr-pepper-and-nestle-usa-extend-strategic-partnership/",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "KDP cerró la adquisición de JDE Peet's N.V. el 1 de abril de 2026 por aproximadamente 18,000 millones de dólares, alcanzando el 100% de propiedad el 26 de octubre de 2026 tras completarse la adquisición forzosa (squeeze-out) de las acciones remanentes, y anunció planes de separar posteriormente a la compañía combinada en dos compañías públicas independientes ('Beverage Co.' de refrescos y 'Global Coffee Co.' de café) mediante un spin-off exento de impuestos dirigido a inicios de 2027.",
+      "what_it_means": "Esta es la reestructuración corporativa más grande en la historia de KDP desde la fusión de 2018 que creó la compañía, y revierte esa fusión original entre el negocio de café de un solo uso (Keurig) y el negocio de refrescos (Dr Pepper Snapple Group), al tiempo que crea una nueva compañía de café de escala global combinando los activos de KDP y de JDE Peet's.",
+      "effect_on_company": "KDP reportó ingresos netos de 7,340 millones de dólares en el tercer trimestre de 2026 (+70.6% interanual) tras la consolidación de JDE Peet's, y reafirmó su guía de ingresos netos de 25,900 a 26,400 millones de dólares para el año fiscal 2026 completo; la compañía también asumió un apalancamiento neto combinado proyectado de aproximadamente 4.5x (según la propia compañía) a un rango medio-alto de 5x (según S&P Global Ratings) para financiar la adquisición.",
+      "is_prediction": false,
+      "source_name": "Keurig Dr Pepper Inc. - Form 10-Q, primer y tercer trimestre de 2026 (SEC EDGAR, CIK 0001418135); Keurig Dr Pepper, 'Keurig Dr Pepper Announces Leadership Updates' (23 de junio de 2026)",
+      "confidence": "alta"
+    },
+    {
+      "change": "La separación planeada de KDP en dos compañías independientes está dirigida a inicios de 2027, pero aún no se ha completado al cierre de esta investigación (27 de diciembre de 2026); la compañía está en proceso de búsqueda de un CEO permanente para la futura 'Global Coffee Co.' tras la salida anunciada de Rafa Oliveira a fines de julio de 2026.",
+      "what_it_means": "Una separación de esta magnitud y complejidad, ejecutada en paralelo con la integración de una adquisición igualmente grande (JDE Peet's), conlleva riesgo de ejecución elevado: la compañía debe simultáneamente integrar dos organizaciones, preparar los estados financieros y la gobernanza independientes de dos futuras compañías públicas, y mantener la continuidad operativa del negocio combinado.",
+      "effect_on_company": "El liderazgo de KDP ha reafirmado públicamente el objetivo de separación de inicios de 2027, pero esta investigación no verificó si esa fecha objetivo se mantiene sin cambios ni identificó un nombramiento ya confirmado de CEO permanente para Global Coffee Co. al momento de esta investigación.",
+      "is_prediction": true,
+      "source_name": "Keurig Dr Pepper, 'Keurig Dr Pepper Announces Leadership Updates' (23 de junio de 2026)",
+      "confidence": "media"
+    },
+    {
+      "change": "Litigio antimonopolio activo sobre las prácticas de licenciamiento de cápsulas K-Cup del sistema Keurig, con una reclamación de monopolización que, según cobertura de prensa especializada de finales de 2025, fue autorizada a avanzar a juicio.",
+      "what_it_means": "El sector de café de un solo uso enfrenta escrutinio legal sobre prácticas de exclusividad entre fabricantes de brewers y de cápsulas, lo que podría derivar en cambios obligatorios en los acuerdos de licenciamiento de KDP con marcas de café de terceros si el caso resulta desfavorable para la compañía.",
+      "effect_on_company": "KDP no ha confirmado públicamente, hasta donde identificó esta investigación, un resultado final del litigio (veredicto, acuerdo o sanción); el caso permanece como un riesgo prospectivo reconocido por cobertura de prensa especializada, no como un hecho financiero ya materializado en los resultados reportados de la compañía.",
+      "is_prediction": true,
+      "source_name": "Semafor, 'Our favorite monopolists: How Keurig kept its grip on coffee pods' (17 de diciembre de 2025): https://www.semafor.com/article/12/17/2025/our-favorite-monopolists-how-keurig-kept-its-grip-on-coffee-pods",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El nombramiento de un CEO permanente para 'Global Coffee Co.' y cualquier confirmación o retraso de la fecha objetivo de separación de KDP en dos compañías independientes, dirigida a inicios de 2027.",
+    "El resultado del litigio antimonopolio sobre las prácticas de licenciamiento de K-Cup (fecha de juicio, veredicto o acuerdo) y cualquier cambio obligatorio resultante en el modelo de negocio del sistema Keurig.",
+    "La trayectoria de desapalancamiento de KDP frente a la proyección propia de la compañía (aproximadamente 4.5x al cierre de la adquisición de JDE Peet's) y la de S&P Global Ratings (rango medio-alto de 5x), y cualquier cambio en la calificación crediticia de la compañía por agencias calificadoras.",
+    "Cifras de participación de mercado actualizadas y provenientes de fuentes de seguimiento de mercado independientes (Nielsen, Circana) para KDP frente a Coca-Cola, PepsiCo y Nestlé en refrescos y café en Estados Unidos y Europa, dado que las cifras disponibles en esta investigación provienen de estimaciones de terceros (IBISWorld) de confianza baja."
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "ticker": "WYNN",
+  "competitors": [
+    {
+      "segment": "Resorts integrados de juego en Macau",
+      "rivals": ["Sands China", "Galaxy Entertainment", "MGM China", "Melco Resorts", "SJM Holdings"],
+      "note": "Macau tiene un número limitado de concesionarias de juego tras la relicitación de concesiones de 2022, y Wynn Macau, Limited (operadora de Wynn Macau y Wynn Palace) es una de las seis. Según un análisis de J.P. Morgan reportado por Asia Gaming Brief para el segundo trimestre de 2026, la participación de ingresos brutos de juego (GGR) en Macau fue: Sands China 24%, Galaxy Entertainment 21%, MGM 17%, Melco Resorts 15%, Wynn 14% (su mejor nivel en dos años) y SJM Holdings 10%; la participación de Wynn en EBITDA ajustado por hold subió a 16% en el mismo periodo.",
+      "source_name": "Asia Gaming Brief, 'J.P. Morgan says Wynn the standout market share performer in Macau in 2Q26 as Sands China slides' (26 de agosto de 2026): https://asgam.com/2026/08/26/j-p-morgan-says-wynn-the-standout-market-share-performer-in-macau-in-2q26-as-sands-china-slides/",
+      "confidence": "media"
+    },
+    {
+      "segment": "Resorts integrados de lujo en Las Vegas Strip",
+      "rivals": ["MGM Resorts International", "Caesars Entertainment"],
+      "note": "Wynn Resorts compite en Las Vegas principalmente contra MGM Resorts (operador de Bellagio, Aria, entre otros) y Caesars Entertainment en el segmento de resorts integrados de lujo del Strip. Las Vegas Sands, que anteriormente operaba The Venetian y The Palazzo en Las Vegas, salió de ese mercado tras vender sus activos de Las Vegas en 2021-2022 para enfocarse en Asia (Macau y Singapur). Cobertura de analistas (Texas Capital, citada en prensa especializada) ha señalado que Wynn ha ganado participación en Las Vegas gracias a su enfoque en el cliente de alto gasto, en un periodo en que rivales con mayor exposición al cliente sensible al precio han enfrentado mayor debilidad.",
+      "source_name": "Casino.org, 'Wynn UAE Casino, Las Vegas Could Spark Stock in 2026' (cobertura de comentario de analistas de Texas Capital): https://www.casino.org/news/wynn-uae-casino-las-vegas-could-spark-stock-in-2026/",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Resort integrado en Massachusetts (área de Boston)",
+      "rivals": ["Encore Boston Harbor no tiene un competidor de resort integrado de escala comparable dentro de Massachusetts"],
+      "note": "Encore Boston Harbor, operado por Wynn Resorts en Everett, Massachusetts, es el único resort integrado de escala comparable con licencia de casino de categoría 1 en el área metropolitana de Boston bajo el régimen de licenciamiento de juego de Massachusetts; esta investigación no verificó si existen planes de nuevas licencias de casino de escala similar en el estado que pudieran competir directamente con Encore Boston Harbor.",
+      "source_name": "No se verificó una fuente primaria específica sobre el panorama competitivo de Massachusetts en esta investigación; afirmación basada en conocimiento general del mercado de juego de Massachusetts, marcada con confianza baja",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Juego legal de nueva licencia en los Emiratos Árabes Unidos",
+      "rivals": ["Ningún operador de casino con licencia legal preexistente en los EAU"],
+      "note": "Wynn Al Marjan Island, en construcción en Ras Al Khaimah, está descrito por cobertura de prensa especializada (Skift, Khaleej Times) como el primer casino con licencia legal de los Emiratos Árabes Unidos, un mercado donde previamente no existía juego de casino con licencia. El propio CEO Craig Billings ha descrito la posición de la compañía en ese mercado como efectivamente una de 'monopolio' temprano, aunque esta investigación no verificó si el gobierno de Ras Al Khaimah u otro emirato planea otorgar licencias adicionales a otros operadores en el futuro, lo que podría introducir competencia directa antes o después de la apertura de Wynn Al Marjan Island (actualmente prevista para septiembre de 2027).",
+      "source_name": "Skift, 'Wynn's UAE Casino Is Delayed and Costlier — CEO Calls It a 'Monopoly' Worth the Spend' (5 de agosto de 2026): https://skift.com/2026/08/05/wynns-uae-casino-is-delayed-and-costlier-ceo-calls-it-a-monopoly-worth-the-spend/",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Ingresos operativos totales estables en el año fiscal 2025, con EBITDAR de propiedad ajustado en descenso",
+        "finding": "Wynn Resorts reportó ingresos operativos totales de aproximadamente 7,140 millones de dólares en el año fiscal 2025, prácticamente sin cambios frente a aproximadamente 7,130 millones de dólares en 2024 (+10.0 millones de dólares). Dentro de Macau, los ingresos de Wynn Palace subieron 89.7 millones de dólares y los de Wynn Macau bajaron 54.0 millones de dólares en el año (una variación neta positiva de aproximadamente 35.7 millones de dólares, cifra calculada en esta investigación y no reportada textualmente por la compañía); en Las Vegas, los ingresos subieron apenas 1.1 millones de dólares en el año completo. El EBITDAR de propiedad ajustado de toda la compañía cayó 140.8 millones de dólares frente a 2024, hasta aproximadamente 2,220 millones de dólares.",
+        "figure_note": "Ingresos operativos totales de aproximadamente 7,140 millones de dólares (+10.0 millones de dólares interanual); EBITDAR de propiedad ajustado de aproximadamente 2,220 millones de dólares (-140.8 millones de dólares interanual).",
+        "source_document_date": "2026-02-12",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Deterioro marcado de resultados en el tercer trimestre de 2026 pese a mejora acumulada en nueve meses",
+        "finding": "Wynn Resorts reportó una caída de utilidad neta atribuible de 88.3 millones de dólares en el tercer trimestre de 2025 a 17.3 millones de dólares en el tercer trimestre de 2026, con ingresos operativos de aproximadamente 1,690 millones de dólares (-144.7 millones de dólares interanual) y EBITDAR de propiedad ajustado de 464.2 millones de dólares frente a 570.1 millones de dólares en el mismo trimestre de 2025, atribuido por cobertura de prensa especializada a menor volumen de juego y a una tasa de hold desfavorable en Las Vegas. Pese a esto, la utilidad neta atribuible acumulada de los primeros nueve meses de 2026 (277.8 millones de dólares) fue superior a la del mismo periodo de 2025 (227.3 millones de dólares), impulsada por el crecimiento de Wynn Palace en Macau.",
+        "figure_note": "Utilidad neta atribuible del tercer trimestre de 17.3 millones de dólares (2026) frente a 88.3 millones de dólares (2025); utilidad neta atribuible acumulada de nueve meses de 277.8 millones de dólares (2026) frente a 227.3 millones de dólares (2025).",
+        "source_document_date": "2026-11-05",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Sands China",
+      "evidence": "Sands China mantiene la mayor participación de ingresos brutos de juego (GGR) en Macau, con 24% en el segundo trimestre de 2026 según el análisis de J.P. Morgan reportado por Asia Gaming Brief, aunque su participación en EBITDA ajustado por hold cayó a un nuevo mínimo de 27% (-220 puntos base), y The Venetian Macao (su propiedad insignia) continuó cediendo participación, hasta 7.6%.",
+      "caveat": "Estas cifras provienen del análisis de un solo banco de inversión reportado por un medio especializado en juego, no de una cifra oficial del regulador de Macau; no se verificó en esta investigación si Sands China ha respondido con cambios de estrategia comercial a esta cesión de participación.",
+      "source_name": "Asia Gaming Brief, 'J.P. Morgan says Wynn the standout market share performer in Macau in 2Q26 as Sands China slides' (26 de agosto de 2026): https://asgam.com/2026/08/26/j-p-morgan-says-wynn-the-standout-market-share-performer-in-macau-in-2q26-as-sands-china-slides/",
+      "confidence": "media"
+    },
+    {
+      "rival": "MGM Resorts International",
+      "evidence": "MGM Resorts mantuvo una participación de GGR en Macau de 17% en el segundo trimestre de 2026 (a través de MGM China), por delante de Wynn (14%), según el mismo análisis de J.P. Morgan. En Las Vegas, MGM Resorts opera un portafolio de propiedades (incluyendo Bellagio) que compite directamente con Wynn Las Vegas y Encore en el segmento de lujo del Strip.",
+      "caveat": "Esta investigación no encontró una cifra de participación de mercado específica y verificada para Las Vegas entre Wynn y MGM Resorts, más allá de comentario cualitativo de analistas sobre el posicionamiento relativo de cada compañía en distintos segmentos de cliente.",
+      "source_name": "Asia Gaming Brief, 'J.P. Morgan says Wynn the standout market share performer in Macau in 2Q26 as Sands China slides' (26 de agosto de 2026): https://asgam.com/2026/08/26/j-p-morgan-says-wynn-the-standout-market-share-performer-in-macau-in-2q26-as-sands-china-slides/",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Wynn Resorts confirmó en agosto de 2026 un nuevo retraso en la apertura de Wynn Al Marjan Island, de principios de 2027 a septiembre de 2027, junto con un incremento de aproximadamente 600 millones de dólares en el costo estimado del proyecto hasta aproximadamente 5,700 millones de dólares, atribuido a disrupciones de cadena de suministro ligadas a conflicto regional.",
+      "what_it_means": "El sector de resorts integrados de lujo está expandiéndose hacia nuevos mercados geográficos de juego legal (los EAU, donde previamente no existía juego de casino con licencia), pero estos proyectos de gran escala en mercados nuevos conllevan riesgo de ejecución elevado, incluyendo exposición a inestabilidad geopolítica regional que puede afectar cadenas de suministro y cronogramas de construcción.",
+      "effect_on_company": "El retraso pospone el inicio de la generación de ingresos del proyecto hasta septiembre de 2027 como mínimo, y el sobrecosto de aproximadamente 600 millones de dólares incrementa el capital total comprometido por la compañía en un momento en que ya mantiene niveles de deuda elevados en sus operaciones existentes en Las Vegas, Macau y Boston.",
+      "is_prediction": false,
+      "source_name": "Skift, 'Wynn's UAE Casino Is Delayed and Costlier — CEO Calls It a 'Monopoly' Worth the Spend' (5 de agosto de 2026): https://skift.com/2026/08/05/wynns-uae-casino-is-delayed-and-costlier-ceo-calls-it-a-monopoly-worth-the-spend/",
+      "confidence": "alta"
+    },
+    {
+      "change": "Wynn Macau alcanzó una participación de ingresos brutos de juego (GGR) de 14% en Macau en el segundo trimestre de 2026, su mejor nivel en dos años, mientras Sands China -el líder histórico del mercado- cedió participación hasta un mínimo reciente en EBITDA ajustado por hold.",
+      "what_it_means": "La composición competitiva del mercado de juego de Macau, dividido entre seis concesionarias desde la relicitación de 2022, continúa evolucionando de forma gradual, con ganadores y perdedores de participación de mercado trimestre a trimestre entre un número fijo de operadores con licencia, en lugar de nuevos entrantes que alteren la estructura del mercado.",
+      "effect_on_company": "La ganancia de participación de Wynn en Macau durante el segundo trimestre de 2026 representa una señal favorable para la compañía en su mercado más grande por ingresos, aunque esta investigación no verificó si esta ganancia de participación se ha mantenido en trimestres posteriores, dado que los resultados del tercer trimestre de 2026 mostraron en cambio un deterioro marcado de la utilidad neta total de la compañía (atribuido principalmente a debilidad en Las Vegas, no en Macau).",
+      "is_prediction": false,
+      "source_name": "Asia Gaming Brief, 'J.P. Morgan says Wynn the standout market share performer in Macau in 2Q26 as Sands China slides' (26 de agosto de 2026): https://asgam.com/2026/08/26/j-p-morgan-says-wynn-the-standout-market-share-performer-in-macau-in-2q26-as-sands-china-slides/",
+      "confidence": "media"
+    },
+    {
+      "change": "La concesión de juego de Macau de Wynn Macau, Limited, vigente desde el 1 de enero de 2023 hasta el 31 de diciembre de 2032, estableció un régimen de impuesto especial de juego de 35% sobre los ingresos brutos de juego y comprometió a la compañía a una inversión no relacionada con juego de aproximadamente 2,200 millones de dólares durante el término de la concesión.",
+      "what_it_means": "El sector de juego de Macau opera bajo un marco de concesiones limitadas (seis operadoras) con compromisos de inversión no relacionada con juego obligatorios, una estructura regulatoria que el gobierno de Macau ha usado para orientar la diversificación económica del territorio hacia el turismo no vinculado al juego (convenciones, entretenimiento, retail).",
+      "effect_on_company": "Wynn Macau, Limited debe sostener su inversión comprometida de aproximadamente 2,200 millones de dólares durante el término de la concesión (2023-2032) independientemente de las condiciones cíclicas del negocio de juego, lo que representa un compromiso de capital de largo plazo fijo que la compañía no puede reducir unilateralmente ante una desaceleración de la demanda.",
+      "is_prediction": false,
+      "source_name": "Wynn Resorts, Limited - Contrato de Concesión de Juego de Macau (Gaming Concession Contract), anexo EX-10.46 presentado ante la SEC: https://www.sec.gov/Archives/edgar/data/1174922/000117492223000048/ex1046-macaugamingconcessi.htm",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Cualquier anuncio adicional de cambio en la fecha de apertura o el presupuesto de Wynn Al Marjan Island después de agosto de 2026 (la guía más reciente verificada en esta investigación es apertura en septiembre de 2027 con un costo estimado de aproximadamente 5,700 millones de dólares).",
+    "La evolución trimestral de la participación de GGR de Wynn Macau frente a Sands China, Galaxy, MGM, Melco y SJM en próximos reportes de analistas e informes de la industria del juego de Macau.",
+    "Si el deterioro de resultados del tercer trimestre de 2026 (atribuido a tasa de hold desfavorable y menor volumen de juego en Las Vegas) continúa en trimestres posteriores o resulta ser un evento transitorio, dado que la utilidad neta atribuible acumulada de nueve meses de 2026 seguía siendo superior a la de 2025 pese a la caída trimestral.",
+    "Si el gobierno de Ras Al Khaimah o de otro emirato de los EAU otorga licencias de casino adicionales a otros operadores, lo que introduciría competencia directa a la posición actual de Wynn Al Marjan Island en ese mercado."
+  ]
+}

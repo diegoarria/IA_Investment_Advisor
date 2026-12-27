@@ -1,0 +1,87 @@
+{
+  "ticker": "TPR",
+  "competitors": [
+    {
+      "segment": "Lujo accesible / accesorios de cuero",
+      "rivals": ["Capri Holdings (Michael Kors)", "Ralph Lauren", "marcas de entrada de LVMH y Kering"],
+      "note": "Michael Kors, propiedad de Capri Holdings, es considerado el competidor más directo de Coach en el segmento de bolsos y accesorios de lujo accesible en Estados Unidos; de hecho, la Comisión Federal de Comercio (FTC) argumentó exitosamente ante un tribunal federal en 2024 que la intensidad de esta competencia directa era precisamente la razón por la que debía bloquearse la propuesta de fusión entre Tapestry y Capri Holdings. Tras el fin de ese intento de fusión en noviembre de 2024, Capri Holdings y Tapestry siguen operando como competidores independientes. Marcas de entrada de conglomerados de lujo europeos más grandes (LVMH, Kering) también compiten por el gasto discrecional del consumidor en accesorios, aunque a un punto de precio generalmente más alto.",
+      "source_name": "RTE.ie, cobertura de la demanda de la FTC contra la fusión Tapestry-Capri (noviembre de 2024): https://www.rte.ie/news/business/2024/1114/1480917-coach-parent-tapestry-ends-8-5-billion-deal-for-capri",
+      "confidence": "media"
+    },
+    {
+      "segment": "Moda masiva con líneas de accesorios",
+      "rivals": ["Marcas de moda rápida y retailers masivos con líneas de bolsos y accesorios"],
+      "note": "En el extremo de precio más bajo, Tapestry compite con marcas de moda masiva que ofrecen bolsos y accesorios a precios considerablemente menores que Coach o Kate Spade, compitiendo por el mismo gasto discrecional del consumidor, especialmente en periodos de desaceleración económica o menor confianza del consumidor.",
+      "source_name": "No se identificó una fuente primaria específica (10-K o comunicado de resultados de Tapestry) que cuantifique esta competencia; esta entrada refleja una descripción general y cualitativa de la estructura del sector de accesorios de moda, sin verificación independiente de cifras de participación de mercado.",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Reventa de lujo de segunda mano",
+      "rivals": ["The RealReal", "otras plataformas de reventa de artículos de lujo"],
+      "note": "Las plataformas de reventa de artículos de lujo de segunda mano ofrecen a los consumidores acceso a productos de marcas como Coach a precios menores que un producto nuevo, lo que representa una forma distinta de competencia -no por el mismo producto nuevo, sino por el gasto total del consumidor en la categoría de bolsos y accesorios de lujo accesible-. Esta investigación no cuantificó el efecto medible de este canal en las ventas de productos nuevos de Tapestry.",
+      "source_name": "No se identificó una fuente primaria específica que cuantifique el efecto del mercado de reventa en las ventas de Tapestry; esta entrada refleja una tendencia estructural ampliamente reportada en el sector de lujo accesible, sin verificación independiente de cifras.",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos de Tapestry en el año fiscal 2026, liderado por Coach",
+        "finding": "Tapestry reportó ventas netas de aproximadamente 8,000 millones de dólares en el año fiscal 2026 (terminado el 27 de junio de 2026), un incremento de 14% en base reportada (+13% a tipo de cambio constante) frente al año fiscal 2025; excluyendo a Stuart Weitzman (divestida durante el año), las ventas netas proforma crecieron 18% en base reportada. Coach, la marca más grande del portafolio, generó 6,910 millones de dólares (+24% en base reportada), mientras Kate Spade New York generó 1,070 millones de dólares (-10% en base reportada), una divergencia marcada de desempeño dentro del mismo portafolio.",
+        "figure_note": "Ventas netas totales de aproximadamente 8,000 millones de dólares (+14%); Coach: 6,910 millones de dólares (+24%); Kate Spade New York: 1,070 millones de dólares (-10%).",
+        "source_document_date": "2026-08-14",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Recuperación de la utilidad neta tras cargos no recurrentes del año fiscal 2025",
+        "finding": "La utilidad neta GAAP de Tapestry se recuperó a 1,527.7 millones de dólares en el año fiscal 2026 (margen neto de 19.1%) frente a solo 183.2 millones de dólares en el año fiscal 2025, una cifra que había estado dominada por cargos no recurrentes: un deterioro de 855 millones de dólares sobre el valor de marca y crédito mercantil de Kate Spade (que redujo la utilidad neta de 2025 en 951 millones de dólares) y una pérdida por extinción de deuda de 120 millones de dólares asociada a la redención de la deuda emitida para la adquisición terminada de Capri Holdings. La utilidad operativa no-GAAP del año fiscal 2026 fue de 1,865.8 millones de dólares (+33% interanual).",
+        "figure_note": "Utilidad neta GAAP de 1,527.7 millones de dólares en el año fiscal 2026 frente a 183.2 millones de dólares en el año fiscal 2025 (afectada por cargos no recurrentes de aproximadamente 975 millones de dólares combinados); utilidad operativa no-GAAP de 1,865.8 millones de dólares en el año fiscal 2026 (+33%).",
+        "source_document_date": "2026-08-14",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Capri Holdings (Michael Kors)",
+      "evidence": "Capri Holdings y Tapestry fueron, hasta octubre-noviembre de 2024, contrapartes en un intento de fusión de 8,500 millones de dólares que un tribunal federal bloqueó por motivos antimonopolio, argumentando precisamente que Michael Kors y Coach compiten de forma directa e intensa en el segmento de bolsos de lujo accesible en Estados Unidos. Tras el fin de ese intento, ambas compañías operan como competidores independientes.",
+      "caveat": "Esta investigación no verificó cifras de ingresos o participación de mercado actualizadas de Capri Holdings/Michael Kors para 2025-2026 que permitan comparar directamente su desempeño reciente con el de Coach; el argumento sobre la intensidad de su competencia proviene del proceso judicial antimonopolio de 2024, no de una medición de mercado independiente.",
+      "source_name": "RTE.ie y Benzinga, cobertura de la demanda y bloqueo judicial de la fusión Tapestry-Capri (2024): https://www.rte.ie/news/business/2024/1114/1480917-coach-parent-tapestry-ends-8-5-billion-deal-for-capri",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Bloqueo judicial, en octubre de 2024, de la propuesta de adquisición de Capri Holdings Limited por parte de Tapestry (por aproximadamente 8,500 millones de dólares), a solicitud de la Comisión Federal de Comercio (FTC) de Estados Unidos, seguido de la terminación mutua del acuerdo de fusión entre ambas compañías el 13-14 de noviembre de 2024.",
+      "what_it_means": "Esta operación está completamente terminada y abandonada, no pendiente ni en curso; la FTC argumentó exitosamente que la fusión habría eliminado competencia directa y relevante entre dos de los principales jugadores del segmento de bolsos de lujo accesible en Estados Unidos (Coach y Michael Kors), lo que refleja un entorno de aplicación antimonopolio más estricto para fusiones entre marcas de consumo directamente competidoras en Estados Unidos durante este periodo.",
+      "effect_on_company": "Tapestry no pagó una cuota de cancelación (break fee), pero acordó reembolsar a Capri aproximadamente 45 millones de dólares en gastos de transacción como único remedio de Capri, y redimió los 6,100 millones de dólares en notas senior que había emitido para financiar la adquisición, a 101% del principal más intereses acumulados. La compañía destinó una nueva autorización de recompra de hasta 2,800 millones de dólares (combinando una nueva autorización de 2,000 millones de dólares con 800 millones de dólares remanentes de una autorización previa) al retorno de capital a accionistas en lugar de a la adquisición fallida. El portafolio de marcas de Tapestry permaneció sin cambios por esta operación específica (Coach, Kate Spade y, en ese momento, Stuart Weitzman); Michael Kors, Versace y Jimmy Choo nunca pasaron a formar parte de Tapestry.",
+      "is_prediction": false,
+      "source_name": "Tapestry, Inc. - comunicado de terminación del acuerdo de fusión con Capri Holdings Limited (14 de noviembre de 2024): https://www.businesswire.com/news/home/20241114805625/en/Tapestry-Inc.-Announces-Termination-of-Merger-Agreement-With-Capri-Holdings-Limited ; BNN Bloomberg, cobertura del bloqueo judicial y la terminación (14 de noviembre de 2024)",
+      "confidence": "alta"
+    },
+    {
+      "change": "Venta de la marca de calzado Stuart Weitzman por parte de Tapestry a Caleres, Inc. por aproximadamente 105 millones de dólares en efectivo, acordada en febrero de 2025 y cerrada el 4 de agosto de 2025.",
+      "what_it_means": "Esta operación ya se completó por entero, no está pendiente; redujo el portafolio de marcas de Tapestry de tres a dos (Coach y Kate Spade New York), permitiendo a la gerencia concentrar recursos en esas dos marcas, especialmente en el esfuerzo de recuperación de Kate Spade.",
+      "effect_on_company": "Stuart Weitzman representaba aproximadamente 3% de las ventas totales de Tapestry antes de la venta; su salida del portafolio explica parte de la diferencia entre el crecimiento de ingresos reportado (+14% en el año fiscal 2026) y el crecimiento proforma excluyendo esa marca (+18%).",
+      "is_prediction": false,
+      "source_name": "Tapestry, Inc. - comunicado de cierre de la venta de Stuart Weitzman a Caleres (4 de agosto de 2025): https://www.businesswire.com/news/home/20250803174181/en",
+      "confidence": "alta"
+    },
+    {
+      "change": "Aranceles de importación de Estados Unidos sobre el sudeste asiático (Vietnam, Camboya, Filipinas, India) y el fin de la exención de minimis, con un impacto estimado por la propia Tapestry de aproximadamente 160 millones de dólares en el año fiscal 2026 (aproximadamente 230 puntos base de margen), afectando de forma desproporcionada a Kate Spade por su mayor concentración de ventas en Estados Unidos.",
+      "what_it_means": "El sector de accesorios de moda que fabrica predominantemente en el sudeste asiático enfrenta un costo estructural adicional por política comercial de Estados Unidos, lo que presiona márgenes y ha llevado a compañías como Tapestry a ajustar su oferta de productos (reduciendo SKUs de Kate Spade en aproximadamente 30%) como respuesta parcial.",
+      "effect_on_company": "Tapestry estimó el impacto combinado de aranceles y fin de la exención de minimis en aproximadamente 160 millones de dólares para el año fiscal 2026; esta investigación no verificó directamente el Form 10-K del año fiscal 2026 para confirmar la cifra final y auditada reconocida en los estados financieros.",
+      "is_prediction": false,
+      "source_name": "Reuters e Inside Retail, cobertura de la exposición arancelaria de Tapestry (agosto de 2025): https://insideretail.com.au/sectors/can-coach-carry-the-weight-as-tariffs-bear-down-on-tapestry-202508",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Confirmar directamente contra el Form 10-K del año fiscal 2026 de Tapestry (SEC EDGAR) la cifra final y auditada de impacto arancelario reconocida en los estados financieros, frente a la estimación de gerencia de aproximadamente 160 millones de dólares.",
+    "La trayectoria de ingresos de Kate Spade New York en los próximos trimestres, como indicador de si el esfuerzo de recuperación de la marca (reducción de oferta de bolsos en aproximadamente 30%) está revirtiendo la caída sostenida de ingresos.",
+    "Cualquier señal de que Tapestry busque una adquisición alternativa de escala similar tras el abandono de la fusión con Capri Holdings en 2024, y el desempeño de Capri Holdings/Michael Kors como competidor independiente.",
+    "La sostenibilidad del fuerte crecimiento reciente de Coach (+24% en ingresos en el año fiscal 2026), dado que parte de ese crecimiento está asociado a un producto ícono específico (el bolso Tabby) y a un relanzamiento de marca cuya popularidad de largo plazo no está garantizada."
+  ]
+}

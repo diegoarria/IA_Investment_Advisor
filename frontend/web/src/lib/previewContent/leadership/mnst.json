@@ -1,0 +1,59 @@
+{
+  "ticker": "MNST",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "ceo": {
+    "name": "Hilton H. Schlosberg",
+    "role_explanation": "Es director ejecutivo (CEO) único de Monster Beverage Corporation desde el 13 de junio de 2025. Previamente se desempeñó como co-director ejecutivo (co-CEO) junto a Rodney Sacks desde enero de 2021, y antes de eso como presidente y vicepresidente de la junta directiva (Vice Chairman) de la compañía durante varios años. Rodney Sacks, cofundador de Monster, anunció en marzo de 2025 su retiro del cargo de co-CEO efectivo el 13 de junio de 2025, dejando a Schlosberg como único CEO; Sacks continúa como presidente de la junta directiva (chairman) y permanece enfocado en mercadeo, innovación y litigios hasta su retiro planeado como empleado el 31 de diciembre de 2026, continuando como chairman más allá de esa fecha si es reelegido. La cobertura periodística de la transición (Food Dive, marzo de 2025) la vinculó al contexto de mayor competencia de marcas como Celsius Holdings y Ghost, y a cargos por deterioro de 130 millones de dólares registrados en febrero de 2025 sobre el segmento de bebidas alcohólicas de Monster.",
+    "since": "2025-06-13",
+    "source_name": "Food Dive, 'Monster Beverage co-CEO Rodney Sacks stepping down, leaving Hilton Schlosberg as sole CEO' (marzo de 2025): https://www.fooddive.com/news/monster-beverage-rodney-sacks-CEO-stepping-down-retirement-hilton-schlosberg-energy-drink-departure/742167 ; Investing.com, 'Monster Beverage CEO Rodney Sacks to Step Down in June' (marzo de 2025), citando una presentación ante la SEC",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año calendario, terminado el 31 de diciembre de 2025)",
+    "source_name": "Monster Beverage Corporation, comunicado de resultados del cuarto trimestre y año completo 2025 (26 de febrero de 2026), vía investors.monsterbevcorp.com; comunicado de resultados del tercer trimestre de 2026 (5 de noviembre de 2026), vía Morningstar/GlobeNewswire",
+    "note": "Monster Beverage reportó ingresos netos totales de 8,290 millones de dólares en el año fiscal 2025 (+10.7% frente a 7,490 millones de dólares en 2024), utilidad operativa de aproximadamente 2,420 millones de dólares (+25.3%) y utilidad neta de aproximadamente 1,910 millones de dólares (+26.3%). El cuarto trimestre de 2025 fue el primero en la historia de la compañía en superar 2,000 millones de dólares en ingresos trimestrales (2,130 millones de dólares, +17.6% interanual). En el tercer trimestre de 2026, los ingresos alcanzaron 2,560 millones de dólares (+16.7% interanual), con utilidad por acción diluida GAAP de 0.29 dólares (+7.8% interanual) y utilidad por acción diluida ajustada no-GAAP de 0.30 dólares (+8.5%), mientras el margen bruto cayó a 54.7% desde 55.7% un año antes y los gastos operativos crecieron 24% interanual, más rápido que los ingresos. Esta investigación no verificó directamente contra el Form 10-K o 10-Q correspondiente el gasto de capital (capex), el saldo exacto de deuda de largo plazo, ni el monto específico de dividendos o recompras de acciones de Monster en 2025-2026; estas cifras requieren confirmación contra una fuente primaria de SEC EDGAR (CIK 0000865752) antes de tratarse como hechos verificados.",
+    "capex": "No se verificó en esta investigación una cifra de gasto de capital específica para 2025 o 2026 proveniente de una lectura directa del estado de flujo de efectivo del Form 10-K o 10-Q de Monster Beverage.",
+    "long_term_debt": "No se verificó en esta investigación el saldo de deuda de largo plazo de Monster Beverage al cierre de 2025 o del tercer trimestre de 2026 contra una fuente primaria (Form 10-K o 10-Q de SEC EDGAR).",
+    "dividends_paid": "No se verificó en esta investigación si Monster Beverage pagó dividendos en 2025-2026; históricamente la compañía no ha mantenido un programa de dividendos regulares, pero esto no se confirmó directamente para el periodo 2025-2026 en esta investigación.",
+    "buybacks": "No se verificó en esta investigación el monto específico de recompras de acciones de Monster Beverage en 2025-2026; la compañía ha mantenido históricamente programas de recompra activos, pero la cifra agregada para este periodo no se confirmó contra una fuente primaria."
+  },
+  "decisions": [
+    {
+      "decision": "Transición del liderazgo ejecutivo: Rodney Sacks, cofundador y co-CEO desde enero de 2021, anunció en marzo de 2025 su retiro del cargo de co-CEO efectivo el 13 de junio de 2025, dejando a Hilton Schlosberg como único director ejecutivo. Sacks continúa como presidente de la junta directiva y permanecerá enfocado en mercadeo, innovación y litigios hasta su retiro planeado como empleado el 31 de diciembre de 2026.",
+      "outcome": "La transición ocurrió en el mismo periodo en que Monster registró 130 millones de dólares en cargos por deterioro sobre su segmento de bebidas alcohólicas (febrero de 2025) y enfrentaba mayor presión competitiva de Celsius Holdings y Ghost, según cobertura de Food Dive; bajo el liderazgo único de Schlosberg, la compañía reportó ingresos de 8,290 millones de dólares en el año fiscal 2025 completo (+10.7%) y lanzó la marca FLRT en marzo de 2026 para competir con Alani Nu, de Celsius.",
+      "uncertainty": "No se verificó en esta investigación si Rodney Sacks continuará como chairman de la junta directiva después de su retiro planeado como empleado el 31 de diciembre de 2026, ni se confirmó contra una fuente primaria de la compañía (más allá de un sitio agregador de organigramas no oficial) si ha habido cambios adicionales en el equipo ejecutivo de Monster durante 2026.",
+      "source_name": "Food Dive, 'Monster Beverage co-CEO Rodney Sacks stepping down, leaving Hilton Schlosberg as sole CEO' (marzo de 2025): https://www.fooddive.com/news/monster-beverage-rodney-sacks-CEO-stepping-down-retirement-hilton-schlosberg-energy-drink-departure/742167"
+    },
+    {
+      "decision": "Lanzamiento de la marca FLRT en marzo de 2026, orientada a consumidoras mujeres, como respuesta directa a Alani Nu, la marca de Celsius Holdings que había capturado ese segmento primero dentro de la categoría de bebidas energéticas.",
+      "outcome": "Esta investigación no encontró cifras de ingresos o participación de mercado específicas y verificadas para FLRT en los reportes trimestrales de Monster posteriores a su lanzamiento (primer, segundo o tercer trimestre de 2026); los comunicados de resultados consultados no desglosan el desempeño de FLRT de forma independiente dentro del segmento de Monster Energy Drinks.",
+      "uncertainty": "No se verificó en esta investigación el desempeño comercial medido de FLRT desde su lanzamiento en marzo de 2026 hasta la fecha de esta investigación (27 de diciembre de 2026); esta decisión se incluye como un hecho de lanzamiento confirmado, no como una evaluación de su éxito o fracaso comercial.",
+      "source_name": "FoodNavigator, 'Monster chases global energy drink growth with Coca-Cola distribution muscle' (8 de junio de 2026): https://www.foodnavigator.com/Article/2026/06/08/monster-uses-coca-cola-network-to-expand-energy-drinks-globally/",
+      "source_document_date": "2026-06-08"
+    },
+    {
+      "decision": "Continuar operando el segmento Alcohol Brands de Monster pese a su contracción sostenida (28.5 millones de dólares en ingresos en el tercer trimestre de 2026, -13.6% interanual) y a los 130 millones de dólares en cargos por deterioro ya registrados en febrero de 2025, en lugar de anunciar una desinversión formal de ese negocio.",
+      "outcome": "El segmento permanece marginal frente al negocio principal de energéticos (2,370 millones de dólares en el mismo trimestre), pero su deterioro continuo sugiere que la estrategia de diversificación de Monster hacia bebidas alcohólicas no ha dado los resultados esperados al momento de esta investigación.",
+      "uncertainty": "No se verificó en esta investigación si la administración de Monster ha comunicado públicamente un plan futuro específico (continuar invirtiendo, reducir inversión, vender, o cerrar) para el segmento Alcohol Brands más allá de los cargos por deterioro ya registrados.",
+      "source_name": "Monster Beverage Corporation, comunicado de resultados del tercer trimestre de 2026 (5 de noviembre de 2026), vía Morningstar/GlobeNewswire; Food Dive, cobertura de marzo de 2025 sobre el deterioro del negocio de alcohol de Monster",
+      "source_document_date": "2026-11-05"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se verificó en esta investigación la Tabla Resumen de Compensación (Summary Compensation Table) directamente desde el Form DEF 14A más reciente de Monster Beverage Corporation presentado ante la SEC. No se encontró en esta investigación una cifra de compensación total verificada para Hilton Schlosberg como CEO único para 2025 o 2026; por lo tanto, no se incluye ninguna cifra de compensación en esta ficha, y se recomienda confirmarla directamente contra el Form DEF 14A definitivo de Monster Beverage en SEC EDGAR (CIK 0000865752) antes de tratarla como un hecho verificado.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Monster Beverage Corporation en SEC EDGAR (CIK 0000865752)",
+    "source_name": "No se identificó una fuente primaria o secundaria con una cifra de compensación verificada para Hilton Schlosberg en esta investigación (27 de diciembre de 2026).",
+    "source_document_date": "2026-12-27",
+    "source_accessed_at": "2026-12-27"
+  },
+  "watch": [
+    "Confirmar directamente contra el Form DEF 14A definitivo de Monster Beverage la compensación exacta de Hilton Schlosberg como CEO único y su estructura (salario, bono, adjudicaciones de acciones vinculadas o no a desempeño).",
+    "Si Rodney Sacks se retira formalmente como empleado el 31 de diciembre de 2026 según lo anunciado en marzo de 2025, y si continúa o no como presidente de la junta directiva (chairman) después de esa fecha.",
+    "El desempeño comercial medido de la marca FLRT (lanzada en marzo de 2026) frente a Alani Nu en reportes trimestrales futuros, dado que no se encontró una cifra desglosada de ingresos o participación de mercado para FLRT en esta investigación.",
+    "Confirmar directamente contra el Form 10-K o 10-Q más reciente de Monster Beverage en SEC EDGAR el gasto de capital, el saldo de deuda de largo plazo, y el monto de dividendos y recompras de acciones de la compañía en 2025-2026, ninguno de los cuales se verificó en esta investigación.",
+    "Confirmar la participación accionaria exacta y actual de The Coca-Cola Company en Monster Beverage directamente contra el Form 10-K o el proxy statement (DEF 14A) más reciente, dado que las fuentes secundarias consultadas en esta investigación ofrecen cifras que varían entre aproximadamente 19.5% y 20.9%."
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "ticker": "POST",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "competitors": [
+    {
+      "segment": "Cereal listo para comer (Post Consumer Brands y Weetabix)",
+      "rivals": ["General Mills", "Kellanova", "marcas privadas de minoristas"],
+      "note": "Post compite en cereal con fabricantes de marca de mayor escala histórica en Estados Unidos (General Mills, Kellanova, sucesora de Kellogg tras su escisión) y con marcas privadas de los propios minoristas. La administración de Post ha descrito mantener una participación de mercado en dólares esencialmente plana entre los grandes fabricantes mientras reduce su gasto promocional, en un contexto de declive estructural de volumen en libras de la categoría (caídas reportadas de aproximadamente 3% a 5.5% en distintos trimestres del año fiscal 2026). Esta investigación no verificó cifras de participación de mercado específicas y recientes de General Mills o Kellanova frente a Post directamente contra datos de Nielsen o Circana.",
+      "source_name": "Baking Business, cobertura de resultados trimestrales de Post Holdings (año fiscal 2026): https://www.bakingbusiness.com/articles/66718-post-expects-cereal-lift-after-mixed-q3",
+      "confidence": "media"
+    },
+    {
+      "segment": "Alimento para mascotas (Post Consumer Brands: Rachael Ray Nutrish, 9Lives, Kibbles 'n Bits)",
+      "rivals": ["Mars Petcare", "Nestlé Purina", "General Mills (Blue Buffalo)", "marcas privadas"],
+      "note": "Post entró al negocio de alimento para mascotas mediante adquisiciones y compite contra fabricantes de mucha mayor escala en la categoría (Mars Petcare, Nestlé Purina, General Mills a través de Blue Buffalo). La administración de Post ha descrito que su participación de mercado en alimento para mascotas se ha mantenido cerca de 3% durante los meses recientes del año fiscal 2026, en un entorno donde las promociones alcanzaron aproximadamente 25% de las ventas de la categoría frente a menos de 10% cuando Post entró a esa categoría, lo que sugiere una posición de participación relativamente pequeña frente a competidores dominantes del sector.",
+      "source_name": "Pet Food Processing, cobertura de resultados trimestrales de Post Holdings: https://www.petfoodprocessing.net/articles/21102-nutrish-9lives-continue-to-pressure-post-in-q4",
+      "confidence": "media"
+    },
+    {
+      "segment": "Productos de huevo y papa para foodservice (segmento Foodservice, vía Michael Foods/Papetti's)",
+      "rivals": ["Cal-Maine Foods", "Rose Acre Farms", "Daybreak Foods", "otros productores e integradores de huevo"],
+      "note": "En el segmento Foodservice, Post compite con otros grandes productores e integradores de huevo de Estados Unidos. A diferencia de Post, Cal-Maine Foods es principalmente un productor de huevo de mesa (table eggs) cotizado en bolsa y de gran escala, mientras que Post/Michael Foods se especializa más en huevo líquido y procesado para clientes de foodservice e ingredientes alimentarios. Esta investigación no verificó cifras de participación de mercado relativa entre Post/Michael Foods y estos competidores en huevo procesado específicamente para foodservice.",
+      "source_name": "Esta investigación no identificó una fuente única y verificada con cifras de participación de mercado para el segmento de huevo procesado para foodservice; la lista de competidores se basa en conocimiento general de la estructura de la industria de huevo en Estados Unidos, no verificado de forma independiente contra una fuente primaria en esta investigación.",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Cereal en el Reino Unido (segmento Weetabix)",
+      "rivals": ["Kellanova (Kellogg's UK)", "Nestlé Cereals", "marcas privadas de supermercados del Reino Unido"],
+      "note": "El propio Form 10-K del año fiscal 2026 de Post Holdings describe a Weetabix como 'un fabricante líder en la categoría de cereales para el desayuno del Reino Unido', compitiendo contra Kellanova y Nestlé Cereals (esta última una empresa conjunta entre Nestlé y General Mills para el mercado fuera de Estados Unidos) y contra marcas privadas de supermercados británicos. No se verificó en esta investigación una cifra de participación de mercado numérica específica para Weetabix.",
+      "source_name": "Post Holdings, Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0001530950): https://www.sec.gov/Archives/edgar/data/0001530950/000153095026000101/post-20260930.htm",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Ventas netas consolidadas esencialmente planas en el año fiscal 2026, con distorsión significativa por la comparación contra precios de huevo elevados por influenza aviar en el año anterior",
+        "finding": "Post Holdings reportó ventas netas de 8,120.0 millones de dólares en el año fiscal 2026, una caída de 0.5% (38.1 millones de dólares) frente a aproximadamente 8,158.1 millones de dólares en el año fiscal 2025. La compañía atribuyó buena parte de esta caída, así como caídas más pronunciadas en ventas netas trimestrales de los segmentos Foodservice y Refrigerated Retail (por ejemplo, una caída de 17.9% en ventas netas de Refrigerated Retail en el cuarto trimestre), al efecto de comparación ('lapping') contra precios de huevo inusualmente elevados en el año anterior, generados por brotes de influenza aviar altamente patógena (HPAI) que redujeron la oferta de huevo disponible en el mercado.",
+        "figure_note": "Ventas netas de 8,120.0 millones de dólares en el año fiscal 2026 (-0.5% frente al año fiscal 2025); EBITDA ajustado de 1,568.9 millones de dólares (+2.0% frente a 1,538.8 millones de dólares en el año fiscal 2025).",
+        "source_document_date": "2026-11-19",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Declive estructural de volumen en las categorías de cereal y alimento para mascotas",
+        "finding": "Más allá del efecto de comparación por huevo, Post ha reportado declives de volumen en libras en sus categorías centrales de consumo masivo: los volúmenes de cereal y granola cayeron 5.5% en el tercer trimestre del año fiscal 2026 (atribuido principalmente a declive de la categoría y pérdidas de distribución en cereal de valor) y los volúmenes de alimento para mascotas cayeron 12.7% en el cuarto trimestre del año fiscal 2026 (atribuido a pérdidas de distribución y declive de la categoría, con presión competitiva adicional sobre la marca 9Lives).",
+        "figure_note": "Volúmenes de cereal y granola -5.5% (tercer trimestre del año fiscal 2026); volúmenes de alimento para mascotas -12.7% (cuarto trimestre del año fiscal 2026).",
+        "source_document_date": "2026-08-01",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "General Mills y Kellanova (cereal)",
+      "evidence": "Post ha descrito mantener una participación de mercado en dólares esencialmente plana frente a los grandes fabricantes de cereal mientras reduce su gasto promocional, en un contexto de declive estructural de volumen de la categoría en Estados Unidos.",
+      "caveat": "No se verificó en esta investigación una cifra de participación de mercado exacta y reciente (2025-2026) de Post frente a General Mills o Kellanova directamente contra datos de Nielsen o Circana; la afirmación de participación 'plana' proviene de comentario de la propia administración de Post en llamadas de resultados, no de una fuente independiente de datos de mercado.",
+      "source_name": "Baking Business, cobertura de resultados trimestrales de Post Holdings (año fiscal 2026): https://www.bakingbusiness.com/articles/66718-post-expects-cereal-lift-after-mixed-q3",
+      "confidence": "media"
+    },
+    {
+      "rival": "Mars Petcare, Nestlé Purina y otros grandes fabricantes de alimento para mascotas",
+      "evidence": "La participación de mercado de Post en alimento para mascotas se ha mantenido cerca de 3% durante los meses recientes del año fiscal 2026, con volúmenes de la marca 9Lives bajo presión competitiva directa y un entorno promocional de categoría que subió a aproximadamente 25% de las ventas desde menos de 10% cuando Post entró a la categoría.",
+      "caveat": "Esta cifra de participación de mercado (~3%) proviene de cobertura de prensa especializada en la industria de alimento para mascotas que cita comentario verbal de la administración de Post, no de una tabla verificada directamente en el Form 10-K ni de datos de Nielsen o Circana consultados de forma independiente en esta investigación.",
+      "source_name": "Pet Food Processing, cobertura de resultados trimestrales de Post Holdings: https://www.petfoodprocessing.net/articles/21102-nutrish-9lives-continue-to-pressure-post-in-q4",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Brotes recurrentes de influenza aviar altamente patógena (HPAI) en Estados Unidos continúan afectando la oferta y el precio del huevo a nivel de toda la industria, con un episodio reciente que redujo hasta 35% de los compromisos de volumen anualizado de huevo del negocio Michael Foods de Post a finales de mayo de 2026, bajando a aproximadamente 25% tras la liberación de cuarentena de un flock en Nebraska el 18 de junio de 2026.",
+      "what_it_means": "La industria de huevo en Estados Unidos sigue siendo estructuralmente vulnerable a brotes biológicos que pueden eliminar una porción significativa de la oferta de gallinas ponedoras en semanas, generando picos de precio y luego normalización cuando se recupera la oferta, un patrón que ya se había observado en brotes anteriores (incluyendo uno que afectó materialmente a Post en el año fiscal 2015).",
+      "effect_on_company": "Las ventas netas y comparaciones interanuales de los segmentos Foodservice y Refrigerated Retail de Post Holdings en el año fiscal 2026 se vieron fuertemente afectadas por la comparación contra los precios de huevo inusualmente elevados del año anterior, con la propia administración señalando que los precios actuales del huevo reflejan una sobreoferta amplia del mercado que históricamente no ha sido sostenible.",
+      "is_prediction": false,
+      "source_name": "Baking Business, 'Post sees lift from premium products' y cobertura relacionada de resultados del año fiscal 2026: https://www.bakingbusiness.com/articles/67283-post-sees-lift-from-premium-products",
+      "confidence": "alta"
+    },
+    {
+      "change": "Simplificación continua del portafolio de Post Holdings mediante desinversiones rápidas de negocios recién adquiridos o considerados no centrales: venta del negocio de pasta de 8th Avenue (adquirido en julio de 2025, vendido en diciembre de 2025) y venta de sustancialmente todos los activos de Crystal Farms Dairy (mayo de 2026).",
+      "what_it_means": "Post Holdings ha mantenido un patrón histórico de reconfiguración frecuente de su portafolio mediante adquisiciones y desinversiones ('portfolio reshaping'), identificando con rapidez qué partes de un negocio adquirido encajan en su estrategia de largo plazo y desinvirtiendo el resto, en lugar de integrar pasivamente todo lo adquirido.",
+      "effect_on_company": "La compañía recibió 375 millones de dólares en efectivo por la venta de la porción de pasta de 8th Avenue y aprobó una nueva autorización de recompra de acciones de hasta 500 millones de dólares en el mismo periodo; el segmento Refrigerated Retail se redujo en tamaño reportado tras la venta de Crystal Farms Dairy.",
+      "is_prediction": false,
+      "source_name": "Post Holdings, Inc., comunicado de prensa 'Post Holdings Announces Sale of Pasta Business; New Share Repurchase Authorization of $500 Million': https://www.postholdings.com/?p=11869 ; Form 10-K año fiscal 2026 (SEC EDGAR)",
+      "confidence": "alta"
+    },
+    {
+      "change": "Transición de liderazgo ejecutivo en Post Holdings (nuevo CEO efectivo el 1 de octubre de 2026) seguida del fallecimiento del presidente ejecutivo y exCEO de larga data, Robert Vitale, el 18 de diciembre de 2026.",
+      "what_it_means": "Este es un cambio específico de la compañía, no una tendencia a nivel de toda la industria de alimentos empaquetados; sin embargo, es relevante para evaluar la continuidad de la estrategia de adquisiciones y desinversiones que caracterizó la gestión de Vitale durante más de una década.",
+      "effect_on_company": "Nicolas Catoggio asumió como presidente y CEO el 1 de octubre de 2026 y continúa en ese rol; Jeff A. Zadoks fue nombrado presidente de la junta directiva tras el fallecimiento de Vitale. El efecto en la estrategia de asignación de capital de la compañía bajo el nuevo liderazgo aún no puede evaluarse con los datos disponibles en esta investigación.",
+      "is_prediction": true,
+      "source_name": "Post Holdings, Inc. - Form 8-K presentado ante la SEC el 18 de diciembre de 2026: https://www.sec.gov/Archives/edgar/data/0001530950/000153095026000123/post-20261218.htm",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Cualquier nuevo brote de influenza aviar altamente patógena reportado por Post Holdings o por la industria de huevo en Estados Unidos en los próximos trimestres, y su efecto en los precios de huevo y en los resultados de los segmentos Foodservice y Refrigerated Retail.",
+    "Si la tendencia de declive de volumen en las categorías de cereal y alimento para mascotas se estabiliza o se profundiza en los próximos trimestres del año fiscal 2027, y si el relanzamiento de la marca Nutrish logra revertir pérdidas de participación de mercado.",
+    "Si Nicolas Catoggio, como nuevo presidente y CEO, mantiene el patrón histórico de adquisiciones y desinversiones frecuentes que caracterizó la gestión de Robert Vitale, o si adopta un enfoque de asignación de capital distinto.",
+    "La composición final de la junta directiva de Post Holdings tras la asamblea anual del 28 de enero de 2027, dado el fallecimiento de Robert Vitale, quien figuraba como nominado a director."
+  ]
+}

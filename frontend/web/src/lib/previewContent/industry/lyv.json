@@ -1,0 +1,104 @@
+{
+  "ticker": "LYV",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "competitors": [
+    {
+      "segment": "Promoción de conciertos y operación de recintos",
+      "rivals": ["AEG Presents / AXS", "Promotores regionales e independientes"],
+      "note": "AEG Presents es considerado el segundo mayor promotor y operador de recintos de entretenimiento en vivo del mundo después de Live Nation, y opera su propia plataforma de ticketing (AXS) como alternativa directa a Ticketmaster. Existen además numerosos promotores regionales e independientes que compiten por giras y eventos específicos, aunque sin la escala de recintos propios o booking exclusivo que tiene Live Nation en Norteamérica. No se verificó en esta investigación una cifra de participación de mercado exacta entre Live Nation y AEG en promoción de conciertos.",
+      "source_name": "Testimonio de Joe Berchtold (presidente y director de operaciones de Live Nation) ante el Comité Judicial del Senado de Estados Unidos, 24 de enero de 2023: https://www.judiciary.senate.gov/download/testimony-berchtold-2023-01-24?download=1",
+      "confidence": "media"
+    },
+    {
+      "segment": "Venta primaria de boletos (ticketing)",
+      "rivals": ["AXS (AEG)", "SeatGeek", "See Tickets (Vivendi)"],
+      "note": "Ticketmaster compite en venta primaria de boletos con AXS (propiedad de AEG), SeatGeek y See Tickets, entre otros. Las cifras de participación de mercado de Ticketmaster varían de forma significativa según la fuente: demandas de fiscales generales estatales de 2024 alegan una participación de aproximadamente 80% o más en los principales recintos de conciertos de Estados Unidos, mientras que un análisis de la organización American Economic Liberties Project a partir de datos de Pollstar de 2022 calculó que Ticketmaster fue proveedor exclusivo en 82% de los 88 principales anfiteatros de Estados Unidos analizados; Live Nation, por su parte, ha argumentado en testimonio ante el Senado que su participación ha caído desde la fusión de 2010 debido a la competencia creciente de estas plataformas.",
+      "source_name": "American Economic Liberties Project, 'The Depth of Live Nation's Dominance' (análisis de datos de Pollstar 2022): https://www.economicliberties.us/our-work/the-depth-of-live-nations-dominance/ ; Commonwealth of Massachusetts v. Live Nation Entertainment, Inc. (23 de mayo de 2024): https://www.mass.gov/doc/lne-complaint-5232024/download",
+      "confidence": "media"
+    },
+    {
+      "segment": "Reventa de boletos (mercado secundario)",
+      "rivals": ["StubHub", "Vivid Seats"],
+      "note": "StubHub y Vivid Seats compiten en el mercado secundario de reventa de boletos, un segmento distinto de la venta primaria de Ticketmaster pero relacionado, ya que Ticketmaster también opera su propia plataforma de reventa. El proyecto de ley TICKET Act, aprobado por la Cámara de Representantes de Estados Unidos en mayo de 2025, buscaría imponer restricciones adicionales específicamente al mercado de reventa a nivel federal, lo que afectaría a todos los participantes de este segmento, incluyendo a Ticketmaster. No se verificó en esta investigación una cifra de participación de mercado del segmento de reventa.",
+      "source_name": "Cobertura de prensa sobre el TICKET Act (mayo de 2025), citada en análisis de Pollstar sobre la legislación de boletos: https://news.pollstar.com/?p=1201103",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Autopromoción y venta directa por artistas y recintos",
+      "rivals": ["Artistas y recintos que optan por autopromoción o venta directa"],
+      "note": "Algunos artistas de alto perfil y recintos independientes han optado, en ciertos casos, por autopromocionar giras o vender boletos de forma directa, evitando intermediarios como Live Nation y Ticketmaster; esta es una forma de competencia estructural reconocida en las demandas antimonopolio contra la compañía como evidencia de que el mercado no está completamente cerrado, aunque los fiscales generales estatales argumentan que las barreras prácticas (acceso a recintos de gran capacidad, infraestructura de producción de giras) siguen siendo altas para la mayoría de los artistas. No se cuantificó en esta investigación la magnitud de este segmento frente al negocio de Live Nation.",
+      "source_name": "Commonwealth of Massachusetts v. Live Nation Entertainment, Inc. (23 de mayo de 2024): https://www.mass.gov/doc/lne-complaint-5232024/download",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos y asistencia en el año fiscal 2025",
+        "finding": "Live Nation reportó ingresos totales de 25,200 millones de dólares en el año fiscal 2025 (+9% frente a 2024), utilidad operativa consolidada de 1,300 millones de dólares (+52%) y utilidad operativa ajustada (AOI) consolidada de aproximadamente 2,400 millones de dólares (+10%), con una asistencia de fans de 159 millones de personas (+5% interanual), según el Form 10-K del año fiscal 2025 y el comunicado de resultados del cuarto trimestre de 2025.",
+        "figure_note": "Ingresos de 25,200 millones de dólares (+9%); utilidad operativa de 1,300 millones de dólares (+52%); AOI de aproximadamente 2,400 millones de dólares (+10%); asistencia de 159 millones de fans (+5%).",
+        "source_document_date": "2026-02-19",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Aceleración del crecimiento y expansión internacional en 2026",
+        "finding": "Para el tercer trimestre de 2026 (reportado el 5 de noviembre de 2026), Live Nation reportó ingresos trimestrales de 10,100 millones de dólares (+19% interanual), superando el consenso de analistas de aproximadamente 9,570 millones de dólares citado por Zacks, con utilidad por acción de 1.74 dólares frente a una estimación de 1.50 dólares. La asistencia de fans alcanzó 61 millones en el trimestre (+19% interanual), con crecimiento de asistencia internacional de 29% superando el crecimiento del mercado estadounidense; la compañía elevó su proyección a casi 180 millones de fans para todo el año 2026.",
+        "figure_note": "Ingresos trimestrales de 10,100 millones de dólares (+19%); utilidad por acción de 1.74 dólares frente a estimación de 1.50 dólares; asistencia trimestral de 61 millones de fans (+19%), con crecimiento internacional de 29%.",
+        "source_document_date": "2026-11-05",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "AEG Presents / AXS",
+      "evidence": "AEG es considerado el competidor más directo de Live Nation en promoción de conciertos y operación de recintos a gran escala, con su propia plataforma de ticketing (AXS) como alternativa a Ticketmaster. Live Nation ha señalado la existencia de AEG y AXS como evidencia de competencia activa en el sector, incluyendo en su defensa pública frente al litigio antimonopolio.",
+      "caveat": "No se verificó en esta investigación una cifra de ingresos, participación de mercado o número de recintos operados por AEG de fuente independiente comparable a las cifras reportadas por Live Nation en su Form 10-K; AEG es una compañía privada que no está obligada a divulgar resultados financieros detallados de la misma forma que Live Nation.",
+      "source_name": "Testimonio de Joe Berchtold ante el Comité Judicial del Senado de Estados Unidos, 24 de enero de 2023: https://www.judiciary.senate.gov/download/testimony-berchtold-2023-01-24?download=1",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Fiscales generales estatales y Departamento de Justicia de Estados Unidos (litigio antimonopolio)",
+      "evidence": "El riesgo competitivo más significativo y mejor documentado para Live Nation no proviene de un rival comercial tradicional sino del propio proceso antimonopolio: el 15 de abril de 2026, un jurado federal determinó que Live Nation y Ticketmaster operaron un monopolio ilegal sobre la venta de boletos, en un juicio liderado por una coalición de 33 estados y el Distrito de Columbia que rechazó un acuerdo de solución previo alcanzado entre la compañía y el Departamento de Justicia en marzo de 2026. La fase de remedio, que podría incluir restricciones estructurales al modelo de negocio integrado de la compañía o una desinversión de Ticketmaster, seguía pendiente ante el juez del caso a diciembre de 2026.",
+      "caveat": "Esta investigación no encontró un remedio final ni una fecha de resolución confirmada para el litigio a diciembre de 2026; comentaristas legales citados en la cobertura de prensa coinciden en que el desenlace definitivo -incluyendo si se ordena una desinversión de Ticketmaster- no se conocerá por años, dado el proceso pendiente de mociones posjuicio, revisión bajo la Ley Tunney del acuerdo con el DOJ, y una apelación que Live Nation ha indicado que presentará.",
+      "source_name": "Axios, 'Live Nation and Ticketmaster lose antitrust case' (15 de abril de 2026): https://www.axios.com/2026/04/15/live-nation-ticketmaster-lose-antitrust-case ; Bloomberg, 'Live Nation Court Loss Leaves Breakup of Ticketer to Judge' (15 de abril de 2026): https://www.bloomberg.com/news/articles/2026-04-15/live-nation-illegally-monopolized-ticketing-market-jury-finds",
+      "confidence": "alta"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El 15 de abril de 2026, un jurado federal determinó que Live Nation y Ticketmaster operaron un monopolio ilegal sobre la venta de boletos y violaron leyes antimonopolio federales y estatales, en un juicio liderado por una coalición de 33 estados y el Distrito de Columbia que había rechazado los términos de un acuerdo de solución alcanzado entre Live Nation y el Departamento de Justicia de Estados Unidos en marzo de 2026.",
+      "what_it_means": "Es el resultado judicial antimonopolio más significativo contra una compañía de entretenimiento en vivo en décadas, y podría derivar en cambios estructurales obligatorios al modelo de negocio integrado de promoción de conciertos, operación de recintos y venta de boletos que caracteriza a la industria desde la fusión de Live Nation y Ticketmaster en 2010.",
+      "effect_on_company": "A diciembre de 2026, el remedio específico (multas, restricciones contractuales, o una posible desinversión de Ticketmaster) seguía pendiente ante el juez Arun Subramanian; Live Nation ha indicado que apelará el veredicto, y el proceso de mociones posjuicio, revisión del acuerdo paralelo con el DOJ bajo la Ley Tunney, y apelación hacen que el desenlace final no se conozca por años, según comentaristas legales.",
+      "is_prediction": false,
+      "source_name": "The Hollywood Reporter, cobertura del veredicto del jurado (15 de abril de 2026): https://www.hollywoodreporter.com/music/music-industry-news/live-nation-trial-verdict-1236561243/ ; Paul Weiss, 'Live Nation/Ticketmaster Antitrust Verdict: Key Takeaways From The States' Jury Trial Win': https://www.paulweiss.com/insights/client-memos/live-nationticketmaster-antitrust-verdict-key-takeaways-from-the-states-jury-trial-win",
+      "confidence": "alta"
+    },
+    {
+      "change": "La Comisión Federal de Comercio de Estados Unidos (FTC) finalizó en diciembre de 2024 una regla que exige a los vendedores de boletos y otros sectores mostrar el precio total, incluyendo todas las tarifas obligatorias, desde el primer momento en que se presenta un precio al consumidor; la regla entró en vigor en mayo de 2025. De forma paralela, el proyecto de ley TICKET Act, que buscaría imponer precios todo incluido de forma permanente a nivel federal además de restricciones al mercado de reventa, fue aprobado por la Cámara de Representantes de Estados Unidos en mayo de 2025.",
+      "what_it_means": "El sector de venta de boletos enfrenta una presión regulatoria creciente específicamente dirigida a la transparencia de precios y a las llamadas 'tarifas ocultas' (junk fees), un tema que ha generado controversia pública durante años en torno a Ticketmaster en particular.",
+      "effect_on_company": "Live Nation reportó haber adoptado precios todo incluido en todos sus recintos y festivales propios antes de que la regla de la FTC entrara en vigor, y afirmó que seis meses de precios todo incluido incrementaron sus ventas en 8%, según comunicación de la propia compañía citada en cobertura de prensa; esta investigación no confirmó si el TICKET Act fue finalmente promulgado como ley federal a diciembre de 2026.",
+      "is_prediction": false,
+      "source_name": "PBS NewsHour, 'A Biden-era junk fee rule is now in effect. Ticketmaster says it will display fees more clearly' (mayo de 2025): https://www.pbs.org/newshour/nation/a-biden-era-junk-fee-rule-is-now-in-effect-ticketmaster-says-it-will-display-fees-more-clearly",
+      "confidence": "media"
+    },
+    {
+      "change": "Un acuerdo de solución (settlement) entre Live Nation y el Departamento de Justicia de Estados Unidos, alcanzado en marzo de 2026 por aproximadamente 280 millones de dólares, propone un límite de cuatro años para contratos de ticketing exclusivos con grandes recintos y una extensión de ocho años al decreto de consentimiento (consent decree) vigente de la compañía; el acuerdo requiere aprobación judicial bajo la Ley Tunney, que seguía pendiente a diciembre de 2026.",
+      "what_it_means": "Si se aprueba, este acuerdo introduciría un límite estructural y permanente a la capacidad de Ticketmaster de mantener contratos de exclusividad de muy largo plazo con recintos, lo que podría facilitar la entrada de competidores de ticketing en el mercado estadounidense a mediano plazo, de forma independiente al resultado del litigio paralelo con los estados.",
+      "effect_on_company": "Una coalición de 33 estados y el Distrito de Columbia rechazó estos términos por considerarlos insuficientes y continuó litigando de forma independiente, lo que llevó al veredicto de jurado en contra de la compañía el 15 de abril de 2026; el acuerdo con el DOJ y el remedio del caso de los estados son procesos legales distintos que podrían producir resultados regulatorios adicionales o superpuestos para la compañía.",
+      "is_prediction": false,
+      "source_name": "Complete Music Update, 'US Department Of Justice defends its Live Nation settlement' (1 de julio de 2026): https://completemusicupdate.com/us-department-of-justice-defends-its-live-nation-settlement-which-delivers-real-reform-today-rather-than-waiting-years-for-judicial-resolution/",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "La decisión del juez Arun Subramanian sobre la fase de remedio del caso antimonopolio de los 33 estados y el Distrito de Columbia, incluyendo si se ordena alguna forma de desinversión de Ticketmaster o restricciones estructurales adicionales al modelo de negocio integrado de Live Nation.",
+    "Si el acuerdo de solución entre Live Nation y el Departamento de Justicia (marzo de 2026) recibe aprobación final bajo la revisión de la Ley Tunney, y si sus términos (incluido el límite de cuatro años a contratos de ticketing exclusivos) terminan aplicándose de forma efectiva.",
+    "El avance de la apelación que Live Nation ha indicado que presentará contra el veredicto del jurado del 15 de abril de 2026, y el efecto de cualquier resultado regulatorio sobre la participación de mercado de Ticketmaster frente a AXS, SeatGeek y otros competidores de ticketing.",
+    "Si el proyecto de ley TICKET Act avanza en el Senado de Estados Unidos y es finalmente promulgado como ley federal, lo que impondría precios todo incluido permanentes y restricciones adicionales al mercado de reventa de boletos a nivel nacional."
+  ]
+}

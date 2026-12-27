@@ -130,6 +130,14 @@
 // business_model_summary) immediately before this update, not inferred
 // from the earlier editorial-review approval alone. 260 tickers total
 // (244 + 16 new - 0 removed).
+// Refreshed again 2026-12-27: added 16 tickers from the Radar 200 -> 300
+// expansion's Lote 4 Consumo Parte B (GIS, HRL, KDP, LVS, LYV, MGM, MNST,
+// MO, POST, RL, SAM, STZ, SYY, TPR, WSM, WYNN) — each independently
+// re-verified directly against production Supabase (version=2,
+// review_status='published', is_current=true, non-empty
+// business_model_summary) immediately before this update, not inferred
+// from the earlier editorial-review approval alone. 276 tickers total
+// (260 + 16 new - 0 removed).
 // GOOG (Alphabet Class C), added 2026-12-08: unlike the other 104, GOOG has
 // no row of its own in `company_qualitative_content` — it doesn't need one.
 // `qualitativeContentApi.get` (src/lib/api.ts) reads GOOGL's real published
@@ -150,16 +158,17 @@ export const RADAR_CONFIRMED_PUBLISHED_TICKERS = new Set<string>([
   "CMG", "COF", "COIN", "COP", "COST", "CPRT", "CRL", "CRM", "CROX", "CRWD", "CSCO", "CSX", "CVS", "CVX", "D",
   "DAL", "DBX", "DE", "DECK", "DELL", "DEO", "DG", "DGX", "DHR", "DIS", "DKS", "DLTR", "DOCU", "DOW", "DPZ",
   "DRI", "DT", "DUK", "DUOL", "DVA", "DXCM", "EBAY", "EL", "ELF", "ELV", "ENB", "EQIX", "ETN", "EW", "EXPE",
-  "FCX", "FFIV", "FISV", "FND", "FOXA", "FTNT", "GE", "GEHC", "GILD", "GM", "GOOG", "GOOGL", "GRMN", "GS", "HCA",
-  "HD", "HEI", "HON", "HOOD", "HQY", "HSY", "HUM", "ICE", "IDXX", "ILMN", "INCY", "INFY", "INTC", "INTU", "IQV",
-  "ISRG", "ITUB", "JBL", "JNJ", "JPM", "KLAC", "KMB", "KMI", "KO", "KR", "LH", "LHX", "LIN", "LLY", "LOW", "LRCX",
-  "LULU", "LYB", "MA", "MAR", "MCD", "MCK", "MDT", "MELI", "META", "MLM", "MPC", "MRK", "MRNA", "MRSH", "MRVL",
-  "MS", "MSCI", "MSFT", "MSI", "MU", "NEE", "NFLX", "NKE", "NLY", "NU", "NUE", "NVDA", "NVO", "NXPI", "OKE",
-  "OMC", "ORA", "ORCL", "ORLY", "OTIS", "OXY", "PANW", "PCG", "PEP", "PFE", "PG", "PGR", "PINS", "PLD", "PLTR",
-  "PM", "PNC", "PODD", "PPG", "PTC", "PWR", "QCOM", "RCL", "RDDT", "REGN", "RMD", "RNR", "ROK", "ROKU", "ROST",
-  "RTX", "RVTY", "SBUX", "SCCO", "SCHW", "SHW", "SLB", "SMCI", "SNAP", "SNDK", "SNPS", "SO", "SPG", "SPGI", "SPOT",
-  "SRE", "SYK", "T", "TDG", "TGT", "TJX", "TMO", "TMUS", "TSLA", "TSM", "TTD", "TTWO", "TXN", "UBER", "UNH",
-  "UNP", "UPS", "USB", "V", "VALE", "VEEV", "VRTX", "VST", "VZ", "WDAY", "WFC", "WM", "WMB", "WMT", "WY",
+  "FCX", "FFIV", "FISV", "FND", "FOXA", "FTNT", "GE", "GEHC", "GILD", "GIS", "GM", "GOOG", "GOOGL", "GRMN", "GS",
+  "HCA", "HD", "HEI", "HON", "HOOD", "HQY", "HRL", "HSY", "HUM", "ICE", "IDXX", "ILMN", "INCY", "INFY", "INTC",
+  "INTU", "IQV", "ISRG", "ITUB", "JBL", "JNJ", "JPM", "KDP", "KLAC", "KMB", "KMI", "KO", "KR", "LH", "LHX", "LIN",
+  "LLY", "LOW", "LRCX", "LULU", "LVS", "LYB", "LYV", "MA", "MAR", "MCD", "MCK", "MDT", "MELI", "META", "MGM",
+  "MLM", "MNST", "MO", "MPC", "MRK", "MRNA", "MRSH", "MRVL", "MS", "MSCI", "MSFT", "MSI", "MU", "NEE", "NFLX",
+  "NKE", "NLY", "NU", "NUE", "NVDA", "NVO", "NXPI", "OKE", "OMC", "ORA", "ORCL", "ORLY", "OTIS", "OXY", "PANW",
+  "PCG", "PEP", "PFE", "PG", "PGR", "PINS", "PLD", "PLTR", "PM", "PNC", "PODD", "POST", "PPG", "PTC", "PWR",
+  "QCOM", "RCL", "RDDT", "REGN", "RL", "RMD", "RNR", "ROK", "ROKU", "ROST", "RTX", "RVTY", "SAM", "SBUX", "SCCO",
+  "SCHW", "SHW", "SLB", "SMCI", "SNAP", "SNDK", "SNPS", "SO", "SPG", "SPGI", "SPOT", "SRE", "STZ", "SYK", "SYY",
+  "T", "TDG", "TGT", "TJX", "TMO", "TMUS", "TPR", "TSLA", "TSM", "TTD", "TTWO", "TXN", "UBER", "UNH", "UNP",
+  "UPS", "USB", "V", "VALE", "VEEV", "VRTX", "VST", "VZ", "WDAY", "WFC", "WM", "WMB", "WMT", "WSM", "WY", "WYNN",
   "XOM", "YUM", "ZBRA", "ZETA",
 ]);
 

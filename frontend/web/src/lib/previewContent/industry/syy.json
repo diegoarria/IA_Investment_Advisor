@@ -1,0 +1,101 @@
+{
+  "ticker": "SYY",
+  "competitors": [
+    {
+      "segment": "Distribución nacional de servicios de alimentos (foodservice) en EE. UU.",
+      "rivals": ["US Foods Holding Corp.", "Performance Food Group (PFG)"],
+      "note": "US Foods y Performance Food Group son los dos competidores de escala nacional más directos de Sysco en la distribución de alimentos a restaurantes, hospitales, escuelas y hoteles en EE. UU. Performance Food Group reportó un crecimiento de 11.1% en el volumen de casos de su segmento Independent Foodservice durante los primeros nueve meses del año fiscal 2026, atribuido por la propia compañía a ganancias de participación de mercado. Las conversaciones de fusión entre Performance Food Group y US Foods -que habrían creado un competidor combinado con más de 100,000 millones de dólares en ventas anuales- terminaron sin acuerdo según cobertura de FreightWaves de 2026. Sysco estima su propia participación en el mercado de alimentos fuera del hogar de EE. UU. en 17.6% para 2025 (citando datos de Technomic), pero esta investigación no encontró una cifra de participación comparable y verificada de forma independiente para US Foods o PFG.",
+      "source_name": "Performance Food Group Company - Comunicado de resultados del tercer trimestre del año fiscal 2026: https://s22.q4cdn.com/140600076/files/doc_financials/2026/q3/PFGC_3Q26_Press-Release.pdf ; FreightWaves, cobertura sobre el fin de conversaciones de fusión entre Performance Food Group y US Foods: https://www.freightwaves.com/?p=568101",
+      "confidence": "media"
+    },
+    {
+      "segment": "Mayoristas 'cash and carry' orientados a restaurantes",
+      "rivals": ["Jetro Restaurant Depot (adquirido por Sysco, cerrado el 16 de diciembre de 2026)", "Costco Business Center"],
+      "note": "Jetro Restaurant Depot era, antes de ser adquirido por Sysco, el mayor operador de clubes de almacén tipo 'cash and carry' orientado a restaurantes en EE. UU., con 166 ubicaciones en 35 estados y más de 725,000 clientes; su modelo de negocio -donde el cliente visita físicamente el almacén y se lleva la mercancía, en lugar de recibir entregas programadas como en el modelo tradicional de Sysco- representaba un competidor de naturaleza distinta dentro del sector de distribución de alimentos. Tras el cierre de la adquisición el 16 de diciembre de 2026, Restaurant Depot pasó a operar como unidad independiente dentro de Sysco, lo que convierte a esta categoría en un segmento interno de la compañía en lugar de un competidor externo; otros operadores de clubes de almacén orientados a negocios, como Costco Business Center, permanecen como competidores externos en este segmento.",
+      "source_name": "Sysco Corporation - Form 8-K sobre el anuncio (30 de marzo de 2026) y cierre (16 de diciembre de 2026) de la adquisición de Jetro Restaurant Depot, presentados ante la SEC (CIK 0000096021); cobertura corroborante de Modern Distribution Management y FreightWaves",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Distribución regional, local y especializada",
+      "rivals": ["Distribuidores regionales y multi-regionales no identificados individualmente en esta investigación", "Mayoristas en línea de venta directa"],
+      "note": "El propio Form 10-K de Sysco describe la industria de distribución de alimentos como fragmentada y altamente competitiva, señalando a distribuidores locales, regionales y multi-regionales, así como a competidores especializados por categoría de producto y a mayoristas en línea de venta directa, como rivales relevantes además de los competidores de escala nacional. Esta investigación no identificó ni cuantificó individualmente a distribuidores regionales específicos.",
+      "source_name": "Sysco Corporation - Form 10-K año fiscal 2026, sección de Factores de Riesgo (Item 1A), presentado ante la SEC (CIK 0000096021): https://www.sec.gov/Archives/edgar/data/0000096021/000009602126000033/syy-20260627.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Organizaciones de compra grupal (Group Purchasing Organizations, GPOs)",
+      "rivals": ["GPOs no identificadas individualmente en esta investigación"],
+      "note": "El propio Form 10-K de Sysco reconoce que la competencia y el impacto de las organizaciones de compra grupal (GPOs) -entidades que agregan el poder de compra de múltiples operadores de restaurantes u otras instituciones para negociar mejores precios con los distribuidores- pueden reducir los márgenes de la compañía. Esta investigación no cuantificó el efecto específico de las GPOs en los márgenes de Sysco ni identificó a GPOs individuales relevantes en el sector.",
+      "source_name": "Sysco Corporation - Form 10-K año fiscal 2026, sección de Factores de Riesgo (Item 1A), presentado ante la SEC (CIK 0000096021): https://www.sec.gov/Archives/edgar/data/0000096021/000009602126000033/syy-20260627.htm",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ventas totales y por segmento en el año fiscal 2026",
+        "finding": "Sysco reportó ventas totales de 84,600 millones de dólares en el año fiscal 2026 (terminado el 27 de junio de 2026), un incremento de 3.9% frente a los 81,400 millones de dólares del año fiscal 2025. En el cuarto trimestre del año fiscal 2026, las ventas del segmento de Operaciones de Servicios de Alimentos en EE. UU. crecieron 4.4% a 15,400 millones de dólares, y las ventas del segmento de Operaciones Internacionales de Servicios de Alimentos crecieron 6.7% a 4,200 millones de dólares (o 5.6% a tipo de cambio constante). Para el año fiscal 2027, Sysco introdujo una guía de crecimiento de ventas de 6%-7% sobre una base de 53 semanas, que ya incorpora la contribución esperada de la adquisición de Jetro Restaurant Depot.",
+        "figure_note": "Ventas totales de 84,600 millones de dólares en el año fiscal 2026 (+3.9%); Operaciones de Servicios de Alimentos en EE. UU. en el cuarto trimestre: 15,400 millones de dólares (+4.4%); Operaciones Internacionales en el cuarto trimestre: 4,200 millones de dólares (+6.7%).",
+        "source_document_date": "2026-08-04",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Demanda mixta en el sector de alimentos fuera del hogar y recuperación gradual del volumen local",
+        "finding": "La gerencia de Sysco describió las condiciones de demanda en el sector de alimentos fuera del hogar como mixtas durante la llamada de resultados del primer trimestre del año fiscal 2026 (28 de octubre de 2025), señalando debilidad persistente en el tráfico de restaurantes, particularmente entre cadenas nacionales, mientras el crecimiento de volumen de casos independiente seguía superando al de cadenas según un análisis de la industria de Solomon Partners de febrero de 2026. El crecimiento de volumen local de EE. UU. de Sysco fue de 1.2% en el segundo trimestre del año fiscal 2026 (terminado el 27 de diciembre de 2025), con la gerencia proyectando una aceleración a al menos 2.5% en la segunda mitad del año fiscal.",
+        "figure_note": "Crecimiento de volumen local de EE. UU. de 1.2% en el segundo trimestre del año fiscal 2026, con meta de aceleración a al menos 2.5% en la segunda mitad del año fiscal; margen bruto de 18.3% en el mismo trimestre (+15 puntos base interanual).",
+        "source_document_date": "2026-01-27",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "US Foods Holding Corp. y Performance Food Group",
+      "evidence": "Ambas compañías son competidores de escala nacional en la distribución de servicios de alimentos en EE. UU. Performance Food Group reportó un crecimiento de 11.1% en el volumen de casos de su segmento Independent Foodservice durante los primeros nueve meses del año fiscal 2026, que la propia compañía atribuye a ganancias de participación de mercado frente a competidores no identificados individualmente en su comunicado.",
+      "caveat": "Esta investigación no encontró una cifra de participación de mercado específica y verificada de forma independiente para US Foods o Performance Food Group frente a Sysco; el crecimiento de volumen de casos reportado por PFG no es directamente comparable con el crecimiento de volumen local de EE. UU. reportado por Sysco (1.2% en el segundo trimestre del año fiscal 2026) dado que corresponden a definiciones de segmento distintas entre compañías.",
+      "source_name": "Performance Food Group Company - Comunicado de resultados del tercer trimestre del año fiscal 2026: https://s22.q4cdn.com/140600076/files/doc_financials/2026/q3/PFGC_3Q26_Press-Release.pdf",
+      "confidence": "media"
+    },
+    {
+      "rival": "Jetro Restaurant Depot (pre-adquisición)",
+      "evidence": "Antes de ser adquirido por Sysco, Jetro Restaurant Depot operaba 166 ubicaciones en 35 estados de EE. UU., atendía a más de 725,000 clientes y generó aproximadamente 16,000 millones de dólares en ingresos, 2,100 millones de dólares en EBITDA y 1,900 millones de dólares en flujo de caja libre durante 2025, cifras utilizadas por Sysco para justificar un múltiplo de adquisición de aproximadamente 14.6 veces la utilidad operativa de Jetro en 2025.",
+      "caveat": "Estas cifras provienen de los materiales de anuncio de la propia transacción de Sysco (30 de marzo de 2026) y de cobertura de prensa financiera corroborante; esta investigación no verificó estas cifras directamente contra los estados financieros auditados de Jetro Holdings, dado que, como compañía privada, no está sujeta a los mismos requisitos de divulgación pública que Sysco.",
+      "source_name": "Sysco Corporation - Form 8-K sobre el anuncio de la adquisición de Jetro Restaurant Depot (30 de marzo de 2026), presentado ante la SEC (CIK 0000096021); cobertura corroborante de Modern Distribution Management y Latham & Watkins",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Sysco anunció el 30 de marzo de 2026 la adquisición de Jetro Restaurant Depot por aproximadamente 29,100 millones de dólares, cerrada el 16 de diciembre de 2026 tras una investigación de ocho meses de la Comisión Federal de Comercio de EE. UU. (FTC) que concluyó sin acción por un empate 1-1 entre sus comisionados.",
+      "what_it_means": "El sector de distribución de alimentos en EE. UU. avanza hacia una mayor consolidación entre los jugadores de mayor escala, incorporando un modelo de negocio distinto (cash and carry) dentro de la estructura de un distribuidor tradicional de entregas programadas; el desenlace regulatorio -un empate entre comisionados en lugar de una autorización clara o un bloqueo- sugiere que el criterio antimonopolio aplicado a fusiones de gran escala en el sector puede depender en parte de la composición política de la FTC en un momento dado, no solo de un análisis económico uniforme.",
+      "effect_on_company": "Sysco incorpora una red adicional de 166 ubicaciones y más de 725,000 clientes, proyecta sinergias de costos de aproximadamente 250 millones de dólares anuales dentro de tres años, pero asume un incremento significativo de apalancamiento financiero (de aproximadamente 2.8-2.9 veces a aproximadamente 4.5 veces EBITDA ajustado al cierre) y pausó las recompras de acciones mientras reduce deuda.",
+      "is_prediction": false,
+      "source_name": "Comisión Federal de Comercio de EE. UU. (FTC), declaraciones del presidente Ferguson y el comisionado Meador sobre el cierre de la investigación (16 de diciembre de 2026): https://www.ftc.gov/system/files/ftc_gov/pdf/sysco-rd-chairman-ferguson-statement.pdf ; Sysco Corporation - Form 8-K sobre el anuncio de la transacción (30 de marzo de 2026)",
+      "confidence": "alta"
+    },
+    {
+      "change": "Las conversaciones de fusión entre Performance Food Group y US Foods -que habrían creado un competidor combinado con más de 100,000 millones de dólares en ventas anuales- terminaron sin acuerdo, según cobertura de FreightWaves de 2026.",
+      "what_it_means": "Si esa fusión se hubiera concretado, habría creado un rival de escala mucho más cercana a la de Sysco, intensificando la competencia directa en el segmento de distribución nacional; el hecho de que las conversaciones terminaran sin acuerdo deja, por ahora, la estructura competitiva nacional sin un segundo jugador de escala comparable a Sysco tras su propia adquisición de Jetro Restaurant Depot.",
+      "effect_on_company": "Esta investigación no cuantificó un efecto directo y medible sobre los resultados financieros de Sysco derivado del fin de estas conversaciones; se trata de un cambio en la estructura competitiva del sector más que de un evento con impacto financiero inmediato reportado por Sysco.",
+      "is_prediction": false,
+      "source_name": "FreightWaves, cobertura sobre el fin de conversaciones de fusión entre Performance Food Group y US Foods (2026): https://www.freightwaves.com/?p=568101",
+      "confidence": "media"
+    },
+    {
+      "change": "Persistente debilidad en el tráfico de restaurantes, particularmente entre cadenas nacionales, con el crecimiento de volumen de casos independiente superando de forma consistente al de cadenas según análisis de la industria (Solomon Partners, febrero de 2026).",
+      "what_it_means": "El sector de alimentos fuera del hogar en EE. UU. muestra una divergencia entre el segmento de restaurantes independientes (que sigue creciendo) y el de cadenas nacionales (con tráfico más débil), lo que puede favorecer de forma desigual a los distribuidores según su mezcla de clientes entre ambos segmentos.",
+      "effect_on_company": "Sysco reportó una mejora secuencial en su crecimiento de volumen local de EE. UU. (de clientes mayormente independientes) a lo largo del año fiscal 2026, con una meta de aceleración a al menos 2.5% en la segunda mitad del año, lo que sugiere que la compañía se está beneficiando de la fortaleza relativa del segmento independiente frente a la debilidad de cadenas nacionales.",
+      "is_prediction": true,
+      "source_name": "Solomon Partners, 'Food Distribution Quarterly Update' (febrero de 2026): https://solomonpartners.com/wp-content/uploads/2026/02/Solomon-Partners-Food-Distribution_Quarterly-Update-2026.02.pdf ; Sysco Corporation - comunicado de resultados del segundo trimestre del año fiscal 2026 (27 de enero de 2026)",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El desempeño financiero consolidado de Sysco en los primeros reportes trimestrales que incluyan a Restaurant Depot tras el cierre de la adquisición el 16 de diciembre de 2026, incluyendo el apalancamiento neto real frente a la meta de reducción de más de 1.0 veces EBITDA ajustado en 24 meses.",
+      "Si Performance Food Group y US Foods retoman conversaciones de fusión en el futuro, lo que crearía un competidor de escala nacional más cercana a la de Sysco.",
+    "La evolución del crecimiento de volumen local/independiente de Sysco frente al de sus competidores nacionales en cada publicación trimestral de resultados.",
+    "Cualquier litigio o acción legislativa posterior relacionada con la concentración en la distribución de alimentos tras el cierre de la adquisición de Jetro Restaurant Depot, dado que la decisión de la FTC se resolvió por un empate entre comisionados y no por una autorización mayoritaria clara."
+  ]
+}

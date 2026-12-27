@@ -1,0 +1,94 @@
+{
+  "ticker": "HRL",
+  "competitors": [
+    {
+      "segment": "Procesamiento de proteína de cerdo",
+      "rivals": ["Tyson Foods", "Smithfield Foods (WH Group)", "JBS USA / Pilgrim's Pride", "Seaboard Foods"],
+      "note": "Hormel Foods compite principalmente con otros grandes procesadores de proteína animal en Estados Unidos. Según el propio Form 10-K del año fiscal 2025 de la compañía, Hormel compite principalmente con fabricantes de productos de cerdo y pavo, además de con productores de otras proteínas. Tyson Foods, Smithfield Foods (propiedad de la china WH Group) y JBS USA/Pilgrim's Pride son considerablemente más grandes que Hormel en ingresos totales de proteína animal, aunque Hormel mantiene una proporción mayor de su portafolio en productos de marca y valor agregado frente al negocio de carne fresca commodity de estos competidores.",
+      "source_name": "Hormel Foods Corporation - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000048465), Item 1 (Negocio): https://www.sec.gov/Archives/edgar/data/48465/000004846525000059/hrl-20251026.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Pavo (turkey)",
+      "rivals": ["Butterball", "Cargill", "Perdue Farms"],
+      "note": "El negocio de pavo de Hormel (marca Jennie-O) compite con otros grandes productores de pavo en Estados Unidos. Toda la industria del pavo, incluyendo a competidores como Butterball, ha enfrentado disrupciones recurrentes por brotes de influenza aviar altamente patógena (HPAI) en los años recientes, lo que convierte este riesgo sanitario en un factor que afecta a todo el sector más que una desventaja específica de Hormel frente a sus rivales directos en esta categoría.",
+      "source_name": "Hormel Foods Corporation - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000048465), sección de Factores de Riesgo sobre HPAI: https://www.sec.gov/Archives/edgar/data/48465/000004846525000059/hrl-20251026.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Alimentos empaquetados de marca y botanas",
+      "rivals": ["Conagra Brands", "Kraft Heinz", "General Mills", "Mondelez International"],
+      "note": "En categorías de alimentos empaquetados de marca (botanas, comidas preparadas, crema de maní), Hormel compite con grandes compañías de alimentos empaquetados diversificadas como Conagra Brands y Kraft Heinz (de quien Hormel adquirió la marca Planters en 2021 por 3,350 millones de dólares). El propio Kraft Heinz había señalado a Planters como una marca bajo presión de productos de marca propia (private label) al momento de la venta, y Hormel reconoció un cargo de deterioro de 59.1 millones de dólares sobre el valor de esa marca en el año fiscal 2025.",
+      "source_name": "Hormel Foods Corporation - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000048465); cobertura de prensa sobre la adquisición de Planters (Bloomberg, CNBC, febrero de 2021)",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ventas netas del año fiscal 2025 con caída simultánea de utilidad neta",
+        "finding": "Hormel Foods reportó ventas netas totales de 12,106.2 millones de dólares en el año fiscal 2025, un incremento de 1.6% frente a 11,920.8 millones de dólares en 2024, con crecimiento en los tres segmentos (Retail +1.1%, Foodservice +2.5%, International +1.1%). Sin embargo, la utilidad neta atribuible a la compañía cayó 40.6% en el mismo periodo, de 805.0 a 478.2 millones de dólares, y la utilidad diluida por acción cayó de 1.47 a 0.87 dólares, impulsada principalmente por cargos de deterioro no monetarios de 225.7 millones de dólares combinados (inversión en Garudafood, marcas Planters y Chi-Chi's) reconocidos en el cuarto trimestre.",
+        "figure_note": "Ventas netas de 12,106.2 millones de dólares (+1.6%); utilidad neta atribuible de 478.2 millones de dólares frente a 805.0 millones de dólares en 2024 (-40.6%); utilidad diluida por acción de 0.87 dólares frente a 1.47 dólares.",
+        "source_document_date": "2025-12-05",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Guía de la compañía para el año fiscal 2026",
+        "finding": "Hormel Foods guio ventas netas de entre 12,200 y 12,500 millones de dólares para el año fiscal 2026 y utilidad diluida por acción ajustada (no-GAAP) de entre 1.43 y 1.51 dólares, un crecimiento de 4% a 10% frente a la utilidad diluida por acción ajustada de 1.37 dólares reportada en el año fiscal 2025. La compañía anticipó que la utilidad declinaría en el primer trimestre del año fiscal 2026, seguida de crecimiento en cada uno de los tres trimestres restantes, en parte por las restricciones de suministro de pavo esperadas durante la primera mitad del año.",
+        "figure_note": "Guía de ventas netas de 12,200 a 12,500 millones de dólares y utilidad diluida por acción ajustada de 1.43 a 1.51 dólares para el año fiscal 2026 (crecimiento de 4% a 10% frente a 1.37 dólares en 2025).",
+        "source_document_date": "2025-12-04",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Tyson Foods",
+      "evidence": "Tyson Foods es considerablemente más grande que Hormel Foods en ingresos totales de proteína animal y compite en categorías de carne de cerdo y pollo, aunque con un portafolio de marca menos concentrado en productos empaquetados de alto reconocimiento que el de Hormel. No se verificó en esta investigación una comparación financiera directa y actualizada entre ambas compañías para el año fiscal 2025.",
+      "caveat": "No se obtuvo en esta investigación una cifra de participación de mercado específica y consistente entre fuentes para Hormel frente a Tyson en categorías compartidas (por ejemplo, tocino o productos de cerdo procesado).",
+      "source_name": "Hormel Foods Corporation - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000048465), Item 1 (Negocio): https://www.sec.gov/Archives/edgar/data/48465/000004846525000059/hrl-20251026.htm",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Kraft Heinz (vendedor de Planters)",
+      "evidence": "Hormel adquirió la marca Planters de Kraft Heinz en 2021 por 3,350 millones de dólares, la adquisición más grande en la historia de Hormel. El propio CEO de Kraft Heinz en ese momento (Miguel Patricio) señaló que Planters era una de las marcas de Kraft Heinz más afectadas por la competencia de productos de marca propia, lo que motivó parte de la decisión de venta. En el año fiscal 2025, Hormel reconoció un cargo de deterioro de 59.1 millones de dólares sobre el valor de esa misma marca.",
+      "caveat": "No se verificó en esta investigación si la presión de marca propia sobre Planters se intensificó específicamente tras la adquisición por Hormel, o si otros factores (por ejemplo, costos de insumos de nueces, cambios en el consumo de botanas) explican una parte mayor del deterioro reconocido en 2025.",
+      "source_name": "Bloomberg, 'Hormel to Buy Planters From Kraft Heinz for $3.35 Billion' (11 de febrero de 2021); Hormel Foods Corporation - Form 10-K año fiscal 2025 (SEC EDGAR)",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Brotes recurrentes de influenza aviar altamente patógena (HPAI) en la cadena de suministro de pavo de Estados Unidos, detectados en el negocio Jennie-O de Hormel durante los años fiscales 2024 y 2025, con restricciones de suministro esperadas por la propia compañía al menos durante la primera mitad del año fiscal 2026.",
+      "what_it_means": "El sector de producción de pavo en Estados Unidos enfrenta un riesgo sanitario recurrente y estructural (no un evento aislado) que reduce la disponibilidad de producto, eleva los costos de producción y ha llevado a reestructuraciones de negocio en toda la industria, afectando tanto a Hormel/Jennie-O como a otros grandes productores de pavo.",
+      "effect_on_company": "Hormel anunció la venta de su negocio de pavo entero (whole-bird) a Life-Science Innovations, conservando la marca Jennie-O y los pavos machos (toms) para productos de pavo molido y fiambres, y reportó recortes de personal (más de 230 empleados) en una planta de procesamiento de Jennie-O en Minnesota vinculados a los brotes.",
+      "is_prediction": false,
+      "source_name": "Hormel Foods Corporation - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000048465), sección de Factores de Riesgo: https://www.sec.gov/Archives/edgar/data/48465/000004846525000059/hrl-20251026.htm ; cobertura de prensa especializada (Meat+Poultry, Star Tribune, Food Dive)",
+      "confidence": "alta"
+    },
+    {
+      "change": "Migración continua de consumidores hacia productos de marca propia (private label) en categorías de alimentos empaquetados, incluyendo botanas, en un contexto de presión inflacionaria sobre el gasto del consumidor.",
+      "what_it_means": "Las compañías de alimentos empaquetados de marca, incluyendo a Hormel, enfrentan presión estructural para justificar precios premium frente a alternativas de marca propia más económicas, especialmente en categorías donde la diferenciación de producto es limitada.",
+      "effect_on_company": "El cargo de deterioro de 59.1 millones de dólares reconocido por Hormel sobre la marca Planters en el año fiscal 2025 es consistente con la presión de marca propia que el propio Kraft Heinz había señalado sobre esa marca antes de venderla a Hormel en 2021; no se cuantificó en esta investigación el efecto específico de esta tendencia en otras marcas del portafolio de Hormel más allá de Planters.",
+      "is_prediction": false,
+      "source_name": "Bloomberg, cobertura de la venta de Planters (febrero de 2021); Hormel Foods Corporation - Form 10-K año fiscal 2025 (SEC EDGAR)",
+      "confidence": "media"
+    },
+    {
+      "change": "Riesgo de aranceles de Estados Unidos sobre una variedad de países, identificado como factor de riesgo prospectivo en el Form 10-K de Hormel, en un contexto de operaciones internacionales activas de la compañía en mercados como China (crecimiento de volumen y ventas en el año fiscal 2025, con inversión en una planta en Jiaxing) y Brasil (presión competitiva y caída de ventas en el año fiscal 2025).",
+      "what_it_means": "Las compañías de alimentos con cadenas de suministro y ventas internacionales, incluyendo Hormel, permanecen expuestas a cambios en la política comercial de Estados Unidos y de otros países que podrían elevar costos de insumos o afectar el acceso a mercados de exportación, aun cuando el efecto reportado hasta la fecha haya sido menor.",
+      "effect_on_company": "El propio comunicado de resultados del cuarto trimestre de 2025 de Hormel describió el efecto de los aranceles en los resultados del año fiscal 2025 como menor; la compañía no cuantificó un efecto en dólares o en puntos de margen atribuible específicamente a aranceles.",
+      "is_prediction": true,
+      "source_name": "Hormel Foods Corporation - Form 10-K año fiscal 2025 (SEC EDGAR, CIK 0000048465), sección de Factores de Riesgo; comunicado de resultados del cuarto trimestre y año completo de 2025 (4 de diciembre de 2025)",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "La evolución de las restricciones de suministro de pavo por HPAI hacia la primera mitad del año fiscal 2026, tal como la propia compañía las anticipó, y el efecto medible de la venta del negocio de pavo entero a Life-Science Innovations en los resultados del segmento Retail.",
+    "Si Hormel Foods reconoce cargos de deterioro adicionales sobre otras marcas de su portafolio (por ejemplo, Applegate, Justin's o Wholly) en reportes futuros, como señal de presión competitiva estructural más amplia en el sector de alimentos empaquetados de marca.",
+    "El desempeño operativo de la compañía bajo el liderazgo permanente de John Ghingo (CEO desde el 26 de octubre de 2026) en sus primeros trimestres completos, incluyendo si la guía de utilidad diluida por acción ajustada de 1.43 a 1.51 dólares para el año fiscal 2026 se cumple.",
+    "Cualquier cambio en la política arancelaria de Estados Unidos que afecte directamente las operaciones de Hormel en China o Brasil, o los insumos importados por la compañía (por ejemplo, nueces para Planters)."
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "ticker": "RL",
+  "competitors": [
+    {
+      "segment": "Marcas de 'lifestyle' estadounidenses de precio medio-alto",
+      "rivals": ["PVH Corp. (Tommy Hilfiger, Calvin Klein)", "VF Corporation"],
+      "note": "PVH Corp. es identificado de forma consistente por análisis de mercado como el competidor más directo de Ralph Lauren en el segmento de marca de estilo de vida estadounidense, con un portafolio de categorías similar (apparel, accesorios, calzado, belleza, productos para el hogar); su marca Tommy Hilfiger se posiciona como más contemporánea y 'preppy' frente al posicionamiento de 'lujo americano clásico' de Ralph Lauren. No se verificó en esta investigación una cifra de participación de mercado exacta y consistente entre fuentes para ninguna de las dos compañías en 2025-2026; las fuentes de comparación encontradas datan en parte de 2019-2021.",
+      "source_name": "Coresight Research, 'Head to Head in Apparel: PVH vs. Ralph Lauren'; CB Insights, comparación PVH Corp. vs. Ralph Lauren Corporation (consultado diciembre de 2026)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Accesorios de cuero y moda de precio medio-alto",
+      "rivals": ["Tapestry (Coach, Kate Spade)", "Capri Holdings (Michael Kors, Versace, Jimmy Choo)"],
+      "note": "Tapestry y Capri Holdings son consideradas comparables cercanas de Ralph Lauren por clasificación de industria en plataformas de datos bursátiles, aunque su modelo de negocio está centrado principalmente en bolsos y accesorios de cuero, mientras que Ralph Lauren se enfoca principalmente en apparel de estilo de vida con accesorios de cuero complementarios, según análisis de mercado consultados en esta investigación. Esta diferencia de mezcla de categorías limita la comparabilidad directa de métricas financieras entre estas compañías y Ralph Lauren.",
+      "source_name": "Análisis comparativo de mercado de terceros (financialcontent.com, Macroaxis), consultado diciembre de 2026",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Casas de lujo europeas de mayor escala",
+      "rivals": ["LVMH", "Kering", "Burberry", "Hugo Boss", "Moncler"],
+      "note": "Estas compañías compiten con Ralph Lauren principalmente en los segmentos de precio más alto de su portafolio (Ralph Lauren Collection, Purple Label), aunque operan a una escala de ingresos considerablemente mayor en el caso de LVMH y Kering, y con un posicionamiento de precio generalmente más alto en promedio que la oferta núcleo de Ralph Lauren (Polo Ralph Lauren, Lauren Ralph Lauren). No se verificó en esta investigación una comparación cuantitativa directa de participación de mercado o escala entre Ralph Lauren y estas casas de lujo europeas para el año fiscal 2026.",
+      "source_name": "Morningstar, 'Redesign your portfolio with these fashion and luxury goods stocks' y análisis comparativos de mercado de terceros, consultados diciembre de 2026",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Reserva directa al consumidor por grandes almacenes y canal mayorista",
+      "rivals": ["Macy's", "Nordstrom", "Grandes almacenes y distribuidores mayoristas en general"],
+      "note": "Ralph Lauren depende en parte de grandes almacenes y distribuidores mayoristas para una porción de sus ingresos, lo que la expone a decisiones de estos distribuidores sobre el espacio de anaquel asignado a la marca frente a competidores, y a la salud financiera general del canal de grandes almacenes en Norteamérica. La propia estrategia de 'elevación de marca' de Ralph Lauren implica racionalizar activamente puertas mayoristas de menor nivel, lo que reduce su propia exposición a este canal de forma deliberada.",
+      "source_name": "Ralph Lauren Corporation - Comunicado de resultados del cuarto trimestre y año completo del año fiscal 2026 (21 de mayo de 2026): https://www.sec.gov/Archives/edgar/data/0001037038/000162828026037053/rl-20260328xex991xpressrel.htm",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos del año fiscal 2026, superando por primera vez los 8,000 millones de dólares",
+        "finding": "Ralph Lauren reportó ingresos netos totales de 8,114.5 millones de dólares en el año fiscal 2026 (terminado el 28 de marzo de 2026), un incremento de 15% en términos reportados (12% a tipo de cambio constante) frente al año fiscal 2025, superando por primera vez en su historia la marca de 8,000 millones de dólares de ingresos anuales. El crecimiento fue impulsado por las tres regiones principales: Norteamérica (+9.2%, a 3,329.6 millones de dólares), Europa (+16.7% reportado, +8.7% a tipo de cambio constante, a 2,538.9 millones de dólares) y Asia (+23.1% reportado, +21.5% a tipo de cambio constante, a 2,103.5 millones de dólares), siendo Asia la región de mayor crecimiento relativo.",
+        "figure_note": "Ingresos totales de 8,114.5 millones de dólares (+15% reportado, +12% a tipo de cambio constante); Asia +23.1% reportado a 2,103.5 millones de dólares.",
+        "source_document_date": "2026-05-21",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Aceleración continua en el primer semestre del año fiscal 2027, liderada por China",
+        "finding": "En el segundo trimestre del año fiscal 2027 (terminado el 26 de septiembre de 2026, reportado a inicios de noviembre de 2026), los ingresos de Ralph Lauren subieron 9% en términos reportados (10% a tipo de cambio constante) a aproximadamente 2,200 millones de dólares, con Asia como la región de mayor crecimiento (+28% reportado, a 571 millones de dólares), impulsada principalmente por China. Europa creció a un ritmo considerablemente más moderado (+1% reportado, +3% a tipo de cambio constante). Tras estos resultados, la compañía elevó su guía de crecimiento de ingresos a tipo de cambio constante para el año fiscal 2027 completo de un rango de 5%-6% a un rango de 6%-7%, aunque proyectó una desaceleración a un crecimiento de aproximadamente 3%-4% a tipo de cambio constante para el tercer trimestre.",
+        "figure_note": "Ingresos del segundo trimestre del año fiscal 2027 de aproximadamente 2,200 millones de dólares (+9% reportado, +10% a tipo de cambio constante); Asia +28% reportado a 571 millones de dólares; guía de ingresos del año fiscal 2027 completo elevada a 6%-7% a tipo de cambio constante, con desaceleración proyectada a 3%-4% para el tercer trimestre.",
+        "source_document_date": "2026-11-05",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "PVH Corp. (Tommy Hilfiger, Calvin Klein)",
+      "evidence": "PVH Corp. es considerado el competidor más directo de Ralph Lauren en el segmento de marca de estilo de vida estadounidense, compitiendo segmento por segmento en apparel, accesorios, calzado y licencias de belleza/fragancias; ambas compañías mantienen estrategias de reducción de distribución en canales de descuento para proteger el posicionamiento de marca.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa y reciente (año fiscal 2026) de crecimiento de ingresos, margen operativo o participación de mercado entre Ralph Lauren y PVH Corp.; las fuentes de comparación de competidores disponibles para esta investigación datan en parte de 2019-2021 y pueden no reflejar el desempeño relativo más reciente de cada compañía.",
+      "source_name": "Coresight Research, 'Head to Head in Apparel: PVH vs. Ralph Lauren' (2021); análisis comparativos de mercado de terceros consultados diciembre de 2026",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Competencia estructural por tarifas/aranceles compartidos del sector",
+      "evidence": "Al igual que Ralph Lauren, la mayoría de las marcas de apparel de precio medio-alto que fabrican fuera de Estados Unidos (incluyendo PVH, Tapestry y Capri Holdings) enfrentan exposición similar a aranceles estadounidenses sobre importaciones textiles desde países de manufactura en Asia, lo que convierte este riesgo en un factor compartido de la industria más que en una ventaja o desventaja específica de Ralph Lauren frente a sus competidores directos.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de la exposición arancelaria relativa de Ralph Lauren frente a PVH, Tapestry o Capri Holdings, dado que cada compañía divulga su mezcla de abastecimiento geográfico de forma distinta y con diferente nivel de detalle público.",
+      "source_name": "Cobertura de prensa sobre exposición arancelaria de minoristas y marcas de apparel estadounidenses (Supply Chain Dive, Reuters), 2025",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Aceleración del crecimiento del consumo de lujo/estilo de vida premium en China, con Ralph Lauren reportando crecimiento de ventas en China por encima de 50% en el cuarto trimestre del año fiscal 2026 y guiando a un crecimiento de 'mid-teens' (aproximadamente 13%-17%) para el año fiscal 2027 completo.",
+      "what_it_means": "El sector de apparel y accesorios de estilo de vida premium depende cada vez más del crecimiento del consumo discrecional en China y otros mercados asiáticos para sostener tasas de crecimiento de ingresos de un dígito alto o superior, en un contexto en que el crecimiento en mercados maduros como Norteamérica y Europa tiende a ser más moderado.",
+      "effect_on_company": "Asia representó 2,103.5 millones de dólares de los 8,114.5 millones de dólares de ingresos totales de Ralph Lauren en el año fiscal 2026 (aproximadamente 26% del total), con la región creciendo considerablemente más rápido (+23.1% reportado) que Norteamérica (+9.2%) y Europa (+16.7% reportado); esta tendencia continuó en el primer semestre del año fiscal 2027, con Asia creciendo 28% en el segundo trimestre frente a un crecimiento de apenas 1% reportado en Europa.",
+      "is_prediction": false,
+      "source_name": "Ralph Lauren Corporation - comunicados de resultados del cuarto trimestre/año completo del año fiscal 2026 (21 de mayo de 2026) y del segundo trimestre del año fiscal 2027 (principios de noviembre de 2026): https://www.sec.gov/Archives/edgar/data/0001037038/000162828026070619/rl-20260926ex991xpressrele.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Expectativa de mayor presión arancelaria en el segundo semestre del año fiscal 2027, con la gerencia de Ralph Lauren señalando que las tasas podrían subir por encima de 10% tras la expiración de ventanas de alivio arancelario vigentes sobre importaciones textiles.",
+      "what_it_means": "Si las tasas arancelarias estadounidenses sobre productos textiles importados aumentan de forma sostenida, los fabricantes y distribuidores de apparel que dependen de manufactura fuera de Estados Unidos -prácticamente toda la industria de apparel de precio medio-alto, incluyendo a Ralph Lauren y sus competidores directos- enfrentarían presión adicional sobre márgenes brutos, que las compañías podrían optar por absorber, trasladar a precios al consumidor, o mitigar mediante mayor diversificación geográfica de abastecimiento.",
+      "effect_on_company": "Ralph Lauren ya se ha beneficiado de reembolsos de aranceles (tariff refunds) que ayudaron a elevar su margen bruto reportado a 74.2% en el segundo trimestre del año fiscal 2027 (frente a un margen bruto ajustado de 70.5%, +250 puntos base interanual); la compañía señala que ningún país individual representa más del 20% de su producción y que su dependencia de China se ha reducido a un porcentaje de un solo dígito en años recientes, lo que sugiere cierta diversificación de abastecimiento ya lograda frente a la exposición arancelaria futura.",
+      "is_prediction": true,
+      "source_name": "Ralph Lauren Corporation - comunicado de resultados del segundo trimestre del año fiscal 2027, presentado como anexo a un Form 8-K ante la SEC (CIK 0001037038), principios de noviembre de 2026: https://www.sec.gov/Archives/edgar/data/0001037038/000162828026070619/rl-20260926ex991xpressrele.htm; cobertura de prensa de 2025 sobre comentarios del CEO Patrice Louvet sobre diversificación de abastecimiento",
+      "confidence": "media"
+    },
+    {
+      "change": "Ralph Lauren completó en años recientes una estrategia de desinversión de marcas no núcleo: venta de Club Monaco a la firma de capital privado Regent en 2021 y licenciamiento completo de la marca Chaps a un tercero (5 Star Apparel) en 2020, concentrando el portafolio de la compañía alrededor del nombre de marca Ralph Lauren/Polo.",
+      "what_it_means": "Esta estrategia de enfoque de portafolio refleja una tendencia más amplia en el sector de retail de apparel hacia la concentración de recursos de marketing, diseño y capital en un número menor de marcas núcleo con mayor reconocimiento y margen, en lugar de mantener portafolios diversificados de marcas de menor escala o rentabilidad.",
+      "effect_on_company": "La simplificación del portafolio de marcas coincide temporalmente con la mejora de márgenes y la aceleración de ingresos observada en los años fiscales 2025-2026, aunque esta investigación no aisló cuantitativamente el efecto específico de las desinversiones de Club Monaco y Chaps frente a otros factores (como el crecimiento de Asia o la estrategia de elevación de marca) en la mejora de márgenes de la compañía.",
+      "is_prediction": false,
+      "source_name": "Ralph Lauren Corporation, comunicado de prensa sobre la venta de Club Monaco a Regent (13 de mayo de 2021): https://investor.ralphlauren.com/node/18686",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si el crecimiento de ingresos en Asia/China se mantiene en el rango de 'mid-teens' guiado para el año fiscal 2027 completo, dado que la desaceleración proyectada a 3%-4% a tipo de cambio constante para el tercer trimestre del año fiscal 2027 generó una reacción negativa en el precio de la acción tras el reporte de resultados del segundo trimestre.",
+      "El efecto real de la expiración de ventanas de alivio arancelario en el segundo semestre del año fiscal 2027 sobre el margen bruto y operativo de Ralph Lauren, y si la compañía traslada el costo adicional a precios al consumidor o lo absorbe en margen.",
+    "El desempeño del canal mayorista en Norteamérica frente a la guía de la compañía de un crecimiento 'más normalizado' para el año fiscal 2027, y si la racionalización de puertas mayoristas de menor nivel continúa a un ritmo similar al observado en años recientes.",
+    "Confirmar directamente contra el Form 10-K del año fiscal 2026 de Ralph Lauren la redacción exacta de la sección de Factores de Riesgo (Item 1A), que no se tuvo acceso directo en esta investigación, para verificar la divulgación completa de riesgos de abastecimiento, arancelarios y de concentración geográfica."
+  ]
+}

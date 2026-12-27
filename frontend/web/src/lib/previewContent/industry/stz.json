@@ -1,0 +1,95 @@
+{
+  "ticker": "STZ",
+  "competitors": [
+    {
+      "segment": "Cerveza importada y de alta gama (high-end) en Estados Unidos",
+      "rivals": ["Anheuser-Busch InBev (marcas domésticas y otras importadas)", "Molson Coors", "Heineken (importación directa de su propia marca)"],
+      "note": "Constellation Brands se describe a sí misma en su Form 10-K del año fiscal 2026 como el principal importador y vendedor de cerveza importada en el mercado estadounidense y como el principal proveedor de cerveza de alta gama (high-end) por ventas en dólares. Compite con grandes cerveceras domésticas e internacionales que también distribuyen marcas importadas o de alta gama en Estados Unidos, aunque ninguna de ellas tiene acceso a las marcas Corona, Modelo o Pacifico, que Constellation controla bajo licencia exclusiva perpetua para el mercado estadounidense.",
+      "source_name": "Constellation Brands, Inc. - Form 10-K año fiscal 2026, presentado ante la SEC (CIK 0000016918): https://www.sec.gov/Archives/edgar/data/0000016918/000001691826000011/stz-20260228.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Categoría total de cerveza en Estados Unidos (incluyendo cerveza doméstica, craft y hard seltzer)",
+      "rivals": ["Marcas domésticas establecidas", "Cervecerías artesanales (craft)", "Marcas de hard seltzer y bebidas listas para beber"],
+      "note": "Dentro de la categoría total de cerveza, que ha estado en contracción general de volumen en Estados Unidos, Constellation reportó tener 6 de las 15 marcas con mayor ganancia de participación de mercado según datos de Circana citados en su reporte del tercer trimestre del año fiscal 2026, con Modelo Especial superando a marcas domésticas establecidas para convertirse en la cerveza más vendida del país por ventas en dólares. La compañía también compite de forma creciente en el segmento de bebidas listas para beber (ready-to-drink) tras la adquisición de SpikedAde en octubre de 2026.",
+      "source_name": "Sherwood News, análisis de categoría de cerveza en Estados Unidos (2026): https://www.sherwood.news/business/americans-arent-drinking-as-much-mexican-beer-thats-not-been-good-for/",
+      "confidence": "media"
+    },
+    {
+      "segment": "Vino premium y licores artesanales (tras la reestructuración de portafolio de 2025)",
+      "rivals": ["E. & J. Gallo Winery", "Sazerac (adquirente de Svedka vodka)", "The Wine Group (adquirente de las marcas 'mainstream' de vino de Constellation)"],
+      "note": "Tras desinvertir la mayor parte de su negocio tradicional de vino 'mainstream' y su marca de vodka Svedka durante 2025, Constellation compite en un segmento mucho más reducido y enfocado en márgenes altos (vino premium bajo Robert Mondavi Winery y The Prisoner Wine Company, y licores artesanales bajo el whisky High West), frente a compañías de vino de mayor volumen como E. & J. Gallo o los propios adquirentes de sus antiguas marcas (The Wine Group, Sazerac), que ahora operan esos activos de forma independiente.",
+      "source_name": "Food Dive, cobertura de la desinversión de marcas de vino de Constellation Brands (2025): https://www.fooddive.com/news/constellation-brands-wine-divesting-selling-brands-woodbridge-mondavi-tariffs-trump-sales-decline/745383/",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Contracción de ventas totales impulsada por la salida planeada del negocio de vino y licores, cerveza prácticamente estable",
+        "finding": "Constellation Brands reportó ventas netas totales de 9,140 millones de dólares en el año fiscal 2026 (terminado el 28 de febrero de 2026), una caída de 10% interanual, explicada casi en su totalidad por la desinversión del negocio de vino y licores (ventas de ese segmento cayeron 51% a 823.8 millones de dólares), mientras las ventas netas de cerveza cayeron solo 3% a 8,320 millones de dólares, con envíos (shipments) cayendo 3.8% y depleciones (ventas al consumidor final) cayendo 2.1%. En el segundo trimestre del año fiscal 2027 (reportado el 6 de octubre de 2026), las ventas netas totales crecieron 6% a 2,630 millones de dólares, con cerveza en 2,470 millones de dólares (+5%, envíos +5.5%) y vino y licores en 159.4 millones de dólares (+17%, ya sobre una base comparable más limpia tras las desinversiones), señalando una posible estabilización.",
+        "figure_note": "Ventas netas totales del año fiscal 2026: 9,140 millones de dólares (-10%); cerveza: 8,320 millones de dólares (-3%); vino y licores: 823.8 millones de dólares (-51%). Segundo trimestre del año fiscal 2027: ventas netas totales de 2,630 millones de dólares (+6%), cerveza 2,470 millones de dólares (+5%), vino y licores 159.4 millones de dólares (+17%).",
+        "source_document_date": "2026-10-06",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Contracción de la categoría de cerveza en Estados Unidos y de la importación de cerveza mexicana",
+        "finding": "Las importaciones de cerveza mexicana a Estados Unidos cayeron 4.3% en valor durante 2025, según un análisis de Sherwood News que estima que Constellation concentra una porción dominante de dicha importación; esto ocurre en un contexto más amplio de contracción de volumen en la categoría total de cerveza estadounidense, que la propia compañía y cobertura de analistas atribuyen en parte a presiones específicas sobre el gasto de consumidores hispanos (ligadas a la política migratoria estadounidense, según comentario del entonces CEO Bill Newlands en 2025) y, de forma más general, a tendencias de moderación en el consumo de alcohol.",
+        "figure_note": "Importaciones de cerveza mexicana a Estados Unidos: -4.3% en valor durante 2025, según Sherwood News.",
+        "source_document_date": "2026-01-01",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Marcas domésticas y modelo de cerveza en general en Estados Unidos",
+      "evidence": "Pese a la contracción general de volumen en la categoría de cerveza estadounidense, Constellation reportó tener 6 de las 15 marcas con mayor ganancia de participación de mercado según datos de Circana citados en su reporte del tercer trimestre del año fiscal 2026, y Modelo Especial se convirtió en la cerveza más vendida en Estados Unidos por ventas en dólares, superando a marcas domésticas que históricamente ocupaban esa posición.",
+      "caveat": "Esta investigación no verificó cifras de participación de mercado exactas y consistentes entre fuentes para Constellation frente a competidores individuales (Anheuser-Busch InBev, Molson Coors, Heineken) más allá de las cifras agregadas de Circana citadas por la propia compañía; la ganancia de participación ocurre dentro de una categoría total en contracción, por lo que no necesariamente implica crecimiento de volumen absoluto sostenido.",
+      "source_name": "Constellation Brands - reporte de resultados del tercer trimestre del año fiscal 2026, citando datos de Circana: https://www.cbrands.com/blogs/stories/earnings-recap-constellation-brands-third-quarter-fiscal-year-2026",
+      "confidence": "media"
+    },
+    {
+      "rival": "Exposición a política arancelaria y comercial entre Estados Unidos y México",
+      "evidence": "A diferencia de competidores con huella de producción más distribuida geográficamente, la producción de cerveza de Constellation está concentrada casi en su totalidad en México, lo que la expuso de forma directa al arancel de 25% sobre latas de cerveza importadas y latas de aluminio vacías vigente desde abril de 2025 (con un impacto estimado de aproximadamente 20 millones de dólares en aranceles al aluminio para el resto del año fiscal 2026, según estimación de julio de 2025 de la propia compañía), llevando a Constellation a retirar su guía de largo plazo para el año fiscal 2028 citando incertidumbre macroeconómica y arancelaria.",
+      "caveat": "Esta investigación no encontró información verificada sobre el estado exacto de la política arancelaria hacia finales de 2026 (si el arancel de 25% permanece vigente sin cambios, si hubo alivio adicional más allá del reportado para el aluminio a partir de abril de 2026, o si hubo nuevas rondas arancelarias); tampoco se cuantificó el impacto arancelario acumulado para todo el año fiscal 2026 o para el año fiscal 2027 en curso.",
+      "source_name": "Bloomberg, 'Constellation Sees a $20 Million Hit From Aluminum Tariffs' (2 de julio de 2025): https://www.bloomberg.com/news/articles/2025-07-02/constellation-sees-a-20-million-hit-from-aluminum-tariffs",
+      "confidence": "alta"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Imposición, desde el 4 de abril de 2025, de un arancel de 25% sobre latas de cerveza importadas y latas de aluminio vacías por parte del gobierno de Estados Unidos, con la cerveza mexicana de Constellation exenta de los aranceles recíprocos generales pero las latas de aluminio sí sujetas al gravamen.",
+      "what_it_means": "El sector de importación de cerveza mexicana a Estados Unidos, dominado de forma abrumadora por Constellation Brands, quedó expuesto a un costo estructural adicional ligado a un insumo clave (el aluminio de las latas) incluso cuando el producto principal (la cerveza en sí) quedó formalmente exento del arancel general, ilustrando cómo la política comercial puede afectar a una industria de forma indirecta a través de su cadena de suministro.",
+      "effect_on_company": "Constellation estimó en julio de 2025 un impacto de aproximadamente 20 millones de dólares por aranceles al aluminio para el resto del año fiscal 2026, y hacia el año fiscal 2027 reportó haber cubierto (hedged) aproximadamente 90% de sus necesidades de aluminio además de cierto alivio arancelario reportado a partir del 6 de abril de 2026, según cobertura de prensa financiera; la compañía retiró su guía de largo plazo para el año fiscal 2028 citando esta incertidumbre.",
+      "is_prediction": false,
+      "source_name": "Bloomberg, 'Constellation Sees a $20 Million Hit From Aluminum Tariffs' (2 de julio de 2025): https://www.bloomberg.com/news/articles/2025-07-02/constellation-sees-a-20-million-hit-from-aluminum-tariffs",
+      "confidence": "alta"
+    },
+    {
+      "change": "Reestructuración de portafolio de toda la industria de vino y licores estadounidense hacia marcas premium y de mayor margen, con Constellation Brands desinvirtiendo en 2025 la mayor parte de su negocio tradicional de vino 'mainstream' (venta a The Wine Group, cerrada el 2 de junio de 2025) y su marca de vodka Svedka (venta a Sazerac), reteniendo solo un portafolio reducido de vino premium y licores artesanales.",
+      "what_it_means": "Esta reestructuración refleja una tendencia más amplia en la industria de bebidas alcohólicas estadounidense hacia la consolidación de marcas de volumen masivo en manos de jugadores especializados en ese segmento (como The Wine Group), mientras compañías como Constellation se concentran en marcas de mayor margen y crecimiento, en su caso la cerveza importada mexicana.",
+      "effect_on_company": "Las ventas netas del segmento de vino y licores de Constellation cayeron 51% interanual a 823.8 millones de dólares en el año fiscal 2026, concentrando aún más el negocio de la compañía en cerveza (aproximadamente 91% de las ventas netas totales), lo que aumenta su exposición relativa a los riesgos específicos de ese segmento (incluyendo la política arancelaria entre Estados Unidos y México).",
+      "is_prediction": false,
+      "source_name": "Food Dive, cobertura de la desinversión de marcas de vino de Constellation Brands (2025): https://www.fooddive.com/news/constellation-brands-wine-divesting-selling-brands-woodbridge-mondavi-tariffs-trump-sales-decline/745383/",
+      "confidence": "alta"
+    },
+    {
+      "change": "Presión de demanda sobre el consumidor hispano en Estados Unidos, vinculada por la propia compañía a la política migratoria del gobierno estadounidense durante 2025, en un segmento desproporcionadamente relevante para las marcas de cerveza importada mexicana de Constellation.",
+      "what_it_means": "Si la política migratoria estadounidense continúa afectando el gasto de consumidores hispanos, el sector de cerveza importada mexicana -y Constellation de forma particular, dada su concentración casi exclusiva en estas marcas- podría enfrentar presión de demanda estructural adicional a la ya existente por la contracción general de la categoría de cerveza.",
+      "effect_on_company": "El entonces CEO Bill Newlands relacionó en comentarios de 2025 la debilidad de las ventas de cerveza de Constellation con este factor; esta investigación no encontró una cifra que aísle y cuantifique el efecto específico de la política migratoria frente a otros factores de demanda (moderación general de consumo de alcohol, aranceles) en los resultados de la compañía durante 2026.",
+      "is_prediction": true,
+      "source_name": "NBC News, 'Trump's immigration policy is weighing on beer sales, Constellation Brands CEO says' (abril de 2025): https://www.nbcnews.com/business/consumer/trumps-immigration-policy-weighing-beer-sales-constellation-brands-ceo-rcna200672",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El estado exacto de los aranceles a las latas de cerveza y al aluminio hacia finales de 2026, y su efecto cuantificado y actualizado en el margen operativo del segmento de cerveza de Constellation en reportes trimestrales futuros.",
+    "Si la contracción de la categoría total de cerveza en Estados Unidos continúa, se estabiliza o se revierte, y si Constellation sostiene su ritmo de ganancia de participación de mercado dentro de esa categoría en contracción.",
+    "La evolución del gasto del consumidor hispano en Estados Unidos y su efecto en la demanda de las marcas Modelo y Corona, en función de cómo evolucione la política migratoria estadounidense.",
+    "Si Constellation Brands retoma su guía de largo plazo para el año fiscal 2028, retirada a mediados de 2026 por incertidumbre macroeconómica y arancelaria.",
+    "La evolución de la estrategia de portafolio bajo la nueva dirección de Nicholas Fink (CEO desde el 13 de abril de 2026), incluyendo si la adquisición de SpikedAde en octubre de 2026 marca el inicio de una expansión hacia bebidas listas para beber."
+  ]
+}

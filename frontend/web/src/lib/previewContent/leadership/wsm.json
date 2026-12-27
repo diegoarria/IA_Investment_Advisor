@@ -1,0 +1,48 @@
+{
+  "ticker": "WSM",
+  "ceo": {
+    "name": "Laura J. Alber",
+    "role_explanation": "Es presidenta y directora ejecutiva (President and CEO) de Williams-Sonoma, Inc. desde 2010, y también forma parte de su junta directiva. Antes de asumir como CEO, Alber ocupó el cargo recién creado de presidenta (President) de la compañía desde 2006, y previamente lideró las marcas Pottery Barn y Pottery Barn Kids. Sucedió a Howard Lester, quien se retiró como presidente ejecutivo de la junta (Chairman) y CEO en la asamblea anual de accionistas de 2010. Alber también se desempeña como socia de riesgo (venture partner) en Plexo Capital Management y forma parte de la junta directiva de Salesforce.",
+    "since": "2010-06-11",
+    "source_name": "WILLIAMS SONOMA INC - Form 8-K presentado ante la SEC (acuerdo de empleo de Laura Alber como presidenta y CEO, efectivo el 11 de junio de 2010); corroborado por el comunicado de prensa de la compañía del 26 de enero de 2010 anunciando la intención de la junta directiva de nombrar a Alber CEO en la asamblea anual de mayo de 2010, y por perfiles biográficos de la propia compañía y de terceros (Wikipedia, Salesforce, Business Roundtable)",
+    "confidence": "media"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año fiscal terminado el 1 de febrero de 2026)",
+    "source_name": "WILLIAMS SONOMA INC - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000719955): https://www.sec.gov/Archives/edgar/data/719955/000071995526000059/wsm-20260201.htm",
+    "note": "Williams-Sonoma generó ingresos netos totales de 7,806.8 millones de dólares en el año fiscal 2025 (+1.2% frente a 7,711.5 millones de dólares en el año fiscal 2024), utilidad neta de 1,088.4 millones de dólares, utilidad por acción diluida de 8.84 dólares y un margen operativo de aproximadamente 18.1%, según el comunicado de resultados del cuarto trimestre y año completo (18 de marzo de 2026). La compañía mantuvo 1,019.8 millones de dólares en efectivo y equivalentes al cierre del año fiscal 2025 y no reportó utilización de su línea de crédito revolvente durante el año; esta investigación no verificó directamente desde el balance general completo del Form 10-K la cifra de deuda de largo plazo de la compañía, dado que la consulta realizada no accedió a esa sección específica del documento, por lo que se reporta como no verificado. La compañía recompró acciones por un costo agregado de 854.0 millones de dólares durante el año fiscal 2025 (4,888,240 acciones a un costo promedio de 174.70 dólares por acción) y pagó 316.5 millones de dólares en dividendos en efectivo (dividendos declarados de 326.8 millones de dólares, o 2.64 dólares por acción). Para el año fiscal 2026, la compañía proyectó ingresos netos anuales en un rango de +2.7% a +6.7% y un margen operativo entre 17.5% y 18.1%, según cobertura de prensa financiera de los resultados del cuarto trimestre del año fiscal 2025.",
+    "capex": "no verificado en esta investigación — no se accedió a la sección completa de flujo de efectivo del Form 10-K del año fiscal 2025",
+    "long_term_debt": "no verificado en esta investigación — el Form 10-K confirma que no hubo utilización de la línea de crédito revolvente durante el año fiscal 2025, pero no se accedió al desglose completo del balance general para confirmar el saldo de deuda de largo plazo",
+    "dividends_paid": "316.5 millones de dólares en efectivo durante el año fiscal 2025; dividendos declarados de 326.8 millones de dólares, o 2.64 dólares por acción",
+    "buybacks": "854.0 millones de dólares en costo agregado durante el año fiscal 2025 (4,888,240 acciones a un costo promedio de 174.70 dólares por acción)"
+  },
+  "decisions": [
+    {
+      "decision": "Bajo la gestión de Laura Alber, Williams-Sonoma mantuvo un ritmo de recompra de acciones de 854.0 millones de dólares durante el año fiscal 2025 y pagó 316.5 millones de dólares en dividendos en efectivo, mientras la compañía reportó un crecimiento de ingresos netos totales de apenas 1.2% en el mismo año, impulsado principalmente por el crecimiento de ingresos comparables (+3.5%) más que por expansión de tiendas o adquisiciones.",
+      "outcome": "La combinación de recompras agresivas y una base de ingresos netos relativamente estable permitió que la utilidad por acción diluida se mantuviera en 8.84 dólares con una utilidad neta de 1,088.4 millones de dólares, un margen neto de aproximadamente 13.9% sobre ingresos netos de 7,806.8 millones de dólares. No se verificó en esta investigación si el ritmo de recompras se financió con flujo de caja operativo, deuda adicional, o una combinación de ambos, dado que no se accedió al desglose completo de flujo de efectivo del Form 10-K.",
+      "uncertainty": "Esta investigación no confirmó si hubo cambios en la autorización de recompra de acciones de la junta directiva durante el año fiscal 2025 ni el monto remanente de dicha autorización al cierre del año, información que normalmente se divulga en el Item 5 del Form 10-K pero que no se extrajo en esta investigación.",
+      "source_name": "WILLIAMS SONOMA INC - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000719955): https://www.sec.gov/Archives/edgar/data/719955/000071995526000059/wsm-20260201.htm"
+    },
+    {
+      "decision": "Laura Alber promovió a varios ejecutivos internos a roles de liderazgo clave durante 2026 en lugar de realizar contrataciones externas para esas posiciones: Abby Teisch a directora de marketing (marzo de 2026), Vicki McWilliams a presidenta de Tiendas y Atención al Cliente (17 de marzo de 2026), y Jennifer Kellor a presidenta de Pottery Barn (mayo de 2026), esta última en sucesión de Monica Bhargava, quien dejó la compañía.",
+      "outcome": "Esta investigación no encontró evidencia pública suficiente para evaluar el resultado de estas promociones más allá de los comunicados de anuncio; el desempeño de Pottery Barn, la marca bajo el nuevo liderazgo de Jennifer Kellor, mostró una desaceleración en su crecimiento comparable en el tercer trimestre del año fiscal 2026 (1.8% frente a 5.1% en el segundo trimestre), aunque la propia compañía atribuye esta desaceleración a una estrategia deliberada de privilegiar precio completo sobre promociones, no a la transición de liderazgo.",
+      "uncertainty": "No se verificó en esta investigación el motivo específico de la salida de Monica Bhargava de la compañía, ni se dispone aún de suficiente tiempo transcurrido desde los nombramientos de 2026 para evaluar su efecto de mediano plazo en el desempeño de las marcas correspondientes.",
+      "source_name": "Williams-Sonoma, Inc., comunicados de prensa de relaciones con inversionistas, marzo-mayo de 2026: https://ir.williams-sonomainc.com/investor-information/news-releases/news-release-details/2026/WILLIAMS-SONOMA-INC--PROMOTES-ABBY-TEISCH-TO-CHIEF-MARKETING-OFFICER/default.aspx"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se verificó en esta investigación la Tabla Resumen de Compensación (Summary Compensation Table) del Form DEF 14A más reciente de Williams-Sonoma (presentado en 2026, con fecha wsm-20260506.htm) para confirmar la compensación total de Laura Alber correspondiente al año fiscal 2025. Las cifras disponibles corresponden a años fiscales anteriores según el Form DEF 14A presentado en 2025: compensación total de Alber de 27,692,374 dólares en el año fiscal 2024 (frente a 23,696,540 dólares en el año fiscal 2023 y 17,322,255 dólares en el año fiscal 2022, según cifras comparativas del mismo documento). Esta progresión creciente de compensación entre 2022 y 2024 no fue contrastada en esta investigación contra la evolución de la utilidad neta o del precio de la acción de la compañía en el mismo periodo, por lo que no se puede afirmar con certeza si existe alineación entre la compensación del CEO y el desempeño financiero.",
+    "compensation_verified": false,
+    "compensation_period": "año fiscal 2024: 27,692,374 dólares (verificado contra el Form DEF 14A presentado en 2025); año fiscal 2025: no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A presentado en 2026 (wsm-20260506.htm) en SEC EDGAR (CIK 0000719955)",
+    "source_name": "WILLIAMS SONOMA INC - Form DEF 14A presentado ante la SEC el 29 de abril de 2025: https://www.sec.gov/Archives/edgar/data/719955/000162828025020659/wsm-20250429.htm",
+    "source_document_date": "2025-04-29",
+    "source_accessed_at": "2026-12-27"
+  },
+  "watch": [
+    "Confirmar directamente contra el Form DEF 14A presentado en 2026 (wsm-20260506.htm) la compensación total de Laura Alber para el año fiscal 2025 y su estructura (salario, bono no vinculado a desempeño, adjudicaciones de acciones vinculadas a desempeño).",
+    "Verificar el saldo de deuda de largo plazo de Williams-Sonoma al cierre del año fiscal 2025 directamente contra el balance general completo del Form 10-K, dado que esta investigación no accedió a esa sección específica.",
+    "El desempeño de Pottery Barn en los próximos trimestres bajo el nuevo liderazgo de Jennifer Kellor como presidenta de la marca, nombrada en mayo de 2026.",
+    "Si el efecto de hasta 60 millones de dólares proyectado por el alza en costos de diésel para el año fiscal 2026 se materializa según lo estimado por la compañía, y su impacto en el margen operativo reportado frente a la guía de 17.5% a 18.1%.",
+    "Cualquier cambio en el calendario de incrementos arancelarios de la Sección 232 sobre muebles tapizados, gabinetes de cocina y tocadores antes de la fecha actualmente programada del 1 de enero de 2027."
+  ]
+}
