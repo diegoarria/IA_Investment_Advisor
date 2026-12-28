@@ -1,0 +1,57 @@
+{
+  "ticker": "TNL",
+  "competitors": [
+    {
+      "segment": "Propiedad vacacional (timeshare)",
+      "rivals": ["Marriott Vacations Worldwide"],
+      "note": "Marriott Vacations Worldwide es el competidor directo más relevante de TNL. Bluegreen Vacations, históricamente competidor independiente en el espacio, fue adquirida por HGV en enero de 2024 y ya no es un competidor independiente de TNL -la misma advertencia aplicable a la sección de HGV-. Un artículo comparativo de Trefis (27 de febrero de 2026) agrupa a Marriott Vacations Worldwide, HGV y TNL como pares de tamaño/valuación en el espacio de propiedad vacacional.",
+      "source_name": "Trefis, artículo comparativo, 27 de febrero de 2026",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Consolidación del sector de propiedad vacacional",
+        "finding": "ARDA describe el sector de propiedad vacacional como \"considerablemente consolidado en años recientes\" -una caracterización general del sector, no fechada a un punto de dato específico más allá de \"años recientes\"-, aplicable al conjunto competitivo de TNL en general. No se encontró en esta investigación ninguna estadística fechada en 2026 de crecimiento de demanda o participación de mercado específica de TNL más allá de las cifras de ingresos por segmento de la propia compañía.",
+        "figure_note": null,
+        "source_name": "HVS, cobertura de la Conferencia de Primavera de ARDA",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Marriott Vacations Worldwide",
+      "evidence": "Un artículo comparativo de Trefis (27 de febrero de 2026) agrupa a Marriott Vacations Worldwide, HGV y TNL como pares de tamaño/valuación en el espacio de propiedad vacacional.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa y actualizada de márgenes, ingresos o participación de mercado entre TNL y Marriott Vacations Worldwide para 2026.",
+      "source_name": "Trefis, artículo comparativo, 27 de febrero de 2026",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Declive continuo del segmento de Viajes y Membresía de TNL (-5% en el año fiscal 2025, con declives trimestrales de -6% en el segundo trimestre de 2025 y -6% en el cuarto trimestre de 2025), atribuido por la gerencia a vientos en contra del negocio de intercambio.",
+      "what_it_means": "El negocio de clubes de intercambio de viajes (como la red RCI de TNL) enfrenta una presión estructural o cíclica que no se ha resuelto a lo largo de varios trimestres consecutivos, lo que podría reflejar un cambio más amplio en cómo los consumidores usan los beneficios de intercambio de tiempo compartido.",
+      "effect_on_company": "El segmento de Viajes y Membresía de TNL generó 662 millones de dólares en el año fiscal 2025, una baja de 5% frente a 695 millones en el año fiscal 2024; este es un segmento materialmente más pequeño que el de Propiedad Vacacional (3,361 millones de dólares en el año fiscal 2025, +6%), pero su tendencia de declive es un punto de atención no resuelto, no un evento aislado.",
+      "is_prediction": false,
+      "source_name": "TNL, comunicados de resultados trimestrales, businesswire.com, 2025-2026",
+      "confidence": "alta"
+    },
+    {
+      "change": "Consolidación continua del sector de propiedad vacacional, con Bluegreen Vacations (antes competidor independiente) absorbida dentro de HGV desde enero de 2024, reduciendo el número de competidores independientes de escala comparable a TNL.",
+      "what_it_means": "Un sector más consolidado puede reducir la presión competitiva de actores pequeños, pero también puede fortalecer a competidores de mayor escala (como HGV tras absorber Bluegreen) frente a TNL.",
+      "effect_on_company": "No se encontró en esta investigación una cuantificación directa del efecto de esta consolidación sobre los resultados específicos de TNL; se trata como un cambio estructural del panorama competitivo, no como un efecto financiero medido.",
+      "is_prediction": false,
+      "source_name": "HVS, cobertura de la Conferencia de Primavera de ARDA; Trefis, artículo comparativo, 27 de febrero de 2026",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "No se encontró en esta investigación ninguna calificación crediticia corporativa de S&P o Moody's para TNL en absoluto -una brecha de información notablemente mayor que para sus pares CCL y HGV, que sí tienen al menos alguna acción de calificación confirmada-; esto debe marcarse explícitamente como desconocido, no omitirse silenciosamente.",
+    "Si el segmento de Viajes y Membresía de TNL muestra señales de estabilización o continúa su tendencia de declive en 2026.",
+    "La evolución comparativa de TNL frente a Marriott Vacations Worldwide y HGV en el espacio de propiedad vacacional en los próximos trimestres."
+  ]
+}

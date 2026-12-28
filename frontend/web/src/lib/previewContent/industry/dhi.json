@@ -1,0 +1,65 @@
+{
+  "ticker": "DHI",
+  "competitors": [
+    {
+      "segment": "Grandes constructoras nacionales de EE.UU. por volumen de cierres",
+      "rivals": ["Lennar", "PulteGroup", "NVR", "Meritage Homes"],
+      "note": "DHI lidera el ranking de constructoras nacionales con 12.8% de participación de mercado en 2025, seguida de Lennar (12.2%), PulteGroup (4.4%) y NVR (3.2%). Los 10 mayores constructores concentraron 43.6% de todos los cierres unifamiliares de EE.UU. en 2025, una baja frente a 44.8% en 2024.",
+      "source_name": "NAHB, análisis de datos Builder 100, publicado vía eyeonhousing.org, julio de 2026",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Liderazgo en volumen con participación de mercado en su nivel más bajo desde 2021",
+        "finding": "DHI mantuvo el primer lugar en cierres de vivienda nueva en EE.UU. por 24 años consecutivos, con 12.8% de participación de mercado en 2025 -su nivel más bajo desde 2021-, mientras Lennar se acercó a 12.2%, la brecha más estrecha desde 2018. Los 10 mayores constructores concentraron 43.6% de los cierres unifamiliares de EE.UU. en 2025, una baja inusual frente a 44.8% en 2024.",
+        "figure_note": "DHI: 12.8% de participación (2025, la más baja desde 2021); Lennar: 12.2% (la más cercana a DHI desde 2018); top 10: 43.6% (vs. 44.8% en 2024).",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "alta"
+      },
+      {
+        "label": "Contracción de viviendas iniciadas unifamiliares en 2025",
+        "finding": "Las viviendas iniciadas unifamiliares cayeron 7% en 2025, mientras las multifamiliares subieron 17% (agregación de datos de la industria, 2026). La NAHB proyecta un crecimiento de aproximadamente 1% en 2026 y 5% en 2027 (proyección, no hecho), mientras PwC (Emerging Trends in Real Estate) espera en cambio una caída de las viviendas iniciadas unifamiliares en 2027 -ambas proyecciones se presentan como pronósticos en conflicto, sin elegir un ganador-.",
+        "figure_note": "Viviendas unifamiliares iniciadas: -7% en 2025; multifamiliares: +17% en 2025.",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Lennar Corporation",
+      "evidence": "La participación de mercado de Lennar (12.2% en 2025) es la más cercana a la de DHI (12.8%) desde 2018, señalando una competencia creciente en el segmento de mayor volumen del mercado estadounidense de vivienda nueva.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de márgenes operativos o costos de adquisición de tierra entre DHI y Lennar para 2025/2026.",
+      "source_name": "NAHB, análisis de datos Builder 100, publicado vía eyeonhousing.org, julio de 2026",
+      "confidence": "alta"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Los aranceles sobre madera blanda canadiense subieron de 14.5% a 45% en 2025 (NAHB), mientras análisis de Morningstar sostienen que este efecto aún no ha golpeado de forma significativa las utilidades de los grandes constructores públicos, en contraste con una encuesta de junio de 2026 a ejecutivos de la industria que describe una presión de márgenes que se intensifica.",
+      "what_it_means": "El sector de construcción de vivienda enfrenta presión de costos de insumos por aranceles, pero existe desacuerdo entre fuentes sobre si los grandes constructores de escala (como DHI) pueden absorber ese costo mediante renegociación de proveedores o si la presión de márgenes se está intensificando de forma generalizada; ambas lecturas se presentan sin resolver el conflicto entre ellas.",
+      "effect_on_company": "No se verificó en esta investigación un comentario específico de DHI sobre el efecto cuantitativo de estos aranceles en sus propios márgenes.",
+      "is_prediction": false,
+      "source_name": "NAHB (citado vía Morningstar, cobertura de la industria, 2026); encuesta a ejecutivos de la industria, junio de 2026",
+      "confidence": "media"
+    },
+    {
+      "change": "Las tasas hipotecarias se mantienen cerca de 6.5% durante 2026, con el economista en jefe de la NAHB (Dietz) proyectando tasas por debajo de 6.0% recién en 2027, no en 2026.",
+      "what_it_means": "La asequibilidad de vivienda seguirá siendo un obstáculo para el crecimiento de volumen en el corto plazo, lo que sostiene la necesidad de incentivos y reducciones de tasa (rate buydowns) por parte de los constructores -esta es una proyección de un economista, no un hecho confirmado-.",
+      "effect_on_company": "DHI, junto con el resto de la industria, ha dependido de incentivos/rate buydowns para sostener el volumen de ventas en un entorno de tasas elevadas (tema señalado a nivel de industria por Morningstar, 2026).",
+      "is_prediction": true,
+      "source_name": "Morningstar, actualización del mercado de vivienda 2026; NAHB (economista en jefe Robert Dietz)",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "La evolución de la brecha de participación de mercado entre DHI y Lennar en los próximos reportes de la NAHB/Builder 100.",
+    "El efecto real (no solo de opinión de analistas) de los aranceles de madera canadiense en los márgenes de DHI en los próximos trimestres.",
+    "La trayectoria de las tasas hipotecarias frente a la proyección de la NAHB de que caerían por debajo de 6.0% recién en 2027.",
+    "La resolución del desacuerdo entre los pronósticos de la NAHB y PwC sobre la dirección de las viviendas unifamiliares iniciadas en 2027."
+  ]
+}

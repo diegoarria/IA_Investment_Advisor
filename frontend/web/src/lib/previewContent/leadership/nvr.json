@@ -1,0 +1,48 @@
+{
+  "ticker": "NVR",
+  "ceo": {
+    "name": "No confirmado de forma independiente en esta investigación. Una fuente analítica secundaria menciona únicamente el apellido \"Bredow\" como posible presidente y CEO desde 2022, con antecedentes en NVR Mortgage, pero esta ficha no afirma esa identidad como hecho confirmado.",
+    "role_explanation": "Esta investigación no pudo corroborar contra una fuente primaria (10-K, proxy statement o página de relaciones con inversionistas de NVR) el nombre completo ni la fecha exacta de nombramiento del actual presidente y CEO de NVR. La única referencia encontrada fue una fuente analítica secundaria que menciona solo el apellido \"Bredow\", con antecedentes en NVR Mortgage, habría asumido el cargo en 2022 -esta mención se presenta aquí únicamente para transparencia metodológica y NO debe citarse como el nombre confirmado del CEO de NVR en ningún contenido editorial derivado. Debe verificarse directamente contra el proxy statement o la página de liderazgo de NVR antes de usar cualquier nombre específico.",
+    "since": null,
+    "source_name": "Fuente analítica secundaria no primaria, no confirmada contra 10-K/proxy de NVR — no debe usarse como fuente de un nombre específico sin verificación independiente",
+    "confidence": "baja"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025",
+    "source_name": "Cobertura de HousingWire sobre los resultados de NVR, inicios de 2026; Fintool, agregación de resultados del año fiscal 2025 de NVR",
+    "note": "NVR controlaba aproximadamente 169,250 lotes bajo acuerdos de compra de lotes (LPAs) al cierre de 2025, frente a ~2,300 lotes de propiedad directa esperados. El margen bruto del año cayó a 21.2% desde 23.7% en 2024, incluyendo 75.9 millones de dólares en deterioros de depósitos de tierra; los cierres cayeron 4% a 21,915 unidades; los ingresos bajaron 2% a 10,320 millones de dólares; la utilidad neta cayó 20% a 1,340 millones de dólares. El ingreso de banca hipotecaria (NVR Mortgage) fue de 152.0 millones de dólares en 2025 frente a 154.9 millones de dólares en 2024. Una fuente secundaria (Fintool) reporta recompras de 243,082 acciones por 1,820 millones de dólares, con acciones en circulación de aproximadamente 2.80 millones, una baja del 7% interanual -cifras no reconfirmadas contra el 10-K/8-K primario de NVR-. No se confirmó en esta investigación una cifra de deuda total ni de dividendos para el periodo.",
+    "capex": null,
+    "long_term_debt": null,
+    "dividends_paid": null,
+    "buybacks": "243,082 acciones recompradas por 1,820 millones de dólares (año fiscal 2025, cifra de fuente secundaria — Fintool — no reconfirmada contra el 10-K/8-K primario de NVR)"
+  },
+  "decisions": [
+    {
+      "decision": "Mantenimiento del modelo de adquisición de lotes mediante Acuerdos de Compra de Lotes (LPAs) en lugar de propiedad directa de tierra.",
+      "outcome": "Al cierre de 2025, NVR controlaba aproximadamente 169,250 lotes bajo LPAs frente a solo ~2,300 lotes de propiedad directa esperados; esto limita el riesgo de caída de valor de la tierra a los depósitos comprometidos, pero no lo elimina -75.9 millones de dólares en deterioros de depósitos de tierra en 2025, más 21.7 millones de dólares adicionales en el 2T de 2026-.",
+      "uncertainty": "Ninguna identificada sobre el mecanismo del modelo en sí; la magnitud exacta del riesgo de deterioro futuro no está garantizada.",
+      "source_name": "Cobertura de HousingWire sobre los resultados de NVR, inicios de 2026"
+    },
+    {
+      "decision": "Continuación del programa de recompra de acciones a gran escala.",
+      "outcome": "243,082 acciones recompradas por 1,820 millones de dólares en el año fiscal 2025 (cifra de fuente secundaria), reduciendo el conteo de acciones en circulación aproximadamente 7% interanual a cerca de 2.80 millones de acciones.",
+      "uncertainty": "Estas cifras provienen de una fuente secundaria (Fintool) y no fueron reconfirmadas contra el 10-K/8-K primario de NVR en esta investigación.",
+      "source_name": "Fintool, agregación de resultados del año fiscal 2025 de NVR"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no pudo confirmar siquiera la identidad del CEO actual de NVR contra una fuente primaria, por lo que no se incluye ninguna cifra ni referencia de compensación ejecutiva en esta ficha.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Formulario DEF 14A definitivo más reciente de NVR en SEC EDGAR, junto con la confirmación de la identidad del CEO",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "Confirmar la identidad real del CEO de NVR (y del posible CFO, Daniel D. Malzahn según una fuente secundaria no corroborada) directamente contra el proxy statement o 10-K primario de NVR antes de cualquier referencia editorial a nombres de liderazgo.",
+    "La evolución de los deterioros de depósitos de tierra bajo LPAs (75.9 millones de dólares en 2025, 21.7 millones adicionales en el 2T de 2026) como señal de si el modelo de opción de tierra sigue limitando el riesgo de forma efectiva.",
+    "La contracción del backlog (8,448 unidades, -15%) como señal de demanda futura.",
+    "El resultado de la revisión de calificación de Moody's tras el comité de febrero de 2026 (resultado no confirmado en esta investigación).",
+    "Confirmar cifras de recompra de acciones y deuda total del año fiscal 2025 contra el 10-K/8-K primario de NVR."
+  ]
+}

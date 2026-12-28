@@ -1,0 +1,81 @@
+{
+  "ticker": "FOX",
+  "competitors": [
+    {
+      "segment": "Medios y cadenas de difusión/cable",
+      "rivals": ["Paramount Skydance (entidad combinada con la ex-Warner Bros. Discovery, incluyendo CNN)", "NBCUniversal/Comcast", "Disney/ABC"],
+      "note": "Fox compite en cadenas de difusión y cable, y en contenido deportivo, con estas compañías; Paramount Skydance se combinó con la entidad Warner Bros. Discovery (cuyo cierre de fusión ocurrió el 6 de octubre de 2026) y ahora incluye CNN, cambiando materialmente el paisaje competitivo de noticias por cable frente a Fox News.",
+      "source_name": "NPR, Fortune, Axios (febrero de 2026, acuerdo Paramount Skydance/WBD); AP/Bloomberg Law/TechCrunch (octubre de 2026, cierre de la fusión)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Streaming gratuito con publicidad (AVOD)",
+      "rivals": ["Pluto TV", "The Roku Channel (ahora de propiedad de Fox tras el cierre de la adquisición de Roku)", "servicios sucesores de Freevee"],
+      "note": "Tubi compite en la categoría AVOD con estos servicios; tras el cierre de la adquisición de Roku (6 de noviembre de 2026), The Roku Channel pasa a ser propiedad de Fox, lo que cambia la dinámica competitiva de esta categoría para la propia compañía.",
+      "source_name": "Fox Corporation, comunicado de resultados Q4 FY2026 (6 de agosto de 2026); PYMNTS (cierre de la adquisición de Roku, 6 de noviembre de 2026)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Noticias por cable",
+      "rivals": ["MSNBC", "CNN (ahora bajo la entidad combinada Paramount Skydance/ex-WBD)", "Newsmax"],
+      "note": "Fox News compite con estas cadenas en noticias por cable, además de un ecosistema creciente de comentario político nativo de podcast/YouTube; este encuadre competitivo es general y no una cifra específica verificada en esta investigación.",
+      "source_name": "Encuadre general de paisaje competitivo, no verificado con cifras específicas en esta investigación",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Aceleración del crecimiento de Tubi (AVOD) y rentabilidad alcanzada",
+        "finding": "Tubi alcanzó rentabilidad por primera vez en el primer trimestre fiscal 2026 con ingresos creciendo 27%; para el cuarto trimestre fiscal 2026, el crecimiento de ingresos se había acelerado a 35% con el tiempo total de visualización subiendo 17%.",
+        "figure_note": "Crecimiento de ingresos de Tubi: 27% (Q1 FY2026) acelerando a 35% (Q4 FY2026); tiempo de visualización total +17% (Q4 FY2026).",
+        "source_name": "Fox Corporation, comunicado de resultados Q4 FY2026 (6 de agosto de 2026); TheWrap sobre resultados Q1 FY2026",
+        "source_document_date": "2026-08-06",
+        "source_accessed_at": "2026-12-28",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento de ingresos publicitarios de Fox News pese a fragmentación del mercado de cable",
+        "finding": "Fox News registró su mayor ingreso publicitario trimestral de la historia en el tercer trimestre fiscal 2026, con CPMs up más de 45% interanual y aproximadamente 200 nuevos anunciantes agregados en la primera mitad del año fiscal.",
+        "figure_note": "CPMs +45% interanual; ~200 nuevos anunciantes agregados en H1 FY2026.",
+        "source_name": "Fox Corporation, transcripción de la llamada de resultados Q3 FY2026 (11 de mayo de 2026)",
+        "source_document_date": "2026-05-11",
+        "source_accessed_at": "2026-12-28",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "MSNBC / CNN (bajo la entidad combinada Paramount Skydance) / Newsmax",
+      "evidence": "Fox News fue la cadena de cable más vista en Total Day durante todo el año fiscal 2026, según el propio comunicado de resultados de Fox, lo que sugiere una posición de audiencia líder frente a estos competidores directos en noticias por cable.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de audiencia o ingresos publicitarios entre Fox News y estos competidores para el mismo periodo; la cifra de \"más vista en Total Day\" proviene de la propia compañía.",
+      "source_name": "Fox Corporation, comunicado de resultados Q4 FY2026 (6 de agosto de 2026)",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Consolidación relevante en el paisaje de medios de Estados Unidos: Paramount Skydance cerró su adquisición de Warner Bros. Discovery el 6 de octubre de 2026 (~110,000 millones de dólares incluyendo deuda), tras la autorización de la Autoridad de Competencia y Mercados del Reino Unido (6 de agosto de 2026) y un acuerdo que resolvió una demanda de una coalición de 12 fiscales generales estatales (21 de septiembre de 2026).",
+      "what_it_means": "El competidor combinado Paramount Skydance/ex-WBD (que cotiza ahora como \"Skydance\" bajo el ticker SKYD en NYSE) incorpora activos como CNN y el catálogo de Warner Bros., lo que crea un rival de mayor escala en medios y streaming frente a Fox.",
+      "effect_on_company": "Esta consolidación cambia el paisaje competitivo de Fox en noticias por cable (CNN ahora bajo un rival de mayor escala) y en streaming/contenido, aunque no se verificó en esta investigación un efecto cuantificado específico sobre los resultados de Fox.",
+      "is_prediction": false,
+      "source_name": "NPR, Fortune, Axios (febrero de 2026); oag.ca.gov (21 de septiembre de 2026); AP/Bloomberg Law/TechCrunch (6 de octubre de 2026)",
+      "confidence": "alta"
+    },
+    {
+      "change": "Cierre de la adquisición de Roku por Fox (6 de noviembre de 2026), que reconfigura la posición de Fox en el mercado de TV conectada (CTV) y ad-tech.",
+      "what_it_means": "Fox pasa de depender de plataformas de terceros para distribución de streaming a poseer directamente una plataforma de TV conectada de escala relevante, bajo compromisos de comportamiento del Departamento de Justicia que preservan el acceso de servicios rivales en Roku.",
+      "effect_on_company": "Fox proyecta aproximadamente 400 millones de dólares en sinergias de costo anualizadas dentro de dos años; el efecto real sobre ingresos publicitarios digitales de Fox no se verificó de forma independiente en esta investigación.",
+      "is_prediction": true,
+      "source_name": "TechCrunch (9 de septiembre de 2026); mlex.com / Departamento de Justicia de Estados Unidos (noviembre de 2026); PYMNTS (6 de noviembre de 2026)",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El desempeño competitivo de Fox News frente a CNN bajo la nueva entidad combinada Paramount Skydance, y frente a MSNBC y Newsmax, en los próximos reportes de audiencia.",
+    "El avance de Fox hacia la meta de 400 millones de dólares en sinergias de costo de la adquisición de Roku.",
+    "La evolución de la caída de suscriptores de TV paga tradicional frente al crecimiento de Tubi y Fox One.",
+    "Cualquier desarrollo adicional en la demanda abierta de Smartmatic contra Fox."
+  ]
+}

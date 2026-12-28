@@ -1,0 +1,55 @@
+{
+  "ticker": "DHI",
+  "ceo": {
+    "name": "Paul Romanowski",
+    "role_explanation": "Es presidente y director ejecutivo (CEO) de D.R. Horton, confirmado en las transcripciones de las llamadas de resultados del 1T, 2T y 3T del año fiscal 2026 (investor.drhorton.com, enero/abril/julio de 2026). Un comunicado de resultados del 4T del año fiscal 2026 (29 de octubre de 2026) también lo referencia, aunque ese comunicado específico es de generación asistida por IA y debe corroborarse contra la transcripción propia de DHI antes de usarse como fuente independiente.",
+    "since": null,
+    "source_name": "D.R. Horton, transcripciones de las llamadas de resultados del 1T, 2T y 3T del año fiscal 2026 (investor.drhorton.com)",
+    "confidence": "alta"
+  },
+  "cfo": {
+    "name": "Bill Wheat",
+    "role_explanation": "Es vicepresidente ejecutivo y director financiero (CFO) de D.R. Horton, confirmado en la transcripción de la llamada de resultados del 3T del año fiscal 2026 (investor.drhorton.com, ~21 de julio de 2026).",
+    "since": null,
+    "source_name": "D.R. Horton, transcripción de la llamada de resultados del 3T del año fiscal 2026, investor.drhorton.com",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (terminado el 30 de septiembre de 2025)",
+    "source_name": "D.R. Horton, comunicado de resultados del año fiscal 2025 vía Businesswire, 28 de octubre de 2025",
+    "note": "Flujo de caja operativo de 3,400 millones de dólares. La compañía retornó 4,800 millones de dólares a los accionistas vía recompras y dividendos: recompró 30.7 millones de acciones por 4,300 millones de dólares y pagó 494.8 millones de dólares en dividendos en efectivo. El dividendo trimestral se incrementó 13% a 0.45 dólares por acción. Liquidez de fin de año de 6,600 millones de dólares; razón deuda-a-capital total de 19.8%; redimió 500 millones de dólares de notas senior al 2.6% en septiembre de 2025; sin vencimientos de notas senior en el año fiscal 2026. La guía inicial de ingresos para el año fiscal 2026 es de 33,500-35,000 millones de dólares (cifra prospectiva de la compañía, no un resultado real).",
+    "capex": null,
+    "long_term_debt": null,
+    "dividends_paid": "494.8 millones de dólares en dividendos en efectivo (año fiscal 2025)",
+    "buybacks": "30.7 millones de acciones recompradas por 4,300 millones de dólares (año fiscal 2025)"
+  },
+  "decisions": [
+    {
+      "decision": "Incremento del dividendo trimestral en 13% a 0.45 dólares por acción, parte de un retorno total de 4,800 millones de dólares a los accionistas en el año fiscal 2025.",
+      "outcome": "DHI mantuvo liquidez de fin de año de 6,600 millones de dólares y una razón deuda-a-capital de 19.8%, mientras continuaba devolviendo capital a los accionistas pese a una caída del 25% en la utilidad neta del año.",
+      "uncertainty": "No se verificó en esta investigación un objetivo numérico específico de retorno total de capital declarado por la compañía para el año fiscal 2026.",
+      "source_name": "D.R. Horton, comunicado de resultados del año fiscal 2025 vía Businesswire, 28 de octubre de 2025"
+    },
+    {
+      "decision": "Redención de 500 millones de dólares de notas senior al 2.6% en septiembre de 2025, sin vencimientos de notas senior programados para el año fiscal 2026.",
+      "outcome": "Reduce el riesgo de refinanciamiento a corto plazo y mantiene la razón deuda-a-capital total en 19.8% al cierre del año fiscal 2025.",
+      "uncertainty": "Ninguna identificada más allá de la naturaleza prospectiva de la guía de ingresos del año fiscal 2026 (33,500-35,000 millones de dólares), que es guía de la compañía, no un resultado real.",
+      "source_name": "D.R. Horton, comunicado de resultados del año fiscal 2025 vía Businesswire, 28 de octubre de 2025"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación del CEO Paul Romanowski directamente desde el Formulario DEF 14A más reciente de D.R. Horton presentado ante la SEC. No se incluye ninguna cifra de compensación del CEO en esta ficha hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Formulario DEF 14A definitivo más reciente de D.R. Horton en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "La evolución de la reserva de reclamos legales de DHI (aproximadamente 1,100 millones de dólares) y el resultado de los litigios activos por defectos de construcción.",
+    "La tendencia de participación de mercado de DHI, en su nivel más bajo desde 2021, frente a la competencia creciente de Lennar.",
+    "Confirmación del porcentaje exacto de propiedad de DHI en Forestar Group (~62%, cifra secundaria) contra el 10-Q/10-K primario de Forestar.",
+    "La fecha exacta de inicio de David Auld como presidente ejecutivo de la junta (Executive Chairman), no confirmada en esta investigación.",
+    "Cualquier acción de calificación crediticia posterior al alza de Moody's a A3 en febrero de 2025, y la vigencia actual de la calificación BBB de Fitch (posiblemente desactualizada)."
+  ]
+}

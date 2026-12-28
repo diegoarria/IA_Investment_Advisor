@@ -193,6 +193,18 @@
 // Supabase (v1 reviewed superseded, v2 published/is_current=true,
 // non-empty business_model_summary) immediately before this update. 356
 // tickers total (346 + 10 new - 0 removed).
+// Refreshed again 2026-12-28: added 10 tickers from the Radar 200 -> 300
+// expansion's Lote 10 Real Estate + Media + Viajes (DHI, LEN, NVR, PHM,
+// FOX, NWSA, NYT, CCL, HGV, TNL) — the final lote of this expansion
+// round. WBD (Warner Bros. Discovery) was permanently excluded and
+// never added here: Paramount Skydance completed its acquisition and
+// WBD was delisted from Nasdaq on October 6, 2026; the combined entity
+// trades as Skydance Corporation (ticker SKYD), a different company not
+// covered by this list. Each of the 10 added tickers was independently
+// re-verified directly against production Supabase (v1 reviewed
+// superseded, v2 published/is_current=true, non-empty
+// business_model_summary) immediately before this update. 366 tickers
+// total (356 + 10 new - 0 removed).
 // GOOG (Alphabet Class C), added 2026-12-08: unlike the other 104, GOOG has
 // no row of its own in `company_qualitative_content` — it doesn't need one.
 // `qualitativeContentApi.get` (src/lib/api.ts) reads GOOGL's real published
@@ -210,26 +222,27 @@ export const RADAR_CONFIRMED_PUBLISHED_TICKERS = new Set<string>([
   "ALLY", "AMAT", "AME", "AMGN", "AMP", "AMZN", "ANET", "AON", "AOS", "APA", "APD", "APO", "APP", "APTV", "ARES",
   "ASML", "ATO", "AVGO", "AVY", "AWK", "AXP", "AZN", "AZO", "BA", "BABA", "BAC", "BALL", "BAX", "BBY", "BCO",
   "BDX", "BEN", "BIIB", "BKH", "BKNG", "BLK", "BMRN", "BMY", "BR", "BRK-B", "BSX", "BURL", "BX", "C", "CARR",
-  "CASY", "CAT", "CBOE", "CBRE", "CCJ", "CCK", "CDNS", "CDW", "CEG", "CELH", "CFG", "CG", "CHD", "CI", "CL",
-  "CLX", "CMCSA", "CME", "CMG", "CMI", "CMS", "CNP", "COF", "COIN", "COP", "COST", "CPRT", "CRL", "CRM", "CROX",
-  "CRWD", "CSCO", "CSX", "CTAS", "CVS", "CVX", "CW", "D", "DAL", "DBX", "DE", "DECK", "DELL", "DEO", "DG",
-  "DGX", "DHR", "DIS", "DKS", "DLTR", "DOCU", "DOW", "DPZ", "DRI", "DT", "DTE", "DUK", "DUOL", "DVA", "DVN",
-  "DXCM", "EBAY", "ECL", "ED", "EIX", "EL", "ELF", "ELV", "ENB", "EOG", "EQIX", "EQT", "ES", "ETN", "ETR",
-  "EVR", "EVRG", "EW", "EXC", "EXP", "EXPE", "FANG", "FCX", "FDS", "FE", "FFIV", "FISV", "FND", "FOXA", "FTNT",
-  "GE", "GEHC", "GILD", "GIS", "GL", "GM", "GOOG", "GOOGL", "GRMN", "GS", "HAL", "HCA", "HD", "HEI", "HII",
-  "HON", "HOOD", "HQY", "HRL", "HSY", "HUM", "HWM", "ICE", "IDA", "IDXX", "ILMN", "INCY", "INFY", "INTC", "INTU",
-  "IQV", "ISRG", "ITUB", "IVZ", "JBL", "JCI", "JNJ", "JPM", "KDP", "KLAC", "KMB", "KMI", "KO", "KR", "LH",
-  "LHX", "LII", "LIN", "LLY", "LNT", "LOW", "LRCX", "LULU", "LVS", "LYB", "LYV", "MA", "MAR", "MCD", "MCK",
-  "MCO", "MDT", "MELI", "META", "MGM", "MLM", "MNST", "MO", "MPC", "MRK", "MRNA", "MRSH", "MRVL", "MS", "MSCI",
-  "MSFT", "MSI", "MTB", "MU", "NEE", "NEM", "NFG", "NFLX", "NI", "NJR", "NKE", "NLY", "NRG", "NTRS", "NU",
-  "NUE", "NVDA", "NVO", "NWE", "NXPI", "OGE", "OGS", "OKE", "OMC", "ORA", "ORCL", "ORLY", "OTIS", "OVV", "OXY",
-  "PANW", "PCG", "PEG", "PEP", "PFE", "PG", "PGR", "PINS", "PLD", "PLTR", "PM", "PNC", "PNW", "PODD", "POST",
-  "PPG", "PPL", "PR", "PSX", "PTC", "PWR", "QCOM", "RCL", "RDDT", "REGN", "RL", "RMD", "RNR", "ROK", "ROKU",
-  "ROST", "RPM", "RS", "RTX", "RVTY", "SAM", "SBUX", "SCCO", "SCHW", "SHW", "SLB", "SMCI", "SNAP", "SNDK", "SNPS",
-  "SO", "SPG", "SPGI", "SPOT", "SRE", "STLD", "STT", "STZ", "SYF", "SYK", "SYY", "T", "TDG", "TDY", "TFC",
-  "TGT", "TJX", "TMO", "TMUS", "TPR", "TRGP", "TROW", "TSLA", "TSM", "TTD", "TTWO", "TXN", "TXT", "UBER", "UBS",
-  "UNH", "UNP", "UPS", "USB", "V", "VALE", "VEEV", "VLO", "VMC", "VRTX", "VST", "VZ", "WDAY", "WEC", "WFC",
-  "WM", "WMB", "WMT", "WSM", "WY", "WYNN", "XEL", "XOM", "YUM", "ZBRA", "ZETA",
+  "CASY", "CAT", "CBOE", "CBRE", "CCJ", "CCK", "CCL", "CDNS", "CDW", "CEG", "CELH", "CFG", "CG", "CHD", "CI",
+  "CL", "CLX", "CMCSA", "CME", "CMG", "CMI", "CMS", "CNP", "COF", "COIN", "COP", "COST", "CPRT", "CRL", "CRM",
+  "CROX", "CRWD", "CSCO", "CSX", "CTAS", "CVS", "CVX", "CW", "D", "DAL", "DBX", "DE", "DECK", "DELL", "DEO",
+  "DG", "DGX", "DHI", "DHR", "DIS", "DKS", "DLTR", "DOCU", "DOW", "DPZ", "DRI", "DT", "DTE", "DUK", "DUOL",
+  "DVA", "DVN", "DXCM", "EBAY", "ECL", "ED", "EIX", "EL", "ELF", "ELV", "ENB", "EOG", "EQIX", "EQT", "ES",
+  "ETN", "ETR", "EVR", "EVRG", "EW", "EXC", "EXP", "EXPE", "FANG", "FCX", "FDS", "FE", "FFIV", "FISV", "FND",
+  "FOX", "FOXA", "FTNT", "GE", "GEHC", "GILD", "GIS", "GL", "GM", "GOOG", "GOOGL", "GRMN", "GS", "HAL", "HCA",
+  "HD", "HEI", "HGV", "HII", "HON", "HOOD", "HQY", "HRL", "HSY", "HUM", "HWM", "ICE", "IDA", "IDXX", "ILMN",
+  "INCY", "INFY", "INTC", "INTU", "IQV", "ISRG", "ITUB", "IVZ", "JBL", "JCI", "JNJ", "JPM", "KDP", "KLAC", "KMB",
+  "KMI", "KO", "KR", "LEN", "LH", "LHX", "LII", "LIN", "LLY", "LNT", "LOW", "LRCX", "LULU", "LVS", "LYB",
+  "LYV", "MA", "MAR", "MCD", "MCK", "MCO", "MDT", "MELI", "META", "MGM", "MLM", "MNST", "MO", "MPC", "MRK",
+  "MRNA", "MRSH", "MRVL", "MS", "MSCI", "MSFT", "MSI", "MTB", "MU", "NEE", "NEM", "NFG", "NFLX", "NI", "NJR",
+  "NKE", "NLY", "NRG", "NTRS", "NU", "NUE", "NVDA", "NVO", "NVR", "NWE", "NWSA", "NXPI", "NYT", "OGE", "OGS",
+  "OKE", "OMC", "ORA", "ORCL", "ORLY", "OTIS", "OVV", "OXY", "PANW", "PCG", "PEG", "PEP", "PFE", "PG", "PGR",
+  "PHM", "PINS", "PLD", "PLTR", "PM", "PNC", "PNW", "PODD", "POST", "PPG", "PPL", "PR", "PSX", "PTC", "PWR",
+  "QCOM", "RCL", "RDDT", "REGN", "RL", "RMD", "RNR", "ROK", "ROKU", "ROST", "RPM", "RS", "RTX", "RVTY", "SAM",
+  "SBUX", "SCCO", "SCHW", "SHW", "SLB", "SMCI", "SNAP", "SNDK", "SNPS", "SO", "SPG", "SPGI", "SPOT", "SRE", "STLD",
+  "STT", "STZ", "SYF", "SYK", "SYY", "T", "TDG", "TDY", "TFC", "TGT", "TJX", "TMO", "TMUS", "TNL", "TPR",
+  "TRGP", "TROW", "TSLA", "TSM", "TTD", "TTWO", "TXN", "TXT", "UBER", "UBS", "UNH", "UNP", "UPS", "USB", "V",
+  "VALE", "VEEV", "VLO", "VMC", "VRTX", "VST", "VZ", "WDAY", "WEC", "WFC", "WM", "WMB", "WMT", "WSM", "WY",
+  "WYNN", "XEL", "XOM", "YUM", "ZBRA", "ZETA",
 ]);
 
 export function isConfirmedPublishedTicker(ticker: string | null): boolean {

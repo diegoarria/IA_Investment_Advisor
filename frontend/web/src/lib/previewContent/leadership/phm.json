@@ -1,0 +1,55 @@
+{
+  "ticker": "PHM",
+  "ceo": {
+    "name": "Ryan Marshall",
+    "role_explanation": "Ha liderado PulteGroup como director ejecutivo (CEO) desde 2015, según una fuente secundaria de organigramas corporativos (Creately) que cita el proxy statement de marzo de 2026 de PulteGroup -aproximadamente una década de mandato a la fecha de 2026-.",
+    "since": "2015",
+    "source_name": "Creately (fuente secundaria), citando el proxy statement de marzo de 2026 de PulteGroup",
+    "confidence": "media"
+  },
+  "cfo": {
+    "name": "Jim Ossowski",
+    "role_explanation": "Es el director financiero (CFO) actual de PulteGroup, sucediendo a Bob O'Shaughnessy, quien anunció planes de retiro. Las fuentes consultadas en esta investigación están en conflicto sobre la fecha exacta de la transición: un comunicado de Businesswire de 2024 indicó que O'Shaughnessy se retiraría a finales de 2025 con Ossowski como su sucesor; HousingWire reportó que Ossowski fue promovido a vicepresidente ejecutivo y CFO en febrero de 2025; y una fuente secundaria (Creately) indica en cambio que el retiro de O'Shaughnessy fue efectivo el 6 de marzo de 2026. Estas fechas no son reconciliables con la información disponible en esta investigación, por lo que deliberadamente no se afirma una fecha específica de transición. Lo que sí es consistente entre todas las fuentes es que Jim Ossowski es el CFO actual de PulteGroup en los materiales más recientes (2026) encontrados, sucediendo a Bob O'Shaughnessy.",
+    "since": null,
+    "source_name": "Businesswire (2024); HousingWire (cobertura de febrero de 2025); Creately (fuente secundaria) — fechas de transición en conflicto entre estas fuentes; verificar contra el Formulario 8-K/proxy primario de PulteGroup",
+    "confidence": "media"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025",
+    "source_name": "PulteGroup, comunicado de resultados del 4T2025, 29 de enero de 2026",
+    "note": "Flujo de caja operativo de 1,871 millones de dólares, un incremento frente a 1,681 millones de dólares en el año fiscal 2024. La compañía recompró 10.6 millones de acciones (5.2% de las acciones en circulación) por 1,200 millones de dólares, a un precio promedio de 112.76 dólares por acción, durante todo el año. Balance de 2,000 millones de dólares en efectivo; razón deuda-a-capital de 11.2%; razón de deuda neta-a-capital de (3.0)% (posición de caja neta). El dividendo trimestral se incrementó 18% a 0.26 dólares por acción en noviembre de 2025 -el séptimo año consecutivo de incrementos-, confirmado nuevamente en 0.26 dólares para el 1T2026 (pagado el 2 de abril de 2026) y el 2T2026 (pagadero el 2 de julio de 2026).",
+    "capex": null,
+    "long_term_debt": null,
+    "dividends_paid": "0.26 dólares por acción trimestral (incremento del 18% en noviembre de 2025; séptimo año consecutivo de incrementos; confirmado nuevamente para el 1T y 2T de 2026)",
+    "buybacks": "10.6 millones de acciones (5.2% de las acciones en circulación) por 1,200 millones de dólares, a un precio promedio de 112.76 dólares por acción (año fiscal 2025)"
+  },
+  "decisions": [
+    {
+      "decision": "Anuncio de planes para desinvertir Innovative Construction Group (ICG) en la llamada de resultados de enero de 2026.",
+      "outcome": "El proceso de desinversión fue anunciado pero no se confirmó como cerrado en esta investigación; su estatus debe tratarse como abierto/en progreso.",
+      "uncertainty": "No se encontró un anuncio posterior y fechado que confirme el cierre de esta transacción ni sus términos financieros.",
+      "source_name": "HousingWire, referenciado en la cobertura de resultados del 4T2025 de PulteGroup, enero/febrero de 2026"
+    },
+    {
+      "decision": "Incremento del dividendo trimestral en 18% a 0.26 dólares por acción en noviembre de 2025, el séptimo año consecutivo de incrementos.",
+      "outcome": "El dividendo de 0.26 dólares por acción se confirmó nuevamente para el 1T2026 (pagado el 2 de abril de 2026) y el 2T2026 (pagadero el 2 de julio de 2026), manteniendo la racha de incrementos consecutivos.",
+      "uncertainty": "Ninguna significativa identificada — las cifras son consistentes entre los comunicados revisados.",
+      "source_name": "PulteGroup, comunicados vía Businesswire, 19 de noviembre de 2025, 4 de febrero de 2026 y 29 de abril de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación del CEO Ryan Marshall directamente desde el Formulario DEF 14A más reciente de PulteGroup presentado ante la SEC. No se incluye ninguna cifra de compensación del CEO en esta ficha hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Formulario DEF 14A definitivo más reciente de PulteGroup en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "Confirmar la fecha exacta de transición de CFO (O'Shaughnessy a Ossowski) contra el Formulario 8-K/proxy primario de PulteGroup, dado que las fuentes consultadas discrepan hasta por un año.",
+    "El estatus y la fecha de cierre de la desinversión de Innovative Construction Group (ICG), anunciada pero no confirmada como completada.",
+    "La ausencia de datos sobre litigios por defectos de construcción para PulteGroup — una brecha de investigación, no evidencia de ausencia de litigios.",
+    "La evolución de las nuevas órdenes netas (27,914 en el año fiscal 2025, a la baja) y la guía de cierres del año fiscal 2026 (28,500-29,000) frente al resultado real.",
+    "La fecha exacta de la mejora de calificación de Fitch a A-, aproximada pero no confirmada con precisión."
+  ]
+}

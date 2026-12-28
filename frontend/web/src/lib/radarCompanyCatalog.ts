@@ -148,6 +148,12 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "ATO": { officialName: "Atmos Energy", aliases: [] },
   "AVGO": { officialName: "Broadcom", aliases: [] },
   "AWK": { officialName: "American Water Works", aliases: [] },
+  // Lote 10 Real Estate + Media + Viajes, Radar 200 -> 300 expansion,
+  // 2026-12-28 (10 tickers: DHI, LEN, NVR, PHM, FOX, NWSA, NYT, CCL, HGV,
+  // TNL — WBD/Warner Bros. Discovery permanently excluded from this
+  // lote, delisted from Nasdaq after the Paramount Skydance acquisition
+  // closed October 6, 2026; the combined entity trades as Skydance
+  // Corporation, ticker SKYD, not covered here):
   // Lote 9 Materiales, Radar 200 -> 300 expansion, 2026-12-28 (10 tickers:
   // AVY, BALL, CCK, ECL, EXP, NEM, RS, RPM, STLD, VMC — X/United States
   // Steel permanently excluded from this lote, delisted from NYSE after
@@ -208,6 +214,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "CBRE": { officialName: "CBRE Group", aliases: [] },
   "CCJ": { officialName: "Cameco Corporation", aliases: [] },
   "CCK": { officialName: "Crown Holdings Inc", aliases: [] },
+  "CCL": { officialName: "Carnival Corporation", aliases: [] },
   "CDNS": { officialName: "Cadence Design Systems", aliases: [] },
   "CDW": { officialName: "CDW Corporation", aliases: [] },
   "CEG": { officialName: "Constellation Energy", aliases: [] },
@@ -248,6 +255,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "DEO": { officialName: "Diageo plc", aliases: [] },
   "DG": { officialName: "Dollar General Corporation", aliases: [] },
   "DGX": { officialName: "Quest Diagnostics", aliases: [] },
+  "DHI": { officialName: "D. R. Horton", aliases: [] },
   "DHR": { officialName: "Danaher Corporation", aliases: [] },
   "DIS": { officialName: "Walt Disney Company (The)", aliases: ["Disney"] },
   "DKS": { officialName: "DICK'S Sporting Goods, Inc.", aliases: [] },
@@ -290,6 +298,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "FFIV": { officialName: "F5, Inc.", aliases: [] },
   "FISV": { officialName: "Fiserv", aliases: [] },
   "FND": { officialName: "Floor & Decor Holdings, Inc.", aliases: [] },
+  "FOX": { officialName: "Fox Corporation (Class B)", aliases: [] },
   // Lote 7 Media, Entertainment & Consumer, Fase 2A, 2026-12-25
   // (SPOT, OMC, FOXA, TTWO, PM): all 5 present in screener.py's
   // UNIVERSE, no identity-sourcing caveat needed for any of them.
@@ -328,6 +337,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "HCA": { officialName: "HCA Healthcare", aliases: [] },
   "HD": { officialName: "Home Depot (The)", aliases: ["Home Depot"] },
   "HEI": { officialName: "HEICO Corporation", aliases: [] },
+  "HGV": { officialName: "Hilton Grand Vacations Inc", aliases: [] },
   "HII": { officialName: "Huntington Ingalls Industries, Inc.", aliases: [] },
   "HON": { officialName: "Honeywell Technologies", aliases: [] },
   "HOOD": { officialName: "Robinhood Markets", aliases: ["Robinhood"] },
@@ -359,6 +369,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "KMI": { officialName: "Kinder Morgan", aliases: [] },
   "KO": { officialName: "Coca-Cola Company (The)", aliases: ["Coca-Cola"] },
   "KR": { officialName: "Kroger", aliases: [] },
+  "LEN": { officialName: "Lennar", aliases: [] },
   "LH": { officialName: "Labcorp", aliases: [] },
   "LHX": { officialName: "L3Harris Technologies", aliases: [] },
   "LII": { officialName: "Lennox International Inc.", aliases: [] },
@@ -408,8 +419,11 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "NUE": { officialName: "Nucor Corporation", aliases: [] },
   "NVDA": { officialName: "Nvidia", aliases: ["NVIDIA"] },
   "NVO": { officialName: "Novo Nordisk", aliases: [] },
+  "NVR": { officialName: "NVR, Inc.", aliases: [] },
   "NWE": { officialName: "NorthWestern Energy Group Inc", aliases: [] },
+  "NWSA": { officialName: "News Corp (Class A)", aliases: [] },
   "NXPI": { officialName: "NXP Semiconductors", aliases: [] },
+  "NYT": { officialName: "New York Times Co", aliases: [] },
   "OGE": { officialName: "OGE Energy Corp", aliases: [] },
   "OGS": { officialName: "ONE Gas Inc", aliases: [] },
   "OKE": { officialName: "Oneok", aliases: [] },
@@ -427,6 +441,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "PFE": { officialName: "Pfizer", aliases: [] },
   "PG": { officialName: "The Procter & Gamble Company", aliases: [] },
   "PGR": { officialName: "Progressive Corporation", aliases: [] },
+  "PHM": { officialName: "PulteGroup", aliases: [] },
   "PINS": { officialName: "Pinterest", aliases: [] },
   "PNC": { officialName: "The PNC Financial Services Group, Inc.", aliases: [] },
   "PNW": { officialName: "Pinnacle West Capital", aliases: [] },
@@ -484,6 +499,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "TJX": { officialName: "TJX Companies", aliases: [] },
   "TMO": { officialName: "Thermo Fisher Scientific", aliases: [] },
   "TMUS": { officialName: "T-Mobile US", aliases: [] },
+  "TNL": { officialName: "Travel + Leisure Co", aliases: [] },
   "TPR": { officialName: "Tapestry, Inc.", aliases: [] },
   "TRGP": { officialName: "Targa Resources", aliases: [] },
   "TROW": { officialName: "T. Rowe Price", aliases: [] },

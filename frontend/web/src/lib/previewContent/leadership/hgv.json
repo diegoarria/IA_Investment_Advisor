@@ -1,0 +1,54 @@
+{
+  "ticker": "HGV",
+  "ceo": {
+    "name": "Mark Wang",
+    "role_explanation": "CEO de Hilton Grand Vacations Inc., confirmado de forma consistente en los materiales de la llamada de resultados del cuarto trimestre de 2025 (reportada el 25 de febrero de 2026) y referenciado consistentemente hasta la transcripción del tercer trimestre de 2026 (29 de octubre de 2026).",
+    "since": null,
+    "source_name": "HGV, transcripciones de las llamadas de resultados del cuarto trimestre de 2025 y tercer trimestre de 2026, s27.q4cdn.com",
+    "confidence": "alta"
+  },
+  "cfo": {
+    "name": "Daniel (Dan) Mathewes",
+    "role_explanation": "Presidente y Director Financiero (CFO) de Hilton Grand Vacations. Fue elevado a Presidente en marzo de 2024 manteniendo el título de CFO. Confirmado todavía en este rol dual al momento de la llamada de resultados del cuarto trimestre de 2025 (25 de febrero de 2026).",
+    "since": "2024-03-28",
+    "source_name": "HGV, comunicado de prensa \"Hilton Grand Vacations Elevates Dan Mathewes to President and Chief Financial Officer\", reproducido en financialcontent.com, 28 de marzo de 2024",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025-2026",
+    "source_name": "HGV, comunicado de resultados del primer trimestre de 2026 (Fool.com/MarketBeat, 30 de abril de 2026); Investing.com, cobertura de la rebaja de S&P de febrero de 2025",
+    "note": "El plan de recompras de acciones de HGV ha sido financiado en parte mediante flujos de caja de titulización de cuentas por cobrar de tiempo compartido, según la justificación de S&P para su rebaja de febrero de 2025 -es decir, HGV ha priorizado los retornos a accionistas incluso mientras está apalancada y absorbiendo la integración de Bluegreen-. El apalancamiento neto total (doce meses móviles) fue de aproximadamente 3.9x al 31 de marzo de 2026. No se encontraron en esta investigación cifras específicas de política de dividendos, montos exactos de recompras en dólares, o capex de desarrollo de resorts para el año fiscal 2025/2026 -a diferencia de TNL y CCL, donde sí se encontraron estas cifras-; deben verificarse directamente contra el comunicado de resultados del cuarto trimestre de 2025 (25 de febrero de 2026) o el Form 10-K del año fiscal 2025.",
+    "capex": null,
+    "long_term_debt": "apalancamiento neto total (doce meses móviles) de aproximadamente 3.9x al 31 de marzo de 2026",
+    "dividends_paid": null,
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Adquisición de Bluegreen Vacations, completada en enero de 2024 (aproximadamente 3 años antes de esta investigación), con un costo aproximado de 1,500 millones de dólares según una fuente agregadora (Trefis/verifiedmarketresearch).",
+      "outcome": "La integración está \"largamente pero no completamente\" finalizada según el Reporte Anual 2025 de HGV; en 2025 se rebrandearon 9 propiedades adicionales, incluyendo los primeros 8 rebrands de ex-propiedades Bluegreen. Sin embargo, la llamada del tercer trimestre de 2026 reveló debilidad de ventas reciente en propiedades específicas marcadas ex-Bluegreen (Orlando) y Myrtle Beach, que motivó cambios de liderazgo en esas propiedades.",
+      "uncertainty": "El estado de la integración después del 29 de octubre de 2026 (fecha de la llamada del tercer trimestre de 2026, la fuente más reciente encontrada) no se confirmó en esta investigación.",
+      "source_name": "HGV, Reporte Anual 2025 y transcripciones de llamadas de resultados del segundo/tercer trimestre de 2026, s27.q4cdn.com; Trefis/verifiedmarketresearch.com"
+    },
+    {
+      "decision": "Decisión de financiar recompras de acciones parcialmente mediante flujos de caja de titulización de cuentas por cobrar de tiempo compartido, incluso mientras la compañía estaba apalancada (citado por S&P como factor en su rebaja de febrero de 2025).",
+      "outcome": "S&P rebajó la calificación corporativa de HGV en febrero de 2025 con perspectiva negativa, citando apalancamiento esperado en el rango de 5.5x-6.0x durante 2025; sin embargo, el apalancamiento neto reportado por la propia HGV había mejorado a aproximadamente 3.9x al 31 de marzo de 2026.",
+      "uncertainty": "No se confirmó en esta investigación si esta mejora de apalancamiento provocó alguna actualización posterior de la calificación de S&P, Moody's o Fitch; no debe afirmarse una calificación corporativa actual específica para HGV.",
+      "source_name": "Investing.com, cobertura de la rebaja de S&P, febrero de 2025; divulgación de apalancamiento del primer trimestre de 2026 de HGV"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación de Mark Wang (CEO) ni de Dan Mathewes (CFO/Presidente) directamente contra el proxy statement (DEF 14A) más reciente de Hilton Grand Vacations Inc. presentado ante la SEC. No se incluye ninguna cifra de compensación hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente el Form DEF 14A definitivo más reciente de Hilton Grand Vacations Inc. en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "La calificación crediticia corporativa actual de HGV (S&P, Moody's, Fitch) no está confirmada más allá de la rebaja de S&P de febrero de 2025; verificar directamente contra el sitio de la agencia calificadora si hubo alguna actualización tras la mejora de apalancamiento a 3.9x reportada en el primer trimestre de 2026.",
+    "Cifras específicas de dividendos y montos exactos de recompras en dólares para el año fiscal 2025/2026 no se encontraron en esta investigación; verificar directamente el comunicado de resultados del cuarto trimestre de 2025 o el Form 10-K.",
+    "El estado de resolución de la debilidad de ventas en propiedades ex-Bluegreen (Orlando) y Myrtle Beach después de la llamada del tercer trimestre de 2026 (29 de octubre de 2026).",
+    "Los términos exactos de las operaciones de titulización de cuentas por cobrar de tiempo compartido de HGV, dado que dos fuentes dieron detalles inconsistentes para la operación de abril de 2026."
+  ]
+}

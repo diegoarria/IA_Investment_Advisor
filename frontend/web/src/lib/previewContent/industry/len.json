@@ -1,0 +1,65 @@
+{
+  "ticker": "LEN",
+  "competitors": [
+    {
+      "segment": "Grandes constructoras nacionales de EE.UU. por volumen de cierres",
+      "rivals": ["D.R. Horton", "PulteGroup", "NVR", "Meritage Homes"],
+      "note": "Lennar es la segunda mayor constructora de EE.UU. con 12.2% de participación de mercado en 2025, la aproximación más cercana a DHI (12.8%) desde 2018. Los 10 mayores constructores concentraron 43.6% de todos los cierres unifamiliares de EE.UU. en 2025, una baja frente a 44.8% en 2024.",
+      "source_name": "NAHB, análisis de datos Builder 100, publicado vía eyeonhousing.org, julio de 2026",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Participación de mercado récord de la serie para Lennar",
+        "finding": "Lennar entregó 82,583 viviendas en el año fiscal 2025 (+3% interanual), alcanzando 12.2% de participación de mercado -la más cercana a DHI (12.8%) desde 2018-. Los ingresos totales del año fiscal 2025 fueron de 34,200 millones de dólares.",
+        "figure_note": "Entregas: 82,583 (+3% interanual); participación de mercado: 12.2% (vs. 12.8% de DHI); ingresos: 34,200 millones de dólares.",
+        "source_document_date": "2025-12-16",
+        "source_accessed_at": "2026-12-28",
+        "confidence": "alta"
+      },
+      {
+        "label": "Contracción de viviendas iniciadas unifamiliares en 2025",
+        "finding": "Las viviendas iniciadas unifamiliares cayeron 7% en 2025 a nivel de industria, mientras las multifamiliares subieron 17%. La NAHB proyecta un crecimiento de aproximadamente 1% en 2026 y 5% en 2027 (proyección, no hecho), mientras PwC (Emerging Trends in Real Estate) espera en cambio una caída de las viviendas iniciadas unifamiliares en 2027 -pronósticos en conflicto, presentados sin elegir un ganador-.",
+        "figure_note": "Viviendas unifamiliares iniciadas: -7% en 2025 (industria); multifamiliares: +17%.",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "D.R. Horton",
+      "evidence": "La participación de mercado de Lennar (12.2% en 2025) se acercó a la de DHI (12.8%) más que en cualquier año desde 2018, señalando una competencia creciente en el segmento de mayor volumen del mercado estadounidense de vivienda nueva.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de márgenes operativos entre Lennar y DHI para 2025/2026; además, el grado real de \"land-light\" de Lennar frente al modelo de propiedad de tierra de DHI depende de hechos no confirmados sobre Millrose (participación retenida, diversificación de clientes).",
+      "source_name": "NAHB, análisis de datos Builder 100, publicado vía eyeonhousing.org, julio de 2026",
+      "confidence": "alta"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El spin-off de Millrose Properties (febrero de 2025) introduce en el sector una estructura de REIT de tierra \"land-light\" como alternativa a los modelos tradicionales de propiedad directa de tierra, con cierto parecido declarado -aunque no idéntico- al modelo de opción de tierra de NVR.",
+      "what_it_means": "Si otros constructores grandes adoptaran estructuras similares, el sector podría moverse gradualmente hacia modelos de menor intensidad de capital en tierra; sin embargo, no se confirmó en esta investigación que algún otro gran constructor nacional distinto de Lennar haya adoptado una estructura equivalente a finales de 2026, por lo que este sigue siendo, hasta ahora, un cambio específico de Lennar, no una tendencia confirmada a nivel de industria.",
+      "effect_on_company": "Las operaciones de construcción de Lennar ahora dependen significativamente del suministro de lotes de Millrose, lo que introduce un riesgo de concentración de contraparte no presente en el modelo previo a 2025; el grado exacto de esa dependencia no está confirmado para el periodo reciente.",
+      "is_prediction": true,
+      "source_name": "Presentaciones Formulario S-4/S-11 ante la SEC; cobertura de Nasdaq/Bloomberg Law, 2024-2025",
+      "confidence": "baja"
+    },
+    {
+      "change": "Las tasas hipotecarias se mantienen cerca de 6.5% durante 2026, con el economista en jefe de la NAHB proyectando tasas por debajo de 6.0% recién en 2027.",
+      "what_it_means": "La asequibilidad de vivienda sigue siendo un obstáculo para el crecimiento de volumen en el corto plazo -proyección de un economista, no un hecho confirmado-.",
+      "effect_on_company": "Lennar usó aproximadamente 14% en incentivos/ajustes de precio para sostener el volumen de ventas en el año fiscal 2025, presionando el margen bruto a 17.7%.",
+      "is_prediction": true,
+      "source_name": "Morningstar, actualización del mercado de vivienda 2026; NAHB (economista en jefe Robert Dietz); Lennar, comunicado de resultados del 4T/año fiscal 2025",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Confirmar si algún otro gran constructor nacional adopta una estructura de tierra tipo REIT similar a Millrose, lo que validaría la tesis de un cambio de industria y no solo de Lennar.",
+    "El grado real de dependencia de Lennar respecto al suministro de lotes de Millrose y si Millrose diversifica su base de clientes.",
+    "La evolución de la brecha de participación de mercado entre Lennar y DHI en los próximos reportes de la NAHB/Builder 100.",
+    "La resolución del desacuerdo entre los pronósticos de la NAHB y PwC sobre la dirección de las viviendas unifamiliares iniciadas en 2027."
+  ]
+}

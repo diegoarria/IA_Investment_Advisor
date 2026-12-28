@@ -1,0 +1,83 @@
+{
+  "ticker": "NWSA",
+  "competitors": [
+    {
+      "segment": "Portales de listados inmobiliarios digitales",
+      "rivals": ["Domain (Australia)", "realtor.com/Zillow (dinámica en Estados Unidos vía Move Inc.)"],
+      "note": "REA Group compite regionalmente con estos portales de listados inmobiliarios; no se verificó en esta investigación una cuantificación de participación de mercado exacta entre REA Group y estos competidores.",
+      "source_name": "Encuadre general de paisaje competitivo, no verificado con cifras específicas de participación de mercado en esta investigación",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Noticias financieras y servicios de datos",
+      "rivals": ["Bloomberg", "Financial Times (FT)", "The New York Times (NYT)"],
+      "note": "Dow Jones (WSJ) compite en noticias financieras con estas publicaciones, y Factiva compite en servicios de datos con Bloomberg Terminal/Refinitiv; el contexto de competencia impulsada por IA en servicios de información fue señalado como encuadre general de industria, no como una cifra específica verificada para News Corp.",
+      "source_name": "Encuadre general de paisaje competitivo, no verificado con cifras específicas en esta investigación",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento acelerado de REA Group (Digital Real Estate Services)",
+        "finding": "Los ingresos de Digital Real Estate Services del cuarto trimestre fiscal 2026 subieron aproximadamente 19-21% a 553 millones de dólares, con EBITDA de segmento up 46% a 222 millones de dólares, impulsado por incrementos de precio/rendimiento (un incremento de rendimiento del 14% citado por la gerencia en el tercer trimestre) y productos adicionales.",
+        "figure_note": "Ingresos Q4 FY2026: ~$553M (+19-21%); EBITDA de segmento: $222M (+46%); incremento de rendimiento Q3: 14%.",
+        "source_name": "Mediaweek (agosto de 2026, resultados Q4 FY2026 de News Corp)",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento más moderado de Dow Jones",
+        "finding": "Los ingresos de Dow Jones crecieron 8% y el EBITDA de segmento 10% en el segundo trimestre fiscal 2026.",
+        "figure_note": "Ingresos Dow Jones Q2 FY2026: +8%; EBITDA de segmento: +10%.",
+        "source_name": "News Corporation, comentario de gerencia en la llamada de resultados Q2 FY2026",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "media"
+      },
+      {
+        "label": "Crecimiento del EBITDA de Segmento Total del grupo en el año fiscal 2026",
+        "finding": "El EBITDA de Segmento Total del año fiscal 2026 completo fue de 1,630 millones de dólares, un incremento del 15%, con Dow Jones, Digital Real Estate Services y HarperCollins contribuyendo aproximadamente 95% de la rentabilidad del grupo.",
+        "figure_note": "EBITDA de Segmento Total FY2026: $1.63B (+15%); ~95% de la rentabilidad del grupo proviene de tres de los cuatro segmentos.",
+        "source_name": "News Corporation, comunicados de resultados Q2/Q3/Q4 FY2026 (businesswire.com, febrero/mayo/agosto de 2026)",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Domain (Australia)",
+      "evidence": "REA Group mostró un crecimiento sólido de ingresos y EBITDA de segmento en el cuarto trimestre fiscal 2026, impulsado por incrementos de precio/rendimiento, lo que sugiere una posición competitiva fuerte en el mercado australiano de listados inmobiliarios.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de participación de mercado o crecimiento entre REA Group y Domain para el mismo periodo.",
+      "source_name": "Mediaweek (agosto de 2026, resultados Q4 FY2026 de News Corp)",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Contexto general de competencia creciente en servicios de información financiera impulsada por inteligencia artificial, que podría afectar a Factiva y a los modelos de licenciamiento de datos de Dow Jones.",
+      "what_it_means": "Los proveedores de datos y noticias financieras como Dow Jones podrían enfrentar presión competitiva de herramientas de información basadas en IA, o alternativamente nuevas oportunidades de licenciamiento de datos a desarrolladores de modelos de IA.",
+      "effect_on_company": "No se verificó en esta investigación un efecto cuantificado específico de esta dinámica sobre Dow Jones o Factiva; se presenta como contexto general de industria.",
+      "is_prediction": true,
+      "source_name": "Encuadre general de contexto de industria, no verificado con una cifra específica de News Corp en esta investigación",
+      "confidence": "baja"
+    },
+    {
+      "change": "Recomposición de la rentabilidad del grupo de News Corp hacia Dow Jones, Digital Real Estate Services y HarperCollins (aproximadamente 95% de la rentabilidad del grupo), con News Media (medios impresos heredados) como un contribuyente cada vez más pequeño.",
+      "what_it_means": "El declive secular de los medios impresos heredados es ahora un hecho respaldado por datos concretos de contribución a la rentabilidad del grupo, no solo una tendencia genérica de la industria.",
+      "effect_on_company": "News Corp depende cada vez más del desempeño de Dow Jones, Digital Real Estate Services y HarperCollins para sostener su rentabilidad consolidada.",
+      "is_prediction": false,
+      "source_name": "News Corporation, comunicados de resultados Q2/Q3/Q4 FY2026 (businesswire.com, febrero/mayo/agosto de 2026)",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "La evolución de los incrementos de precio/rendimiento de REA Group y su efecto en el crecimiento de Digital Real Estate Services en próximos trimestres.",
+    "La reconciliación de las cifras de crecimiento de HarperCollins contra el Formulario 10-K más reciente.",
+    "Cualquier desarrollo en el licenciamiento de datos de Dow Jones/Factiva a desarrolladores de modelos de IA.",
+    "La confirmación directa de si News Corporation cuenta con una calificación crediticia publicada por S&P o Moody's."
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "ticker": "NYT",
+  "ceo": {
+    "name": "Meredith Kopit Levien",
+    "role_explanation": "Es la Presidenta y directora ejecutiva (CEO) de The New York Times Company desde septiembre de 2020, cuando sucedió a Mark Thompson. Su rol como Presidenta/CEO/Directora fue confirmado en la propia declaración de poder (proxy statement) de 2026 de la compañía.",
+    "since": "2020-09",
+    "source_name": "The New York Times Company, declaración de poder (proxy statement) 2026 (s23.q4cdn.com, presentada ~marzo de 2026)",
+    "confidence": "alta"
+  },
+  "cfo": {
+    "name": "William (Bill) Bardeen",
+    "role_explanation": "Es el vicepresidente ejecutivo y director financiero (EVP & CFO) de The New York Times Company, con efecto a partir del 1 de julio de 2023, según comunicado de prensa de la compañía; previamente se desempeñó como director de estrategia de la compañía. Reportó en las llamadas de resultados del cuarto trimestre de 2025 (febrero de 2026) y en reportes posteriores. Una fecha de \"febrero de 2024\" citada por un sitio de terceros es menos confiable y no debe usarse.",
+    "since": "2023-07-01",
+    "source_name": "The New York Times Company, comunicado de prensa sobre el nombramiento de William Bardeen como CFO",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año completo, con referencias puntuales al primer trimestre de 2026)",
+    "source_name": "simplywall.st (agregador de divulgaciones de la compañía); comunicados de resultados de NYT, febrero y junio de 2026",
+    "note": "El dividendo trimestral se elevó a 0.23 dólares por acción en febrero de 2026 (desde 0.18 dólares), reafirmado en junio de 2026 (0.23 dólares, pagadero el 23 de julio de 2026). La política de retorno de capital declarada es devolver al menos 50% del flujo de caja libre vía recompras y dividendos combinados; la gerencia señaló en febrero de 2026 que esta política no había cambiado. En el año fiscal 2025 completo, la compañía devolvió aproximadamente 275 millones de dólares a los accionistas (~165 millones de dólares en recompras + ~110 millones de dólares en dividendos), terminando 2025 con 350 millones de dólares remanentes de autorización de recompra; el flujo de caja libre del año fiscal 2025 fue de aproximadamente 551 millones de dólares. En el primer trimestre de 2026: 56 millones de dólares en recompras + 30 millones de dólares en dividendos. Se reportó una nueva autorización de recompra de acciones por 500 millones de dólares anunciada junto con la noticia de la adquisición de Letterboxd, pero la fecha exacta no está confirmada en esta investigación y no debe citarse con precisión de día. No se encontró en esta investigación una calificación crediticia actual confiablemente confirmada, ni cifras de gasto de capital o deuda de largo plazo verificadas de forma independiente.",
+    "capex": null,
+    "long_term_debt": null,
+    "dividends_paid": "Dividendo trimestral de 0.23 dólares por acción, elevado en febrero de 2026 (desde 0.18 dólares), reafirmado en junio de 2026, pagadero el 23 de julio de 2026",
+    "buybacks": "Aproximadamente 165 millones de dólares en el año fiscal 2025 completo; 56 millones de dólares en el primer trimestre de 2026; 350 millones de dólares de autorización remanente al cierre de 2025, más una nueva autorización de 500 millones de dólares reportada junto con la adquisición de Letterboxd (fecha exacta no confirmada)"
+  },
+  "decisions": [
+    {
+      "decision": "Reafirmación en febrero de 2026 de la política de capital-retorno de devolver al menos 50% del flujo de caja libre combinando recompras y dividendos.",
+      "outcome": "La compañía mantuvo esta política en el primer trimestre de 2026 (56 millones de dólares en recompras + 30 millones de dólares en dividendos) tras haber devuelto aproximadamente 275 millones de dólares a los accionistas en el año fiscal 2025 completo.",
+      "uncertainty": "No se verificó en esta investigación si el ritmo de retorno de capital del primer trimestre de 2026 se mantuvo en trimestres posteriores del año.",
+      "source_name": "simplywall.st (agregador de divulgaciones de la compañía); comunicado de resultados de febrero de 2026"
+    },
+    {
+      "decision": "Anuncio de una nueva autorización de recompra de acciones por 500 millones de dólares, reportado junto con la noticia de la adquisición de Letterboxd.",
+      "outcome": "Esta autorización se suma a la capacidad de retorno de capital de la compañía más allá de los 350 millones de dólares remanentes al cierre de 2025.",
+      "uncertainty": "La fecha exacta de este anuncio no está confirmada en esta investigación; debe verificarse directamente contra el Formulario 8-K o comunicado de prensa correspondiente antes de citar una fecha específica.",
+      "source_name": "Cobertura periodística sobre la adquisición de Letterboxd y la nueva autorización de recompra (fecha exacta no confirmada)"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no revisó directamente la Tabla Resumen de Compensación del Formulario DEF 14A/declaración de poder más reciente de The New York Times Company presentado ante la SEC. No se incluye ninguna cifra de compensación de Meredith Kopit Levien o William Bardeen en esta ficha hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "No verificado en esta investigación -requiere revisar directamente la Tabla Resumen de Compensación de la declaración de poder definitiva más reciente de The New York Times Company en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "Cualquier fallo o acuerdo en el litigio MDL de derechos de autor contra OpenAI/Microsoft.",
+    "La confirmación de la fecha y términos exactos de la nueva autorización de recompra de 500 millones de dólares reportada junto con la adquisición de Letterboxd.",
+    "La confirmación directa contra S&P Global Ratings o Moody's de la calificación crediticia actual de NYT.",
+    "La evolución trimestral de suscriptores impresos y del crecimiento de ingresos de publicidad digital frente a los pronósticos internos de la compañía.",
+    "Confirmar directamente contra la declaración de poder definitiva de NYT la compensación exacta de Meredith Kopit Levien y William Bardeen."
+  ]
+}

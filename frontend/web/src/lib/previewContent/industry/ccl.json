@@ -1,0 +1,74 @@
+{
+  "ticker": "CCL",
+  "competitors": [
+    {
+      "segment": "Grandes operadores globales de cruceros",
+      "rivals": ["Royal Caribbean Group", "Norwegian Cruise Line Holdings"],
+      "note": "Reportes de la industria caracterizan a Royal Caribbean como el operador con mejor ejecución actual en tendencias de demanda y precios, mientras que Norwegian se describe en una \"fase de transición\" enfocada en mejorar su ejecución. Royal Caribbean también está expandiéndose hacia categorías de vacaciones adyacentes, incluyendo cruceros fluviales, con planes de escalar esa flota con el tiempo -una intención/plan declarado, no un hecho consumado-.",
+      "source_name": "Luxury Travel Advisor, \"Royal Caribbean Pulls Ahead as Norwegian Fights for Demand\"",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Resultados récord de Carnival en el año fiscal 2026",
+        "finding": "Carnival reportó ingresos récord de 27,700 millones de dólares y utilidad neta ajustada récord de 3,100 millones de dólares en el año fiscal 2026, con rendimientos netos (net yields) también en niveles récord según la propia compañía, y proyecta continuar el crecimiento de rendimientos en su guía para el año fiscal 2027. Esta es la guía y los resultados propios de Carnival, no una confirmación independiente de tendencias a nivel de toda la industria.",
+        "figure_note": "Ingresos del año fiscal 2026: 27,700 millones de dólares; utilidad neta ajustada: 3,100 millones de dólares (ambas cifras récord según la compañía).",
+        "source_name": "Carnival Corp, comunicado de resultados del año fiscal 2026, 18 de diciembre de 2026, vía Morningstar/PR Newswire y Travel Weekly UK",
+        "source_document_date": "2026-12-18",
+        "source_accessed_at": "2026-12-28",
+        "confidence": "alta"
+      },
+      {
+        "label": "Afluencia de nueva capacidad de cruceros en el Caribe",
+        "finding": "Reportes de la industria señalan una \"afluencia dramática de nuevos cruceros en el Caribe\" que intensifica la competencia, con algunos analistas anticipando presión sobre los precios de la industria -una opinión/pronóstico de analistas, no un resultado confirmado-.",
+        "figure_note": null,
+        "source_name": "TravelPulse, cobertura sobre el crecimiento de capacidad de cruceros en el Caribe",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "baja"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Royal Caribbean Group",
+      "evidence": "Reportes de la industria caracterizan a Royal Caribbean como actualmente más fuerte que Norwegian en ejecución de tendencias de demanda y precios, y Royal Caribbean está expandiéndose hacia cruceros fluviales como categoría adyacente.",
+      "caveat": "Esta caracterización proviene de un artículo de opinión/análisis de la industria (Luxury Travel Advisor) cuya fecha exacta de 2026 no se confirmó con precisión; debe tratarse como comentario analista reciente, no como un hecho financiero verificado directamente contra los resultados de ambas compañías.",
+      "source_name": "Luxury Travel Advisor, \"Royal Caribbean Pulls Ahead as Norwegian Fights for Demand\"",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Norwegian Cruise Line Holdings",
+      "evidence": "Norwegian es descrita como \"en fase de transición enfocada en mejorar su ejecución\", en contraste con el posicionamiento más fuerte atribuido a Royal Caribbean.",
+      "caveat": "Misma fuente de opinión/análisis de industria que la entrada anterior; no se verificó contra datos financieros reportados directamente por Norwegian.",
+      "source_name": "Luxury Travel Advisor, \"Royal Caribbean Pulls Ahead as Norwegian Fights for Demand\"",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Afluencia significativa de nueva capacidad de cruceros en el Caribe durante 2026, intensificando la competencia entre operadores en ese destino.",
+      "what_it_means": "Un aumento de oferta de camarotes/itinerarios en un destino clave podría presionar los precios y rendimientos (yields) de los operadores con fuerte presencia en el Caribe, incluyendo las marcas de Carnival.",
+      "effect_on_company": "No se encontró en esta investigación una cuantificación específica del efecto de esta afluencia de capacidad sobre los rendimientos de Carnival; los propios resultados de Carnival en el año fiscal 2026 mostraron rendimientos récord, lo que sugiere que el efecto, si existe, aún no se ha materializado de forma visible en sus resultados reportados.",
+      "is_prediction": true,
+      "source_name": "TravelPulse, cobertura sobre el crecimiento de capacidad de cruceros en el Caribe",
+      "confidence": "baja"
+    },
+    {
+      "change": "Lanzamiento y expansión del programa de lealtad/tarjeta de crédito de Carnival Cruise Line, con un crecimiento de 60% interanual en nuevas aperturas de cuenta en sus primeros tres meses.",
+      "what_it_means": "Los programas de lealtad y cobranding con tarjetas de crédito son una palanca de fidelización y monetización cada vez más relevante en la industria de cruceros y viajes en general, aunque introducen complejidad contable (diferimiento de ingresos) que puede afectar métricas de corto plazo.",
+      "effect_on_company": "La contabilidad de diferimiento de ingresos de este programa reducirá la utilidad por acción ajustada de Carnival en aproximadamente 0.07 dólares en el año fiscal 2027, según la guía de la propia compañía.",
+      "is_prediction": false,
+      "source_name": "Carnival Corp, transcripción de la llamada de resultados del cuarto trimestre/año fiscal 2026, 20 de diciembre de 2026, vía Motley Fool",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Si la afluencia de nueva capacidad de cruceros en el Caribe efectivamente presiona los precios/rendimientos de Carnival en los próximos trimestres, dado que esto es actualmente un pronóstico de analistas, no un resultado confirmado.",
+    "La evolución comparativa de ejecución entre Royal Caribbean y Norwegian frente a Carnival en los próximos trimestres.",
+    "El desempeño continuo del programa de lealtad/tarjeta de crédito de Carnival Cruise Line y su efecto en la utilidad por acción ajustada más allá del arrastre de 0.07 dólares ya guiado para 2027.",
+    "Los planes de expansión de Royal Caribbean hacia cruceros fluviales como categoría adyacente, actualmente solo una intención/plan declarado."
+  ]
+}

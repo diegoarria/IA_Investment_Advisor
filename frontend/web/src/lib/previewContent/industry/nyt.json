@@ -1,0 +1,74 @@
+{
+  "ticker": "NYT",
+  "competitors": [
+    {
+      "segment": "Suscripciones digitales de noticias",
+      "rivals": ["The Wall Street Journal/Dow Jones", "The Washington Post", "agregadores de noticias digitales gratuitos con publicidad"],
+      "note": "NYT compite por suscriptores digitales con estas publicaciones y con agregadores de noticias gratuitos; el crecimiento de suscriptores de NYT (420,000 adiciones netas digitales en el tercer trimestre de 2026) se destaca frente a una industria de noticias impresas heredadas en declive generalizado.",
+      "source_name": "Comunicado de resultados del tercer trimestre de 2026 de NYT (4 de noviembre de 2026)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Litigio de derechos de autor por entrenamiento de modelos de IA",
+      "rivals": ["Otros editores demandantes en el mismo litigio multidistrital (MDL) contra OpenAI/Microsoft"],
+      "note": "NYT es uno de varios editores demandantes en el mismo MDL, por lo que el riesgo y costo legal de este litigio es compartido a nivel de industria, no exclusivo de NYT.",
+      "source_name": "Axios (8 de septiembre de 2026); Bloomberg Law (septiembre de 2026); mlex.com (octubre de 2026)",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de suscriptores digitales de NYT en el tercer trimestre de 2026",
+        "finding": "NYT agregó 420,000 suscriptores digitales netos en el tercer trimestre de 2026, alcanzando aproximadamente 13.76 millones de suscriptores totales (~13.22 millones solo digitales); la compañía reafirmó una meta de 15 millones de suscripciones totales para fines de 2027.",
+        "figure_note": "420,000 adiciones netas digitales (Q3 2026); ~13.76M suscriptores totales / ~13.22M solo digitales; meta de 15M para fines de 2027 (meta de gerencia a futuro, no garantía).",
+        "source_name": "Comunicado de resultados del tercer trimestre de 2026 de NYT (vía Nieman Lab, 4 de noviembre de 2026)",
+        "source_document_date": "2026-11-04",
+        "source_accessed_at": "2026-12-28",
+        "confidence": "alta"
+      },
+      {
+        "label": "Declive del negocio impreso",
+        "finding": "Los suscriptores impresos cayeron a 540,000 desde 570,000 interanual al tercer trimestre de 2026, reflejando el declive secular estructural del negocio impreso en toda la industria de noticias.",
+        "figure_note": "Suscriptores impresos: 540,000 (Q3 2026) frente a 570,000 (Q3 2025).",
+        "source_name": "Comunicado de resultados del tercer trimestre de 2026 de NYT (vía stockstory.org/niemanlab, 4 de noviembre de 2026)",
+        "source_document_date": "2026-11-04",
+        "source_accessed_at": "2026-12-28",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "The Washington Post / agregadores de noticias digitales gratuitos",
+      "evidence": "El crecimiento de suscriptores digitales de NYT (420,000 adiciones netas en el tercer trimestre de 2026) se destaca frente a una industria de noticias impresas heredadas en declive generalizado, sugiriendo una posición competitiva relativamente fuerte en la conversión a suscripción digital.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de crecimiento de suscriptores entre NYT y The Washington Post u otros competidores digitales para el mismo periodo.",
+      "source_name": "Comunicado de resultados del tercer trimestre de 2026 de NYT (4 de noviembre de 2026)",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Litigio de derechos de autor consolidado (MDL) de editores de noticias, incluyendo NYT, contra OpenAI y Microsoft por el uso de contenido periodístico para entrenar modelos de IA, con argumentos de juicio sumario presentados en septiembre de 2026 y sin fallo encontrado a la fecha de la fuente más reciente (~octubre de 2026).",
+      "what_it_means": "El resultado de este litigio podría establecer un precedente relevante para toda la industria de noticias sobre el uso de contenido periodístico en el entrenamiento de modelos de IA, con potencial exposición financiera y de propiedad intelectual compartida entre los editores demandantes.",
+      "effect_on_company": "NYT es uno de varios editores demandantes en el mismo MDL; no se encontró en esta investigación un fallo o acuerdo que determine un resultado específico para NYT a la fecha de la fuente más reciente confirmada.",
+      "is_prediction": false,
+      "source_name": "Axios (8 de septiembre de 2026); Bloomberg Law (septiembre de 2026); mlex.com (octubre de 2026)",
+      "confidence": "media"
+    },
+    {
+      "change": "Tendencia de toda la industria de noticias digitales hacia modelos de suscripción multi-producto/bundle (noticias más juegos, cocina, audio, deportes) como estrategia de retención y diferenciación.",
+      "what_it_means": "Los editores de noticias digitales buscan cada vez más diversificar su oferta de suscripción más allá de las noticias puras para aumentar la retención y el valor percibido por el suscriptor.",
+      "effect_on_company": "NYT es uno de los editores más avanzados en esta estrategia, con 6.27 millones de suscriptores en el bundle/multi-producto según una fuente sindicada (cifra porcentual con cierta inconsistencia entre fuentes, ver ficha editorial principal).",
+      "is_prediction": false,
+      "source_name": "Zacks/Nasdaq (pieza sindicada sobre la estrategia de bundle)",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Cualquier fallo o acuerdo en el litigio MDL de derechos de autor contra OpenAI/Microsoft y su efecto potencial en toda la industria de noticias.",
+    "La evolución comparativa del crecimiento de suscriptores digitales entre NYT y The Washington Post u otros competidores digitales.",
+    "El avance de NYT hacia su meta de 15 millones de suscripciones totales para fines de 2027.",
+    "La reconciliación del porcentaje exacto de suscriptores en el bundle/multi-producto contra las divulgaciones propias de la compañía."
+  ]
+}

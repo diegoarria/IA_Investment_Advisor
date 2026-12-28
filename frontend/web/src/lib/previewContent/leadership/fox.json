@@ -1,0 +1,55 @@
+{
+  "ticker": "FOX",
+  "ceo": {
+    "name": "Lachlan K. Murdoch",
+    "role_explanation": "Es el Presidente Ejecutivo (Executive Chair) y director ejecutivo (CEO) de Fox Corporation, según el sitio de relaciones con inversionistas de la compañía. Su control sobre Fox se consolidó tras el acuerdo de septiembre de 2025 que resolvió la disputa familiar Murdoch sobre el fideicomiso familiar: una compañía tenedora controlada por Lachlan ahora posee aproximadamente 36% de las acciones Clase B (con voto) de Fox.",
+    "since": null,
+    "source_name": "investor.foxcorporation.com; stockopedia.com (cobertura de la presentación SEC de junio de 2026); thewrap.com / capitalbrief.com (acuerdo de septiembre de 2025 sobre el fideicomiso familiar)",
+    "confidence": "alta"
+  },
+  "cfo": {
+    "name": "Steve (Steven) Tomsic",
+    "role_explanation": "Es el director financiero (CFO) de Fox Corporation. Participó en la llamada de resultados del tercer trimestre fiscal 2026 junto a Lachlan Murdoch y John Nallen. Una página de ZoomInfo (con fecha de junio de 2026) nombra a un \"Delbert Mayberry\" como EVP y CFO; esto contradice el propio sitio de relaciones con inversionistas de Fox y la cobertura de la presentación SEC, y se considera no confiable -no debe usarse ese nombre.",
+    "since": null,
+    "source_name": "investor.foxcorporation.com; FOX FY2026 Q3 Earnings Call Transcript (mayo de 2026); stockopedia.com (presentación SEC de junio de 2026)",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (año fiscal cerrado el 30 de junio de 2026)",
+    "source_name": "Fox Corporation, comunicado de resultados del año fiscal completo 2026 (agosto de 2026, vía finviz.com/barchart.com) y comunicado Q3 FY2026",
+    "note": "Ingresos del año fiscal completo 2026: 17,130 millones de dólares; utilidad neta: 1,730 millones de dólares; EBITDA ajustado: 3,910 millones de dólares. El dividendo semestral se elevó a 0.29 dólares por acción (Clase A y B), con fecha de registro el 2 de septiembre de 2026 y pago el 23 de septiembre de 2026 (cifra de agregador externo, no cruzada en esta investigación contra el 8-K o comunicado propio). Las recompras de acciones en el año fiscal 2026 fueron de aproximadamente 2,000 millones de dólares (frente a aproximadamente 1,000 millones de dólares en el año fiscal 2025); al 31 de marzo de 2026, las recompras acumuladas eran de aproximadamente 6,700 millones de dólares en acciones Clase A y 1,800 millones de dólares en Clase B, con 3,500 millones de dólares de autorización remanente. El flujo de caja neto usado en actividades de financiamiento fue de aproximadamente -2,410 millones de dólares (cifra de agregador externo, no cruzada contra el Formulario 10-K). No se encontró en esta investigación una cifra de gasto de capital (capex) del año fiscal 2026, ni una calificación crediticia actual confiablemente confirmada por S&P o Moody's.",
+    "capex": null,
+    "long_term_debt": null,
+    "dividends_paid": "Dividendo semestral de 0.29 dólares por acción (Clase A y B), fecha de registro 2 de septiembre de 2026, pagado el 23 de septiembre de 2026 (cifra de agregador externo, no cruzada contra fuente primaria)",
+    "buybacks": "Aproximadamente 2,000 millones de dólares recomprados en el año fiscal 2026; recompras acumuladas de aproximadamente 6,700 millones de dólares (Clase A) y 1,800 millones de dólares (Clase B) al 31 de marzo de 2026, con 3,500 millones de dólares de autorización remanente"
+  },
+  "decisions": [
+    {
+      "decision": "Cierre de la adquisición de Roku por aproximadamente 22,000 millones de dólares el 6 de noviembre de 2026, tras la autorización del Departamento de Justicia en noviembre de 2026 con compromisos de comportamiento (mantener acceso de servicios rivales en Roku, no auto-preferencia en búsquedas).",
+      "outcome": "Fox añade una plataforma de TV conectada (CTV) y ad-tech de escala relevante a su negocio, con una meta de gerencia de aproximadamente 400 millones de dólares en sinergias de costo anualizadas dentro de dos años.",
+      "uncertainty": "La fecha exacta de cierre proviene de una sola fuente agregadora (PYMNTS), no cruzada en esta investigación contra el 8-K o comunicado propio de Fox; no se verificó ningún avance reportado hacia la meta de sinergias.",
+      "source_name": "TechCrunch (9 de septiembre de 2026); mlex.com / Departamento de Justicia de Estados Unidos (noviembre de 2026); PYMNTS (6 de noviembre de 2026)"
+    },
+    {
+      "decision": "Extensión de los contratos de Lachlan Murdoch (CEO) y Steve Tomsic (CFO) hasta el 30 de junio de 2030, con incrementos en bono objetivo (a 9 millones de dólares para Murdoch), premio de capital objetivo (a 20 millones de dólares para Murdoch) y salario (a 2 millones de dólares anuales para Tomsic), efectivo el 1 de julio de 2026.",
+      "outcome": "Señal de estabilidad de liderazgo y de control continuo de la familia Murdoch (vía la compañía tenedora de Lachlan, que posee aproximadamente 36% de las acciones Clase B) sobre Fox Corporation.",
+      "uncertainty": "No se revisó en esta investigación la Tabla Resumen de Compensación completa del Formulario DEF 14A más reciente de Fox Corporation; las cifras de bono y premio de capital objetivo provienen de cobertura secundaria (Reuters vía Stockopedia) sobre una presentación SEC de junio de 2026, no del documento primario en sí.",
+      "source_name": "stockopedia.com (cobertura de la presentación SEC de junio de 2026, basada en reportes de Reuters)"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no revisó directamente la Tabla Resumen de Compensación del Formulario DEF 14A más reciente de Fox Corporation presentado ante la SEC. Se conocen, por cobertura secundaria de una presentación SEC de junio de 2026, incrementos en el bono objetivo (9 millones de dólares) y el premio de capital objetivo (20 millones de dólares) de Lachlan Murdoch, y en el salario de Steve Tomsic (2 millones de dólares anuales), efectivos el 1 de julio de 2026, pero no una tabla de compensación completa y verificada contra la fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "Objetivos de compensación efectivos a partir del 1 de julio de 2026 (año fiscal 2027), según presentación SEC de junio de 2026 -no verificado contra el Formulario DEF 14A primario",
+    "source_name": "stockopedia.com (cobertura de la presentación SEC de junio de 2026, basada en reportes de Reuters)",
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "El avance de Fox hacia la meta de 400 millones de dólares en sinergias de costo de la adquisición de Roku y el cumplimiento de los compromisos de comportamiento impuestos por el Departamento de Justicia.",
+    "Cualquier fecha de juicio que se fije para la demanda abierta de Smartmatic (2,700 millones de dólares), y el resultado de las mociones de juicio sumario pendientes.",
+    "Confirmación directa contra S&P Global Ratings o Moody's de la calificación crediticia actual de Fox tras el cierre de la adquisición de Roku.",
+    "La cifra exacta de gasto de capital (capex) del año fiscal 2026 de Fox, no encontrada en esta investigación -consultar directamente el Formulario 10-K en SEC EDGAR (CIK 1754301).",
+    "La sostenibilidad del crecimiento de Tubi (AVOD) y Fox One, y su efecto real sobre la caída de suscriptores de TV paga tradicional, frente al encuadre de gerencia de canibalización mínima."
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "ticker": "HGV",
+  "competitors": [
+    {
+      "segment": "Propiedad vacacional (timeshare)",
+      "rivals": ["Marriott Vacations Worldwide"],
+      "note": "Marriott Vacations Worldwide es el competidor directo más claro de HGV en el espacio de propiedad vacacional. Bluegreen Vacations, históricamente un competidor independiente, fue adquirida por HGV en enero de 2024 y ahora es una marca propiedad de HGV en proceso de rebranding -ya no es un competidor independiente-. Un artículo comparativo de Trefis (27 de febrero de 2026) cita la capitalización de mercado de Marriott Vacations Worldwide en 2,400 millones de dólares, una cifra puntual de ese momento, no durable.",
+      "source_name": "Trefis, artículo comparativo del 27 de febrero de 2026; verifiedmarketresearch.com",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Consolidación del sector de propiedad vacacional",
+        "finding": "La Asociación Americana de Desarrollo de Resorts (ARDA) describe al sector de propiedad vacacional como \"considerablemente consolidado en años recientes\", citando la absorción de Bluegreen por HGV como parte de esa consolidación. No se encontró en esta investigación una estadística cuantificada de crecimiento de demanda o participación de mercado específica para 2026 a nivel de toda la industria de timeshare/propiedad vacacional.",
+        "figure_note": null,
+        "source_name": "HVS, cobertura de la Conferencia de Primavera de ARDA",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Marriott Vacations Worldwide",
+      "evidence": "Un artículo comparativo de Trefis (27 de febrero de 2026) agrupa a Marriott Vacations Worldwide, HGV y Travel + Leisure Co. como pares de tamaño/valuación en el espacio de propiedad vacacional, citando una capitalización de mercado de 2,400 millones de dólares para Marriott Vacations Worldwide en ese momento.",
+      "caveat": "Esta es una cifra puntual de capitalización de mercado al momento del artículo (febrero de 2026), no una comparación operativa o financiera directa y actualizada entre ambas compañías.",
+      "source_name": "Trefis, artículo comparativo, 27 de febrero de 2026",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Consolidación continua del sector de propiedad vacacional, ejemplificada por la absorción de Bluegreen Vacations (antes competidor independiente) dentro de HGV desde enero de 2024.",
+      "what_it_means": "Un sector más consolidado reduce el número de competidores independientes de escala comparable a HGV, pero también concentra el riesgo de ejecución de integración (como la debilidad de ventas observada en propiedades ex-Bluegreen en 2026) dentro de las compañías que lideran esa consolidación.",
+      "effect_on_company": "HGV absorbió la escala y base de miembros de Bluegreen, pero enfrentó debilidad de ventas reciente en propiedades ex-Bluegreen específicas (Orlando) según la llamada de resultados del tercer trimestre de 2026.",
+      "is_prediction": false,
+      "source_name": "HVS, cobertura de la Conferencia de Primavera de ARDA; HGV, transcripciones de llamadas de resultados del segundo/tercer trimestre de 2026",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "No se encontró en esta investigación una estadística cuantificada de crecimiento de demanda o participación de mercado específica para 2026 a nivel de toda la industria de propiedad vacacional/timeshare más allá de las cifras propias de cada compañía; cualquier afirmación de este tipo debe verificarse contra un reporte dedicado de la industria (ARDA) antes de citarse.",
+      "La evolución de la capitalización de mercado y desempeño operativo de Marriott Vacations Worldwide frente a HGV en los próximos trimestres."
+  ]
+}

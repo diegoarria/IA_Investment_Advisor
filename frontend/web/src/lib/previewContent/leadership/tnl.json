@@ -1,0 +1,54 @@
+{
+  "ticker": "TNL",
+  "ceo": {
+    "name": "Michael D. Brown",
+    "role_explanation": "Presidente y CEO de Travel + Leisure Co., confirmado vía un comunicado de reconocimiento de Fortune \"World's Most Admired Companies\" (21 de enero de 2026) y el comunicado de vista previa de la llamada de resultados del primer trimestre de 2026 (8 de abril de 2026).",
+    "since": null,
+    "source_name": "TNL, comunicados de prensa, businesswire.com, 21 de enero de 2026 y 8 de abril de 2026",
+    "confidence": "alta"
+  },
+  "cfo": {
+    "name": "Erik Hoag",
+    "role_explanation": "Director Financiero (CFO) de Travel + Leisure Co., nombrado el 1 de mayo de 2025, sucediendo a Mike Hug, quien se retiró después de 26 años en la compañía. Hoag se desempeñó previamente como CFO y Director de Integración en FIS. Confirmado todavía como CFO al momento del comunicado de vista previa de la llamada de resultados del primer trimestre de 2026 (8 de abril de 2026).",
+    "since": "2025-05-01",
+    "source_name": "TNL, comunicado de prensa, businesswire.com, 1 de mayo de 2025",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (parcial, con base en el segundo trimestre de 2026 reportado el 22 de julio de 2026)",
+    "source_name": "TNL, comunicado de resultados del segundo trimestre de 2026, businesswire.com, 22 de julio de 2026",
+    "note": "Al 30 de junio de 2026, TNL tenía 745 millones de dólares remanentes bajo su autorización de recompra de acciones; en el segundo trimestre de 2026 por sí solo, la compañía retornó 125 millones de dólares a accionistas (37 millones de dólares en dividendos + 88 millones de dólares en recompras). Se pagó un dividendo trimestral en efectivo de 0.60 dólares por acción el 30 de junio de 2026 (37 millones de dólares en total); la gerencia dijo que recomendaría el mismo dividendo de 0.60 dólares por acción para el tercer trimestre de 2026, sujeto a aprobación de la junta directiva en agosto de 2026 -esta aprobación/pago real del dividendo del tercer trimestre de 2026 no se confirmó de forma independiente en esta investigación más allá de la intención declarada-. En el segundo trimestre de 2026, TNL emitió 900 millones de dólares de notas senior garantizadas al 6.25% y usó los recursos para redimir la totalidad de sus 650 millones de dólares de notas garantizadas al 6.625% con vencimiento en julio de 2026. No se encontró en esta investigación una cifra de capex de desarrollo de resorts para el año fiscal 2025/2026.",
+    "capex": null,
+    "long_term_debt": "3,700 millones de dólares de deuda corporativa al 30 de junio de 2026, excluyendo 2,000 millones de dólares de deuda de titulización sin recurso",
+    "dividends_paid": "dividendo trimestral de 0.60 dólares por acción pagado el 30 de junio de 2026 (37 millones de dólares); dividendo del tercer trimestre de 2026 solo recomendado por la gerencia, sujeto a aprobación de la junta en agosto de 2026 -no confirmado como efectivamente aprobado/pagado en esta investigación",
+    "buybacks": "88 millones de dólares en recompras durante el segundo trimestre de 2026; 745 millones de dólares remanentes bajo la autorización de recompra al 30 de junio de 2026"
+  },
+  "decisions": [
+    {
+      "decision": "Refinanciación de deuda en el segundo trimestre de 2026: emisión de 900 millones de dólares de notas senior garantizadas al 6.25%, usadas para redimir la totalidad de las notas garantizadas al 6.625% con vencimiento en julio de 2026, con el remanente aplicado al revólver y comisiones.",
+      "outcome": "TNL eliminó un vencimiento de deuda de corto plazo (julio de 2026) y redujo ligeramente su apalancamiento para efectos de covenant a menos de 3.2x al 30 de junio de 2026, con la gerencia señalando una reducción de \"aproximadamente un cuarto de vuelta\" en el primer semestre de 2026.",
+      "uncertainty": "No se verificó en esta investigación el efecto exacto de esta refinanciación sobre el costo total de intereses de TNL en los próximos periodos.",
+      "source_name": "TNL, comunicado de resultados del segundo trimestre de 2026, businesswire.com, 22 de julio de 2026"
+    },
+    {
+      "decision": "Intención declarada de la gerencia de recomendar el mismo dividendo de 0.60 dólares por acción para el tercer trimestre de 2026, sujeto a aprobación de la junta directiva en agosto de 2026.",
+      "outcome": "Esta es una intención de gestión comunicada en el comunicado del segundo trimestre de 2026, no un hecho confirmado de aprobación o pago real.",
+      "uncertainty": "No se confirmó en esta investigación si la junta directiva efectivamente aprobó y pagó este dividendo en el tercer trimestre de 2026; debe tratarse como \"recomendado\", no como pagado, hasta verificar directamente.",
+      "source_name": "TNL, comunicado de resultados del segundo trimestre de 2026, businesswire.com, 22 de julio de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación de Michael D. Brown (CEO) ni de Erik Hoag (CFO) directamente contra el proxy statement (DEF 14A) más reciente de Travel + Leisure Co. presentado ante la SEC. No se incluye ninguna cifra de compensación hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente el Form DEF 14A definitivo más reciente de Travel + Leisure Co. en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "No se encontró en esta investigación ninguna calificación crediticia corporativa de S&P o Moody's para TNL -una brecha de información mayor que para CCL o HGV-; verificar directamente S&P Global Ratings, Moody's, o el sitio de relación con inversionistas de TNL.",
+    "Si la junta directiva de TNL efectivamente aprobó y pagó el dividendo recomendado de 0.60 dólares por acción para el tercer trimestre de 2026.",
+    "La tendencia de declive continuo del segmento de Viajes y Membresía (-5% en el año fiscal 2025) en los próximos trimestres.",
+    "No se encontró en esta investigación una cifra de capex de desarrollo de resorts para el año fiscal 2025/2026; verificar directamente las divulgaciones de capex del Form 10-K."
+  ]
+}

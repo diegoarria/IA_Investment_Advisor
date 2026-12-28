@@ -1,0 +1,55 @@
+{
+  "ticker": "NWSA",
+  "ceo": {
+    "name": "Robert Thomson",
+    "role_explanation": "Es el director ejecutivo (CEO) de News Corporation desde 2013, cuando se escindieron los activos de publicación de News Corp de los activos de entretenimiento de la entonces News Corporation (que pasaron a ser 21st Century Fox). Su contrato fue extendido hasta junio de 2030.",
+    "since": "2013",
+    "source_name": "Axios (22 de junio de 2025); businesswire.com, comunicado de prensa (22 de junio de 2025)",
+    "confidence": "alta"
+  },
+  "cfo": {
+    "name": "Lavanya Chandrashekar",
+    "role_explanation": "Es la directora financiera (CFO) de News Corporation, nombrada con efecto a partir del 1 de enero de 2025, sucediendo a Susan Panuccio, quien dejó el cargo de CFO el 1 de enero de 2025 y abandonó la compañía el 29 de junio de 2025. Chandrashekar ha participado en llamadas de resultados posteriores junto a Robert Thomson. El nombre sugerido en briefs previos, \"Lavinia Mead\", no aparece en ninguna fuente encontrada en esta investigación y no debe usarse; el nombre confirmado es Lavanya Chandrashekar.",
+    "since": "2025-01-01",
+    "source_name": "Cobertura de llamadas de resultados Q2/Q3 FY2026 de News Corporation",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (año fiscal cerrado el 30 de junio de 2026)",
+    "source_name": "Morningstar.com.au (agosto de 2026, resultados FY2026 de News Corp)",
+    "note": "El flujo de caja libre del año fiscal 2026 subió 42% a 811 millones de dólares. Las recompras de acciones del año fiscal 2026 fueron de 641 millones de dólares; el comentario de gerencia en el segundo trimestre fiscal 2026 describió el ritmo de recompras como \"más de cuatro veces\" el ritmo del año anterior. Los dividendos totales declarados para el año fiscal 2026 fueron de 0.20 dólares por acción (0.10 dólares interino + 0.10 dólares final, declarado en agosto de 2026, pagadero el 7 de octubre de 2026). No se encontró en esta investigación una calificación crediticia de S&P o Moody's para News Corp, ni cifras de gasto de capital o deuda de largo plazo verificadas de forma independiente.",
+    "capex": null,
+    "long_term_debt": null,
+    "dividends_paid": "0.20 dólares por acción declarados para el año fiscal 2026 (0.10 dólares interino + 0.10 dólares final), final pagadero el 7 de octubre de 2026",
+    "buybacks": "641 millones de dólares recomprados en el año fiscal 2026"
+  },
+  "decisions": [
+    {
+      "decision": "Aceleración del ritmo de recompras de acciones a \"más de cuatro veces\" el ritmo del año anterior, según comentario de gerencia en el segundo trimestre fiscal 2026.",
+      "outcome": "Las recompras del año fiscal 2026 totalizaron 641 millones de dólares, financiadas en parte por un flujo de caja libre que subió 42% a 811 millones de dólares.",
+      "uncertainty": "No se verificó en esta investigación una cifra exacta de recompras por trimestre dentro del año fiscal 2026, solo la cifra total anual y la caracterización cualitativa del ritmo acelerado.",
+      "source_name": "Morningstar.com.au (agosto de 2026); comentario de gerencia en la llamada de resultados Q2 FY2026"
+    },
+    {
+      "decision": "Resolución, mediante un acuerdo de septiembre de 2025, de la disputa familiar Murdoch sobre el fideicomiso familiar que afectaba la estructura de control accionario de News Corp.",
+      "outcome": "Una compañía tenedora controlada por Lachlan Murdoch posee ahora aproximadamente 33% de las acciones Clase B (con voto) de News Corp, resolviendo una disputa que previamente generaba incertidumbre sobre el control futuro de la compañía.",
+      "uncertainty": "No se verificó en esta investigación la fecha exacta del acuerdo de septiembre de 2025 (solo el mes); tampoco se encontró en esta investigación una fuente primaria (comunicado propio de News Corp) sobre este acuerdo, solo cobertura periodística.",
+      "source_name": "thewrap.com; capitalbrief.com; aol.com/RNZ (reimpresiones, cobertura del acuerdo de septiembre de 2025)"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no revisó directamente la Tabla Resumen de Compensación del Formulario DEF 14A más reciente de News Corporation presentado ante la SEC. No se incluye ninguna cifra de compensación de Robert Thomson o Lavanya Chandrashekar en esta ficha hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "No verificado en esta investigación -requiere revisar directamente la Tabla Resumen de Compensación del Formulario DEF 14A definitivo más reciente de News Corporation en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "La confirmación directa, contra fuentes de S&P Global Ratings o Moody's, de si News Corporation cuenta con una calificación crediticia publicada.",
+    "La reconciliación de las cifras de crecimiento de HarperCollins (internamente inconsistentes entre fuentes) contra el Formulario 10-K más reciente.",
+    "La evolución del EBITDA de segmento de News Media frente a los otros tres segmentos en reportes futuros.",
+    "Confirmar directamente contra el Formulario DEF 14A definitivo de News Corporation la compensación exacta de Robert Thomson como CEO y su estructura.",
+    "La evolución de los incrementos de precio/rendimiento de REA Group y su efecto en el crecimiento de Digital Real Estate Services en próximos trimestres."
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "ticker": "PHM",
+  "competitors": [
+    {
+      "segment": "Grandes constructoras nacionales de EE.UU. por volumen de cierres",
+      "rivals": ["D.R. Horton", "Lennar", "NVR"],
+      "note": "PulteGroup es la tercera mayor constructora nacional, con 29,572 cierres y 4.4% de participación de mercado en 2025, por delante de NVR (3.2%) pero detrás de DHI (12.8%) y Lennar (12.2%).",
+      "source_name": "NAHB, análisis de datos Builder 100, publicado vía eyeonhousing.org, julio de 2026",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Caída de cierres y nuevas órdenes en el año fiscal 2025",
+        "finding": "Los cierres de PulteGroup cayeron a 29,572 desde 31,219 en 2024; las nuevas órdenes netas cayeron a 27,914 desde 29,226; la guía de la propia compañía para el año fiscal 2026 es de 28,500-29,000 cierres esperados, por debajo del resultado real de 2025.",
+        "figure_note": "Cierres: 29,572 (2025) vs. 31,219 (2024); nuevas órdenes netas: 27,914 vs. 29,226; guía 2026: 28,500-29,000.",
+        "source_document_date": "2026-01-29",
+        "source_accessed_at": "2026-12-28",
+        "confidence": "alta"
+      },
+      {
+        "label": "Contracción de viviendas iniciadas unifamiliares en 2025",
+        "finding": "Las viviendas iniciadas unifamiliares cayeron 7% en 2025 a nivel de industria, mientras las multifamiliares subieron 17%. La NAHB proyecta un crecimiento de aproximadamente 1% en 2026 y 5% en 2027 (proyección, no hecho), mientras PwC (Emerging Trends in Real Estate) espera en cambio una caída de las viviendas iniciadas unifamiliares en 2027 -pronósticos en conflicto, presentados sin elegir un ganador-.",
+        "figure_note": "Viviendas unifamiliares iniciadas: -7% en 2025 (industria); multifamiliares: +17%.",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "D.R. Horton y Lennar (constructoras de mayor escala)",
+      "evidence": "La participación de mercado de PulteGroup (4.4% en 2025) queda muy por debajo de la de DHI (12.8%) y Lennar (12.2%), aunque PulteGroup se diferencia parcialmente mediante su marca activo-adulto Del Webb, distinta de la mezcla más orientada al segmento de entrada de sus dos rivales mayores.",
+      "caveat": "No se encontró en esta investigación una fuente fechada de 2025/2026 que cuantifique específicamente qué porcentaje del volumen de PulteGroup corresponde a Del Webb, ni una comparación cuantitativa directa de márgenes frente a DHI/Lennar.",
+      "source_name": "NAHB, análisis de datos Builder 100, publicado vía eyeonhousing.org, julio de 2026",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Mejora continua del perfil crediticio entre pares constructoras de vivienda, con PulteGroup entre los más sólidos del sector (Moody's Baa1, S&P BBB+, Fitch A- según una hoja de términos de colocación de bonos de febrero de 2026).",
+      "what_it_means": "El apalancamiento bajo y las posiciones de caja neta se están convirtiendo en un diferenciador relevante entre los grandes constructores públicos en un entorno de incertidumbre de tasas, dando a las compañías con balances más conservadores mayor flexibilidad financiera.",
+      "effect_on_company": "El perfil crediticio de PulteGroup le da flexibilidad financiera (deuda-a-capital de 11.2%, posición de caja neta), aunque no se confirmaron acciones de calificación posteriores a febrero de 2026 para ninguna de las tres agencias.",
+      "is_prediction": false,
+      "source_name": "Investing.com, citando acciones de Moody's/S&P/Fitch, 2025-2026; hoja de términos de colocación de bonos, febrero de 2026",
+      "confidence": "media"
+    },
+    {
+      "change": "Las tasas hipotecarias se mantienen cerca de 6.5% durante 2026, con el economista en jefe de la NAHB proyectando tasas por debajo de 6.0% recién en 2027.",
+      "what_it_means": "La presión de asequibilidad seguirá afectando la demanda de vivienda nueva en el corto plazo -proyección de un economista, no un hecho confirmado-.",
+      "effect_on_company": "PulteGroup registró una caída de nuevas órdenes netas a 27,914 en el año fiscal 2025 y guía una posible contracción adicional de cierres para 2026 (28,500-29,000, por debajo de los 29,572 reales de 2025).",
+      "is_prediction": true,
+      "source_name": "Morningstar, actualización del mercado de vivienda 2026; NAHB (economista en jefe Robert Dietz); PulteGroup, comunicado de resultados del 4T2025",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "La evolución de la brecha de participación de mercado entre PulteGroup y los dos líderes del sector (DHI, Lennar).",
+    "El estatus y cierre de la desinversión de Innovative Construction Group (ICG).",
+    "Cualquier acción de calificación crediticia posterior a febrero de 2026 para PulteGroup (Moody's, S&P, Fitch).",
+    "La resolución del desacuerdo entre los pronósticos de la NAHB y PwC sobre la dirección de las viviendas unifamiliares iniciadas en 2027."
+  ]
+}

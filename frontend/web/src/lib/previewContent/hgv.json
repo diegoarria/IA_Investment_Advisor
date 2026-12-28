@@ -1,0 +1,92 @@
+{
+  "ticker": "HGV",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "business_model_summary": "Hilton Grand Vacations Inc. es una compañía de propiedad vacacional por tiempo compartido (timeshare), no un operador hotelero: licencia la marca Hilton para sus resorts de propiedad vacacional, pero sus ingresos no provienen de la venta de noches de hotel. Reporta dos segmentos operativos según su Form 10-K del año fiscal 2025 (presentado ante la SEC, con fecha de presentación aproximada del 26 de febrero de 2026): Ventas de Bienes Raíces y Financiamiento (Real Estate Sales and Financing), que generó aproximadamente 2,990 millones de dólares de ingresos en el año fiscal 2025 (prácticamente plano frente a aproximadamente 3,010 millones en el año fiscal 2024, una baja de ~0.7%) -este es el negocio central de venta de intervalos de tiempo compartido, más el ingreso por intereses del financiamiento al consumidor de esas compras (los compradores típicamente financian sus compras de tiempo compartido a través de HGV, generando un libro de cuentas por cobrar)-; y Operación de Resorts y Gestión de Club (Resort Operations and Club Management), que generó aproximadamente 1,630 millones de dólares en el año fiscal 2025 (un alza de ~6.3% frente a aproximadamente 1,530 millones en el año fiscal 2024) -tarifas de gestión por operar los resorts y administrar el programa de membresía Hilton Grand Vacations Club / Hilton Vacation Club-. Los ingresos combinados de ambos segmentos fueron de aproximadamente 4,610 millones de dólares en el año fiscal 2025; los ingresos totales reportados incluyendo reembolsos de costos fueron de aproximadamente 5,050 millones de dólares (Fuente: cifras del Form 10-K del año fiscal 2025 de HGV, agregadas junto con el comunicado de resultados del cuarto trimestre de 2025, businesswire.com, 25 de febrero de 2026).",
+  "business_model_summary_en": "Hilton Grand Vacations Inc. is a timeshare / vacation-ownership company, not a hotel operator: it licenses the Hilton brand for its vacation-ownership resorts, but its revenue does not come from selling nightly hotel rooms. It reports two operating segments per its FY2025 Form 10-K (filed with the SEC, approximate filing date Feb 26, 2026): Real Estate Sales and Financing, which generated approximately $2.99 billion in FY2025 revenue (roughly flat versus approximately $3.01 billion in FY2024, down ~0.7%) -this is the core timeshare-interval sales business plus interest income on consumer financing of those purchases (buyers typically finance timeshare purchases through HGV, generating a receivables book)-; and Resort Operations and Club Management, which generated approximately $1.63 billion in FY2025 revenue (up ~6.3% versus approximately $1.53 billion in FY2024) -management fees for operating resorts and running the Hilton Grand Vacations Club / Hilton Vacation Club membership program-. Combined segment revenue was approximately $4.61 billion in FY2025; total reported revenue including cost reimbursements was approximately $5.05 billion (Source: HGV FY2025 Form 10-K figures, aggregated with the Q4 2025 earnings release, businesswire.com, Feb 25, 2026).",
+  "moat": [
+    {
+      "type": "brand",
+      "explanation": "La licencia de HGV sobre la marca Hilton y el acceso al ecosistema de lealtad Hilton Honors (venta cruzada) es su principal diferenciador frente a competidores de tiempo compartido independientes sin una marca hotelera global detrás.",
+      "evidence": "HGV opera bajo las marcas Hilton Grand Vacations Club y Hilton Vacation Club, licenciando el nombre Hilton y aprovechando la base de miembros de Hilton Honors para venta cruzada hacia productos de propiedad vacacional.",
+      "weakening_factors": "Esta investigación no cuantificó con una cifra 2026-fechada el efecto directo de la venta cruzada de Hilton Honors sobre las ventas de tiempo compartido de HGV; la dependencia de una licencia de marca de terceros (Hilton Worldwide) también introduce un riesgo estructural si los términos de licencia cambiaran en el futuro, aunque no se encontró evidencia de que esto sea un riesgo inminente en esta investigación.",
+      "source_name": "HGV, Reporte Anual 2025 (s27.q4cdn.com)",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-28",
+      "confidence": "media",
+      "explanation_en": "HGV's license of the Hilton brand and access to the Hilton Honors loyalty ecosystem (cross-sell) is its primary differentiator versus independent timeshare competitors without a global hotel brand behind them.",
+      "evidence_en": "HGV operates under the Hilton Grand Vacations Club and Hilton Vacation Club brands, licensing the Hilton name and leveraging the Hilton Honors member base for cross-sell into vacation-ownership products.",
+      "weakening_factors_en": "This research did not find a 2026-dated figure quantifying the direct effect of Hilton Honors cross-sell on HGV's timeshare sales; reliance on a third-party brand license (Hilton Worldwide) also introduces a structural risk if license terms were to change in the future, though no evidence of this being an imminent risk was found in this research."
+    },
+    {
+      "type": "scale",
+      "explanation": "La adquisición de Bluegreen Vacations, completada en enero de 2024 (aproximadamente 3 años antes de esta investigación de diciembre de 2026, por lo que ya no es un evento \"reciente\"), le dio a HGV escala adicional de resorts y miembros, aunque la integración de esas propiedades sigue en curso y no está completamente finalizada.",
+      "evidence": "Según el Reporte Anual 2025 de HGV, la gerencia señaló que \"lo más pesado del trabajo ya quedó atrás\", pero propiedades adicionales anteriormente de Bluegreen aún necesitan ser rebranded a Hilton Vacation Club; en 2025 la compañía rebrandeó 9 propiedades adicionales, incluyendo sus primeros 8 rebrands de ex-propiedades Bluegreen.",
+      "weakening_factors": "La integración no está completamente finalizada, y como se detalla en los riesgos de este expediente, la llamada de resultados del tercer trimestre de 2026 (29 de octubre de 2026) reveló debilidad de ventas en propiedades específicas marcadas como ex-Bluegreen (Orlando, Myrtle Beach) tan reciente como agosto de 2026, lo que llevó a cambios de liderazgo en esas propiedades; el estado de esta integración después de esa fecha no se confirmó en esta investigación.",
+      "source_name": "HGV, Reporte Anual 2025, s27.q4cdn.com; transcripciones de las llamadas de resultados del segundo y tercer trimestre de 2026 de HGV, s27.q4cdn.com",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-28",
+      "confidence": "media",
+      "explanation_en": "The Bluegreen Vacations acquisition, completed in January 2024 (approximately 3 years before this December 2026 research, so no longer a \"recent\" event), gave HGV additional resort and member scale, though integration of those properties remains ongoing and not fully complete.",
+      "evidence_en": "Per HGV's 2025 Annual Report, management said \"the heaviest lifting is behind us,\" but additional former-Bluegreen properties still need rebranding to Hilton Vacation Club; in 2025 the company rebranded 9 additional properties, including its first 8 former-Bluegreen rebrands.",
+      "weakening_factors_en": "Integration is not fully complete, and as detailed in this file's risks, the Q3 2026 earnings call (Oct 29, 2026) disclosed sales weakness at specific former-Bluegreen-flagged properties (Orlando, Myrtle Beach) as recently as August 2026, prompting leadership changes at those properties; the status of this integration after that date was not confirmed in this research."
+    }
+  ],
+  "risks": [
+    {
+      "category": "deuda_liquidez",
+      "fact_type": "hecho",
+      "explanation": "HGV financia las compras de tiempo compartido de sus clientes y mantiene un libro grande de cuentas por cobrar con una reserva de incobrables notablemente alta, consistente con un riesgo de crédito al consumidor de tipo subprime en esta industria.",
+      "evidence": "Al 30 de abril de 2026 (resultados del primer trimestre de 2026): cuentas por cobrar de financiamiento de tiempo compartido brutas de aproximadamente 4,400 millones de dólares; reserva total de incobrables de aproximadamente 1,300 millones de dólares (≈29% del portafolio de cuentas por cobrar); tasa de incumplimiento anualizada de 10.1% (descrita por la gerencia como una ligera mejora interanual); morosidad de 31-60 días de 1.48% frente a 1.49% un año antes.",
+      "watch_indicator": "Cualquier cifra de tasa de incumplimiento o morosidad más reciente (segundo, tercer o cuarto trimestre de 2026) que actualice la del primer trimestre de 2026, que es la más reciente confirmada en esta investigación.",
+      "uncertainty": "Esta es la cifra de tasa de incumplimiento más reciente encontrada en esta investigación (primer trimestre de 2026); no se confirmó una cifra más reciente (segundo/tercer/cuarto trimestre de 2026); no debe presentarse esta cifra como \"actual\" sin verificar los trimestres posteriores.",
+      "source_name": "HGV, cobertura de resultados del primer trimestre de 2026, Fool.com y MarketBeat, 30 de abril de 2026",
+      "source_document_date": "2026-04-30",
+      "source_accessed_at": "2026-12-28",
+      "confidence": "alta"
+    },
+    {
+      "category": "deuda_liquidez",
+      "fact_type": "hecho",
+      "explanation": "La calificación crediticia corporativa actual de HGV es incierta: la última acción de calificación confirmada fue una rebaja de S&P en febrero de 2025, pero no se confirmó si la mejora significativa en el apalancamiento reportada en el primer trimestre de 2026 provocó alguna actualización de calificación posterior.",
+      "evidence": "S&P rebajó a HGV en febrero de 2025, citando apalancamiento esperado en el rango de 5.5x-6.0x durante 2025, impulsado en parte por el plan de HGV de usar flujos de caja de titulización para financiar recompras adicionales de acciones; la perspectiva era negativa en ese momento. Sin embargo, la propia divulgación de HGV del primer trimestre de 2026 muestra apalancamiento neto total (doce meses móviles) de aproximadamente 3.9x al 31 de marzo de 2026 -muy por debajo del rango de 5.5x-6.0x que S&P citó un año antes-.",
+      "watch_indicator": "Cualquier acción de calificación de S&P, Moody's o Fitch sobre la calificación corporativa de HGV posterior a febrero de 2025 que refleje la mejora de apalancamiento observada en el primer trimestre de 2026.",
+      "uncertainty": "No se encontró en esta investigación ninguna acción de calificación corporativa posterior a febrero de 2025 que actualice esta rebaja a la luz de la mejora de apalancamiento; no debe afirmarse una calificación de letra específica actual para HGV sin verificar directamente el sitio de S&P/Moody's/Fitch.",
+      "source_name": "Investing.com, cobertura de la rebaja de S&P de febrero de 2025; divulgación de apalancamiento del primer trimestre de 2026 de HGV",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-28",
+      "confidence": "media"
+    },
+    {
+      "category": "ejecucion_operativa",
+      "fact_type": "hecho",
+      "explanation": "HGV ha experimentado debilidad de ventas reciente y confirmada en propiedades tanto de la marca Hilton original como de la marca Bluegreen adquirida, lo que llevó a cambios de liderazgo en propiedades específicas.",
+      "evidence": "La llamada de resultados del tercer trimestre de 2026 de HGV (29 de octubre de 2026) reveló debilidad de ventas en agosto de 2026 en propiedades tanto de marca Hilton original como de marca Bluegreen, específicamente señaladas en la propiedad Bluegreen Orlando y la propiedad Myrtle Beach, lo que motivó cambios de liderazgo en ambas; la gerencia dijo que se instaló un nuevo líder en Orlando, se reconstruyó el equipo, y el crecimiento se reanudó en septiembre. La llamada del segundo trimestre de 2026 ya había señalado una moderación más rápida de lo esperado en VPG (volumen por huésped) en Bluegreen y fallas de ejecución de ventas.",
+      "watch_indicator": "El estado de la ejecución de ventas en estas propiedades después de la llamada del 29 de octubre de 2026, que es la fuente más reciente encontrada en esta investigación.",
+      "uncertainty": "Este es un problema operativo abierto y reciente; el estado después del 29 de octubre de 2026 no se confirmó en esta investigación.",
+      "source_name": "HGV, transcripciones de las llamadas de resultados del segundo y tercer trimestre de 2026, s27.q4cdn.com",
+      "source_document_date": "2026-10-29",
+      "source_accessed_at": "2026-12-28",
+      "confidence": "alta"
+    },
+    {
+      "category": "riesgo_sectorial",
+      "fact_type": "hecho",
+      "explanation": "HGV depende estructuralmente de un programa recurrente de titulización de cuentas por cobrar de tiempo compartido como fuente de financiamiento, lo que la expone a condiciones del mercado de bonos respaldados por activos (ABS) que escapan a su control directo.",
+      "evidence": "HGV emite regularmente notas a plazo respaldadas por cuentas por cobrar de tiempo compartido (por ejemplo, una titulización de 500 millones de dólares completada según un comunicado de diciembre de 2026, y una operación anterior de aproximadamente 500 millones de dólares en abril de 2026), calificadas a nivel de operación/tramo por Fitch y Moody's -calificaciones de activos respaldados, distintas de la calificación corporativa de HGV-.",
+      "watch_indicator": "Las condiciones del mercado de titulización de cuentas por cobrar de tiempo compartido y cualquier cambio que afecte el costo o disponibilidad de este financiamiento para HGV.",
+      "uncertainty": "Dos fuentes dieron detalles inconsistentes de tasa de adelanto/cupón para la misma operación de abril de 2026 (97% adelanto/5.97% cupón frente a 98% adelanto/5.13% cupón según distintas coberturas); los términos exactos de titulización no deben citarse con precisión sin verificar el comunicado primario.",
+      "source_name": "Comunicados de titulización de HGV (ABS), s27.q4cdn.com, 2026",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-28",
+      "confidence": "media"
+    }
+  ],
+  "sells_summary": "HGV vende intervalos de propiedad vacacional por tiempo compartido bajo las marcas Hilton Grand Vacations Club y Hilton Vacation Club, junto con financiamiento al consumidor para esas compras y servicios de gestión de club/operación de resorts para sus miembros.",
+  "sells_summary_en": "HGV sells timeshare vacation-ownership intervals under the Hilton Grand Vacations Club and Hilton Vacation Club brands, along with consumer financing for those purchases and club management/resort operations services for its members.",
+  "customers_summary": "Consumidores que compran intervalos de propiedad vacacional por tiempo compartido, muchos de ellos financiados directamente por HGV, y miembros existentes del club que pagan tarifas de gestión y operación de resorts.",
+  "customers_summary_en": "Consumers who purchase timeshare vacation-ownership intervals, many financed directly by HGV, and existing club members who pay resort operation and club management fees.",
+  "moat_summary": "La ventaja competitiva de HGV se apoya en su licencia de la marca Hilton y el acceso al ecosistema de lealtad Hilton Honors, además de la escala adicional obtenida mediante la adquisición de Bluegreen Vacations (completada en enero de 2024, ya no reciente). Sin embargo, persisten riesgos materiales: un riesgo de crédito al consumidor significativo sobre su libro de cuentas por cobrar de tiempo compartido (≈29% de reserva de incobrables, 10.1% de tasa de incumplimiento anualizada al primer trimestre de 2026), una calificación crediticia corporativa actual incierta (última acción confirmada: rebaja de S&P en febrero de 2025, sin actualización confirmada pese a la mejora de apalancamiento), y debilidad de ventas reciente en propiedades ex-Bluegreen cuyo estado de resolución después de octubre de 2026 no está confirmado.",
+  "moat_summary_en": "HGV's competitive advantage rests on its Hilton brand license and access to the Hilton Honors loyalty ecosystem, plus additional scale gained through the Bluegreen Vacations acquisition (completed January 2024, no longer recent). Material risks persist, however: significant consumer-credit risk on its timeshare receivables book (~29% bad-debt allowance, 10.1% annualized default rate as of Q1 2026), an uncertain current corporate credit rating (last confirmed action: a Feb 2025 S&P downgrade, with no confirmed update despite improved leverage), and recent sales weakness at former-Bluegreen properties whose resolution status after October 2026 is unconfirmed."
+}

@@ -1,0 +1,48 @@
+{
+  "ticker": "CCL",
+  "ceo": {
+    "name": "Josh Weinstein",
+    "role_explanation": "CEO de Carnival Corporation & plc desde agosto de 2022, tras haberse desempeñado previamente como director de operaciones (COO). Es un veterano de la compañía con 20 años de trayectoria. Confirmado como CEO actual en el comunicado de cambios de liderazgo de Carnival Corp del 18 de diciembre de 2026, donde ejecutivos entrantes se describen reportando a él.",
+    "since": "2022-08",
+    "source_name": "Carnival Corp, página de biografía ejecutiva (carnivalcorp.com); comunicado de cambios de liderazgo, 18 de diciembre de 2026, vía Morningstar/PR Newswire",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026",
+    "source_name": "Carnival Corp, comunicado y llamada de resultados del cuarto trimestre/año fiscal 2026, 18-20 de diciembre de 2026",
+    "note": "Carnival redujo su deuda total en 3,600 millones de dólares durante el año fiscal 2026, llevándola a aproximadamente 23,000 millones de dólares desde el pico de 36,000 millones de dólares de 2023. El flujo de caja operativo del cuarto trimestre fue de 1,330 millones de dólares, con capex de 782 millones de dólares en el mismo trimestre. La deuda neta/EBITDA ajustado cerró el año fiscal en 3.1x, por encima del objetivo interno de \"por debajo de 3x\" que la gerencia se había fijado -un objetivo incumplido-. La guía de utilidad por acción ajustada para el año fiscal 2027 es de 2.50 dólares, 0.22 dólares por encima del año fiscal 2026, e incluye un arrastre negativo de aproximadamente 0.07 dólares por la contabilidad de diferimiento de ingresos del nuevo programa de lealtad de Carnival Cruise Line. No se verificaron en esta investigación cifras confirmadas sobre el plan de pedidos de nuevos barcos (newbuild) o el capex multianual de flota.",
+    "capex": "782 millones de dólares en el cuarto trimestre del año fiscal 2026",
+    "long_term_debt": "aproximadamente 23,000-23,900 millones de dólares (cifra aproximada; dos fuentes difieren: 23,080 millones según Benzinga, 23,900 millones según Motley Fool, 28 de noviembre de 2026)",
+    "dividends_paid": "dividendo trimestral aumentado 33% en el año fiscal 2026",
+    "buybacks": "2,200 millones de dólares en retornos totales a accionistas (dividendos + recompras) durante el año fiscal 2026; no se desglosó la porción exacta de recompras frente a dividendos en las fuentes revisadas"
+  },
+  "decisions": [
+    {
+      "decision": "Cambio explícito de la prioridad de asignación de capital, de pago de deuda principalmente a un enfoque balanceado entre desapalancamiento medido y retornos significativos de capital a accionistas.",
+      "outcome": "Carnival retornó 2,200 millones de dólares a accionistas vía dividendos y recompras en el año fiscal 2026 y aumentó su dividendo trimestral en 33%, en el mismo periodo en que su deuda neta/EBITDA ajustado (3.1x) quedó por encima del objetivo interno de \"por debajo de 3x\" para el cierre del año fiscal.",
+      "uncertainty": "Es una decisión de gestión explícitamente comunicada; su prudencia frente al objetivo de apalancamiento incumplido es un juicio para analistas, no un hecho resuelto en esta investigación.",
+      "source_name": "Carnival Corp, comunicado de resultados del cuarto trimestre/año fiscal 2026, 18 de diciembre de 2026"
+    },
+    {
+      "decision": "Cambios de liderazgo a nivel de marca anunciados el 18 de diciembre de 2026: Christine Duffy se retira como presidenta de Carnival Cruise Line efectivo el 2 de febrero de 2027, sucedida por Gus Antorcha; Jim Berra asume como presidente de Princess Cruises el 4 de enero de 2027.",
+      "outcome": "Estos son cambios de presidencia de marca, no cambios de CEO o CFO corporativo; no hay evidencia en las fuentes revisadas de que afecten la estrategia corporativa general bajo Josh Weinstein como CEO.",
+      "uncertainty": "No se verificó en esta investigación el efecto operativo esperado de estos cambios de liderazgo de marca más allá del anuncio mismo.",
+      "source_name": "Carnival Corp, comunicado de cambios de liderazgo, 18 de diciembre de 2026, vía Morningstar/PR Newswire"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación del CEO Josh Weinstein directamente contra el proxy statement (DEF 14A) más reciente de Carnival Corporation & plc presentado ante la SEC. No se incluye ninguna cifra de compensación del CEO hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente el Form DEF 14A definitivo más reciente de Carnival Corporation & plc en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "El CFO actual de Carnival no pudo confirmarse en esta investigación; un nombre (David Bernstein) proviene de una fuente secundaria sin fecha confirmable y no debe publicarse sin verificar directamente la página de firmas del 10-K más reciente o el sitio de relación con inversionistas de Carnival.",
+    "Cualquier acción futura de Moody's que pudiera llevar a Carnival a grado de inversión, completando la mejora crediticia ya otorgada por S&P y Fitch.",
+    "La trayectoria de deuda neta/EBITDA frente al objetivo interno de \"por debajo de 3x\" que la gerencia no alcanzó para el cierre del año fiscal 2026.",
+    "No se encontraron cifras confirmadas del plan de pedidos de nuevos barcos (newbuild) o del capex multianual de flota; verificar directamente las divulgaciones de capex/pedidos de flota del Form 10-K.",
+    "El efecto de los cambios de liderazgo de marca (Carnival Cruise Line, Princess Cruises) efectivos a inicios de 2027 sobre la ejecución operativa de esas marcas."
+  ]
+}

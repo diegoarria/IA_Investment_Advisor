@@ -1,0 +1,92 @@
+{
+  "ticker": "TNL",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "business_model_summary": "Travel + Leisure Co. (TNL) es una compañía de propiedad vacacional (timeshare) y clubes/intercambio de viajes -NO es la compañía de medios/revista Travel + Leisure-. Historia corporativa (confirmada vía presentaciones 10-K ante la SEC, sec.gov): la compañía fue escindida de Cendant en 2006 como Wyndham Worldwide; en 2018 escindió su negocio hotelero como Wyndham Hotels & Resorts, y la compañía remanente (de tiempo compartido) tomó el nombre Wyndham Destinations, Inc. efectivo el 31 de mayo de 2018. El 5 de enero de 2021, Wyndham Destinations adquirió la marca \"Travel + Leisure\" y activos relacionados de Dotdash Meredith (entonces Meredith Corporation) por 100 millones de dólares (pagados en cuotas: 55 millones en 2021, pagos adicionales hasta junio de 2024). El 17 de febrero de 2021, Wyndham Destinations, Inc. cambió su nombre a Travel + Leisure Co., cotizando bajo el ticker TNL. Bajo este acuerdo, la compañía de medios que opera y monetiza los activos de medios/revista Travel + Leisure (reportada en fuentes secundarias como ahora rebrandeada \"People Inc.\", antes Dotdash Meredith/Meredith Corporation -detalle que proviene de una referencia cruzada secundaria y no se leyó directamente en el texto primario del 10-K, por lo que se trata con menor confianza-) continúa operando esos activos de medios bajo una licencia de 30 años, libre de regalías y renovable, otorgada por TNL. Es decir, TNL es dueña del nombre de marca y lo licencia a la compañía de medios, pero TNL misma NO publica la revista ni opera contenido de medios. El modelo de ingresos de TNL tiene dos segmentos (cifras del año fiscal 2025, según el comunicado de resultados del cuarto trimestre/año fiscal 2025, businesswire.com, 18 de febrero de 2026): Propiedad Vacacional (Vacation Ownership), con 3,361 millones de dólares de ingresos en el año fiscal 2025 (+6% frente a 3,171 millones en el año fiscal 2024) -venta de intervalos de tiempo compartido más financiamiento al consumidor relacionado, estructuralmente similar al segmento de ventas de bienes raíces y financiamiento de HGV-; y Viajes y Membresía (Travel and Membership), con 662 millones de dólares de ingresos en el año fiscal 2025 (-5% frente a 695 millones en el año fiscal 2024) -tarifas de membresía de clubes de viaje/intercambio (por ejemplo, la red de intercambio RCI) y servicios relacionados; la gerencia atribuyó la baja parcialmente a \"vientos en contra del negocio de intercambio\"-. Los ingresos netos combinados del año fiscal 2025 fueron de aproximadamente 4,020 millones de dólares.",
+  "business_model_summary_en": "Travel + Leisure Co. (TNL) is a vacation-ownership (timeshare) and travel-club/exchange company -it is NOT the Travel + Leisure magazine/media company-. Corporate history (confirmed via SEC Form 10-K filings, sec.gov): the company was spun off from Cendant in 2006 as Wyndham Worldwide; in 2018 it spun off its hotel business as Wyndham Hotels & Resorts, and the remaining (timeshare) company took the name Wyndham Destinations, Inc. effective May 31, 2018. On January 5, 2021, Wyndham Destinations acquired the \"Travel + Leisure\" brand and related assets from Dotdash Meredith (then Meredith Corporation) for $100 million (paid in installments: $55 million in 2021, further payments through June 2024). On February 17, 2021, Wyndham Destinations, Inc. was renamed Travel + Leisure Co., trading under ticker TNL. Under this deal, the media company that operates and monetizes the Travel + Leisure magazine/media assets (reported in secondary sources as now rebranded \"People Inc.,\" formerly Dotdash Meredith/Meredith Corporation -a detail that comes from a secondary cross-reference and was not read directly in the primary 10-K text, so it is treated with lower confidence-) continues to operate those media assets under a 30-year, royalty-free, renewable license granted by TNL. In other words, TNL owns the brand name and licenses it to the media company, but TNL itself does not publish the magazine or operate media content. TNL's revenue model has two segments (FY2025 figures, per the Q4/FY2025 earnings release, businesswire.com, Feb 18, 2026): Vacation Ownership, with $3,361 million in FY2025 revenue (+6% versus $3,171 million in FY2024) -timeshare-interval sales plus related consumer financing, structurally similar to HGV's real estate sales and financing segment-; and Travel and Membership, with $662 million in FY2025 revenue (-5% versus $695 million in FY2024) -travel club/exchange membership fees (e.g., the RCI exchange network) and related services; management attributed the decline partly to \"exchange business headwinds\"-. Combined net revenue for FY2025 was approximately $4.02 billion.",
+  "moat": [
+    {
+      "type": "brand",
+      "explanation": "TNL posee un portafolio de marcas de clubes vacacionales propios (Club Wyndham, WorldMark by Wyndham) además del nombre de consumidor licenciado \"Travel + Leisure\", usado para marketing y posicionamiento -no para contenido de medios-, lo que le da reconocimiento de marca en un sector fragmentado.",
+      "evidence": "TNL referencia estas marcas directamente en su Form 10-K del año fiscal 2025 (sec.gov); el nombre \"Travel + Leisure\" fue adquirido de Dotdash Meredith en enero de 2021 específicamente para uso de marca de consumidor, con la compañía de medios licenciataria operando el contenido de revista/medios por separado bajo una licencia de 30 años libre de regalías otorgada por TNL.",
+      "weakening_factors": "El nombre de marca \"Travel + Leisure\" licenciado a una compañía de medios separada introduce un riesgo de percepción: confundir a TNL con la revista/medios podría generar expectativas equivocadas sobre el negocio real de la compañía (propiedad vacacional/timeshare), que es sustancialmente distinto.",
+      "source_name": "TNL, Form 10-K del año fiscal 2025, sec.gov, presentado aproximadamente el 18 de febrero de 2026",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-28",
+      "confidence": "media",
+      "explanation_en": "TNL owns a portfolio of proprietary vacation-club brands (Club Wyndham, WorldMark by Wyndham) plus the licensed consumer-facing \"Travel + Leisure\" name, used for marketing and positioning -not for media content-, giving it brand recognition in a fragmented sector.",
+      "evidence_en": "TNL references these brands directly in its FY2025 Form 10-K (sec.gov); the \"Travel + Leisure\" name was acquired from Dotdash Meredith in January 2021 specifically for consumer-brand use, with the licensee media company operating magazine/media content separately under a 30-year, royalty-free license granted by TNL.",
+      "weakening_factors_en": "The \"Travel + Leisure\" brand name being licensed to a separate media company introduces a perception risk: confusing TNL with the magazine/media business could create mistaken expectations about the company's actual business (vacation ownership/timeshare), which is substantially different."
+    },
+    {
+      "type": "switching_costs",
+      "explanation": "La red de intercambio y membresía (RCI) de TNL ofrece a los propietarios de tiempo compartido existentes flexibilidad para intercambiar entre resorts, lo que crea un costo de cambio/efecto de red entre los miembros actuales que valoran esa flexibilidad.",
+      "evidence": "TNL reporta un segmento de Viajes y Membresía que incluye la red de intercambio RCI como parte estructural de su modelo de negocio.",
+      "weakening_factors": "Esta investigación no encontró una cuantificación fechada en 2026 del tamaño de la red RCI o del número de miembros, y el propio segmento de Viajes y Membresía mostró una baja de ingresos de -5% en el año fiscal 2025, atribuida por la gerencia a \"vientos en contra del negocio de intercambio\" -una señal de que este componente del moat podría estar debilitándose, no fortaleciéndose-.",
+      "source_name": "TNL, comunicados de resultados trimestrales, businesswire.com, 2025-2026",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-28",
+      "confidence": "baja",
+      "explanation_en": "TNL's RCI exchange and membership network gives existing timeshare owners flexibility to exchange across resorts, creating a switching-cost/network effect among current members who value that flexibility.",
+      "evidence_en": "TNL reports a Travel and Membership segment that includes the RCI exchange network as a structural part of its business model.",
+      "weakening_factors_en": "This research did not find a 2026-dated quantification of RCI network size or member count, and the Travel and Membership segment itself showed a -5% revenue decline in FY2025, attributed by management to \"exchange business headwinds\" -a signal that this moat component may be weakening, not strengthening."
+    }
+  ],
+  "risks": [
+    {
+      "category": "rentabilidad",
+      "fact_type": "hecho",
+      "explanation": "El segmento de Viajes y Membresía de TNL muestra una tendencia de declive de ingresos en curso, no un evento aislado de un solo trimestre, atribuida por la gerencia a vientos en contra del negocio de intercambio.",
+      "evidence": "El segmento de Viajes y Membresía cayó -5% en el año fiscal 2025 (662 millones de dólares frente a 695 millones en el año fiscal 2024), con declives trimestrales de -6% en el segundo trimestre de 2025 y -6% en el cuarto trimestre de 2025, frente a un alza puntual de +1% en el tercer trimestre de 2025.",
+      "watch_indicator": "Si el segmento de Viajes y Membresía continúa su tendencia de declive en 2026 o muestra señales de estabilización.",
+      "uncertainty": "Esta investigación no encontró una explicación detallada y cuantificada de los \"vientos en contra del negocio de intercambio\" más allá de la caracterización general de la gerencia.",
+      "source_name": "TNL, comunicados de resultados trimestrales, businesswire.com, 2025-2026",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-28",
+      "confidence": "alta"
+    },
+    {
+      "category": "deuda_liquidez",
+      "fact_type": "hecho",
+      "explanation": "TNL mantiene una estructura de deuda con dos componentes distintos que no deben combinarse en una sola cifra: deuda corporativa y deuda de titulización no recurrente; adicionalmente, no se encontró ninguna calificación crediticia corporativa confirmada de S&P o Moody's para TNL, una brecha de información más grande que para CCL o HGV.",
+      "evidence": "Al 30 de junio de 2026, TNL reportó 3,700 millones de dólares de deuda corporativa pendiente, excluyendo 2,000 millones de dólares de deuda no recurrente ligada a notas de cuentas por cobrar de propiedad vacacional titulizadas -esta distinción entre deuda corporativa con recurso y deuda de titulización sin recurso es importante y no debe combinarse en una cifra de \"deuda total\"-. La razón de apalancamiento para efectos de covenant era menor a 3.2x al 30 de junio de 2026, con la gerencia señalando una reducción de apalancamiento de \"aproximadamente un cuarto de vuelta\" en el primer semestre de 2026. En el segundo trimestre de 2026, TNL emitió 900 millones de dólares de notas senior garantizadas al 6.25% y usó los recursos para redimir la totalidad de sus 650 millones de dólares de notas garantizadas al 6.625% con vencimiento en julio de 2026.",
+      "watch_indicator": "Cualquier calificación crediticia corporativa de S&P o Moody's que eventualmente se publique para TNL, dado que esta investigación no encontró ninguna calificación confirmada en absoluto.",
+      "uncertainty": "No se encontró en esta investigación ninguna calificación crediticia corporativa confirmada de S&P o Moody's para TNL -a diferencia de CCL y HGV, donde sí se encontraron acciones de calificación, aunque con sus propias brechas-; no debe inventarse ni implicarse una calificación específica para TNL sin verificar directamente S&P Global Ratings, Moody's, o el sitio de relación con inversionistas de TNL.",
+      "source_name": "TNL, comunicado de resultados del segundo trimestre de 2026, businesswire.com, 22 de julio de 2026",
+      "source_document_date": "2026-07-22",
+      "source_accessed_at": "2026-12-28",
+      "confidence": "alta"
+    },
+    {
+      "category": "deuda_liquidez",
+      "fact_type": "interpretacion",
+      "explanation": "Al igual que HGV, TNL financia compras de tiempo compartido y mantiene un libro de cuentas por cobrar titulizadas sin recurso, pero esta investigación no encontró una tasa de incumplimiento o morosidad específica de TNL comparable a la cifra de 10.1% que sí divulga HGV, lo que representa una brecha de transparencia relativa frente a su par más cercano.",
+      "evidence": "TNL reporta 2,000 millones de dólares de deuda no recurrente ligada a notas de cuentas por cobrar de propiedad vacacional titulizadas al 30 de junio de 2026, pero no se encontró en los comunicados revisados una cifra de tasa de incumplimiento o morosidad equivalente a la que HGV sí divulga trimestralmente.",
+      "watch_indicator": "Si TNL eventualmente divulga una cifra de tasa de incumplimiento o morosidad de su libro de cuentas por cobrar titulizadas comparable a la de HGV.",
+      "uncertainty": "No se verificó en esta investigación una cifra de tasa de incumplimiento específica de TNL para sus cuentas por cobrar titulizadas; no debe citarse una cifra de incumplimiento para TNL sin verificar directamente las divulgaciones de cuentas por cobrar del 10-K/10-Q de la compañía.",
+      "source_name": "TNL, comunicado de resultados del segundo trimestre de 2026, businesswire.com, 22 de julio de 2026",
+      "source_document_date": "2026-07-22",
+      "source_accessed_at": "2026-12-28",
+      "confidence": "media"
+    },
+    {
+      "category": "competencia",
+      "fact_type": "interpretacion",
+      "explanation": "El sector de propiedad vacacional continúa consolidándose, con Bluegreen Vacations (antes competidor independiente de TNL) ahora absorbida dentro de HGV, lo que reduce el número de competidores independientes de escala comparable y reconfigura el panorama competitivo de TNL.",
+      "evidence": "Un artículo comparativo de Trefis (27 de febrero de 2026) agrupa a Marriott Vacations Worldwide, HGV y TNL como pares de tamaño/valuación en el espacio de propiedad vacacional; Bluegreen, adquirida por HGV en enero de 2024, ya no es un competidor independiente de TNL.",
+      "watch_indicator": "Si la consolidación continua del sector (por ejemplo, mediante nuevas fusiones o adquisiciones) reconfigura más el panorama competitivo de TNL en los próximos trimestres.",
+      "uncertainty": "Esta es una interpretación de la dinámica competitiva basada en la caracterización de ARDA del sector como \"considerablemente consolidado\", no una proyección cuantificada específica sobre el efecto en TNL.",
+      "source_name": "Trefis, artículo comparativo, 27 de febrero de 2026; HVS, cobertura de la Conferencia de Primavera de ARDA",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-28",
+      "confidence": "media"
+    }
+  ],
+  "sells_summary": "TNL vende intervalos de propiedad vacacional por tiempo compartido bajo marcas propias (Club Wyndham, WorldMark by Wyndham) y bajo el nombre de consumidor licenciado \"Travel + Leisure\", además de membresías de clubes de viaje/intercambio (red RCI) y financiamiento al consumidor para las compras de tiempo compartido.",
+  "sells_summary_en": "TNL sells timeshare vacation-ownership intervals under its own brands (Club Wyndham, WorldMark by Wyndham) and under the licensed consumer-facing \"Travel + Leisure\" name, along with travel club/exchange memberships (RCI network) and consumer financing for timeshare purchases.",
+  "customers_summary": "Consumidores que compran intervalos de propiedad vacacional por tiempo compartido, muchos financiados directamente por TNL, y miembros de los programas de intercambio/clubes de viaje (red RCI).",
+  "customers_summary_en": "Consumers who purchase timeshare vacation-ownership intervals, many financed directly by TNL, and members of its exchange/travel club programs (RCI network).",
+  "moat_summary": "La ventaja competitiva de TNL se apoya en su portafolio de marcas de clubes vacacionales propios (Club Wyndham, WorldMark by Wyndham) y en el uso del nombre de consumidor licenciado \"Travel + Leisure\" -que TNL posee pero no publica como medio-, además de la red de intercambio RCI entre propietarios existentes. Sin embargo, el segmento de Viajes y Membresía muestra una tendencia de declive en curso (-5% en el año fiscal 2025), no se encontró ninguna calificación crediticia corporativa confirmada de S&P o Moody's para la compañía -una brecha mayor que para sus pares CCL y HGV-, y su estructura de deuda combina 3,700 millones de dólares de deuda corporativa con 2,000 millones adicionales de deuda de titulización sin recurso que deben entenderse como componentes distintos.",
+  "moat_summary_en": "TNL's competitive advantage rests on its portfolio of proprietary vacation-club brands (Club Wyndham, WorldMark by Wyndham) and use of the licensed consumer-facing \"Travel + Leisure\" name -which TNL owns but does not publish as a media outlet-, plus the RCI exchange network among existing owners. However, the Travel and Membership segment shows an ongoing decline trend (-5% in FY2025), no confirmed S&P or Moody's corporate credit rating was found for the company -a bigger gap than peers CCL and HGV-, and its debt structure combines $3.7 billion of corporate debt with an additional $2.0 billion of non-recourse securitization debt that should be understood as distinct components."
+}

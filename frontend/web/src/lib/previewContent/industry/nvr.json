@@ -1,0 +1,65 @@
+{
+  "ticker": "NVR",
+  "competitors": [
+    {
+      "segment": "Grandes constructoras nacionales de EE.UU. por volumen de cierres",
+      "rivals": ["D.R. Horton", "Lennar", "PulteGroup"],
+      "note": "NVR es la cuarta mayor constructora nacional, con 3.2% de participación de mercado en 2025, una posición que mantiene desde que ascendió al cuarto lugar en 2010. A diferencia de los otros tres grandes constructores, NVR no posee tierra directamente a gran escala, sino que opciona lotes mediante LPAs.",
+      "source_name": "NAHB, análisis de datos Builder 100, publicado vía eyeonhousing.org, julio de 2026",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Participación de mercado estable en el cuarto lugar",
+        "finding": "NVR mantuvo 3.2% de participación de mercado en 2025, una posición que ha sostenido desde que ascendió al cuarto lugar nacional en 2010 -una posición estable pero considerablemente menor que la de los tres constructores de mayor escala (DHI, Lennar, PulteGroup)-.",
+        "figure_note": "NVR: 3.2% de participación de mercado (2025); posición #4 desde 2010.",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "alta"
+      },
+      {
+        "label": "Deterioro de márgenes y retroceso de volumen en 2025",
+        "finding": "El margen bruto de NVR cayó a 21.2% desde 23.7% en 2024, incluyendo 75.9 millones de dólares en deterioros de depósitos de tierra; los cierres bajaron 4% y el backlog se contrajo 15-16% al cierre de 2025, señalando debilidad de demanda futura.",
+        "figure_note": "Margen bruto: 21.2% (2025) vs. 23.7% (2024); cierres: -4%; backlog: -15% en unidades, -16% en valor.",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "D.R. Horton, Lennar y PulteGroup (modelos de propiedad de tierra más tradicionales)",
+      "evidence": "El modelo de NVR basado en LPAs difiere estructuralmente del de sus tres mayores competidores, que mantienen posiciones de tierra de propiedad directa considerablemente mayores; esto limita el capital de NVR comprometido en tierra a depósitos en lugar de inversión total.",
+      "caveat": "Los deterioros de depósitos de tierra de NVR en 2025/2026 (75.9 millones de dólares más 21.7 millones adicionales) muestran que esta diferencia estructural no hace a NVR inmune al riesgo de tierra, solo lo limita en magnitud frente a una propiedad directa total.",
+      "source_name": "Lenguaje del 10-K de NVR sobre su modelo de adquisición de lotes; cobertura de HousingWire sobre resultados de NVR, inicios de 2026",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Posible convergencia parcial del sector hacia modelos de tierra más ligeros, ejemplificada por la transición de Lennar hacia una estructura tipo REIT (Millrose Properties) desde febrero de 2025.",
+      "what_it_means": "El modelo distintivo de NVR basado en LPAs podría dejar de ser tan único si otros constructores grandes adoptan estructuras de tierra ligera similares; sin embargo, no se confirmó en esta investigación que el modelo de Lennar sea mecánicamente equivalente al de NVR, ni que algún otro gran constructor nacional haya adoptado una estructura equivalente a la de NVR a finales de 2026.",
+      "effect_on_company": "No se confirmó en esta investigación un efecto competitivo directo sobre NVR derivado de este posible cambio de industria; se trata de una tendencia naciente, no una confirmación de equivalencia entre modelos.",
+      "is_prediction": true,
+      "source_name": "Presentaciones de Lennar/Millrose ante la SEC; agregación de fuente secundaria sobre el spin-off de Millrose, 2024-2025",
+      "confidence": "baja"
+    },
+    {
+      "change": "Las tasas hipotecarias se mantienen cerca de 6.5% durante 2026, con el economista en jefe de la NAHB proyectando tasas por debajo de 6.0% recién en 2027.",
+      "what_it_means": "La presión de asequibilidad continuaría afectando el volumen de cierres y los precios de venta del sector en el corto plazo -proyección de un economista, no un hecho confirmado-.",
+      "effect_on_company": "NVR registró mayores costos de lotes y presión de precios por asequibilidad en el 2T de 2026, contribuyendo a deterioros adicionales de depósitos de tierra de 21.7 millones de dólares.",
+      "is_prediction": true,
+      "source_name": "Morningstar, actualización del mercado de vivienda 2026; NAHB (economista en jefe Robert Dietz); cobertura de HousingWire sobre resultados de NVR, 2026",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si algún otro gran constructor nacional adopta una estructura de tierra ligera equivalente al modelo de LPAs de NVR o a la estructura REIT de Millrose de Lennar.",
+    "La evolución de los deterioros de depósitos de tierra de NVR en los próximos trimestres frente a la presión de asequibilidad y costos de lotes.",
+    "El resultado de la revisión de calificación de Moody's de NVR tras el comité de febrero de 2026.",
+    "La trayectoria del backlog de NVR (8,448 unidades al cierre de 2025, -15%) como indicador adelantado de demanda."
+  ]
+}

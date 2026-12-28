@@ -1,0 +1,55 @@
+{
+  "ticker": "LEN",
+  "ceo": {
+    "name": "Stuart Miller",
+    "role_explanation": "Es presidente ejecutivo de la junta directiva (Executive Chairman), director ejecutivo (CEO) y presidente de Lennar Corporation, confirmado en un comunicado de prensa de Lennar del 5 de junio de 2026 (investors.lennar.com). El Co-CEO y Presidente Jon Jaffe se retiró efectivo el 31 de diciembre de 2025 tras una carrera de 42 años en la compañía; Lennar declaró que no tenía planes de llenar específicamente el rol de Co-CEO, consolidando el liderazgo bajo Miller (comunicado de Lennar, 14 de noviembre de 2025). Algunas fuentes secundarias dan fechas ligeramente distintas (entre finales de 2025 y enero de 2026) para cuándo Miller se volvió CEO \"único\"/consolidado; la fecha exacta de transición debe tratarse como aproximada.",
+    "since": null,
+    "source_name": "Lennar, comunicado de prensa, 5 de junio de 2026 (investors.lennar.com); Lennar, comunicado de prensa, 14 de noviembre de 2025",
+    "confidence": "alta"
+  },
+  "cfo": {
+    "name": "Diane Bessette",
+    "role_explanation": "Aparece listada como directora financiera (CFO) de Lennar Corporation en múltiples fuentes secundarias de organigramas corporativos (Creately, UnifyGTM), con fechas de inicio en el cargo que varían entre esas fuentes (2018 frente a 2019). No se encontró en esta investigación ningún cambio al rol de CFO para 2026, por lo que su identidad como CFO actual se trata con confianza media; la fecha exacta de inicio de su mandato debe confirmarse contra un proxy statement de Lennar antes de citarse como un año específico.",
+    "since": null,
+    "source_name": "Fuentes secundarias de organigramas corporativos (Creately, UnifyGTM) — no confirmado contra un proxy statement primario de Lennar",
+    "confidence": "media"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (terminado el 30 de noviembre de 2025)",
+    "source_name": "Lennar, comunicado de resultados del 4T/año fiscal 2025, 16 de diciembre de 2025",
+    "note": "Entregas de 82,583 viviendas, +3% interanual. Lennar recompró 22.1 millones de acciones en total: 14.1 millones de acciones comunes de Lennar por 1,700 millones de dólares en efectivo, más 8.0 millones de acciones retiradas vía un intercambio no monetario con Millrose. La razón deuda-a-capital total de construcción de vivienda fue 15.7% al cierre del año; sin saldos pendientes en la línea de crédito revolvente de 3,100 millones de dólares; 1,700 millones de dólares pendientes en la línea de préstamo a plazo; efectivo de construcción de vivienda de 3,400 millones de dólares. La guía de entregas para el año fiscal 2026 es de aproximadamente 85,000 viviendas (cifra prospectiva de la compañía, no un resultado real). No se confirmó en esta investigación una cifra de dividendo por acción específica para el año fiscal 2025.",
+    "capex": null,
+    "long_term_debt": "1,700 millones de dólares pendientes en la línea de préstamo a plazo (fin del año fiscal 2025); sin saldo en la línea de crédito revolvente de 3,100 millones de dólares",
+    "dividends_paid": null,
+    "buybacks": "22.1 millones de acciones en total: 14.1 millones por 1,700 millones de dólares en efectivo, más 8.0 millones retiradas vía intercambio no monetario con Millrose (año fiscal 2025)"
+  },
+  "decisions": [
+    {
+      "decision": "Finalización del spin-off de Millrose Properties el 7 de febrero de 2025, distribuyendo aproximadamente 80% de las acciones de Millrose a los accionistas de Lennar y reteniendo el 20% restante.",
+      "outcome": "Lennar adoptó un modelo de construcción de vivienda más \"ligero en tierra\", optando/adquiriendo lotes de Millrose en lugar de mantener un inventario de tierra propio de gran tamaño en su balance.",
+      "uncertainty": "No se confirmó en esta investigación qué ocurrió con la participación retenida de ~20% de Lennar en Millrose después de principios/mediados de 2025, ni si Millrose ha firmado clientes constructores adicionales distintos de Lennar a finales de 2026.",
+      "source_name": "Presentaciones Formulario S-4/S-11 ante la SEC; cobertura de Nasdaq/Bloomberg Law, 2024-2025"
+    },
+    {
+      "decision": "Retiro de Jon Jaffe como Co-CEO y Presidente, efectivo el 31 de diciembre de 2025, sin planes de llenar específicamente su rol; consolidación del liderazgo bajo Stuart Miller, con Jim Parker nombrado COO y David Grove nombrado vicepresidente ejecutivo de construcción de vivienda (ambos anunciados el 5 de junio de 2026).",
+      "outcome": "Lennar reorganizó su estructura de liderazgo ejecutivo tras 42 años de Jaffe en la compañía, consolidando responsabilidades bajo un equipo más reducido reportando a Miller.",
+      "uncertainty": "La fecha exacta en que Miller se convirtió en CEO \"único\"/consolidado varía entre fuentes secundarias (entre finales de 2025 y enero de 2026); debe tratarse como aproximada.",
+      "source_name": "Lennar, comunicado de prensa, 14 de noviembre de 2025; Lennar, comunicado de prensa, 5 de junio de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación del CEO Stuart Miller directamente desde el Formulario DEF 14A más reciente de Lennar presentado ante la SEC. No se incluye ninguna cifra de compensación del CEO en esta ficha hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Formulario DEF 14A definitivo más reciente de Lennar en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "Confirmar qué ocurrió con la participación retenida de ~20% de Lennar en Millrose después de principios/mediados de 2025, y si Millrose ha firmado clientes constructores adicionales distintos de Lennar.",
+    "El resultado del litigio de la Tribu Seminole de Florida (más de 450 viviendas alegadamente defectuosas) y la trayectoria de la reserva de autoseguro de Lennar (~337 millones de dólares, +21% interanual).",
+    "Confirmar la fecha exacta de inicio del mandato de Diane Bessette como CFO contra un proxy statement primario de Lennar.",
+    "La estabilidad del nuevo equipo de liderazgo consolidado bajo Miller, Parker y Grove tras el retiro de Jon Jaffe.",
+    "La guía de entregas de ~85,000 viviendas para el año fiscal 2026 frente al resultado real."
+  ]
+}
