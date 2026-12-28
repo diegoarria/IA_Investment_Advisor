@@ -1,0 +1,48 @@
+{
+  "ticker": "PR",
+  "ceo": {
+    "name": "Will Hickey y James Walter (co-directores ejecutivos)",
+    "role_explanation": "Permian Resources es liderada por un esquema de co-directores ejecutivos (co-CEOs): Will Hickey y James Walter. El 9 de diciembre de 2026, la junta directiva de la compañía eligió por voto unánime a ambos co-CEOs como co-presidentes de la junta directiva (co-chairmen), sustituyendo a Steven Gray, quien se retira; este cambio entra en vigor el 31 de diciembre de 2026, consolidando poder ejecutivo y de gobernanza en las mismas dos personas. La junta designó simultáneamente al director Robert Tichio como director principal independiente (lead independent director) y redujo el tamaño de la junta de diez a nueve directores. En presentaciones de resultados, Hickey ha hablado principalmente sobre operaciones y desempeño de costos, mientras Walter se ha enfocado en adquisiciones y asignación de capital.",
+    "since": null,
+    "source_name": "Permian Resources Corporation, comunicado de prensa del 9 de diciembre de 2026 sobre la elección de co-presidentes de la junta directiva",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (parcial, con base en el tercer trimestre de 2026 reportado el 4 de noviembre de 2026)",
+    "source_name": "Permian Resources Corporation, comunicado de resultados del tercer trimestre de 2026",
+    "note": "Permian Resources reportó utilidad por acción ajustada de 0.69 dólares, ingresos de 1,960 millones de dólares, y flujo de caja libre ajustado de 845.6 millones de dólares en el tercer trimestre de 2026. La compañía elevó su guía de producción de petróleo de todo el año 2026 a 202,500 barriles por día y su presupuesto de gasto de capital en efectivo a 2,025 millones de dólares, lo que según la propia compañía implica aproximadamente 300 millones de dólares de flujo de caja libre incremental frente a su plan original de febrero de 2026. Los costos LOE cayeron 8% a 5.11 dólares por BOE y los gastos generales y administrativos en efectivo cayeron 16% a 0.73 dólares por BOE, ambos mínimos récord. La compañía elevó su dividendo base trimestral a 0.16 dólares por acción como parte de su plan de 2026. Durante el año, la compañía completó numerosas adquisiciones de acreaje (aproximadamente 1,050 millones de dólares en el segundo trimestre y 1,150 millones de dólares en el tercer trimestre). No se verificó en esta investigación la cifra exacta de deuda total o deuda neta de Permian Resources al cierre del tercer trimestre de 2026.",
+    "capex": "presupuesto de gasto de capital en efectivo de todo el año 2026 elevado a 2,025 millones de dólares (guía original de febrero de 2026: 1,750 a 1,950 millones de dólares)",
+    "long_term_debt": null,
+    "dividends_paid": "dividendo base trimestral elevado a 0.16 dólares por acción como parte del plan de 2026",
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Elección, el 9 de diciembre de 2026, de los co-CEOs Will Hickey y James Walter como co-presidentes de la junta directiva, sustituyendo a Steven Gray (quien se retira), efectivo el 31 de diciembre de 2026, con designación simultánea de Robert Tichio como director principal independiente y reducción del tamaño de la junta de diez a nueve directores.",
+      "outcome": "Esta decisión consolida poder ejecutivo y de gobernanza en los mismos dos co-CEOs, mitigado parcialmente por la designación de un director principal independiente declarado como contrapeso.",
+      "uncertainty": "No se verificó en esta investigación el razonamiento completo de la junta directiva para esta consolidación, más allá del comunicado de prensa de la propia compañía; tampoco se confirmó si hubo objeciones de algún accionista institucional a este cambio de gobernanza.",
+      "source_name": "Permian Resources Corporation, comunicado de prensa del 9 de diciembre de 2026"
+    },
+    {
+      "decision": "Continuación de un ritmo agresivo de adquisiciones de acreaje en la cuenca del Delaware durante 2026 (aproximadamente 1,050 millones de dólares en el segundo trimestre, 1,150 millones de dólares en el tercer trimestre, y un acuerdo pendiente mencionado para el negocio Ridge Runner), mientras simultáneamente elevaba la guía de producción y el presupuesto de capital de todo el año.",
+      "outcome": "La compañía reportó costos operativos mínimos récord (LOE de 5.11 dólares por BOE, gastos generales y administrativos en efectivo de 0.73 dólares por BOE) junto con un flujo de caja libre ajustado de 845.6 millones de dólares en el tercer trimestre de 2026, y elevó su guía de flujo de caja libre incremental en aproximadamente 300 millones de dólares frente al plan original de febrero.",
+      "uncertainty": "No se verificó en esta investigación cómo se están financiando específicamente estas adquisiciones (flujo de caja operativo frente a deuda adicional), ni los detalles del acuerdo pendiente para el negocio Ridge Runner.",
+      "source_name": "Permian Resources Corporation, comunicados de resultados del segundo y tercer trimestre de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación (Summary Compensation Table) de los co-CEOs Will Hickey y James Walter directamente desde el Form DEF 14A más reciente de Permian Resources presentado ante la SEC (hay un proxy de mayo de 2026 referenciado en fuentes de terceros, pero no se leyó directamente en esta investigación). No se incluye ninguna cifra de compensación en esta ficha hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Permian Resources en SEC EDGAR (proxy de mayo de 2026 identificado pero no leído directamente)",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "La ejecución efectiva de la consolidación de gobernanza (co-CEOs asumiendo como co-presidentes de la junta directiva) a partir del 31 de diciembre de 2026, y el desempeño de la supervisión independiente bajo el nuevo esquema.",
+    "La confirmación del cierre del acuerdo pendiente para el negocio Ridge Runner, mencionado en el comunicado del tercer trimestre de 2026 sin detalles adicionales verificados en esta investigación.",
+    "Confirmar directamente contra el Form DEF 14A definitivo de Permian Resources la compensación exacta de Will Hickey y James Walter como co-CEOs y su estructura.",
+    "La evolución de la deuda total y deuda neta de Permian Resources frente al ritmo agresivo de adquisiciones de acreaje sostenido durante 2026.",
+    "Cualquier reacción de accionistas institucionales o firmas de gobierno corporativo a la consolidación de poder ejecutivo y de la junta directiva anunciada en diciembre de 2026."
+  ]
+}

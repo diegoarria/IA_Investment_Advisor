@@ -1,0 +1,48 @@
+{
+  "ticker": "HAL",
+  "ceo": {
+    "name": "Jeff Miller (transicionando a Shannon Slocum)",
+    "role_explanation": "Jeff Miller ha sido presidente de la junta directiva, presidente y director ejecutivo (Chairman, President and CEO) de Halliburton desde 2017. El 2 de diciembre de 2026, la compañía anunció una sucesión de CEO planificada: Shannon Slocum, actual vicepresidente ejecutivo y director de operaciones (desde diciembre de 2025 según el comunicado de la compañía de ese año, aunque otra fuente de 2026 cita enero de 2026), asumirá como presidente y director de operaciones el 1 de enero de 2027 y como presidente y CEO el 10 de febrero de 2027. Miller transicionará a presidente ejecutivo de la junta (executive chairman) en esa misma fecha, liderando la junta directiva, asesorando en estrategia y apoyando la transferencia de liderazgo. Antes de este nombramiento, Slocum lideraba el negocio del Hemisferio Oriental de Halliburton.",
+    "since": "2017-01-01",
+    "source_name": "Halliburton Company, Form 8-K presentado ante la SEC el 2 de diciembre de 2026 (anuncio de sucesión planificada de CEO)",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (parcial, con base en el tercer trimestre de 2026 reportado el 20 de octubre de 2026)",
+    "source_name": "Halliburton Company, comunicado de resultados del tercer trimestre de 2026",
+    "note": "Halliburton reportó ingresos totales de 5,700 millones de dólares en el tercer trimestre de 2026 (sin cambios frente al segundo trimestre) y utilidad por acción ajustada de 0.60 dólares, por encima del consenso de analistas de aproximadamente 0.58 dólares. La gerencia proyecta crecimiento de ingresos de un dígito medio y márgenes operativos cercanos a 15% para 2027, bajo el supuesto de un mercado norteamericano plano sin recuperación de fracturación hidráulica. En 2026, la compañía completó la venta de una parte de su negocio de químicos, cuyo cierre se esperaba y se confirmó en la primera mitad del año. No se verificó en esta investigación la cifra exacta de deuda total, deuda neta, dividendos pagados, recompras de acciones o gasto de capital de Halliburton al cierre del tercer trimestre de 2026.",
+    "capex": null,
+    "long_term_debt": null,
+    "dividends_paid": null,
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Anuncio, el 2 de diciembre de 2026, de una sucesión de CEO planificada: Shannon Slocum asumirá como presidente y CEO el 10 de febrero de 2027, sucediendo a Jeff Miller, quien transicionará a presidente ejecutivo de la junta en la misma fecha, tras haber sido presidente de la junta, presidente y CEO desde 2017.",
+      "outcome": "La compañía describió la transición como planificada y ordenada, con el director líder independiente de la junta, Maurice Smith, elogiando el mandato de Miller, y el propio Miller declarando confianza en que Slocum es el líder correcto para Halliburton.",
+      "uncertainty": "Esta transición fue anunciada muy recientemente (2 de diciembre de 2026) y aún no se ha completado al momento de esta ficha (fin de diciembre de 2026); no se verificó en esta investigación ningún motivo distinto a una sucesión ordinaria planificada por la junta directiva.",
+      "source_name": "Halliburton Company, Form 8-K presentado ante la SEC el 2 de diciembre de 2026"
+    },
+    {
+      "decision": "Venta de una parte del negocio de químicos de Halliburton en 2026, con cierre esperado y confirmado en la primera mitad del año.",
+      "outcome": "Esta desinversión se enmarca dentro del negocio de Terminación y Producción (C&P) de la compañía, aunque no se verificó en esta investigación el efecto financiero específico de esta venta en los resultados consolidados de Halliburton.",
+      "uncertainty": "No se verificó en esta investigación el monto exacto de la transacción ni su efecto en el balance de la compañía.",
+      "source_name": "Halliburton Company, presentaciones corporativas de 2026 sobre la venta de parte del negocio de químicos"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación (Summary Compensation Table) del CEO Jeff Miller ni la estructura de compensación planeada para su sucesor Shannon Slocum directamente desde el Form DEF 14A más reciente de Halliburton presentado ante la SEC. No se incluye ninguna cifra de compensación en esta ficha hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Halliburton en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "La ejecución efectiva de la transición de liderazgo anunciada: Shannon Slocum asumiendo como presidente y director de operaciones el 1 de enero de 2027 y como CEO el 10 de febrero de 2027.",
+    "Cualquier señal de continuidad o cambio estratégico bajo el liderazgo de Shannon Slocum tras su nombramiento como CEO.",
+    "Confirmar directamente contra el próximo Form DEF 14A de Halliburton la estructura de compensación de Jeff Miller como presidente ejecutivo de la junta y de Shannon Slocum como nuevo CEO.",
+    "La evolución del mercado norteamericano de fracturación hidráulica frente a la proyección de la gerencia de un mercado plano sin recuperación para 2027.",
+    "La cifra exacta de deuda total, deuda neta y devoluciones de capital a accionistas de Halliburton al cierre de cada trimestre, no verificada en esta investigación."
+  ]
+}

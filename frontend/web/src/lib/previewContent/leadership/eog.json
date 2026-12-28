@@ -1,0 +1,48 @@
+{
+  "ticker": "EOG",
+  "ceo": {
+    "name": "Ezra Y. Yacob",
+    "role_explanation": "Es el presidente y director ejecutivo (President and CEO) de EOG Resources. Bajo su gestión, la compañía cerró la adquisición de Encino Energy (aproximadamente 5,600 millones de dólares, cerrada en 2025) para expandir su posición en la formación Utica, y continuó devolviendo capital a los accionistas mediante dividendos y recompras. En noviembre de 2026, comentando el aumento del dividendo trimestral de la compañía, señaló que esta decisión refleja confianza en el negocio y en la capacidad de la compañía de sostener un dividendo más alto a través de ciclos de precios de materias primas, y destacó que EOG no ha recortado ni suspendido su dividendo regular en 28 años.",
+    "since": null,
+    "source_name": "EOG Resources, Inc., comunicado de resultados del tercer trimestre de 2026; declaraciones del CEO citadas en cobertura de Oilprice.com, noviembre de 2026",
+    "confidence": "media"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (parcial, con base en el tercer trimestre de 2026 reportado en noviembre de 2026)",
+    "source_name": "EOG Resources, Inc., comunicado de resultados del tercer trimestre de 2026 y comunicado del plan de capital 2026 (24 de febrero de 2026)",
+    "note": "EOG reportó utilidad neta GAAP de 2,781 millones de dólares (5.33 dólares por acción diluida) y utilidad por acción ajustada de 4.87 dólares en el tercer trimestre de 2026, con ingresos de 8,549 millones de dólares (+46% interanual). La compañía elevó su dividendo trimestral 8% a 1.10 dólares por acción y devolvió más de 1,500 millones de dólares a los accionistas en el trimestre (544 millones de dólares en dividendos regulares y 1,000 millones de dólares en recompras de acciones), bajo un compromiso citado de devolver al menos 70% del flujo de caja libre anual a los accionistas -cifra no plenamente confirmada, ya que otras referencias atribuidas a la propia EOG citan en cambio un rango de 90-100% sin que esta investigación haya podido reconciliar cuál de las dos cifras es la vigente-. El plan de capital de todo el año 2026 es de aproximadamente 6,500 millones de dólares (rango de 6,300 a 6,700 millones de dólares), sin cambios frente a la guía original pese al fuerte desempeño del tercer trimestre. No se verificó en esta investigación la cifra exacta de deuda total o deuda neta de EOG al cierre del tercer trimestre de 2026.",
+    "capex": "plan de capital de todo el año 2026 de aproximadamente 6,500 millones de dólares (rango de 6,300 a 6,700 millones de dólares), sin cambios frente a la guía original",
+    "long_term_debt": null,
+    "dividends_paid": "544 millones de dólares en dividendos regulares en el tercer trimestre de 2026; dividendo trimestral elevado 8% a 1.10 dólares por acción",
+    "buybacks": "1,000 millones de dólares en recompras de acciones durante el tercer trimestre de 2026, bajo un compromiso citado -no plenamente confirmado- de devolver al menos 70% del flujo de caja libre anual a los accionistas (otras referencias atribuidas a EOG citan en cambio 90-100%, discrepancia no resuelta)"
+  },
+  "decisions": [
+    {
+      "decision": "Cierre de la adquisición de Encino Energy por aproximadamente 5,600 millones de dólares en 2025, duplicando la posición de acreaje de petróleo volátil de EOG en la formación Utica, con un objetivo de sinergias de 150 millones de dólares.",
+      "outcome": "EOG reportó haber alcanzado el objetivo de sinergias de 150 millones de dólares antes de su cronograma original de un año, y planea completar 85 pozos netos en Utica en 2026 como parte de la integración de este activo.",
+      "uncertainty": "No se verificó en esta investigación una auditoría independiente del logro efectivo de las sinergias reportadas por la propia compañía; algunos analistas han señalado que buena parte del crecimiento de producción total reportado por EOG en 2026 refleja la contribución de Encino más que crecimiento orgánico de los activos históricos de la compañía.",
+      "source_name": "EOG Resources, Inc., comunicado de resultados del cuarto trimestre y año completo 2025, 24 de febrero de 2026"
+    },
+    {
+      "decision": "Aumento del dividendo trimestral 8% a 1.10 dólares por acción en el tercer trimestre de 2026, manteniendo un historial de más de 28 años sin recortar ni suspender el dividendo regular, mientras simultáneamente la compañía continúa con un ritmo significativo de recompras de acciones.",
+      "outcome": "EOG devolvió más de 1,500 millones de dólares a los accionistas en el tercer trimestre de 2026 (544 millones de dólares en dividendos regulares y 1,000 millones de dólares en recompras), bajo un compromiso citado de devolver al menos 70% del flujo de caja libre anual a los accionistas -cifra no plenamente confirmada, dado que otras referencias atribuidas a la propia EOG citan en cambio un rango de 90-100% sin que esta investigación haya podido reconciliar cuál de las dos es la vigente-.",
+      "uncertainty": "No se verificó en esta investigación la sostenibilidad del ritmo actual de devoluciones de capital bajo un escenario prolongado de precios bajos de petróleo y gas; el historial de 28 años es un hecho pasado, no una garantía de continuidad futura. Tampoco se resolvió la discrepancia entre el 70% citado aquí y el rango de 90-100% atribuido en otras referencias a la misma compañía.",
+      "source_name": "Oilprice.com, cobertura de resultados del tercer trimestre de 2026 de EOG Resources, noviembre de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación (Summary Compensation Table) del CEO Ezra Yacob directamente desde el Form DEF 14A más reciente de EOG Resources presentado ante la SEC. No se incluye ninguna cifra de compensación del CEO en esta ficha hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de EOG Resources en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "La confirmación independiente y auditada del logro efectivo del objetivo de sinergias de 150 millones de dólares de la adquisición de Encino Energy.",
+    "La evolución del crecimiento de producción orgánico de EOG (excluyendo la contribución de Encino) en los próximos trimestres, dado que algunos analistas han señalado una desaceleración notable en este indicador.",
+    "El estado de las operaciones de exploración de EOG en Baréin, que han permanecido intermitentes debido a un conflicto en curso en la región, y el desarrollo de su posición de exploración en Emiratos Árabes Unidos.",
+    "Confirmar directamente contra el Form DEF 14A definitivo de EOG Resources la compensación exacta de Ezra Yacob como CEO y su estructura.",
+    "La cifra exacta de deuda total y deuda neta de EOG al cierre de cada trimestre, no verificada en esta investigación."
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "ticker": "VLO",
+  "ceo": {
+    "name": "R. Lane Riggs",
+    "role_explanation": "Es el presidente, director ejecutivo (CEO) y presidente de la junta directiva (chairman) de Valero Energy Corporation. En la llamada de resultados del tercer trimestre de 2026, citó una utilización de refinación cercana a récord en medio de volatilidad de mercado e inventarios de producto ajustados, y señaló que el proyecto de la unidad FCC de la refinería St. Charles se completó a tiempo y dentro de presupuesto. También describió el dividendo de la compañía como un \"compromiso permanente\" a crecer a un ritmo constante a través de los ciclos del negocio, con las recompras de acciones sirviendo como la palanca de retorno de capital más flexible.",
+    "since": null,
+    "source_name": "Valero Energy Corporation, comunicado de resultados del tercer trimestre de 2026 (transcripción de la llamada de resultados, 22 de octubre de 2026)",
+    "confidence": "media"
+  },
+  "cfo": {
+    "name": "Homer Bhullar",
+    "role_explanation": "Es el vicepresidente senior y director financiero (CFO) de Valero Energy Corporation desde el 1 de enero de 2026, cuando sucedió a Jason Fraser, quien se retiró del cargo efectivo el 31 de diciembre de 2025. Bhullar se había desempeñado previamente como vicepresidente de relaciones con inversionistas y finanzas de la compañía desde abril de 2021.",
+    "since": "2026-01-01",
+    "source_name": "Valero Energy Corporation, comunicado corporativo sobre la sucesión de CFO (retiro de Jason Fraser efectivo el 31 de diciembre de 2025; nombramiento de Homer Bhullar efectivo el 1 de enero de 2026)",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (parcial, con base en el tercer trimestre de 2026 reportado el 22 de octubre de 2026)",
+    "source_name": "Valero Energy Corporation, comunicados de resultados del segundo y tercer trimestre de 2026",
+    "note": "Valero reportó utilidad por acción ajustada de 23.90 dólares (cifra de fuente secundaria, Zacks/Oilprice, no verificada de forma independiente contra el comunicado primario ni el Formulario 10-Q en esta investigación) e ingresos de aproximadamente 46,100 millones de dólares (+43% interanual) en el tercer trimestre de 2026, impulsados por un margen de refinación por barril que casi se triplicó a 39.24 dólares; análisis de S&P Global y Morningstar atribuyen buena parte de ese salto a un shock geopolítico temporal (tensión Irán/Estrecho de Ormuz) que probablemente se normalice, por lo que no debe tomarse como un nuevo nivel base sostenible. El flujo de caja operativo del trimestre fue de aproximadamente 6,900 millones de dólares (7,300 millones de dólares ajustado). En el segundo trimestre de 2026, la utilidad neta atribuible a los accionistas fue de 3,700 millones de dólares (12.62 dólares por acción), y la compañía declaró un dividendo trimestral en efectivo de 1.20 dólares por acción el 16 de julio de 2026. El CEO describió el dividendo como un \"compromiso permanente\" a crecer a un ritmo constante, con recompras de acciones como la palanca de retorno de capital más flexible, aunque no se verificó en esta investigación la cifra exacta de recompras de acciones del tercer trimestre de 2026. No se verificó en esta investigación la cifra exacta de deuda total, deuda neta o gasto de capital del tercer trimestre de 2026.",
+    "capex": null,
+    "long_term_debt": null,
+    "dividends_paid": "dividendo trimestral en efectivo de 1.20 dólares por acción declarado el 16 de julio de 2026",
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Finalización, dentro de presupuesto y a tiempo según la propia gerencia, del proyecto de la unidad FCC (craqueo catalítico fluido) de la refinería St. Charles, mencionado en la llamada de resultados del tercer trimestre de 2026.",
+      "outcome": "Este proyecto se suma al desempeño operativo general de la compañía en el tercer trimestre de 2026, que incluyó una utilización de refinación cercana a récord y un margen de refinación excepcionalmente favorable.",
+      "uncertainty": "No se verificó en esta investigación el costo total o el efecto específico en capacidad o eficiencia de este proyecto de la unidad FCC de St. Charles.",
+      "source_name": "MarketBeat, transcripción de la llamada de resultados del tercer trimestre de 2026 de Valero Energy, 22 de octubre de 2026"
+    },
+    {
+      "decision": "Mantenimiento de un dividendo descrito por el propio CEO como un \"compromiso permanente\" a crecer de forma constante a través de los ciclos del negocio, con recompras de acciones como la palanca de retorno de capital más flexible frente a condiciones de mercado cambiantes.",
+      "outcome": "La compañía declaró un dividendo trimestral de 1.20 dólares por acción en julio de 2026, manteniendo esta política durante un periodo de resultados excepcionalmente fuertes en el tercer trimestre de 2026 (utilidad por acción ajustada de 23.90 dólares, cifra de fuente secundaria no verificada de forma independiente, vinculada por análisis externos a un shock geopolítico temporal -Irán/Estrecho de Ormuz- que probablemente se normalice y no debe tomarse como referencia estable o garantizada).",
+      "uncertainty": "No se verificó en esta investigación la cifra exacta de recompras de acciones ejecutadas durante el tercer trimestre de 2026, ni un objetivo numérico específico de retorno de capital total (dividendos más recompras) declarado por la compañía para todo 2026. Tampoco se verificó la cifra de utilidad por acción ajustada de 23.90 dólares contra una fuente primaria, y su magnitud está ligada a condiciones de margen que análisis externos consideran temporales.",
+      "source_name": "MarketBeat, transcripción de la llamada de resultados del tercer trimestre de 2026 de Valero Energy, 22 de octubre de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación (Summary Compensation Table) del CEO Lane Riggs directamente desde el Form DEF 14A más reciente de Valero Energy Corporation presentado ante la SEC. No se incluye ninguna cifra de compensación del CEO en esta ficha hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Valero Energy Corporation en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "La evolución de los márgenes de refinación (crack spreads) en los próximos trimestres frente al nivel excepcionalmente favorable reportado en el tercer trimestre de 2026.",
+    "Confirmar directamente contra el Form DEF 14A definitivo de Valero Energy Corporation la compensación exacta de Lane Riggs como CEO y su estructura.",
+    "Cualquier desarrollo legislativo específico en California que afecte las operaciones de refinación de Valero en ese estado, mencionado por la gerencia como un riesgo relevante.",
+    "La cifra exacta de recompras de acciones ejecutadas por Valero en cada trimestre, no verificada en esta investigación, frente al compromiso declarado de usarlas como la palanca de retorno de capital más flexible.",
+    "El desempeño continuo del segmento DGD (empresa conjunta al 50% con Darling Ingredients) bajo condiciones cambiantes de créditos de combustible renovable (RIN)."
+  ]
+}

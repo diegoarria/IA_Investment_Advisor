@@ -1,0 +1,78 @@
+{
+  "ticker": "DVN",
+  "competitors": [
+    {
+      "segment": "Productores de la cuenca Pérmica/Delaware",
+      "rivals": ["ExxonMobil", "Chevron", "Diamondback Energy", "Permian Resources", "EOG Resources"],
+      "note": "La fusión con Coterra fortaleció significativamente la posición de Devon en la cuenca del Delaware (parte de la cuenca Pérmica), donde compite con supermajors y especialistas puros de la cuenca de escala comparable o superior.",
+      "source_name": "Devon Energy Corporation, comunicados corporativos sobre el cierre de la fusión con Coterra, mayo de 2026",
+      "confidence": "media"
+    },
+    {
+      "segment": "Productores de gas natural de Marcellus y Anadarko",
+      "rivals": ["EQT Corporation", "Antero Resources", "Range Resources", "Expand Energy"],
+      "note": "A través del portafolio heredado de Coterra, la compañía combinada compite ahora de forma mucho más relevante que la antigua Devon en los mercados de gas natural de Marcellus (Apalaches) y Anadarko, frente a productores especializados en gas como EQT, Antero y Range Resources.",
+      "source_name": "Devon Energy Corporation, comunicados corporativos sobre el portafolio combinado tras la fusión con Coterra",
+      "confidence": "media"
+    },
+    {
+      "segment": "Eagle Ford (posición en salida pendiente)",
+      "rivals": ["Crescent Energy (comprador acordado)"],
+      "note": "Los activos de Eagle Ford de Devon están bajo un acuerdo de venta pendiente (anunciado el 8 de octubre de 2026, no cerrado) a Crescent Energy por 4,200 millones de dólares; Crescent es la contraparte comprador de este acuerdo, no un competidor directo en el sentido tradicional.",
+      "source_name": "Devon Energy Corporation, comunicado de prensa del acuerdo de venta de Eagle Ford, 8 de octubre de 2026",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Primer trimestre completo de la compañía combinada (3T2026): producción récord y crecimiento de flujo de caja libre",
+        "finding": "En el tercer trimestre de 2026, su primer trimestre completo tras el cierre de la fusión con Coterra en mayo de 2026, Devon reportó producción récord de aproximadamente 553,000 barriles de petróleo por día y 1,668,000 BOE/d en total, con flujo de caja libre ajustado de 2,010 millones de dólares (+21% frente al trimestre anterior) y utilidad por acción ajustada de 1.42 dólares.",
+        "figure_note": "Producción récord de aproximadamente 553,000 BOPD / 1,668,000 BOE/d; flujo de caja libre ajustado de 2,010 millones de dólares (+21% trimestre contra trimestre); utilidad por acción ajustada de 1.42 dólares (GAAP: 0.88 dólares).",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Diamondback Energy / Permian Resources (especialistas puros de la cuenca Pérmica)",
+      "evidence": "Estos operadores concentran la totalidad de su producción en la cuenca Pérmica, mientras que la Devon combinada diversifica su producción entre Pérmico/Delaware, Marcellus y Anadarko (además de Eagle Ford, en proceso de venta), lo que puede implicar un enfoque de capital menos concentrado en una sola cuenca.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de costo por BOE producido o retorno sobre capital invertido entre la Devon combinada y estos especialistas puros de la cuenca Pérmica en 2026.",
+      "source_name": "Comunicados corporativos y de industria sobre operadores de la cuenca Pérmica, 2026",
+      "confidence": "baja"
+    },
+    {
+      "rival": "EQT Corporation (productor dominante de Marcellus)",
+      "evidence": "EQT es un productor mucho más establecido y especializado en Marcellus que la Devon combinada, que llega a ese mercado principalmente a través del portafolio heredado de Coterra tras la fusión de mayo de 2026.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de escala de producción de gas natural en Marcellus entre la Devon combinada y EQT.",
+      "source_name": "Comunicados corporativos sobre el portafolio de gas natural de la Devon combinada tras la fusión con Coterra",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Consolidación continua del sector de E&P de petróleo y gas en Estados Unidos mediante fusiones de gran escala: la fusión de iguales entre Devon y Coterra (cerrada el 7 de mayo de 2026) creó una compañía combinada con mayor escala y diversificación entre petróleo y gas natural.",
+      "what_it_means": "El sector continúa moviéndose hacia menos jugadores de mayor escala y portafolios más diversificados entre cuencas y commodities (petróleo frente a gas natural), buscando eficiencias de capital y mayor resiliencia frente a la volatilidad de precios de un solo commodity.",
+      "effect_on_company": "La compañía combinada elevó su objetivo de sinergias anuales a aproximadamente 350 millones de dólares para fin de 2026 (un incremento de 75% frente al objetivo previo de 200 millones de dólares) y reporta producción récord en su primer trimestre completo combinado.",
+      "is_prediction": false,
+      "source_name": "Devon Energy Corporation y Coterra Energy, comunicados corporativos sobre el cierre de la fusión, mayo de 2026",
+      "confidence": "alta"
+    },
+    {
+      "change": "Simplificación de portafolio hacia activos núcleo mediante la venta pendiente de los activos de Eagle Ford a Crescent Energy, anunciada el 8 de octubre de 2026 mientras la compañía aún integra la fusión con Coterra.",
+      "what_it_means": "Las compañías de E&P resultantes de grandes fusiones suelen desinvertir activos no núcleo para enfocar capital en las cuencas de mayor retorno de la entidad combinada, en este caso la cuenca Pérmica/Delaware, Marcellus y Anadarko.",
+      "effect_on_company": "De cerrar la venta de Eagle Ford (aún pendiente al momento de esta ficha, con cronograma disputado entre fuentes), la producción total reportada de la compañía combinada se reduciría en aproximadamente 68,000 BOE/d, mientras el capital se concentraría más en los activos retenidos.",
+      "is_prediction": true,
+      "source_name": "Devon Energy Corporation, comunicado de prensa del acuerdo de venta de Eagle Ford a Crescent Energy, 8 de octubre de 2026",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "La confirmación del cierre efectivo de la venta de los activos de Eagle Ford a Crescent Energy, dado que el cronograma exacto está disputado entre fuentes (\"alrededor de fin de 2026\" según Devon frente a \"cuarto trimestre de 2026 o inicios de 2027\" según otra cobertura).",
+    "El avance verificable hacia el objetivo de sinergias anuales de la fusión con Coterra (aproximadamente 350 millones de dólares esperados para fin de 2026).",
+    "La evolución de la mezcla de producción entre petróleo y gas natural de la compañía combinada en los próximos trimestres, dada la mayor exposición relativa al gas natural heredada de Coterra.",
+    "El ritmo de ejecución de la autorización de recompra de acciones de 8,000 millones de dólares frente a los objetivos de reducción de deuda de la compañía combinada."
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "ticker": "VLO",
+  "competitors": [
+    {
+      "segment": "Grandes refinadoras independientes de Estados Unidos",
+      "rivals": ["Marathon Petroleum", "Phillips 66", "ExxonMobil (refinación)", "Chevron (refinación)"],
+      "note": "Valero compite con otras grandes refinadoras independientes y con los segmentos de refinación de las supermajors; la magnitud del incremento de margen de refinación reportado por Valero en el tercer trimestre de 2026 (39.24 dólares por barril) refleja condiciones de mercado favorables para toda la industria de refinación estadounidense, no únicamente para Valero.",
+      "source_name": "Valero Energy Corporation, comunicado de resultados del tercer trimestre de 2026",
+      "confidence": "media"
+    },
+    {
+      "segment": "Productores de diésel renovable y combustible de aviación sostenible (SAF)",
+      "rivals": ["Neste", "World Energy", "otros productores de diésel renovable en Estados Unidos"],
+      "note": "A través de su empresa conjunta DGD con Darling Ingredients, Valero compite en el mercado de diésel renovable y SAF con otros productores especializados; los resultados de este segmento dependen significativamente del valor de los créditos de identificación de combustible renovable (RIN), que pueden cambiar con políticas regulatorias.",
+      "source_name": "Valero Energy Corporation, comunicado de resultados del segundo trimestre de 2026",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Expansión extraordinaria de márgenes de refinación en el tercer trimestre de 2026",
+        "finding": "El margen de refinación por barril de insumo procesado de Valero casi se triplicó a 39.24 dólares en el tercer trimestre de 2026 (frente a 13.14 dólares en el mismo trimestre de 2025), impulsando la utilidad operativa de refinación a aproximadamente 8,800 millones de dólares (frente a 1,600 millones de dólares) pese a una ligera caída en el volumen de insumo procesado a aproximadamente 2.97 millones de barriles diarios. Análisis de S&P Global y Morningstar vinculan buena parte de esta expansión a un shock geopolítico específico y temporal -tensión en torno a Irán y el Estrecho de Ormuz- y advierten que es probable que se normalice, por lo que no debe interpretarse como un nuevo nivel base sostenible para la industria de refinación.",
+        "figure_note": "Margen de refinación de 39.24 dólares por barril (3T2026) frente a 13.14 dólares (3T2025); utilidad operativa de refinación de aproximadamente 8,800 millones de dólares frente a 1,600 millones de dólares.",
+        "source_document_date": "2026-10-22",
+        "source_accessed_at": "2026-12-28",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Marathon Petroleum / Phillips 66 (otras grandes refinadoras independientes)",
+      "evidence": "Estas compañías compiten directamente con Valero en el negocio de refinación de petróleo en Estados Unidos; la magnitud del incremento de margen de refinación reportado por Valero en el tercer trimestre de 2026 sugiere condiciones de mercado favorables que probablemente también beneficiaron a estos competidores, aunque no en la misma magnitud necesariamente.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de márgenes de refinación o utilización entre Valero y estos competidores para el tercer trimestre de 2026.",
+      "source_name": "Comunicados corporativos de Valero Energy Corporation, Marathon Petroleum y Phillips 66, 2026",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Condiciones de mercado de refinación excepcionalmente favorables en Estados Unidos durante el tercer trimestre de 2026, con márgenes de refinación (crack spreads) casi triplicándose interanualmente para Valero, en un contexto de volatilidad de mercado e inventarios de producto ajustados señalado por la propia gerencia de la compañía y vinculado por análisis de terceros a la tensión geopolítica en torno a Irán y el Estrecho de Ormuz.",
+      "what_it_means": "El sector de refinación estadounidense atravesó un periodo de condiciones de mercado inusualmente favorables en 2026, que análisis de S&P Global y Morningstar atribuyen en buena medida al shock geopolítico específico de Irán/Estrecho de Ormuz sobre el suministro global de crudo e inventarios ajustados de productos refinados. Esos mismos análisis advierten explícitamente que este efecto es temporal y que los márgenes probablemente se normalicen una vez que esa tensión geopolítica se resuelva o se disipe, por lo que no debe interpretarse como un nuevo nivel base sostenible para la industria.",
+      "effect_on_company": "Valero reportó utilidad por acción ajustada de 23.90 dólares en el tercer trimestre de 2026 (frente a 3.66 dólares en el mismo trimestre de 2025) según cobertura secundaria (Zacks, Oilprice) no verificada de forma independiente en esta investigación contra el comunicado primario ni el Formulario 10-Q; el incremento fue impulsado principalmente por la expansión de márgenes de refinación ligada al shock geopolítico mencionado.",
+      "is_prediction": false,
+      "source_name": "Valero Energy Corporation, comunicado de resultados del tercer trimestre de 2026; 247WallSt, cobertura de la llamada de resultados, octubre de 2026; análisis de S&P Global y Morningstar sobre el shock geopolítico Irán/Estrecho de Ormuz",
+      "confidence": "media"
+    },
+    {
+      "change": "Volatilidad regulatoria en el mercado de créditos de combustible renovable (RIN), que afecta directamente la rentabilidad de negocios de diésel renovable como DGD (empresa conjunta de Valero con Darling Ingredients).",
+      "what_it_means": "Los productores de combustibles de bajo carbono dependen significativamente de políticas gubernamentales de créditos de combustible renovable, cuyo valor puede fluctuar de forma importante entre periodos, afectando la rentabilidad de estos negocios independientemente de las condiciones operativas subyacentes.",
+      "effect_on_company": "El segmento DGD de Valero pasó de una pérdida operativa de 79 millones de dólares en el segundo trimestre de 2025 a una utilidad operativa de 717 millones de dólares en el mismo trimestre de 2026, impulsada principalmente por el incremento del valor de los créditos D4 (RIN).",
+      "is_prediction": false,
+      "source_name": "Valero Energy Corporation, comunicado de resultados del segundo trimestre de 2026",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "La sostenibilidad de los márgenes de refinación excepcionalmente favorables reportados por Valero en el tercer trimestre de 2026 frente a condiciones de mercado futuras, particularmente si la tensión geopolítica en torno a Irán y el Estrecho de Ormuz se resuelve o se disipa, lo que análisis de S&P Global y Morningstar anticipan que normalizaría estos márgenes.",
+    "La evolución del valor de los créditos de identificación de combustible renovable (RIN) y su efecto en la rentabilidad del segmento DGD de Valero.",
+    "Cualquier desarrollo legislativo en California que afecte las operaciones de refinación de Valero en ese estado.",
+    "La evolución comparativa de márgenes de refinación entre Valero y sus principales competidores (Marathon Petroleum, Phillips 66) en los próximos trimestres."
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "ticker": "TRGP",
+  "ceo": {
+    "name": "Matthew J. Meloy",
+    "role_explanation": "Es el director ejecutivo (CEO) de Targa Resources Corp. Bajo su gestión, la compañía reportó EBITDA ajustado récord de aproximadamente 4,960 millones de dólares en 2025 y continuó un ritmo agresivo de expansión de infraestructura midstream en la cuenca Pérmica durante 2026, incluyendo nuevas plantas de procesamiento y fraccionamiento, mientras simultáneamente negociaba un acuerdo de conciliación con el regulador ambiental de Nuevo México por presuntas violaciones de calidad del aire.",
+    "since": null,
+    "source_name": "Targa Resources Corp., comunicado de resultados del tercer trimestre de 2026 (transcripción de la llamada de resultados, 5 de noviembre de 2026)",
+    "confidence": "media"
+  },
+  "cfo": {
+    "name": "Benjamin Branstetter",
+    "role_explanation": "Es el director financiero (CFO) de Targa Resources Corp. desde el 1 de septiembre de 2026, cuando sucedió a William Byers en ese cargo. Byers se retiró del puesto de CFO pero permaneció en la compañía como asesor a través del cierre de 2026 para apoyar la transición. Como parte de este mismo movimiento, Brent Secrest asumió el cargo de presidente de logística y transporte (Logistics and Transportation) que antes ocupaba Branstetter.",
+    "since": "2026-09-01",
+    "source_name": "Targa Resources Corp., comunicado corporativo sobre el nombramiento de CFO (anunciado con anterioridad al 1 de septiembre de 2026)",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (parcial, con base en el tercer trimestre de 2026 reportado el 5 de noviembre de 2026)",
+    "source_name": "Targa Resources Corp., comunicado de resultados del tercer trimestre de 2026",
+    "note": "Targa reportó utilidad neta atribuible a la compañía de 658 millones de dólares (frente a 478 millones de dólares en el mismo trimestre de 2025), EBITDA ajustado de 1,504 millones de dólares, y utilidad por acción de 3.04 dólares sobre ingresos de 5,600 millones de dólares en el tercer trimestre de 2026. La compañía declaró un dividendo trimestral de 1.25 dólares por acción (+25% interanual, equivalente a 5.00 dólares anualizados) y recompró 180,768 acciones a un precio promedio ponderado de 287.64 dólares por acción (costo neto total de 52 millones de dólares) durante el trimestre. La gerencia planea recomendar a la junta directiva un incremento del dividendo a 1.50 dólares trimestrales (6.00 dólares anualizados) a partir del primer trimestre de 2027, una recomendación que aún requiere aprobación de la junta directiva. No se verificó en esta investigación la cifra exacta de deuda total, deuda neta o gasto de capital total del tercer trimestre de 2026, aunque cobertura de terceros (Finviz) menciona \"mayor gasto de capital\" como uno de los factores que atenuó el trimestre pese a los volúmenes récord.",
+    "capex": null,
+    "long_term_debt": null,
+    "dividends_paid": "dividendo trimestral de 1.25 dólares por acción declarado el 13 de octubre de 2026 (+25% interanual, 5.00 dólares anualizados); incremento adicional a 1.50 dólares trimestrales (6.00 dólares anualizados) recomendado por la gerencia para el primer trimestre de 2027, pendiente de aprobación de la junta directiva",
+    "buybacks": "180,768 acciones recompradas a un precio promedio ponderado de 287.64 dólares por acción (costo neto total de 52 millones de dólares) durante el tercer trimestre de 2026"
+  },
+  "decisions": [
+    {
+      "decision": "Continuación de un ritmo agresivo de expansión de infraestructura midstream en la cuenca Pérmica durante 2026 (plantas Falcon II y East Pembrook, expansión del ducto Delaware Express, fraccionador Train 11 en Mont Belvieu), con planes adicionales anunciados (Train 12, ducto Speedway, expansión de exportación de LPG GPMT, planta Yeti II y Fractionator 13) para sostener crecimiento hasta 2028 y más allá.",
+      "outcome": "Targa reportó EBITDA ajustado récord de aproximadamente 4,960 millones de dólares en 2025 y continuó resultados fuertes en 2026, con utilidad neta atribuible de 658 millones de dólares en el tercer trimestre (frente a 478 millones de dólares en el mismo trimestre de 2025).",
+      "uncertainty": "No se verificó en esta investigación el costo total agregado de este programa de expansión de infraestructura ni su efecto específico en el apalancamiento de la compañía.",
+      "source_name": "Targa Resources Corp., comunicados de resultados del cuarto trimestre de 2025 y de los trimestres de 2026"
+    },
+    {
+      "decision": "Negociación y cierre, el 11 de diciembre de 2026, de un acuerdo de conciliación civil de 14.5 millones de dólares con el Departamento de Medio Ambiente de Nuevo México (NMED), incluyendo el compromiso de cerrar permanentemente el procesamiento de gas en la planta Eunice de la compañía, en sustitución de una multa originalmente propuesta de 47.8 millones de dólares.",
+      "outcome": "La compañía evitó el pago de la mayor parte de la multa civil original a cambio del cierre permanente de la planta Eunice y un compromiso de desmantelamiento dentro de cinco años, además de pagos de 14 millones de dólares al fondo general de Nuevo México y 500,000 dólares adicionales a NMED.",
+      "uncertainty": "El acuerdo explícitamente no constituye una admisión de responsabilidad por parte de Targa; no se verificó en esta investigación si requiere aprobación adicional de un tribunal o funcionario de audiencia, ni su fecha de entrada en vigor exacta.",
+      "source_name": "Source New Mexico, cobertura del acuerdo de conciliación del 11 de diciembre de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación (Summary Compensation Table) del CEO Matt Meloy directamente desde el Form DEF 14A más reciente de Targa Resources Corp. presentado ante la SEC. No se incluye ninguna cifra de compensación del CEO en esta ficha hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Targa Resources Corp. en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "La aprobación formal por parte de la junta directiva del incremento de dividendo recomendado a 1.50 dólares trimestrales (6.00 dólares anualizados), pendiente para el primer trimestre de 2027.",
+    "La ejecución efectiva del cierre y desmantelamiento de la planta Eunice dentro del plazo de cinco años acordado con NMED.",
+    "Confirmar directamente contra el Form DEF 14A definitivo de Targa Resources Corp. la compensación exacta de Matt Meloy como CEO y su estructura.",
+    "La evolución de los precios de gas natural Waha, NGL y petróleo crudo frente a los supuestos de la guía de 2026 de la compañía.",
+    "Cualquier caso adicional de cumplimiento ambiental que NMED u otros reguladores puedan abrir contra las operaciones de Targa en Nuevo México, particularmente en la planta Red Hills."
+  ]
+}

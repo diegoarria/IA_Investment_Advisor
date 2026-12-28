@@ -1,0 +1,64 @@
+{
+  "ticker": "OVV",
+  "competitors": [
+    {
+      "segment": "Productores de la cuenca Pérmica",
+      "rivals": ["ExxonMobil", "Chevron", "Diamondback Energy", "EOG Resources"],
+      "note": "Ovintiv compite en la cuenca Pérmica con operadores de escala comparable o superior; a diferencia de especialistas puros de la cuenca como Diamondback, Ovintiv diversifica su producción entre el Pérmico y la formación Montney en Canadá.",
+      "source_name": "Comunicados corporativos y de industria sobre operadores de la cuenca Pérmica, 2026",
+      "confidence": "media"
+    },
+    {
+      "segment": "Productores de la formación Montney (Canadá)",
+      "rivals": ["ARC Resources", "Tourmaline Oil", "NuVista Energy (activo adquirido por Ovintiv en 2026)"],
+      "note": "Tras la adquisición de NuVista Energy (cerrada el 3 de febrero de 2026), Ovintiv fortaleció significativamente su posición en la formación Montney, donde compite con otros grandes productores canadienses de gas natural y líquidos.",
+      "source_name": "Ovintiv Inc., comunicado corporativo sobre la adquisición de NuVista Energy, febrero de 2026",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Transformación de portafolio completada en febrero de 2026: concentración en dos cuencas",
+        "finding": "Ovintiv completó formalmente el 23 de febrero de 2026 una transformación de portafolio de varios años, reduciendo su negocio a dos cuencas (Pérmico y Montney) mediante la venta de sus activos de Anadarko (3,000 millones de dólares) y la adquisición de NuVista Energy (2,700 millones de dólares), además de su salida previa de la cuenca de Uinta en 2025. La guía de producción total de 2026 resultante (620,000 a 645,000 BOE/d) es notablemente más baja que la proyección de 715,000 BOE/d anunciada en noviembre de 2025 cuando el acuerdo de NuVista todavía asumía la retención de Anadarko.",
+        "figure_note": "Producción total guiada de 620,000 a 645,000 BOE/d para 2026, frente a una proyección previa de 715,000 BOE/d que incluía Anadarko.",
+        "source_document_date": "2026-02-23",
+        "source_accessed_at": "2026-12-28",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Diamondback Energy (especialista puro de la cuenca Pérmica)",
+      "evidence": "A diferencia de Ovintiv, Diamondback concentra la totalidad de su producción en la cuenca Pérmica, mientras que Ovintiv diversifica entre el Pérmico y la formación Montney en Canadá tras completar su transformación de portafolio en febrero de 2026.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de costo por BOE producido o retorno sobre capital invertido entre Ovintiv y Diamondback en 2026.",
+      "source_name": "Comunicados corporativos de Ovintiv Inc. y Diamondback Energy, 2026",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Consolidación continua y simplificación de portafolio entre productores de E&P de petróleo y gas en Norteamérica: Ovintiv redujo su portafolio de tres cuencas (Pérmico, Anadarko, Montney) más una salida previa de Uinta, a dos cuencas concentradas (Pérmico, Montney), mediante una venta y una adquisición ejecutadas de forma casi simultánea en febrero de 2026.",
+      "what_it_means": "El sector continúa moviéndose hacia portafolios más concentrados en las cuencas de mayor calidad relativa, incluso cuando eso implica una reducción de la escala total de producción de la compañía, en lugar de mantener diversificación geográfica amplia por sí misma.",
+      "effect_on_company": "La guía de producción total de Ovintiv para 2026 (620,000 a 645,000 BOE/d) es notablemente más baja que la proyección previa de 715,000 BOE/d que incluía Anadarko, reflejando esta decisión deliberada de concentración de portafolio.",
+      "is_prediction": false,
+      "source_name": "Ovintiv Inc., comunicados corporativos sobre la transformación de portafolio, febrero de 2026",
+      "confidence": "alta"
+    },
+    {
+      "change": "Actividad continua de fusiones y adquisiciones de menor escala (\"ground game\" y adquisiciones bolt-on) entre productores de la formación Montney en Canadá, incluyendo el acuerdo pendiente de Ovintiv para adquirir Logan Energy Corp.",
+      "what_it_means": "Además de las grandes transacciones de transformación de portafolio, los productores de Montney continúan consolidando posiciones de acreaje adicional de menor escala para optimizar sus operaciones en la cuenca.",
+      "effect_on_company": "Ovintiv completó adquisiciones de acreaje adicional (\"ground game\") por 457 millones de dólares durante el tercer trimestre de 2026, además del acuerdo pendiente para adquirir Logan Energy Corp. por aproximadamente 890 millones de dólares.",
+      "is_prediction": false,
+      "source_name": "Ovintiv Inc., comunicado de resultados del tercer trimestre de 2026, 3 de noviembre de 2026",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "La confirmación del cierre efectivo de la adquisición pendiente de Logan Energy Corp. y su efecto en la posición de Ovintiv en la formación Montney.",
+    "La evolución comparativa del costo por BOE producido de Ovintiv en sus dos cuencas restantes (Pérmico y Montney) frente a especialistas puros de cada región.",
+    "Cualquier actualización sobre la guía de producción total de Ovintiv para 2026-2027 tras completar su transformación de portafolio.",
+    "La evolución de la deuda neta de Ovintiv (3,400 millones de dólares al 30 de septiembre de 2026) frente al ritmo de nuevas adquisiciones anunciadas por la compañía."
+  ]
+}

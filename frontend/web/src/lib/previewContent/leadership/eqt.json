@@ -1,0 +1,54 @@
+{
+  "ticker": "EQT",
+  "ceo": {
+    "name": "Toby Z. Rice",
+    "role_explanation": "Es el presidente y director ejecutivo (President and CEO) de EQT Corporation. Bajo su gestión, la compañía completó la adquisición de Equitrans Midstream (cerrada el 22 de julio de 2024) para integrarse verticalmente en el negocio midstream, y en octubre de 2026 anunció un acuerdo pendiente (no cerrado al momento de esta ficha) para adquirir Range Resources Corporation. Su permanencia en el cargo está confirmada de forma directa al menos hasta el anuncio del acuerdo con Range Resources en octubre de 2026; esta investigación no encontró ni descartó información sobre su situación en noviembre o diciembre de 2026, por lo que debe reconfirmarse su continuidad en el cargo antes de publicar esta ficha.",
+    "since": null,
+    "source_name": "Comunicados de prensa y presentaciones corporativas de EQT Corporation relacionados con la adquisición de Equitrans Midstream (julio de 2024) y el anuncio del acuerdo con Range Resources (26 de octubre de 2026)",
+    "confidence": "media"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (parcial, con base en el tercer trimestre de 2026 reportado)",
+    "source_name": "EQT Corporation, comunicado de resultados del tercer trimestre de 2026",
+    "note": "EQT reportó un volumen de ventas de aproximadamente 583 Bcfe en el tercer trimestre de 2026, cifra que incluye 21 Bcfe de reducciones voluntarias de producción (voluntary curtailments) decididas por la propia compañía pese a contar ya con infraestructura midstream integrada. Los ingresos del trimestre fueron de 1,770 millones de dólares y la utilidad por acción ajustada fue de 0.42 dólares. El flujo de caja libre atribuible reportado por la propia EQT fue de 283 millones de dólares, una caída frente a los 484 millones de dólares del mismo trimestre de 2025; esta ficha usa la cifra de la propia compañía y no la cifra alternativa de 435.9 millones de dólares que aparece en análisis de terceros (StockStory), que no pudo conciliarse de forma independiente en esta investigación. La deuda neta de EQT al cierre del tercer trimestre de 2026 fue de 5,470 millones de dólares, frente a un techo objetivo de largo plazo de 5,000 millones de dólares declarado por la propia compañía. No se verificó en esta investigación el desglose específico de gasto de capital, dividendos pagados o recompras de acciones del trimestre, por lo que no se reportan cifras para esos conceptos.",
+    "capex": null,
+    "long_term_debt": null,
+    "dividends_paid": null,
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Cierre de la adquisición de Equitrans Midstream en una transacción enteramente en acciones, el 22 de julio de 2024, integrando verticalmente a EQT con el principal operador de infraestructura midstream de la cuenca de Marcellus-Utica.",
+      "outcome": "EQT reporta que aproximadamente el 90% de su producción operada fluye hoy por infraestructura midstream de su propiedad, con un objetivo de sinergias anuales superior a 425 millones de dólares. No se verificó en esta investigación un desglose independiente y auditado del logro efectivo de ese objetivo de sinergias hasta la fecha.",
+      "uncertainty": "Las cifras de sinergias y de porcentaje de producción integrada son reportadas por la propia EQT, no por una fuente independiente auditada en esta investigación.",
+      "source_name": "EQT Corporation, comunicados corporativos sobre la integración con Equitrans Midstream, 2024-2026"
+    },
+    {
+      "decision": "Anuncio, el 26 de octubre de 2026, de un acuerdo PENDIENTE (no cerrado al momento de esta ficha) para adquirir Range Resources Corporation en una transacción enteramente en acciones, con los accionistas de EQT reteniendo aproximadamente 73% de la compañía combinada y los de Range Resources aproximadamente 27%.",
+      "outcome": "De cerrarse como fue anunciado (esperado en el primer trimestre de 2027), la compañía combinada se convertiría en el productor número uno de gas natural de la cuenca de Apalaches con más de 30 años de inventario de perforación según materiales promocionales de la propia EQT, y un valor empresarial combinado que EQT describe como \"de más de 50,000 millones de dólares\" en su propio material de marketing del acuerdo. Esta es una proyección condicional al cierre, no un hecho consumado.",
+      "uncertainty": "El acuerdo está sujeto a aprobaciones regulatorias y de accionistas de ambas compañías, con cierre esperado para el primer trimestre de 2027; el valor reportado de la transacción varía entre fuentes en un rango aproximado de 12,800 a 14,000 millones de dólares, y la cifra de valor empresarial combinado de \"más de 50,000 millones de dólares\" proviene del lenguaje promocional de la propia EQT, no de una fuente neutral independiente.",
+      "source_name": "EQT Corporation, comunicado de prensa del anuncio del acuerdo con Range Resources, 26 de octubre de 2026"
+    },
+    {
+      "decision": "Reducción voluntaria de producción (voluntary curtailment) de 21 Bcfe dentro del volumen total de ventas de aproximadamente 583 Bcfe reportado en el tercer trimestre de 2026, pese a contar ya con infraestructura midstream propia tras la integración con Equitrans.",
+      "outcome": "Esta decisión sugiere que, incluso con integración vertical, EQT continúa gestionando activamente su producción en función de las condiciones de precio del gas natural, en lugar de maximizar volumen de forma constante; el flujo de caja libre atribuible del trimestre (283 millones de dólares) cayó de forma significativa frente al mismo trimestre del año anterior (484 millones de dólares).",
+      "uncertainty": "No se verificó en esta investigación qué proporción de la caída de flujo de caja libre se explica específicamente por esta reducción voluntaria de producción frente a otros factores como el precio realizado del gas o el nivel de gasto de capital del trimestre.",
+      "source_name": "EQT Corporation, comunicado de resultados del tercer trimestre de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación (Summary Compensation Table) del CEO Toby Rice directamente desde el Form DEF 14A más reciente de EQT Corporation presentado ante la SEC. No se incluye ninguna cifra de compensación del CEO en esta ficha hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de EQT Corporation en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "Confirmar directamente si Toby Rice permanece como CEO de EQT Corporation en noviembre y diciembre de 2026, dado que esta investigación solo confirmó su continuidad en el cargo hasta el anuncio del acuerdo con Range Resources en octubre de 2026.",
+    "El avance de las aprobaciones regulatorias y de accionistas necesarias para cerrar la adquisición de Range Resources, con cierre esperado en el primer trimestre de 2027.",
+    "La confirmación independiente y auditada del logro efectivo del objetivo de sinergias de más de 425 millones de dólares anuales de la integración con Equitrans Midstream.",
+    "El desenlace de los procedimientos legales activos y no resueltos relacionados con regalías a propietarios de tierras (West Virginia, Ohio) y con las demandas de EQT y su afiliada contra reguladores estatales de West Virginia y Pennsylvania.",
+    "Confirmar directamente contra el Form DEF 14A definitivo de EQT Corporation la compensación exacta de Toby Rice como CEO y su estructura."
+  ]
+}

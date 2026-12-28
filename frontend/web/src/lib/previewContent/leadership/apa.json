@@ -1,0 +1,48 @@
+{
+  "ticker": "APA",
+  "ceo": {
+    "name": "John J. Christmann IV",
+    "role_explanation": "Es el presidente y director ejecutivo (President and CEO) de APA Corporation y de su subsidiaria operativa Apache Corporation. Su continuidad en el cargo está confirmada directamente a través de un Form 8-K presentado ante la SEC el 5 de agosto de 2026, en el que se le cita discutiendo los resultados del segundo trimestre y la entonces pendiente adquisición de Savant en Alaska, y a través del reporte de sostenibilidad de la compañía de julio de 2026, que lleva su carta como director ejecutivo. Esta investigación no encontró reportes de un cambio de liderazgo o anuncio de sucesión hasta la fecha de la búsqueda.",
+    "since": null,
+    "source_name": "APA Corporation, Form 8-K presentado ante la SEC el 5 de agosto de 2026; reporte de sostenibilidad de APA Corporation, julio de 2026",
+    "confidence": "media"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (parcial, con base en el tercer trimestre de 2026 reportado en noviembre de 2026)",
+    "source_name": "APA Corporation, comunicado de resultados del tercer trimestre de 2026",
+    "note": "APA reportó flujo de caja libre de 699 millones de dólares en el tercer trimestre de 2026 (frente a 339 millones de dólares en el mismo trimestre de 2025), acumulando aproximadamente 1,910 millones de dólares en los primeros nueve meses de 2026. La compañía elevó su guía de flujo de caja libre de todo el año 2026 a aproximadamente 2,900 millones de dólares, un incremento de 600 millones de dólares frente a su actualización de agosto de 2026, con un objetivo de devolver al menos 60% de ese flujo de caja libre a los accionistas. En el tercer trimestre de 2026, APA pagó 451 millones de dólares de deuda y devolvió 537 millones de dólares a los accionistas, incluyendo 450 millones de dólares en recompras de acciones. El gasto de capital upstream del tercer trimestre de 2026 fue de 466 millones de dólares, frente a 542 millones de dólares en el mismo trimestre de 2025. El presupuesto de capital upstream de 2026 fue de aproximadamente 2,100 millones de dólares, aproximadamente 10% por debajo de 2025; el presupuesto preliminar de capital de 2027 es de aproximadamente 2,500 millones de dólares, con exploración y el proyecto GranMorgu representando aproximadamente 60% del incremento interanual. No se verificó en esta investigación la cifra exacta de deuda neta o deuda de largo plazo de APA al cierre del tercer trimestre de 2026.",
+    "capex": "466 millones de dólares de gasto de capital upstream en el tercer trimestre de 2026, frente a 542 millones de dólares en el mismo trimestre de 2025; presupuesto de capital upstream de aproximadamente 2,100 millones de dólares para todo 2026",
+    "long_term_debt": null,
+    "dividends_paid": null,
+    "buybacks": "450 millones de dólares en recompras de acciones durante el tercer trimestre de 2026, parte de 537 millones de dólares devueltos en total a los accionistas ese trimestre"
+  },
+  "decisions": [
+    {
+      "decision": "Elevación de la guía de flujo de caja libre de todo el año 2026 a aproximadamente 2,900 millones de dólares, un incremento de 600 millones de dólares frente a la actualización de agosto de 2026, tras resultados del tercer trimestre que superaron expectativas de mercado.",
+      "outcome": "La compañía reiteró su objetivo de devolver al menos 60% del flujo de caja libre a los accionistas en 2026, y en el propio tercer trimestre devolvió 537 millones de dólares a los accionistas (incluyendo 450 millones de dólares en recompras) mientras pagaba 451 millones de dólares de deuda.",
+      "uncertainty": "No se verificó en esta investigación el desglose exacto de cuánto del incremento de guía se explica por mejores precios de materias primas frente a mayor producción o menor gasto de capital; tampoco se confirmó una cifra actualizada de deuda neta tras estos pagos de deuda del tercer trimestre.",
+      "source_name": "APA Corporation, comunicado de resultados del tercer trimestre de 2026; cobertura de resultados de 247WallSt y Zacks, noviembre de 2026"
+    },
+    {
+      "decision": "Continuación de la inversión en el proyecto GranMorgu en Surinam (presupuesto de aproximadamente 230 millones de dólares en 2026) y planificación de un presupuesto de capital de aproximadamente 2,500 millones de dólares para 2027, con exploración y GranMorgu representando aproximadamente 60% del incremento interanual, incluyendo dos pozos exploratorios adicionales planeados en el área de GranMorgu para 2027.",
+      "outcome": "La compañía reporta que GranMorgu continúa avanzando hacia primer petróleo a mediados de 2028, actualmente dentro de presupuesto y calendario según sus propias declaraciones, con expectativa de un salto relevante en el flujo de caja libre de la compañía a partir de 2028.",
+      "uncertainty": "Esta investigación no verificó de forma independiente que el proyecto esté efectivamente dentro de presupuesto y calendario, más allá de las propias declaraciones de la compañía; proyectos offshore de esta escala y complejidad enfrentan históricamente riesgo de retrasos y sobrecostos en la industria.",
+      "source_name": "APA Corporation, comunicado de resultados del tercer trimestre de 2026 y comunicados sobre el presupuesto de capital preliminar de 2027"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación (Summary Compensation Table) del CEO John Christmann directamente desde el Form DEF 14A más reciente de APA Corporation presentado ante la SEC. No se incluye ninguna cifra de compensación del CEO en esta ficha hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de APA Corporation en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "Confirmar directamente contra una fuente de noviembre o diciembre de 2026 que John Christmann permanece como CEO de APA Corporation, dado que la fuente más reciente confirmada en esta investigación es un Form 8-K de agosto de 2026.",
+    "El avance del proyecto GranMorgu en Surinam hacia su primer petróleo esperado a mediados de 2028, y si la compañía mantiene su afirmación de estar dentro de presupuesto y calendario en comunicados trimestrales futuros.",
+    "Confirmar la cifra actualizada de deuda neta y deuda de largo plazo de APA al cierre del tercer trimestre de 2026, no verificada directamente en esta investigación.",
+    "Los resultados de los pozos exploratorios adicionales planeados en el área de GranMorgu para 2027 y cualquier actualización sobre la actividad de perforación en el Bloque 58 de Surinam en el cuarto trimestre de 2026.",
+    "Confirmar directamente contra el Form DEF 14A definitivo de APA Corporation la compensación exacta de John Christmann como CEO y su estructura."
+  ]
+}

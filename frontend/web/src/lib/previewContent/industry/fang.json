@@ -1,0 +1,57 @@
+{
+  "ticker": "FANG",
+  "competitors": [
+    {
+      "segment": "Productores de la cuenca Pérmica",
+      "rivals": ["ExxonMobil", "Chevron", "EOG Resources", "Permian Resources", "Devon Energy (post-fusión con Coterra)"],
+      "note": "Diamondback compite con supermajors y otros grandes productores multi-cuenca o especializados en la cuenca Pérmica; a diferencia de competidores como EOG o Devon, que diversifican su producción entre múltiples cuencas y commodities, Diamondback concentra casi la totalidad de su producción en el Pérmico.",
+      "source_name": "Análisis de terceros sobre el perfil de activos de Diamondback Energy y sus competidores en la cuenca Pérmica, 2026",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Fuerte crecimiento de ingresos y utilidad en el tercer trimestre de 2026",
+        "finding": "Diamondback reportó ingresos de aproximadamente 5,430 millones de dólares en el tercer trimestre de 2026 (+38% interanual), utilidad por acción ajustada de 5.86 dólares (superando el consenso de analistas) y producción de petróleo de aproximadamente 525,000 barriles por día, con guía para el cuarto trimestre de 2026 de 518,000 a 528,000 barriles por día.",
+        "figure_note": "Ingresos de 5,430 millones de dólares (+38% interanual); utilidad por acción ajustada de 5.86 dólares; producción de petróleo de aproximadamente 525,000 BOPD.",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "EOG Resources (productor multi-cuenca)",
+      "evidence": "A diferencia de Diamondback, EOG diversifica su producción entre la cuenca del Delaware (Pérmico), Utica y Eagle Ford, lo que en teoría le otorga mayor amortiguación frente a dinámicas específicas de una sola cuenca, como el exceso de gas asociado que actualmente deprime los precios regionales en el Pérmico.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de costo por BOE producido o retorno sobre capital invertido entre Diamondback y EOG en 2026.",
+      "source_name": "Comunicados corporativos de Diamondback Energy y EOG Resources, 2026",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Exceso de gas natural asociado en la cuenca Pérmica, que ha deprimido los precios regionales de gas (Waha Hub) por debajo del precio de referencia nacional Henry Hub, obligando a los productores concentrados en la región, como Diamondback, a depender de acuerdos de transporte firme hacia la Costa del Golfo.",
+      "what_it_means": "Los productores con portafolios concentrados exclusivamente en el Pérmico enfrentan un riesgo de precio regional de gas que los productores multi-cuenca pueden diversificar parcialmente mediante exposición a otras regiones con dinámicas de precio distintas.",
+      "effect_on_company": "La propia gerencia de Diamondback ha señalado que los retornos de su producción de gas no mejorarán de forma significativa hasta el periodo \"2027 en adelante\", cuando se espera mejor infraestructura de transporte y precios más favorables.",
+      "is_prediction": true,
+      "source_name": "Diamondback Energy, Inc., comunicados corporativos y llamada de resultados del cuarto trimestre de 2025",
+      "confidence": "media"
+    },
+    {
+      "change": "Consolidación continua de la cuenca Pérmica mediante fusiones de gran escala: la fusión de Diamondback con Endeavor Energy Resources (cerrada en septiembre de 2024) es un ejemplo de esta tendencia, que ha reducido el número de operadores independientes de tamaño mediano en la región.",
+      "what_it_means": "El sector continúa moviéndose hacia menos operadores de mayor escala en la cuenca Pérmica, lo que puede dar a los productores resultantes mayor poder de negociación sobre infraestructura de transporte y servicios petroleros, pero también concentra riesgo de ejecución de integración.",
+      "effect_on_company": "Diamondback, según análisis de terceros, reorientó su estrategia hacia priorizar el flujo de caja libre y la reducción de deuda tras la fusión con Endeavor, incluyendo la venta de su negocio de sistemas de disposición ambiental en 2025.",
+      "is_prediction": false,
+      "source_name": "Análisis de terceros sobre la estrategia de portafolio de Diamondback Energy tras la fusión con Endeavor (ROIC.ai, 2026)",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "La evolución de los precios regionales de gas natural de la cuenca Pérmica (Waha Hub) y la disponibilidad de capacidad de transporte firme hacia la Costa del Golfo para Diamondback.",
+    "La publicación del plan formal de capital de 2027 de Diamondback, no publicado hasta febrero de 2027 según la propia gerencia.",
+    "La estructura y evolución de la relación entre Diamondback Energy y Viper Energy (VNOM), no verificada en esta investigación.",
+    "Cualquier señal adicional de consolidación entre operadores de la cuenca Pérmica que pueda afectar la posición competitiva relativa de Diamondback."
+  ]
+}

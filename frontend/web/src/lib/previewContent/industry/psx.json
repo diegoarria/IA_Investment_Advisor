@@ -1,0 +1,65 @@
+{
+  "ticker": "PSX",
+  "competitors": [
+    {
+      "segment": "Grandes refinadoras estadounidenses",
+      "rivals": ["Marathon Petroleum", "Valero Energy", "ExxonMobil (refinación)", "Chevron (refinación)"],
+      "note": "Phillips 66 compite con otras grandes refinadoras independientes y con los segmentos de refinación de las supermajors; la utilización de refinación de 98% reportada en el tercer trimestre de 2026 sugiere un desempeño operativo sólido frente a la industria, aunque no se verificó en esta investigación una comparación directa de utilización frente a competidores específicos.",
+      "source_name": "Phillips 66, comunicado de resultados del tercer trimestre de 2026",
+      "confidence": "media"
+    },
+    {
+      "segment": "Operadores midstream y de NGL",
+      "rivals": ["Enterprise Products Partners", "Energy Transfer", "Targa Resources"],
+      "note": "El segmento midstream de Phillips 66, que incluye recolección, procesamiento, fraccionamiento y exportación de NGL, compite con grandes operadores midstream independientes; el accionista activista Elliott Investment Management ha argumentado que este negocio midstream podría valer más de 60,000 millones de dólares si se separara de Phillips 66 y se valorara de forma comparable a estos pares midstream puros.",
+      "source_name": "Cobertura de Reuters sobre la propuesta de Elliott Investment Management (fecha no confirmada en esta investigación)",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Fuerte recuperación de utilidad entre el segundo y el tercer trimestre de 2026",
+        "finding": "La utilidad de Phillips 66 subió de 3,800 millones de dólares en el segundo trimestre de 2026 a 5,600 millones de dólares en el tercer trimestre de 2026, impulsada por una utilización de refinación de 98% y un volumen récord de insumo procesado de 848,000 barriles diarios en el Corredor Central, además de utilidad ajustada de midstream de 977 millones de dólares en el trimestre.",
+        "figure_note": "Utilidad de 5,600 millones de dólares en el 3T2026 frente a 3,800 millones de dólares en el 2T2026; utilización de refinación de 98%; volumen récord de insumo procesado de 848,000 BPD en el Corredor Central.",
+        "source_name": "Phillips 66, comunicado de resultados del tercer trimestre de 2026",
+        "source_document_date": "2026-10-28",
+        "source_accessed_at": "2026-12-28",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Elliott Investment Management (accionista activista, no competidor directo)",
+      "evidence": "Elliott construyó una participación de aproximadamente 2,500 millones de dólares en Phillips 66 (fecha no confirmada en esta investigación) y propuso una separación corporativa (venta o escisión del negocio midstream, venta de la participación en CPChem, venta de las operaciones minoristas JET), estimando que el negocio midstream podría valer más de 60,000 millones de dólares de forma independiente.",
+      "caveat": "Esta investigación no confirmó el estado actual de esta campaña para 2026 -si sigue activa, fue resuelta mediante acuerdo, o condujo a cambios en la junta directiva-; se incluye aquí como contexto relevante sobre la estructura corporativa de la compañía, no como una competencia de mercado tradicional.",
+      "source_name": "Reuters (vía Yahoo Finance), cobertura sobre la campaña de Elliott Investment Management en Phillips 66, fecha no confirmada",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Presión de accionistas activistas sobre grandes compañías integradas de energía para simplificar su estructura corporativa separando negocios de distinta naturaleza (refinación cíclica frente a midstream de flujo de caja más estable), ejemplificada por la campaña de Elliott Investment Management en Phillips 66.",
+      "what_it_means": "El mercado de capitales continúa cuestionando si la integración vertical entre refinación, midstream y químicos crea o destruye valor para los accionistas frente a una estructura de negocios separados, cada uno valorado por el mercado según su propio perfil de riesgo y flujo de caja.",
+      "effect_on_company": "Phillips 66 ha continuado invirtiendo en infraestructura midstream (planta de gas Zeus, fraccionador de NGL en Corpus Christi) y petroquímica (CPChem) en lugar de proceder con una separación corporativa, aunque esta investigación no confirmó el estado actual de la relación de la compañía con Elliott Investment Management para 2026.",
+      "is_prediction": true,
+      "source_name": "Reuters (vía Yahoo Finance), cobertura sobre la propuesta de Elliott Investment Management; Phillips 66, comunicados corporativos sobre inversiones de capital en midstream, 2026",
+      "confidence": "baja"
+    },
+    {
+      "change": "Expansión de capacidad de procesamiento de NGL y exportación de LPG en la industria petroquímica y midstream de Estados Unidos, reflejada en los volúmenes récord reportados por Phillips 66 en el segundo trimestre de 2026 y en nuevos proyectos de infraestructura (planta de gas Zeus, fraccionador Coastal Bend).",
+      "what_it_means": "El crecimiento de la producción de gas natural asociado en cuencas como el Pérmico continúa impulsando inversión en infraestructura de procesamiento y exportación de NGL en la Costa del Golfo de Estados Unidos.",
+      "effect_on_company": "Phillips 66 reportó volúmenes récord de fraccionamiento de NGL y exportación de LPG en el segundo trimestre de 2026, con utilidad ajustada de midstream de 977 millones de dólares en el tercer trimestre.",
+      "is_prediction": false,
+      "source_name": "Phillips 66, comunicado de resultados del segundo trimestre de 2026",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El estado actual de la campaña activista de Elliott Investment Management en Phillips 66 para 2026, no confirmado en esta investigación.",
+    "El avance de los proyectos de infraestructura midstream (planta de gas Zeus, fraccionador Coastal Bend) y petroquímica (Golden Triangle, Ras Laffan) hacia su operación plena esperada en 2027.",
+    "La evolución de los márgenes de refinación (crack spreads) en la industria frente a la utilización de refinación de 98% reportada por Phillips 66 en el tercer trimestre de 2026.",
+    "Cualquier comparación de valoración de mercado entre el negocio midstream de Phillips 66 y pares midstream independientes como Enterprise Products Partners o Targa Resources."
+  ]
+}

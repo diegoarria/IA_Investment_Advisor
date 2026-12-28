@@ -1,0 +1,78 @@
+{
+  "ticker": "APA",
+  "competitors": [
+    {
+      "segment": "Productores de la cuenca Pérmica",
+      "rivals": ["ExxonMobil", "Chevron", "Diamondback Energy", "Permian Resources"],
+      "note": "La cuenca Pérmica, el activo central de APA en Estados Unidos, es intensamente competida por operadores de escala comparable o superior, incluyendo supermajors (ExxonMobil, Chevron) y especialistas puros de la cuenca (Diamondback, Permian Resources). No se verificó en esta investigación una comparación directa de costo por BOE producido entre APA y estos competidores.",
+      "source_name": "Comunicados corporativos y de industria sobre operadores de la cuenca Pérmica, 2026",
+      "confidence": "media"
+    },
+    {
+      "segment": "Operadores internacionales en Egipto",
+      "rivals": ["Operadores internacionales en el Desierto Occidental egipcio"],
+      "note": "APA mantiene operaciones de larga data en el Desierto Occidental de Egipto, compitiendo y colaborando con otros operadores internacionales presentes en el país; la producción se vende a través de la petrolera estatal EGPC, lo que introduce una dinámica de contraparte distinta a la competencia directa de mercado.",
+      "source_name": "policyrisk.com, resumen de presentaciones de APA Corporation ante la SEC sobre exposición a Egipto",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Desarrollo offshore en Surinam/Guyana",
+      "rivals": ["TotalEnergies", "ExxonMobil (en Guyana)", "Staatsolie"],
+      "note": "APA participa en el proyecto GranMorgu en el Bloque 58 de Surinam junto a TotalEnergies (operador, 40%) y la petrolera estatal Staatsolie (20%); esta cuenca offshore emergente también atrae a otros grandes operadores internacionales activos en la vecina Guyana (como ExxonMobil), aunque esos proyectos no se traslapan directamente con las concesiones de APA.",
+      "source_name": "APA Corporation y TotalEnergies, comunicados corporativos sobre el proyecto GranMorgu, 2026",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de flujo de caja libre y producción estadounidense en el tercer trimestre de 2026",
+        "finding": "APA reportó flujo de caja libre de 699 millones de dólares en el tercer trimestre de 2026, frente a 339 millones de dólares en el mismo trimestre de 2025, con producción estadounidense subiendo 4.7% interanual a 294,268 BOE/d y producción total reportada de aproximadamente 450,000 BOE/d. La compañía elevó su guía de flujo de caja libre de todo el año 2026 a aproximadamente 2,900 millones de dólares.",
+        "figure_note": "Flujo de caja libre de 699 millones de dólares (3T2026) frente a 339 millones de dólares (3T2025); producción estadounidense de 294,268 BOE/d (+4.7% interanual); guía de flujo de caja libre de todo 2026 elevada a aproximadamente 2,900 millones de dólares.",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Diamondback Energy / Permian Resources (especialistas puros de la cuenca Pérmica)",
+      "evidence": "A diferencia de APA, estos operadores concentran la totalidad de su producción en la cuenca Pérmica, lo que en teoría podría otorgarles mayor enfoque operativo y de capital en una sola región, frente al portafolio geográficamente diversificado de APA (Estados Unidos, Egipto, Surinam).",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de costo por BOE producido o retorno sobre capital invertido entre APA y estos especialistas puros de la cuenca Pérmica en 2026.",
+      "source_name": "Comunicados corporativos y de industria sobre operadores de la cuenca Pérmica, 2026",
+      "confidence": "baja"
+    },
+    {
+      "rival": "TotalEnergies (socio operador en GranMorgu)",
+      "evidence": "TotalEnergies opera el proyecto GranMorgu en el Bloque 58 de Surinam con 40% de participación, igual a la de APA, lo que convierte a TotalEnergies en socio y en la práctica en el actor con mayor control operativo sobre el ritmo y la ejecución del proyecto que más se espera que aumente el flujo de caja libre de APA fuera de Estados Unidos a partir de 2028.",
+      "caveat": "Esta relación es de asociación (joint venture), no de competencia directa; se incluye aquí porque el control operativo de TotalEnergies sobre GranMorgu implica que la ejecución del proyecto depende en parte de decisiones fuera del control directo de APA.",
+      "source_name": "APA Corporation y TotalEnergies, comunicados corporativos sobre el proyecto GranMorgu, 2026",
+      "confidence": "alta"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Continuo reenfoque de APA en Egipto hacia producción de gas natural y salida de concesiones no núcleo, con producción bruta de gas subiendo a 539 millones de pies cúbicos por día en el segundo trimestre de 2026 bajo un acuerdo de precios revisado para cerca de la mitad de ese gas.",
+      "what_it_means": "El sector de E&P en mercados maduros como Egipto está moviéndose hacia la optimización de portafolio -concentrándose en los activos de mayor retorno y saliendo de concesiones marginales- en lugar de expansión generalizada, una tendencia que refleja disciplina de capital más amplia en la industria de petróleo y gas tras años de volatilidad de precios.",
+      "effect_on_company": "Se espera que la producción de petróleo de Egipto para APA disminuya ligeramente a medida que aumenta la perforación orientada a gas bajo el acuerdo de precios revisado, lo que podría mejorar la rentabilidad relativa de la operación egipcia incluso con menor volumen de petróleo.",
+      "is_prediction": true,
+      "source_name": "APA Corporation, comunicados corporativos sobre operaciones en Egipto, 2026",
+      "confidence": "media"
+    },
+    {
+      "change": "Avance de la cuenca offshore de Surinam/Guyana como una nueva región relevante de producción de petróleo a nivel mundial, con el proyecto GranMorgu de APA/TotalEnergies/Staatsolie apuntando a primer petróleo a mediados de 2028 y planes de un segundo FPSO (unidad flotante de producción, almacenamiento y descarga) insinuados por la compañía.",
+      "what_it_means": "Surinam se perfila como una cuenca de crecimiento de producción offshore comparable, en escala regional, al desarrollo que ya vive la vecina Guyana, atrayendo capital de grandes operadores internacionales hacia nueva infraestructura de producción en la región.",
+      "effect_on_company": "APA espera que GranMorgu genere un salto relevante en su flujo de caja libre a partir de 2028, además de planear dos pozos exploratorios adicionales en el área de GranMorgu para 2027 que podrían sustentar una segunda fase de desarrollo o extender la meseta de producción.",
+      "is_prediction": true,
+      "source_name": "APA Corporation, comunicados corporativos sobre Surinam y el proyecto GranMorgu, 2026; Upstream Online, cobertura sobre planes de un segundo FPSO en Surinam",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El avance del proyecto GranMorgu hacia su primer petróleo esperado a mediados de 2028 y cualquier señal de retraso o sobrecosto frente a la afirmación actual de la compañía de estar dentro de presupuesto y calendario.",
+    "Los resultados de los pozos exploratorios adicionales planeados en el Bloque 58 de Surinam para 2027 y cualquier actividad de perforación exploratoria en el cuarto trimestre de 2026.",
+    "La evolución de la producción de gas egipcia bajo el acuerdo de precios revisado y cualquier cambio en los términos de pago con la petrolera estatal EGPC.",
+    "La evolución del precio del petróleo WTI y del gas natural Henry Hub frente a la guía de flujo de caja libre de APA de aproximadamente 2,900 millones de dólares para todo 2026."
+  ]
+}

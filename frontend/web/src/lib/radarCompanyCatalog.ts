@@ -123,6 +123,14 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   // had an editorial Fase 13 "APPROVED WITH DISCLOSURE" verdict that
   // never produced real persisted content (same SYK/IDXX pattern).
   // None of these 7 are in radarConfirmedPublishedTickers.ts yet.
+  // Nuvos Radar 200 -> 300 expansion, Lote 7 Energía, 2026-12-28 (11
+  // tickers: APA, DVN, EOG, EQT, FANG, HAL, OVV, PSX, PR, TRGP, VLO).
+  // officialName taken directly from backend's own UNIVERSE
+  // (screener.py) for all 11 — no SEC EDGAR fallback needed. None have
+  // a confirmed alias in company_names.py, so all get an empty aliases
+  // array per the same "no inventar alias" policy as the rest of this
+  // catalog.
+  "APA": { officialName: "APA Corporation", aliases: [] },
   "APD": { officialName: "Air Products", aliases: [] },
   "APO": { officialName: "Apollo Global Management", aliases: [] },
   "APP": { officialName: "AppLovin", aliases: [] },
@@ -234,17 +242,21 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "DUK": { officialName: "Duke Energy", aliases: [] },
   "DUOL": { officialName: "Duolingo", aliases: [] },
   "DVA": { officialName: "DaVita", aliases: [] },
+  "DVN": { officialName: "Devon Energy", aliases: [] },
   "DXCM": { officialName: "Dexcom", aliases: [] },
   "EBAY": { officialName: "eBay Inc.", aliases: [] },
   "EL": { officialName: "The Estée Lauder Companies Inc.", aliases: [] },
   "ELF": { officialName: "e.l.f. Beauty, Inc.", aliases: [] },
   "ELV": { officialName: "Elevance Health", aliases: [] },
   "ENB": { officialName: "Enbridge Inc.", aliases: [] },
+  "EOG": { officialName: "EOG Resources", aliases: [] },
   "EQIX": { officialName: "Equinix", aliases: [] },
+  "EQT": { officialName: "EQT Corporation", aliases: [] },
   "ETN": { officialName: "Eaton Corporation", aliases: [] },
   "EVR": { officialName: "Evercore Inc", aliases: [] },
   "EW": { officialName: "Edwards Lifesciences", aliases: [] },
   "EXPE": { officialName: "Expedia Group, Inc.", aliases: [] },
+  "FANG": { officialName: "Diamondback Energy", aliases: [] },
   "FCX": { officialName: "Freeport-McMoRan", aliases: [] },
   "FDS": { officialName: "FactSet", aliases: [] },
   "FFIV": { officialName: "F5, Inc.", aliases: [] },
@@ -284,6 +296,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "GOOG": { officialName: "Alphabet Inc. (Class C)", aliases: ["Alphabet", "Google"] },
   "GRMN": { officialName: "Garmin", aliases: [] },
   "GS": { officialName: "Goldman Sachs", aliases: [] },
+  "HAL": { officialName: "Halliburton", aliases: [] },
   "HCA": { officialName: "HCA Healthcare", aliases: [] },
   "HD": { officialName: "Home Depot (The)", aliases: ["Home Depot"] },
   "HEI": { officialName: "HEICO Corporation", aliases: [] },
@@ -367,6 +380,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "ORCL": { officialName: "Oracle Corporation", aliases: ["Oracle"] },
   "ORLY": { officialName: "O'Reilly Automotive, Inc.", aliases: [] },
   "OTIS": { officialName: "Otis Worldwide", aliases: [] },
+  "OVV": { officialName: "Ovintiv Inc", aliases: [] },
   "OXY": { officialName: "Occidental Petroleum", aliases: [] },
   "PANW": { officialName: "Palo Alto Networks", aliases: ["Palo Alto"] },
   "PCG": { officialName: "PG&E Corporation", aliases: [] },
@@ -382,6 +396,8 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "PODD": { officialName: "Insulet Corporation", aliases: [] },
   "POST": { officialName: "Post Holdings, Inc.", aliases: [] },
   "PPG": { officialName: "PPG Industries, Inc.", aliases: [] },
+  "PR": { officialName: "Permian Resources Corp", aliases: [] },
+  "PSX": { officialName: "Phillips 66", aliases: [] },
   "PTC": { officialName: "PTC Inc.", aliases: [] },
   "PWR": { officialName: "Quanta Services", aliases: [] },
   "QCOM": { officialName: "Qualcomm", aliases: [] },
@@ -425,6 +441,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "TMO": { officialName: "Thermo Fisher Scientific", aliases: [] },
   "TMUS": { officialName: "T-Mobile US", aliases: [] },
   "TPR": { officialName: "Tapestry, Inc.", aliases: [] },
+  "TRGP": { officialName: "Targa Resources", aliases: [] },
   "TROW": { officialName: "T. Rowe Price", aliases: [] },
   "TSLA": { officialName: "Tesla, Inc.", aliases: ["Tesla"] },
   "TSM": { officialName: "TSMC", aliases: [] },
@@ -441,6 +458,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "V": { officialName: "Visa Inc.", aliases: ["Visa"] },
   "VALE": { officialName: "Vale S.A.", aliases: [] },
   "VEEV": { officialName: "Veeva Systems", aliases: [] },
+  "VLO": { officialName: "Valero Energy", aliases: [] },
   "VRTX": { officialName: "Vertex Pharmaceuticals", aliases: [] },
   "VST": { officialName: "Vistra Corp.", aliases: [] },
   "VZ": { officialName: "Verizon", aliases: [] },

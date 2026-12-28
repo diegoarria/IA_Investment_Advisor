@@ -1,0 +1,64 @@
+{
+  "ticker": "HAL",
+  "competitors": [
+    {
+      "segment": "Grandes empresas de servicios petroleros globales",
+      "rivals": ["SLB (Schlumberger)", "Baker Hughes", "Weatherford International"],
+      "note": "Halliburton compite con SLB y Baker Hughes como una de las tres grandes empresas de servicios petroleros de escala global, cubriendo el ciclo completo del yacimiento en más de 70 países; Weatherford International y otros operadores más pequeños compiten en segmentos específicos.",
+      "source_name": "Comunicados corporativos y de industria sobre empresas de servicios petroleros globales, 2026",
+      "confidence": "media"
+    },
+    {
+      "segment": "Fracturación hidráulica y servicios de pressure pumping en Norteamérica",
+      "rivals": ["ProPetro Holding", "Liberty Energy", "NexTier (fusionada con Patterson-UTI)"],
+      "note": "En el mercado norteamericano de fracturación hidráulica en tierra, Halliburton compite con proveedores especializados de pressure pumping cuyo volumen de actividad depende directamente del conteo de plataformas de perforación en Estados Unidos, actualmente débil.",
+      "source_name": "Comunicados corporativos y de industria sobre el mercado de fracturación hidráulica en Norteamérica, 2026",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Ingresos estables con fortaleza internacional y debilidad norteamericana en el tercer trimestre de 2026",
+        "finding": "Halliburton reportó ingresos totales de 5,700 millones de dólares en el tercer trimestre de 2026, sin cambios frente al segundo trimestre, con ingresos internacionales de aproximadamente 3,500 millones de dólares (+3% secuencial, impulsados por Medio Oriente/Asia, +8% secuencial a 1,400 millones de dólares) compensando una caída de 5% secuencial en los ingresos de Norteamérica (a aproximadamente 2,200 millones de dólares) por menor actividad de fracturación hidráulica en tierra en Estados Unidos.",
+        "figure_note": "Ingresos totales de 5,700 millones de dólares (sin cambios secuencial); internacional +3% secuencial a 3,500 millones de dólares; Norteamérica -5% secuencial a 2,200 millones de dólares.",
+        "source_document_date": "2026-10-20",
+        "source_accessed_at": "2026-12-28",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "SLB (Schlumberger)",
+      "evidence": "SLB es, junto con Halliburton y Baker Hughes, una de las tres grandes empresas de servicios petroleros de escala global; ambas compañías compiten por contratos internacionales de gran escala, como el reciente contrato plurianual de Halliburton con Aramco en Arabia Saudita.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de participación de mercado o ingresos internacionales entre Halliburton y SLB para 2026.",
+      "source_name": "Comunicados corporativos y de industria sobre empresas de servicios petroleros globales, 2026",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Debilidad persistente del mercado norteamericano de fracturación hidráulica en tierra, que ha llevado a Halliburton y a sus competidores de pressure pumping a planificar sus proyecciones de 2027 bajo el supuesto de que este mercado permanecerá plano, sin recuperación.",
+      "what_it_means": "El sector de servicios petroleros en Norteamérica continúa dependiendo de la disciplina de capital de los productores de petróleo y gas de esquisto, que han priorizado flujo de caja libre y devoluciones a accionistas sobre crecimiento agresivo de producción, limitando la demanda de servicios de fracturación hidráulica.",
+      "effect_on_company": "Los ingresos de Norteamérica de Halliburton cayeron 5% secuencial en el tercer trimestre de 2026; la gerencia proyecta crecimiento de ingresos de un dígito medio para 2027 apoyándose principalmente en el crecimiento internacional, no en una recuperación norteamericana.",
+      "is_prediction": false,
+      "source_name": "Halliburton Company, comunicado de resultados del tercer trimestre de 2026; World Oil, cobertura sobre la proyección de 2027, 20 de octubre de 2026",
+      "confidence": "alta"
+    },
+    {
+      "change": "Crecimiento continuo de la actividad internacional de servicios petroleros, particularmente en Medio Oriente (Arabia Saudita, Kuwait), impulsado por grandes contratos plurianuales de compañías petroleras nacionales como Aramco.",
+      "what_it_means": "Las grandes compañías petroleras nacionales de Medio Oriente continúan invirtiendo en expansión de capacidad de producción, lo que sostiene la demanda de servicios integrados de estimulación, terminación y perforación de proveedores globales de escala como Halliburton.",
+      "effect_on_company": "Los ingresos de Halliburton en Medio Oriente/Asia subieron 8% secuencial a 1,400 millones de dólares en el tercer trimestre de 2026, impulsados por un nuevo contrato plurianual con Aramco para trabajos integrados de estimulación y terminación en Arabia Saudita.",
+      "is_prediction": false,
+      "source_name": "Halliburton Company, comunicado de resultados del tercer trimestre de 2026",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "La evolución del conteo de plataformas de perforación y la actividad de fracturación hidráulica en Estados Unidos frente a la proyección de la gerencia de un mercado norteamericano plano para 2027.",
+    "El avance de grandes contratos internacionales plurianuales de Halliburton, incluyendo el contrato con Aramco en Arabia Saudita, y cualquier contrato adicional de escala similar en otras regiones.",
+    "La ejecución de la transición de liderazgo planificada de Halliburton (Shannon Slocum sucediendo a Jeff Miller como CEO el 10 de febrero de 2027) y cualquier efecto en la continuidad estratégica de la compañía.",
+    "La evolución comparativa de los ingresos internacionales de Halliburton frente a SLB y Baker Hughes en los próximos trimestres."
+  ]
+}

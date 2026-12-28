@@ -1,0 +1,79 @@
+{
+  "ticker": "EQT",
+  "competitors": [
+    {
+      "segment": "Productores de gas natural de Apalaches / nacionales",
+      "rivals": ["Expand Energy", "Range Resources", "Antero Resources", "CNX Resources"],
+      "note": "EQT es comúnmente descrita como una de las mayores productoras de gas natural de Estados Unidos, pero el primer lugar incontestable es disputado: Expand Energy (resultado de la fusión Chesapeake-Southwestern) puede superar a EQT en algunas métricas de producción según la fuente usada. Range Resources es, al momento de esta ficha, objeto de un acuerdo de adquisición PENDIENTE y no cerrado por parte de EQT (anunciado el 26 de octubre de 2026), por lo que su relación con EQT está transicionando de competidor a objetivo de fusión, no resuelto aún.",
+      "source_name": "Comunicados corporativos y de industria sobre EQT y sus pares de Apalaches, 2026",
+      "confidence": "media"
+    },
+    {
+      "segment": "Infraestructura midstream de la cuenca de Apalaches",
+      "rivals": ["Operadores midstream independientes de la región"],
+      "note": "Tras la adquisición de Equitrans Midstream (cerrada el 22 de julio de 2024), EQT pasó de ser cliente de infraestructura midstream de terceros a poseer directamente la mayoría de su propia infraestructura de recolección y transmisión, reduciendo su dependencia de operadores midstream independientes para la salida de su producción.",
+      "source_name": "EQT Corporation, comunicados corporativos sobre la integración con Equitrans Midstream",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Caída del flujo de caja libre atribuible pese a ingresos estables en el tercer trimestre de 2026",
+        "finding": "EQT reportó flujo de caja libre atribuible de 283 millones de dólares en el tercer trimestre de 2026, una caída significativa frente a los 484 millones de dólares del mismo trimestre de 2025, pese a ingresos de 1,770 millones de dólares y utilidad por acción ajustada de 0.42 dólares en el trimestre. El volumen de ventas del trimestre (aproximadamente 583 Bcfe) incluyó 21 Bcfe de reducciones voluntarias de producción decididas por la propia compañía.",
+        "figure_note": "Flujo de caja libre atribuible de 283 millones de dólares (3T2026) frente a 484 millones de dólares (3T2025); volumen de ventas de aproximadamente 583 Bcfe incluyendo 21 Bcfe de curtailments voluntarios.",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Expand Energy",
+      "evidence": "Expand Energy, resultado de la fusión entre Chesapeake Energy y Southwestern Energy, es considerado por algunas métricas un productor de gas natural de escala comparable o superior a EQT, lo que contradice una afirmación simple de que EQT sea incontestablemente \"la mayor\" productora de gas natural de Estados Unidos.",
+      "caveat": "No se verificó en esta investigación una comparación directa y actualizada de volumen de producción entre EQT y Expand Energy para 2026 con una única fuente consistente; la comparación varía según la métrica usada (producción neta, producción operada, reservas probadas).",
+      "source_name": "Comunicados corporativos y de industria sobre productores de gas natural de EE.UU., 2026",
+      "confidence": "baja"
+    },
+    {
+      "rival": "Range Resources",
+      "evidence": "Range Resources es un productor de gas natural de la cuenca de Apalaches que, al momento de esta ficha, es objeto de un acuerdo de adquisición anunciado por EQT el 26 de octubre de 2026, aún pendiente de cierre (esperado en el primer trimestre de 2027). De cerrarse, Range dejaría de ser un competidor independiente para integrarse a EQT.",
+      "caveat": "El acuerdo no ha cerrado y está sujeto a aprobaciones regulatorias y de accionistas de ambas compañías; no debe tratarse como un hecho consumado.",
+      "source_name": "EQT Corporation, comunicado de prensa del anuncio del acuerdo con Range Resources, 26 de octubre de 2026",
+      "confidence": "alta"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Consolidación continua del sector de gas natural de Apalaches mediante fusiones y adquisiciones: EQT integró verticalmente su negocio midstream con la adquisición de Equitrans Midstream (cerrada julio de 2024) y, en octubre de 2026, anunció un acuerdo pendiente para adquirir a su competidor Range Resources.",
+      "what_it_means": "El sector se está consolidando en menos jugadores de mayor escala, lo que puede dar a los productores resultantes mayor poder de negociación sobre costos midstream y mayor eficiencia operativa, pero también concentra riesgo de ejecución de integración en cada una de las compañías que protagoniza estas fusiones.",
+      "effect_on_company": "Si el acuerdo con Range Resources cierra como fue anunciado (esperado en el primer trimestre de 2027), EQT se convertiría en el productor número uno de gas natural de Apalaches con más de 30 años de inventario de perforación según materiales promocionales de la propia compañía; esto es una proyección condicional al cierre, no un hecho consumado.",
+      "is_prediction": true,
+      "source_name": "EQT Corporation, comunicados corporativos sobre la integración con Equitrans Midstream (2024) y el acuerdo pendiente con Range Resources (octubre de 2026)",
+      "confidence": "media"
+    },
+    {
+      "change": "Crecimiento de la demanda de gas natural vinculada a exportaciones de gas natural licuado (GNL) y a centros de datos con creciente consumo eléctrico asociado a inteligencia artificial.",
+      "what_it_means": "Estos temas representan catalizadores de demanda de gas natural a varios años de distancia (horizonte aproximado 2029-2031 para buena parte de la capacidad de GNL y los proyectos de centros de datos en desarrollo), no una fuente de ingresos o flujo de caja ya reflejada en los resultados actuales de productores como EQT.",
+      "effect_on_company": "EQT ha señalado estos temas como parte de su tesis de crecimiento de largo plazo, pero esta ficha no encontró evidencia de un efecto material y ya medido de estos factores en el flujo de caja o ingresos reportados de EQT hasta el tercer trimestre de 2026.",
+      "is_prediction": true,
+      "source_name": "Reportes de industria sobre tendencias de demanda de gas natural vinculadas a GNL y centros de datos, 2026",
+      "confidence": "baja"
+    },
+    {
+      "change": "Limitación persistente de capacidad de gasoductos de salida de gas de la cuenca de Apalaches: el Mountain Valley Pipeline opera actualmente entre aproximadamente 1.2 y 1.4 Bcf/d, por debajo de su capacidad de diseño, y no se espera una expansión de capacidad antes de 2029.",
+      "what_it_means": "La falta de capacidad adicional de salida de gasoductos en el corto y mediano plazo limita cuánto gas natural adicional pueden transportar fuera de la región productores como EQT, incluso si aumentan su producción física.",
+      "effect_on_company": "Esta limitación de infraestructura regional podría moderar el beneficio esperado de una mayor escala de producción para EQT en los próximos años, incluyendo el efecto de una eventual integración con Range Resources.",
+      "is_prediction": true,
+      "source_name": "Reportes de industria sobre el estado operativo y cronograma de expansión del Mountain Valley Pipeline, 2026",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El avance de las aprobaciones regulatorias y de accionistas para el acuerdo pendiente entre EQT y Range Resources, con cierre esperado en el primer trimestre de 2027.",
+    "Cualquier actualización verificable sobre el logro efectivo de las sinergias de la integración con Equitrans Midstream (objetivo de más de 425 millones de dólares anuales).",
+    "El cronograma de expansión de capacidad del Mountain Valley Pipeline, no esperado antes de 2029, y su efecto en la capacidad de salida de gas de productores de Apalaches.",
+    "La evolución del precio del gas natural Henry Hub y su efecto en el flujo de caja libre atribuible de EQT en los próximos trimestres, dado que ya cayó de forma significativa interanual en el tercer trimestre de 2026."
+  ]
+}

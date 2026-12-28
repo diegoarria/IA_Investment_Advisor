@@ -1,0 +1,48 @@
+{
+  "ticker": "PSX",
+  "ceo": {
+    "name": "Mark E. Lashier",
+    "role_explanation": "Es el presidente y director ejecutivo (President and CEO) de Phillips 66, y también se desempeña como presidente de la junta directiva (chairman). Bajo su gestión, la compañía reportó un fuerte desempeño operativo en el tercer trimestre de 2026, con utilización de refinación de 98% y un volumen récord de insumo procesado en su Corredor Central, describiendo el trimestre como uno de desempeño operativo sólido mientras la compañía ejecuta sus compromisos financieros y operativos.",
+    "since": null,
+    "source_name": "Phillips 66, comunicado de resultados del tercer trimestre de 2026, 28 de octubre de 2026",
+    "confidence": "media"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (parcial, con base en el tercer trimestre de 2026 reportado el 28 de octubre de 2026)",
+    "source_name": "Phillips 66, comunicado de resultados del tercer trimestre de 2026",
+    "note": "Phillips 66 reportó utilidad de 5,600 millones de dólares (14.08 dólares por acción diluida) en el tercer trimestre de 2026, frente a 3,800 millones de dólares en el segundo trimestre. La deuda neta cayó 3,800 millones de dólares a 12,700 millones de dólares en el trimestre. En el segundo trimestre de 2026, la compañía había reducido su deuda total en 6,600 millones de dólares a 20,600 millones de dólares (deuda neta de 16,500 millones de dólares), y anunció la construcción de la planta de gas Zeus (300 millones de pies cúbicos diarios) en la cuenca Pérmica y un fraccionador de NGL de 100,000 barriles diarios en Corpus Christi. La gerencia ha fijado un objetivo de EBITDA ajustado a tasa de salida de 4,500 millones de dólares para 2027 en su segmento midstream. La compañía no proporcionó guía de ingresos, márgenes o utilidad para periodos futuros en el comunicado del tercer trimestre de 2026. No se verificó en esta investigación la cifra exacta de dividendos pagados o recompras de acciones del tercer trimestre de 2026.",
+    "capex": null,
+    "long_term_debt": "deuda neta de 12,700 millones de dólares al cierre del tercer trimestre de 2026, tras una reducción de 3,800 millones de dólares en el trimestre; deuda total de 20,600 millones de dólares al cierre del segundo trimestre de 2026",
+    "dividends_paid": null,
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Reducción significativa de deuda durante 2026: deuda total reducida en 6,600 millones de dólares a 20,600 millones de dólares en el segundo trimestre, seguida de una reducción adicional de deuda neta de 3,800 millones de dólares a 12,700 millones de dólares en el tercer trimestre.",
+      "outcome": "Esta reducción de deuda coincidió con un fuerte desempeño operativo de refinación (utilización de 98%, volumen récord de insumo procesado) y midstream (volúmenes récord de fraccionamiento de NGL y exportación de LPG en el segundo trimestre de 2026).",
+      "uncertainty": "No se verificó en esta investigación si esta reducción de deuda estuvo relacionada con la presión del accionista activista Elliott Investment Management o si fue una decisión independiente de la gerencia; tampoco se confirmó el uso específico de los fondos usados para esta reducción de deuda (flujo de caja operativo frente a venta de activos).",
+      "source_name": "Phillips 66, comunicados de resultados del segundo y tercer trimestre de 2026"
+    },
+    {
+      "decision": "Continuación de inversiones de capital en infraestructura midstream (planta de gas Zeus en la cuenca Pérmica, fraccionador de NGL en Corpus Christi) y en proyectos petroquímicos a través de CPChem (Golden Triangle, Ras Laffan), pese a la propuesta previa del accionista activista Elliott Investment Management de separar o vender estos mismos negocios.",
+      "outcome": "La compañía continúa expandiendo su infraestructura midstream y petroquímica en lugar de proceder con una separación corporativa, aunque esta investigación no confirmó si esto representa un rechazo explícito a la propuesta de Elliott o si la campaña activista ya fue resuelta de otra forma.",
+      "uncertainty": "Esta investigación no pudo confirmar el estado actual de la relación entre Phillips 66 y Elliott Investment Management para 2026, ni si hubo algún acuerdo (settlement) o cambio en la composición de la junta directiva como resultado de esta campaña.",
+      "source_name": "Phillips 66, comunicados corporativos sobre inversiones de capital en midstream y químicos, 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación (Summary Compensation Table) del CEO Mark Lashier directamente desde el Form DEF 14A más reciente de Phillips 66 presentado ante la SEC. No se incluye ninguna cifra de compensación del CEO en esta ficha hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Phillips 66 en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "El estado actual de la campaña activista de Elliott Investment Management en Phillips 66 para 2026 -no confirmado en esta investigación-, incluyendo si hubo cambios en la composición de la junta directiva o un acuerdo de separación de negocios.",
+    "Confirmar directamente contra el Form DEF 14A definitivo de Phillips 66 la compensación exacta de Mark Lashier como CEO y presidente de la junta, y su estructura.",
+    "El avance del objetivo de EBITDA ajustado a tasa de salida de 4,500 millones de dólares para 2027 en el segmento midstream.",
+    "La evolución de los márgenes de refinación (crack spreads) en los próximos trimestres frente a la fuerte utilización de refinación reportada en 2026.",
+    "El avance de los proyectos petroquímicos Golden Triangle y Ras Laffan hacia su operación plena esperada en 2027."
+  ]
+}

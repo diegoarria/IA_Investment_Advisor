@@ -1,0 +1,54 @@
+{
+  "ticker": "DVN",
+  "ceo": {
+    "name": "Clay M. Gaspar",
+    "role_explanation": "Es el presidente y director ejecutivo (President and CEO) de la Devon Energy combinada, posterior al cierre de la fusión con Coterra Energy el 7 de mayo de 2026. Gaspar ya era CEO de Devon antes de la fusión y continuó en el cargo tras el cierre de la transacción, a diferencia de Tom Jorden (CEO de Coterra antes de la fusión), quien pasó a presidente no ejecutivo de la junta directiva combinada. Esta ficha describe únicamente la gestión de Gaspar al frente de la compañía combinada; su gestión al frente de la Devon pre-fusión no se describe aquí por tratarse de un periodo y una entidad de negocio distintos.",
+    "since": "2026-05-07",
+    "source_name": "Devon Energy Corporation y Coterra Energy, comunicados corporativos sobre el cierre de la fusión, 7 de mayo de 2026",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (parcial, con base en el tercer trimestre de 2026, primer trimestre completo de la compañía combinada)",
+    "source_name": "Devon Energy Corporation, comunicado de resultados del tercer trimestre de 2026 y comunicado de actualización de retorno de capital, 7 de mayo de 2026",
+    "note": "La compañía combinada reportó flujo de caja libre ajustado de 2,010 millones de dólares en el tercer trimestre de 2026 (+21% frente al trimestre anterior), utilidad por acción ajustada de 1.42 dólares y utilidad por acción GAAP de 0.88 dólares. En el mismo trimestre, Devon recompró 414 millones de dólares de acciones, pagó 366 millones de dólares en dividendos y retiró 750 millones de dólares de deuda. Al cierre de la fusión, la junta directiva aprobó una nueva autorización de recompra de hasta 8,000 millones de dólares (vigente hasta el 30 de junio de 2029) y elevó el dividendo trimestral a 0.320 dólares por acción (un incremento de 33% frente al dividendo anterior), sustituyendo el antiguo marco de dividendo fijo más variable. La compañía elevó su objetivo de sinergias anuales de la fusión (tasa de salida esperada para fin de 2026) a aproximadamente 350 millones de dólares, un incremento de 75% frente al objetivo previo de 200 millones de dólares. El presupuesto de capital esperado para 2027 es de aproximadamente 5,300 millones de dólares, con aproximadamente 75% dirigido a la cuenca Pérmica (frente a un estimado de 63% en 2026). No se verificó en esta investigación la cifra exacta de deuda total o deuda neta de la compañía combinada al cierre del tercer trimestre de 2026.",
+    "capex": "presupuesto de capital esperado para 2027 de aproximadamente 5,300 millones de dólares, con aproximadamente 75% dirigido a la cuenca Pérmica",
+    "long_term_debt": null,
+    "dividends_paid": "366 millones de dólares en el tercer trimestre de 2026; dividendo trimestral de 0.320 dólares por acción, elevado 33% al cierre de la fusión en mayo de 2026",
+    "buybacks": "414 millones de dólares en recompras durante el tercer trimestre de 2026, bajo una nueva autorización de hasta 8,000 millones de dólares aprobada al cierre de la fusión (vigente hasta el 30 de junio de 2029)"
+  },
+  "decisions": [
+    {
+      "decision": "Cierre, el 7 de mayo de 2026, de la fusión de iguales enteramente en acciones con Coterra Energy (cada acción de Coterra convertida en 0.70 acciones de Devon; accionistas de la antigua Devon con aproximadamente 54% de la compañía combinada, accionistas de la antigua Coterra con aproximadamente 46%), con Clay Gaspar como CEO de la compañía combinada y Tom Jorden como presidente no ejecutivo de la junta.",
+      "outcome": "La compañía combinada reportó su primer trimestre completo (tercer trimestre de 2026) con flujo de caja libre ajustado de 2,010 millones de dólares, producción récord de aproximadamente 553,000 barriles de petróleo por día y 1,668,000 BOE/d en total, y elevó su objetivo de sinergias anuales a aproximadamente 350 millones de dólares para fin de 2026.",
+      "uncertainty": "Esta investigación no verificó de forma independiente el logro efectivo y auditado de las sinergias reportadas por la propia compañía; la cifra de 350 millones de dólares anuales es el objetivo (tasa de salida esperada para fin de 2026), no necesariamente el monto ya materializado a la fecha de esta ficha.",
+      "source_name": "Devon Energy Corporation y Coterra Energy, comunicados corporativos sobre el cierre de la fusión, mayo de 2026; Devon Energy Corporation, comunicado de resultados del tercer trimestre de 2026"
+    },
+    {
+      "decision": "Aprobación, al cierre de la fusión, de una nueva autorización de recompra de acciones de hasta 8,000 millones de dólares (vigente hasta junio de 2029) y de un aumento del dividendo trimestral a 0.320 dólares por acción (+33%), reemplazando el antiguo marco de dividendo fijo más variable que la propia Devon había pionerado tras su fusión previa con WPX Energy.",
+      "outcome": "En el tercer trimestre de 2026, Devon recompró 414 millones de dólares de acciones y pagó 366 millones de dólares en dividendos bajo este nuevo marco, mientras simultáneamente retiraba 750 millones de dólares de deuda.",
+      "uncertainty": "No se verificó en esta investigación el ritmo esperado de ejecución de la autorización de recompra de 8,000 millones de dólares a lo largo de su vigencia (hasta 2029), ni un objetivo numérico específico de reducción de deuda declarado por la compañía más allá del pago puntual reportado en el tercer trimestre.",
+      "source_name": "Devon Energy Corporation, comunicado de actualización de retorno de capital, 7 de mayo de 2026; comunicado de resultados del tercer trimestre de 2026"
+    },
+    {
+      "decision": "Anuncio, el 8 de octubre de 2026, de un acuerdo para vender los activos de Eagle Ford a Crescent Energy por 4,200 millones de dólares en efectivo (con fecha efectiva retroactiva al 1 de julio de 2026), aún NO cerrado al momento de esta ficha.",
+      "outcome": "La venta, de cerrar, simplificaría el portafolio de la compañía combinada hacia sus activos núcleo en la cuenca Pérmica/Delaware, Marcellus y Anadarko, pero reduciría la producción total reportada una vez se concrete.",
+      "uncertainty": "Las fuentes disponibles disputan el cronograma exacto de cierre -\"alrededor de fin de 2026\" según el comunicado de la propia Devon, frente a \"cuarto trimestre de 2026 o inicios de 2027\" según otra cobertura periodística-; esta investigación no encontró confirmación de que el cierre ya se haya concretado.",
+      "source_name": "Devon Energy Corporation, comunicado de prensa del acuerdo de venta de Eagle Ford a Crescent Energy, 8 de octubre de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación (Summary Compensation Table) del CEO Clay Gaspar directamente desde el Form DEF 14A más reciente de la Devon combinada presentado ante la SEC. No se incluye ninguna cifra de compensación del CEO en esta ficha hasta que se confirme directamente contra esa fuente primaria; además, dado que la fusión cerró en mayo de 2026, cualquier cifra de compensación de un proxy anterior a esa fecha correspondería a la Devon pre-fusión y no sería representativa de la estructura de compensación de la compañía combinada.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del primer Form DEF 14A definitivo de la Devon combinada (posterior al cierre de la fusión en mayo de 2026) en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "Confirmar el cierre efectivo de la venta de los activos de Eagle Ford a Crescent Energy, dado que al momento de esta ficha el acuerdo (anunciado el 8 de octubre de 2026) aún no ha cerrado y las fuentes disputan el cronograma exacto.",
+    "El avance hacia el objetivo de sinergias anuales de la fusión con Coterra (aproximadamente 350 millones de dólares esperados para fin de 2026) y su confirmación independiente en comunicados futuros.",
+    "Confirmar directamente contra el primer Form DEF 14A definitivo de la Devon combinada la compensación exacta de Clay Gaspar como CEO y su estructura.",
+    "La cifra exacta de deuda total y deuda neta de la compañía combinada al cierre de cada trimestre, no verificada en esta investigación, frente al ritmo de ejecución de la autorización de recompra de 8,000 millones de dólares.",
+    "La evolución de la brecha entre la utilidad por acción GAAP (0.88 dólares en el tercer trimestre de 2026) y la ajustada (1.42 dólares) en trimestres futuros, no desglosada en detalle en esta investigación."
+  ]
+}

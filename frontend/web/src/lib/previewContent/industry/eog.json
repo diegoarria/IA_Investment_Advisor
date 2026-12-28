@@ -1,0 +1,64 @@
+{
+  "ticker": "EOG",
+  "competitors": [
+    {
+      "segment": "Productores multi-cuenca de petróleo y gas de Estados Unidos",
+      "rivals": ["ExxonMobil", "Chevron", "ConocoPhillips", "Devon Energy (post-fusión con Coterra)", "Diamondback Energy"],
+      "note": "EOG compite con supermajors y grandes productores independientes de escala comparable a través de un portafolio multi-cuenca (Delaware, Utica, Eagle Ford) similar en diversificación geográfica al de otros productores que han crecido mediante fusiones y adquisiciones recientes, como la Devon Energy combinada con Coterra.",
+      "source_name": "Comunicados corporativos y de industria sobre productores multi-cuenca de petróleo y gas de EE.UU., 2026",
+      "confidence": "media"
+    },
+    {
+      "segment": "Productores de gas natural de la formación Utica",
+      "rivals": ["Ascent Resources", "Encino Energy (activo adquirido por EOG en 2025)", "EQT (en Marcellus, cuenca vecina)"],
+      "note": "Tras la adquisición de Encino Energy en 2025, EOG se convirtió en un jugador mucho más relevante en la formación Utica, donde compite con otros productores especializados en esa región de Ohio.",
+      "source_name": "EOG Resources, Inc., comunicado de resultados del cuarto trimestre y año completo 2025, 24 de febrero de 2026",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Producción récord y fuerte crecimiento de utilidad en el tercer trimestre de 2026",
+        "finding": "EOG reportó producción total equivalente de petróleo de 1,433,100 BOE/d en el tercer trimestre de 2026 (+10.1% interanual), ingresos de 8,549 millones de dólares (+46% interanual) y utilidad por acción ajustada de 4.87 dólares (+79.7% frente a 2.71 dólares en el mismo trimestre de 2025). Analistas señalan que parte de este crecimiento refleja la contribución de la adquisición de Encino Energy más que crecimiento orgánico puro, y que los costos de la compañía han ido en aumento.",
+        "figure_note": "Producción de 1,433,100 BOE/d (+10.1% interanual); ingresos de 8,549 millones de dólares (+46% interanual); utilidad por acción ajustada de 4.87 dólares (+79.7% interanual).",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Devon Energy (post-fusión con Coterra Energy)",
+      "evidence": "Ambas compañías han crecido recientemente mediante adquisiciones de gran escala que diversifican su portafolio entre múltiples cuencas y commodities -EOG con Encino Energy en Utica (2025), Devon con la fusión de Coterra (mayo de 2026)-, lo que las posiciona de forma similar como productoras multi-cuenca diversificadas frente a especialistas puros de una sola región.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de escala de producción total o costo por BOE entre EOG y la Devon combinada en 2026.",
+      "source_name": "Comunicados corporativos de EOG Resources y Devon Energy sobre sus respectivas adquisiciones y fusiones, 2025-2026",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Consolidación continua del sector de E&P de petróleo y gas de Estados Unidos mediante adquisiciones que amplían la escala y diversificación geográfica de los productores: EOG adquirió Encino Energy en la formación Utica en 2025 por aproximadamente 5,600 millones de dólares, alcanzando su objetivo de sinergias de 150 millones de dólares antes de lo previsto.",
+      "what_it_means": "El sector continúa moviéndose hacia portafolios multi-cuenca de mayor escala que permiten a los productores asignar capital de forma flexible entre regiones según las condiciones de mercado de cada periodo, en lugar de depender de una sola cuenca.",
+      "effect_on_company": "EOG reportó crecimiento de producción total de 10.1% interanual en el tercer trimestre de 2026, impulsado en parte por la contribución de Encino Energy; algunos analistas señalan que el crecimiento orgánico (excluyendo Encino) se ha desacelerado de forma notable.",
+      "is_prediction": false,
+      "source_name": "EOG Resources, Inc., comunicado de resultados del cuarto trimestre y año completo 2025 y del tercer trimestre de 2026",
+      "confidence": "media"
+    },
+    {
+      "change": "Expansión selectiva de productores estadounidenses de E&P hacia posiciones de exploración internacional incipientes, incluyendo las nuevas posiciones de EOG en Emiratos Árabes Unidos y Baréin, en este último caso con actividad intermitente debido a un conflicto regional en curso.",
+      "what_it_means": "Algunos productores de E&P buscan diversificación geográfica internacional como fuente adicional de crecimiento de largo plazo más allá de las cuencas de esquisto estadounidenses ya maduras, aunque esto introduce exposición a riesgo geopolítico que no existía en un portafolio puramente doméstico.",
+      "effect_on_company": "La actividad de EOG en Baréin ha permanecido intermitente debido al conflicto en curso en la región, según analistas que cubren a la compañía; no se verificó en esta investigación el alcance financiero exacto de estas posiciones internacionales incipientes.",
+      "is_prediction": true,
+      "source_name": "Cobertura de resultados del tercer trimestre de 2026 de EOG Resources (Finviz, noviembre de 2026)",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "La evolución del crecimiento de producción orgánico de EOG (excluyendo la contribución de Encino Energy) en los próximos trimestres.",
+    "El estado de las operaciones de exploración de EOG en Baréin y Emiratos Árabes Unidos, y cualquier actualización sobre el conflicto regional que ha mantenido intermitente la actividad en Baréin.",
+    "La evolución de los costos operativos de EOG frente al crecimiento de producción reportado, dado que algunos analistas han señalado un aumento gradual de costos en 2026.",
+    "El avance de la construcción de la plataforma offshore Coconut en Trinidad y Tobago y su efecto esperado en la producción internacional de la compañía."
+  ]
+}

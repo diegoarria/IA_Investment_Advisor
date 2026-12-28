@@ -1,0 +1,57 @@
+{
+  "ticker": "TRGP",
+  "competitors": [
+    {
+      "segment": "Operadores midstream de la cuenca Pérmica",
+      "rivals": ["Enterprise Products Partners", "Energy Transfer", "ONEOK", "Phillips 66 Midstream"],
+      "note": "Targa compite con otros grandes operadores midstream independientes por volúmenes de recolección y procesamiento de gas natural y NGL en la cuenca Pérmica, la región de mayor crecimiento de producción de Estados Unidos.",
+      "source_name": "Comunicados corporativos y de industria sobre operadores midstream de la cuenca Pérmica, 2026",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de utilidad y EBITDA ajustado impulsado por volúmenes récord de la cuenca Pérmica en el tercer trimestre de 2026",
+        "finding": "Targa reportó utilidad neta atribuible de 658 millones de dólares en el tercer trimestre de 2026 (frente a 478 millones de dólares en el mismo trimestre de 2025) y EBITDA ajustado de 1,504 millones de dólares, impulsados por volúmenes récord de entrada de gas natural en la región Pérmica y mayores precios de gas natural y NGL; cobertura de terceros señala que ganancias de comercialización decrecientes y mayor gasto de capital atenuaron parcialmente el trimestre.",
+        "figure_note": "Utilidad neta atribuible de 658 millones de dólares (3T2026) frente a 478 millones de dólares (3T2025); EBITDA ajustado de 1,504 millones de dólares; utilidad por acción de 3.04 dólares.",
+        "source_document_date": "2026-11-05",
+        "source_accessed_at": "2026-12-28",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Enterprise Products Partners / Energy Transfer (grandes operadores midstream diversificados)",
+      "evidence": "Estos operadores diversifican su infraestructura midstream entre múltiples cuencas y tipos de activos (gasoductos de petróleo, gas natural y NGL a nivel nacional), mientras Targa concentra la mayoría de su crecimiento reciente específicamente en la cuenca Pérmica.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de escala de infraestructura o EBITDA ajustado entre Targa y estos operadores midstream diversificados en 2026.",
+      "source_name": "Comunicados corporativos y de industria sobre operadores midstream de Estados Unidos, 2026",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Crecimiento continuo de los volúmenes de gas natural y NGL de la cuenca Pérmica, impulsando inversión sostenida en nueva infraestructura de procesamiento, transporte, fraccionamiento y exportación de LPG por parte de operadores midstream como Targa.",
+      "what_it_means": "La cuenca Pérmica continúa siendo la región de mayor crecimiento de producción de gas natural asociado en Estados Unidos, lo que sostiene la demanda de nueva infraestructura midstream para procesar y transportar estos volúmenes crecientes hacia mercados de exportación y consumo doméstico.",
+      "effect_on_company": "Targa anunció planes de nueva infraestructura (Train 12, ducto Speedway, expansión GPMT, planta Yeti II, Fractionator 13) para sostener el crecimiento de suministro de NGL hasta 2028 y más allá, además de reportar EBITDA ajustado récord en 2025 y utilidad creciente en 2026.",
+      "is_prediction": false,
+      "source_name": "Targa Resources Corp., comunicados de resultados de 2025 y 2026",
+      "confidence": "alta"
+    },
+    {
+      "change": "Escrutinio regulatorio ambiental creciente sobre operaciones de procesamiento de gas en Nuevo México, ejemplificado por el acuerdo de conciliación de 14.5 millones de dólares entre Targa y el Departamento de Medio Ambiente de Nuevo México (NMED) anunciado el 11 de diciembre de 2026.",
+      "what_it_means": "Los reguladores estatales en regiones de producción intensiva de gas natural, como el sureste de Nuevo México, continúan aumentando la vigilancia de emisiones atmosféricas de plantas de procesamiento de gas, lo que puede derivar en cierres de instalaciones específicas o en mayores costos de cumplimiento para los operadores midstream de la región.",
+      "effect_on_company": "Targa se comprometió a cerrar permanentemente el procesamiento de gas en su planta Eunice como parte del acuerdo de conciliación, además de haber invertido ya 140 millones de dólares en mejoras de cumplimiento ambiental en sus operaciones de Nuevo México.",
+      "is_prediction": false,
+      "source_name": "Source New Mexico, cobertura del acuerdo de conciliación del 11 de diciembre de 2026",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "La ejecución efectiva del cierre y desmantelamiento de la planta Eunice de Targa dentro del plazo de cinco años acordado con NMED.",
+    "El avance de los nuevos proyectos de infraestructura midstream de Targa (Train 12, ducto Speedway, expansión GPMT, planta Yeti II, Fractionator 13) hacia su puesta en marcha esperada hasta 2028.",
+    "La evolución de los precios de gas natural Waha, NGL y petróleo crudo frente a los supuestos de la guía de 2026 de Targa.",
+    "Cualquier caso adicional de cumplimiento ambiental que NMED u otros reguladores puedan abrir contra operadores midstream en la cuenca Pérmica, particularmente en Nuevo México."
+  ]
+}
