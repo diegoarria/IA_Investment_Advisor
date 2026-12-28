@@ -1,0 +1,48 @@
+{
+  "ticker": "NI",
+  "ceo": {
+    "name": "Lloyd Yates",
+    "role_explanation": "Es el director ejecutivo (CEO) de NiSource, Inc., confirmado como actual a través de cobertura de las llamadas de resultados del primer y segundo trimestre de 2026.",
+    "since": null,
+    "source_name": "fool.com, statementdog.com, cobertura de llamadas de resultados de NiSource, 2026",
+    "confidence": "media"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026-2030 (plan de capital total)",
+    "source_name": "NiSource, llamada de resultados del segundo trimestre de 2026",
+    "note": "NiSource elevó/actualizó su plan de capital total a 28,600 millones de dólares a través de 2030 (21,000 millones de negocio base más 7,600 millones de infraestructura GenCo/centros de datos). El financiamiento de este plan es incierto en su mezcla de deuda y capital: la guía de emisión de equity ha variado entre 300-500 millones de dólares anuales (3T2025), 400-600 millones (1T2026), y una referencia posterior a \"minimizar la emisión de capital\" (resumen 3T2026) -una discrepancia entre fuentes que no se resuelve en esta investigación. Blackstone Infrastructure Partners aportó 1,500 millones de dólares por una participación minoritaria del 19.9% en GenCo, capital no dilutivo para los accionistas comunes de NiSource.",
+    "capex": "28,600 millones de dólares (plan de capital total 2026-2030: 21,000M base + 7,600M GenCo)",
+    "long_term_debt": null,
+    "dividends_paid": null,
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Incorporación de Blackstone Infrastructure Partners como socio minoritario de GenCo, con un compromiso de 1,500 millones de dólares por una participación del 19.9%, anunciado según la llamada de resultados del tercer trimestre de 2025.",
+      "outcome": "Capital no dilutivo para el capital común de NiSource destinado a la construcción de infraestructura de generación para centros de datos, pero crea un socio minoritario con sus propias expectativas de retorno en esa subsidiaria.",
+      "uncertainty": "No se verificaron los términos completos del acuerdo con Blackstone más allá del monto y el porcentaje de participación.",
+      "source_name": "NiSource, resumen de la llamada de resultados del tercer trimestre de 2025"
+    },
+    {
+      "decision": "Elevación del plan de capital total a 28,600 millones de dólares a través de 2030, según la llamada de resultados del segundo trimestre de 2026.",
+      "outcome": "Depende de que la demanda de centros de datos se materialice según lo proyectado en el pipeline actual; la mezcla de financiamiento (deuda/capital) para este plan no está resuelta, dado el conflicto de guías de emisión de capital entre trimestres.",
+      "uncertainty": "No se confirmó cuál de las tres guías de emisión de capital citadas en distintas llamadas (3T2025, 1T2026, 3T2026) es la vigente.",
+      "source_name": "NiSource, llamada de resultados del segundo trimestre de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación del CEO Lloyd Yates directamente desde el Form DEF 14A más reciente de NiSource, Inc. presentado ante la SEC. No se incluye ninguna cifra de compensación del CEO en esta ficha hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de NiSource, Inc. en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "Cuál de las tres guías de emisión de capital citadas (300-500M, 400-600M, o \"minimizar emisión\") termina siendo la posición vigente de la compañía.",
+    "La conversión del pipeline de 9 GW de demanda \"potencial\" de centros de datos en contratos firmados.",
+    "La resolución regulatoria de la orden de la IURC sobre recuperación de inversión en modernización de gas, que la gerencia dice estar evaluando.",
+    "La métrica de FFO/deuda efectivamente reportada frente al objetivo de 14-16% a medida que avanza el capex de GenCo.",
+    "La identidad del CFO de NiSource, no confirmada en esta investigación."
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "ticker": "OGS",
+  "competitors": [
+    {
+      "segment": "Distribuidoras de gas multi-estatales comparables",
+      "rivals": ["Southwest Gas Holdings", "Atmos Energy"],
+      "note": "Atmos Energy es una comparable de escala particularmente relevante dado el territorio superpuesto en Texas; Southwest Gas es una distribuidora de gas multi-estatal adyacente comparable en modelo de negocio.",
+      "source_name": "Perfil sectorial de distribuidoras de gas multi-estatales",
+      "confidence": "media"
+    },
+    {
+      "segment": "Comparables de utilidad de gas pura dentro de este lote",
+      "rivals": ["National Fuel Gas Distribution Corp (segmento de NFG)", "New Jersey Natural Gas (segmento de NJR)"],
+      "note": "Ambas son útiles como referencias cruzadas de 'distribuidora de gas pura', aunque NFG combina su distribución regulada con un segmento de E&P y NJR posee además Clean Energy Ventures, mientras que ONE Gas no tiene diversificación fuera de la distribución regulada de gas.",
+      "source_name": "Estructura corporativa comparativa de NFG, NJR y ONE Gas",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Adopción de mecanismos de tarificación basada en fórmulas/trackers para reemplazo de infraestructura de gas",
+        "finding": "El uso de tarificación basada en desempeño (PBR en Oklahoma) y recargos de reemplazo de infraestructura (GSRS en Kansas) refleja un cambio industrial más amplio hacia mecanismos de fórmula/tracker que reducen el rezago regulatorio para programas de reemplazo de tuberías de gas; ONE Gas es un ejemplo claro y sourced de esta tendencia.",
+        "figure_note": "Presentación PBR en Oklahoma de 28.7 millones de dólares (recomendación de ALJ en junio de 2026); propuesta legislativa en Kansas para elevar el tope mensual de GSRS de 0.80 a 1.35 dólares.",
+        "source_name": "ONE Gas, Inc., llamadas de resultados 2026",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Atmos Energy",
+      "evidence": "Atmos Energy es una distribuidora de gas de gran escala con territorio superpuesto en Texas, lo que la convierte en una comparable relevante de escala para evaluar la posición de ONE Gas en ese mercado.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de tarifas, ROE aprobado o calificación crediticia entre ONE Gas y Atmos Energy.",
+      "source_name": "Perfil comparativo de distribuidoras de gas en Texas",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Adopción creciente de mecanismos de tarificación basada en desempeño y recargos de reemplazo de infraestructura en el sector de distribución de gas.",
+      "what_it_means": "Este mecanismo es un patrón bien conocido en todo el sector de distribución de gas en Estados Unidos; no se trata de un hallazgo nuevo verificado como 'de todo el sector' en esta investigación específica, pero es consistente con el conocimiento general del sector.",
+      "effect_on_company": "ONE Gas utiliza activamente PBR en Oklahoma y GSRS en Kansas, lo que reduce su exposición al rezago regulatorio tradicional en comparación con utilidades que dependen únicamente de casos tarifarios generales.",
+      "is_prediction": false,
+      "source_name": "ONE Gas, Inc., llamadas de resultados 2026",
+      "confidence": "alta"
+    },
+    {
+      "change": "Presión estructural de descarbonización/electrificación sobre las utilidades de distribución de gas.",
+      "what_it_means": "Al igual que NJR y el segmento de distribución de NFG, ONE Gas enfrenta la pregunta sectorial de largo plazo sobre riesgo de demanda/infraestructura de gas por políticas de electrificación, aunque Oklahoma, Kansas y Texas son generalmente menos agresivos en mandatos de electrificación de edificios que los estados del noreste -una observación comparativa, no una cuantificación sourced-.",
+      "effect_on_company": "No se encontró en esta investigación una cuantificación específica de este riesgo para ONE Gas.",
+      "is_prediction": true,
+      "source_name": "Observación comparativa general sobre políticas de electrificación por región, no sourced específicamente para ONE Gas",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "La acción final de la Comisión Corporativa de Oklahoma sobre la presentación PBR de 28.7 millones de dólares.",
+    "El estado de la legislación propuesta en Kansas para elevar el tope mensual de GSRS.",
+    "La comparación de escala y resultados regulatorios entre ONE Gas y Atmos Energy en el mercado de Texas.",
+    "Cualquier desarrollo cuantificado sobre el efecto de la electrificación/descarbonización en la demanda de gas de ONE Gas en sus tres estados."
+  ]
+}

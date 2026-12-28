@@ -1,0 +1,48 @@
+{
+  "ticker": "OGE",
+  "ceo": {
+    "name": "Sean Trauschke",
+    "role_explanation": "Es presidente, director ejecutivo (CEO) y presidente de la junta directiva (chairman) de OGE Energy Corp., confirmado mediante el comunicado de resultados del cuarto trimestre de 2025, publicado en febrero de 2026 (fool.com/gcs-web.com).",
+    "since": null,
+    "source_name": "OGE Energy Corp., comunicado de resultados del cuarto trimestre de 2025 (fool.com/gcs-web.com, febrero de 2026)",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026",
+    "source_name": "panabee.com (fuente secundaria para cifras específicas, no verificada contra presentación primaria); OGE Energy Corp., comentarios en llamadas de resultados 2026",
+    "note": "El elemento dominante es un programa de capex de gran magnitud, reportado en 7,800 millones de dólares según una fuente secundaria menos establecida (panabee.com), no verificada contra una presentación primaria en esta investigación. Junto a esto, la compañía reportadamente cerró 1,300 millones de dólares en nuevas líneas de crédito revolventes a cinco años, divididas equitativamente entre OGE Energy y OG&E (misma fuente secundaria), y la gerencia discutió una presentación tarifaria de distribución/subestaciones en Oklahoma en 2026 con vistas a nuevas tarifas en 2027. Todas son acciones de financiamiento y regulación divulgadas o en curso, no fusiones/adquisiciones ni recompras completadas; no se identificó ninguna recompra de acciones ni adquisición relevante en los resultados de esta investigación.",
+    "capex": "reportado en 7,800 millones de dólares (fuente secundaria panabee.com, no verificada contra presentación primaria)",
+    "long_term_debt": "reportado cierre de 1,300 millones de dólares en nuevas líneas de crédito revolventes a cinco años (fuente secundaria panabee.com, no verificada)",
+    "dividends_paid": null,
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Impulso de un programa de capex de gran magnitud, reportado en 7,800 millones de dólares según una fuente secundaria menos establecida, en un entorno descrito por esa misma fuente como de 'vientos en contra regulatorios'.",
+      "outcome": "Si la cifra es precisa, representa un esfuerzo de financiamiento material relativo al tamaño de la compañía; existe tensión no resuelta con la mejora de perspectiva crediticia de Moody's (negativa a estable), que sugiere un entorno regulatorio en mejora, no de deterioro.",
+      "uncertainty": "La cifra de 7,800 millones de dólares no fue verificada contra un informe 10-K/10-Q o comunicado oficial de la compañía en esta investigación; se recomienda una verificación primaria antes de usarla como hecho confirmado.",
+      "source_name": "panabee.com (fuente secundaria, no verificada)"
+    },
+    {
+      "decision": "Presentación tarifaria planeada en Oklahoma en 2026 (distribución/subestaciones) con vistas a nuevas tarifas en 2027; una fuente secundaria reporta una solicitud específica de 395 millones de dólares a un ROE de 10.5% el 30 de septiembre de 2026.",
+      "outcome": "El resultado final de esta presentación tarifaria no está confirmado en esta investigación.",
+      "uncertainty": "Las cifras específicas de 395 millones de dólares y 10.5% de ROE provienen de una fuente secundaria descrita como menos establecida que otras, no verificada contra un expediente primario de la Comisión Corporativa de Oklahoma.",
+      "source_name": "OGE Energy Corp., comentarios en llamada de resultados 2026; panabee.com (cifras específicas, no verificadas)"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación del CEO Sean Trauschke directamente desde el Formulario DEF 14A más reciente de OGE Energy Corp. presentado ante la SEC. No se incluye ninguna cifra de compensación del CEO en esta ficha hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Formulario DEF 14A definitivo más reciente de OGE Energy Corp. en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "Confirmación contra una fuente primaria (10-K/10-Q, expediente regulatorio u comunicado oficial) de la cifra de capex de 7,800 millones de dólares reportada por una fuente secundaria menos establecida.",
+    "Confirmación de las cifras específicas de la solicitud tarifaria de Oklahoma (395 millones de dólares, 10.5% de ROE) contra un expediente primario de la Comisión Corporativa de Oklahoma.",
+    "No se identificó ningún cambio de director financiero (CFO) en esta investigación; confirmar su identidad.",
+    "El estado del caso tarifario de Arkansas, descrito como 'aún bajo revisión' sin mayor detalle disponible.",
+    "La resolución de la tensión entre la mejora de perspectiva de Moody's (negativa a estable) y la caracterización de 'vientos en contra regulatorios' usada por la fuente secundaria panabee.com."
+  ]
+}

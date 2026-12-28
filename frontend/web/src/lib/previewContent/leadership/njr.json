@@ -1,0 +1,48 @@
+{
+  "ticker": "NJR",
+  "ceo": {
+    "name": "Steve Westhoven",
+    "role_explanation": "Es presidente y director ejecutivo (CEO) de New Jersey Resources Corporation, confirmado mediante el comunicado de resultados del tercer trimestre fiscal 2026 (businesswire.com, 3 de agosto de 2026).",
+    "since": null,
+    "source_name": "New Jersey Resources Corporation, comunicado de resultados del tercer trimestre fiscal 2026 (businesswire.com, 3 de agosto de 2026)",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026",
+    "source_name": "New Jersey Resources Corporation, comunicado de resultados del tercer trimestre fiscal 2026 (businesswire.com)",
+    "note": "Los dos elementos principales de asignación de capital del período son: (1) la presentación del caso tarifario base de NJNG ante la BPU el 1 de junio de 2026, solicitando un incremento de 157.6 millones de dólares a un ROE propuesto de 10.10%, con resultado aún pendiente; y (2) la expansión del capex de Clean Energy Ventures (CEV), dentro de un capex de crecimiento de 4,800-5,200 millones de dólares a nivel de toda la compañía hacia 2030, con el objetivo de capex de CEV para 2027 reportadamente elevado a 500 millones de dólares en una llamada de resultados del cuarto trimestre. Ambos son compromisos divulgados y prospectivos, no transacciones de fusión/adquisición ni recompras completadas; no se identificó ninguna recompra de acciones ni adquisición relevante en los resultados de esta investigación.",
+    "capex": "4,800-5,200 millones de dólares a nivel de toda la compañía hacia 2030; objetivo de capex de CEV para 2027 reportadamente elevado a 500 millones de dólares",
+    "long_term_debt": null,
+    "dividends_paid": null,
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Presentación del caso tarifario base de NJNG ante la BPU el 1 de junio de 2026, solicitando un incremento de 157.6 millones de dólares a un ROE propuesto de 10.10%.",
+      "outcome": "La compañía declara que el efecto neto de todas sus solicitudes tarifarias dejaría las facturas promedio de los clientes 'prácticamente planas', pero el resultado final de la Comisión aún no se conoce.",
+      "uncertainty": "No se conoce el resultado final del caso tarifario en esta investigación; el marco de 'facturas prácticamente planas' es una postura corporativa, no un resultado aprobado.",
+      "source_name": "New Jersey Resources Corporation, comunicado de resultados del tercer trimestre fiscal 2026 (businesswire.com, 3 de agosto de 2026)"
+    },
+    {
+      "decision": "Elevación reportada del objetivo de capex de Clean Energy Ventures (CEV) para 2027 a 500 millones de dólares, dentro del plan de capex de crecimiento de 4,800-5,200 millones de dólares a nivel de toda la compañía hacia 2030.",
+      "outcome": "Representa una apuesta de crecimiento continuo en energía solar no regulada, con el capex 'resguardado' para preservar créditos fiscales federales.",
+      "uncertainty": "No se verificó en esta investigación el detalle exacto del cronograma de desembolso ni el efecto en el retorno sobre capital esperado del segmento CEV.",
+      "source_name": "New Jersey Resources Corporation, comentarios en llamada de resultados del cuarto trimestre fiscal 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación del CEO Steve Westhoven directamente desde el Formulario DEF 14A más reciente de New Jersey Resources Corporation presentado ante la SEC. No se incluye ninguna cifra de compensación del CEO en esta ficha hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Formulario DEF 14A definitivo más reciente de New Jersey Resources Corporation en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "Confirmar la identidad del director financiero (CFO) de New Jersey Resources, no identificado en esta investigación.",
+    "La decisión final de la BPU sobre el caso tarifario de NJNG presentado el 1 de junio de 2026.",
+    "Confirmación directa de las calificaciones crediticias de NJR/NJNG mediante una fuente primaria de agencia calificadora (la cifra A1/Moody's, A+/Fitch citada por Webull no es primaria y no se confirmó a qué entidad aplica).",
+    "La evolución de la política fiscal federal de energía limpia y su efecto en la economía del segmento Clean Energy Ventures.",
+    "Confirmar directamente contra el Formulario DEF 14A definitivo de NJR la compensación exacta de Steve Westhoven como CEO."
+  ]
+}

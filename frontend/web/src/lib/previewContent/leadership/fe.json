@@ -1,0 +1,42 @@
+{
+  "ticker": "FE",
+  "ceo": {
+    "name": "Brian X. Tierney",
+    "role_explanation": "Presidente y CEO de FirstEnergy, lidera la estrategia de crecimiento regulado centrada en el plan de capital Energize365 y la respuesta de la compañía al legado del escándalo HB6.",
+    "since": null,
+    "source_name": "Resultados y comentarios de la llamada de resultados de FirstEnergy, 2026 (cobertura de Utility Dive y Barchart.com)",
+    "confidence": "media"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026",
+    "source_name": "FirstEnergy, resultados del segundo trimestre de 2026 (Barchart.com); transcripción del primer trimestre de 2026 (Fool.com)",
+    "note": "El plan de capital Energize365 se amplió a aproximadamente 36,000 millones de dólares en cinco años (cifra per cobertura de resultados del segundo trimestre de 2026), con una inversión planificada de capital de aproximadamente 6,000 millones de dólares en 2026 y una inversión en transmisión elevada a cerca de 19,000 millones de dólares dentro del plan, un incremento vinculado al crecimiento de demanda de centros de datos. Este importante salto de capex eleva el riesgo de ejecución y financiamiento (necesidades de deuda/capital), y una parte relevante de su justificación (el pipeline de centros de datos) no está aún completamente contratada.",
+    "capex": "~$6,000 millones (2026); plan de ~$36,000 millones a cinco años",
+    "long_term_debt": null,
+    "dividends_paid": null,
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Expansión del plan de capital Energize365 de un nivel anterior a aproximadamente 36,000 millones de dólares a cinco años, con un aumento significativo en inversión de transmisión.",
+      "outcome": "El plan busca capturar la demanda proyectada de centros de datos, pero una parte relevante de esa demanda (pipeline de ~13 GW frente a 6.4 GW contratados) no está aún en firme.",
+      "uncertainty": "No se confirmó de forma independiente en esta investigación el desglose exacto de la cifra de \"incremento del 35%\" citada en cobertura secundaria contra el 10-K de la compañía.",
+      "source_name": "FirstEnergy, resultados del segundo trimestre de 2026 (Barchart.com)"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la compensación del CEO contra un documento primario DEF 14A (proxy statement) de FirstEnergy; no debe presentarse ninguna cifra de compensación ejecutiva hasta confirmarla contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": null,
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "Confirmación de la fecha exacta de inicio de Brian Tierney como CEO contra una fuente primaria de FirstEnergy.",
+    "Identidad y confirmación del CFO actual de FirstEnergy, no verificada en esta investigación.",
+    "Resolución final (monto confirmado) del acuerdo de restitución por el escándalo HB6 ante PUCO.",
+    "Evolución de la conversión del pipeline de centros de datos (actualmente ~13 GW) hacia demanda contratada en firme.",
+    "Resultado del proceso de PJM sobre el mecanismo de Reliability Backstop Procurement y la asignación de costos de grandes cargas."
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "ticker": "EIX",
+  "competitors": [
+    {
+      "segment": "Utilities reguladas de California (concesiones geográficas separadas, no competencia directa por clientes)",
+      "rivals": ["PG&E Corporation", "Sempra (San Diego Gas & Electric)"],
+      "note": "No existe competencia directa por territorio, ya que cada utility opera una concesión geográfica exclusiva; sin embargo, las tres enfrentan dinámicas similares de fondo de incendios forestales bajo AB 1054 y casos de tarifa ante la CPUC, por lo que suelen compararse entre sí como referencia sectorial.",
+      "source_name": "Conocimiento general de la industria de utilities reguladas de California; no re-verificado de forma independiente en esta investigación",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Ausencia de narrativa de demanda de centros de datos/IA",
+        "finding": "A diferencia de otros utilities de este lote (Entergy, Evergy, Exelon), esta investigación no encontró cifras específicas de crecimiento de carga por centros de datos o inteligencia artificial para EIX.",
+        "figure_note": "Esta ausencia debe tratarse como un vacío de la investigación, no como evidencia de que EIX carezca de una narrativa de crecimiento de ese tipo; el perfil de inversión de EIX a finales de 2026 está dominado por riesgo regulatorio y de litigios por incendios, no por crecimiento de demanda.",
+        "source_name": "Transcripciones de resultados de Edison International, cuarto trimestre de 2025 a segundo trimestre de 2026 (fool.com)",
+        "source_document_date": "2026-07-30",
+        "source_accessed_at": "2026-12-28",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "PG&E Corporation",
+      "evidence": "Ambas compañías operan bajo el mismo marco estatal de responsabilidad por incendios forestales (AB 1054) y enfrentan presiones regulatorias y de calificación crediticia similares derivadas de siniestros recientes en California.",
+      "caveat": "No se encontró en esta investigación una comparación cuantitativa directa de calificación crediticia o exposición a litigios entre EIX y PG&E; se trata de un paralelismo estructural, no de una comparación verificada cifra por cifra.",
+      "source_name": "Conocimiento general de la industria; CPUC, informe sobre incendios forestales de noviembre de 2026",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El \"pacto social\" entre las utilities de California, los reguladores y la legislatura sobre responsabilidad por incendios forestales se está renegociando en tiempo real, con el fondo AB 1054 reconstituido en términos menos favorables y la reforma SB 492 fracasada en 2026.",
+      "what_it_means": "El marco regulatorio que sostiene la rentabilidad de las utilities californianas ya no puede darse por sentado como estable; el riesgo político es ahora un factor central de valoración para todo el sector en ese estado.",
+      "effect_on_company": "Para EIX específicamente, esto se traduce en rebajas de calificación crediticia ya materializadas y en incertidumbre sobre la ejecución completa de su plan de capital hasta 2030.",
+      "is_prediction": false,
+      "source_name": "CPUC, informe sobre incendios forestales del 1 de noviembre de 2026; Utility Dive, cobertura de calificación crediticia de EIX",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Cualquier reintroducción de una reforma de responsabilidad por incendios forestales en la legislatura de California.",
+    "Reposición adicional o cambios en los términos del fondo AB 1054.",
+    "Comparación de calificación crediticia entre EIX/SCE y PG&E/Sempra conforme avancen los litigios de 2025-2026.",
+    "Resultado del primer juicio con jurado por el incendio Eaton, previsto para enero de 2027."
+  ]
+}

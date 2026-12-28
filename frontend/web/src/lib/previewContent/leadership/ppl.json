@@ -1,0 +1,48 @@
+{
+  "ticker": "PPL",
+  "ceo": {
+    "name": "Vincent Sorgi",
+    "role_explanation": "Presidente y CEO de PPL Corporation, lidera la estrategia de crecimiento de capital regulado en Pensilvania, Kentucky y Rhode Island, incluyendo la empresa conjunta Invitium Energy con Blackstone.",
+    "since": "2020-06-01",
+    "source_name": "Comunicado de prensa de PPL de 2020 (\"PPL Chief Executive Officer to retire June 1; Sorgi named successor\"); página de liderazgo actual de PPL",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026",
+    "source_name": "Materiales del plan de capital 2027-2030 de PPL; Zacks, cobertura de resultados de 2026",
+    "note": "PPL anunció una oferta de unidades de capital híbridas (equity units) por 1,000 millones de dólares en febrero de 2026 (valor nominal de 50 dólares por unidad, con una opción de suscriptores de 3 millones de unidades adicionales) para pagar deuda de corto plazo y fines corporativos generales; además, en el segundo trimestre de 2026, emitió 500 millones de dólares de deuda de PPL Electric al 5.75% y 400 millones de dólares de deuda de Rhode Island Energy al 6%, ambas con vencimiento en 2056. La compañía depende fuertemente tanto de instrumentos híbridos de deuda/capital como de deuda de largo plazo para financiar el plan de 25,000 millones de dólares para 2027-2030; el costo de esta deuda (5.75-6%) es notablemente más alto que el que disfrutaban las utilities en la era de tasas bajas, un verdadero viento en contra de costo de capital a nivel sectorial.",
+    "capex": "$25,000 millones (plan 2027-2030)",
+    "long_term_debt": "$500 millones PPL Electric al 5.75% (2056); $400 millones Rhode Island Energy al 6% (2056)",
+    "dividends_paid": null,
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Oferta de unidades de capital híbridas por 1,000 millones de dólares en febrero de 2026 para pagar deuda de corto plazo.",
+      "outcome": "Fortalece la posición de liquidez de corto plazo pero añade un instrumento de financiamiento relativamente costoso al mix de capital de PPL.",
+      "uncertainty": "No se confirmó el costo efectivo final de este instrumento híbrido en esta investigación.",
+      "source_name": "Materiales de resultados de PPL, 2026"
+    },
+    {
+      "decision": "Formación y avance de la empresa conjunta Invitium Energy con Blackstone, incluyendo términos comerciales clave acordados con QTS para ~2 GW de capacidad de generación.",
+      "outcome": "Abre una vía de crecimiento adicional ligada a centros de datos, pero introduce un perfil de riesgo más merchant que el modelo regulado histórico de PPL.",
+      "uncertainty": "No se confirmó el estado de cierre definitivo del acuerdo con QTS en esta investigación.",
+      "source_name": "Cobertura sectorial sobre Invitium Energy y QTS, 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la compensación del CEO contra un documento primario DEF 14A (proxy statement) de PPL; no debe presentarse ninguna cifra de compensación ejecutiva hasta confirmarla contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": null,
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "Confirmación de si Joseph P. Bergstein Jr. continúa como CFO de PPL en 2026, ya que esta investigación no confirmó al incumbente actual.",
+    "Resultado de la solicitud de reconsideración de PPL sobre el caso tarifario de Kentucky.",
+    "Confirmación de la aprobación final de la comisión de Pensilvania sobre el acuerdo tarifario con ALJs favorables.",
+    "Evolución del FFO-sobre-deuda de PPL hacia su objetivo de 16-18%.",
+    "Avance de los términos definitivos del acuerdo Invitium Energy-QTS."
+  ]
+}

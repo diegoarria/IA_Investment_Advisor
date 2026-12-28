@@ -1,0 +1,64 @@
+{
+  "ticker": "PNW",
+  "competitors": [
+    {
+      "segment": "Utilities del Suroeste/corredores de rápido crecimiento de EE. UU.",
+      "rivals": ["NV Energy (Nevada, propiedad de Berkshire Hathaway, no cotiza de forma independiente)", "Salt River Project (área de Phoenix, energía pública, no es un comparable de inversión directo)"],
+      "note": "NV Energy y Salt River Project comparten dinámicas de clima extremo y crecimiento del Suroeste con APS, pero no son comparables de inversión directos por su estructura de propiedad (Berkshire/pública), no cotizada en bolsa de forma independiente.",
+      "source_name": "Caracterización general de utilities del Suroeste de EE. UU.",
+      "confidence": "media"
+    },
+    {
+      "segment": "Utilities imán de centros de datos a nivel nacional",
+      "rivals": ["Georgia Power (Southern Co.)", "Dominion Energy (Virginia)"],
+      "note": "Estas utilities compiten por las mismas decisiones de ubicación (siting) de hyperscalers a nivel nacional que APS.",
+      "source_name": "Caracterización general de la industria, 2026",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento poblacional e industrial del área metropolitana de Phoenix",
+        "finding": "El crecimiento poblacional e industrial de la zona metropolitana de Phoenix, incluyendo manufactura de semiconductores (ampliamente reportado en prensa de negocios general, no re-verificado de forma independiente en esta investigación) y la ubicación de centros de datos, impulsa el crecimiento de carga comprometida de APS.",
+        "figure_note": "~4.5 GW de carga comprometida planeada para el próximo IRP de APS.",
+        "source_name": "APS, llamada de resultados del primer trimestre de 2026 / materiales del IRP",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Georgia Power / Dominion Energy (competidores por siting de centros de datos)",
+      "evidence": "Ambas compañías han desarrollado capacidad y estructuras tarifarias para atraer la misma demanda de hyperscalers que busca APS.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de GW comprometidos entre APS y estos competidores.",
+      "source_name": "Caracterización general de la industria, 2026",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El diseño de tarifas específicas para grandes cargas/centros de datos, que exige a los grandes usuarios financiar su propia infraestructura incremental, se está convirtiendo en una herramienta regulatoria estándar entre las utilities de corredores de rápido crecimiento.",
+      "what_it_means": "APS enmarca su propuesta tarifaria de más del 45% para centros de datos como parte de esta tendencia más amplia de la industria, reflejando enfoques similares a los de NiSource y Xcel.",
+      "effect_on_company": "Si se aprueba, esta tarifa protegería el perfil de margen/crédito de APS frente al riesgo de construcción para grandes cargas, aunque su aprobación final no está confirmada a la fecha de esta investigación.",
+      "is_prediction": false,
+      "source_name": "APS, sala de prensa (aps.com), declaraciones del CEO Geisler, 2026",
+      "confidence": "media"
+    },
+    {
+      "change": "Los planes de recursos integrados (IRP) a nivel nacional están pasando a contar solo demanda \"conocida y comprometida\" (contratada) en lugar de pipelines especulativos.",
+      "what_it_means": "El enfoque de APS de basar su IRP en 4.5 GW de demanda comprometida, en lugar de en pipelines especulativos más amplios, es un ejemplo explícito de este cambio hacia una planificación más conservadora en toda la industria.",
+      "effect_on_company": "Esto hace la cifra de 4.5 GW de APS más creíble que un pipeline puramente especulativo, aunque sigue siendo una cifra de fuente propia de la compañía, no verificada de forma independiente por un tercero.",
+      "is_prediction": false,
+      "source_name": "APS, llamada de resultados del primer trimestre de 2026 / materiales del IRP",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "La decisión final de la ACC sobre el caso tarifario de 2025, incluyendo la tarifa propuesta de más del 45% para grandes cargas/centros de datos.",
+    "La evolución de la demanda pico récord en veranos sucesivos frente a la capacidad de la red de APS.",
+    "Cualquier desarrollo futuro sobre litigio por incendios forestales específico de Arizona/APS, dado que esta investigación no encontró una fuente fechada que lo confirme o descarte."
+  ]
+}

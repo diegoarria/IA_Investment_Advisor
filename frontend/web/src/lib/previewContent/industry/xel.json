@@ -1,0 +1,57 @@
+{
+  "ticker": "XEL",
+  "competitors": [
+    {
+      "segment": "Utilities multiestatales que compiten por siting de hyperscalers/centros de datos",
+      "rivals": ["NiSource (GenCo en Indiana)", "AEP", "Dominion Energy (\"Data Center Alley\" en Virginia)", "Entergy"],
+      "note": "Todas estas utilities compiten activamente por las mismas decisiones de ubicación de hyperscalers y por establecer precedentes de diseño de tarifas para grandes cargas.",
+      "source_name": "Caracterización general de la industria, 2026",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Pipeline de hyperscalers/centros de datos",
+        "finding": "Xcel reporta un pipeline de 20 GW de demanda potencial de hyperscalers/centros de datos, con un objetivo de firmar 6 GW adicionales para finales de 2027. El propio CEO Bob Frenzel ha reconocido explícitamente incertidumbre de pronóstico sobre esta cifra (junio de 2026).",
+        "figure_note": "20 GW de pipeline total; objetivo de +6 GW firmados para finales de 2027.",
+        "source_name": "Xcel Energy, llamadas de resultados de 2026; S&P Global, junio de 2026",
+        "source_document_date": "2026-06-01",
+        "source_accessed_at": "2026-12-28",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "NiSource (GenCo) / AEP / Dominion Energy (competidores por siting de centros de datos)",
+      "evidence": "Estas utilities han desarrollado estructuras de generación dedicada y tarifas para grandes cargas similares a las de Xcel, compitiendo por la misma demanda de hyperscalers.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de pipeline de GW contratados entre Xcel y estos competidores.",
+      "source_name": "Caracterización general de la industria, 2026",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Las estructuras tarifarias de cargo mínimo por demanda y acuerdos de compra de energía (PPA) de largo plazo para grandes cargas se están convirtiendo en una plantilla de la industria.",
+      "what_it_means": "NiSource y APS (Pinnacle West) han adoptado enfoques similares para que los grandes clientes de centros de datos cubran el costo total de su infraestructura, protegiendo a los clientes residenciales.",
+      "effect_on_company": "El acuerdo de Xcel con Google refleja este patrón, aunque la aprobación regulatoria de la estructura de costos sigue pendiente según los reportes consultados en 2026.",
+      "is_prediction": false,
+      "source_name": "S&P Global, entrevista con el CEO Bob Frenzel, 2026",
+      "confidence": "media"
+    },
+    {
+      "change": "El pasivo y el capex de mitigación por incendios forestales (reemplazo de postes, manejo de vegetación) se están convirtiendo en una categoría estructural y recurrente de costo y riesgo de litigio para utilities que operan en territorios secos/ventosos, no en un evento aislado.",
+      "what_it_means": "Xcel es actualmente el ejemplo más expuesto entre este grupo de cinco utilities, con dos litigios de incendios forestales de gran escala (Texas y Colorado) en la misma ventana multianual, uno de ellos -Smokehouse Creek- todavía sin resolver.",
+      "effect_on_company": "El caso de Smokehouse Creek incluye una orden judicial vigente hasta mayo de 2027 que obliga a Xcel a reemplazar postes de distribución deteriorados en áreas de alto riesgo, además de un juicio programado para abril de 2027.",
+      "is_prediction": false,
+      "source_name": "SEC, presentaciones 8-K de Xcel Energy, 2026; Colorado Public Radio, 2025-2026",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "El desarrollo del juicio programado para el 19 de abril de 2027 en el condado de Hemphill, Texas (litigio Smokehouse Creek), sin resolver a la fecha de esta investigación.",
+    "La conversión del pipeline de 20 GW de hyperscalers en contratos firmados adicionales.",
+    "Cómo otras utilities del Oeste/clima seco gestionan litigios de incendios forestales comparables, como referencia para el riesgo estructural de Xcel."
+  ]
+}

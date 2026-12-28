@@ -1,0 +1,58 @@
+{
+  "ticker": "IDA",
+  "competitors": [
+    {
+      "segment": "Eléctricas reguladas comparables del Pacífico Noroeste / Mountain West",
+      "rivals": ["PacifiCorp (filial de PPL Corporation)", "Avista Corporation", "Portland General Electric", "NorthWestern Energy Group"],
+      "note": "Idaho Power opera en un territorio adyacente o superpuesto con estas eléctricas reguladas del Pacífico Noroeste y Mountain West; todas comparten el modelo de monopolio natural regulado estatal. PacifiCorp es la filial operativa de PPL Corporation y no debe confundirse con el ticker PPL de midcap utilizado en otras fichas de este lote.",
+      "source_name": "Perfil corporativo y territorial de IDACORP/Idaho Power; expedientes regulatorios regionales",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de demanda de grandes cargas (probable centros de datos)",
+        "finding": "Comentarios de la gerencia en la llamada de resultados del primer trimestre de 2026 indican que el crecimiento de contratos de grandes cargas es actualmente suficientemente fuerte como para que la compañía evite presentar un nuevo caso tarifario general en 2026, una señal de crecimiento de demanda específica del sector eléctrico regulado.",
+        "figure_note": "Comentario cualitativo de un solo trimestre; no se reportó una cifra específica de megavatios o ingresos asociados a estos contratos de grandes cargas en esta investigación.",
+        "source_name": "IDACORP, Inc., transcripción de la llamada de resultados del primer trimestre de 2026 (fool.com, 30 de abril de 2026)",
+        "source_document_date": "2026-04-30",
+        "source_accessed_at": "2026-12-28",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "PacifiCorp / Avista / Portland General Electric",
+      "evidence": "Estas eléctricas reguladas del Pacífico Noroeste comparten el mismo marco de monopolio natural regulado estatal que Idaho Power y enfrentan presiones similares de crecimiento de demanda y riesgo de incendios forestales.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de tarifas, crecimiento de carga o calificaciones crediticias entre Idaho Power y estos competidores regionales.",
+      "source_name": "Perfil corporativo y regulatorio regional de las eléctricas del Pacífico Noroeste",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Adopción de marcos de responsabilidad por incendios forestales basados en planes de mitigación aprobados regulatoriamente, como la Ley de Estándar de Cuidado contra Incendios Forestales de Idaho (orden de la IPUC, septiembre de 2025; plan 2026 aprobado el 14 de abril de 2026).",
+      "what_it_means": "Las comisiones regulatorias del oeste de Estados Unidos están adoptando de forma creciente marcos que otorgan presunciones de ausencia de negligencia a las eléctricas que cumplen planes de mitigación aprobados, siguiendo precedentes vistos antes en California y Oregón. Esto es una tendencia regulatoria de todo el sector en la región, no exclusiva de Idaho Power.",
+      "effect_on_company": "Idaho Power cuenta ahora con este marco de protección regulatoria en Idaho, aunque un acuerdo reportado (no confirmado mediante fuente primaria) de aproximadamente 800,000 dólares relacionado con el Valley Fire sugiere que la exposición a litigios por incendios no desaparece completamente bajo este marco.",
+      "is_prediction": false,
+      "source_name": "Idaho Public Utilities Commission, orden sobre el marco de responsabilidad por incendios forestales (septiembre de 2025; plan 2026 aprobado el 14 de abril de 2026)",
+      "confidence": "media"
+    },
+    {
+      "change": "Crecimiento de demanda de grandes cargas (probablemente centros de datos) en el territorio de servicio de Idaho Power y en la región Mountain West/Pacífico Noroeste en general.",
+      "what_it_means": "Varias eléctricas reguladas de esta región están viendo señales de crecimiento de demanda industrial/de grandes cargas que podría reducir la necesidad de casos tarifarios generales en el corto plazo, aunque esto depende de que esos contratos se materialicen como lo esperado.",
+      "effect_on_company": "Idaho Power señaló en abril de 2026 que es poco probable que presente un caso tarifario general en 2026 debido a este crecimiento de grandes cargas.",
+      "is_prediction": true,
+      "source_name": "IDACORP, Inc., transcripción de la llamada de resultados del primer trimestre de 2026 (fool.com, 30 de abril de 2026)",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si el crecimiento de contratos de grandes cargas en el territorio de Idaho Power se mantiene y permite seguir evitando un nuevo caso tarifario general.",
+    "Nuevos desarrollos en litigios o reclamaciones relacionadas con incendios forestales en Idaho, y confirmación directa del acuerdo reportado del Valley Fire.",
+    "La evolución de las calificaciones crediticias de IDACORP (Moody's A3/Baa2, S&P A-/BBB) tras la autorización de bonos de 1,500 millones de dólares de junio de 2026.",
+    "Comparación de crecimiento de demanda y resultados regulatorios entre Idaho Power y sus pares regionales (PacifiCorp, Avista, Portland General Electric, NorthWestern Energy)."
+  ]
+}

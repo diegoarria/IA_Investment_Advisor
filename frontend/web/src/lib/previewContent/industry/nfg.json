@@ -1,0 +1,65 @@
+{
+  "ticker": "NFG",
+  "competitors": [
+    {
+      "segment": "Exploración y producción ligada a Marcellus/Apalache (comparable para Seneca Resources)",
+      "rivals": ["CNX Resources", "EQT Corporation"],
+      "note": "Estas compañías de E&P son comparables directas para el segmento Seneca Resources de NFG en la exposición a precios de gas natural de la cuenca Apalache, aunque no operan el componente de distribución/gasoducto regulado que NFG también posee.",
+      "source_name": "Perfil sectorial de exploración y producción en la cuenca Apalache",
+      "confidence": "media"
+    },
+    {
+      "segment": "Distribución de gas regulado (comparable para National Fuel Gas Distribution Corp)",
+      "rivals": ["Southwest Gas Holdings", "Segmento de gas de WEC Energy Group"],
+      "note": "Estas utilidades de distribución de gas son comparables para el segmento regulado de NFG, aunque ninguna combina distribución regulada con un segmento de E&P propio como lo hace NFG, lo que hace difícil definir un conjunto de pares limpio para la compañía en su conjunto.",
+      "source_name": "Perfil sectorial de utilidades de distribución de gas",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Moderación del crecimiento de producción de gas en la cuenca Apalache",
+        "finding": "La guía de producción del año fiscal 2027 de Seneca Resources (400-435 Bcf, relativamente plana frente a 419.5 Bcf en el año fiscal 2026) es consistente con una moderación general del crecimiento de producción en la cuenca Apalache, aunque esta investigación solo cuenta con un punto de datos de una compañía, no un benchmark entre varias empresas del sector.",
+        "figure_note": "Guía de producción fiscal 2027 de Seneca: 400-435 Bcf, frente a 419.5 Bcf en el año fiscal 2026.",
+        "source_name": "S&P Global Market Intelligence, 6 de noviembre de 2026",
+        "source_document_date": "2026-11-06",
+        "source_accessed_at": "2026-12-28",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "CNX Resources / EQT Corporation",
+      "evidence": "Estas compañías compiten con el segmento Seneca Resources de NFG en producción de gas natural en la cuenca Apalache, bajo exposición similar a los precios de mercado del gas.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de costos de producción o volúmenes entre Seneca Resources y estos competidores.",
+      "source_name": "Perfil sectorial de exploración y producción en la cuenca Apalache",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Presión estructural de descarbonización/electrificación sobre las utilidades de distribución de gas del noreste de Estados Unidos.",
+      "what_it_means": "Es un tema sectorial ampliamente discutido: las políticas de electrificación en estados del noreste podrían erosionar gradualmente la demanda de gas natural a largo plazo para utilidades de distribución como la de NFG.",
+      "effect_on_company": "No se encontró en esta investigación una fuente fechada específica para NFG que cuantifique este efecto; se trata como una consideración sectorial general aplicable al segmento de distribución de NFG, no como un hallazgo específico cuantificado para la compañía.",
+      "is_prediction": true,
+      "source_name": "Discusión sectorial general sobre descarbonización/electrificación en utilidades de gas del noreste de Estados Unidos",
+      "confidence": "baja"
+    },
+    {
+      "change": "Reestructuración de compañías integradas de gas natural mediante la separación de segmentos de E&P de sus negocios regulados.",
+      "what_it_means": "La separación planeada de Seneca Resources de NFG, prevista para la segunda mitad del año calendario 2027, es un ejemplo específico de una compañía de gas diversificada moviéndose hacia una estructura más centrada en el negocio regulado, una decisión estratégica propia de la compañía más que una tendencia confirmada de todo el sector en esta investigación.",
+      "effect_on_company": "Si se completa, la separación cambiaría la mezcla de negocio de NFG, reduciendo su exposición directa al precio del gas natural y potencialmente simplificando su conjunto de comparables sectoriales.",
+      "is_prediction": true,
+      "source_name": "S&P Global Market Intelligence, 6 de noviembre de 2026",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Avances en la separación planeada de Seneca Resources y su efecto en el conjunto de comparables sectoriales de NFG.",
+    "La evolución de los precios del gas natural en la cuenca Apalache y su efecto en Seneca Resources frente a CNX Resources y EQT Corporation.",
+    "El resultado final del caso tarifario de la FERC para National Fuel Gas Supply Corporation.",
+    "Cualquier desarrollo cuantificado sobre el efecto de la electrificación/descarbonización en la demanda de gas del segmento de distribución de NFG."
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "ticker": "OGE",
+  "competitors": [
+    {
+      "segment": "Eléctricas reguladas comparables del Great Plains/Sur Central",
+      "rivals": ["Xcel Energy (Southwestern Public Service)", "Evergy", "Entergy Arkansas", "Public Service Company of Oklahoma (filial de AEP, competidora/comparable directa dentro de Oklahoma)"],
+      "note": "Public Service Company of Oklahoma es una comparable directa dentro del mismo estado; Entergy Arkansas es relevante específicamente para el territorio de OG&E en el oeste de Arkansas.",
+      "source_name": "Perfil sectorial de eléctricas reguladas del Great Plains/Sur Central",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de carga en Oklahoma vinculado posiblemente a centros de datos",
+        "finding": "El crecimiento de carga industrial/posiblemente de centros de datos en Oklahoma parece ser un impulsor detrás del programa de capex de gran magnitud de OGE, consistente con el patrón regional también observado en IDA (Idaho), aunque este impulsor específico no fue directamente confirmado en el material sourced de esta investigación.",
+        "figure_note": "No se encontró una cifra específica de megavatios o ingresos asociados a este crecimiento de carga en esta investigación.",
+        "source_name": "Inferencia a partir de comentarios generales de gerencia sobre el programa de capex de OGE, no confirmada específicamente",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "baja"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Public Service Company of Oklahoma (filial de AEP)",
+      "evidence": "Compite directamente con OG&E dentro del estado de Oklahoma por territorio de servicio regulado y en comparaciones regulatorias de costo/tarifa.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de tarifas, ROE aprobado o calificación crediticia entre OG&E y Public Service Company of Oklahoma.",
+      "source_name": "Perfil comparativo de eléctricas reguladas de Oklahoma",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Adopción de marcos regulatorios más favorables y mecanismos de recuperación de costos mejorados en estados con crecimiento de demanda, reflejada en la mejora de perspectiva de Moody's (negativa a estable) para OGE Energy y OG&E.",
+      "what_it_means": "Refleja un patrón más amplio de comisiones de servicios públicos en estados de crecimiento adoptando trackers/riders más favorables a las utilidades para apoyar programas de capex de gran magnitud; OGE es una instancia específica de esta tendencia según cobertura referenciada en sus resultados.",
+      "effect_on_company": "La mejora de perspectiva no cambia la calificación crediticia en sí, pero sugiere condiciones de financiamiento potencialmente más estables para el programa de capex de la compañía.",
+      "is_prediction": false,
+      "source_name": "Cobertura referenciada en materiales de resultados del segundo/tercer trimestre de 2026 de OGE Energy sobre el cambio de perspectiva de Moody's",
+      "confidence": "media"
+    },
+    {
+      "change": "Posible crecimiento de carga industrial/de centros de datos en Oklahoma impulsando necesidades de capex de gran magnitud.",
+      "what_it_means": "Es un patrón regional visto también en otras eléctricas de este lote (como IDA en Idaho), donde el crecimiento de grandes cargas está impulsando programas de inversión significativos.",
+      "effect_on_company": "No se confirmó directamente en el material sourced de esta investigación que este crecimiento de carga sea el impulsor específico del programa de capex reportado de OGE.",
+      "is_prediction": true,
+      "source_name": "Inferencia a partir de patrones regionales observados en este lote, no confirmada específicamente para OGE",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "Confirmación primaria de la cifra de capex de 7,800 millones de dólares y su relación con el crecimiento de demanda en Oklahoma.",
+    "El resultado del caso tarifario de distribución/subestaciones de Oklahoma presentado en 2026.",
+    "La comparación de resultados regulatorios entre OG&E y Public Service Company of Oklahoma (AEP) dentro del mismo estado.",
+    "Confirmación directa del comunicado de Moody's sobre el cambio de perspectiva para OGE Energy y OG&E."
+  ]
+}

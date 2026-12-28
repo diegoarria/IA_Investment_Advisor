@@ -1,0 +1,55 @@
+{
+  "ticker": "CMS",
+  "ceo": {
+    "name": "Garrick Rochow",
+    "role_explanation": "Es el presidente y director ejecutivo (CEO) de CMS Energy y Consumers Energy desde 2016, según perfil de terceros. Esta investigación no re-verificó de forma independiente esta información contra el proxy (DEF 14A) de la compañía en esta pasada de investigación.",
+    "since": null,
+    "source_name": "Perfil corporativo de terceros sobre el liderazgo de CMS Energy (no re-verificado contra el DEF 14A primario en esta investigación)",
+    "confidence": "media"
+  },
+  "cfo": {
+    "name": "Sri Maddipati",
+    "role_explanation": "Es el director financiero (CFO) de CMS Energy efectivo el 3 de junio de 2026, sucediendo a Rejji Hayes (retirado). Maddipati se desempeñaba previamente como vicepresidente senior y presidente de Electric Supply; Chris Fultz asumió ese rol tras la transición.",
+    "since": "2026-06-03",
+    "source_name": "CMS Energy, comunicado de prensa, junio de 2026",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026-2030 (plan de capital a cinco años, cifra exacta inconsistente entre fuentes secundarias)",
+    "source_name": "Utility Dive, cobertura del plan de venta de NorthStar; transcripción de la llamada de resultados del cuarto trimestre de 2025 de CMS Energy",
+    "note": "CMS planea vender su portafolio de energía renovable no regulado (NorthStar Clean Energy Services), con el objetivo de obtener aproximadamente 500 millones de dólares netos, buscando que casi todas sus ganancias provengan de utilities reguladas después de 2027 -esta venta aún no se ha confirmado como cerrada en esta investigación-. La compañía expandió su plan de capital a cinco años en más del 25% sobre el plan anterior, impulsado por un crecimiento de carga guiado del 3% ajustado por clima en 2026 y de 2-3% hacia 2030, atribuido a demanda industrial y de centros de datos. Fuentes secundarias dan cifras materialmente distintas para el monto total del plan (17,000 millones, 24,000 millones, y una posiblemente errónea de 72,000 millones de dólares aparecen en distintas coberturas), por lo que no se incluye una cifra única de capex sin verificación contra el 10-K primario de la compañía.",
+    "capex": null,
+    "long_term_debt": null,
+    "dividends_paid": null,
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Plan de venta del portafolio de energía renovable no regulado NorthStar Clean Energy Services, con el objetivo de obtener aproximadamente 500 millones de dólares netos y simplificar la compañía hacia un perfil de ganancias casi puramente regulado después de 2027.",
+      "outcome": "El resultado aún no está confirmado como cerrado en esta investigación; el objetivo es reducir la exposición a riesgo de mercado/precio merchant y concentrarse en ganancias reguladas más predecibles.",
+      "uncertainty": "No se verificó en esta investigación si la venta de NorthStar se ha cerrado o en qué términos finales.",
+      "source_name": "Utility Dive, cobertura del plan de CMS Energy de vender activos renovables"
+    },
+    {
+      "decision": "Presentación de múltiples casos tarifarios eléctricos y de gas en sucesión rápida ante la MPSC, incluyendo el caso eléctrico U-22070 presentado poco más de dos meses después de la decisión del caso anterior (U-21870).",
+      "outcome": "El caso anterior (U-21870) fue aprobado en aproximadamente 276.7 millones de dólares (más del 65% de lo solicitado) con un ROE del 9.90%; el resultado del nuevo caso U-22070 (480.8 millones de dólares según S&P Global, o 456 millones según la compañía) no se conoce aún.",
+      "uncertainty": "No se verificó el resultado final del caso U-22070 ni de la nueva solicitud de gas reportada por el Procurador General de Michigan el 18 de diciembre de 2026.",
+      "source_name": "S&P Global Market Intelligence, junio de 2026; comunicado de prensa del Procurador General de Michigan, 18 de diciembre de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación del CEO Garrick Rochow directamente desde el Formulario DEF 14A más reciente de CMS Energy presentado ante la SEC. No se incluye ninguna cifra de compensación del CEO en esta ficha hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Formulario DEF 14A más reciente de CMS Energy en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "El resultado del caso tarifario eléctrico U-22070 ante la MPSC y el de la nueva solicitud de aumento tarifario de gas reportada en diciembre de 2026.",
+    "Cualquier nueva orden de emergencia del Departamento de Energía que extienda la operación de la planta de carbón J.H. Campbell más allá de lo ya reportado.",
+    "El cierre efectivo de la venta del portafolio renovable NorthStar y el monto neto finalmente obtenido.",
+    "La cifra de capex a cinco años que CMS confirme en su próximo Formulario 10-K, dada la inconsistencia entre fuentes secundarias ($17B/$24B/$72B).",
+    "Confirmar directamente contra el Formulario DEF 14A más reciente de CMS la compensación del CEO."
+  ]
+}

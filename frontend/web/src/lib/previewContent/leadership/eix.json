@@ -1,0 +1,55 @@
+{
+  "ticker": "EIX",
+  "ceo": {
+    "name": "Pedro Pizarro",
+    "role_explanation": "Presidente y CEO de Edison International; confirmado en el puesto de forma continua a través de la llamada de resultados del segundo trimestre de 2026, incluyendo declaraciones públicas suyas sobre el perfil crediticio de la compañía.",
+    "since": null,
+    "source_name": "Edison International, transcripción de resultados del segundo trimestre de 2026 (fool.com, 2026-07-30)",
+    "confidence": "alta"
+  },
+  "cfo": {
+    "name": "Aaron Moss",
+    "role_explanation": "CFO de Edison International desde el 3 de julio de 2026, tras ser previamente CFO de SCE; sucedió a Maria Rigatti, quien se retiró el 1 de septiembre de 2026.",
+    "since": "2026-07-03",
+    "source_name": "Cobertura de llamadas de resultados del cuarto trimestre de 2025 y primer/segundo trimestre de 2026 (aol.com / finance.yahoo.com)",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026",
+    "source_name": "Edison International, transcripción de resultados del segundo trimestre de 2026 (fool.com, 2026-07-30)",
+    "note": "La gerencia guió una utilidad por acción (EPS) central de 5.90-6.20 dólares para 2026, con un objetivo de crecimiento de largo plazo del 5-7% anual, respaldado por un plan de capital de 38,000-41,000 millones de dólares hasta 2030 aprobado mediante la decisión del Caso de Tarifa General 2025. La gerencia ha calificado 2026 como un año \"relativamente tranquilo\" en términos regulatorios, pero ha condicionado la certeza del capex futuro a una acción legislativa sobre responsabilidad por incendios forestales que, a la fecha de esta investigación, no se ha producido.",
+    "capex": "38,000-41,000 millones de dólares (plan hasta 2030)",
+    "long_term_debt": null,
+    "dividends_paid": null,
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Transición de CFO de Maria Rigatti (retiro) a Aaron Moss, quien venía del rol de CFO de SCE.",
+      "outcome": "Transición completada de forma ordenada entre julio y septiembre de 2026, sin señales de disrupción reportadas en las llamadas de resultados subsecuentes.",
+      "uncertainty": "No se encontró en esta investigación comentario de analistas sobre el impacto estratégico de este cambio más allá de la continuidad operativa.",
+      "source_name": "Cobertura de llamadas de resultados Q4 2025 / Q1-Q2 2026 (aol.com, finance.yahoo.com)"
+    },
+    {
+      "decision": "Compromiso de un plan de capital de 38,000-41,000 millones de dólares hasta 2030, condicionado por la propia gerencia a una reforma legislativa de responsabilidad por incendios forestales en California.",
+      "outcome": "El plan está guiado pero su ejecución completa depende de una variable política (SB 492 o una reforma sucesora) que no se ha resuelto a finales de 2026.",
+      "uncertainty": "No es posible confirmar en esta investigación si el plan de capital se ajustará a la baja en ausencia de reforma legislativa, ni en qué magnitud.",
+      "source_name": "Edison International, transcripción de resultados del segundo trimestre de 2026 (fool.com, 2026-07-30)"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la compensación del CEO Pedro Pizarro contra un documento primario (DEF 14A / proxy statement). No se debe presentar ninguna cifra de compensación ejecutiva como confirmada sin esa verificación.",
+    "compensation_verified": false,
+    "compensation_period": null,
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "Resultado del juicio con jurado previsto para enero de 2027 sobre el incendio Eaton.",
+    "Cualquier acción adicional de calificación crediticia (S&P, Fitch o una primera acción de Moody's) sobre EIX/SCE.",
+    "Progreso o fracaso de una reforma legislativa de responsabilidad por incendios forestales en California (sucesora de SB 492).",
+    "Ejecución del plan de capital de 38,000-41,000 millones de dólares hasta 2030 condicionado a esa reforma.",
+    "Evolución del número de reclamos y ofertas del Programa de Compensación por el Incendio Eaton."
+  ]
+}

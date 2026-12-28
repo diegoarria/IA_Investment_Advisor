@@ -1,0 +1,58 @@
+{
+  "ticker": "NWE",
+  "competitors": [
+    {
+      "segment": "Eléctricas/gas reguladas comparables del Mountain West/Great Plains",
+      "rivals": ["Black Hills Corp (socio de fusión, no un competidor en curso una vez combinadas)", "IDACORP/Idaho Power (también en este lote)", "Avista Corporation", "Portland General Electric", "MDU Resources"],
+      "note": "Black Hills Corp dejará de ser un competidor independiente de NorthWestern una vez que la fusión se cierre, al convertirse en su matriz combinada; hasta que se confirme el cierre, ambas siguen siendo entidades públicas separadas.",
+      "source_name": "Daily Montanan, 10 de noviembre de 2026; perfil sectorial de eléctricas reguladas del Mountain West",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Consolidación de utilidades de tamaño medio para ganar escala",
+        "finding": "Black Hills Corp (BKH) y NorthWestern Energy Group (NWE) anunciaron un acuerdo de fusión totalmente en acciones valorado en aproximadamente 15,400 millones de dólares. La Comisión de Servicios Públicos de Montana aprobó el acuerdo por una votación de 3-2 el 10 de noviembre de 2026, la última aprobación regulatoria requerida tras las aprobaciones previas de la FERC, Nebraska y Dakota del Sur. No se ha confirmado una fecha de cierre. Esto refleja una tendencia más amplia del sector de consolidación de utilidades de tamaño medio para lograr escala que apoye el financiamiento de capex y las métricas crediticias, aunque esta investigación cuenta con un solo caso de este tipo, no un benchmark de múltiples fusiones.",
+        "figure_note": "Valor empresarial de aproximadamente 15,400 millones de dólares; estructura de propiedad proyectada de 56% Black Hills / 44% NorthWestern.",
+        "source_name": "Daily Montanan, 10 de noviembre de 2026; dealroom.co; nbcmontana.com",
+        "source_document_date": "2026-11-10",
+        "source_accessed_at": "2026-12-28",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "IDACORP/Idaho Power",
+      "evidence": "Ambas son eléctricas reguladas del Mountain West con exposición similar al crecimiento de demanda regional y a marcos de responsabilidad por incendios forestales.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de escala, calificación crediticia o resultados regulatorios entre NorthWestern e IDACORP.",
+      "source_name": "Perfil comparativo de eléctricas reguladas del Mountain West",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Black Hills Corp (BKH) y NorthWestern Energy Group (NWE) anunciaron un acuerdo de fusión totalmente en acciones valorado en aproximadamente 15,400 millones de dólares. La Comisión de Servicios Públicos de Montana aprobó el acuerdo por una votación de 3-2 el 10 de noviembre de 2026, la última aprobación regulatoria requerida tras las aprobaciones previas de la FERC, Nebraska y Dakota del Sur. No se ha confirmado una fecha de cierre; el acuerdo se reporta como próximo a cerrarse, pero NO debe presentarse como ya cerrado.",
+      "what_it_means": "La compañía combinada se prevé que se llame 'Bright Horizon Energy' una vez cerrada la transacción, con NorthWestern convirtiéndose en subsidiaria de propiedad total, los accionistas de Black Hills poseyendo aproximadamente el 56% de la entidad combinada, y Brian Bird previsto para liderar la compañía combinada. Hasta que se confirme el cierre, NWE debe tratarse editorialmente como una compañía independiente, públicamente cotizada por separado; 'Bright Horizon Energy' es un nombre previsto para el futuro, no una identidad operativa ya consolidada.",
+      "effect_on_company": "NorthWestern puede dejar de existir como entidad pública independiente bajo su estructura actual una vez que la fusión se cierre; esto no ha ocurrido aún según esta investigación y debe comunicarse de esa forma.",
+      "is_prediction": false,
+      "source_name": "Daily Montanan, 10 de noviembre de 2026; dealroom.co; nbcmontana.com",
+      "confidence": "alta"
+    },
+    {
+      "change": "Preparación de un plan de mitigación de incendios forestales ante la Comisión de Servicios Públicos de Dakota del Sur para la segunda mitad de 2026.",
+      "what_it_means": "Consistente con la tendencia sectorial más amplia de marcos de responsabilidad por incendios forestales vista también en IDA (Idaho), las eléctricas del oeste de Estados Unidos están adoptando planes de mitigación formales ante crecientes riesgos climáticos.",
+      "effect_on_company": "NorthWestern se encuentra en proceso de preparar esta presentación regulatoria, según comentarios de gerencia en la llamada de resultados.",
+      "is_prediction": false,
+      "source_name": "NorthWestern Energy Group, comentarios en llamada de resultados 2026",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "La confirmación del cierre efectivo de la fusión con Black Hills Corp, aún pendiente pese a contar con todas las aprobaciones regulatorias.",
+    "La transición operativa hacia la entidad combinada 'Bright Horizon Energy' si/cuando se cierre la transacción.",
+    "La presentación del plan de mitigación de incendios forestales ante la Comisión de Dakota del Sur.",
+    "Cualquier impugnación adicional a la aprobación de la fusión en Montana, dado que pasó por una votación dividida de 3-2."
+  ]
+}

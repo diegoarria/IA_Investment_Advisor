@@ -1,0 +1,48 @@
+{
+  "ticker": "BKH",
+  "ceo": {
+    "name": "Linn Evans",
+    "role_explanation": "Es presidente y director ejecutivo (CEO) de Black Hills Corporation, confirmado a través de su propia cita en el comunicado de resultados del año fiscal 2025 (\"Entregamos otro año sólido...\"). Lidera la compañía en el período previo al cierre esperado de la fusión pendiente con NorthWestern Energy Group.",
+    "since": null,
+    "source_name": "seekingalpha.com, comunicado de resultados de Black Hills Corporation, 2026",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026-2030 (plan de capital) y evento de fusión pendiente",
+    "source_name": "Black Hills Corporation, llamada de resultados del primer trimestre de 2026; S&P Global Market Intelligence, agosto de 2025; Comisión de Servicios Públicos de Montana, 10 de noviembre de 2026",
+    "note": "El evento de asignación de capital dominante para BKH es el acuerdo de fusión totalmente en acciones con NorthWestern Energy Group (NWE), valorado en aproximadamente 15,400 millones de dólares. La Comisión de Servicios Públicos de Montana aprobó el acuerdo por una votación de 3-2 el 10 de noviembre de 2026, la última aprobación regulatoria requerida tras las aprobaciones previas de la FERC, Nebraska y Dakota del Sur. No se ha confirmado una fecha de cierre; el acuerdo se reporta como próximo a cerrarse, pero NO debe presentarse como ya cerrado. La compañía combinada se prevé que se llame \"Bright Horizon Energy\" una vez cerrada la transacción, con NorthWestern convirtiéndose en subsidiaria de propiedad total, los accionistas de Black Hills poseyendo aproximadamente el 56% de la entidad combinada, y el CEO actual de NorthWestern, Brian Bird, previsto para liderar la compañía combinada. Al margen de la fusión, BKH mantiene un plan de capital independiente de cinco años (2026-2030) de 4,700 millones de dólares, con tratamiento deliberadamente conservador de la demanda de centros de datos (~600 MW ya confirmados, sin inversión adicional comprometida), y una necesidad de equity 2026 estimada en 50-70 millones de dólares.",
+    "capex": "~4,700 millones de dólares (plan de capital independiente 2026-2030, al margen del evento de fusión)",
+    "long_term_debt": "vencimiento de deuda de 400 millones de dólares en enero de 2027",
+    "dividends_paid": null,
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Acuerdo de fusión totalmente en acciones con NorthWestern Energy Group, valorado en ~15,400 millones de dólares. La Comisión de Servicios Públicos de Montana aprobó el acuerdo por votación de 3-2 el 10 de noviembre de 2026, la última aprobación regulatoria requerida tras FERC, Nebraska y Dakota del Sur.",
+      "outcome": "Pendiente/incierto: no se ha confirmado una fecha de cierre. Si cierra, la entidad combinada se prevé que se llame \"Bright Horizon Energy\", con los accionistas de Black Hills poseyendo ~56% de la entidad combinada y Brian Bird (actual CEO de NorthWestern) previsto para liderarla.",
+      "uncertainty": "No se confirmó una fecha de cierre en esta investigación; cualquier referencia a \"Bright Horizon Energy\" como entidad ya operativa sería inexacta a la fecha de esta investigación.",
+      "source_name": "Comisión de Servicios Públicos de Montana, decisión del 10 de noviembre de 2026; S&P Global Market Intelligence, agosto de 2025"
+    },
+    {
+      "decision": "Establecimiento de un plan de capital independiente de cinco años (2026-2030) de 4,700 millones de dólares, con tratamiento deliberadamente conservador de la demanda de centros de datos -financiando únicamente los ~600 MW ya confirmados, excluyendo explícitamente inversión adicional de grandes cargas hasta contar con contratos más firmes.",
+      "outcome": "Postura crediticia-prudente que limita las necesidades de equity de corto plazo (50-70 millones de dólares para 2026), aunque deja fuera capex de crecimiento potencial a la espera de demanda adicional contratada.",
+      "uncertainty": "No se confirmó si este plan de capital independiente se mantendrá sin cambios una vez que la fusión con NorthWestern cierre.",
+      "source_name": "Black Hills Corporation, llamada de resultados del primer trimestre de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación del CEO Linn Evans directamente desde el Form DEF 14A más reciente de Black Hills Corporation presentado ante la SEC. No se incluye ninguna cifra de compensación del CEO en esta ficha hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Black Hills Corporation en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "El anuncio de una fecha de cierre confirmada para la fusión BKH-NorthWestern, dado que la última aprobación regulatoria requerida (Montana) ya se obtuvo el 10 de noviembre de 2026.",
+    "Cualquier cambio a la estructura de liderazgo previamente anunciada (Brian Bird liderando la entidad combinada) antes del cierre.",
+    "El vencimiento de deuda de 400 millones de dólares en enero de 2027 y su refinanciamiento.",
+    "La conversión de carga adicional de centros de datos en contratos firmados más allá de los ~600 MW ya confirmados.",
+    "La identidad del CFO de Black Hills Corporation, no confirmada en esta investigación."
+  ]
+}

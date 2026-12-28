@@ -1,0 +1,48 @@
+{
+  "ticker": "NFG",
+  "ceo": {
+    "name": "David Bauer",
+    "role_explanation": "Es presidente y director ejecutivo (CEO) de National Fuel Gas Company, confirmado mediante la transcripción de la llamada de resultados del tercer trimestre fiscal 2026 (s1.q4cdn.com).",
+    "since": null,
+    "source_name": "National Fuel Gas Company, transcripción de la llamada de resultados del tercer trimestre fiscal 2026 (s1.q4cdn.com)",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026",
+    "source_name": "National Fuel Gas Company, transcripciones de llamadas de resultados del tercer y cuarto trimestre fiscal 2026; Motley Fool (emisión de bonos)",
+    "note": "Las dos decisiones de capital/estructura más relevantes del período son: (1) la emisión de 1,500 millones de dólares en nuevos bonos en junio de 2026, reportada por una fuente secundaria (Motley Fool) como la mayor emisión de deuda en la historia de la compañía, no verificada de forma independiente contra el 10-Q o 8-K primario en esta investigación; y (2) la separación planeada del segmento de exploración y producción Seneca Resources, prevista para la segunda mitad del año calendario 2027, que reestructuraría de forma significativa la mezcla de negocio y el perfil de financiamiento de la compañía. Ambos eventos son decisiones divulgadas, pendientes o en proceso, no transacciones completadas en el período revisado.",
+    "capex": null,
+    "long_term_debt": "emisión reportada de 1,500 millones de dólares en nuevos bonos en junio de 2026 (fuente secundaria, no verificada de forma independiente)",
+    "dividends_paid": null,
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Separación planeada del segmento de exploración y producción Seneca Resources, prevista para la segunda mitad del año calendario 2027.",
+      "outcome": "De completarse según lo previsto, cambiaría de forma relevante la mezcla de negocio de NFG hacia el lado regulado/de gasoducto y reduciría su exposición directa al precio del gas natural.",
+      "uncertainty": "Se trata de un plan previsto ('targeted'), no de una transacción ejecutada; no hay confirmación de la estructura final, el calendario definitivo ni los términos de la separación en esta investigación.",
+      "source_name": "S&P Global Market Intelligence, 6 de noviembre de 2026"
+    },
+    {
+      "decision": "Emisión de 1,500 millones de dólares en nuevos bonos en junio de 2026, descrita por una fuente secundaria como la mayor emisión de deuda en la historia de la compañía.",
+      "outcome": "Según la fuente secundaria, esta emisión incrementaría el gasto por intereses y presionaría las métricas crediticias en el corto plazo.",
+      "uncertainty": "Esta cifra y su efecto no fueron verificados de forma independiente contra el 10-Q o 8-K primario de la compañía en esta investigación.",
+      "source_name": "Motley Fool, reporte sobre emisión de bonos de National Fuel Gas Company, junio de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación del CEO David Bauer directamente desde el Formulario DEF 14A más reciente de National Fuel Gas Company presentado ante la SEC. No se incluye ninguna cifra de compensación del CEO en esta ficha hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Formulario DEF 14A definitivo más reciente de National Fuel Gas Company en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "La identidad definitiva del director financiero (CFO) de National Fuel Gas Company: una transcripción del tercer trimestre fiscal 2026 señala a Timothy Silverstein como Tesorero y CFO, mientras que un encabezado del cuarto trimestre reportadamente señala a Justin Loweth (presidente de Seneca Resources/National Fuel Midstream) en ese mismo cargo. Esta contradicción no está resuelta y requiere verificación directa antes de asignar un nombre definitivo.",
+    "Avances concretos en la separación planeada de Seneca Resources (calendario, estructura, implicaciones fiscales) prevista para la segunda mitad del año calendario 2027.",
+    "Confirmación de la cifra de emisión de bonos de 1,500 millones de dólares de junio de 2026 contra una fuente primaria (10-Q/8-K).",
+    "Confirmación directa de las calificaciones crediticias actuales de NFG mediante una agencia calificadora primaria.",
+    "El resultado final del caso tarifario de la FERC para National Fuel Gas Supply Corporation."
+  ]
+}

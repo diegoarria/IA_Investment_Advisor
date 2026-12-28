@@ -1,0 +1,50 @@
+{
+  "ticker": "PPL",
+  "competitors": [
+    {
+      "segment": "Utilities reguladas en Pensilvania, Kentucky y el Atlántico Medio",
+      "rivals": ["Exelon (PECO)", "FirstEnergy", "American Electric Power", "Duke Energy"],
+      "note": "Exelon/PECO es un par directo en Pensilvania; FirstEnergy comparte territorio en Pensilvania/Ohio; American Electric Power es un comparador adyacente a Kentucky/PJM; Duke Energy es un comparador de modelo multiestatal regulado.",
+      "source_name": "Cobertura sectorial de resultados 2026",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Pipeline de demanda de centros de datos de PPL",
+        "finding": "El pipeline de demanda de centros de datos de PPL (35.3 GW en Pensilvania, 14.7 GW en Kentucky) es uno de los más granulares y respaldados por contratos firmados del grupo de utilities analizado.",
+        "figure_note": "El subconjunto de acuerdos de servicio eléctrico firmados (11.4 GW en Pensilvania) tiene confianza media-alta; las cifras más amplias de planificación en etapa temprana tienen confianza media.",
+        "source_name": "Zacks (\"PPL Q3 earnings call highlights higher growth and data center demand\", 2026)",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Exelon (PECO)",
+      "evidence": "PECO comparte el mercado de Pensilvania con PPL Electric, compitiendo por el desarrollo de infraestructura de transmisión y la atracción de clientes ancla de centros de datos en el estado.",
+      "caveat": "No se verificaron cifras comparativas específicas de pipeline de centros de datos de PECO en esta investigación; la comparación es cualitativa.",
+      "source_name": "Cobertura sectorial de resultados 2026",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Empresas conjuntas entre utilities y desarrolladores de capital privado para generación dedicada a centros de datos, como Invitium Energy (PPL/Blackstone), representan un cambio estructural emergente.",
+      "what_it_means": "Las utilities están asociándose con capital privado para construir generación de tipo merchant específicamente para clientes hyperscale, difuminando la línea tradicional entre regulado y merchant.",
+      "effect_on_company": "PPL, a través de Invitium Energy, acordó términos comerciales clave con QTS para aproximadamente 2 GW de capacidad de generación vinculada a un proyecto de centro de datos en Pensilvania.",
+      "is_prediction": false,
+      "source_name": "Cobertura sectorial sobre Invitium Energy y QTS, 2026",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Conversión de la cifra de planificación avanzada de 35.3 GW en Pensilvania hacia acuerdos firmados adicionales.",
+    "Resultado de nuevos casos tarifarios base en Kentucky tras el rechazo del mecanismo de stay-out.",
+    "Avance de los términos definitivos del acuerdo Invitium Energy-QTS y posibles acuerdos adicionales similares.",
+    "Evolución del FFO-sobre-deuda de PPL y cualquier confirmación primaria de calificación crediticia."
+  ]
+}

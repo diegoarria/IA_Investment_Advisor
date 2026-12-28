@@ -1,0 +1,49 @@
+{
+  "ticker": "EVRG",
+  "competitors": [
+    {
+      "segment": "Utilities reguladas del Medio Oeste de Estados Unidos",
+      "rivals": ["American Electric Power (AEP, vía Public Service Co. of Oklahoma/Southwestern Electric Power, adyacente)", "Ameren (solapamiento en Missouri)", "Xcel Energy (territorio adyacente en el Medio Oeste)"],
+      "note": "Comparación sectorial general; no competencia directa por territorio de servicio.",
+      "source_name": "Conocimiento general de la industria; no re-verificado de forma independiente en esta investigación",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Guía de crecimiento elevada por carga de centros de datos contratada",
+        "finding": "Evergy elevó su guía de crecimiento de ventas minoristas de largo plazo de 6% a 7-8% hasta 2030, ligada específicamente a contratos de centros de datos ya nombrados y parcialmente firmados.",
+        "figure_note": "Es un dato concreto y sourced, más sólido que una afirmación general de la industria, pero una porción de la narrativa (la LOI de 14 GW con Digital Realty) permanece no vinculante.",
+        "source_name": "Evergy, Inc., transcripción de resultados del segundo trimestre de 2026; cobertura de Utility Dive",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Xcel Energy",
+      "evidence": "Ambas compañías operan en el Medio Oeste y compiten por atraer inversión de centros de datos mediante tarifas especializadas de gran carga.",
+      "caveat": "No se encontró en esta investigación una comparación cuantitativa directa entre las carteras de centros de datos de Evergy y Xcel.",
+      "source_name": "Conocimiento general de la industria",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El Plan Integrado de Recursos (IRP) 2026 de Evergy está siendo rediseñado específicamente para reflejar mayor demanda de largo plazo derivada de los nuevos ESA.",
+      "what_it_means": "La ola de demanda de centros de datos está impulsando un cambio formal en la planificación de recursos, no solo un cambio de narrativa de mensajería.",
+      "effect_on_company": "Evergy necesitará ajustar su mezcla de generación y cronograma de inversión de capital para cumplir con la demanda ya contratada, además de la que eventualmente se confirme de la LOI de Digital Realty.",
+      "is_prediction": false,
+      "source_name": "Evergy, Inc., transcripción de resultados del segundo trimestre de 2026 (fool.com/benzinga.com)",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Resultado final del caso de tarifa Missouri Metro en su componente de ROE.",
+    "Conversión de la LOI de 14 GW con Digital Realty en un acuerdo vinculante.",
+    "Actualización del Plan Integrado de Recursos 2026 de Evergy y su impacto en el cronograma de inversión."
+  ]
+}

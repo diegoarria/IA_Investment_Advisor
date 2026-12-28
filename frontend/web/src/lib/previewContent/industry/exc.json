@@ -1,0 +1,50 @@
+{
+  "ticker": "EXC",
+  "competitors": [
+    {
+      "segment": "Utilities reguladas multiestatales de transmisión/distribución",
+      "rivals": ["American Electric Power (AEP)", "PPL Corporation (también expuesta a Pennsylvania, par directo en la región de ComEd/PECO)", "FirstEnergy (también adyacente a Illinois/Mid-Atlantic)"],
+      "note": "Comparación sectorial general; no competencia directa por territorio de servicio.",
+      "source_name": "Conocimiento general de la industria; no re-verificado de forma independiente en esta investigación",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Pipeline de centros de datos filtrado, no contratado",
+        "finding": "El pipeline reportado de centros de datos se redujo de 43 GW a 36 GW, usando Acuerdos de Seguridad de Transmisión (TSA) para eliminar proyectos especulativos, según la propia CFO Jeanne Jones.",
+        "figure_note": "Incluso después de este filtrado, 36 GW sigue siendo una cifra enorme y de carácter prospectivo, que no equivale a carga firmada/contratada; debe tratarse como interés de pipeline de confianza media, no como demanda confirmada.",
+        "source_name": "Exelon Corporation, transcripción de resultados del segundo trimestre de 2026 (fool.com)",
+        "source_document_date": "2026-07-30",
+        "source_accessed_at": "2026-12-28",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "PPL Corporation",
+      "evidence": "Ambas compañías operan en Pennsylvania y enfrentan dinámicas regulatorias similares de asequibilidad y crecimiento de demanda por centros de datos en la región Mid-Atlantic.",
+      "caveat": "No se encontró en esta investigación una comparación cuantitativa directa entre los pipelines de centros de datos de Exelon y PPL.",
+      "source_name": "Conocimiento general de la industria",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Creciente rechazo regulatorio a nivel nacional a las solicitudes de capex de las utilities en nombre de la asequibilidad para los clientes, visto en 2026 tanto en PECO (caso retirado) como en ComEd (gasto recortado).",
+      "what_it_means": "2026 marca un cambio hacia un mayor escrutinio de los programas de capital de las utilities en general, una tendencia que vale la pena señalar en todo el Lote 8 de utilities, no solo en Exelon.",
+      "effect_on_company": "Exelon enfrenta un entorno regulatorio más exigente para justificar su plan de capital de 41,300-41,700 millones de dólares, incluyendo el próximo caso de tarifa base de ComEd esperado para enero de 2027.",
+      "is_prediction": false,
+      "source_name": "Cobertura de la ICC de Illinois (newsfromthestates.com); transcripción de resultados del segundo trimestre de 2026 de Exelon (fool.com)",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Resultado del caso de tarifa base de ComEd esperado para enero de 2027.",
+    "Resultado de la revisión de calificación crediticia de PECO.",
+    "Evolución del pipeline filtrado de 36 GW de centros de datos hacia acuerdos firmados.",
+    "Si otras utilities multiestatales enfrentan rechazos regulatorios similares por asequibilidad en 2027."
+  ]
+}

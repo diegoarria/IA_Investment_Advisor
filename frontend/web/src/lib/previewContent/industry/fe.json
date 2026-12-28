@@ -1,0 +1,58 @@
+{
+  "ticker": "FE",
+  "competitors": [
+    {
+      "segment": "Utilities reguladas de transmisión y distribución en PJM",
+      "rivals": ["American Electric Power (AEP)", "Exelon (ComEd, PECO)", "Dominion Energy", "WEC Energy Group", "PPL Corporation"],
+      "note": "AEP es el par más directo por su fuerte exposición a transmisión en el territorio de PJM y Ohio; Exelon (ComEd/PECO) y Dominion comparten el mismo mercado de PJM con sus propias historias de crecimiento por centros de datos; WEC y PPL son pares del sector con narrativas similares de crecimiento T&D ligado a grandes cargas.",
+      "source_name": "Cobertura sectorial de resultados 2026 (Utility Dive, Fool.com)",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de demanda de centros de datos en PJM",
+        "finding": "El crecimiento de carga impulsado por centros de datos e inteligencia artificial es la narrativa dominante entre las utilities del territorio de PJM en 2026, confirmada como una tendencia real y amplia por múltiples utilities que reportan de forma independiente crecimiento de pipeline de grandes cargas.",
+        "figure_note": "En el caso específico de FirstEnergy, la división entre demanda \"contratada\" (6.4 GW) y \"pipeline\" (~12.9-13 GW) es un matiz recurrente en todo el sector: la tendencia es real, pero la magnitud exacta por compañía es incierta.",
+        "source_name": "Utility Dive, cobertura de resultados de utilities de PJM, 2026",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "American Electric Power (AEP)",
+      "evidence": "AEP comparte con FirstEnergy una fuerte exposición a transmisión dentro del territorio de PJM y una narrativa de crecimiento de demanda por centros de datos en estados superpuestos (Ohio).",
+      "caveat": "No se verificaron cifras comparativas específicas de capex o pipeline de AEP en esta investigación; la comparación es cualitativa, basada en la estructura de mercado compartida.",
+      "source_name": "Cobertura sectorial de resultados 2026",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Debates activos de reforma del mercado de capacidad de PJM (Reliability Backstop Procurement) sobre cómo asignar los costos de infraestructura de grandes cargas entre utilities, generadores y clientes.",
+      "what_it_means": "El diseño final de este mecanismo determinará cómo se reparten los costos del crecimiento de demanda de centros de datos entre las utilities de PJM y sus distintos tipos de clientes.",
+      "effect_on_company": "FirstEnergy, a través de su CEO, ha cuestionado partes del mecanismo propuesto, lo que indica que el resultado final podría afectar su economía de transmisión y su plan Energize365.",
+      "is_prediction": true,
+      "source_name": "Utility Dive, cobertura de resultados de 2026",
+      "confidence": "baja"
+    },
+    {
+      "change": "Tras el escándalo HB6, Ohio ha mostrado un mayor ímpetu de reforma regulatoria, con escrutinio más estricto de PUCO y acuerdos con defensores del consumidor.",
+      "what_it_means": "Podría convertirse en un indicador adelantado de cómo otros estados tratan el riesgo de influencia política de las utilities sobre sus reguladores.",
+      "effect_on_company": "FirstEnergy enfrenta directamente este escrutinio más estricto en sus casos tarifarios en Ohio, como lo muestra la aprobación de un incremento muy por debajo de lo solicitado en noviembre de 2025.",
+      "is_prediction": false,
+      "source_name": "PUCO; cobertura de Canary Media sobre el escándalo HB6",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Resultado final y monto confirmado del acuerdo de restitución HB6 ante PUCO.",
+    "Evolución del pipeline de centros de datos de FirstEnergy (6.4 GW contratados frente a ~13 GW de pipeline total).",
+    "Resultado del proceso de PJM sobre el mecanismo de Reliability Backstop Procurement.",
+    "Resultados de futuros casos tarifarios de FirstEnergy ante PUCO tras el escrutinio post-HB6."
+  ]
+}

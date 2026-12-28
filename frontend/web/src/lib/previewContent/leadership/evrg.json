@@ -1,0 +1,48 @@
+{
+  "ticker": "EVRG",
+  "ceo": {
+    "name": "David Campbell",
+    "role_explanation": "Presidente del Consejo y CEO de Evergy, Inc., confirmado en la transcripción de resultados del primer trimestre de 2026.",
+    "since": null,
+    "source_name": "Evergy, Inc., transcripción de resultados del primer trimestre de 2026 (fool.com)",
+    "confidence": "alta"
+  },
+  "cfo": {
+    "name": "Bryan Buckler",
+    "role_explanation": "Vicepresidente Ejecutivo y CFO de Evergy, Inc., confirmado presentando los resultados del primer trimestre de 2026.",
+    "since": null,
+    "source_name": "Evergy, Inc., transcripción de resultados del primer trimestre de 2026 (fool.com)",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026",
+    "source_name": "Cobertura de resultados del tercer trimestre de 2026 de Evergy (finviz.com, rttnews.com)",
+    "note": "La guía de utilidad por acción ajustada 2026 se elevó dos veces durante el año, llegando a 4.35-4.50 dólares hacia el tercer trimestre (desde un rango inicial de 4.14-4.34 dólares), y la guía de crecimiento de ventas minoristas de largo plazo se elevó a 7-8% (desde 6%), ambas impulsadas por contratos de centros de datos. La utilidad por acción reportada del tercer trimestre de 2026 fue de 2.58 dólares frente a 2.03 dólares un año antes, un crecimiento ya realizado y reportado, no solo guiado.",
+    "capex": null,
+    "long_term_debt": null,
+    "dividends_paid": null,
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Ejecución de acuerdos de servicio de energía (ESA) para cinco proyectos de centros de datos bajo la tarifa de Servicio de Gran Carga (LLPS), sumando aproximadamente 2.5 GW.",
+      "outcome": "Carga firmada y contratada que impulsó dos elevaciones de guía de EPS durante 2026 y una elevación de la guía de crecimiento de ventas minoristas a 7-8%.",
+      "uncertainty": "El calendario de puesta en marcha de los proyectos restantes y la posible conversión de la LOI de 14 GW con Digital Realty en un acuerdo vinculante permanecen sin confirmar.",
+      "source_name": "Evergy, Inc., transcripción de resultados del segundo trimestre de 2026 (benzinga.com)"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la compensación del CEO David Campbell contra un documento primario (DEF 14A / proxy statement). No se debe presentar ninguna cifra de compensación ejecutiva como confirmada sin esa verificación.",
+    "compensation_verified": false,
+    "compensation_period": null,
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "Decisión final de la Comisión de Servicio Público de Missouri sobre el ROE en el caso Missouri Metro (ER-2026-0143), orden esperada en diciembre de 2026 según una fuente.",
+    "Conversión (o no) de la LOI de 14 GW con Digital Realty en un ESA vinculante.",
+    "Calendario de puesta en marcha de los proyectos de centros de datos restantes bajo ESA ya firmados.",
+    "Reacción regulatoria/política a incrementos de tarifa por encima de la inflación en Missouri West."
+  ]
+}

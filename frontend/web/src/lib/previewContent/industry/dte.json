@@ -1,0 +1,65 @@
+{
+  "ticker": "DTE",
+  "competitors": [
+    {
+      "segment": "Utilities reguladas de Michigan",
+      "rivals": ["CMS Energy/Consumers Energy"],
+      "note": "CMS Energy es el par regulatorio directo de DTE en Michigan, operando bajo el mismo regulador (MPSC) y enfrentando una dinámica muy similar de auge de capex por demanda de centros de datos combinado con crítica política por frecuencia de casos tarifarios -una comparación inusualmente directa dentro de este lote de investigación-.",
+      "source_name": "Análisis cualitativo de la dinámica regulatoria compartida entre DTE y CMS en Michigan",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Utilities reguladas adyacentes del Medio Oeste",
+      "rivals": ["Indiana Michigan Power (subsidiaria de AEP)"],
+      "note": "Competencia por decisiones de siting de hyperscalers en territorio adyacente, no por clientes existentes.",
+      "source_name": "Cobertura sectorial sobre competencia regional por siting de centros de datos en el Medio Oeste",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Demanda de centros de datos con clientes ancla nombrados",
+        "finding": "La demanda de centros de datos es el motor de crecimiento de capex explícitamente señalado por DTE (contrato de 1.4GW con Oracle en construcción/vivo, acuerdo con Google objetivo 2027, pipeline adicional de 5-6GW), con confianza media-alta dado múltiples trimestres de divulgación consistente y específica con clientes ancla nombrados -más específico y verificable que el lenguaje de pipeline más vago de algunos pares-.",
+        "figure_note": "Contrato de 1.4GW con Oracle (aprobado/en construcción); acuerdo con Google (inicio de servicio objetivo fines de 2027); pipeline adicional de 5-6GW (2GW en discusiones avanzadas).",
+        "source_name": "DataCenterDynamics; Industrial Info Resources, cobertura del aumento del plan de capex de DTE",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "CMS Energy",
+      "evidence": "CMS opera en territorio vecino de Michigan bajo el mismo regulador y enfrenta una dinámica muy similar; DTE se diferencia por tener contratos ancla nombrados (Oracle, Google) frente al lenguaje más general de carga industrial/de centros de datos de CMS, y por un compromiso explícito de pausa tarifaria de varios años que CMS no ha hecho, dado que CMS sigue lidiando con el retiro retrasado de su planta de carbón J.H. Campbell.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de pipeline de grandes cargas entre DTE y CMS.",
+      "source_name": "Comparación cualitativa basada en divulgaciones de DTE Energy y CMS Energy de 2026",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Tensión específica de Michigan entre utilities (tanto DTE como CMS) enfrentando presión política/regulatoria por la frecuencia de casos tarifarios mientras persiguen planes de capital de crecimiento significativos.",
+      "what_it_means": "Esta es una tensión estatal en tiempo real entre asequibilidad y crecimiento, que afecta a ambos grandes reguladores de Michigan de forma simultánea.",
+      "effect_on_company": "DTE ha enfrentado crítica explícita del Procurador General de Michigan por la frecuencia de sus solicitudes tarifarias, y respondió con un compromiso de pausar nuevas solicitudes eléctricas durante al menos dos años tras su caso pendiente.",
+      "is_prediction": false,
+      "source_name": "Comunicados de prensa del Procurador General de Michigan, 2026",
+      "confidence": "alta"
+    },
+    {
+      "change": "Cambio sectorial hacia que los clientes de gran carga financien o garanticen directamente la recuperación de costos de la infraestructura construida para servirlos.",
+      "what_it_means": "Esta es una respuesta de la industria al debate más amplio sobre \"quién paga la infraestructura de centros de datos\", también observado en Ameren/Missouri.",
+      "effect_on_company": "DTE enmarca sus contratos como estructurados para que \"los ingresos cubran los costos asociados\" e incluso generen beneficios de asequibilidad para clientes existentes, citando aproximadamente 300 millones de dólares anuales de beneficio una vez que los contratos de grandes cargas se consoliden.",
+      "is_prediction": true,
+      "source_name": "Nasdaq, comunicado de prensa de DTE Energy, abril de 2026",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "La decisión de la MPSC en el caso tarifario eléctrico pendiente de DTE, esperada hacia febrero de 2027.",
+    "El cumplimiento real del compromiso de pausa de nuevas solicitudes de tarifa eléctrica durante al menos dos años.",
+    "La conversión del pipeline adicional de 5-6GW de DTE en contratos firmados comparables a los de Oracle y Google.",
+    "La evolución comparativa de la dinámica regulatoria y de crecimiento entre DTE y CMS bajo la misma MPSC."
+  ]
+}

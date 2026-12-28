@@ -1,0 +1,66 @@
+{
+  "ticker": "BKH",
+  "competitors": [
+    {
+      "segment": "Utilities pequeñas/medianas multiestatales de EE. UU.",
+      "rivals": ["IDACORP (Idaho)", "NorthWestern Energy Group (NWE, socio de fusión pendiente)", "Avista (Washington/Idaho)"],
+      "note": "Estas compañías compiten por el mismo pool de capital de inversionistas que BKH dada su escala organizacional limitada. NorthWestern Energy Group es, de forma distintiva, el socio de fusión pendiente de BKH, no un competidor independiente en el largo plazo si la transacción cierra.",
+      "source_name": "Caracterización general de utilities pequeñas/medianas multiestatales de EE. UU.",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Carga de centros de datos confirmada en BKH",
+        "finding": "BKH reporta ~600 MW de carga de centros de datos ya confirmada/pronosticada, modesta frente a pares de este grupo pero notable para una compañía de su tamaño, con un tratamiento de capital deliberadamente conservador.",
+        "figure_note": "~600 MW de carga confirmada; inversión adicional explícitamente excluida del plan de capital hasta contar con contratos más firmes.",
+        "source_name": "Black Hills Corporation, llamada de resultados del primer trimestre de 2026",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "media"
+      },
+      {
+        "label": "Fusión pendiente con NorthWestern Energy Group",
+        "finding": "La fusión totalmente en acciones con NorthWestern, valorada en ~15,400 millones de dólares, obtuvo su última aprobación regulatoria requerida (Comisión de Servicios Públicos de Montana, votación 3-2) el 10 de noviembre de 2026, tras las aprobaciones previas de FERC, Nebraska y Dakota del Sur. No se ha confirmado una fecha de cierre.",
+        "figure_note": "Valor del acuerdo: ~15,400 millones de dólares; accionistas de Black Hills poseerían ~56% de la entidad combinada.",
+        "source_name": "Comisión de Servicios Públicos de Montana, decisión del 10 de noviembre de 2026; S&P Global Market Intelligence, agosto de 2025",
+        "source_document_date": "2026-11-10",
+        "source_accessed_at": "2026-12-28",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "IDACORP / Avista (utilities pequeñas/medianas comparables)",
+      "evidence": "Ambas compañías comparten la misma dinámica de escala limitada frente a utilities reguladas más grandes, compitiendo por el mismo pool de capital de inversionistas.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de planes de capital o métricas crediticias entre BKH y estas compañías.",
+      "source_name": "Caracterización general de utilities pequeñas/medianas de EE. UU.",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Consolidación entre utilities multiestatales más pequeñas, reflejada directamente en el acuerdo de fusión BKH-NorthWestern.",
+      "what_it_means": "La industria muestra una tendencia hacia la consolidación para financiar de forma más eficiente la modernización de red y el capex de grandes cargas; BKH es un ejemplo directo y actual de esta tendencia, no solo un observador de ella.",
+      "effect_on_company": "Si la fusión cierra (sin fecha de cierre confirmada a la fecha de esta investigación), BKH obtendría la escala que S&P Global Market Intelligence describe como necesaria para \"capturar potencial de crecimiento de carga\".",
+      "is_prediction": false,
+      "source_name": "S&P Global Market Intelligence, agosto de 2025; Comisión de Servicios Públicos de Montana, 10 de noviembre de 2026",
+      "confidence": "alta"
+    },
+    {
+      "change": "Incluso las utilities de escala pequeña están incorporando ahora un tratamiento conservador, basado solo en carga contratada, de la demanda de centros de datos en sus planes de capital.",
+      "what_it_means": "Este enfoque refleja el mismo giro hacia una planificación de capital más disciplinada observado en APS (Pinnacle West), después del entusiasmo inicial por los pipelines de centros de datos en toda la industria.",
+      "effect_on_company": "BKH financia únicamente sus ~600 MW ya confirmados, dejando fuera del plan de capital cualquier inversión adicional de grandes cargas hasta contar con contratos más firmes.",
+      "is_prediction": false,
+      "source_name": "Black Hills Corporation, llamada de resultados del primer trimestre de 2026",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El anuncio de una fecha de cierre confirmada para la fusión BKH-NorthWestern, dado que la última aprobación regulatoria requerida ya se obtuvo.",
+    "La conversión de carga adicional de centros de datos en contratos firmados más allá de los ~600 MW ya confirmados.",
+    "Cómo se integrarían los planes de capital independientes de BKH y NorthWestern una vez confirmado el cierre de la fusión."
+  ]
+}

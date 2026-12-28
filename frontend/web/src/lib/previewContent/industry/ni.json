@@ -1,0 +1,64 @@
+{
+  "ticker": "NI",
+  "competitors": [
+    {
+      "segment": "Utilities combinadas (gas y electricidad) del Medio Oeste de EE. UU.",
+      "rivals": ["CMS Energy (Michigan)", "Ameren (Missouri/Illinois)", "AEP (multiestatal)"],
+      "note": "Estas compañías compiten por el mismo capital de inversionistas y enfrentan dinámicas regulatorias similares en el Medio Oeste; ninguna compite directamente por el territorio de franquicia regulado de NiSource.",
+      "source_name": "Caracterización general de peers regulados del Medio Oeste de EE. UU.",
+      "confidence": "media"
+    },
+    {
+      "segment": "Utilities compitiendo por decisiones de ubicación (siting) de hyperscalers/centros de datos",
+      "rivals": ["Xcel Energy", "Dominion Energy", "AEP", "Entergy"],
+      "note": "Estas utilities compiten activamente por los mismos clientes de centros de datos/hyperscalers que NiSource busca atraer a través de GenCo, utilizando estructuras de tarifas y generación dedicada similares.",
+      "source_name": "NiSource, materiales de la llamada de resultados del segundo trimestre de 2026",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Pipeline de demanda de centros de datos/IA",
+        "finding": "NiSource reporta un pipeline de 9 GW de demanda potencial de centros de datos (3 GW en negociación activa, 2 GW de prospectos adicionales), con ~4 GW ya firmado y la carga contratada de Amazon aumentando en 400 MW.",
+        "figure_note": "9 GW de demanda potencial total; ~4 GW firmado; +400 MW de carga adicional de Amazon.",
+        "source_name": "NiSource, materiales de la llamada de resultados del segundo trimestre de 2026; presentación ante la IURC, julio de 2026",
+        "source_document_date": "2026-07-01",
+        "source_accessed_at": "2026-12-28",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Xcel Energy / AEP / Dominion Energy (competidores por siting de centros de datos)",
+      "evidence": "Estas utilities han desarrollado estructuras de tarifas y generación dedicada similares a GenCo para atraer la misma demanda de hyperscalers.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de pipeline de GW contratados entre NiSource y estos competidores.",
+      "source_name": "Caracterización general de la industria, 2026",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Las utilities a nivel nacional están desarrollando tarifas específicas para grandes cargas/centros de datos y estructuras de generación dedicada para aislar el riesgo de grandes cargas de los clientes residenciales.",
+      "what_it_means": "GenCo de NiSource refleja un patrón que también se observa en Xcel, AEP y Dominion: separar el riesgo financiero de los grandes clientes de centros de datos del resto de la base de clientes residenciales.",
+      "effect_on_company": "NiSource ha logrado atraer un compromiso de capital externo (Blackstone) para financiar esta estrategia, aunque la mayor parte de la demanda futura sigue siendo \"potencial\", no contratada.",
+      "is_prediction": false,
+      "source_name": "NiSource, materiales de la llamada de resultados del segundo trimestre de 2026",
+      "confidence": "media"
+    },
+    {
+      "change": "Los reguladores estatales (Indiana, Virginia, Kentucky) están trabajando activamente en mecanismos de recuperación de costos (FMCA vs. casos de tarifa base) para esta nueva clase de inversión en generación para grandes cargas.",
+      "what_it_means": "Es una cuestión de diseño regulatorio en vivo y no resuelta en toda la industria, no específica de NiSource.",
+      "effect_on_company": "NiSource enfrenta incertidumbre sobre qué mecanismo de recuperación de costos se aplicará finalmente a su programa de inversión de GenCo.",
+      "is_prediction": false,
+      "source_name": "NiSource, llamada de resultados del segundo trimestre de 2026",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "La conversión del pipeline de 9 GW de demanda potencial en contratos firmados en trimestres sucesivos.",
+    "La resolución del mecanismo de recuperación de costos para inversión en modernización de gas en Indiana (orden de la IURC).",
+    "Cuál de las tres guías de emisión de capital citadas en distintos trimestres resulta ser la vigente."
+  ]
+}

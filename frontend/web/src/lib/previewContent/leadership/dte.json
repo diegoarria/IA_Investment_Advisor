@@ -1,0 +1,55 @@
+{
+  "ticker": "DTE",
+  "ceo": {
+    "name": "Joi Harris",
+    "role_explanation": "Es presidenta y directora ejecutiva (CEO) de DTE Energy efectivo el 7/8 de septiembre de 2025 (las fuentes difieren por un día), sucediendo a Jerry Norcia, quien se trasladó a presidente ejecutivo de la junta (Executive Board Chairman). Harris se desempeñaba previamente como COO, supervisando tanto DTE Electric como DTE Gas.",
+    "since": "2025-09-07",
+    "source_name": "DTE Energy, comunicado de prensa, junio de 2025 (anuncio de la junta directiva)",
+    "confidence": "alta"
+  },
+  "cfo": {
+    "name": "David Ruud",
+    "role_explanation": "Es vicepresidente (Vice Chairman) y director financiero (CFO) de DTE Energy, confirmado a la fecha del comunicado de resultados de febrero de 2026 y la llamada del cuarto trimestre de 2025. No se encontró ninguna transición de CFO en 2026, aunque su estatus más allá de principios de 2026 no fue re-confirmado de forma independiente en esta investigación.",
+    "since": null,
+    "source_name": "Comunicado de resultados del cuarto trimestre de 2025 y llamada de resultados de febrero de 2026 de DTE Energy",
+    "confidence": "media"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026-2030 (plan de capital a cinco años)",
+    "source_name": "Utility Dive; Industrial Info Resources, cobertura del aumento del plan de capex de DTE por demanda de centros de datos",
+    "note": "El plan de capital a cinco años de DTE se expandió de 30,000 millones de dólares (2025-2029) a 36,500 millones de dólares (2026-2030) -la cifra mejor corroborada entre múltiples medios, aunque una fuente (DataCenterDynamics) también cita una cifra inconsistente de aproximadamente 44,000 millones de dólares, no confirmada-, atribuido explícitamente por la CEO Harris a la demanda de centros de datos, anclado por el contrato aprobado y en construcción de 1.4GW con Oracle y un acuerdo con Google con inicio de servicio objetivo para 2027. El plan se financia en parte mediante 500-600 millones de dólares anuales de emisión de nuevo capital accionario entre 2026 y 2028. El resultado es direccionalmente positivo (contratos firmados, construcción en marcha), pero el resultado financiero final (efecto de dilución, conversión real del pipeline) sigue desarrollándose.",
+    "capex": "36,500 millones de dólares (plan a cinco años 2026-2030, cifra mejor corroborada), frente a 30,000 millones de dólares (plan 2025-2029) del año anterior",
+    "long_term_debt": null,
+    "dividends_paid": null,
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Expansión del plan de capital a cinco años de 30,000 millones de dólares (2025-2029) a 36,500 millones de dólares (2026-2030), anclada por el contrato aprobado de 1.4GW con Oracle y el acuerdo con Google.",
+      "outcome": "Direccionalmente positivo: los contratos de Oracle y Google están firmados y en construcción/planeación, pero el resultado financiero final depende de la conversión del pipeline adicional de 5-6GW y del efecto de dilución de la emisión de capital accionario planeada.",
+      "uncertainty": "Una fuente (DataCenterDynamics) cita una cifra inconsistente de aproximadamente 44,000 millones de dólares para el plan de capital, que no se trata como confirmada frente a la cifra de 36,500 millones mejor corroborada entre múltiples medios.",
+      "source_name": "Utility Dive; Industrial Info Resources, 2026"
+    },
+    {
+      "decision": "Anuncio en abril de 2026 de la intención de pausar o renunciar a nuevas solicitudes de tarifa eléctrica durante al menos dos años tras el caso entonces pendiente.",
+      "outcome": "Esto es un compromiso/señal declarada, condicionado a que los ingresos de centros de datos se materialicen según lo planeado; aún no existe un historial observado que confirme su cumplimiento.",
+      "uncertainty": "No se verificó en esta investigación si DTE ha cumplido este compromiso más allá de la fecha del anuncio.",
+      "source_name": "Nasdaq, comunicado de prensa de DTE Energy, abril de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación de la CEO Joi Harris directamente desde el Formulario DEF 14A más reciente de DTE Energy presentado ante la SEC. No se incluye ninguna cifra de compensación de la CEO en esta ficha hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Formulario DEF 14A más reciente de DTE Energy en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "La decisión de la MPSC en el caso tarifario eléctrico pendiente de DTE (solicitud de aproximadamente 474.3 millones de dólares), esperada hacia febrero de 2027.",
+    "Si DTE efectivamente se abstiene de presentar nuevas solicitudes de tarifa eléctrica durante el periodo de pausa comprometido de dos años.",
+    "La transición operativa bajo los nuevos líderes Matt Paul y Ben Felton (efectivo el 1 de enero de 2027) tras el retiro de Trevor Lauer.",
+    "El ritmo real de emisión de capital accionario (500-600 millones de dólares anuales) y su efecto de dilución en las ganancias por acción.",
+    "Confirmar directamente contra el Formulario DEF 14A más reciente de DTE la compensación de la CEO y la continuidad del CFO David Ruud."
+  ]
+}

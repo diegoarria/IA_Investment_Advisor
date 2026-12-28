@@ -1,0 +1,50 @@
+{
+  "ticker": "WEC",
+  "competitors": [
+    {
+      "segment": "Utilities reguladas en el Medio Oeste de Estados Unidos",
+      "rivals": ["Alliant Energy", "Xcel Energy", "DTE Energy", "CMS Energy"],
+      "note": "Alliant Energy es un par directo en Wisconsin; Xcel Energy es un par regional del Medio Oeste; DTE Energy y CMS Energy son pares adyacentes en Michigan, donde WEC también opera utilities pequeñas.",
+      "source_name": "Cobertura sectorial de resultados 2026",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de carga comercial e industrial grande en Wisconsin",
+        "finding": "El crecimiento de carga comercial e industrial grande en Wisconsin, impulsado por centros de datos, es una cifra concreta y declarada por la compañía para 2026.",
+        "figure_note": "WEC proyecta un crecimiento minorista ajustado por clima de 1.6% en Wisconsin para 2026, con un crecimiento de 5.8% en carga comercial e industrial grande.",
+        "source_name": "Materiales de pronóstico de WEC Energy Group para 2026",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Alliant Energy",
+      "evidence": "Alliant Energy opera en el mismo mercado de Wisconsin que WEC (a través de WPL), compitiendo por el desarrollo de generación y la atracción de clientes ancla de centros de datos.",
+      "caveat": "No se verificaron cifras comparativas específicas de capex o pipeline de Alliant Energy en esta investigación; la comparación es cualitativa, basada en la superposición geográfica.",
+      "source_name": "Cobertura sectorial de resultados 2026",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El mecanismo de \"Plan de Protección al Cliente\" propuesto por WEC, que requeriría a los centros de datos pagar directamente costos de infraestructura, podría convertirse en un modelo de referencia para otros estados o utilities.",
+      "what_it_means": "Si se aprueba, representaría una plantilla para asignar los costos de infraestructura de centros de datos fuera de los clientes residenciales, un tema político sensible en todo el sector.",
+      "effect_on_company": "La aprobación de este mecanismo en el caso tarifario 5-UR-112 de Wisconsin determinaría directamente si WEC puede proteger a sus clientes residenciales (y su propio goodwill regulatorio) del riesgo de costos de construcción ligados a grandes cargas.",
+      "is_prediction": true,
+      "source_name": "We Energies, sala de prensa",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Decisión final de la Comisión de Servicio Público de Wisconsin sobre el caso tarifario 5-UR-112.",
+    "Si otros estados o utilities adoptan mecanismos similares al Plan de Protección al Cliente de WEC.",
+    "Evolución de la demanda de Microsoft y otros grandes clientes de centros de datos en el territorio de WEC.",
+    "Reconciliación de la cifra vigente del plan de capital quinquenal de WEC entre fuentes."
+  ]
+}

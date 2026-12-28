@@ -1,0 +1,54 @@
+{
+  "ticker": "XEL",
+  "ceo": {
+    "name": "Bob Frenzel",
+    "role_explanation": "Es el director ejecutivo (CEO) de Xcel Energy Inc., confirmado a través de múltiples llamadas de resultados de 2026 y una entrevista con S&P Global (2026) sobre la posición de Xcel frente a la demanda de hyperscalers. En junio de 2026 reconoció públicamente carecer de \"visión perfecta\" sobre los planes de demanda de cómputo de los hyperscalers.",
+    "since": null,
+    "source_name": "S&P Global, entrevista 2026; llamadas de resultados de Xcel Energy, 2026",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026-2030 (plan de capital base) y 2026 (año de gasto récord)",
+    "source_name": "Xcel Energy, llamadas de resultados del primer y cuarto trimestre de 2026; industrialinfo.com, fool.com",
+    "note": "Xcel elevó su plan de capital base 2026-2030 a aproximadamente 60,000 millones de dólares, con 2026 descrito como un año récord de gasto de 14,000 millones de dólares, y una visibilidad de capital incremental elevada a más de 7,000 millones de dólares dentro de una oportunidad mayor de más de 10,000 millones, ligada en gran parte a contratos de hyperscalers/centros de datos. No se verificó en esta investigación el desglose exacto de financiamiento (deuda vs. capital) de este plan de capital, ni métricas crediticias específicas (FFO/deuda, calificación) de Xcel fechadas en 2026.",
+    "capex": "~60,000 millones de dólares (plan de capital base 2026-2030); ~14,000 millones de dólares en 2026",
+    "long_term_debt": null,
+    "dividends_paid": null,
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Elevación del plan de capital base 2026-2030 a ~60,000 millones de dólares, con 2026 como un año récord de gasto de 14,000 millones de dólares, impulsado por la demanda de hyperscalers/centros de datos.",
+      "outcome": "Financia el crecimiento ligado a centros de datos, pero eleva el riesgo de ejecución financiera y de casos tarifarios dado el tamaño del programa.",
+      "uncertainty": "No se verificó el mecanismo exacto de financiamiento (deuda vs. capital) de este plan.",
+      "source_name": "industrialinfo.com, cobertura de la llamada de resultados de Xcel Energy, 2026"
+    },
+    {
+      "decision": "Firma del acuerdo de centro de datos de Google en Minnesota (1.9 GW de nueva generación eólica/solar y almacenamiento en baterías de hierro-aire de 100 horas, estructurado para que Google cubra el costo total de infraestructura) y un acuerdo de desarrollo conjunto con NextEra Energy para 2 GW de nueva generación.",
+      "outcome": "Contratos concretos y protegidos para los clientes residenciales, aunque la aprobación regulatoria de al menos la estructura de costos del acuerdo con Google sigue pendiente según la reportería consultada en 2026.",
+      "uncertainty": "No se confirmó la aprobación regulatoria final de la estructura de costos de ninguno de los dos acuerdos en esta investigación.",
+      "source_name": "Xcel Energy, cobertura de la llamada de resultados, 2026"
+    },
+    {
+      "decision": "Aceptación de una orden judicial temporal (vigente hasta el 1 de mayo de 2027) en el litigio del incendio Smokehouse Creek en Texas, comprometiéndose a reemplazar postes de distribución deteriorados en áreas de alto riesgo de incendio, sin admitir negligencia.",
+      "outcome": "El caso civil estatal de la Fiscalía General de Texas permanece abierto, con un juicio programado para el 19 de abril de 2027 en el condado de Hemphill; la Fiscalía busca daños económicos y penalidades civiles adicionales.",
+      "uncertainty": "El resultado final del juicio y el monto total de penalidades civiles, si las hubiera, no están confirmados a la fecha de esta investigación.",
+      "source_name": "SEC, presentaciones 8-K de Xcel Energy, 2026; Fiscalía General de Texas, declaraciones públicas, 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación del CEO Bob Frenzel directamente desde el Form DEF 14A más reciente de Xcel Energy Inc. presentado ante la SEC. No se incluye ninguna cifra de compensación del CEO en esta ficha hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Xcel Energy Inc. en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "El desarrollo del juicio programado para el 19 de abril de 2027 en el condado de Hemphill (litigio Smokehouse Creek) y cualquier resolución o acuerdo antes de esa fecha.",
+    "La conversión del pipeline de 20 GW de demanda potencial de hyperscalers en contratos firmados adicionales hacia el objetivo de 6 GW más para finales de 2027.",
+    "La identidad del CFO de Xcel Energy, no confirmada en esta investigación.",
+    "Métricas crediticias actualizadas (FFO/deuda, calificación) de Xcel, no localizadas en esta investigación.",
+    "Confirmar directamente contra el Form DEF 14A definitivo la compensación exacta del CEO Bob Frenzel."
+  ]
+}

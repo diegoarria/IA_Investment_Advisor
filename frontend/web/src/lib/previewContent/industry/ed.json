@@ -1,0 +1,57 @@
+{
+  "ticker": "ED",
+  "competitors": [
+    {
+      "segment": "Utilities urbanas reguladas del noreste de EE. UU.",
+      "rivals": ["Eversource Energy (ES)", "PSEG (PEG)", "Exelon / ComEd", "Exelon / PECO"],
+      "note": "Ninguna de estas compañías compite directamente por el territorio de franquicia de Con Edison (monopolio natural), pero todas compiten por el mismo capital de inversionistas y enfrentan dinámicas similares de electrificación urbana y presión regulatoria sobre asequibilidad.",
+      "source_name": "Caracterización general de peers regulados del noreste de EE. UU.",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de carga impulsado por electrificación, no por centros de datos",
+        "finding": "Con Edison atribuye explícitamente el crecimiento de carga de corto plazo a la electrificación de edificios y transporte, no a centros de datos, citando nuevas conexiones con requerimientos de potencia 20-25% más altos que edificios antiguos comparables, vinculado en parte a la Ley Local 97 de Nueva York.",
+        "figure_note": "Nuevas conexiones con requerimientos de potencia 20-25% más altos que edificios comparables más antiguos.",
+        "source_name": "Utility Dive, 2026",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Eversource Energy (ES) / PSEG (PEG)",
+      "evidence": "Ambas son utilities urbanas/suburbanas reguladas del noreste con dinámicas de electrificación y presión regulatoria similares a las de Con Edison.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de ROE autorizado, plan de capital o resultado de casos tarifarios entre Con Edison y estos peers.",
+      "source_name": "Caracterización general de peers regulados del noreste de EE. UU.",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Modernización y fortalecimiento de la red para resiliencia climática (olas de calor, tormentas) como un motor de inversión explícito y multianual.",
+      "what_it_means": "Las utilities urbanas del noreste, incluyendo Con Edison, están incrementando capex específicamente para resiliencia ante eventos climáticos extremos, no solo para crecimiento de demanda.",
+      "effect_on_company": "El CEO de Con Edison ha pedido públicamente actualizar equipos de red para manejar olas de calor más largas, lo cual se refleja en el plan de capital de ~27,200 millones de dólares para 2026-2030.",
+      "is_prediction": false,
+      "source_name": "energynews.pro, declaraciones del CEO, 2026",
+      "confidence": "media"
+    },
+    {
+      "change": "Posible flexibilización de los plazos de cumplimiento de la ley climática de Nueva York (CLCPA) de 2019.",
+      "what_it_means": "Un cambio en el cronograma regulatorio podría alterar el ritmo o la forma del capex impulsado por electrificación en toda la industria de Nueva York, no solo en Con Edison.",
+      "effect_on_company": "El efecto neto para Con Edison (aceleración o desaceleración de electrificación) no está confirmado en forma final a la fecha de esta investigación.",
+      "is_prediction": true,
+      "source_name": "Utility Dive, 2026",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "La forma final del cronograma de cumplimiento del CLCPA de Nueva York y su efecto en la demanda de electrificación proyectada por Con Edison.",
+    "El resultado de futuros casos tarifarios de CECONY frente al patrón reciente de recortes agresivos de la PSC.",
+    "La evolución de la tensión entre asequibilidad tarifaria y necesidad de inversión en resiliencia climática en Nueva York."
+  ]
+}

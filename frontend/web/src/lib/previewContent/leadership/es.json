@@ -1,0 +1,54 @@
+{
+  "ticker": "ES",
+  "ceo": {
+    "name": "Joseph R. Nolan",
+    "role_explanation": "Presidente del Consejo, Presidente y CEO de Eversource Energy, confirmado en la lista de participantes de la llamada de resultados del cuarto trimestre de 2025.",
+    "since": null,
+    "source_name": "Eversource Energy, transcripción de resultados del cuarto trimestre de 2025 (fool.com, 2026-02-13)",
+    "confidence": "alta"
+  },
+  "cfo": {
+    "name": "John M. Moreira",
+    "role_explanation": "Vicepresidente Ejecutivo y CFO de Eversource Energy, confirmado en la misma fuente que el CEO.",
+    "since": null,
+    "source_name": "Eversource Energy, transcripción de resultados del cuarto trimestre de 2025 (fool.com, 2026-02-13)",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026",
+    "source_name": "Eversource Energy, transcripción de resultados del primer trimestre de 2026 (fool.com, 2026-05-07)",
+    "note": "La compañía proyecta necesitar entre 8,500 y 9,000 millones de dólares en nueva deuda/financiamiento y entre 800 y 1,100 millones de dólares en capital accionario, apoyándose en capital híbrido y en los recursos de ventas de activos (incluyendo la venta de Aquarion) para evitar dilución accionaria adicional más allá de lo ya guiado.",
+    "capex": null,
+    "long_term_debt": "8,500-9,000 millones de dólares en financiamiento nuevo proyectado",
+    "dividends_paid": null,
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Desinversión de la utility de agua Aquarion, cerrada el 30 de junio de 2026 (aprobada por PURA el 25 de marzo de 2026).",
+      "outcome": "La transacción se cerró según lo planeado, pero con un cargo no monetario después de impuestos de aproximadamente 115 millones de dólares reconocido en el segundo trimestre de 2026, indicando que la economía final fue menos favorable que lo originalmente modelado en valoraciones previas.",
+      "uncertainty": "No se verificó el valor neto final recibido por Eversource en la transacción en esta investigación.",
+      "source_name": "Ropes & Gray / NBC Connecticut, cobertura de 2026"
+    },
+    {
+      "decision": "Salida de participaciones en energía eólica marina (Revolution Wind/South Fork), vendidas a Global Infrastructure Partners, cerrada en septiembre de 2024.",
+      "outcome": "La venta se completó, pero Eversource mantiene un pasivo remanente de 164 millones de dólares después de impuestos (al primer trimestre de 2026) con liquidación contractual prevista para 2027.",
+      "uncertainty": "El monto final de liquidación en 2027 no fue confirmado en esta investigación.",
+      "source_name": "Eversource Energy, Formulario 10-Q / presentación XBRL ante la SEC; transcripción de resultados del primer trimestre de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la compensación del CEO Joseph Nolan contra un documento primario (DEF 14A / proxy statement). No se debe presentar ninguna cifra de compensación ejecutiva como confirmada sin esa verificación.",
+    "compensation_verified": false,
+    "compensation_period": null,
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "Decisión final del regulador de Connecticut (PURA) sobre el caso de tarifa eléctrica pendiente.",
+    "Liquidación contractual de 2027 del pasivo remanente por la desinversión eólica marina.",
+    "Evolución de las métricas FFO/deuda frente a los umbrales de rebaja de calificación (S&P, Moody's).",
+    "Uso de los recursos de la venta de Aquarion dentro del plan de financiamiento de 8,500-9,000 millones de dólares."
+  ]
+}

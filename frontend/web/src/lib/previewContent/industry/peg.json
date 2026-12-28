@@ -1,0 +1,58 @@
+{
+  "ticker": "PEG",
+  "competitors": [
+    {
+      "segment": "Utilities y generadores nucleares en PJM",
+      "rivals": ["Exelon (ComEd/PECO)", "Constellation Energy (spin-off de Exelon, mayor operador nuclear de Estados Unidos)", "FirstEnergy", "Dominion Energy"],
+      "note": "Constellation Energy es el comparador más directo para la historia de flota nuclear/PPA de centros de datos de PSEG, al ser el mayor operador nuclear independiente de Estados Unidos; Exelon y FirstEnergy comparten el mismo territorio de PJM; Dominion Energy es un comparador del Atlántico Medio con su propio corredor de centros de datos.",
+      "source_name": "Cobertura sectorial de resultados 2026",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Demanda de centros de datos — hallazgo más contestado del sector",
+        "finding": "Las afirmaciones de demanda de centros de datos están explícitamente contestadas dentro de las propias divulgaciones de PSEG de 2026: un tono optimista en febrero (11.5 GW de consultas, ~400 MW de solicitudes formales) frente a un tono mucho más cauteloso en la llamada del primer trimestre (demanda \"nivelándose\").",
+        "figure_note": "Este es el hallazgo \"incierto/contestado\" más notable de todo este lote de cinco empresas y debe señalarse claramente al equipo editorial, dado que el propio tono de la gerencia cambió a mitad de año.",
+        "source_name": "Utility Dive (\"PSEG (PEG) data centers PJM earnings LaRossa\"); Fool.com, transcripción del primer trimestre de 2026",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Constellation Energy",
+      "evidence": "Constellation Energy es el mayor operador nuclear independiente de Estados Unidos y el comparador más directo para evaluar el valor relativo de la flota nuclear de PSEG en el contexto de acuerdos de suministro a centros de datos.",
+      "caveat": "No se verificaron cifras comparativas específicas de PPAs o valoración de flota nuclear de Constellation en esta investigación; la comparación es cualitativa.",
+      "source_name": "Cobertura sectorial de resultados 2026",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La renovación de licencias nucleares y la posible construcción de nueva capacidad nuclear están ganando impulso político/regulatorio a nivel nacional, con Nueva Jersey levantando su moratoria sobre nueva construcción nuclear.",
+      "what_it_means": "Podría abrir una vía de crecimiento de largo plazo para operadores nucleares como PSEG, aunque la construcción nueva conlleva riesgo de ejecución considerable.",
+      "effect_on_company": "PSEG está tramitando renovaciones de licencia para Salem/Hope Creek y reportadamente explora nueva capacidad nuclear en Salem, aunque ningún proyecto específico de nueva construcción fue confirmado con presupuesto o cronograma.",
+      "is_prediction": true,
+      "source_name": "World Nuclear News; cobertura sectorial sobre el levantamiento de la moratoria nuclear de Nueva Jersey",
+      "confidence": "media"
+    },
+    {
+      "change": "Los debates sobre el mercado de capacidad de PJM y la asignación de costos de grandes cargas están reconfigurando la economía mayorista para generadores con exposición merchant como PSEG Power.",
+      "what_it_means": "El resultado de estos debates regulatorios afectará directamente la economía de venta mayorista de la flota nuclear de PSEG.",
+      "effect_on_company": "PSEG Power vende su generación nuclear al mercado mayorista de PJM, por lo que cualquier cambio en el diseño del mercado de capacidad lo afecta directamente.",
+      "is_prediction": true,
+      "source_name": "Cobertura sectorial de PJM, 2026",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "Evolución del tono de la gerencia de PSEG sobre demanda de centros de datos en llamadas de resultados subsecuentes.",
+    "Decisión de la NRC sobre las renovaciones de licencia nuclear de Salem/Hope Creek.",
+    "Cualquier anuncio formal de nueva construcción nuclear en Salem tras el levantamiento de la moratoria de Nueva Jersey.",
+    "Resultado de los debates de PJM sobre asignación de costos de grandes cargas y su efecto en la economía mayorista de PSEG Power."
+  ]
+}

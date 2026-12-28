@@ -1,0 +1,48 @@
+{
+  "ticker": "PEG",
+  "ceo": {
+    "name": "Ralph LaRossa",
+    "role_explanation": "Presidente de la junta directiva, presidente y CEO de PSEG, confirmado en la llamada de resultados del primer trimestre de 2026 (mayo de 2026), lidera tanto la estrategia de crecimiento de PSE&G como la gestión de la flota nuclear de PSEG Power.",
+    "since": null,
+    "source_name": "Llamada de resultados del primer trimestre de 2026 de PSEG (mayo de 2026)",
+    "confidence": "media"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026",
+    "source_name": "Materiales de resultados del primer trimestre de 2026 de PSEG",
+    "note": "El plan de capital quinquenal de PSE&G de entre 22,500 y 25,500 millones de dólares respalda un crecimiento de la base de activos de 6-7.5% CAGR hasta 2030. Este plan fue establecido antes del aparente comentario más cauteloso de la gerencia sobre la demanda de centros de datos en la llamada del primer trimestre de 2026 (\"nivelándose\"); si el plan quinquenal se revisará a la baja dado ese tono más suave es una pregunta abierta, no confirmada en ningún sentido en esta investigación.",
+    "capex": "$22,500-25,500 millones (plan quinquenal de PSE&G)",
+    "long_term_debt": null,
+    "dividends_paid": null,
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Mantener y expandir el plan de capital quinquenal de PSE&G de 22,500-25,500 millones de dólares pese al cambio de tono sobre demanda de centros de datos entre febrero y el primer trimestre de 2026.",
+      "outcome": "El plan de inversión regulada sigue vigente; no se confirmó si fue o será ajustado a la baja dada la narrativa más cauta sobre grandes cargas.",
+      "uncertainty": "No existe una explicación oficial confirmada de por qué el tono de la gerencia sobre demanda de centros de datos cambió entre febrero y el primer trimestre de 2026.",
+      "source_name": "Materiales de resultados del primer trimestre de 2026 de PSEG; Utility Dive"
+    },
+    {
+      "decision": "Presentación ante la NRC, a partir de abril de 2024, de solicitudes de renovación de licencia de segundo término para Salem 1&2 y Hope Creek.",
+      "outcome": "Busca extender la vida operativa de la flota nuclear hasta 2056/2060, pero la aprobación de la NRC no está confirmada.",
+      "uncertainty": "El estado actual del proceso de aprobación de la NRC no fue confirmado en esta investigación.",
+      "source_name": "World Nuclear News; comunicado de prensa de PSEG"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la compensación del CEO contra un documento primario DEF 14A (proxy statement) de PSEG; no debe presentarse ninguna cifra de compensación ejecutiva hasta confirmarla contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": null,
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "Confirmación de la fecha exacta de inicio de Ralph LaRossa como CEO contra una fuente primaria de PSEG.",
+    "Identidad y confirmación del CFO actual de PSEG, no verificada en esta investigación.",
+    "Resolución del cambio de tono sobre demanda de centros de datos (de 11.5 GW de consultas en febrero a \"nivelándose\" en el primer trimestre).",
+    "Decisión de la NRC sobre las renovaciones de licencia nuclear de Salem/Hope Creek.",
+    "Refinanciamiento del préstamo de tasa variable de PSEG Power por 500 millones de dólares con vencimiento en diciembre de 2026."
+  ]
+}

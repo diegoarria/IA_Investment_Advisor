@@ -1,0 +1,65 @@
+{
+  "ticker": "CMS",
+  "competitors": [
+    {
+      "segment": "Utilities reguladas de Michigan",
+      "rivals": ["DTE Energy"],
+      "note": "DTE Energy es el otro gran competidor regulado de Michigan, enfrentando dinámicas muy similares ante la MPSC y la misma demanda de centros de datos; una comparación inusualmente directa dentro de este lote de investigación.",
+      "source_name": "Análisis cualitativo de la dinámica regulatoria compartida entre CMS y DTE en Michigan",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Utilities reguladas adyacentes del Medio Oeste",
+      "rivals": ["Indiana Michigan Power (subsidiaria de AEP)", "Xcel Energy", "WEC Energy"],
+      "note": "Competencia principalmente por la atracción de desarrolladores de centros de datos a su territorio de servicio, no por clientes existentes.",
+      "source_name": "Cobertura sectorial sobre competencia regional por siting de centros de datos en el Medio Oeste",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de carga industrial/centros de datos guiado por la gerencia",
+        "finding": "CMS guía explícitamente un crecimiento de carga ajustado por clima del 3% para 2026 y de 2-3% hacia 2030, atribuido a demanda industrial y de centros de datos.",
+        "figure_note": "3% de crecimiento de carga ajustado por clima guiado para 2026; 2-3% de ritmo guiado hacia 2030.",
+        "source_name": "Transcripción de la llamada de resultados del cuarto trimestre de 2025 de CMS Energy",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "DTE Energy",
+      "evidence": "DTE opera en territorio vecino de Michigan bajo el mismo regulador (MPSC) y enfrenta una narrativa similar de frecuentes casos tarifarios más auge de capex por demanda de centros de datos; DTE cita contratos nombrados con clientes ancla (Oracle, Google) mientras que CMS usa lenguaje más general de carga industrial/de centros de datos.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de pipeline de grandes cargas entre CMS y DTE.",
+      "source_name": "Comparación cualitativa basada en divulgaciones de CMS Energy y DTE Energy de 2026",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Mandato de electricidad 100% libre de carbono para 2040 en Michigan, impulsando un plan de inversión renovable de varias décadas a nivel sectorial.",
+      "what_it_means": "Las utilities de Michigan, incluidas CMS y DTE, deben construir una cantidad sustancial de nueva generación renovable para cumplir con el mandato, lo que sostiene un largo horizonte de inversión de capital sancionada por el regulador.",
+      "effect_on_company": "CMS cita un plan de inversión renovable de aproximadamente 14,000 millones de dólares hasta 2045 (8GW solar más 2.8GW eólica).",
+      "is_prediction": false,
+      "source_name": "Cobertura de Zacks sobre el plan de inversión renovable a cinco años de CMS",
+      "confidence": "media"
+    },
+    {
+      "change": "Intervención federal (órdenes de emergencia del Departamento de Energía de Estados Unidos) retrasando el retiro de plantas de carbón más allá de los calendarios de descarbonización planeados por las propias utilities.",
+      "what_it_means": "Este es un dinámica sectorial más amplia, no exclusiva de CMS, aunque CMS es el ejemplo más visible en este lote de investigación: la ejecución de los planes de descarbonización de las utilities está sujeta a factores regulatorios federales fuera de su control directo.",
+      "effect_on_company": "La planta de carbón J.H. Campbell de CMS se ha mantenido operando aproximadamente un año más allá de su retiro planeado de mayo de 2025 debido a órdenes de emergencia repetidas del Departamento de Energía.",
+      "is_prediction": false,
+      "source_name": "Cobertura de Utility Dive sobre las órdenes de emergencia del Departamento de Energía afectando la planta J.H. Campbell",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Cualquier nueva orden de emergencia del Departamento de Energía que extienda aún más la operación de la planta J.H. Campbell.",
+    "El avance comparativo del crecimiento de carga de centros de datos entre CMS y DTE bajo la misma MPSC.",
+    "El resultado del caso tarifario eléctrico U-22070 y de la nueva solicitud de gas de CMS ante la MPSC.",
+    "La cifra de capex a cinco años que CMS confirme en su próximo 10-K frente a las cifras inconsistentes reportadas por fuentes secundarias."
+  ]
+}

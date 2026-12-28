@@ -1,0 +1,54 @@
+{
+  "ticker": "EXC",
+  "ceo": {
+    "name": "Calvin Butler",
+    "role_explanation": "Presidente y CEO de Exelon Corporation, confirmado en la lista de participantes de la llamada de resultados del segundo trimestre de 2026.",
+    "since": null,
+    "source_name": "Exelon Corporation, transcripción de resultados del segundo trimestre de 2026 (webull.com, fool.com)",
+    "confidence": "alta"
+  },
+  "cfo": {
+    "name": "Jeanne Jones",
+    "role_explanation": "CFO de Exelon Corporation, confirmada en la misma fuente y citada directamente sobre el proceso de filtrado del pipeline de centros de datos mediante Acuerdos de Seguridad de Transmisión (TSA).",
+    "since": null,
+    "source_name": "Exelon Corporation, transcripción de resultados del segundo trimestre de 2026 (webull.com, fool.com)",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026",
+    "source_name": "Exelon Corporation, transcripciones de resultados del primer y segundo trimestre de 2026 (yahoo.com, fool.com)",
+    "note": "El plan de capital a cuatro años se elevó de 41,300 a 41,700 millones de dólares entre la guía del cuarto trimestre de 2025 y el primer trimestre de 2026, con inversión de transmisión ligada a centros de datos como motor principal (aproximadamente 70% del incremento). De forma simultánea, Exelon redujo capex de nivel distribución en PECO/BGE (1,100 millones de dólares diferidos) en respuesta a presión de asequibilidad. El efecto neto de este intercambio en tiempo real entre capex de crecimiento (transmisión, centros de datos) y riesgo regulatorio/de asequibilidad (diferimientos de distribución, retiro del caso PECO) aún no está completamente resuelto en las fuentes encontradas.",
+    "capex": "41,300-41,700 millones de dólares (plan de capital a cuatro años)",
+    "long_term_debt": null,
+    "dividends_paid": null,
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Retiro de los casos de tarifa eléctrica y de gas de PECO en Pennsylvania por preocupaciones de asequibilidad para los clientes.",
+      "outcome": "PECO fue reportadamente puesta bajo revisión para una posible rebaja de calificación crediticia tras el retiro.",
+      "uncertainty": "No se confirmó en esta investigación si la revisión de calificación resultó en una rebaja efectiva, ni cuándo se presentará un nuevo caso de tarifa.",
+      "source_name": "Exelon Corporation, cobertura de resultados del segundo trimestre de 2026 (fool.com, 2026-07-30/08-04)"
+    },
+    {
+      "decision": "Elevación del plan de capital a cuatro años de 41,300 a 41,700 millones de dólares, usando Acuerdos de Seguridad de Transmisión (TSA) para filtrar el pipeline de centros de datos de 43 GW a 36 GW.",
+      "outcome": "Capital redirigido hacia transmisión ligada a centros de datos; la CFO Jeanne Jones afirmó que el proceso \"eliminó proyectos especulativos\".",
+      "uncertainty": "No se cuantificó qué fracción del pipeline filtrado de 36 GW se convertirá eventualmente en carga firmada/contratada.",
+      "source_name": "Exelon Corporation, resumen de resultados del primer trimestre de 2026 (Yahoo Finance); transcripción del segundo trimestre de 2026 (fool.com)"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la compensación de Calvin Butler ni de Jeanne Jones contra un documento primario (DEF 14A / proxy statement). No se debe presentar ninguna cifra de compensación ejecutiva como confirmada sin esa verificación.",
+    "compensation_verified": false,
+    "compensation_period": null,
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "Resultado del caso de tarifa base de ComEd esperado para enero de 2027, tras el recorte de gasto de 2,300 millones de dólares ordenado por la ICC de Illinois.",
+    "Resultado de la revisión de calificación crediticia de PECO tras el retiro de su caso de tarifa.",
+    "Conversión del pipeline filtrado de 36 GW de centros de datos en acuerdos firmados.",
+    "Título definitivo de Michael A. Innocenzo como CEO de PECO (reportado como \"interino\" en una fuente del primer trimestre de 2026, no confirmado como permanente en fuentes posteriores)."
+  ]
+}

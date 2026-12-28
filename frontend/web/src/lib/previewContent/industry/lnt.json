@@ -1,0 +1,50 @@
+{
+  "ticker": "LNT",
+  "competitors": [
+    {
+      "segment": "Utilities reguladas en el Medio Oeste de Estados Unidos",
+      "rivals": ["MidAmerican Energy (subsidiaria de Berkshire Hathaway Energy)", "WEC Energy Group", "Xcel Energy"],
+      "note": "MidAmerican Energy es el competidor/referencia más directo en Iowa; WEC Energy Group es un par vecino en Wisconsin; Xcel Energy es un par regional del Medio Oeste con una narrativa de crecimiento similar.",
+      "source_name": "Cobertura sectorial de resultados 2026",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de demanda anclado en centros de datos",
+        "finding": "El crecimiento de demanda impulsado por centros de datos es concreto en al menos un caso confirmado por la propia compañía (la expansión de Google en Cedar Rapids, Iowa), pero la magnitud del pipeline más amplio más allá de clientes ancla nombrados es menos clara.",
+        "figure_note": "La Comisión de Utilities de Iowa aprobó hasta 1 GW de nueva generación eólica a un ROE combinado del 9.8% vinculado a este tipo de clientes ancla.",
+        "source_name": "Llamada de resultados del tercer trimestre de 2026 de Alliant Energy (Gurufocus)",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "MidAmerican Energy",
+      "evidence": "MidAmerican Energy opera en el mismo mercado de Iowa que Alliant Energy (IPL), compitiendo por el desarrollo de generación y potenciales clientes ancla de gran escala.",
+      "caveat": "No se verificaron cifras comparativas específicas de capex o pipeline de MidAmerican Energy en esta investigación; la comparación es cualitativa, basada en la superposición geográfica.",
+      "source_name": "Cobertura sectorial de resultados 2026",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Los planes de estabilidad de tarifa/congelamientos tarifarios plurianuales vinculados a clientes ancla de gran escala son una estructura emergente en el Medio Oeste.",
+      "what_it_means": "Representa un cambio hacia certeza negociada de varios años en lugar de casos tarifarios anuales disputados, aunque el mecanismo sigue siendo políticamente contestado (debates de moratoria).",
+      "effect_on_company": "Alliant Energy se beneficia directamente de este tipo de estructura tanto en el congelamiento tarifario de Iowa como en el acuerdo unánime de tarifas 2026-2027 en Wisconsin.",
+      "is_prediction": false,
+      "source_name": "Transcripciones de llamadas de resultados de 2026 de Alliant Energy",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Evolución del debate de moratoria a centros de datos en Iowa y Wisconsin.",
+    "Firma de centros de datos adicionales más allá de la expansión confirmada de Google en Cedar Rapids.",
+    "Resultado de futuras acciones de calificación crediticia de S&P sobre Alliant Energy.",
+    "Consistencia de las cifras de capex total del plan de capital entre trimestres sucesivos."
+  ]
+}

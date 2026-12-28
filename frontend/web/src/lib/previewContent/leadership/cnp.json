@@ -1,0 +1,48 @@
+{
+  "ticker": "CNP",
+  "ceo": {
+    "name": "Jason Wells",
+    "role_explanation": "Es presidente de la junta directiva (Chair), presidente y director ejecutivo (CEO) de CenterPoint Energy, confirmado a la fecha del comunicado de resultados del segundo trimestre de 2026 (28 de julio de 2026) y consistente con divulgaciones de febrero de 2026. Fue promovido de presidente y COO a presidente y CEO según un Formulario DEF 14A presentado en marzo de 2025.",
+    "since": null,
+    "source_name": "Las Vegas Sun, cobertura del comunicado de resultados del segundo trimestre de 2026 de CenterPoint Energy, 28 de julio de 2026",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "Plan de capital a 10 años (estado a 2026, cifra exacta inconsistente entre fuentes secundarias)",
+    "source_name": "DataCenterDynamics, cobertura del aumento del plan de inversión de CenterPoint; Rigzone, abril de 2026",
+    "note": "El evento de asignación de capital más significativo es la revisión repetida al alza del plan de capital a 10 años de CenterPoint, impulsado por el crecimiento de carga industrial y de centros de datos en Houston Electric (12.2GW de carga firmemente comprometida, meta de 8GW de carga de centros de datos energizada para 2029, pronóstico de carga pico subiendo 50%/+10GW para 2029, dos años antes de lo modelado previamente). Fuentes secundarias citan cifras del plan total entre 65,000 y 71,000 millones de dólares (65, 65.5, 66.7, 70.7 y 71 mil millones aparecen en distintas coberturas), sin una cifra única confirmada contra el Formulario 10-K primario de la compañía en esta investigación -se omite deliberadamente una cifra exacta de capex en esta ficha-. El resultado es prospectivo y depende tanto de la aprobación regulatoria de recuperación de costos como de que los proyectos de los clientes de gran carga avancen según lo planeado.",
+    "capex": null,
+    "long_term_debt": null,
+    "dividends_paid": null,
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Revisión al alza repetida del plan de capital a 10 años de CenterPoint, atribuida al crecimiento del pipeline de carga de centros de datos en Houston Electric.",
+      "outcome": "El plan de capital creció de forma sostenida entre 2025 y 2026, aunque la cifra exacta final difiere entre fuentes secundarias ($65-71 mil millones); el resultado financiero depende de la aprobación regulatoria de recuperación de costos y de la conversión del pipeline comprometido en carga energizada.",
+      "uncertainty": "No se verificó en esta investigación la cifra exacta y definitiva del plan de capital a 10 años contra el Formulario 10-K primario de CenterPoint.",
+      "source_name": "DataCenterDynamics, cobertura del aumento del plan de inversión de CenterPoint, 2026"
+    },
+    {
+      "decision": "Búsqueda de recuperación regulatoria de aproximadamente 800 millones de dólares en costos de arrendamientos de generación de emergencia (TEEEF), contratados en parte como respuesta a las críticas post-Huracán Beryl de 2024.",
+      "outcome": "Esta recuperación permanece disputada por la Asociación de Consumidores de Texas y sin resolver a la fecha de esta investigación.",
+      "uncertainty": "Esta información proviene de un agregador secundario (Panabee); se recomienda verificarla directamente contra el Formulario 10-K de CenterPoint.",
+      "source_name": "Panabee, agregador secundario citando temas de divulgación de la SEC de CenterPoint"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación del CEO Jason Wells directamente desde el Formulario DEF 14A más reciente de CenterPoint Energy presentado ante la SEC. No se incluye ninguna cifra de compensación del CEO en esta ficha hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Formulario DEF 14A más reciente de CenterPoint Energy en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "El avance y resultado de los litigios pendientes derivados del Huracán Beryl de 2024 y de la investigación de la Fiscalía General de Texas.",
+    "El resultado de la disputa regulatoria sobre la recuperación de aproximadamente 800 millones de dólares en costos de generación de emergencia (TEEEF).",
+    "La cifra definitiva del plan de capital a 10 años de CenterPoint, dada la inconsistencia de 65-71 mil millones de dólares entre fuentes secundarias.",
+    "La identidad del CFO de CenterPoint, no confirmada en esta investigación — verificar directamente contra el Formulario 10-K o DEF 14A más reciente antes de publicar.",
+    "El avance real de los proyectos de grandes cargas comprometidas frente a la meta de 8GW de carga de centros de datos energizada para 2029."
+  ]
+}

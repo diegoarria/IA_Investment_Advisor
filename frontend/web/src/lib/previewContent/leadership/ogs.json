@@ -1,0 +1,48 @@
+{
+  "ticker": "OGS",
+  "ceo": {
+    "name": "Sid McAnnally",
+    "role_explanation": "Es presidente de la junta directiva (chairman) y director ejecutivo (CEO) de ONE Gas, Inc., confirmado mediante la transcripción de la llamada de resultados del primer trimestre de 2026 (s23.q4cdn.com).",
+    "since": null,
+    "source_name": "ONE Gas, Inc., transcripción de la llamada de resultados del primer trimestre de 2026 (s23.q4cdn.com)",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026",
+    "source_name": "ONE Gas, Inc., llamadas de resultados 2026",
+    "note": "No se encontró en esta investigación ningún evento mayor de recompra de acciones, fusión/adquisición o venta de activos; la asignación de capital de ONE Gas parece ser de capex regulado en estado estable, financiado en línea con su objetivo declarado de CFO-to-debt de 18-20%, es decir, un perfil de asignación de capital disciplinado y poco dramático en relación con varios pares de este lote (contrastar con la fusión de NWE o el programa de capex de gran magnitud de OGE). El caso tarifario de Texas se resolvió con un incremento de 14.4 millones de dólares a un ROE de 9.8% y una razón de capital accionario de 59.9%; la presentación de PBR en Oklahoma (28.7 millones de dólares) recibió una recomendación de aprobación de un ALJ en junio de 2026, sin acción final de la Comisión confirmada en esta investigación.",
+    "capex": null,
+    "long_term_debt": null,
+    "dividends_paid": null,
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Resolución del caso tarifario de Texas con un incremento de ingresos de 14.4 millones de dólares, un ROE aprobado de 9.8%, una razón de capital accionario de 59.9%, y consolidación de tres divisiones de Texas en una sola unidad estatal.",
+      "outcome": "Un resultado modesto, por debajo del doble dígito de ROE, que la compañía describió como 'aprobado' en su llamada de resultados.",
+      "uncertainty": "No se verificó en esta investigación el efecto operativo detallado de la consolidación de las tres divisiones de Texas en una sola unidad estatal.",
+      "source_name": "ONE Gas, Inc., llamadas de resultados 2026"
+    },
+    {
+      "decision": "Presentación de tarificación basada en desempeño (PBR) en Oklahoma por 28.7 millones de dólares, con una recomendación de aprobación de un juez de derecho administrativo (ALJ) en una audiencia de junio de 2026.",
+      "outcome": "La recomendación del ALJ fue favorable, pero la acción final de la Comisión Corporativa de Oklahoma no se confirmó en esta investigación.",
+      "uncertainty": "Una recomendación de ALJ no equivale a una orden final de la Comisión; el resultado definitivo queda pendiente de confirmación.",
+      "source_name": "ONE Gas, Inc., llamada de resultados de junio de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación del CEO Sid McAnnally directamente desde el Formulario DEF 14A más reciente de ONE Gas, Inc. presentado ante la SEC. No se incluye ninguna cifra de compensación del CEO en esta ficha hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Formulario DEF 14A definitivo más reciente de ONE Gas, Inc. en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "No se identificó ningún cambio de director financiero (CFO) en esta investigación; confirmar su identidad.",
+    "La acción final de la Comisión Corporativa de Oklahoma sobre la presentación PBR de 28.7 millones de dólares.",
+    "El estado de la legislación propuesta en Kansas para elevar el tope mensual de GSRS de 0.80 a 1.35 dólares.",
+    "La evolución del ratio de flujo de caja operativo sobre deuda (CFO-to-debt) frente al objetivo declarado de 18-20% para 2026.",
+    "Confirmar directamente contra el Formulario DEF 14A definitivo de ONE Gas la compensación exacta de Sid McAnnally como CEO."
+  ]
+}

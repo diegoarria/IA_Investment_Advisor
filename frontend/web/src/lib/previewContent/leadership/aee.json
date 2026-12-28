@@ -1,0 +1,55 @@
+{
+  "ticker": "AEE",
+  "ceo": {
+    "name": "Martin J. Lyons Jr.",
+    "role_explanation": "Es el presidente de la junta directiva (Chairman), presidente y director ejecutivo (CEO) de Ameren Corporation, cargo que ha mantenido sin cambios a través de la reorganización de liderazgo de octubre de 2025 y hacia 2026.",
+    "since": null,
+    "source_name": "Ameren Corporation, comunicado de prensa, 14 de octubre de 2025",
+    "confidence": "alta"
+  },
+  "cfo": {
+    "name": "Lenny Singh",
+    "role_explanation": "Es el director financiero (CFO) de Ameren Corporation efectivo el 1 de enero de 2026, sucediendo a Michael Moehn, quien se trasladó a un nuevo rol de \"Group President of Ameren Utilities\" supervisando a los presidentes de las unidades de Missouri, Illinois y Transmisión. Singh había sido previamente presidente de Ameren Illinois y se unió a Ameren en 2022 tras más de 30 años en Con Edison.",
+    "since": "2026-01-01",
+    "source_name": "Ameren Corporation, comunicado de prensa, 14 de octubre de 2025; StreetInsider, cobertura de la reorganización",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2027-2031 (plan de capital a cinco años, vigente desde la divulgación del tercer trimestre de 2026)",
+    "source_name": "Llamadas de resultados del cuarto trimestre de 2025 y tercer trimestre de 2026 de Ameren; Finimize, resumen secundario",
+    "note": "El plan de capital a cinco años de Ameren se expandió de 31,800 millones de dólares (2026-2030, un incremento del 21% sobre el plan anterior, divulgado en la llamada del cuarto trimestre de 2025) a 38,100 millones de dólares (2027-2031, un incremento adicional de más del 20%, divulgado en la llamada del tercer trimestre de 2026), impulsado por 2.2 a 2.8GW de acuerdos de servicio eléctrico firmados con clientes de gran carga/centros de datos en Missouri. El resultado es prospectivo e incierto -depende de que los acuerdos firmados se conviertan efectivamente en carga energizada y de que el capex asociado obtenga recuperación de costos en el caso tarifario pendiente ante la MoPSC-.",
+    "capex": "38,100 millones de dólares (plan a cinco años 2027-2031), frente a 31,800 millones de dólares (plan 2026-2030) del trimestre anterior",
+    "long_term_debt": null,
+    "dividends_paid": null,
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Expansión del plan de capital a cinco años de 31,800 millones de dólares (2026-2030) a 38,100 millones de dólares (2027-2031), atribuida a 2.2-2.8GW de acuerdos de servicio eléctrico firmados con clientes de gran carga en Missouri.",
+      "outcome": "El resultado es prospectivo: el plan depende de que los acuerdos firmados se conviertan en carga energizada y de la recuperación de costos vía el caso tarifario ER-2026-0291 pendiente ante la MoPSC, con decisión esperada hacia mediados de 2027.",
+      "uncertainty": "Estimaciones de analistas (Bank of America, según cobertura secundaria) sugieren que el plan podría crecer otros 4,000-6,000 millones de dólares si los contratos se construyen por completo, pero esto no es guía confirmada de la compañía.",
+      "source_name": "Llamadas de resultados del cuarto trimestre de 2025 y tercer trimestre de 2026 de Ameren"
+    },
+    {
+      "decision": "Reorganización de liderazgo efectiva el 1 de enero de 2026: el CFO Michael Moehn se trasladó a un nuevo rol de \"Group President of Ameren Utilities\", siendo reemplazado como CFO por Lenny Singh.",
+      "outcome": "La transición se ejecutó sin disrupción reportada en la divulgación financiera de la compañía hasta la fecha de esta investigación, aunque representa un cambio de liderazgo durante un periodo de rápido crecimiento de capex.",
+      "uncertainty": "No se cuantificó en esta investigación el efecto directo de este cambio en el desempeño financiero de la compañía.",
+      "source_name": "Ameren Corporation, comunicado de prensa, 14 de octubre de 2025"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación del CEO Martin Lyons directamente desde el Formulario DEF 14A más reciente de Ameren Corporation presentado ante la SEC. No se incluye ninguna cifra de compensación del CEO en esta ficha hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Formulario DEF 14A más reciente de Ameren Corporation en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "La decisión de la MoPSC en el caso tarifario eléctrico ER-2026-0291, esperada hacia mediados de 2027.",
+    "La resolución del ajuste de ingresos pendiente de 65 millones de dólares para Ameren Illinois ante la ICC.",
+    "El avance de la legislación propuesta por el gobernador Kehoe sobre costos de conexión de centros de datos en Missouri.",
+    "La conversión real de los 2.2-2.8GW de acuerdos de servicio eléctrico firmados en carga energizada y generadora de ingresos.",
+    "Confirmar directamente contra el Formulario DEF 14A más reciente de Ameren la compensación del CEO."
+  ]
+}

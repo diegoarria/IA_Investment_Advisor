@@ -1,0 +1,58 @@
+{
+  "ticker": "ES",
+  "competitors": [
+    {
+      "segment": "Utilities reguladas de Nueva Inglaterra (concesiones geográficas separadas)",
+      "rivals": ["Avangrid (propiedad de Iberdrola, CT/NY/ME)", "National Grid USA (MA/NY/RI)", "Unitil"],
+      "note": "No existe competencia directa por territorio; estas compañías se comparan entre sí como referencia sectorial de utilities de Nueva Inglaterra, cada una con sus propios casos de tarifa estatales.",
+      "source_name": "Conocimiento general de la industria de utilities de Nueva Inglaterra; no re-verificado de forma independiente en esta investigación",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Ausencia de narrativa de demanda de centros de datos/IA",
+        "finding": "Esta investigación no encontró una cifra específica de crecimiento de carga por centros de datos o inteligencia artificial para Eversource.",
+        "figure_note": "La narrativa de crecimiento de Eversource en las fuentes encontradas está dominada por actividad de casos de tarifa y desinversiones (Aquarion, eólica marina), no por crecimiento de demanda; esta ausencia debe tratarse como un vacío de la investigación.",
+        "source_name": "Transcripciones de resultados de Eversource Energy, cuarto trimestre de 2025 y primer trimestre de 2026 (fool.com)",
+        "source_document_date": "2026-05-07",
+        "source_accessed_at": "2026-12-28",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Avangrid",
+      "evidence": "Ambas compañías operan en mercados regulatorios solapados de Connecticut/Nueva Inglaterra y enfrentan presiones similares de casos de tarifa estatales.",
+      "caveat": "No se encontró en esta investigación una comparación cuantitativa directa entre Eversource y Avangrid; se trata de un paralelismo estructural general de la industria.",
+      "source_name": "Conocimiento general de la industria de utilities de Nueva Inglaterra",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Tendencia más amplia en Nueva Inglaterra hacia el repliegue/reestructuración de la energía eólica marina, con Eversource y otros actores del sector saliendo o renegociando la economía de proyectos eólicos marinos dados los sobrecostos observados a nivel de toda la industria.",
+      "what_it_means": "El modelo de negocio eólico marino que varias utilities de la región adoptaron hace unos años ya no se considera viable en sus términos originales, lo que ha generado cargos de salida como el que registró Eversource.",
+      "effect_on_company": "Para Eversource, esto se tradujo en la venta de sus participaciones en Revolution Wind/South Fork y en un pasivo remanente con liquidación pendiente en 2027.",
+      "is_prediction": false,
+      "source_name": "Transcripciones de resultados de Eversource Energy (fool.com); contexto general de la industria",
+      "confidence": "media"
+    },
+    {
+      "change": "Adopción creciente de marcos de tarificación basada en desempeño (PBR) como alternativa a los casos de tarifa litigados, visto en la extensión de enero de 2026 del PBR de NSTAR Gas en Massachusetts hasta 2030.",
+      "what_it_means": "Los reguladores y las utilities buscan reducir el litigio tarifario anual a cambio de métricas de desempeño predefinidas y certeza de ingresos plurianual.",
+      "effect_on_company": "Da a Eversource mayor previsibilidad de ingresos en Massachusetts, aunque con topes al potencial alcista también.",
+      "is_prediction": false,
+      "source_name": "Eversource Energy, transcripciones de resultados del cuarto trimestre de 2025 y primer trimestre de 2026 (fool.com)",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Resolución del caso de tarifa eléctrica de Connecticut, aún pendiente a la fecha de esta investigación.",
+    "Liquidación contractual de 2027 del pasivo remanente por la desinversión eólica marina.",
+    "Cualquier evento de tormenta severa en el territorio de servicio de Eversource y su costo de restauración.",
+    "Posible aparición de una narrativa de demanda de centros de datos para Eversource en reportes futuros, actualmente ausente en las fuentes encontradas."
+  ]
+}

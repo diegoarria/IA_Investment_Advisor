@@ -1,0 +1,55 @@
+{
+  "ticker": "WEC",
+  "ceo": {
+    "name": "Scott Lauber",
+    "role_explanation": "Presidente y CEO de WEC Energy Group desde comienzos de 2022; también fue nombrado presidente de la junta directiva en 2026 tras el retiro de Gale Klappa (quien fue nombrado presidente emérito).",
+    "since": "2022",
+    "source_name": "Página de biografía de WEC Energy Group; Barchart (cobertura del nombramiento como presidente de la junta) -- las fuentes no coinciden en el mes exacto (enero o febrero de 2022) y ninguna especifica el día",
+    "confidence": "media"
+  },
+  "cfo": {
+    "name": "Xia Liu",
+    "role_explanation": "Vicepresidenta ejecutiva y CFO de WEC Energy Group, confirmada vía la transcripción de la llamada de resultados del tercer trimestre de 2026 y un perfil independiente que la lista como EVP y CFO.",
+    "since": null,
+    "source_name": "Transcripción de la llamada de resultados del tercer trimestre de 2026 de WEC Energy Group",
+    "confidence": "media"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026",
+    "source_name": "S&P Global Market Intelligence (\"WEC increases capital spending plan by $8.5B to support data center growth\", octubre de 2025); Industrial Info Resources, 2026",
+    "note": "El plan de capital quinquenal de WEC se ha revisado al alza al menos dos veces durante 2025-2026 (de 28,000 millones de dólares a 36,500 millones de dólares, y a una cifra adicional citada como 37,500 millones de dólares), incluyendo un incremento de aproximadamente 1,000 millones de dólares vinculado a una expansión de 500 MW de carga de Microsoft. La cifra exacta vigente no pudo reconciliarse entre fuentes en esta investigación. Financiar este plan en rápida expansión mientras el resultado del caso tarifario de Wisconsin (que determina la recuperación de costos) permanece pendiente es la principal incertidumbre de corto plazo.",
+    "capex": "Rango alto de $30,000 millones (plan quinquenal, revisado al alza repetidamente en 2025-2026)",
+    "long_term_debt": null,
+    "dividends_paid": null,
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Revisión al alza repetida del plan de capital quinquenal para incorporar demanda adicional de centros de datos, incluyendo una expansión de 500 MW de Microsoft.",
+      "outcome": "Respalda un crecimiento proyectado de grandes cargas de 3.9 GW, pero el escalamiento rápido y repetido del plan eleva el riesgo de ejecución y de aprobación regulatoria para la recuperación de costos.",
+      "uncertainty": "La cifra exacta vigente del plan de capital no pudo reconciliarse entre fuentes ($36,500 millones frente a $37,500 millones).",
+      "source_name": "S&P Global Market Intelligence; Industrial Info Resources, 2026"
+    },
+    {
+      "decision": "Presentación del caso tarifario de Wisconsin (5-UR-112) incluyendo el mecanismo de \"Plan de Protección al Cliente\" para asignar costos de infraestructura a centros de datos.",
+      "outcome": "Busca aislar a los clientes residenciales de los costos de construcción de grandes cargas, pero el resultado final del caso no estaba decidido a la fecha de esta investigación.",
+      "uncertainty": "No se encontró una decisión final de la Comisión de Servicio Público de Wisconsin sobre este expediente en esta investigación.",
+      "source_name": "We Energies, sala de prensa; expediente 5-UR-112"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la compensación del CEO contra un documento primario DEF 14A (proxy statement) de WEC Energy Group; no debe presentarse ninguna cifra de compensación ejecutiva hasta confirmarla contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": null,
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "Decisión final de la Comisión de Servicio Público de Wisconsin sobre el caso tarifario 5-UR-112 y el mecanismo de Plan de Protección al Cliente.",
+    "Confirmación de una calificación crediticia específica y actual de Moody's o S&P para WEC contra una fuente primaria confiable.",
+    "Reconciliación de las cifras de deuda total de WEC entre fuentes (Macrotrends vs. Simply Wall St) contra el 10-K.",
+    "Si el plan de capital continúa revisándose al alza en próximos trimestres.",
+    "Evolución de la demanda de Microsoft y otros grandes clientes de centros de datos en el territorio de WEC."
+  ]
+}

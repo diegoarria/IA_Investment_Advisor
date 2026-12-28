@@ -1,0 +1,65 @@
+{
+  "ticker": "NRG",
+  "competitors": [
+    {
+      "segment": "Generación mercantil y venta minorista en ERCOT",
+      "rivals": ["Vistra Corp", "Calpine (ahora parte de Vistra tras fusión de 2024/2025, estatus actual sin verificar en esta investigación)"],
+      "note": "Vistra es el comparable más directo de NRG: también opera generación mercantil fuerte en ERCOT y un negocio de venta minorista de electricidad, con exposición similar al ciclo de precios mayoristas.",
+      "source_name": "Cobertura sectorial sobre generadores mercantiles en ERCOT (DataCenterDynamics, Bloomberg/Fortune)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Generación competitiva de gran escala (incluyendo nuclear)",
+      "rivals": ["Constellation Energy"],
+      "note": "Constellation, con una flota nuclear significativa, compite por el mismo tipo de demanda grande (centros de datos/IA) que NRG busca atender, aunque con un mix de generación distinto.",
+      "source_name": "Cobertura sectorial sobre competencia por demanda de centros de datos entre generadores mercantiles",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Demanda de electricidad de centros de datos/IA como motor sectorial",
+        "finding": "El crecimiento de la demanda eléctrica de centros de datos impulsados por IA es citado ampliamente en todo el sector como el principal motor secular de crecimiento para generadores mercantiles en mercados desregulados, no es un hallazgo específico de NRG. Existe confianza media-alta de que existe algo de crecimiento real de demanda, pero la magnitud exacta atribuible a NRG específicamente es de baja confianza, dado que buena parte del pipeline de la compañía consiste en cartas de intención y una empresa conjunta en lugar de carga contratada y en servicio.",
+        "figure_note": "Sin cifra específica confirmada de carga contratada y energizada para NRG en esta investigación; el pipeline citado incluye cartas de intención de febrero de 2025 con dos desarrolladores y una empresa conjunta con GE Vernova/Kiewit para aproximadamente 5GW de capacidad de gas.",
+        "source_name": "Cobertura sectorial sobre demanda de centros de datos y generadores mercantiles (DataCenterDynamics, Fortune)",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "baja"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Vistra Corp",
+      "evidence": "Vistra opera un negocio similar de generación mercantil y venta minorista en ERCOT, compitiendo directamente con NRG por la misma base de clientes y por la misma demanda emergente de centros de datos.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de márgenes, apalancamiento o pipeline de contratos de centros de datos entre NRG y Vistra.",
+      "source_name": "Cobertura sectorial sobre competencia en ERCOT entre generadores mercantiles",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Consolidación entre generadores mercantiles, de la cual la adquisición de LS Power por parte de NRG es un ejemplo dentro de una ola más amplia de fusiones y adquisiciones impulsada por la demanda eléctrica de IA.",
+      "what_it_means": "Los generadores mercantiles están buscando escala adicional para atender cargas grandes y defender posición competitiva ante la demanda emergente de centros de datos, lo que está impulsando una ola de consolidación sectorial.",
+      "effect_on_company": "NRG duplicó aproximadamente su flota a cerca de 25GW mediante la adquisición de LS Power, aunque a costa de un apalancamiento significativamente mayor.",
+      "is_prediction": false,
+      "source_name": "DataCenterDynamics, cobertura del acuerdo NRG-LS Power",
+      "confidence": "media"
+    },
+    {
+      "change": "Modelos de \"bring-your-own-power\", donde cargas grandes (centros de datos) se co-ubican con o contratan directamente generación dedicada en lugar de depender únicamente de la interconexión a la red.",
+      "what_it_means": "Este es un cambio estructural que el nuevo CEO de NRG está posicionando explícitamente a la compañía para capturar, según el perfil de Fortune de mayo de 2026, aunque la magnitud real de esta tendencia para NRG específicamente permanece sin cuantificar con fuentes primarias en esta investigación.",
+      "effect_on_company": "NRG enmarca su estrategia de crecimiento (incluyendo la empresa conjunta con GE Vernova/Kiewit) en torno a este modelo, pero gran parte de los acuerdos relevantes siguen en etapa de carta de intención o empresa conjunta, no de contrato firmado.",
+      "is_prediction": true,
+      "source_name": "Fortune, perfil del nuevo CEO de NRG, mayo de 2026",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "La conversión del pipeline de cartas de intención y la empresa conjunta GE Vernova/Kiewit en contratos firmados y carga energizada.",
+    "Cualquier acción de las agencias calificadoras sobre la calificación crediticia 'BB' de NRG tras la integración de LS Power.",
+    "El desempeño competitivo de NRG frente a Vistra y Constellation Energy en la captura de nueva demanda de centros de datos.",
+    "El avance real (no solo anunciado) de la planta de energía virtual (VPP) residencial de NRG/Renew Home, dado que las cifras de capacidad reportadas son inconsistentes entre fuentes."
+  ]
+}

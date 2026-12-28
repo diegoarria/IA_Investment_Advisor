@@ -1,0 +1,48 @@
+{
+  "ticker": "IDA",
+  "ceo": {
+    "name": "Lisa Grow",
+    "role_explanation": "Es presidenta y directora ejecutiva (CEO) de IDACORP e Idaho Power. Su posición fue confirmada mediante la transcripción de la llamada de resultados del primer trimestre de 2026 (30 de abril de 2026, fool.com). Esta investigación no reverificó de forma independiente la fecha de inicio de su mandato; se tiene conocimiento previo (no confirmado en esta investigación) de que lidera la compañía desde 2020, pero esa fecha debe tratarse como información de carácter recurrente (carryover), no recién verificada.",
+    "since": null,
+    "source_name": "IDACORP, Inc., transcripción de la llamada de resultados del primer trimestre de 2026 (fool.com, 30 de abril de 2026)",
+    "confidence": "media"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026",
+    "source_name": "Idaho Public Utilities Commission, orden sobre autorización de bonos (30 de junio de 2026)",
+    "note": "El evento de capital más relevante del período es una autorización de bonos por 1,500 millones de dólares aprobada por la IPUC el 30 de junio de 2026, que financia de forma rutinaria el programa de capex regulado de la compañía. La orden cita calificaciones crediticias de Moody's A3 (bonos hipotecarios de primer grado) / Baa2 (deuda no garantizada) y S&P A- / BBB. La gerencia hizo referencia a continuar 'combinando deuda y capital' para financiar su estructura de capital objetivo, aunque el contexto específico de un métrica de '18%' mencionada en comentarios no fue completamente claro en las fuentes revisadas. No se identificó ninguna recompra de acciones ni operación de fusión o adquisición relevante en los últimos 12-18 meses; la asignación de capital de IDACORP en este período debe entenderse como financiamiento de capex regulado en estado estable, no como una decisión estratégica discrecional inusual.",
+    "capex": null,
+    "long_term_debt": "autorización de bonos por 1,500 millones de dólares (orden de la IPUC, 30 de junio de 2026)",
+    "dividends_paid": null,
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Autorización de bonos por 1,500 millones de dólares aprobada por la IPUC el 30 de junio de 2026 para financiar el programa de capex regulado de Idaho Power.",
+      "outcome": "La orden confirma las calificaciones crediticias vigentes de la compañía (Moody's A3/Baa2, S&P A-/BBB) y permite continuar el financiamiento de inversiones de capital en curso.",
+      "uncertainty": "No se verificó en esta investigación el uso específico y el calendario exacto de desembolso de los fondos autorizados por esta emisión de bonos.",
+      "source_name": "Idaho Public Utilities Commission, orden sobre autorización de bonos, 30 de junio de 2026"
+    },
+    {
+      "decision": "Decisión de no presentar un nuevo caso tarifario general durante 2026, apoyándose en el crecimiento de contratos de grandes cargas en lugar de un restablecimiento de tarifa base.",
+      "outcome": "Permite a la compañía evitar el proceso y costo regulatorio de un nuevo caso tarifario general en el corto plazo, a cambio de depender de mecanismos de ajuste existentes y de que el crecimiento de grandes cargas se concrete como lo esperado.",
+      "uncertainty": "No se verificó si esta decisión se mantuvo sin cambios durante todo el año 2026 ni si las condiciones de crecimiento de grandes cargas se materializaron según lo previsto en la llamada de abril de 2026.",
+      "source_name": "IDACORP, Inc., transcripción de la llamada de resultados del primer trimestre de 2026 (fool.com, 30 de abril de 2026)"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación del CEO Lisa Grow directamente desde el Formulario DEF 14A más reciente de IDACORP presentado ante la SEC. No se incluye ninguna cifra de compensación del CEO en esta ficha hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Formulario DEF 14A definitivo más reciente de IDACORP en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "Confirmar la identidad del director financiero (CFO) de IDACORP, no identificado en esta investigación.",
+    "Si el crecimiento de contratos de grandes cargas mencionado en abril de 2026 se materializa como lo esperado, o si la compañía se ve forzada a presentar un nuevo caso tarifario general antes de lo previsto.",
+    "El uso específico de los fondos de la autorización de bonos de 1,500 millones de dólares aprobada el 30 de junio de 2026.",
+    "Confirmar directamente contra el Formulario DEF 14A definitivo de IDACORP la compensación exacta de Lisa Grow como CEO.",
+    "Nuevos litigios o reclamaciones por incendios forestales, y el acuerdo reportado del Valley Fire (aproximadamente 800,000 dólares), cuya fecha y cifra exactas no están confirmadas mediante fuente primaria."
+  ]
+}

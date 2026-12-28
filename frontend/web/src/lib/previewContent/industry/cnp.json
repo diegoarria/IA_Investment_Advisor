@@ -1,0 +1,58 @@
+{
+  "ticker": "CNP",
+  "competitors": [
+    {
+      "segment": "Utilities de transmisión y distribución reguladas en Texas",
+      "rivals": ["Oncor", "AEP Texas"],
+      "note": "Oncor es el otro gran operador de cables de Texas (área de Dallas-Fort Worth), también compitiendo por la interconexión de centros de datos; la competencia minorista directa es irrelevante para el negocio de cables de CenterPoint, pero compite con otros territorios de utility de Texas por dónde los hyperscalers ubican sus centros de datos.",
+      "source_name": "Descripción de la estructura competitiva de utilities de transmisión y distribución en Texas",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento agresivo de carga de centros de datos en Houston",
+        "finding": "La guía propia de CenterPoint (8GW de carga de centros de datos para 2029, 12.2GW de carga industrial total firmemente comprometida, 50% de crecimiento de carga pico para 2029) está entre las narrativas de crecimiento de centros de datos más agresivas de este lote de investigación.",
+        "figure_note": "8GW de carga de centros de datos energizada para 2029 (3.5GW ya en construcción); 12.2GW de carga industrial firmemente comprometida; pronóstico de carga pico subiendo 50% (+10GW) para 2029.",
+        "source_name": "DataCenterDynamics; Rigzone, abril de 2026",
+        "source_document_date": "2026-04-26",
+        "source_accessed_at": "2026-12-28",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Oncor",
+      "evidence": "Oncor opera el otro gran negocio de transmisión y distribución de Texas (Dallas-Fort Worth) y también persigue activamente la interconexión de centros de datos, compitiendo con CenterPoint por la atención de desarrolladores de centros de datos que eligen territorio en Texas.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa del pipeline de grandes cargas entre CenterPoint y Oncor.",
+      "source_name": "Descripción cualitativa de la competencia entre operadores de transmisión y distribución de Texas",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Reforma regulatoria post-Beryl/post-Uri en Texas, empujando a las utilities hacia mayor gasto de capital en resiliencia/endurecimiento de infraestructura y requisitos más estrictos de preparación para emergencias de la PUCT.",
+      "what_it_means": "Este es un cambio sectorial, no exclusivo de CenterPoint, aunque CenterPoint es uno de sus ejemplos más visibles dado el escrutinio recibido tras el Huracán Beryl de 2024.",
+      "effect_on_company": "CenterPoint enfrenta litigio continuo, una investigación de la Fiscalía General de Texas, y una disputa de recuperación de costos de aproximadamente 800 millones de dólares derivados en parte de su respuesta a Beryl.",
+      "is_prediction": false,
+      "source_name": "Texas Tribune, 2024; cobertura de la revisión de la PUC sobre la respuesta de CenterPoint a Beryl",
+      "confidence": "alta"
+    },
+    {
+      "change": "Posicionamiento de Texas/ERCOT como destino preferido de hyperscalers y centros de datos, dada la interconexión rápida y el mercado de generación desregulado.",
+      "what_it_means": "Este es un cambio industrial regional más amplio que beneficia a las utilities de Texas en general, no exclusivo de CenterPoint.",
+      "effect_on_company": "CenterPoint se beneficia de este posicionamiento regional con su creciente pipeline de carga industrial y de centros de datos en Houston Electric.",
+      "is_prediction": false,
+      "source_name": "Descripción cualitativa del atractivo de ERCOT para hyperscalers citada en cobertura sectorial",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El avance y resultado de los litigios pendientes derivados del Huracán Beryl de 2024 y de la investigación de la Fiscalía General de Texas.",
+    "El resultado de la disputa de recuperación de costos de generación de emergencia (TEEEF) de aproximadamente 800 millones de dólares.",
+    "La conversión real del pipeline de 12.2GW de carga industrial comprometida en carga energizada frente a la meta de 8GW de centros de datos para 2029.",
+    "La evolución comparativa del pipeline de centros de datos entre CenterPoint y Oncor en Texas."
+  ]
+}

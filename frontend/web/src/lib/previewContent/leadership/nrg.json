@@ -1,0 +1,48 @@
+{
+  "ticker": "NRG",
+  "ceo": {
+    "name": "Robert Gaudette",
+    "role_explanation": "Es el presidente y director ejecutivo (CEO) de NRG Energy desde el 30 de abril de 2026 (fecha de la asamblea anual de accionistas), sucediendo a Lawrence Coben. Gaudette se unió a NRG en 2001 y, más recientemente, se desempeñó como vicepresidente ejecutivo y presidente de NRG Business and Wholesale Operations. Coben permanece como asesor durante el resto de 2026. Antonio Carrillo, director independiente principal, se convirtió en presidente de la junta directiva en la misma fecha.",
+    "since": "2026-04-30",
+    "source_name": "Businesswire, anuncio de plan de sucesión de liderazgo de NRG Energy, enero de 2026; Fortune, perfil del nuevo CEO, mayo de 2026",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año fiscal completo, con planeación hacia 2027)",
+    "source_name": "Formulario 10-K de NRG Energy (SEC EDGAR); S&P Global Ratings vía Investing.com; comunicado de resultados del segundo trimestre de 2026 de NRG",
+    "note": "El evento de asignación de capital más significativo del periodo reciente fue la adquisición de LS Power (aproximadamente 12,000 millones de dólares de valor empresarial, 18 plantas de gas, aproximadamente 13GW), cerrada tras autorización antimonopolio del Departamento de Justicia el 23 de enero de 2026. Esto duplicó aproximadamente la flota de NRG a cerca de 25GW, pero también elevó la deuda de largo plazo más arrendamientos financieros de aproximadamente 10,900 millones de dólares (cierre de 2024) a aproximadamente 16,600 millones de dólares (cierre de 2025). S&P afirmó una calificación emisora 'BB' con perspectiva estable, explícitamente ligada al acuerdo. La gerencia anunció un plan de asignación de capital para 2027 que combina 1,000 millones de dólares de reducción de deuda más 1,000 millones de dólares de recompras de acciones, con 2,000 millones de dólares adicionales de reducción de deuda contingentes al cierre de una venta de activos pendiente, para \"mantener el perfil de apalancamiento actual de la compañía\".",
+    "capex": null,
+    "long_term_debt": "aproximadamente 16,600 millones de dólares (deuda de largo plazo más arrendamientos financieros, cierre de 2025, según el Formulario 10-K), frente a aproximadamente 10,900 millones de dólares al cierre de 2024",
+    "dividends_paid": null,
+    "buybacks": "plan anunciado de 1,000 millones de dólares de recompras de acciones para 2027, dentro del plan combinado de asignación de capital"
+  },
+  "decisions": [
+    {
+      "decision": "Adquisición de aproximadamente 18 plantas de gas (~13GW) a LS Power por aproximadamente 12,000 millones de dólares de valor empresarial, cerrada tras autorización antimonopolio del Departamento de Justicia el 23 de enero de 2026.",
+      "outcome": "La flota total de NRG se duplicó aproximadamente a cerca de 25GW, fortaleciendo su presencia en PJM; S&P Global Ratings afirmó una calificación 'BB' con perspectiva estable tras el cierre, pero la deuda de largo plazo más arrendamientos financieros subió más del 50%, de aproximadamente 10,900 millones a aproximadamente 16,600 millones de dólares.",
+      "uncertainty": "No se verificó en esta investigación el efecto exacto en las utilidades por acción o el flujo de caja libre de la transacción en los primeros trimestres tras el cierre.",
+      "source_name": "DataCenterDynamics, cobertura del acuerdo NRG-LS Power; S&P Global Ratings vía Investing.com; Formulario 10-K de NRG Energy"
+    },
+    {
+      "decision": "Anuncio de un plan de asignación de capital para 2027 combinando 1,000 millones de dólares de reducción de deuda, 1,000 millones de dólares de recompras de acciones, y 2,000 millones de dólares adicionales de reducción de deuda contingentes al cierre de una venta de activos pendiente.",
+      "outcome": "Señala un compromiso explícito de la gerencia de mantener el perfil de apalancamiento actual tras la adquisición de LS Power, pero el resultado final depende del cierre exitoso de la venta de activos mencionada, que aún no se ha confirmado.",
+      "uncertainty": "No se identificó en esta investigación la fecha esperada de cierre de la venta de activos de la que depende el componente adicional de 2,000 millones de dólares de reducción de deuda.",
+      "source_name": "NRG Energy, comunicado de resultados del segundo trimestre de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación del CEO Robert Gaudette directamente desde el Formulario DEF 14A más reciente de NRG Energy presentado ante la SEC. Dado que Gaudette asumió el cargo apenas el 30 de abril de 2026, cualquier cifra de compensación disponible en un DEF 14A anterior correspondería a su rol previo (EVP y presidente de NRG Business and Wholesale Operations), no a su compensación como CEO. No se incluye ninguna cifra de compensación en esta ficha hasta confirmarla directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Formulario DEF 14A más reciente de NRG Energy en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "El desempeño del nuevo CEO Robert Gaudette en la integración de la adquisición de LS Power y el cumplimiento de los compromisos de reducción de deuda anunciados para 2027.",
+    "El cierre de la venta de activos de la que depende el componente adicional de 2,000 millones de dólares de reducción de deuda.",
+    "Cualquier acción futura de las agencias calificadoras (S&P, Moody's, Fitch) sobre la calificación crediticia de grado especulativo de NRG.",
+    "La conversión de cartas de intención y la empresa conjunta con GE Vernova/Kiewit en contratos firmados y carga energizada para centros de datos.",
+    "Confirmar directamente contra el Formulario DEF 14A más reciente de NRG la identidad del CFO y la compensación del nuevo CEO."
+  ]
+}

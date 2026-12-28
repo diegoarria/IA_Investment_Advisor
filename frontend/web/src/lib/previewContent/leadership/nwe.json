@@ -1,0 +1,48 @@
+{
+  "ticker": "NWE",
+  "ceo": {
+    "name": "Brian Bird",
+    "role_explanation": "Es presidente y director ejecutivo (CEO) de NorthWestern Energy Group, confirmado mediante los resultados del tercer trimestre de 2026 (morningstar.com, businesswire.com). Bird es el CEO actual de NorthWestern como compañía independiente; está previsto que lidere la compañía combinada 'Bright Horizon Energy' si/cuando se cierre la fusión con Black Hills Corp, pero hasta que se confirme el cierre, su rol debe describirse como CEO de NorthWestern en su forma actual, no de la entidad combinada ya consolidada.",
+    "since": null,
+    "source_name": "NorthWestern Energy Group, resultados del tercer trimestre de 2026 (morningstar.com, businesswire.com); dealroom.co, noviembre de 2026",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026",
+    "source_name": "Daily Montanan, 10 de noviembre de 2026; dealroom.co; nbcmontana.com; NorthWestern Energy Group, comunicados businesswire/morningstar del primer al tercer trimestre de 2026",
+    "note": "El evento de asignación de capital dominante por mucho es la fusión totalmente en acciones con Black Hills Corp (valor empresarial de aproximadamente 15,400 millones de dólares, estructura de propiedad 56% Black Hills / 44% NorthWestern), que recibió la última aprobación regulatoria requerida (Montana PSC, votación 3-2) el 10 de noviembre de 2026, tras las aprobaciones previas de la FERC, Nebraska y Dakota del Sur. No se ha confirmado una fecha de cierre; el acuerdo se reporta como próximo a cerrarse, pero NO debe presentarse como ya cerrado. Esto eclipsa las decisiones rutinarias de capex/financiamiento y debe ser el elemento principal de cualquier sección de liderazgo/asignación de capital. Al margen de la fusión, la compañía también afirmó un plan de inversión de capital de 3,200 millones de dólares para 2026-2030 (crecimiento de base tarifaria de 4-6%), independiente de la fusión.",
+    "capex": "3,200 millones de dólares para 2026-2030 (crecimiento de base tarifaria de 4-6%), independiente de la fusión con Black Hills Corp",
+    "long_term_debt": null,
+    "dividends_paid": null,
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Black Hills Corp (BKH) y NorthWestern Energy Group (NWE) anunciaron un acuerdo de fusión totalmente en acciones valorado en aproximadamente 15,400 millones de dólares. La Comisión de Servicios Públicos de Montana aprobó el acuerdo por una votación de 3-2 el 10 de noviembre de 2026, la última aprobación regulatoria requerida tras las aprobaciones previas de la FERC, Nebraska y Dakota del Sur.",
+      "outcome": "No se ha confirmado una fecha de cierre; el acuerdo se reporta como próximo a cerrarse, pero NO debe presentarse como ya cerrado. La compañía combinada se prevé que se llame 'Bright Horizon Energy' una vez cerrada la transacción, con NorthWestern convirtiéndose en subsidiaria de propiedad total, los accionistas de Black Hills poseyendo aproximadamente el 56% de la entidad combinada, y Brian Bird previsto para liderar la compañía combinada.",
+      "uncertainty": "No se encontró en esta investigación una fecha de cierre confirmada; hasta que se confirme el cierre, NWE debe tratarse editorialmente como una compañía independiente, públicamente cotizada por separado; 'Bright Horizon Energy' es un nombre previsto para el futuro, no una identidad operativa ya consolidada.",
+      "source_name": "Daily Montanan, 10 de noviembre de 2026; dealroom.co; nbcmontana.com"
+    },
+    {
+      "decision": "Afirmación de un plan de inversión de capital de 3,200 millones de dólares para 2026-2030 (crecimiento de base tarifaria de 4-6%), independiente de la fusión con Black Hills Corp.",
+      "outcome": "Representa el programa de capex regulado de estado estable de la compañía, separado de la transacción de fusión.",
+      "uncertainty": "No se verificó en esta investigación el desglose detallado del plan de capex por proyecto o jurisdicción.",
+      "source_name": "NorthWestern Energy Group, comunicados businesswire/morningstar del primer al tercer trimestre de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación del CEO Brian Bird directamente desde el Formulario DEF 14A más reciente de NorthWestern Energy Group presentado ante la SEC. No se incluye ninguna cifra de compensación del CEO en esta ficha hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Formulario DEF 14A definitivo más reciente de NorthWestern Energy Group en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "La fecha de cierre efectiva de la fusión con Black Hills Corp, aún no confirmada en esta investigación pese a contar con todas las aprobaciones regulatorias requeridas.",
+    "Confirmar la identidad del director financiero (CFO) de NorthWestern, no identificado en esta investigación.",
+    "La resolución del caso tarifario de Montana de 2024, actualmente bajo reconsideración sin calendario establecido.",
+    "Confirmación directa de las calificaciones crediticias de NorthWestern mediante una agencia calificadora primaria, especialmente relevante dado el proceso de fusión en curso.",
+    "El calendario y monto de las emisiones de capital accionario previstas a partir de 2027 para financiar inversión en generación en Dakota del Sur."
+  ]
+}

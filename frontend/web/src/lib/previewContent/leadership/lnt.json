@@ -1,0 +1,42 @@
+{
+  "ticker": "LNT",
+  "ceo": {
+    "name": "Lisa Barton",
+    "role_explanation": "Presidenta y CEO de Alliant Energy, cita en múltiples llamadas de resultados de 2026 como responsable de la estrategia de crecimiento de capital anclada en clientes de gran escala como centros de datos.",
+    "since": null,
+    "source_name": "Transcripciones de llamadas de resultados de 2026 de Alliant Energy (Fool.com, Gurufocus)",
+    "confidence": "media"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026",
+    "source_name": "10-Q del primer trimestre de 2026 de Alliant Energy; transcripción de la llamada de resultados del tercer trimestre de 2026 (Gurufocus/Statementdog)",
+    "note": "Alliant Energy contrajo un préstamo a plazo de 400 millones de dólares con U.S. Bank en marzo de 2026, con aproximadamente 1,300 millones de dólares de necesidades de capital planificadas hasta 2027 ya aseguradas mediante acuerdos de venta anticipada de acciones (forward equity), además de un nuevo programa \"at-the-market\" por aproximadamente 1,000 millones de dólares y aproximadamente 800 millones de dólares adicionales de emisión de deuda de largo plazo planificada para el resto de 2026. La compañía depende fuertemente tanto de deuda como de emisión continua de capital para financiar el plan de capex ampliado, en un contexto en que la rebaja de calificación de S&P de 2025 señala que el balance ya está bajo presión.",
+    "capex": null,
+    "long_term_debt": "~$800 millones adicionales planificados para 2026",
+    "dividends_paid": null,
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Expansión del plan de capital a 2030 en aproximadamente 19% sobre el plan del año anterior, elevando la tasa de crecimiento de inversión al 13%.",
+      "outcome": "Eleva el objetivo de crecimiento de EPS de largo plazo a más del 8% para 2027-2030, pero incrementa el riesgo de ejecución y financiamiento.",
+      "uncertainty": "Distintas cifras de capex total aparecen entre fuentes de 2025 y 2026; el plan ha sido un objetivo cambiante trimestre a trimestre.",
+      "source_name": "Llamada de resultados del tercer trimestre de 2026 de Alliant Energy (Gurufocus/Statementdog)"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la compensación de la CEO contra un documento primario DEF 14A (proxy statement) de Alliant Energy; no debe presentarse ninguna cifra de compensación ejecutiva hasta confirmarla contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": null,
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "Confirmación de la fecha exacta de inicio de Lisa Barton como CEO contra una fuente primaria de Alliant Energy.",
+    "Identidad y confirmación del CFO actual de Alliant Energy, no verificada en esta investigación.",
+    "Evolución de las calificaciones crediticias de Alliant Energy a nivel matriz (S&P BBB+) tras la rebaja de 2025.",
+    "Avance de propuestas legislativas de moratoria a centros de datos en Iowa y Wisconsin.",
+    "Firma de centros de datos adicionales necesaria para sostener el congelamiento de tarifas de Iowa más allá de 2029."
+  ]
+}

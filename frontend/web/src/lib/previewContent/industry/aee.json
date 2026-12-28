@@ -1,0 +1,58 @@
+{
+  "ticker": "AEE",
+  "competitors": [
+    {
+      "segment": "Utilities reguladas del Medio Oeste/Valle del Mississippi",
+      "rivals": ["Evergy", "Entergy", "Exelon/ComEd"],
+      "note": "Evergy (Kansas/Missouri, territorio vecino) y Entergy (Mississippi Valley) también persiguen demanda de centros de datos; Exelon/ComEd compite por la atención de desarrolladores de grandes cargas en el Medio Oeste. La competencia entre utilities reguladas es principalmente por atraer clientes de gran carga a su territorio, no por clientes existentes.",
+      "source_name": "Descripción de la dinámica competitiva regional citada en cobertura sectorial de utilities del Medio Oeste",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de carga impulsado por centros de datos en Missouri",
+        "finding": "Los acuerdos firmados de Ameren Missouri (2.2-2.8GW) y una estimación citada de Bank of America de 2.9GW para 2030 y 5GW para 2035 indican un crecimiento de demanda fuerte y multianual. La confianza es media-alta dado que está corroborado a través de múltiples trimestres de divulgación de la compañía, aunque las cifras exactas son inconsistentes entre fuentes.",
+        "figure_note": "2.2-2.8GW de acuerdos de servicio firmados (cifra varía por trimestre); estimación de BofA de 2.9GW para 2030 y 5GW para 2035 (análisis de terceros, no guía de la compañía).",
+        "source_name": "Llamadas de resultados de Ameren (cuarto trimestre 2025, tercer trimestre 2026); Finimize, resumen de estimación de Bank of America",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Evergy",
+      "evidence": "Evergy opera en territorio adyacente (Kansas/Missouri) y compite por la atracción de desarrolladores de centros de datos a su área de servicio frente a Ameren Missouri.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa del pipeline de grandes cargas entre Ameren y Evergy.",
+      "source_name": "Cobertura sectorial sobre competencia regional por siting de centros de datos en el Medio Oeste",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Resistencia legislativa a nivel estatal sobre la asignación de costos de infraestructura de centros de datos, ejemplificada por la propuesta del gobernador de Missouri, Kehoe.",
+      "what_it_means": "Los reguladores y legisladores buscan evitar que los costos de la infraestructura para grandes cargas recaigan sobre los clientes residenciales existentes, lo que podría cambiar cómo se financia y recupera el capex de crecimiento de las utilities.",
+      "effect_on_company": "Si se aprueba, la legislación propuesta en Missouri podría requerir que los desarrolladores de centros de datos cubran sus propios costos de conexión, potencialmente modificando la estructura de financiamiento del plan de capital de Ameren Missouri.",
+      "is_prediction": true,
+      "source_name": "St. Louis Public Radio, septiembre de 2026",
+      "confidence": "media"
+    },
+    {
+      "change": "Planificación integral de recursos (IRP) a 20 años como respuesta a la incertidumbre de demanda impulsada por IA.",
+      "what_it_means": "Las utilities están extendiendo sus horizontes de planeación para incorporar la incertidumbre de la demanda de centros de datos en el largo plazo, en lugar de planear únicamente en ciclos tarifarios tradicionales de corto plazo.",
+      "effect_on_company": "El IRP de Ameren de 2025 cubre 5.3GW de nueva generación para el periodo 2025-2030, reflejando esta tendencia hacia horizontes de planeación más largos.",
+      "is_prediction": false,
+      "source_name": "Plan Integral de Recursos (IRP) de Ameren, 2025",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El avance de la legislación de Missouri sobre asignación de costos de conexión de centros de datos.",
+    "La decisión de la MoPSC en el caso tarifario ER-2026-0291.",
+    "La conversión de los acuerdos de servicio eléctrico firmados en carga energizada frente a las proyecciones de 2.9GW para 2030 y 5GW para 2035.",
+    "La evolución comparativa del pipeline de grandes cargas entre Ameren y utilities vecinas como Evergy y Entergy."
+  ]
+}

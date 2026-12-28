@@ -1,0 +1,58 @@
+{
+  "ticker": "NJR",
+  "competitors": [
+    {
+      "segment": "Utilidades de distribución de gas del noreste de Estados Unidos",
+      "rivals": ["CenterPoint Energy (segmento de gas)", "Eversource Energy (segmento de gas)", "National Fuel Gas Distribution Corp (también en este lote)"],
+      "note": "NJNG compite por comparación regulatoria y operativa con otras utilidades de distribución de gas del noreste; South Jersey Industries fue adquirida y pasada a privada por Infrastructure Investments Fund (IIF) en 2023, por lo que puede ya no ser un comparable público relevante -se marca esta incertidumbre explícitamente-.",
+      "source_name": "Perfil sectorial de utilidades de distribución de gas del noreste de Estados Unidos",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Diversificación hacia energía limpia no regulada (CEV)",
+        "finding": "El ramp de capex de Clean Energy Ventures refleja una tendencia más amplia del sector de utilidades de gas/eléctricas que diversifican hacia el desarrollo de energía limpia no regulada para capturar crecimiento más allá de los límites de la base tarifaria regulada; la escala específica de NJR dentro de esta tendencia es modesta.",
+        "figure_note": "Capex de crecimiento de 4,800-5,200 millones de dólares a nivel de toda la compañía hacia 2030; objetivo de capex de CEV para 2027 reportadamente elevado a 500 millones de dólares.",
+        "source_name": "New Jersey Resources Corporation, comunicado de resultados del tercer trimestre fiscal 2026 (businesswire.com)",
+        "source_document_date": "2026-08-03",
+        "source_accessed_at": "2026-12-28",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "National Fuel Gas Distribution Corp (también en este lote)",
+      "evidence": "Ambas son utilidades de distribución de gas regionales del noreste de Estados Unidos, lo que las hace comparables en términos de modelo de negocio regulado, aunque NFG combina su distribución regulada con un segmento de exploración y producción que NJR no tiene.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de tarifas, ROE aprobado o métricas crediticias entre NJNG y la Distribution Corp de NFG.",
+      "source_name": "Perfil comparativo de utilidades de distribución de gas del noreste de Estados Unidos",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Presión estructural de descarbonización/electrificación sobre las utilidades de gas del noreste de Estados Unidos.",
+      "what_it_means": "Como utilidad de distribución de gas pura en el noreste, NJNG enfrenta el mismo riesgo estructural de largo plazo que el segmento de distribución de NFG: la política de electrificación estatal y local podría reducir gradualmente la demanda de gas con el tiempo.",
+      "effect_on_company": "No se encontró en esta investigación una fuente fechada específica para NJR que cuantifique esta exposición; se trata como un tema sectorial ampliamente discutido, con confianza media para la existencia de la tendencia general y baja para su magnitud específica en NJR.",
+      "is_prediction": true,
+      "source_name": "Discusión sectorial general sobre descarbonización/electrificación en utilidades de gas del noreste de Estados Unidos",
+      "confidence": "baja"
+    },
+    {
+      "change": "Expansión de inversión no regulada en energía solar por parte de utilidades de gas/eléctricas reguladas, como vía de crecimiento adicional a la base tarifaria.",
+      "what_it_means": "NJR es un ejemplo de una utilidad regulada que destina capital significativo a un brazo de energía limpia no regulado (CEV), una estrategia cada vez más común en el sector para capturar crecimiento adicional, aunque dependiente de la preservación de créditos fiscales federales.",
+      "effect_on_company": "El objetivo de capex de CEV para 2027 fue reportadamente elevado a 500 millones de dólares, dentro de un plan de crecimiento de 4,800-5,200 millones de dólares a nivel de toda la compañía hacia 2030.",
+      "is_prediction": false,
+      "source_name": "New Jersey Resources Corporation, comentarios en llamada de resultados del cuarto trimestre fiscal 2026",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "La decisión final de la BPU sobre el caso tarifario base de NJNG presentado el 1 de junio de 2026.",
+    "El estatus de South Jersey Industries como comparable público tras su adquisición por IIF en 2023.",
+    "La evolución de la política fiscal federal de energía limpia y su efecto en la economía del segmento CEV de NJR.",
+    "Confirmación directa de las calificaciones crediticias de NJR/NJNG mediante una fuente primaria de agencia calificadora."
+  ]
+}

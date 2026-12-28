@@ -1,0 +1,55 @@
+{
+  "ticker": "PNW",
+  "ceo": {
+    "name": "Theodore (Ted) Geisler",
+    "role_explanation": "Es el director ejecutivo (CEO) de Pinnacle West Capital Corporation/Arizona Public Service (APS), confirmado a través de su testimonio directo en el caso tarifario de 2025 y sus declaraciones públicas del tercer trimestre de 2026 sobre demanda récord de verano.",
+    "since": null,
+    "source_name": "s22.q4cdn.com; aps.com, declaraciones del tercer trimestre de 2026",
+    "confidence": "alta"
+  },
+  "cfo": {
+    "name": "Andrew Cooper",
+    "role_explanation": "Es la directora financiera (CFO) de Pinnacle West Capital Corporation/APS, confirmada a través de comentarios en las llamadas de resultados del cuarto trimestre de 2025 y primer trimestre de 2026 sobre métricas crediticias y financiamiento, incluyendo la descripción del FFO sobre deuda en los \"altos 14%\" y el señalamiento explícito del rezago regulatorio como lastre crediticio.",
+    "since": null,
+    "source_name": "finance.yahoo.com / fool.com, cobertura de llamadas de resultados del cuarto trimestre de 2025 y primer trimestre de 2026",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025-2026 (caso tarifario activo y financiamiento de 2026)",
+    "source_name": "APS, presentación del caso tarifario 2025; llamadas de resultados del cuarto trimestre de 2025 y primer trimestre de 2026",
+    "note": "APS presentó un caso tarifario mayor en 2025 solicitando un incremento neto de ingresos de 580 millones de dólares, un ROE de 10.7%, tarifas formuladas, y nuevas tarifas específicas para grandes cargas/centros de datos (incremento propuesto superior al 45% para este segmento). La decisión final de la ACC está pendiente, esperada más adelante en 2026. En paralelo, la compañía extendió sus líneas de crédito core hasta 2031, amplió la capacidad revolvente en 550 millones de dólares, y fijó en precio aproximadamente 500 millones de dólares de las necesidades de equity de 2026, dejando el financiamiento de corto plazo en gran medida de-riesgado mientras se resuelve el caso tarifario y se construye el IRP en torno a los 4.5 GW de carga comprometida.",
+    "capex": null,
+    "long_term_debt": null,
+    "dividends_paid": null,
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Presentación de un caso tarifario mayor en 2025 solicitando 580 millones de dólares de incremento de ingresos, 10.7% de ROE, tarifas formuladas, y nuevas tarifas específicas para grandes cargas/centros de datos.",
+      "outcome": "Pendiente de decisión final de la ACC, esperada más adelante en 2026; el resultado podría diferir materialmente de lo solicitado.",
+      "uncertainty": "No se confirmó el incremento de ingresos ni el ROE finalmente aprobados en esta investigación.",
+      "source_name": "APS, presentación del caso tarifario 2025 / aps.com"
+    },
+    {
+      "decision": "Extensión de líneas de crédito core hasta 2031 y ampliación de capacidad revolvente en 550 millones de dólares, junto con la fijación de precio de ~500 millones de dólares de equity de 2026.",
+      "outcome": "Financiamiento de corto plazo descrito como en gran medida de-riesgado, reduciendo el riesgo de liquidez mientras se resuelve el caso tarifario y el IRP.",
+      "uncertainty": "No se verificó si estas cifras de financiamiento se han modificado en trimestres posteriores al primer trimestre de 2026.",
+      "source_name": "Pinnacle West/APS, llamadas de resultados del cuarto trimestre de 2025 y primer trimestre de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación del CEO Ted Geisler directamente desde el Form DEF 14A más reciente de Pinnacle West Capital Corporation presentado ante la SEC. No se incluye ninguna cifra de compensación del CEO en esta ficha hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Pinnacle West Capital Corporation en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "La decisión final de la ACC sobre el caso tarifario de 2025 (incremento de ingresos y ROE aprobados) frente a los 580 millones de dólares y 10.7% solicitados.",
+    "La publicación de la Opinión y Orden Recomendada del juez administrativo (ALJ) antes de la decisión final de la ACC.",
+    "La evolución del FFO sobre deuda tras la resolución del caso tarifario, dado que la CFO ha señalado el rezago regulatorio como un lastre actual.",
+    "La conversión de los 4.5 GW de carga \"comprometida\" en contratos efectivamente operativos.",
+    "Confirmar directamente contra el Form DEF 14A definitivo la compensación exacta del CEO Ted Geisler."
+  ]
+}

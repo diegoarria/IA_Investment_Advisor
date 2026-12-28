@@ -1,0 +1,48 @@
+{
+  "ticker": "ED",
+  "ceo": {
+    "name": "Timothy (Tim) Cawley",
+    "role_explanation": "Es presidente de la junta directiva (chairman) y director ejecutivo (CEO) de Consolidated Edison, Inc. Fue citado discutiendo el nuevo plan tarifario trienal en el comunicado de resultados del cuarto trimestre/año fiscal 2025, publicado el 19 de febrero de 2026. También ha pedido públicamente actualizar equipos de red para manejar olas de calor más largas, en declaraciones citadas por energynews.pro en 2026.",
+    "since": null,
+    "source_name": "Consolidated Edison, Inc., comunicado de resultados, 19 de febrero de 2026 (investor.conedison.com / barchart.com); energynews.pro, 2026",
+    "confidence": "media"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026-2030 (plan de capital de CECONY)",
+    "source_name": "NY Department of Public Service (dps.ny.gov), enero de 2026; Utility Dive, \"Con Edison to spend $29B shoring up NYC area grid\", 2026",
+    "note": "Con Edison negoció y aceptó un nuevo plan tarifario trienal para CECONY (acordado el 5 de noviembre de 2025, aprobado por la PSC el 22 de enero de 2026) que financia un plan de capital de aproximadamente 27,200 millones de dólares para 2026-2030 (enmarcado también como ~29,000 millones de dólares de inversión en red por Utility Dive), incluyendo 28 nuevas subestaciones planeadas para 2035. El plan tarifario otorga incrementos de ingresos de ~234M (RY1), ~409.7M (RY2) y ~421.1M (RY3) de dólares, con un ROE autorizado de 9.4%, por debajo del 10.1% solicitado. No se verificó en esta investigación el mecanismo exacto de financiamiento (mezcla de deuda/capital) de este plan de capital.",
+    "capex": "~27,200 millones de dólares (plan de capital de CECONY 2026-2030)",
+    "long_term_debt": null,
+    "dividends_paid": null,
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Aceptación/negociación de un nuevo plan tarifario trienal de Nueva York (acordado el 5 de noviembre de 2025, aprobado el 22 de enero de 2026) que financia inversión continua en infraestructura a un ROE de 9.4%, materialmente por debajo del 10.1% solicitado originalmente por la compañía.",
+      "outcome": "Retornos permitidos menores a los solicitados, pero certeza tarifaria a tres años; la propia PSC enmarcó su decisión como una reducción de ingresos acumulados de ~5,637 millones de dólares frente a la solicitud original.",
+      "uncertainty": "No se verificó el efecto financiero exacto de este plan tarifario en las utilidades reportadas de trimestres posteriores a su aprobación.",
+      "source_name": "NY Department of Public Service (dps.ny.gov); Consolidated Edison, comunicado de resultados, 19 de febrero de 2026"
+    },
+    {
+      "decision": "Guía hacia un plan de capital de CECONY de ~27,200 millones de dólares para 2026-2030, con 28 nuevas subestaciones planeadas para 2035, impulsado por electrificación.",
+      "outcome": "Gran incremento en el ritmo de inversión en infraestructura; el mecanismo exacto de financiamiento (emisión de deuda vs. capital) no fue confirmado en esta investigación.",
+      "uncertainty": "No se confirmó el plan exacto de emisión de capital para financiar este programa.",
+      "source_name": "Utility Dive, \"Con Edison to spend $29B shoring up NYC area grid\", 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación del CEO Tim Cawley directamente desde el Form DEF 14A más reciente de Consolidated Edison, Inc. presentado ante la SEC. No se incluye ninguna cifra de compensación del CEO en esta ficha hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Consolidated Edison, Inc. en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "El resultado del ROE efectivamente ganado por CECONY frente al 9.4% autorizado a medida que se ejecuta el plan de capital 2026-2030.",
+    "La forma final que tome cualquier ajuste al cronograma de cumplimiento del CLCPA de Nueva York y su efecto en los planes de electrificación de Con Edison.",
+    "Confirmar directamente contra el Form DEF 14A definitivo de Con Edison la compensación exacta de Tim Cawley como CEO.",
+    "La identidad del CFO de Con Edison, no confirmada en esta investigación.",
+    "La reacción política/regulatoria en NYC a futuros incrementos tarifarios vinculados a resiliencia climática."
+  ]
+}

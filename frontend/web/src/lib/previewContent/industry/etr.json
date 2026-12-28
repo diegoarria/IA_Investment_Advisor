@@ -1,0 +1,59 @@
+{
+  "ticker": "ETR",
+  "competitors": [
+    {
+      "segment": "Utilities reguladas del Golfo Sur/Sureste de Estados Unidos",
+      "rivals": ["Southern Company", "CenterPoint Energy", "American Electric Power (AEP)"],
+      "note": "Competidores en mercados geográficamente adyacentes o solapados en Texas/Louisiana; no es competencia directa por territorio de servicio, sino comparación sectorial relevante.",
+      "source_name": "Conocimiento general de la industria; no re-verificado de forma independiente en esta investigación",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Demanda pico récord realizada (evidencia fuerte, no solo pipeline)",
+        "finding": "La demanda pico del sistema de Entergy alcanzó un récord de 24,000 MW en agosto de 2026, con la demanda pico de Entergy Mississippi 11% por encima de récords previos.",
+        "figure_note": "Esta es evidencia concreta y realizada de crecimiento de carga, distinta de las cifras de pipeline (7-12 GW) que la propia gerencia reconoce como no incluidas en el plan base y, por tanto, de menor confiabilidad.",
+        "source_name": "Cobertura de resultados del tercer trimestre de 2026 de Entergy (morningstar.com, webull.com)",
+        "source_document_date": "2026-11-02",
+        "source_accessed_at": "2026-12-28",
+        "confidence": "alta"
+      },
+      {
+        "label": "Pipeline de centros de datos no incluido en el plan base",
+        "finding": "Un pipeline adicional de 7-12 GW de posibles proyectos de centros de datos existe, pero la propia gerencia de Entergy lo excluye explícitamente del plan financiero base de 57,000 millones de dólares.",
+        "figure_note": "Debe tratarse como demanda potencial no contratada, no como crecimiento confirmado.",
+        "source_name": "Entergy Corporation, transcripción de resultados del primer trimestre de 2026 (fool.com); Utility Dive",
+        "source_document_date": "2026-04-29",
+        "source_accessed_at": "2026-12-28",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Southern Company",
+      "evidence": "Ambas compañías operan flotas de generación integradas (incluyendo nuclear en el caso de Southern) en el Sureste de Estados Unidos y compiten por atraer inversión de centros de datos a sus respectivos territorios.",
+      "caveat": "No se encontró en esta investigación una comparación cuantitativa directa de cartera de centros de datos entre Entergy y Southern Company.",
+      "source_name": "Conocimiento general de la industria",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La ola de demanda impulsada por centros de datos/IA es la narrativa dominante del sector de utilities en 2025-2026 (también presente en Evergy y Exelon dentro de este mismo lote).",
+      "what_it_means": "Las utilities con capacidad de generación o interconexión disponible están compitiendo por capturar esta demanda mediante tarifas y contratos especializados.",
+      "effect_on_company": "Entergy se distingue por combinar esta narrativa con términos contractuales explícitos de protección al resto de los clientes (facturación mínima, penalizaciones por terminación), una respuesta directa al temor sectorial de que la demanda de hyperscalers no se materialice como prometido.",
+      "is_prediction": false,
+      "source_name": "Entergy Corporation, transcripciones de resultados 2026 (fool.com); Utility Dive",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Conversión del pipeline de 7-12 GW en acuerdos firmados y contratados.",
+    "Evolución de la demanda pico del sistema en los próximos reportes trimestrales.",
+    "Cualquier evento climático severo adicional y su costo de restauración.",
+    "Progreso de otras utilities del Golfo Sur/Sureste en capturar demanda similar de centros de datos."
+  ]
+}

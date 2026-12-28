@@ -1,0 +1,54 @@
+{
+  "ticker": "ETR",
+  "ceo": {
+    "name": "Andrew (Drew) Marsh",
+    "role_explanation": "Presidente del Consejo y CEO de Entergy Corporation, confirmado a través de la llamada de resultados del tercer trimestre de 2026.",
+    "since": null,
+    "source_name": "Morningstar / Nasdaq, cobertura de resultados del tercer trimestre de 2026 de Entergy",
+    "confidence": "alta"
+  },
+  "cfo": {
+    "name": "Kimberly Fontan",
+    "role_explanation": "Vicepresidenta Ejecutiva y CFO de Entergy Corporation; ha ocupado el rol desde 2022 (previamente Vicepresidenta Senior/Directora de Contabilidad 2019-2022). Confirmada mediante la propia página de liderazgo de Entergy (actualizada en marzo de 2026) y su presencia en la llamada de resultados del tercer trimestre de 2026.",
+    "since": "2022",
+    "source_name": "Página de liderazgo de Entergy (entergy.com/leadership/kimberly-fontan) -- la fuente solo confirma el año 2022, sin mes ni día exactos",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026",
+    "source_name": "Entergy Corporation, transcripción de resultados del primer trimestre de 2026 (fool.com, 2026-04-29)",
+    "note": "El plan de capital a cuatro años se incrementó en 14,000 millones de dólares a 57,000 millones de dólares en el primer trimestre de 2026, atribuido principalmente al acuerdo de centro de datos con Meta. Este incremento refleja carga ya firmada, pero el pipeline más amplio de 7-12 GW permanece fuera del plan base, introduciendo incertidumbre sobre el potencial alcista adicional.",
+    "capex": "57,000 millones de dólares (plan de capital a cuatro años, incrementado desde 43,000 millones)",
+    "long_term_debt": null,
+    "dividends_paid": null,
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Incremento del plan de capital a cuatro años en 14,000 millones de dólares (a 57,000 millones) tras el acuerdo de centro de datos con Meta y otros acuerdos de gran carga (~3.5 GW firmados en 2025).",
+      "outcome": "El plan refleja carga ya firmada y contratada, con protecciones contractuales (penalizaciones por terminación anticipada, facturación mínima) para proteger a otros clientes del riesgo de activos varados.",
+      "uncertainty": "El incremento de capex depende de que estos contratos de gran carga efectivamente consuman la energía modelada según lo planeado; el pipeline adicional de 7-12 GW no está incluido y es explícitamente especulativo según la gerencia.",
+      "source_name": "Entergy Corporation, transcripción de resultados del primer trimestre de 2026 (fool.com); Utility Dive"
+    },
+    {
+      "decision": "Solicitud de Entergy Mississippi para titularizar los costos de restauración de la Tormenta Invernal Fern (480 millones de dólares).",
+      "outcome": "Solicitud presentada; el desenlace regulatorio final no fue confirmado en esta investigación.",
+      "uncertainty": "No se confirmó si la titularización fue aprobada ni en qué términos.",
+      "source_name": "Cobertura de resultados del tercer trimestre de 2026 de Entergy (nasdaq.com / morningstar.com, 2026-11-02)"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la compensación del CEO Drew Marsh contra un documento primario (DEF 14A / proxy statement). No se debe presentar ninguna cifra de compensación ejecutiva como confirmada sin esa verificación.",
+    "compensation_verified": false,
+    "compensation_period": null,
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "Conversión del pipeline de 7-12 GW de centros de datos (actualmente fuera del plan base) en acuerdos firmados.",
+    "Resultado de la solicitud de titularización de costos de la Tormenta Invernal Fern de Entergy Mississippi.",
+    "Avance en asegurar el resto de las necesidades de capital accionario para 2027-2030 (más del 40% ya contratado al tercer trimestre de 2026).",
+    "Resultados trimestrales frente a la guía de EPS ajustado 2026 estrechada a 4.35-4.45 dólares."
+  ]
+}
