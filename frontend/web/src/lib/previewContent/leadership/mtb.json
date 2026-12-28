@@ -1,0 +1,47 @@
+{
+  "ticker": "MTB",
+  "ceo": {
+    "name": "René F. Jones",
+    "role_explanation": "Es presidente y director ejecutivo (Chairman and CEO) de M&T Bank Corporation desde 2017, cuando asumió el cargo tras el fallecimiento repentino del entonces presidente y CEO de larga trayectoria, Robert Wilmers. Jones se mantiene en el cargo de forma confirmada a través de 2026, incluyendo su participación en la carta a accionistas de marzo de 2026 que destacó una utilidad operativa récord de 2,880 millones de dólares en 2025, y su mención como Chairman y CEO en el comunicado de incorporación de un nuevo miembro de la junta directiva en junio de 2026. No se encontró evidencia de ningún anuncio de sucesión o cambio de CEO durante 2026.",
+    "since": "2017-01-01",
+    "source_name": "Cobertura de prensa financiera sobre la carta a accionistas de M&T Bank (marzo de 2026) y comunicado de M&T Bank sobre la incorporación de Jerry Jacobs Jr. a la junta directiva (junio de 2026)",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año calendario, terminado el 31 de diciembre de 2025) y primeros tres trimestres de 2026",
+    "source_name": "M&T Bank Corporation - comunicados de resultados del cuarto trimestre/año completo 2025 (16 de enero de 2026) y tercer trimestre de 2026 (16 de octubre de 2026)",
+    "note": "M&T reportó una utilidad neta de aproximadamente 2,851 millones de dólares en el año completo 2025 (frente a 2,588 millones de dólares en 2024), con utilidad diluida por acción de 17.00 dólares (+16% interanual) y utilidad operativa neta de 2,880 millones de dólares. El índice de eficiencia mejoró a 56.0% desde 56.9% en 2024. En 2026, M&T aprobó una nueva autorización de recompra de acciones de 5,000 millones de dólares, que reemplazó una autorización previa de 4,000 millones de dólares de enero de 2025; la fecha exacta de aprobación de la nueva autorización no se confirmó con precisión en esta investigación (fuentes secundarias sugieren enero o marzo de 2026). El 16 de noviembre de 2026, la junta directiva aprobó un aumento de 20% en el dividendo trimestral, de 1.50 a 1.80 dólares por acción, pagadero el 31 de diciembre de 2026 (fecha de registro 1 de diciembre de 2026) -el nuevo dividendo utiliza solo aproximadamente 36% de la utilidad GAAP de un solo trimestre, señal de un índice de pago conservador y de fortaleza de capital-. El índice de capital CET1 (estandarizado) no se confirmó para el tercer trimestre de 2026 en esta investigación.",
+    "capex": null,
+    "long_term_debt": null,
+    "dividends_paid": "dividendo trimestral aumentado 20% a 1.80 dólares por acción desde 1.50 dólares, anunciado el 16 de noviembre de 2026, pagadero el 31 de diciembre de 2026",
+    "buybacks": "autorización de recompra de acciones de 5,000 millones de dólares aprobada en 2026 (fecha exacta no confirmada con precisión), reemplazando una autorización previa de 4,000 millones de dólares de enero de 2025"
+  },
+  "decisions": [
+    {
+      "decision": "Aumento de 20% en el dividendo trimestral (de 1.50 a 1.80 dólares por acción), anunciado el 16 de noviembre de 2026, en un contexto de mejora sostenida en métricas de calidad crediticia de bienes raíces comerciales durante 2026.",
+      "outcome": "El nuevo dividendo utiliza solo aproximadamente 36% de la utilidad GAAP de un solo trimestre (775 millones de dólares de utilidad neta en el tercer trimestre de 2026), lo que sugiere un índice de pago conservador y espacio para mantenerlo incluso si las condiciones crediticias se deterioran moderadamente. No se verificó en esta investigación el efecto bursátil inmediato del anuncio.",
+      "uncertainty": "La fecha de registro exacta (record date) y la justificación textual completa de la junta directiva para el aumento no se confirmaron contra el comunicado de prensa primario de M&T en esta investigación.",
+      "source_name": "Cobertura de prensa financiera sobre el aumento de dividendo de M&T Bank, 16 de noviembre de 2026"
+    },
+    {
+      "decision": "Aprobación de una nueva autorización de recompra de acciones de 5,000 millones de dólares durante 2026, reemplazando la autorización previa de 4,000 millones de dólares de enero de 2025, mientras el banco continuaba reduciendo su exposición y castigos en bienes raíces comerciales.",
+      "outcome": "La autorización ampliada de recompra, combinada con el aumento de dividendo, refleja la confianza de la administración en la trayectoria de calidad crediticia del banco tras la reducción de 27% en préstamos comerciales 'problema' durante 2025. No se verificó en esta investigación el ritmo real de ejecución de recompras bajo la nueva autorización durante 2026.",
+      "uncertainty": "La fecha exacta de aprobación de esta autorización (enero vs. marzo de 2026, según fuentes secundarias que no coinciden) no se confirmó con precisión contra el comunicado de prensa primario de M&T Bank en newsroom.mtb.com.",
+      "source_name": "Zacks Investment Research y cobertura de prensa financiera sobre la autorización de recompra de acciones de M&T Bank en 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se verificó en esta investigación la Tabla Resumen de Compensación de René Jones directamente desde el Form DEF 14A más reciente de M&T Bank presentado ante la SEC. Por lo tanto, esta ficha no incluye una cifra de compensación verificada de forma independiente para 2025 o 2026.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de M&T Bank Corporation en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-27"
+  },
+  "watch": [
+    "Confirmar directamente contra el Form DEF 14A definitivo de M&T Bank la compensación exacta de René Jones como CEO para 2025 y 2026.",
+    "El desenlace del litigio de Tricolor contra Wilmington Trust, presentado en enero de 2026, y cualquier acuerdo o resolución que se anuncie en 2027.",
+    "La fecha exacta de aprobación de la autorización de recompra de acciones de 5,000 millones de dólares (reportada de forma inconsistente entre fuentes como enero o marzo de 2026) y el ritmo real de ejecución de recompras durante 2026.",
+    "Si la mejora en métricas de crédito de bienes raíces comerciales de M&T se mantiene frente a la advertencia de angustia latente sectorial señalada por investigación académica de enero de 2026 (Wharton)."
+  ]
+}

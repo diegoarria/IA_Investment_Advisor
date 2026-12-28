@@ -1,0 +1,79 @@
+{
+  "ticker": "SYF",
+  "competitors": [
+    {
+      "segment": "Tarjetas de marca privada y marca compartida (co-brand)",
+      "rivals": ["Bread Financial", "Capital One"],
+      "note": "Bread Financial (heredera de Alliance Data) es el competidor más directo de Synchrony en tarjetas de marca privada y co-brand. Según un análisis de Citizens JMP (mayo de 2025), Bread Financial está mucho más expuesta a la competencia de BNPL en el checkout de sus socios (aproximadamente 85% de penetración de BNPL de terceros) que Synchrony (aproximadamente 25%). Capital One es tanto un emisor de propósito general como, históricamente, un competidor directo de Synchrony por el programa Walmart (que ganó en 2018, tras perderlo Synchrony).",
+      "source_name": "Citizens JMP, análisis de penetración de BNPL en el checkout de socios minoristas, mayo de 2025",
+      "confidence": "media"
+    },
+    {
+      "segment": "Compra-ahora-paga-después (BNPL) puro",
+      "rivals": ["Affirm", "Klarna", "Afterpay"],
+      "note": "Affirm, Klarna y Afterpay compiten por el gasto discrecional de consumidores más jóvenes en el punto de venta. Synchrony responde con su propio producto 'Pay Later', disponible en más de 6,200 comercios a finales de 2025, y argumenta que este producto es incremental (no canibaliza el gasto con tarjeta revolvente) según comentarios de la administración en la llamada de resultados del cuarto trimestre de 2025. No se verificó en esta investigación una cifra de participación de mercado actualizada entre estos competidores para finales de 2026.",
+      "source_name": "Synchrony Financial - llamada de resultados del cuarto trimestre de 2025",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Volumen de compras récord en el primer trimestre de 2026",
+        "finding": "Synchrony reportó un volumen de compras récord para un primer trimestre de 43,000 millones de dólares (+6% interanual) en el primer trimestre de 2026, con aproximadamente 68.8-69 millones de cuentas activas promedio y aproximadamente 100,000 millones de dólares en cartera de préstamos.",
+        "figure_note": "Volumen de compras de 43,000 millones de dólares (+6% interanual) en el primer trimestre de 2026.",
+        "source_document_date": "2026-04-21",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Caída de utilidad neta en el tercer trimestre de 2026 pese al crecimiento de volumen",
+        "finding": "A pesar del crecimiento de volumen de compras reportado en trimestres anteriores de 2026, la utilidad neta de Synchrony cayó 17% interanual a 892 millones de dólares en el tercer trimestre de 2026, impulsada por un aumento de 10.5% en la provisión para pérdidas crediticias (a 1,300 millones de dólares), reflejando una acumulación de reservas de 30 millones de dólares frente a una liberación de 152 millones de dólares el año anterior.",
+        "figure_note": "Utilidad neta de 892 millones de dólares en el tercer trimestre de 2026 (-17% interanual); provisión para pérdidas crediticias de 1,300 millones de dólares (+10.5% interanual).",
+        "source_document_date": "2026-10-20",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Bread Financial",
+      "evidence": "Según un análisis de Citizens JMP (mayo de 2025), solo aproximadamente 25% de los socios minoristas de Synchrony tenían una opción de BNPL de terceros integrada en el checkout, frente a aproximadamente 85% para Bread Financial, sugiriendo que los contratos de Synchrony bloquean de forma más efectiva la integración de competidores de BNPL en el punto de venta.",
+      "caveat": "Este dato proviene de un único análisis de un banco de inversión (mayo de 2025), no de una divulgación directa de ninguna de las dos compañías ni de una cifra auditada; no se verificó si esta brecha se ha mantenido hacia finales de 2026.",
+      "source_name": "Citizens JMP, análisis de penetración de BNPL en el checkout de socios minoristas, mayo de 2025",
+      "confidence": "media"
+    },
+    {
+      "rival": "Capital One",
+      "evidence": "Capital One ganó el programa de tarjeta de Walmart frente a Synchrony en 2018 (cartera de aproximadamente 10 millones de clientes y 8,500 millones de dólares en préstamos pendientes, según Fitch Ratings); esa relación Capital One-Walmart también se deterioró posteriormente y terminó en litigio. Desde junio de 2025, la fintech respaldada por Walmart, OnePay, seleccionó a Synchrony para emitir una nueva tarjeta co-brand de propósito general y una tarjeta de marca privada exclusiva de Walmart, sobre rieles Mastercard.",
+      "caveat": "La cartera de clientes existente de Capital One en Walmart no se transfiere automáticamente a Synchrony bajo el nuevo acuerdo con OnePay; no se verificó en esta investigación la fecha exacta de lanzamiento ni el desempeño temprano de las nuevas tarjetas en 2026.",
+      "source_name": "Fitch Ratings (análisis histórico de la pérdida del programa Walmart, 2018); cobertura de la selección de Synchrony por OnePay, junio de 2025",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Auge de la competencia de compra-ahora-paga-después (BNPL) en el punto de venta, con jugadores como Affirm, Klarna y Afterpay disputando el gasto discrecional de consumidores más jóvenes frente a los modelos tradicionales de tarjeta de crédito revolvente.",
+      "what_it_means": "Los emisores de tarjetas de marca privada y co-brand como Synchrony enfrentan presión para ofrecer alternativas de financiamiento flexible dentro de sus propios contratos con socios minoristas, en lugar de permitir que opciones de BNPL de terceros se integren en el checkout y capturen ese volumen.",
+      "effect_on_company": "Synchrony lanzó su propio producto 'Pay Later', disponible en más de 6,200 comercios a finales de 2025, y según un análisis de Citizens JMP (mayo de 2025) ha logrado mantener una penetración de BNPL de terceros mucho menor en el checkout de sus socios (~25%) que su competidor más cercano, Bread Financial (~85%).",
+      "is_prediction": false,
+      "source_name": "Citizens JMP, análisis de penetración de BNPL en el checkout de socios minoristas, mayo de 2025; Synchrony Financial, llamada de resultados del cuarto trimestre de 2025",
+      "confidence": "media"
+    },
+    {
+      "change": "Posible revisión regulatoria de la CFPB a la regulación de comisiones por pago tardío en tarjetas de crédito, tras la anulación judicial de la regla que limitaba esas comisiones a 8 dólares para emisores grandes en abril de 2025.",
+      "what_it_means": "Si la CFPB avanza hacia una nueva regla de comisiones por pago tardío, los emisores de tarjetas como Synchrony podrían enfrentar nuevamente límites regulatorios sobre una fuente de ingresos por comisiones, aunque la regla original fue anulada y no tiene efecto actual.",
+      "effect_on_company": "No se verificó en esta investigación ningún efecto financiero actual en Synchrony derivado de este riesgo regulatorio latente; la CFPB solo ha 'señalado' una posible revisión según cobertura de julio de 2026, sin una propuesta formal de reglamentación identificada.",
+      "is_prediction": true,
+      "source_name": "Consumer Finance Monitor, julio de 2026",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "El desempeño medible de la relación OnePay/Walmart relanzada desde junio de 2025, dado que Synchrony debe reconstruir esa base de clientes desde cero.",
+    "Si la brecha de penetración de BNPL de terceros en el checkout (Synchrony ~25% vs. Bread Financial ~85%, según Citizens JMP mayo de 2025) se mantiene o cambia hacia finales de 2026 y 2027.",
+    "Cualquier avance formal de la CFPB hacia una nueva propuesta de reglamentación sobre comisiones por pago tardío en tarjetas de crédito.",
+    "La tasa de castigo neto trimestral de Synchrony frente a la guía de 'por debajo de 5.5%' para el año completo 2026."
+  ]
+}

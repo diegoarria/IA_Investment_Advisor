@@ -1,0 +1,48 @@
+{
+  "ticker": "MCO",
+  "ceo": {
+    "name": "Robert (Rob) Fauber",
+    "role_explanation": "Es presidente y director ejecutivo (President and CEO) de Moody's Corporation desde el 1 de enero de 2021, elegido por la junta directiva para suceder a Raymond McDaniel, quien se retiró al cierre de 2020 tras liderar la compañía durante aproximadamente 14 años. Fauber se desempeñaba previamente como director de operaciones (COO) de Moody's. No se encontró evidencia de ninguna sucesión de CEO en 2026; Fauber sigue siendo el CEO confirmado a la fecha de esta investigación, incluyendo comentarios públicos recientes sobre la estrategia de inteligencia artificial de la compañía.",
+    "since": "2021-01-01",
+    "source_name": "Moody's Corporation - comunicados de prensa de relaciones con inversionistas (ir.moodys.com) y cobertura de resultados trimestrales de 2026",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (año calendario, parcial - resultados hasta el tercer trimestre)",
+    "source_name": "Moody's Corporation - Formulario 8-K del tercer trimestre de 2026 presentado ante la SEC: https://www.sec.gov/Archives/edgar/data/0001059556/000162828026066594/a3q26earningsrelease.htm",
+    "note": "Durante 2026, Moody's elevó dos veces su guía de recompra de acciones: de 2,000 millones de dólares a 2,500 millones de dólares después del primer trimestre, y a hasta 3,000 millones de dólares después del segundo trimestre, cifra reafirmada en el reporte del tercer trimestre. A través de los primeros nueve meses de 2026, la compañía retornó aproximadamente 3,100 millones de dólares en total a los accionistas (aproximadamente 2,600 millones de dólares en recompras más aproximadamente 543 millones de dólares en dividendos). El dividendo trimestral fue elevado a 1.03 dólares por acción (declarado el 20-21 de octubre de 2026, pagadero el 11 de diciembre de 2026), un incremento de aproximadamente 10% frente a la tasa previa de 0.94 dólares, como parte de un plan de capital 2026 que compromete al menos 90% del flujo de caja libre a retornos a accionistas. Una nueva autorización de recompra de 4,000 millones de dólares fue aprobada en octubre de 2025, con aproximadamente 2,500 millones de dólares remanentes al 31 de marzo de 2026 (la autorización remanente después del tercer trimestre de 2026 no se verificó de forma independiente en esta investigación). El flujo de caja libre para el año completo 2026 fue guiado en 2,800 a 3,000 millones de dólares según la guía establecida en febrero de 2026.",
+    "capex": "no verificado de forma independiente en esta investigación contra el estado de flujo de efectivo del Formulario 10-Q o 10-K",
+    "long_term_debt": "no verificado de forma independiente en esta investigación",
+    "dividends_paid": "aproximadamente 543 millones de dólares en los primeros nueve meses de 2026; dividendo trimestral elevado a 1.03 dólares por acción (declarado octubre de 2026, pagadero el 11 de diciembre de 2026), un incremento de aproximadamente 10% frente a la tasa previa de 0.94 dólares",
+    "buybacks": "aproximadamente 2,600 millones de dólares en los primeros nueve meses de 2026; guía de recompra elevada dos veces durante el año, de 2,000 millones de dólares a 2,500 millones de dólares y luego a hasta 3,000 millones de dólares (reafirmada en el reporte del tercer trimestre); nueva autorización de 4,000 millones de dólares aprobada en octubre de 2025, con aproximadamente 2,500 millones de dólares remanentes al 31 de marzo de 2026"
+  },
+  "decisions": [
+    {
+      "decision": "Nombramiento de Christina Kosmowski como CEO de Moody's Analytics, anunciado el 15 de abril de 2026, tras un arreglo interino en el que Andy Frepp se había desempeñado como Presidente Interino de Moody's Analytics desde agosto de 2025.",
+      "outcome": "Kosmowski aporta experiencia en traducir tecnología/analítica en valor de negocio; esta investigación no verificó resultados financieros medibles atribuibles específicamente a este cambio de liderazgo dentro del periodo cubierto (los ingresos de Moody's Analytics crecieron de forma consistente con la tendencia previa, +3% interanual en el tercer trimestre de 2026, con ARR +8%, sin un salto discontinuo claramente atribuible al cambio de liderazgo).",
+      "uncertainty": "No se verificó en esta investigación el trasfondo profesional completo de Kosmowski antes de unirse a Moody's, ni se confirmó de forma independiente si el arreglo interino de Frepp tuvo algún efecto medible en el desempeño del segmento durante el periodo en que lo lideró.",
+      "source_name": "Moody's Corporation - comunicado de prensa de relaciones con inversionistas, 15 de abril de 2026"
+    },
+    {
+      "decision": "Elevación de la guía de recompra de acciones dos veces durante 2026 (de 2,000 millones de dólares a 2,500 millones de dólares tras el primer trimestre, y a hasta 3,000 millones de dólares tras el segundo trimestre), junto con un incremento de aproximadamente 10% en el dividendo trimestral a 1.03 dólares por acción, como parte de un compromiso de retornar al menos 90% del flujo de caja libre a los accionistas en 2026.",
+      "outcome": "Los retornos de capital a accionistas en los primeros nueve meses de 2026 alcanzaron aproximadamente 3,100 millones de dólares en total; esta decisión coincidió con un año de crecimiento de ingresos sólido pero desacelerado hacia el tercer trimestre (ingresos del tercer trimestre de 2026 prácticamente planos interanual, con MIS cayendo 1%), lo que plantea la pregunta de si el ritmo de retorno de capital es sostenible si la ciclicidad de MIS se profundiza.",
+      "uncertainty": "No se verificó en esta investigación si la aceleración de retornos de capital estuvo vinculada a algún cambio en la política de asignación de capital de la junta directiva más allá de lo comunicado en los propios reportes de resultados trimestrales.",
+      "source_name": "Moody's Corporation - Formulario 8-K del tercer trimestre de 2026 presentado ante la SEC: https://www.sec.gov/Archives/edgar/data/0001059556/000162828026066594/a3q26earningsrelease.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se verificó en esta investigación la Tabla Resumen de Compensación (Summary Compensation Table) directamente desde el Formulario DEF 14A más reciente de Moody's presentado ante la SEC. Por lo tanto, no se incluye ninguna cifra de compensación del CEO en esta ficha, y se recomienda confirmarla directamente contra el Formulario DEF 14A definitivo de Moody's antes de tratar cualquier cifra como un hecho verificado.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Formulario DEF 14A definitivo más reciente de Moody's en SEC EDGAR (CIK 0001059556)",
+    "source_name": "no aplica — dato no verificado en esta investigación",
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-27"
+  },
+  "watch": [
+    "Confirmar directamente contra el Formulario DEF 14A definitivo de Moody's la compensación exacta de Rob Fauber como CEO y su estructura.",
+    "El resultado del desafío de 23 fiscales generales estatales republicanos ante la SEC sobre prácticas ESG de Moody's, S&P y Fitch, anunciado en abril de 2026 y no resuelto a la fecha de esta investigación.",
+    "La trayectoria de los ingresos de MIS en los próximos trimestres dado que cayeron 1% interanual en el tercer trimestre de 2026 por menor actividad de emisión de deuda de alto rendimiento, frente al ritmo de retorno de capital a accionistas que la compañía ha acelerado durante 2026.",
+    "La autorización remanente de recompra de acciones después del tercer trimestre de 2026 (solo se confirmó la cifra remanente al 31 de marzo de 2026, de aproximadamente 2,500 millones de dólares, dentro de la autorización de 4,000 millones de dólares aprobada en octubre de 2025).",
+    "El margen operativo ajustado exacto guiado para el año fiscal 2026, dado que distintas fuentes citaron bandas ligeramente diferentes (50-53% frente a 52-53%)."
+  ]
+}

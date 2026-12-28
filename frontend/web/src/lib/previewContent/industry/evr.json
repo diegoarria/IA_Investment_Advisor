@@ -1,0 +1,70 @@
+{
+  "ticker": "EVR",
+  "competitors": [
+    {
+      "segment": "Firmas de asesoría independiente (boutiques)",
+      "rivals": ["Centerview Partners", "Lazard", "Moelis & Company", "PJT Partners", "Houlihan Lokey"],
+      "note": "Evercore y Centerview Partners aparecen consistentemente como las dos firmas de asesoría independiente con mayores ingresos a nivel global en datos de ranking de Dealogic de 2026; Houlihan Lokey lidera en número de transacciones (volumen de deals) y es especialmente fuerte en mercado medio y reestructuración. Centerview mostró el mayor avance de posición en un conjunto de datos de 2026 (de la décima a la sexta posición, con número de transacciones +54.5%). Los montos y periodos exactos de estos rankings no se confirmaron con precisión en esta investigación.",
+      "source_name": "Dealogic, rankings de asesoría independiente 2026, vía ionanalytics.com",
+      "confidence": "media"
+    },
+    {
+      "segment": "Bancos de inversión integrados (bulge-bracket)",
+      "rivals": ["Goldman Sachs", "JPMorgan", "Morgan Stanley"],
+      "note": "Los bancos de inversión integrados retienen ventajas de balance y financiamiento que les permiten empaquetar asesoría con financiamiento de deuda o capital, una capacidad que las firmas independientes como Evercore no ofrecen. A cambio, Evercore se posiciona explícitamente como una firma sin conflictos de financiamiento, un diferenciador especialmente valorado en opiniones de equidad y asesoría a comités especiales de consejos de administración.",
+      "source_name": null,
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Recuperación fuerte del ciclo de M&A en 2026",
+        "finding": "Los honorarios de asesoría acumulados de Evercore en los primeros nueve meses de 2026 fueron de 3,031.4 millones de dólares frente a 2,138.8 millones de dólares en el mismo periodo de 2025 (+42% interanual), reflejando una recuperación del ciclo de M&A tras un periodo débil en 2023-2024. Los ingresos netos ajustados del tercer trimestre de 2026 marcaron el sexto trimestre consecutivo de récord (1,178.2 millones de dólares, +13% interanual).",
+        "figure_note": "Honorarios de asesoría de nueve meses de 3,031.4 millones de dólares (+42% interanual); ingresos netos ajustados del tercer trimestre de 1,178.2 millones de dólares (+13% interanual).",
+        "source_document_date": "2026-10-28",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Centerview Partners",
+      "evidence": "Centerview es consistentemente identificada como el competidor directo más cercano a Evercore en ingresos de asesoría independiente a nivel global, y mostró el mayor avance de posición relativo en un conjunto de datos de ranking de 2026 (de la décima a la sexta posición, número de transacciones +54.5%).",
+      "caveat": "Centerview es una firma privada que no divulga resultados financieros públicos detallados, por lo que las comparaciones de ingresos se basan en estimaciones de terceros (Dealogic) con periodos de referencia no siempre claros.",
+      "source_name": "Dealogic, rankings de asesoría independiente 2026, vía ionanalytics.com",
+      "confidence": "media"
+    },
+    {
+      "rival": "Houlihan Lokey",
+      "evidence": "Houlihan Lokey lidera entre las firmas independientes en número de transacciones (volumen de deals), con especial fortaleza en mercado medio y asesoría de reestructuración, un segmento donde Evercore también compite pero no necesariamente lidera.",
+      "caveat": "No se verificó en esta investigación una comparación directa de ingresos de asesoría entre Evercore y Houlihan Lokey para 2026.",
+      "source_name": "Dealogic, rankings de asesoría independiente 2026, vía ionanalytics.com",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Las firmas de asesoría independiente como grupo han ganado participación de honorarios frente a los bancos de inversión integrados en mandatos sensibles a conflictos de interés (comités especiales, situaciones hostiles, situaciones donde el cliente no desea que su asesor también financie la transacción).",
+      "what_it_means": "El modelo de independencia -sin negocio de préstamos ni trading propietario- se ha vuelto un diferenciador competitivo estructural para firmas como Evercore, Centerview, Lazard, Moelis y PJT en ciertos tipos de mandatos de asesoría de gran escala.",
+      "effect_on_company": "Evercore se beneficia de esta tendencia sectorial junto con sus pares independientes, aunque el liderazgo de Evercore en ingresos de asesoría independiente (junto con Centerview) no está garantizado de forma permanente frente a la competencia de las otras boutiques.",
+      "is_prediction": false,
+      "source_name": null,
+      "confidence": "media"
+    },
+    {
+      "change": "Tendencia de firmas de asesoría estadounidenses independientes de adquirir o construir presencia europea para capturar M&A transfronterizo de gran escala, ejemplificada por la adquisición de Robey Warshaw por parte de Evercore.",
+      "what_it_means": "El mercado de asesoría de fusiones y adquisiciones de gran escala se está consolidando a nivel transatlántico, con firmas boutique de Estados Unidos buscando cabezas de playa europeas para competir con bancos integrados y firmas europeas locales.",
+      "effect_on_company": "Evercore amplió su presencia a más de 400 banqueros en nueve países de EMEA tras la adquisición de Robey Warshaw (cerrada a inicios del cuarto trimestre de 2025), aunque la integración cultural y de retención de los socios senior adquiridos conlleva riesgo de ejecución.",
+      "is_prediction": false,
+      "source_name": "Evercore Inc. - Form 8-K sobre la adquisición de Robey Warshaw, SEC EDGAR",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Si Evercore mantiene su posición de liderazgo en ingresos de asesoría independiente (junto con Centerview) conforme Houlihan Lokey y otras boutiques continúan ganando terreno en volumen de transacciones.",
+    "La evolución de la integración de Robey Warshaw y la retención de sus socios senior en los próximos 2-3 años.",
+    "Cualquier cambio en el ranking de ingresos de asesoría independiente (Dealogic u otras fuentes) en próximos trimestres."
+  ]
+}

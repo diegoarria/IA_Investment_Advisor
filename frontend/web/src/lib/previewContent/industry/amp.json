@@ -1,0 +1,70 @@
+{
+  "ticker": "AMP",
+  "competitors": [
+    {
+      "segment": "Correduría/asesoría independiente a gran escala",
+      "rivals": ["LPL Financial"],
+      "note": "LPL Financial opera el modelo de correduría independiente más grande por número de asesores en Estados Unidos. A diferencia de Ameriprise, LPL no posee su propio gestor de activos a gran escala (como Columbia Threadneedle), lo que hace que la comparación de modelos de negocio no sea directamente equivalente, aunque ambas firmas compiten por el mismo talento de asesores en el mercado de reclutamiento.",
+      "source_name": "Cobertura financiera sectorial sobre el modelo de correduría independiente, 2026",
+      "confidence": "media"
+    },
+    {
+      "segment": "Wirehouses (correduría de servicio completo a gran escala)",
+      "rivals": ["Morgan Stanley Wealth Management", "Merrill (Bank of America)"],
+      "note": "Los wirehouses como Morgan Stanley Wealth Management operan a una escala de activos bajo administración considerablemente mayor que Ameriprise, con un modelo de asesores empleados directamente por el banco. Ameriprise se posiciona como un intermedio entre el modelo wirehouse y el modelo de correduría independiente puro.",
+      "source_name": "Cobertura financiera sectorial sobre el panorama competitivo de gestión patrimonial, 2026",
+      "confidence": "media"
+    },
+    {
+      "segment": "Modelo de oficina única por asesor",
+      "rivals": ["Edward Jones", "Raymond James"],
+      "note": "Edward Jones opera un modelo distintivo de oficinas de un solo asesor distribuidas ampliamente a nivel geográfico, dirigido a un segmento de cliente más minorista/local. Raymond James combina un modelo de correduría independiente con un negocio de banca de inversión más desarrollado que el de Ameriprise.",
+      "source_name": "Cobertura financiera sectorial sobre el panorama competitivo de gestión patrimonial, 2026",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de utilidad y activos en el tercer trimestre de 2026",
+        "finding": "Ameriprise reportó utilidad neta GAAP de 1,126 millones de dólares en el tercer trimestre de 2026 (+23% interanual), con activos totales bajo gestión, administración y asesoría de aproximadamente 1.8 billones de dólares (+8% interanual), impulsados en parte por entradas netas de clientes excluyendo la salida del canal de Comerica de 5,300 millones de dólares en el trimestre (+56% interanual).",
+        "figure_note": "Utilidad neta GAAP de 1,126 millones de dólares (+23%); AUM/AUA de aproximadamente 1.8 billones de dólares (+8%); entradas netas ex-Comerica de 5,300 millones de dólares (+56%).",
+        "source_document_date": "2026-10-30",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "LPL Financial",
+      "evidence": "LPL Financial es el mayor competidor por número de asesores en el modelo de correduría independiente en Estados Unidos; compite directamente con Ameriprise por el reclutamiento de equipos de asesores y por la retención de los propios asesores, en un mercado que la propia Ameriprise describe como 'competitivo' en comentarios de 2026.",
+      "caveat": "No se verificó en esta investigación una cifra exacta y comparable de activos bajo administración o conteo de asesores entre Ameriprise y LPL Financial para 2026.",
+      "source_name": "Cobertura financiera sectorial sobre el mercado de reclutamiento de asesores financieros, 2026",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Terminación en 2026 de la relación de distribución del canal bancario de Comerica (aproximadamente 18,000-19,000 millones de dólares en activos, en liquidación gradual) y su reemplazo parcial por una nueva relación con Huntington National Bank (aproximadamente 260 asesores, 28,000 millones de dólares en activos combinados).",
+      "what_it_means": "La distribución de gestión patrimonial a través de canales bancarios de terceros sigue siendo un campo de batalla competitivo activo en el sector, donde las relaciones pueden terminar o cambiar de proveedor con relativa rapidez.",
+      "effect_on_company": "Ameriprise reconoció un beneficio único de 25 millones de dólares en el primer trimestre de 2026 por la terminación de Comerica, y ganó una nueva relación de escala comparable con Huntington en el mismo año.",
+      "is_prediction": false,
+      "source_name": "Ameriprise Financial, Inc. - comunicado de resultados del primer trimestre de 2026; cobertura financiera de la relación con Huntington National Bank, 2026",
+      "confidence": "media"
+    },
+    {
+      "change": "Mercado de reclutamiento de asesores financieros descrito como 'competitivo' por múltiples participantes de la industria durante 2026, con reportes de bonos de retención selectivos en varias firmas, incluida Ameriprise.",
+      "what_it_means": "La competencia por el talento de asesores con libros de negocio establecidos se intensifica en todo el sector de gestión patrimonial, presionando los costos de retención y reclutamiento de todas las firmas participantes.",
+      "effect_on_company": "Ameriprise reporta una retención de asesores en los 'altos 90%' (autorreportada) pese a este entorno competitivo, y continuó ganando equipos de asesores de firmas rivales durante 2026.",
+      "is_prediction": false,
+      "source_name": "ThinkAdvisor, InvestmentNews, WealthManagement.com - cobertura de 2026 sobre el mercado de reclutamiento de asesores financieros",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si la retención de asesores de Ameriprise en los 'altos 90%' se mantiene frente a la presión de reclutamiento competitivo descrita por la propia industria en 2026.",
+    "El efecto neto en activos bajo administración de la transición del canal de Comerica al canal de Huntington a lo largo de 2026 y 2027.",
+    "El estado del litigio sectorial sobre el programa de barrido de efectivo (cash sweep) y su posible efecto en los ingresos por intereses netos de Ameriprise y sus competidores."
+  ]
+}

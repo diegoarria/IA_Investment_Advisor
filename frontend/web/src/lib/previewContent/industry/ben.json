@@ -1,0 +1,94 @@
+{
+  "ticker": "BEN",
+  "competitors": [
+    {
+      "segment": "Gestión de activos pasiva/ETFs a gran escala",
+      "rivals": ["BlackRock", "Invesco", "Cohen & Steers"],
+      "note": "BlackRock, Invesco y Cohen & Steers son, según Morningstar, las únicas gestoras tradicionales con crecimiento orgánico de AUM superior en los últimos cinco años frente a gestoras como Franklin, principalmente vía productos pasivos/ETF y nichos especializados. BlackRock por sí sola tiene casi el doble del AUM combinado de T. Rowe Price, Franklin, Abrdn, Janus Henderson e Invesco juntas, según datos de Bloomberg citados por Morningstar.",
+      "source_name": "Morningstar, 'US Asset Manager Industry Report: Q3 2026'",
+      "confidence": "media"
+    },
+    {
+      "segment": "Gestión activa tradicional (rezagados estructurales)",
+      "rivals": ["T. Rowe Price", "Federated Hermes"],
+      "note": "Morningstar agrupa a Franklin Resources junto con T. Rowe Price y Federated Hermes como 'perennial underperformers' (rezagados perennes) con crecimiento orgánico de AUM negativo entre 2021 y 2025. La diferencia clave es que Franklin ha respondido con una diversificación agresiva hacia alternativos, ETFs y cuentas gestionadas por separado (Canvas), mientras que T. Rowe Price carece de esa diversificación comparable, según el propio análisis de Morningstar.",
+      "source_name": "Morningstar, 'US Asset Manager Industry Report: Q3 2026'",
+      "confidence": "media"
+    },
+    {
+      "segment": "Crédito privado / alternativos",
+      "rivals": ["Ares Management", "Blue Owl Capital", "Blackstone Credit"],
+      "note": "En el negocio de crédito privado directo donde Franklin compite a través de Benefit Street Partners (94,000 millones de dólares de AUM al 30 de junio de 2026), gestoras especializadas de mayor escala como Ares Management y Blue Owl Capital tienen plataformas de originación y fondos significativamente más grandes. No se verificó en esta investigación una cifra comparativa exacta de participación de mercado entre Benefit Street Partners y estos competidores.",
+      "source_name": "Franklin Resources, Inc. - 10-Q del tercer trimestre del año fiscal 2026 (SEC EDGAR)",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Giro a flujos netos de largo plazo positivos en el año fiscal 2026",
+        "finding": "Franklin Resources reportó flujos netos de largo plazo positivos en los cuatro trimestres del año fiscal 2026, totalizando 84,100 millones de dólares para el año -una cifra que incluye 11,700 millones de dólares de salidas netas específicas de Western Asset Management, lo que implica que los flujos excluyendo Wamco fueron aún más sólidos-. Hacia octubre de 2026 (dato preliminar), la compañía reportó su undécimo mes consecutivo de flujos netos de largo plazo positivos, revirtiendo años de salidas estructurales en el negocio activo tradicional.",
+        "figure_note": "Flujos netos de largo plazo de 84,100 millones de dólares en el año fiscal 2026 completo; 11 meses consecutivos de flujos positivos a octubre de 2026 (preliminar).",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento acelerado de AUM en alternativos, ETFs y cuentas gestionadas por separado",
+        "finding": "El AUM de alternativos de Franklin creció de aproximadamente 252,000 millones de dólares en marzo de 2025 a 294,000-300,000 millones de dólares a mediados/finales de 2026; el AUM de ETFs alcanzó un récord de 84,600 millones de dólares con 27,500 millones de dólares de flujos netos en el año fiscal 2026; y el AUM de la plataforma de indexación directa Canvas se duplicó a 32,600 millones de dólares con 13,200 millones de dólares de flujos netos.",
+        "figure_note": "AUM de alternativos: ~252,000 millones de dólares (marzo 2025) a ~294,000-300,000 millones de dólares (mediados/finales 2026); ETFs: récord de 84,600 millones de dólares; Canvas: duplicado a 32,600 millones de dólares.",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "T. Rowe Price",
+      "evidence": "Ambas compañías son nombradas por Morningstar como gestoras activas tradicionales con crecimiento orgánico de AUM negativo entre 2021 y 2025, pero Franklin se ha diferenciado mediante una diversificación agresiva hacia alternativos (vía Benefit Street Partners, Clarion Partners, Lexington Partners), ETFs y cuentas gestionadas por separado (Canvas) -negocios que T. Rowe Price no tiene en la misma escala-, lo que ha contribuido al giro reciente de Franklin hacia flujos netos positivos.",
+      "caveat": "El giro de flujos de Franklin es reciente (11 meses consecutivos positivos a octubre de 2026) y no probado a lo largo de un ciclo de mercado completo; no se verificó si esta diferenciación se traduce en una ventaja de rentabilidad sostenida frente a T. Rowe Price.",
+      "source_name": "Morningstar, 'US Asset Manager Industry Report: Q3 2026'",
+      "confidence": "media"
+    },
+    {
+      "rival": "BlackRock",
+      "evidence": "BlackRock opera a una escala sustancialmente mayor que Franklin, con un AUM que, según datos de Bloomberg citados por Morningstar, es casi el doble del AUM combinado de T. Rowe Price, Franklin, Abrdn, Janus Henderson e Invesco juntas -una brecha de escala estructural que favorece a BlackRock en negociación de comisiones y presencia en plataformas de distribución.",
+      "caveat": "No se verificó en esta investigación una cifra exacta y actualizada del AUM de BlackRock frente al de Franklin al cierre del año fiscal 2026 específicamente.",
+      "source_name": "Morningstar, 'US Asset Manager Industry Report: Q3 2026', citando datos de Bloomberg",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Compresión estructural de comisiones en toda la industria de gestión de activos, con ratios de gasto ponderados por activos acercándose a ~10 puntos básicos, impulsada por el desplazamiento continuo de activos hacia productos pasivos/indexados.",
+      "what_it_means": "Las gestoras activas tradicionales como Franklin enfrentan presión constante sobre sus márgenes de comisión en el negocio de fondos activos retail, lo que las obliga a buscar fuentes de ingresos de mayor margen (alternativos, ETFs, cuentas gestionadas por separado) para compensar la compresión en el negocio tradicional.",
+      "effect_on_company": "Franklin ha respondido diversificando agresivamente hacia alternativos, ETFs y Canvas, lo que según Morningstar la distingue de pares más rezagados como T. Rowe Price; el AUM de alternativos creció de ~252,000 millones de dólares a ~294,000-300,000 millones de dólares entre marzo de 2025 y mediados/finales de 2026.",
+      "is_prediction": false,
+      "source_name": "Morningstar, 'US Asset Manager Industry Report: Q3 2026'",
+      "confidence": "alta"
+    },
+    {
+      "change": "Casi 8 billones de dólares de activos permanecen aparcados en fondos del mercado de dinero a nivel de la industria, lo que limita el crecimiento de AUM de largo plazo en todo el sector de gestión de activos.",
+      "what_it_means": "Mientras los inversionistas mantengan efectivo en fondos del mercado de dinero en lugar de reasignarlo hacia fondos de renta variable o renta fija de largo plazo, el crecimiento de AUM de las gestoras activas tradicionales -incluida Franklin- seguirá limitado por este efecto de composición de activos a nivel de toda la industria.",
+      "effect_on_company": "No se cuantificó en esta investigación el efecto directo y específico de este fenómeno sobre los flujos de Franklin; se presenta como contexto sectorial relevante para interpretar el giro reciente de flujos de la compañía.",
+      "is_prediction": true,
+      "source_name": "Morningstar, 'US Asset Manager Industry Report: Q3 2026'",
+      "confidence": "media"
+    },
+    {
+      "change": "Escrutinio regulatorio y de litigios sobre prácticas de asignación de operaciones en gestoras de renta fija activa, ejemplificado por el caso de Ken Leech en Western Asset Management (afiliada de Franklin), que resultó en una multa civil de 100 millones de dólares de la SEC contra la firma (orden del 5 de junio de 2026), una declaración de culpabilidad penal por obstrucción de la justicia por parte de Leech a nivel individual (junio de 2026, corte federal de Manhattan) y, por separado, una sentencia civil definitiva por consentimiento de la SEC contra Leech (comunicado de litigio lr-26666, octubre de 2026).",
+      "what_it_means": "Los reguladores continúan examinando de cerca las prácticas de asignación de operaciones ('trade allocation') en gestoras de renta fija activa de gran escala, lo que representa un riesgo reputacional y de flujos de clientes para cualquier afiliada que enfrente escrutinio similar en el futuro.",
+      "effect_on_company": "Western Asset Management tuvo 11,700 millones de dólares de salidas netas de largo plazo en el año fiscal 2026 pese a que los asuntos legales a nivel de la firma se consideran mayormente resueltos, ilustrando que el daño reputacional de clientes puede persistir más allá de la resolución legal formal.",
+      "is_prediction": false,
+      "source_name": "SEC, orden administrativa del 5 de junio de 2026 contra Western Asset Management; SEC, comunicado de litigio del 6 de octubre de 2026 sobre Ken Leech",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Si el giro de flujos netos positivos de Franklin (11 meses consecutivos a octubre de 2026) se mantiene a lo largo de un ciclo de mercado completo o revierte a la tendencia estructural negativa previa identificada por Morningstar.",
+    "La evolución de los flujos netos específicos de Western Asset Management en reportes trimestrales futuros, como indicador de si el daño reputacional del escándalo de Ken Leech continúa drenando AUM.",
+    "El progreso de integración de las múltiples adquisiciones de alternativos concentradas en 2025-2026 (Apera/Benefit Street, Stoneshield/Clarion, vehículos de Lexington) y su efecto en la rentabilidad consolidada.",
+    "Si la estructura de tres co-presidentes anunciada en octubre de 2025 evoluciona hacia un anuncio formal de sucesión de CEO."
+  ]
+}

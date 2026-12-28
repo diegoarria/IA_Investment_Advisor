@@ -1,0 +1,47 @@
+{
+  "ticker": "AMP",
+  "ceo": {
+    "name": "James M. (Jim) Cracchiolo",
+    "role_explanation": "Es el presidente y director ejecutivo (Chairman and CEO) de Ameriprise Financial desde la escisión de la compañía de American Express en 2005, habiendo liderado el negocio (incluyendo su predecesora American Express Financial Corporation) desde el año 2000. Fue confirmado en su cargo mediante un comunicado de prensa de la compañía fechado el 17 de diciembre de 2026, que lo cita en su calidad de presidente y CEO; no se encontró ningún anuncio de sucesión de CEO para 2026.",
+    "since": "2005-01-01",
+    "source_name": "Ameriprise Financial, Inc. - comunicado de prensa del 17 de diciembre de 2026",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (año calendario, datos del tercer trimestre terminado el 30 de septiembre de 2026)",
+    "source_name": "Ameriprise Financial, Inc. - Form 8-K y Form 10-Q del tercer trimestre de 2026, presentados ante la SEC",
+    "note": "Ameriprise reportó utilidad neta GAAP de 1,126 millones de dólares en el tercer trimestre de 2026, un incremento del 23% interanual frente a 912 millones de dólares en el mismo trimestre de 2025, con utilidad por acción diluida GAAP de 12.32 dólares frente a 9.33 dólares un año antes. La utilidad por acción operativa ajustada fue de 11.26 dólares (+14% interanual), y excluyendo ajustes actuariales de 'unlocking' en el segmento Retirement & Protection Solutions, de 12.07 dólares (+22%). Los ingresos netos totales GAAP fueron de 5,117 millones de dólares (+7% interanual). La compañía devolvió 1,026 millones de dólares a los accionistas durante el trimestre, de los cuales 871 millones de dólares correspondieron a recompras de acciones. La junta directiva elevó el dividendo trimestral regular en 6% a 1.70 dólares por acción, efectivo con el pago de mayo de 2026, y mantuvo esa misma tasa para el pago de agosto de 2026. La autorización de recompra vigente incluye 4,500 millones de dólares adicionales aprobados en abril de 2025, con vigencia hasta el 30 de junio de 2027; no se encontró una nueva autorización de recompra anunciada en 2026 más allá de la ya vigente. En el primer trimestre de 2026, el capital devuelto a los accionistas fue de 936 millones de dólares, equivalente al 88% de la utilidad operativa de ese trimestre.",
+    "capex": "no verificado en esta investigación; no se encontró una cifra específica de gasto de capital para 2026",
+    "long_term_debt": "no verificado en esta investigación con una cifra exacta para 2026",
+    "dividends_paid": "dividendo trimestral regular elevado 6% a 1.70 dólares por acción, efectivo con el pago de mayo de 2026 (fecha de registro 4 de mayo de 2026); misma tasa mantenida para el pago de agosto de 2026",
+    "buybacks": "871 millones de dólares en recompras de acciones durante el tercer trimestre de 2026, dentro de una autorización de 4,500 millones de dólares adicionales aprobada en abril de 2025 con vigencia hasta el 30 de junio de 2027"
+  },
+  "decisions": [
+    {
+      "decision": "Terminación de la relación de distribución del canal bancario de Comerica en 2026, con el libro de activos (aproximadamente 18,000-19,000 millones de dólares) en liquidación gradual durante el año, mientras Ameriprise ganaba simultáneamente una nueva relación de distribución con Huntington National Bank.",
+      "outcome": "La terminación de Comerica generó un beneficio único de 25 millones de dólares reconocido en los resultados del primer trimestre de 2026. La nueva relación con Huntington National Bank, ganada en 2026, trajo aproximadamente 260 asesores y 28,000 millones de dólares en activos combinados de asesoría, corretaje y seguros, compensando en gran medida la pérdida del canal de Comerica (cuyo banco matriz fue además adquirido por Fifth Third Bank, un evento corporativo separado no relacionado directamente con la decisión de Ameriprise).",
+      "uncertainty": "No se verificó en esta investigación el efecto neto final en activos bajo administración entre la salida de Comerica y la incorporación de Huntington a lo largo de todo el año 2026, más allá de las cifras puntuales reportadas en cada evento.",
+      "source_name": "Ameriprise Financial, Inc. - comunicado de resultados del primer trimestre de 2026; cobertura financiera de la relación con Huntington National Bank, 2026"
+    },
+    {
+      "decision": "Elevación del dividendo trimestral regular en 6% a 1.70 dólares por acción en 2026, manteniendo un ritmo agresivo de recompra de acciones (871 millones de dólares solo en el tercer trimestre de 2026) bajo la autorización de 4,500 millones de dólares aprobada en abril de 2025.",
+      "outcome": "El capital devuelto a los accionistas alcanzó 1,026 millones de dólares en el tercer trimestre de 2026 y representó el 88% de la utilidad operativa en el primer trimestre del mismo año, un nivel de payout consistente con los años recientes de la compañía.",
+      "uncertainty": "No se verificó en esta investigación el saldo remanente exacto de la autorización de recompra al cierre del tercer trimestre de 2026.",
+      "source_name": "Ameriprise Financial, Inc. - Form 8-K y Form 10-Q del tercer y primer trimestre de 2026, presentados ante la SEC"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se verificó en esta investigación la Tabla Resumen de Compensación (Summary Compensation Table) directamente desde el Form DEF 14A más reciente de Ameriprise presentado ante la SEC. Esta ficha no incluye una cifra de compensación total del CEO para 2025 o 2026 porque no fue confirmada de forma independiente contra la fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Ameriprise Financial en SEC EDGAR",
+    "source_name": "no aplica — dato no verificado",
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-27"
+  },
+  "watch": [
+    "Walter S. Berman, EVP y CFO de Ameriprise desde septiembre de 2005, tenía 83 años según el Form 10-K del año fiscal 2025; su edad y tenencia de más de 20 años en el cargo son un factor de riesgo de sucesión de largo plazo a vigilar, aunque no se ha anunciado ninguna transición de CFO.",
+    "Ola de retiros de liderazgo por debajo del nivel de CEO durante 2026: Joseph E. Sweeney (presidente de productos de AWM, retiro efectivo el 3 de abril de 2026), transición de liderazgo de canal de asesores (Pat O'Connell a Bill Williams), y William Davies (director global de inversiones de Columbia Threadneedle, retiro efectivo el 30 de junio de 2026) — vigilar si esta renovación de la segunda línea de liderazgo afecta la ejecución operativa.",
+    "Confirmar directamente contra el Form DEF 14A definitivo de Ameriprise la compensación exacta de James Cracchiolo como CEO y su estructura.",
+    "El estado del litigio por la presunta violación de datos de 2026 (demanda colectiva propuesta en el Distrito de Minnesota) y de las demandas sectoriales sobre el programa de barrido de efectivo (cash sweep)."
+  ]
+}

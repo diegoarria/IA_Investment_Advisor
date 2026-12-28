@@ -1,0 +1,78 @@
+{
+  "ticker": "BR",
+  "competitors": [
+    {
+      "segment": "Distribución y tabulación de votos accionarios / servicios de registro y gobierno corporativo (ICS)",
+      "rivals": ["Computershare", "Proxymity"],
+      "note": "Computershare es el competidor más directo y establecido de Broadridge en servicios de registro de acciones, voto y gobierno corporativo. Proxymity es un competidor más nuevo, enfocado en tecnología digital/blockchain para la distribución de proxy, identificado en análisis comparativos de la industria (CB Insights) como un posible disruptor de largo plazo frente a la posición dominante de Broadridge en distribución, aunque esta investigación no encontró evidencia de que haya tomado participación de mercado significativa hasta la fecha.",
+      "source_name": "CB Insights, análisis comparativo de competidores en servicios de proxy/gobierno corporativo (diciembre de 2026)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Tecnología de trading, wealth management y operaciones de mercados de capitales (GTO)",
+      "rivals": ["SS&C Technologies", "FIS", "Fiserv"],
+      "note": "SS&C Technologies (especialmente tras su adquisición de DST Systems y su plataforma Black Diamond de wealth management) y FIS compiten directamente con GTO en software de wealth management y mercados de capitales; Fiserv es un competidor adicional en infraestructura de procesamiento financiero. Esta es una competencia mucho más fragmentada y comoditizada que el negocio ICS de Broadridge, sin la protección estructural/regulatoria de ese segmento.",
+      "source_name": "Análisis competitivo sectorial (agregadores de mercado, diciembre de 2026)",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos recurrentes y utilidad por acción ajustada en el año fiscal 2026",
+        "finding": "Broadridge reportó ingresos recurrentes de 4,878 millones de dólares en el año fiscal 2026 completo (+8% interanual, tanto en términos reportados como a tipo de cambio constante), ingresos totales de 7,477 millones de dólares (+9% frente a 6,889 millones de dólares en el año fiscal 2025), utilidad por acción ajustada de 9.60 dólares (+12% frente a 8.55 dólares) y ventas cerradas superiores a 305 millones de dólares, con una conversión de flujo de caja libre de 110%, según el comunicado de resultados del año fiscal 2026.",
+        "figure_note": "Ingresos recurrentes de 4,878 millones de dólares (+8%); ingresos totales de 7,477 millones de dólares (+9%); utilidad por acción ajustada de 9.60 dólares (+12%).",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Divergencia entre GAAP y utilidad ajustada en el primer trimestre del año fiscal 2027",
+        "finding": "En el primer trimestre del año fiscal 2027 (cerrado el 30 de septiembre de 2026), Broadridge reportó ingresos totales de 1,669 millones de dólares (+5% interanual) y utilidad por acción ajustada de 1.56 dólares (+3% interanual, superando el consenso de 1.37 dólares), mientras que la utilidad por acción diluida GAAP cayó 41% interanual a 0.83 dólares, impulsada principalmente por una pérdida no monetaria de 40 millones de dólares en activos digitales (frente a una ganancia de 46 millones de dólares un año antes) y, en menor medida, por un efecto de comparación en la tasa impositiva efectiva (que en realidad bajó a 13.6% desde 22.4% un año antes), no por un deterioro del negocio operativo subyacente.",
+        "figure_note": "Ingresos totales de 1,669 millones de dólares (+5%); utilidad por acción ajustada de 1.56 dólares (+3%); utilidad por acción diluida GAAP de 0.83 dólares (-41%, por pérdida no monetaria en activos digitales).",
+        "source_document_date": "2026-11-03",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "SS&C Technologies",
+      "evidence": "SS&C Technologies, reforzada por su adquisición de DST Systems y su plataforma Black Diamond de wealth management, es identificada como uno de los competidores de mayor escala diversificada que enfrenta el segmento GTO de Broadridge en software de trading y wealth management.",
+      "caveat": "Esta investigación no encontró una cifra de participación de mercado exacta y verificada de Broadridge/GTO frente a SS&C en este espacio específico.",
+      "source_name": "Análisis competitivo sectorial (agregadores de mercado, diciembre de 2026)",
+      "confidence": "media"
+    },
+    {
+      "rival": "Computershare",
+      "evidence": "Computershare es el competidor más directo de Broadridge en servicios de registro de acciones, voto y gobierno corporativo, un espacio donde Broadridge mantiene una posición históricamente dominante en distribución y tabulación de votos en Estados Unidos (más del 95% de participación de mercado según fuentes de 2013-2014, cifra no reconfirmada para 2026 en esta investigación).",
+      "caveat": "La cifra de participación de mercado citada (más del 95%) proviene de fuentes de 2013-2014 (Council of Institutional Investors, Fortune) y no fue reconfirmada con una fuente primaria o de 2026 en esta investigación; debe tratarse como no verificada para el periodo actual.",
+      "source_name": "Council of Institutional Investors, carta a la SEC (2013); Fortune, 'The secret power player behind almost all shareholder votes' (2014)",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Escrutinio regulatorio recurrente sobre la posición concentrada de Broadridge en la infraestructura de distribución y tabulación de votos accionarios bajo las reglas 451/465 de la NYSE, incluyendo cuestionamientos del Council of Institutional Investors ante la SEC sobre la falta de imparcialidad percibida en ese rol.",
+      "what_it_means": "El sector de infraestructura de voto accionario enfrenta un debate periódico sobre si la posición casi monopólica de Broadridge en distribución debería ser revisada o reformada regulatoriamente, lo que representa un riesgo estructural latente, aunque no activo, para la economía de su negocio de mayor protección.",
+      "effect_on_company": "Esta investigación no encontró evidencia de una reforma regulatoria activa en 2026; el riesgo se mantiene como una posibilidad estructural latente basada en el patrón histórico de escrutinio, no como un proceso regulatorio en curso confirmado.",
+      "is_prediction": true,
+      "source_name": "Council of Institutional Investors, carta a la SEC (2013)",
+      "confidence": "media"
+    },
+    {
+      "change": "Expansión de Broadridge en el segmento GTO mediante la adquisición de CQG (tecnología de trading de futuros y opciones), cerrada el 30 de abril de 2026, orientada a ampliar capacidades multi-activo incluyendo FX y activos digitales según declaraciones de la compañía.",
+      "what_it_means": "Broadridge está buscando diversificar y fortalecer su negocio GTO, de mayor crecimiento pero más competitivo, mediante adquisiciones específicas que amplíen sus capacidades tecnológicas en clases de activos adicionales frente a rivales de mayor escala como SS&C y FIS.",
+      "effect_on_company": "La utilidad antes de impuestos del segmento GTO subió 47% interanual a 99 millones de dólares en el primer trimestre del año fiscal 2027, ayudada en parte por la adquisición de CQG, según el comunicado de resultados del 3 de noviembre de 2026.",
+      "is_prediction": false,
+      "source_name": "Broadridge Financial Solutions, Form 10-Q (SEC EDGAR, CIK 1383312); comunicado de resultados del primer trimestre del año fiscal 2027 (3 de noviembre de 2026)",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Cualquier desarrollo regulatorio relacionado con las reglas 451/465 de la NYSE o con el rol de Broadridge en la infraestructura de distribución y tabulación del voto accionario estadounidense.",
+    "El desempeño del segmento GTO en los próximos trimestres como señal de la integración de CQG y de la competencia frente a SS&C y FIS.",
+    "La volatilidad de la utilidad antes de impuestos del segmento ICS ligada a ingresos impulsados por eventos (contiendas de poder, volumen de fusiones y adquisiciones)."
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "ticker": "IVZ",
+  "competitors": [
+    {
+      "segment": "Gestión de activos pasiva / ETFs de beta central",
+      "rivals": ["BlackRock (iShares)", "Vanguard"],
+      "note": "BlackRock y Vanguard dominan la gestión de activos pasiva/ETF a una escala considerablemente mayor que la franquicia de ETFs e índices de Invesco (775,000 millones de dólares en AUM al tercer trimestre de 2026), presionando las tasas de comisión en productos de beta central incluso en el segmento mejor defendido de Invesco (el QQQ Trust, enfocado en el Nasdaq-100 en lugar de en el S&P 500 u otros índices más replicados).",
+      "source_name": "Análisis de mercado de gestión de activos pasivos, 2026 (fuentes secundarias múltiples)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Gestión de activos activa tradicional",
+      "rivals": ["Franklin Templeton", "T. Rowe Price"],
+      "note": "Franklin Templeton y T. Rowe Price son gestores más orientados a la gestión activa tradicional, enfrentando presión de flujos similar o mayor a la de Invesco en ese segmento; Invesco está más orientada a pasivo/ETF (vía QQQ) que estos dos competidores, lo que le ha dado mejores tendencias recientes de flujo y margen (trece trimestres consecutivos de entradas netas de largo plazo, margen operativo ajustado expandido a 40.7%).",
+      "source_name": "Comunicados de resultados trimestrales de Invesco Ltd. durante 2026",
+      "confidence": "media"
+    },
+    {
+      "segment": "Custodia y gestión de activos institucional a gran escala",
+      "rivals": ["State Street (SSGA)"],
+      "note": "State Street es simultáneamente un competidor y, según reportes de prensa financiera (Wall Street Journal, remontándose a 2024-2025), una posible contraparte de fusión para el brazo de gestión de activos de Invesco. No se encontró ninguna actualización, confirmación o resolución de estas conversaciones para 2026 en esta investigación; debe tratarse como un asunto no resuelto, no como un hecho vigente.",
+      "source_name": "Cobertura de prensa financiera (Wall Street Journal, vía reproducciones de etfstream.com, foxbusiness.com, privatebankerinternational.com), reportes originales de 2024-2025",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de AUM y flujos netos de largo plazo en el tercer trimestre de 2026",
+        "finding": "Invesco cerró el tercer trimestre de 2026 con AUM de 2,537,800 millones de dólares (+2.7% trimestral, +19.4% interanual) y flujos netos de largo plazo de 35,100 millones de dólares, marcando el decimotercer trimestre consecutivo de entradas netas de largo plazo, según el comunicado de resultados del 27 de octubre de 2026.",
+        "figure_note": "AUM de 2,537,800 millones de dólares (+19.4% interanual); flujos netos de largo plazo de 35,100 millones de dólares; trece trimestres consecutivos de entradas netas.",
+        "source_document_date": "2026-10-27",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Expansión del margen operativo ajustado por apalancamiento de escala",
+        "finding": "El margen operativo ajustado de Invesco se expandió de 34.2% en el tercer trimestre de 2025 a 37.5% en el segundo trimestre de 2026 y a 40.7% en el tercer trimestre de 2026, evidenciando apalancamiento operativo real conforme la franquicia de ETFs e índices (775,000 millones de dólares en AUM) escala.",
+        "figure_note": "Margen operativo ajustado: 34.2% (T3 2025) -> 37.5% (T2 2026) -> 40.7% (T3 2026).",
+        "source_document_date": "2026-10-27",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "BlackRock (iShares) y Vanguard",
+      "evidence": "Ambos son consistentemente citados como los dos mayores emisores de ETF a nivel global, con escala considerablemente mayor que la franquicia ETF/índices de Invesco; esto les otorga mayor poder de negociación en tasas de comisión en productos de beta central.",
+      "caveat": "No se verificó en esta investigación una cifra de participación de mercado exacta y consistente entre fuentes para Invesco frente a BlackRock y Vanguard en productos pasivos específicamente.",
+      "source_name": "Análisis de mercado de gestión de activos pasivos, 2026 (fuentes secundarias múltiples)",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El cambio de mezcla estructural de la industria de gestión de activos hacia productos pasivos/ETF de menor comisión, que comprime la tasa de comisión combinada de gestores como Invesco incluso cuando el AUM total sigue creciendo.",
+      "what_it_means": "Los gestores de activos deben compensar la compresión de comisión con crecimiento de volumen y apalancamiento operativo de escala para mantener el crecimiento de utilidades, una dinámica que Invesco ha logrado parcialmente (margen operativo ajustado expandido a 40.7% en el tercer trimestre de 2026) pero que sigue siendo una presión estructural de largo plazo.",
+      "effect_on_company": "El crecimiento de ingresos GAAP de Invesco (+14.2% interanual) fue menor que el crecimiento de su AUM (+19.4% interanual) en el tercer trimestre de 2026, evidenciando la compresión de tasa de comisión combinada en la práctica.",
+      "is_prediction": false,
+      "source_name": "Comunicado de resultados del tercer trimestre de 2026 de Invesco Ltd. (Form 8-K, 27 de octubre de 2026): https://www.sec.gov/Archives/edgar/data/0000914208/000091420826000370/ivzpressrelease3q2026.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Especulación recurrente de consolidación entre grandes gestores de activos, incluyendo conversaciones reportadas (pero no confirmadas para 2026) entre Invesco y el brazo de gestión de activos de State Street (SSGA).",
+      "what_it_means": "Una combinación de esta escala crearía un gestor pasivo mucho más grande, capaz de competir de forma más directa con BlackRock y Vanguard en escala, aunque enfrentaría obstáculos de integración y posible escrutinio antimonopolio.",
+      "effect_on_company": "No se encontró ninguna actualización, confirmación o terminación de estas conversaciones en 2026; este debe tratarse como un asunto abierto y no resuelto, no como un hecho vigente o en progreso.",
+      "is_prediction": true,
+      "source_name": "Cobertura de prensa financiera (Wall Street Journal, vía reproducciones de etfstream.com, foxbusiness.com, privatebankerinternational.com), reportes originales de 2024-2025",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "Cualquier actualización oficial sobre el estado de las conversaciones Invesco/State Street (SSGA) en 2026, dado que la última información confirmada data de 2024-2025.",
+    "El cierre de la venta del negocio de fondos canadienses de Invesco a CI Global Asset Management (CI GAM), reportado como esperado para el segundo trimestre de 2026.",
+    "La evolución del margen operativo ajustado de Invesco en próximos trimestres como indicador de si el apalancamiento de escala de la franquicia ETF/pasiva continúa compensando la compresión de tasa de comisión combinada."
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "ticker": "NTRS",
+  "competitors": [
+    {
+      "segment": "Bancos de custodia global (Asset Servicing)",
+      "rivals": ["BNY Mellon", "State Street"],
+      "note": "BNY Mellon y State Street son los otros dos integrantes de los 'tres grandes' bancos de custodia estadounidenses junto con Northern Trust; ambos operan a mayor escala que Northern Trust por activos bajo custodia, lo que les da ventajas de costo relativo en la comoditizada industria de servicios de activos. BNY Mellon es considerado el mayor de los tres por escala; esta brecha de escala es la lógica estratégica citada por analistas detrás del acercamiento de BNY Mellon a Northern Trust sobre una posible fusión en 2025, cuyo desenlace no fue confirmado en esta investigación.",
+      "source_name": null,
+      "confidence": "media"
+    },
+    {
+      "segment": "Banca privada / gestión patrimonial para individuos de muy alto patrimonio",
+      "rivals": ["J.P. Morgan Private Bank"],
+      "note": "J.P. Morgan Private Bank es el principal competidor citado del lado de gestión patrimonial de Northern Trust para clientes de muy alto patrimonio (ultra-high-net-worth), junto con firmas fiduciarias boutique de menor escala. Esta investigación no encontró una comparación cuantitativa directa de participación de mercado entre Northern Trust Wealth Management y J.P. Morgan Private Bank.",
+      "source_name": null,
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de activos bajo custodia, administración y gestión en 2026",
+        "finding": "Northern Trust reportó activos bajo custodia de 15.8 billones de dólares (+9% interanual) y activos bajo gestión de 1.963 billones de dólares (+11% interanual) en el tercer trimestre de 2026, además de activos bajo custodia y administración (AUC/A) de 17.3 billones de dólares al primer trimestre de 2026. Los activos bajo gestión de Wealth Management crecieron 13% interanual a 507,000 millones de dólares al cierre de 2025.",
+        "figure_note": "AUC de 15.8 billones de dólares (+9%); AUM de 1.963 billones de dólares (+11%) en el tercer trimestre de 2026; AUC/A de 17.3 billones de dólares en el primer trimestre de 2026; AUM de Wealth Management de 507,000 millones de dólares (+13%) al cierre de 2025.",
+        "figure_note_en": null,
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-27",
+        "confidence": "media"
+      },
+      {
+        "label": "Utilidad neta del tercer trimestre de 2026 inflada por una ganancia única",
+        "finding": "Northern Trust reportó utilidad neta de 642.9 millones de dólares en el tercer trimestre de 2026, un incremento titular de 40% interanual, pero esta cifra incluye una ganancia única combinada antes de impuestos de 48.7 millones de dólares (36.8 millones de dólares después de impuestos), compuesta por 34.0 millones de dólares antes de impuestos de la venta del negocio de servicios de tutela más 14.7 millones de dólares antes de impuestos de un intercambio de acciones de Visa, por lo que el crecimiento orgánico subyacente es menor al 40% reportado.",
+        "figure_note": "Utilidad neta de 642.9 millones de dólares (+40% interanual titular) en el tercer trimestre de 2026, incluyendo una ganancia combinada de 36.8 millones de dólares después de impuestos, compuesta por la venta del negocio de servicios de tutela (25.7 millones) más un intercambio de acciones de Visa.",
+        "figure_note_en": null,
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-27",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "BNY Mellon",
+      "evidence": "BNY Mellon es considerado el mayor de los tres grandes bancos de custodia estadounidenses por activos bajo custodia, lo que le da una ventaja de escala relativa frente a Northern Trust. En junio de 2025, BNY Mellon se acercó a Northern Trust sobre una posible fusión, lo que un analista de Morningstar señaló que 'consolidaría' el dominio de BNY en el sector de servicios de activos si se concretara.",
+      "caveat": "Esta investigación no confirmó el estado actual (diciembre de 2026) de las conversaciones entre BNY Mellon y Northern Trust; la última confirmación encontrada data de mediados de 2025, y Northern Trust reafirmó públicamente en ese momento su compromiso con la independencia.",
+      "source_name": null,
+      "confidence": "media"
+    },
+    {
+      "rival": "State Street",
+      "evidence": "State Street compite directamente con Northern Trust en el negocio de custodia y administración de fondos institucionales, operando también a mayor escala que Northern Trust por activos bajo custodia.",
+      "caveat": "Esta investigación no encontró una cifra de participación de mercado específica y verificada comparando Northern Trust con State Street en 2026.",
+      "source_name": null,
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El acercamiento de BNY Mellon a Northern Trust sobre una posible fusión, reportado por primera vez en junio de 2025, con conversaciones que según reportes posteriores continuaron 'durante meses'.",
+      "what_it_means": "La industria de bancos de custodia estadounidenses muestra señales de presión consolidadora, en la que el jugador de menor escala entre los 'tres grandes' (Northern Trust) se ha convertido en objeto de interés de adquisición por parte del jugador de mayor escala (BNY Mellon), reflejando la lógica de que la escala es cada vez más determinante en la economía de la industria de servicios de activos.",
+      "effect_on_company": "Northern Trust reafirmó públicamente su compromiso con la independencia tras el acercamiento reportado en 2025; esta investigación no confirmó si las conversaciones continúan, se formalizaron, o se dieron por terminadas hacia diciembre de 2026.",
+      "is_prediction": true,
+      "source_name": null,
+      "confidence": "media"
+    },
+    {
+      "change": "Expansión de margen en el segmento Asset Servicing de Northern Trust (7.4 puntos porcentuales interanual a 28.3% en el primer trimestre de 2026) pese al crecimiento continuo de activos bajo custodia y administración a 17.3 billones de dólares.",
+      "what_it_means": "El crecimiento de AUC/A permite a los bancos de custodia distribuir sus costos operativos y tecnológicos fijos entre un volumen mayor de activos, generando apalancamiento operativo genuino, una dinámica estructural de la industria de servicios de activos a escala.",
+      "effect_on_company": "Northern Trust se benefició de esta dinámica en el primer trimestre de 2026 con una expansión de margen significativa en Asset Servicing, aunque la compañía sigue siendo la más pequeña de los tres grandes bancos de custodia estadounidenses por escala absoluta.",
+      "is_prediction": false,
+      "source_name": null,
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El estado de las conversaciones de fusión entre BNY Mellon y Northern Trust, que permanece sin confirmación de resolución hacia diciembre de 2026.",
+    "La evolución de la expansión o compresión de margen en el segmento Asset Servicing de Northern Trust en reportes trimestrales futuros, como indicador de si la dinámica de escala sigue favoreciendo a la compañía frente a competidores de mayor tamaño.",
+    "Cualquier pérdida o ganancia de mandatos institucionales grandes de custodia que pueda señalar cambios en la posición competitiva relativa de Northern Trust frente a BNY Mellon y State Street."
+  ]
+}

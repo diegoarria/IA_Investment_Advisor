@@ -1,0 +1,41 @@
+{
+  "ticker": "ALLY",
+  "ceo": {
+    "name": "Michael Rhodes",
+    "role_explanation": "Se convirtió en CEO de Ally Financial con fecha de inicio efectivo el 29 de abril de 2024 (anunciado en marzo de 2024, 8-K). Antes de incorporarse como CEO, la compañía había sido liderada de forma interina; esta investigación no confirmó con alta confianza el nombre exacto ni las circunstancias de salida del CEO predecesor directamente contra el 8-K o la presentación de poder (proxy) de Ally, por lo que esos detalles no se reportan aquí como hechos verificados. Dentro de los primeros meses de su gestión, Rhodes anunció y ejecutó rápidamente la salida del negocio de tarjetas de crédito (cierre de venta a CardWorks el 1 de abril de 2025, aunque la decisión estratégica y su comunicación pública se atribuyen a su mandato) y el cese de originaciones de hipotecas de consumo, concentrando deliberadamente a la compañía en financiamiento automotriz, Corporate Finance y el banco de depósitos digital.",
+    "since": "2024-04-29",
+    "source_name": "Banking Dive, cobertura de la estrategia de enfoque del CEO Michael Rhodes en Ally Bank (2026); BusinessNC, anuncio de designación de Michael Rhodes como nuevo CEO de Ally Financial, anunciado el 27 de marzo de 2024 (la página de BusinessNC muestra una fecha de publicación/reindexación de enero de 2026, pero el hecho que reporta es el anuncio original de marzo de 2024): https://businessnc.com/ally-financial-names-michael-rhodes-as-new-ceo/",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (año calendario, datos a través del tercer trimestre cerrado el 30 de septiembre de 2026)",
+    "source_name": "Ally Financial Inc. - Comunicado de resultados del tercer trimestre de 2026, 20 de octubre de 2026 (SEC 8-K, CIK 0000040729): https://www.sec.gov/Archives/edgar/data/0000040729/000119312526425698/d116845dex991.htm",
+    "note": "Ally anunció en enero de 2026, junto con los resultados del cuarto trimestre de 2025, una nueva autorización de recompra de acciones de 2,000 millones de dólares, y declaró un dividendo común trimestral de 0.30 dólares por acción (pagado el 17 de febrero de 2026), reafirmado en julio de 2026 junto con dividendos sobre las acciones preferentes Serie C y D. Esta investigación no verificó directamente contra el 10-Q el monto exacto de recompras ejecutadas durante 2026 ni el desglose de capex; la cifra de utilidad neta GAAP del tercer trimestre de 2026 presenta una discrepancia entre fuentes (401 millones de dólares con EPS de 1.30 dólares según el comunicado de resultados que cita la propia compañía, frente a aproximadamente 433 millones de dólares de utilidad neta GAAP antes de dividendos preferentes según una fuente secundaria), por lo que se recomienda reconciliar la cifra exacta contra el 10-Q primario antes de tratarla como definitiva en contenido publicado.",
+    "capex": "no verificado de forma independiente en esta investigación contra el estado de flujo de efectivo del 10-Q",
+    "long_term_debt": "no verificado de forma independiente en esta investigación contra el 10-Q",
+    "dividends_paid": "dividendo común trimestral de 0.30 dólares por acción declarado en enero de 2026 (pagado el 17 de febrero de 2026) y reafirmado en julio de 2026, además de dividendos sobre acciones preferentes Serie C y D",
+    "buybacks": "nueva autorización de recompra de acciones de 2,000 millones de dólares anunciada en enero de 2026 junto con los resultados del cuarto trimestre de 2025; monto exacto ejecutado durante 2026 no verificado de forma independiente en esta investigación"
+  },
+  "decisions": [
+    {
+      "decision": "Bajo el liderazgo de Michael Rhodes (CEO desde el 29 de abril de 2024), Ally completó/continuó la salida del negocio de tarjetas de crédito, vendiendo una cartera de 2,300 millones de dólares y aproximadamente 1.3 millones de tarjetahabientes a CardWorks, y cesó las originaciones de hipotecas de consumo, concentrando a la compañía en financiamiento automotriz, Corporate Finance y el banco de depósitos digital.",
+      "outcome": "La concentración resultante eleva la dependencia de Ally del ciclo de crédito automotriz -que ya representaba aproximadamente 60% del libro de préstamos a finales de 2024, según American Banker-, incluso mientras la compañía reporta crecimiento de originaciones (+10% interanual en el tercer trimestre de 2026) y de clientes de depósito (70 trimestres consecutivos de crecimiento). Esta investigación no cuantificó el efecto financiero neto exacto de ambas salidas sobre la rentabilidad consolidada de 2026 frente a si Ally hubiera mantenido esos negocios.",
+      "uncertainty": "La venta de tarjetas de crédito a CardWorks cerró el 1 de abril de 2025 y el cese de hipotecas ocurrió en el segundo trimestre de 2025, ambos dentro del mandato de Rhodes como CEO (desde el 29 de abril de 2024), por lo que ambas decisiones se atribuyen directamente a su liderazgo con confianza alta.",
+      "source_name": "American Banker, 'Ally drops credit card business, posts quarterly profit': https://www.americanbanker.com/news/ally-drops-credit-card-business-posts-quarterly-profit ; Banking Dive, cobertura de la estrategia de enfoque de Rhodes: https://www.bankingdive.com/news/ally-bank-ceo-rhodes-focused-strategy/832330/"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación (Summary Compensation Table) de Michael Rhodes directamente desde el Form DEF 14A más reciente de Ally Financial presentado ante la SEC. No se incluye ninguna cifra de compensación del CEO en esta ficha, y se recomienda confirmarla directamente contra el DEF 14A definitivo de Ally Financial antes de tratarla como un hecho verificado.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Ally Financial en SEC EDGAR (CIK 0000040729)",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-27"
+  },
+  "watch": [
+    "Confirmar directamente contra el 8-K o la presentación de poder (proxy) de Ally Financial el nombre exacto y las circunstancias de salida del CEO predecesor a Michael Rhodes, dato no verificado con alta confianza en esta investigación.",
+    "Reconciliar la cifra exacta de utilidad neta GAAP del tercer trimestre de 2026 (401 millones de dólares/EPS 1.30 dólares según el comunicado de resultados citado, frente a ~433 millones de dólares según una fuente secundaria) directamente contra el 10-Q primario de Ally.",
+    "Confirmar directamente contra el Form DEF 14A definitivo de Ally Financial la compensación exacta de Michael Rhodes como CEO y su estructura (salario, bono, adjudicaciones de acciones vinculadas o no a desempeño).",
+    "El monto exacto de recompras de acciones ejecutadas durante 2026 bajo la autorización de 2,000 millones de dólares anunciada en enero de 2026, no verificado directamente contra el 10-Q en esta investigación."
+  ]
+}

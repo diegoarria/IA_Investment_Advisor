@@ -1,0 +1,47 @@
+{
+  "ticker": "UBS",
+  "ceo": {
+    "name": "Sergio Ermotti",
+    "role_explanation": "CEO del grupo UBS desde abril de 2023, reincorporado específicamente para liderar la adquisición y posterior integración de Credit Suisse, tras haber ocupado ya el cargo de CEO entre 2011 y 2020. El Chairman de la junta es Colm Kelleher. Existe un proceso de sucesión en marcha reportado desde enero de 2026 -la junta evalúa candidatos internos (Iqbal Khan, Robert Karofsky, Aleksandar Ivanovic, Beatriz Martin) y posiblemente externos- con fechas sugeridas de fines de 2026 o abril de 2027, pero sin un sucesor confirmado a la fecha de esta investigación. Kelleher ha sugerido que Ermotti podría pasar a presidente de la junta tras un periodo de transición.",
+    "since": "2023-04-01",
+    "source_name": "Yahoo Finance, 'UBS Group's Ermotti says board considering external CEO candidates' (enero de 2026); IMD, 'The Ermotti succession'",
+    "confidence": "media"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (año calendario, en curso)",
+    "source_name": "UBS Group AG, comunicado de resultados del tercer trimestre de 2026 (vía FX News Group y WealthBriefingAsia); SEC Form 6-K de UBS",
+    "note": "UBS reportó en el tercer trimestre de 2026 una utilidad antes de impuestos reportada de 3,587 millones de dólares (+27% interanual) y una utilidad antes de impuestos subyacente de 4,077 millones de dólares (+14% interanual), sobre ingresos subyacentes de 13,387 millones de dólares (+10% interanual). La utilidad neta del trimestre fue de 2,690 millones de dólares. Los activos invertidos del grupo alcanzaron 7.3 billones de dólares. No se verificaron en esta investigación cifras específicas de dividendos declarados o recompras de acciones ejecutadas durante 2026; el principal factor que condicionará la futura asignación de capital de UBS es la reforma de requisitos de capital suizos aún en proceso parlamentario (ver ficha de riesgos), que de aprobarse podría exigir hasta aproximadamente 16,000 millones de dólares adicionales de capital CET1, con un costo anual estimado de 2,500 millones de dólares bajo una versión de compromiso -cifra no definitiva, dado que la reforma no se espera que sea ley antes de 2028-.",
+    "capex": "no verificado en esta investigación",
+    "long_term_debt": "no verificado en esta investigación",
+    "dividends_paid": "no verificado en esta investigación para 2026",
+    "buybacks": "no verificado en esta investigación para 2026"
+  },
+  "decisions": [
+    {
+      "decision": "UBS propuso una alternativa de 'respaldo del 90% del CET1' frente a la propuesta más estricta del Consejo Federal suizo sobre requisitos de capital adicional derivados del tamaño del banco tras la absorción de Credit Suisse.",
+      "outcome": "El Banco Nacional Suizo se opuso públicamente a la propuesta de UBS, argumentando que los riesgos de las participaciones extranjeras del banco no están adecuadamente capitalizados bajo ese esquema; el Consejo de Estados suizo avanzó una versión de compromiso en septiembre de 2026, con un costo anual estimado de 2,500 millones de dólares para UBS si se aprueba en esa forma.",
+      "uncertainty": "La reforma no es ley todavía; per Barchart, no se espera que entre en vigor antes de 2028, con un periodo de transición adicional de 6 a 8 años. La cifra final de capital exigido tiene confianza baja.",
+      "source_name": "S&P Global Market Intelligence, 'Capital compromise more likely for UBS than Swiss exit' y 'UBS US investment banking business to suffer most from tougher Swiss rules' (octubre de 2026); Swissinfo, 'UBS already has enough capital to meet new proposal, SNB says'"
+    },
+    {
+      "decision": "Continuar e intensificar la integración operativa de Credit Suisse durante 2026, reiterando el objetivo de completarla sustancialmente hacia fines de año, pese a inconsistencias públicas en las cifras de ahorro de costos acumulado entre distintos periodos de reporte (entre 11,500 y 13,200 millones de dólares según la fuente).",
+      "outcome": "Los resultados del tercer trimestre de 2026 mostraron crecimiento sólido (ingresos subyacentes +10% interanual, utilidad subyacente antes de impuestos +14%), pero un reporte de mediados de 2025 (posiblemente desactualizado) señaló que UBS iba por detrás de su plan de reducción de plantilla hacia la meta de aproximadamente 85,000 empleados.",
+      "uncertainty": "No se pudo reconciliar la discrepancia entre las distintas cifras de ahorro de costos acumulado reportadas en diferentes periodos; se recomienda verificar directamente contra el comunicado de resultados del cuarto trimestre/año completo 2026 de UBS, esperado para enero/febrero de 2027.",
+      "source_name": "UBS Group AG, comunicado de resultados del tercer trimestre de 2026; Nasdaq/FT, 'UBS Group to miss workforce reduction goal post CS takeover'"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se verificó en esta investigación la Tabla Resumen de Compensación del CEO Sergio Ermotti directamente desde el informe anual o la convocatoria a junta de accionistas más reciente de UBS. Se recomienda confirmar la compensación exacta del CEO y su estructura (salario, bono, adjudicaciones vinculadas a desempeño) directamente contra los documentos societarios de UBS antes de tratarla como un hecho verificado en contenido editorial.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-27"
+  },
+  "watch": [
+    "El desenlace del proceso legislativo suizo sobre requisitos de capital adicional para UBS -no se espera resolución antes de 2028, pero cualquier compromiso intermedio entre UBS, el Consejo Federal y el Banco Nacional Suizo es relevante en el corto plazo-.",
+    "El anuncio formal de un sucesor de CEO por parte de la junta de UBS, dado que el proceso de sucesión está activo desde enero de 2026 sin resolución confirmada a la fecha de esta investigación.",
+    "La publicación de resultados del cuarto trimestre y año completo 2026 de UBS (esperada enero/febrero de 2027), que debería aclarar la cifra definitiva de ahorro de costos de la integración de Credit Suisse y el estado de la reducción de plantilla.",
+    "Si el ministerio público suizo apela la desestimación (mayo de 2026, por prescripción) del caso contra la exjefa de riesgo y cumplimiento de Credit Suisse, litigio separado del caso de los 'bonos del atún' de Mozambique ya resuelto a favor de UBS en abril de 2026."
+  ]
+}

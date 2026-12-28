@@ -1,0 +1,78 @@
+{
+  "ticker": "CFG",
+  "competitors": [
+    {
+      "segment": "Bancos super-regionales (consumo + comercial)",
+      "rivals": ["Regions Financial", "KeyCorp", "M&T Bank", "Fifth Third Bancorp"],
+      "note": "Citizens compite con otros bancos super-regionales con huellas geográficas y mezclas de negocio similares. Morningstar identificó a Regions Financial como su banco regional preferido en 2026, citando su huella rural en el Sur profundo como relativamente aislada de la disrupción de asistentes de IA/stablecoins a las relaciones de banca minorista. KeyCorp reanudó recompras de acciones a finales de 2025 tras una pausa de 13 trimestres; M&T Bank redujo sus préstamos problemáticos comerciales 27% durante 2025, sugiriendo que avanzó más en la limpieza de su cartera de bienes raíces comerciales (CRE) que Citizens.",
+      "source_name": "Morningstar, 'Bank Earnings Roundup: Pockets of Opportunity in a Fairly Valued Sector' (2026); Nasdaq/Zacks cobertura sectorial 2026",
+      "confidence": "media"
+    },
+    {
+      "segment": "Banca privada/patrimonial para clientes de alto patrimonio",
+      "rivals": ["J.P. Morgan Private Bank", "Boutiques de banca privada regional"],
+      "note": "Citizens Private Bank compite directamente por el mismo tipo de clientela que servía First Republic Bank antes de su quiebra en 2023. J.P. Morgan (que adquirió los activos de First Republic en 2023) es el competidor más directo por esa clientela remanente, junto con otras firmas de banca privada boutique en mercados metropolitanos costeros.",
+      "source_name": "American Banker / Financial Planning, cobertura de 2026 sobre Citizens Private Bank",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingreso neto por intereses y expansión de margen en el tercer trimestre de 2026",
+        "finding": "Citizens reportó ingreso neto por intereses de 1,675 millones de dólares en el tercer trimestre de 2026 (+13% interanual, +3% frente al trimestre anterior), con un margen financiero neto de 3.18% GAAP / 3.19% equivalente fiscal, una mejora de aproximadamente 2 puntos base frente al trimestre anterior y 19 puntos base interanual, impulsada por menor carga de swaps terminados y reprecio de activos de tasa fija.",
+        "figure_note": "Ingreso neto por intereses de 1,675 millones de dólares (+13% interanual); margen financiero neto de 3.18%/3.19% (+19 puntos base interanual).",
+        "source_document_date": "2026-10-16",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento de Citizens Private Bank como motor de diversificación",
+        "finding": "Citizens Private Bank, construida en gran parte con banqueros provenientes de First Republic Bank, reportó activos bajo gestión de 8,700 millones de dólares en el primer trimestre de 2026, depósitos de 16,600 millones de dólares, y crecimiento de préstamos de aproximadamente 600 millones de dólares en ese trimestre (tras aproximadamente 1,200 millones de dólares en el cuarto trimestre de 2025). La gerencia ha guiado que el segmento podría contribuir aproximadamente 1,000 millones de dólares por trimestre al crecimiento de préstamos en adelante.",
+        "figure_note": "AUM de 8,700 millones de dólares, depósitos de 16,600 millones de dólares (primer trimestre de 2026); 14 oficinas en 5 estados, 6 oficinas adicionales planeadas para 2027.",
+        "source_document_date": "2026-04-21",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "M&T Bank",
+      "evidence": "M&T Bank redujo sus préstamos comerciales problemáticos 27% durante 2025 y sus préstamos de bienes raíces comerciales (CRE) cayeron ligeramente a 24,100 millones de dólares en el cuarto trimestre de 2025, con la desaceleración de la caída sugiriendo que M&T avanzó más en su proceso de limpieza de cartera CRE que Citizens en el mismo periodo.",
+      "caveat": "Esta comparación proviene de cifras reportadas en cobertura de resultados de terceros (Zacks) para M&T, no de una comparación directa lado a lado verificada por esta investigación entre los balances de CRE de ambos bancos en el mismo trimestre exacto.",
+      "source_name": "Zacks Investment Research, cobertura de resultados del cuarto trimestre de 2025 de M&T Bank",
+      "confidence": "media"
+    },
+    {
+      "rival": "Regions Financial",
+      "evidence": "Morningstar identificó a Regions Financial como su banco regional preferido en 2026, argumentando que su huella rural en el Sur profundo de Estados Unidos está relativamente más aislada de la disrupción potencial de asistentes de IA y stablecoins sobre las relaciones tradicionales de banca minorista, una dinámica distinta a la de Citizens, cuyo crecimiento depende más de mercados metropolitanos costeros de alta competencia (Nueva York) y de la construcción activa de Citizens Private Bank.",
+      "caveat": "Esta es la opinión de un analista de Morningstar sobre posicionamiento relativo del sector, no una medición directa de participación de mercado o desempeño financiero comparado entre Citizens y Regions.",
+      "source_name": "Morningstar, 'Bank Earnings Roundup: Pockets of Opportunity in a Fairly Valued Sector' (2026)",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El sector bancario regional de Estados Unidos sigue en un proceso de ajuste multianual tras el estrés de 2023 (quiebras de Silicon Valley Bank, Signature Bank y First Republic Bank), con la calidad de crédito en bienes raíces comerciales (CRE) como la preocupación central y persistente entre los bancos super-regionales.",
+      "what_it_means": "Los bancos super-regionales como Citizens, KeyCorp, Huntington, Fifth Third, PNC y M&T Bank continúan gestionando activamente sus carteras de CRE, con trayectorias divergentes: KeyCorp y Huntington mostraron ratios de activos improductivos en alza en el segundo trimestre de 2026, mientras Citizens y PNC mostraron mejoras.",
+      "effect_on_company": "La exposición a CRE de Citizens cayó aproximadamente 16% interanual según cifras del primer trimestre de 2026, y la tasa de castigos netos (37 puntos base en el segundo trimestre de 2026) se ubicó dentro de la guía de 'mid-to-high 30s' puntos base para 2026, posicionando a Citizens comparativamente bien dentro de este grupo de pares, aunque no inmune a un estrés renovado a nivel sectorial.",
+      "is_prediction": false,
+      "source_name": "Cobertura sectorial 2026 (S&P Global Market Intelligence, CoStar, CREDaily) sobre divergencia de calidad crediticia CRE entre bancos super-regionales",
+      "confidence": "media"
+    },
+    {
+      "change": "Citizens Private Bank representa un caso documentado de un banco super-regional beneficiándose directamente del estrés bancario regional de 2023, al incorporar aproximadamente 150 banqueros de First Republic Bank tras su quiebra.",
+      "what_it_means": "Las quiebras de SVB/Signature/First Republic en 2023 reconfiguraron el sector, y la adquisición de talento de banca privada por parte de Citizens es uno de los resultados mejor documentados de ese episodio de estrés, al menos en términos de talento (no de activos adquiridos, ya que Citizens no compró First Republic).",
+      "effect_on_company": "Citizens Private Bank ha crecido de forma sostenida desde su fundación (AUM de 8,700 millones de dólares, depósitos de 16,600 millones de dólares en el primer trimestre de 2026, 14 oficinas en 5 estados), aunque en una escala todavía modesta frente al libro de negocio previo de First Republic (aproximadamente 176,000 millones de dólares en activos antes de su quiebra).",
+      "is_prediction": false,
+      "source_name": "American Banker / Financial Planning, cobertura de 2026 sobre Citizens Private Bank",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "La trayectoria de calidad crediticia en CRE de Citizens frente a sus pares super-regionales (KeyCorp, Huntington, Fifth Third, PNC, M&T) en los próximos trimestres, dado que la divergencia entre bancos ya observada en 2026 podría acentuarse si hay un nuevo episodio de estrés en el mercado de oficinas.",
+    "El ritmo de crecimiento de Citizens Private Bank (AUM, depósitos, préstamos) frente a la guía de la gerencia de una contribución de aproximadamente 1,000 millones de dólares por trimestre al crecimiento de préstamos.",
+    "Cualquier anuncio formal de sucesión de CEO en Citizens, dado que Bruce Van Saun ha señalado públicamente que se acerca el final de su gestión."
+  ]
+}

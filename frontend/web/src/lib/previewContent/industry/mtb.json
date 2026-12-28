@@ -1,0 +1,87 @@
+{
+  "ticker": "MTB",
+  "competitors": [
+    {
+      "segment": "Bancos super-regionales con exposición a bienes raíces comerciales (CRE)",
+      "rivals": ["KeyCorp", "Huntington Bancshares", "Fifth Third Bancorp"],
+      "note": "Entre los bancos super-regionales con libros CRE comparables, KeyCorp y Huntington mostraron un deterioro en sus índices de activos no productivos (nonperforming assets) en el segundo trimestre de 2026 (+11 y +13 puntos base respectivamente), mientras que M&T mostró una trayectoria de mejora (castigos CRE reducidos de 57 a 23 millones de dólares interanual en los primeros nueve meses de 2026). Las comparaciones de Fifth Third están distorsionadas por su integración de la adquisición de Comerica.",
+      "source_name": "Análisis comparativo de bancos super-regionales (S&P Global Market Intelligence y cobertura financiera del segundo trimestre de 2026)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Bancos super-regionales con mejora en calidad crediticia CRE",
+      "rivals": ["Citizens Financial Group", "PNC Financial Services Group"],
+      "note": "Citizens Financial mostró la mayor mejora entre pares en el segundo trimestre de 2026 (tasa de castigos CRE cayendo a 0.36% desde 0.64%), y el CFO de PNC señaló en enero de 2026 que el CRE estaba 'en gran medida estabilizado' (largely stabilized), con morosidades CRE más bajas y una caída de 10% en préstamos no productivos totales. M&T se ubica comparativamente bien dentro de este grupo de pares que mejoran, aunque no se verificó una clasificación de ranking exacta entre los cinco bancos.",
+      "source_name": "Cobertura financiera del segundo trimestre de 2026 sobre bancos super-regionales y comentario del CFO de PNC (enero de 2026)",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Mejora de calidad crediticia en bienes raíces comerciales durante 2026",
+        "finding": "Los castigos (charge-offs) de CRE de M&T cayeron de 57 millones de dólares a 23 millones de dólares en los primeros nueve meses de 2026 frente al mismo periodo de 2025 (-59.6%), y los préstamos comerciales 'problema' se redujeron 27% durante 2025, en un contexto donde el sector bancario regional en su conjunto sigue bajo escrutinio por su exposición a CRE desde la crisis de 2023.",
+        "figure_note": "Castigos CRE: 23 millones de dólares (9M 2026) frente a 57 millones de dólares (9M 2025); préstamos problema -27% durante 2025.",
+        "source_document_date": "2026-10-16",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "media"
+      },
+      {
+        "label": "Compresión de margen de interés neto en 2026",
+        "finding": "El margen de interés neto (NIM) de M&T se comprimió de 3.70% en el segundo trimestre de 2026 a 3.65% en el tercer trimestre, con guía hacia un rango medio de 3.60% para el cuarto trimestre, reflejando presión de mayores costos de fondeo en un entorno de tasas en transición.",
+        "figure_note": "NIM: 3.70% (Q2 2026) -> 3.65% (Q3 2026) -> guía ~3.60% (Q4 2026, no verificado contra fuente primaria).",
+        "source_document_date": "2026-10-16",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "KeyCorp y Huntington Bancshares",
+      "evidence": "Ambos bancos mostraron un deterioro en sus índices de activos no productivos en el segundo trimestre de 2026 (+11 y +13 puntos base respectivamente), mientras que M&T mostró una trayectoria de mejora en castigos CRE durante el mismo periodo general de 2026.",
+      "caveat": "No se verificó en esta investigación una comparación directa, trimestre a trimestre y con metodología idéntica, entre los índices de activos no productivos de M&T y los de KeyCorp/Huntington; la comparación se basa en análisis de terceros (S&P Global Market Intelligence) que agrega datos de múltiples bancos.",
+      "source_name": "Análisis comparativo de bancos super-regionales (S&P Global Market Intelligence, segundo trimestre de 2026)",
+      "confidence": "media"
+    },
+    {
+      "rival": "Citizens Financial Group y PNC Financial Services Group",
+      "evidence": "Citizens Financial mostró la mayor mejora entre pares en calidad crediticia CRE en el segundo trimestre de 2026, y PNC señaló en enero de 2026 que su exposición a CRE estaba 'en gran medida estabilizada'; M&T se ubica dentro de este grupo de bancos que muestran mejora, en contraste con KeyCorp y Huntington.",
+      "caveat": "No se verificó un ranking cuantitativo preciso entre M&T, Citizens y PNC en métricas de calidad crediticia CRE; la clasificación relativa se basa en comentario cualitativo de cobertura financiera, no en una tabla comparativa verificada de forma independiente.",
+      "source_name": "Cobertura financiera del segundo trimestre de 2026 sobre bancos super-regionales",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El sector bancario regional continúa en un proceso de ajuste multianual tras el estrés de 2023 (SVB, Signature Bank), con la calidad crediticia de bienes raíces comerciales (CRE) como la preocupación central y persistente en todo el sector.",
+      "what_it_means": "Los bancos super-regionales con libros CRE significativos -incluido M&T- siguen bajo escrutinio de inversionistas y reguladores respecto a la adecuación de sus reservas y la exposición real a un posible deterioro adicional del mercado de bienes raíces comerciales, incluso cuando las métricas reportadas mejoran.",
+      "effect_on_company": "M&T ha mostrado una trayectoria de mejora medible en castigos y préstamos problema CRE durante 2025-2026, posicionándolo comparativamente bien frente a algunos pares (KeyCorp, Huntington) que mostraron deterioro en el mismo periodo, aunque no inmune a un posible shock sistémico de recalibración de precios en CRE según investigación académica reciente.",
+      "is_prediction": false,
+      "source_name": "Cobertura financiera sectorial sobre bancos regionales y bienes raíces comerciales, 2025-2026",
+      "confidence": "media"
+    },
+    {
+      "change": "Investigación académica (Wharton, enero de 2026) advierte que las morosidades de CRE reportadas por los bancos regionales en su conjunto podrían subestimar sistemáticamente el riesgo real, con angustia latente que podría exceder hasta 4 veces las morosidades reportadas bajo escenarios de estrés.",
+      "what_it_means": "Si esta tesis es correcta, incluso los bancos con métricas de crédito CRE actualmente favorables -como M&T- podrían enfrentar un deterioro súbito y no anticipado por el mercado si se materializa un escenario de estrés sistémico en el mercado de bienes raíces comerciales.",
+      "effect_on_company": "No se cuantificó en esta investigación un efecto específico y medido de esta tesis sobre M&T en particular; se trata de una advertencia prospectiva aplicable al sector en su conjunto, no de un deterioro ya observado en los resultados de M&T.",
+      "is_prediction": true,
+      "source_name": "Working paper académico (Wharton Initiative on Financial Policy and Regulation, enero de 2026)",
+      "confidence": "media"
+    },
+    {
+      "change": "Los bancos están recuperando participación en préstamos comerciales e industriales (C&I) a medida que el crédito privado (private credit) se repliega en algunos segmentos, según cobertura de CREDaily.",
+      "what_it_means": "Esto representa un viento de cola incremental para prestamistas comerciales tradicionales como M&T, que podrían ver crecimiento de originación de préstamos C&I si esta tendencia se mantiene.",
+      "effect_on_company": "No se cuantificó en esta investigación un efecto específico de esta tendencia sobre el crecimiento de préstamos C&I de M&T en 2026.",
+      "is_prediction": true,
+      "source_name": "CREDaily, cobertura sobre bancos recuperando participación en préstamos C&I frente al repliegue del crédito privado",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "Si la mejora en métricas de calidad crediticia de bienes raíces comerciales de M&T se sostiene en 2027 frente a la advertencia de angustia latente sectorial señalada por investigación académica de enero de 2026.",
+    "La evolución comparativa de M&T frente a KeyCorp, Huntington, Citizens Financial y PNC en índices de activos no productivos y castigos CRE en reportes trimestrales futuros.",
+    "El desenlace del litigio de Tricolor contra Wilmington Trust y cualquier impacto reputacional o financiero adicional.",
+    "Si la compresión de margen de interés neto observada en 2026 continúa o se revierte según la trayectoria de tasas de la Reserva Federal."
+  ]
+}

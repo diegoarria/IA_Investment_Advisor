@@ -1,0 +1,64 @@
+{
+  "ticker": "ALLY",
+  "competitors": [
+    {
+      "segment": "Financiamiento de autos indirecto (dealer floorplan + retail)",
+      "rivals": ["Capital One Auto Finance", "Santander Consumer USA", "Credit Acceptance", "GM Financial", "Stellantis Financial Services"],
+      "note": "Ally es el mayor originador no cautivo de financiamiento de autos en EE. UU., pero compite contra financieras cautivas de los propios fabricantes (GM Financial, Stellantis Financial Services) que pueden subsidiar tasas para mover inventario, y contra bancos grandes con menor costo de fondeo.",
+      "source_name": "Reporte 8-K/earnings release Q3 2026 de Ally Financial; cobertura sectorial de financiamiento de autos",
+      "confidence": "media"
+    },
+    {
+      "segment": "Depósitos digitales (banca sin sucursales)",
+      "rivals": ["Marcus by Goldman Sachs", "Discover Bank", "Capital One 360", "Synchrony Bank"],
+      "note": "Ally Bank compite por depósitos minoristas con otros bancos digitales/sin sucursales que ofrecen tasas de ahorro altas; la diferenciación se da en la integración con el negocio de auto-financiamiento y la antigüedad de la base de depositantes (70 trimestres consecutivos de crecimiento según la compañía).",
+      "source_name": "Reporte 8-K/earnings release Q3 2026 de Ally Financial",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Originación de autos Q3 2026",
+        "finding": "Ally originó aproximadamente $12.9 mil millones en financiamiento de autos en Q3 2026, un alza interanual de ~10%, con un récord de 4.8 millones de solicitudes decisionadas en el trimestre.",
+        "figure_note": "Cifra reportada por la compañía en su comunicado de resultados; no verificada de forma independiente contra una fuente sectorial externa.",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-27",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "GM Financial / Stellantis Financial Services (financieras cautivas)",
+      "evidence": "Pese a competir contra financieras cautivas que pueden subsidiar tasas, Ally reportó originación de autos creciendo ~10% interanual en Q3 2026, con GM y Stellantis como una porción minoritaria de su propio volumen (channel mix: GM $2,814M, Stellantis $1,594M, no-OEM $3,626M), lo que sugiere que su crecimiento no depende de esas dos marcas.",
+      "caveat": "El canal de concesionarios es por naturaleza multi-prestamista; un concesionario puede enviar la misma solicitud a varios financiadores, por lo que esta cifra no implica una ventaja estructural permanente frente a las cautivas.",
+      "source_name": "Reporte 8-K/earnings release Q3 2026 de Ally Financial",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Ally salió por completo de tarjetas de crédito (venta de la cartera de CardWorks, ~$2.3 mil millones y ~1.3 millones de tarjetahabientes, cerrada el 1 de abril de 2025) y puso en run-off su originación de hipotecas desde Q2 2025.",
+      "what_it_means": "La compañía está reduciendo deliberadamente su mezcla de negocio a autos, finanzas corporativas, seguros y depósitos, saliendo de líneas donde no tenía escala o ventaja competitiva clara.",
+      "effect_on_company": "Mayor concentración del balance en financiamiento de autos (sectorialmente estimado en ~60% del libro de préstamos tras las desinversiones, según American Banker a fines de 2024), lo que incrementa la sensibilidad del negocio al ciclo de autos usados y a la morosidad.",
+      "is_prediction": false,
+      "source_name": "Comunicados corporativos sobre la venta de CardWorks y el run-off hipotecario; American Banker",
+      "confidence": "alta"
+    },
+    {
+      "change": "El Comité Bancario del Senado envió una carta a Ally el 2 de febrero de 2026 cuestionando sus prácticas de reposesión de vehículos.",
+      "what_it_means": "Mayor escrutinio regulatorio y político sobre las prácticas de cobranza y reposesión en el sector de financiamiento de autos no-prime y cercano a no-prime.",
+      "effect_on_company": "Riesgo de mayor costo de cumplimiento o cambios forzados en procesos de cobranza si la presión regulatoria se traduce en acción formal; el desenlace no está resuelto.",
+      "is_prediction": true,
+      "source_name": "Carta pública del Senate Banking Committee, 2 de febrero de 2026",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Resultado del escrutinio del Senate Banking Committee sobre prácticas de reposesión",
+    "Evolución de la morosidad y castigos netos en la cartera de autos",
+    "Trayectoria del margen neto de interés (NIM) bajo distintos escenarios de tasas",
+    "Consolidación o nueva competencia en depósitos digitales que presione el costo de fondeo"
+  ]
+}

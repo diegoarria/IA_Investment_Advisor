@@ -1,0 +1,47 @@
+{
+  "ticker": "BR",
+  "ceo": {
+    "name": "Tim Gokey",
+    "role_explanation": "Es el director ejecutivo (CEO) de Broadridge Financial Solutions desde enero de 2019, cuando sucedió a Rich Daly, quien se convirtió en presidente ejecutivo de la junta (Executive Chairman). Esta investigación no encontró evidencia de ningún cambio de CEO en 2026; Gokey continúa en el cargo según el comunicado de resultados del primer trimestre del año fiscal 2027 (3 de noviembre de 2026) y el proxy statement del año fiscal 2026.",
+    "since": "2019-01-01",
+    "source_name": "Broadridge Financial Solutions, Form DEF 14A (proxy statement) del año fiscal 2026 (SEC EDGAR, CIK 1383312)",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (año fiscal, terminado el 30 de junio de 2026)",
+    "source_name": "Broadridge Financial Solutions, comunicado de resultados del año fiscal 2026 (SEC 8-K, ~agosto de 2026, SEC EDGAR CIK 1383312)",
+    "note": "Broadridge reportó ingresos recurrentes de 4,878 millones de dólares en el año fiscal 2026 (+8% interanual tanto en términos reportados como a tipo de cambio constante), ingresos totales de 7,477 millones de dólares (+9% frente a 6,889 millones de dólares en el año fiscal 2025), utilidad por acción ajustada de 9.60 dólares (+12% frente a 8.55 dólares) y ventas cerradas (closed sales) superiores a 305 millones de dólares durante el año. La conversión de flujo de caja libre fue de 110%, lo que, según la compañía, impulsó recompras de acciones récord durante el año. El dividendo anual se incrementó 12% a 4.36 dólares por acción. Esta investigación no verificó de forma independiente el monto exacto en dólares de las recompras de acciones del año fiscal 2026 ni el desglose detallado del gasto de capital contra el estado de flujo de efectivo completo del Form 10-K; se reporta con base en el comunicado de resultados de la compañía.",
+    "capex": "no verificado de forma independiente en esta investigación contra el estado de flujo de efectivo del Form 10-K del año fiscal 2026",
+    "long_term_debt": "no verificado de forma independiente en esta investigación",
+    "dividends_paid": "dividendo anual incrementado 12% a 4.36 dólares por acción en el año fiscal 2026, según el comunicado de resultados de la compañía",
+    "buybacks": "la compañía reportó que una conversión de flujo de caja libre de 110% en el año fiscal 2026 impulsó recompras de acciones récord durante el año; el monto exacto en dólares no fue verificado de forma independiente en esta investigación"
+  },
+  "decisions": [
+    {
+      "decision": "Adquisición de CQG, proveedor de tecnología de trading de futuros y opciones, anunciada el 6 de febrero de 2026 y cerrada el 30 de abril de 2026, por un precio de compra de aproximadamente 173.0 millones de dólares más contraprestación contingente, integrada al segmento Global Technology and Operations (GTO).",
+      "outcome": "En el primer trimestre del año fiscal 2027, la utilidad antes de impuestos del segmento GTO subió 47% interanual a 99 millones de dólares, ayudada en parte por la adquisición de CQG, según el comunicado de resultados del 3 de noviembre de 2026; esta investigación no determinó qué proporción específica de ese crecimiento es atribuible directamente a CQG frente al crecimiento orgánico del resto del segmento.",
+      "uncertainty": "El precio de compra exacto (173.0 millones de dólares más contraprestación contingente) proviene del Form 10-Q de Broadridge; no se verificó en esta investigación el desempeño financiero independiente de CQG post-adquisición más allá de su contribución agregada al segmento GTO.",
+      "source_name": "Broadridge Financial Solutions, Form 10-Q (SEC EDGAR, CIK 1383312); comunicado de resultados del primer trimestre del año fiscal 2027 (3 de noviembre de 2026)"
+    },
+    {
+      "decision": "Incremento del dividendo anual en 12% a 4.36 dólares por acción, anunciado junto con los resultados del año fiscal 2026 completo, en un contexto de conversión de flujo de caja libre de 110% durante el año.",
+      "outcome": "El incremento de dividendo refleja la generación consistente de flujo de caja libre de Broadridge y su base de ingresos mayormente recurrente; esta investigación no verificó el payout ratio exacto resultante ni lo comparó contra años anteriores de forma cuantitativa.",
+      "uncertainty": "No se verificó en esta investigación el historial completo de incrementos de dividendo de Broadridge en años previos para establecer si 2026 representa una aceleración o continuación del ritmo histórico.",
+      "source_name": "Broadridge Financial Solutions, comunicado de resultados del año fiscal 2026 (SEC 8-K, ~agosto de 2026)"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación (Summary Compensation Table) directamente desde el Form DEF 14A más reciente de Broadridge presentado ante la SEC. No se incluye ninguna cifra de compensación de Tim Gokey como un dato verificado de forma independiente; se recomienda confirmar directamente contra el Form DEF 14A definitivo de Broadridge antes de tratar cualquier cifra de compensación como hecho verificado.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Broadridge en SEC EDGAR (CIK 1383312)",
+    "source_name": "No aplica — dato no verificado en esta investigación",
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-27"
+  },
+  "watch": [
+    "Confirmar directamente contra el Form DEF 14A definitivo de Broadridge la compensación exacta de Tim Gokey como CEO para el año fiscal 2026 y su estructura.",
+    "El desempeño del segmento GTO en los próximos trimestres como señal de qué tan bien se está integrando la adquisición de CQG (cerrada el 30 de abril de 2026).",
+    "La volatilidad de la utilidad antes de impuestos del segmento ICS, dado que en el primer trimestre del año fiscal 2027 cayó 18% interanual por menores ingresos impulsados por eventos (contiendas de poder, volumen de fusiones y adquisiciones).",
+    "Cualquier desarrollo regulatorio relacionado con las reglas 451/465 de la NYSE o con el rol de Broadridge en la infraestructura de distribución y tabulación del voto accionario estadounidense."
+  ]
+}

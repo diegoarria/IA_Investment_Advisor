@@ -1,0 +1,42 @@
+{
+  "ticker": "STT",
+  "ceo": {
+    "name": "Ronald P. (Ron) O'Hanley",
+    "role_explanation": "Es Presidente del Consejo (Chairman) y Director Ejecutivo (CEO) de State Street Corporation; asumió la dirección ejecutiva en 2018/2019, sucediendo a Jay Hooley. En enero de 2024 asumió también el título adicional de Presidente (President), cubriendo Investment Services, tras el retiro de Louis Maiuri. Permanece confirmado en ambos roles -Chairman y CEO- según un comunicado de State Street de septiembre de 2026, el dato más reciente verificado en esta investigación; no se encontró ningún anuncio de sucesión o cambio de CEO para 2026.",
+    "since": "2018-01-01",
+    "source_name": "State Street Corporation, comunicado de prensa (businesswire.com, 14 de septiembre de 2026), que identifica a Ronald P. O'Hanley como Chairman y CEO: https://www.businesswire.com/news/home/20260914029042/en/",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (año calendario, datos a través del tercer trimestre terminado el 30 de septiembre de 2026)",
+    "source_name": "State Street Corporation, comunicado de resultados del tercer trimestre de 2026, presentado ante la SEC mediante Form 8-K: https://www.sec.gov/Archives/edgar/data/0000093751/000009375126000592/exhibit992-3q26earningsrel.htm",
+    "note": "State Street reportó utilidad neta de aproximadamente 1,090 millones de dólares en el tercer trimestre de 2026 (+27% interanual), con utilidad por acción diluida de 3.69 dólares (+33% frente a 2.78 dólares), superando el consenso de analistas de 3.65 dólares. Los ingresos totales fueron de 4,000 millones de dólares (+13%), impulsados por ingresos por comisión de 3,140 millones de dólares (+11%) e ingreso neto por intereses de 864 millones de dólares (+21%). A pesar de superar expectativas, la acción cayó aproximadamente 8-9% el día del reporte, atribuido por cobertura de prensa financiera a una desaceleración marcada en los flujos netos de entrada (7,000 millones de dólares en el trimestre frente a 114,000 millones de dólares en el trimestre anterior) y a ingresos ligeramente por debajo de las expectativas más optimistas del mercado. Para el año fiscal completo 2025, State Street reportó ingresos totales récord de aproximadamente 14,000 millones de dólares e ingresos por comisión récord de aproximadamente 11,000 millones de dólares, con utilidad por acción de 10.30 dólares para el año completo y un retorno sobre capital tangible común (ROTCE) de aproximadamente 20%; la compañía retornó más de 2,100 millones de dólares a los accionistas durante 2025, con una tasa de pago total (total payout ratio) de aproximadamente 80%. Esta investigación no verificó de forma independiente la cifra exacta de utilidad neta GAAP para el año fiscal completo 2025 más allá de las cifras de utilidad por acción, ingresos y ROTCE reportadas; se marca con confianza media.",
+    "capex": "no verificado de forma independiente en esta investigación",
+    "long_term_debt": "no verificado de forma independiente en esta investigación",
+    "dividends_paid": "parte de un retorno total a accionistas de más de 2,100 millones de dólares durante el año fiscal 2025, con una tasa de pago total de aproximadamente 80% (desglose exacto entre dividendos y recompras no verificado de forma independiente)",
+    "buybacks": "incluido dentro del retorno total a accionistas de más de 2,100 millones de dólares durante el año fiscal 2025 (desglose exacto no verificado de forma independiente en esta investigación)"
+  },
+  "decisions": [
+    {
+      "decision": "Mantener el impulso de crecimiento de activos bajo custodia y administración (AUC/A) y activos bajo gestión (AUM) a niveles récord (59.2 billones de dólares y 6.3 billones de dólares respectivamente al tercer trimestre de 2026) mientras los flujos netos de entrada se desaceleraron marcadamente de 114,000 millones de dólares en el segundo trimestre de 2026 a 7,000 millones de dólares en el tercer trimestre.",
+      "outcome": "La acción de State Street cayó aproximadamente 8-9% el día del reporte del tercer trimestre de 2026 a pesar de que la compañía superó las expectativas de utilidad por acción, lo que sugiere que el mercado valoró negativamente la desaceleración de flujos netos de entrada por encima del crecimiento de activos totales (impulsado en parte por apreciación de mercado) y la superación de expectativas de utilidad.",
+      "uncertainty": "Esta investigación no determinó con certeza si la desaceleración de flujos netos de entrada en el tercer trimestre de 2026 refleja un patrón estructural de pérdida de nuevos mandatos frente a competidores, o simplemente la variabilidad trimestral normal de grandes mandatos institucionales entrando y saliendo del balance de activos administrados.",
+      "source_name": "State Street Corporation, comunicado de resultados del tercer trimestre de 2026 (SEC Form 8-K); cobertura de prensa financiera sobre la reacción de la acción (securities.io, business-news-today.com)"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó directamente la Tabla Resumen de Compensación (Summary Compensation Table) del Form DEF 14A más reciente de State Street Corporation presentado ante la SEC. No se encontró en esta investigación una cifra específica y verificada de la compensación total de Ronald O'Hanley como CEO para 2025 o 2026.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de State Street Corporation en SEC EDGAR",
+    "source_name": "no aplica — dato no verificado en esta investigación",
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-27"
+  },
+  "watch": [
+    "Confirmar directamente contra el Form DEF 14A definitivo de State Street la compensación exacta de Ronald O'Hanley como CEO y su estructura.",
+    "El estatus actual (diciembre de 2026 en adelante) de las conversaciones de fusión entre State Street e Invesco, reportadas originalmente en 2021 y sin actualización confirmada desde entonces; este dossier no encontró evidencia de que estas conversaciones sigan activas, se hayan abandonado, o permanezcan confidenciales.",
+      "Si la desaceleración de flujos netos de entrada observada en el tercer trimestre de 2026 (7,000 millones de dólares frente a 114,000 millones de dólares en el trimestre anterior) se revierte, se estabiliza, o se profundiza en trimestres futuros.",
+    "El retiro planeado de Lori Heinel, Directora de Inversiones Global de State Street Investment Management (SSGA), efectivo en marzo de 2027, y si se nombra un sucesor antes de esa fecha.",
+    "Cualquier cambio en la calificación crediticia de State Street por parte de agencias calificadoras, no verificado en esta investigación."
+  ]
+}

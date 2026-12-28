@@ -1,0 +1,47 @@
+{
+  "ticker": "AIG",
+  "ceo": {
+    "name": "Eric Andersen",
+    "role_explanation": "Es Presidente y director ejecutivo (President and CEO) de AIG desde el 1 de junio de 2026, sucediendo a Peter Zaffino (CEO desde marzo de 2021, quien pasó a Executive Chair de la junta directiva). Andersen pasó aproximadamente 30 años en Aon, donde lideró Aon Benfield y Aon Risk Solutions Americas; se unió a AIG como Presidente y CEO electo en febrero de 2026, incorporándose también a la junta directiva de AIG. El tercer trimestre de 2026 fue reportado como su primer trimestre completo como CEO.",
+    "since": "2026-06-01",
+    "source_name": "AIG Inc. - comunicados de prensa sobre la transición de CEO, enero-abril de 2026; cobertura de Bloomberg Government sobre los resultados del tercer trimestre de 2026",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (año calendario, datos a través del tercer trimestre)",
+    "source_name": "AIG Inc. - comunicado de resultados del tercer trimestre de 2026, 3 de noviembre de 2026",
+    "note": "AIG completó en mayo de 2026 la salida total de su participación en Corebridge Financial, vendiendo sus aproximadamente 25 millones de acciones restantes por ingresos netos de aproximadamente 710 millones de dólares, lo que el propio CEO describió como 'la culminación de una separación de cinco años'. Esto siguió a una venta en el primer trimestre de 2026 que redujo la participación de AIG en Corebridge a 5.6% (ingresos de aproximadamente 750 millones de dólares). En el primer trimestre de 2026, la junta directiva de AIG elevó el dividendo trimestral 11% a 0.50 dólares por acción, marcando el cuarto año consecutivo de incrementos de doble dígito. En el tercer trimestre de 2026, el conteo de acciones en circulación cayó de 544.5 millones a 518.7 millones de acciones interanualmente, lo que implica recompras de aproximadamente 7 millones de acciones solo en el trimestre. No se verificó en esta investigación el monto agregado de recompras del año completo 2026 ni la autorización remanente de recompra.",
+    "capex": null,
+    "long_term_debt": null,
+    "dividends_paid": "dividendo trimestral elevado 11% a 0.50 dólares por acción en el primer trimestre de 2026, cuarto año consecutivo de incrementos de doble dígito",
+    "buybacks": "aproximadamente 7 millones de acciones recompradas en el tercer trimestre de 2026 (conteo de acciones en circulación cayó de 544.5 millones a 518.7 millones interanualmente); monto agregado del año completo no verificado"
+  },
+  "decisions": [
+    {
+      "decision": "Completar en mayo de 2026 la salida total de la participación de AIG en Corebridge Financial, vendiendo las aproximadamente 25 millones de acciones restantes por ingresos netos de aproximadamente 710 millones de dólares, cerrando un proceso de separación iniciado en 2022.",
+      "outcome": "AIG queda como un negocio puro de seguros generales (P&C), sin exposición residual al negocio de vida y retiro que históricamente formaba parte de la compañía. El CEO Peter Zaffino (en ese momento, antes de la transición a Andersen) describió esto como 'la culminación de una separación de cinco años'.",
+      "uncertainty": "No se verificó en esta investigación el efecto contable específico de esta venta final en los resultados del segundo trimestre de 2026 más allá de los ingresos netos reportados.",
+      "source_name": "AIG Inc. - comunicado de prensa sobre la venta final de Corebridge Financial, mayo de 2026; cobertura de Insurance Journal"
+    },
+    {
+      "decision": "Nombramiento de Eric Andersen (ex-Aon) como Presidente y CEO electo en febrero de 2026, con transición efectiva al cargo el 1 de junio de 2026, sucediendo a Peter Zaffino, quien pasó a Executive Chair de la junta directiva.",
+      "outcome": "AIG trajo liderazgo externo con 30 años de experiencia en Aon (incluyendo Aon Benfield y Aon Risk Solutions Americas) en lugar de promover internamente, en un momento en que la compañía acababa de completar su separación de Corebridge y buscaba cerrar la brecha de rentabilidad frente a Chubb. El anuncio de la sucesión en enero de 2026 coincidió con una caída de aproximadamente 7.5% en la acción de AIG esa semana, que un analista interpretó como señal de que una venta cercana de AIG era poco probable.",
+      "uncertainty": "No se verificó de forma independiente la razón exacta de la reacción negativa del mercado al anuncio de sucesión, más allá de la interpretación de un analista citada en cobertura de prensa.",
+      "source_name": "AIG Inc. - comunicados de prensa sobre la transición de CEO, enero y abril de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se verificó en esta investigación la Tabla Resumen de Compensación del CEO de AIG directamente desde el Form DEF 14A más reciente presentado ante la SEC. No se incluye ninguna cifra de compensación como dato verificado en esta ficha.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente el Form DEF 14A definitivo más reciente de AIG en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-27"
+  },
+  "watch": [
+    "Si se nombra un sucesor para Jon Hancock como CEO de General Insurance antes de su retiro efectivo a fines de 2026 (sin sucesor nombrado según la última confirmación disponible, de septiembre de 2026).",
+    "El desempeño de AIG durante el primer año completo de Eric Andersen como CEO, particularmente si logra cerrar la brecha de rentabilidad frente a Chubb (índice combinado y ROE).",
+    "El desenlace de la demanda de ASIC contra AIG Australia y de la demanda de afiliadas de Kaiser Permanente contra AIG y otras aseguradoras de D&O.",
+    "Confirmar directamente contra el Form DEF 14A definitivo de AIG la compensación exacta de Eric Andersen como CEO y su estructura."
+  ]
+}

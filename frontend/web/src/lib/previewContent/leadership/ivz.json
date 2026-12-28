@@ -1,0 +1,42 @@
+{
+  "ticker": "IVZ",
+  "ceo": {
+    "name": "Andrew R. Schlossberg",
+    "role_explanation": "Es presidente y director ejecutivo (President and CEO) de Invesco Ltd. desde 2023. Previamente se desempeñó como director gerente senior (Senior Managing Director) y jefe de las Américas (2019-2023); se incorporó a Invesco en 2001 (una fuente externa cita 2005, pero la biografía de la propia compañía indica 2001, que se toma como la más confiable). Cursó su MBA en la Kellogg School of Management (Northwestern University) y trabajó previamente en Citigroup Asset Management (1996-2000). No se encontró ningún anuncio de sucesión o cambio de CEO para 2026; Schlossberg seguía en el cargo al menos hasta los resultados del tercer trimestre de 2026 (reportados el 27 de octubre de 2026) y estaba programado para hablar en la Conferencia de Decisiones Estratégicas de Bernstein (2026).",
+    "since": "2023-01-01",
+    "source_name": "Biografía corporativa de Invesco (invesco.com/corporate/en/our-people/) y comunicados de resultados trimestrales de 2026",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (año calendario, datos a través del tercer trimestre terminado el 30 de septiembre de 2026)",
+    "source_name": "Comunicados de resultados trimestrales de Invesco Ltd. (Forms 8-K) presentados ante la SEC durante 2026",
+    "note": "Invesco cerró el tercer trimestre de 2026 con AUM de 2,537,800 millones de dólares (+19.4% interanual) y trece trimestres consecutivos de entradas netas de largo plazo (35,100 millones de dólares en el trimestre). Los ingresos netos ajustados fueron de 1,381.7 millones de dólares (+16.5% interanual) y el margen operativo ajustado se expandió a 40.7% desde 34.2% un año antes. La compañía todavía carga con un remanente de deuda preferente ligado a la adquisición de OppenheimerFunds de 2019, reducido de 4,000 a 2,500 millones de dólares en circulación tras una recompra de 1,500 millones de dólares durante 2025 (cifra de fuente secundaria, confianza media). No se verificó en esta investigación el ritmo exacto de recompras de acciones comunes durante 2026 ni el calendario de dividendos específico del año; se recomienda confirmar directamente contra el Form 10-K/10-Q más reciente antes de citar cifras exactas de capital allocation.",
+    "capex": "no verificado en esta investigación",
+    "long_term_debt": "remanente de deuda preferente de 2,500 millones de dólares en circulación (reducido desde 4,000 millones de dólares tras una recompra de 1,500 millones de dólares en 2025; cifra de confianza media, no confirmada directamente contra el 10-K)",
+    "dividends_paid": "no verificado con cifra exacta en esta investigación para el año 2026",
+    "buybacks": "no verificado con cifra exacta de ritmo de recompras de acciones comunes durante 2026 en esta investigación"
+  },
+  "decisions": [
+    {
+      "decision": "Mantener y ampliar la franquicia ETF/pasiva (liderada por el QQQ Trust) como motor principal de crecimiento, mientras se continúa reduciendo el remanente de deuda preferente ligado a la adquisición de OppenheimerFunds de 2019.",
+      "outcome": "La franquicia de ETFs e índices alcanzó un récord de 775,000 millones de dólares en AUM en el tercer trimestre de 2026, y el margen operativo ajustado de toda la compañía se expandió de 34.2% a 40.7% interanual en el mismo periodo, evidencia de que el crecimiento de AUM se está traduciendo en apalancamiento operativo real.",
+      "uncertainty": "No se verificó en esta investigación el desglose exacto de cuánto del apalancamiento operativo proviene específicamente de la escala del negocio pasivo/ETF frente a otras eficiencias de costos.",
+      "source_name": "Comunicado de resultados del tercer trimestre de 2026 de Invesco Ltd. (Form 8-K, 27 de octubre de 2026): https://www.sec.gov/Archives/edgar/data/0000914208/000091420826000370/ivzpressrelease3q2026.htm"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se verificó en esta investigación la Tabla Resumen de Compensación (Summary Compensation Table) directamente desde el Form DEF 14A más reciente de Invesco Ltd. presentado ante la SEC. Se recomienda confirmar la compensación de Andrew Schlossberg y su estructura directamente contra el DEF 14A definitivo antes de tratarla como un hecho verificado.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Invesco Ltd. en SEC EDGAR",
+    "source_name": "No disponible en esta investigación",
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-27"
+  },
+  "watch": [
+    "El estado de las conversaciones reportadas entre Invesco y el brazo de gestión de activos de State Street (SSGA) — no se encontró ninguna actualización para 2026; se recomienda una búsqueda específica cercana a la fecha de publicación.",
+    "El estado de cierre de la venta del negocio de fondos canadienses de Invesco a CI Global Asset Management (CI GAM), reportado como esperado para el segundo trimestre de 2026.",
+    "El AUM puntual exacto del QQQ Trust, que varió significativamente entre fuentes (400,000 a 463,000 millones de dólares) según la fecha de corte dentro de 2026 — recomendable confirmar directamente contra la página oficial del fondo.",
+    "El ritmo exacto de recompras de acciones comunes y el calendario de dividendos durante 2026, no verificado con cifras exactas en esta investigación.",
+    "Las calificaciones crediticias actuales de Invesco (reportadas en la página de relación con inversionistas como A3 de Moody's, BBB+ de S&P y A de Fitch), que podrían estar desactualizadas y deben reverificarse directamente contra las agencias calificadoras."
+  ]
+}

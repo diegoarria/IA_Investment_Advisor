@@ -1,0 +1,71 @@
+{
+  "ticker": "ARES",
+  "competitors": [
+    {
+      "segment": "Gestión de activos alternativos / crédito privado",
+      "rivals": ["Blackstone", "Apollo Global Management", "KKR", "Blue Owl Capital"],
+      "note": "Ares compite en el sector de gestión de activos alternativos -particularmente crédito privado- con estos cuatro gestores de gran escala. El auge plurianual del crédito privado (préstamos directos desplazando el financiamiento tradicional de bancos a empresas medianas) es el contexto de fondo ampliamente reconocido para todo este grupo de competidores. No se encontró en esta investigación una comparación confiable de participación de mercado de 2026 entre estos gestores.",
+      "source_name": "Formulario 8-K de Ares Management Corporation, tercer trimestre de 2026 (SEC EDGAR); comentarios de la industria de la Conferencia de Servicios Financieros Globales de Barclays, 2026",
+      "confidence": "media"
+    },
+    {
+      "segment": "Litigio sobre comisiones de BDCs (Business Development Companies)",
+      "rivals": ["Blue Owl Credit Advisors"],
+      "note": "Una demanda similar presentada contra Blue Owl Credit Advisors en abril de 2026, bajo los mismos fundamentos legales que el litigio Siegel/Simons contra Ares Capital Management, sugiere que el escrutinio regulatorio/de accionistas sobre las prácticas de valuación y comisiones de BDCs es un tema de la industria en 2026, no una debilidad exclusiva de Ares.",
+      "source_name": "Octus, cobertura del litigio Siegel/Simons contra Ares Capital Management, con referencia al litigio paralelo contra Blue Owl Credit Advisors",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de AUM total y comisiones relacionadas en el tercer trimestre de 2026",
+        "finding": "El AUM total de Ares creció a aproximadamente 690,600 millones de dólares al cierre del tercer trimestre de 2026, frente a 595,700 millones de dólares un año antes; las utilidades relacionadas con comisiones (FRE) fueron de 524.2 millones de dólares y la utilidad distribuible después de impuestos (Realized Income) fue de 449.6 millones de dólares (1.26 dólares por acción), según el Formulario 8-K presentado ante la SEC.",
+        "figure_note": "AUM de aproximadamente 690,600 millones de dólares (frente a 595,700 millones de dólares un año antes); FRE de 524.2 millones de dólares; Realized Income de 449.6 millones de dólares.",
+        "source_document_date": "2026-10-29",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Desaceleración secuencial en el ritmo de originación de préstamos directos en EE.UU. durante 2026",
+        "finding": "La originación de préstamos directos en EE.UU. cayó de aproximadamente 9,500 millones de dólares en 70 transacciones en el primer trimestre de 2026 a aproximadamente 6,300 millones de dólares en 55 transacciones en el tercer trimestre de 2026, según los propios comunicados de originación trimestral de Ares, una desaceleración secuencial real en el ritmo de despliegue de capital.",
+        "figure_note": "Originación de ~9,500 millones de dólares (primer trimestre de 2026) frente a ~6,300 millones de dólares (tercer trimestre de 2026).",
+        "source_document_date": "2026-10-29",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Blackstone, Apollo, KKR",
+      "evidence": "Estos tres gestores, junto con Ares, forman el grupo comúnmente denominado los gestores de crédito privado de mayor escala a nivel global; comentarios de la industria de 2026 (resúmenes de la Conferencia de Servicios Financieros de Barclays) indican que los gestores más grandes y establecidos continúan ganando participación en la captación primaria de capital frente a gestores más pequeños.",
+      "caveat": "No se encontró en esta investigación una cifra de participación de mercado medida de forma independiente y verificada que compare a Ares directamente contra Blackstone, Apollo o KKR en AUM, captación de fondos o FRE para 2026.",
+      "source_name": "Comentarios de la industria de la Conferencia de Servicios Financieros Globales de Barclays, 2026 (resúmenes secundarios)",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El crédito privado/préstamos directos continúa desplazando el financiamiento bancario tradicional a empresas medianas, con los diferenciales (spreads) y las comisiones iniciales en préstamos directos reportados como más altos que un año antes, y con una estructuración de operaciones y apalancamiento más favorable para los prestamistas, según comentarios de la industria de 2026.",
+      "what_it_means": "Este es un viento de cola para gestores de crédito privado incumbentes como Ares, que se benefician de mejores condiciones económicas por operación en un entorno donde la capacidad de originar y estructurar préstamos a gran escala es cada vez más una ventaja diferenciadora frente a gestores más pequeños que enfrentan un entorno de captación de fondos más difícil.",
+      "effect_on_company": "Ares levantó compromisos de capital brutos superiores a 31,000 millones de dólares solo en el tercer trimestre de 2026, y la gerencia declaró en la llamada de resultados que espera 'otro año récord en captación de fondos'.",
+      "is_prediction": false,
+      "source_name": "Comentarios de la industria de la Conferencia de Servicios Financieros Globales de Barclays, 2026; Formulario 8-K de Ares Management, tercer trimestre de 2026 (SEC EDGAR)",
+      "confidence": "media"
+    },
+    {
+      "change": "Escrutinio regulatorio y de accionistas creciente sobre las prácticas de valuación y comisiones de incentivo en Business Development Companies (BDCs) a nivel de toda la industria, ejemplificado por el litigio Siegel/Simons contra Ares Capital Management y una demanda paralela contra Blue Owl Credit Advisors presentada en abril de 2026 bajo fundamentos similares.",
+      "what_it_means": "Si estos litigios prosperan, podrían forzar cambios estructurales en cómo los BDCs calculan y cobran comisiones de incentivo (por ejemplo, excluyendo ingresos no monetarios PIK de la base de cálculo), afectando a todo el sector de gestores que asesoran BDCs cotizados, no solo a Ares.",
+      "effect_on_company": "Las comisiones de asesoría que Ares Capital Management recibe de ARCC alcanzaron 773 millones de dólares en 2025 (frente a 504 millones de dólares en 2021); el litigio permanece en etapas preliminares sin resolución conocida sobre la moción de desestimación.",
+      "is_prediction": true,
+      "source_name": "Octus, cobertura del litigio Siegel/Simons; Formulario 10-Q de Ares Management, tercer trimestre de 2026 (SEC EDGAR)",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "La resolución del litigio consolidado Siegel/Simons contra Ares Capital Management y su posible efecto en la estructura de comisiones de ARCC y, por extensión, en el sector de BDCs en general.",
+    "Si el ritmo de desaceleración en la originación de préstamos directos en EE.UU. observado durante 2026 continúa o se revierte en trimestres futuros.",
+    "Verificar directamente contra fuentes primarias (Formulario 10-Q, agencias calificadoras) la cifra exacta de ingresos del tercer trimestre de 2026 y cualquier acción de calificación crediticia sobre Ares, dado que no se encontró ninguna acción de Moody's/S&P/Fitch en esta investigación."
+  ]
+}

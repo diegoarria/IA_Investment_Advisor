@@ -1,0 +1,71 @@
+{
+  "ticker": "GL",
+  "competitors": [
+    {
+      "segment": "Seguro de vida distribuido por agentes cautivos/estructura tipo multinivel",
+      "rivals": ["Primerica"],
+      "note": "Primerica es el competidor estructural más cercano a Globe Life: ambas compañías distribuyen seguro de vida a hogares de ingreso medio-bajo a través de fuerzas de venta cautivas con estructura de reclutamiento y compensación tipo multinivel, en lugar de agentes independientes o corredores tradicionales. Primerica opera con un modelo de marca única, mientras Globe Life diferencia su distribución por múltiples marcas (American Income Life para hogares sindicalizados, Liberty National para ventas directas generales, Family Heritage para seguro suplementario en el lugar de trabajo, y Direct-to-Consumer/Globe Life para respuesta a publicidad).",
+      "source_name": "Research dossier Lote 6 Financieras (análisis comparativo de modelos de distribución, diciembre de 2026)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Seguro de salud suplementaria y Medicare Supplement",
+      "rivals": ["Otras aseguradoras de Medicare Supplement y salud suplementaria"],
+      "note": "Globe Life compite en Medicare Supplement (vía United American) y en salud grupal más reciente (vía Evry Health) contra un conjunto más amplio y menos identificado específicamente de aseguradoras de salud suplementaria; esta investigación no identificó competidores directos nombrados con evidencia específica en este segmento.",
+      "source_name": "No disponible — no se identificaron competidores específicos con evidencia verificada en esta investigación",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de primas totales pese a recortes de guía de utilidad",
+        "finding": "Globe Life reportó un crecimiento de primas totales de 7% interanual en el tercer trimestre de 2026, pese a dos recortes de guía de utilidad operativa por acción para el año completo durante 2026, atribuidos explícitamente por la compañía a problemas específicos en la división de salud (Evry Health y Medicare Supplement) y no a un deterioro del negocio principal de seguro de vida.",
+        "figure_note": "Primas totales +7% interanual en el tercer trimestre de 2026; guía de utilidad operativa por acción para el año completo recortada de 15.40-15.90 dólares (primer trimestre) a 15.35-15.65 dólares (tras el tercer trimestre).",
+        "source_document_date": "2026-10-21",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Primerica",
+      "evidence": "Primerica es considerado el competidor estructural más directo de Globe Life dado su modelo compartido de distribución cautiva tipo multinivel orientada a hogares de ingreso medio-bajo; esta investigación no encontró una comparación cuantitativa directa de participación de mercado, crecimiento de primas o rentabilidad entre ambas compañías para 2026.",
+      "caveat": "No se verificó en esta investigación una cifra de participación de mercado específica para Globe Life o Primerica en el segmento de seguro de vida medio-bajo distribuido por agentes cautivos.",
+      "source_name": "No disponible — comparación cualitativa basada en modelos de negocio, no en cifras de participación de mercado verificadas",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Resolución de las investigaciones regulatorias de 2024-2025 originadas en alegaciones de un vendedor en corto (Fuzzy Panda) contra American Income Life: tanto la SEC como el Departamento de Justicia de EE.UU. cerraron sus investigaciones a nivel de la compañía sin acción de ejecución (julio de 2025), aunque el litigio derivado de accionistas sigue activo en corte federal de Texas sin resolución reportada a diciembre de 2026.",
+      "what_it_means": "El cierre de las investigaciones regulatorias reduce la incertidumbre regulatoria más severa que pesaba sobre Globe Life desde 2024, aunque el litigio civil de accionistas representa un riesgo financiero y reputacional que permanece sin resolver.",
+      "effect_on_company": "Analistas (KBW, según el dossier de investigación) elevaron su precio objetivo para Globe Life citando el cierre de la investigación del DOJ como un evento positivo; sin embargo, la demanda derivada de accionistas sigue activa y sin acuerdo reportado.",
+      "is_prediction": false,
+      "source_name": "SEC Form 8-K (cierre de investigación del DOJ, 28 de julio de 2025); cobertura de Barchart, TipRanks y KBW sobre el cierre de las investigaciones",
+      "confidence": "alta"
+    },
+    {
+      "change": "Dos recortes consecutivos de la guía de utilidad operativa por acción para el año completo 2026, atribuidos por la compañía a la división de salud (pérdida de suscripción en Evry Health y exceso de reclamos de Medicare Supplement vinculado a una demora de procesamiento de CMS), no al negocio principal de seguro de vida.",
+      "what_it_means": "El negocio de salud suplementaria de Globe Life -más joven y en expansión, particularmente Evry Health- introduce una fuente nueva de volatilidad de reservas y reclamos que no estaba presente de forma tan marcada en el negocio tradicional de seguro de vida de la compañía.",
+      "effect_on_company": "Guía de utilidad operativa por acción para el año completo 2026 recortada de 15.40-15.90 dólares a 15.35-15.65 dólares entre el primer y el tercer trimestre de 2026.",
+      "is_prediction": false,
+      "source_name": "Globe Life Inc. - comunicados de resultados del primer y tercer trimestre de 2026 (SEC 8-K); Insurance Business Magazine, cobertura del recorte de guía por pérdidas de Evry Health",
+      "confidence": "alta"
+    },
+    {
+      "change": "Transición de liderazgo anunciada el 16 de diciembre de 2026: consolidación de la estructura de co-CEO vigente desde enero de 2023 en un solo CEO (J. Matthew Darden), tras el retiro anunciado de Frank Svoboda efectivo en abril de 2027.",
+      "what_it_means": "La compañía optó por una transición interna gradual y planificada en lugar de una búsqueda externa de sucesor, lo que sugiere continuidad estratégica, aunque introduce el riesgo típico de cualquier transición de liderazgo en un periodo donde la compañía enfrenta litigio de accionistas sin resolver y problemas de reservas en su división de salud.",
+      "effect_on_company": "Svoboda permanece como co-CEO hasta abril de 2027; Darden asumirá el cargo en solitario en esa fecha.",
+      "is_prediction": true,
+      "source_name": "Globe Life Inc., comunicado de prensa 'Globe Life Inc. Announces CEO Transition and Retirement of Frank M. Svoboda' (16 de diciembre de 2026)",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "El estado del litigio derivado de accionistas en curso en la corte federal de Texas y si se alcanza un acuerdo, desestimación o continuación del proceso.",
+    "La evolución trimestral de la pérdida de suscripción de Evry Health y de los reclamos de Medicare Supplement vinculados a la demora de procesamiento de CMS.",
+    "La transición efectiva de liderazgo a CEO único (Darden) en la asamblea anual de accionistas de abril de 2027."
+  ]
+}

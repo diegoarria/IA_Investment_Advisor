@@ -1,0 +1,47 @@
+{
+  "ticker": "SYF",
+  "ceo": {
+    "name": "Brian Doubles",
+    "role_explanation": "Es el presidente y director ejecutivo (President and CEO) de Synchrony Financial desde abril de 2021, tras servir previamente como presidente de la compañía durante aproximadamente dos años y, antes de eso, como vicepresidente ejecutivo y director financiero (EVP y CFO) durante aproximadamente 10 años, un recorrido interno largo dentro de la compañía en lugar de una contratación externa. No se encontró evidencia de ningún cambio de CEO en 2026; Doubles seguía siendo CEO al menos hasta diciembre de 2026, cuando co-presentó en la conferencia de servicios financieros de Goldman Sachs del 8 de diciembre de 2026.",
+    "since": "2021-04-01",
+    "source_name": "Synchrony Financial - Declaración de poder (proxy statement) 2026",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (año calendario, datos a través del tercer trimestre)",
+    "source_name": "Synchrony Financial - Comunicados de resultados del primer y tercer trimestre de 2026",
+    "note": "Synchrony aprobó una nueva autorización de recompra de acciones de 6,500 millones de dólares sin fecha de expiración, anunciada junto con los resultados del primer trimestre de 2026 (21 de abril de 2026). El dividendo trimestral se mantuvo en 0.30 dólares por acción durante el primer trimestre de 2026, con un incremento planeado a 0.34 dólares por acción a partir del tercer trimestre de 2026. No se verificó en esta investigación el monto exacto de recompras ejecutadas durante el año completo 2026, más allá de la existencia de la nueva autorización.",
+    "capex": "no verificado en esta investigación",
+    "long_term_debt": "no verificado en esta investigación",
+    "dividends_paid": "dividendo trimestral de 0.30 dólares por acción en el primer trimestre de 2026, con incremento planeado a 0.34 dólares por acción a partir del tercer trimestre de 2026",
+    "buybacks": "nueva autorización de recompra de acciones de 6,500 millones de dólares sin fecha de expiración, anunciada el 21 de abril de 2026"
+  },
+  "decisions": [
+    {
+      "decision": "Expansión de la relación con Lowe's mediante el lanzamiento de la tarjeta 'MyLowe's Pro Rewards' American Express, anunciada el 30 de abril de 2026, utilizable más allá de las tiendas Lowe's, dentro de una relación de 45 años con el minorista.",
+      "outcome": "La expansión busca aumentar el uso de la tarjeta fuera del ecosistema de compras de Lowe's, lo que podría aumentar el volumen de gasto financiado por Synchrony; no se verificó en esta investigación el efecto medible en el volumen de compras o en la cartera de préstamos derivado específicamente de este lanzamiento.",
+      "uncertainty": "No se verificó un resultado financiero cuantificado específico de esta expansión de producto en los reportes de resultados subsecuentes de 2026.",
+      "source_name": "Synchrony Financial - comunicado de prensa, 30 de abril de 2026"
+    },
+    {
+      "decision": "Cambios de liderazgo en las funciones de plataforma Digital y de Tecnología y Operaciones, anunciados el 29 de junio de 2026, con los nuevos líderes reportando directamente al CEO Brian Doubles.",
+      "outcome": "Representa una reorganización por debajo del nivel de C-suite en funciones tecnológicas/digitales; no se identificaron los nombres específicos de los nuevos líderes en esta investigación.",
+      "uncertainty": "Los nombres de los líderes designados en este cambio de junio de 2026 no fueron capturados en esta investigación; se recomienda confirmar directamente contra el comunicado de prensa original del 29 de junio de 2026 antes de nombrarlos en contenido editorial.",
+      "source_name": "Synchrony Financial - comunicado de prensa, 29 de junio de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se verificó en esta investigación la Tabla Resumen de Compensación del Form DEF 14A más reciente de Synchrony Financial de forma directa. El CFO Brian Wenzel fue confirmado activo en su rol al menos hasta el 8 de diciembre de 2026, cuando co-presentó junto a Doubles en la conferencia de servicios financieros de Goldman Sachs.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Synchrony Financial en SEC EDGAR",
+    "source_name": "Synchrony Financial - participación en la conferencia de servicios financieros de Goldman Sachs, 8 de diciembre de 2026",
+    "source_document_date": "2026-12-08",
+    "source_accessed_at": "2026-12-27"
+  },
+  "watch": [
+    "Confirmar directamente contra el Form DEF 14A más reciente la compensación exacta de Brian Doubles como CEO y su estructura.",
+    "El desempeño temprano de la relación OnePay/Walmart relanzada desde 2025, dado que Synchrony debe reconstruir esa base de clientes desde cero tras la pérdida del programa original frente a Capital One en 2018.",
+    "Si el monto exacto de recompras ejecutadas bajo la nueva autorización de 6,500 millones de dólares (aprobada el 21 de abril de 2026) se confirma en reportes trimestrales futuros.",
+    "Los nombres de los nuevos líderes de las funciones Digital y de Tecnología y Operaciones anunciados el 29 de junio de 2026, no capturados en esta investigación."
+  ]
+}

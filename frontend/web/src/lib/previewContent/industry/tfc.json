@@ -1,0 +1,86 @@
+{
+  "ticker": "TFC",
+  "competitors": [
+    {
+      "segment": "Banca regional/super-regional en el sureste y Atlántico medio de EE.UU.",
+      "rivals": [
+        "PNC Financial Services Group",
+        "Fifth Third Bancorp",
+        "Huntington Bancshares",
+        "Regions Financial",
+        "U.S. Bancorp"
+      ],
+      "note": "El sector bancario regional de EE.UU. ha estado bajo presión de escala y consolidación desde la crisis bancaria regional de marzo de 2023. Según S&P Global Market Intelligence (abril de 2026), Truist y PNC son identificados específicamente como bancos que todavía no han recuperado la participación de depósitos pro forma tras grandes operaciones de fusión, mientras Fifth Third ya superó su objetivo de participación de depósitos post-fusión. Cobertura de prensa financiera nombra explícitamente a PNC, Fifth Third y Huntington como rivales directos en el contexto de la expansión de sucursales 'mass affluent' de Truist en 2026.",
+      "source_name": "S&P Global Market Intelligence, 'Retaining deposit market share is challenging in big bank deals' (abril de 2026); Yahoo Finance, 'Truist aims to build 100 new branches in a mass-affluent grab'",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de depósitos y contracción de préstamos en el tercer trimestre de 2026",
+        "finding": "Truist reportó depósitos de fin de periodo de 413,230 millones de dólares en el tercer trimestre de 2026, frente a 394,910 millones de dólares un año antes, mientras los préstamos/arrendamientos de fin de periodo cayeron a 323,930 millones de dólares (una baja de 5,900 millones en el trimestre, de los cuales 5,500 millones corresponden a la venta de Regional Acceptance Corporation). El margen de interés neto fue de 3.00%, en línea con el trimestre anterior.",
+        "figure_note": "Depósitos de 413,230 millones de dólares (+4.6% interanual); préstamos de 323,930 millones de dólares (-5,900 millones en el trimestre); margen de interés neto de 3.00%.",
+        "source_document_date": "2026-10-16",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Crecimiento de comisiones de banca de inversión y mercados de capital frente a un crecimiento de préstamos descrito como débil",
+        "finding": "Cobertura de mercado de enero de 2026 describió explícitamente las perspectivas de Truist para 2026 como un 'acto de equilibrismo' entre un repunte de comisiones de dealmaking/banca de inversión y un crecimiento de préstamos 'tibio', consistente con la contracción de préstamos observada en los resultados del tercer trimestre de 2026 (parcialmente explicada por desinversiones, pero también reflejando debilidad orgánica según esa misma cobertura).",
+        "figure_note": "No se identificó una cifra numérica única y verificada del crecimiento de comisiones de banca de inversión para todo 2026 en esta investigación.",
+        "source_document_date": "2026-01-23",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "PNC Financial Services Group",
+      "evidence": "PNC es identificado junto con Truist por S&P Global Market Intelligence (abril de 2026) como uno de los bancos que todavía no ha recuperado la participación de depósitos pro forma tras una gran operación de fusión -en el caso de PNC, tras su adquisición de BBVA USA-, lo que sitúa a ambos bancos en una posición similar de 'integración incompleta' frente a pares como Fifth Third.",
+      "caveat": "No se verificó en esta investigación una comparación directa y cuantificada de la participación de mercado actual de PNC frente a Truist en mercados específicos superpuestos.",
+      "source_name": "S&P Global Market Intelligence, 'Retaining deposit market share is challenging in big bank deals' (abril de 2026)",
+      "confidence": "media"
+    },
+    {
+      "rival": "Fifth Third Bancorp",
+      "evidence": "A diferencia de Truist y PNC, Fifth Third ya superó su objetivo de participación de depósitos post-fusión según el mismo análisis de S&P Global, posicionándolo como un ejemplo de integración de fusión más exitosa dentro del mismo grupo de pares bancarios regionales de escala comparable.",
+      "caveat": "La comparación de Fifth Third frente a Truist en el análisis de S&P Global se refiere específicamente a la métrica de recuperación de participación de depósitos post-fusión, no a una comparación integral de desempeño financiero entre ambos bancos.",
+      "source_name": "S&P Global Market Intelligence, 'Retaining deposit market share is challenging in big bank deals' (abril de 2026)",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Divestitura completa de la participación de Truist en Truist Insurance Holdings (venta del 80% restante acordada en febrero de 2024 y completada, tras una venta previa del 20% en 2023), valorando el negocio en 15,500 millones de dólares en la operación original.",
+      "what_it_means": "Truist se desprendió completamente de un negocio de correduría de seguros que antes era parte de su oferta diversificada, liberando capital (aproximadamente 10,500 millones de dólares de proceeds después de impuestos y un beneficio de capital de aproximadamente 9,500 millones de dólares, +230 puntos base de CET1 según el comunicado original) para redirigirlo hacia el negocio bancario core y la reestructuración de portafolio ejecutada en 2026.",
+      "effect_on_company": "Truist ya no debe describirse como teniendo un segmento de correduría de seguros; cualquier contenido editorial previo que mencione Truist Insurance Holdings como una línea de negocio actual está desactualizado.",
+      "is_prediction": false,
+      "source_name": "Yahoo Finance / American Banker, 'Truist selling last chunk of insurance business. Now what?'",
+      "confidence": "alta"
+    },
+    {
+      "change": "Reestructuración activa de portafolio en 2026: salida del financiamiento de autos near-prime (venta de Regional Acceptance Corporation), venta pendiente de LightStream (préstamos de consumo no garantizados) a Carlyle Group, y un reposicionamiento de 8,600 millones de dólares en valores disponibles para la venta.",
+      "what_it_means": "Truist está concentrando su balance en negocios bancarios core (banca de consumo, banca comercial/corporativa) y saliendo de líneas de negocio de consumo no esenciales y de menor relación cruzada con el cliente, una estrategia de enfoque similar a la seguida por otros bancos regionales tras la fusión.",
+      "effect_on_company": "Estas decisiones generaron pérdidas contables significativas en el tercer trimestre de 2026, creando una brecha notable entre resultados GAAP y ajustados, aunque la gerencia las presenta como una limpieza estratégica orientada a mejorar el ingreso neto por intereses futuro.",
+      "is_prediction": false,
+      "source_name": "Zacks, 'Truist Financial's Portfolio Overhaul: Can It Boost Profitability?'; Banking Dive, 'Truist to exit near-prime auto lending, sell $5B loans'",
+      "confidence": "alta"
+    },
+    {
+      "change": "Sucesión de CEO: Michael P. Lyons (ex PNC, ex Fiserv) asumió como presidente y CEO de Truist el 1 de septiembre de 2026, sucediendo a Bill Rogers, quien pasó a presidente ejecutivo de la junta.",
+      "what_it_means": "La llegada de un CEO externo con experiencia en dos de los principales competidores/proveedores de infraestructura bancaria del sector (PNC y Fiserv) podría señalar un cambio de enfoque estratégico en la gestión de Truist, aunque la junta directiva enmarcó el movimiento como un proceso de sucesión planificado, no como una respuesta a una crisis.",
+      "effect_on_company": "Un analista de UBS interpretó el nombramiento como una señal de que una adquisición de Truist en el corto plazo era poco probable; no se verificó en esta investigación un cambio de estrategia explícito atribuible a Lyons más allá de los primeros meses de su gestión.",
+      "is_prediction": true,
+      "source_name": "Banking Dive, cobertura de la transición de CEO de Truist: https://www.bankingdive.com/news/truist-ceo-lyons-rogers-fiserv/822878/",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si Truist logra revertir la tendencia de pérdida de participación de depósitos en sus mercados metropolitanos (178 de 195 áreas, 2019-2025 per S&P Global) bajo la nueva gestión de Michael Lyons.",
+    "El cierre confirmado de la venta de LightStream a Carlyle Group, esperado para el cuarto trimestre de 2026.",
+    "El estado de cualquier litigio adicional heredado de la era pre-fusión BB&T/SunTrust que pueda surgir, dado que el acuerdo de aproximadamente 240 millones de dólares en la demanda Bickerstaff v. SunTrust Bank ya recibió aprobación judicial final (26 de mayo de 2026) y los pagos a los consumidores afectados comenzaron en noviembre de 2026.",
+    "Cualquier cambio de estrategia explícito bajo la gestión de Michael Lyons que difiera del enfoque previo de Bill Rogers, particularmente en la asignación de capital entre banca comercial/corporativa y banca de consumo/patrimonial."
+  ]
+}

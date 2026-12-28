@@ -1,0 +1,78 @@
+{
+  "ticker": "UBS",
+  "competitors": [
+    {
+      "segment": "Gestión patrimonial global (Wealth Management)",
+      "rivals": ["Morgan Stanley Wealth Management", "Julius Baer", "Credit Agricole"],
+      "note": "UBS es, por activos invertidos, el gestor de patrimonio global más grande tras la absorción de Credit Suisse en 2023, muy por delante de Morgan Stanley Wealth Management (el mayor competidor estadounidense) y de Julius Baer (competidor suizo puro, de menor tamaño y menor exposición sistémica). La consolidación de la gestión patrimonial global se ha acelerado tras esta operación.",
+      "source_name": "UBS Group AG, comunicado de resultados del tercer trimestre de 2026",
+      "confidence": "media"
+    },
+    {
+      "segment": "Banca de inversión (Investment Bank)",
+      "rivals": ["Bancos de inversión globales de gran escala (no especificados individualmente en esta investigación)"],
+      "note": "No se encontró evidencia específica en esta investigación de un foso o posición de liderazgo diferenciada de UBS en banca de inversión; el banco de inversión de UBS es de menor escala que el antiguo banco de inversión de Credit Suisse antes de la adquisición, y la propuesta de mayores requisitos de capital suizos se señala específicamente como un factor que podría perjudicar más al negocio de banca de inversión de UBS en Estados Unidos que a otras líneas de negocio.",
+      "source_name": "S&P Global Market Intelligence, 'UBS US investment banking business to suffer most from tougher Swiss rules' (octubre de 2026)",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Resultados del tercer trimestre de 2026",
+        "finding": "UBS reportó una utilidad antes de impuestos reportada de 3,587 millones de dólares (+27% interanual) y una utilidad antes de impuestos subyacente de 4,077 millones de dólares (+14% interanual), sobre ingresos subyacentes de 13,387 millones de dólares (+10% interanual), superando el consenso de analistas. La utilidad neta del trimestre fue de 2,690 millones de dólares, y los activos invertidos del grupo alcanzaron 7.3 billones de dólares.",
+        "figure_note": "Utilidad subyacente antes de impuestos de 4,077 millones de dólares (+14%); ingresos subyacentes de 13,387 millones de dólares (+10%); activos invertidos de 7.3 billones de dólares.",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-27",
+        "confidence": "media"
+      },
+      {
+        "label": "Entradas netas de nuevos activos en Global Wealth Management",
+        "finding": "GWM reportó entradas netas de nuevos activos de 55,100 millones de dólares en el tercer trimestre de 2026 (crecimiento anualizado de 4.5%), positivas en todas las regiones, lideradas por Asia-Pacífico y América. Las entradas netas acumuladas del año completo 2026 se estiman en aproximadamente 128,000 millones de dólares según una fuente secundaria/agregadora, con confianza media.",
+        "figure_note": "55,100 millones de dólares de entradas netas de nuevos activos en el trimestre; ~128,000 millones de dólares acumulados en el año (confianza media, fuente secundaria).",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-27",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Morgan Stanley Wealth Management",
+      "evidence": "Morgan Stanley es el competidor más directo de UBS en escala de gestión patrimonial en Estados Unidos, pero no alcanza la escala global de UBS tras la absorción de Credit Suisse (7.3 billones de dólares en activos invertidos a nivel de grupo UBS).",
+      "caveat": "No se verificó en esta investigación una cifra exacta y comparable de activos invertidos o bajo gestión de Morgan Stanley Wealth Management para contrastarla directamente con la cifra de UBS.",
+      "source_name": null,
+      "confidence": "baja"
+    },
+    {
+      "rival": "Julius Baer",
+      "evidence": "Julius Baer es un competidor suizo puro de gestión patrimonial, considerablemente más pequeño que UBS y con mucha menor exposición sistémica -y por tanto menor presión regulatoria de capital- que UBS tras la absorción de Credit Suisse.",
+      "caveat": "No se verificó en esta investigación una cifra exacta de activos invertidos de Julius Baer para esta comparación.",
+      "source_name": null,
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La regulación bancaria suiza está en un ciclo histórico de endurecimiento directamente motivado por el tamaño de UBS tras la absorción de Credit Suisse; el Consejo de Estados suizo avanzó una propuesta de mayores requisitos de capital CET1 en septiembre de 2026.",
+      "what_it_means": "El sector de banca suiza enfrenta ahora un marco regulatorio diseñado específicamente en respuesta a la creación de un banco sistémicamente mucho más grande en relación con el tamaño de la economía suiza, un fenómeno sin precedente reciente en el país.",
+      "effect_on_company": "UBS podría necesitar hasta aproximadamente 16,000 millones de dólares adicionales de capital CET1 bajo la propuesta vigente, con un costo anual estimado de 2,500 millones de dólares bajo una versión de compromiso; per Barchart, la reforma no se espera que sea ley antes de 2028.",
+      "is_prediction": true,
+      "source_name": "S&P Global Market Intelligence, Swissinfo, Barchart (cobertura de octubre de 2026)",
+      "confidence": "media"
+    },
+    {
+      "change": "La gestión patrimonial global continúa consolidándose, con UBS posicionado como el claro número 1 global por activos invertidos tras la absorción de Credit Suisse, muy por delante de Morgan Stanley Wealth Management y Julius Baer.",
+      "what_it_means": "La escala sigue siendo un diferenciador competitivo creciente en gestión patrimonial, especialmente para la captación de flujos de clientes de muy alto patrimonio (UHNW) en mercados de alto crecimiento como Asia-Pacífico.",
+      "effect_on_company": "UBS reportó entradas netas de nuevos activos positivas en todas las regiones en el tercer trimestre de 2026, lideradas por Asia-Pacífico y América, lo que sugiere un impulso real de captación de clientes y no solo una revalorización de activos existentes.",
+      "is_prediction": false,
+      "source_name": "UBS Group AG, comunicado de resultados del tercer trimestre de 2026",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El avance del proceso legislativo suizo sobre requisitos de capital para UBS y cualquier compromiso final entre el banco, el Consejo Federal y el Banco Nacional Suizo.",
+    "El anuncio formal de un sucesor de CEO por parte de la junta de UBS, dado que el proceso de sucesión está activo desde enero de 2026 sin resolución confirmada.",
+    "La publicación de resultados del cuarto trimestre y año completo 2026 de UBS, que debería aclarar la cifra definitiva de ahorro de costos de la integración de Credit Suisse."
+  ]
+}

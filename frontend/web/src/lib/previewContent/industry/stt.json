@@ -1,0 +1,78 @@
+{
+  "ticker": "STT",
+  "competitors": [
+    {
+      "segment": "Banca de custodia global",
+      "rivals": ["BNY Mellon", "Northern Trust"],
+      "note": "BNY Mellon, State Street y Northern Trust son conocidos tradicionalmente como los 'Big 3' bancos custodios globales en Estados Unidos. BNY Mellon es generalmente considerado el mayor de los tres por activos bajo custodia; Northern Trust es el más pequeño. State Street reportó activos bajo custodia y administración (AUC/A) récord de 59.2 billones de dólares al tercer trimestre de 2026.",
+      "source_name": "State Street Corporation, comunicado de resultados del tercer trimestre de 2026 (SEC Form 8-K): https://www.sec.gov/Archives/edgar/data/0000093751/000009375126000592/exhibit992-3q26earningsrel.htm",
+      "confidence": "media"
+    },
+    {
+      "segment": "Gestión pasiva de activos / ETFs en Estados Unidos",
+      "rivals": ["BlackRock (iShares)", "Vanguard"],
+      "note": "Por activos bajo gestión totales en ETFs estadounidenses, BlackRock/iShares y Vanguard son considerablemente mayores que la familia SPDR de State Street: al cierre de julio de 2026, iShares administraba aproximadamente 4.53 billones de dólares (28.8% de participación) y Vanguard aproximadamente 4.51 billones de dólares (28.7%), frente a aproximadamente 2.08 billones de dólares (13.2%) de SPDR, según datos de ETFGI. Los tres emisores en conjunto representan aproximadamente 70.6% de todos los activos de ETFs estadounidenses.",
+      "source_name": "ETFGI, datos de participación de mercado de ETFs en Estados Unidos a julio de 2026, citados en WTOP y Markets Media: https://wtop.com/news/2026/08/5-biggest-etf-brands-and-their-issuers/ ; https://www.marketsmedia.com/vanguard-nears-blackrock-for-top-spot-in-u-s-etf-assets/",
+      "confidence": "alta"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento récord de activos bajo custodia y bajo gestión en el tercer trimestre de 2026",
+        "finding": "State Street reportó activos bajo custodia y administración (AUC/A) récord de 59.2 billones de dólares (+~14.5% interanual) y activos bajo gestión (AUM) récord de 6.3 billones de dólares (+~16% interanual) al tercer trimestre de 2026, incluyendo aproximadamente 172,000 millones de dólares de activos SPDR donde State Street actúa únicamente como agente de comercialización. Sin embargo, los flujos netos de entrada se desaceleraron marcadamente a 7,000 millones de dólares en el trimestre, frente a 114,000 millones de dólares en el trimestre anterior.",
+        "figure_note": "AUC/A de 59.2 billones de dólares (+~14.5%); AUM de 6.3 billones de dólares (+~16%); flujos netos de entrada de 7,000 millones de dólares frente a 114,000 millones de dólares en el trimestre previo.",
+        "source_document_date": "2026-10-14",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Posición competitiva de la familia SPDR en activos de ETFs estadounidenses",
+        "finding": "A pesar del liderazgo de liquidez de SPY como el ETF más negociado del mundo, la familia SPDR de State Street ocupa el tercer lugar entre emisores de ETFs estadounidenses por activos totales bajo gestión, muy por debajo de BlackRock/iShares y Vanguard, que son prácticamente equivalentes entre sí en participación de mercado (28.8% y 28.7% respectivamente al cierre de julio de 2026, según datos de ETFGI).",
+        "figure_note": "SPDR: aproximadamente 2.08 billones de dólares (13.2% de participación); iShares: aproximadamente 4.53 billones de dólares (28.8%); Vanguard: aproximadamente 4.51 billones de dólares (28.7%), a julio de 2026.",
+        "source_document_date": "2026-08-01",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "BNY Mellon",
+      "evidence": "BNY Mellon es generalmente considerado el mayor de los 'Big 3' bancos custodios globales (junto a State Street y Northern Trust) por activos bajo custodia. Analistas citados en cobertura de mercado han señalado que una eventual combinación entre BNY Mellon y otro banco custodio 'solidificaría' el dominio de BNY Mellon en el sector, lo que implícitamente reconoce que State Street opera en una posición de escala menor frente a BNY Mellon específicamente.",
+      "caveat": "Esta investigación no verificó una cifra exacta y actualizada de activos bajo custodia de BNY Mellon para comparar directamente contra los 59.2 billones de dólares de AUC/A de State Street al tercer trimestre de 2026.",
+      "source_name": "Cobertura de analistas (Morningstar) sobre la dinámica competitiva entre los 'Big 3' bancos custodios, citada en investigación relacionada sobre Northern Trust",
+      "confidence": "media"
+    },
+    {
+      "rival": "BlackRock (iShares) y Vanguard",
+      "evidence": "En gestión pasiva de activos/ETFs, BlackRock/iShares y Vanguard son considerablemente mayores que SPDR: aproximadamente 4.53 billones de dólares (28.8% de participación) y 4.51 billones de dólares (28.7%) respectivamente al cierre de julio de 2026, frente a aproximadamente 2.08 billones de dólares (13.2%) de SPDR, según datos de ETFGI.",
+      "caveat": "SPY individualmente mantiene una posición de liderazgo de liquidez y negociación dentro de su categoría específica de exposición al S&P 500, independientemente de la posición relativa de la familia SPDR en el total de activos de ETFs; esta investigación no cuantificó el efecto de esta brecha de escala en los ingresos por comisión de SSGA de forma aislada.",
+      "source_name": "ETFGI, datos de participación de mercado de ETFs en Estados Unidos a julio de 2026: https://wtop.com/news/2026/08/5-biggest-etf-brands-and-their-issuers/",
+      "confidence": "alta"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Consolidación continua y presión de escala en la banca de custodia global, en la que los proveedores más grandes (BNY Mellon, State Street, Northern Trust) compiten por mandatos institucionales de custodia y administración de fondos en un entorno de compresión estructural de comisiones.",
+      "what_it_means": "Los bancos custodios con mayor escala pueden amortizar mejor los costos fijos de su infraestructura de liquidación y reporte, lo que presiona a los competidores de menor escala (como Northern Trust) y crea incentivos potenciales para consolidación dentro del sector.",
+      "effect_on_company": "State Street continúa creciendo sus activos bajo custodia y administración a niveles récord (59.2 billones de dólares al tercer trimestre de 2026), pero la tasa de crecimiento de ingresos por comisión (11%) va por detrás del crecimiento de activos (~14.5%), consistente con la presión de comisiones descrita.",
+      "is_prediction": false,
+      "source_name": "State Street Corporation, comunicado de resultados del tercer trimestre de 2026 (SEC Form 8-K): https://www.sec.gov/Archives/edgar/data/0000093751/000009375126000592/exhibit992-3q26earningsrel.htm",
+      "confidence": "alta"
+    },
+    {
+      "change": "Especulación recurrente de consolidación entre grandes gestoras de activos pasivos, incluyendo conversaciones reportadas en 2021 entre State Street (SSGA) e Invesco sobre una posible combinación de sus negocios de gestión de activos.",
+      "what_it_means": "Si estas conversaciones se reactivaran y concretaran, crearían un actor de escala mucho mayor en gestión pasiva de activos, lo que podría alterar significativamente la dinámica competitiva frente a BlackRock y Vanguard; sin embargo, esta investigación no encontró ninguna actualización de estas conversaciones específicamente para 2025 o 2026.",
+      "effect_on_company": "No se ha identificado ningún efecto confirmado sobre State Street en 2026 relacionado con estas conversaciones; deben tratarse como un asunto no resuelto y no verificado para el periodo actual.",
+      "is_prediction": true,
+      "source_name": "Reuters, vía Yahoo Finance Canadá, 'Invesco in talks to merge with State Street asset management arm' (septiembre de 2021): https://ca.finance.yahoo.com/news/1-invesco-talks-merge-state-223231743.html",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "El estatus actual de las conversaciones de fusión State Street-Invesco, reportadas originalmente en 2021 sin actualización confirmada desde entonces.",
+    "La evolución de la participación de mercado de SPDR en ETFs estadounidenses frente a BlackRock/iShares y Vanguard en reportes de ETFGI futuros.",
+    "Si la desaceleración de flujos netos de entrada observada en el tercer trimestre de 2026 se revierte o se profundiza en trimestres futuros."
+  ]
+}

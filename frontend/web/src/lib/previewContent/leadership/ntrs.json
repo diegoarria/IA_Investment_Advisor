@@ -1,0 +1,47 @@
+{
+  "ticker": "NTRS",
+  "ceo": {
+    "name": "Michael O'Grady",
+    "role_explanation": "Es el presidente y director ejecutivo (Chairman and CEO) de Northern Trust Corporation. Se confirmó en su rol a través de un comunicado de prensa del 29 de septiembre de 2026 sobre la transición de su director financiero, en el que se le cita en su capacidad de Chairman y CEO. Esta investigación no encontró evidencia de ningún cambio o sucesión en el puesto de CEO durante 2026.",
+    "since": null,
+    "source_name": "Northern Trust, comunicado de prensa sobre la transición del director financiero (29 de septiembre de 2026): https://www.northerntrust.com/united-states/pr/2026/northern-trust-announces-chief-financial-officer-transition",
+    "confidence": "media"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (año calendario, datos disponibles hasta el tercer trimestre)",
+    "source_name": "Northern Trust, comunicado de resultados del tercer trimestre de 2026 (Q3 2026 earnings release)",
+    "note": "Northern Trust reportó utilidad neta de 642.9 millones de dólares en el tercer trimestre de 2026, un incremento de 40% interanual frente a 457.6 millones de dólares en el tercer trimestre de 2025; sin embargo, esta cifra de crecimiento está inflada por una ganancia única combinada antes de impuestos de 48.7 millones de dólares (36.8 millones de dólares después de impuestos), compuesta por 34.0 millones de dólares antes de impuestos (25.7 millones después de impuestos) de la venta del negocio de servicios de tutela (guardianship services) más una ganancia separada de 14.7 millones de dólares antes de impuestos por un intercambio de acciones de Visa, por lo que el crecimiento de utilidad orgánica subyacente es más moderado que el 40% titular. La junta directiva aprobó un incremento de 10% en el dividendo trimestral (a 0.88 dólares por acción desde 0.80 dólares) en su reunión del 21 de julio de 2026, efectivo con el pago del 1 de octubre de 2026. En octubre de 2026 se aprobó una nueva autorización de recompra de acciones de 3,500 millones de dólares, que entrará en vigor una vez se agote la autorización previa de 2,500 millones de dólares aprobada en julio de 2025. El ratio de capital CET1 (estandarizado) se mantuvo en 12.4% en el tercer trimestre de 2026, sin cambio interanual.",
+    "capex": null,
+    "long_term_debt": null,
+    "dividends_paid": "Dividendo trimestral incrementado 10% a 0.88 dólares por acción desde 0.80 dólares, aprobado el 21 de julio de 2026, efectivo con el pago del 1 de octubre de 2026",
+    "buybacks": "Nueva autorización de recompra de acciones de 3,500 millones de dólares aprobada en octubre de 2026, que entrará en vigor una vez se agote la autorización previa de 2,500 millones de dólares de julio de 2025"
+  },
+  "decisions": [
+    {
+      "decision": "Venta del negocio de servicios de tutela (guardianship services) de Northern Trust, cerrada o reconocida en el tercer trimestre de 2026.",
+      "outcome": "La venta generó una ganancia única antes de impuestos de 34.0 millones de dólares (25.7 millones de dólares después de impuestos); combinada con una ganancia separada de 14.7 millones de dólares antes de impuestos por un intercambio de acciones de Visa, el efecto total de 48.7 millones de dólares antes de impuestos (36.8 millones después de impuestos) infló la cifra titular de crecimiento de utilidad neta de 40% interanual reportada para el tercer trimestre de 2026; el crecimiento de utilidad orgánica subyacente, sin este efecto, es considerablemente más moderado.",
+      "uncertainty": "Esta investigación no verificó los términos completos de la transacción (comprador, monto total, razones estratégicas específicas) más allá del efecto contable de la ganancia reportada en los resultados del tercer trimestre de 2026.",
+      "source_name": "Northern Trust, comunicado de resultados del tercer trimestre de 2026 (Q3 2026 earnings release)"
+    },
+    {
+      "decision": "Reestructuración del liderazgo del segmento Asset Servicing, efectiva el 1 de enero de 2026, nombrando a Clive Bellows y Guy Gibson como co-presidentes del segmento, en sucesión de Teresa Parker (quien había diferido un retiro planeado para liderar el segmento desde octubre de 2024).",
+      "outcome": "Esta investigación no verificó un efecto financiero medible específico de esta reestructuración de liderazgo en los resultados de Asset Servicing durante 2026, más allá de la expansión de margen general del segmento ya reportada (7.4 puntos porcentuales interanual a 28.3% en el primer trimestre de 2026).",
+      "uncertainty": "No se confirmó si la expansión de margen de Asset Servicing está vinculada causalmente a este cambio de liderazgo o si refleja principalmente economías de escala por crecimiento de AUC/A.",
+      "source_name": "Northern Trust, comunicado de prensa sobre cambios de liderazgo (diciembre de 2025): https://www.northerntrust.com/united-states/pr/2025/northern-trust-announces-leadership-changes-121725"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación (Summary Compensation Table) del CEO Michael O'Grady directamente desde el Form DEF 14A más reciente de Northern Trust presentado ante la SEC. No se debe tratar ninguna cifra de compensación como un hecho verificado sin confirmarla directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Northern Trust en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-27"
+  },
+  "watch": [
+    "El estado actual (no confirmado en esta investigación más allá de mediados de 2025) de las conversaciones de fusión entre BNY Mellon y Northern Trust, y si resurgen o se formalizan en algún sentido en 2027.",
+    "La transición del director financiero David W. Fox Jr. (quien permanecerá en el cargo hasta el fin del primer trimestre de 2027 mientras Northern Trust realiza una búsqueda interna y externa de su sucesor) y quién es finalmente nombrado como nuevo CFO.",
+    "Confirmar directamente contra el Form DEF 14A definitivo de Northern Trust la compensación exacta del CEO Michael O'Grady y su estructura.",
+    "El efecto real -una vez reportado el año completo 2026- de la venta del negocio de servicios de tutela sobre la comparación de utilidad neta orgánica año contra año, dado que la cifra de crecimiento de 40% del tercer trimestre de 2026 está inflada por esa ganancia única."
+  ]
+}

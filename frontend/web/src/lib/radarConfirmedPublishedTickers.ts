@@ -150,6 +150,22 @@
 // were never added to this list or to radarCompanyCatalog.ts — that is a
 // separate, pre-existing gap out of this lote's scope, not something this
 // refresh touches. 288 tickers total (276 + 12 new - 0 removed).
+// Refreshed again 2026-12-28: added 21 tickers from the Radar 200 -> 300
+// expansion's Lote 6 Financieras (AIG, ALLY, AMP, ARES, BEN, BR, CBOE, CFG,
+// CG, EVR, FDS, GL, IVZ, MCO, MTB, NTRS, STT, SYF, TFC, TROW, UBS) — each
+// independently re-verified directly against production Supabase
+// (review_status='published', is_current=true, non-empty
+// business_model_summary) immediately before this update, not inferred
+// from the earlier editorial-review approval alone. Published version
+// numbers vary per ticker (v3 for 12 of them, v4 for the other 9) because
+// a substantive content-accuracy review caught real factual errors in 10
+// of the 21 (wrong dates, conflated figures, an overstated litigation
+// claim, etc.) that were fixed and re-synced before publishing, and
+// because a review agent briefly, erroneously wrote unauthorized stray
+// draft versions for 9 tickers directly to Supabase — those stray
+// versions were never reviewed or published and are superseded by the
+// versions actually published here. 309 tickers total (288 + 21 new - 0
+// removed).
 // GOOG (Alphabet Class C), added 2026-12-08: unlike the other 104, GOOG has
 // no row of its own in `company_qualitative_content` — it doesn't need one.
 // `qualitativeContentApi.get` (src/lib/api.ts) reads GOOGL's real published
@@ -163,25 +179,27 @@
 // already have — removing it would only reintroduce that single point of
 // failure for GOOG, never change what data it shows.
 export const RADAR_CONFIRMED_PUBLISHED_TICKERS = new Set<string>([
-  "AAPL", "ABBV", "ABNB", "ABT", "ACN", "ADBE", "ADI", "ADP", "ADSK", "AEP", "AES", "ALB", "ALL", "AMAT", "AME",
-  "AMGN", "AMZN", "ANET", "AON", "AOS", "APD", "APO", "APP", "APTV", "ASML", "ATO", "AVGO", "AWK", "AXP", "AZN",
-  "AZO", "BA", "BABA", "BAC", "BAX", "BBY", "BCO", "BDX", "BIIB", "BKNG", "BLK", "BMRN", "BMY", "BRK-B", "BSX",
-  "BURL", "BX", "C", "CARR", "CASY", "CAT", "CBRE", "CCJ", "CDNS", "CDW", "CEG", "CELH", "CHD", "CI", "CL", "CLX",
-  "CMCSA", "CME", "CMG", "CMI", "COF", "COIN", "COP", "COST", "CPRT", "CRL", "CRM", "CROX", "CRWD", "CSCO", "CSX",
-  "CTAS", "CVS", "CVX", "CW", "D", "DAL", "DBX", "DE", "DECK", "DELL", "DEO", "DG", "DGX", "DHR", "DIS", "DKS",
-  "DLTR", "DOCU", "DOW", "DPZ", "DRI", "DT", "DUK", "DUOL", "DVA", "DXCM", "EBAY", "EL", "ELF", "ELV", "ENB",
-  "EQIX", "ETN", "EW", "EXPE", "FCX", "FFIV", "FISV", "FND", "FOXA", "FTNT", "GE", "GEHC", "GILD", "GIS", "GM",
-  "GOOG", "GOOGL", "GRMN", "GS", "HCA", "HD", "HEI", "HII", "HON", "HOOD", "HQY", "HRL", "HSY", "HUM", "HWM",
-  "ICE", "IDXX", "ILMN", "INCY", "INFY", "INTC", "INTU", "IQV", "ISRG", "ITUB", "JBL", "JCI", "JNJ", "JPM", "KDP",
-  "KLAC", "KMB", "KMI", "KO", "KR", "LH", "LHX", "LII", "LIN", "LLY", "LOW", "LRCX", "LULU", "LVS", "LYB", "LYV",
-  "MA", "MAR", "MCD", "MCK", "MDT", "MELI", "META", "MGM", "MLM", "MNST", "MO", "MPC", "MRK", "MRNA", "MRSH",
-  "MRVL", "MS", "MSCI", "MSFT", "MSI", "MU", "NEE", "NFLX", "NKE", "NLY", "NU", "NUE", "NVDA", "NVO", "NXPI",
-  "OKE", "OMC", "ORA", "ORCL", "ORLY", "OTIS", "OXY", "PANW", "PCG", "PEP", "PFE", "PG", "PGR", "PINS", "PLD",
-  "PLTR", "PM", "PNC", "PODD", "POST", "PPG", "PTC", "PWR", "QCOM", "RCL", "RDDT", "REGN", "RL", "RMD", "RNR",
-  "ROK", "ROKU", "ROST", "RTX", "RVTY", "SAM", "SBUX", "SCCO", "SCHW", "SHW", "SLB", "SMCI", "SNAP", "SNDK",
-  "SNPS", "SO", "SPG", "SPGI", "SPOT", "SRE", "STZ", "SYK", "SYY", "T", "TDG", "TDY", "TGT", "TJX", "TMO", "TMUS",
-  "TPR", "TSLA", "TSM", "TTD", "TTWO", "TXN", "TXT", "UBER", "UNH", "UNP", "UPS", "USB", "V", "VALE", "VEEV",
-  "VRTX", "VST", "VZ", "WDAY", "WFC", "WM", "WMB", "WMT", "WSM", "WY", "WYNN", "XOM", "YUM", "ZBRA", "ZETA",
+  "AAPL", "ABBV", "ABNB", "ABT", "ACN", "ADBE", "ADI", "ADP", "ADSK", "AEP", "AES", "AIG", "ALB", "ALL", "ALLY",
+  "AMAT", "AME", "AMGN", "AMP", "AMZN", "ANET", "AON", "AOS", "APD", "APO", "APP", "APTV", "ARES", "ASML", "ATO",
+  "AVGO", "AWK", "AXP", "AZN", "AZO", "BA", "BABA", "BAC", "BAX", "BBY", "BCO", "BDX", "BEN", "BIIB", "BKNG",
+  "BLK", "BMRN", "BMY", "BR", "BRK-B", "BSX", "BURL", "BX", "C", "CARR", "CASY", "CAT", "CBOE", "CBRE", "CCJ",
+  "CDNS", "CDW", "CEG", "CELH", "CFG", "CG", "CHD", "CI", "CL", "CLX", "CMCSA", "CME", "CMG", "CMI", "COF",
+  "COIN", "COP", "COST", "CPRT", "CRL", "CRM", "CROX", "CRWD", "CSCO", "CSX", "CTAS", "CVS", "CVX", "CW", "D",
+  "DAL", "DBX", "DE", "DECK", "DELL", "DEO", "DG", "DGX", "DHR", "DIS", "DKS", "DLTR", "DOCU", "DOW", "DPZ",
+  "DRI", "DT", "DUK", "DUOL", "DVA", "DXCM", "EBAY", "EL", "ELF", "ELV", "ENB", "EQIX", "ETN", "EVR", "EW",
+  "EXPE", "FCX", "FDS", "FFIV", "FISV", "FND", "FOXA", "FTNT", "GE", "GEHC", "GILD", "GIS", "GL", "GM", "GOOG",
+  "GOOGL", "GRMN", "GS", "HCA", "HD", "HEI", "HII", "HON", "HOOD", "HQY", "HRL", "HSY", "HUM", "HWM", "ICE",
+  "IDXX", "ILMN", "INCY", "INFY", "INTC", "INTU", "IQV", "ISRG", "ITUB", "IVZ", "JBL", "JCI", "JNJ", "JPM", "KDP",
+  "KLAC", "KMB", "KMI", "KO", "KR", "LH", "LHX", "LII", "LIN", "LLY", "LOW", "LRCX", "LULU", "LVS", "LYB",
+  "LYV", "MA", "MAR", "MCD", "MCK", "MCO", "MDT", "MELI", "META", "MGM", "MLM", "MNST", "MO", "MPC", "MRK",
+  "MRNA", "MRSH", "MRVL", "MS", "MSCI", "MSFT", "MSI", "MTB", "MU", "NEE", "NFLX", "NKE", "NLY", "NTRS", "NU",
+  "NUE", "NVDA", "NVO", "NXPI", "OKE", "OMC", "ORA", "ORCL", "ORLY", "OTIS", "OXY", "PANW", "PCG", "PEP", "PFE",
+  "PG", "PGR", "PINS", "PLD", "PLTR", "PM", "PNC", "PODD", "POST", "PPG", "PTC", "PWR", "QCOM", "RCL", "RDDT",
+  "REGN", "RL", "RMD", "RNR", "ROK", "ROKU", "ROST", "RTX", "RVTY", "SAM", "SBUX", "SCCO", "SCHW", "SHW", "SLB",
+  "SMCI", "SNAP", "SNDK", "SNPS", "SO", "SPG", "SPGI", "SPOT", "SRE", "STT", "STZ", "SYF", "SYK", "SYY", "T",
+  "TDG", "TDY", "TFC", "TGT", "TJX", "TMO", "TMUS", "TPR", "TROW", "TSLA", "TSM", "TTD", "TTWO", "TXN", "TXT",
+  "UBER", "UBS", "UNH", "UNP", "UPS", "USB", "V", "VALE", "VEEV", "VRTX", "VST", "VZ", "WDAY", "WFC", "WM",
+  "WMB", "WMT", "WSM", "WY", "WYNN", "XOM", "YUM", "ZBRA", "ZETA",
 ]);
 
 export function isConfirmedPublishedTicker(ticker: string | null): boolean {

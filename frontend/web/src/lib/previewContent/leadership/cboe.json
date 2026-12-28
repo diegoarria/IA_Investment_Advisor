@@ -1,0 +1,47 @@
+{
+  "ticker": "CBOE",
+  "ceo": {
+    "name": "Craig Donohue",
+    "role_explanation": "Es el presidente ejecutivo (CEO) de Cboe Global Markets desde el 7 de mayo de 2025, cuando sucedió a Fredric Tomczyk (quien dejó el cargo y permaneció en la junta directiva de Cboe). Donohue también asumió el título de Presidente tras la salida del Presidente Global Dave Howson en 2025. Antes de unirse a Cboe, Donohue fue CEO de CME Group entre enero de 2004 y mayo de 2012, y posteriormente presidente de la junta (2016) y luego CEO (2016-2019) de OCC (Options Clearing Corporation), la organización de compensación de derivados sobre acciones más grande del mundo. No se encontró evidencia de ningún cambio de CEO en 2026; un comunicado de prensa del 26 de mayo de 2026 lo identifica como CEO en funciones.",
+    "since": "2025-05-07",
+    "source_name": "Comunicado de prensa de Cboe Global Markets, 26 de mayo de 2026; cobertura corroborante de la transición de CEO de 2025",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (año calendario)",
+    "source_name": "Comunicados de resultados trimestrales de Cboe Global Markets, 2026 (Q1, Q2, Q3)",
+    "note": "Cboe reportó ingresos netos récord en cada trimestre de 2026: 728.9 millones de dólares en el primer trimestre (+29% interanual), 731.6 millones en el segundo trimestre (+25%) y 712.2 millones en el tercer trimestre (+18%, aunque con una ligera caída secuencial frente al segundo trimestre). La compañía elevó su guía de crecimiento orgánico de ingresos netos para 2026 en cada trimestre sucesivo, desde \"low double-digit to mid-teens\" en el primer trimestre hasta \"high teens\" tras el tercer trimestre, y redujo su guía de gasto operativo ajustado a un rango de 830-845 millones de dólares. En materia de retorno de capital, la junta directiva autorizó una recompra adicional de 550 millones de dólares el 22 de octubre de 2026, sumándose a 536.8 millones de dólares remanentes al 30 de junio de 2026 de una autorización previa. El dividendo del cuarto trimestre de 2026 se elevó a 0.86 dólares por acción (+19% frente a 0.72 dólares), pagadero el 15 de diciembre de 2026, marcando el 16° año consecutivo de incrementos de dividendo. Esta investigación no verificó de forma independiente una cifra exacta de gasto de capital (capex) para 2026.",
+    "capex": "no verificado de forma independiente en esta investigación",
+    "long_term_debt": "no verificado de forma independiente en esta investigación",
+    "dividends_paid": "dividendo trimestral elevado a 0.86 dólares por acción (+19% frente a 0.72 dólares) para el cuarto trimestre de 2026, pagadero el 15 de diciembre de 2026 — 16° año consecutivo de incrementos de dividendo",
+    "buybacks": "autorización adicional de 550 millones de dólares aprobada el 22 de octubre de 2026, sumada a 536.8 millones de dólares remanentes de una autorización previa al 30 de junio de 2026"
+  },
+  "decisions": [
+    {
+      "decision": "Desinversión simultánea de negocios internacionales no centrales: venta de Cboe Australia y Cboe Canadá a TMX Group (acordada el 22 de abril de 2026) y liquidación de Cboe Europe Derivatives (CEDX, con último día de negociación el 20 de febrero de 2026), bajo la gestión del nuevo CEO Craig Donohue.",
+      "outcome": "La venta de Cboe Australia fue reconocida como completada por el regulador australiano ASIC en julio de 2026, con rebranding a \"TMX Australia Exchange\"; el cierre de la venta de Cboe Canadá no se confirmó de forma independiente en esta investigación y podría seguir pendiente de revisión regulatoria al cierre de 2026. La guía de gasto operativo de Cboe para 2026 fue recortada parcialmente en anticipación al cierre de la venta de Cboe Australia.",
+      "uncertainty": "Existe una discrepancia entre fuentes sobre el valor exacto del acuerdo con TMX Group (300 millones de dólares frente a 409 millones de dólares para el conjunto de Australia y Canadá), no reconciliada de forma independiente en esta investigación.",
+      "source_name": "Cobertura de prensa financiera sobre el acuerdo TMX Group-Cboe, abril-julio de 2026"
+    },
+    {
+      "decision": "Continuar elevando sucesivamente la guía de crecimiento orgánico de ingresos netos para 2026 en cada reporte trimestral (de \"low double-digit to mid-teens\" en el primer trimestre a \"high teens\" tras el tercer trimestre), mientras se recortaba simultáneamente la guía de gasto operativo ajustado.",
+      "outcome": "Los resultados trimestrales de 2026 superaron de forma consistente el consenso de analistas en ingresos netos y utilidad por acción ajustada, con utilidad por acción diluida ajustada de 3.63 dólares en el tercer trimestre (+36% interanual) y una utilidad por acción diluida GAAP récord de 4.08 dólares (+43%).",
+      "uncertainty": "No se verificó en esta investigación en qué medida este patrón de elevaciones sucesivas de guía refleja un desempeño genuinamente acelerado frente a un patrón deliberadamente conservador de establecer guía inicial baja.",
+      "source_name": "Comunicados de resultados trimestrales de Cboe Global Markets, 2026 (Q1, Q2, Q3)"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se verificó en esta investigación la Tabla Resumen de Compensación (Summary Compensation Table) directamente desde el Form DEF 14A más reciente de Cboe Global Markets presentado ante la SEC. No se reporta ninguna cifra de compensación del CEO como dato verificado de forma independiente en esta ficha.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Cboe Global Markets en SEC EDGAR",
+    "source_name": "No disponible — no verificado en esta investigación",
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-27"
+  },
+  "watch": [
+    "Confirmar directamente contra el Form DEF 14A definitivo de Cboe la compensación exacta de Craig Donohue como CEO y su estructura.",
+    "El estado de cierre de la venta de Cboe Canadá a TMX Group, posiblemente aún pendiente de revisión de la Oficina de Competencia canadiense al cierre de 2026.",
+    "La identidad exacta del CFO de Cboe, dado que esta investigación encontró solo una fuente secundaria (medium confidence) nombrando a Jill M. Griebenow, sin confirmación cruzada contra el sitio de relaciones con inversionistas de Cboe.",
+    "El resultado de la demanda de la Capital Markets Alliance contra la aprobación de la CFTC de derivados perpetuos sobre acciones individuales, y su efecto potencial sobre la franquicia regulatoria de Cboe."
+  ]
+}

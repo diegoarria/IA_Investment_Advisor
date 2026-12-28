@@ -1,0 +1,71 @@
+{
+  "ticker": "AIG",
+  "competitors": [
+    {
+      "segment": "Seguros comerciales globales de propiedad y accidentes",
+      "rivals": ["Chubb", "Travelers", "The Hartford"],
+      "note": "Chubb es el competidor comparable más relevante en seguros comerciales globales de propiedad y accidentes, y supera consistentemente a AIG en métricas de rentabilidad: en el año fiscal 2025, Chubb reportó un índice combinado de 85.7% y un ROE de 15.9%, frente a 90.1% y 11.1% de AIG respectivamente. Travelers y The Hartford son competidores adicionales relevantes en el mercado estadounidense de seguros comerciales multiperil, con Travelers en la primera posición (6,260 millones de dólares en primas directas suscritas, +5%) y Hartford en segunda posición (+12.5%, superando a Chubb) según datos de AM Best de 2025 citados en cobertura de Insurance Business Magazine.",
+      "source_name": "AM Best Rankings vía Insurance Business Magazine / hudson-labs, datos de 2025",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Seguros de exceso y sobrelímite (E&S)",
+      "rivals": ["Everest Group"],
+      "note": "Lexington Insurance (unidad de AIG) compite en el mercado de exceso y sobrelímite estadounidense, un segmento donde Everest Group es un competidor relevante. No se verificó en esta investigación una cifra de participación de mercado comparativa entre Lexington y Everest Group en este segmento específico.",
+      "source_name": null,
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de primas de General Insurance en el tercer trimestre de 2026",
+        "finding": "AIG reportó primas netas suscritas de General Insurance de 6,700 millones de dólares en el tercer trimestre de 2026 (+8% en moneda constante), con North America Commercial creciendo 2% (+6% excluyendo propiedad) e International Commercial creciendo 13% a 2,390 millones de dólares.",
+        "figure_note": "Primas netas suscritas de 6,700 millones de dólares (+8% en moneda constante); International Commercial +13% a 2,390 millones de dólares.",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Deterioro del índice combinado por catástrofes, con calidad de suscripción subyacente estable",
+        "finding": "El índice combinado de General Insurance se deterioró a 91.3% en el tercer trimestre de 2026 desde 86.8% un año antes, impulsado por mayores pérdidas catastróficas (283 millones de dólares frente a 100 millones). Sin embargo, el índice combinado ajustado por año de accidente, excluyendo catástrofes y desarrollo de reservas de años anteriores, se mantuvo prácticamente estable en 88.4% frente a 88.3%, lo que indica que la suscripción subyacente no se deterioró de forma estructural.",
+        "figure_note": "Índice combinado reportado: 91.3% (3T 2026) frente a 86.8% (3T 2025); índice combinado ajustado por año de accidente: 88.4% frente a 88.3%.",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Chubb",
+      "evidence": "Chubb es considerado el competidor comparable más cercano a AIG en seguros comerciales globales, y mantiene una ventaja de rentabilidad sostenida: índice combinado de 85.7% y ROE de 15.9% en el año fiscal 2025, frente a 90.1% y 11.1% de AIG.",
+      "caveat": "Esta comparación de rentabilidad no incorpora diferencias de mezcla de negocio entre ambas compañías (por ejemplo, la mayor exposición de AIG a líneas especializadas y de exceso y sobrelímite a través de Lexington), que podrían explicar parte de la brecha.",
+      "source_name": null,
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "AIG completó en mayo de 2026 la salida total de su participación en Corebridge Financial, cerrando un proceso de separación del negocio de vida y retiro iniciado en 2022.",
+      "what_it_means": "AIG queda posicionado como un negocio puro de seguros generales (P&C), sin la diversificación de ingresos que antes ofrecía el negocio de vida y retiro, concentrando su perfil de riesgo y rentabilidad enteramente en la suscripción de propiedad y accidentes.",
+      "effect_on_company": "La venta final generó ingresos netos de aproximadamente 710 millones de dólares; no se cuantificó en esta investigación el efecto de esta separación en el perfil de capital regulatorio o en la calificación crediticia de AIG más allá de las alzas de calificación ya documentadas en 2025-2026.",
+      "is_prediction": false,
+      "source_name": "AIG Inc. - comunicado de prensa sobre la venta final de Corebridge Financial, mayo de 2026",
+      "confidence": "alta"
+    },
+    {
+      "change": "Ablandamiento de precios en seguros comerciales de propiedad y accidentes en el mercado estadounidense y de Londres, con competidores enfatizando disciplina de suscripción como respuesta.",
+      "what_it_means": "El sector enfrenta presión competitiva creciente sobre precios en líneas comerciales, lo que puede comprimir márgenes de suscripción incluso para aseguradoras con buena ejecución operativa.",
+      "effect_on_company": "El deterioro del índice combinado de International Commercial de AIG (de 84.9% a 88.3% interanual pese a crecimiento de primas de 13%) es consistente con esta dinámica sectorial de ablandamiento de precios.",
+      "is_prediction": false,
+      "source_name": null,
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si AIG logra cerrar la brecha de rentabilidad (índice combinado, ROE) frente a Chubb bajo el liderazgo de Eric Andersen.",
+    "El desarrollo del ablandamiento de precios en el mercado de seguros comerciales de propiedad y accidentes, y su efecto en el índice combinado de International Commercial de AIG.",
+    "El desenlace de la demanda de ASIC contra AIG Australia y de la demanda relacionada con Kaiser Permanente."
+  ]
+}

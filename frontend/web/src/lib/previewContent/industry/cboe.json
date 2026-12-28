@@ -1,0 +1,94 @@
+{
+  "ticker": "CBOE",
+  "competitors": [
+    {
+      "segment": "Opciones de índice propietarias",
+      "rivals": [],
+      "note": "En opciones de índice propietarias (SPX, VIX), Cboe no enfrenta un competidor directo que pueda listar los mismos contratos, ya que estos productos no son fungibles ni están listados en ninguna otra bolsa; la licencia exclusiva de SPX con S&P Dow Jones Indices fue extendida 25 años hasta 2051. La participación de mercado de Cboe en este segmento es de aproximadamente 98%, según las estadísticas de volumen mensual publicadas por la propia compañía.",
+      "source_name": "Estadísticas de volumen mensual de Cboe Global Markets, 2026",
+      "confidence": "alta"
+    },
+    {
+      "segment": "Opciones multi-listadas sobre acciones y ETFs",
+      "rivals": ["CME Group", "Nasdaq", "NYSE (ICE)", "MIAX"],
+      "note": "En opciones commoditizadas sobre acciones individuales y ETFs, listadas en hasta 17 bolsas estadounidenses, Cboe compite de forma mucho más directa con otras bolsas por tarifas y rebajas. La participación de mercado de Cboe en este segmento fue de 30.5% en el tercer trimestre de 2026, ligeramente por debajo del 30.9% del tercer trimestre de 2025, reflejando erosión leve frente a competidores.",
+      "source_name": "Estadísticas de volumen mensual de Cboe Global Markets, 2026",
+      "confidence": "media"
+    },
+    {
+      "segment": "Derivados sobre acciones individuales bajo clasificación regulatoria alternativa",
+      "rivals": [],
+      "note": "Cboe enfrenta un riesgo competitivo de naturaleza regulatoria: la CFTC está considerando aprobar derivados \"perpetuos\" sobre acciones individuales que, de aprobarse bajo reglas de derivados en lugar de reglas de bolsas de valores, podrían ofrecer un producto estructuralmente similar a las opciones sobre acciones individuales con menor carga regulatoria, erosionando volumen de la franquicia de bolsa de valores de Cboe con el tiempo. Cboe se unió a una demanda el 3 de noviembre de 2026 (junto con Citadel Securities y la Healthy Markets Association, bajo la Capital Markets Alliance) para impedir esta clasificación.",
+      "source_name": "Cobertura de prensa financiera sobre la demanda de la Capital Markets Alliance, noviembre de 2026",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento récord de ingresos netos en los tres primeros trimestres de 2026",
+        "finding": "Cboe reportó ingresos netos récord en cada trimestre de 2026: 728.9 millones de dólares en el primer trimestre (+29% interanual), 731.6 millones en el segundo trimestre (+25%) y 712.2 millones en el tercer trimestre (+18%), impulsados principalmente por el segmento de Opciones, que alcanzó ingresos récord de 467.6 millones de dólares en el primer trimestre (+33%) y 473.9 millones en el segundo trimestre (+30%), sobre volumen récord de opciones 0DTE de SPX.",
+        "figure_note": "Ingresos netos trimestrales de 2026: 728.9M (Q1, +29%), 731.6M (Q2, +25%), 712.2M (Q3, +18%); ingresos del segmento de Opciones de 467.6M (Q1, +33%) y 473.9M (Q2, +30%).",
+        "source_document_date": "2026-10-30",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Erosión leve de participación de mercado en opciones multi-listadas commoditizadas",
+        "finding": "Mientras la participación de mercado de Cboe en opciones de índice propietarias se mantuvo en aproximadamente 98%, su participación en el negocio de opciones multi-listadas sobre acciones y ETFs cayó de 30.9% en el tercer trimestre de 2025 a 30.5% en el tercer trimestre de 2026, una señal de presión competitiva específicamente en el segmento sin protección regulatoria/contractual de exclusividad.",
+        "figure_note": "Participación de mercado en opciones totales: 30.5% (Q3 2026) frente a 30.9% (Q3 2025); participación en opciones de índice propietarias: ~98% (estable).",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-27",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "MIAX",
+      "evidence": "MIAX es uno de los competidores que compite directamente con Cboe en el negocio de opciones multi-listadas sobre acciones y ETFs, donde la participación de mercado de Cboe mostró una erosión leve (30.9% a 30.5% interanual en el tercer trimestre de 2026). A diferencia del negocio de opciones de índice propietarias, en este segmento no existe una barrera de exclusividad contractual que proteja a Cboe.",
+      "caveat": "No se verificó en esta investigación una cifra exacta de participación de mercado de MIAX específicamente, ni el detalle de qué proporción de la erosión de participación de Cboe es atribuible a MIAX frente a otras bolsas (CME, Nasdaq, NYSE/ICE).",
+      "source_name": "Estadísticas de volumen mensual de Cboe Global Markets, 2026",
+      "confidence": "media"
+    },
+    {
+      "rival": "CME Group",
+      "evidence": "CME Group compite con Cboe en derivados sobre tasas de interés e índices de renta variable de forma más amplia, aunque no directamente en el producto insignia de Cboe (opciones SPX/VIX, exclusivas de Cboe). CME es considerablemente más grande que Cboe en volumen agregado de derivados listados a nivel global.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de escala o participación de mercado entre CME Group y Cboe en los segmentos donde realmente compiten de forma solapada.",
+      "source_name": "Contexto general del sector de bolsas de derivados, 2026",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El auge continuo de opciones de vencimiento el mismo día (0DTE, zero days to expiration) impulsado en buena medida por actividad minorista, que ha sido el principal motor del crecimiento récord de ingresos del segmento de Opciones de Cboe a lo largo de 2026.",
+      "what_it_means": "El sector de bolsas de opciones depende cada vez más de un patrón de negociación de muy corto plazo y alta frecuencia que favorece desproporcionadamente a Cboe dado que SPX -el producto de referencia para 0DTE- es exclusivo de su plataforma; sin embargo, esto también concentra el crecimiento del sector en un solo patrón de demanda sensible a condiciones de volatilidad del mercado.",
+      "effect_on_company": "Cboe reportó volumen diario promedio (ADV) trimestral récord de opciones 0DTE de SPX de 3.2 millones de contratos y un ADV mensual récord de 3.4 millones de contratos en el tercer trimestre de 2026, impulsando el crecimiento de ingresos del segmento de Opciones.",
+      "is_prediction": false,
+      "source_name": "Comunicados de resultados trimestrales de Cboe Global Markets, 2026",
+      "confidence": "alta"
+    },
+    {
+      "change": "La consolidación y reorganización de bolsas internacionales: Cboe se está retirando de mercados de acciones al contado internacionales donde carecía de escala competitiva (venta de Cboe Australia y Cboe Canadá a TMX Group, liquidación de Cboe Europe Derivatives) para concentrarse en su franquicia de derivados propietarios y datos en EE.UU.",
+      "what_it_means": "El sector de operadores de bolsas globales muestra una tendencia hacia la especialización geográfica y de producto en lugar de la expansión multinacional generalizada, con operadores retirándose de mercados donde no pueden alcanzar posición dominante.",
+      "effect_on_company": "Cboe recortó su guía de gasto operativo para 2026 parcialmente en anticipación al cierre de la venta de Cboe Australia, y el cierre de Cboe Europe Derivatives (último día de negociación el 20 de febrero de 2026) reduce su huella en Europa a negociación de acciones al contado.",
+      "is_prediction": false,
+      "source_name": "Cobertura de prensa financiera sobre el acuerdo TMX Group-Cboe y el cierre de CEDX, 2026",
+      "confidence": "alta"
+    },
+    {
+      "change": "La disputa regulatoria sobre si los derivados \"perpetuos\" sobre acciones individuales deben clasificarse como valores (bajo reglas de bolsas de valores, el terreno de Cboe) o como derivados (bajo reglas de la CFTC), que podría redefinir qué tipo de entidad regulatoria puede ofrecer productos estructuralmente similares a las opciones sobre acciones individuales.",
+      "what_it_means": "Si la CFTC aprueba estos productos bajo un régimen de menor carga regulatoria, podría surgir una vía alternativa, menos regulada, para ofrecer exposición similar a opciones sobre acciones individuales, compitiendo con el modelo tradicional de bolsas de valores reguladas por la SEC como Cboe.",
+      "effect_on_company": "Cboe se unió a una demanda el 3 de noviembre de 2026 para impedir esta aprobación; el resultado de esta disputa podría afectar la barrera regulatoria que protege parcialmente el negocio de opciones multi-listadas de Cboe frente a nuevos tipos de competidores.",
+      "is_prediction": true,
+      "source_name": "Cobertura de prensa financiera sobre la demanda de la Capital Markets Alliance, noviembre de 2026",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El resultado de la demanda de la Capital Markets Alliance (Cboe, Citadel Securities, Healthy Markets Association) contra la aprobación de la CFTC de derivados perpetuos sobre acciones individuales.",
+    "El estado de cierre de la venta de Cboe Canadá a TMX Group, posiblemente aún pendiente de revisión regulatoria al cierre de 2026.",
+    "La tendencia de participación de mercado de Cboe en opciones multi-listadas commoditizadas (30.5% en el tercer trimestre de 2026) frente a MIAX y otras bolsas, como indicador de si la erosión reciente es puntual o estructural.",
+    "La sostenibilidad del crecimiento del segmento de Opciones de Cboe si la volatilidad de mercado y la actividad minorista en opciones 0DTE se normalizan a la baja en 2027."
+  ]
+}

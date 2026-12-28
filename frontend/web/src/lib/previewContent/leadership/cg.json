@@ -1,0 +1,54 @@
+{
+  "ticker": "CG",
+  "ceo": {
+    "name": "Harvey M. Schwartz",
+    "role_explanation": "Es el Director Ejecutivo (CEO) de The Carlyle Group desde el 15 de febrero de 2023, además de miembro de la junta directiva. Antes de unirse a Carlyle, desarrolló su carrera en Goldman Sachs, donde su último cargo fue Presidente y Co-Director de Operaciones (Co-COO). Su nombramiento como CEO siguió a un periodo de inestabilidad de liderazgo en Carlyle entre 2017 y 2023, incluyendo la salida abrupta del entonces co-CEO Kewsong Lee en 2022 y un periodo de liderazgo interino antes de su llegada. En diciembre de 2026, Carlyle anunció/confirmó un nuevo acuerdo de compensación a seis años (2027-2032) con Schwartz por un valor de hasta aproximadamente 600 millones de dólares en capital accionario, incluyendo una adjudicación de 1.5 millones de unidades de acciones restringidas (RSUs, valoradas en aproximadamente 56 millones de dólares) con un periodo de adjudicación (vesting) de tres años a partir de diciembre de 2027.",
+    "since": "2023-02-15",
+    "source_name": "Cobertura de prensa financiera sobre el nombramiento de Harvey Schwartz como CEO de Carlyle (2023) y sobre su nuevo acuerdo de compensación 2027-2032 (diciembre de 2026, fuente con acceso restringido, no verificada de forma independiente contra un documento primario como el DEF 14A o 8-K)",
+    "confidence": "media"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (tercer trimestre, terminado el 30 de septiembre de 2026)",
+    "source_name": "Carlyle Group Inc. - Form 8-K, Exhibit 99.1/99.2, tercer trimestre 2026, presentado ante la SEC: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001527166",
+    "note": "Carlyle reportó AUM total de aproximadamente 478,500-479,000 millones de dólares al cierre del tercer trimestre de 2026 (+1% interanual), con ganancias relacionadas con comisiones (FRE) de 292.6 millones de dólares (frente a 311.9 millones de dólares un año antes, una caída de aproximadamente 6%) y ganancias distribuibles (DE) de 432.5 millones de dólares, equivalentes a 1.12 dólares por acción después de impuestos (frente a 368.4 millones de dólares un año antes, un aumento de aproximadamente 17%). La utilidad neta bajo normas GAAP atribuible a The Carlyle Group Inc. fue una pérdida de 7.7 millones de dólares (-0.02 dólares por acción diluida) en el mismo trimestre, reflejando la volatilidad típica entre la utilidad contable y las métricas de ganancias económicas que la compañía prioriza. El AUM pendiente de desplegar que genera comisiones alcanzó 28,000 millones de dólares, un aumento de 48% interanual. La investigación de respaldo no verificó de forma independiente contra un documento primario cifras específicas de recompra de acciones o dividendos para el tercer trimestre de 2026; una fuente secundaria (Panabee) menciona un pasivo contingente de aproximadamente 808 millones de dólares vinculado a la adquisición de GLP Capital Partners (GCP) con una medición de liquidación que se extiende hasta junio de 2028, y un nuevo préstamo a plazo de 400 millones de dólares (con vencimiento en marzo de 2029) añadido en 2026 para repagar préstamos de una línea de crédito existente -ninguna de estas dos cifras fue verificada de forma independiente contra un documento primario en esta redacción, por lo que se reportan con confianza baja-.",
+    "capex": "no verificado en esta investigación -gestoras de activos alternativos como Carlyle no suelen reportar capex significativo como métrica relevante de asignación de capital, dado que su negocio no es intensivo en activos fijos-",
+    "long_term_debt": "no verificado de forma independiente contra un documento primario en esta redacción; una fuente secundaria (Panabee, confianza baja) menciona un nuevo préstamo a plazo de 400 millones de dólares con vencimiento en marzo de 2029",
+    "dividends_paid": "no verificado de forma independiente contra un documento primario en esta redacción para el tercer trimestre de 2026",
+    "buybacks": "no verificado de forma independiente contra un documento primario en esta redacción para el tercer trimestre de 2026"
+  },
+  "decisions": [
+    {
+      "decision": "Firma de un nuevo acuerdo de compensación a seis años (2027-2032) con el CEO Harvey Schwartz, por un valor de hasta aproximadamente 600 millones de dólares en capital accionario vinculado al desempeño del precio de la acción, incluyendo una adjudicación separada de 1.5 millones de unidades de acciones restringidas (RSUs, valoradas en aproximadamente 56 millones de dólares).",
+      "outcome": "Este acuerdo de retención extraordinario asegura la continuidad de Schwartz al frente de Carlyle por un periodo prolongado, en un contexto en que la compañía busca cerrar la brecha de escala, margen de FRE y velocidad de levantamiento de capital frente a competidores de mayor tamaño como Blackstone, Apollo y KKR. El tamaño del paquete de retención sugiere que la junta directiva considera a Schwartz un activo crítico para la ejecución de esa estrategia de recuperación ('turnaround').",
+      "uncertainty": "Las cifras exactas de este acuerdo (hasta 600 millones de dólares, adjudicación de RSUs de aproximadamente 56 millones de dólares) provienen de cobertura de prensa financiera con acceso restringido citada en la investigación de respaldo y no fueron verificadas de forma independiente contra un documento primario (DEF 14A o 8-K) de Carlyle en esta redacción.",
+      "source_name": "Cobertura de prensa financiera sobre el nuevo acuerdo de compensación de Harvey Schwartz (fuente con acceso restringido, citada en la investigación de respaldo, no verificada de forma independiente contra documento primario)"
+    },
+    {
+      "decision": "Lanzamiento, junto con Fortitude Re, de FCA Re en octubre de 2025, una reaseguradora con sede en Bermudas enfocada en el crecimiento de seguros de vida/anualidades en Asia.",
+      "outcome": "Carlyle espera que FCA Re aporte aproximadamente 10,000 millones de dólares de AUM que genera comisiones una vez completamente desplegada, lo que contribuiría al crecimiento del segmento Global Credit a través de una fuente de capital de mayor duración y menos sujeta a retiros que el capital tradicional de fondos cerrados.",
+      "uncertainty": "No se verificó en la investigación de respaldo el ritmo de despliegue real de capital hacia FCA Re desde su lanzamiento en octubre de 2025 hasta el cierre de 2026, ni una cifra confirmada de AUM efectivamente desplegado a la fecha frente a la meta de 10,000 millones de dólares.",
+      "source_name": "Investigación de respaldo sobre el lanzamiento de FCA Re (sin documento primario específico verificado en esta redacción)"
+    },
+    {
+      "decision": "Asociación con SEI Investments, anunciada en noviembre de 2026, para lanzar un fondo de mercados privados orientado a inversionistas individuales, con una comisión de gestión de 0.75% y una inversión mínima de 1,000 dólares.",
+      "outcome": "Esta decisión amplía el acceso del canal de patrimonio/minorista de Carlyle más allá de los inversionistas de alto patrimonio neto hacia inversionistas individuales con montos de inversión mucho menores, consistente con la estrategia más amplia de la firma de crecer este canal hacia lo que analistas estiman en aproximadamente 20% de los flujos totales de capital futuros.",
+      "uncertainty": "No se verificó en la investigación de respaldo el volumen de capital efectivamente captado a través de esta asociación con SEI Investments desde su anuncio en noviembre de 2026 hasta el cierre de este reporte.",
+      "source_name": "Investigación de respaldo sobre la asociación Carlyle-SEI Investments (sin documento primario específico verificado en esta redacción)"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se verificó en esta investigación la Tabla Resumen de Compensación (Summary Compensation Table) directamente desde el Form DEF 14A más reciente de Carlyle presentado ante la SEC. Las cifras del nuevo acuerdo de compensación de Harvey Schwartz para 2027-2032 (hasta aproximadamente 600 millones de dólares en capital accionario) provienen de cobertura de prensa financiera con acceso restringido, no de una lectura directa y verificada de un documento primario. Por lo tanto, estas cifras NO deben tratarse como un hecho verificado de forma independiente, y se recomienda confirmarlas directamente contra el Form DEF 14A definitivo de Carlyle antes de tratarlas como dato verificado.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Carlyle en SEC EDGAR (CIK 0001527166)",
+    "source_name": "Cobertura de prensa financiera sobre el nuevo acuerdo de compensación de Harvey Schwartz (fuente con acceso restringido, citada en la investigación de respaldo, no verificada de forma independiente)",
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-27"
+  },
+  "watch": [
+    "Confirmar directamente contra el Form DEF 14A definitivo de Carlyle las cifras exactas del nuevo acuerdo de compensación de Harvey Schwartz para 2027-2032 (hasta 600 millones de dólares en capital accionario, adjudicación de RSUs de aproximadamente 56 millones de dólares).",
+    "Verificar la identidad y permanencia de los Co-Presidentes de Carlyle nombrados en julio de 2025, no confirmados de forma independiente en esta investigación.",
+    "El ritmo de despliegue de capital hacia FCA Re (lanzada en octubre de 2025) frente a la meta de aproximadamente 10,000 millones de dólares de AUM que genera comisiones una vez completamente desplegada.",
+    "La evolución del margen de FRE de Carlyle (47% en el tercer trimestre de 2026, frente a 48% un año antes) en los próximos reportes trimestrales.",
+    "El estado del pasivo contingente de aproximadamente 808 millones de dólares vinculado a la adquisición de GLP Capital Partners (GCP), citado solo por una fuente secundaria (Panabee) y no verificado contra el Form 10-Q de Carlyle en esta investigación."
+  ]
+}

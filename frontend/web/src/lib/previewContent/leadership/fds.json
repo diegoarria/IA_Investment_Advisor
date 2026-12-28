@@ -1,0 +1,61 @@
+{
+  "ticker": "FDS",
+  "ceo": {
+    "name": "Sanoke Viswanathan",
+    "role_explanation": "Es el director ejecutivo (CEO) de FactSet desde el 8 de septiembre de 2025, cuando sucedió a Phil Snow, quien había sido CEO durante un periodo largo y permaneció como asesor senior hasta finales de 2025 para apoyar la transición. Esta sucesión ya tiene más de un año de antigüedad al cierre de 2026 y no debe confundirse con un evento reciente. Antes de unirse a FactSet, Viswanathan pasó 15 años en JPMorgan Chase, siendo su cargo más reciente el de CEO del negocio internacional de consumo y gestión patrimonial (International Consumer and Wealth) del banco.",
+    "since": "2025-09-08",
+    "source_name": "FactSet, Formulario DEF 14A del año fiscal 2026 (SEC EDGAR, presentado alrededor de octubre de 2026): https://www.sec.gov/Archives/edgar/data/0001013237/000162828026067145/fds-20261026.htm",
+    "confidence": "alta"
+  },
+  "cfo": {
+    "name": "Joshua B. Warren",
+    "role_explanation": "Es el director financiero (CFO) de FactSet desde el 13 de abril de 2026, tras ser anunciado el 8 de abril de 2026 como sucesor de Helen Shan en ese cargo.",
+    "since": "2026-04-13",
+    "source_name": "FactSet, comunicado de nombramiento de CFO (8 de abril de 2026) / Formulario 8-K",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (año fiscal, terminado el 31 de agosto de 2026)",
+    "source_name": "FactSet, comunicado de resultados del cuarto trimestre y año completo del año fiscal 2026 (30 de septiembre de 2026): https://menafn.com/1111738396/Factset-Reports-Results-For-Fourth-Quarter-And-Fiscal-2026",
+    "note": "En el año fiscal 2026 (cerrado el 31 de agosto de 2026), FactSet retornó aproximadamente 808 millones de dólares a los accionistas, de los cuales aproximadamente 644 millones de dólares correspondieron a recompras de acciones y 164 millones de dólares a dividendos. El dividendo trimestral se incrementó en 0.06 dólares hasta 1.16 dólares por acción, marcando el 27º incremento anual consecutivo. El flujo de caja libre del año fiscal 2026 fue de 707.5 millones de dólares (+14.6% interanual). En el primer trimestre del año fiscal 2027 (cerrado el 30 de noviembre de 2026), el conteo promedio ponderado de acciones se redujo de 37.62 millones a 35.47 millones, reflejando el ritmo continuo de recompras, lo que contribuyó a que la utilidad por acción diluida ajustada creciera 16.4% interanual (5.25 dólares) pese a un crecimiento de ingresos de solo 5.9%.",
+    "capex": "no verificado de forma independiente en esta investigación; se recomienda confirmar directamente contra el estado de flujo de efectivo del Formulario 10-K del año fiscal 2026",
+    "long_term_debt": "no verificado de forma independiente en esta investigación",
+    "dividends_paid": "aproximadamente 164 millones de dólares en el año fiscal 2026; dividendo trimestral de 1.16 dólares por acción (27º incremento anual consecutivo)",
+    "buybacks": "aproximadamente 644 millones de dólares en el año fiscal 2026; conteo promedio ponderado de acciones reducido de 37.62 millones a 35.47 millones entre el primer trimestre del año fiscal 2026 y el primer trimestre del año fiscal 2027"
+  },
+  "decisions": [
+    {
+      "decision": "La gestión calificó explícitamente el margen operativo ajustado del año fiscal 2026 (34.5%, abajo desde 36.3%) como el 'piso' (floor), y mantuvo una guía de expansión de margen de solo 25 a 75 puntos básicos para el año fiscal 2027, en lugar de proyectar una recuperación más rápida del margen tras el gasto elevado en tecnología e inteligencia artificial durante el llamado 'pivote de IA'.",
+      "outcome": "Esta decisión de comunicar un margen comprimido como el nuevo nivel base, en lugar de un evento transitorio con recuperación rápida, señala a los inversionistas que la compañía considera necesaria una inversión sostenida (no puntual) en IA para mantener su posición competitiva frente a disrupción potencial, aun a costa de rentabilidad de corto plazo.",
+      "uncertainty": "No se verificó en esta investigación si la gestión ha dado un cronograma más específico para cuándo el margen operativo podría volver a niveles previos a la compresión del año fiscal 2026, más allá de la guía de expansión incremental para el año fiscal 2027.",
+      "source_name": "FactSet, comunicado de resultados del cuarto trimestre y año completo del año fiscal 2026 (30 de septiembre de 2026), vía Webull: https://www.webull.com/news/15668685110510592"
+    },
+    {
+      "decision": "FactSet reafirmó (en lugar de elevar) su guía de crecimiento de ASV orgánico para el año fiscal 2027 (5.0% a 6.5%) al reportar los resultados del primer trimestre del año fiscal 2027, a pesar de que el ritmo real de crecimiento de ASV orgánico en ese mismo trimestre fue de 7.0%, por encima del límite superior de la propia guía.",
+      "outcome": "Analistas (Earnings Whispers) interpretaron esta decisión de no elevar la guía pese a superarla en el trimestre más reciente como una señal de que la gestión podría estar cubriéndose (hedging) ante un riesgo de desaceleración más adelante en el año fiscal, en lugar de puro conservadurismo prudente.",
+      "uncertainty": "No se confirmó en esta investigación la razón explícita que la propia gestión de FactSet dio para no elevar la guía; la interpretación de 'posible desaceleración' proviene de un analista externo, no de una declaración directa de la compañía.",
+      "source_name": "Motley Fool, transcripción de la llamada de resultados del primer trimestre del año fiscal 2027 de FactSet (17 de diciembre de 2026): https://www.fool.com/earnings/call-transcripts/2026/12/17/factset-fds-q1-2027-earnings-call-transcript/"
+    },
+    {
+      "decision": "FactSet consolidó, a partir del primer trimestre del año fiscal 2027, de tres segmentos geográficos reportables a uno solo, y dejó de divulgar el desglose de ASV por tipo de firma (comprador/vendedor) y por geografía que había publicado hasta el año fiscal 2025.",
+      "outcome": "Esta decisión reduce la visibilidad externa sobre la mezcla de clientes y la concentración geográfica de FactSet hacia adelante, lo que dificulta a los inversionistas evaluar de forma independiente si el crecimiento de ASV está impulsado de forma desproporcionada por un segmento (por ejemplo, gestión patrimonial, que había crecido más rápido que el negocio institucional comprador en trimestres anteriores) o geografía específicos.",
+      "uncertainty": "No se verificó en esta investigación la razón explícita que la compañía dio para este cambio de divulgación de segmentos, ni si se trata de una simplificación administrativa o una decisión deliberada de reducir transparencia competitiva.",
+      "source_name": "FactSet, comunicado de resultados del primer trimestre del año fiscal 2027 (aproximadamente 17 de diciembre de 2026), vía panabee.com: https://www.panabee.com/news/factset-earnings-q1-2027"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se verificó en esta investigación la Tabla Resumen de Compensación (Summary Compensation Table) directamente desde el Formulario DEF 14A más reciente de FactSet presentado ante la SEC. Por lo tanto, no se incluye en esta ficha ninguna cifra de compensación del CEO Sanoke Viswanathan como dato verificado de forma independiente.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Formulario DEF 14A definitivo más reciente de FactSet en SEC EDGAR",
+    "source_name": "FactSet, Formulario DEF 14A del año fiscal 2026 (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/0001013237/000162828026067145/fds-20261026.htm",
+    "source_document_date": "2026-10-26",
+    "source_accessed_at": "2026-12-27"
+  },
+  "watch": [
+    "Confirmar directamente contra el Formulario DEF 14A definitivo de FactSet la compensación exacta del CEO Sanoke Viswanathan y su estructura.",
+    "El estatus actual (al cierre de 2026) del interés exploratorio de Thoma Bravo y Hellman & Friedman en una posible adquisición de FactSet, reportado por Reuters en marzo de 2026 pero sin confirmación de avance posterior encontrada en esta investigación.",
+    "El resultado de la moción de desestimación (abril de 2026) y de las nuevas demandas antimonopolio (agosto de 2026) relacionadas con CUSIP Global Services y FactSet.",
+    "Si el ritmo real de crecimiento de ASV orgánico (7.0% en el año fiscal 2026 y en el primer trimestre del año fiscal 2027) se desacelera hacia el rango guiado de 5.0%-6.5% para el resto del año fiscal 2027, lo que confirmaría o descartaría la lectura cautelosa de algunos analistas.",
+    "La evolución de la retención de clientes (logos), que ha caído de 94% a 89% en los últimos aproximadamente 4.5 años según un análisis externo, frente a la retención de ASV en dólares que se mantiene por encima de 95%."
+  ]
+}

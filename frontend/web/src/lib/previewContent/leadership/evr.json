@@ -1,0 +1,53 @@
+{
+  "ticker": "EVR",
+  "ceo": {
+    "name": "John S. Weinberg",
+    "role_explanation": "Es Presidente de la Junta (Chairman) y Director Ejecutivo (CEO) de Evercore desde 2020. En 2026, Evercore confirmó que Weinberg acordó continuar desempeñándose como Chairman y CEO durante al menos los próximos tres años, es decir, no hay un cambio de CEO en el horizonte cercano. De forma simultánea, la junta nombró a Nigel Dawn y Naveen Nataraj como Co-Presidentes, ambos reportando a Weinberg, efectivo el 1 de enero de 2027 -una estructura de sucesión en construcción, no una transición de CEO inminente-. El fundador y Presidente Senior (Senior Chairman) Roger Altman declaró explícitamente, al ser consultado directamente, que aún no se ha tomado una decisión final sobre la sucesión de Weinberg.",
+    "since": "2020",
+    "source_name": "Evercore Inc. - comunicado de prensa sobre nombramientos de Co-Presidentes (BusinessWire/Finviz, octubre de 2026); cobertura de Banking Dive sobre la estructura de sucesión",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (año calendario, datos a través del tercer trimestre)",
+    "source_name": "Evercore Inc. - comunicados de resultados trimestrales de 2026, SEC EDGAR",
+    "note": "Evercore retornó 822.9 millones de dólares a los accionistas en el primer semestre de 2026 entre dividendos y recompras de acciones. El dividendo trimestral se elevó a 0.89 dólares por acción en abril de 2026, marcando el 18vo año consecutivo de incremento de dividendo. La autorización de recompras vigente (hasta 1,600 millones de dólares, anunciada en abril de 2025) tenía aproximadamente 700 millones de dólares remanentes al 31 de marzo de 2026; no se confirmó la autorización remanente al cierre del tercer trimestre de 2026 en esta investigación. Los ingresos netos ajustados del año fiscal 2025 fueron de 3,884.0 millones de dólares, con utilidad por acción diluida ajustada de 14.56 dólares.",
+    "capex": "no verificado en esta investigación",
+    "long_term_debt": "no verificado en esta investigación",
+    "dividends_paid": "dividendo trimestral de 0.89 dólares por acción declarado en el tercer trimestre de 2026 (18vo año consecutivo de incremento)",
+    "buybacks": "1.9 millones de acciones recompradas en el primer trimestre de 2026 a un costo promedio de aproximadamente 322 dólares por acción (retorno total de 673.3 millones de dólares a accionistas en el trimestre entre dividendos y recompras); autorización de hasta 1,600 millones de dólares (abril de 2025) con aproximadamente 700 millones de dólares remanentes al 31 de marzo de 2026"
+  },
+  "decisions": [
+    {
+      "decision": "Nombramiento de Nigel Dawn (62 años) y Naveen Nataraj (51 años) como Co-Presidentes, efectivo el 1 de enero de 2027, ambos reportando al CEO John Weinberg.",
+      "outcome": "Banking Dive caracterizó este movimiento como el establecimiento de una línea de sucesión para la sucesión eventual de Weinberg como CEO; la brecha de edad entre ambos ejecutivos (Dawn 62, Nataraj 51) ha sido señalada en cobertura de prensa como un factor que podría afectar las probabilidades relativas de Dawn de eventualmente suceder a Weinberg frente a Nataraj.",
+      "uncertainty": "El fundador y Presidente Senior Roger Altman, al ser consultado directamente sobre si se había tomado una decisión final de sucesión, respondió explícitamente que no. Esto significa que la estructura de Co-Presidentes no debe interpretarse como una decisión de sucesión ya tomada.",
+      "source_name": "Banking Dive, cobertura sobre el nombramiento de Co-Presidentes de Evercore (octubre de 2026); AltAssets"
+    },
+    {
+      "decision": "Adquisición de Robey Warshaw, boutique de asesoría londinense, por una contraprestación inicial de aproximadamente 196 millones de dólares, firmada el 29 de julio de 2025 y cerrada a inicios del cuarto trimestre de 2025.",
+      "outcome": "La adquisición amplió la presencia de Evercore a más de 400 banqueros en nueve países de EMEA, añadiendo una franquicia histórica de asesoría a grandes empresas del Reino Unido y Europa; Evercore reconoció 102.2 millones de dólares de goodwill al cierre de la transacción.",
+      "uncertainty": "No se dispone de una cifra de ingresos específica atribuible a Robey Warshaw por separado en los reportes públicos consolidados de Evercore; el Form 10-Q del primer trimestre de 2026 refleja un cargo menor por deterioro de arrendamiento (1.8 millones de dólares) relacionado con la adquisición.",
+      "source_name": "Evercore Inc. - Form 8-K sobre la adquisición de Robey Warshaw (julio de 2025) y Form 10-K del año fiscal 2025, SEC EDGAR"
+    },
+    {
+      "decision": "Mantener un ritmo elevado de retorno de capital a accionistas (822.9 millones de dólares en el primer semestre de 2026) mientras la firma incorporaba agresivamente nuevos Senior Managing Directors (14 en 2026, hasta 191 en total).",
+      "outcome": "El incremento de dividendo (18vo año consecutivo) y las recompras de acciones se sostuvieron en paralelo con el crecimiento récord de ingresos (ingresos netos ajustados de nueve meses +38% interanual), lo que sugiere que el retorno de capital está respaldado por el flujo de caja operativo actual del negocio, no por apalancamiento adicional -aunque esto no se verificó de forma independiente contra el estado de flujo de efectivo completo-.",
+      "uncertainty": "No se verificó en esta investigación si Evercore recurrió a deuda adicional para financiar estas recompras, ni se confirmó la autorización remanente exacta de recompras al cierre del tercer trimestre de 2026.",
+      "source_name": "Evercore Inc. - comunicados de resultados del primer, segundo y tercer trimestre de 2026, SEC EDGAR"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se verificó en esta investigación la Tabla Resumen de Compensación directamente desde el Form DEF 14A más reciente de Evercore. Se recomienda confirmar la compensación de John Weinberg y de los nuevos Co-Presidentes directamente contra el proxy statement definitivo antes de tratar cualquier cifra de compensación como hecho verificado.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente el Form DEF 14A definitivo más reciente de Evercore en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-27"
+  },
+  "watch": [
+    "Si Nigel Dawn o Naveen Nataraj avanzan hacia una designación formal como sucesor de John Weinberg en los próximos años, dado que la junta ha declarado explícitamente que aún no existe una decisión final.",
+    "La retención de los socios senior de Robey Warshaw en los 2-3 años posteriores al cierre de la adquisición, y si la franquicia europea contribuye de forma medible al crecimiento de ingresos consolidado.",
+    "Si el ritmo de crecimiento de ingresos de asesoría de 2026 (+38-42% interanual) se modera en 2027 conforme el ciclo de M&A evolucione.",
+    "La evolución de la razón de compensación ajustada (63.0% en el tercer trimestre de 2026) conforme la firma continúa incorporando nuevos Senior Managing Directors."
+  ]
+}

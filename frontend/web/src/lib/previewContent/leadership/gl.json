@@ -1,0 +1,47 @@
+{
+  "ticker": "GL",
+  "ceo": {
+    "name": "J. Matthew Darden",
+    "role_explanation": "Darden es co-Presidente/co-CEO de Globe Life desde enero de 2023 (anteriormente Director de Estrategia de la compañía), compartiendo la estructura de liderazgo con Frank M. Svoboda. El 16 de diciembre de 2026, Globe Life anunció que Svoboda se retirará efectivo en la asamblea anual de accionistas del 29 de abril de 2027, momento en el cual Darden se convertirá en Presidente y CEO único de la compañía. A la fecha de esta ficha (27 de diciembre de 2026), ambos siguen actuando como co-CEOs; Darden aún no ha asumido el cargo en solitario.",
+    "since": "2023-01-01",
+    "source_name": "Globe Life Inc., comunicado de prensa 'Globe Life Inc. Announces CEO Transition and Retirement of Frank M. Svoboda' (16 de diciembre de 2026, vía PR Newswire/Morningstar); SEC 8-K",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (año calendario, parcial hasta el tercer trimestre terminado el 30 de septiembre de 2026)",
+    "source_name": "Globe Life Inc. - comunicados de resultados del primer, segundo y tercer trimestre de 2026 (SEC 8-K)",
+    "note": "Globe Life reportó utilidad neta de 919.4 millones de dólares en los primeros nueve meses de 2026 frente a 895.2 millones de dólares en el mismo periodo de 2025, pese a dos recortes de guía de utilidad operativa por acción durante el año (de 15.40-15.90 dólares a 15.35-15.65 dólares) atribuidos a pérdidas de suscripción en Evry Health y a reclamos de Medicare Supplement vinculados a una demora de procesamiento de CMS. La compañía elevó su plan de recompra de acciones para 2026 a un rango de 560-610 millones de dólares (anunciado en el comunicado del primer trimestre, 23 de abril de 2026) y esperaba pagar aproximadamente 90 millones de dólares en dividendos durante el año, tras un aumento de 22% en la tasa de dividendo. El dividendo trimestral fue de 0.27 dólares por acción, declarado y pagado el 30 de enero de 2026. En agosto de 2026 (10/15 de agosto según el comunicado) la compañía anunció una nueva autorización de recompra de acciones por 2,500 millones de dólares. Esta investigación no verificó cifras exactas de gasto de capital (capex) ni el desglose detallado de deuda de largo plazo de Globe Life para 2026.",
+    "capex": "no verificado en esta investigación",
+    "long_term_debt": "no verificado en esta investigación",
+    "dividends_paid": "dividendo trimestral de 0.27 dólares por acción declarado y pagado el 30 de enero de 2026; aproximadamente 90 millones de dólares esperados en dividendos durante el año completo 2026, tras un aumento de 22% en la tasa de dividendo",
+    "buybacks": "plan de recompra de acciones para 2026 elevado a un rango de 560-610 millones de dólares (anunciado el 23 de abril de 2026); nueva autorización de recompra de 2,500 millones de dólares anunciada en agosto de 2026"
+  },
+  "decisions": [
+    {
+      "decision": "Anuncio el 16 de diciembre de 2026 de una transición de liderazgo que consolida la estructura de co-CEO vigente desde enero de 2023 en un solo CEO: Frank M. Svoboda se retirará efectivo en abril de 2027, y J. Matthew Darden -quien ya ejerce funciones de co-CEO y previamente fue Director de Estrategia- se convertirá en Presidente y CEO único, en lugar de contratar un sucesor externo.",
+      "outcome": "La decisión formaliza el liderazgo que Darden ya ejercía de facto bajo la estructura de co-CEO, lo que reduce la incertidumbre de una búsqueda externa de sucesor, pero ocurre en un contexto de litigio de accionistas aún sin resolver (ver sección de riesgos) y de dos recortes de guía de utilidad operativa durante 2026 ligados a la división de salud de la compañía (Evry Health y Medicare Supplement).",
+      "uncertainty": "No se verificó en esta investigación si la junta directiva consideró candidatos externos antes de optar por consolidar la estructura interna de co-CEO en Darden; tampoco se encontró evidencia de que la transición esté directamente vinculada a los asuntos regulatorios o de litigio descritos en la sección de riesgos.",
+      "source_name": "Globe Life Inc., comunicado de prensa 'Globe Life Inc. Announces CEO Transition and Retirement of Frank M. Svoboda' (16 de diciembre de 2026); Insurance Business Magazine, 'Matt Darden to lead Globe Life alone after Frank Svoboda's retirement in April 2027'; Coverager, 'Globe Life to end co-CEO structure'"
+    },
+    {
+      "decision": "Elevación del plan de recompra de acciones para el año completo 2026 a un rango de 560-610 millones de dólares (anunciado el 23 de abril de 2026) y una nueva autorización de recompra de 2,500 millones de dólares anunciada en agosto de 2026, mientras simultáneamente la compañía recortaba dos veces su guía de utilidad operativa por acción durante el mismo año por problemas en la división de salud.",
+      "outcome": "El ritmo agresivo de recompras continuó pese a los recortes de guía, lo que sugiere que la junta directiva no considera los problemas de Evry Health y Medicare Supplement como una amenaza a la generación de capital de largo plazo de la compañía; la utilidad operativa por acción (no la utilidad neta total) se beneficia mecánicamente de una base de acciones en circulación reducida.",
+      "uncertainty": "No se verificó en esta investigación si el ritmo de recompras se ha moderado en el cuarto trimestre de 2026 en respuesta al segundo recorte de guía (tras los resultados del tercer trimestre, 21 de octubre de 2026).",
+      "source_name": "Globe Life Inc. - comunicados de resultados del primer y tercer trimestre de 2026 (SEC 8-K); Barchart, 'Globe Life announces new share repurchase authorization'"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se verificó en esta investigación la Tabla Resumen de Compensación (Summary Compensation Table) de Frank Svoboda o J. Matthew Darden directamente desde el Form DEF 14A más reciente de Globe Life presentado ante la SEC. No se debe asumir ninguna cifra de compensación de los co-CEOs sin verificarla directamente contra el proxy statement definitivo de la compañía.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Globe Life Inc. en SEC EDGAR",
+    "source_name": "No disponible — no se consultó un DEF 14A primario en esta investigación",
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-27"
+  },
+  "watch": [
+    "La transición efectiva de liderazgo de la estructura de co-CEO (Svoboda/Darden) a CEO único (Darden) en la asamblea anual de accionistas del 29 de abril de 2027, y cualquier cambio adicional en la junta directiva antes de esa fecha.",
+    "El estado del litigio derivado de accionistas en curso en la corte federal de Texas (reestructurado en abril de 2026, sin acuerdo reportado a diciembre de 2026), que sigue activo pese al cierre de las investigaciones del DOJ y la SEC en julio de 2025.",
+    "La evolución trimestral de la pérdida de suscripción de Evry Health y de los reclamos de Medicare Supplement vinculados a la demora de procesamiento de CMS, y si estos problemas se resuelven o persisten en 2027.",
+    "Confirmar directamente contra el Form DEF 14A definitivo de Globe Life la compensación exacta de Svoboda y Darden como co-CEOs."
+  ]
+}

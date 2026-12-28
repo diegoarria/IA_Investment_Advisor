@@ -1,0 +1,54 @@
+{
+  "ticker": "BEN",
+  "ceo": {
+    "name": "Jennifer M. (Jenny) Johnson",
+    "role_explanation": "Es la presidenta y directora ejecutiva (Chairman, President and CEO) de Franklin Resources desde el relevo de Gregory Johnson en 2020, y continúa en el cargo al cierre del año fiscal 2026 (confirmada en los resultados del tercer y cuarto trimestre). En octubre de 2025, la junta directiva nombró a tres co-presidentes (Daniel Gamba, Terrence Murphy y Matthew Nicholls) que trabajan junto a Johnson y la junta en la planificación estratégica de largo plazo; Johnson dejó el cargo separado de 'presidenta de la compañía' (President) en esa reestructuración mientras mantuvo los títulos de Chairman y CEO. Johnson ha declarado públicamente que no tiene intención de irse de la compañía; no obstante, la cobertura de prensa está dividida sobre si esta reestructuración representa una delegación operativa o el inicio de un proceso de sucesión de CEO.",
+    "since": null,
+    "source_name": "Franklin Resources, Inc. - comunicado de prensa sobre la reestructuración de liderazgo, 15 de octubre de 2025; resultados del tercer y cuarto trimestre del año fiscal 2026",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (año fiscal, terminado el 30 de septiembre de 2026)",
+    "source_name": "Franklin Resources, Inc. - comunicado de resultados del cuarto trimestre y año fiscal 2026 (SEC 8-K, exhibit991q4fy26.htm)",
+    "note": "Franklin Resources reportó un AUM total de aproximadamente 1,795,000 millones de dólares al cierre del cuarto trimestre del año fiscal 2026 (30 de septiembre de 2026), un incremento de 3,500 millones de dólares en el trimestre y de 8.1% interanual. Los flujos netos de largo plazo del trimestre fueron positivos en 20,800 millones de dólares (incluyendo 3,300 millones de dólares de distribuciones reinvertidas), frente a salidas netas de largo plazo de 11,900 millones de dólares en el mismo trimestre del año anterior. Los ingresos operativos del trimestre fueron de 2,430 millones de dólares (+3.9% interanual), y la utilidad por acción diluida ajustada fue de 0.94 dólares frente a un consenso de 0.78 dólares. Para el año fiscal 2026 completo, los flujos netos de largo plazo fueron positivos en los cuatro trimestres, sumando 84,100 millones de dólares -cifra que incluye 11,700 millones de dólares de salidas netas específicas de Western Asset Management-, los ingresos operativos totales del año fueron de 9,420 millones de dólares (+7.3% interanual), y la utilidad por acción diluida ajustada del año fue de 3.07 dólares. La compañía estableció como objetivo un margen operativo ajustado de aproximadamente 30% para el año fiscal 2027 y elevó su objetivo de margen operativo ajustado para el año fiscal 2029 a 35%. El 30 de julio de 2026, Franklin entró en un nuevo acuerdo de crédito revolvente de 1,500 millones de dólares a cinco años (liderado por Bank of America), con vencimiento en 2031 y precios escalonados según la calificación crediticia de deuda de la compañía, sujeto a un límite de apalancamiento neto consolidado de 3.25x. No se encontró en esta investigación una cifra verificada de dividendo por acción o de recompra de acciones para el año fiscal 2026 -se recomienda confirmar directamente contra el 10-Q o comunicado de prensa más reciente antes de publicar una cifra específica-. Tampoco se encontró ninguna acción de calificación crediticia (Moody's/S&P/Fitch) para 2026.",
+    "capex": "no verificado en esta investigación",
+    "long_term_debt": "no verificado en esta investigación; nuevo acuerdo de crédito revolvente de 1,500 millones de dólares a cinco años, firmado el 30 de julio de 2026, con límite de apalancamiento neto consolidado de 3.25x",
+    "dividends_paid": "no verificado en esta investigación — se recomienda confirmar directamente contra el comunicado de resultados o el 10-Q/10-K más reciente antes de publicar una cifra específica",
+    "buybacks": "no verificado en esta investigación — se recomienda confirmar directamente contra el comunicado de resultados o el 10-Q/10-K más reciente antes de publicar una cifra específica"
+  },
+  "decisions": [
+    {
+      "decision": "Resolución de los asuntos legales a nivel de la firma relacionados con el escándalo de asignación de operaciones ('cherry-picking') de Ken Leech en Western Asset Management: la SEC acordó una multa civil de 100 millones de dólares (orden administrativa del 5 de junio de 2026) y el DOJ notificó que Western Asset ya no es sujeto de su investigación.",
+      "outcome": "Los asuntos legales a nivel de la firma se consideran en gran medida resueltos, pero el daño reputacional y de confianza de clientes persiste de forma cuantificable: Western Asset Management tuvo 11,700 millones de dólares de salidas netas de largo plazo en el año fiscal 2026, incluso mientras el resto de la compañía crecía y reportaba flujos netos positivos en los cuatro trimestres.",
+      "uncertainty": "Se confirmaron dos procedimientos separados y no contradictorios: la declaración de culpabilidad penal de Ken Leech por obstrucción a la justicia ocurrió en junio de 2026 en una corte federal de Manhattan, antes de su juicio programado; por separado, la SEC obtuvo una sentencia civil definitiva por consentimiento contra Leech en su propio caso civil (comunicado de litigio lr-26666, 6 de octubre de 2026, sentencia emitida el 7 de octubre de 2026). No son hechos en conflicto, sino dos procesos distintos (penal y civil) ya resueltos.",
+      "source_name": "SEC, orden administrativa del 5 de junio de 2026 contra Western Asset Management; SEC, comunicado de litigio del 6 de octubre de 2026 sobre Ken Leech"
+    },
+    {
+      "decision": "Expansión agresiva y concentrada en el tiempo del negocio de alternativos mediante múltiples transacciones: la toma de una participación mayoritaria en Stoneshield Capital (anunciada el 8 de septiembre de 2026, que triplicaría el AUM europeo de Clarion Partners a ~13,000 millones de dólares) y el cierre de un vehículo de obligación garantizada de 1,500 millones de dólares combinando exposición de secundarios de Lexington Partners y préstamos directos de Benefit Street Partners (agosto de 2026).",
+      "outcome": "El AUM total de alternativos alcanzó aproximadamente 294,000-300,000 millones de dólares a mediados/finales de 2026, frente a aproximadamente 252,000 millones de dólares en marzo de 2025 -un crecimiento sustancial en poco más de un año-, aunque esta investigación no cuantificó el efecto directo en la utilidad operativa consolidada de estas transacciones específicas.",
+      "uncertainty": "No se verificó la fecha exacta de cierre de la adquisición de Apera (anunciada a mediados de 2025) ni el efecto financiero detallado de integración de Stoneshield dentro de Clarion Partners.",
+      "source_name": "Franklin Resources, Inc. - comunicados de prensa sobre Stoneshield/Clarion (8 de septiembre de 2026) y sobre el vehículo de Lexington/Benefit Street Partners (agosto de 2026)"
+    },
+    {
+      "decision": "Reestructuración de liderazgo de octubre de 2025, en la que la junta nombró a tres co-presidentes (Daniel Gamba, Terrence Murphy y Matthew Nicholls) que trabajan junto a la CEO Jenny Johnson y la junta en la planificación estratégica de largo plazo, mientras Johnson dejó el título separado de presidenta de la compañía (President).",
+      "outcome": "Johnson continúa como Chairman y CEO confirmada en los resultados del tercer y cuarto trimestre del año fiscal 2026; no se ha anunciado ningún cambio de CEO. La cobertura de prensa está dividida entre interpretar esto como una delegación operativa normal o como el inicio de un proceso de sucesión de CEO.",
+      "uncertainty": "No se verificó de forma independiente la intención real de la junta directiva detrás de esta estructura; esta investigación encontró cobertura de prensa con interpretaciones divididas y ninguna confirmación oficial de un plan de sucesión formal.",
+      "source_name": "Franklin Resources, Inc. - comunicado de prensa, 15 de octubre de 2025"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se verificó en esta investigación la Tabla Resumen de Compensación (Summary Compensation Table) directamente desde el Form DEF 14A más reciente de Franklin Resources presentado ante la SEC. Se recomienda confirmar directamente contra el DEF 14A definitivo antes de tratar cualquier cifra de compensación de Jenny Johnson como un hecho verificado.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Franklin Resources en SEC EDGAR",
+    "source_name": "no aplica — dato no verificado en esta investigación",
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-27"
+  },
+  "watch": [
+    "Confirmar directamente contra el Form DEF 14A definitivo de Franklin Resources la compensación exacta de Jenny Johnson como CEO y su estructura.",
+    "Si la reestructuración de octubre de 2025 (tres co-presidentes) evoluciona hacia un anuncio formal de sucesión de CEO, o si se mantiene como una delegación operativa permanente sin cambio de CEO.",
+    "La evolución de los flujos netos específicos de Western Asset Management en reportes trimestrales futuros, y si el daño reputacional del escándalo de Ken Leech continúa drenando AUM pese a la resolución de los asuntos legales a nivel de la firma.",
+    "El estatus de cualquier litigio adicional relacionado con Ken Leech o Western Asset Management más allá de la declaración de culpabilidad penal (junio de 2026) y la sentencia civil por consentimiento de la SEC (octubre de 2026), ambas ya resueltas.",
+    "Confirmar cifras exactas de dividendo por acción y recompra de acciones para el año fiscal 2026 directamente contra el 10-K o comunicado de resultados más reciente, ya que no se verificaron en esta investigación."
+  ]
+}

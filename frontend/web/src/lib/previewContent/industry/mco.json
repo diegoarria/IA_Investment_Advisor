@@ -1,0 +1,79 @@
+{
+  "ticker": "MCO",
+  "competitors": [
+    {
+      "segment": "Calificaciones crediticias",
+      "rivals": ["S&P Global Ratings", "Fitch Ratings"],
+      "note": "Moody's y S&P Global son comúnmente descritos como las dos agencias calificadoras dominantes a nivel global, con Fitch Ratings como un distante tercer actor. Una cifra de reparto de mercado comúnmente citada ('40/40/15') no pudo ser verificada contra una fuente primaria y actualizada (2026) en esta investigación; las fuentes autorizadas a consultar serían el reporte 'CRA Market Share Calculation 2026' de ESMA (Unión Europea) o el reporte equivalente de la FCA del Reino Unido.",
+      "source_name": "No se encontró una fuente primaria verificada para la cifra de reparto de mercado 2026; se recomienda consultar directamente el reporte de ESMA o de la FCA del Reino Unido",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Datos, analítica y software de gestión de riesgo (Moody's Analytics)",
+      "rivals": ["Bloomberg", "LSEG (incluyendo Refinitiv/World-Check)", "Dun & Bradstreet"],
+      "note": "En el espacio de analítica/datos/riesgo, Moody's Analytics compite con proveedores mucho más grandes y diversificados que en el negocio de calificaciones, sin el foso regulatorio que protege a este último. Es un espacio fragmentado y competitivo.",
+      "source_name": "Materiales corporativos de Moody's Analytics (moodys.com) y cobertura de la industria de analítica financiera",
+      "confidence": "media"
+    },
+    {
+      "segment": "Cumplimiento/KYC-AML",
+      "rivals": ["LexisNexis Risk Solutions", "Kyckr", "Hawk AI", "KYC360"],
+      "note": "El producto de cumplimiento de Moody's Analytics (Compliance Catalyst) fue nombrado líder de categoría en los Chartis 2026 RiskTech Quadrants para Soluciones y Datos KYC, compitiendo en un espacio fragmentado de proveedores especializados.",
+      "source_name": "Chartis 2026 RiskTech Quadrants para Soluciones y Datos KYC (publicado vía materiales de Moody's)",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ingresos en el año fiscal 2025 y desaceleración en el tercer trimestre de 2026",
+        "finding": "Moody's reportó ingresos totales de 7,700 millones de dólares en el año fiscal 2025 (+9% interanual), con MIS y MA creciendo cada uno aproximadamente 9%. Sin embargo, en el tercer trimestre de 2026, los ingresos totales fueron de aproximadamente 2,020 millones de dólares, prácticamente planos interanual (+1%), con MIS cayendo 1% por menor actividad de emisión de deuda de alto rendimiento, mientras que MA mantuvo un crecimiento más estable de ARR (+8%).",
+        "figure_note": "Ingresos FY2025 de 7,700 millones de dólares (+9%); ingresos del tercer trimestre de 2026 de aproximadamente 2,020 millones de dólares (+1%), con MIS -1% y MA ARR +8%.",
+        "source_document_date": "2026-10-21",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "S&P Global Ratings",
+      "evidence": "S&P Global es considerado el competidor más directo de Moody's en calificaciones crediticias, con una posición de mercado de magnitud similar dentro del duopolio/oligopolio del sector. Ambas compañías operan bajo el mismo marco regulatorio NRSRO y enfrentan el mismo desafío de 23 fiscales generales estatales sobre prácticas ESG anunciado en abril de 2026.",
+      "caveat": "No se verificó en esta investigación una cifra de participación de mercado exacta y actualizada que compare a Moody's con S&P Global para 2026.",
+      "source_name": "No se encontró una fuente primaria verificada para la comparación exacta de participación de mercado 2026",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Una coalición de 23 fiscales generales estatales liderados por republicanos acusó en abril de 2026 a Moody's, S&P y Fitch de conflictos de interés no revelados vinculados a compromisos ESG. Una carta separada y posterior del fiscal general de Montana a la SEC, enfocada específicamente en Moody's, siguió en septiembre de 2026.",
+      "what_it_means": "El sector de calificaciones crediticias enfrenta un escrutinio político/regulatorio creciente sobre sus prácticas ESG, un tema que se ha vuelto parte del debate político más amplio en Estados Unidos sobre inversión ESG.",
+      "effect_on_company": "No se confirmó en esta investigación si este desafío ha derivado en alguna acción de ejecución real de la SEC contra Moody's; el asunto permanece abierto y no resuelto a la fecha de esta investigación (diciembre de 2026).",
+      "is_prediction": false,
+      "source_name": "Cobertura de Bloomberg Law sobre la carta de fiscales generales estatales a la SEC, abril de 2026",
+      "confidence": "media"
+    },
+    {
+      "change": "Moody's está expandiendo su franquicia de calificaciones hacia mercados emergentes/locales mediante participaciones minoritarias en agencias calificadoras domésticas, como Tassnief/Simah Rating Agency en Arabia Saudita (anunciado el 7 de diciembre de 2026) y PhilRatings en Filipinas (anunciado el 14 de septiembre de 2026), además de la adquisición completa previa de ICR Chile (completada en junio de 2025).",
+      "what_it_means": "Este es un patrón estratégico claro y repetido: expansión global mediante participaciones minoritarias/socios locales en lugar de fusiones y adquisiciones completas, lo que le permite a Moody's extender su presencia en mercados emergentes sin asumir el riesgo y costo completo de una adquisición total.",
+      "effect_on_company": "No se cuantificó en esta investigación el efecto de ingresos específico de estas participaciones minoritarias en los resultados consolidados de Moody's.",
+      "is_prediction": false,
+      "source_name": "Comunicados de relaciones con inversionistas de Moody's (ir.moodys.com) sobre las participaciones en Tassnief/Simah (7 de diciembre de 2026) y PhilRatings (14 de septiembre de 2026)",
+      "confidence": "media"
+    },
+    {
+      "change": "Moody's está posicionando sus datos propietarios de crédito/riesgo como una ventaja en la era de la inteligencia artificial, haciéndolos disponibles vía APIs, conectores de Model Context Protocol (MCP), el Snowflake Marketplace y 'habilidades de IA' para plataformas como Microsoft 365 Copilot.",
+      "what_it_means": "Si los modelos de IA logran aproximar el análisis crediticio sin necesidad de licenciar datos propietarios, esto podría erosionar la ventaja de datos de Moody's Analytics; la estrategia de la compañía es una apuesta activa frente a este riesgo.",
+      "effect_on_company": "No se verificó un efecto medible en ingresos o retención de clientes atribuible específicamente a esta estrategia; el crecimiento de ARR de Moody's Analytics (+8% interanual en el tercer trimestre de 2026) es consistente con la tendencia previa, sin un salto discontinuo claramente atribuible a estas integraciones de IA.",
+      "is_prediction": true,
+      "source_name": "Entrevista de Rob Fauber (CEO de Moody's) con diginomica sobre estrategia de inteligencia artificial de la compañía",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El resultado del desafío de 23 fiscales generales estatales republicanos ante la SEC sobre prácticas ESG de las agencias calificadoras, anunciado en abril de 2026 y no resuelto a la fecha de esta investigación.",
+    "La trayectoria de los ingresos de MIS en los próximos trimestres frente a la actividad de emisión de deuda de alto rendimiento y el entorno de tasas de interés.",
+    "El efecto medible, si lo hay, de la estrategia de distribución de datos de Moody's Analytics vía integraciones de inteligencia artificial en el crecimiento de ARR del segmento.",
+    "Confirmar contra una fuente primaria (reporte de ESMA o de la FCA del Reino Unido) la cifra exacta y actualizada de reparto de mercado global de calificaciones crediticias entre Moody's, S&P Global y Fitch."
+  ]
+}

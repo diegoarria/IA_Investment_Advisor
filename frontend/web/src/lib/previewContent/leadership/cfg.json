@@ -1,0 +1,54 @@
+{
+  "ticker": "CFG",
+  "ceo": {
+    "name": "Bruce Van Saun",
+    "role_explanation": "Es el presidente ejecutivo (Chairman and CEO) de Citizens Financial Group desde su salida a bolsa (IPO) en 2014, tras liderar la separación del negocio de Royal Bank of Scotland (RBS) en Estados Unidos. A sus 69 años, Van Saun ha señalado públicamente que su gestión se acerca al final ('going into the sunset', según cobertura de Bloomberg Law de julio de 2026), mientras el presidente Brendan Coughlin ha recibido un mandato cada vez más amplio que lo consolida como el sucesor interno evidente. No se ha nombrado un sucesor formal ni se ha fijado una fecha de salida; esta debe tratarse como una sucesión activamente en marcha, no resuelta.",
+    "since": "2014-01-01",
+    "source_name": "Bloomberg Law, 'Citizens Readies for Life After CEO Goes Into the Sunset' (8 de julio de 2026)",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (año calendario, datos a través del tercer trimestre terminado el 30 de septiembre de 2026)",
+    "source_name": "Citizens Financial Group - Comunicados de resultados del segundo y tercer trimestre de 2026 (SEC EDGAR, CIK 0000759944)",
+    "note": "Citizens reportó una utilidad neta de 636 millones de dólares en el tercer trimestre de 2026 (+29% interanual) y una utilidad por acción diluida de 1.41 dólares (+34% interanual). El dividendo trimestral fue elevado a 0.52 dólares por acción (desde 0.46 dólares) en el tercer trimestre de 2026. La autorización de recompra de acciones para 2026 fue de entre 700 y 850 millones de dólares, frente a 600 millones de dólares ejecutados en 2025. El ratio de capital CET1 no fue confirmado con una cifra específica en esta investigación para el tercer trimestre de 2026; la cifra de 10.4% corresponde al segundo trimestre de 2026. Esta investigación no verificó directamente contra el 10-Q el ratio de eficiencia del tercer trimestre de 2026 ni el desglose completo de gasto de capital (capex).",
+    "capex": "no verificado de forma independiente en esta investigación — se recomienda revisar directamente el estado de flujo de efectivo del 10-Q más reciente",
+    "long_term_debt": "no verificado de forma independiente en esta investigación para el tercer trimestre de 2026",
+    "dividends_paid": "dividendo trimestral elevado a 0.52 dólares por acción desde 0.46 dólares, declarado en el tercer trimestre de 2026",
+    "buybacks": "autorización de 700 a 850 millones de dólares para 2026, frente a 600 millones de dólares ejecutados en 2025"
+  },
+  "decisions": [
+    {
+      "decision": "Ampliación del mandato de Brendan Coughlin (presidente de Citizens desde abril de 2025) el 8 de julio de 2026, para incluir la supervisión de Commercial Banking además de Consumer Banking, Private Bank y Wealth, consolidando bajo su liderazgo casi la totalidad del negocio operativo del banco.",
+      "outcome": "Van Saun caracterizó el movimiento como 'un paso natural siguiente para ampliar y profundizar su experiencia en todos los aspectos del banco'; la cobertura de prensa (Bloomberg Law) enmarcó el movimiento explícitamente como parte de la preparación de sucesión de CEO, dado que ocurrió la misma semana que comentarios públicos de Van Saun sobre acercarse al final de su gestión.",
+      "uncertainty": "No se ha confirmado si Coughlin será efectivamente el próximo CEO, ni se ha fijado una fecha de transición; esta investigación trata la sucesión como activamente en marcha pero no resuelta.",
+      "source_name": "Citizens Financial Group, comunicado de prensa sobre la ampliación del mandato de Brendan Coughlin (8 de julio de 2026): https://investor.citizensbank.com/about-us/newsroom/latest-news/2026/2026-07-08-213032849.aspx ; Bloomberg Law, 'Citizens Readies for Life After CEO Goes Into the Sunset' (8 de julio de 2026)"
+    },
+    {
+      "decision": "Rediseño activo de la red de sucursales durante 2026-2027: cierre de entre 100 y 120 sucursales de tipo supermercado/in-store y apertura de entre 50 y 60 sucursales nuevas independientes orientadas a asesoría y banca empresarial, con foco de crecimiento en el área metropolitana de Nueva York.",
+      "outcome": "La gerencia detalló este plan en la llamada de resultados del segundo trimestre de 2026 como parte de una estrategia de reasignación de capital hacia mercados de mayor crecimiento (aproximadamente 170 sucursales en el área metropolitana de Nueva York) en lugar de defender una huella estática en Nueva Inglaterra.",
+      "uncertainty": "Esta investigación no verificó el ritmo real de ejecución del plan de cierre/apertura más allá de los comentarios de la llamada de resultados, ni cuantificó el ahorro de costos esperado frente al costo de la transición.",
+      "source_name": "Citizens Financial Group - Comunicado de resultados del segundo trimestre de 2026: https://investor.citizensbank.com/~/media/Files/C/CitizensBank-IR/2q26-earnings-press-release.pdf"
+    },
+    {
+      "decision": "Elevación del dividendo trimestral a 0.52 dólares por acción (desde 0.46 dólares) y mantenimiento de una autorización de recompra de acciones de entre 700 y 850 millones de dólares para 2026 (frente a 600 millones de dólares ejecutados en 2025), en un contexto de utilidad neta creciente (+29% interanual en el tercer trimestre de 2026).",
+      "outcome": "El aumento de dividendo y la mayor autorización de recompra reflejan la mejora de rentabilidad del banco durante 2026, impulsada por la expansión del margen financiero neto y el crecimiento del ingreso neto por intereses.",
+      "uncertainty": "No se verificó en esta investigación el ratio de pago (payout ratio) exacto resultante ni el remanente de la autorización de recompra al cierre del tercer trimestre de 2026.",
+      "source_name": "Citizens Financial Group - Comunicados de resultados del segundo y tercer trimestre de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se verificó en esta investigación la Tabla Resumen de Compensación (Summary Compensation Table) directamente desde el Form DEF 14A más reciente de Citizens Financial Group. Esta ficha no incluye cifras de compensación del CEO como dato verificado; se recomienda confirmarlas directamente contra el DEF 14A definitivo antes de tratarlas como hecho verificado.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Citizens Financial Group en SEC EDGAR (CIK 0000759944)",
+    "source_name": "No aplica — dato no verificado en esta investigación",
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-27"
+  },
+  "watch": [
+    "Cualquier anuncio formal de sucesión de CEO o fecha de salida de Bruce Van Saun, dado que el presidente Brendan Coughlin ha sido consolidado como el sucesor interno evidente pero ningún nombramiento formal se ha hecho.",
+    "El ritmo real de ejecución del plan de cierre/apertura de sucursales (100-120 cierres, 50-60 aperturas) durante 2026-2027 y su efecto en la retención de clientes y depósitos.",
+    "La trayectoria del margen financiero neto de Citizens en próximos trimestres frente a la guía de la gerencia, dado que parte de la mejora reciente refleja factores transitorios (menor carga de swaps terminados).",
+    "El desenlace de la demanda colectiva ERISA sobre el plan 401(k) presentada contra Citizens Financial Group y sus fiduciarios en octubre de 2026 en un tribunal federal de Rhode Island.",
+    "Confirmar directamente contra el Form DEF 14A definitivo de Citizens la compensación exacta del CEO y su estructura."
+  ]
+}

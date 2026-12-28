@@ -1,0 +1,79 @@
+{
+  "ticker": "FDS",
+  "competitors": [
+    {
+      "segment": "Terminales y plataformas de datos/analítica financiera integral",
+      "rivals": ["Bloomberg Terminal", "LSEG/Refinitiv", "S&P Global Market Intelligence (Capital IQ)"],
+      "note": "Bloomberg Terminal es tradicionalmente considerado el competidor más directo de FactSet en el espacio de terminales de datos y analítica financiera integral para profesionales de inversión, seguido por LSEG/Refinitiv y S&P Capital IQ. No se encontraron en esta investigación cifras confiables de participación de mercado entre estas plataformas para 2026; solo se identificaron puntuaciones de sentimiento de usuarios en sitios de reseñas (G2: Bloomberg Terminal 4.4/5, FactSet Workstation 4.3/5), que reflejan satisfacción reportada por usuarios, no participación de mercado real.",
+      "source_name": "G2 (puntuaciones de reseñas de usuarios, consultado diciembre de 2026); Scuttleblurb Substack, 'FDS/LSE-Refinitiv market infrastructure analysis': https://scuttleblurb.substack.com/p/fds-lserefinitiv-market-infrastructure",
+      "confidence": "media"
+    },
+    {
+      "segment": "Entrantes nativos de inteligencia artificial generativa",
+      "rivals": ["AlphaSense (incluyendo Tegus, adquirida)", "Morningstar"],
+      "note": "AlphaSense, que adquirió Tegus, es el entrante nativo de IA más citado como competidor directo de FactSet, PitchBook y (antes de su adquisición) Tegus, según una entrevista de producto de su propia liderazgo (vía Sacra). Sin embargo, el mismo liderazgo de AlphaSense enmarca su estrategia competitiva como de adyacencia/complementariedad frente a terminales incumbentes como FactSet y Bloomberg (financiada desde la misma partida presupuestaria del cliente) en lugar de un reemplazo directo, lo que matiza la narrativa de 'la IA va a reemplazar a FactSet' hacia una de erosión de presupuesto/puestos de usuario en el corto plazo más que de desplazamiento total.",
+      "source_name": "Sacra, entrevista sobre la competencia real de AlphaSense: https://sacra.com/chat/h/3ec62c56-4f47-45aa-b576-6bbb5aea9315/ ; Allmind, 'AlphaSense Competitors: A Market Map for 2026': https://allmind.ai/research/alphasense-competitors-2026",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ASV orgánico e ingresos en el año fiscal 2026 y primer trimestre del año fiscal 2027",
+        "finding": "FactSet reportó un ASV orgánico de aproximadamente 2,570 millones de dólares al cierre del año fiscal 2026 (31 de agosto de 2026), +7.0% interanual, e ingresos GAAP de aproximadamente 2,480 millones de dólares (+6.7% interanual). En el primer trimestre del año fiscal 2027 (cerrado el 30 de noviembre de 2026), el ASV orgánico continuó creciendo +7.0% hasta 2,575 millones de dólares, e ingresos de 643.8 millones de dólares (+5.9% interanual, +6.1% orgánico), superando el consenso de analistas.",
+        "figure_note": "ASV orgánico de aproximadamente 2,570-2,575 millones de dólares (+7.0% interanual) tanto al cierre del año fiscal 2026 como en el primer trimestre del año fiscal 2027; ingresos de aproximadamente 2,480 millones de dólares en el año fiscal 2026 completo (+6.7%) y 643.8 millones de dólares en el primer trimestre del año fiscal 2027 (+5.9%).",
+        "source_document_date": "2026-12-17",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      },
+      {
+        "label": "Compresión de margen operativo ajustado pese al crecimiento de ingresos",
+        "finding": "A pesar del crecimiento de 6.7% en ingresos en el año fiscal 2026, el margen operativo ajustado de FactSet cayó a 34.5% desde 36.3% el año anterior, debido a mayor compensación ligada al ASV y mayor gasto en tecnología asociado al 'pivote de IA'. La gestión calificó este nivel como el 'piso', con una guía de expansión de margen de apenas 25 a 75 puntos básicos para el año fiscal 2027, lo que indica que el crecimiento de ingresos no se está traduciendo plenamente en expansión de rentabilidad en el corto plazo.",
+        "figure_note": "Margen operativo ajustado de 34.5% en el año fiscal 2026 frente a 36.3% en el año fiscal 2025, con guía de expansión de solo 25-75 puntos básicos para el año fiscal 2027.",
+        "source_document_date": "2026-09-30",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "AlphaSense",
+      "evidence": "AlphaSense, tras adquirir Tegus, se posiciona explícitamente (según su propio liderazgo de producto, vía Sacra) como competidor directo de FactSet y PitchBook en investigación de inversión asistida por IA, compitiendo por el mismo presupuesto de datos/analítica que hoy captura FactSet.",
+      "caveat": "El mismo liderazgo de AlphaSense enmarca su posicionamiento como de adyacencia/complementariedad frente a terminales incumbentes, no de reemplazo directo inmediato; no se verificó en esta investigación una cifra de participación de mercado o de clientes perdidos por FactSet específicamente hacia AlphaSense.",
+      "source_name": "Sacra, entrevista sobre la competencia real de AlphaSense: https://sacra.com/chat/h/3ec62c56-4f47-45aa-b576-6bbb5aea9315/",
+      "confidence": "media"
+    },
+    {
+      "rival": "Bloomberg Terminal",
+      "evidence": "Bloomberg Terminal mantiene una posición de liderazgo percibido en el espacio de terminales de datos financieros integrales, con una puntuación de satisfacción de usuario ligeramente superior a la de FactSet Workstation en sitios de reseñas (G2: 4.4/5 frente a 4.3/5).",
+      "caveat": "Las puntuaciones de sitios de reseñas reflejan satisfacción reportada por usuarios, no participación de mercado real ni cifras de ingresos comparables entre ambas compañías (Bloomberg es privada y no divulga cifras financieras detalladas); no se encontró en esta investigación una comparación de participación de mercado verificada entre ambas.",
+      "source_name": "G2 (puntuaciones de reseñas de usuarios, consultado diciembre de 2026)",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "El temor de los inversionistas a que la inteligencia artificial generativa haga que los datos y el análisis financiero sean más baratos y accesibles fuera de plataformas cerradas como FactSet llevó a una caída de aproximadamente 39% en la acción de FactSet en seis meses hacia marzo de 2026, y a que firmas de capital privado (Thoma Bravo, Hellman & Friedman) exploraran -sin confirmar- una posible adquisición.",
+      "what_it_means": "El sector de datos y analítica financiera enfrenta una revalorización del riesgo de disrupción por IA generativa: el mercado está descontando la posibilidad de que el poder de fijación de precios de los proveedores incumbentes (FactSet, Bloomberg, LSEG) se erosione si los modelos de IA pueden replicar parte del valor analítico sin requerir una suscripción completa a estas plataformas.",
+      "effect_on_company": "FactSet respondió con un 'pivote de IA' explícito durante los años fiscales 2026-2027, incluyendo mayor gasto en tecnología que comprimió el margen operativo ajustado a 34.5% desde 36.3%, y el lanzamiento de soluciones de IA que contribuyeron con un porcentaje de doble dígito al nuevo ASV en el primer trimestre del año fiscal 2027.",
+      "is_prediction": false,
+      "source_name": "Reuters vía Yahoo Finance, 'Analysis: AI fears temper interest as private equity firms weigh data company deals' (5 de marzo de 2026): https://finance.yahoo.com/news/analysis-ai-fears-temper-interest-110631842.html",
+      "confidence": "alta"
+    },
+    {
+      "change": "La retención de clientes (logos) de FactSet ha caído de aproximadamente 94% a 89% en los últimos aproximadamente 4.5 años, incluso mientras la retención de ASV en dólares se mantenía consistentemente por encima de 95%, según un desglose de un analista externo.",
+      "what_it_means": "Esta divergencia sugiere una polarización dentro de la base de clientes de FactSet: las cuentas grandes y ya embebidas en el flujo de trabajo de la plataforma siguen renovando y expandiendo su gasto de forma estable, mientras que clientes más pequeños o con menor gasto parecen estar migrando hacia alternativas de menor costo o entrantes nativos de IA.",
+      "effect_on_company": "Si esta tendencia continúa, FactSet podría depender cada vez más de un número menor de cuentas grandes para sostener el crecimiento de ASV, lo que aumentaría la concentración de ingresos en esas relaciones clave y reduciría la base de clientes más pequeños que históricamente ha servido.",
+      "is_prediction": true,
+      "source_name": "Scuttleblurb Substack, 'FDS/LSE-Refinitiv market infrastructure analysis': https://scuttleblurb.substack.com/p/fds-lserefinitiv-market-infrastructure",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El resultado de las demandas antimonopolio contra CUSIP Global Services y FactSet (moción de desestimación de abril de 2026, nuevas demandas de agosto de 2026).",
+    "El estatus actual del interés exploratorio de Thoma Bravo y Hellman & Friedman en una posible adquisición de FactSet, reportado por Reuters en marzo de 2026 sin confirmación de avance posterior encontrada en esta investigación.",
+    "La evolución de la retención de clientes (logos) frente a la retención de ASV en dólares en comunicados de resultados futuros, como indicador de si la polarización de la base de clientes se profundiza o se revierte.",
+    "El ritmo de adopción de productos de IA nativa (AlphaSense y similares) por parte de clientes institucionales, y si FactSet logra monetizar sus propias soluciones de IA lo suficientemente rápido como para compensar la presión de márgenes observada en el año fiscal 2026."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "ticker": "TROW",
+  "ceo": {
+    "name": "Robert W. (Rob) Sharps",
+    "role_explanation": "Es presidente de la junta directiva (Chair) y director ejecutivo (CEO) de T. Rowe Price Group. Un comunicado de la propia compañía del 18 de mayo de 2026 confirma que Sharps continúa en su cargo sin cambios de sucesión en 2026, pese a una reestructuración significativa del resto del banco ejecutivo durante el año (ver sección de decisiones).",
+    "since": null,
+    "source_name": "T. Rowe Price Group, comunicado de prensa, 18 de mayo de 2026",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (año calendario, datos al tercer trimestre terminado el 30 de septiembre de 2026)",
+    "source_name": "T. Rowe Price Group, Form 8-K del tercer trimestre de 2026, SEC EDGAR",
+    "note": "T. Rowe Price reportó ingresos netos de 2,004.9 millones de dólares en el tercer trimestre de 2026, con utilidad neta GAAP atribuible a la compañía de 612.3 millones de dólares (EPS diluido GAAP de 2.79 dólares, una caída de 5.2% interanual) y utilidad neta ajustada de 629.5 millones de dólares (EPS diluido ajustado de 2.86 dólares, que superó las estimaciones de los analistas). La junta directiva elevó el dividendo trimestral a 1.30 dólares por acción en febrero de 2026 (+2.36% frente a 1.27 dólares), marcando el 40º año consecutivo de incrementos de dividendo desde la salida a bolsa de la compañía. El número de acciones en circulación cayó de 218.6 millones (31 de diciembre de 2025) a 213.3 millones (30 de septiembre de 2026), consistente con un programa continuo de recompra de acciones, aunque esta investigación no verificó el monto exacto de recompras del año 2026 contra una fuente primaria (el comunicado del tercer trimestre no desglosa el monto de recompras en dólares). No se verificó en esta investigación la calificación crediticia actual de T. Rowe Price.",
+    "capex": "no verificado en esta investigación",
+    "long_term_debt": "T. Rowe Price mantiene históricamente un balance de bajo o nulo apalancamiento; no se verificó una cifra exacta de deuda de largo plazo contra una fuente primaria en esta investigación",
+    "dividends_paid": "dividendo trimestral de 1.30 dólares por acción desde febrero de 2026 (+2.36% frente a 1.27 dólares), 40º año consecutivo de incrementos de dividendo desde la salida a bolsa de la compañía",
+    "buybacks": "acciones en circulación cayeron de 218.6 millones (31 de diciembre de 2025) a 213.3 millones (30 de septiembre de 2026), consistente con recompras continuas; monto exacto en dólares para 2026 no verificado en esta investigación (fuente secundaria, Zacks, cita aproximadamente 625 millones de dólares en recompras durante 2025, no verificado contra una fuente primaria)"
+  },
+  "decisions": [
+    {
+      "decision": "Reestructuración significativa del banco ejecutivo durante 2026, incluyendo el nombramiento de Eric Veiel como Presidente efectivo el 1 de junio de 2026 (manteniendo su rol de Co-Jefe de Inversiones Globales/Co-CIO), Sébastien Page como Co-Jefe de Inversiones Globales y CIO, Wyatt Lee como Jefe de Multiactivos Global efectivo el 1 de octubre de 2026, y el retiro de Steph Jackson (jefa de T. Rowe Price Investment Management, el brazo regulado en el Reino Unido) a finales de 2026, sucedida por Steven Krichbaum a partir del 1 de enero de 2027.",
+      "outcome": "La reestructuración consolidó un banco de liderazgo más amplio bajo el CEO Rob Sharps, sin que este último cambiara de posición. No se verificó en esta investigación si estos cambios tuvieron algún efecto medible en el ritmo de salidas netas de clientes, que en el tercer trimestre de 2026 se AMPLIARON a 28,300 millones de dólares frente a 7,900 millones de dólares en el mismo trimestre de 2025.",
+      "uncertainty": "No se verificó en esta investigación si la reestructuración del banco ejecutivo fue una respuesta directa a la aceleración de las salidas netas de clientes o si respondió a otras consideraciones de planeación de sucesión no reveladas públicamente.",
+      "source_name": "T. Rowe Price Group, comunicados de prensa sobre expansión de liderazgo, 2026"
+    },
+    {
+      "decision": "Salida del director de operaciones (COO) Kimberly Johnson, anunciada el 3 de noviembre de 2025 y efectiva en diciembre de 2025, con su función reemplazada por un nuevo grupo de Tecnología, Datos y Operaciones bajo el director de tecnología (CTO) Ramon Richards.",
+      "outcome": "Esta salida ocurrió técnicamente a finales de 2025, pero sus efectos organizacionales -la nueva estructura bajo Richards- siguieron vigentes durante todo 2026. No se verificó en esta investigación el efecto operativo medible de este cambio.",
+      "uncertainty": "No se verificó en esta investigación la razón específica de la salida de Kimberly Johnson ni si fue voluntaria o parte de una reestructuración planeada.",
+      "source_name": "T. Rowe Price Group, comunicado de prensa sobre transición de liderazgo, 3 de noviembre de 2025"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se verificó en esta investigación la Tabla Resumen de Compensación (Summary Compensation Table) directamente desde el Form DEF 14A más reciente de T. Rowe Price presentado ante la SEC. Por lo tanto, no se incluye ninguna cifra de compensación del CEO Rob Sharps en esta ficha como dato verificado; se recomienda confirmarla directamente contra el DEF 14A definitivo antes de tratarla como un hecho verificado.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de T. Rowe Price en SEC EDGAR",
+    "source_name": "no disponible — no verificado en esta investigación",
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-27"
+  },
+  "watch": [
+    "Si el ritmo de salidas netas de clientes mejora secuencialmente en el cuarto trimestre de 2026 y en 2027, tal como guió la gerencia, o si continúa ampliándose.",
+    "Confirmar directamente contra el Form DEF 14A definitivo de T. Rowe Price la compensación exacta del CEO Rob Sharps y su estructura.",
+    "El ritmo de crecimiento de AUM de Oak Hill Advisors/alternativos en reportes trimestrales futuros frente al ritmo de salidas netas en el negocio activo tradicional.",
+    "Cualquier cambio adicional en el banco ejecutivo de T. Rowe Price tras la reestructuración de 2026, y si eventualmente se revela algún plan de sucesión para el propio CEO Rob Sharps."
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "ticker": "TROW",
+  "competitors": [
+    {
+      "segment": "Gestión pasiva/ETF e índices",
+      "rivals": ["BlackRock (iShares)", "Vanguard", "Fidelity"],
+      "note": "T. Rowe Price no tiene un negocio pasivo/ETF de escala relevante, a diferencia de BlackRock, Vanguard y Fidelity, que pueden monetizar AUM a comisiones mucho más bajas pero con volúmenes considerablemente mayores. Esta falta de contrapeso pasivo expone a T. Rowe Price de forma más directa a la compresión de comisiones estructural del sector que a competidores diversificados.",
+      "source_name": "T. Rowe Price Group, Form 8-K del tercer trimestre de 2026, SEC EDGAR",
+      "confidence": "media"
+    },
+    {
+      "segment": "Fondos de fecha objetivo para el retiro (target-date funds)",
+      "rivals": ["Fidelity", "Vanguard", "BlackRock/iShares LifePath", "Capital Group/American Funds"],
+      "note": "T. Rowe Price se autodenomina el gestor número 1 en fondos de fecha objetivo activos/mixtos combinados a nivel global, citando datos de Sway Research ('State of the Target Date Market, Mid-Year 2026'); Capital Group/American Funds es el competidor más comparable en posicionamiento activo, mientras que BlackRock/iShares LifePath compite principalmente en el segmento pasivo de fecha objetivo.",
+      "source_name": "T. Rowe Price, página de capacidades de retiro, citando Sway Research",
+      "confidence": "media"
+    },
+    {
+      "segment": "Gestión activa de renta variable e institucional",
+      "rivals": ["Capital Group/American Funds", "Fidelity"],
+      "note": "Capital Group/American Funds es el competidor más directamente comparable a T. Rowe Price en posicionamiento activo-institucional. Ambos gestores enfrentan la misma presión estructural de salidas netas de la industria de gestión activa de renta variable frente a productos pasivos.",
+      "source_name": "No verificado contra una fuente primaria específica en esta investigación; posicionamiento competitivo inferido de la estructura de negocio de ambas compañías",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Salidas netas de clientes ampliándose en el tercer trimestre de 2026",
+        "finding": "T. Rowe Price reportó salidas netas de clientes de 28,300 millones de dólares en el tercer trimestre de 2026, una ampliación significativa frente a los 7,900 millones de dólares de salidas netas en el mismo trimestre de 2025, pese a que los activos totales bajo administración crecieron a aproximadamente 1,862.7 miles de millones de dólares (+5.4% interanual) por apreciación de mercado.",
+        "figure_note": "Salidas netas de 28,300 millones de dólares (tercer trimestre de 2026) frente a 7,900 millones de dólares (tercer trimestre de 2025); AUM total de aproximadamente 1,862.7 miles de millones de dólares.",
+        "source_document_date": "2026-10-29",
+        "source_accessed_at": "2026-12-27",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "BlackRock",
+      "evidence": "BlackRock opera un negocio diversificado de gestión activa y pasiva/ETF (iShares) de escala mucho mayor que T. Rowe Price, lo que le permite compensar la compresión de comisiones en productos activos con volúmenes masivos en productos pasivos de bajo costo -un contrapeso que T. Rowe Price no tiene-.",
+      "caveat": "No se verificó en esta investigación una cifra de participación de mercado directa y consistente entre fuentes comparando BlackRock y T. Rowe Price en segmentos específicos.",
+      "source_name": "No verificado contra una fuente primaria específica en esta investigación",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La migración estructural de la industria de gestión de activos desde fondos activos hacia productos pasivos/ETF continúa, y en el caso específico de T. Rowe Price se refleja en salidas netas de clientes que se AMPLIARON de 7,900 millones de dólares (tercer trimestre de 2025) a 28,300 millones de dólares (tercer trimestre de 2026), en lugar de estabilizarse.",
+      "what_it_means": "A diferencia de gestores diversificados con negocios pasivos/ETF de escala relevante, T. Rowe Price depende casi en su totalidad de productos activos, lo que lo expone de forma más directa a esta migración estructural sin un contrapeso de ingresos de bajo margen pero alto volumen.",
+      "effect_on_company": "Las salidas netas de clientes se ampliaron en el tercer trimestre de 2026 frente al mismo periodo de 2025, pese a que la gerencia había guiado hacia una mejora secuencial; esta investigación no verificó si dicha mejora se materializó en el cuarto trimestre de 2026, ya que esos resultados no se habían publicado al momento de esta investigación.",
+      "is_prediction": false,
+      "source_name": "T. Rowe Price Group, Form 8-K del tercer trimestre de 2026, SEC EDGAR",
+      "confidence": "alta"
+    },
+    {
+      "change": "T. Rowe Price está diversificando hacia estrategias alternativas (crédito privado, préstamos directos) a través de su subsidiaria Oak Hill Advisors (OHA), adquirida en 2021, como respuesta estratégica a la presión estructural sobre la gestión activa tradicional.",
+      "what_it_means": "Esta es una estrategia compartida por otros gestores tradicionales de activos públicos (por ejemplo, Franklin Templeton, el impulso minorista de Blackstone) que buscan diversificar sus ingresos lejos de la renta variable activa de comisión comprimida hacia crédito privado.",
+      "effect_on_company": "El AUM de alternativos de T. Rowe Price alcanzó 64,000 millones de dólares al cierre del tercer trimestre de 2026, apenas ~3.4% de los AUM totales de la compañía (1,862.7 miles de millones de dólares) -una escala aún insuficiente para compensar materialmente las salidas netas en el negocio activo tradicional-.",
+      "is_prediction": false,
+      "source_name": "T. Rowe Price Group, Form 8-K del tercer trimestre de 2026, SEC EDGAR",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "Si el ritmo de salidas netas de clientes de T. Rowe Price mejora secuencialmente en el cuarto trimestre de 2026 y en 2027, o si continúa ampliándose.",
+    "El ritmo de crecimiento de AUM de Oak Hill Advisors/alternativos en reportes trimestrales futuros frente al ritmo de salidas netas en el negocio activo tradicional.",
+    "Cualquier lanzamiento o expansión relevante de productos pasivos/ETF por parte de T. Rowe Price que pudiera cambiar su exposición estructural a la migración activo-pasivo."
+  ]
+}

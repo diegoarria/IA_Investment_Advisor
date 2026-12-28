@@ -1,0 +1,48 @@
+{
+  "ticker": "ARES",
+  "ceo": {
+    "name": "Michael Arougheti",
+    "role_explanation": "Es cofundador de Ares Management (la firma fue fundada en 1997 por Tony Ressler y otros, y Arougheti se unió ese mismo año); se desempeñó como Presidente desde 2014 y asumió el cargo de Director Ejecutivo (CEO) de Ares Management el 1 de enero de 2018, cuando Tony Ressler pasó a Presidente Ejecutivo (Executive Chairman). (Nota: Arougheti también fue nombrado CEO de la BDC afiliada Ares Capital Corporation, ARCC, en 2013; esa es una fecha distinta y un cargo distinto al de CEO de la matriz Ares Management.) Según la información más reciente verificada (entrevista de Bloomberg de marzo de 2026 y una aparición en una conferencia en mayo de 2026), Arougheti sigue activo y visible públicamente como CEO. No se anunció ninguna sucesión de CEO en 2026: cuando se le preguntó directamente sobre el tema tras el nombramiento de dos Co-Presidentes en febrero de 2025, Arougheti declaró explícitamente que la medida 'no es parte de mi propio plan de sucesión' y que 'no voy a ninguna parte'.",
+    "since": "2018-01-01",
+    "source_name": "Financial Times, cobertura del anuncio de Co-Presidentes de Ares (febrero de 2025), citando comentarios de Michael Arougheti sobre su propia continuidad como CEO",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (año calendario, datos hasta el tercer trimestre terminado el 30 de septiembre de 2026)",
+    "source_name": "Ares Management Corporation, Formulario 8-K, Anexo 99.1, tercer trimestre de 2026, presentado ante la SEC: https://www.sec.gov/Archives/edgar/data/0001176948/000162828026067994/a2026q3-ex991.htm",
+    "note": "Ares reportó para el tercer trimestre de 2026 utilidades relacionadas con comisiones (FRE) de 524.2 millones de dólares, utilidad distribuible después de impuestos (Realized Income) de 449.6 millones de dólares (1.26 dólares por acción), y utilidad neta GAAP atribuible a Ares de solo 85.3 millones de dólares (0.21 dólares por acción GAAP) -una brecha amplia entre la utilidad GAAP y la utilidad económica/distribuible típica de gestores de activos alternativos, explicada por partidas como marcación a mercado, compensación basada en acciones y amortización derivada de adquisiciones-. La junta declaró un dividendo de 1.35 dólares por acción Clase A y acciones comunes sin derecho a voto, pagadero el 31 de diciembre de 2026, además de un dividendo preferente obligatoriamente convertible Serie B de 0.84375 dólares por acción. Fuentes secundarias (no verificadas de forma independiente contra el Formulario 10-Q primario en esta investigación) mencionan un pasivo contingente de aproximadamente 808 millones de dólares vinculado a la adquisición de GCP (GLP Capital Partners), con una medición de liquidación que se extendería hasta junio de 2028, y un nuevo préstamo a plazo de 400 millones de dólares (con vencimiento en marzo de 2029) añadido en 2026 para repagar préstamos de la línea de crédito -ambos puntos apuntan a un posible sobrepeso de integración/balance derivado de M&A reciente, aunque no se confirmaron de forma independiente en esta investigación y deben verificarse directamente contra el 10-Q antes de publicarse como hechos verificados-.",
+    "capex": "no verificado en esta investigación; los gestores de activos alternativos como Ares típicamente tienen gasto de capital (capex) de propiedad y equipo mínimo en relación con su tamaño de AUM",
+    "long_term_debt": "no verificado de forma independiente en esta investigación; fuentes secundarias (no confirmadas) mencionan un nuevo préstamo a plazo de 400 millones de dólares añadido en 2026 con vencimiento en marzo de 2029",
+    "dividends_paid": "dividendo de 1.35 dólares por acción Clase A y acciones comunes sin derecho a voto declarado para el cuarto trimestre de 2026, pagadero el 31 de diciembre de 2026; dividendo preferente obligatoriamente convertible Serie B de 0.84375 dólares por acción",
+    "buybacks": "no verificado en esta investigación; no se encontró una cifra específica de recompra de acciones para 2026"
+  },
+  "decisions": [
+    {
+      "decision": "Mantener la estructura de Co-Presidentes (Kipp deVeer y Blair Jacobson, nombrados en febrero de 2025, reportando a Arougheti) en lugar de nombrar un sucesor directo de CEO, además de nombrar a Bill Benjamin como Vicepresidente (Vice Chairman) efectivo el 1 de enero de 2026.",
+      "outcome": "Esta estructura amplía la capa de liderazgo senior bajo Arougheti sin señalar un cambio de CEO en el corto plazo; deVeer previamente dirigía el Credit Group, el segmento más grande de la firma. Arougheti declaró explícitamente que la medida no formaba parte de su propio plan de sucesión.",
+      "uncertainty": "No se verificó en esta investigación si existe un cronograma formal de sucesión más allá de esta construcción de capa de liderazgo; esta investigación no encontró evidencia de ningún cambio adicional de C-suite en 2026 más allá de lo listado aquí.",
+      "source_name": "Financial Times (febrero de 2025, declaraciones de Arougheti); comunicados de prensa de Ares sobre el nombramiento de Bill Benjamin como Vicepresidente (anunciado octubre de 2025, efectivo enero de 2026)"
+    },
+    {
+      "decision": "Cerrar la adquisición de BlueCove (estrategia de crédito sistemático) en febrero de 2026 e integrarla en una nueva estrategia denominada 'Ares Systematic Credit' dentro del Credit Group.",
+      "outcome": "Esta adquisición amplía las capacidades del Credit Group hacia estrategias de crédito sistemático/cuantitativo, un área que Ares no tenía previamente dentro de su plataforma de crédito tradicional (direct lending, crédito líquido, crédito alternativo).",
+      "uncertainty": "No se verificó en esta investigación el monto pagado por la adquisición de BlueCove ni su contribución específica al AUM o a las utilidades relacionadas con comisiones de Ares en 2026.",
+      "source_name": "Ares Management Corporation, comunicados de prensa sobre el cierre de la adquisición de BlueCove (febrero de 2026)"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "No se verificó en esta investigación la Tabla Resumen de Compensación (Summary Compensation Table) directamente desde el Formulario DEF 14A más reciente de Ares Management presentado ante la SEC. Por lo tanto, no se incluye en esta ficha ninguna cifra de compensación de Michael Arougheti como un dato verificado de forma independiente.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Formulario DEF 14A definitivo más reciente de Ares Management en SEC EDGAR",
+    "source_name": "no aplica — dato no verificado en esta investigación",
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-27"
+  },
+  "watch": [
+    "Confirmar directamente contra el Formulario DEF 14A definitivo de Ares Management la compensación exacta de Michael Arougheti como CEO y su estructura.",
+    "La resolución del litigio consolidado Siegel/Simons contra Ares Capital Management (la gestora del BDC ARCC) sobre prácticas de comisiones de incentivo, y si resulta en cambios a la estructura de comisiones de ARCC.",
+    "La resolución de la disputa de aproximadamente 250 millones de dólares con John Textor/Eagle Football Holdings sobre el club de fútbol Olympique Lyonnais.",
+    "Si el ritmo de desaceleración en la originación de préstamos directos en EE.UU. observado durante 2026 (de ~9,500 millones de dólares en el primer trimestre a ~6,300 millones de dólares en el tercer trimestre) continúa o se revierte en trimestres futuros.",
+    "Verificar directamente contra el Formulario 10-Q del tercer trimestre de 2026 la cifra exacta de ingresos de Ares, dado que las fuentes secundarias consultadas en esta investigación presentan cifras conflictivas (1,433, 1,430 y 1,220 millones de dólares)."
+  ]
+}
