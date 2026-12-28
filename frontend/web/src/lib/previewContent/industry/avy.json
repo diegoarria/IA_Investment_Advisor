@@ -1,0 +1,58 @@
+{
+  "ticker": "AVY",
+  "competitors": [
+    {
+      "segment": "Materiales de etiquetas autoadhesivas (pressure-sensitive)",
+      "rivals": ["CCL Industries", "R-pac International", "SML Group", "UPM Raflatac"],
+      "note": "Competidores nombrados con base en conocimiento general de la industria; UPM Raflatac no fue confirmado de forma independiente en esta investigación. No se cita una participación de mercado específica debido a inconsistencias entre fuentes secundarias (ver sección de moat).",
+      "source_name": "Conocimiento general de la industria de materiales de etiquetas autoadhesivas",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Categorías de alto valor como proporción de ingresos FY2025",
+        "finding": "Las categorías de alto valor (incluyendo RFID/Intelligent Labels) representaron aproximadamente el 45% de los ingresos totales de Avery Dennison en el año fiscal 2025.",
+        "figure_note": "~45% de ingresos totales FY2025.",
+        "source_name": "Avery Dennison, comunicado de resultados Q1 2026 (s205.q4cdn.com, 2026)",
+        "source_document_date": "2026-04-01",
+        "source_accessed_at": "2026-12-28",
+        "confidence": "alta"
+      },
+      {
+        "label": "Debilidad relativa del segmento de alto valor en Q1 2026",
+        "finding": "En el primer trimestre de 2026, las categorías base crecieron a tasa media de un dígito mientras las categorías de alto valor cayeron a tasa baja de un dígito, pese a un crecimiento total de ventas netas de 7.0% interanual.",
+        "figure_note": "Categorías base: +dígito medio; categorías de alto valor: -dígito bajo (Q1 2026 vs Q1 2025).",
+        "source_name": "Avery Dennison, comunicado de resultados Q1 2026 (s205.q4cdn.com, 2026)",
+        "source_document_date": "2026-04-01",
+        "source_accessed_at": "2026-12-28",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "CCL Industries",
+      "evidence": "CCL Industries es nombrada como uno de los competidores directos en materiales de etiquetas autoadhesivas en fuentes de conocimiento general de la industria.",
+      "caveat": "No se encontró en esta investigación una comparación cuantitativa directa de participación de mercado entre Avery Dennison y CCL Industries proveniente de una fuente primaria o auditada; las estimaciones de participación disponibles (30%-65% según la fuente) son inconsistentes entre sí.",
+      "source_name": "Conocimiento general de la industria; pitch de estudiantes de Columbia Business School (mayo 2025); koalagains.com (sin fecha)",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "La narrativa de crecimiento de Avery Dennison centrada en RFID/Intelligent Labels (Solutions Group) mostró una desaceleración relativa en el primer trimestre de 2026, con las categorías de alto valor cayendo mientras el negocio base creció.",
+      "what_it_means": "El motor de crecimiento diferenciado de la compañía (categorías de alto valor) no se desempeñó de forma consistente con la tesis de crecimiento acelerado en RFID durante ese trimestre específico, lo que introduce incertidumbre sobre el ritmo de esa transición de mezcla de producto hacia mayor valor agregado.",
+      "effect_on_company": "Las ventas netas totales de Avery Dennison en el primer trimestre de 2026 crecieron 7.0% interanual (1.1% orgánico), impulsadas principalmente por el negocio base, no por el segmento de alto valor.",
+      "is_prediction": false,
+      "source_name": "Avery Dennison, comunicado de resultados Q1 2026 (s205.q4cdn.com, 2026)",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "La evolución trimestral de las categorías de alto valor (RFID/Intelligent Labels) frente a las categorías base.",
+    "Cualquier fuente primaria que permita confirmar una cifra de participación de mercado consistente en etiquetas autoadhesivas o RFID.",
+    "La ausencia de una calificación crediticia confirmada (S&P/Moody's) para Avery Dennison."
+  ]
+}

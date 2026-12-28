@@ -1,0 +1,31 @@
+{
+  "ticker": "NEM",
+  "competitors": [
+    {
+      "segment": "Grandes mineras de oro globales",
+      "rivals": ["Barrick Gold", "Agnico Eagle Mines"],
+      "note": "Nombrados como principales competidores de conocimiento general de la industria minera de oro; esta investigación no obtuvo cifras comparativas sourced (producción, costo de producción/AISC, reservas) frente a Newmont en este pase, por lo que no deben presentarse comparaciones cuantitativas específicas sin una cita fresca.",
+      "source_name": "Conocimiento general de la industria minera de oro (no re-sourced con cifras comparativas en esta investigación)",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": []
+  },
+  "competitive_strength": [],
+  "industry_shifts": [
+    {
+      "change": "La adquisición de Newcrest por parte de Newmont en 2023 sigue generando pasivos y riesgos legados relevantes, como lo ilustra la multa de $750,000 dólares impuesta a Newcrest por un tribunal de Nueva Gales del Sur por un incidente de 2023 en Cadia East, reportada alrededor de mayo de 2026.",
+      "what_it_means": "Las adquisiciones mineras de gran escala, como la de Newcrest, pueden trasladar pasivos legales y de seguridad operativa heredados que continúan materializándose años después del cierre de la transacción.",
+      "effect_on_company": "Newmont, como propietaria actual del activo, asume la exposición a este tipo de pasivos legados de Newcrest.",
+      "is_prediction": false,
+      "source_name": "World Socialist Web Site, reporte sobre la multa a Newcrest por el incidente de Cadia East (fuente de menor confiabilidad, recomendable reconfirmar)",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "Cualquier movimiento del precio spot del oro o del cobre, dado que el modelo de negocio de Newmont depende directamente de estos precios; cualquier proyección de precios futuros es prospectiva y no debe presentarse como hecho.",
+    "Cifras comparativas sourced de costo de producción (AISC) y reservas de Newmont frente a Barrick Gold y Agnico Eagle Mines, no encontradas en esta investigación.",
+    "Resultado de la investigación abierta sobre el incidente fatal en Tanami (4 de febrero de 2026)."
+  ]
+}

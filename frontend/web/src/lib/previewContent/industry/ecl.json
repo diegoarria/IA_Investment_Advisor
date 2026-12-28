@@ -1,0 +1,72 @@
+{
+  "ticker": "ECL",
+  "competitors": [
+    {
+      "segment": "Higiene institucional y de especialidad",
+      "rivals": ["Diversey (ahora parte de Solenis)", "Procter & Gamble Professional", "mezcladores regionales"],
+      "note": "Ecolab compite en el segmento institucional/de especialidad con Diversey (ahora parte de Solenis), Procter & Gamble Professional y numerosos mezcladores regionales en un mercado por lo demás fragmentado.",
+      "source_name": "Morningstar (vía republicación de global.morningstar.com, sin fecha)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Tratamiento de agua",
+      "rivals": ["Veolia Water Technologies", "Solenis", "Kurita Water Industries", "Kemira"],
+      "note": "En el negocio de agua, Ecolab compite con Veolia Water Technologies, Solenis, Kurita Water Industries y Kemira.",
+      "source_name": "Morningstar (vía republicación de global.morningstar.com, sin fecha)",
+      "confidence": "media"
+    },
+    {
+      "segment": "Control de plagas",
+      "rivals": ["Rentokil", "Rollins (Orkin)"],
+      "note": "En control de plagas, Ecolab compite con Rentokil y Rollins (Orkin). Nota importante: Nalco no es un competidor actual -Nalco Water es una subsidiaria de propiedad total de Ecolab desde la adquisición de Nalco por 5,400 millones de dólares, cerrada en 2011-.",
+      "source_name": "Morningstar (vía republicación de global.morningstar.com, sin fecha)",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ventas impulsado por Global Water y el negocio High-Tech de semiconductores",
+        "finding": "Las ventas totales de Ecolab en el segundo trimestre de 2026 fueron de 4,282.1 millones de dólares frente a 4,090.0 millones de dólares un año antes (+5%); las ventas de Global Water fueron de 2,223.4 millones de dólares frente a 1,977.3 millones de dólares (+12% reportado, +10% a moneda constante), con el negocio Global High-Tech (agua ultrapura para semiconductores) creciendo 29% de forma orgánica dentro de Water.",
+        "figure_note": "Ventas totales de 4,282.1 millones de dólares (2T2026) frente a 4,090.0 millones de dólares (2T2025); ventas de Global Water de 2,223.4 millones de dólares frente a 1,977.3 millones de dólares; crecimiento orgánico de Global High-Tech de 29%.",
+        "source_name": "Ecolab, comunicado de resultados del segundo trimestre de 2026 (businesswire, 2026)",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "alta"
+      },
+      {
+        "label": "Tamaño y fragmentación del mercado global (estimación analítica)",
+        "finding": "Una fuente analítica estima que Ecolab genera más del doble de los ingresos de su mayor rival y mantiene aproximadamente 9.5% de participación en un mercado global de aproximadamente 165,000 millones de dólares, en una industria por lo demás fragmentada con muchos competidores regionales/locales.",
+        "figure_note": "Participación de mercado estimada de 9.5% sobre un mercado de aproximadamente 165,000 millones de dólares (estimación analítica, no cifra primaria de la compañía).",
+        "source_name": "Morningstar (vía republicación de global.morningstar.com, sin fecha)",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "baja"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Diversey (Solenis) / Procter & Gamble Professional",
+      "evidence": "Una fuente analítica atribuye a Ecolab costos de cambio elevados frente a competidores institucionales como Diversey y Procter & Gamble Professional, basados en su modelo de base instalada de equipos más consumibles, donde el cambio de proveedor implica remoción de equipos y reentrenamiento de personal.",
+      "caveat": "Esta caracterización proviene de un análisis secundario (Morningstar), no de una comparación cuantitativa primaria entre Ecolab y estos competidores específicos.",
+      "source_name": "Morningstar (vía republicación de global.morningstar.com, sin fecha)",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Diversificación de Ecolab hacia agua ultrapura y enfriamiento para manufactura de semiconductores mediante las adquisiciones de Ovivo Electronics (cerrada el 16 de diciembre de 2025) y CoolIT Systems.",
+      "what_it_means": "Esta diversificación agrega a Ecolab exposición a un mercado final potencialmente más ligado al ciclo de gasto de capital tecnológico que su base institucional/industrial tradicional, lo que podría introducir una dinámica de crecimiento distinta a la de su negocio histórico.",
+      "effect_on_company": "El negocio Global High-Tech de Ecolab (dentro de Global Water) creció 29% de forma orgánica en el segundo trimestre de 2026; la adquisición de Ovivo Electronics agrega un arrastre de amortización no monetaria estimado de aproximadamente 0.13 dólares por acción a la guía de 2026.",
+      "is_prediction": true,
+      "source_name": "Ecolab, carta a accionistas / materiales de resultados del cuarto trimestre/año fiscal 2025 (2026); comunicado del segundo trimestre de 2026 (businesswire)",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El desempeño integrado de los negocios de agua ultrapura y enfriamiento para semiconductores (Ovivo Electronics, CoolIT Systems) frente al ciclo de gasto de capital tecnológico.",
+    "La resolución de la inconsistencia entre las dos cifras de guía de utilidad por acción diluida ajustada para 2026 contra el comunicado de prensa primario.",
+    "Cualquier acción de calificación crediticia más reciente de S&P o Moody's sobre Ecolab."
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "ticker": "EXP",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "business_model_summary": "Eagle Materials Inc. es un productor estadounidense de materiales de construcción organizado, según su Formulario 10-K del año fiscal 2026 (cerrado el 31 de marzo de 2026), en dos sectores: Heavy Materials (cemento, y concreto y agregados, incluyendo ingresos de cemento de empresas conjuntas e intersegmento) y Light Materials (tablaroca de yeso y cartón reciclado). En el año fiscal 2026, Heavy Materials generó ingresos de aproximadamente $1.6 mil millones de dólares (+10% interanual) y utilidad operativa de $341.2 millones de dólares (+10%); Light Materials generó utilidad operativa de $331.4 millones de dólares (-15%), explicada por la propia compañía principalmente por menor volumen y precios de venta de tablaroca de yeso (2.8 mil millones de pies cuadrados vendidos, -7% interanual) debido a \"continua debilidad en la construcción residencial\". Los ingresos consolidados del año fiscal 2026 fueron de $2,308.658 millones de dólares (~$2.31 mil millones), descritos por la compañía como el quinto año consecutivo de ventas récord. (Fuente: comunicado de resultados del cuarto trimestre/año completo fiscal 2026 de Eagle Materials, businesswire.com, 2026-05-19.) Eagle vende cemento, concreto y agregados a clientes de construcción e infraestructura, y tablaroca de yeso principalmente a constructores residenciales y comerciales en la región Sunbelt de Estados Unidos; la compañía afirma -declaración propia, no verificada de forma independiente en esta investigación- que \"el resto de la industria de tablaroca continúa luchando por obtener yeso sintético\".",
+  "business_model_summary_en": "Eagle Materials Inc. is a U.S. building-materials producer organized, per its fiscal 2026 Form 10-K (fiscal year ended March 31, 2026), into two reporting sectors: Heavy Materials (cement, and concrete and aggregates, including joint-venture and intersegment cement revenue) and Light Materials (gypsum wallboard and recycled paperboard). In fiscal 2026, Heavy Materials generated revenue of approximately $1.6 billion (+10% year-over-year) and operating earnings of $341.2 million (+10%); Light Materials generated operating earnings of $331.4 million (-15%), explained by the company principally by lower gypsum wallboard sales volume and prices (2.8 billion square feet sold, down 7% year-over-year) due to \"continued softness in residential construction.\" Total consolidated fiscal 2026 revenue was $2,308.658 million (~$2.31 billion), described by the company as its fifth consecutive year of record sales. (Source: Eagle Materials fiscal 2026 Q4/full-year results release, businesswire.com, 2026-05-19.) Eagle sells cement, concrete, and aggregates to construction and infrastructure customers, and gypsum wallboard mainly to residential and commercial builders in the U.S. Sunbelt region; the company states -a company claim not independently verified in this research- that \"the rest of the wallboard industry continues to struggle to source synthetic gypsum.\"",
+  "moat": [
+    {
+      "type": "scale",
+      "explanation": "Eagle Materials caracteriza su negocio de cemento y tablaroca de yeso como protegido por \"barreras de entrada significativas\" que mantienen elevada la utilización de capacidad; dado que cemento y tablaroca son productos pesados y sensibles al costo de transporte, la dinámica general de la industria favorece estructuralmente a los productores regionales establecidos frente a nuevos entrantes.",
+      "evidence": "Esta caracterización proviene de materiales corporativos para inversionistas de Eagle Materials de 2026; no se encontró en esta investigación evidencia independiente (de terceros) que cuantifique estas barreras de entrada específicamente para Eagle, ni datos sourced sobre competidores directos nombrados.",
+      "weakening_factors": "Se trata de una caracterización de la propia gerencia, no de un hecho verificado de forma independiente; la dinámica de sensibilidad al transporte es una característica general de la industria de materiales pesados de construcción y no evidencia específica de la posición competitiva de Eagle frente a rivales nombrados.",
+      "source_name": "Eagle Materials Inc., materiales corporativos para inversionistas, 2026",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-28",
+      "confidence": "baja",
+      "explanation_en": "Eagle Materials characterizes its cement and gypsum wallboard business as protected by \"significant barriers to entry\" that keep capacity utilization elevated; because cement and wallboard are heavy, transport-cost-sensitive products, the general industry dynamic structurally favors established regional producers over new entrants.",
+      "evidence_en": "This characterization comes from Eagle Materials' 2026 investor materials; this research found no independent (third-party) evidence quantifying these barriers to entry specifically for Eagle, nor sourced data on named direct competitors.",
+      "weakening_factors_en": "This is management's own characterization, not an independently verified fact; the transport-sensitivity dynamic is a general feature of the heavy building-materials industry, not specific evidence of Eagle's competitive position versus named rivals."
+    },
+    {
+      "type": "scale",
+      "explanation": "Eagle está ejecutando dos proyectos de expansión de capacidad que, de completarse según lo previsto, ampliarían su escala: la planta de Mountain Cement (Laramie, Wyoming), reportada como ~60% completa, que agregaría 400,000 toneladas (+50% de capacidad en esa planta) y reduciría costos de manufactura ahí en aproximadamente 25%; y la planta de tablaroca de yeso de Duke, Oklahoma, reportada como ~30% completa, con comisionamiento de la nueva línea esperado en la segunda mitad del año calendario 2027.",
+      "evidence": "Comunicado de resultados del año fiscal 2026 de Eagle Materials y cobertura de la llamada de resultados del tercer trimestre fiscal 2026, 2026.",
+      "weakening_factors": "Ambos proyectos siguen en ejecución y conllevan riesgo de cronograma/ejecución; no se encontraron en esta investigación cifras de capital (capex) en dólares para ninguno de los dos proyectos, por lo que no deben presentarse montos específicos de inversión.",
+      "source_name": "Eagle Materials Inc., comunicado de resultados del año fiscal 2026, businesswire.com, 2026-05-19; cobertura de la llamada de resultados del tercer trimestre fiscal 2026",
+      "source_document_date": "2026-05-19",
+      "source_accessed_at": "2026-12-28",
+      "confidence": "media",
+      "explanation_en": "Eagle is executing two capacity-expansion projects that, if completed as planned, would increase its scale: the Mountain Cement plant (Laramie, Wyoming), reported ~60% complete, which would add 400,000 tons (+50% capacity at that plant) and cut manufacturing costs there by approximately 25%; and the Duke, Oklahoma gypsum wallboard plant, reported ~30% complete, with the new line's commissioning expected in the second half of calendar 2027.",
+      "evidence_en": "Eagle Materials fiscal 2026 results release and fiscal 2026 Q3 earnings-call coverage, 2026.",
+      "weakening_factors_en": "Both projects remain in execution and carry schedule/execution risk; this research found no dollar-denominated capex figures for either project, so specific investment amounts should not be stated."
+    }
+  ],
+  "risks": [
+    {
+      "category": "riesgo_sectorial",
+      "fact_type": "hecho",
+      "explanation": "El segmento Light Materials (tablaroca de yeso) de Eagle está experimentando, según la propia compañía, debilidad continua ligada a la construcción residencial, un riesgo macro cíclico abierto y no resuelto al cierre del año fiscal 2026.",
+      "evidence": "Volumen de tablaroca de yeso de 2.8 mil millones de pies cuadrados, -7% interanual; precios de venta de tablaroca también cayeron ~4% interanual; utilidad operativa de Light Materials bajó 15% interanual a $331.4 millones de dólares.",
+      "watch_indicator": "Indicadores de actividad de construcción residencial en Estados Unidos y su efecto en volumen/precio de tablaroca de yeso en próximos trimestres.",
+      "uncertainty": "No se verificó en esta investigación si existe una recuperación en curso de la demanda residencial; cualquier afirmación sobre recuperación futura sería prospectiva y no está respaldada por las fuentes revisadas.",
+      "source_name": "Eagle Materials Inc., comunicado de resultados del año fiscal 2026, businesswire.com",
+      "source_document_date": "2026-05-19",
+      "source_accessed_at": "2026-12-28",
+      "confidence": "alta"
+    },
+    {
+      "category": "deuda_liquidez",
+      "fact_type": "interpretacion",
+      "explanation": "Existen referencias a calificaciones crediticias de Eagle Materials por Moody's (Baa2, perspectiva estable) y S&P (BBB, perspectiva estable), pero la fecha exacta de la calificación de S&P es ambigua en las fuentes revisadas: un ranking de S&P fechado \"250130\" podría corresponder a enero de 2025, no enero de 2026, y la fecha de afirmación de Moody's tampoco se confirmó con precisión.",
+      "evidence": "Nota de Moody's (sin fecha exacta confirmada) afirmando la calificación Baa2 senior no garantizada, perspectiva estable, citando \"perfil financiero conservador, margen operativo líder y fuerte generación de flujo de caja, compensados por su tamaño pequeño y mercados finales cíclicos\"; ranking de S&P de materiales de construcción con fecha \"250130\" que lista a Eagle en BBB, perspectiva estable. Una referencia histórica del 10-K del año fiscal 2020 (Moody's Baa2 estable / S&P BBB- negativa) es obsoleta y no debe usarse como vigente.",
+      "watch_indicator": "Confirmación directa, vía comunicado primario de Moody's o S&P, de la fecha exacta y vigencia de estas calificaciones.",
+      "uncertainty": "La fecha de la calificación S&P (BBB, estable) no pudo confirmarse como de 2026 en lugar de 2025; no debe presentarse como calificación vigente sin esa confirmación.",
+      "source_name": "Nota de Moody's sobre Eagle Materials (fecha no confirmada); ranking de emisores de materiales de construcción de S&P (fecha ambigua, posiblemente 2025-01-30)",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-28",
+      "confidence": "baja"
+    },
+    {
+      "category": "ejecucion_operativa",
+      "fact_type": "hecho",
+      "explanation": "Eagle tiene dos proyectos de capital importantes en ejecución simultánea (expansión de Mountain Cement y nueva planta de tablaroca en Duke, Oklahoma), lo que introduce riesgo de ejecución y cronograma; el comisionamiento de la planta de Duke no se espera antes de la segunda mitad del año calendario 2027, por lo que sigue pendiente a la fecha de esta investigación.",
+      "evidence": "Comunicado de resultados del año fiscal 2026 de Eagle Materials y cobertura de la llamada de resultados del tercer trimestre fiscal 2026, 2026.",
+      "watch_indicator": "Avance porcentual reportado de ambos proyectos en los próximos comunicados trimestrales, y cualquier cambio en el cronograma de comisionamiento de Duke.",
+      "uncertainty": "No se encontraron cifras de capex en dólares para ninguno de los dos proyectos en esta investigación.",
+      "source_name": "Eagle Materials Inc., comunicado de resultados del año fiscal 2026, businesswire.com, 2026-05-19",
+      "source_document_date": "2026-05-19",
+      "source_accessed_at": "2026-12-28",
+      "confidence": "media"
+    },
+    {
+      "category": "deuda_liquidez",
+      "fact_type": "hecho",
+      "explanation": "Eagle refinanció parte de su deuda emitiendo nuevas notas con una tasa aproximada del 5%, con el objetivo declarado de mejorar el calendario de vencimientos de deuda, aumentar la liquidez comprometida y pagar parte de su línea de crédito bancaria.",
+      "evidence": "Cobertura de la llamada de resultados del tercer trimestre fiscal 2026 de Eagle Materials, 2026.",
+      "watch_indicator": "Confirmación del monto exacto y fecha de esta emisión de notas en el próximo 10-K o 10-Q.",
+      "uncertainty": "El monto exacto y la fecha precisa de esta emisión de notas no se confirmaron en esta investigación.",
+      "source_name": "Cobertura de la llamada de resultados del tercer trimestre fiscal 2026 de Eagle Materials, 2026",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-28",
+      "confidence": "media"
+    }
+  ],
+  "sells_summary": "Eagle Materials vende cemento, concreto y agregados a clientes de construcción e infraestructura, y tablaroca de yeso y cartón reciclado principalmente a constructores residenciales y comerciales en la región Sunbelt de Estados Unidos.",
+  "sells_summary_en": "Eagle Materials sells cement, concrete, and aggregates to construction and infrastructure customers, and gypsum wallboard and recycled paperboard mainly to residential and commercial builders in the U.S. Sunbelt region.",
+  "customers_summary": "Constructores y contratistas de infraestructura (Heavy Materials) y constructores residenciales/comerciales dependientes de disponibilidad de yeso sintético (Light Materials).",
+  "customers_summary_en": "Infrastructure builders and contractors (Heavy Materials) and residential/commercial builders dependent on synthetic-gypsum availability (Light Materials).",
+  "moat_summary": "La ventaja competitiva de Eagle Materials descansa en la escala y concentración regional de sus plantas de cemento y tablaroca de yeso -productos pesados y sensibles al costo de transporte que favorecen estructuralmente a productores regionales establecidos- y en dos proyectos de expansión de capacidad en curso (Mountain Cement, WY; Duke, OK). La caracterización de \"barreras de entrada significativas\" es una declaración de la propia compañía, no verificada de forma independiente; no se encontraron en esta investigación datos sourced sobre competidores directos nombrados ni cifras de capex para los proyectos de expansión.",
+  "moat_summary_en": "Eagle Materials' competitive advantage rests on the scale and regional concentration of its cement and gypsum wallboard plants -heavy, transport-cost-sensitive products that structurally favor established regional producers- and on two ongoing capacity-expansion projects (Mountain Cement, WY; Duke, OK). The \"significant barriers to entry\" characterization is the company's own claim, not independently verified; this research found no sourced data on named direct competitors nor capex figures for the expansion projects."
+}

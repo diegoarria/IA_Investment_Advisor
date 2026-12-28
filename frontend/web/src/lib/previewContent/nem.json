@@ -1,0 +1,67 @@
+{
+  "ticker": "NEM",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "business_model_summary": "Newmont Corporation es una compañía minera de oro, ampliamente descrita como la mayor productora de oro del mundo por volumen de producción -una caracterización de conocimiento general de la industria, no re-verificada de forma independiente con una cita fechada en esta investigación-, que también produce cobre, plata, plomo y zinc como subproductos en operaciones ubicadas en las Américas, Australia y África. El desglose actual de ingresos por segmento y por metal no se encontró con cifras sourced en esta investigación y no debe presentarse como dato confirmado. El modelo de negocio de Newmont depende directamente de los precios de oro y cobre realizados multiplicados por los volúmenes de producción, lo que lo convierte en un negocio impulsado por el precio de materias primas (commodities), sin poder de fijación de precios propio.",
+  "business_model_summary_en": "Newmont Corporation is a gold mining company, widely described as the world's largest gold producer by volume -a general industry characterization not independently re-verified with a dated citation in this research- that also produces copper, silver, lead, and zinc as byproducts across operations in the Americas, Australia, and Africa. A current segment/metal revenue breakdown was not found with sourced figures in this research and should not be presented as confirmed data. Newmont's business model depends directly on realized gold and copper prices multiplied by production volumes, making it a commodity-price-driven business with no pricing power of its own.",
+  "moat": [
+    {
+      "type": "scale",
+      "explanation": "Newmont es ampliamente descrita en la industria como la mayor compañía minera de oro del mundo por producción, lo que en teoría le otorgaría ventajas de escala frente a competidores más pequeños.",
+      "evidence": "Esta es una caracterización de conocimiento general de la industria; esta investigación no re-verificó de forma independiente cifras actuales (2026) de costo de producción total sostenible (AISC) de Newmont frente a competidores, ni datos sourced sobre el tamaño de sus reservas o posición en la curva de costos frente a Barrick Gold o Agnico Eagle Mines.",
+      "weakening_factors": "Sin cifras de AISC o reservas confirmadas en esta investigación, la afirmación de ventaja de escala no puede sustentarse como hecho verificado más allá de la caracterización general de la industria; tratar como directional, no como dato duro.",
+      "source_name": "Caracterización general de la industria minera de oro (no re-sourced con cita fechada en esta investigación)",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-28",
+      "confidence": "baja",
+      "explanation_en": "Newmont is widely described in the industry as the world's largest gold mining company by production, which in theory would confer scale advantages over smaller competitors.",
+      "evidence_en": "This is a general industry characterization; this research did not independently re-verify current (2026) all-in sustaining cost (AISC) figures for Newmont versus competitors, nor sourced data on its reserve base size or cost-curve position relative to Barrick Gold or Agnico Eagle Mines.",
+      "weakening_factors_en": "Without confirmed AISC or reserve figures in this research, the scale-advantage claim cannot be substantiated as a verified fact beyond the general industry characterization; treat as directional, not hard data."
+    }
+  ],
+  "risks": [
+    {
+      "category": "riesgo_sectorial",
+      "fact_type": "hecho",
+      "explanation": "Los resultados de Newmont están directamente expuestos a las oscilaciones del precio del oro y del cobre; esta es una exposición estructural y continua del negocio minero, no un riesgo resuelto.",
+      "evidence": "El modelo de negocio de Newmont depende de precios de oro/cobre realizados multiplicados por volumen de producción.",
+      "watch_indicator": "Movimientos del precio spot del oro y del cobre en los mercados globales.",
+      "uncertainty": "Cualquier afirmación sobre hacia dónde se dirigirán los precios del oro o del cobre es prospectiva; esta investigación no obtuvo un precio spot vigente (diciembre de 2026) de forma independiente.",
+      "source_name": "Caracterización general del modelo de negocio de minería de oro de Newmont",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-28",
+      "confidence": "alta"
+    },
+    {
+      "category": "ejecucion_operativa",
+      "fact_type": "hecho",
+      "explanation": "Un trabajador (47 años) falleció en el sitio minero Tanami de Newmont (Territorio del Norte, Australia) el 4 de febrero de 2026; todas las actividades del sitio fueron suspendidas. La Unidad de Investigación Forense (Coronial Investigation Unit) y la Unidad de Examen de Escena del Crimen de NT WorkSafe atendieron el incidente; indagaciones iniciales apuntaron a una posible falla de un malacate (winch) durante un izaje como factor contribuyente. No se encontró en esta investigación un resultado de la investigación ni cargos formales -el estado de este asunto permanece ABIERTO y no debe presentarse como resuelto ni atribuirse una causa o responsabilidad definitiva.",
+      "evidence": "Comunicado de medios de Newmont (newmont.com) y cobertura de mining.com.au, ambos fechados alrededor del 5 de febrero de 2026.",
+      "watch_indicator": "Cualquier resultado oficial de la investigación de NT WorkSafe sobre el incidente de Tanami, incluyendo determinación de causa o cargos.",
+      "uncertainty": "No se encontró en esta investigación un resultado, causa confirmada o cargos derivados de este incidente; el estado permanece abierto a la fecha de esta investigación (28 de diciembre de 2026).",
+      "source_name": "Newmont Corporation, comunicado de medios (newmont.com); mining.com.au",
+      "source_document_date": "2026-02-05",
+      "source_accessed_at": "2026-12-28",
+      "confidence": "media"
+    },
+    {
+      "category": "regulacion",
+      "fact_type": "hecho",
+      "explanation": "Un tribunal de distrito de Nueva Gales del Sur impuso una multa de $750,000 dólares a Newcrest (adquirida por Newmont en 2023) por una amputación sufrida por un trabajador en Cadia East en 2023; la multa fue reportada alrededor del 13 de mayo de 2026. Esta fuente es un sitio de menor confiabilidad (World Socialist Web Site), por lo que el encuadre del hecho -aunque no necesariamente el monto o la fecha de la multa en bruto- debe tratarse con cautela hasta reconfirmarse en un medio convencional.",
+      "evidence": "Reporte de World Socialist Web Site, fechado alrededor del 13 de mayo de 2026.",
+      "watch_indicator": "Confirmación de este hecho vía un medio de cobertura convencional o comunicado corporativo de Newmont.",
+      "uncertainty": "La fuente original es de menor confiabilidad editorial; se recomienda reconfirmación antes de presentar este hecho con mayor certeza.",
+      "source_name": "World Socialist Web Site, reporte sobre la multa a Newcrest por el incidente de Cadia East",
+      "source_document_date": "2026-05-13",
+      "source_accessed_at": "2026-12-28",
+      "confidence": "baja"
+    }
+  ],
+  "sells_summary": "Newmont vende oro y, como subproductos, cobre, plata, plomo y zinc, principalmente a compradores de materias primas en mercados globales de metales.",
+  "sells_summary_en": "Newmont sells gold and, as byproducts, copper, silver, lead, and zinc, primarily to commodity buyers in global metals markets.",
+  "customers_summary": "Compradores de materias primas en mercados globales de oro, cobre y otros metales; no existe una base de clientes diferenciada ya que el producto es un commodity fungible.",
+  "customers_summary_en": "Commodity buyers in global gold, copper, and other metals markets; there is no differentiated customer base since the product is a fungible commodity.",
+  "moat_summary": "Newmont es ampliamente descrita como la mayor minera de oro del mundo por producción, pero esta investigación no encontró cifras actuales (2026) sourced de costo de producción (AISC), reservas o posición en la curva de costos frente a competidores como Barrick Gold o Agnico Eagle Mines que sustenten esa ventaja de escala como hecho verificado más allá de la caracterización general de la industria. Al ser un productor de commodities, Newmont no tiene moats de marca o patentes aplicables; sus resultados dependen directamente de los precios de oro y cobre.",
+  "moat_summary_en": "Newmont is widely described as the world's largest gold miner by production, but this research found no current (2026) sourced figures on production cost (AISC), reserves, or cost-curve position versus competitors like Barrick Gold or Agnico Eagle Mines that substantiate that scale advantage as a verified fact beyond the general industry characterization. As a commodity producer, Newmont has no applicable brand or patent moats; its results depend directly on gold and copper prices."
+}

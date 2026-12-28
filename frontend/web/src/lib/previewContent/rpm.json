@@ -1,0 +1,79 @@
+{
+  "ticker": "RPM",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "business_model_summary": "RPM International Inc. es una conglomerada de recubrimientos especializados, selladores y materiales de construcción que opera, confirmado por el comunicado de resultados del primer trimestre fiscal 2027 (trimestre cerrado el 2026-08-31), en tres segmentos reportables: Performance Coatings Group, Consumer Group y Construction Products Group. Rust-Oleum está confirmada como marca del segmento Consumer; Tremco está confirmada como parte del portafolio de RPM, aunque esta investigación no encontró una declaración explícita que la asigne específicamente al segmento Construction Products -esa asignación es plausible y de conocimiento general, pero no fue re-confirmada con una cita fechada en este pase, por lo que debe verificarse antes de afirmarla con certeza-. En el primer trimestre fiscal 2027 (cerrado el 2026-08-31), RPM reportó ventas récord de $2.22 mil millones de dólares (+4.8% interanual), con crecimiento proveniente de Performance Coatings y Consumer, mientras \"una desaceleración temporal en nuestro Construction Products Group fue un obstáculo\" (caracterización de la propia compañía). En el cuarto trimestre fiscal 2026 (cerrado el 2026-05-31), las ventas netas fueron de $2,231.835 millones de dólares (~$2.23 mil millones, +7.2% interanual). En los nueve meses terminados el 2026-02-28 (fiscal 2026 acumulado a la fecha, tercer trimestre), las ventas fueron de $5,631.59 millones de dólares frente a $5,290.67 millones de dólares del periodo del año anterior, pero la utilidad neta cayó a $440.18 millones de dólares frente a $462.93 millones de dólares del periodo anterior -una señal de compresión de margen pese al crecimiento de ventas-.",
+  "business_model_summary_en": "RPM International Inc. is a specialty coatings, sealants, and building-materials conglomerate operating, per its fiscal 2027 Q1 results release (quarter ended 2026-08-31), across three reportable segments: Performance Coatings Group, Consumer Group, and Construction Products Group. Rust-Oleum is confirmed as a Consumer-segment brand; Tremco is confirmed as part of RPM's portfolio, though this research did not find an explicit statement mapping it specifically to the Construction Products segment -that mapping is plausible and generally well-known, but was not independently re-confirmed with a dated citation in this pass, so it should be verified before being stated with certainty. In fiscal 2027 Q1 (ended 2026-08-31), RPM reported record sales of $2.22 billion (+4.8% year-over-year), with growth coming from Performance Coatings and Consumer, while \"a temporary slowdown in our Construction Products Group was a headwind\" (company characterization). In fiscal 2026 Q4 (ended 2026-05-31), net sales were $2,231.835 million (~$2.23 billion, +7.2% year-over-year). For the nine months ended 2026-02-28 (fiscal 2026 year-to-date through Q3), sales were $5,631.59 million versus $5,290.67 million in the prior-year period, but net income fell to $440.18 million versus $462.93 million in the prior-year period -a margin-compression signal despite sales growth.",
+  "moat": [
+    {
+      "type": "brand",
+      "explanation": "RPM opera un portafolio multimarca que abarca canales de consumo (Rust-Oleum) y profesional/industrial (Tremco y otras), lo que le da diversificación entre puntos de precio y mercados finales.",
+      "evidence": "Confirmación de los tres segmentos reportables (Performance Coatings, Consumer, Construction Products) vía el comunicado de resultados del primer trimestre fiscal 2027; Rust-Oleum confirmada como marca del segmento Consumer.",
+      "weakening_factors": "Esta es una caracterización general de diversificación de portafolio; esta investigación no encontró evidencia sourced de moat a nivel de marca específica (patentes, participación de mercado) para ninguna marca individual de RPM. La mapeo exacto de Tremco al segmento Construction Products tampoco se re-confirmó con una cita fechada.",
+      "source_name": "RPM International Inc., comunicado de resultados del primer trimestre fiscal 2027, morningstar.com/businesswire.com",
+      "source_document_date": "2026-10-06",
+      "source_accessed_at": "2026-12-28",
+      "confidence": "baja",
+      "explanation_en": "RPM operates a multi-brand portfolio spanning consumer (Rust-Oleum) and professional/industrial (Tremco and others) channels, giving it diversification across price points and end markets.",
+      "evidence_en": "Confirmation of the three reportable segments (Performance Coatings, Consumer, Construction Products) via the fiscal 2027 Q1 results release; Rust-Oleum confirmed as a Consumer-segment brand.",
+      "weakening_factors_en": "This is a general portfolio-diversification characterization; this research found no sourced brand-level moat evidence (patents, market share) for any individual RPM brand. The exact mapping of Tremco to the Construction Products segment was also not re-confirmed with a dated citation."
+    }
+  ],
+  "risks": [
+    {
+      "category": "ejecucion_operativa",
+      "fact_type": "interpretacion",
+      "explanation": "RPM enfrentó litigio histórico de asbesto (Bondex) resuelto vía un fideicomiso de bancarrota aprobado en diciembre de 2014; sin embargo, esta investigación no encontró ninguna actualización de 2025 o 2026 sobre el estado actual de este asunto. No debe afirmarse que está completamente cerrado ni que está activo actualmente -el estado a diciembre de 2026 es desconocido con la información disponible en este pase y requiere una revisión fresca de la nota de procedimientos legales del 10-K más reciente antes de cualquier afirmación.",
+      "evidence": "Bondex International y su matriz Specialty Products Holding Corp. se declararon en bancarrota (Capítulo 11) en mayo de 2010 específicamente para resolver reclamos de asbesto por lesiones personales (entonces estimados en menos de $400 millones de más de 10,000 demandas); RPM fondeó un fideicomiso con $450 millones en efectivo, que aumentó a un total de $797.5 millones en cuatro años; un tribunal de bancarrota aprobó el plan en diciembre de 2014.",
+      "watch_indicator": "La nota de procedimientos legales del 10-K más reciente de RPM International para cualquier mención actualizada del asunto Bondex/asbesto.",
+      "uncertainty": "El estado actual (2025/2026) de este asunto no pudo confirmarse en esta investigación; la información sourced más reciente data de 2014. No se afirma que esté resuelto ni que esté activo.",
+      "source_name": "Documentación histórica de bancarrota de Bondex International/Specialty Products Holding Corp., aprobación del tribunal de bancarrota, diciembre de 2014",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-28",
+      "confidence": "baja"
+    },
+    {
+      "category": "rentabilidad",
+      "fact_type": "hecho",
+      "explanation": "En los nueve meses terminados el 2026-02-28 (fiscal 2026 acumulado a la fecha), la utilidad neta de RPM cayó interanualmente pese al crecimiento de ventas, lo que indica presión de costos/margen en ese periodo.",
+      "evidence": "Ventas de $5,631.59 millones de dólares (frente a $5,290.67 millones de dólares del periodo anterior); utilidad neta de $440.18 millones de dólares (frente a $462.93 millones de dólares del periodo anterior).",
+      "watch_indicator": "Evolución de la utilidad neta y márgenes en los próximos trimestres fiscales de RPM.",
+      "uncertainty": "No se identificó en esta investigación la causa específica (costos de insumos, mezcla de productos, gastos operativos) de esta compresión de margen.",
+      "source_name": "MarketScreener, cobertura de los resultados del tercer trimestre fiscal 2026 de RPM International",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-28",
+      "confidence": "alta"
+    },
+    {
+      "category": "riesgo_sectorial",
+      "fact_type": "interpretacion",
+      "explanation": "El segmento Construction Products Group de RPM experimentó, según la propia gerencia, \"una desaceleración temporal\" según el reporte del primer trimestre fiscal 2027 (periodo cerrado el 2026-08-31); calificar esta desaceleración como \"temporal\" es una caracterización prospectiva de la gerencia, no un hecho verificado de forma independiente.",
+      "evidence": "\"Una desaceleración temporal en nuestro Construction Products Group fue un obstáculo\" (comunicado de resultados del primer trimestre fiscal 2027 de RPM, cobertura de morningstar.com/businesswire.com, fechada 2026-10-06).",
+      "watch_indicator": "Si el segmento Construction Products Group de RPM se recupera en los próximos trimestres, lo que confirmaría o refutaría la caracterización de \"temporal\" de la gerencia.",
+      "uncertainty": "No existe evidencia independiente que confirme que esta desaceleración sea efectivamente temporal; es una caracterización de la propia gerencia.",
+      "source_name": "RPM International Inc., comunicado de resultados del primer trimestre fiscal 2027, morningstar.com/businesswire.com",
+      "source_document_date": "2026-10-06",
+      "source_accessed_at": "2026-12-28",
+      "confidence": "media"
+    },
+    {
+      "category": "deuda_liquidez",
+      "fact_type": "hecho",
+      "explanation": "En mayo de 2026, RPM modificó su línea de titulización de cuentas por cobrar de $300 millones de dólares para agregar un convenio (covenant) de apalancamiento que aplicaría \"si la Compañía no mantiene una calificación de deuda pública de grado de inversión con al menos dos agencias calificadoras específicas\", lo que confirma que las calificaciones de grado de inversión importan contractualmente para la liquidez de RPM, aunque los niveles exactos de calificación actual no se encontraron en esta investigación.",
+      "evidence": "Modificación de la línea de titulización de cuentas por cobrar de $300 millones de dólares de RPM, mayo de 2026.",
+      "watch_indicator": "Cualquier cambio futuro en la calificación crediticia de RPM por Moody's o S&P que pudiera activar este convenio.",
+      "uncertainty": "Los niveles exactos de calificación crediticia actual (S&P/Moody's) de RPM no se encontraron confirmados en esta investigación; solo se confirmó la existencia del convenio contractual ligado a mantener grado de inversión con al menos dos agencias.",
+      "source_name": "RPM International Inc., modificación de la línea de titulización de cuentas por cobrar de $300 millones de dólares, mayo de 2026",
+      "source_document_date": "2026-05-01",
+      "source_accessed_at": "2026-12-28",
+      "confidence": "media"
+    }
+  ],
+  "sells_summary": "RPM vende recubrimientos especializados, selladores y materiales de construcción a través de tres segmentos: Performance Coatings (profesional/industrial), Consumer (incluye Rust-Oleum) y Construction Products.",
+  "sells_summary_en": "RPM sells specialty coatings, sealants, and building materials across three segments: Performance Coatings (professional/industrial), Consumer (includes Rust-Oleum), and Construction Products.",
+  "customers_summary": "Clientes de consumo/DIY (vía Rust-Oleum), clientes profesionales e industriales (recubrimientos de alto desempeño), y clientes del sector de construcción (productos de construcción); no debe caracterizarse a RPM como \"solo una compañía de pintura\" dado que opera en tres mercados finales distintos.",
+  "customers_summary_en": "Consumer/DIY customers (via Rust-Oleum), professional and industrial customers (performance coatings), and construction-sector customers (construction products); RPM should not be characterized as \"just a paint company\" since it operates across three distinct end markets.",
+  "moat_summary": "La ventaja competitiva de RPM International descansa en su portafolio multimarca diversificado entre consumo (Rust-Oleum) y canales profesionales/industriales, y en una racha de 52 años consecutivos de crecimiento de dividendo (al cierre del incremento de octubre de 2025) que evidencia generación de caja diversificada y duradera -un indicador de resiliencia financiera más que un moat clásico de poder de fijación de precios o costos de cambio-. Esta investigación no encontró evidencia sourced de moat a nivel de marca específica, ni una calificación crediticia actual confirmada, y el estado del litigio histórico de asbesto Bondex no pudo confirmarse para 2025/2026.",
+  "moat_summary_en": "RPM International's competitive advantage rests on its diversified multi-brand portfolio spanning consumer (Rust-Oleum) and professional/industrial channels, and on a 52-consecutive-year dividend-growth streak (as of the October 2025 increase) that evidences durable, diversified cash generation -a financial-resilience indicator more than a classic pricing-power or switching-cost moat. This research found no sourced brand-specific moat evidence, no confirmed current credit rating, and the status of the historical Bondex asbestos litigation could not be confirmed for 2025/2026."
+}

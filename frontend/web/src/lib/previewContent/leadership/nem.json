@@ -1,0 +1,54 @@
+{
+  "ticker": "NEM",
+  "ceo": {
+    "name": "Natascha Viljoen",
+    "role_explanation": "Presidenta y directora ejecutiva (CEO) de Newmont Corporation, efectivo el 1 de enero de 2026, sucediendo a Tom Palmer, quien se retiró tras más de 12 años en la compañía. Viljoen se unió a Newmont en 2023 como directora de operaciones (COO), previamente se desempeñó como CEO de Anglo American Platinum, y se unió a la junta directiva de Newmont al momento de su nombramiento como CEO. Palmer permaneció como asesor estratégico hasta su retiro el 31 de marzo de 2026.",
+    "since": "2026-01-01",
+    "source_name": "Newmont Corporation / Businesswire, comunicado del 2025-09-29; seguimiento de mining.com",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026",
+    "source_name": "Moody's, comunicado de actualización de calificación vía Businesswire, 2025-08-27; comunicados corporativos de Newmont sobre dividendos del primer trimestre de 2026",
+    "note": "Newmont adoptó en 2024 una política de dividendo anual fijo de $1.00 dólares por acción (~$1.1 mil millones de dólares en agregado). En el primer trimestre de 2026, la compañía declaró un dividendo trimestral de $0.261 dólares por acción y \"aumentó su autorización de recompra de acciones\", pero esta investigación no encontró el monto en dólares de esa nueva autorización, por lo que se omite como cifra confirmada. La tendencia de apalancamiento (deuda/EBITDA ajustado por Moody's) mostró una mejora de 2.6x a cierre de 2023 a 1.0x a cierre de 2024 y 0.7x al 30 de junio de 2025 (fuente: Moody's, 2025-08-27); esta es una tendencia clara de desapalancamiento, pero la cifra más reciente (0.7x) no es de 2026 y no debe presentarse como vigente sin reconfirmación. No se encontró en esta investigación una guía de capex confirmada para el año fiscal 2026.",
+    "capex": null,
+    "long_term_debt": null,
+    "dividends_paid": "dividendo anual fijo de $1.00 dólares por acción (política adoptada en 2024); dividendo trimestral de $0.261 dólares por acción declarado en el primer trimestre de 2026",
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Transición de liderazgo: retiro de Tom Palmer como CEO tras más de 12 años, y nombramiento de Natascha Viljoen como Presidenta y CEO efectivo el 1 de enero de 2026.",
+      "outcome": "Palmer permaneció como asesor estratégico hasta su retiro definitivo el 31 de marzo de 2026; Viljoen asumió el cargo y se unió a la junta directiva.",
+      "uncertainty": "No se encontró en esta investigación evidencia de cambios de estrategia específicos atribuibles a esta transición más allá del propio cambio de liderazgo.",
+      "source_name": "Newmont Corporation / Businesswire, comunicado del 2025-09-29"
+    },
+    {
+      "decision": "Resignación de la CFO Karyn Ovelmen en julio de 2025; Peter Wexler sirvió como CFO interino desde el 2025-07-11 y recibió un premio adicional de RSU (unidades de acciones restringidas) por su servicio interino antes de regresar a su rol ejecutivo previo.",
+      "outcome": "Según cobertura secundaria (miningweekly.com, anuncio del 2026-06-17), un nuevo CFO permanente (Brian Tabolt) habría sido nombrado con efecto al 2026-07-01, pero esta investigación no logró confirmar ese nombramiento contra una fuente primaria de Newmont (comunicado propio, 8-K o página de relación con inversionistas), por lo que no se presenta aquí como CFO confirmado.",
+      "uncertainty": "La identidad del CFO permanente actual de Newmont no pudo confirmarse con una fuente primaria en esta investigación; se recomienda verificación directa contra el 10-Q/8-K más reciente de Newmont o su página de relación con inversionistas antes de publicar cualquier nombre como CFO vigente.",
+      "source_name": "Miningweekly.com, anuncio del 2026-06-17 (fuente secundaria, no confirmada contra fuente primaria de Newmont)"
+    },
+    {
+      "decision": "Adopción de una política de dividendo anual fijo de $1.00 dólares por acción en 2024.",
+      "outcome": "Política vigente a través de 2025-2026, con un dividendo trimestral de $0.261 dólares por acción declarado en el primer trimestre de 2026.",
+      "uncertainty": "No se encontró el monto de la nueva autorización de recompra de acciones mencionada para el primer trimestre de 2026.",
+      "source_name": "Moody's, comunicado vía Businesswire, 2025-08-27; comunicados de Newmont sobre dividendos del primer trimestre de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación de la CEO Natascha Viljoen directamente contra el Formulario DEF 14A más reciente de Newmont Corporation ante la SEC. No se incluye ninguna cifra de compensación hasta confirmar directamente esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del DEF 14A más reciente de Newmont Corporation en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "Confirmación directa y primaria de la identidad del CFO vigente de Newmont -la cobertura secundaria revisada en esta investigación menciona a Brian Tabolt como CFO permanente efectivo 2026-07-01, pero esto no fue confirmado contra un comunicado primario de Newmont ni un 8-K, por lo que debe verificarse antes de publicar cualquier nombre como CFO confirmado.",
+    "Resultado oficial de la investigación de NT WorkSafe sobre el incidente fatal en el sitio Tanami del 2026-02-04, actualmente abierto y sin causa ni responsabilidad determinada.",
+    "Reconfirmación vía medio convencional del detalle de la multa de $750,000 dólares a Newcrest por el incidente de Cadia East, actualmente sourced solo a un medio de menor confiabilidad editorial.",
+    "Monto de la nueva autorización de recompra de acciones anunciada en el primer trimestre de 2026.",
+    "La calificación de S&P (BBB+, estable) está desactualizada -la acción más reciente confirmada data de 2022- y no debe presentarse como vigente sin una verificación fresca."
+  ]
+}

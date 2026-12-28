@@ -1,0 +1,61 @@
+{
+  "ticker": "STLD",
+  "ceo": {
+    "name": "Mark D. Millett",
+    "role_explanation": "Es presidente de la junta directiva (Chairman) y director ejecutivo (CEO) de Steel Dynamics, Inc., según los materiales de resultados del cuarto trimestre/año fiscal 2025 de la compañía.",
+    "since": null,
+    "source_name": "Steel Dynamics, materiales de resultados del cuarto trimestre y año fiscal 2025, enero de 2026",
+    "confidence": "media"
+  },
+  "cfo": {
+    "name": "Theresa E. Wagler",
+    "role_explanation": "Es vicepresidenta ejecutiva, directora financiera (CFO) y secretaria corporativa de Steel Dynamics; se incorporó a la compañía en 1998 y asumió el cargo de CFO en 2007, según los mismos materiales de resultados del cuarto trimestre/año fiscal 2025.",
+    "since": "2007",
+    "source_name": "Steel Dynamics, materiales de resultados del cuarto trimestre y año fiscal 2025, enero de 2026",
+    "confidence": "media"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (año fiscal completo, cerrado el 31 de diciembre de 2025), con referencias adicionales al tercer trimestre de 2026",
+    "source_name": "Steel Dynamics, comunicado de resultados del cuarto trimestre/año fiscal 2025 (26 de enero de 2026) y del tercer trimestre de 2026 (19 de octubre de 2026)",
+    "note": "En el año fiscal 2025, Steel Dynamics reportó ventas netas de aproximadamente 18,200 millones de dólares y utilidad operativa de aproximadamente 1,500 millones de dólares. La compañía anunció un incremento del 6% en su dividendo trimestral en efectivo para el primer trimestre de 2026, y completó una emisión de notas por 800 millones de dólares junto con un anuncio de redención de notas existentes al 5.000% con vencimiento en 2026, en un esfuerzo por gestionar su calendario de vencimientos de deuda. La compañía reportó liquidez de 2,400 millones de dólares al cierre del tercer trimestre de 2026. S&P Global Ratings afirmó una calificación de emisor 'BBB' con perspectiva revisada a positiva en mayo de 2025; Fitch Ratings asignó una calificación 'BBB+' a nuevas notas alrededor de noviembre de 2025. La calificación de Moody's no pudo confirmarse en esta investigación y se omite deliberadamente.",
+    "capex": null,
+    "long_term_debt": "emisión de notas por 800 millones de dólares, con redención anunciada de notas existentes al 5.000% con vencimiento en 2026 (monto total de deuda no verificado en esta investigación)",
+    "dividends_paid": "incremento del 6% en el dividendo trimestral en efectivo anunciado para el primer trimestre de 2026",
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Emisión de 800 millones de dólares en notas y anuncio de redención de las notas existentes al 5.000% con vencimiento en 2026, como parte de la gestión del calendario de vencimientos de deuda de la compañía.",
+      "outcome": "La compañía reafirma su compromiso declarado de mantener calificaciones crediticias de grado de inversión; S&P Global revisó su perspectiva a positiva y Fitch asignó 'BBB+' a las nuevas notas.",
+      "uncertainty": "No se verificó en esta investigación el monto total de deuda a largo plazo de la compañía después de esta operación, ni los términos exactos (cupón, vencimiento) de las nuevas notas emitidas.",
+      "source_name": "Investing.com/Nasdaq, cobertura de la emisión de notas y redención de Steel Dynamics, 2026"
+    },
+    {
+      "decision": "Incremento del 6% en el dividendo trimestral en efectivo, anunciado para el primer trimestre de 2026.",
+      "outcome": "Continuidad de la política de retorno de capital a accionistas de la compañía mediante dividendos crecientes.",
+      "uncertainty": "No se verificó en esta investigación el monto en dólares por acción del nuevo dividendo, ni un objetivo numérico explícito de payout ratio declarado por la compañía.",
+      "source_name": "Barchart, \"Steel Dynamics Announces First Quarter 2026 Cash Dividend Increase of 6%\""
+    },
+    {
+      "decision": "Desarrollo continuo de la plataforma de aluminio de alto contenido reciclado, que alcanzó punto de equilibrio en EBITDA en el tercer trimestre de 2026.",
+      "outcome": "La gerencia proyecta que el volumen y la rentabilidad de esta plataforma aumenten de forma marcada en la segunda mitad de 2026 y hacia 2027; se trata de una proyección de la gerencia, no de un resultado confirmado.",
+      "uncertainty": "No se verificó en esta investigación el monto total invertido en esta plataforma hasta la fecha, ni una fecha específica en la que se espere que alcance rentabilidad sostenida.",
+      "source_name": "Steel Dynamics, comunicado de resultados del tercer trimestre de 2026, 19 de octubre de 2026 (Morningstar/PRNewswire)"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación del CEO Mark Millett ni de la CFO Theresa Wagler directamente contra el Formulario DEF 14A más reciente de Steel Dynamics presentado ante la SEC. No se incluye ninguna cifra de compensación en esta ficha hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Formulario DEF 14A definitivo más reciente de Steel Dynamics en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "Confirmación directa de una calificación crediticia de Moody's para Steel Dynamics, no encontrada en esta investigación.",
+    "La evolución del margen metálico (metal spread) y de los precios de chatarra ferrosa en los reportes trimestrales subsecuentes.",
+    "El desempeño de la plataforma de aluminio de alto contenido reciclado frente a la proyección de la gerencia de un aumento marcado en volumen y rentabilidad hacia 2027.",
+    "Confirmar los nombres de CEO y CFO y sus biografías directamente contra el Formulario 10-K o DEF 14A más reciente de la compañía en SEC EDGAR.",
+    "Un seguimiento dedicado de la sección de \"Procedimientos Legales\" del Formulario 10-K de Steel Dynamics, no realizado en esta investigación."
+  ]
+}

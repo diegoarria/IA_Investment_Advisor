@@ -1,0 +1,60 @@
+{
+  "ticker": "RPM",
+  "ceo": {
+    "name": "Frank C. Sullivan",
+    "role_explanation": "Presidente de la junta directiva (Chairman) y director ejecutivo (CEO) de RPM International Inc. Confirmado como vigente a través del comunicado de resultados del primer trimestre fiscal 2027 (periodo cerrado el 2026-08-31), donde aparece listado como ponente programado de la llamada de resultados en ese cargo.",
+    "since": null,
+    "source_name": "RPM International Inc., comunicado de resultados del primer trimestre fiscal 2027, morningstar.com/businesswire.com, 2026-10-06",
+    "confidence": "alta"
+  },
+  "cfo": {
+    "name": "Russell Gordon",
+    "role_explanation": "Vicepresidente y director financiero (CFO) de RPM International Inc. Confirmado como vigente a través del comunicado de resultados de septiembre/octubre de 2026, donde aparece listado como ponente programado de la llamada de resultados en ese cargo. Esta investigación no encontró un anuncio independiente de la fecha exacta de su nombramiento como CFO.",
+    "since": null,
+    "source_name": "RPM International Inc., comunicado de resultados del primer trimestre fiscal 2027, septiembre/octubre de 2026",
+    "confidence": "media"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026/2027 (año fiscal cerrado el 2026-05-31 y primer trimestre fiscal 2027 cerrado el 2026-08-31)",
+    "source_name": "RPM International Inc., comunicado de resultados del primer trimestre fiscal 2027; Sure Dividend PDF del 2026-04-13 referenciando el anuncio de dividendo",
+    "note": "RPM incrementó su dividendo trimestral 5.9% a $0.54 dólares por acción el 2025-10-02, extendiendo su racha de crecimiento de dividendo a 52 años consecutivos -este es el dato de dividendo más reciente confirmado en esta investigación; cualquier cambio de dividendo fiscal 2027 posterior a este no se encontró sourced-. Ventas récord del primer trimestre fiscal 2027 de $2.22 mil millones de dólares (+4.8% interanual); ventas del cuarto trimestre fiscal 2026 de $2,231.835 millones de dólares (+7.2% interanual). En los nueve meses terminados el 2026-02-28, la utilidad neta cayó a $440.18 millones de dólares (frente a $462.93 millones de dólares del año anterior) pese a mayores ventas. Esta investigación no encontró cifras confirmadas de capex, deuda a largo plazo o monto de recompras de acciones para el año fiscal 2026/2027.",
+    "capex": null,
+    "long_term_debt": null,
+    "dividends_paid": "dividendo trimestral de $0.54 dólares por acción (incrementado 5.9% el 2025-10-02), racha de 52 años consecutivos de crecimiento de dividendo",
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Nombramiento de David C. Dennsteadt como Presidente y director de operaciones (COO), efectivo el 2026-07-17, agregando responsabilidad sobre estrategia, supervisión de los grupos operativos y desarrollo corporativo.",
+      "outcome": "Dennsteadt asumió estas responsabilidades adicionales; no se encontró en esta investigación evidencia de resultados operativos específicos atribuibles a este cambio más allá del propio nombramiento.",
+      "uncertainty": "No se verificó un efecto cuantificable en el desempeño de la compañía derivado específicamente de este nombramiento en esta investigación.",
+      "source_name": "Barchart/Businesswire, fechado alrededor del 2026-07-17"
+    },
+    {
+      "decision": "Incremento del dividendo trimestral 5.9% a $0.54 dólares por acción el 2025-10-02, manteniendo la racha de crecimiento de dividendo de la compañía.",
+      "outcome": "Racha extendida a 52 años consecutivos de crecimiento de dividendo.",
+      "uncertainty": "No se encontró en esta investigación ningún cambio de dividendo posterior a este anuncio.",
+      "source_name": "Sure Dividend PDF del 2026-04-13, referenciando el anuncio de dividendo de RPM International"
+    },
+    {
+      "decision": "Modificación en mayo de 2026 de la línea de titulización de cuentas por cobrar de $300 millones de dólares para agregar un convenio de apalancamiento ligado al mantenimiento de calificación de grado de inversión con al menos dos agencias calificadoras.",
+      "outcome": "Confirma que las calificaciones de grado de inversión importan contractualmente para la liquidez de RPM; los niveles exactos de calificación actual no se encontraron confirmados en esta investigación.",
+      "uncertainty": "Niveles exactos de calificación crediticia actual (S&P/Moody's) de RPM no confirmados en esta investigación.",
+      "source_name": "RPM International Inc., modificación de la línea de titulización de cuentas por cobrar de $300 millones de dólares, mayo de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación del CEO Frank C. Sullivan directamente contra el Formulario DEF 14A más reciente de RPM International ante la SEC. No se incluye ninguna cifra de compensación hasta confirmar directamente esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del DEF 14A más reciente de RPM International Inc. en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "Estado actual (2025/2026) del litigio histórico de asbesto Bondex -esta investigación no encontró ninguna actualización posterior a 2014 y no debe afirmarse que está resuelto ni activo sin una revisión fresca de la nota de procedimientos legales del 10-K más reciente.",
+    "Niveles exactos de calificación crediticia actual de S&P y Moody's para RPM International, no confirmados en esta investigación pese a que un convenio contractual de mayo de 2026 confirma que el grado de inversión importa para la liquidez de la compañía.",
+    "Fecha exacta de nombramiento de Russell Gordon como CFO, no confirmada de forma independiente en esta investigación.",
+    "Evolución del segmento Construction Products Group, descrito por la gerencia como en \"desaceleración temporal\" a partir del primer trimestre fiscal 2027."
+  ]
+}

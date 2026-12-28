@@ -1,0 +1,33 @@
+{
+  "ticker": "EXP",
+  "competitors": [],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Debilidad en la demanda de tablaroca de yeso ligada a la construcción residencial",
+        "finding": "La propia compañía caracteriza el entorno de demanda del año fiscal 2026 como \"demanda restringida de cemento Portland y tablaroca de yeso, muy por debajo de la tendencia\", pese a ingresos récord consolidados; el volumen de tablaroca cayó 7% interanual a 2.8 mil millones de pies cuadrados, con precios de venta también cayendo aproximadamente 4% interanual. Cobertura del tercer trimestre fiscal 2026 menciona una caída de embarques del 14%, aunque el segmento exacto al que corresponde esa cifra no pudo confirmarse en esta investigación.",
+        "figure_note": "Volumen de tablaroca de yeso: 2.8 mil millones de pies cuadrados, -7% interanual; precios de venta de tablaroca, -~4% interanual.",
+        "source_name": "Eagle Materials Inc., comunicado de resultados del año fiscal 2026, businesswire.com",
+        "source_document_date": "2026-05-19",
+        "source_accessed_at": "2026-12-28",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [],
+  "industry_shifts": [
+    {
+      "change": "Continua debilidad en la construcción residencial estadounidense, que ha reducido el volumen y precio de venta de tablaroca de yeso de Eagle durante el año fiscal 2026, mientras los segmentos de cemento, concreto y agregados (Heavy Materials) mostraron crecimiento de ingresos y utilidad operativa en el mismo periodo.",
+      "what_it_means": "El entorno de demanda de materiales de construcción en Estados Unidos es desigual entre segmentos: fortaleza relativa en infraestructura/cemento frente a debilidad en construcción residencial/tablaroca.",
+      "effect_on_company": "Utilidad operativa de Light Materials (tablaroca de yeso y cartón reciclado) de Eagle cayó 15% interanual a $331.4 millones de dólares en el año fiscal 2026, mientras Heavy Materials (cemento, concreto y agregados) creció 10% a $341.2 millones de dólares.",
+      "is_prediction": false,
+      "source_name": "Eagle Materials Inc., comunicado de resultados del año fiscal 2026, businesswire.com",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Cualquier señal de recuperación de la demanda de construcción residencial en Estados Unidos, que afectaría directamente el volumen y precio de tablaroca de yeso de Eagle.",
+    "Identificación sourced de competidores directos de Eagle Materials en cemento y tablaroca de yeso, no encontrada en esta investigación.",
+    "Confirmación de la fecha exacta de la calificación crediticia de S&P (BBB, estable), que en las fuentes revisadas aparece con una fecha ambigua (posiblemente enero de 2025, no enero de 2026)."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "ticker": "STLD",
+  "competitors": [
+    {
+      "segment": "Productores domésticos de acero (EAF/integrados)",
+      "rivals": ["Nucor", "Cleveland-Cliffs"],
+      "note": "Steel Dynamics compite en la producción doméstica de acero estadounidense contra otros grandes productores EAF e integrados, incluyendo Nucor y Cleveland-Cliffs; esta estructura de competencia es consistente con el conocimiento general de la industria, pero no fue reconfirmada con una fuente fresca y específica en esta investigación.",
+      "source_name": "Conocimiento general de la estructura de la industria siderúrgica estadounidense; no reconfirmado con fuente fresca en esta investigación",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Diversificación hacia una plataforma de aluminio de alto contenido reciclado",
+        "finding": "Steel Dynamics describe su plataforma de aluminio como un vector de crecimiento estratégico dirigido a \"mercados adyacentes donde la demanda de los clientes se está acelerando\" -una caracterización de la propia gerencia, de naturaleza prospectiva-. En el tercer trimestre de 2026, la plataforma alcanzó punto de equilibrio en EBITDA, con expectativa de la gerencia de que el volumen y la rentabilidad aumenten de forma marcada en la segunda mitad de 2026 y hacia 2027.",
+        "figure_note": "Plataforma de aluminio en punto de equilibrio en EBITDA durante el tercer trimestre de 2026.",
+        "source_name": "Steel Dynamics, comunicado de resultados del tercer trimestre de 2026, 19 de octubre de 2026 (Morningstar/PRNewswire)",
+        "source_document_date": "2026-10-19",
+        "source_accessed_at": "2026-12-28",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [],
+  "industry_shifts": [
+    {
+      "change": "Steel Dynamics está diversificando su mezcla de negocio hacia una plataforma de aluminio de alto contenido reciclado, además de sus segmentos tradicionales de acero, reciclaje de metales y fabricación de acero.",
+      "what_it_means": "Esta diversificación busca reducir la dependencia exclusiva de la compañía del ciclo del acero, aunque la plataforma de aluminio todavía está en una etapa temprana (apenas alcanzando punto de equilibrio en EBITDA en el tercer trimestre de 2026) y su contribución futura a los resultados consolidados depende de que se cumplan las proyecciones de la propia gerencia.",
+      "effect_on_company": "La plataforma de aluminio alcanzó punto de equilibrio en EBITDA en el tercer trimestre de 2026; la gerencia proyecta un aumento marcado de volumen y rentabilidad en la segunda mitad de 2026 y hacia 2027, una proyección prospectiva no confirmada aún como resultado real.",
+      "is_prediction": true,
+      "source_name": "Steel Dynamics, comunicado de resultados del tercer trimestre de 2026, 19 de octubre de 2026",
+      "confidence": "media"
+    }
+  ],
+  "watch": [
+    "El cumplimiento de la proyección de la gerencia de un aumento marcado en volumen y rentabilidad de la plataforma de aluminio en la segunda mitad de 2026 y hacia 2027.",
+    "Confirmación con fuente fresca de la estructura competitiva frente a Nucor y Cleveland-Cliffs específicamente para el periodo actual.",
+    "El contexto de política arancelaria/comercial (p. ej. aranceles de la Sección 232) para productores de acero estadounidenses, no investigado con una fuente fresca específica para Steel Dynamics en esta investigación.",
+    "La evolución del margen metálico (metal spread) y de los precios de chatarra ferrosa, que afectan directamente al segmento de reciclaje de metales de la compañía."
+  ]
+}

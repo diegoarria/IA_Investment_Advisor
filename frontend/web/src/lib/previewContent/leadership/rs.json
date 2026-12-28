@@ -1,0 +1,54 @@
+{
+  "ticker": "RS",
+  "ceo": {
+    "name": "Karla R. Lewis",
+    "role_explanation": "Presidenta y directora ejecutiva (CEO) de Reliance, Inc. La propia página de liderazgo de la compañía indica que fue nombrada Presidenta y CEO con efecto al 2023-01-01. Una fuente de terceros (SimplyWall.st) dio una fecha discrepante de 2021, que probablemente refleja una promoción previa al cargo de Presidenta y no al de CEO; la página propia de la compañía se trata como la fuente más autorizada.",
+    "since": "2023-01-01",
+    "source_name": "Reliance, Inc., página propia de liderazgo corporativo",
+    "confidence": "alta"
+  },
+  "cfo": {
+    "name": "Arthur Ajemyan",
+    "role_explanation": "CFO y Vicepresidente Senior de Reliance, Inc. Su nombre y cargo actual están corroborados por la lista de ejecutivos clave de Yahoo Finance; sin embargo, el detalle de que ocupa el cargo \"desde 2022\" proviene de un agregador de terceros de menor confianza y no se confirmó contra la página de relación con inversionistas o el 10-K propios de la compañía en esta investigación. Se presenta con confianza reducida hasta esa confirmación directa.",
+    "since": null,
+    "source_name": "Yahoo Finance, listado de ejecutivos clave (nombre y cargo corroborados); agregador de terceros de menor confianza (fecha de inicio no confirmada)",
+    "confidence": "baja"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026",
+    "source_name": "MarketScreener, estimaciones de analistas (no son guía de la compañía)",
+    "note": "MarketScreener reporta estimaciones de ANALISTAS (no guía confirmada de la compañía) de capex de aproximadamente $302.3 millones de dólares para 2026E y $287.5 millones de dólares para 2027E, y dividendo por acción de aproximadamente $4.96 dólares para 2026E y $5.197 dólares para 2027E. Estas son proyecciones, no cifras reales confirmadas, y no deben presentarse como hechos. Esta investigación no encontró cifras reales confirmadas de dividendo/recompra de acciones ni gasto de capital real para el año fiscal 2026 reportadas directamente por la compañía. Management guió un rango de margen bruto objetivo de 29%-31% para 2026 (fuente: llamada de resultados del cuarto trimestre de 2025).",
+    "capex": null,
+    "long_term_debt": null,
+    "dividends_paid": null,
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Cambio del nombre legal de la compañía de \"Reliance Steel & Aluminum Co.\" a \"Reliance, Inc.\" en febrero de 2024, reflejando la naturaleza diversificada y no exclusivamente de acero del negocio.",
+      "outcome": "La compañía opera bajo el nuevo nombre \"Reliance, Inc.\" desde entonces.",
+      "uncertainty": "No se verificó en esta investigación el comunicado primario exacto del cambio de nombre; la fuente usada fue un resumen de SimplyWall.st/materiales corporativos.",
+      "source_name": "Resumen de SimplyWall.st/materiales corporativos, pase de investigación 2026"
+    },
+    {
+      "decision": "Logro de un récord de 6.4 millones de toneladas vendidas en el año completo 2025, y de toneladas vendidas récord con un crecimiento de 7.0% interanual en el segundo trimestre de 2026.",
+      "outcome": "Ventas netas del segundo trimestre de 2026 de $4.63 mil millones de dólares (+15% secuencial).",
+      "uncertainty": "No se verificó un desglose de qué proporción de este crecimiento de volumen provino de adquisiciones frente a crecimiento orgánico.",
+      "source_name": "Reliance, Inc., comunicado de resultados del segundo trimestre de 2026, vía barchart.com/seekingalpha.com, 2026-07-22"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación de la CEO Karla R. Lewis directamente contra el Formulario DEF 14A más reciente de Reliance, Inc. ante la SEC. No se incluye ninguna cifra de compensación hasta confirmar directamente esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del DEF 14A más reciente de Reliance, Inc. en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "Confirmación directa, contra la página de relación con inversionistas o el 10-K de Reliance, Inc., de la fecha de inicio de Arthur Ajemyan como CFO (actualmente sourced solo a un agregador de menor confianza).",
+    "Ausencia de una calificación crediticia confirmada (S&P/Moody's) para Reliance, Inc. -no encontrada en esta investigación-; confirmar si existe antes de hacer cualquier afirmación sobre el perfil de deuda de la compañía.",
+    "Confirmación vía fuente primaria de los términos específicos de transacciones de consolidación entre rivales (Ryerson, Olympic Steel, Worthington, Kloeckner) antes de citarlos.",
+    "No confundir a Reliance, Inc. (la compañía estadounidense de este análisis) con Reliance Industries Ltd. (India), entidad completamente no relacionada, al buscar datos adicionales."
+  ]
+}

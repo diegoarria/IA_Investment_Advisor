@@ -1,0 +1,55 @@
+{
+  "ticker": "ECL",
+  "ceo": {
+    "name": "Christophe Beck",
+    "role_explanation": "Es el presidente de la junta directiva (chairman) y director ejecutivo (CEO) de Ecolab. Confirmado vía el comunicado de resultados del cuarto trimestre/año fiscal 2025.",
+    "since": null,
+    "source_name": "Ecolab, comunicado de resultados del cuarto trimestre/año fiscal 2025 (businesswire, febrero de 2026)",
+    "confidence": "alta"
+  },
+  "cfo": {
+    "name": "Scott Kirkland",
+    "role_explanation": "Es el vicepresidente ejecutivo y director financiero (CFO) de Ecolab desde el 1 de enero de 2022, cuando sucedió a Dan Schmechel, quien dejó el cargo el 31 de diciembre de 2021.",
+    "since": "2022-01-01",
+    "source_name": "Ecolab, transcripción de la llamada de resultados del cuarto trimestre de 2025 (10 de febrero de 2026, vía republicación de aol.com/Fool) y perfil vigente de Yahoo Finance",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025 (con guía parcial para 2026)",
+    "source_name": "Ecolab, materiales de resultados del año fiscal 2025 y carta a accionistas (2026)",
+    "note": "El flujo de caja operativo del año fiscal 2025 fue de 2,950 millones de dólares (+138.7 millones de dólares interanual); las salidas de efectivo por inversión fueron de 2,710 millones de dólares y las salidas por financiamiento fueron de 853.3 millones de dólares. La gerencia calificó 2025 como 'otro año récord' en ventas, márgenes, utilidad por acción y flujo de caja libre. La junta directiva elevó el dividendo trimestral 12% en diciembre de 2025 a 0.73 dólares por acción; los dividendos declarados en el año fiscal 2025 fueron de 2.68 dólares por acción, lo que la carta a accionistas de la compañía describe como el 34° incremento anual consecutivo. El gasto de capital fue de 6.5% de las ventas en 2025, con guía de subir a aproximadamente 7% de las ventas en 2026 y mantenerse en ese nivel por varios años. La compañía adquirió el negocio de electrónica de Ovivo por 1,600 millones de dólares en efectivo, cerrado el 16 de diciembre de 2025. El monto total de recompras de acciones del año fiscal 2025 no se verificó en esta investigación (requeriría la nota de actividades de financiamiento del Formulario 10-K). La guía de utilidad por acción diluida ajustada para 2026 presenta una inconsistencia no resuelta entre fuentes ($8.43-$8.63 según el comunicado del cuarto trimestre de 2025 frente a $8.05-$8.25 mencionado en un encabezado del segundo trimestre de 2026); por esta razón, no se cita una cifra específica de guía de utilidad por acción en esta ficha.",
+    "capex": "6.5% de las ventas en 2025, con guía de aproximadamente 7% de las ventas en 2026",
+    "long_term_debt": null,
+    "dividends_paid": "2.68 dólares por acción declarados en el año fiscal 2025; dividendo trimestral elevado 12% en diciembre de 2025 a 0.73 dólares por acción (34° incremento anual consecutivo)",
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Adquisición del negocio de electrónica de Ovivo (agua ultrapura para manufactura de semiconductores) por 1,600 millones de dólares en efectivo, cerrada el 16 de diciembre de 2025, descrita por la gerencia como 'antes de lo esperado'.",
+      "outcome": "La adquisición agrega un arrastre de amortización no monetaria estimado de aproximadamente 0.13 dólares por acción a la guía de 2026, y amplía la exposición de Ecolab al mercado de semiconductores a través de su segmento Global Water.",
+      "uncertainty": "No se verificó en esta investigación el desempeño financiero específico del negocio de Ovivo Electronics desde su cierre, más allá del crecimiento reportado del 29% orgánico del negocio Global High-Tech dentro de Water en el segundo trimestre de 2026.",
+      "source_name": "Ecolab, carta a accionistas / materiales de resultados del cuarto trimestre/año fiscal 2025 (2026)"
+    },
+    {
+      "decision": "Incremento del dividendo trimestral 12% en diciembre de 2025 a 0.73 dólares por acción, continuando una racha que la compañía describe como el 34° incremento anual consecutivo.",
+      "outcome": "Los dividendos declarados en el año fiscal 2025 fueron de 2.68 dólares por acción.",
+      "uncertainty": "No se verificó en esta investigación el monto total de recompras de acciones del año fiscal 2025 como complemento al dividendo dentro de la política de retorno a accionistas.",
+      "source_name": "Ecolab, carta a accionistas del año fiscal 2025 (2026)"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación del CEO Christophe Beck directamente contra el Formulario DEF 14A más reciente de Ecolab presentado ante la SEC. No se incluye ninguna cifra de compensación del CEO en esta ficha hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Formulario DEF 14A definitivo más reciente de Ecolab en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "La resolución de la inconsistencia entre las dos cifras de guía de utilidad por acción diluida ajustada para 2026 ($8.43-$8.63 frente a $8.05-$8.25) contra el comunicado de prensa primario.",
+    "Confirmar directamente contra el Formulario DEF 14A definitivo de Ecolab la compensación exacta de Christophe Beck como CEO y su estructura.",
+    "El desempeño integrado de los negocios de agua ultrapura y enfriamiento para semiconductores (Ovivo Electronics, CoolIT Systems) frente al ciclo de gasto de capital tecnológico.",
+    "Cualquier acción de calificación crediticia más reciente de S&P o Moody's sobre Ecolab, dado que la calificación 'A-' de S&P citada data de febrero de 2024.",
+    "La fecha exacta de cierre de la adquisición de CoolIT Systems, que proviene de un resumen secundario y requiere verificación adicional contra el comunicado primario del segundo trimestre de 2026."
+  ]
+}

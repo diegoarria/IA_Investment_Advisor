@@ -148,6 +148,11 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "ATO": { officialName: "Atmos Energy", aliases: [] },
   "AVGO": { officialName: "Broadcom", aliases: [] },
   "AWK": { officialName: "American Water Works", aliases: [] },
+  // Lote 9 Materiales, Radar 200 -> 300 expansion, 2026-12-28 (10 tickers:
+  // AVY, BALL, CCK, ECL, EXP, NEM, RS, RPM, STLD, VMC — X/United States
+  // Steel permanently excluded from this lote, delisted from NYSE after
+  // the Nippon Steel acquisition closed June 2025):
+  "AVY": { officialName: "Avery Dennison", aliases: [] },
   "AXP": { officialName: "American Express", aliases: [] },
   // Nuvos Radar 200 -> 300 expansion, Lote 2 Salud/Farma/Biotech, 2026-12-26
   // (23 tickers: AZN, BAX, BDX, BIIB, BMRN, BSX, CRL, DGX, DHR, DXCM, ELV,
@@ -169,6 +174,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "BA": { officialName: "Boeing", aliases: [] },
   "BABA": { officialName: "Alibaba", aliases: [] },
   "BAC": { officialName: "Bank of America", aliases: [] },
+  "BALL": { officialName: "Ball Corporation", aliases: [] },
   "BAX": { officialName: "Baxter International", aliases: [] },
   "BBY": { officialName: "Best Buy Co., Inc.", aliases: [] },
   // Lote 8 Real Estate, International & Other, Fase 2A, 2026-12-25
@@ -201,6 +207,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "CBOE": { officialName: "Cboe Global Markets", aliases: [] },
   "CBRE": { officialName: "CBRE Group", aliases: [] },
   "CCJ": { officialName: "Cameco Corporation", aliases: [] },
+  "CCK": { officialName: "Crown Holdings Inc", aliases: [] },
   "CDNS": { officialName: "Cadence Design Systems", aliases: [] },
   "CDW": { officialName: "CDW Corporation", aliases: [] },
   "CEG": { officialName: "Constellation Energy", aliases: [] },
@@ -257,6 +264,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "DVN": { officialName: "Devon Energy", aliases: [] },
   "DXCM": { officialName: "Dexcom", aliases: [] },
   "EBAY": { officialName: "eBay Inc.", aliases: [] },
+  "ECL": { officialName: "Ecolab", aliases: [] },
   "ED": { officialName: "Consolidated Edison", aliases: [] },
   "EIX": { officialName: "Edison International", aliases: [] },
   "EL": { officialName: "The Estée Lauder Companies Inc.", aliases: [] },
@@ -273,6 +281,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "EVRG": { officialName: "Evergy", aliases: [] },
   "EW": { officialName: "Edwards Lifesciences", aliases: [] },
   "EXC": { officialName: "Exelon", aliases: [] },
+  "EXP": { officialName: "Eagle Materials Inc", aliases: [] },
   "EXPE": { officialName: "Expedia Group, Inc.", aliases: [] },
   "FANG": { officialName: "Diamondback Energy", aliases: [] },
   "FCX": { officialName: "Freeport-McMoRan", aliases: [] },
@@ -386,6 +395,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "MTB": { officialName: "M&T Bank", aliases: [] },
   "MU": { officialName: "Micron Technology", aliases: [] },
   "NEE": { officialName: "NextEra Energy", aliases: [] },
+  "NEM": { officialName: "Newmont", aliases: [] },
   "NFG": { officialName: "National Fuel Gas Co", aliases: [] },
   "NFLX": { officialName: "Netflix", aliases: [] },
   "NI": { officialName: "NiSource", aliases: [] },
@@ -441,6 +451,8 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "ROK": { officialName: "Rockwell Automation", aliases: [] },
   "ROKU": { officialName: "Roku Inc", aliases: [] },
   "ROST": { officialName: "Ross Stores", aliases: [] },
+  "RPM": { officialName: "RPM International Inc", aliases: [] },
+  "RS": { officialName: "Reliance Inc", aliases: [] },
   "RTX": { officialName: "RTX Corporation", aliases: [] },
   "RVTY": { officialName: "Revvity", aliases: [] },
   "SAM": { officialName: "The Boston Beer Company, Inc.", aliases: [] },
@@ -458,6 +470,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "SPGI": { officialName: "S&P Global", aliases: [] },
   "SPOT": { officialName: "Spotify", aliases: [] },
   "SRE": { officialName: "Sempra", aliases: [] },
+  "STLD": { officialName: "Steel Dynamics", aliases: [] },
   "STT": { officialName: "State Street Corporation", aliases: [] },
   "STZ": { officialName: "Constellation Brands, Inc.", aliases: [] },
   "SYF": { officialName: "Synchrony Financial", aliases: [] },
@@ -490,6 +503,7 @@ export const RADAR_COMPANY_CATALOG: Record<string, RadarCompanyCatalogEntry> = {
   "VALE": { officialName: "Vale S.A.", aliases: [] },
   "VEEV": { officialName: "Veeva Systems", aliases: [] },
   "VLO": { officialName: "Valero Energy", aliases: [] },
+  "VMC": { officialName: "Vulcan Materials Company", aliases: [] },
   "VRTX": { officialName: "Vertex Pharmaceuticals", aliases: [] },
   "VST": { officialName: "Vistra Corp.", aliases: [] },
   "VZ": { officialName: "Verizon", aliases: [] },

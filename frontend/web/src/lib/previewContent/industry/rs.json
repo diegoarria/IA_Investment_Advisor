@@ -1,0 +1,49 @@
+{
+  "ticker": "RS",
+  "competitors": [
+    {
+      "segment": "Centros de servicio y distribuidores de metales en Estados Unidos",
+      "rivals": ["Ryerson", "Olympic Steel", "Worthington", "Kloeckner"],
+      "note": "Estos nombres están corroborados por múltiples fuentes de cobertura de la industria (modernmetals.com, industrialinfo.com), aunque esta investigación no obtuvo cifras específicas de participación de mercado cabeza a cabeza frente a Reliance, Inc. Nota: no confundir con \"Reliance Industries Ltd.\" (India), entidad no relacionada que aparece frecuentemente en búsquedas por el nombre similar.",
+      "source_name": "modernmetals.com, industrialinfo.com, cobertura de la industria de distribución de metales, 2026",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Volatilidad del volumen de la industria de centros de servicio de metales (MSCI) en 2026",
+        "finding": "El benchmark de toneladas de la industria del Metals Service Center Institute (MSCI) mostró una oscilación significativa dentro del mismo año: -5.1% interanual en el primer trimestre de 2026 frente a +10.1% interanual en el tercer trimestre de 2026, ilustrando la volatilidad cíclica del sector de distribución de metales.",
+        "figure_note": "MSCI: -5.1% interanual (Q1 2026) vs. +10.1% interanual (Q3 2026).",
+        "source_name": "Metals Service Center Institute (MSCI), vía comunicados de resultados de Reliance, Inc., finviz.com/streetinsider.com, 2026",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Industria de distribución de metales en general (benchmark MSCI)",
+      "evidence": "En el primer trimestre de 2026, el crecimiento interanual de toneladas vendidas de Reliance superó la caída de la industria de 5.1% (según MSCI) por casi 8 puntos porcentuales.",
+      "caveat": "La cifra exacta de toneladas de Reliance para el tercer trimestre de 2026 (cuando la industria subió 10.1% según MSCI) no se capturó en esta investigación, por lo que no se puede confirmar si el patrón de outperformance se mantuvo en ese periodo.",
+      "source_name": "Reliance, Inc., comunicados de resultados del primer y tercer trimestre de 2026, vía finviz.com/streetinsider.com",
+      "confidence": "media"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Tendencia de consolidación entre centros de servicio de metales de tamaño medio mediante fusiones y adquisiciones.",
+      "what_it_means": "Comentario de analistas/industria describe que \"entidades de mayor tamaño estarán mejor posicionadas para obtener participación de mercado y evitar incertidumbre comercial y económica como aranceles\" -esto es comentario de analistas, prospectivo en parte, no un hecho específico sobre Reliance.",
+      "effect_on_company": "La consolidación entre rivales nombrados (Ryerson, Olympic Steel, Worthington, Kloeckner) podría presionar la ventaja de escala relativa de Reliance o crear rivales de mayor tamaño, aunque los términos específicos de operaciones de M&A mencionados en fuentes revisadas resultaron ambiguos y no se presentan aquí.",
+      "is_prediction": true,
+      "source_name": "Comentario de analistas/cobertura de la industria de distribución de metales, 2026",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "Confirmación vía fuente primaria (8-K/comunicado de prensa) de los términos específicos de cualquier transacción de consolidación entre rivales de Reliance antes de citarlos con montos o porcentajes de propiedad.",
+    "Evolución del benchmark de volumen de la industria (MSCI) en próximos trimestres, dada su alta volatilidad observada en 2026.",
+    "Evolución de los márgenes de productos específicos (como aluminio) afectados por aranceles."
+  ]
+}

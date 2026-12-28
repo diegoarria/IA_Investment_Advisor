@@ -1,0 +1,92 @@
+{
+  "ticker": "ECL",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "business_model_summary": "Ecolab es una compañía global de productos y servicios de agua, higiene y prevención de infecciones; no es una empresa de materiales cíclica en el sentido de acero, aluminio o químicos básicos, pese a ubicarse en el sector Materiales para efectos de clasificación. Su perfil de ingresos y utilidades es considerablemente más estable, con un componente similar a suscripción/consumibles y orientado a servicios, que el de otras compañías del sector materiales. Sus segmentos reportables son Global Water, Global Institutional & Specialty, Global Pest Elimination y Global Life Sciences; el segmento Global Water incluye las unidades operativas Light & Heavy, Food & Beverage y Paper, que sirven principalmente a grandes clientes industriales, además del negocio High-Tech (agua ultrapura para manufactura de semiconductores), reportado dentro de Global Water desde 2026. En el segundo trimestre de 2026, las ventas totales de la compañía fueron de 4,282.1 millones de dólares frente a 4,090.0 millones de dólares un año antes (+5%); las ventas de Global Water fueron de 2,223.4 millones de dólares frente a 1,977.3 millones de dólares (+12% reportado, +10% a moneda constante), con el negocio Global High-Tech creciendo 29% de forma orgánica dentro de Water. En el primer trimestre de 2026, las ventas a moneda constante crecieron 7%, incluyendo un beneficio de 5 puntos porcentuales de la adquisición de Ovivo Electronics y 2% de crecimiento orgánico. La utilidad por acción diluida ajustada del año fiscal 2025 fue de 7.53 dólares (+13% interanual).",
+  "business_model_summary_en": "Ecolab is a global water, hygiene, and infection-prevention products and services company; it is not a cyclical materials company in the steel, aluminum, or commodity-chemicals sense, despite sitting in the Materials sector for classification purposes. Its revenue and earnings profile is considerably more stable, with a subscription/consumables-like, services-driven component, than other companies in the materials sector. Its reportable segments are Global Water, Global Institutional & Specialty, Global Pest Elimination, and Global Life Sciences; the Global Water segment includes the Light & Heavy, Food & Beverage, and Paper operating units, which serve primarily large industrial customers, plus the High-Tech business (ultrapure water for semiconductor manufacturing), reported within Global Water as of 2026. In the second quarter of 2026, total company sales were $4,282.1 million versus $4,090.0 million a year earlier (+5%); Global Water sales were $2,223.4 million versus $1,977.3 million (+12% reported, +10% fixed-currency), with the Global High-Tech business growing 29% organically within Water. In the first quarter of 2026, fixed-currency sales grew 7%, including a 5-point benefit from the Ovivo Electronics acquisition and 2% organic growth. Fiscal-year 2025 adjusted diluted EPS was $7.53 (+13% year-over-year).",
+  "moat": [
+    {
+      "type": "switching_costs",
+      "explanation": "El principal impulsor de la ventaja competitiva de Ecolab, según fuentes analíticas consultadas, es un modelo de costos de cambio elevado basado en su base instalada de equipos y consumibles (modelo tipo 'navaja y hojilla'): cambiar de proveedor implica remover equipos y reentrenar personal.",
+      "evidence": "Una fuente analítica (Morningstar, vía republicación de global.morningstar.com, sin fecha) indica que aproximadamente el 80% de los ingresos de Ecolab provienen de su base instalada más consumibles, y que cambiar a un competidor es 'un dolor de cabeza logístico que involucra remoción de equipos y reentrenamiento de personal'.",
+      "weakening_factors": "La cifra del 80% proviene de un análisis secundario de un analista (Morningstar), no de una divulgación primaria de Ecolab, por lo que debe tratarse como una estimación analítica y no como un dato confirmado de la compañía.",
+      "source_name": "Morningstar (vía republicación de global.morningstar.com, sin fecha)",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-28",
+      "confidence": "baja",
+      "explanation_en": "The primary driver of Ecolab's competitive advantage, per analytical sources consulted, is a high switching-cost model based on its installed base of equipment and consumables (a razor-and-blade-like model): switching providers requires removing equipment and retraining staff.",
+      "evidence_en": "An analytical source (Morningstar, via global.morningstar.com republish, undated) states approximately 80% of Ecolab's revenue comes from its installed base plus consumables, and that switching to a competitor is 'a painful, logistical headache involving equipment removal and staff retraining.'",
+      "weakening_factors_en": "The 80% figure comes from a secondary analyst write-up (Morningstar), not a primary Ecolab disclosure, and should be treated as an analyst estimate rather than confirmed company data."
+    },
+    {
+      "type": "scale",
+      "explanation": "Ecolab opera a una escala considerablemente mayor que sus competidores individuales en un mercado global fragmentado, con muchos competidores regionales/locales, según una fuente analítica.",
+      "evidence": "Una fuente analítica (Morningstar, sin fecha) estima que Ecolab genera 'más del doble de los ingresos de su mayor rival' y mantiene aproximadamente 9.5% de participación en un mercado global de aproximadamente 165,000 millones de dólares, en una industria por lo demás fragmentada.",
+      "weakening_factors": "Estas cifras (participación de mercado del 9.5%, tamaño de mercado de 165,000 millones de dólares, 'más del doble' de ingresos del mayor rival) provienen de una estimación analítica secundaria, no de una divulgación primaria de Ecolab, por lo que no deben tratarse como hechos confirmados por la compañía.",
+      "source_name": "Morningstar (vía republicación de global.morningstar.com, sin fecha)",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-28",
+      "confidence": "baja",
+      "explanation_en": "Ecolab operates at considerably greater scale than its individual competitors in a fragmented global market with many regional/local competitors, per an analytical source.",
+      "evidence_en": "An analytical source (Morningstar, undated) estimates Ecolab generates 'over double the revenue of its largest rival' and holds roughly 9.5% share of a roughly $165 billion global market, in an industry that is otherwise fragmented.",
+      "weakening_factors_en": "These figures (9.5% market share, $165 billion market size, 'over double' the largest rival's revenue) come from a secondary analyst estimate, not a primary Ecolab disclosure, and should not be treated as facts confirmed by the company."
+    }
+  ],
+  "risks": [
+    {
+      "category": "ejecucion_operativa",
+      "fact_type": "interpretacion",
+      "explanation": "Las adquisiciones recientes de Ecolab en agua ultrapura y enfriamiento para semiconductores (Ovivo Electronics y CoolIT Systems) agregan exposición a un mercado final más ligado al gasto de capital tecnológico que el negocio institucional/industrial tradicional de la compañía.",
+      "evidence": "Ecolab adquirió el negocio de electrónica de Ovivo (agua ultrapura para semiconductores) por 1,600 millones de dólares en efectivo, cerrando la transacción el 16 de diciembre de 2025 ('antes de lo esperado' según la gerencia), con un arrastre de amortización no monetaria estimado de aproximadamente 0.13 dólares por acción en la guía de 2026. La adquisición de CoolIT Systems se mencionó como 'pendiente' en el comunicado del primer trimestre de 2026 y se indicó que había 'cerrado para el segundo trimestre' según comentarios del segundo trimestre de 2026.",
+      "watch_indicator": "El desempeño de los negocios de agua ultrapura/enfriamiento para semiconductores frente al ciclo de gasto de capital tecnológico, y su integración con el negocio tradicional de Ecolab.",
+      "uncertainty": "La caracterización de este mercado final como 'más cíclico' es una inferencia razonable propia, no una afirmación citada de una fuente, y se presenta como análisis, no como hecho con fuente directa. La fecha exacta de cierre de la adquisición de CoolIT Systems proviene de un resumen secundario, no de una cita directa de una fuente primaria, por lo que requiere una verificación adicional antes de usar una fecha de cierre específica.",
+      "source_name": "Ecolab, carta a accionistas / materiales de resultados del cuarto trimestre/año fiscal 2025 (2026); comunicado del primer trimestre de 2026 y comentarios del segundo trimestre de 2026 (businesswire)",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-28",
+      "confidence": "media",
+      "explanation_en": "Ecolab's recent acquisitions in ultrapure water and semiconductor cooling (Ovivo Electronics and CoolIT Systems) add exposure to an end market more closely tied to technology capital spending than the company's traditional institutional/industrial base.",
+      "evidence_en": "Ecolab acquired Ovivo's electronics business (ultrapure water for semiconductors) for $1.6 billion cash, with the deal closing December 16, 2025 ('earlier than expected' per management), with an estimated ~$0.13/share non-cash amortization drag in 2026 guidance. The CoolIT Systems acquisition was referenced as 'pending' in the Q1 2026 release and stated to have 'closed by Q2' per Q2 2026 commentary.",
+      "watch_indicator_en": "The performance of the ultrapure water/semiconductor cooling businesses against the technology capex cycle, and their integration with Ecolab's traditional business.",
+      "uncertainty_en": "The characterization of this end market as 'more cyclical' is a reasonable inference of our own, not a quoted source claim, and is presented as analysis, not as a directly sourced fact. The exact closing date of the CoolIT Systems acquisition comes from a secondary summary, not a direct quote from a primary source, and requires further verification before using a specific close date."
+    },
+    {
+      "category": "rentabilidad",
+      "fact_type": "hecho",
+      "explanation": "Ecolab está aumentando su relación de gasto de capital sobre ventas de forma sostenida durante varios años, lo que es una consideración genuina de margen y flujo de caja libre en el mediano plazo.",
+      "evidence": "El gasto de capital fue de 6.5% de las ventas en 2025 (inversión en crecimiento/innovación), y la compañía guio que subiría a aproximadamente 7% de las ventas en 2026 y se mantendría en ese nivel 'durante un par de años más'.",
+      "watch_indicator": "La evolución de la relación de gasto de capital sobre ventas en los próximos años frente al crecimiento de ingresos y la generación de flujo de caja libre.",
+      "uncertainty": "No se verificó en esta investigación el efecto cuantitativo preciso de este incremento de gasto de capital sobre los márgenes operativos o el flujo de caja libre de Ecolab en años futuros.",
+      "source_name": "Ecolab, carta a accionistas del año fiscal 2025 (2026)",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-28",
+      "confidence": "alta",
+      "explanation_en": "Ecolab is sustainably increasing its capex-to-sales ratio over several years, a genuine medium-term margin and free-cash-flow consideration.",
+      "evidence_en": "Capex was 6.5% of sales in 2025 (growth/innovation investment), and the company guided that it would rise to approximately 7% of sales in 2026 and stay at that level 'for the next couple of years.'",
+      "watch_indicator_en": "The evolution of the capex-to-sales ratio in coming years against revenue growth and free-cash-flow generation.",
+      "uncertainty_en": "This investigation did not verify the precise quantitative effect of this capex increase on Ecolab's operating margins or free cash flow in future years."
+    },
+    {
+      "category": "deuda_liquidez",
+      "fact_type": "hecho",
+      "explanation": "La calificación crediticia de Ecolab disponible en esta investigación está desactualizada, lo que introduce incertidumbre sobre su solidez crediticia actual.",
+      "evidence": "La calificación de emisor de S&P es 'A-', con perspectiva revisada de negativa a estable y la calificación afirmada en una acción de S&P de febrero de 2024 (citando una mejora en el desempeño operativo); la calificación 'A-' en sí data de una mejora de 2016 desde 'BBB+'. No se encontró ninguna acción de S&P de 2025 o 2026 en esta investigación, ni ninguna calificación de Moody's.",
+      "watch_indicator": "Cualquier acción de calificación crediticia más reciente de S&P o de Moody's sobre Ecolab.",
+      "uncertainty": "La calificación 'A-' de S&P citada data de una acción de febrero de 2024, casi tres años antes de esta investigación, por lo que la calificación podría haber cambiado desde entonces y debe verificarse su vigencia antes de presentarla como actual. No se encontró ninguna calificación de Moody's en ninguna fuente durante esta investigación.",
+      "source_name": "S&P Global Ratings, actualizaciones de investigación (republicadas por alacrastore.com, acción de febrero de 2024 referenciando la mejora de 2016)",
+      "source_document_date": "2024-02-01",
+      "source_accessed_at": "2026-12-28",
+      "confidence": "baja",
+      "explanation_en": "Ecolab's credit rating available in this investigation is stale, introducing uncertainty about its current creditworthiness.",
+      "evidence_en": "S&P's issuer rating is 'A-', with outlook revised to stable from negative and the rating affirmed in a February 2024 S&P action (citing improved operating performance); the 'A-' rating itself dates to a 2016 upgrade from 'BBB+'. No 2025 or 2026 S&P action was found in this investigation, nor any Moody's rating.",
+      "watch_indicator_en": "Any more recent S&P or Moody's rating action on Ecolab.",
+      "uncertainty_en": "The S&P 'A-' rating cited dates to a February 2024 action, nearly three years before this investigation, so the rating could have changed since and its currency should be verified before presenting it as current. No Moody's rating was found in any source during this investigation."
+    }
+  ],
+  "sells_summary": "Ecolab vende productos y servicios de agua, higiene y prevención de infecciones a través de cuatro segmentos: Global Water (incluyendo agua ultrapura para semiconductores), Global Institutional & Specialty, Global Pest Elimination y Global Life Sciences.",
+  "sells_summary_en": "Ecolab sells water, hygiene, and infection-prevention products and services through four segments: Global Water (including ultrapure water for semiconductors), Global Institutional & Specialty, Global Pest Elimination, and Global Life Sciences.",
+  "customers_summary": "Grandes clientes industriales (en los negocios Light & Heavy, Food & Beverage y Paper dentro de Global Water, y en el creciente negocio High-Tech de semiconductores), además de clientes institucionales, de control de plagas y de ciencias de la vida a nivel global.",
+  "customers_summary_en": "Large industrial customers (in the Light & Heavy, Food & Beverage, and Paper businesses within Global Water, and in the growing semiconductor High-Tech business), plus institutional, pest-control, and life-sciences customers globally.",
+  "moat_summary": "La ventaja competitiva de Ecolab se apoya, según fuentes analíticas (no divulgaciones primarias de la compañía), en costos de cambio elevados derivados de su modelo de base instalada más consumibles, y en una escala considerablemente mayor que sus competidores individuales en un mercado global fragmentado. A diferencia de otras compañías del Lote 9, el perfil de Ecolab es notablemente más estable y no cíclico, impulsado por un componente de ingresos recurrentes. Sus adquisiciones recientes en agua ultrapura y enfriamiento para semiconductores diversifican el negocio hacia un mercado final potencialmente más ligado al ciclo de gasto de capital tecnológico, y su calificación crediticia disponible está desactualizada.",
+  "moat_summary_en": "Ecolab's competitive advantage rests, per analytical sources (not primary company disclosures), on high switching costs derived from its installed-base-plus-consumables model, and on considerably greater scale than its individual competitors in a fragmented global market. Unlike other Lote 9 companies, Ecolab's profile is notably more stable and non-cyclical, driven by a recurring-revenue component. Its recent acquisitions in ultrapure water and semiconductor cooling diversify the business toward an end market potentially more tied to the technology capex cycle, and its available credit rating is stale."
+}

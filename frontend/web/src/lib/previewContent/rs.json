@@ -1,0 +1,80 @@
+{
+  "ticker": "RS",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "business_model_summary": "Reliance, Inc. (anteriormente Reliance Steel & Aluminum Co.; cambió su nombre legal en febrero de 2024) es un centro de servicio y distribuidor de metales, NO un productor primario/integrado de acero. Compra acero, aluminio y otras aleaciones y los procesa/distribuye (corte, procesamiento a especificación) a una base de clientes industriales amplia y diversificada, en lugar de fundir o producir acero desde insumos crudos. Nota importante para la redacción: Reliance, Inc. (la compañía estadounidense de este análisis) no debe confundirse con Reliance Industries Ltd., la conglomerada india no relacionada -son entidades completamente distintas-. En el segundo trimestre de 2026 (reportado el 2026-07-22), Reliance registró ventas netas de $4.63 mil millones de dólares, un incremento secuencial de 15%, con toneladas vendidas récord, +7.0% interanual. En el año completo 2025, la compañía vendió un récord de 6.4 millones de toneladas. La gerencia guió un rango de margen bruto objetivo de 29%-31% para 2026.",
+  "business_model_summary_en": "Reliance, Inc. (formerly Reliance Steel & Aluminum Co.; it changed its legal name in February 2024) is a metals service center and distributor, NOT a primary/integrated steel producer. It buys steel, aluminum, and other alloys and processes/distributes them (cutting, spec processing) to a broad, diversified industrial customer base, rather than smelting or producing steel from raw inputs. Important drafting note: Reliance, Inc. (the U.S. company covered here) must not be confused with Reliance Industries Ltd., the unrelated Indian conglomerate -these are entirely separate entities. In the second quarter of 2026 (reported 2026-07-22), Reliance posted net sales of $4.63 billion, up 15% sequentially, with record tons sold, up 7.0% year-over-year. In full-year 2025, the company sold a record 6.4 million tons. Management guided to a targeted 29-31% gross margin range for 2026.",
+  "moat": [
+    {
+      "type": "scale",
+      "explanation": "Reliance opera como un distribuidor de metales con amplia diversificación de productos y clientes a través de múltiples sectores industriales finales, lo cual es la tesis de moat típica para grandes centros de servicio de metales de esta escala.",
+      "evidence": "Ventas netas de $4.63 mil millones de dólares en el segundo trimestre de 2026 (+15% secuencial) y toneladas vendidas récord (+7.0% interanual); 6.4 millones de toneladas vendidas en el año completo 2025, también récord.",
+      "weakening_factors": "Esta es una caracterización general de la industria de centros de servicio de metales de gran escala; esta investigación no encontró evidencia específica de RS (más allá de los resultados financieros citados) que cuantifique la diversificación de clientes/productos frente a competidores.",
+      "source_name": "Reliance, Inc., comunicado de resultados del segundo trimestre de 2026; cobertura de barchart.com/seekingalpha.com, 2026-07-22",
+      "source_document_date": "2026-07-22",
+      "source_accessed_at": "2026-12-28",
+      "confidence": "baja",
+      "explanation_en": "Reliance operates as a metals distributor with broad product and customer diversification across multiple end-market industries, which is the typical moat thesis for large metals service centers of this scale.",
+      "evidence_en": "Net sales of $4.63 billion in the second quarter of 2026 (+15% sequentially) and record tons sold (+7.0% year-over-year); 6.4 million tons sold in full-year 2025, also a record.",
+      "weakening_factors_en": "This is a general characterization of the large-scale metals-service-center industry; this research found no RS-specific evidence (beyond the financial results cited) quantifying customer/product diversification relative to competitors."
+    },
+    {
+      "type": "scale",
+      "explanation": "Reliance ha superado consistentemente el desempeño de volumen de la industria según el benchmark del Metals Service Center Institute (MSCI): en el primer trimestre de 2026, el crecimiento interanual de toneladas vendidas de Reliance superó la caída de la industria de 5.1% (según MSCI) por casi 8 puntos porcentuales.",
+      "evidence": "Comunicados de resultados del primer y tercer trimestre de 2026 de Reliance, Inc., según cobertura de finviz.com/streetinsider.com, 2026; en el tercer trimestre, las toneladas de la industria subieron 10.1% según MSCI, aunque la cifra exacta de RS para ese trimestre no se capturó en esta investigación.",
+      "weakening_factors": "El benchmark de la industria (MSCI) muestra alta volatilidad dentro del mismo año (-5.1% en el primer trimestre a +10.1% en el tercer trimestre), lo que indica que el desempeño relativo de Reliance debe interpretarse en el contexto de un ciclo industrial volátil, no como una ventaja estructural garantizada en todos los periodos.",
+      "source_name": "Reliance, Inc., comunicados de resultados del primer y tercer trimestre de 2026, vía finviz.com/streetinsider.com",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-28",
+      "confidence": "media",
+      "explanation_en": "Reliance has consistently outperformed industry volume performance per the Metals Service Center Institute (MSCI) benchmark: in Q1 2026, Reliance's year-over-year tons-sold growth outperformed the industry-wide decline of 5.1% (per MSCI) by nearly 8 percentage points.",
+      "evidence_en": "Reliance, Inc. Q1 and Q3 2026 results releases, per finviz.com/streetinsider.com coverage, 2026; in Q3, industry tons rose 10.1% per MSCI, though RS's exact figure for that quarter was not captured in this research.",
+      "weakening_factors_en": "The industry benchmark (MSCI) shows high volatility within the same year (-5.1% in Q1 to +10.1% in Q3), indicating Reliance's relative performance should be read in the context of a volatile industry cycle, not as a guaranteed structural advantage in every period."
+    }
+  ],
+  "risks": [
+    {
+      "category": "riesgo_sectorial",
+      "fact_type": "hecho",
+      "explanation": "Los aranceles sobre aluminio y acero importados están afectando márgenes brutos en líneas de producto específicas de Reliance (particularmente aluminio) durante 2026, aunque la compañía reporta estar capturando mayor utilidad bruta por tonelada en la mayoría de sus categorías de producto.",
+      "evidence": "\"Los márgenes de utilidad bruta para ciertos productos como el aluminio se han visto afectados por aranceles elevados, mientras que Reliance está logrando mayor utilidad bruta por tonelada en la mayoría de sus categorías de producto\" (comentario en llamadas de resultados de 2026 de Reliance, según cobertura).",
+      "watch_indicator": "Cambios en política arancelaria sobre aluminio/acero importado en Estados Unidos y su efecto diferenciado por línea de producto en los márgenes de Reliance.",
+      "uncertainty": "No se cuantificó en esta investigación el efecto neto en dólares de los aranceles sobre el margen bruto consolidado de Reliance.",
+      "source_name": "Comentario de llamada de resultados de Reliance, Inc., 2026 (según cobertura)",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-28",
+      "confidence": "media"
+    },
+    {
+      "category": "riesgo_sectorial",
+      "fact_type": "hecho",
+      "explanation": "Los volúmenes de distribución de metales están atados al ciclo de producción industrial, y el benchmark de la industria (MSCI) mostró una volatilidad considerable dentro del mismo año calendario 2026.",
+      "evidence": "Toneladas de la industria según MSCI: -5.1% interanual en el primer trimestre de 2026, +10.1% interanual en el tercer trimestre de 2026.",
+      "watch_indicator": "Próximas lecturas trimestrales de toneladas de la industria según MSCI.",
+      "uncertainty": "No se verificó la cifra exacta de toneladas de RS específicamente para el tercer trimestre de 2026.",
+      "source_name": "Metals Service Center Institute (MSCI), vía comunicados de resultados de Reliance, Inc., 2026",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-28",
+      "confidence": "media"
+    },
+    {
+      "category": "competencia",
+      "fact_type": "hecho",
+      "explanation": "Rivales nombrados de Reliance en distribución de metales (Ryerson, Olympic Steel, Worthington, Kloeckner) están atravesando un periodo de consolidación vía fusiones y adquisiciones, lo que podría presionar la ventaja de escala relativa de Reliance o crear rivales de mayor tamaño.",
+      "evidence": "Cobertura de la industria (modernmetals.com, industrialinfo.com) corrobora estos nombres como competidores activos en consolidación; los términos específicos de operaciones de M&A mencionados en fuentes revisadas en esta investigación resultaron ambiguos o posiblemente mezclados entre transacciones distintas, por lo que no se presentan montos o porcentajes de propiedad específicos de ninguna transacción de consolidación.",
+      "watch_indicator": "Confirmación vía fuente primaria (comunicado de prensa/8-K) de cualquier transacción específica de consolidación entre rivales de Reliance antes de citar términos de la operación.",
+      "uncertainty": "Los detalles específicos de operaciones de M&A entre rivales (montos, porcentajes de propiedad, partes exactas) no pudieron confirmarse de forma independiente en esta investigación y se omiten deliberadamente.",
+      "source_name": "Cobertura de la industria de distribución de metales (modernmetals.com, industrialinfo.com), 2026",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-28",
+      "confidence": "baja"
+    }
+  ],
+  "sells_summary": "Reliance, Inc. compra acero, aluminio y otras aleaciones metálicas y los procesa/distribuye (corte, procesamiento a especificación) a una base diversificada de clientes industriales; no produce acero ni metal desde insumos crudos.",
+  "sells_summary_en": "Reliance, Inc. buys steel, aluminum, and other metal alloys and processes/distributes them (cutting, spec processing) to a diversified industrial customer base; it does not produce steel or metal from raw inputs.",
+  "customers_summary": "Una base amplia y diversificada de clientes industriales a través de múltiples sectores finales que requieren metal procesado a especificación; no se encontró en esta investigación una concentración de clientes específica.",
+  "customers_summary_en": "A broad, diversified industrial customer base across multiple end markets requiring spec-processed metal; this research found no specific customer concentration.",
+  "moat_summary": "La ventaja competitiva de Reliance, Inc. se apoya en su escala y diversificación como centro de servicio de metales, evidenciada por un desempeño de volumen que ha superado al benchmark de la industria (MSCI) en periodos recientes de 2026. Sin embargo, esta investigación no encontró una calificación crediticia confirmada para la compañía, ni cifras específicas que cuantifiquen su diversificación frente a rivales nombrados (Ryerson, Olympic Steel, Worthington, Kloeckner), que a su vez están consolidándose vía M&A con términos que no pudieron confirmarse en este análisis. Es importante no confundir a esta compañía con la india Reliance Industries Ltd., entidad no relacionada.",
+  "moat_summary_en": "Reliance, Inc.'s competitive advantage rests on its scale and diversification as a metals service center, evidenced by volume performance that has outpaced the industry benchmark (MSCI) in recent 2026 periods. However, this research found no confirmed credit rating for the company, nor specific figures quantifying its diversification versus named rivals (Ryerson, Olympic Steel, Worthington, Kloeckner), which are themselves consolidating via M&A on terms that could not be confirmed in this analysis. It is important not to confuse this company with the unrelated Indian company Reliance Industries Ltd."
+}

@@ -1,0 +1,33 @@
+{
+  "ticker": "RPM",
+  "competitors": [],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento desigual entre segmentos de RPM en el primer trimestre fiscal 2027",
+        "finding": "El crecimiento de ventas récord de $2.22 mil millones de dólares (+4.8% interanual) en el primer trimestre fiscal 2027 (cerrado el 2026-08-31) de RPM provino de los segmentos Performance Coatings y Consumer, mientras el segmento Construction Products Group experimentó, según la propia gerencia, \"una desaceleración temporal\".",
+        "figure_note": "Ventas del primer trimestre fiscal 2027: $2.22 mil millones de dólares, +4.8% interanual.",
+        "source_name": "RPM International Inc., comunicado de resultados del primer trimestre fiscal 2027, morningstar.com/businesswire.com",
+        "source_document_date": "2026-10-06",
+        "source_accessed_at": "2026-12-28",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [],
+  "industry_shifts": [
+    {
+      "change": "RPM opera en tres mercados finales distintos -consumo/DIY (Rust-Oleum), recubrimientos profesionales/industriales, y productos de construcción- en lugar de un solo mercado de producto.",
+      "what_it_means": "Esta estructura multisegmento significa que RPM no debe caracterizarse simplemente como \"una compañía de pintura\"; su desempeño depende de la combinación de tres ciclos de demanda distintos que pueden comportarse de forma diferente en un mismo periodo.",
+      "effect_on_company": "En el primer trimestre fiscal 2027, el crecimiento de Performance Coatings y Consumer compensó la desaceleración temporal reportada en Construction Products Group.",
+      "is_prediction": false,
+      "source_name": "RPM International Inc., comunicado de resultados del primer trimestre fiscal 2027, morningstar.com/businesswire.com",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "Si la desaceleración del segmento Construction Products Group de RPM, calificada por la gerencia como \"temporal\", efectivamente se revierte en los próximos trimestres fiscales.",
+    "Identificación sourced de competidores directos de RPM (por ejemplo, Sherwin-Williams, PPG, Sika, H.B. Fuller) con datos comparativos de participación de mercado, no encontrada en esta investigación.",
+    "Estado actualizado del litigio histórico de asbesto Bondex y cualquier calificación crediticia confirmada de S&P/Moody's para RPM."
+  ]
+}

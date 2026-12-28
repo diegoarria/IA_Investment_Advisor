@@ -1,0 +1,61 @@
+{
+  "ticker": "VMC",
+  "ceo": {
+    "name": "Ronnie Pruitt",
+    "role_explanation": "Se convirtió en CEO de Vulcan Materials Company efectivo el 1 de enero de 2026, según el plan de sucesión original anunciado el 13 de octubre de 2025; previamente se desempeñó como director de operaciones (COO) de la compañía y cuenta con \"más de tres décadas\" de experiencia en la industria de materiales de construcción. También asumirá el cargo de presidente de la junta directiva (Chairman) a partir del 31 de diciembre de 2026, al retirarse el actual Executive Chairman Tom Hill, consolidando los roles de CEO y Chairman en una sola persona.",
+    "since": "2026-01-01",
+    "source_name": "Vulcan Materials, Formulario 8-K de octubre de 2025; globalcement.com; Investing.com, \"Vulcan Materials names Ronnie Pruitt as new CEO effective January 2026\"; Morningstar/PRNewswire, anuncio del retiro de Tom Hill, 11 de diciembre de 2026",
+    "confidence": "alta"
+  },
+  "cfo": {
+    "name": "Mary Andrews Carlisle",
+    "role_explanation": "Fue identificada como CFO de Vulcan Materials en cobertura de la llamada de resultados del cuarto trimestre de 2025 (resumen secundario de Yahoo Finance). Esta fuente es una cita secundaria -un resumen periodístico de una llamada de resultados-, no un documento primario de la compañía ni una página de biografía corporativa abierta directamente en esta investigación, por lo que su identidad y vigencia en el cargo se tratan con confianza reducida.",
+    "since": null,
+    "source_name": "Yahoo Finance, resumen de la llamada de resultados del cuarto trimestre de 2025 de Vulcan Materials",
+    "confidence": "baja"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (guía reafirmada con los resultados del tercer trimestre de 2026, 29 de octubre de 2026)",
+    "source_name": "Vulcan Materials, comunicado de resultados del tercer trimestre de 2026, 29 de octubre de 2026",
+    "note": "La compañía reafirmó una guía de EBITDA ajustado de 2,400 a 2,600 millones de dólares para 2026 y declaró que apunta a un nuevo crecimiento de utilidades en 2027 -guía prospectiva de la gerencia, no un resultado confirmado-. Durante 2026, Vulcan realizó múltiples adquisiciones de tipo bolt-on (activos de Brannan Sand & Gravel en Colorado/Dallas-Fort Worth en junio de 2026; dos adquisiciones adicionales en Tennessee y el sur de Ohio, divulgadas junto con los resultados del tercer trimestre de 2026); los montos en dólares de estas transacciones específicas no se encontraron ni pudieron confirmarse en esta investigación y se omiten deliberadamente en lugar de inventarse. Fitch Ratings actualizó la calificación de emisor de largo plazo de Vulcan a BBB+ desde BBB (y la calificación de corto plazo/papel comercial a F1 desde F2), con perspectiva estable, el 28 de agosto de 2025; un reporte posterior sin fecha específica indica que Fitch afirmó BBB+/estable. Las calificaciones de S&P y Moody's para Vulcan no se encontraron ni pudieron confirmarse en esta investigación.",
+    "capex": null,
+    "long_term_debt": null,
+    "dividends_paid": null,
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Desinversión de las operaciones de concreto premezclado en California y adquisición simultánea de las operaciones del sur de Colorado y Dallas-Fort Worth de Brannan Sand & Gravel, incluyendo una cantera de agregados conectada por ferrocarril con reservas de largo plazo en Lamar, Colorado (completado en junio de 2026).",
+      "outcome": "Este movimiento refuerza el enfoque estratégico de Vulcan hacia agregados y reduce su exposición al negocio de concreto premezclado, donde el moat competitivo es más débil.",
+      "uncertainty": "Los montos en dólares de esta transacción no se encontraron ni pudieron confirmarse en esta investigación.",
+      "source_name": "Barchart, \"Vulcan sharpens aggregates focus, exits California concrete, expands aggregates footprint in Dallas-Fort Worth and into Colorado\", 2026"
+    },
+    {
+      "decision": "Dos adquisiciones adicionales de tipo bolt-on que refuerzan la posición de Vulcan en Tennessee y expanden su presencia hacia el sur de Ohio, divulgadas junto con los resultados del tercer trimestre de 2026.",
+      "outcome": "La gerencia describe estas adquisiciones como alineadas con la estrategia liderada por agregados de la compañía.",
+      "uncertainty": "Los montos en dólares de estas transacciones específicas no se encontraron ni pudieron confirmarse en esta investigación.",
+      "source_name": "Vulcan Materials, comunicado de resultados del tercer trimestre de 2026, 29 de octubre de 2026"
+    },
+    {
+      "decision": "Transición de liderazgo: retiro del Executive Chairman Tom Hill efectivo el 31 de diciembre de 2026, con el CEO Ronnie Pruitt sucediéndolo como presidente de la junta directiva (Chairman).",
+      "outcome": "Consolidación de los roles de CEO y Chairman en una sola persona (Pruitt) a partir de 2027.",
+      "uncertainty": "No se verificó en esta investigación si esta consolidación implica cambios adicionales en la composición de la junta directiva.",
+      "source_name": "Morningstar/PRNewswire, \"Vulcan Materials Announces Retirement of Chairman Tom Hill\", 11 de diciembre de 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación del CEO Ronnie Pruitt directamente contra el Formulario DEF 14A más reciente de Vulcan Materials presentado ante la SEC. No se incluye ninguna cifra de compensación en esta ficha hasta que se confirme directamente contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Formulario DEF 14A definitivo más reciente de Vulcan Materials en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "Confirmación directa, contra una fuente primaria de la compañía, de la identidad y vigencia de Mary Andrews Carlisle como CFO de Vulcan Materials.",
+    "Confirmación de montos en dólares para las adquisiciones bolt-on de 2026 (Brannan Sand & Gravel, Tennessee, sur de Ohio), no encontrados en esta investigación.",
+    "Calificaciones crediticias de S&P y Moody's para Vulcan Materials, no encontradas en esta investigación (solo Fitch BBB+ está confirmado).",
+    "La gobernanza corporativa de Vulcan bajo la consolidación de los roles de CEO y Chairman en Ronnie Pruitt a partir de 2027.",
+    "Cumplimiento de la guía de EBITDA ajustado de 2,400 a 2,600 millones de dólares para 2026 reafirmada en los resultados del tercer trimestre de 2026."
+  ]
+}

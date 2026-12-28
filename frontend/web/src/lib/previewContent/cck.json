@@ -1,0 +1,92 @@
+{
+  "ticker": "CCK",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "business_model_summary": "Crown Holdings es un fabricante global de empaques, organizado en cuatro segmentos reportables: Americas Beverage, European Beverage, Asia Pacific y Transit Packaging. En el segundo trimestre de 2026, las ventas netas fueron de 3,668 millones de dólares, frente a 3,149 millones de dólares en el mismo trimestre de 2025, impulsadas por mayores embarques de latas de bebidas, el traspaso de costos de materiales a precios y una traducción cambiaria favorable; la utilidad del segmento fue de 501 millones de dólares frente a 476 millones de dólares un año antes. La compañía elevó su guía de utilidad por acción diluida ajustada para el año fiscal 2026 a un rango de 8.30 a 8.50 dólares, con flujo de caja libre ajustado de al menos 900 millones de dólares. Las ventas netas consolidadas del año fiscal 2025 fueron de 12,400 millones de dólares. El segmento Transit Packaging (empaque industrial/de protección) diversifica a Crown frente a la ciclicidad pura del negocio de latas de bebidas, una diferencia estructural frente a competidores enfocados casi exclusivamente en ese producto.",
+  "business_model_summary_en": "Crown Holdings is a global packaging manufacturer organized into four reportable segments: Americas Beverage, European Beverage, Asia Pacific, and Transit Packaging. In the second quarter of 2026, net sales were $3,668 million, up from $3,149 million in the same quarter of 2025, driven by higher beverage can shipments, pass-through of material costs, and favorable currency translation; segment income was $501 million versus $476 million a year earlier. The company raised its fiscal-year 2026 adjusted diluted EPS guidance to a range of $8.30 to $8.50, with adjusted free cash flow of at least $900 million. Fiscal-year 2025 consolidated net sales were $12.4 billion. The Transit Packaging segment (industrial/protective packaging) diversifies Crown away from the pure cyclicality of the beverage-can business, a structural difference versus competitors focused almost exclusively on that product.",
+  "moat": [
+    {
+      "type": "scale",
+      "explanation": "Crown es, junto con Ball, uno de los dos fabricantes históricamente más grandes de latas de aluminio para bebidas a nivel global, operando en una industria consolidada pero con varios actores relevantes (Ardagh, CANPACK, Toyo Seikan, Silgan), lo que le permite distribuir costos fijos de manufactura entre un volumen considerable de producción.",
+      "evidence": "Crown y Ball han sido identificados como los dos mayores fabricantes de latas de aluminio para bebidas a nivel global en una orden de consentimiento de la FTC relacionada con la adquisición de Rexam por parte de Ball; sin embargo, cifras específicas de participación de mercado actual para Crown frente a Ball son inconsistentes entre las fuentes secundarias disponibles, por lo que no se cita un porcentaje específico.",
+      "weakening_factors": "La referencia de la FTC es un punto histórico de referencia (relacionado con la adquisición de Rexam por Ball), no una cifra de participación de mercado de 2026; cifras actuales de participación de mercado global de Crown frente a Ball son inconsistentes entre fuentes secundarias no primarias, por lo que esta ventaja de escala no puede cuantificarse con precisión en esta investigación.",
+      "source_name": "Orden de consentimiento de la FTC relacionada con la adquisición de Rexam por Ball Corporation",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-28",
+      "confidence": "baja",
+      "explanation_en": "Crown is, alongside Ball, one of the two historically largest global aluminum beverage can makers, operating in a consolidated but multiplayer industry (Ardagh, CANPACK, Toyo Seikan, Silgan), which lets it spread fixed manufacturing costs across considerable production volume.",
+      "evidence_en": "Crown and Ball have been identified as the two largest global aluminum beverage can makers in an FTC consent order related to Ball's acquisition of Rexam; however, specific current market-share figures for Crown versus Ball are inconsistent across the secondary sources available, so no specific percentage is cited.",
+      "weakening_factors_en": "The FTC reference is a historical reference point (related to Ball's acquisition of Rexam), not a 2026 market-share figure; current global market-share figures for Crown versus Ball are inconsistent across non-primary secondary sources, so this scale advantage cannot be precisely quantified in this investigation."
+    },
+    {
+      "type": "scale",
+      "explanation": "El segmento Transit Packaging de Crown (empaque industrial y de protección) diversifica a la compañía frente a la ciclicidad del negocio de latas de bebidas, una diferencia estructural frente a Ball, que está enfocada casi en su totalidad en latas de bebidas.",
+      "evidence": "Crown reporta Transit Packaging como uno de sus cuatro segmentos reportables, distinto de sus tres segmentos de latas de bebidas (Americas Beverage, European Beverage, Asia Pacific).",
+      "weakening_factors": "No se verificó en esta investigación el tamaño relativo (en ventas o utilidad) del segmento Transit Packaging frente a los segmentos de latas de bebidas, por lo que no puede evaluarse con precisión cuánta diversificación real aporta este segmento al perfil de riesgo consolidado de la compañía.",
+      "source_name": "Crown Holdings, Formulario 10-K del año fiscal 2025 (SEC EDGAR, presentado el 27 de febrero de 2026)",
+      "source_document_date": "2026-02-27",
+      "source_accessed_at": "2026-12-28",
+      "confidence": "media",
+      "explanation_en": "Crown's Transit Packaging segment (industrial and protective packaging) diversifies the company away from the cyclicality of the beverage-can business, a structural difference versus Ball, which is almost entirely focused on beverage cans.",
+      "evidence_en": "Crown reports Transit Packaging as one of its four reportable segments, distinct from its three beverage-can segments (Americas Beverage, European Beverage, Asia Pacific).",
+      "weakening_factors_en": "This investigation did not verify the relative size (in sales or income) of the Transit Packaging segment versus the beverage-can segments, so the real diversification benefit this segment provides to the company's consolidated risk profile cannot be precisely assessed."
+    }
+  ],
+  "risks": [
+    {
+      "category": "regulacion",
+      "fact_type": "hecho",
+      "explanation": "Crown enfrenta litigio de asbesto abierto y material, con un número elevado de reclamos pendientes y un desenlace legal incierto; la compañía misma reconoce que no puede estimar con certeza la pérdida posible más allá de su reserva contable.",
+      "evidence": "Al cierre de 2025, Crown reportó 59,900 reclamos de asbesto pendientes, la mayoría fuera de Texas, Pensilvania y otros estados con legislación específica sobre asbesto. Un veredicto de 2025 por muerte por mesotelioma dictado por la Corte Superior de Los Ángeles fue íntegramente provisionado por la compañía y se encuentra bajo apelación; la compañía declara que 'no puede haber garantía respecto al resultado de dicha apelación'. En presentaciones posteriores, la compañía indicó que es incapaz de estimar la pérdida razonablemente posible por encima de su reserva, en parte porque aproximadamente el 83% de los reclamos pendientes no especifican el monto de daños reclamado.",
+      "watch_indicator": "El resultado de la apelación del veredicto de la Corte Superior de Los Ángeles, cualquier cambio en la validez de la legislación de asbesto de Pensilvania aplicada a casos fuera de ese estado, y decisiones relevantes de la Corte Suprema de Texas.",
+      "uncertainty": "Esta investigación no pudo confirmar la cifra exacta de la reserva contable de asbesto de Crown (los montos recuperados en la búsqueda, '175' y '112', eran ambiguos en unidades y no se usan en esta ficha); tampoco se predice el resultado de la apelación, que sigue abierto a la fecha del 10-Q del periodo terminado el 30 de septiembre de 2026.",
+      "source_name": "Crown Holdings, Formulario 10-K del año fiscal 2025 y Formulario 10-Q del periodo terminado el 30 de septiembre de 2026 (SEC EDGAR)",
+      "source_document_date": "2026-02-27",
+      "source_accessed_at": "2026-12-28",
+      "confidence": "alta",
+      "explanation_en": "Crown faces open, material asbestos litigation, with a high number of pending claims and an uncertain legal outcome; the company itself acknowledges it cannot reliably estimate the possible loss beyond its accrual.",
+      "evidence_en": "At year-end 2025, Crown reported 59,900 outstanding asbestos claims, most pending outside Texas, Pennsylvania, and other states with specific asbestos legislation. A 2025 mesothelioma wrongful-death verdict from Los Angeles Superior Court was fully accrued by the company and is under appeal; the company states 'there can be no assurance regarding the outcome of such appeal.' In later filings, the company stated it is unable to estimate the reasonably possible loss in excess of its accrual, partly because approximately 83% of outstanding claims have unspecified damages sought.",
+      "watch_indicator_en": "The outcome of the appeal of the Los Angeles Superior Court verdict, any change in the validity of Pennsylvania asbestos legislation as applied to non-Pennsylvania cases, and relevant Texas Supreme Court rulings.",
+      "uncertainty_en": "This investigation could not confirm the exact dollar figure of Crown's asbestos accrual (the figures retrieved in search, '175' and '112', had ambiguous units and are not used in this entry); nor does it predict the outcome of the appeal, which remains open as of the 10-Q for the period ended September 30, 2026."
+    },
+    {
+      "category": "riesgo_sectorial",
+      "fact_type": "interpretacion",
+      "explanation": "La industria global de latas de aluminio para bebidas está consolidada entre un número reducido de grandes fabricantes (Crown, Ball, Ardagh, CANPACK, Toyo Seikan, Silgan), lo que implica que las decisiones de capacidad y precios de estos competidores pueden afectar la rentabilidad de Crown sin que la compañía tenga control sobre ellas.",
+      "evidence": "Crown y Ball han sido identificados en documentos regulatorios (orden de consentimiento de la FTC) como los dos mayores fabricantes globales de latas de aluminio para bebidas, en una industria que incluye además a Ardagh, CANPACK, Toyo Seikan y Silgan.",
+      "watch_indicator": "Cambios en la estructura competitiva de la industria de latas de bebidas, incluyendo decisiones de capacidad de los principales competidores.",
+      "uncertainty": "No se verificaron en esta investigación cifras actuales de participación de mercado específicas para Crown frente a sus competidores, dado que las fuentes secundarias disponibles son inconsistentes entre sí.",
+      "source_name": "Orden de consentimiento de la FTC relacionada con la adquisición de Rexam por Ball Corporation",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-28",
+      "confidence": "baja",
+      "explanation_en": "The global aluminum beverage can industry is consolidated among a small number of large manufacturers (Crown, Ball, Ardagh, CANPACK, Toyo Seikan, Silgan), meaning capacity and pricing decisions by these competitors can affect Crown's profitability without the company having control over them.",
+      "evidence_en": "Crown and Ball have been identified in regulatory documents (FTC consent order) as the two largest global aluminum beverage can manufacturers, in an industry that also includes Ardagh, CANPACK, Toyo Seikan, and Silgan.",
+      "watch_indicator_en": "Changes in the competitive structure of the beverage-can industry, including capacity decisions by major competitors.",
+      "uncertainty_en": "This investigation did not verify current specific market-share figures for Crown versus its competitors, given that the available secondary sources are inconsistent with each other."
+    },
+    {
+      "category": "deuda_liquidez",
+      "fact_type": "hecho",
+      "explanation": "Aunque Crown redujo su apalancamiento neto en 2025, la compañía mantiene deuda significativa y una calificación crediticia de grado especulativo, lo que la hace más sensible a condiciones de crédito adversas que un emisor de grado de inversión.",
+      "evidence": "Crown redujo su apalancamiento neto de 2.7x (cierre de 2024) a 2.5x (cierre de 2025), descrito por la propia compañía como el nivel más bajo en más de 15 años; la gerencia trata 2.5x como un 'punto medio' para balancear recompras de acciones frente a flexibilidad financiera. S&P calificó las notas propuestas de Crown Americas LLC (subsidiaria de Crown) en 'BB+' según un comunicado del 12 de mayo de 2025, el cual también indicó que la calificación crediticia de emisor de Crown ('BB+') permanecía sin cambios; un tear sheet anterior de S&P (mayo de 2024) describió el perfil de riesgo financiero de Crown como 'agresivo'.",
+      "watch_indicator": "Cualquier acción de calificación crediticia más reciente de S&P o Moody's sobre Crown, dado que la calificación 'BB+' citada data de mayo de 2025.",
+      "uncertainty": "No se encontró en esta investigación una calificación de Moody's para Crown. La calificación 'BB+' de S&P data de mayo de 2025, más de un año antes de esta investigación, por lo que se recomienda verificar su vigencia antes de tratarla como actual.",
+      "source_name": "S&P Global Ratings, comunicados de calificación (republicados por alacrastore.com, 2024-2025); Crown Holdings, comunicado de resultados del cuarto trimestre/año fiscal 2025",
+      "source_document_date": "2025-05-12",
+      "source_accessed_at": "2026-12-28",
+      "confidence": "media",
+      "explanation_en": "Although Crown reduced its net leverage in 2025, the company carries significant debt and a speculative-grade credit rating, making it more sensitive to adverse credit conditions than an investment-grade issuer.",
+      "evidence_en": "Crown reduced its net leverage from 2.7x (end of 2024) to 2.5x (end of 2025), described by the company itself as its lowest level in more than 15 years; management treats 2.5x as a 'midpoint' for balancing share buybacks against financial flexibility. S&P rated Crown Americas LLC's (a Crown subsidiary) proposed notes 'BB+' per a May 12, 2025 release, which also stated Crown's issuer credit rating ('BB+') was otherwise unchanged; an earlier S&P tear sheet (May 2024) described Crown's financial risk profile as 'aggressive.'",
+      "watch_indicator_en": "Any more recent S&P or Moody's rating action on Crown, given that the 'BB+' rating cited dates to May 2025.",
+      "uncertainty_en": "No Moody's rating for Crown was found in this investigation. The S&P 'BB+' rating dates to May 2025, more than a year before this investigation, so its currency should be verified before treating it as current."
+    }
+  ],
+  "sells_summary": "Crown Holdings fabrica y vende empaques, principalmente latas de aluminio para bebidas (Americas Beverage, European Beverage, Asia Pacific) y empaques industriales/de protección (Transit Packaging), a fabricantes de bebidas y clientes industriales a nivel global.",
+  "sells_summary_en": "Crown Holdings manufactures and sells packaging, primarily aluminum beverage cans (Americas Beverage, European Beverage, Asia Pacific) and industrial/protective packaging (Transit Packaging), to beverage manufacturers and industrial customers globally.",
+  "customers_summary": "Fabricantes de bebidas a nivel global y clientes industriales que requieren empaque de protección y transporte (Transit Packaging).",
+  "customers_summary_en": "Global beverage manufacturers and industrial customers requiring protective and transit packaging.",
+  "moat_summary": "La ventaja competitiva de Crown se apoya en ser, junto con Ball, uno de los dos mayores fabricantes globales de latas de aluminio para bebidas en una industria consolidada pero con varios actores relevantes, y en la diversificación que aporta su segmento Transit Packaging frente a la ciclicidad del negocio de latas. Cifras específicas de participación de mercado no pudieron confirmarse de forma consistente en esta investigación. La compañía enfrenta un litigio de asbesto abierto y material, con un desenlace legal incierto, y mantiene una calificación crediticia de grado especulativo pese a haber reducido su apalancamiento neto en 2025.",
+  "moat_summary_en": "Crown's competitive advantage rests on being, alongside Ball, one of the two largest global aluminum beverage can manufacturers in a consolidated but multiplayer industry, and on the diversification its Transit Packaging segment provides against beverage-can cyclicality. Specific market-share figures could not be confirmed consistently in this investigation. The company faces open, material asbestos litigation with an uncertain legal outcome, and carries a speculative-grade credit rating despite having reduced its net leverage in 2025."
+}

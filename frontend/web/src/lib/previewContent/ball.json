@@ -1,0 +1,79 @@
+{
+  "ticker": "BALL",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "business_model_summary": "Ball Corporation es un fabricante global de empaques de aluminio, principalmente latas de bebidas, para clientes de las industrias de bebidas, cuidado personal y productos del hogar. Sus segmentos reportables actuales son Beverage Packaging North & Central America, Beverage Packaging EMEA y Beverage Packaging South America; el negocio de Aerospace fue vendido por la compañía en 2024 y ya no es un segmento reportable vigente. En el año fiscal 2025, las ventas netas fueron de 13,160 millones de dólares, con embarques globales de latas de bebidas de aluminio de 111,900 millones de unidades (+4.1% interanual) y utilidad por acción diluida comparable de 3.57 dólares. En el primer trimestre de 2026, las ventas netas fueron de 3,600 millones de dólares (+16.3% interanual); la gerencia señaló que el negocio opera con restricción de capacidad, con la mayor parte de la producción pre-vendida para el resto del año, particularmente en el segmento EMEA, que ahora incluye las plantas de Benepack adquiridas en enero de 2026. El segmento Beverage Packaging South America generó en FY2025 utilidad operativa comparable de 327 millones de dólares sobre ventas de 2,160 millones de dólares.",
+  "business_model_summary_en": "Ball Corporation is a global manufacturer of aluminum packaging, primarily beverage cans, for customers in the beverage, personal care, and household products industries. Its current reportable segments are Beverage Packaging North & Central America, Beverage Packaging EMEA, and Beverage Packaging South America; the company sold its Aerospace business in 2024, and it is no longer an ongoing reportable segment. In fiscal year 2025, net sales were $13.16 billion, with global aluminum beverage can shipments of 111.9 billion units (+4.1% year-over-year) and comparable diluted EPS of $3.57. In the first quarter of 2026, net sales were $3.60 billion (+16.3% year-over-year); management noted the business is capacity-constrained, with most production pre-sold for the rest of the year, particularly in the EMEA segment, which now includes the Benepack plants acquired in January 2026. The Beverage Packaging South America segment generated FY2025 comparable operating earnings of $327 million on sales of $2.16 billion.",
+  "moat": [
+    {
+      "type": "scale",
+      "explanation": "Ball es uno de los mayores fabricantes globales de latas de bebidas de aluminio, junto con Crown Holdings, en una industria de empaque metálico descrita por firmas de investigación de mercado como \"moderadamente consolidada\" con varios jugadores globales relevantes (Ball, Crown, Ardagh, CANPACK, Toyo Seikan, Silgan) — es decir, un oligopolio con competencia real, no un duopolio estricto entre Ball y Crown.",
+      "evidence": "Embarques globales de latas de bebidas de aluminio de 111,900 millones de unidades en FY2025 (+4.1% interanual); la restricción de capacidad señalada por la gerencia en EMEA en el primer trimestre de 2026, con producción mayormente pre-vendida, es consistente con una posición de escala relevante en esa región.",
+      "weakening_factors": "Las estimaciones de participación de mercado específica de Ball frente a Crown encontradas en esta investigación provienen de una fuente no primaria (belcourt.vercel.app, sin fecha) y son inconsistentes internamente, por lo que no se utilizan como cifras confirmadas; la referencia histórica de la orden de consentimiento de la FTC sobre la fusión Ball/Rexam describe a Ball y Rexam (no Crown) como los entonces mayores fabricantes, un dato histórico, no una cifra de participación de 2026.",
+      "source_name": "Ball Corporation, comunicados de resultados Q4/FY2025 y Q1 2026 (investors.ball.com, 2026); MarketsandMarkets / Mordor Intelligence, reportes sectoriales sin fecha (2025/2026)",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-28",
+      "confidence": "media",
+      "explanation_en": "Ball is one of the largest global aluminum beverage can makers, alongside Crown Holdings, in a metal-packaging industry described by market-research firms as \"moderately consolidated\" with several relevant global players (Ball, Crown, Ardagh, CANPACK, Toyo Seikan, Silgan) — i.e., an oligopoly with real competition, not a strict Ball/Crown duopoly.",
+      "evidence_en": "Global aluminum beverage can shipments of 111.9 billion units in FY2025 (+4.1% year-over-year); the capacity constraint management flagged in EMEA in the first quarter of 2026, with production mostly pre-sold, is consistent with a meaningful scale position in that region.",
+      "weakening_factors_en": "Specific Ball-vs-Crown market-share estimates found in this research come from a non-primary source (belcourt.vercel.app, undated) and are internally inconsistent, so they are not used as confirmed figures; the historical FTC Ball/Rexam merger consent-order reference describes Ball and Rexam (not Crown) as the then-largest makers, a historical data point, not a 2026 share figure."
+    }
+  ],
+  "risks": [
+    {
+      "category": "deuda_liquidez",
+      "fact_type": "hecho",
+      "explanation": "El apalancamiento de Ball aumentó durante 2025, revirtiendo la tendencia de desapalancamiento que había seguido al uso de los recursos de la venta del negocio de Aerospace en 2024; esto no debe asumirse como una continuación del desapalancamiento previo.",
+      "evidence": "La deuda neta al cierre de 2025 fue de 5,800 millones de dólares, con un apalancamiento (deuda neta/EBITDA comparable) de 2.84x, en comparación con 2.5x al cierre de 2024.",
+      "watch_indicator": "La evolución del ratio de apalancamiento en los próximos trimestres frente al objetivo de recompras de al menos 600 millones de dólares y retorno total a accionistas de aproximadamente 800 millones de dólares guiado para 2026.",
+      "uncertainty": "No se verificaron en esta investigación de forma independiente contra el texto primario del comunicado las cifras de capex (~600 millones) e interés (~320 millones) de la guía FY2026, que provienen de un resumen de terceros (Quartr).",
+      "source_name": "Ball Corporation, comunicado de resultados Q4/FY2025 (Feb 2026); carta a accionistas 2024",
+      "source_document_date": "2026-02-01",
+      "source_accessed_at": "2026-12-28",
+      "confidence": "alta",
+      "explanation_en": "Ball's leverage rose during 2025, reversing the deleveraging trend that had followed the use of 2024 Aerospace-sale proceeds; this should not be assumed to be a continuation of prior deleveraging.",
+      "evidence_en": "Year-end 2025 net debt was $5.8 billion, with leverage (net debt/comparable EBITDA) of 2.84x, compared with 2.5x at year-end 2024.",
+      "watch_indicator_en": "The leverage ratio's trend in coming quarters against the FY2026-guided buybacks of at least $600 million and total shareholder return of approximately $800 million.",
+      "uncertainty_en": "This research pass did not independently verify the FY2026 guidance capex (~$600 million) and interest expense (~$320 million) figures against the primary release text; they come from a third-party (Quartr) summary."
+    },
+    {
+      "category": "ejecucion_operativa",
+      "fact_type": "hecho",
+      "explanation": "El segmento EMEA de Ball opera con restricción de capacidad, con la mayor parte de la producción pre-vendida para el resto del año; esto puede representar poder de fijación de precios en el corto plazo pero también señala un límite operativo a un mayor crecimiento de volumen sin inversión adicional.",
+      "evidence": "La gerencia de Ball describió la región EMEA como \"capacity-constrained, with most production pre-sold for the rest of the year\" en el comunicado de resultados del primer trimestre de 2026.",
+      "watch_indicator": "Cualquier anuncio de expansión de capacidad en EMEA o cambios en la utilización reportada en próximos trimestres.",
+      "uncertainty": "No se verificó en esta investigación una cuantificación del porcentaje de utilización de capacidad en EMEA.",
+      "source_name": "Ball Corporation, comunicado de resultados Q1 2026 (investors.ball.com, 2026)",
+      "source_document_date": "2026-04-01",
+      "source_accessed_at": "2026-12-28",
+      "confidence": "alta",
+      "explanation_en": "Ball's EMEA segment is operating capacity-constrained, with most production pre-sold for the rest of the year; this may signal near-term pricing power but also marks an operational limit to further volume growth without additional investment.",
+      "evidence_en": "Ball management described the EMEA region as \"capacity-constrained, with most production pre-sold for the rest of the year\" in the first-quarter 2026 earnings release.",
+      "watch_indicator_en": "Any capacity-expansion announcement in EMEA or changes in reported utilization in upcoming quarters.",
+      "uncertainty_en": "This research pass did not verify a quantified EMEA capacity-utilization percentage."
+    },
+    {
+      "category": "ejecucion_operativa",
+      "fact_type": "interpretacion",
+      "explanation": "Ball atravesó un cambio de liderazgo reciente (CEO y CFO) anunciado en la misma llamada de resultados de febrero de 2026, lo que representa un periodo de transición que merece seguimiento antes de tratarlo como asentado.",
+      "evidence": "Ron Lewis asumió como CEO tras la salida de Dan Fisher en noviembre de 2025; Dan Rabbitt fue nombrado CFO, ambos confirmados en la llamada de resultados del cuarto trimestre de 2025 (3 de febrero de 2026).",
+      "watch_indicator": "Confirmación de la continuidad de Ron Lewis y Dan Rabbitt en sus cargos contra el proxy/8-K más reciente de Ball Corporation.",
+      "uncertainty": "Esta transición de liderazgo es muy reciente respecto a la fecha de esta investigación y no fue re-verificada contra una presentación proxy/8-K posterior a febrero de 2026.",
+      "source_name": "Ball Corporation, llamada de resultados Q4 2025 (3 de febrero de 2026), vía recap de Yahoo Finance (2026)",
+      "source_document_date": "2026-02-03",
+      "source_accessed_at": "2026-12-28",
+      "confidence": "media",
+      "explanation_en": "Ball underwent a recent leadership change (CEO and CFO) announced on the same February 2026 earnings call, representing a transition period that warrants monitoring before being treated as settled.",
+      "evidence_en": "Ron Lewis became CEO following Dan Fisher's departure in November 2025; Dan Rabbitt was named CFO, both confirmed on the Q4 2025 earnings call (February 3, 2026).",
+      "watch_indicator_en": "Confirmation of Ron Lewis's and Dan Rabbitt's continuity in their roles against Ball Corporation's most recent proxy/8-K filing.",
+      "uncertainty_en": "This leadership transition is very recent relative to this research date and was not re-verified against a proxy/8-K filing postdating February 2026."
+    }
+  ],
+  "sells_summary": "Ball vende latas de bebidas de aluminio y empaques relacionados a compañías de bebidas, cuidado personal y productos del hogar, con operaciones en Norteamérica/Centroamérica, Europa/Medio Oriente/África y Sudamérica.",
+  "sells_summary_en": "Ball sells aluminum beverage cans and related packaging to beverage, personal care, and household products companies, with operations across North/Central America, EMEA, and South America.",
+  "customers_summary": "Grandes compañías de bebidas (cerveceras, refresqueras) y, en menor medida, clientes de cuidado personal y productos del hogar que utilizan empaque de aluminio.",
+  "customers_summary_en": "Large beverage companies (brewers, soft-drink makers) and, to a lesser extent, personal-care and household-products customers that use aluminum packaging.",
+  "moat_summary": "La ventaja competitiva de Ball se basa en su escala como uno de los mayores fabricantes globales de latas de bebidas de aluminio, en una industria oligopólica con varios jugadores relevantes (Ball, Crown, Ardagh, CANPACK, Toyo Seikan, Silgan), no en una cifra de participación de mercado específica, dado que las estimaciones disponibles de participación Ball-vs-Crown son inconsistentes entre fuentes no primarias. El apalancamiento aumentó durante 2025 (2.5x a 2.84x), y la compañía atraviesa una transición de liderazgo muy reciente (CEO Ron Lewis, CFO Dan Rabbitt, ambos desde la llamada de resultados de febrero de 2026) que debe verificarse en el tiempo.",
+  "moat_summary_en": "Ball's competitive advantage rests on its scale as one of the largest global aluminum beverage can makers, in an oligopolistic industry with several real competitors (Ball, Crown, Ardagh, CANPACK, Toyo Seikan, Silgan), not on a specific market-share figure, since available Ball-vs-Crown share estimates are inconsistent across non-primary sources. Leverage rose during 2025 (2.5x to 2.84x), and the company is going through a very recent leadership transition (CEO Ron Lewis, CFO Dan Rabbitt, both since the February 2026 earnings call) that should be monitored over time."
+}

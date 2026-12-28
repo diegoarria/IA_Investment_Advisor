@@ -1,0 +1,41 @@
+{
+  "ticker": "AVY",
+  "ceo": {
+    "name": "Deon M. Stander",
+    "role_explanation": "Presidente, director ejecutivo (CEO) y director de Avery Dennison. Confirmado como vocero y CEO en los comunicados de resultados del cuarto trimestre/FY2025 (Feb 2026) y del primer trimestre de 2026.",
+    "since": null,
+    "source_name": "Avery Dennison, comunicados de resultados Q4/FY2025 (Feb 2026) y Q1 2026",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025",
+    "source_name": "Avery Dennison, comunicado de resultados Q4/FY2025 (Feb 2026)",
+    "note": "El flujo de caja libre ajustado de 2025 fue de \"más de 700 millones de dólares\" según el propio CEO. El efectivo devuelto a los accionistas en 2025 fue de aproximadamente 861 millones de dólares (dividendos más recompras). La cifra de gasto de capital (capex) no se verificó en esta investigación y se omite. El dividendo trimestral fue elevado a 0.94 dólares por acción (incremento de aproximadamente 7%) en el ciclo de 2025/2026; la fuente consultada no permitió confirmar el trimestre exacto de ese incremento, por lo que se presenta sin una fecha trimestral específica.",
+    "capex": null,
+    "long_term_debt": null,
+    "dividends_paid": "dividendo trimestral elevado a 0.94 dólares por acción (incremento de ~7%); trimestre exacto del incremento no confirmado en esta investigación",
+    "buybacks": "572 millones de dólares (3.2 millones de acciones recompradas) en 2025"
+  },
+  "decisions": [
+    {
+      "decision": "Adquisición de Taylor Adhesives, referenciada por el CEO como parte de la asignación de capital de 2025.",
+      "outcome": "No se confirmó en esta investigación la fecha exacta de cierre de esta adquisición ni su efecto financiero específico.",
+      "uncertainty": "Fecha de cierre y magnitud de la transacción no confirmadas en esta investigación; se recomienda verificación adicional contra el 10-K de FY2025.",
+      "source_name": "Avery Dennison, comunicado de resultados Q4/FY2025 (Feb 2026)"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación del CEO Deon M. Stander directamente contra el Form DEF 14A más reciente de Avery Dennison presentado ante la SEC. No se incluye ninguna cifra de compensación hasta confirmarla contra esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente el Form DEF 14A definitivo más reciente de Avery Dennison en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "Confirmación directa de Gregory S. Lovins como CFO contra una presentación primaria fechada en 2026 (la fuente disponible solo lo confirma a una fecha de referencia del 31 de diciembre de 2025); este dato se omitió de esta ficha por confianza insuficiente.",
+    "La ausencia de una calificación crediticia (S&P o Moody's) confirmada para Avery Dennison en esta investigación.",
+    "La evolución de las categorías de alto valor (RFID/Intelligent Labels) frente a las categorías base en los próximos trimestres.",
+    "Confirmación de la fecha exacta de cierre de la adquisición de Taylor Adhesives."
+  ]
+}

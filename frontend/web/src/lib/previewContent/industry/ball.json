@@ -1,0 +1,58 @@
+{
+  "ticker": "BALL",
+  "competitors": [
+    {
+      "segment": "Fabricación global de latas de bebidas de aluminio",
+      "rivals": ["Crown Holdings", "Ardagh", "CANPACK", "Toyo Seikan", "Silgan"],
+      "note": "La industria de empaque metálico es descrita por firmas de investigación de mercado (MarketsandMarkets, Mordor Intelligence) como \"moderadamente consolidada\", con varios jugadores globales reales, no como un duopolio estricto Ball/Crown. No se cita una cifra específica de participación de mercado de Ball ni de sus competidores por inconsistencia entre fuentes secundarias no primarias.",
+      "source_name": "MarketsandMarkets / Mordor Intelligence, reportes sectoriales sin fecha (2025/2026)",
+      "confidence": "media"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de embarques globales de latas de aluminio FY2025",
+        "finding": "Ball reportó embarques globales de latas de bebidas de aluminio de 111,900 millones de unidades en FY2025, un incremento de 4.1% interanual.",
+        "figure_note": "111.9 mil millones de unidades, +4.1% interanual.",
+        "source_name": "Ball Corporation, comunicado de resultados Q4/FY2025 (Feb 2026)",
+        "source_document_date": "2026-02-01",
+        "source_accessed_at": "2026-12-28",
+        "confidence": "alta"
+      },
+      {
+        "label": "Restricción de capacidad en EMEA, Q1 2026",
+        "finding": "La gerencia de Ball describió el negocio EMEA como \"capacity-constrained, with most production pre-sold for the rest of the year\" en el primer trimestre de 2026, tras la incorporación de las plantas de Benepack adquiridas en enero de 2026.",
+        "figure_note": "Ventas netas Q1 2026: $3,600 millones (+16.3% interanual).",
+        "source_name": "Ball Corporation, comunicado de resultados Q1 2026 (investors.ball.com, 2026)",
+        "source_document_date": "2026-04-01",
+        "source_accessed_at": "2026-12-28",
+        "confidence": "alta"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Crown Holdings",
+      "evidence": "Ball y Crown son históricamente los dos mayores fabricantes globales de latas de bebidas de aluminio, según la referencia histórica de la orden de consentimiento de la FTC sobre la fusión Ball/Rexam.",
+      "caveat": "Las estimaciones de participación de mercado actual Ball-vs-Crown encontradas en esta investigación (ej. ~35% Ball / ~25-30% Crown, de una fuente no primaria) son internamente inconsistentes y no se presentan como cifras confirmadas; la industria se describe mejor como oligopólica con múltiples jugadores (incluyendo Ardagh, CANPACK, Toyo Seikan, Silgan) que como un duopolio estricto.",
+      "source_name": "FTC, orden de consentimiento Ball/Rexam (referencia histórica); belcourt.vercel.app (sin fecha, fuente no primaria)",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Restricción de capacidad en la región EMEA durante el primer trimestre de 2026, con producción mayormente pre-vendida, tras la incorporación de las plantas de Benepack adquiridas en enero de 2026.",
+      "what_it_means": "La demanda de latas de aluminio en EMEA superó la capacidad instalada disponible en ese periodo, lo que puede traducirse en poder de fijación de precios de corto plazo pero también señala un límite operativo sin inversión adicional en capacidad.",
+      "effect_on_company": "Las ventas netas de Ball crecieron 16.3% interanual en el primer trimestre de 2026, impulsadas en parte por la consolidación de Benepack dentro de EMEA.",
+      "is_prediction": false,
+      "source_name": "Ball Corporation, comunicado de resultados Q1 2026 (investors.ball.com, 2026)",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "La evolución de la restricción de capacidad en EMEA y cualquier anuncio de expansión.",
+    "Cualquier fuente primaria y fechada que permita confirmar una cifra consistente de participación de mercado Ball-vs-Crown.",
+    "La evolución del apalancamiento de Ball frente a sus competidores en el contexto de una industria con varios jugadores relevantes."
+  ]
+}

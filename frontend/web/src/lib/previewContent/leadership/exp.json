@@ -1,0 +1,61 @@
+{
+  "ticker": "EXP",
+  "ceo": {
+    "name": "Michael Haack",
+    "role_explanation": "Presidente y director ejecutivo (CEO) de Eagle Materials Inc. Se incorporó a la compañía en diciembre de 2014 como director de operaciones (COO), fue promovido a Presidente y COO en agosto de 2018, y nombrado Presidente y CEO en julio de 2019. Confirmado como CEO vigente en la llamada de resultados del segundo trimestre fiscal 2026 (octubre de 2025).",
+    "since": "2019-07-01",
+    "source_name": "Eagle Materials Inc., página de relación con inversionistas (ir.eaglematerials.com)",
+    "confidence": "alta"
+  },
+  "cfo": {
+    "name": "D. Craig Kesler",
+    "role_explanation": "Vicepresidente ejecutivo de Finanzas y Administración y director financiero (CFO) de Eagle Materials Inc. desde agosto de 2009. Confirmado presentando los resultados del cuarto trimestre fiscal 2026 (cobertura de Nasdaq lo identifica explícitamente como \"Chief Financial Officer Craig Kesler\").",
+    "since": "2009-08-01",
+    "source_name": "Eagle Materials Inc., página de relación con inversionistas (ir.eaglematerials.com); cobertura de Nasdaq de la llamada de resultados del cuarto trimestre fiscal 2026",
+    "confidence": "alta"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2026 (año fiscal cerrado el 2026-03-31)",
+    "source_name": "Eagle Materials Inc., comunicado de resultados del año fiscal 2026, businesswire.com, 2026-05-19",
+    "note": "Ingresos del año fiscal 2026 de $2.31 mil millones de dólares, quinto año consecutivo de ventas récord. Utilidad operativa de Heavy Materials de $341.2 millones de dólares (+10% interanual); utilidad operativa de Light Materials de $331.4 millones de dólares (-15% interanual). Dos proyectos de capital en ejecución (Mountain Cement WY, ~60% completo; Duke OK, ~30% completo), pero no se encontraron cifras de capex en dólares para ninguno de los dos en esta investigación. La compañía refinanció deuda con nuevas notas a una tasa aproximada de 5% para mejorar el calendario de vencimientos y la liquidez, aunque el monto y fecha exactos de esta emisión no se confirmaron. Eagle Materials ha pagado históricamente dividendos y recomprado acciones, pero esta investigación no encontró cifras confirmadas de dividendo por acción ni monto de recompras para el año fiscal 2026; estos campos se omiten hasta confirmación directa contra el 10-K o la carta a accionistas.",
+    "capex": null,
+    "long_term_debt": null,
+    "dividends_paid": null,
+    "buybacks": null
+  },
+  "decisions": [
+    {
+      "decision": "Expansión de la planta de Mountain Cement en Laramie, Wyoming, para agregar 400,000 toneladas de capacidad (+50% en esa planta) y reducir costos de manufactura ahí en aproximadamente 25%.",
+      "outcome": "Proyecto reportado como ~60% completo al momento de este comunicado; aún en ejecución.",
+      "uncertainty": "No se encontró en esta investigación una cifra de capex en dólares para este proyecto, ni una fecha confirmada de finalización.",
+      "source_name": "Eagle Materials Inc., comunicado de resultados del año fiscal 2026, businesswire.com, 2026-05-19"
+    },
+    {
+      "decision": "Construcción de una nueva línea de tablaroca de yeso en la planta de Duke, Oklahoma.",
+      "outcome": "Proyecto reportado como ~30% completo; comisionamiento de la nueva línea esperado en la segunda mitad del año calendario 2027, es decir, aún pendiente a la fecha de esta investigación.",
+      "uncertainty": "No se encontró en esta investigación una cifra de capex en dólares para este proyecto.",
+      "source_name": "Eagle Materials Inc., comunicado de resultados del año fiscal 2026, businesswire.com, 2026-05-19"
+    },
+    {
+      "decision": "Refinanciamiento de deuda mediante la emisión de nuevas notas a una tasa aproximada del 5%, con el objetivo declarado de mejorar el calendario de vencimientos, aumentar la liquidez comprometida y pagar parte de la línea de crédito bancaria.",
+      "outcome": "Decisión reportada en la cobertura de la llamada de resultados del tercer trimestre fiscal 2026; no se confirmó el resultado final (monto, fecha exacta de cierre).",
+      "uncertainty": "Monto exacto y fecha precisa de esta emisión de notas no confirmados en esta investigación.",
+      "source_name": "Cobertura de la llamada de resultados del tercer trimestre fiscal 2026 de Eagle Materials, 2026"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación del CEO Michael Haack directamente contra el Formulario DEF 14A más reciente de Eagle Materials ante la SEC. No se incluye ninguna cifra de compensación hasta confirmar directamente esa fuente primaria.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del DEF 14A más reciente de Eagle Materials Inc. en SEC EDGAR",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "Confirmación de cifras de capex en dólares para los proyectos de Mountain Cement (WY) y Duke (OK).",
+    "Cronograma real de comisionamiento de la nueva línea de tablaroca en Duke, Oklahoma (esperado H2 calendario 2027).",
+    "Monto y fecha exactos de la emisión de notas de refinanciamiento a ~5%.",
+    "Confirmación directa de la vigencia y fecha exacta de las calificaciones crediticias de Moody's (Baa2) y S&P (BBB), dado que la fecha de la calificación S&P revisada en esta investigación es ambigua (posiblemente 2025, no 2026).",
+    "Evolución de la demanda de construcción residencial y su efecto en el volumen y precio de tablaroca de yeso."
+  ]
+}

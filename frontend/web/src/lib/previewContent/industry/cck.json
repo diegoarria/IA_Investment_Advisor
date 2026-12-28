@@ -1,0 +1,58 @@
+{
+  "ticker": "CCK",
+  "competitors": [
+    {
+      "segment": "Fabricantes globales de latas de aluminio para bebidas",
+      "rivals": ["Ball Corporation", "Ardagh Group", "CANPACK", "Toyo Seikan", "Silgan Holdings"],
+      "note": "Crown y Ball han sido identificados en documentos regulatorios (orden de consentimiento de la FTC relacionada con la adquisición de Rexam por Ball) como los dos mayores fabricantes globales de latas de aluminio para bebidas, en una industria consolidada pero con varios actores relevantes adicionales. Cifras específicas de participación de mercado actual de Crown frente a estos competidores son inconsistentes entre fuentes secundarias y no se citan como hechos.",
+      "source_name": "Orden de consentimiento de la FTC relacionada con la adquisición de Rexam por Ball Corporation",
+      "confidence": "baja"
+    }
+  ],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Crecimiento de ventas impulsado por embarques de latas de bebidas y traspaso de costos",
+        "finding": "Las ventas netas de Crown en el segundo trimestre de 2026 fueron de 3,668 millones de dólares, frente a 3,149 millones de dólares en el mismo trimestre de 2025, impulsadas por mayores embarques de latas de bebidas, el traspaso de costos de materiales a precios y una traducción cambiaria favorable; la utilidad del segmento fue de 501 millones de dólares frente a 476 millones de dólares un año antes.",
+        "figure_note": "Ventas netas de 3,668 millones de dólares (2T2026) frente a 3,149 millones de dólares (2T2025); utilidad de segmento de 501 millones de dólares frente a 476 millones de dólares.",
+        "source_name": "Crown Holdings, comunicado de resultados del segundo trimestre de 2026 (SEC EDGAR EX-99, julio de 2026)",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "alta"
+      },
+      {
+        "label": "Guía de utilidad por acción y flujo de caja libre para el año fiscal 2026",
+        "finding": "Crown elevó su guía de utilidad por acción diluida ajustada para el año fiscal 2026 a un rango de 8.30 a 8.50 dólares, con flujo de caja libre ajustado de al menos 900 millones de dólares.",
+        "figure_note": "Guía de utilidad por acción diluida ajustada: 8.30-8.50 dólares; flujo de caja libre ajustado: al menos 900 millones de dólares.",
+        "source_name": "Crown Holdings, comunicado de resultados del segundo trimestre de 2026 (2026)",
+        "source_document_date": null,
+        "source_accessed_at": "2026-12-28",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [
+    {
+      "rival": "Ball Corporation",
+      "evidence": "Crown y Ball han sido identificados como los dos mayores fabricantes globales de latas de aluminio para bebidas en un documento regulatorio de la FTC; a diferencia de Ball, que está enfocada casi en su totalidad en latas de bebidas, Crown opera adicionalmente un segmento de empaque industrial/de protección (Transit Packaging) que diversifica su exposición a la ciclicidad del negocio de latas.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa y actual de participación de mercado entre Crown y Ball, dado que las fuentes secundarias disponibles son inconsistentes entre sí.",
+      "source_name": "Orden de consentimiento de la FTC relacionada con la adquisición de Rexam por Ball Corporation; Crown Holdings, Formulario 10-K del año fiscal 2025",
+      "confidence": "baja"
+    }
+  ],
+  "industry_shifts": [
+    {
+      "change": "Litigio de asbesto abierto y material para Crown, con un alto número de reclamos pendientes y un desenlace legal incierto que afecta a un actor relevante de la industria de empaques.",
+      "what_it_means": "El litigio de asbesto representa un riesgo financiero y legal persistente para Crown que no está presente de la misma forma en todos sus competidores de la industria de empaques, y cuyo desenlace depende de decisiones judiciales fuera del control de la compañía.",
+      "effect_on_company": "Al cierre de 2025, Crown reportó 59,900 reclamos de asbesto pendientes; un veredicto de 2025 de la Corte Superior de Los Ángeles por muerte por mesotelioma fue íntegramente provisionado por la compañía y se encuentra bajo apelación, con la compañía declarando que no puede estimar con certeza la pérdida posible más allá de su reserva contable.",
+      "is_prediction": false,
+      "source_name": "Crown Holdings, Formulario 10-K del año fiscal 2025 y Formulario 10-Q del periodo terminado el 30 de septiembre de 2026 (SEC EDGAR)",
+      "confidence": "alta"
+    }
+  ],
+  "watch": [
+    "El resultado de la apelación del veredicto de asbesto de la Corte Superior de Los Ángeles y cualquier desarrollo en la legislación de asbesto de Pensilvania aplicada a casos fuera de ese estado.",
+    "La evolución comparativa de participación de mercado entre Crown y Ball en la industria de latas de aluminio para bebidas.",
+    "Cualquier acción de calificación crediticia más reciente de S&P o Moody's sobre Crown."
+  ]
+}

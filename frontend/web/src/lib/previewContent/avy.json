@@ -1,0 +1,92 @@
+{
+  "ticker": "AVY",
+  "review_status": "draft",
+  "is_current": false,
+  "updated_by": "ai_draft:claude-sonnet-5",
+  "business_model_summary": "Avery Dennison se describe a sí misma como una compañía global de ciencia de materiales e identificación digital. Sus productos principales son materiales de etiquetas autoadhesivas (pressure-sensitive), cintas de alto desempeño y soluciones de identificación digital (RFID). La compañía reporta sus resultados en dos segmentos: Materials Group (materiales base de etiquetas y gráficos autoadhesivos) y Solutions Group (que incluye Intelligent Labels/RFID y otros productos convertidos de mayor valor agregado). Es importante notar que Avery Dennison, el negocio B2B de ciencia de materiales, no es la misma entidad que la marca de consumo de productos de oficina \"Avery\" (carpetas, etiquetas de venta minorista); esa asociación de marca de consumo es una cuestión de licenciamiento separada del negocio B2B aquí descrito, y no se encontró en esta investigación una fuente primaria y fechada que detalle esa relación de licenciamiento con precisión, por lo que se omite cualquier afirmación específica al respecto. En el año fiscal 2025, las ventas netas fueron de 8,900 millones de dólares, un incremento del 1%, con utilidad por acción reportada de 8.79 dólares y utilidad por acción ajustada de 9.53 dólares. Las categorías de alto valor representaron aproximadamente el 45% de los ingresos totales de 2025. El margen EBITDA ajustado de 2025 fue de 16.4%. En el primer trimestre de 2026, las ventas netas fueron de 2,300 millones de dólares (+7.0% interanual, +1.1% orgánico); sin embargo, dentro de ese trimestre las categorías base (de menor valor agregado) crecieron a tasa media de un dígito mientras que las categorías de alto valor (el motor de crecimiento de la tesis RFID/Intelligent Labels) cayeron a tasa baja de un dígito, un dato relevante que matiza la narrativa de crecimiento centrada en RFID.",
+  "business_model_summary_en": "Avery Dennison describes itself as a global materials science and digital identification solutions company. Its core products are pressure-sensitive label materials, performance tapes, and digital identification (RFID) solutions. The company reports in two segments: Materials Group (base pressure-sensitive label and graphic materials) and Solutions Group (which includes Intelligent Labels/RFID and other higher-value converted products). It is worth noting that Avery Dennison, the B2B materials-science business, is not the same entity as the consumer \"Avery\" office-products brand (binders, retail labels); that consumer brand association is a separate licensing matter not covered by a dated primary source in this research pass, so no specific claim about it is made here. In fiscal year 2025, net sales were $8.9 billion, up 1%, with reported EPS of $8.79 and adjusted EPS of $9.53. High-value categories represented approximately 45% of total 2025 revenue. Adjusted EBITDA margin for 2025 was 16.4%. In the first quarter of 2026, net sales were $2.3 billion (+7.0% year-over-year, +1.1% organic); however, within that quarter base categories (lower value-add) grew at a mid-single-digit rate while high-value categories (the growth engine of the RFID/Intelligent Labels thesis) declined at a low-single-digit rate, a relevant data point that tempers the RFID-centered growth narrative.",
+  "moat": [
+    {
+      "type": "scale",
+      "explanation": "Avery Dennison opera a gran escala en materiales de etiquetas autoadhesivas y mantiene una posición de liderazgo en ese mercado, lo que le permite distribuir costos fijos de I+D y manufactura entre un volumen considerable de ventas.",
+      "evidence": "Ventas netas FY2025 de 8,900 millones de dólares con margen EBITDA ajustado de 16.4%. Existen estimaciones de participación de mercado en etiquetas autoadhesivas que van de 30% a 65% dependiendo de la fuente secundaria consultada (un pitch de estudiantes de Columbia Business School de mayo 2025 vs. un análisis de koalagains.com, ambos no primarios y mutuamente inconsistentes); dado que estas cifras son inconsistentes entre sí y no provienen de una fuente primaria auditada, no se presentan como hechos confirmados y se mantiene la descripción del moat en términos cualitativos.",
+      "weakening_factors": "El Materials Group (negocio base, de menor valor agregado) está más expuesto a ciclicidad de costos de insumos y presión de precios que el negocio de mayor valor; en el primer trimestre de 2026 las categorías de alto valor efectivamente cayeron en términos interanuales mientras el negocio base maduro creció, lo que indica que el motor de crecimiento diferenciado no se desempeñó como se esperaría de una ventaja de escala en expansión durante ese periodo.",
+      "source_name": "Avery Dennison, comunicado de resultados Q4/FY2025 (Feb 2026) y Q1 2026 (averydennison.com / s205.q4cdn.com)",
+      "source_document_date": "2026-02-01",
+      "source_accessed_at": "2026-12-28",
+      "confidence": "media",
+      "explanation_en": "Avery Dennison operates at significant scale in pressure-sensitive label materials and holds a leadership position in that market, allowing it to spread fixed R&D and manufacturing costs across a considerable sales volume.",
+      "evidence_en": "FY2025 net sales of $8.9 billion with a 16.4% adjusted EBITDA margin. Market-share estimates in pressure-sensitive labels range from 30% to 65% depending on the secondary source consulted (a May 2025 Columbia Business School student pitch vs. a koalagains.com write-up, both non-primary and mutually inconsistent); because these figures conflict with each other and do not come from an audited primary source, they are not presented as confirmed facts and the moat description is kept qualitative.",
+      "weakening_factors_en": "The Materials Group (base, lower value-add business) is more exposed to input-cost cyclicality and pricing pressure than the higher-value business; in the first quarter of 2026 high-value categories actually declined year-over-year while the mature base business grew, indicating the differentiated growth engine did not perform as a widening scale advantage would suggest during that period."
+    },
+    {
+      "type": "patents",
+      "explanation": "Avery Dennison mantiene una posición de liderazgo directional en identificación digital (RFID/Intelligent Labels), reforzada por la adquisición de Smartrac (el entonces #2 jugador de inlays RFID) en 2019.",
+      "evidence": "La adquisición de Smartrac en 2019 es un hecho ampliamente reportado en la industria (aunque no re-verificado contra una fuente primaria 2026 en esta investigación). La gerencia ha señalado en foros de inversionistas la intención de mantener más del 50% de participación en varios segmentos de RFID, pero esta cifra exacta de participación no está confirmada por una fuente primaria y auditada.",
+      "weakening_factors": "Los conteos de patentes citados para esta ventaja son inconsistentes entre fuentes secundarias (1,500 específicas de RFID frente a 4,400 a nivel compañía) y no se utilizan aquí como cifras confirmadas. La propia cifra de participación de mercado en RFID (estimaciones de ~50% o superiores) proviene de fuentes secundarias no auditadas y se trata como direccional, no como dato duro.",
+      "source_name": "Avery Dennison; recap de conferencia de inversionistas (J.P. Morgan, vía transcripción de Investing.com, sin fecha confirmada 2025/2026)",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-28",
+      "confidence": "baja",
+      "explanation_en": "Avery Dennison holds a directionally leading position in digital identification (RFID/Intelligent Labels), reinforced by its 2019 acquisition of Smartrac (then the #2 RFID inlay player).",
+      "evidence_en": "The 2019 Smartrac acquisition is a widely reported industry fact (though not re-verified against a 2026 primary source in this research pass). Management has signaled at investor forums an intent to maintain over 50% share across various RFID segments, but this exact share figure is not confirmed by an audited primary source.",
+      "weakening_factors_en": "Patent counts cited for this advantage are inconsistent across secondary sources (1,500 RFID-specific vs. 4,400 company-wide) and are not used here as confirmed figures. The RFID market-share figure itself (estimates of ~50% or higher) comes from non-audited secondary sources and is treated as directional, not hard data."
+    }
+  ],
+  "risks": [
+    {
+      "category": "riesgo_sectorial",
+      "fact_type": "hecho",
+      "explanation": "El negocio base de materiales (Materials Group) está más expuesto a ciclicidad de costos de insumos y presión de precios que el negocio de mayor valor agregado (Solutions Group/RFID), y en el periodo más reciente reportado ese segundo negocio, el que sustenta la narrativa de crecimiento diferenciado de la compañía, mostró debilidad relativa.",
+      "evidence": "En el primer trimestre de 2026, las categorías base crecieron a tasa media de un dígito mientras las categorías de alto valor cayeron a tasa baja de un dígito, pese a que las ventas netas totales crecieron 7.0% interanual (1.1% orgánico).",
+      "watch_indicator": "La evolución trimestral del crecimiento orgánico de las categorías de alto valor (incluyendo RFID/Intelligent Labels) frente a las categorías base en los próximos reportes.",
+      "uncertainty": "No se verificó en esta investigación una explicación detallada de las causas específicas de la debilidad de las categorías de alto valor en el primer trimestre de 2026.",
+      "source_name": "Avery Dennison, comunicado de resultados Q1 2026 (s205.q4cdn.com, 2026)",
+      "source_document_date": "2026-04-01",
+      "source_accessed_at": "2026-12-28",
+      "confidence": "alta",
+      "explanation_en": "The base materials business (Materials Group) is more exposed to input-cost cyclicality and pricing pressure than the higher value-add business (Solutions Group/RFID), and in the most recently reported period that second business, the one underpinning the company's differentiated growth narrative, showed relative weakness.",
+      "evidence_en": "In the first quarter of 2026, base categories grew at a mid-single-digit rate while high-value categories declined at a low-single-digit rate, even as total net sales grew 7.0% year-over-year (1.1% organic).",
+      "watch_indicator_en": "The quarterly trend of organic growth in high-value categories (including RFID/Intelligent Labels) versus base categories in upcoming reports.",
+      "uncertainty_en": "This research pass did not verify a detailed explanation of the specific causes of the high-value category weakness in the first quarter of 2026."
+    },
+    {
+      "category": "deuda_liquidez",
+      "fact_type": "hecho",
+      "explanation": "Avery Dennison mantiene un nivel de apalancamiento moderado, que no es alarmante pero sí limita en algún grado la flexibilidad de asignación de capital.",
+      "evidence": "Deuda neta/EBITDA ajustado de 2.4x al cierre del cuarto trimestre de FY2025 (Feb 2026) y de 2.2x reportado al tercer trimestre de 2026 (republicación de Morningstar del comunicado de AVY, 29 oct 2026).",
+      "watch_indicator": "La evolución del ratio deuda neta/EBITDA en los próximos trimestres y su efecto en la capacidad de recompras/dividendos.",
+      "uncertainty": "No se verificó en esta investigación la fecha exacta de cierre de la adquisición de Taylor Adhesives ni su efecto específico en el apalancamiento.",
+      "source_name": "Avery Dennison, comunicado Q4/FY2025 (Feb 2026); Morningstar, republicación del comunicado Q3 2026 de AVY (29 oct 2026)",
+      "source_document_date": "2026-10-29",
+      "source_accessed_at": "2026-12-28",
+      "confidence": "media",
+      "explanation_en": "Avery Dennison maintains a moderate leverage level, not alarming but one that somewhat constrains capital-allocation flexibility.",
+      "evidence_en": "Net debt/adjusted EBITDA of 2.4x at the end of Q4 FY2025 (Feb 2026) and 2.2x reported at Q3 2026 (Morningstar republish of AVY's release, Oct 29 2026).",
+      "watch_indicator_en": "The trend of the net debt/EBITDA ratio in coming quarters and its effect on buyback/dividend capacity.",
+      "uncertainty_en": "This research pass did not verify the exact closing date of the Taylor Adhesives acquisition or its specific effect on leverage."
+    },
+    {
+      "category": "competencia",
+      "fact_type": "interpretacion",
+      "explanation": "Avery Dennison compite en materiales de etiquetas autoadhesivas e identificación digital contra varios jugadores establecidos, lo que limita la capacidad de la compañía de fijar precios de forma unilateral pese a su escala.",
+      "evidence": "Competidores nombrados de forma consistente en la industria incluyen CCL Industries, R-pac International, SML Group y UPM Raflatac; esta lista proviene de conocimiento general de la industria y no fue reconfirmada de forma independiente en este ciclo de investigación para cada nombre.",
+      "watch_indicator": "Cambios en la dinámica competitiva de precios en materiales base de etiquetas, y la evolución de la participación de mercado de AVY frente a estos competidores en reportes futuros.",
+      "uncertainty": "No se reconfirmó de forma independiente en este ciclo de investigación cada uno de los competidores nombrados ni sus cifras de participación de mercado relativa.",
+      "source_name": "Conocimiento general de la industria de etiquetas autoadhesivas (no reconfirmado de forma independiente en este ciclo de investigación)",
+      "source_document_date": null,
+      "source_accessed_at": "2026-12-28",
+      "confidence": "baja",
+      "explanation_en": "Avery Dennison competes in pressure-sensitive label materials and digital identification against several established players, which limits the company's ability to set prices unilaterally despite its scale.",
+      "evidence_en": "Competitors consistently named in the industry include CCL Industries, R-pac International, SML Group, and UPM Raflatac; this list comes from general industry knowledge and was not independently reconfirmed for each name in this research pass.",
+      "watch_indicator_en": "Changes in competitive pricing dynamics in base label materials, and AVY's market-share trend versus these competitors in future reports.",
+      "uncertainty_en": "Each named competitor and its relative market-share figures were not independently reconfirmed in this research pass."
+    }
+  ],
+  "sells_summary": "Avery Dennison vende materiales de etiquetas autoadhesivas, cintas de alto desempeño y soluciones de identificación digital (RFID/Intelligent Labels) a convertidores, marcas minoristas y de bienes de consumo, y clientes industriales.",
+  "sells_summary_en": "Avery Dennison sells pressure-sensitive label materials, performance tapes, and digital identification (RFID/Intelligent Labels) solutions to converters, retail and consumer-goods brands, and industrial customers.",
+  "customers_summary": "Convertidores de etiquetas, marcas minoristas y de bienes de consumo que utilizan soluciones de identificación digital para trazabilidad e inventario, y clientes industriales de cintas de alto desempeño.",
+  "customers_summary_en": "Label converters, retail and consumer-goods brands using digital identification solutions for traceability and inventory, and industrial customers of performance tapes.",
+  "moat_summary": "La ventaja competitiva de Avery Dennison se apoya en su escala en materiales de etiquetas autoadhesivas y en una posición de liderazgo direccional en identificación digital (RFID), reforzada por la adquisición de Smartrac en 2019. Las cifras específicas de participación de mercado y conteos de patentes citadas en fuentes secundarias son inconsistentes entre sí y no se presentan como hechos confirmados. El negocio base (Materials Group) sigue expuesto a ciclicidad de costos, y en el primer trimestre de 2026 el segmento de alto valor que sustenta la tesis de crecimiento diferenciado mostró debilidad relativa frente al negocio base.",
+  "moat_summary_en": "Avery Dennison's competitive advantage rests on its scale in pressure-sensitive label materials and a directionally leading position in digital identification (RFID), reinforced by the 2019 Smartrac acquisition. Specific market-share figures and patent counts cited in secondary sources are mutually inconsistent and are not presented as confirmed facts. The base business (Materials Group) remains exposed to cost cyclicality, and in the first quarter of 2026 the high-value segment underpinning the differentiated growth thesis showed relative weakness versus the base business."
+}

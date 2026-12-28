@@ -1,0 +1,54 @@
+{
+  "ticker": "BALL",
+  "ceo": {
+    "name": "Ron Lewis",
+    "role_explanation": "Asumió como director ejecutivo (CEO) de Ball Corporation tras la salida del anterior CEO, Dan Fisher, en noviembre de 2025. Esta sucesión fue confirmada en la llamada de resultados del cuarto trimestre de 2025, realizada el 3 de febrero de 2026. Se trata de una transición de liderazgo muy reciente (dentro de los últimos ~13 meses respecto a la fecha de esta investigación), por lo que se presenta con confianza moderada hasta confirmarse contra una presentación proxy/8-K posterior.",
+    "since": "2025-11",
+    "source_name": "Ball Corporation, llamada de resultados Q4 2025 (3 de febrero de 2026), vía recap de Yahoo Finance (2026)",
+    "confidence": "media"
+  },
+  "cfo": {
+    "name": "Dan Rabbitt",
+    "role_explanation": "Nombrado director financiero (CFO) de Ball Corporation; el entonces nuevo CEO, Ron Lewis, lo felicitó por su nombramiento como CFO en la misma llamada de resultados del cuarto trimestre de 2025 (3 de febrero de 2026). Al igual que con el CEO, se trata de un nombramiento muy reciente que no fue re-verificado en esta investigación contra una presentación proxy/8-K posterior, por lo que se presenta con confianza moderada-baja.",
+    "since": "2026-02-03",
+    "source_name": "Ball Corporation, llamada de resultados Q4 2025 (3 de febrero de 2026), vía recap de Yahoo Finance (2026)",
+    "confidence": "baja"
+  },
+  "capital_allocation": {
+    "fiscal_year": "2025",
+    "source_name": "Ball Corporation, comunicado de resultados Q4/FY2025 (Feb 2026)",
+    "note": "El flujo de caja libre ajustado/récord de FY2025 fue de 956 millones de dólares, con el capex mantenido por debajo del objetivo de depreciación y amortización (D&A) según criterio GAAP. El efectivo devuelto a los accionistas en FY2025 fue de aproximadamente 1,540 millones de dólares (recompras más dividendos); una fuente secundaria (Quartr) reporta que las acciones en circulación han caído un 16% desde 2023, cifra no verificada de forma independiente contra una presentación primaria. La guía de FY2026 contempla crecimiento de utilidad por acción de al menos 10%, flujo de caja libre superior a 900 millones de dólares, recompras de al menos 600 millones de dólares, retorno total a accionistas de aproximadamente 800 millones de dólares, capex de aproximadamente 600 millones de dólares (alineado con D&A) y gasto por intereses de aproximadamente 320 millones de dólares; estas dos últimas cifras provienen de un resumen de terceros (Quartr) del comunicado y no fueron re-confirmadas contra el texto primario en esta investigación.",
+    "capex": "~$600 millones guiados para FY2026 (cifra de resumen de terceros, no confirmada contra texto primario)",
+    "long_term_debt": null,
+    "dividends_paid": "incluido dentro de los ~$1,540 millones de retorno total a accionistas en FY2025 (recompras + dividendos, desglose exacto no confirmado)",
+    "buybacks": "al menos $600 millones guiados para FY2026; incluido dentro de los ~$1,540 millones de retorno total a accionistas en FY2025"
+  },
+  "decisions": [
+    {
+      "decision": "Transición de liderazgo: salida de Dan Fisher como CEO en noviembre de 2025, asunción de Ron Lewis como CEO y nombramiento de Dan Rabbitt como CFO, ambos anunciados/confirmados en la llamada de resultados del 3 de febrero de 2026.",
+      "outcome": "No se verificó en esta investigación ningún desarrollo posterior a esta transición ni su efecto operativo o estratégico específico.",
+      "uncertainty": "Transición muy reciente respecto a la fecha de esta investigación; se recomienda confirmar contra el proxy/8-K más reciente de Ball Corporation antes de tratar estos nombramientos como asentados.",
+      "source_name": "Ball Corporation, llamada de resultados Q4 2025 (3 de febrero de 2026), vía recap de Yahoo Finance (2026)"
+    },
+    {
+      "decision": "Adquisición de las plantas de Benepack en EMEA, cerrada en enero de 2026.",
+      "outcome": "Las plantas de Benepack quedaron incorporadas al segmento Beverage Packaging EMEA, que operó con restricción de capacidad en el primer trimestre de 2026.",
+      "uncertainty": "No se verificó en esta investigación el monto específico de la transacción.",
+      "source_name": "Ball Corporation, comunicado de resultados Q1 2026 (investors.ball.com, 2026)"
+    }
+  ],
+  "incentive_alignment": {
+    "note": "Esta investigación no verificó la Tabla Resumen de Compensación directamente contra el Form DEF 14A más reciente de Ball Corporation, y en todo caso dicha tabla probablemente aún refleje la compensación del CEO anterior (Dan Fisher) dado lo reciente de la transición a Ron Lewis. No se incluye ninguna cifra de compensación hasta confirmarla contra una fuente primaria post-transición.",
+    "compensation_verified": false,
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente el Form DEF 14A definitivo más reciente de Ball Corporation en SEC EDGAR, posterior a la transición de liderazgo de febrero de 2026",
+    "source_name": null,
+    "source_document_date": null,
+    "source_accessed_at": "2026-12-28"
+  },
+  "watch": [
+    "Confirmación de la continuidad de Ron Lewis (CEO) y Dan Rabbitt (CFO) en sus cargos contra el proxy/8-K más reciente de Ball Corporation, dado lo reciente de esta transición.",
+    "La evolución del apalancamiento (2.84x al cierre de 2025) frente a los objetivos de retorno a accionistas de FY2026.",
+    "La evolución de la restricción de capacidad en el segmento EMEA.",
+    "Verificar si la referencia encontrada en esta investigación a una venta de negocio de acero/aerosoles con Platinum Equity corresponde efectivamente a la divestidura histórica de 2016-2017 (ligada a la fusión con Rexam) y no a un evento de 2026; esta ficha no incluye esa referencia como evento actual precisamente por esa incertidumbre."
+  ]
+}

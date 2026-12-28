@@ -1,0 +1,42 @@
+{
+  "ticker": "VMC",
+  "competitors": [],
+  "market_growth": {
+    "findings": [
+      {
+        "label": "Guía de EBITDA ajustado para 2026 y expansión vía adquisiciones bolt-on",
+        "finding": "Vulcan reafirmó, con sus resultados del tercer trimestre de 2026 (29 de octubre de 2026), una guía de EBITDA ajustado de 2,400 a 2,600 millones de dólares para 2026, y declaró que apunta a un nuevo crecimiento de utilidades en 2027 -guía prospectiva de la gerencia, no un resultado confirmado-. Durante 2026 la compañía completó múltiples adquisiciones bolt-on (Brannan Sand & Gravel en Colorado/Dallas-Fort Worth en junio de 2026; adquisiciones adicionales en Tennessee y el sur de Ohio) como parte de su estrategia liderada por agregados.",
+        "figure_note": "Guía de EBITDA ajustado de 2,400 a 2,600 millones de dólares para 2026.",
+        "source_name": "Vulcan Materials, comunicado de resultados del tercer trimestre de 2026, 29 de octubre de 2026",
+        "source_document_date": "2026-10-29",
+        "source_accessed_at": "2026-12-28",
+        "confidence": "media"
+      }
+    ]
+  },
+  "competitive_strength": [],
+  "industry_shifts": [
+    {
+      "change": "Vulcan está reconfigurando activamente su cartera de negocios hacia un enfoque más estrecho en agregados, desinvirtiendo operaciones de concreto premezclado en algunos mercados (California, junio de 2026) y expandiéndose vía adquisiciones bolt-on en agregados (Colorado/Dallas-Fort Worth vía Brannan Sand & Gravel, Tennessee, sur de Ohio).",
+      "what_it_means": "Esta reconfiguración de cartera refleja la tesis de la propia compañía de que el moat competitivo es más fuerte en agregados (por economía de flete y barreras de permisos) que en concreto premezclado (donde las plantas son económicas de construir y el moat es más débil, según análisis de koalagains.com).",
+      "effect_on_company": "Vulcan completó la desinversión de concreto premezclado en California y la adquisición de activos de Brannan Sand & Gravel en junio de 2026, y dos adquisiciones bolt-on adicionales en Tennessee y el sur de Ohio divulgadas con los resultados del tercer trimestre de 2026; los montos en dólares de estas transacciones no se encontraron ni pudieron confirmarse en esta investigación.",
+      "is_prediction": false,
+      "source_name": "Barchart, \"Vulcan sharpens aggregates focus, exits California concrete, expands aggregates footprint in Dallas-Fort Worth and into Colorado\", 2026; Vulcan Materials, comunicado de resultados del tercer trimestre de 2026, 29 de octubre de 2026",
+      "confidence": "media"
+    },
+    {
+      "change": "El CEO Ronnie Pruitt caracterizó 2026 como un año de actividad intensa de fusiones y adquisiciones para Vulcan, con un \"pipeline\" de M&A que permanece activo de forma continua, no limitado a una transacción grande específica pendiente de resolución.",
+      "what_it_means": "La estrategia de crecimiento de Vulcan vía adquisiciones bolt-on parece ser un proceso abierto y continuo, en lugar de un evento puntual, lo que sugiere que es probable que la compañía continúe anunciando adquisiciones adicionales de agregados en adelante -una proyección razonable basada en el comentario de la gerencia, no un hecho confirmado-.",
+      "effect_on_company": "Vulcan ya completó varias adquisiciones bolt-on durante 2026 (Brannan Sand & Gravel, Tennessee, sur de Ohio), consistente con este comentario de la gerencia.",
+      "is_prediction": true,
+      "source_name": "Comentarios del CEO Ronnie Pruitt en llamadas de resultados de 2026 de Vulcan Materials (fecha exacta no precisada en esta investigación)",
+      "confidence": "baja"
+    }
+  ],
+  "watch": [
+    "Confirmación con fuente fresca de los competidores directos nombrados de Vulcan (p. ej. Martin Marietta Materials es un competidor ampliamente conocido por conocimiento general de la industria, pero no fue reconfirmado con una cita fresca en esta investigación).",
+    "Cumplimiento de la guía de EBITDA ajustado de 2,400 a 2,600 millones de dólares para 2026 y del objetivo de crecimiento de utilidades en 2027.",
+    "Continuidad del ritmo de adquisiciones bolt-on de Vulcan en agregados, dado el comentario de la gerencia sobre un \"pipeline\" de M&A activo de forma continua.",
+    "Confirmación de montos en dólares para las adquisiciones bolt-on de 2026, no encontrados en esta investigación."
+  ]
+}
