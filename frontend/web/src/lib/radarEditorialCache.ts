@@ -25,9 +25,20 @@ export function setCachedQualitativeContent(ticker: string, data: unknown): void
 }
 
 /** Exposed for an explicit manual "Reintentar" action, which must
- * never return a stale result. */
+ * never return a stale result.
+ *
+ * Diego, 2026-12-29 (reliability/architecture report): also drops this
+ * ticker's in-flight entry, not just its cache — a request that never
+ * settles (a genuinely stuck network call, not just a slow one) used to
+ * leave its promise registered here forever, since nothing ever resolves
+ * it to trigger the normal on-settle cleanup below. Every later page/
+ * retry for that SAME ticker would silently join that same dead promise
+ * instead of firing a new request — "Reintentar" is the one action that
+ * must always actually retry, never get stuck rejoining a call that will
+ * never come back. */
 export function clearCachedQualitativeContent(ticker: string): void {
   _cache.delete(ticker.toUpperCase());
+  _inFlight.delete(ticker.toUpperCase());
 }
 
 // ── in-flight request de-duplication (Fase 13 P0, 2026-12-14) ─────────

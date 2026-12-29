@@ -203,7 +203,13 @@ export default function RadarConocerLiderazgoPage({ params }: { params: Promise<
             </button>
           </div>
         )}
-        {!data && !error && (
+        {!data && !error && !contentLoading && !!leadership && (
+          <RadarEditorialOnlyFallback
+            ticker={ticker}
+            leadership={leadership}
+          />
+        )}
+        {!data && !error && (contentLoading || !leadership) && (
           <div className="flex justify-center py-20">
             <Loader2 className="w-6 h-6 animate-spin" style={{ color: "var(--muted)" }} />
           </div>

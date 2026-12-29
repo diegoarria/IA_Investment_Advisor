@@ -3220,6 +3220,104 @@ _DIAGNOSTIC_ONLY_FIELDS = ("financialTrends",)
 # an answer (live, or a fallback) within a bounded time.
 _LIVE_BUILD_TIMEOUT_S = 8.0
 
+# 2026-12-29 Fase 5 (thread-pool isolation, Diego: "una solicitud
+# financiera lenta o bloqueada nunca debe consumir indefinidamente
+# recursos compartidos ni perjudicar la apertura de otras empresas").
+#
+# IMPORTANT — be precise about what this fixes and what it does not:
+# `_LIVE_BUILD_TIMEOUT_S` above is a TIMEOUT, never real cancellation —
+# `asyncio.wait_for` only stops THIS coroutine from waiting; the
+# underlying synchronous call, once started on a worker thread, keeps
+# running to completion regardless (confirmed: get_fundamental_analysis
+# can block internally on _PEER_ENRICHMENT_POOL for up to
+# _PEER_ENRICHMENT_TIMEOUT_S=12s, longer than this 8s cap). Before this
+# pass, that worker thread came from `asyncio.to_thread`'s DEFAULT,
+# process-wide executor — the SAME shared pool every other
+# `asyncio.to_thread` call in the whole app uses (Supabase reads via
+# run_query, fh_quote, _resolve_quick_ticker, ...). A burst of slow/
+# abandoned live-build attempts could starve that shared pool, delaying
+# completely unrelated requests (a different ticker's cache-hit, a
+# Supabase read, an editorial fetch) behind threads that had already
+# been given up on. Real cancellation would require running this work in
+# an isolated OS process (so it can be killed outright) rather than a
+# thread — evaluated and deliberately NOT done here: this call chain is
+# fundamentally I/O-bound (HTTP calls to FMP/Yahoo/Finnhub wrapped in
+# synchronous `requests` calls), so a dedicated, small, BOUNDED executor
+# already captures nearly all of the real benefit (no shared-pool
+# starvation, a hard cap on how many such threads can ever pile up
+# concurrently) without the real engineering cost and operational risk
+# of a subprocess pool (IPC serialization, lifecycle/zombie handling,
+# cold-start overhead) — flagged here, not implemented, per Diego's
+# instruction to stop and document rather than build it unauthorized.
+#
+# What this DOES fix: `get_fundamental_analysis`/`build_company_
+# diagnostic` now run on this dedicated, bounded pool instead of the
+# shared default one — at most `_FINANCIAL_POOL_MAX_WORKERS` such calls
+# (abandoned or not) can ever be alive at once, and they can never delay
+# any OTHER kind of request (a different ticker's cache hit, editorial
+# content, Supabase reads) that still uses the default pool untouched.
+_FINANCIAL_POOL_MAX_WORKERS = 6
+_FINANCIAL_LIVE_BUILD_POOL = ThreadPoolExecutor(max_workers=_FINANCIAL_POOL_MAX_WORKERS, thread_name_prefix="fin-live-build")
+
+# Admission control — the executor's own internal queue is UNBOUNDED by
+# default (submit() always accepts and queues, no matter how backed up
+# the pool is), which would just move the "unbounded growth" risk from
+# threads to a queue of waiting callables. Gating acquisition through a
+# semaphore sized to exactly match the pool's worker count means a
+# request either gets a REAL worker immediately (or within the short
+# grace window below) or is told the pool is saturated and falls back —
+# it can never simply pile up waiting.
+_FINANCIAL_LIVE_BUILD_ADMISSION = asyncio.Semaphore(_FINANCIAL_POOL_MAX_WORKERS)
+# How long a request will wait for a free slot before giving up and
+# falling back to the persisted/degraded path — short and bounded, and
+# well inside `_LIVE_BUILD_TIMEOUT_S`'s own budget, so a saturated pool
+# fails fast instead of eating most of the user's wait just queuing.
+_FINANCIAL_POOL_ADMISSION_WAIT_S = 1.0
+
+
+class _FinancialPoolSaturated(Exception):
+    """Every dedicated financial-live-build worker is occupied (including
+    any abandoned-but-still-running ones) and no slot freed up within
+    `_FINANCIAL_POOL_ADMISSION_WAIT_S`. Callers must treat this exactly
+    like a live-build failure — fall through to the persisted/degraded
+    fallback — never wait indefinitely for a slot."""
+
+
+def _submit_to_financial_pool(fn, *args):
+    """Submits to the dedicated pool and returns an awaitable. The
+    admission semaphore slot acquired by the caller is released ONLY
+    when the real underlying thread finishes (via this concurrent.futures
+    Future's own done-callback) — never when the awaiting coroutine
+    above is merely cancelled/abandoned by `_LIVE_BUILD_TIMEOUT_S`. That
+    distinction is the whole point: the semaphore must track real,
+    currently-running threads, not "requests someone is still waiting
+    on," or an abandoned thread would silently free up a slot it's still
+    physically occupying, defeating the bound entirely."""
+    loop = asyncio.get_running_loop()
+    cf_future = _FINANCIAL_LIVE_BUILD_POOL.submit(fn, *args)
+
+    def _release_on_thread_done(_f: object) -> None:
+        # Fires on the WORKER thread, not the event-loop thread —
+        # asyncio.Semaphore.release() is not thread-safe to call directly
+        # from here.
+        try:
+            loop.call_soon_threadsafe(_FINANCIAL_LIVE_BUILD_ADMISSION.release)
+        except RuntimeError:
+            pass  # event loop already closed (shutdown) — nothing to release into
+
+    cf_future.add_done_callback(_release_on_thread_done)
+    return asyncio.wrap_future(cf_future, loop=loop)
+
+
+async def _run_in_financial_pool(fn, *args):
+    """The one chokepoint `_attempt_build` uses instead of a bare
+    `asyncio.to_thread` for either of the two live-rebuild calls."""
+    try:
+        await asyncio.wait_for(_FINANCIAL_LIVE_BUILD_ADMISSION.acquire(), timeout=_FINANCIAL_POOL_ADMISSION_WAIT_S)
+    except asyncio.TimeoutError:
+        raise _FinancialPoolSaturated()
+    return await _submit_to_financial_pool(fn, *args)
+
 # 2026-12-08 Fase 2 (Quality Week audit, Grupo B — latency for
 # `insufficient_data` tickers without a presentable snapshot, e.g. LRCX/BA/
 # DOW/MRNA/ROK/SPG/OTIS confirmed live paying 3-8s on every single open).
@@ -3716,7 +3814,15 @@ async def _company_diagnostic_result(query: str, lang: str | None, user_id: str 
 
     async def _attempt_build() -> tuple[dict | None, dict | None]:
         try:
-            d = await asyncio.wait_for(asyncio.to_thread(get_fundamental_analysis, ticker), timeout=_LIVE_BUILD_TIMEOUT_S)
+            d = await asyncio.wait_for(_run_in_financial_pool(get_fundamental_analysis, ticker), timeout=_LIVE_BUILD_TIMEOUT_S)
+        except _FinancialPoolSaturated:
+            # 2026-12-29 Fase 5: every dedicated financial-live-build
+            # worker is busy (including any abandoned-but-still-running
+            # ones) — never queue behind them. Same fallback as a real
+            # timeout/failure: the persisted/degraded path below still
+            # gives this request a real answer.
+            logger.warning("company_diagnostic(%s): financial live-build pool saturated — skipping live rebuild, falling back", ticker)
+            return None, None
         except asyncio.TimeoutError:
             logger.warning("company_diagnostic(%s): get_fundamental_analysis exceeded %ss hard cap — abandoning this attempt", ticker, _LIVE_BUILD_TIMEOUT_S)
             return None, None
@@ -3744,7 +3850,10 @@ async def _company_diagnostic_result(query: str, lang: str | None, user_id: str 
         # surfacing as an opaque, unlabeled 500 indistinguishable from
         # every other failure on this endpoint.
         try:
-            diag = await asyncio.wait_for(asyncio.to_thread(build_company_diagnostic, ticker, d, lang), timeout=_LIVE_BUILD_TIMEOUT_S)
+            diag = await asyncio.wait_for(_run_in_financial_pool(build_company_diagnostic, ticker, d, lang), timeout=_LIVE_BUILD_TIMEOUT_S)
+        except _FinancialPoolSaturated:
+            logger.warning("company_diagnostic(%s): financial live-build pool saturated — skipping build_company_diagnostic, falling back", ticker)
+            return d, None
         except asyncio.TimeoutError:
             logger.warning("company_diagnostic(%s): build_company_diagnostic exceeded %ss hard cap — abandoning this attempt", ticker, _LIVE_BUILD_TIMEOUT_S)
             return d, None

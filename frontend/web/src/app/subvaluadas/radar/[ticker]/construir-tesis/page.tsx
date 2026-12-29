@@ -216,7 +216,13 @@ export default function RadarConstruirTesisPage({ params }: { params: Promise<{ 
             </button>
           </div>
         )}
-        {!data && !error && (
+        {!data && !error && !contentLoading && hasFallbackContent && (
+          <RadarEditorialOnlyFallback
+            ticker={ticker}
+            editorial={editorial}
+          />
+        )}
+        {!data && !error && (contentLoading || !hasFallbackContent) && (
           <div className="flex justify-center py-20">
             <Loader2 className="w-6 h-6 animate-spin" style={{ color: "var(--muted)" }} />
           </div>

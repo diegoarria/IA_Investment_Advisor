@@ -181,6 +181,69 @@ describe("Radar editorial-only phases — financial diagnostic fails, editorial 
   });
 });
 
+// 2026-12-29 (reliability/architecture report): the financial diagnostic
+// being merely SLOW — not failed — used to still gate these 6 phases
+// behind a bare spinner, even once the independent editorial fetch had
+// already resolved with real content. "La carga inicial no debe esperar a
+// cálculos financieros pesados... si el Resumen puede mostrarse con datos
+// ya publicados." A still-pending diagnostic is simulated with a promise
+// that never settles during the test.
+function pendingDiagnostic() {
+  diagnosticMock.mockReturnValue(new Promise(() => {}));
+}
+
+describe("Radar editorial-only phases — financial diagnostic still pending, editorial renders immediately (not a spinner, not an error)", () => {
+  it("Resumen (page.tsx): shows editorial content while the diagnostic is still in flight", async () => {
+    pendingDiagnostic();
+    renderPage(RadarResumenPage, { ...REAL_EDITORIAL, leadership: null, industry: null });
+    await waitFor(() => expect(screen.getByText(/McDonald's opera/)).toBeInTheDocument());
+    expect(screen.getByText(/Cargando el diagnóstico financiero/)).toBeInTheDocument();
+    expect(screen.queryByText(/No se pudo cargar el diagnóstico financiero real/)).not.toBeInTheDocument();
+  });
+
+  it("Entender el negocio: shows editorial content while the diagnostic is still in flight", async () => {
+    pendingDiagnostic();
+    renderPage(RadarEntenderNegocioPage, REAL_EDITORIAL);
+    await waitFor(() => expect(screen.getByText(/McDonald's opera/)).toBeInTheDocument());
+  });
+
+  it("Riesgos a vigilar: shows editorial content while the diagnostic is still in flight", async () => {
+    pendingDiagnostic();
+    renderPage(RadarVigilarRiesgosPage, REAL_EDITORIAL);
+    await waitFor(() => expect(screen.getByText(/Presión de competidores regionales/)).toBeInTheDocument());
+  });
+
+  it("Construir tesis: shows editorial content while the diagnostic is still in flight", async () => {
+    pendingDiagnostic();
+    renderPage(RadarConstruirTesisPage, REAL_EDITORIAL);
+    await waitFor(() => expect(screen.getByText(/Presión de competidores regionales/)).toBeInTheDocument());
+  });
+
+  it("Conocer liderazgo: shows CEO content while the diagnostic is still in flight", async () => {
+    pendingDiagnostic();
+    renderPage(RadarConocerLiderazgoPage, {
+      leadership: { ceo: { name: "Chris Kempczinski", role_explanation: "CEO desde 2019." } },
+    });
+    await waitFor(() => expect(screen.getByText("Chris Kempczinski")).toBeInTheDocument());
+  });
+
+  it("Entender la industria: shows competitor content while the diagnostic is still in flight", async () => {
+    pendingDiagnostic();
+    renderPage(RadarEntenderIndustriaPage, {
+      industry: { competitors: [{ segment: "Comida rápida", rivals: ["Burger King", "Wendy's"], note: "", source_name: "", confidence: "alta" }] },
+    });
+    await waitFor(() => expect(screen.getByText(/Burger King, Wendy's/)).toBeInTheDocument());
+  });
+
+  it("neither call has resolved yet: shows the loading spinner, not an error, not fabricated content", async () => {
+    pendingDiagnostic();
+    qualitativeMock.mockReturnValue(new Promise(() => {}));
+    const { container } = render(<RadarResumenPage params={syncParams("MCD")} />);
+    expect(container.querySelector(".animate-spin")).toBeInTheDocument();
+    expect(screen.queryByText(/No se pudo cargar el diagnóstico financiero real/)).not.toBeInTheDocument();
+  });
+});
+
 describe("Radar editorial-only phases — financial diagnostic succeeds but is degraded (no valuation), editorial still renders", () => {
   it("Resumen (page.tsx): shows editorial content instead of DegradedTickerCard's 'sin contenido editorial' message", async () => {
     degradeDiagnostic();

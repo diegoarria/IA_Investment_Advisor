@@ -72,7 +72,14 @@ export function RadarEditorialOnlyFallback({
   basePath,
 }: {
   ticker: string;
-  diagnosticErrorNote: string;
+  // Diego, 2026-12-29 (reliability/architecture report): optional — when
+  // the financial diagnostic simply hasn't resolved YET (not failed),
+  // callers pass nothing here so this renders a neutral "loading" note
+  // instead of the red failure banner below. "Las métricas financieras
+  // que no estén disponibles deben quedar en un estado de ausencia de
+  // datos, no convertirse en un error general" — a still-pending fetch
+  // is not a failure and must not look like one.
+  diagnosticErrorNote?: string;
   editorial?: QualitativeContentDraft | null;
   leadership?: unknown;
   industry?: unknown;
@@ -104,11 +111,19 @@ export function RadarEditorialOnlyFallback({
         <p className="text-lg font-black tracking-tight" style={{ color: "var(--text)" }}>{ticker}</p>
       </div>
 
-      {/* Non-blocking, secondary — the financial side failed, but it never
-          replaces the editorial content below. */}
-      <div className="rounded-2xl px-3.5 py-2.5 mb-4 text-[12px]" style={{ background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.25)", color: "var(--sub)" }}>
-        {diagnosticErrorNote} Esto no afecta el contenido editorial a continuación.
-      </div>
+      {/* Non-blocking, secondary — the financial side failed (or is still
+          loading), but it never replaces the editorial content below. A
+          genuine failure gets the red note; a merely-pending fetch gets a
+          neutral one — never presented as an error. */}
+      {diagnosticErrorNote ? (
+        <div className="rounded-2xl px-3.5 py-2.5 mb-4 text-[12px]" style={{ background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.25)", color: "var(--sub)" }}>
+          {diagnosticErrorNote} Esto no afecta el contenido editorial a continuación.
+        </div>
+      ) : (
+        <div className="rounded-2xl px-3.5 py-2.5 mb-4 text-[12px]" style={{ background: "var(--raised)", border: "1px solid var(--border)", color: "var(--muted)" }}>
+          Cargando el diagnóstico financiero de {ticker}… el contenido editorial ya está disponible.
+        </div>
+      )}
 
       {editorial && (
         <GlowCard className="mb-4">
