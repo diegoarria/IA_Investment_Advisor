@@ -267,6 +267,13 @@ export interface CompanyDiagnosticData {
   // frontend just blurs everything but name/logo/price and shows an
   // upgrade CTA instead of the backend hard-blocking the search entirely.
   locked?: boolean;
+  // Nuvos Radar Freemium (Fase 2, 2026-12-29): only ever present on a
+  // LOCKED response, and only ever the Radar-specific weekly-unlock
+  // allowance (0 when the gate is what locked this ticker — a Free
+  // user's 3/week spent, or a guest on a non-exempt ticker). Absent on
+  // every other response, including the pre-existing vi_search-based
+  // `locked: true` responses, which never carried this field.
+  remaining?: number;
   // Diego, 2026-09-23: "esta pantalla NUNCA debe fallar, SIEMPRE debe
   // abrir" — set when every real financial-data provider (FMP/Fiscal.ai/
   // yfinance) was simultaneously unavailable and the backend served the

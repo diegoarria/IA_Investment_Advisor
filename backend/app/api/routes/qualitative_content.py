@@ -13,10 +13,11 @@ from datetime import datetime, timezone
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
-from app.api.deps import get_current_user
+from app.api.deps import get_current_user, get_optional_user_id
 from app.core.config import settings
 from app.core.database import get_supabase, run_query
 from app.services import qualitative_content_service as qcs
+from app.services.radar_access_service import check_radar_access, locked_teaser
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/qualitative-content", tags=["qualitative-content"])
@@ -96,10 +97,30 @@ class CeoPhotoUpload(BaseModel):
     notes: str | None = None
 
 
-@router.get("/{ticker}", response_model=QualitativeContentResponse | None)
-async def get_qualitative_content(ticker: str):
+@router.get("/{ticker}")
+async def get_qualitative_content(ticker: str, user_id: str | None = Depends(get_optional_user_id)):
     """Public read — published+current only. Never 500s: a missing or
-    malformed row returns null, same as "no editorial content yet"."""
+    malformed row returns null, same as "no editorial content yet".
+
+    Nuvos Radar Freemium gate (Fase 2, Diego 2026-12-29) — runs BEFORE
+    `get_published_qualitative_content` is ever called, so a locked
+    ticker's editorial content (business model, moat, risks, leadership,
+    industry) is never fetched, let alone returned. `user_id` comes only
+    from `get_optional_user_id` (None for a genuine guest, a verified
+    Supabase user id otherwise) — never from anything client-supplied.
+
+    Deliberately no `response_model` here anymore: a locked response is a
+    DIFFERENT, smaller shape (ticker/name/sector/locked/remaining) than
+    `QualitativeContentResponse`, and forcing both shapes through one
+    Pydantic model would mean either validation errors on the locked path
+    or a model loosened enough to leak fields it shouldn't. The unlocked
+    path still returns the exact same dict `get_published_qualitative_
+    content` always returned — unchanged shape, unchanged behavior."""
+    from app.services.company_valuation_service import normalize_ticker_symbol
+    normalized = normalize_ticker_symbol(ticker)
+    access = await check_radar_access(normalized, user_id)
+    if access.locked:
+        return locked_teaser(normalized, access)
     content = await qcs.get_published_qualitative_content(ticker)
     return content
 

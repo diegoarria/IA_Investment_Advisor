@@ -15,12 +15,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Loader2, Search } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { Loader2, Lock, Search } from "lucide-react";
 import AppSidebar from "@/components/AppSidebar";
 import MarketTickerBar from "@/components/MarketTickerBar";
 import StockAvatar from "@/components/StockAvatar";
+import PaywallModal from "@/components/PaywallModal";
 import { market } from "@/lib/api";
 import { resolveCompanyQuery } from "@/lib/resolveCompanyQuery";
+import { isGuestUser } from "@/lib/store";
 
 const GOLD = "#D4A24C";
 
@@ -181,13 +184,114 @@ function RadarTickerSearchBar() {
   );
 }
 
+// A generic, content-free skeleton — never real numbers/text, since a
+// locked ticker's own `children` may itself carry the degraded/fallback
+// UI (RadarEditorialOnlyFallback, DegradedTickerCard) built from the
+// Freemium gate's own minimal teaser response (ticker/name/sector/
+// locked/remaining only, see radar_access_service.py). Blurring THAT
+// would just blur blank/error messaging, not a convincing "there's real
+// content here" preview. This mock shape is pure decoration, identical
+// for every ticker, exactly so there is nothing underneath the blur that
+// could ever be mistaken for (or leak) real protected data.
+function RadarLockedSkeleton() {
+  return (
+    <div aria-hidden className="px-4 py-8 select-none" style={{ filter: "blur(6px)", opacity: 0.5 }}>
+      <div className="h-7 w-48 rounded-lg mb-6" style={{ background: "var(--raised)" }} />
+      <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-6">
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} className="h-20 rounded-2xl" style={{ background: "var(--card)", border: "1px solid var(--border)" }} />
+        ))}
+      </div>
+      <div className="h-48 rounded-2xl mb-6" style={{ background: "var(--card)", border: "1px solid var(--border)" }} />
+      <div className="space-y-2.5">
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="h-4 rounded" style={{ background: "var(--raised)", width: `${85 - i * 15}%` }} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// Nuvos Radar Freemium gate (Fase 3, Diego 2026-12-29): `locked`/
+// `remaining` come straight from the SAME company-diagnostic/qualitative-
+// content responses each phase page already fetches (Fase 2's backend
+// gate — see radar_access_service.py) — no new request, no new service.
+// A locked ficha never shows its own (data-free) children as-is; it
+// shows the generic blurred skeleton above plus this centered card, and
+// auto-opens the existing PaywallModal 2s after mount — Diego's
+// "dos segundos después de entrar a una empresa bloqueada debe abrirse
+// automáticamente el paywall Premium." Reuses PaywallModal exactly as
+// every other locked-feature interrupt in the app does (subvaluadas/
+// page.tsx, chat, portfolio, watchlist...) — not PricingModal, which is
+// the heavier /productos comparison page.
+function RadarLockedOverlay({ ticker }: { ticker: string }) {
+  const { t } = useTranslation();
+  const [paywallOpen, setPaywallOpen] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setPaywallOpen(true), 2000);
+    return () => clearTimeout(timer);
+    // Deliberately keyed only on mount (ticker never changes without a
+    // full remount of this component, since each phase is its own route)
+    // — re-arming on every render would reopen the modal the instant a
+    // user closes it and nothing else changed.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const guest = isGuestUser();
+
+  return (
+    <div className="relative">
+      <RadarLockedSkeleton />
+      <div className="absolute inset-0 flex items-start justify-center pt-16 px-4">
+        <div
+          className="w-full max-w-md rounded-2xl p-6 text-center"
+          style={{ background: "var(--card)", border: "1px solid var(--border)", boxShadow: "0 24px 60px -15px rgba(0,0,0,0.6)" }}
+        >
+          <div
+            className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-4"
+            style={{ background: "rgba(212,162,76,0.14)" }}
+          >
+            <Lock className="w-5 h-5" style={{ color: GOLD }} />
+          </div>
+          <p className="text-lg font-black mb-2" style={{ color: "var(--text)" }}>{t("subvaluadas.radarLock.title")}</p>
+          <p className="text-[13px] leading-snug mb-5" style={{ color: "var(--muted)" }}>
+            {t(guest ? "subvaluadas.radarLock.descGuest" : "subvaluadas.radarLock.desc")}
+          </p>
+          <button
+            type="button"
+            onClick={() => setPaywallOpen(true)}
+            className="w-full rounded-xl px-5 py-2.5 text-sm font-bold"
+            style={{ background: GOLD, color: "#0A0F1A" }}
+          >
+            {t("subvaluadas.radarLock.cta")}
+          </button>
+        </div>
+      </div>
+      <PaywallModal
+        visible={paywallOpen}
+        onClose={() => setPaywallOpen(false)}
+        reason={t("subvaluadas.radarLock.paywallReason")}
+      />
+    </div>
+  );
+}
+
 // Every /subvaluadas/radar/[ticker]/* page wraps its content in this gate,
 // so this is also the one place that gives the whole 7-phase journey the
 // app's normal chrome (sidebar + ticker bar) — without it, these pages
 // render as a standalone full-screen view with no way back into the rest
 // of Nuvos, since they were adapted from the dev-only /resumen-preview/
 // prototype that never had this chrome. Diego, 2026-11-26.
-export function RadarPremiumGate({ ticker: _ticker, children }: { ticker: string; children: React.ReactNode }) {
+//
+// `locked`/`remaining` (Fase 3, 2026-12-29): optional, default undefined
+// — every existing call site that doesn't pass them renders `children`
+// exactly as it always has, zero behavior change. A caller that DOES
+// pass `locked={true}` gets the blurred skeleton + paywall overlay
+// instead of `children`.
+export function RadarPremiumGate({
+  ticker: _ticker, children, locked, remaining: _remaining,
+}: { ticker: string; children: React.ReactNode; locked?: boolean; remaining?: number }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
@@ -197,7 +301,7 @@ export function RadarPremiumGate({ ticker: _ticker, children }: { ticker: string
         <MarketTickerBar />
         <div className="flex-1 overflow-y-auto">
           <div className="px-4 pt-4"><RadarTickerSearchBar /></div>
-          {children}
+          {locked ? <RadarLockedOverlay ticker={_ticker} /> : children}
         </div>
       </div>
     </div>

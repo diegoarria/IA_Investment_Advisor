@@ -1627,11 +1627,25 @@ def _is_presentable_diagnostic_snapshot(snapshot: dict | None) -> bool:
     branches)."""
     if not snapshot:
         return False
-    # Specifically targets the financialTrends-only shape
-    # persist_financial_trends_only writes (see its own doc comment) —
-    # not "must have every base field", since a real/mocked full snapshot
-    # can legitimately omit any one field without being this bug.
-    return set(snapshot.keys()) != {"financialTrends"}
+    # 2026-12-09 Fase 2 (Opción A, selective-recovery audit): widened from
+    # "not exactly {financialTrends}" to an explicit presence check on
+    # `valuation` — the ONE field whose absence is the actual, named
+    # failure mode this function exists to prevent (see this function's
+    # own docstring: "crash on `const {...} = data.valuation`"). The old
+    # exact-key-set check only ever recognized ONE specific partial shape
+    # (persist_financial_trends_only's `{"financialTrends": {...}}`) as
+    # non-presentable; `rebuild_diagnostic_snapshot_fields_only`'s own
+    # partial shape (financialTrends + revenueBreakdown + financialHealth
+    # + roicAdjustedForBuybacks, deliberately never `valuation` — see
+    # SELECTIVE_RECOVERY_SAFE_FIELDS, company_valuation_service.py) is a
+    # SECOND, different partial shape that the old check would have
+    # wrongly let straight through as "presentable", reproducing the exact
+    # BA-incident crash this function was built to stop. Checking for the
+    # one field every REAL full build always includes (build_company_
+    # diagnostic only ever returns non-None when it has a real valuation
+    # to report) is correct for any current or future partial shape, not
+    # just the ones already known about today.
+    return "valuation" in snapshot
 
 
 def _apply_live_quote_diagnostic(cached: dict, quote: dict | None, lang: str = "es") -> dict:
@@ -3206,6 +3220,33 @@ _DIAGNOSTIC_ONLY_FIELDS = ("financialTrends",)
 # an answer (live, or a fallback) within a bounded time.
 _LIVE_BUILD_TIMEOUT_S = 8.0
 
+# 2026-12-08 Fase 2 (Quality Week audit, Grupo B — latency for
+# `insufficient_data` tickers without a presentable snapshot, e.g. LRCX/BA/
+# DOW/MRNA/ROK/SPG/OTIS confirmed live paying 3-8s on every single open).
+# Root cause: `_diagnostic_only_refresh`'s no-presentable-snapshot branch
+# used to call `_rebuild_and_merge` (a full live rebuild, capped at
+# `_LIVE_BUILD_TIMEOUT_S`) INLINE on every request before falling back to
+# `_degraded_diagnostic` — even though the persisted `validation_status`
+# already tells us, from a durable, authoritative source, that this ticker
+# has no computable valuation right now. This bounds how often the
+# background `persist_financial_trends_only` refresh (see that branch) is
+# allowed to fire per ticker — reusing it as BOTH a dedup lock (so a burst
+# of concurrent visitors to the same cold ticker never launches more than
+# one background refresh) and a cooldown (the lock is deliberately left to
+# expire on its own TTL rather than released the moment the refresh
+# finishes, so a popular `insufficient_data` ticker doesn't re-trigger a
+# provider call on every visit either).
+_INSUFFICIENT_DATA_BG_REFRESH_COOLDOWN_S = 600  # 10 minutes
+
+# 2026-12-09 Fase 2, Opción A — selective recovery cooldown for the 5
+# explicitly-authorized tickers (SELECTIVE_RECOVERY_TICKERS, company_
+# valuation_service.py). Deliberately much longer than the financialTrends
+# cooldown above: this path pays for a FULL get_fundamental_analysis call,
+# the same cost class as the live-rebuild path this whole fix exists to
+# avoid paying on every request — 24h keeps it rare even for popular
+# tickers, per Diego's explicit "cooldown de 24 horas por ticker".
+_SELECTIVE_RECOVERY_COOLDOWN_S = 24 * 3600
+
 
 def _company_diagnostic_cache_key(ticker: str, lang: str, tier: str = "free") -> str:
     # tier: same free/premium split as _quick_analysis_cache_key — "free"
@@ -3278,6 +3319,7 @@ async def _degraded_diagnostic(ticker: str, lang: str, persisted: dict | None) -
     `dataAvailability` tells the frontend which of the two it got (see
     CompanyDiagnosticCard.tsx's own early-return branches for each)."""
     from app.services.valuation.numeric_helpers import calc_margin_of_safety, calc_upside_potential_pct
+    from app.services.company_valuation_service import SELECTIVE_RECOVERY_SAFE_FIELDS
 
     company_name, sector = _universe_identity(ticker)
     _status = (persisted or {}).get("validation_status")
@@ -3330,6 +3372,27 @@ async def _degraded_diagnostic(ticker: str, lang: str, persisted: dict | None) -
         "noiseVsReality": None, "actionPlan": None, "_earnings_period": None,
         "financialTrends": _financial_trends,
     }
+
+    # 2026-12-09 Fase 2 (Opción A, selective-recovery audit — Diego: "si el
+    # endpoint actualmente descarta los snapshots parciales, identifica el
+    # ajuste mínimo necesario"). Before this, `base` above only ever pulled
+    # `financialTrends` out of a partial snapshot — `rebuild_diagnostic_
+    # snapshot_fields_only` (company_valuation_service.py) can also persist
+    # `revenueBreakdown`/`financialHealth`/`roicAdjustedForBuybacks`
+    # (SELECTIVE_RECOVERY_SAFE_FIELDS, the SAME allow-list that function
+    # writes from), and without this they'd silently never reach the
+    # 'unavailable' response below even once recovered. Reusing that exact
+    # constant (not a second, possibly-drifting list here) means a field
+    # can only ever surface through this honest path if it was ALSO
+    # explicitly authorized on the write side — no new field can leak
+    # through just by being added to one list and not the other. Every
+    # field it can ever contain was independently verified (see that
+    # constant's own comment) to never carry a score/valuation/
+    # recommendation — this never adds a NEW way to leak one.
+    _snapshot_for_safe_fields = (persisted or {}).get("diagnostic_snapshot") or {}
+    for _field in SELECTIVE_RECOVERY_SAFE_FIELDS:
+        if _field in _snapshot_for_safe_fields and _snapshot_for_safe_fields[_field] is not None:
+            base[_field] = _snapshot_for_safe_fields[_field]
 
     if not is_presentable:
         logger.warning(
@@ -3918,9 +3981,93 @@ async def _company_diagnostic_result(query: str, lang: str | None, user_id: str 
         # Deliberately NOT persisted here (a cut-down shape stamped with
         # the current _DIAGNOSTIC_SHAPE_VERSION would wrongly make a
         # future visit's _usable_snapshot check treat it as a complete
-        # rendered ficha and skip ever building a real one). Nothing to
-        # fall back on while a rebuild runs, so this case still blocks on
-        # it inline — unchanged from before this fix.
+        # rendered ficha and skip ever building a real one).
+        #
+        # 2026-12-08 Fase 2 (Grupo B latency fix): `insufficient_data` is
+        # ALREADY the authoritative, persisted answer — there is nothing a
+        # same-request live rebuild can tell us about whether a valuation
+        # exists that `_degraded_diagnostic` doesn't already know from
+        # `persisted` itself. Blocking this request on a full
+        # `_LIVE_BUILD_TIMEOUT_S`-capped rebuild just to re-derive the same
+        # "no, still not computable" answer is pure wasted latency —
+        # confirmed live as the exact cause of LRCX/BA/DOW/MRNA/ROK/SPG/
+        # OTIS's 3-8s opens. Respond immediately with the honest degraded
+        # state, and let the ONE thing a live call could still usefully
+        # refresh (`financialTrends`, via the project's own existing
+        # diagnostic-only background-write path — never score/valuation/
+        # validation_status) happen off the request, rate-limited per
+        # ticker by the lock below. `validation_status` itself is owned
+        # entirely by the separate valuation engine/backfill (never
+        # touched here or by persist_financial_trends_only) — when THAT
+        # pipeline later marks this ticker `valid`/`under_review` with a
+        # real snapshot, the very next request's `_usable_snapshot` check
+        # at the top of `_company_diagnostic_result` picks it up
+        # immediately; nothing here needs to "promote" it.
+        #
+        # `valid`/`under_review` tickers reaching this same branch (a real
+        # but numeric-only/pre-117 row) are UNCHANGED — they still run the
+        # inline rebuild exactly as before this fix, since for them a live
+        # attempt can genuinely add a richer financialTrends block the
+        # user would otherwise wait another visit for, and they are not
+        # the latency problem this fix targets.
+        if persisted.get("validation_status") == "insufficient_data":
+            lock_key = f"insufficient_data_bg_trends_refresh:{ticker}"
+            token = acquire_lock(lock_key, ttl=_INSUFFICIENT_DATA_BG_REFRESH_COOLDOWN_S)
+            if token is not None:
+                async def _bg_trends_refresh():
+                    from app.services.company_valuation_service import persist_financial_trends_only
+                    try:
+                        outcome = await persist_financial_trends_only(ticker)
+                        logger.info("company_diagnostic(%s): background financialTrends refresh for insufficient_data ticker: %s", ticker, outcome)
+                    except Exception:
+                        logger.exception("company_diagnostic(%s): background financialTrends refresh failed", ticker)
+                    # Deliberately NOT released here — the lock's own TTL
+                    # (_INSUFFICIENT_DATA_BG_REFRESH_COOLDOWN_S) is the
+                    # cooldown, so a popular ticker can't re-trigger this
+                    # on every visit once the refresh completes.
+                task = asyncio.create_task(_bg_trends_refresh())
+                _BACKGROUND_SCAN_TASKS.add(task)
+                task.add_done_callback(_BACKGROUND_SCAN_TASKS.discard)
+
+            # 2026-12-09 Fase 2, Opción A (Diego: "sin recalcular, modificar
+            # ni mostrar valoraciones no confirmadas") — separate, narrower
+            # mechanism, restricted to exactly 5 explicitly-authorized
+            # tickers (SELECTIVE_RECOVERY_TICKERS), never the rest of the
+            # insufficient_data universe. Checks `next_retry_at` BEFORE
+            # acquiring any lock or spending any resource, per Diego's
+            # explicit ordering — a ticker still inside its own backoff
+            # window gets neither this nor the financialTrends refresh
+            # above delayed or sped up; this is purely additive.
+            from app.services.company_valuation_service import SELECTIVE_RECOVERY_TICKERS
+            if ticker in SELECTIVE_RECOVERY_TICKERS:
+                _next_retry_raw = persisted.get("next_retry_at")
+                _retry_due = True
+                if _next_retry_raw:
+                    try:
+                        _retry_due = datetime.fromisoformat(_next_retry_raw.replace("Z", "+00:00")) <= datetime.now(timezone.utc)
+                    except Exception:
+                        _retry_due = True  # unparseable stamp — don't let a formatting issue freeze recovery forever
+                if _retry_due:
+                    _sel_lock_key = f"selective_recovery_snapshot_refresh:{ticker}"
+                    _sel_token = acquire_lock(_sel_lock_key, ttl=_SELECTIVE_RECOVERY_COOLDOWN_S)
+                    if _sel_token is not None:
+                        async def _bg_selective_recovery():
+                            from app.services.company_valuation_service import rebuild_diagnostic_snapshot_fields_only
+                            try:
+                                outcome = await rebuild_diagnostic_snapshot_fields_only(ticker, lang)
+                                logger.info("company_diagnostic(%s): selective recovery background refresh: %s", ticker, outcome)
+                            except Exception:
+                                logger.exception("company_diagnostic(%s): selective recovery background refresh failed", ticker)
+                            # Deliberately NOT released early — same cooldown-
+                            # via-TTL pattern as the financialTrends lock above.
+                        _sel_task = asyncio.create_task(_bg_selective_recovery())
+                        _BACKGROUND_SCAN_TASKS.add(_sel_task)
+                        _sel_task.add_done_callback(_BACKGROUND_SCAN_TASKS.discard)
+
+            return await _degraded_diagnostic(ticker, lang, persisted)
+
+        # Nothing to fall back on while a rebuild runs, so this case still
+        # blocks on it inline — unchanged from before this fix.
         fresh_diagnostic = await _rebuild_and_merge(_current_period)
         result = await _degraded_diagnostic(ticker, lang, persisted)
         if fresh_diagnostic:
@@ -4122,6 +4269,36 @@ async def _company_diagnostic_result(query: str, lang: str | None, user_id: str 
     return await _degraded_diagnostic(ticker, lang, fallback_persisted)
 
 
+async def _radar_access_gate(query: str, user_id: str | None) -> tuple[str | None, dict | None]:
+    """Nuvos Radar Freemium gate (Fase 2, Diego 2026-12-29) — resolves
+    `query` to a real ticker and checks access BEFORE either caller below
+    builds/returns any real diagnostic data. Returns (ticker, None) when
+    access is granted (caller proceeds normally), or (ticker, teaser)
+    when locked — the caller must return `teaser` as-is and skip
+    `_company_diagnostic_result` entirely, never computing it first.
+
+    Deliberately NOT inside `_company_diagnostic_result` itself: that
+    function is also called by `radar_export_service.py` for report
+    generation, which is not a live Freemium-gated user request and must
+    keep working unchanged.
+
+    When `query` doesn't resolve to a real ticker at all, returns
+    (None, None) so the caller's own existing 404 (`_company_diagnostic_
+    result`'s "No se pudo identificar esa empresa/ticker") fires exactly
+    as before — this gate only ever adds a NEW failure mode (locked), it
+    never changes the existing "ticker not found" one."""
+    ticker = await asyncio.to_thread(_resolve_quick_ticker, query)
+    if not ticker:
+        return None, None
+    from app.services.company_valuation_service import normalize_ticker_symbol
+    ticker = normalize_ticker_symbol(ticker)
+    from app.services.radar_access_service import check_radar_access, locked_teaser
+    access = await check_radar_access(ticker, user_id)
+    if access.unlocked:
+        return ticker, None
+    return ticker, locked_teaser(ticker, access)
+
+
 @router.get("/company-diagnostic")
 @limiter.limit("30/minute")
 async def company_diagnostic(request: Request, query: str, lang: str | None = None, user_id: str = Depends(get_current_user_id)):
@@ -4152,6 +4329,19 @@ async def company_diagnostic(request: Request, query: str, lang: str | None = No
     genuinely on-demand endpoint, never called from the weekly full-universe
     screener refresh (see company_diagnostic_service.py's own docstring for
     the cost reasoning)."""
+    # Nuvos Radar Freemium gate (Fase 2, Diego 2026-12-29) — runs BEFORE
+    # any profile fetch or diagnostic build. Uses its own fresh premium
+    # check (fetch_fresh_subscription_fields), independent of the
+    # possibly-cached `profile` fetched below for the pre-existing
+    # vi_search_count logic, and fails closed on any error — never
+    # grants access by default. This is additive: it does not alter
+    # `_vi_search_limit_already_exceeded`/the vi_search counter at all,
+    # it only short-circuits BEFORE that existing logic for a ticker this
+    # gate itself locks.
+    radar_ticker, radar_locked_response = await _radar_access_gate(query, user_id)
+    if radar_locked_response is not None:
+        return radar_locked_response
+
     from app.api.routes.chat import _is_premium
     profile = await _get_user_profile_safe(user_id)
     if profile is None:
@@ -4181,7 +4371,17 @@ async def company_diagnostic_public(request: Request, query: str, guest_id: str 
     """Guest (no account) equivalent of company_diagnostic — same real data,
     same cache, gated by the same read-only weekly-allowance check keyed by
     an anonymous client-generated guest_id (see _guest_vi_search_limit_
-    already_exceeded / quick_analysis_public for the identical pattern)."""
+    already_exceeded / quick_analysis_public for the identical pattern).
+
+    Nuvos Radar Freemium gate (Fase 2, Diego 2026-12-29): a guest has no
+    stable, device-independent identity, so they get NO weekly allowance
+    beyond the 3 permanently-exempt tickers (AAPL/AMZN/MSFT) — any other
+    ticker returns the locked teaser immediately, before this function's
+    own pre-existing guest_id-based counter is ever consulted."""
+    radar_ticker, radar_locked_response = await _radar_access_gate(query, None)
+    if radar_locked_response is not None:
+        return radar_locked_response
+
     locked = _guest_vi_search_limit_already_exceeded(guest_id)
     if lang not in ("es", "en"):
         lang = "es"

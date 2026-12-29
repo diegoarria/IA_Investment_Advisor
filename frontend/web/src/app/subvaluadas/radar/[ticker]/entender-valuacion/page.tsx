@@ -139,7 +139,7 @@ export default function RadarEntenderValuacionPage({ params }: { params: Promise
   };
 
   return (
-    <RadarPremiumGate ticker={ticker}>
+    <RadarPremiumGate ticker={ticker} locked={!!data?.locked} remaining={data?.remaining}>
       <div className="px-4 py-8">
         <div className="mb-4">
           <TabNav active="valuacion" ticker={ticker} basePath={BASE_PATH} lang={i18n.language} />

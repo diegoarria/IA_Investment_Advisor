@@ -1511,6 +1511,13 @@
         "overvalued": "{{pct}}% overvalued",
         "fair": "Fair value"
       }
+    },
+    "radarLock": {
+      "title": "Weekly limit reached",
+      "desc": "You've already unlocked your 3 free companies this week in Nuvos Radar. Go Premium to see the full analysis for any company, with no limits.",
+      "descGuest": "Create a free account or go Premium to see the full analysis for this company.",
+      "cta": "Unlock Premium",
+      "paywallReason": "Nuvos Radar — weekly company limit"
     }
   },
   "companyDiagnostic": {

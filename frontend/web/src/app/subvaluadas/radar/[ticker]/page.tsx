@@ -228,7 +228,7 @@ export default function RadarResumenPage({ params }: { params: Promise<{ ticker:
   // 8 success/fallback components below no longer render their own
   // (removed in this same pass; see ResumenPreview.tsx's own history).
   return (
-    <RadarPremiumGate ticker={ticker}>
+    <RadarPremiumGate ticker={ticker} locked={!!data?.locked} remaining={data?.remaining}>
       <div className="px-4 py-8">
         <div className="mb-4">
           <TabNav active="resumen" ticker={ticker} basePath={BASE_PATH} lang={i18n.language} />

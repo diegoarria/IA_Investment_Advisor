@@ -103,3 +103,28 @@ async def get_current_user(
     from app.core.request_context import current_user_id
     current_user_id.set(user["id"])
     return user
+
+
+async def get_optional_user_id(
+    authorization: str = Header(default=""),
+    access_token: str | None = Cookie(default=None),
+) -> str | None:
+    """Same resolution as get_current_user_id, but returns None instead of
+    raising 401 when the request carries NO credentials at all — for
+    endpoints that serve both authenticated and anonymous callers and need
+    to tell them apart (e.g. the Nuvos Radar Freemium gate, where a guest
+    gets a stricter allowance than an authenticated Free user).
+
+    "Guest" means no token/cookie was sent, never "a token was sent but
+    rejected" — a present-but-invalid/expired token still raises exactly
+    like get_current_user_id (401 definitive rejection, 503 transient
+    Supabase hiccup). Silently downgrading a bad token to "anonymous"
+    would let a user whose session just expired fall back to guest
+    limits instead of being told to re-authenticate."""
+    token = _extract_token(authorization, access_token)
+    if not token:
+        return None
+    user = await _resolve_user_token(token)
+    from app.core.request_context import current_user_id
+    current_user_id.set(user["id"])
+    return user["id"]
