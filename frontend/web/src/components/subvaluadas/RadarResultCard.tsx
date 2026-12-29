@@ -20,35 +20,37 @@ export function RadarResultCard({ entry, onClick }: { entry: RadarDirectoryEntry
   return (
     <button
       onClick={onClick}
-      className="w-full flex items-center gap-4 rounded-2xl border p-4 text-left hover:opacity-90 hover:-translate-y-0.5 transition-all"
+      className="w-full flex flex-col gap-3 rounded-2xl border p-4 text-left hover:opacity-90 hover:-translate-y-0.5 transition-all"
       style={{ borderColor: "var(--border)", background: "var(--card)" }}
     >
-      <div style={{ width: 44, height: 44 }} className="shrink-0"><StockAvatar ticker={entry.ticker} size="md" /></div>
-      <div className="flex-1 min-w-0">
-        <p className="text-base font-black tracking-tight" style={{ color: "var(--text)" }}>{entry.ticker}</p>
-        <p className="text-[13px] truncate" style={{ color: "var(--muted)" }}>{entry.name}</p>
-      </div>
-      <div className="flex items-center gap-5 shrink-0">
-        <div className="text-right">
-          <p className="text-[10px] font-bold uppercase tracking-wide mb-0.5" style={{ color: "var(--dim)" }}>{t("subvaluadas.chips.priceLabel")}</p>
-          <p className="text-lg font-black tabular-nums" style={{ color: "var(--text)" }}>
-            {entry.price !== null ? `$${entry.price.toFixed(2)}` : "—"}
-          </p>
-        </div>
-        <div className="text-right">
-          <p className="text-[10px] font-bold uppercase tracking-wide mb-0.5" style={{ color: "var(--dim)" }}>{t("subvaluadas.chips.scoreLabel")}</p>
-          <p className="text-lg font-black tabular-nums" style={{ color: entry.score_nuvos !== null ? GOLD : "var(--muted)" }}>
-            {entry.score_nuvos !== null ? entry.score_nuvos : "—"}
-          </p>
+      <div className="flex items-center gap-3">
+        <div style={{ width: 40, height: 40 }} className="shrink-0"><StockAvatar ticker={entry.ticker} size="md" /></div>
+        <div className="flex-1 min-w-0">
+          <p className="text-base font-black tracking-tight truncate" style={{ color: "var(--text)" }}>{entry.ticker}</p>
+          <p className="text-[12px] truncate" style={{ color: "var(--muted)" }}>{entry.name}</p>
         </div>
         {entry.valuation_verdict === "undervalued" && entry.mos_pct !== null && (
           <span
-            className="text-[13px] font-black px-2.5 py-1.5 rounded-xl tabular-nums shrink-0"
+            className="text-[12px] font-black px-2 py-1 rounded-lg tabular-nums shrink-0"
             style={{ background: "rgba(45,212,191,0.12)", color: TEAL }}
           >
             +{entry.mos_pct.toFixed(0)}%
           </span>
         )}
+      </div>
+      <div className="flex items-center justify-between gap-3 pt-3" style={{ borderTop: "1px solid var(--border)" }}>
+        <div>
+          <p className="text-[10px] font-bold uppercase tracking-wide mb-0.5" style={{ color: "var(--dim)" }}>{t("subvaluadas.chips.priceLabel")}</p>
+          <p className="text-base font-black tabular-nums" style={{ color: "var(--text)" }}>
+            {entry.price !== null ? `$${entry.price.toFixed(2)}` : "—"}
+          </p>
+        </div>
+        <div className="text-right">
+          <p className="text-[10px] font-bold uppercase tracking-wide mb-0.5" style={{ color: "var(--dim)" }}>{t("subvaluadas.chips.scoreLabel")}</p>
+          <p className="text-base font-black tabular-nums" style={{ color: entry.score_nuvos !== null ? GOLD : "var(--muted)" }}>
+            {entry.score_nuvos !== null ? entry.score_nuvos : "—"}
+          </p>
+        </div>
       </div>
     </button>
   );
