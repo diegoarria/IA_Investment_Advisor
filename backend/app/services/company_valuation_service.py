@@ -491,6 +491,18 @@ def compute_full_diagnostic_valuation(ticker: str, compute_peer_dependent_data: 
 # independently-compared concern.
 _DIAGNOSTIC_SHAPE_VERSION_FOR_BACKFILL = 3
 
+# Hotfix 2026-12-29: screener.py's _degraded_diagnostic (added in
+# f795efa9, "Freemium gate — Fases 1-3") imports this constant, but the
+# constant itself was never committed here — it only ever existed in an
+# unrelated, still-uncommitted local WIP branch. Production has been
+# raising ImportError on every degraded-diagnostic fallback since that
+# commit deployed. Restoring just the allow-list screener.py needs;
+# the fuller "selective recovery" mechanism that originally defined it
+# stays out of this commit — minimal fix only.
+SELECTIVE_RECOVERY_SAFE_FIELDS = (
+    "financialTrends", "revenueBreakdown", "financialHealth", "roicAdjustedForBuybacks",
+)
+
 
 def scenarios_from_fetched_data(ticker: str, data: dict, scenarios_override: dict | None = None) -> dict:
     """Same result shape as compute_numeric_valuation, but takes a `data`
