@@ -205,24 +205,36 @@ function SubvaluadasPageInner() {
 
   const [query, setQuery] = useState("");
   const [ticker, setTicker] = useState(() => (searchParams.get("ticker") || DEFAULT_TICKER).toUpperCase());
+  // Free users get 2 searches/week (enforced server-side) — don't burn that on
+  // the default AAPL auto-load; only fetch once they've actually searched,
+  // or if the URL itself names a ticker (a shared link is an explicit ask).
+  const [searchTriggered, setSearchTriggered] = useState(() => !!searchParams.get("ticker"));
 
   // See the comment above `paywallOpen` — qualifies iff this ticker has
   // published, complete editorial content (no tier gate — open to everyone).
   // A non-qualifying ticker simply never redirects, falling through to the
   // rest of this screen exactly as before.
+  //
+  // Bug fixed 2026-12-29 (Diego: "siempre abre una empresa, desde el
+  // principio, siempre abre apple"): `ticker` silently defaults to AAPL on
+  // every bare visit to /subvaluadas (no URL param, nothing searched yet —
+  // see DEFAULT_TICKER above), and AAPL has published editorial content, so
+  // this redirect used to fire unconditionally on first load, bouncing
+  // every visitor straight to /subvaluadas/radar/AAPL before they ever saw
+  // this screen's own search bar or the sector/quality chips below it.
+  // Gating on `searchTriggered` (already the exact "a URL ticker param was
+  // given, or the user explicitly searched/picked one" signal used
+  // elsewhere on this page) means the redirect only fires for a REAL
+  // ticker the visitor asked for, never for the silent AAPL fallback.
   const { qualifies: qualifiesForRadarJourney, checked: radarJourneyChecked, indeterminate: radarJourneyIndeterminate } = useRadarJourneyQualifies(ticker);
   useEffect(() => {
-    if (qualifiesForRadarJourney) router.replace(`/subvaluadas/radar/${encodeURIComponent(ticker)}`);
-  }, [qualifiesForRadarJourney, ticker, router]);
+    if (searchTriggered && qualifiesForRadarJourney) router.replace(`/subvaluadas/radar/${encodeURIComponent(ticker)}`);
+  }, [searchTriggered, qualifiesForRadarJourney, ticker, router]);
   const [data, setData] = useState<QuickAnalysisResult | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [limitHit, setLimitHit] = useState(false);
   const [watchlisted, setWatchlisted] = useState(false);
-  // Free users get 2 searches/week (enforced server-side) — don't burn that on
-  // the default AAPL auto-load; only fetch once they've actually searched,
-  // or if the URL itself names a ticker (a shared link is an explicit ask).
-  const [searchTriggered, setSearchTriggered] = useState(() => !!searchParams.get("ticker"));
 
   // Nuvos Radar chips combinables (Fase 4): one sector chip (single-select,
   // toggle off by clicking again) + 0-2 criterion chips (independently
@@ -333,7 +345,10 @@ function SubvaluadasPageInner() {
     // guard is defense at the source, not the only thing standing between
     // that race and a stuck screen — but it closes the common, avoidable
     // case: we already know we're leaving, so just don't fire the call.
-    if (qualifiesForRadarJourney) return () => { cancelled = true; };
+    // `searchTriggered` gate (2026-12-29 fix): the silent AAPL default no
+    // longer redirects, so it must actually fetch its own preview data
+    // instead of bailing here and leaving `loading` stuck true forever.
+    if (searchTriggered && qualifiesForRadarJourney) return () => { cancelled = true; };
 
     // This screen must always open with a real result, not a spinner stuck
     // on a transient network hiccup or a slow provider timeout — retry a
@@ -615,7 +630,12 @@ function SubvaluadasPageInner() {
   // background; it's simply never painted) until we know either way: if
   // still checking, or if this ticker DOES qualify (redirecting above),
   // show nothing but a neutral spinner — never the old screen's content.
-  if (!radarJourneyChecked || qualifiesForRadarJourney) {
+  //
+  // Gated on `searchTriggered` for the same reason as the redirect effect
+  // above (2026-12-29 fix): the silent AAPL default never redirects now,
+  // so it must never sit on this blocking spinner either — only a REAL,
+  // user-requested ticker (about to redirect) should ever wait here.
+  if (searchTriggered && (!radarJourneyChecked || qualifiesForRadarJourney)) {
     return (
       <div className="flex h-screen items-center justify-center" style={{ background: "var(--bg)" }}>
         <Loader2 className="w-8 h-8 animate-spin" style={{ color: "var(--accent-l)" }} />
@@ -628,8 +648,10 @@ function SubvaluadasPageInner() {
   // ticker is one of the published ones that should always get the new
   // journey. useRadarJourneyQualifies keeps retrying in the background
   // every 8s; this honest, retryable state is shown only while that's
-  // still unresolved, never silently resolved to the old UI.
-  if (radarJourneyIndeterminate) {
+  // still unresolved, never silently resolved to the old UI. Same
+  // `searchTriggered` gate as above — the silent AAPL default was never
+  // meant to wait on this check at all.
+  if (searchTriggered && radarJourneyIndeterminate) {
     return (
       <div className="flex h-screen items-center justify-center px-6" style={{ background: "var(--bg)" }}>
         <div className="flex flex-col items-center gap-3 text-center max-w-sm">
