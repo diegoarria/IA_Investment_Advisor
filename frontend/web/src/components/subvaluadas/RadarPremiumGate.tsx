@@ -18,6 +18,7 @@ import { useRouter } from "next/navigation";
 import { Loader2, Search } from "lucide-react";
 import AppSidebar from "@/components/AppSidebar";
 import MarketTickerBar from "@/components/MarketTickerBar";
+import StockAvatar from "@/components/StockAvatar";
 import { market } from "@/lib/api";
 import { resolveCompanyQuery } from "@/lib/resolveCompanyQuery";
 
@@ -165,6 +166,7 @@ function RadarTickerSearchBar() {
                   className="w-full flex items-center gap-2.5 px-3 py-2 text-left hover:bg-white/5 transition-colors"
                   style={{ borderTop: i ? "1px solid var(--border)" : "none" }}
                 >
+                  <StockAvatar ticker={sug.ticker} px={28} />
                   <div className="flex-1 min-w-0">
                     <p className="text-[13px] font-black truncate" style={{ color: "var(--text)" }}>{sug.ticker}</p>
                     <p className="text-[11px] truncate" style={{ color: "var(--muted)" }}>{sug.name}</p>
