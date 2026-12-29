@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { filterRadarDirectoryByChips } from "./page";
+import { filterRadarDirectoryByChips } from "./radarDirectoryChips";
 
 function entry(overrides: Partial<Parameters<typeof filterRadarDirectoryByChips>[0][number]> = {}) {
   return {
