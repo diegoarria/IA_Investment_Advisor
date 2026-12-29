@@ -8,7 +8,7 @@ import Image from "next/image";
 import {
   BrainCircuit, Wallet, User, GraduationCap,
   MessageSquare, ChevronLeft, ChevronRight, Plus, X, GripVertical, ArrowRight, Lock, LogOut, Home, ShoppingBag, Menu, Radar,
-  Sparkles, Gauge, Target, Layers, Archive,
+  Sparkles, Gauge, Target, Layers,
 } from "lucide-react";
 
 const COACHING_URL = "https://calendly.com/diego-arria19/sesion-1-1-con-diego-nuvos-ai"; // ← actualiza con tu link real
@@ -555,20 +555,6 @@ export default function AppSidebar({ open, onClose, onOpen, hideMobileTrigger }:
             >
               <Layers className="w-3.5 h-3.5 shrink-0" />
               <span>Explorar ETFs</span>
-            </button>
-
-            {/* Nuvos Vault — Fase D.2, moved below Explorar ETFs per Diego's
-                request. /vault/guardados and /vault/timeline (and every
-                other Vault subroute) are reached FROM Overview's own
-                section links, not duplicated as sidebar children, so
-                `startsWith` (not exact-match) is what keeps this item
-                highlighted while on any of them. */}
-            <button
-              onClick={() => navigate("/vault")}
-              className={`nav-item ${pathname.startsWith("/vault") ? "active" : ""} transition-opacity`}
-            >
-              <Archive className="w-3.5 h-3.5 shrink-0" />
-              <span>{t("common.nav.vault")}</span>
             </button>
           </nav>
 
