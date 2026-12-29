@@ -174,7 +174,7 @@ export default function RadarEntenderIndustriaPage({ params }: { params: Promise
   };
 
   return (
-    <RadarPremiumGate ticker={ticker} locked={!!data?.locked} remaining={data?.remaining}>
+    <RadarPremiumGate ticker={ticker} locked={!!data?.locked} remaining={data?.remaining} active="industria" lang={i18n.language}>
       <div className="px-4 py-8">
         <div className="mb-4">
           <TabNav active="industria" ticker={ticker} basePath={BASE_PATH} lang={i18n.language} />

@@ -24,6 +24,7 @@ import PaywallModal from "@/components/PaywallModal";
 import { market } from "@/lib/api";
 import { resolveCompanyQuery } from "@/lib/resolveCompanyQuery";
 import { isGuestUser } from "@/lib/store";
+import { TabNav } from "@/components/subvaluadas/ResumenPreview";
 
 const GOLD = "#D4A24C";
 
@@ -224,7 +225,9 @@ function RadarLockedSkeleton() {
 // every other locked-feature interrupt in the app does (subvaluadas/
 // page.tsx, chat, portfolio, watchlist...) — not PricingModal, which is
 // the heavier /productos comparison page.
-function RadarLockedOverlay({ ticker }: { ticker: string }) {
+function RadarLockedOverlay({
+  ticker, active, basePath, lang,
+}: { ticker: string; active?: Parameters<typeof TabNav>[0]["active"]; basePath?: string; lang?: string }) {
   const { t } = useTranslation();
   const [paywallOpen, setPaywallOpen] = useState(false);
 
@@ -242,6 +245,16 @@ function RadarLockedOverlay({ ticker }: { ticker: string }) {
 
   return (
     <div className="relative">
+      {/* Diego, 2026-12-29 (critical regression report): locking content
+          must never remove the 7-section navigation chrome or change
+          where a ticker lands — this renders the exact same TabNav every
+          unlocked page shows, so a locked user can still see/open every
+          phase (each independently re-checks access on its own fetch). */}
+      {active && (
+        <div className="px-4 pt-4">
+          <TabNav active={active} ticker={ticker} basePath={basePath} lang={lang} />
+        </div>
+      )}
       <RadarLockedSkeleton />
       <div className="absolute inset-0 flex items-start justify-center pt-16 px-4">
         <div
@@ -290,8 +303,15 @@ function RadarLockedOverlay({ ticker }: { ticker: string }) {
 // pass `locked={true}` gets the blurred skeleton + paywall overlay
 // instead of `children`.
 export function RadarPremiumGate({
-  ticker: _ticker, children, locked, remaining: _remaining,
-}: { ticker: string; children: React.ReactNode; locked?: boolean; remaining?: number }) {
+  ticker: _ticker, children, locked, remaining: _remaining, active, lang,
+}: {
+  ticker: string;
+  children: React.ReactNode;
+  locked?: boolean;
+  remaining?: number;
+  active?: Parameters<typeof TabNav>[0]["active"];
+  lang?: string;
+}) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
@@ -301,7 +321,7 @@ export function RadarPremiumGate({
         <MarketTickerBar />
         <div className="flex-1 overflow-y-auto">
           <div className="px-4 pt-4"><RadarTickerSearchBar /></div>
-          {locked ? <RadarLockedOverlay ticker={_ticker} /> : children}
+          {locked ? <RadarLockedOverlay ticker={_ticker} active={active} basePath="/subvaluadas/radar" lang={lang} /> : children}
         </div>
       </div>
     </div>

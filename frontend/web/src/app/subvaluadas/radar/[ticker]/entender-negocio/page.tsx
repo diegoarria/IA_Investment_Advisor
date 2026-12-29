@@ -186,7 +186,7 @@ export default function RadarEntenderNegocioPage({ params }: { params: Promise<{
   const hasFallbackContent = hasEditorialContent(editorial);
 
   return (
-    <RadarPremiumGate ticker={ticker} locked={!!data?.locked} remaining={data?.remaining}>
+    <RadarPremiumGate ticker={ticker} locked={!!data?.locked} remaining={data?.remaining} active="negocio" lang={i18n.language}>
       <div className="px-4 py-8">
         <div className="mb-4">
           <TabNav active="negocio" ticker={ticker} basePath={BASE_PATH} lang={i18n.language} />
