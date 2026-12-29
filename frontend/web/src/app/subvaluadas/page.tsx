@@ -880,7 +880,7 @@ function SubvaluadasPageInner() {
                 <p className="text-sm text-center py-6 mb-4" style={{ color: "var(--muted)" }}>{t("subvaluadas.chips.sectorPrompt")}</p>
               )}
 
-              {!activeSectorChip && (loading ? (
+              {!activeSectorChip && searchTriggered && (loading ? (
                 <div className="flex items-center justify-center py-24"><Loader2 className="w-8 h-8 animate-spin" style={{ color: GOLD }} /></div>
               ) : limitHit ? (
                 <div className="max-w-xl mx-auto rounded-2xl border p-8 text-center" style={{ borderColor: "var(--border)", background: "var(--card)" }}>
