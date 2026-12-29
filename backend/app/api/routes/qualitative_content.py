@@ -5,13 +5,17 @@ write path exists anywhere: creating a draft, marking it reviewed, and
 publishing it all require an authenticated session whose email is on
 the admin allowlist. Knowing these routes exist is not authorization —
 every one of them re-checks the allowlist itself."""
+import asyncio
+import base64
 import logging
+from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
 from app.api.deps import get_current_user
 from app.core.config import settings
+from app.core.database import get_supabase, run_query
 from app.services import qualitative_content_service as qcs
 
 logger = logging.getLogger(__name__)
@@ -83,6 +87,13 @@ class DraftRequest(BaseModel):
 class VersionActionRequest(BaseModel):
     ticker: str
     version: int
+
+
+class CeoPhotoUpload(BaseModel):
+    ticker: str
+    image_base64: str
+    source_url: str | None = None  # where the admin found/sourced the photo, for attribution
+    notes: str | None = None
 
 
 @router.get("/{ticker}", response_model=QualitativeContentResponse | None)
@@ -160,3 +171,133 @@ async def publish(payload: VersionActionRequest, user: dict = Depends(get_curren
     except qcs.QualitativeContentError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
     return {"ticker": row["ticker"], "version": row["version"], "review_status": row["review_status"]}
+
+
+# ─── Fotos de CEO (subida manual, verificada por un humano) ──────────────────
+# Diego, 2026-12-29: en vez de un pipeline automatizado de scraping (riesgo de
+# licencias dudosas, fotos de la persona equivocada, fotos grupales/de evento),
+# el propio admin busca y sube la foto. Esta ruta es la única escritura: el
+# admin ya verificó la foto con sus propios ojos antes de subirla, así que
+# draft -> reviewed -> published ocurre en una sola llamada (él mismo cumple
+# los 3 roles humanos que ese flujo exige).
+_CEO_PHOTO_MAX_SIDE = 480  # px — mostrada a 44px (w-11/h-11) en el frontend; de sobra para pantallas retina
+
+
+def _resize_ceo_photo(image_bytes: bytes) -> bytes:
+    from PIL import Image
+    import io
+
+    img = Image.open(io.BytesIO(image_bytes))
+    img = img.convert("RGB")
+    if max(img.size) > _CEO_PHOTO_MAX_SIDE:
+        img.thumbnail((_CEO_PHOTO_MAX_SIDE, _CEO_PHOTO_MAX_SIDE), Image.LANCZOS)
+    out = io.BytesIO()
+    img.save(out, format="JPEG", quality=85, optimize=True)
+    return out.getvalue()
+
+
+@router.get("/ceo-photos/missing")
+async def list_missing_ceo_photos(user: dict = Depends(get_current_user)):
+    """Admin-only: every published+current ticker with a confirmed CEO name
+    but no photo yet — exactly the ones this tool is for. Tickers with an
+    existing photo are deliberately excluded here (not just in the upload
+    guard below) so the admin UI never even offers them as a target."""
+    _require_admin(user)
+    db = get_supabase()
+    result = await run_query(
+        db.table("company_qualitative_content")
+        .select("ticker,leadership")
+        .eq("review_status", "published")
+        .eq("is_current", True)
+    )
+    from app.api.routes.screener import UNIVERSE
+    name_by_ticker = {row["ticker"]: row["name"] for row in UNIVERSE}
+
+    missing = []
+    for row in result.data or []:
+        ticker = row.get("ticker")
+        leadership = row.get("leadership") or {}
+        ceo = leadership.get("ceo") if isinstance(leadership, dict) else None
+        if not isinstance(ceo, dict) or not (ceo.get("name") or "").strip():
+            continue
+        if (ceo.get("photo_url") or "").strip():
+            continue
+        missing.append({
+            "ticker": ticker,
+            "company_name": name_by_ticker.get(ticker, ticker),
+            "ceo_name": ceo.get("name"),
+        })
+    missing.sort(key=lambda r: r["ticker"])
+    return {"count": len(missing), "results": missing}
+
+
+@router.post("/ceo-photos")
+async def upload_ceo_photo(payload: CeoPhotoUpload, user: dict = Depends(get_current_user)):
+    """The single write this tool performs. Hard guard against ever
+    overwriting an existing photo — independent of the UI only listing
+    tickers without one, since this endpoint can be called directly."""
+    admin_email = _require_admin(user)
+
+    content = await qcs.get_published_qualitative_content(payload.ticker)
+    if content is None:
+        raise HTTPException(status_code=404, detail="No hay contenido editorial publicado para este ticker")
+
+    leadership = content.get("leadership") or {}
+    ceo = leadership.get("ceo") if isinstance(leadership, dict) else None
+    if not isinstance(ceo, dict) or not (ceo.get("name") or "").strip():
+        raise HTTPException(status_code=400, detail="Este ticker no tiene un CEO confirmado en leadership.ceo.name")
+    if (ceo.get("photo_url") or "").strip():
+        raise HTTPException(status_code=409, detail="Este ticker ya tiene una foto — esta herramienta nunca sobrescribe una foto existente")
+
+    try:
+        image_bytes = base64.b64decode(payload.image_base64)
+    except Exception:
+        raise HTTPException(status_code=400, detail="Imagen base64 inválida")
+    try:
+        image_bytes = await asyncio.to_thread(_resize_ceo_photo, image_bytes)
+    except Exception:
+        raise HTTPException(status_code=400, detail="No se pudo procesar la imagen")
+
+    ticker = content["ticker"]
+    db = get_supabase()
+    path = f"{ticker}.jpg"
+    try:
+        await asyncio.to_thread(
+            lambda: db.storage.from_("ceo-photos").upload(
+                path=path, file=image_bytes,
+                file_options={"content-type": "image/jpeg", "upsert": "true"},
+            )
+        )
+    except Exception:
+        try:
+            await asyncio.to_thread(
+                lambda: db.storage.from_("ceo-photos").update(path=path, file=image_bytes, file_options={"content-type": "image/jpeg"})
+            )
+        except Exception:
+            raise HTTPException(status_code=500, detail="No se pudo subir la imagen a Storage")
+
+    photo_url = await asyncio.to_thread(lambda: db.storage.from_("ceo-photos").get_public_url(path))
+
+    new_ceo = {**ceo, "photo_url": photo_url, "photo_verified_at": datetime.now(timezone.utc).date().isoformat(),
+               "photo_pipeline_version": "manual_admin_v1", "photo_author": admin_email}
+    if payload.source_url:
+        new_ceo["photo_source_url"] = payload.source_url
+    if payload.notes:
+        new_ceo["photo_notes"] = payload.notes
+    new_leadership = {**leadership, "ceo": new_ceo}
+
+    try:
+        draft = await qcs.create_draft(
+            ticker, content.get("business_model_summary") or "", content.get("moat") or [], content.get("risks") or [],
+            admin_email, new_leadership, content.get("industry"),
+            content.get("business_model_summary_en"), content.get("sells_summary"), content.get("sells_summary_en"),
+            content.get("customers_summary"), content.get("customers_summary_en"),
+            content.get("moat_summary"), content.get("moat_summary_en"),
+        )
+        version = draft["version"]
+        await qcs.mark_reviewed(ticker, version, admin_email)
+        await qcs.publish_version(ticker, version, admin_email)
+    except qcs.QualitativeContentError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+    return {"ticker": ticker, "version": version, "photo_url": photo_url}

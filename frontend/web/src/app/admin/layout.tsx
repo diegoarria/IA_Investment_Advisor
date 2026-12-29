@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { LayoutDashboard, Users, Bell, Wrench, ShieldCheck, HeartPulse } from "lucide-react";
+import { LayoutDashboard, Users, Bell, Wrench, ShieldCheck, HeartPulse, UserSquare2 } from "lucide-react";
 import { useAuthStore } from "@/lib/store";
 
 const ADMIN_UID = "86961402-9072-4670-9f73-b2aa91930b04";
@@ -12,6 +12,7 @@ const NAV = [
   { href: "/admin/notifications", label: "Notificaciones", icon: Bell },
   { href: "/admin/health", label: "Salud", icon: HeartPulse },
   { href: "/admin/diagnostics", label: "Diagnósticos", icon: Wrench },
+  { href: "/admin/ceo-photos", label: "Fotos CEO", icon: UserSquare2 },
 ];
 
 // Diego, 2026-10-26: these 4 pages used to have zero navigation between

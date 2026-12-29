@@ -916,6 +916,12 @@ export const qualitativeContentApi = {
   // reviewed/published) — lets /admin/qualitative-review show the real
   // content before approving it. Never cached, never published+current-only.
   adminLatest: (ticker: string) => api.get(`/api/qualitative-content/${encodeURIComponent(ticker)}/admin-latest`),
+  // Admin-only CEO photo tool (2026-12-29): manual upload, never automated
+  // scraping — the admin verifies the photo themself before it ever
+  // reaches Supabase, so draft->reviewed->published happens in one call.
+  missingCeoPhotos: () => api.get("/api/qualitative-content/ceo-photos/missing"),
+  uploadCeoPhoto: (ticker: string, imageBase64: string, sourceUrl?: string, notes?: string) =>
+    api.post("/api/qualitative-content/ceo-photos", { ticker, image_base64: imageBase64, source_url: sourceUrl, notes }),
 };
 
 // Nuvos Radar 2.0, Fase 7 "Mi tesis" — private, authenticated persistence
