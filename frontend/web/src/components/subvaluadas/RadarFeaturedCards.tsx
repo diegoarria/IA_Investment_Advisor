@@ -13,7 +13,6 @@ import { TrendingDown, Award } from "lucide-react";
 import { isHighQuality, isUndervalued, type RadarDirectoryEntry } from "@/app/subvaluadas/radarDirectoryChips";
 
 const BRAND_GREEN = "var(--brand-green)";
-const GOLD = "#D4A24C";
 
 export function RadarFeaturedCards({
   entries, onActivate,
@@ -44,8 +43,8 @@ export function RadarFeaturedCards({
         className="text-left rounded-2xl border p-5 transition-all hover:-translate-y-0.5"
         style={{ borderColor: "var(--border)", background: "var(--card)" }}
       >
-        <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-3" style={{ background: "rgba(212,162,76,0.14)" }}>
-          <Award className="w-5 h-5" style={{ color: GOLD }} />
+        <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-3" style={{ background: "rgba(22,163,74,0.14)" }}>
+          <Award className="w-5 h-5" style={{ color: BRAND_GREEN }} />
         </div>
         <p className="text-lg font-black mb-1" style={{ color: "var(--text)" }}>{t("subvaluadas.featured.highQualityTitle")}</p>
         <p className="text-[13px] leading-snug mb-3" style={{ color: "var(--muted)" }}>{t("subvaluadas.featured.highQualityDesc")}</p>
