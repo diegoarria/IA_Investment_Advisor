@@ -365,6 +365,11 @@ export const market = {
   alertContext: (ticker: string, change_pct: number) =>
     api.post("/api/market/screener/alert-context", { ticker, change_pct }),
   searchTickers: (q: string) => getWithRetry("/api/market/search", { params: { q } }),
+  // Nuvos Radar — chips combinables (Fase 4, 2026-12-28): one cheap,
+  // cache-first snapshot of every published Radar ticker's sector/price/
+  // Fair Value verdict/Score Nuvos, used to filter the sector+quality+
+  // valuation chips client-side without a network call per click.
+  radarDirectory: () => getWithRetry("/api/market/radar-directory"),
   getQuoteDetails: (symbols: string[]) =>
     api.get("/api/market/quote-details", { params: { symbols: symbols.join(",") } }),
   getStockDetail: (symbol: string, includeScore = false) =>

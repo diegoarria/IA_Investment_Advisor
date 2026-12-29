@@ -1051,6 +1051,19 @@
       "buildingTitle": "We're analyzing this sector for the first time",
       "buildingNote": "This can take up to 2 minutes — next time you open it, it'll load instantly."
     },
+    "chips": {
+      "criterionUndervalued": "Undervalued",
+      "criterionHighQuality": "High quality",
+      "sectorPrompt": "Pick a sector to start discovering opportunities.",
+      "activeFilters": "Active filters:",
+      "clearFilters": "Clear filters",
+      "empty": "No {{sector}} company matches this filter right now.",
+      "loadError": "Couldn't load the Nuvos Radar directory. Try again.",
+      "priceLabel": "Price",
+      "fairValueLabel": "Fair value",
+      "scoreLabel": "Score Nuvos",
+      "noScoreYet": "No diagnosis yet"
+    },
     "dcf": {
       "level2Toggle": "See how Nuvos built this valuation",
       "level3Toggle": "See the full model",

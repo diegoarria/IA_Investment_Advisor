@@ -1051,6 +1051,19 @@
       "buildingTitle": "Estamos analizando este sector por primera vez",
       "buildingNote": "Puede tardar hasta 2 minutos — la próxima vez que lo abras cargará al instante."
     },
+    "chips": {
+      "criterionUndervalued": "Infravaloradas",
+      "criterionHighQuality": "Alta calidad",
+      "sectorPrompt": "Elige un sector para empezar a descubrir oportunidades.",
+      "activeFilters": "Filtros activos:",
+      "clearFilters": "Limpiar filtros",
+      "empty": "Ninguna empresa de {{sector}} cumple este filtro ahora.",
+      "loadError": "No se pudo cargar el directorio de Nuvos Radar. Intenta de nuevo.",
+      "priceLabel": "Precio",
+      "fairValueLabel": "Valor razonable",
+      "scoreLabel": "Score Nuvos",
+      "noScoreYet": "Sin diagnóstico todavía"
+    },
     "dcf": {
       "level2Toggle": "Ver cómo Nuvos hizo esta valoración",
       "level3Toggle": "Ver modelo completo",

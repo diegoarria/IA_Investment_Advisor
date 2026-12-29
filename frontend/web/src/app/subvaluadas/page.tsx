@@ -144,75 +144,64 @@ const TEAL = _SCENARIO_COLOR.bull;
 const CORAL = _SCENARIO_COLOR.bear;
 const DEFAULT_TICKER = "AAPL";
 
-// The 11 real GICS sectors screener.py's UNIVERSE/undervalued_screener_service
-// tag every company with (there's a 12th bucket, "ETF", which isn't a sector
-// and is deliberately excluded here — Diego asked for "los 11 sectores de la
-// bolsa"). `value` must match that backend string exactly (English) since
-// it's sent straight through as the `sector` query param; `labelKey` is the
-// Spanish/English display name.
-const SECTORS: { value: string; labelKey: string }[] = [
+// Nuvos Radar chips combinables (Fase 4, 2026-12-28) — replaces the old
+// single-sector-browse block (/sector-roster + /undervalued, Premium-only,
+// up to 2min cold-scan) with instant, free, client-side-filterable chips
+// over the lightweight /api/market/radar-directory snapshot. v1 ships
+// exactly these 6 sectors (Diego's explicit Fase 4 scope) — `value` must
+// match screener.py's UNIVERSE sector string exactly, since that's what
+// radar-directory's `sector` field carries straight through.
+const RADAR_CHIP_SECTORS: { value: string; labelKey: string }[] = [
+  { value: "Energy", labelKey: "energy" },
   { value: "Technology", labelKey: "technology" },
   { value: "Healthcare", labelKey: "healthcare" },
-  { value: "Financials", labelKey: "financials" },
-  { value: "Consumer Discretionary", labelKey: "consumerDiscretionary" },
-  { value: "Consumer Staples", labelKey: "consumerStaples" },
-  { value: "Communication Services", labelKey: "communicationServices" },
-  { value: "Industrials", labelKey: "industrials" },
-  { value: "Energy", labelKey: "energy" },
   { value: "Utilities", labelKey: "utilities" },
-  { value: "Real Estate", labelKey: "realEstate" },
+  { value: "Industrials", labelKey: "industrials" },
   { value: "Materials", labelKey: "materials" },
 ];
 
-// Same shape /screener already renders for these results — a lightweight
-// "taste" of each company (ticker, price, margin of safety, one headline
-// score), never the full diagnostic, which only opens once a specific
-// ticker is searched (Diego, 2026-08-21: "solo como la probadita antes de
-// entrar a ver todo sobre 1 empresa a detalle").
-// Shape returned by /sector-roster (the full sector directory this list
-// now renders) — margin_of_safety_pct/thesis_scores are the older
-// /undervalued-only fields, kept optional here since that endpoint is no
-// longer what populates this list (see the sector-browse effect below).
-interface SectorPreviewResult {
+// Two independently-toggleable quality/valuation criteria (Diego's Fase 4
+// v1 scope — dividends explicitly excluded until that data is complete).
+// Both selected = union (show a ticker matching EITHER); none selected =
+// show every published ticker in the chosen sector, criterion-unfiltered.
+type RadarChipCriterion = "undervalued" | "highQuality";
+
+// Mirrors radar_directory_service.py's own payload shape 1:1 — see that
+// module's docstring for exactly what each null means and why.
+interface RadarDirectoryEntry {
   ticker: string;
-  company_name: string | null;
+  name: string;
   sector: string | null;
   price: number | null;
   intrinsic_value_base: number | null;
-  market_cap: number | null;
-  margin_of_safety_pct?: number | null;
-  thesis_scores?: Record<string, number> | null;
+  valuation_verdict: "undervalued" | "overvalued" | "fair" | null;
+  mos_pct: number | null;
+  score_nuvos: number | null;
+}
+interface RadarDirectoryPayload {
+  results: RadarDirectoryEntry[];
 }
 
-// Diego, 2026-09-07: 3 sort chips within a sector's list — "Más
-// infravalorada" (computed client-side from price/intrinsic_value_base,
-// since the roster doesn't carry a server-side MOS at all), Market Cap,
-// and Price. null = the roster's own default order (alphabetical by
-// ticker, straight from the backend).
-type SectorSortMode = "undervalued" | "marketCap" | "price" | null;
+const RADAR_QUALITY_SCORE_THRESHOLD = 80; // mirrors radar_directory_service.py's QUALITY_SCORE_THRESHOLD
 
-function sortSectorResults(results: SectorPreviewResult[], mode: SectorSortMode): SectorPreviewResult[] {
-  if (!mode) return results;
-  const withKey = results.map((r) => {
-    let key: number | null = null;
-    if (mode === "undervalued") {
-      key = r.price && r.intrinsic_value_base != null ? (r.intrinsic_value_base - r.price) / r.price : null;
-    } else if (mode === "marketCap") {
-      key = r.market_cap;
-    } else if (mode === "price") {
-      key = r.price;
-    }
-    return { r, key };
+// Pure, exported so it's unit-testable without rendering the whole page
+// (see radarDirectoryChips.test.ts). No sector selected = nothing shown
+// (same "pick a sector first" shape the old browse block used); no
+// criteria selected = every entry in that sector, unfiltered by quality/
+// valuation; both criteria selected = union, not intersection.
+export function filterRadarDirectoryByChips(
+  entries: RadarDirectoryEntry[],
+  activeSector: string | null,
+  activeCriteria: Set<RadarChipCriterion>,
+): RadarDirectoryEntry[] {
+  if (!activeSector) return [];
+  const inSector = entries.filter((r) => r.sector === activeSector);
+  if (activeCriteria.size === 0) return inSector;
+  return inSector.filter((r) => {
+    if (activeCriteria.has("undervalued") && r.valuation_verdict === "undervalued") return true;
+    if (activeCriteria.has("highQuality") && r.score_nuvos !== null && r.score_nuvos >= RADAR_QUALITY_SCORE_THRESHOLD) return true;
+    return false;
   });
-  // Entries missing the sorted-by field sink to the bottom instead of
-  // being dropped — still real companies, just nothing to rank them by.
-  withKey.sort((a, b) => {
-    if (a.key === null && b.key === null) return 0;
-    if (a.key === null) return 1;
-    if (b.key === null) return -1;
-    return b.key - a.key;
-  });
-  return withKey.map((w) => w.r);
 }
 
 export default function SubvaluadasPage() {
@@ -277,89 +266,62 @@ function SubvaluadasPageInner() {
   // or if the URL itself names a ticker (a shared link is an explicit ask).
   const [searchTriggered, setSearchTriggered] = useState(() => !!searchParams.get("ticker"));
 
-  // Sector browse: pick one of the 11 sectors, see a grid of preview cards
-  // (not the full diagnostic) for real DCF-backed candidates in it, then
-  // tap one to open its full detail — same as searching that ticker
-  // directly. null selectedSector means "not browsing," showing the normal
-  // single-ticker search result below instead.
-  const [selectedSector, setSelectedSector] = useState<string | null>(null);
-  const [sectorResults, setSectorResults] = useState<SectorPreviewResult[]>([]);
-  const [sectorLoading, setSectorLoading] = useState(false);
-  const [sectorError, setSectorError] = useState(false);
-  // Free/guest: the backend never leaks tickers/content, just a real count
-  // of how many candidates exist — same 100%-Premium pattern the rest of
-  // this screen already uses (subvaluadas.freeGate.*).
-  const [sectorTeaserCount, setSectorTeaserCount] = useState<number | null>(null);
-  const [sectorSort, setSectorSort] = useState<SectorSortMode>(null);
-  // Diego, 2026-09-09: "las 927 empresas tienen que estar ahí sí o sí" — a
-  // sector nobody has opened yet gets built server-side in the background
-  // (see backend/app/api/routes/screener.py's sector_roster route; a
-  // synchronous live-scan of a 100+ ticker sector reliably exceeded
-  // Railway's own edge-proxy timeout). `building: true` means "keep
-  // polling," never an error — this state distinguishes that from a real
-  // failure so the UI says "cargando por primera vez," not "algo salió mal."
-  const [sectorBuilding, setSectorBuilding] = useState(false);
-  const sortedSectorResults = useMemo(() => sortSectorResults(sectorResults, sectorSort), [sectorResults, sectorSort]);
+  // Nuvos Radar chips combinables (Fase 4): one sector chip (single-select,
+  // toggle off by clicking again) + 0-2 criterion chips (independently
+  // toggleable) filter a single, already-fetched directory snapshot
+  // entirely client-side — no network call per click. A sector must be
+  // selected to show anything (same "pick a sector first" shape the old
+  // browse block used); criterion chips just refine within it.
+  const [activeSectorChip, setActiveSectorChip] = useState<string | null>(null);
+  const [activeCriteria, setActiveCriteria] = useState<Set<RadarChipCriterion>>(new Set());
+  const [radarDirectory, setRadarDirectory] = useState<RadarDirectoryEntry[] | null>(null);
+  const [radarDirectoryLoading, setRadarDirectoryLoading] = useState(false);
+  const [radarDirectoryError, setRadarDirectoryError] = useState(false);
 
   useEffect(() => {
-    if (!selectedSector || authRestoring) return;
+    if (authRestoring) return;
     let cancelled = false;
-    let pollTimer: ReturnType<typeof setTimeout> | null = null;
-    setSectorLoading(true);
-    setSectorError(false);
-    setSectorBuilding(false);
-    setSectorTeaserCount(null);
-    setSectorSort(null);
-
-    const POLL_INTERVAL_MS = 8000;
-    const MAX_POLLS = 15; // ~2 minutes total — matches the scan's own realistic worst case
-
-    const fetchRoster = (attempt: number) => {
-      screenerApi.getSectorRoster(selectedSector!)
-        .then((rosterRes) => {
-          if (cancelled) return;
-          const rosterBody = rosterRes.data as { results?: SectorPreviewResult[]; building?: boolean };
-          if (rosterBody.building && attempt < MAX_POLLS) {
-            setSectorBuilding(true);
-            pollTimer = setTimeout(() => fetchRoster(attempt + 1), POLL_INTERVAL_MS);
-            return;
-          }
-          setSectorBuilding(false);
-          setSectorResults(rosterBody.results ?? []);
-        })
-        .catch(() => { if (!cancelled) { setSectorError(true); setSectorBuilding(false); } })
-        .finally(() => { if (!cancelled) setSectorLoading(false); });
-    };
-
-    // getUndervalued (real, positive-MOS candidates) only decides the
-    // free/Premium gate here (same 100%-Premium pattern as the rest of
-    // this screen) — for Premium, the actual list rendered comes from
-    // /sector-roster instead (fetched below), which is the FULL sector
-    // directory, not just the undervalued subset. Diego, 2026-09-07: "no
-    // solo las de margen de seguridad positivo, me refiero a todas las
-    // empresas del sector."
-    screenerApi.getUndervalued(selectedSector, 1, i18n.language, true)
+    setRadarDirectoryLoading(true);
+    setRadarDirectoryError(false);
+    market.radarDirectory()
       .then((res) => {
         if (cancelled) return;
-        const body = res.data as { is_premium: boolean; teaser_count?: number };
-        if (body.is_premium) {
-          fetchRoster(0);
-          return;
-        }
-        setSectorResults([]);
-        setSectorTeaserCount(body.teaser_count ?? 0);
-        setSectorLoading(false);
+        const body = res.data as RadarDirectoryPayload;
+        setRadarDirectory(body.results ?? []);
       })
-      .catch(() => { if (!cancelled) { setSectorError(true); setSectorLoading(false); } });
-    return () => { cancelled = true; if (pollTimer) clearTimeout(pollTimer); };
-  }, [selectedSector, i18n.language, authRestoring]);
+      .catch(() => { if (!cancelled) setRadarDirectoryError(true); })
+      .finally(() => { if (!cancelled) setRadarDirectoryLoading(false); });
+    return () => { cancelled = true; };
+  }, [authRestoring]);
 
-  const handleSectorClick = (value: string) => {
-    setSelectedSector((cur) => (cur === value ? null : value));
+  const toggleCriterion = (c: RadarChipCriterion) => {
+    setActiveCriteria((cur) => {
+      const next = new Set(cur);
+      if (next.has(c)) next.delete(c); else next.add(c);
+      return next;
+    });
   };
 
-  const handleSectorCardClick = (t: string) => {
-    setSelectedSector(null);
+  const clearRadarChipFilters = () => {
+    setActiveSectorChip(null);
+    setActiveCriteria(new Set());
+  };
+
+  // Union semantics when both criteria are active (Diego's Fase 4 spec);
+  // no criteria active = every published ticker in the chosen sector,
+  // unfiltered by quality/valuation. A ticker whose relevant field is null
+  // (insufficient_data/under_review/failed, or no diagnostic yet) never
+  // matches either criterion — see radar_directory_service.py for why.
+  const chipFilteredResults = useMemo(
+    () => filterRadarDirectoryByChips(radarDirectory ?? [], activeSectorChip, activeCriteria),
+    [activeSectorChip, activeCriteria, radarDirectory],
+  );
+
+  const handleSectorChipClick = (value: string) => {
+    setActiveSectorChip((cur) => (cur === value ? null : value));
+  };
+
+  const openTicker = (t: string) => {
     setQuery(t);
     setWatchlisted(false);
     setSearchTriggered(true);
@@ -637,7 +599,7 @@ function SubvaluadasPageInner() {
     setSuggestLoading(false);
     setSearchFocused(false);
     const resolvedTicker = resolution.status === "resolved" ? resolution.ticker : sym.toUpperCase();
-    handleSectorCardClick(resolvedTicker);
+    openTicker(resolvedTicker);
     setQuery("");
   };
 
@@ -819,13 +781,36 @@ function SubvaluadasPageInner() {
                 )}
               </div>
 
-              <div className="flex gap-2.5 overflow-x-auto pb-2 mb-8 -mx-1 px-1" style={{ scrollbarWidth: "thin" }}>
-                {SECTORS.map((s) => {
-                  const active = selectedSector === s.value;
+              {/* Criterion chips (0-2 active, independently toggleable) */}
+              <div className="flex gap-2.5 mb-2.5 -mx-1 px-1">
+                {([
+                  ["undervalued", "subvaluadas.chips.criterionUndervalued"],
+                  ["highQuality", "subvaluadas.chips.criterionHighQuality"],
+                ] as [RadarChipCriterion, string][]).map(([c, labelKey]) => {
+                  const active = activeCriteria.has(c);
+                  return (
+                    <button
+                      key={c}
+                      onClick={() => toggleCriterion(c)}
+                      className="shrink-0 px-4 py-2 rounded-full text-sm font-bold border transition-colors"
+                      style={active
+                        ? { background: GOLD, borderColor: GOLD, color: "#0A0F1A" }
+                        : { background: "var(--card)", borderColor: "var(--border)", color: "var(--sub)" }}
+                    >
+                      {t(labelKey)}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Sector chips (single-select, toggle off by clicking again) */}
+              <div className="flex gap-2.5 overflow-x-auto pb-2 mb-3 -mx-1 px-1" style={{ scrollbarWidth: "thin" }}>
+                {RADAR_CHIP_SECTORS.map((s) => {
+                  const active = activeSectorChip === s.value;
                   return (
                     <button
                       key={s.value}
-                      onClick={() => handleSectorClick(s.value)}
+                      onClick={() => handleSectorChipClick(s.value)}
                       className="shrink-0 px-4 py-2 rounded-full text-sm font-bold border transition-colors"
                       style={active
                         ? { background: "var(--brand-green)", borderColor: "var(--brand-green)", color: "#0A0F1A" }
@@ -837,105 +822,85 @@ function SubvaluadasPageInner() {
                 })}
               </div>
 
-              {selectedSector ? (
+              {(activeSectorChip || activeCriteria.size > 0) && (
+                <div className="flex flex-wrap items-center gap-2 mb-6">
+                  <span className="text-xs font-bold" style={{ color: "var(--muted)" }}>{t("subvaluadas.chips.activeFilters")}</span>
+                  {activeSectorChip && (
+                    <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{ background: "rgba(45,212,191,0.12)", color: TEAL }}>
+                      {t(`subvaluadas.sectors.${RADAR_CHIP_SECTORS.find((s) => s.value === activeSectorChip)?.labelKey}`)}
+                    </span>
+                  )}
+                  {Array.from(activeCriteria).map((c) => (
+                    <span key={c} className="text-xs font-bold px-2.5 py-1 rounded-full" style={{ background: "rgba(212,162,76,0.12)", color: GOLD }}>
+                      {t(c === "undervalued" ? "subvaluadas.chips.criterionUndervalued" : "subvaluadas.chips.criterionHighQuality")}
+                    </span>
+                  ))}
+                  <button onClick={clearRadarChipFilters} className="text-xs font-bold underline ml-1" style={{ color: "var(--muted)" }}>
+                    {t("subvaluadas.chips.clearFilters")}
+                  </button>
+                </div>
+              )}
+
+              {activeSectorChip ? (
                 <div className="mb-10">
-                  {sectorLoading ? (
-                    <div className="flex flex-col items-center justify-center gap-3 py-16">
-                      <Loader2 className="w-7 h-7 animate-spin" style={{ color: GOLD }} />
-                      <p className="text-xs text-center max-w-xs" style={{ color: "var(--muted)" }}>{t("subvaluadas.sectors.loadingNote")}</p>
-                    </div>
-                  ) : sectorError ? (
+                  {radarDirectoryLoading ? (
+                    <div className="flex items-center justify-center py-16"><Loader2 className="w-7 h-7 animate-spin" style={{ color: GOLD }} /></div>
+                  ) : radarDirectoryError ? (
                     <div className="rounded-2xl border p-6 text-center" style={{ borderColor: "var(--border)", background: "var(--card)" }}>
-                      <p className="text-sm" style={{ color: "var(--muted)" }}>{t("subvaluadas.sectors.error")}</p>
+                      <p className="text-sm" style={{ color: "var(--muted)" }}>{t("subvaluadas.chips.loadError")}</p>
                     </div>
-                  ) : sectorBuilding ? (
-                    <div className="flex flex-col items-center justify-center gap-3 py-16">
-                      <Loader2 className="w-7 h-7 animate-spin" style={{ color: GOLD }} />
-                      <p className="text-sm font-semibold text-center max-w-sm" style={{ color: "var(--text)" }}>{t("subvaluadas.sectors.buildingTitle")}</p>
-                      <p className="text-xs text-center max-w-xs" style={{ color: "var(--muted)" }}>{t("subvaluadas.sectors.buildingNote")}</p>
-                    </div>
-                  ) : sectorTeaserCount !== null ? (
-                    <div className="rounded-2xl border p-6 text-center" style={{ borderColor: "rgba(212,162,76,0.25)", background: "rgba(212,162,76,0.08)" }}>
-                      <p className="text-sm mb-3" style={{ color: "var(--text)" }}>
-                        {t("subvaluadas.sectors.teaser", { count: sectorTeaserCount })}
-                      </p>
-                      <button onClick={() => setPaywallOpen(true)} className="px-5 py-2 rounded-xl text-sm font-bold" style={{ background: GOLD, color: "#0A0F1A" }}>
-                        {t("subvaluadas.premiumGate.cta")}
-                      </button>
-                    </div>
-                  ) : sectorResults.length === 0 ? (
+                  ) : chipFilteredResults.length === 0 ? (
                     <div className="rounded-2xl border p-8 text-center" style={{ borderColor: "var(--border)", background: "var(--card)" }}>
-                      <p className="text-base font-semibold" style={{ color: "var(--sub)" }}>{t("subvaluadas.sectors.empty")}</p>
+                      <p className="text-base font-semibold" style={{ color: "var(--sub)" }}>
+                        {t("subvaluadas.chips.empty", { sector: t(`subvaluadas.sectors.${RADAR_CHIP_SECTORS.find((s) => s.value === activeSectorChip)?.labelKey}`) })}
+                      </p>
                     </div>
                   ) : (
-                    <>
-                      <div className="flex gap-2.5 mb-4">
-                        {([
-                          ["undervalued", "subvaluadas.sectors.sortUndervalued"],
-                          ["marketCap", "subvaluadas.sectors.sortMarketCap"],
-                          ["price", "subvaluadas.sectors.sortPrice"],
-                        ] as [SectorSortMode, string][]).map(([mode, labelKey]) => {
-                          const active = sectorSort === mode;
-                          return (
-                            <button
-                              key={mode}
-                              onClick={() => setSectorSort((cur) => (cur === mode ? null : mode))}
-                              className="px-4 py-2 rounded-full text-sm font-bold border transition-colors"
-                              style={active
-                                ? { background: "var(--brand-green)", borderColor: "var(--brand-green)", color: "#0A0F1A" }
-                                : { background: "var(--card)", borderColor: "var(--border)", color: "var(--sub)" }}
-                            >
-                              {t(labelKey)}
-                            </button>
-                          );
-                        })}
-                      </div>
-                      <div className="space-y-3">
-                      {sortedSectorResults.map((r) => {
-                        const mos = r.price && r.intrinsic_value_base != null ? ((r.intrinsic_value_base - r.price) / r.price) * 100 : null;
-                        const mosColor = mos === null ? "var(--muted)" : mos > 0 ? TEAL : "#ef4444";
-                        return (
+                    <div className="space-y-3">
+                      {chipFilteredResults.map((r) => (
                         <button
                           key={r.ticker}
-                          onClick={() => handleSectorCardClick(r.ticker)}
+                          onClick={() => openTicker(r.ticker)}
                           className="w-full flex items-center gap-4 rounded-2xl border p-4 text-left hover:opacity-90 hover:-translate-y-0.5 transition-all"
                           style={{ borderColor: "var(--border)", background: "var(--card)" }}
                         >
                           <div style={{ width: 44, height: 44 }} className="shrink-0"><StockAvatar ticker={r.ticker} size="md" /></div>
                           <div className="flex-1 min-w-0">
                             <p className="text-base font-black tracking-tight" style={{ color: "var(--text)" }}>{r.ticker}</p>
-                            <p className="text-[13px] truncate" style={{ color: "var(--muted)" }}>{r.company_name ?? ""}</p>
+                            <p className="text-[13px] truncate" style={{ color: "var(--muted)" }}>{r.name}</p>
                           </div>
                           <div className="flex items-center gap-5 shrink-0">
                             <div className="text-right">
-                              <p className="text-[10px] font-bold uppercase tracking-wide mb-0.5" style={{ color: "var(--dim)" }}>{t("subvaluadas.sectors.priceLabel")}</p>
+                              <p className="text-[10px] font-bold uppercase tracking-wide mb-0.5" style={{ color: "var(--dim)" }}>{t("subvaluadas.chips.priceLabel")}</p>
                               <p className="text-lg font-black tabular-nums" style={{ color: "var(--text)" }}>
                                 {r.price !== null ? `$${r.price.toFixed(2)}` : "—"}
                               </p>
                             </div>
                             <div className="text-right">
-                              <p className="text-[10px] font-bold uppercase tracking-wide mb-0.5" style={{ color: "var(--dim)" }}>{t("subvaluadas.sectors.fairValueLabel")}</p>
-                              <p className="text-lg font-black tabular-nums" style={{ color: TEAL }}>
-                                {r.intrinsic_value_base !== null ? `$${r.intrinsic_value_base.toFixed(2)}` : "—"}
+                              <p className="text-[10px] font-bold uppercase tracking-wide mb-0.5" style={{ color: "var(--dim)" }}>{t("subvaluadas.chips.scoreLabel")}</p>
+                              <p className="text-lg font-black tabular-nums" style={{ color: r.score_nuvos !== null ? GOLD : "var(--muted)" }}>
+                                {r.score_nuvos !== null ? r.score_nuvos : "—"}
                               </p>
                             </div>
-                            {mos !== null && (
+                            {r.valuation_verdict === "undervalued" && r.mos_pct !== null && (
                               <span
                                 className="text-[13px] font-black px-2.5 py-1.5 rounded-xl tabular-nums shrink-0"
-                                style={{ background: mos > 0 ? "rgba(45,212,191,0.12)" : "rgba(239,68,68,0.12)", color: mosColor }}
+                                style={{ background: "rgba(45,212,191,0.12)", color: TEAL }}
                               >
-                                {mos > 0 ? "+" : ""}{mos.toFixed(0)}%
+                                +{r.mos_pct.toFixed(0)}%
                               </span>
                             )}
                           </div>
                         </button>
-                        );
-                      })}
-                      </div>
-                    </>
+                      ))}
+                    </div>
                   )}
                 </div>
-              ) : loading ? (
+              ) : !radarDirectoryLoading && (
+                <p className="text-sm text-center py-6 mb-4" style={{ color: "var(--muted)" }}>{t("subvaluadas.chips.sectorPrompt")}</p>
+              )}
+
+              {!activeSectorChip && (loading ? (
                 <div className="flex items-center justify-center py-24"><Loader2 className="w-8 h-8 animate-spin" style={{ color: GOLD }} /></div>
               ) : limitHit ? (
                 <div className="max-w-xl mx-auto rounded-2xl border p-8 text-center" style={{ borderColor: "var(--border)", background: "var(--card)" }}>
@@ -1051,7 +1016,7 @@ function SubvaluadasPageInner() {
                     <AnalyzeButton onAnalyze={handleAnalyze} />
                   </div>
                 </>
-              )}
+              ))}
 
             </div>
           </div>

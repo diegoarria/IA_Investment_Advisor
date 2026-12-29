@@ -385,6 +385,25 @@ async def search_tickers(q: str = Query(""), user_id: str = Depends(get_current_
         return {"results": local}
 
 
+@router.get("/radar-directory")
+async def get_radar_directory_route(user_id: str = Depends(get_current_user_id)):
+    """Nuvos Radar — sector + quality/valuation chips (Fase 4, 2026-12-28).
+    Cache-first, read-only snapshot of every published Radar ticker's
+    sector/price/Fair Value verdict/Score Nuvos, straight from
+    `company_valuations` — no live provider calls, no diagnostic rebuild.
+    See radar_directory_service.py's module docstring for the exact
+    eligibility rule and why it's a documented approximation of (not
+    identical to) the Oportunidades screener's own quality gate."""
+    from app.services.radar_directory_service import get_radar_directory
+    try:
+        return await get_radar_directory()
+    except Exception:
+        raise HTTPException(status_code=503, detail={
+            "code": "radar_directory_unavailable",
+            "message": "El directorio de Nuvos Radar no está disponible en este momento.",
+        })
+
+
 @router.post("/prices")
 @limiter.limit("30/minute")
 async def get_prices(request: Request, body: dict, user_id: str = Depends(get_current_user_id)):
