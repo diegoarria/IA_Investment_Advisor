@@ -1062,7 +1062,35 @@
       "priceLabel": "Precio",
       "fairValueLabel": "Valor razonable",
       "scoreLabel": "Score Nuvos",
-      "noScoreYet": "Sin diagnóstico todavía"
+      "noScoreYet": "Sin diagnóstico todavía",
+      "emptyNoSector": "Ninguna empresa cumple este filtro ahora."
+    },
+    "hero": {
+      "title": "El mercado está lleno de oportunidades. Aprende a identificarlas.",
+      "subtitle": "Explora empresas, descubre su valoración y comprende la calidad de sus negocios con las herramientas de análisis de Nuvos.",
+      "examplesLabel": "Prueba con:"
+    },
+    "featured": {
+      "undervaluedTitle": "Empresas infravaloradas",
+      "undervaluedDesc": "Precio actual por debajo del valor razonable que calcula Nuvos.",
+      "highQualityTitle": "Empresas de alta calidad",
+      "highQualityDesc": "Negocios con el Score Nuvos más alto, sin importar el precio de hoy.",
+      "count": "{{count}} empresas"
+    },
+    "industry": {
+      "title": "Explorar por industria",
+      "count": "{{count}} empresas"
+    },
+    "explore": {
+      "title": "Empieza a explorar"
+    },
+    "howItWorks": {
+      "discoverTitle": "Descubre",
+      "discoverDesc": "Busca cualquier empresa o explora por sector e industria.",
+      "analyzeTitle": "Analiza",
+      "analyzeDesc": "Nuvos calcula su valor razonable y evalúa la calidad real del negocio.",
+      "understandTitle": "Comprende",
+      "understandDesc": "Entiende el porqué detrás de cada número, sin jerga ni atajos."
     },
     "dcf": {
       "level2Toggle": "Ver cómo Nuvos hizo esta valoración",

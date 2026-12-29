@@ -78,9 +78,28 @@ describe("filterRadarDirectoryByChips", () => {
     expect(result).toEqual([]);
   });
 
-  it("clearing filters (null sector) returns to the empty/prompt state regardless of criteria", () => {
+  it("clearing filters (null sector, no criteria) returns to the empty/prompt state", () => {
     const entries = [entry({ ticker: "A", sector: "Energy", valuation_verdict: "undervalued" })];
-    expect(filterRadarDirectoryByChips(entries, null, new Set(["undervalued"]))).toEqual([]);
+    expect(filterRadarDirectoryByChips(entries, null, new Set())).toEqual([]);
+  });
+
+  it("Fase 5: no sector but a criterion active searches across every sector", () => {
+    const entries = [
+      entry({ ticker: "ENERGY_CO", sector: "Energy", valuation_verdict: "undervalued" }),
+      entry({ ticker: "TECH_CO", sector: "Technology", valuation_verdict: "undervalued" }),
+      entry({ ticker: "FAIR_CO", sector: "Materials", valuation_verdict: "fair" }),
+    ];
+    const result = filterRadarDirectoryByChips(entries, null, new Set(["undervalued"]));
+    expect(result.map((r) => r.ticker).sort()).toEqual(["ENERGY_CO", "TECH_CO"]);
+  });
+
+  it("Fase 5: no sector + highQuality crosses sectors the same way", () => {
+    const entries = [
+      entry({ ticker: "A", sector: "Energy", score_nuvos: 85 }),
+      entry({ ticker: "B", sector: "Healthcare", score_nuvos: 60 }),
+    ];
+    const result = filterRadarDirectoryByChips(entries, null, new Set(["highQuality"]));
+    expect(result.map((r) => r.ticker)).toEqual(["A"]);
   });
 
   it("returns an explicit empty array (not a falsy value) when a real sector has zero qualifying tickers", () => {

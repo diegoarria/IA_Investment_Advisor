@@ -1062,7 +1062,35 @@
       "priceLabel": "Price",
       "fairValueLabel": "Fair value",
       "scoreLabel": "Score Nuvos",
-      "noScoreYet": "No diagnosis yet"
+      "noScoreYet": "No diagnosis yet",
+      "emptyNoSector": "No company matches this filter right now."
+    },
+    "hero": {
+      "title": "The market is full of opportunities. Learn to spot them.",
+      "subtitle": "Explore companies, discover their valuation, and understand the quality of their businesses with Nuvos's analysis tools.",
+      "examplesLabel": "Try:"
+    },
+    "featured": {
+      "undervaluedTitle": "Undervalued companies",
+      "undervaluedDesc": "Current price below the fair value Nuvos calculates.",
+      "highQualityTitle": "High-quality companies",
+      "highQualityDesc": "Businesses with the highest Score Nuvos, regardless of today's price.",
+      "count": "{{count}} companies"
+    },
+    "industry": {
+      "title": "Explore by industry",
+      "count": "{{count}} companies"
+    },
+    "explore": {
+      "title": "Start exploring"
+    },
+    "howItWorks": {
+      "discoverTitle": "Discover",
+      "discoverDesc": "Search any company or explore by sector and industry.",
+      "analyzeTitle": "Analyze",
+      "analyzeDesc": "Nuvos calculates its fair value and assesses the real quality of the business.",
+      "understandTitle": "Understand",
+      "understandDesc": "Understand the why behind every number, no jargon, no shortcuts."
     },
     "dcf": {
       "level2Toggle": "See how Nuvos built this valuation",

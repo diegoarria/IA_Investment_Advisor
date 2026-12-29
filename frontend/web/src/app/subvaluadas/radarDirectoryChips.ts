@@ -29,22 +29,47 @@ export interface RadarDirectoryPayload {
 
 export const RADAR_QUALITY_SCORE_THRESHOLD = 80; // mirrors radar_directory_service.py's QUALITY_SCORE_THRESHOLD
 
+// Single source of truth for each criterion's predicate — exported so the
+// Radar landing page's featured cards (Fase 5, 2026-12-29) can show real
+// counts ("X oportunidades") without re-deriving this logic inline.
+export function isUndervalued(entry: RadarDirectoryEntry): boolean {
+  return entry.valuation_verdict === "undervalued";
+}
+export function isHighQuality(entry: RadarDirectoryEntry): boolean {
+  return entry.score_nuvos !== null && entry.score_nuvos >= RADAR_QUALITY_SCORE_THRESHOLD;
+}
+
 // Pure, exported so it's unit-testable without rendering the whole page
-// (see radarDirectoryChips.test.ts). No sector selected = nothing shown
-// (same "pick a sector first" shape the old browse block used); no
-// criteria selected = every entry in that sector, unfiltered by quality/
-// valuation; both criteria selected = union, not intersection.
+// (see radarDirectoryChips.test.ts).
+//
+// - No sector + no criteria: nothing shown (same "pick a sector first"
+//   shape the sector-chip row used before any criterion existed).
+// - A sector selected: every entry in that sector, narrowed by whichever
+//   criteria are active (none active = unfiltered).
+// - Fase 5 (2026-12-29) extension: NO sector selected but at least one
+//   criterion IS active now searches across all sectors — this is what
+//   the Radar landing page's two featured cards ("Infravaloradas"/"Alta
+//   calidad") need, since they're meant to surface opportunities without
+//   forcing a sector pick first. This only changes behavior for a
+//   previously-impossible UI state (no sector + a criterion); the plain
+//   6-sector chip row never produces that combination on its own, so its
+//   existing behavior (pick a sector first) is unchanged.
 export function filterRadarDirectoryByChips(
   entries: RadarDirectoryEntry[],
   activeSector: string | null,
   activeCriteria: Set<RadarChipCriterion>,
 ): RadarDirectoryEntry[] {
-  if (!activeSector) return [];
+  if (!activeSector) {
+    if (activeCriteria.size === 0) return [];
+    return entries.filter((r) => _matchesCriteria(r, activeCriteria));
+  }
   const inSector = entries.filter((r) => r.sector === activeSector);
   if (activeCriteria.size === 0) return inSector;
-  return inSector.filter((r) => {
-    if (activeCriteria.has("undervalued") && r.valuation_verdict === "undervalued") return true;
-    if (activeCriteria.has("highQuality") && r.score_nuvos !== null && r.score_nuvos >= RADAR_QUALITY_SCORE_THRESHOLD) return true;
-    return false;
-  });
+  return inSector.filter((r) => _matchesCriteria(r, activeCriteria));
+}
+
+function _matchesCriteria(entry: RadarDirectoryEntry, activeCriteria: Set<RadarChipCriterion>): boolean {
+  if (activeCriteria.has("undervalued") && isUndervalued(entry)) return true;
+  if (activeCriteria.has("highQuality") && isHighQuality(entry)) return true;
+  return false;
 }

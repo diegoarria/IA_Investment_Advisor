@@ -34,6 +34,12 @@ import { useRadarJourneyQualifies } from "@/lib/useRadarJourneyQualifies";
 import { resolveCompanyQuery } from "@/lib/resolveCompanyQuery";
 import type { RadarChipCriterion, RadarDirectoryEntry, RadarDirectoryPayload } from "./radarDirectoryChips";
 import { filterRadarDirectoryByChips } from "./radarDirectoryChips";
+import { RadarHero } from "@/components/subvaluadas/RadarHero";
+import { RadarFeaturedCards } from "@/components/subvaluadas/RadarFeaturedCards";
+import { RadarIndustryCards, RADAR_CHIP_SECTORS } from "@/components/subvaluadas/RadarIndustryCards";
+import { RadarExploreGrid } from "@/components/subvaluadas/RadarExploreGrid";
+import { RadarResultCard } from "@/components/subvaluadas/RadarResultCard";
+import { RadarHowItWorks } from "@/components/subvaluadas/RadarHowItWorks";
 
 // Whether to call the no-auth /public routes instead of the authenticated
 // ones. isGuestUser() alone isn't enough — that flag is only ever set by
@@ -145,22 +151,6 @@ const GOLD = _SCENARIO_COLOR.base;
 const TEAL = _SCENARIO_COLOR.bull;
 const CORAL = _SCENARIO_COLOR.bear;
 const DEFAULT_TICKER = "AAPL";
-
-// Nuvos Radar chips combinables (Fase 4, 2026-12-28) — replaces the old
-// single-sector-browse block (/sector-roster + /undervalued, Premium-only,
-// up to 2min cold-scan) with instant, free, client-side-filterable chips
-// over the lightweight /api/market/radar-directory snapshot. v1 ships
-// exactly these 6 sectors (Diego's explicit Fase 4 scope) — `value` must
-// match screener.py's UNIVERSE sector string exactly, since that's what
-// radar-directory's `sector` field carries straight through.
-const RADAR_CHIP_SECTORS: { value: string; labelKey: string }[] = [
-  { value: "Energy", labelKey: "energy" },
-  { value: "Technology", labelKey: "technology" },
-  { value: "Healthcare", labelKey: "healthcare" },
-  { value: "Utilities", labelKey: "utilities" },
-  { value: "Industrials", labelKey: "industrials" },
-  { value: "Materials", labelKey: "materials" },
-];
 
 export default function SubvaluadasPage() {
   return (
@@ -704,106 +694,88 @@ function SubvaluadasPageInner() {
                 </div>
               )}
 
-              {/* Search — one pill field with "Buscar" inside + type-ahead
-                  dropdown (mobile parity). */}
-              <div className="relative z-20 mb-8">
-                <div className="h-[46px] flex items-center gap-2 rounded-full border pl-3.5 pr-[5px]"
-                     style={{ borderColor: "var(--border)", background: "var(--card)" }}>
-                  <Search className="w-[17px] h-[17px] shrink-0" style={{ color: "var(--muted)" }} />
-                  <input
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                    onKeyDown={(e) => e.key === "Enter" && handleSearch()}
-                    onFocus={() => setSearchFocused(true)}
-                    onBlur={() => setTimeout(() => setSearchFocused(false), 150)}
-                    autoComplete="off"
-                    placeholder={t("subvaluadas.search.placeholder")}
-                    className="flex-1 min-w-0 text-sm bg-transparent outline-none"
-                    style={{ color: "var(--text)" }}
-                  />
-                  {query && (
-                    <button onClick={() => setQuery("")} aria-label="clear">
-                      <X className="w-4 h-4" style={{ color: "var(--muted)" }} />
-                    </button>
-                  )}
-                  <button onClick={handleSearch} disabled={!query.trim()}
-                          className="h-9 px-3.5 rounded-full text-[12.5px] font-extrabold disabled:opacity-45 shrink-0"
-                          style={{ background: "var(--brand-green)", color: "#0A0F1A" }}>
-                    {t("subvaluadas.search.button")}
-                  </button>
-                </div>
-                {searchFocused && query.trim().length > 0 && (suggestions.length > 0 || suggestLoading) && (
-                  <div className="absolute left-0 right-0 top-[54px] rounded-[20px] overflow-hidden border"
-                       style={{ background: "var(--card)", borderColor: "var(--border)", boxShadow: "0 18px 40px -10px rgba(0,0,0,0.55)" }}>
-                    {suggestions.length === 0 ? (
-                      <div className="py-4 flex justify-center"><Loader2 className="w-5 h-5 animate-spin" style={{ color: GOLD }} /></div>
-                    ) : (
-                      <div className="max-h-[360px] overflow-y-auto">
-                        {suggestions.map((sug, i) => (
-                          <button
-                            key={sug.ticker}
-                            onMouseDown={(e) => e.preventDefault()}
-                            onClick={() => pickSuggestion(sug.ticker, sug.name)}
-                            className="w-full flex items-center gap-3 px-3.5 py-[11px] text-left hover:bg-white/5 transition-colors"
-                            style={{ borderTop: i ? "1px solid var(--border)" : "none" }}
-                          >
-                            <StockAvatar ticker={sug.ticker} px={34} />
-                            <div className="flex-1 min-w-0">
-                              <p className="text-[14.5px] font-black truncate" style={{ color: "var(--text)" }}>{sug.ticker}</p>
-                              <p className="text-xs truncate mt-px" style={{ color: "var(--muted)" }}>{sug.name}</p>
-                            </div>
-                            <ArrowRight className="w-4 h-4 shrink-0" style={{ color: "var(--muted)" }} />
-                          </button>
-                        ))}
-                      </div>
+              {/* Hero: title + subtitle wrap the existing search bar
+                  (unchanged logic/positioning) + example tickers below it. */}
+              <RadarHero>
+                <div className="relative z-20">
+                  <div className="h-[46px] flex items-center gap-2 rounded-full border pl-3.5 pr-[5px]"
+                       style={{ borderColor: "var(--border)", background: "var(--card)" }}>
+                    <Search className="w-[17px] h-[17px] shrink-0" style={{ color: "var(--muted)" }} />
+                    <input
+                      value={query}
+                      onChange={(e) => setQuery(e.target.value)}
+                      onKeyDown={(e) => e.key === "Enter" && handleSearch()}
+                      onFocus={() => setSearchFocused(true)}
+                      onBlur={() => setTimeout(() => setSearchFocused(false), 150)}
+                      autoComplete="off"
+                      placeholder={t("subvaluadas.search.placeholder")}
+                      className="flex-1 min-w-0 text-sm bg-transparent outline-none"
+                      style={{ color: "var(--text)" }}
+                    />
+                    {query && (
+                      <button onClick={() => setQuery("")} aria-label="clear">
+                        <X className="w-4 h-4" style={{ color: "var(--muted)" }} />
+                      </button>
                     )}
+                    <button onClick={handleSearch} disabled={!query.trim()}
+                            className="h-9 px-3.5 rounded-full text-[12.5px] font-extrabold disabled:opacity-45 shrink-0"
+                            style={{ background: "var(--brand-green)", color: "#0A0F1A" }}>
+                      {t("subvaluadas.search.button")}
+                    </button>
                   </div>
-                )}
-              </div>
-
-              {/* Criterion chips (0-2 active, independently toggleable) */}
-              <div className="flex gap-2.5 mb-2.5 -mx-1 px-1">
-                {([
-                  ["undervalued", "subvaluadas.chips.criterionUndervalued"],
-                  ["highQuality", "subvaluadas.chips.criterionHighQuality"],
-                ] as [RadarChipCriterion, string][]).map(([c, labelKey]) => {
-                  const active = activeCriteria.has(c);
-                  return (
+                  {searchFocused && query.trim().length > 0 && (suggestions.length > 0 || suggestLoading) && (
+                    <div className="absolute left-0 right-0 top-[54px] rounded-[20px] overflow-hidden border text-left"
+                         style={{ background: "var(--card)", borderColor: "var(--border)", boxShadow: "0 18px 40px -10px rgba(0,0,0,0.55)" }}>
+                      {suggestions.length === 0 ? (
+                        <div className="py-4 flex justify-center"><Loader2 className="w-5 h-5 animate-spin" style={{ color: GOLD }} /></div>
+                      ) : (
+                        <div className="max-h-[360px] overflow-y-auto">
+                          {suggestions.map((sug, i) => (
+                            <button
+                              key={sug.ticker}
+                              onMouseDown={(e) => e.preventDefault()}
+                              onClick={() => pickSuggestion(sug.ticker, sug.name)}
+                              className="w-full flex items-center gap-3 px-3.5 py-[11px] text-left hover:bg-white/5 transition-colors"
+                              style={{ borderTop: i ? "1px solid var(--border)" : "none" }}
+                            >
+                              <StockAvatar ticker={sug.ticker} px={34} />
+                              <div className="flex-1 min-w-0">
+                                <p className="text-[14.5px] font-black truncate" style={{ color: "var(--text)" }}>{sug.ticker}</p>
+                                <p className="text-xs truncate mt-px" style={{ color: "var(--muted)" }}>{sug.name}</p>
+                              </div>
+                              <ArrowRight className="w-4 h-4 shrink-0" style={{ color: "var(--muted)" }} />
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+                <div className="flex flex-wrap items-center justify-center gap-2 mt-3.5">
+                  <span className="text-[11px] font-bold" style={{ color: "var(--dim)" }}>{t("subvaluadas.hero.examplesLabel")}</span>
+                  {["AAPL", "MSFT", "NVDA", "JPM"].map((ex) => (
                     <button
-                      key={c}
-                      onClick={() => toggleCriterion(c)}
-                      className="shrink-0 px-4 py-2 rounded-full text-sm font-bold border transition-colors"
-                      style={active
-                        ? { background: GOLD, borderColor: GOLD, color: "#0A0F1A" }
-                        : { background: "var(--card)", borderColor: "var(--border)", color: "var(--sub)" }}
+                      key={ex}
+                      onClick={() => openTicker(ex)}
+                      className="text-[12px] font-bold px-2.5 py-1 rounded-full border"
+                      style={{ borderColor: "var(--border)", color: "var(--sub)" }}
                     >
-                      {t(labelKey)}
+                      {ex}
                     </button>
-                  );
-                })}
-              </div>
+                  ))}
+                </div>
+              </RadarHero>
 
-              {/* Sector chips (single-select, toggle off by clicking again) */}
-              <div className="flex gap-2.5 overflow-x-auto pb-2 mb-3 -mx-1 px-1" style={{ scrollbarWidth: "thin" }}>
-                {RADAR_CHIP_SECTORS.map((s) => {
-                  const active = activeSectorChip === s.value;
-                  return (
-                    <button
-                      key={s.value}
-                      onClick={() => handleSectorChipClick(s.value)}
-                      className="shrink-0 px-4 py-2 rounded-full text-sm font-bold border transition-colors"
-                      style={active
-                        ? { background: "var(--brand-green)", borderColor: "var(--brand-green)", color: "#0A0F1A" }
-                        : { background: "var(--card)", borderColor: "var(--border)", color: "var(--sub)" }}
-                    >
-                      {t(`subvaluadas.sectors.${s.labelKey}`)}
-                    </button>
-                  );
-                })}
-              </div>
+              <RadarFeaturedCards entries={radarDirectory ?? []} onActivate={toggleCriterion} />
+
+              <RadarIndustryCards
+                entries={radarDirectory ?? []}
+                activeSector={activeSectorChip}
+                onSelect={handleSectorChipClick}
+              />
 
               {(activeSectorChip || activeCriteria.size > 0) && (
-                <div className="flex flex-wrap items-center gap-2 mb-6">
+                <div className="flex flex-wrap items-center gap-2 mb-4">
                   <span className="text-xs font-bold" style={{ color: "var(--muted)" }}>{t("subvaluadas.chips.activeFilters")}</span>
                   {activeSectorChip && (
                     <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{ background: "rgba(45,212,191,0.12)", color: TEAL }}>
@@ -821,7 +793,7 @@ function SubvaluadasPageInner() {
                 </div>
               )}
 
-              {activeSectorChip ? (
+              {activeSectorChip || activeCriteria.size > 0 ? (
                 <div className="mb-10">
                   {radarDirectoryLoading ? (
                     <div className="flex items-center justify-center py-16"><Loader2 className="w-7 h-7 animate-spin" style={{ color: GOLD }} /></div>
@@ -832,55 +804,27 @@ function SubvaluadasPageInner() {
                   ) : chipFilteredResults.length === 0 ? (
                     <div className="rounded-2xl border p-8 text-center" style={{ borderColor: "var(--border)", background: "var(--card)" }}>
                       <p className="text-base font-semibold" style={{ color: "var(--sub)" }}>
-                        {t("subvaluadas.chips.empty", { sector: t(`subvaluadas.sectors.${RADAR_CHIP_SECTORS.find((s) => s.value === activeSectorChip)?.labelKey}`) })}
+                        {activeSectorChip
+                          ? t("subvaluadas.chips.empty", { sector: t(`subvaluadas.sectors.${RADAR_CHIP_SECTORS.find((s) => s.value === activeSectorChip)?.labelKey}`) })
+                          : t("subvaluadas.chips.emptyNoSector")}
                       </p>
                     </div>
                   ) : (
                     <div className="space-y-3">
                       {chipFilteredResults.map((r) => (
-                        <button
-                          key={r.ticker}
-                          onClick={() => openTicker(r.ticker)}
-                          className="w-full flex items-center gap-4 rounded-2xl border p-4 text-left hover:opacity-90 hover:-translate-y-0.5 transition-all"
-                          style={{ borderColor: "var(--border)", background: "var(--card)" }}
-                        >
-                          <div style={{ width: 44, height: 44 }} className="shrink-0"><StockAvatar ticker={r.ticker} size="md" /></div>
-                          <div className="flex-1 min-w-0">
-                            <p className="text-base font-black tracking-tight" style={{ color: "var(--text)" }}>{r.ticker}</p>
-                            <p className="text-[13px] truncate" style={{ color: "var(--muted)" }}>{r.name}</p>
-                          </div>
-                          <div className="flex items-center gap-5 shrink-0">
-                            <div className="text-right">
-                              <p className="text-[10px] font-bold uppercase tracking-wide mb-0.5" style={{ color: "var(--dim)" }}>{t("subvaluadas.chips.priceLabel")}</p>
-                              <p className="text-lg font-black tabular-nums" style={{ color: "var(--text)" }}>
-                                {r.price !== null ? `$${r.price.toFixed(2)}` : "—"}
-                              </p>
-                            </div>
-                            <div className="text-right">
-                              <p className="text-[10px] font-bold uppercase tracking-wide mb-0.5" style={{ color: "var(--dim)" }}>{t("subvaluadas.chips.scoreLabel")}</p>
-                              <p className="text-lg font-black tabular-nums" style={{ color: r.score_nuvos !== null ? GOLD : "var(--muted)" }}>
-                                {r.score_nuvos !== null ? r.score_nuvos : "—"}
-                              </p>
-                            </div>
-                            {r.valuation_verdict === "undervalued" && r.mos_pct !== null && (
-                              <span
-                                className="text-[13px] font-black px-2.5 py-1.5 rounded-xl tabular-nums shrink-0"
-                                style={{ background: "rgba(45,212,191,0.12)", color: TEAL }}
-                              >
-                                +{r.mos_pct.toFixed(0)}%
-                              </span>
-                            )}
-                          </div>
-                        </button>
+                        <RadarResultCard key={r.ticker} entry={r} onClick={() => openTicker(r.ticker)} />
                       ))}
                     </div>
                   )}
                 </div>
-              ) : !radarDirectoryLoading && (
-                <p className="text-sm text-center py-6 mb-4" style={{ color: "var(--muted)" }}>{t("subvaluadas.chips.sectorPrompt")}</p>
+              ) : (
+                <>
+                  <RadarExploreGrid entries={radarDirectory ?? []} onOpen={openTicker} />
+                  <RadarHowItWorks />
+                </>
               )}
 
-              {!activeSectorChip && searchTriggered && (loading ? (
+              {!activeSectorChip && activeCriteria.size === 0 && searchTriggered && (loading ? (
                 <div className="flex items-center justify-center py-24"><Loader2 className="w-8 h-8 animate-spin" style={{ color: GOLD }} /></div>
               ) : limitHit ? (
                 <div className="max-w-xl mx-auto rounded-2xl border p-8 text-center" style={{ borderColor: "var(--border)", background: "var(--card)" }}>
