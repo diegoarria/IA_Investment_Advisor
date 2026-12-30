@@ -4715,6 +4715,31 @@
       }
     }
   },
+  "screener": {
+    "etf": {
+      "title": "ETFs para tu perfil",
+      "subtitle": "Los ETFs son la forma más segura y diversificada de empezar a invertir — ideales para tu nivel actual.",
+      "explainer": "Un ETF te permite comprar una canasta de cientos de empresas con una sola operación — más diversificación, menos riesgo que elegir acciones individuales.",
+      "lockedNotice": "El Screener de acciones individuales se desbloquea al alcanzar nivel Intermedio.",
+      "descriptions": {
+        "conservative": {
+          "bnd": "Bonos de EE.UU. de alta calidad. Muy estable, bajo riesgo.",
+          "vti": "Todo el mercado estadounidense en un solo ETF. La base de cualquier portafolio.",
+          "bndx": "Bonos internacionales para diversificar fuera de EE.UU."
+        },
+        "moderate": {
+          "vti": "Todo el mercado estadounidense. El ETF más recomendado para principiantes.",
+          "vxus": "Acciones internacionales para equilibrar tu exposición global.",
+          "bnd": "Componente de bonos para reducir la volatilidad del portafolio."
+        },
+        "aggressive": {
+          "qqq": "Las 100 empresas más innovadoras del Nasdaq. Alto crecimiento, más volatilidad.",
+          "vti": "Base sólida del mercado completo americano.",
+          "vwo": "Mercados emergentes con alto potencial de crecimiento a largo plazo."
+        }
+      }
+    }
+  },
   "screenerWeekly": {
     "heroTitle": "Tus 5 oportunidades de la semana",
     "heroSubtitle": "Nuvos Radar revisó el mercado con su modelo de valuación y encontró 5 empresas que hoy cotizan por debajo de lo que estima que valen.",

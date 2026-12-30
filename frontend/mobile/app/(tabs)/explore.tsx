@@ -8,10 +8,34 @@ import { useTranslation } from "react-i18next";
 import { useTheme, Colors } from "../../src/lib/ThemeContext";
 import { useSubscriptionStore, hasPremiumAccess } from "../../src/lib/subscriptionStore";
 import { useWeeklyOpportunities } from "../../src/lib/useWeeklyOpportunities";
+import { useAppStore } from "../../src/lib/profileStore";
+import { useUserLevel, isAtLeast } from "../../src/lib/userLevel";
 import PaywallModal from "../../src/components/PaywallModal";
 import MobileWeeklyScreener from "../../src/components/MobileWeeklyScreener";
 import StockAvatar from "../../src/components/StockAvatar";
 import type { WeeklyOpportunity } from "../../src/components/WeeklyOpportunityCard";
+
+// Mirrors web's getEtfByRisk (frontend/web/src/app/screener/page.tsx) —
+// shown to básico-level users above the Weekly Screener picks.
+function getEtfByRisk(t: (key: string) => string): Record<string, { ticker: string; name: string; desc: string; color: string }[]> {
+  return {
+    conservative: [
+      { ticker: "BND", name: "Vanguard Total Bond Market", desc: t("screener.etf.descriptions.conservative.bnd"), color: "#3b82f6" },
+      { ticker: "VTI", name: "Vanguard Total Stock Market", desc: t("screener.etf.descriptions.conservative.vti"), color: "#00a85e" },
+      { ticker: "BNDX", name: "Vanguard Total Intl Bond", desc: t("screener.etf.descriptions.conservative.bndx"), color: "#6366f1" },
+    ],
+    moderate: [
+      { ticker: "VTI", name: "Vanguard Total Stock Market", desc: t("screener.etf.descriptions.moderate.vti"), color: "#00a85e" },
+      { ticker: "VXUS", name: "Vanguard Total Intl Stock", desc: t("screener.etf.descriptions.moderate.vxus"), color: "#f59e0b" },
+      { ticker: "BND", name: "Vanguard Total Bond Market", desc: t("screener.etf.descriptions.moderate.bnd"), color: "#3b82f6" },
+    ],
+    aggressive: [
+      { ticker: "QQQ", name: "Invesco Nasdaq-100", desc: t("screener.etf.descriptions.aggressive.qqq"), color: "#8b5cf6" },
+      { ticker: "VTI", name: "Vanguard Total Stock Market", desc: t("screener.etf.descriptions.aggressive.vti"), color: "#00a85e" },
+      { ticker: "VWO", name: "Vanguard Emerging Markets", desc: t("screener.etf.descriptions.aggressive.vwo"), color: "#f59e0b" },
+    ],
+  };
+}
 
 // Screener Semanal — the sidebar's "Screener" entry. Redesigned 2026-09-27
 // (Diego: "muy fea, mejora esa vista por mucho — el header, la vista,
@@ -120,6 +144,11 @@ export default function WeeklyScreenerScreen() {
   const subStore = useSubscriptionStore();
   const isPremiumAccess = hasPremiumAccess(subStore);
   const [paywallOpen, setPaywallOpen] = useState(false);
+  const profile = useAppStore((s) => s.profile);
+  const userLevel = useUserLevel();
+  const showEtfMode = !isAtLeast(userLevel, "intermedio");
+  const etfRiskKey = profile?.risk_tolerance ?? "moderate";
+  const etfs = useMemo(() => (getEtfByRisk(t)[etfRiskKey] ?? getEtfByRisk(t).moderate), [t, etfRiskKey]);
 
   const { data, loading, failed, serverFree, load } = useWeeklyOpportunities(isPremiumAccess);
   const isPremium = isPremiumAccess && !serverFree;
@@ -143,6 +172,31 @@ export default function WeeklyScreenerScreen() {
         contentContainerStyle={st.content}
         refreshControl={isPremium ? <RefreshControl refreshing={loading && picks.length > 0} onRefresh={load} tintColor={TOOL} /> : undefined}
       >
+        {showEtfMode && (
+          <View style={st.etfBlock}>
+            <View>
+              <Text style={st.etfTitle}>{t("screener.etf.title")}</Text>
+              <Text style={st.etfSubtitle}>{t("screener.etf.subtitle")}</Text>
+            </View>
+            <View style={st.etfExplainer}>
+              <View style={st.etfExplainerDot} />
+              <Text style={st.etfExplainerText}>{t("screener.etf.explainer")}</Text>
+            </View>
+            {etfs.map((etf) => (
+              <View key={etf.ticker} style={st.etfCard}>
+                <View style={st.etfCardHeader}>
+                  <View style={[st.etfTickerPill, { backgroundColor: etf.color + "18" }]}>
+                    <Text style={[st.etfTickerText, { color: etf.color }]}>{etf.ticker}</Text>
+                  </View>
+                  <Text style={st.etfName}>{etf.name}</Text>
+                </View>
+                <Text style={st.etfDesc}>{etf.desc}</Text>
+              </View>
+            ))}
+            <Text style={st.etfLockedNotice}>{t("screener.etf.lockedNotice")}</Text>
+          </View>
+        )}
+
         {/* Hero */}
         <View style={st.hero}>
           <View style={st.heroGlow} />
@@ -228,6 +282,24 @@ function screenStyles(c: Colors) {
   return StyleSheet.create({
     container: { flex: 1, backgroundColor: c.bg },
     content: { padding: 16, paddingBottom: 48, gap: 14 },
+
+    etfBlock: { gap: 12 },
+    etfTitle: { fontSize: 18, fontWeight: "800", color: c.text },
+    etfSubtitle: { fontSize: 12, color: c.textMuted, marginTop: 2 },
+    etfExplainer: {
+      flexDirection: "row", alignItems: "flex-start", gap: 10, borderRadius: 14,
+      paddingHorizontal: 14, paddingVertical: 12,
+      backgroundColor: "rgba(0,168,94,0.06)", borderWidth: 1, borderColor: "rgba(0,168,94,0.25)",
+    },
+    etfExplainerDot: { width: 6, height: 6, borderRadius: 3, marginTop: 6, backgroundColor: c.accentLight ?? GREEN },
+    etfExplainerText: { flex: 1, fontSize: 12, lineHeight: 17, color: c.textSub },
+    etfCard: { borderRadius: 14, padding: 14, backgroundColor: c.card, borderWidth: 1, borderColor: c.border },
+    etfCardHeader: { flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 6 },
+    etfTickerPill: { borderRadius: 10, paddingHorizontal: 10, paddingVertical: 4 },
+    etfTickerText: { fontSize: 15, fontWeight: "900" },
+    etfName: { fontSize: 13, fontWeight: "600", color: c.text },
+    etfDesc: { fontSize: 11, lineHeight: 16, color: c.textMuted },
+    etfLockedNotice: { fontSize: 10, textAlign: "center", color: c.textDim ?? c.textMuted },
 
     hero: {
       borderRadius: 24, padding: 20, overflow: "hidden",
