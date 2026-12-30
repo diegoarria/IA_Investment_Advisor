@@ -848,6 +848,240 @@ export const libraryApi = {
   delete: (id: string) => api.delete(`/api/library/${id}`),
 };
 
+// Nuvos Vault — Mobile parity build (2026-12-29), Overview phase. Every
+// field below mirrors Web's own vaultApi/types in frontend/web/src/lib/
+// api.ts EXACTLY, which itself mirrors backend/app/api/routes/vault.py
+// and its 4 service modules field-for-field — nothing here is inferred
+// from a Mobile-side need. See that file's own doc comment for the full
+// reasoning (items/available split, compound cursor, personal-vs-global
+// separation in Research, entity/links shape in Connections). Only
+// getOverview() has a Mobile UI consuming it so far (app/vault/index.tsx)
+// — the rest of this contract is declared now so later phases (Research,
+// Decisions, Timeline, Connections) don't need another pass through this
+// file.
+export interface VaultEvidenceClaim {
+  text: string;
+  kind: "fact" | "inference" | "ai_opinion";
+  source?: string | null;
+  source_date?: string | null;
+  confidence: "low" | "medium" | "high";
+}
+
+export interface VaultEvent {
+  id: string;
+  user_id: string;
+  event_type: string;
+  title: string;
+  description: string | null;
+  source_module: string;
+  entity_type: string | null;
+  entity_id: string | null;
+  ticker: string | null;
+  metadata: Record<string, unknown>;
+  occurred_at: string;
+  created_at: string;
+  dedup_key: string | null;
+}
+
+export interface VaultUserThesis {
+  id: string;
+  user_id: string;
+  ticker: string;
+  version: number;
+  parent_thesis_id: string | null;
+  forked_from_draft_id: string | null;
+  thesis_summary: string;
+  strengths: VaultEvidenceClaim[];
+  critical_variables: VaultEvidenceClaim[];
+  key_risks: VaultEvidenceClaim[];
+  invalidation_events: VaultEvidenceClaim[];
+  is_current: boolean;
+  created_at: string;
+  edited_at: string | null;
+}
+
+/** research_thesis_drafts row — GLOBAL (Nuvos's own, no user_id column).
+ * Never attribute this to a specific user in the UI. */
+export interface VaultNuvosThesisDraft {
+  id: string;
+  ticker: string;
+  generated_at: string;
+  based_on_snapshot_id: string | null;
+  thesis_summary: string;
+  strengths: VaultEvidenceClaim[];
+  critical_variables: VaultEvidenceClaim[];
+  key_risks: VaultEvidenceClaim[];
+  invalidation_events: VaultEvidenceClaim[];
+  confidence: "low" | "medium" | "high";
+}
+
+/** company_valuations row (migration 114) — GLOBAL, same reasoning as
+ * VaultNuvosThesisDraft above. */
+export interface VaultCompanyValuation {
+  id: string;
+  ticker: string;
+  intrinsic_value_usd: number | null;
+  currency: string;
+  methodology: string;
+  model_version: string;
+  financial_report_period: string | null;
+  computed_at: string;
+  assumptions: Record<string, unknown> | null;
+  validation_status: "valid" | "insufficient_data" | "failed";
+  error_detail: string | null;
+  is_current: boolean;
+  created_at: string;
+}
+
+export interface VaultDecision {
+  id: string;
+  user_id: string;
+  action: string;
+  ticker: string;
+  price_at_action: number | null;
+  portfolio_value_at_action: number | null;
+  trigger: string;
+  notes: string | null;
+  quiz_answers: { question: string; answer: string }[] | null;
+  thesis: Record<string, unknown> | null;
+  created_at: string;
+}
+
+export interface VaultOverviewSavedItem {
+  id: string;
+  item_type: string;
+  ticker: string | null;
+  title: string;
+  is_favorite: boolean;
+  created_at: string;
+}
+
+export interface VaultOverviewGoal {
+  id: string;
+  goal_type: string;
+  label: string | null;
+  target_usd: number | null;
+  target_date: string | null;
+  is_primary: boolean;
+  created_at: string;
+}
+
+/** `items: null` + `available: false` means this one source failed to
+ * query right now — NEVER render identically to `items: []` (genuinely
+ * empty). */
+export interface VaultOverviewSection<T> {
+  items: T[] | null;
+  available: boolean;
+}
+
+export interface VaultOverviewResponse {
+  recent_activity: VaultOverviewSection<VaultEvent>;
+  active_theses: VaultOverviewSection<VaultUserThesis>;
+  recent_decisions: VaultOverviewSection<VaultDecision>;
+  financial_goals: VaultOverviewSection<VaultOverviewGoal>;
+  saved_items: VaultOverviewSection<VaultOverviewSavedItem>;
+  /** false if ANY section above failed — never present a degraded
+   * Overview as a complete one. */
+  complete: boolean;
+  degraded_sources: string[];
+}
+
+export interface VaultTimelineResponse {
+  events: VaultEvent[];
+  next_cursor: string | null;
+}
+
+export interface VaultResearchOverviewResponse {
+  theses: VaultUserThesis[];
+}
+
+export interface VaultResearchDetailResponse {
+  ticker: string;
+  my_thesis: VaultUserThesis | null;
+  thesis_history: VaultUserThesis[];
+  thesis_history_total: number;
+  nuvos_draft: VaultNuvosThesisDraft | null;
+  valuation: VaultCompanyValuation | null;
+  saved_documents: {
+    id: string; item_type: string; ticker: string | null; title: string; created_at: string;
+  }[];
+}
+
+export interface VaultDecisionsResponse {
+  decisions: VaultDecision[];
+  next_cursor: string | null;
+}
+
+export type VaultConnectionEntityType = "library_item" | "thesis_version" | "goal" | "investment_decision";
+
+export interface VaultLinkTarget {
+  id: string;
+  ticker?: string;
+  version?: number;
+  thesis_summary?: string;
+  is_current?: boolean;
+  goal_type?: string;
+  label?: string | null;
+  target_usd?: number | null;
+}
+
+export interface VaultLink {
+  id: string;
+  to_type: "thesis_version" | "goal";
+  to_ref: string;
+  created_at: string;
+  target: VaultLinkTarget | null;
+}
+
+export interface VaultLinkReverseItem {
+  id: string;
+  from_item_id: string;
+  created_at: string;
+  item: { id: string; title: string; item_type: string; ticker: string | null } | null;
+}
+
+export interface VaultConnectionLibraryItemEntity {
+  id: string; item_type: string; ticker: string | null; title: string; created_at: string;
+}
+export interface VaultConnectionThesisVersionEntity {
+  id: string; ticker: string; version: number; thesis_summary: string; is_current: boolean; created_at: string;
+}
+export interface VaultConnectionGoalEntity {
+  id: string; goal_type: string; label: string | null; target_usd: number | null; created_at: string;
+}
+export interface VaultConnectionDecisionEntity {
+  id: string; ticker: string; action: string; trigger: string; created_at: string;
+}
+export type VaultConnectionEntity =
+  | VaultConnectionLibraryItemEntity
+  | VaultConnectionThesisVersionEntity
+  | VaultConnectionGoalEntity
+  | VaultConnectionDecisionEntity;
+
+export interface VaultConnectionsResponse {
+  entity_type: VaultConnectionEntityType;
+  entity_id: string;
+  entity: VaultConnectionEntity | null;
+  links: (VaultLink | VaultLinkReverseItem)[];
+}
+
+export const vaultApi = {
+  getOverview: () => api.get<VaultOverviewResponse>("/api/vault/overview"),
+  getTimeline: (params: {
+    limit?: number; before?: string; ticker?: string; event_type?: string; entity_type?: string;
+  } = {}) => api.get<VaultTimelineResponse>("/api/vault/timeline", { params }),
+  getResearchOverview: (limit?: number) =>
+    api.get<VaultResearchOverviewResponse>("/api/vault/research", { params: { limit } }),
+  getResearchDetail: (ticker: string) =>
+    api.get<VaultResearchDetailResponse>("/api/vault/research", { params: { ticker } }),
+  getDecisions: (params: { limit?: number; before?: string } = {}) =>
+    api.get<VaultDecisionsResponse>("/api/vault/decisions", { params }),
+  getConnections: (entityType: VaultConnectionEntityType, entityId: string) =>
+    api.get<VaultConnectionsResponse>("/api/vault/connections", {
+      params: { entity_type: entityType, entity_id: entityId },
+    }),
+};
+
 export const weeklyRitualsApi = {
   getQuestion: (lang?: string) => api.get("/api/weekly-rituals/question", { params: { lang } }),
   vote: (choice: "a" | "b") => api.post("/api/weekly-rituals/question/vote", { choice }),

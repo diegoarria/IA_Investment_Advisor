@@ -2589,6 +2589,52 @@
     "emptyFiltered": "No items match these filters.",
     "loadMore": "Load more"
   },
+  "vault": {
+    "overview": {
+      "title": "Nuvos Vault",
+      "subtitle": "The personal financial memory of your analyses, theses, and decisions",
+      "loading": "Loading your Vault...",
+      "loadError": "We couldn't load your Vault — try again.",
+      "degradedNotice": "Some sections couldn't be loaded right now. The rest of your Vault is still available.",
+      "sections": {
+        "activity": {
+          "title": "Recent activity",
+          "viewAll": "View timeline",
+          "empty": "You don't have any recorded activity yet."
+        },
+        "theses": {
+          "title": "My theses",
+          "viewAll": "View all",
+          "empty": "You haven't written a personal thesis yet."
+        },
+        "decisions": {
+          "title": "My decisions",
+          "viewAll": "View all",
+          "empty": "You don't have any recorded investment decisions yet."
+        },
+        "goals": {
+          "title": "My goals",
+          "viewAll": "Edit goals",
+          "empty": "You don't have any saved financial goals.",
+          "primary": "Primary"
+        },
+        "saved": {
+          "title": "Saved",
+          "manage": "Manage Saved",
+          "empty": "You don't have any saved items yet."
+        }
+      }
+    }
+  },
+  "diarioDecisiones": {
+    "actions": {
+      "buy": "Bought",
+      "sell": "Sold",
+      "hold": "Held (decided not to act)",
+      "ignoredAlert": "Ignored an alert",
+      "actedOnAlert": "Acted on an alert"
+    }
+  },
   "monthlyReport": {
     "unknownError": "Unknown error",
     "loadingText": "Preparing your Monthly Report…",

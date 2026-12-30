@@ -473,6 +473,12 @@ if (!profile) {
         <View style={{ flexDirection: "row", gap: 10 }}>
           <TouchableOpacity
             style={[s.iconBtn, { borderColor: colors.border, backgroundColor: colors.card }]}
+            onPress={() => router.push("/vault" as any)}
+          >
+            <Ionicons name="archive-outline" size={17} color={colors.text} />
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={[s.iconBtn, { borderColor: colors.border, backgroundColor: colors.card }]}
             onPress={() => router.push("/library")}
           >
             <Ionicons name="library-outline" size={17} color={colors.text} />

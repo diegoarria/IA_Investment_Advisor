@@ -317,6 +317,7 @@ function AppStack() {
           headerShown: false,
         }}
       />
+      <Stack.Screen name="vault" options={{ headerShown: false }} />
     </Stack>
   );
 

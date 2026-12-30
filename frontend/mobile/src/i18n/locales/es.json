@@ -2589,6 +2589,52 @@
     "emptyFiltered": "Ningún elemento coincide con estos filtros.",
     "loadMore": "Cargar más"
   },
+  "vault": {
+    "overview": {
+      "title": "Nuvos Vault",
+      "subtitle": "La memoria financiera personal de tus análisis, tesis y decisiones",
+      "loading": "Cargando tu Vault...",
+      "loadError": "No pudimos cargar tu Vault — intenta de nuevo.",
+      "degradedNotice": "Algunas secciones no se pudieron cargar en este momento. El resto de tu Vault sigue disponible.",
+      "sections": {
+        "activity": {
+          "title": "Actividad reciente",
+          "viewAll": "Ver línea de tiempo",
+          "empty": "Todavía no tienes actividad registrada."
+        },
+        "theses": {
+          "title": "Mis tesis",
+          "viewAll": "Ver todas",
+          "empty": "Aún no has escrito ninguna tesis personal."
+        },
+        "decisions": {
+          "title": "Mis decisiones",
+          "viewAll": "Ver todas",
+          "empty": "Todavía no registras decisiones de inversión."
+        },
+        "goals": {
+          "title": "Mis metas",
+          "viewAll": "Editar metas",
+          "empty": "No tienes metas financieras guardadas.",
+          "primary": "Principal"
+        },
+        "saved": {
+          "title": "Guardados",
+          "manage": "Administrar Guardados",
+          "empty": "No tienes elementos guardados todavía."
+        }
+      }
+    }
+  },
+  "diarioDecisiones": {
+    "actions": {
+      "buy": "Compré",
+      "sell": "Vendí",
+      "hold": "Mantuve (decidí no actuar)",
+      "ignoredAlert": "Ignoré una alerta",
+      "actedOnAlert": "Actué en una alerta"
+    }
+  },
   "wrapped": {
     "unknownError": "Error desconocido",
     "loadingText": "Preparando tu Wrapped…",
