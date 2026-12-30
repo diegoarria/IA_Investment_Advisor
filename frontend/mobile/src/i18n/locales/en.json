@@ -2624,6 +2624,57 @@
           "empty": "You don't have any saved items yet."
         }
       }
+    },
+    "research": {
+      "title": "Research",
+      "subtitle": "Your personal theses by company",
+      "searchPlaceholder": "Search by ticker...",
+      "loading": "Loading your theses...",
+      "loadError": "We couldn't load your research — try again.",
+      "empty": "You haven't written a personal thesis yet.",
+      "emptySearch": "No ticker matches your search.",
+      "detail": {
+        "loading": "Loading research...",
+        "loadError": "We couldn't load this research — try again.",
+        "myThesis": {
+          "title": "My thesis",
+          "empty": "You don't have your own thesis for {{ticker}} yet.",
+          "current": "Current",
+          "updatedAt": "Updated on {{date}}",
+          "createdAt": "Created on {{date}}",
+          "strengths": "Strengths",
+          "risks": "Key risks",
+          "criticalVariables": "Critical variables",
+          "invalidation": "What would invalidate this thesis",
+          "history": "Version history",
+          "moreVersions": "+{{count}} more versions"
+        },
+        "nuvos": {
+          "title": "Nuvos Analysis",
+          "disclaimer": "Nuvos's global analysis, not your personal thesis.",
+          "draftEmpty": "Nuvos doesn't have a research draft for {{ticker}} yet.",
+          "confidence": "Confidence: {{level}}",
+          "generatedAt": "Generated on {{date}}",
+          "valuationEmpty": "Nuvos doesn't have a valuation for {{ticker}} yet.",
+          "valuationInsufficient": "Insufficient data to compute a valuation.",
+          "valuationFailed": "A valuation could not be computed for this company.",
+          "methodology": "Methodology: {{method}}",
+          "computedAt": "Computed on {{date}}"
+        },
+        "saved": {
+          "title": "Saved",
+          "manage": "Manage Saved",
+          "empty": "You have no saved items for {{ticker}}."
+        }
+      }
+    },
+    "itemTypes": {
+      "analysis": "Analysis",
+      "note": "Note",
+      "thesis": "Thesis",
+      "earnings_summary": "Earnings summary",
+      "upload": "File",
+      "bookmark": "Bookmark"
     }
   },
   "diarioDecisiones": {

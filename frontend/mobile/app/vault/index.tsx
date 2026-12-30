@@ -178,9 +178,11 @@ export default function VaultOverviewScreen() {
               title={t("vault.overview.sections.theses.title")}
               section={data.active_theses}
               emptyTitle={t("vault.overview.sections.theses.empty")}
+              viewAllLabel={t("vault.overview.sections.theses.viewAll")}
+              onViewAll={() => router.push("/vault/research" as any)}
               colors={colors}
               renderItem={(th) => (
-                <TouchableOpacity style={[st.row, { backgroundColor: colors.bg }]} onPress={() => router.push(`/library?ticker=${encodeURIComponent(th.ticker)}` as any)}>
+                <TouchableOpacity style={[st.row, { backgroundColor: colors.bg }]} onPress={() => router.push(`/vault/research/${encodeURIComponent(th.ticker)}` as any)}>
                   <View style={{ flex: 1, minWidth: 0 }}>
                     <View style={st.pillRow}>
                       <Pill label={th.ticker} tone="accent" colors={colors} />

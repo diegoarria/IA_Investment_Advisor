@@ -2624,6 +2624,57 @@
           "empty": "No tienes elementos guardados todavía."
         }
       }
+    },
+    "research": {
+      "title": "Investigación",
+      "subtitle": "Tus tesis personales por empresa",
+      "searchPlaceholder": "Buscar por ticker...",
+      "loading": "Cargando tus tesis...",
+      "loadError": "No pudimos cargar tu investigación — intenta de nuevo.",
+      "empty": "Todavía no has escrito ninguna tesis personal.",
+      "emptySearch": "Ningún ticker coincide con tu búsqueda.",
+      "detail": {
+        "loading": "Cargando investigación...",
+        "loadError": "No pudimos cargar esta investigación — intenta de nuevo.",
+        "myThesis": {
+          "title": "Mi tesis",
+          "empty": "Todavía no tienes una tesis propia para {{ticker}}.",
+          "current": "Actual",
+          "updatedAt": "Actualizada el {{date}}",
+          "createdAt": "Creada el {{date}}",
+          "strengths": "Fortalezas",
+          "risks": "Riesgos clave",
+          "criticalVariables": "Variables críticas",
+          "invalidation": "Qué invalidaría esta tesis",
+          "history": "Historial de versiones",
+          "moreVersions": "+{{count}} versiones más"
+        },
+        "nuvos": {
+          "title": "Análisis de Nuvos",
+          "disclaimer": "Análisis global de Nuvos, no tu tesis personal.",
+          "draftEmpty": "Nuvos todavía no tiene un borrador de investigación para {{ticker}}.",
+          "confidence": "Confianza: {{level}}",
+          "generatedAt": "Generado el {{date}}",
+          "valuationEmpty": "Nuvos todavía no tiene una valuación para {{ticker}}.",
+          "valuationInsufficient": "Datos insuficientes para calcular una valuación.",
+          "valuationFailed": "No se pudo calcular una valuación para esta empresa.",
+          "methodology": "Metodología: {{method}}",
+          "computedAt": "Calculado el {{date}}"
+        },
+        "saved": {
+          "title": "Guardados",
+          "manage": "Administrar Guardados",
+          "empty": "No tienes elementos guardados para {{ticker}}."
+        }
+      }
+    },
+    "itemTypes": {
+      "analysis": "Análisis",
+      "note": "Nota",
+      "thesis": "Tesis",
+      "earnings_summary": "Resumen de resultados",
+      "upload": "Archivo",
+      "bookmark": "Guardado"
     }
   },
   "diarioDecisiones": {
