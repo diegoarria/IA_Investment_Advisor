@@ -9,13 +9,10 @@
 // backend-documented and indistinguishable by design — rendered as a
 // quiet "no additional info" line, never as an error.
 //
-// Omitted vs. Web: the final "Ver página completa" deep link
-// (/vault/connections/{entityType}/{entityId}) — that screen doesn't
-// exist on Mobile yet (Connections phase). Everything else (the
-// inline related-items list itself) is real and functional now.
 import React, { useState } from "react";
 import { ActivityIndicator, Text, TouchableOpacity, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { useTheme } from "../../lib/ThemeContext";
 import { vaultApi, type VaultConnectionEntityType, type VaultConnectionsResponse } from "../../lib/api";
@@ -79,6 +76,15 @@ export default function VaultEventConnections({
             data.links.map((link) => (
               <Text key={link.id} style={{ fontSize: 11, color: colors.textMuted }}>· {describeLink(link, t)}</Text>
             ))
+          )}
+          {!!data?.entity && (
+            <TouchableOpacity
+              onPress={() => router.push(`/vault/connections/${entityType}/${encodeURIComponent(entityId)}` as any)}
+              style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingTop: 2 }}
+            >
+              <Ionicons name="open-outline" size={11} color={colors.accentLight} />
+              <Text style={{ fontSize: 10.5, fontWeight: "700", color: colors.accentLight }}>{t("vault.timeline.connections.viewFull")}</Text>
+            </TouchableOpacity>
           )}
         </View>
       )}

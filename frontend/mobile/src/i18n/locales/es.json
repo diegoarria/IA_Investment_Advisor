@@ -2647,7 +2647,8 @@
           "criticalVariables": "Variables críticas",
           "invalidation": "Qué invalidaría esta tesis",
           "history": "Historial de versiones",
-          "moreVersions": "+{{count}} versiones más"
+          "moreVersions": "+{{count}} versiones más",
+          "viewConnections": "Ver conexiones"
         },
         "nuvos": {
           "title": "Análisis de Nuvos",
@@ -2686,6 +2687,7 @@
       "loadMore": "Cargar más",
       "loadingMore": "Cargando...",
       "researchLink": "Ver investigación de {{ticker}}",
+      "viewConnections": "Ver conexiones",
       "portfolioValue": "Portafolio: {{value}}",
       "reasoning": {
         "toggle": "Ver razonamiento",
@@ -2750,6 +2752,20 @@
       "allTypes": "Todos los tipos",
       "allTickers": "Todos los tickers",
       "clear": "Limpiar filtros"
+    },
+    "connections": {
+      "title": "Conexiones",
+      "subtitle": "Relaciones reales entre tus elementos guardados, tesis, metas y decisiones",
+      "loading": "Cargando conexiones...",
+      "loadError": "No pudimos cargar las conexiones — intenta de nuevo.",
+      "invalidType": "Tipo de elemento no reconocido.",
+      "notFound": "Elemento no disponible",
+      "notFoundDescription": "No pudimos encontrar este elemento, o ya no está disponible.",
+      "viewInGuardados": "Ver en Guardados",
+      "viewInResearch": "Ver en Investigación",
+      "editGoals": "Editar metas",
+      "relatedTitle": "Elementos relacionados",
+      "noRelations": "Todavía no hay elementos vinculados a esto."
     }
   },
   "diarioDecisiones": {

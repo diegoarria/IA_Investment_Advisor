@@ -187,13 +187,22 @@ export default function VaultDecisionsScreen() {
 
                       {!!d.thesis && <DecisionThesisNote thesis={d.thesis} t={t} colors={colors} />}
 
-                      <TouchableOpacity
-                        onPress={() => router.push(`/vault/research/${encodeURIComponent(d.ticker)}` as any)}
-                        style={st.linkRow}
-                      >
-                        <Ionicons name="book-outline" size={11} color={colors.accentLight} />
-                        <Text style={[st.linkText, { color: colors.accentLight }]}>{t("vault.decisions.researchLink", { ticker: d.ticker })}</Text>
-                      </TouchableOpacity>
+                      <View style={[st.linkRow, { gap: 14 }]}>
+                        <TouchableOpacity
+                          onPress={() => router.push(`/vault/research/${encodeURIComponent(d.ticker)}` as any)}
+                          style={st.linkRowInner}
+                        >
+                          <Ionicons name="book-outline" size={11} color={colors.accentLight} />
+                          <Text style={[st.linkText, { color: colors.accentLight }]}>{t("vault.decisions.researchLink", { ticker: d.ticker })}</Text>
+                        </TouchableOpacity>
+                        <TouchableOpacity
+                          onPress={() => router.push(`/vault/connections/investment_decision/${encodeURIComponent(d.id)}` as any)}
+                          style={st.linkRowInner}
+                        >
+                          <Ionicons name="link" size={11} color={colors.accentLight} />
+                          <Text style={[st.linkText, { color: colors.accentLight }]}>{t("vault.decisions.viewConnections")}</Text>
+                        </TouchableOpacity>
+                      </View>
                     </View>
                     <Text style={[st.dateText, { color: colors.textMuted }]}>{formatDate(d.created_at, i18n.language)}</Text>
                   </View>
@@ -255,7 +264,8 @@ const st = StyleSheet.create({
   priceText: { fontSize: 12.5, fontWeight: "700" },
   metaText: { fontSize: 11 },
   notesText: { fontSize: 12, fontStyle: "italic", lineHeight: 17, marginTop: 6 },
-  linkRow: { flexDirection: "row", alignItems: "center", gap: 4, marginTop: 8 },
+  linkRow: { flexDirection: "row", alignItems: "center", marginTop: 8, flexWrap: "wrap" },
+  linkRowInner: { flexDirection: "row", alignItems: "center", gap: 4 },
   linkText: { fontSize: 10.5, fontWeight: "700" },
   dateText: { fontSize: 10.5, flexShrink: 0 },
   loadMoreBtn: { alignItems: "center", paddingTop: 10 },

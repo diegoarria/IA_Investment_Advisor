@@ -2647,7 +2647,8 @@
           "criticalVariables": "Critical variables",
           "invalidation": "What would invalidate this thesis",
           "history": "Version history",
-          "moreVersions": "+{{count}} more versions"
+          "moreVersions": "+{{count}} more versions",
+          "viewConnections": "View connections"
         },
         "nuvos": {
           "title": "Nuvos Analysis",
@@ -2686,6 +2687,7 @@
       "loadMore": "Load more",
       "loadingMore": "Loading...",
       "researchLink": "View research for {{ticker}}",
+      "viewConnections": "View connections",
       "portfolioValue": "Portfolio: {{value}}",
       "reasoning": {
         "toggle": "View reasoning",
@@ -2750,6 +2752,20 @@
       "allTypes": "All types",
       "allTickers": "All tickers",
       "clear": "Clear filters"
+    },
+    "connections": {
+      "title": "Connections",
+      "subtitle": "Real relationships between your saved items, theses, goals and decisions",
+      "loading": "Loading connections...",
+      "loadError": "We could not load the connections — try again.",
+      "invalidType": "Unrecognized item type.",
+      "notFound": "Item unavailable",
+      "notFoundDescription": "We could not find this item, or it is no longer available.",
+      "viewInGuardados": "View in Saved",
+      "viewInResearch": "View in Research",
+      "editGoals": "Edit goals",
+      "relatedTitle": "Related items",
+      "noRelations": "No items are linked to this yet."
     }
   },
   "diarioDecisiones": {

@@ -109,6 +109,15 @@ export default function VaultResearchDetailScreen() {
                       ? t("vault.research.detail.myThesis.updatedAt", { date: formatDate(data.my_thesis.edited_at, i18n.language) })
                       : t("vault.research.detail.myThesis.createdAt", { date: formatDate(data.my_thesis.created_at, i18n.language) })}
                   </Text>
+                  <TouchableOpacity
+                    onPress={() => router.push(`/vault/connections/thesis_version/${encodeURIComponent(data.my_thesis!.id)}` as any)}
+                    style={{ flexDirection: "row", alignItems: "center", gap: 4 }}
+                  >
+                    <Ionicons name="link" size={12} color={colors.accentLight} />
+                    <Text style={{ fontSize: 10.5, fontWeight: "700", color: colors.accentLight }}>
+                      {t("vault.research.detail.myThesis.viewConnections")}
+                    </Text>
+                  </TouchableOpacity>
 
                   <ClaimsBlock label={t("vault.research.detail.myThesis.strengths")} claims={data.my_thesis.strengths} colors={colors} />
                   <ClaimsBlock label={t("vault.research.detail.myThesis.risks")} claims={data.my_thesis.key_risks} colors={colors} />
