@@ -24,7 +24,7 @@
 // independent (separate hook, separate loading/error state): a
 // failure on either one can never block or crash the other.
 import React, { useState } from "react";
-import { Alert, Text, TouchableOpacity, View } from "react-native";
+import { Alert, Image, Text, TouchableOpacity, View } from "react-native";
 import Svg, { Circle } from "react-native-svg";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
@@ -56,13 +56,37 @@ import { useRadarEditorialContent } from "../../lib/useRadarEditorialContent";
 import { splitBusinessSummary, summaryExcerpt, riskTitleExcerpt, risksForSummary, riskCategoryLabel } from "../../lib/radarEditorialFormat";
 import type { QualitativeRisk, FactType, LeadershipTeaserData } from "../../lib/types/qualitativeContent";
 import { RadarCard, RadarSectionHeader, RadarSourceChips, RadarStatTile, RadarButton } from "./design/RadarPrimitives";
-import { radarColorsFor, RADAR_GOLD, RADAR_TYPE, type RadarColors } from "./design/radarTheme";
+import { radarColorsFor, hexToRgba, RADAR_GOLD, RADAR_TYPE, type RadarColors } from "./design/radarTheme";
 
 const RISK_FACT_TYPE_COLOR: Record<FactType, { color: string; bg: string }> = {
   hecho: { color: "#ef4444", bg: "rgba(239,68,68,0.12)" },
   interpretacion: { color: "#f59e0b", bg: "rgba(245,158,11,0.12)" },
   escenario_hipotetico: { color: "#8C97AD", bg: "rgba(140,151,173,0.1)" },
 };
+
+/** Real CEO headshot when one is on file (`leadership.ceo.photo_url`),
+ * same graceful-fallback discipline as ConocerLiderazgoContent's own
+ * CeoPhotoOrInitials and web's CeoAvatar (ResumenPreview.tsx) — a
+ * missing/failed photo falls back to plain initials, never a broken
+ * image or a fabricated stand-in. */
+function CeoPhotoOrInitials({ name, photoUrl, colors }: { name: string; photoUrl?: string | null; colors: RadarColors }) {
+  const [failed, setFailed] = useState(false);
+  const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+  if (photoUrl && !failed) {
+    return (
+      <Image
+        source={{ uri: photoUrl }}
+        onError={() => setFailed(true)}
+        style={{ width: 40, height: 40, borderRadius: 20, borderWidth: 1, borderColor: hexToRgba(colors.sub, 0.4) }}
+      />
+    );
+  }
+  return (
+    <View style={{ width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: hexToRgba(colors.sub, 0.18), borderWidth: 1, borderColor: hexToRgba(colors.sub, 0.4) }}>
+      <Text style={{ fontSize: 13, fontWeight: "900", color: colors.sub }}>{initials}</Text>
+    </View>
+  );
+}
 
 /** Native equivalent of web's RingGauge — same real score value, simple
  * SVG arc (react-native-svg, already a project dependency) instead of
@@ -333,8 +357,13 @@ export function ResumenContent({ data }: { data: CompanyDiagnosticData }) {
       {leadership?.ceo?.name && (
         <RadarCard colors={colors}>
           <RadarSectionHeader icon="people-outline" tint={colors.sub} label="Liderazgo" colors={colors} />
-          <Text style={{ fontSize: 13.5, fontWeight: "700", color: colors.text }}>{leadership.ceo.name}</Text>
-          {leadership.ceo.since && <Text style={{ fontSize: 12, color: colors.sub, marginTop: 2 }}>CEO desde {leadership.ceo.since}</Text>}
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+            <CeoPhotoOrInitials name={leadership.ceo.name} photoUrl={leadership.ceo.photo_url} colors={colors} />
+            <View style={{ flex: 1, minWidth: 0 }}>
+              <Text style={{ fontSize: 13.5, fontWeight: "700", color: colors.text }}>{leadership.ceo.name}</Text>
+              {leadership.ceo.since && <Text style={{ fontSize: 12, color: colors.sub, marginTop: 2 }}>CEO desde {leadership.ceo.since}</Text>}
+            </View>
+          </View>
           <TouchableOpacity onPress={() => router.push(radarPhasePath(data.ticker, "conocer-liderazgo") as any)} style={{ marginTop: 8 }}>
             <Text style={{ fontSize: 12, fontWeight: "900", color: colors.sub }}>Ver más sobre el liderazgo →</Text>
           </TouchableOpacity>

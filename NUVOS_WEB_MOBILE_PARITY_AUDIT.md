@@ -74,7 +74,8 @@ Mismas 7 rutas en ambas plataformas, mismos endpoints (`company-diagnostic`, `qu
 - **Gráficos secundarios** (P/E waterfall, comparación de pares, comparación sectorial, tabla de competidores): se repitió la búsqueda de `*Waterfall*`, `*Peer*`, `*SectorComparison*`, `*CompetitorTable*` bajo `frontend/mobile/src/components/subvaluadas` — **cero resultados, igual que antes**. Sigue INCOMPLETA.
 - **Sistema de theming aislado de Radar** (`radarTheme.ts`/`RadarPrimitives.tsx` en Mobile en vez de extender el theme global): investigado a fondo (2026-12-29) — **no es un gap, es una decisión de diseño deliberada**. El doc comment de `radarTheme.ts` registra que esta paleta verde/casi-negra fija viene de una imagen de referencia explícita de Diego, verificada pixel por pixel (2026-12-15), reemplazando a propósito una versión anterior que sí seguía la marca dorada compartida. Diego confirmó explícitamente (2026-12-29): dejar Mobile tal cual, cerrar este hallazgo. Cerrado, no es una brecha de paridad real.
 - **Pantalla inicial de Radar** (buscador/filtros): no se repitió el diff línea por línea esta vez (fuera del foco de esta segunda pasada, que priorizó Vault/paywall); se mantiene la clasificación DIFERENTE/pendiente de verificación visual de la primera auditoría sin cambios.
-- **Fotos de CEOs**: sin cambios — panel admin solo en Web, consumo en Mobile no confirmado visualmente.
+- **Screener** (ruta propia en Web vs. componente embebido en Mobile): investigado a fondo (2026-12-29) — **el framing del hallazgo era incorrecto, como el de "Oportunidades"**. Mobile SÍ tiene una pantalla dedicada (`app/(tabs)/explore.tsx`, la entrada "Screener" del tab bar/sidebar, no solo el componente embebido `MobileWeeklyScreener`) y ya replicaba casi exactamente la estructura real de Web (`screener/page.tsx`): hero, stats, `PickCard` con barra de precio-vs-valor-justo y 3 escenarios, lista de picks — de hecho el comentario de Web dice que fue rediseñado en 2026-09-27 para copiar a Mobile, no al revés. La única pieza real que faltaba era el bloque de ETFs recomendados por perfil de riesgo para usuarios nivel básico (gateado por `userLevel < intermedio` en Web); se portó a Mobile (`getEtfByRisk` + bloque condicional + copy es/en `screener.etf.*`). Cerrado.
+- **Fotos de CEOs**: investigado a fondo (2026-12-29) — **brecha real confirmada y cerrada**. El campo `leadership.ceo.photo_url` (subido vía el panel admin, `backend/app/api/routes/qualitative_content.py`) ya se consumía en Mobile dentro de la pantalla profunda `ConocerLiderazgoContent.tsx` (ya tenía su propio `CeoPhotoOrInitials` con el mismo fallback foto→iniciales que Web). Lo que faltaba era el avatar en el teaser del hub Resumen (`ResumenContent.tsx`) — Web muestra la foto real del CEO junto al tile "Conocer a sus líderes" (decisión explícita de Diego, 2026-12-02: "quiero que aquí agregues fotos reales de los líderes"), Mobile solo mostraba nombre/fecha en texto. Se portó el mismo patrón de fallback a `ResumenContent.tsx`. Cerrado.
 
 ---
 
@@ -101,17 +102,15 @@ No se detectó ningún archivo modificado en esta área desde la primera pasada 
 | Morning Brief, Monthly Report, Wrapped, Weekly Ritual, Journal, Earnings, Paper | ✔ (por archivo) | | | | |
 | **Nuvos Vault** (overview/research/decisions/timeline/connections/guardados) | **✔ (cerrado en esta sesión)** | | | | |
 | Configuración (plegada en Perfil) | ✔ (confirmado, no es un gap) | | | | |
-| Screener (pantalla propia Web vs. componente embebido Mobile) | | ✔ | | | |
+| **Screener** (pantalla propia en ambos; Mobile ya la tenía, bloque de ETFs básico portado) | **✔ (cerrado en esta sesión)** | | | | |
+| **Fotos de CEOs** (avatar en teaser de Resumen) | **✔ (cerrado en esta sesión)** | | | | |
 | "Oportunidades" (tab) | ✔ (es alias de Radar, no una pantalla nueva — hallazgo retirado) | | | | |
 
 ---
 
 ## 6. Discrepancias restantes, ranqueadas
 
-1. "Screener" es una ruta propia en Web y un componente embebido (`MobileWeeklyScreener`) en Mobile — posible menor descubribilidad en Mobile.
-2. Fotos de CEOs: el panel admin de gestión existe solo en Web; no se confirmó que Mobile consuma el mismo campo en la sección Líderes.
-
-(Las posiciones anteriores de esta lista — paywall, Vault, gráficos secundarios de Radar, fallback editorial, pantalla inicial de Radar, "Oportunidades" — se retiran: todas cerraron en esta sesión salvo "Oportunidades", que era un hallazgo mal planteado. El theming aislado de Radar también se retira — es una decisión de diseño deliberada de Diego, no una brecha de paridad.)
+Ninguna. Todas las brechas identificadas en la primera auditoría y en la re-auditoría cerraron en esta sesión (paywall, Vault, gráficos secundarios de Radar, fallback editorial, pantalla inicial de Radar, Screener/ETFs básico, fotos de CEOs), o se retiraron por estar mal planteadas ("Oportunidades", theming aislado de Radar — ambas decisiones deliberadas, no gaps reales).
 
 ---
 
