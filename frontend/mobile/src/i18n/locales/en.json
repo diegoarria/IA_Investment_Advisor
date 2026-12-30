@@ -2695,6 +2695,61 @@
         "conviccion": "Conviction",
         "invalidaria_la_tesis": "What would invalidate the thesis"
       }
+    },
+    "timeline": {
+      "title": "Timeline",
+      "subtitle": "The complete chronology of your activity in Nuvos",
+      "loading": "Loading your timeline...",
+      "loadingMore": "Loading...",
+      "loadError": "We couldn't load your timeline — try again.",
+      "loadMoreError": "We couldn't load more events — try again.",
+      "empty": "No events match these filters.",
+      "emptyUnfiltered": "You don't have any recorded activity yet.",
+      "loadMore": "Load more",
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "filters": {
+        "tickerPlaceholder": "Filter by ticker...",
+        "allEventTypes": "All",
+        "entityTypeLabel": "Entity type",
+        "allEntityTypes": "All"
+      },
+      "eventTypes": {
+        "thesis_created": "Thesis created",
+        "thesis_reviewed": "Thesis revised",
+        "valuation_viewed": "Valuation",
+        "investment_decision_logged": "Decision",
+        "financial_goal_created": "Goal created",
+        "watchlist_added": "Watchlist +",
+        "watchlist_removed": "Watchlist −",
+        "vault_item_saved": "Saved"
+      },
+      "entityTypes": {
+        "library_item": "Saved item",
+        "thesis_version": "Thesis",
+        "investment_decision": "Decision",
+        "financial_goal": "Financial goal",
+        "investment_graph_event": "Watchlist / Valuation"
+      },
+      "connections": {
+        "toggle": "View relations",
+        "error": "We couldn't load the relations.",
+        "notFound": "No additional information available.",
+        "empty": "No saved relations.",
+        "thesisLink": "{{ticker}} thesis — v{{version}}",
+        "goalFallback": "Financial goal",
+        "itemFallback": "Saved item",
+        "viewFull": "View full page"
+      },
+      "crossNav": {
+        "research": "View research",
+        "decisions": "View decisions"
+      }
+    },
+    "filters": {
+      "allTypes": "All types",
+      "allTickers": "All tickers",
+      "clear": "Clear filters"
     }
   },
   "diarioDecisiones": {

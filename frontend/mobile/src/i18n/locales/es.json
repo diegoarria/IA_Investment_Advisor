@@ -2695,6 +2695,61 @@
         "conviccion": "Convicción",
         "invalidaria_la_tesis": "Qué invalidaría la tesis"
       }
+    },
+    "timeline": {
+      "title": "Línea de tiempo",
+      "subtitle": "La cronología completa de tu actividad en Nuvos",
+      "loading": "Cargando tu línea de tiempo...",
+      "loadingMore": "Cargando...",
+      "loadError": "No pudimos cargar tu línea de tiempo — intenta de nuevo.",
+      "loadMoreError": "No pudimos cargar más eventos — intenta de nuevo.",
+      "empty": "Ningún evento coincide con estos filtros.",
+      "emptyUnfiltered": "Todavía no tienes actividad registrada.",
+      "loadMore": "Cargar más",
+      "today": "Hoy",
+      "yesterday": "Ayer",
+      "filters": {
+        "tickerPlaceholder": "Filtrar por ticker...",
+        "allEventTypes": "Todos",
+        "entityTypeLabel": "Tipo de entidad",
+        "allEntityTypes": "Todas"
+      },
+      "eventTypes": {
+        "thesis_created": "Tesis creada",
+        "thesis_reviewed": "Tesis revisada",
+        "valuation_viewed": "Valuación",
+        "investment_decision_logged": "Decisión",
+        "financial_goal_created": "Meta creada",
+        "watchlist_added": "Watchlist +",
+        "watchlist_removed": "Watchlist −",
+        "vault_item_saved": "Guardado"
+      },
+      "entityTypes": {
+        "library_item": "Guardado",
+        "thesis_version": "Tesis",
+        "investment_decision": "Decisión",
+        "financial_goal": "Meta financiera",
+        "investment_graph_event": "Watchlist / Valuación"
+      },
+      "connections": {
+        "toggle": "Ver relaciones",
+        "error": "No pudimos cargar las relaciones.",
+        "notFound": "Sin información adicional disponible.",
+        "empty": "Sin relaciones guardadas.",
+        "thesisLink": "Tesis de {{ticker}} — v{{version}}",
+        "goalFallback": "Meta financiera",
+        "itemFallback": "Elemento guardado",
+        "viewFull": "Ver página completa"
+      },
+      "crossNav": {
+        "research": "Ver investigación",
+        "decisions": "Ver decisiones"
+      }
+    },
+    "filters": {
+      "allTypes": "Todos los tipos",
+      "allTickers": "Todos los tickers",
+      "clear": "Limpiar filtros"
     }
   },
   "diarioDecisiones": {

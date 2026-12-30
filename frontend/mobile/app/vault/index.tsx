@@ -155,6 +155,8 @@ export default function VaultOverviewScreen() {
               title={t("vault.overview.sections.activity.title")}
               section={data.recent_activity}
               emptyTitle={t("vault.overview.sections.activity.empty")}
+              viewAllLabel={t("vault.overview.sections.activity.viewAll")}
+              onViewAll={() => router.push("/vault/timeline" as any)}
               colors={colors}
               renderItem={(ev) => (
                 <View style={[st.row, { backgroundColor: colors.bg }]}>
