@@ -199,6 +199,8 @@ export default function VaultOverviewScreen() {
               title={t("vault.overview.sections.decisions.title")}
               section={data.recent_decisions}
               emptyTitle={t("vault.overview.sections.decisions.empty")}
+              viewAllLabel={t("vault.overview.sections.decisions.viewAll")}
+              onViewAll={() => router.push("/vault/decisions" as any)}
               colors={colors}
               renderItem={(d) => (
                 <View style={[st.row, { backgroundColor: colors.bg }]}>

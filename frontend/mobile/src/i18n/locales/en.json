@@ -2675,6 +2675,26 @@
       "earnings_summary": "Earnings summary",
       "upload": "File",
       "bookmark": "Bookmark"
+    },
+    "decisions": {
+      "title": "Decisions",
+      "subtitle": "The chronological history of your investment decisions",
+      "loading": "Loading your decisions...",
+      "loadError": "We couldn't load your decisions — try again.",
+      "loadMoreError": "We couldn't load more decisions — try again.",
+      "empty": "You haven't logged any investment decisions yet.",
+      "loadMore": "Load more",
+      "loadingMore": "Loading...",
+      "researchLink": "View research for {{ticker}}",
+      "portfolioValue": "Portfolio: {{value}}",
+      "reasoning": {
+        "toggle": "View reasoning",
+        "motivo": "Reason",
+        "expectativa": "Expectation",
+        "horizonte": "Horizon",
+        "conviccion": "Conviction",
+        "invalidaria_la_tesis": "What would invalidate the thesis"
+      }
     }
   },
   "diarioDecisiones": {
@@ -2684,6 +2704,15 @@
       "hold": "Held (decided not to act)",
       "ignoredAlert": "Ignored an alert",
       "actedOnAlert": "Acted on an alert"
+    },
+    "triggers": {
+      "manual": "Own decision",
+      "alert": "System alert",
+      "mentor": "Mentor's recommendation",
+      "fomo": "FOMO (fear of missing out)",
+      "panic": "Panic / stress",
+      "research": "Own research",
+      "autoSync": "Auto-detected"
     }
   },
   "monthlyReport": {

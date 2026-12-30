@@ -2675,6 +2675,26 @@
       "earnings_summary": "Resumen de resultados",
       "upload": "Archivo",
       "bookmark": "Guardado"
+    },
+    "decisions": {
+      "title": "Decisiones",
+      "subtitle": "El historial cronológico de tus decisiones de inversión",
+      "loading": "Cargando tus decisiones...",
+      "loadError": "No pudimos cargar tus decisiones — intenta de nuevo.",
+      "loadMoreError": "No pudimos cargar más decisiones — intenta de nuevo.",
+      "empty": "Todavía no registras decisiones de inversión.",
+      "loadMore": "Cargar más",
+      "loadingMore": "Cargando...",
+      "researchLink": "Ver investigación de {{ticker}}",
+      "portfolioValue": "Portafolio: {{value}}",
+      "reasoning": {
+        "toggle": "Ver razonamiento",
+        "motivo": "Motivo",
+        "expectativa": "Expectativa",
+        "horizonte": "Horizonte",
+        "conviccion": "Convicción",
+        "invalidaria_la_tesis": "Qué invalidaría la tesis"
+      }
     }
   },
   "diarioDecisiones": {
@@ -2684,6 +2704,15 @@
       "hold": "Mantuve (decidí no actuar)",
       "ignoredAlert": "Ignoré una alerta",
       "actedOnAlert": "Actué en una alerta"
+    },
+    "triggers": {
+      "manual": "Decisión propia",
+      "alert": "Alerta del sistema",
+      "mentor": "Recomendación del mentor",
+      "fomo": "FOMO (miedo a perderme algo)",
+      "panic": "Pánico / estrés",
+      "research": "Investigación propia",
+      "autoSync": "Detectado automáticamente"
     }
   },
   "wrapped": {
