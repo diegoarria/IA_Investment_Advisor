@@ -1157,6 +1157,52 @@
       "descGuest": "Create a free account or go Premium to see the full analysis for this company.",
       "cta": "Unlock Premium",
       "paywallReason": "Nuvos Radar — weekly company limit"
+    },
+    "hero": {
+      "title": "The market is full of opportunities. Learn to spot them.",
+      "subtitle": "Explore companies, discover their valuation, and understand the quality of their businesses with Nuvos's analysis tools.",
+      "examplesLabel": "Try:"
+    },
+    "featured": {
+      "undervaluedTitle": "Undervalued companies",
+      "undervaluedDesc": "Current price below the fair value Nuvos calculates.",
+      "highQualityTitle": "High-quality companies",
+      "highQualityDesc": "Businesses with the highest Score Nuvos, regardless of today's price.",
+      "count": "{{count}} companies"
+    },
+    "industry": {
+      "title": "Explore by industry",
+      "count": "{{count}} companies"
+    },
+    "chips": {
+      "criterionUndervalued": "Undervalued",
+      "criterionHighQuality": "High quality",
+      "activeFilters": "Active filters:",
+      "clearFilters": "Clear filters",
+      "loadError": "Couldn't load the Nuvos Radar directory. Try again.",
+      "priceLabel": "Price",
+      "scoreLabel": "Score Nuvos",
+      "empty": "No {{sector}} company matches this filter right now.",
+      "emptyNoSector": "No company matches this filter right now."
+    },
+    "explore": {
+      "title": "Start exploring"
+    },
+    "howItWorks": {
+      "discoverTitle": "Discover",
+      "discoverDesc": "Search any company or explore by sector and industry.",
+      "analyzeTitle": "Analyze",
+      "analyzeDesc": "Nuvos calculates its fair value and assesses the real quality of the business.",
+      "understandTitle": "Understand",
+      "understandDesc": "Understand the why behind every number, no jargon, no shortcuts."
+    },
+    "radarSectors": {
+      "energy": "Energy",
+      "technology": "Technology",
+      "healthcare": "Healthcare",
+      "utilities": "Utilities",
+      "industrials": "Industrials",
+      "materials": "Materials"
     }
   },
   "patrimonio": {

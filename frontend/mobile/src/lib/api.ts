@@ -4,6 +4,7 @@ import { router } from "expo-router";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { qualitativeContentTickerForFetch } from "./qualitativeContentPath";
 import { clearAllCachedDiagnostics } from "./radarDiagnosticCache";
+import type { RadarDirectoryEntry } from "./radarDirectoryChips";
 
 
 export const BASE_URL =
@@ -290,6 +291,10 @@ export const marketApi = {
     api.post("/api/simulate/analyze-portfolio", { positions }),
   getPrices: (symbols: string[]) => api.post("/api/market/prices", { symbols }),
   searchTickers: (q: string) => getWithRetry("/api/market/search", { params: { q } }),
+  // Nuvos Radar Mobile — search/filter screen parity fix (2026-12-29):
+  // mirrors Web's market.radarDirectory() exactly, same real endpoint
+  // (radar_directory_service.py), same RadarDirectoryEntry[] payload.
+  radarDirectory: () => getWithRetry<{ results: RadarDirectoryEntry[] }>("/api/market/radar-directory"),
   analyzeScreenshot: (base64: string, mimeType: string) =>
     api.post("/api/market/portfolio/from-screenshot", { image: base64, type: mimeType }),
   getIndices: () => api.get("/api/market/indices"),
