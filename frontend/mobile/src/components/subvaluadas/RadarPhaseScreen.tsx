@@ -11,13 +11,17 @@ import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 import { useTheme } from "../../lib/ThemeContext";
 import { useRadarDiagnostic } from "../../lib/useRadarDiagnostic";
+import { useRadarEditorialContent } from "../../lib/useRadarEditorialContent";
+import { hasEditorialFallbackContent } from "../../lib/radarEditorialState";
 import { useAppStore } from "../../lib/profileStore";
 import { RadarHeader, RadarJourneyNav } from "./RadarJourneyNav";
 import { RadarEmptyState, RadarLoadingSkeleton, RadarButton, RadarSkeletonBlock } from "./design/RadarPrimitives";
+import { RadarEditorialOnlyFallback } from "./RadarEditorialOnlyFallback";
 import { radarColorsFor } from "./design/radarTheme";
 import PaywallModal from "../PaywallModal";
-import type { RadarPhase } from "../../lib/radarPhaseRoutes";
+import { isRadarEditorialPhase, type RadarPhase } from "../../lib/radarPhaseRoutes";
 import type { RadarDiagnosticState } from "../../lib/radarDiagnosticState";
+import type { RadarEditorialState } from "../../lib/radarEditorialState";
 import type { CompanyDiagnosticData } from "../../lib/types/companyDiagnostic";
 
 // Nuvos Radar Freemium weekly-unlock gate, Mobile parity fix (2026-12-29):
@@ -84,19 +88,48 @@ function RadarLockedState({
   );
 }
 
+// RadarEditorialOnlyFallback gap (parity fix, 2026-12-29): on one of
+// the 6 editorial phases, when the financial diagnostic has failed (or
+// is still loading) but the independent editorial fetch has real
+// content, render that instead of a blocking empty state/skeleton —
+// exact same principle as Web's page.tsx (see RadarEditorialOnlyFallback
+// .tsx's own doc comment, Etapa B, 2026-11-30). `errorNote` is the
+// honest, phase-specific note shown non-blocking above the editorial
+// content; `undefined` (the loading case) renders the neutral "still
+// loading" note instead of a failure one.
+function renderEditorialFallbackIfAvailable(
+  editorialCtx: { ticker: string; isEditorialPhase: boolean; editorialState: RadarEditorialState },
+  colors: ReturnType<typeof radarColorsFor>,
+  errorNote: string | undefined,
+): React.ReactNode | null {
+  if (!editorialCtx.isEditorialPhase || !hasEditorialFallbackContent(editorialCtx.editorialState)) return null;
+  const { editorial, leadership, industry } = editorialCtx.editorialState as Extract<RadarEditorialState, { kind: "ready" }>;
+  return (
+    <RadarEditorialOnlyFallback
+      ticker={editorialCtx.ticker}
+      diagnosticErrorNote={errorNote}
+      editorial={editorial}
+      leadership={leadership}
+      industry={industry}
+      colors={colors}
+    />
+  );
+}
+
 function renderBody(
   state: RadarDiagnosticState,
   colors: ReturnType<typeof radarColorsFor>,
   retry: () => void,
-  renderFull?: (data: CompanyDiagnosticData) => React.ReactNode,
+  renderFull: ((data: CompanyDiagnosticData) => React.ReactNode) | undefined,
+  editorialCtx: { ticker: string; isEditorialPhase: boolean; editorialState: RadarEditorialState },
 ) {
   switch (state.kind) {
     case "loading":
-      return <RadarLoadingSkeleton colors={colors} />;
+      return renderEditorialFallbackIfAvailable(editorialCtx, colors, undefined) ?? <RadarLoadingSkeleton colors={colors} />;
     case "locked":
       return <RadarLockedState colors={colors} name={state.name} sector={state.sector} remaining={state.remaining} />;
     case "session_expired":
-      return (
+      return renderEditorialFallbackIfAvailable(editorialCtx, colors, "Tu sesión expiró.") ?? (
         <RadarEmptyState
           icon="lock-closed-outline" tint={colors.down} colors={colors}
           title="Tu sesión expiró"
@@ -106,7 +139,7 @@ function renderBody(
         />
       );
     case "auth_error":
-      return (
+      return renderEditorialFallbackIfAvailable(editorialCtx, colors, "No tienes acceso al diagnóstico financiero.") ?? (
         <RadarEmptyState
           icon="ban-outline" tint={colors.down} colors={colors}
           title="No tienes acceso a este contenido"
@@ -114,7 +147,7 @@ function renderBody(
         />
       );
     case "network_error":
-      return (
+      return renderEditorialFallbackIfAvailable(editorialCtx, colors, "No se pudo cargar el diagnóstico financiero.") ?? (
         <RadarEmptyState
           icon="cloud-offline-outline" colors={colors}
           title="No se pudo cargar esta fase"
@@ -123,7 +156,7 @@ function renderBody(
         />
       );
     case "insufficient_data":
-      return (
+      return renderEditorialFallbackIfAvailable(editorialCtx, colors, "No encontramos una ficha financiera completa todavía.") ?? (
         <RadarEmptyState
           icon="information-circle-outline" colors={colors}
           title="Todavía no hay suficiente información"
@@ -185,6 +218,16 @@ export function RadarPhaseScreen({
   const { state, retry } = useRadarDiagnostic(ticker);
   const data = state.kind === "full" || state.kind === "degraded" ? state.data : null;
 
+  // RadarEditorialOnlyFallback gap (parity fix, 2026-12-29): fetched
+  // from `ticker` — a route param, known synchronously before the
+  // financial diagnostic even starts — never from `data.ticker`, so a
+  // failed/still-loading diagnostic can never block this independent
+  // fetch. Only actually requested on the 6 editorial phases (passing
+  // "" otherwise short-circuits useRadarEditorialContent's own fetch,
+  // same as it does for a route with no ticker at all).
+  const isEditorialPhase = isRadarEditorialPhase(phase);
+  const { state: editorialState } = useRadarEditorialContent(isEditorialPhase ? ticker : "");
+
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
       <RadarHeader
@@ -198,7 +241,7 @@ export function RadarPhaseScreen({
         {!ticker ? (
           <RadarEmptyState icon="warning-outline" colors={colors} title="Instrumento no especificado" subtitle="Vuelve a buscar la empresa que quieres analizar." />
         ) : (
-          renderBody(state, colors, retry, renderFull)
+          renderBody(state, colors, retry, renderFull, { ticker, isEditorialPhase, editorialState })
         )}
       </ScrollView>
     </View>
