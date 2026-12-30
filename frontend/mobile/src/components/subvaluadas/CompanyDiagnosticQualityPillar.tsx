@@ -7,6 +7,55 @@ import { ExpandableSection, DiagSectionScore, DiagIconDot } from "./companyDiagn
 import { SCENARIO_COLOR } from "../../lib/types/companyDiagnostic";
 import type { FullCompanyDiagnosticData } from "../../lib/types/companyDiagnostic";
 
+const _DELTA_COLOR: Record<string, string> = { up: "#4FA695", down: "#DD6E63", flat: "var(--muted)" };
+
+function DeltaBadge({ delta, label, colors }: { delta: NonNullable<FullCompanyDiagnosticData["sectorComparison"]>["rows"][number]["delta"]; label: string; colors: any }) {
+  const color = delta && delta !== "flat" ? _DELTA_COLOR[delta] : colors.textMuted;
+  return (
+    <View style={{ borderRadius: 8, paddingHorizontal: 8, paddingVertical: 2, marginLeft: 6, backgroundColor: delta === "flat" || !delta ? colors.card : `${color}22` }}>
+      <Text style={{ fontSize: 11, fontWeight: "900", color, fontVariant: ["tabular-nums"] }}>{label}</Text>
+    </View>
+  );
+}
+
+function SectorComparison({ comparison, ticker, colors }: { comparison: NonNullable<FullCompanyDiagnosticData["sectorComparison"]>; ticker: string; colors: any }) {
+  const { t } = useTranslation();
+  const { sector, peerCount, peerTickers, rows, insight } = comparison;
+  return (
+    <View>
+      <Text style={{ fontSize: 12.5, lineHeight: 18, color: colors.textMuted, marginBottom: 14 }}>
+        {t("companyDiagnostic.pillars.quality.sectorComparisonSubtitle", { count: peerCount, sector, peers: peerTickers.slice(0, 4).join(", ") })}
+      </Text>
+      <View style={{ gap: 10 }}>
+        {rows.map((row) => (
+          <View key={row.metricName} style={{ borderRadius: 14, padding: 12, backgroundColor: colors.card }}>
+            <Text style={{ fontSize: 13, fontWeight: "700", color: colors.textMuted, marginBottom: 8 }}>{row.metricName}</Text>
+            <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+              <View>
+                <Text style={{ fontSize: 11, fontWeight: "800", textTransform: "uppercase", color: "#4FA695" }}>{ticker}</Text>
+                <View style={{ flexDirection: "row", alignItems: "center" }}>
+                  <Text style={{ fontSize: 15, fontWeight: "900", color: colors.text, fontVariant: ["tabular-nums"] }}>{row.companyValue}</Text>
+                  <DeltaBadge delta={row.delta} label={row.deltaLabel} colors={colors} />
+                </View>
+              </View>
+              <View style={{ alignItems: "flex-end" }}>
+                <Text style={{ fontSize: 11, fontWeight: "800", textTransform: "uppercase", color: colors.textMuted }}>{t("companyDiagnostic.pillars.quality.sectorMedian")}</Text>
+                <Text style={{ fontSize: 15, fontWeight: "800", color: colors.textSub, fontVariant: ["tabular-nums"] }}>{row.sectorValue}</Text>
+              </View>
+            </View>
+          </View>
+        ))}
+      </View>
+      <View style={{ marginTop: 14, borderRadius: 14, padding: 14, backgroundColor: "#4FA69518", borderWidth: 1, borderColor: "#4FA69555" }}>
+        <Text style={{ fontSize: 10.5, fontWeight: "800", textTransform: "uppercase", color: "#4FA695", marginBottom: 6 }}>
+          {t("companyDiagnostic.pillars.quality.sectorInsightLabel")}
+        </Text>
+        <Text style={{ fontSize: 13.5, lineHeight: 19, color: colors.text }}>{insight}</Text>
+      </View>
+    </View>
+  );
+}
+
 // Mirror of web's CompanyDiagnosticQualityPillar.tsx + CompanyDiagnosticCompetitorTable.tsx
 // — RN has no responsive breakpoints, so the competitor "Duelo de Titanes"
 // always renders as the web version's <640px stacked-card variant.
@@ -71,12 +120,14 @@ function CompetitorTable({ competitorComparison, colors }: { competitorCompariso
 }
 
 export function CompanyDiagnosticQualityPillar({
-  score, revenueBreakdown, moatPoints, competitorComparison, colors,
+  score, revenueBreakdown, moatPoints, competitorComparison, sectorComparison, ticker, colors,
 }: {
   score: number;
   revenueBreakdown: FullCompanyDiagnosticData["revenueBreakdown"];
   moatPoints: string[];
   competitorComparison: FullCompanyDiagnosticData["competitorComparison"];
+  sectorComparison: FullCompanyDiagnosticData["sectorComparison"];
+  ticker: string;
   colors: any;
 }) {
   const { t } = useTranslation();
@@ -122,6 +173,12 @@ export function CompanyDiagnosticQualityPillar({
             ))}
           </View>
         </SubCard>
+
+        {sectorComparison && (
+          <SubCard tint={colors.accent} icon={<Ionicons name="bar-chart" size={16} color={colors.accentLight} />} title={t("companyDiagnostic.pillars.quality.sectorComparisonTitle")} colors={colors}>
+            <SectorComparison comparison={sectorComparison} ticker={ticker} colors={colors} />
+          </SubCard>
+        )}
 
         {competitorComparison && (
           <SubCard tint="#DD6E63" icon={<Ionicons name="git-compare" size={16} color="#DD6E63" />} title={t("companyDiagnostic.pillars.quality.competitorTitle")} colors={colors}>

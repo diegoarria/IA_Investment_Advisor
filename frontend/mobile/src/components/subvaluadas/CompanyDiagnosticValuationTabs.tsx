@@ -53,6 +53,58 @@ function Step({
   );
 }
 
+// RN port of web's CompanyDiagnosticPEWaterfall.tsx — cascade (sector
+// base multiple + each real fairPeBreakdown.adjustment) instead of a
+// plain text list. Segment width is proportional to |value| over the
+// sum of |base| + |each adjustment| — never over the final fair P/E,
+// which can be smaller than that sum when negative adjustments are
+// involved. The final number shown always comes from the real data,
+// never from summing pixel widths.
+function PEWaterfall({
+  breakdown, t, colors,
+}: { breakdown: NonNullable<FullCompanyDiagnosticData["valuation"]["fairPeBreakdown"]>; t: (k: string, o?: Record<string, unknown>) => string; colors: any }) {
+  const base = breakdown.base_multiple;
+  if (base == null) return null;
+
+  const segments = [
+    { label: t("companyDiagnostic.fairPeBreakdown.baseMultiple"), value: base, kind: "base" as const },
+    ...breakdown.adjustments.map((adj) => ({
+      label: adj.factor, value: adj.points, kind: (adj.points >= 0 ? ("pos" as const) : ("neg" as const)),
+    })),
+  ];
+  const totalSpan = segments.reduce((sum, s) => sum + Math.abs(s.value), 0) || 1;
+
+  return (
+    <View style={{ marginBottom: 10 }}>
+      <View style={{ flexDirection: "row", height: 30, borderRadius: 10, overflow: "hidden", backgroundColor: colors.card }}>
+        {segments.map((s, i) => (
+          <View
+            key={i}
+            style={{
+              width: `${(Math.abs(s.value) / totalSpan) * 100}%`,
+              height: "100%",
+              backgroundColor: s.kind === "base" ? `${colors.textMuted}73` : s.kind === "pos" ? "#4FA695" : "#DD6E63",
+              borderRightWidth: i < segments.length - 1 ? 1.5 : 0,
+              borderRightColor: colors.bgRaised,
+            }}
+          />
+        ))}
+      </View>
+      <View style={{ flexDirection: "row", justifyContent: "space-between", marginTop: 4 }}>
+        <Text style={{ fontSize: 9.5, fontWeight: "800", color: colors.textDim }}>
+          {base.toFixed(1)}x {t("companyDiagnostic.fairPeBreakdown.baseLabel")}
+        </Text>
+        <Text style={{ fontSize: 9.5, fontWeight: "800", color: colors.textDim }}>
+          {t("companyDiagnostic.fairPeBreakdown.adjustmentsLabel")}
+        </Text>
+      </View>
+      <Text style={{ fontSize: 15, fontWeight: "900", color: "#4FA695", textAlign: "right", marginTop: 4 }}>
+        {breakdown.fair_pe.toFixed(1)}x
+      </Text>
+    </View>
+  );
+}
+
 function StepCard({ children, colors }: { children: React.ReactNode; colors: any }) {
   return (
     <View style={{ borderRadius: 18, overflow: "hidden", borderWidth: 1, borderColor: `${_GOLD}33` }}>
@@ -151,20 +203,49 @@ function ValuationTab({ data, t, colors }: { data: FullCompanyDiagnosticData; t:
       {fairPeBreakdown && (
         <Step n={3} label={t("companyDiagnostic.fairPeBreakdown.toggle")} explainer={t("companyDiagnostic.fairPeBreakdown.explainer")} colors={colors}>
           <StepCard colors={colors}>
-            {fairPeBreakdown.adjustments.map((adj) => {
-              const explKey = _ADJUSTMENT_EXPLANATION_KEY[adj.factor];
-              const color = adj.points > 0 ? "#4FA695" : adj.points < 0 ? "#DD6E63" : colors.textDim;
-              return (
-                <View key={adj.factor} style={{ marginBottom: 10 }}>
-                  {explKey && (
-                    <ExplainableValue label={t(`companyDiagnostic.explanations.${explKey}.title`)} summary={t(`companyDiagnostic.explanations.${explKey}.body`)} colors={colors}>
-                      <Text style={{ fontSize: 9.5, fontWeight: "900", textTransform: "uppercase", color }}>{t(`companyDiagnostic.explanations.${explKey}.title`)}</Text>
-                    </ExplainableValue>
-                  )}
-                  <Text style={{ fontSize: 11, lineHeight: 15.5, color: colors.textSub, marginTop: 2 }}>{adj.reason}</Text>
+            {fairPeBreakdown.base_multiple != null && <PEWaterfall breakdown={fairPeBreakdown} t={t} colors={colors} />}
+            <View style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 8, marginTop: 2 }}>
+              {fairPeBreakdown.adjustments.map((adj) => {
+                const explKey = _ADJUSTMENT_EXPLANATION_KEY[adj.factor];
+                const color = adj.points > 0 ? "#4FA695" : adj.points < 0 ? "#DD6E63" : colors.textDim;
+                return (
+                  <View key={adj.factor} style={{ marginBottom: 10 }}>
+                    {explKey && (
+                      <ExplainableValue label={t(`companyDiagnostic.explanations.${explKey}.title`)} summary={t(`companyDiagnostic.explanations.${explKey}.body`)} colors={colors}>
+                        <Text style={{ fontSize: 9.5, fontWeight: "900", textTransform: "uppercase", color }}>{t(`companyDiagnostic.explanations.${explKey}.title`)}</Text>
+                      </ExplainableValue>
+                    )}
+                    <Text style={{ fontSize: 11, lineHeight: 15.5, color: colors.textSub, marginTop: 2 }}>{adj.reason}</Text>
+                  </View>
+                );
+              })}
+            </View>
+            {fairPeBreakdown.factors.length > 0 && (
+              <View style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 8, marginTop: 2 }}>
+                <Text style={{ fontSize: 9.5, fontWeight: "800", textTransform: "uppercase", color: colors.textMuted, marginBottom: 6 }}>
+                  {t("companyDiagnostic.fairPeBreakdown.anchorsTitle")}
+                </Text>
+                <View style={{ flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 6 }}>
+                  {fairPeBreakdown.factors.map((f, i, arr) => (
+                    <React.Fragment key={f.name}>
+                      <View style={{ borderRadius: 8, padding: 8, minWidth: 88, backgroundColor: colors.card }}>
+                        <Text style={{ fontSize: 9, fontWeight: "700", color: colors.textMuted }} numberOfLines={1}>
+                          {f.reason.split("(")[0].trim()}
+                          {f.weight != null && <Text style={{ color: colors.textDim }}> {Math.round(f.weight * 100)}%</Text>}
+                        </Text>
+                        {f.value != null && <Text style={{ fontSize: 13, fontWeight: "900", color: "#4FA695" }}>{f.value.toFixed(1)}x</Text>}
+                      </View>
+                      {i < arr.length - 1 && <Text style={{ fontSize: 13, fontWeight: "800", color: colors.textDim }}>+</Text>}
+                    </React.Fragment>
+                  ))}
+                  <Text style={{ fontSize: 13, fontWeight: "800", color: colors.textDim }}>=</Text>
+                  <View style={{ borderRadius: 8, paddingHorizontal: 10, paddingVertical: 8, alignItems: "center", backgroundColor: `${_GOLD}24`, borderWidth: 1.5, borderColor: _GOLD }}>
+                    <Text style={{ fontSize: 9, fontWeight: "900", textTransform: "uppercase", color: _GOLD }}>{t("companyDiagnostic.fairPeBreakdown.finalPe")}</Text>
+                    <Text style={{ fontSize: 15, fontWeight: "900", color: _GOLD }}>{fairPeBreakdown.fair_pe.toFixed(1)}x</Text>
+                  </View>
                 </View>
-              );
-            })}
+              </View>
+            )}
             <View style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 8, marginTop: 2 }}>
               <Text style={{ fontSize: 10.5, color: colors.textDim }}>
                 {t("companyDiagnostic.fairPeBreakdown.band")}: {fairPeBreakdown.band[0].toFixed(1)}x–{fairPeBreakdown.band[1].toFixed(1)}x
@@ -491,6 +572,8 @@ export function CompanyDiagnosticValuationTabs({ data, colors }: { data: FullCom
             revenueBreakdown={data.revenueBreakdown}
             moatPoints={data.moatPoints}
             competitorComparison={data.competitorComparison}
+            sectorComparison={data.sectorComparison}
+            ticker={data.ticker}
             colors={colors}
           />
         )}

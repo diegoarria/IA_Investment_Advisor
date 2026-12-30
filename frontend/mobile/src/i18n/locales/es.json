@@ -4285,7 +4285,11 @@
         "moatTitle": "Puntos Fuertes del Foso",
         "competitorTitle": "Duelo de Titanes",
         "vs": "vs.",
-        "conclusionLabel": "Conclusión Competitiva Nuvos"
+        "conclusionLabel": "Conclusión Competitiva Nuvos",
+        "sectorComparisonTitle": "Vs. tu sector",
+        "sectorComparisonSubtitle": "Comparado contra {{count}} pares reales de {{sector}} ({{peers}}, y otros del mismo universo curado) — nunca un promedio inventado.",
+        "sectorMedian": "Sector (mediana)",
+        "sectorInsightLabel": "Qué significa"
       },
       "trust": {
         "title": "Confianza",
