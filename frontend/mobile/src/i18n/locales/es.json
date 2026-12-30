@@ -1150,6 +1150,13 @@
         "overvalued": "{{pct}}% sobrevalorada",
         "fair": "Valor razonable"
       }
+    },
+    "radarLock": {
+      "title": "Límite semanal alcanzado",
+      "desc": "Ya desbloqueaste tus 3 empresas gratis de esta semana en Nuvos Radar. Hazte Premium para ver el análisis completo de cualquier empresa, sin límites.",
+      "descGuest": "Crea una cuenta gratis o hazte Premium para ver el análisis completo de esta empresa.",
+      "cta": "Desbloquear Premium",
+      "paywallReason": "Nuvos Radar — límite semanal de empresas"
     }
   },
   "patrimonio": {
