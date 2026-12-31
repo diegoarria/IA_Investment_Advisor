@@ -220,7 +220,7 @@ export default function EtfExplorerPage() {
                 <h1 className="text-[30px] sm:text-[42px] leading-[1.08] font-black tracking-tight mb-3" style={{ color: "var(--text)" }}>{t("etf.explorer.heroTitle")}</h1>
                 <p className="text-[15px] sm:text-[17px] leading-relaxed max-w-2xl" style={{ color: "var(--sub)" }}>{t("etf.explorer.heroSubtitle")}</p>
               </div>
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex items-center gap-2 flex-wrap">
                 <button
                   onClick={() => router.push("/etf/lab")}
                   className="flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-bold transition-transform hover:-translate-y-0.5"

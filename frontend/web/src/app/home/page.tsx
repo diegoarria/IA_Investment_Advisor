@@ -18,7 +18,7 @@ import HomeMarketOverview from "@/components/HomeMarketOverview";
 import StockAvatar from "@/components/StockAvatar";
 import MorningBriefCard from "@/components/MorningBriefCard";
 import ExplainButton from "@/components/ExplainButton";
-import { market as marketApi, notifications as notifApi, profile as profileApi, sync as syncApi, billing } from "@/lib/api";
+import { market as marketApi, notifications as notifApi, profile as profileApi, sync as syncApi, billing, portfolioExposureApi } from "@/lib/api";
 import { useCashDividends } from "@/lib/cashDividendsStore";
 import PricingModal from "@/components/PricingModal";
 import EmbeddedCheckout, { type CheckoutSummary } from "@/components/EmbeddedCheckout";
@@ -541,6 +541,29 @@ export default function HomePage() {
     if (isDismissedToday(TOP_MOVER_INSIGHT_DISMISS_KEY)) setTopMoverDismissed(true);
   }, []);
 
+  // ETF sector-concentration nudge (Diego, 2026-12-30: "nudge de
+  // solapamiento" → pivoted to sector/geo concentration, since real
+  // holdings overlap needs FMP /etf/holdings access this plan doesn't
+  // have). Reuses the EXACT same insight the ETF X-Ray screen already
+  // computes (GET /etf-xray/{id}'s "dominant_sector" observation) — no
+  // new backend logic, and it never shows unless that real observation
+  // actually fired (>= 30% of the user's ETF-only value in one sector).
+  const [etfConcentrationInsight, setEtfConcentrationInsight] = useState<{ sector: string; pct: number } | null>(null);
+  const ETF_CONCENTRATION_INSIGHT_DISMISS_KEY = "nuvos_etf_concentration_insight_dismissed";
+  const [etfConcentrationDismissed, setEtfConcentrationDismissed] = useState(false);
+  useEffect(() => {
+    if (isDismissedToday(ETF_CONCENTRATION_INSIGHT_DISMISS_KEY)) setEtfConcentrationDismissed(true);
+    if (!isAuthenticated) return;
+    portfolioExposureApi.getEtfOnly()
+      .then((res) => {
+        const insight = (res.data?.insights ?? []).find((i: { category: string }) => i.category === "dominant_sector");
+        if (insight?.supporting_data?.sector && insight.supporting_data.total_pct_of_portfolio != null) {
+          setEtfConcentrationInsight({ sector: insight.supporting_data.sector, pct: insight.supporting_data.total_pct_of_portfolio });
+        }
+      })
+      .catch(() => {});
+  }, [isAuthenticated]);
+
   // ── Goal ───────────────────────────────────────────────────────────────────
   const GOAL_MAP: Record<string, { label: string; emoji: string }> = {
     house:             { label: t("common.goalMap.house"),             emoji: "🏠" },
@@ -1062,6 +1085,22 @@ export default function HomePage() {
                 onClose={() => {
                   dismissToday(TOP_MOVER_INSIGHT_DISMISS_KEY);
                   setTopMoverDismissed(true);
+                }}
+              />
+            )}
+
+            {etfConcentrationInsight && !etfConcentrationDismissed && (
+              <InsightCallout
+                icon={<Briefcase className="w-4 h-4" style={{ color: "#D4A24C" }} />}
+                title={t("home.etfConcentrationInsight.title", { sector: etfConcentrationInsight.sector })}
+                body={t("home.etfConcentrationInsight.body", { pct: Math.round(etfConcentrationInsight.pct), sector: etfConcentrationInsight.sector })}
+                cta={{
+                  label: t("home.etfConcentrationInsight.cta"),
+                  onClick: () => router.push("/etf/xray"),
+                }}
+                onClose={() => {
+                  dismissToday(ETF_CONCENTRATION_INSIGHT_DISMISS_KEY);
+                  setEtfConcentrationDismissed(true);
                 }}
               />
             )}
