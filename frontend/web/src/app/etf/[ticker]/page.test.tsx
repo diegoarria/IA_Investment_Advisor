@@ -6,7 +6,8 @@ vi.mock("react-i18next", () => ({
   useTranslation: () => ({
     t: (key: string, optsOrDefault?: unknown) => {
       const opts = typeof optsOrDefault === "object" && optsOrDefault !== null ? (optsOrDefault as Record<string, unknown>) : undefined;
-      if (opts) return key.replace(/\{\{(\w+)\}\}/g, (_m, name) => String(opts[name] ?? ""));
+      const templates: Record<string, string> = { "etf.detail.risk.method": "Daily closes {{start}} to {{end}} ({{observations}} observations) updated {{updated}}" };
+      if (opts) return (templates[key] ?? key).replace(/\{\{(\w+)\}\}/g, (_m, name) => String(opts[name] ?? ""));
       if (typeof optsOrDefault === "string") return optsOrDefault;
       return key;
     },
@@ -53,6 +54,7 @@ function baseOverview(overrides: Record<string, unknown> = {}) {
     price: {
       current: 450.1, change_pct_today: 0.5, year_low: 400, year_high: 460,
       returns: { ytd_pct: 8.2, one_year_pct: 12.3, five_year_pct: 65.4, max_pct: 180.5, max_start_date: "2010-09-07", max_is_full_history: true },
+      risk: { annualized_volatility_pct: 17.4, maximum_drawdown_pct: -12.3, period_start: "2025-10-01", period_end: "2026-10-01", observations: 252, methodology: "split-adjusted daily closes", updated_at: 1700000500, sufficient_history: true },
     },
     dividends: { recent: [{ ex_date: "2026-09-20", amount: 1.8, yield_pct: 1.3, frequency: "quarterly" }], latest_yield_pct: 1.3 },
     data_quality: { source: "fmp", structural_fetched_at: 1700000000, price_fetched_at: 1700000500, missing_fields: [], is_actively_trading: true, suspicious_expense_ratio: false },
@@ -138,6 +140,24 @@ describe("EtfDetailPage — holdings y composición", () => {
 });
 
 describe("EtfDetailPage — casos de datos incompletos (bonos, oro, faltantes)", () => {
+  it("shows risk metrics only with sufficient history and includes the methodology/date context", async () => {
+    getOverviewMock.mockResolvedValue({ data: baseOverview() });
+    render(<EtfDetailPage />);
+    await waitFor(() => expect(screen.getByText("etf.detail.risk.title")).toBeInTheDocument());
+    expect(screen.getByText("17.40%")).toBeInTheDocument();
+    expect(screen.getByText("-12.30%")).toBeInTheDocument();
+    expect(screen.getByText(/2025-10-01.*2026-10-01.*252/)).toBeInTheDocument();
+  });
+
+  it("hides risk metrics when the backend says history is insufficient", async () => {
+    const overview = baseOverview();
+    const price = overview.price as Record<string, unknown>;
+    getOverviewMock.mockResolvedValue({ data: { ...overview, price: { ...price, risk: { sufficient_history: false } } } });
+    render(<EtfDetailPage />);
+    await waitFor(() => expect(screen.getByText("etf.detail.performance.title")).toBeInTheDocument());
+    expect(screen.queryByText("etf.detail.risk.title")).not.toBeInTheDocument();
+  });
+
   it("bond-ETF style: no sector concentration data, geography present — never fabricates a sector sentence", async () => {
     getOverviewMock.mockResolvedValue({
       data: baseOverview({

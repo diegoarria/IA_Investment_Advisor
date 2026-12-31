@@ -35,8 +35,30 @@ export default function TourSpotlight({
   const router = useRouter();
   const [mounted, setMounted] = useState(false);
   const [tooltipPos, setTooltipPos] = useState<TooltipPos | null>(null);
+  // Bug (Diego, 2026-12-30): the dismiss backdrop below is a full-viewport
+  // fixed div at z-10000, way above AppSidebar's z-20 — so while a tour was
+  // active, clicking any sidebar link OTHER than the highlighted element
+  // (e.g. "Simulador Paper Trading" / "Screener Semanal" in the Patrimonio
+  // submenu) never reached its real onClick: the backdrop ate the click and
+  // silently bounced the user to /home via dismiss() instead. Rather than
+  // raising the sidebar's z-index (which would then sit above real modals
+  // like Paywall/EmbeddedCheckout that rely on it staying low), the backdrop
+  // measures the sidebar's actual rendered width and simply stops short of
+  // it, so the sidebar stays naturally clickable through any tour step.
+  const [sidebarRight, setSidebarRight] = useState(0);
 
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    setMounted(true);
+    const measure = () => {
+      const el = document.getElementById("app-sidebar");
+      const rect = el?.getBoundingClientRect();
+      setSidebarRight(rect && rect.width > 0 ? rect.right : 0);
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    const interval = setInterval(measure, 400); // sidebar can open/collapse without a resize event
+    return () => { window.removeEventListener("resize", measure); clearInterval(interval); };
+  }, []);
 
   const updatePos = useCallback(() => {
     const el = document.getElementById(targetId);
@@ -120,9 +142,11 @@ export default function TourSpotlight({
 
   return createPortal(
     <>
-      {/* Click-to-dismiss backdrop — pointer-events only on non-highlighted area */}
+      {/* Click-to-dismiss backdrop — pointer-events only on non-highlighted area.
+          Stops short of the sidebar (see sidebarRight above) so it stays
+          clickable through any tour step instead of bouncing to /home. */}
       <div
-        style={{ position: "fixed", inset: 0, zIndex: 10000, cursor: "default" }}
+        style={{ position: "fixed", top: 0, right: 0, bottom: 0, left: sidebarRight, zIndex: 10000, cursor: "default" }}
         onClick={dismiss}
       />
 

@@ -11,7 +11,7 @@
 import { useEffect, useRef, useState, type ComponentType, type CSSProperties } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
-import { Search, Loader2, AlertTriangle, ChevronRight, ChevronLeft, ShieldCheck, Cpu, HeartPulse, Globe2, Landmark, ShoppingCart, Scale, Beaker, Wallet } from "lucide-react";
+import { Search, Loader2, AlertTriangle, ChevronRight, ChevronLeft, ShieldCheck, Cpu, HeartPulse, Globe2, Landmark, ShoppingCart, Scale, Beaker, Wallet, TrendingUp, PieChart } from "lucide-react";
 import AppSidebar from "@/components/AppSidebar";
 import MarketTickerBar from "@/components/MarketTickerBar";
 import { GlowCard, Eyebrow, IconSquare } from "@/components/subvaluadas/radarUi";
@@ -241,6 +241,20 @@ export default function EtfExplorerPage() {
                   style={{ background: "rgba(0,232,135,0.12)", border: `1px solid ${GOLD}66`, color: GOLD }}
                 >
                   <Wallet className="w-4 h-4" />{t("etf.explorer.ownershipCta")}
+                </button>
+                <button
+                  onClick={() => router.push("/plus/simulator")}
+                  className="flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-bold transition-transform hover:-translate-y-0.5"
+                  style={{ background: "rgba(0,232,135,0.12)", border: `1px solid ${GOLD}66`, color: GOLD }}
+                >
+                  <TrendingUp className="w-4 h-4" />{t("etf.explorer.simulatorCta")}
+                </button>
+                <button
+                  onClick={() => router.push("/etf/xray")}
+                  className="flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-bold transition-transform hover:-translate-y-0.5"
+                  style={{ background: "rgba(0,232,135,0.12)", border: `1px solid ${GOLD}66`, color: GOLD }}
+                >
+                  <PieChart className="w-4 h-4" />{t("etf.explorer.xrayCta")}
                 </button>
               </div>
             </div>

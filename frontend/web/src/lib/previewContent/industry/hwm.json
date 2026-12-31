@@ -2,78 +2,108 @@
   "ticker": "HWM",
   "competitors": [
     {
-      "segment": "Titanio, forjas de precisión, anillos laminados y fundición de inversión",
-      "rivals": ["Precision Castparts (unidad de Berkshire Hathaway)"],
-      "note": "Precision Castparts, propiedad de Berkshire Hathaway desde 2016, es nombrado explícitamente en el Form 10-K de Howmet del año fiscal 2025 como competidor dominante en titanio, forjas de precisión, anillos laminados y fundición de inversión. Su respaldo de capital de un conglomerado con bolsillos profundos lo convierte en un rival con capacidad de inversión sostenida en capacidad de forja y fundición.",
-      "source_name": "Howmet Aerospace Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000004281): https://www.sec.gov/Archives/edgar/data/4281/000000428126000012/hwm-20251231.htm",
-      "confidence": "alta"
+      "segment": "Piezas fundidas aeroespaciales (álabes de turbina, componentes de motor)",
+      "rivals": ["Precision Castparts Corporation (Berkshire Hathaway)", "Doncasters Group Limited", "Consolidated Precision Products"],
+      "note": "Precision Castparts Corporation (PCC), propiedad de Berkshire Hathaway desde su adquisición en 2015-2016 (las fuentes varían en el año exacto), es descrito por análisis de mercado como el competidor más directo y de escala comparable a Howmet en piezas fundidas de precisión para motores a reacción. Un reporte de Aviation Week describe al mercado de piezas fundidas aeroespaciales, de aproximadamente 10,000 millones de dólares, como dominado por solo dos proveedores de gran escala (usando la nomenclatura 'Arconic' y PCC, lo que genera cierta ambigüedad frente al nombre actual de la compañía, Howmet Aerospace desde 2020) junto con el surgimiento de nuevos rivales especializados como Consolidated Precision Products (CPP), que GE Aerospace anunció adquirir por un valor reportado de entre 11,750 y 12,000 millones de dólares.",
+      "source_name": "Aviation Week, 'While Arconic and PCC Continue Castings Dominance, A New Rival Rises': https://aviationweek.com/mro/while-arconic-pcc-continue-castings-dominance-new-rival-rises",
+      "confidence": "media"
     },
     {
-      "segment": "Forjas de precisión",
-      "rivals": ["Aubert & Duval", "Doncasters", "Consolidated Precision Products", "Weber Metals", "Forgital", "Frisa"],
-      "note": "Aubert & Duval es copropiedad de Airbus, Safran y Tikehau Capital, lo que ilustra una dinámica particular del sector: algunos fabricantes de aeronaves y motores participan directamente en la propiedad de proveedores de forjas de precisión, una forma de integración vertical parcial que no aplica a los otros rivales nombrados (Doncasters, Consolidated Precision Products, Weber Metals, Forgital, Frisa), todos ellos proveedores independientes especializados nombrados explícitamente en el Form 10-K de Howmet.",
-      "source_name": "Howmet Aerospace Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000004281): https://www.sec.gov/Archives/edgar/data/4281/000000428126000012/hwm-20251231.htm",
-      "confidence": "alta"
+      "segment": "Titanio y aleaciones de titanio (forjas, extrusiones, piezas fundidas)",
+      "rivals": ["VSMPO-AVISMA", "ATI Inc. (segmento High-Performance Materials & Components)"],
+      "note": "VSMPO-AVISMA, con sede en Rusia, es uno de los mayores productores mundiales de titanio y compite con el negocio de titanio de Howmet (dentro de Engineered Structures); ATI Inc., a través de su segmento de materiales y componentes de alto desempeño, también compite en aleaciones especializadas para aeroespacial. Un perfil de competidores de terceros señala que, tras la adquisición de Precision Castparts por Berkshire Hathaway, esa entidad también se convirtió en un competidor relevante en titanio y aleaciones de titanio, forjas de precisión, anillos laminados sin costura y piezas fundidas, incluyendo álabes.",
+      "source_name": "CB Insights, perfil de competidores de Howmet International y Precision Castparts (fuente secundaria de agregación de mercado): https://www.cbinsights.com/company/precision-castparts/alternatives-competitors",
+      "confidence": "media"
     },
     {
-      "segment": "Titanio y forjas de precisión (proveedor ruso)",
-      "rivals": ["VSMPO"],
-      "note": "VSMPO (VSMPO-AVISMA) es nombrado en el Form 10-K de Howmet como competidor en titanio y forjas de precisión. Esta investigación no encontró en el texto revisado del 10-K una mención explícita de sanciones específicas contra este proveedor vinculadas al conflicto Rusia-Ucrania; el 10-K sí vincula ese conflicto con volatilidad general en los precios globales del titanio, pero no con una sanción directa a VSMPO. Cualquier narrativa sobre sanciones a VSMPO debe tratarse como no verificada de forma independiente.",
-      "source_name": "Howmet Aerospace Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000004281): https://www.sec.gov/Archives/edgar/data/4281/000000428126000012/hwm-20251231.htm",
+      "segment": "Sujetadores aeroespaciales de ingeniería",
+      "rivals": ["LISI Aerospace"],
+      "note": "LISI Aerospace, parte del grupo francés LISI, es un competidor especializado en sujetadores y herrajes de ingeniería para la industria aeroespacial, compitiendo directamente con el segmento Fastening Systems de Howmet. No se verificó en esta investigación una cifra de participación de mercado específica y consistente entre fuentes para LISI Aerospace frente a Howmet en este segmento.",
+      "source_name": "Henry Fund (Universidad de Iowa), reporte de análisis de Howmet Aerospace, marzo de 2026: https://henryfund.tippie.uiowa.edu/sites/henryfund.tippie.uiowa.edu/files/2026-03/Howmet-Aerospace-2025.pdf",
+      "confidence": "baja"
+    },
+    {
+      "segment": "Clientes que podrían convertirse en fuente interna de piezas (integración vertical de clientes)",
+      "rivals": ["GE Aerospace (vía adquisición de Consolidated Precision Products)"],
+      "note": "GE Aerospace, uno de los clientes más grandes de Howmet, anunció la adquisición de Consolidated Precision Products (CPP), un fabricante independiente de piezas fundidas, por un valor reportado de entre 11,750 y 12,000 millones de dólares según distintas fuentes de prensa. Esto convierte a GE Aerospace en un competidor potencial de naturaleza distinta: no compite hoy vendiendo piezas a terceros, pero la operación podría darle una fuente interna adicional de piezas calificadas y reducir su compra a proveedores externos como Howmet en el largo plazo, aunque análisis de terceros señalan que calificar y escalar nueva capacidad de fundición no ocurre de inmediato.",
+      "source_name": "Cobertura de prensa financiera sobre la adquisición de Consolidated Precision Products por GE Aerospace, 2025-2026 (cifras de valoración varían por fuente; pendiente de confirmación contra el comunicado oficial de GE Aerospace)",
       "confidence": "media"
     }
   ],
   "market_growth": {
     "findings": [
       {
-        "label": "Crecimiento de ingresos y utilidad por acción ajustada en el tercer trimestre de 2026",
-        "finding": "Howmet reportó ingresos de 2,700 millones de dólares en el tercer trimestre de 2026 (+29% interanual, +25% orgánico, el resto por adquisiciones) y utilidad por acción ajustada de 1.46 dólares (+54% interanual), elevando su guía de ingresos para el año completo 2026 a un rango de 10,290 a 10,310 millones de dólares, frente a ingresos de aproximadamente 8,300 millones de dólares en el año fiscal 2025 (+11% interanual).",
-        "figure_note": "Ingresos del tercer trimestre de 2026 de 2,700 millones de dólares (+29%); utilidad por acción ajustada de 1.46 dólares (+54%); guía de ingresos para el año completo 2026 de 10,290 a 10,310 millones de dólares.",
-        "source_document_date": "2026-10-29",
+        "label": "Crecimiento récord de ingresos, utilidad operativa y flujo de caja libre en el año fiscal 2025",
+        "finding": "Howmet Aerospace reportó ingresos récord de 8,300 millones de dólares en el año fiscal 2025 (+11% frente a 2024), impulsados principalmente por el mercado de Aeroespacial Comercial (+12%), utilidad operativa récord de 2,000 millones de dólares (+25%) y flujo de caja libre récord de 1,430 millones de dólares, tras un gasto de capital también récord de 453 millones de dólares destinado en parte a aliviar restricciones de capacidad.",
+        "figure_note": "Ingresos de 8,300 millones de dólares (+11%); utilidad operativa de 2,000 millones de dólares (+25%); flujo de caja libre de 1,430 millones de dólares.",
+        "source_document_date": "2026-02-12",
         "source_accessed_at": "2026-12-27",
         "confidence": "alta"
       },
       {
-        "label": "Mix de ventas por mercado en el año fiscal 2025",
-        "finding": "El mix de ventas de Howmet por mercado en 2025 fue: Aeroespacial Comercial 53%, Aeroespacial Defensa 17%, Transporte Comercial 15%, Turbinas de Gas 11% y Otro 4%, es decir, aproximadamente 70% del ingreso total combinado entre aeroespacial comercial y de defensa, según el Form 10-K del año fiscal 2025 de la compañía.",
-        "figure_note": "Aeroespacial Comercial 53%; Aeroespacial Defensa 17%; Transporte Comercial 15%; Turbinas de Gas 11%; Otro 4%.",
-        "source_document_date": "2026-02-12",
+        "label": "Aceleración adicional del crecimiento en 2026, con guía elevada hacia 2027",
+        "finding": "Howmet guio ingresos del año fiscal 2026 en un rango de 9,000 a 9,200 millones de dólares (base de 9,100 millones de dólares), y según el comunicado de resultados del tercer trimestre de 2026, reportó un crecimiento de ingresos de 29% interanual (25% orgánico) en ese trimestre, además de guiar ingresos de aproximadamente 11,500 millones de dólares para el año fiscal 2027 (+12% interanual), lo que indica una aceleración sostenida de la demanda de piezas de motores a reacción y aeroestructuras frente al crecimiento de 11% reportado en 2025.",
+        "figure_note": "Ingresos del tercer trimestre de 2026 +29% interanual (+25% orgánico); guía de ingresos del año fiscal 2027 de aproximadamente 11,500 millones de dólares (+12% interanual).",
+        "source_document_date": "2026-10-01",
         "source_accessed_at": "2026-12-27",
-        "confidence": "alta"
+        "confidence": "media"
       }
     ]
   },
   "competitive_strength": [
     {
-      "rival": "Precision Castparts (Berkshire Hathaway)",
-      "evidence": "Precision Castparts es considerado el competidor más directo y mejor capitalizado de Howmet en titanio, forjas de precisión, anillos laminados y fundición de inversión, respaldado por el capital de Berkshire Hathaway desde su adquisición en 2016.",
-      "caveat": "Esta investigación no verificó cifras de participación de mercado exacta de Howmet frente a Precision Castparts por segmento específico; la comparación se basa en la mención explícita de ambos como competidores directos en el Form 10-K de Howmet, no en un análisis independiente de cuota de mercado.",
-      "source_name": "Howmet Aerospace Inc. - Form 10-K año fiscal 2025, presentado ante la SEC (CIK 0000004281): https://www.sec.gov/Archives/edgar/data/4281/000000428126000012/hwm-20251231.htm",
+      "rival": "Precision Castparts Corporation (Berkshire Hathaway)",
+      "evidence": "PCC es descrito por análisis de mercado como uno de los dos proveedores dominantes, junto con Howmet, en un mercado de piezas fundidas aeroespaciales de aproximadamente 10,000 millones de dólares; al ser propiedad de Berkshire Hathaway, PCC cuenta con el respaldo de capital de un conglomerado de gran escala, lo que podría darle flexibilidad financiera distinta a la de Howmet como compañía cotizada de forma independiente.",
+      "caveat": "No se verificó en esta investigación una comparación cuantitativa directa de ingresos, márgenes o participación de mercado específica entre Howmet y PCC, dado que Precision Castparts no reporta resultados financieros públicos separados tras ser adquirida por Berkshire Hathaway.",
+      "source_name": "Aviation Week, 'While Arconic and PCC Continue Castings Dominance, A New Rival Rises': https://aviationweek.com/mro/while-arconic-pcc-continue-castings-dominance-new-rival-rises",
+      "confidence": "media"
+    },
+    {
+      "rival": "GE Aerospace (como cliente y potencial competidor vía CPP)",
+      "evidence": "GE Aerospace representa, según una fuente secundaria, aproximadamente 11% de las ventas a terceros de Howmet en el año fiscal 2025, lo que le da una influencia significativa como cliente; su adquisición anunciada de Consolidated Precision Products podría, en el largo plazo, darle una fuente interna adicional de piezas fundidas calificadas, cambiando la naturaleza de su relación con Howmet de cliente puro a cliente con capacidad interna parcialmente competidora.",
+      "caveat": "Esta es una evaluación de riesgo prospectivo basada en una operación anunciada, no un efecto ya medido en los ingresos o márgenes de Howmet; la cifra de concentración de ventas de GE Aerospace (11%) proviene de una fuente secundaria no verificada directamente contra el Form 10-K del año fiscal 2025 de Howmet.",
+      "source_name": "Resumen de terceros sobre los resultados del año fiscal 2025 de Howmet Aerospace citando concentración de ventas por cliente (fuente secundaria, pendiente de verificación directa contra el Form 10-K del año fiscal 2025 en SEC EDGAR, CIK 0000004281)",
       "confidence": "media"
     }
   ],
   "industry_shifts": [
     {
-      "change": "El sector de forjas, fundición y productos de titanio aeroespacial enfrenta una escasez estructural de capacidad —forjas, fundición, titanio y mano de obra calificada— según comentario de Aviation Week.",
-      "what_it_means": "Esta escasez de capacidad tiene un efecto doble: por un lado, limita cuánto pueden crecer proveedores establecidos como Howmet para satisfacer el aumento de tasas de producción de Boeing y Airbus; por otro, ha permitido la entrada o el crecimiento de nuevos rivales especializados (como Forgital y Consolidated Precision Products) que compiten por la misma capacidad escasa, en lugar de reforzar exclusivamente la posición de los proveedores ya calificados.",
-      "effect_on_company": "No se cuantificó en esta investigación el efecto específico de esta escasez de capacidad en los ingresos o márgenes de Howmet; se trata de contexto cualitativo de la industria, no de un dato financiero medido directamente de los reportes de la compañía.",
+      "change": "La recuperación sostenida de las tasas de producción (build rates) de aviones comerciales de fuselaje estrecho (narrowbody) y la expectativa de aumento de las tasas de fuselaje ancho (wide-body) en los próximos dos años, según comentario de la administración de Howmet en su llamada de resultados del segundo trimestre de 2026.",
+      "what_it_means": "La industria aeroespacial comercial global continúa su recuperación post-pandemia hacia tasas de producción más altas, lo que incrementa la demanda de componentes de motores y estructuras de aviones nuevos en toda la cadena de suministro, incluyendo a proveedores como Howmet.",
+      "effect_on_company": "Howmet basó su guía de ingresos del año fiscal 2026 (9,000 a 9,200 millones de dólares) en supuestos específicos de tasa de producción de Boeing (40 aviones 737 por mes, aumento del 787 de 7 a 8 por mes) y Airbus (60 A320 por mes, 6 A350 por mes); el crecimiento de ingresos reportado se aceleró a +29% interanual en el tercer trimestre de 2026 frente a +11% en el año fiscal 2025 completo.",
       "is_prediction": false,
-      "source_name": "Comentario de Aviation Week sobre capacidad de forja y fundición aeroespacial (fuente de prensa secundaria, fecha exacta no confirmada con precisión en esta investigación)",
+      "source_name": "The Motley Fool, transcripción de la llamada de resultados del segundo trimestre de 2026 de Howmet Aerospace: https://www.fool.com/earnings/call-transcripts/2026/08/13/howmet-aerospace-hwm-q2-2026-earnings-call-transcript/",
       "confidence": "media"
     },
     {
-      "change": "El aumento gradual de las tasas de producción de Boeing (737 MAX: 38 a 42 unidades por mes desde octubre de 2025, con meta de 47 y luego 52 unidades por mes a inicios de 2027) y la meta de Airbus de 70 a 75 unidades de la familia A320 por mes para fines de 2027.",
-      "what_it_means": "Un aumento sostenido en las tasas de producción de aeronaves comerciales se traduce, con cierto rezago, en mayor demanda de componentes de motor por parte de los fabricantes de motores que son clientes de Howmet (RTX/Pratt & Whitney y GE Aerospace), aunque la meta de Airbus está limitada principalmente por escasez de motores geared turbofan de Pratt & Whitney, no por la capacidad de Howmet.",
-      "effect_on_company": "Howmet no vende directamente a Boeing o Airbus, por lo que el efecto sobre sus ingresos es indirecto, vía la demanda de componentes de motor de sus clientes OEM; el propio Form 10-K de Howmet reconoce que las tasas de producción de Boeing han tenido y se espera que sigan teniendo un impacto material en su desempeño financiero.",
+      "change": "La transición simultánea de la industria a nuevas configuraciones de álabes de turbina para los motores CFM LEAP y Pratt & Whitney GTF, que se produce en paralelo con piezas de diseño heredado (legacy) al menos hasta 2026-2027, junto con visitas de taller (shop visits) más frecuentes porque los motores más nuevos operan a temperaturas más altas y sus álabes se desgastan más rápido.",
+      "what_it_means": "El negocio de repuestos (aftermarket) de motores a reacción se vuelve estructuralmente más importante y recurrente para proveedores de piezas calificadas como Howmet, en lugar de depender solo de la venta de piezas nuevas (OE) para motores recién fabricados.",
+      "effect_on_company": "El negocio de aftermarket de Howmet se ha duplicado desde 2019 y representa aproximadamente 20% de los ingresos totales de la compañía y 40% de los ingresos del segmento Engine Products, según un análisis de una conferencia de inversionistas de Bernstein de 2025 no verificado de forma independiente contra el 10-K.",
+      "is_prediction": false,
+      "source_name": "Quartr, resumen de la Bernstein 41st Annual Strategic Decisions Conference 2025 de Howmet Aerospace: https://quartr.com/events/howmet-aerospace-inc-hwm-bernstein-41st-annual-strategic-decisions-conference-2025_3Yoe54ta",
+      "confidence": "media"
+    },
+    {
+      "change": "GE Aerospace anunció la adquisición de Consolidated Precision Products (CPP), un fabricante independiente de piezas fundidas, por un valor reportado de entre 11,750 y 12,000 millones de dólares según distintas fuentes de prensa.",
+      "what_it_means": "El mercado de piezas fundidas aeroespaciales, ya concentrado entre pocos proveedores de gran escala (principalmente Howmet y Precision Castparts), podría experimentar una mayor integración vertical por parte de los propios fabricantes de motores, cambiando la dinámica de poder de negociación entre proveedores de piezas fundidas y sus clientes de motores.",
+      "effect_on_company": "Si GE Aerospace dirige una parte relevante de la producción de CPP hacia sus propios programas de motores en lugar de comprarla a proveedores externos, la operación podría reducir el poder de negociación de Howmet frente a GE Aerospace (su cliente más grande, con aproximadamente 11% de las ventas de 2025 según fuente secundaria) en futuras negociaciones de contrato y precio; análisis de terceros señalan, sin embargo, que calificar y escalar la nueva capacidad de CPP tomará tiempo, por lo que el efecto no es inmediato.",
       "is_prediction": true,
-      "source_name": "Howmet Aerospace Inc. - Form 10-K año fiscal 2025 (SEC EDGAR); cobertura de prensa financiera sobre anuncios de tasa de producción de Boeing (27 de mayo de 2026) y metas de Airbus para 2027",
+      "source_name": "Cobertura de prensa financiera sobre la adquisición de Consolidated Precision Products por GE Aerospace, 2025-2026 (cifras de valoración varían por fuente; pendiente de confirmación contra el comunicado oficial de GE Aerospace)",
+      "confidence": "media"
+    },
+    {
+      "change": "Howmet amplió su cartera de negocios adyacentes mediante la adquisición del negocio CAM (Clamping, Attaching and Monitoring) de Stanley Black & Decker por aproximadamente 1,800 millones de dólares, anunciada en mayo de 2025 y cerrada durante el primer semestre de 2026.",
+      "what_it_means": "La industria de sujetadores y productos de sujeción industrial, adyacente al negocio de Fastening Systems de Howmet, sigue consolidándose a través de adquisiciones de grandes fabricantes diversificados que buscan añadir escala y categorías de producto complementarias.",
+      "effect_on_company": "El efecto de la adquisición de CAM ya se refleja en los ingresos reportados del segundo trimestre de 2026 de Howmet, aunque esta investigación no encontró un desglose específico y verificado del ingreso incremental que aportó esa adquisición en ese periodo ni de las sinergias de costos esperadas.",
+      "is_prediction": false,
+      "source_name": "Howmet Aerospace Inc. - comunicado de resultados del segundo trimestre de 2026 (referencia al cierre y efecto en ingresos de la adquisición de CAM): https://www.barchart.com/story/news/3687511/howmet-aerospace-reports-second-quarter-2026-results",
       "confidence": "media"
     }
   ],
   "watch": [
-    "Cualquier ganancia o pérdida de programa de motor o estructura de Howmet frente a Precision Castparts, Aubert & Duval, u otros rivales nombrados en su Form 10-K.",
-    "El ritmo real de aumento de las tasas de producción de Boeing y Airbus frente a las metas anunciadas (47 y luego 52 unidades por mes para el 737 MAX a inicios de 2027; 70 a 75 unidades por mes para la familia A320 de Airbus para fines de 2027), y su efecto medible en la demanda de componentes de motor de los clientes OEM de Howmet.",
-    "Confirmar si existe o no un riesgo de sanciones específico sobre VSMPO-AVISMA que afecte la disponibilidad o el precio del titanio para toda la industria, dato no verificado de forma independiente en esta investigación.",
-    "La evolución de la escasez estructural de capacidad de forja, fundición y mano de obra calificada en el sector, y si esta abre espacio sostenido a nuevos entrantes o si refuerza la posición de los proveedores ya calificados como Howmet."
+    "El cierre regulatorio y la integración de la adquisición de Consolidated Precision Products por GE Aerospace, y su efecto medible en el poder de negociación y los términos de contrato entre GE Aerospace y Howmet en los próximos años.",
+    "Confirmar directamente contra el Form 10-K del año fiscal 2025 de Howmet Aerospace la cifra exacta de concentración de ventas por cliente (RTX y GE Aerospace reportados en aproximadamente 11% cada uno según fuente secundaria) y el desglose de ingresos por segmento.",
+    "El ritmo real de aumento de las tasas de producción de aviones de fuselaje ancho (wide-body) de Boeing y Airbus en los próximos dos años frente a lo asumido en la guía de Howmet, y cualquier recorte de tasa de producción que afecte la demanda de piezas de la compañía.",
+    "El desempeño financiero y las sinergias reportadas de la adquisición del negocio CAM de Stanley Black & Decker en los trimestres posteriores a su cierre en el primer semestre de 2026."
   ]
 }

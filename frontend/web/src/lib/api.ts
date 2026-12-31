@@ -1512,6 +1512,28 @@ export const portfolioExposureApi = {
   // simulate_real_position_buy_and_hold).
   buyAndHoldRealPosition: (portfolioId: string, ticker: string) =>
     postWithRetry(`/api/portfolio-exposure/${portfolioId}/buy-and-hold-simulation/real-position`, { ticker }, { timeout: 30000 }),
+  // Nuvos Plus — Portfolio Simulator ("Strategy Builder", 2026-12-30):
+  // asignación hipotética entre ETFs/acciones, sin portfolioId (no gira
+  // sobre una posición real). `allocations` en puntos porcentuales
+  // (0-100), igual que el resto de la UI — el backend los divide por 100.
+  strategySimulation: (
+    allocations: Record<string, number>,
+    initialCapital: number,
+    monthlyContribution: number,
+    period: "1y" | "3y" | "5y" | "10y",
+    rebalanceFrequency: "none" | "monthly" | "quarterly" | "annual" = "none"
+  ) =>
+    postWithRetry(
+      `/api/portfolio-exposure/strategy-simulation`,
+      { allocations, initial_capital: initialCapital, monthly_contribution: monthlyContribution, period, rebalance_frequency: rebalanceFrequency },
+      { timeout: 30000 }
+    ),
+  // ETF X-Ray (2026-12-30) — same exposure math as .get/.simulate, scoped
+  // to only the user's ETF holdings (equity positions excluded from the
+  // input entirely). Lives inside Explorar ETFs, not Distribución.
+  getEtfOnly: (portfolioId: string = "default") => getWithRetry(`/api/portfolio-exposure/etf-xray/${portfolioId}`, { timeout: 25000 }),
+  simulateEtfAddition: (portfolioId: string, ticker: string, amount: number) =>
+    postWithRetry(`/api/portfolio-exposure/etf-xray/${portfolioId}/simulate`, { ticker, amount }, { timeout: 25000 }),
 };
 
 export const voiceCallsApi = {

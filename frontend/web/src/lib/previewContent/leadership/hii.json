@@ -2,46 +2,52 @@
   "ticker": "HII",
   "ceo": {
     "name": "Christopher D. Kastner",
-    "role_explanation": "Es presidente y director ejecutivo (President and CEO) de Huntington Ingalls Industries desde enero de 2022, habiendo ocupado previamente los cargos de director de operaciones (COO) y director financiero (CFO) de la compañía. Bajo su gestión, HII ha reportado crecimiento de ingresos en los tres segmentos (Newport News Shipbuilding, Ingalls Shipbuilding y Mission Technologies) y un backlog récord, aunque también enfrenta hallazgos de la GAO sobre sobrecostos y retrasos en los programas de submarinos clase Virginia y Columbia.",
-    "since": "2022-01-01",
-    "source_name": "Virginia Business (30 de agosto de 2026); comunicados de prensa de HII",
+    "role_explanation": "Es el presidente y director ejecutivo (President and CEO) de Huntington Ingalls Industries desde el 1 de marzo de 2022, cuando sucedió a Mike Petters -quien había dirigido la compañía desde su escisión de Northrop Grumman en 2011- como parte de un proceso de sucesión planeado por varios años. Petters pasó a presidente vicepresidente ejecutivo (Executive Vice Chairman) de la junta directiva. Antes de ser CEO, Kastner fue director de operaciones (COO) de HII desde febrero de 2021 y anteriormente se desempeñó como director financiero (CFO) de la compañía.",
+    "since": "2022-03-01",
+    "source_name": "USNI News - 'Long-time Huntington Ingalls CEO Mike Petters Steps Down; COO Kastner to Take Charge', 28 de enero de 2022: https://news.usni.org/2022/01/28/long-time-huntington-ingalls-ceo-mike-petters-steps-down-coo-kastner-to-take-charge",
+    "source_document_date": "2022-01-28",
+    "source_accessed_at": "2026-12-27",
     "confidence": "alta"
   },
   "capital_allocation": {
-    "fiscal_year": "2025 (año calendario, terminado el 31 de diciembre de 2025)",
-    "source_name": "HII - comunicado de resultados del cuarto trimestre y año completo 2025, 5 de febrero de 2026 (Form 8-K, SEC EDGAR, CIK 1501585)",
-    "note": "La investigación que sustenta esta ficha confirmó ingresos totales de 12,484 millones de dólares (+8.2%), utilidad operativa de 657 millones de dólares (margen 5.3%), utilidad neta de 605 millones de dólares (frente a 550 millones de dólares en 2024), utilidad por acción diluida de 15.39 dólares, y flujo de caja libre de 800 millones de dólares (frente a solo 40 millones de dólares en 2024) para el año fiscal 2025. NO se investigaron en este pase cifras exactas de dividendos pagados, recompras de acciones o gasto de capital (capex) — se recomienda que quien finalice esta ficha las obtenga directamente del Item 5 y el estado de flujo de efectivo del Form 10-K más reciente de HII antes de poblar los campos de capex/dividendos/recompras con cifras específicas.",
-    "capex": "no investigado en este pase — requiere confirmación directa contra el Form 10-K de HII",
-    "long_term_debt": "no investigado en este pase — requiere confirmación directa contra el Form 10-K de HII",
-    "dividends_paid": "no investigado en este pase — requiere confirmación directa contra el Form 10-K de HII",
-    "buybacks": "no investigado en este pase — requiere confirmación directa contra el Form 10-K de HII"
+    "fiscal_year": "2025 (año fiscal terminado el 31 de diciembre de 2025)",
+    "source_name": "HII - comunicado y presentación de resultados del cuarto trimestre y año completo 2025, principios de 2026: https://s29.q4cdn.com/772422961/files/doc_financials/2025/ar/HII-2025-Annual-Report-Final.pdf",
+    "note": "HII invirtió aproximadamente 396 millones de dólares en gasto de capital (capex) en 2025, equivalente a 3.2% de los ingresos del año; la compañía indicó que el capex se mantendrá elevado en 2026, con una meta de 500 a 600 millones de dólares, dado el conjunto de oportunidades de inversión en sus astilleros. HII pagó aproximadamente 213 millones de dólares en dividendos durante 2025 y, según una presentación a inversionistas, no recompró acciones propias en el año. El flujo de caja de operación de 2025 fue de 1,196 millones de dólares y el flujo de caja libre fue de 800 millones de dólares; la compañía cerró el año con 774 millones de dólares en efectivo y una liquidez total de aproximadamente 2,500 millones de dólares. El director ejecutivo Chris Kastner ha descrito el enfoque de asignación de capital como 'balanceado', priorizando históricamente la reinversión en los astilleros antes que dividendos o recompras, y advirtió que el flujo de caja de construcción naval puede ser 'irregular' (lumpy) entre trimestres; la guía de flujo de caja libre para 2026 es de 500 a 600 millones de dólares, con un primer trimestre de 2026 que la compañía anticipó como un uso neto de caja de aproximadamente 600 millones de dólares.",
+    "source_document_date": "2026-01-29",
+    "source_accessed_at": "2026-12-27"
   },
   "decisions": [
     {
-      "decision": "Bajo la gestión de Kastner, HII continuó ejecutando los programas de submarinos Virginia y Columbia-class y los contratos de portaaviones clase Ford pese a sobrecostos y retrasos documentados por la GAO, en lugar de renegociar fundamentalmente el alcance de los programas.",
-      "outcome": "La Marina y HII-NNS están trabajando en una 'estrategia de construcción alternativa agresiva' para recuperar hasta 12 meses de cronograma en el programa Columbia, según el informe de la GAO de diciembre de 2026; no se verificó en esta investigación el resultado final de esa estrategia ni su efecto en los márgenes futuros de Newport News Shipbuilding.",
-      "uncertainty": "No se localizó una respuesta pública directa de Kastner o de HII al informe específico de la GAO de diciembre de 2026 en esta investigación.",
-      "source_name": "Informe de la GAO de diciembre de 2026, cobertura de USNI News y Defense News, 22 de diciembre de 2026"
+      "decision": "Mantener el capex elevado en 2025 (396 millones de dólares, 3.2% de los ingresos) y elevar la meta para 2026 a un rango de 500 a 600 millones de dólares, priorizando la reinversión en los astilleros de Newport News e Ingalls por encima de recompras de acciones, que fueron nulas en 2025.",
+      "outcome": "Coincidió con un año de crecimiento de ingresos de doble dígito en dos de los tres segmentos (Newport News +9.0%, Ingalls +11.2%) y con una cartera de pedidos que se disparó a 53,100 millones de dólares al cierre de 2025 tras 16,900 millones de dólares en nuevos contratos; esta investigación no pudo confirmar con una fuente primaria qué proporción específica del capex de 2025 se destinó a expandir capacidad física de construcción de submarinos frente a mantenimiento de instalaciones existentes.",
+      "uncertainty": "No se verificó en esta investigación una meta explícita y pública de asignación porcentual entre capex, dividendos y eventuales recompras futuras, más allá de las cifras reportadas y de los comentarios cualitativos de la administración en la llamada de resultados.",
+      "source_name": "HII - comunicado y presentación de resultados del cuarto trimestre y año completo 2025: https://s29.q4cdn.com/772422961/files/doc_financials/2025/ar/HII-2025-Annual-Report-Final.pdf"
     },
     {
-      "decision": "Transición del puesto de director financiero: Nicolas Schuck sucederá a Tom Stiehle como EVP y CFO de HII, efectivo el 1 de marzo de 2027.",
-      "outcome": "El cambio no afecta al CEO (Kastner continúa en el cargo) ni se encontró evidencia de que esté vinculado a un desempeño financiero deficiente; se trata de una sucesión planificada.",
-      "uncertainty": "No se investigaron en esta ficha los motivos específicos ni la trayectoria profesional completa de Nicolas Schuck más allá del anuncio de la sucesión.",
-      "source_name": "HII - comunicado de prensa, 20 de octubre de 2026"
+      "decision": "Reasignación de recursos y personal hacia el programa de submarinos clase Columbia (la máxima prioridad de la Marina de EE.UU.) en detrimento del cronograma del programa clase Virginia, según documentó la GAO en su reporte de diciembre de 2026, afectando tanto a Newport News Shipbuilding (HII) como a Electric Boat (General Dynamics).",
+      "outcome": "El resultado documentado fue un retraso de hasta 47 meses en los submarinos clase Virginia del Bloque V, mientras que el submarino líder de la clase Columbia también acumula al menos 18 meses de retraso y 11,700 millones de dólares de sobrecosto; no se trata de una decisión unilateral de HII, sino de una priorización impuesta por la Marina de EE.UU. como cliente, que HII y Electric Boat debieron ejecutar con los recursos de mano de obra disponibles.",
+      "uncertainty": "Esta investigación no desglosó qué proporción de la reasignación de personal correspondió específicamente a Newport News Shipbuilding frente a Electric Boat, ni el efecto financiero puntual de estos retrasos sobre los resultados reportados por HII en 2025-2026.",
+      "source_name": "U.S. Government Accountability Office (GAO) - reporte sobre programas de construcción de submarinos de la Marina, 20 de diciembre de 2026, vía USNI News: https://news.usni.org/2026/12/22/gao-report-on-navy-submarine-construction"
+    },
+    {
+      "decision": "Bajo la dirección de Kastner, HII elevó su guía de ingresos de construcción naval para el año fiscal 2026 a un rango de 10,500 a 10,700 millones de dólares tras el tercer trimestre de 2026, y Kastner declaró públicamente que la compañía ya tiene asegurado aproximadamente el 90% de sus ingresos de construcción naval esperados hasta 2030.",
+      "outcome": "La elevación de la guía coincidió con un trimestre de ingresos récord (3,500 millones de dólares, +10.8% interanual) y un salto en nuevos contratos a 32,400 millones de dólares, impulsado por la adjudicación de submarinos de julio de 2026; Kastner también señaló en la llamada de resultados que el programa de fragatas FF(X) de Ingalls debe asegurar el contrato del segundo buque en el primer trimestre de 2027 para mantenerse en cronograma, identificando este hito como una prioridad de ejecución a corto plazo.",
+      "uncertainty": "No se verificó en esta investigación si la cifra de '90% de ingresos asegurados hasta 2030' citada por Kastner incluye únicamente contratos firmados y financiados o también opciones contractuales no ejercidas (unexercised options); esto afecta qué tan firme es realmente esa visibilidad de ingresos.",
+      "source_name": "HII - comunicado y llamada de resultados del tercer trimestre de 2026, 29 de octubre de 2026: https://www.morningstar.com/news/globe-newswire/9855637/hii-reports-third-quarter-2026-results"
     }
   ],
   "incentive_alignment": {
-    "note": "Esta investigación no verificó la Tabla Resumen de Compensación de Christopher Kastner directamente desde el Form DEF 14A más reciente de HII presentado ante la SEC. No se debe tratar ninguna cifra de compensación como un hecho verificado hasta confirmarla directamente contra ese documento.",
+    "note": "No se encontró en esta investigación una cifra de compensación total de Chris Kastner para el año fiscal 2025 que se pudiera verificar directamente en la Tabla Resumen de Compensación (Summary Compensation Table) del Form DEF 14A más reciente de HII (la circular de poder de 2026, presentada el 20 de marzo de 2026, que cubre el año fiscal 2025). Se identificó que dicho documento existe y que su sección de compensación ejecutiva debería contener esa cifra, pero esta investigación no logró extraer el dato exacto desglosado por componente (salario, bono, acciones, pensión, otros) de ese documento. Fuentes secundarias no verificadas de forma independiente estiman la compensación total de Kastner en aproximadamente 13.8 millones de dólares para 2025 (Quiver Quantitative) y reportan una cifra de 14,553,665 dólares para 2024 (Fintool, con un salario base de 1,300,000 dólares y 231,738 dólares en otra compensación). Por lo tanto, NO se incluye ninguna cifra de compensación verificada de Kastner en esta ficha, para evitar presentar un número no confirmado contra el documento primario.",
     "compensation_verified": false,
-    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A definitivo más reciente de Huntington Ingalls Industries en SEC EDGAR (CIK 1501585)",
-    "source_name": "No aplica — campo no verificado en esta investigación",
-    "source_document_date": "2026-12-27",
+    "compensation_period": "no verificado en esta investigación — requiere revisar directamente la Tabla Resumen de Compensación del Form DEF 14A de 2026 de HII en SEC EDGAR (cubre el año fiscal 2025)",
+    "source_name": "HII - Form DEF 14A (circular de poder 2026, cobertura del año fiscal 2025): https://s29.q4cdn.com/772422961/files/doc_financials/2025/ar/HII-2026-DEF14A-Proxy-Statement-Final-reduced.pdf",
+    "source_document_date": "2026-03-20",
     "source_accessed_at": "2026-12-27"
   },
   "watch": [
-    "El seguimiento de los hallazgos de la GAO de diciembre de 2026 sobre los programas Virginia y Columbia, y cualquier respuesta pública de HII o de la Marina sobre la 'estrategia de construcción alternativa agresiva' para recuperar cronograma.",
-    "La transición de director financiero de Tom Stiehle a Nicolas Schuck, efectiva el 1 de marzo de 2027, y si trae consigo algún cambio en la estrategia de asignación de capital de la compañía.",
-    "Confirmar directamente contra el Form 10-K más reciente de HII las cifras de dividendos, recompras, capex y deuda de largo plazo, que no fueron investigadas en este pase.",
-    "El porcentaje exacto de ingresos de HII provenientes del gobierno de Estados Unidos, que debe confirmarse contra la nota de concentración de clientes del Form 10-K más reciente."
+    "La próxima circular de poder (DEF 14A) de HII para confirmar con una fuente primaria la compensación exacta de Chris Kastner y su alineación con el desempeño de la compañía (cumplimiento de hitos de los programas Columbia, Virginia y FF(X)).",
+    "Si HII mantiene el capex elevado (meta de 500-600 millones de dólares en 2026) sin recompras de acciones en 2026, dado el aumento de las necesidades de inversión derivadas de la adjudicación de submarinos de julio de 2026.",
+    "Cómo evoluciona el cronograma y el costo de los programas de submarinos clase Columbia y Virginia tras el reporte de la GAO de diciembre de 2026, y si HII reporta cargos financieros específicos vinculados a esos retrasos.",
+    "El avance del nuevo programa de fragatas FF(X) de Ingalls, en particular si asegura a tiempo (primer trimestre de 2027, según mencionó Kastner) el contrato para el segundo buque del programa."
   ]
 }

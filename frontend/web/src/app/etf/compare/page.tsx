@@ -77,7 +77,7 @@ type EtfSummary = {
     ten_year_pct: number | null; ten_year_start_date: string | null; ten_year_end_date: string | null;
     max_pct: number | null; max_start_date: string | null; max_end_date: string | null; max_is_full_history: boolean; currency?: string | null;
   };
-  risk: { annualized_volatility_pct: number | null; maximum_drawdown_pct: number | null; period_start: string | null; period_end: string | null; observations: number; methodology: string; updated_at: number | null; sufficient_history: boolean; currency?: string | null } | null;
+  risk: { annualized_volatility_pct: number | null; maximum_drawdown_pct: number | null; sharpe_ratio_1y: number | null; assumed_risk_free_rate_pct: number; period_start: string | null; period_end: string | null; observations: number; methodology: string; updated_at: number | null; sufficient_history: boolean; currency?: string | null } | null;
   data_quality: { missing_fields: string[]; provider_errors: Record<string, string>; structural_fetched_at: number; price_fetched_at: number };
 };
 
@@ -93,10 +93,10 @@ type CompareResponse = {
   performance_comparisons: Record<PerformanceKey, { comparable: boolean; reason: string; currency: string | null; start_date: string | null; end_date: string | null; spread_pct_points: number | null }>;
 };
 
-const MAX_TICKERS = 3;
+const MAX_TICKERS = 5; // Nuvos Plus (2026-12-30): el spec pide comparar hasta 5 ETFs, antes 3.
 const MIN_TICKERS = 2;
 const DEBOUNCE_MS = 350;
-const TICKER_COLORS = [GOLD, "#6EA8FE", "#8FD7C4"];
+const TICKER_COLORS = [GOLD, "#6EA8FE", "#8FD7C4", "#F0B429", "#F87171"]; // 5 colores distintos — paridad con MAX_TICKERS=5
 
 const INSIGHT_ICON: Record<string, typeof PieChart> = {
   sector_exposure_difference: PieChart,
@@ -511,7 +511,7 @@ function EtfCompareContent() {
             {data && data.comparison_ready && (
               <div className="space-y-5">
                 {/* Identificación + métricas por ETF */}
-                <div className={`grid grid-cols-1 ${data.etfs.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3"} gap-3`}>
+                <div className={`grid grid-cols-1 ${data.etfs.length === 2 ? "sm:grid-cols-2" : data.etfs.length >= 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-2 lg:grid-cols-3"} gap-3`}>
                   {data.etfs.map((etf) => <EtfSummaryCard key={etf.ticker} etf={etf} tickers={tickers} na={na} locale={locale} />)}
                 </div>
 
@@ -557,7 +557,7 @@ function EtfCompareContent() {
                     <IconSquare color={GOLD} size={30}><DollarSign className="w-3.5 h-3.5" style={{ color: GOLD }} /></IconSquare>
                     <span className="text-[15px] font-extrabold tracking-tight" style={{ color: "var(--text)" }}>{t("etf.compare.costsAndPositions.title")}</span>
                   </div>
-                  <div className={`grid grid-cols-1 ${data.etfs.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"} gap-3`}>
+                  <div className={`grid grid-cols-1 ${data.etfs.length === 2 ? "sm:grid-cols-2" : data.etfs.length >= 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"} gap-3`}>
                     {data.etfs.map((etf) => (
                       <RaisedTile key={etf.ticker}>
                         <p className="text-[11px] font-bold mb-2" style={{ color: colorFor(etf.ticker, tickers) }}>{etf.ticker}</p>
@@ -592,7 +592,7 @@ function EtfCompareContent() {
                   </div>
                   {simulationError && <p role="alert" className="text-xs mb-2" style={{ color: "#E05252" }}>{t("etf.compare.portfolio.partialError", { tickers: failedSimulations.join(", ") })}</p>}
                   {Object.keys(simulations).length > 0 && (
-                    <div className={`grid grid-cols-1 ${data.etfs.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"} gap-3`}>
+                    <div className={`grid grid-cols-1 ${data.etfs.length === 2 ? "sm:grid-cols-2" : data.etfs.length >= 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"} gap-3`}>
                       {data.etfs.map((etf) => {
                         const sim = simulations[etf.ticker];
                         if (!sim) return <RaisedTile key={etf.ticker}><p className="text-xs font-black mb-1" style={{ color: colorFor(etf.ticker, tickers) }}>{etf.ticker}</p><p className="text-[11px]" style={{ color: "var(--sub)" }}>{t("etf.compare.portfolio.unavailable")}</p></RaisedTile>;
@@ -651,13 +651,20 @@ function EtfCompareContent() {
                     <span className="text-[15px] font-extrabold tracking-tight" style={{ color: "var(--text)" }}>{t("etf.compare.risk.title")}</span>
                   </div>
                   <p className="text-[11px] mb-3" style={{ color: "var(--sub)" }}>{t("etf.compare.risk.note")}</p>
-                  <div className={`grid grid-cols-1 ${data.etfs.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"} gap-3`}>
+                  <div className={`grid grid-cols-1 ${data.etfs.length === 2 ? "sm:grid-cols-2" : data.etfs.length >= 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"} gap-3`}>
                     {data.etfs.map((etf) => <RaisedTile key={etf.ticker}>
                       <p className="text-xs font-black mb-2" style={{ color: colorFor(etf.ticker, tickers) }}>{etf.ticker}</p>
                       {etf.risk?.sufficient_history ? <>
                         <div className="flex justify-between text-[11px] py-1" style={{ color: "var(--text)" }}><span>{t("etf.detail.risk.volatility")}</span><b>{fmtPct(etf.risk.annualized_volatility_pct, na)} · {etf.risk.currency || na}</b></div>
                         <div className="flex justify-between text-[11px] py-1" style={{ color: "var(--text)" }}><span>{t("etf.detail.risk.drawdown")}</span><b>{fmtPct(etf.risk.maximum_drawdown_pct, na)} · {etf.risk.currency || na}</b></div>
+                        <div className="flex justify-between text-[11px] py-1" style={{ color: "var(--text)" }}>
+                          <span>{t("etf.compare.risk.sharpe")}</span>
+                          <b>{etf.risk.sharpe_ratio_1y != null ? etf.risk.sharpe_ratio_1y.toFixed(2) : na}</b>
+                        </div>
                         <p className="text-[9.5px] leading-relaxed mt-2" style={{ color: "var(--sub)" }}>{etf.risk.period_start} – {etf.risk.period_end} · n={etf.risk.observations} · {etf.risk.updated_at ? new Date(etf.risk.updated_at * 1000).toLocaleDateString(locale) : na}</p>
+                        {etf.risk.sharpe_ratio_1y != null && (
+                          <p className="text-[9.5px] leading-relaxed mt-1" style={{ color: "var(--dim)" }}>{t("etf.compare.risk.sharpeAssumption", { rate: etf.risk.assumed_risk_free_rate_pct })}</p>
+                        )}
                       </> : <p className="text-[11px]" style={{ color: "var(--sub)" }}>{t("etf.compare.risk.insufficient")}</p>}
                     </RaisedTile>)}
                   </div>
@@ -688,7 +695,7 @@ function EtfCompareContent() {
                           <Info className="w-3.5 h-3.5 shrink-0 mt-0.5" />{data.performance_note}
                         </p>
                       )}
-                      <div className={`grid grid-cols-1 ${data.etfs.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"} gap-3`}>
+                      <div className={`grid grid-cols-1 ${data.etfs.length === 2 ? "sm:grid-cols-2" : data.etfs.length >= 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"} gap-3`}>
                         {data.etfs.map((etf) => (
                           <RaisedTile key={etf.ticker}>
                             <p className="text-[11px] font-bold mb-1" style={{ color: colorFor(etf.ticker, tickers) }}>{etf.ticker}</p>

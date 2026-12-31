@@ -1,4 +1,80 @@
 {
+  "plus": {
+    "simulator": {
+      "eyebrow": "Nuvos Plus",
+      "title": "Strategy Lab",
+      "subtitle": "Real backtesting with market data: compare your strategy against the S&P 500 and a classic 60/40, stress-test it against real historical crises, and see whether its risk is typical for your profile — not a generic projection.",
+      "addEtfPlaceholder": "Add ticker...",
+      "maxPositionsReached": "You can combine up to {{max}} instruments.",
+      "weightSum": "Weight sum: {{sum}}%",
+      "initialCapital": "Initial capital",
+      "monthlyContribution": "Monthly contribution (optional)",
+      "period": "Period",
+      "periodOptions": { "1y": "1 year", "3y": "3 years", "5y": "5 years", "10y": "10 years" },
+      "rebalanceFrequency": "Rebalancing",
+      "rebalanceOptions": { "none": "No rebalancing", "monthly": "Monthly", "quarterly": "Quarterly", "annual": "Annual" },
+      "run": "Simulate",
+      "running": "Simulating…",
+      "resultTitle": "Result",
+      "finalValue": "Final value",
+      "totalContributed": "Total contributed",
+      "totalGrowth": "Growth",
+      "moneyWeightedNote": "The real value of the money, with contributions and rebalancing applied — not an annualized rate.",
+      "twrrTitle": "The strategy itself (no contributions)",
+      "cagr": "CAGR",
+      "volatility": "Annualized volatility",
+      "maxDrawdown": "Maximum drawdown",
+      "sharpe": "Sharpe",
+      "sharpeAssumption": "Assumes a {{rate}}% risk-free rate — not a live real rate.",
+      "twrrNote": "Buy-and-hold with fixed weights, to measure the strategy itself without the timing of contributions distorting it.",
+      "unavailable": "We couldn't simulate with the data available.",
+      "unavailableReason": {
+        "no_price_data": "There's no price history for {{ticker}}.",
+        "insufficient_coverage": "At least one instrument doesn't have enough history for the full chosen period."
+      },
+      "error": "Couldn't generate the simulation. Please try again.",
+      "retry": "Retry",
+      "disclaimer": "Educational simulation using real historical data (daily prices adjusted for dividends/splits). Doesn't include broker fees or taxes, doesn't predict future returns, and isn't investment advice.",
+      "vsSp500": "{{diff}}pp vs. S&P 500",
+      "chart": {
+        "title": "Your strategy vs. the market",
+        "subtitle": "Same period, same $100 starting point normalized — a direct comparison, not two separate charts.",
+        "yourStrategy": "Your strategy"
+      },
+      "explain": {
+        "cagr": "How much your strategy grew per year, on average, over the whole period.",
+        "volatility": "How much your strategy's value swung up and down — higher means a bumpier ride, not necessarily a worse outcome.",
+        "maxDrawdown": "The largest drop your strategy suffered from a peak, within the analyzed period.",
+        "sharpe": "Return earned per unit of risk taken — higher is better, but it depends on the risk-free rate assumption below."
+      },
+      "riskProfile": {
+        "title": "Your declared profile: {{cohort}}",
+        "cohort": { "conservative": "conservative", "moderate": "moderate", "aggressive": "aggressive" },
+        "status": {
+          "typical": "This strategy's volatility is typical for your profile.",
+          "higher_than_typical": "This strategy had more volatility than typical for your profile.",
+          "lower_than_typical": "This strategy had less volatility than typical for your profile.",
+          "unknown": "We don't have your declared risk profile yet."
+        },
+        "bandText": "For a profile like yours, typical annualized volatility is between {{low}}% and {{high}}%."
+      },
+      "stressTests": {
+        "title": "Stress tests: real crises from the past",
+        "subtitle": "How YOUR allocation would have done during two real market crashes — historical facts, never a projection.",
+        "maxDrawdown": "max drawdown {{pct}}%",
+        "unavailable": "Not enough history for this window with your current ETFs."
+      },
+      "narrative": {
+        "title": "What this means for you",
+        "beatSp500": "Your strategy beat the S&P 500 by {{diff}} percentage points of CAGR over this period.",
+        "behindSp500": "Your strategy fell {{diff}} percentage points of CAGR short of the S&P 500 over this period.",
+        "moreVolatileThanSp500": "It had {{diff}} points more annualized volatility than the S&P 500 — a bumpier ride to get there.",
+        "lessVolatileThanSp500": "It had {{diff}} points less annualized volatility than the S&P 500 — a steadier ride.",
+        "bearMarketFact": "During the 2022 bear market, this exact allocation would have dropped {{pct}}%.",
+        "riskAboveProfile": "The resulting volatility is above what's typical for your declared risk profile — worth checking whether this mix really matches how much risk you want to take."
+      }
+    }
+  },
   "common": {
     "nav": {
       "home": "Home",
@@ -5539,6 +5615,23 @@
       },
       "noDescription": "We don't have a simplified, validated English description for this fund yet."
     },
+    "xray": {
+      "title": "Your ETF X-Ray",
+      "subtitle": "Only your ETFs: sector and geographic exposure, concentration, and what would happen if you added another ETF from a different sector or index.",
+      "loadError": "We couldn't load your ETF X-Ray.",
+      "simError": "We couldn't simulate this addition.",
+      "emptyHasOtherAssets": "Your portfolio has positions, but no ETFs yet — this X-Ray only covers ETFs.",
+      "emptyNoPortfolio": "You don't have any ETFs in your portfolio yet.",
+      "goToPortfolio": "Go to your Portfolio →",
+      "scopeNote": "Only your ETFs are shown — your individual stocks aren't part of these calculations.",
+      "simTitle": "What would happen if you added another ETF?",
+      "simSubtitle": "Simulate adding an ETF from another sector, region, or index to your current X-Ray — ETFs only, never individual stocks.",
+      "tickerPlaceholder": "ETF ticker (e.g. VXUS, QQQ, VEA)",
+      "simRun": "Simulate",
+      "simResultTitle": "With {{ticker}} ({{amount}})",
+      "sectorDeltaTitle": "Sector change",
+      "countryDeltaTitle": "Geographic change"
+    },
     "explorer": {
       "title": "Explore ETFs",
       "subtitle": "Find exchange-traded funds by name, ticker, or category.",
@@ -5584,7 +5677,9 @@
       "dominantSectorLabel": "Dominant sector",
       "compareCta": "Compare",
       "labCta": "Portfolio Lab",
-      "ownershipCta": "Real cost"
+      "ownershipCta": "Real cost",
+      "simulatorCta": "Strategy Simulator",
+      "xrayCta": "X-Ray your portfolio"
     },
     "lab": {
       "eyebrow": "EXPERIMENT RISK-FREE",
@@ -5697,7 +5792,9 @@
       "risk": {
         "title": "Observed risk",
         "note": "Annualized volatility and maximum drawdown over the latest available year. Calculated from split-adjusted daily prices; these don't predict future risk and exclude dividends.",
-        "insufficient": "There isn't enough history to calculate these measures reliably."
+        "insufficient": "There isn't enough history to calculate these measures reliably.",
+        "sharpe": "Sharpe (1 year)",
+        "sharpeAssumption": "Assumes a {{rate}}% risk-free rate — not a live real rate."
       },
       "annualCostExample": "Approx. annual cost on {{amount}}",
       "portfolio": {
