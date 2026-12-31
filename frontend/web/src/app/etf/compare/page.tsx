@@ -26,6 +26,7 @@ import {
   DollarSign, TrendingUp, ListTree, ChevronDown, ExternalLink, Info, BarChart3,
 } from "lucide-react";
 import AppSidebar from "@/components/AppSidebar";
+import { DropdownPortal } from "@/components/ui/DropdownPortal";
 import MarketTickerBar from "@/components/MarketTickerBar";
 import { GlowCard, Eyebrow, IconSquare, RaisedTile } from "@/components/subvaluadas/radarUi";
 // Fase 7.2 (Diego, captura real): verde de marca, no el dorado de
@@ -298,6 +299,7 @@ function EtfCompareContent() {
   const [results, setResults] = useState<SearchResult[] | null>(null);
   const [searching, setSearching] = useState(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const searchAnchorRef = useRef<HTMLDivElement>(null);
 
   const [data, setData] = useState<CompareResponse | null>(null);
   const [loading, setLoading] = useState(false);
@@ -435,34 +437,39 @@ function EtfCompareContent() {
 
               {selected.length < MAX_TICKERS && (
                 <div className="relative mb-2">
-                  <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2" style={{ color: "var(--muted)" }} />
-                  <input
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                    placeholder={t("etf.compare.selectorPlaceholder")}
-                    className="w-full rounded-xl pl-10 pr-4 py-2.5 text-sm outline-none"
-                    style={{ background: "var(--card)", border: "1px solid var(--border)", color: "var(--text)" }}
-                  />
-                  {query.trim() && (
-                    <div className="absolute z-10 mt-1 w-full max-h-80 rounded-xl overflow-y-auto" style={{ background: "var(--card)", border: "1px solid var(--border)" }}>
-                      {searching && (
-                        <div className="flex items-center gap-2 px-3.5 py-2.5"><Loader2 className="w-3.5 h-3.5 animate-spin" style={{ color: GOLD }} /></div>
-                      )}
-                      {!searching && results && results.length === 0 && (
-                        <p className="px-3.5 py-2.5 text-[13px]" style={{ color: "var(--sub)" }}>{t("etf.explorer.searchEmpty", { query })}</p>
-                      )}
-                      {!searching && results && results.map((r) => (
-                        <button key={r.symbol} onClick={() => addTicker(r.symbol)}
-                                className="w-full text-left px-3.5 py-2.5 flex items-center justify-between gap-2 hover:bg-[var(--raised)]">
-                          <span className="min-w-0">
-                            <span className="text-[13px] font-bold" style={{ color: "var(--text)" }}>{r.symbol}</span>
-                            <span className="text-[12px] ml-2 truncate" style={{ color: "var(--sub)" }}>{r.name}</span>
-                          </span>
-                          <Plus className="w-3.5 h-3.5 shrink-0" style={{ color: GOLD }} />
-                        </button>
-                      ))}
-                    </div>
-                  )}
+                  <div ref={searchAnchorRef} className="relative">
+                    <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2" style={{ color: "var(--muted)" }} />
+                    <input
+                      value={query}
+                      onChange={(e) => setQuery(e.target.value)}
+                      placeholder={t("etf.compare.selectorPlaceholder")}
+                      className="w-full rounded-xl pl-10 pr-4 py-2.5 text-sm outline-none"
+                      style={{ background: "var(--card)", border: "1px solid var(--border)", color: "var(--text)" }}
+                    />
+                  </div>
+                  <DropdownPortal
+                    anchorRef={searchAnchorRef}
+                    open={!!query.trim()}
+                    onClose={() => setQuery("")}
+                    panelStyle={{ background: "var(--card)", border: "1px solid var(--border)" }}
+                  >
+                    {searching && (
+                      <div className="flex items-center gap-2 px-3.5 py-2.5"><Loader2 className="w-3.5 h-3.5 animate-spin" style={{ color: GOLD }} /></div>
+                    )}
+                    {!searching && results && results.length === 0 && (
+                      <p className="px-3.5 py-2.5 text-[13px]" style={{ color: "var(--sub)" }}>{t("etf.explorer.searchEmpty", { query })}</p>
+                    )}
+                    {!searching && results && results.map((r) => (
+                      <button key={r.symbol} onClick={() => addTicker(r.symbol)}
+                              className="w-full text-left px-3.5 py-2.5 flex items-center justify-between gap-2 hover:bg-[var(--raised)]">
+                        <span className="min-w-0">
+                          <span className="text-[13px] font-bold" style={{ color: "var(--text)" }}>{r.symbol}</span>
+                          <span className="text-[12px] ml-2 truncate" style={{ color: "var(--sub)" }}>{r.name}</span>
+                        </span>
+                        <Plus className="w-3.5 h-3.5 shrink-0" style={{ color: GOLD }} />
+                      </button>
+                    ))}
+                  </DropdownPortal>
                 </div>
               )}
 

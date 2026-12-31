@@ -20,7 +20,7 @@
 // un backtest real, contra benchmarks reales, sobre la composición EXACTA
 // que el usuario armó, leído junto a SU perfil — no un texto genérico.
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import { Plus, Trash2, Loader2, AlertTriangle, Search, LineChart, Info, ArrowLeft, TrendingUp, TrendingDown, ShieldAlert, Sparkles, BarChart3, GitCompare, Repeat } from "lucide-react";
@@ -38,6 +38,7 @@ import DemoBadge from "@/components/plus/DemoBadge";
 import ReturnHistogram from "@/components/plus/ReturnHistogram";
 import InfoTooltip from "@/components/plus/InfoTooltip";
 import InterpretPanel from "@/components/plus/InterpretPanel";
+import { DropdownPortal } from "@/components/ui/DropdownPortal";
 
 // Retornos mensuales derivados de la serie YA real que devuelve el backend
 // (result.twrr.index / benchmarks[...].index) — no son datos inventados,
@@ -235,6 +236,7 @@ function AddTickerSearch({ portfolio, onAdd }: { portfolio: LabPortfolio; onAdd:
   const [results, setResults] = useState<{ symbol: string; name: string }[]>([]);
   const [loading, setLoading] = useState(false);
   const [debounceRef] = useState<{ current: ReturnType<typeof setTimeout> | null }>({ current: null });
+  const anchorRef = useRef<HTMLDivElement>(null);
 
   function handleChange(v: string) {
     setQ(v);
@@ -252,7 +254,7 @@ function AddTickerSearch({ portfolio, onAdd }: { portfolio: LabPortfolio; onAdd:
 
   return (
     <div className="relative">
-      <div className="flex items-center gap-2 rounded-xl px-3 py-2" style={{ background: "var(--raised)", border: "1px solid var(--border)" }}>
+      <div ref={anchorRef} className="flex items-center gap-2 rounded-xl px-3 py-2" style={{ background: "var(--raised)", border: "1px solid var(--border)" }}>
         <Search className="w-3.5 h-3.5 shrink-0" style={{ color: "var(--muted)" }} />
         <input
           value={q}
@@ -263,23 +265,26 @@ function AddTickerSearch({ portfolio, onAdd }: { portfolio: LabPortfolio; onAdd:
         />
         {loading && <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" style={{ color: "var(--muted)" }} />}
       </div>
-      {results.length > 0 && (
-        <div className="absolute z-10 mt-1 w-full rounded-xl overflow-hidden" style={{ background: "var(--card)", border: "1px solid var(--border)" }}>
-          {results.map((r) => (
-            <button
-              key={r.symbol}
-              onClick={() => { onAdd(r.symbol); setQ(""); setResults([]); }}
-              disabled={portfolio.positions.some((p) => p.ticker === r.symbol.toUpperCase())}
-              className="w-full text-left px-3 py-2 flex items-center gap-2 disabled:opacity-40"
-              style={{ borderBottom: "1px solid var(--border)" }}
-            >
-              <StockAvatar ticker={r.symbol} px={22} />
-              <span className="text-sm font-bold" style={{ color: "var(--text)" }}>{r.symbol}</span>
-              <span className="text-[12px] truncate" style={{ color: "var(--sub)" }}>{r.name}</span>
-            </button>
-          ))}
-        </div>
-      )}
+      <DropdownPortal
+        anchorRef={anchorRef}
+        open={results.length > 0}
+        onClose={() => setResults([])}
+        panelStyle={{ background: "var(--card)", border: "1px solid var(--border)" }}
+      >
+        {results.map((r) => (
+          <button
+            key={r.symbol}
+            onClick={() => { onAdd(r.symbol); setQ(""); setResults([]); }}
+            disabled={portfolio.positions.some((p) => p.ticker === r.symbol.toUpperCase())}
+            className="w-full text-left px-3 py-2 flex items-center gap-2 disabled:opacity-40"
+            style={{ borderBottom: "1px solid var(--border)" }}
+          >
+            <StockAvatar ticker={r.symbol} px={22} />
+            <span className="text-sm font-bold" style={{ color: "var(--text)" }}>{r.symbol}</span>
+            <span className="text-[12px] truncate" style={{ color: "var(--sub)" }}>{r.name}</span>
+          </button>
+        ))}
+      </DropdownPortal>
     </div>
   );
 }
