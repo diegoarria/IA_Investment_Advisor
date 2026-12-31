@@ -6,7 +6,6 @@
 import React from "react";
 import { View, Text } from "react-native";
 import { correlationColor } from "./theme";
-import { DemoBadge } from "./DemoBadge";
 import type { Colors } from "../../lib/ThemeContext";
 
 export type CorrelationPair = { a: string; b: string; value: number | null };
@@ -14,10 +13,7 @@ export type CorrelationPair = { a: string; b: string; value: number | null };
 export function CorrelationList({ pairs, title, helpText, colors }: { pairs: CorrelationPair[]; title: string; helpText: string; colors: Colors }) {
   return (
     <View>
-      <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 6 }}>
-        <Text style={{ fontSize: 12.5, fontFamily: "DMSans_800ExtraBold", color: colors.text, flex: 1, marginRight: 8 }}>{title}</Text>
-        <DemoBadge colors={colors} />
-      </View>
+      <Text style={{ fontSize: 12.5, fontFamily: "DMSans_800ExtraBold", color: colors.text, marginBottom: 6 }}>{title}</Text>
       <Text style={{ fontSize: 11, lineHeight: 15, color: colors.textSub, marginBottom: 10 }}>{helpText}</Text>
       {pairs.map((p) => (
         <View

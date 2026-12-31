@@ -753,6 +753,11 @@ export const portfolioExposureApi = {
   getEtfOnly: (portfolioId: string = "default") => getWithRetry(`/api/portfolio-exposure/etf-xray/${portfolioId}`, { timeout: 25000 }),
   simulateEtfAddition: (portfolioId: string, ticker: string, amount: number) =>
     postWithRetry(`/api/portfolio-exposure/etf-xray/${portfolioId}/simulate`, { ticker, amount }, { timeout: 25000 }),
+  // Portfolio X-Ray (2026-12-31) — motor REAL de correlación/correlación en
+  // caídas, reemplaza el prototipo de demostración. Ver
+  // backend/app/services/portfolio_exposure/correlation.py para el
+  // contrato exacto de la respuesta.
+  getCorrelation: (portfolioId: string = "default") => getWithRetry(`/api/portfolio-exposure/correlation/${portfolioId}`, { timeout: 30000 }),
 };
 
 // Fase 9C §3: Explorador y Comparador de ETFs en mobile — mismos 5

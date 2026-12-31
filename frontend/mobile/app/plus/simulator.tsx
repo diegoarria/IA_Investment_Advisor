@@ -24,6 +24,8 @@ import {
 import { assetColor } from "../../src/components/plus/theme";
 import { DemoBadge, PlusCard } from "../../src/components/plus/DemoBadge";
 import { ReturnHistogramSmallMultiples, type HistogramSeries } from "../../src/components/plus/ReturnHistogram";
+import { InfoTooltip } from "../../src/components/plus/InfoTooltip";
+import { HowToInterpretPanel } from "../../src/components/plus/HowToInterpretPanel";
 
 // Retornos mensuales derivados de la MISMA serie real que ya devuelve el
 // backend (twrr.index / benchmarks[...].index) — no son datos inventados,
@@ -231,30 +233,61 @@ function AllocationDonut({ portfolio }: { portfolio: LabPortfolio }) {
 }
 
 // Hasta 3 series ya indexadas ~100 en t0 (misma ventana) — por posición,
-// no por fecha exacta, igual que la versión web.
-function ComparisonChart({ series, colors }: { series: { label: string; color: string; values: number[] }[]; colors: Colors }) {
+// no por fecha exacta, igual que la versión web. §2.C del brief: tocar la
+// gráfica revela fecha y valor exacto de cada serie en ese punto — mismo
+// periodo y mismos supuestos para estrategia y benchmark (comparten el
+// mismo índice de posiciones, nunca recortados por separado).
+function ComparisonChart({ series, dates, colors }: { series: { label: string; color: string; values: number[] }[]; dates: string[]; colors: Colors }) {
   const usable = series.filter((s) => s.values.length >= 2);
+  const [touchIdx, setTouchIdx] = useState<number | null>(null);
   if (usable.length === 0) return null;
   const width = 300, height = 160, rightMargin = 56, topMargin = 6, bottomMargin = 6;
   const plotW = width - rightMargin, plotH = height - topMargin - bottomMargin;
   const allValues = usable.flatMap((s) => s.values);
   const min = Math.min(...allValues), max = Math.max(...allValues), range = max - min || 1;
   const yFor = (v: number) => topMargin + plotH - ((v - min) / range) * plotH;
+  const n = usable[0].values.length;
+
+  function handleTouch(locationX: number) {
+    const idx = Math.max(0, Math.min(n - 1, Math.round((locationX / plotW) * (n - 1))));
+    setTouchIdx(idx);
+  }
 
   return (
-    <Svg width="100%" height={height} viewBox={`0 0 ${width} ${height}`}>
-      <SvgLine x1={0} x2={plotW} y1={yFor(100)} y2={yFor(100)} stroke={colors.border} strokeWidth={1} strokeDasharray="3,4" />
-      {usable.map((s) => {
-        const pts = s.values.map((v, i) => `${(i / (s.values.length - 1)) * plotW},${yFor(v)}`).join(" ");
-        const endY = yFor(s.values[s.values.length - 1]);
-        return (
-          <React.Fragment key={s.label}>
-            <Polyline points={pts} fill="none" stroke={s.color} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" />
-            <SvgText x={plotW + 4} y={endY + 3} fontSize={8.5} fontWeight="700" fill={s.color}>{s.label}</SvgText>
-          </React.Fragment>
-        );
-      })}
-    </Svg>
+    <View>
+      <View
+        onStartShouldSetResponder={() => true}
+        onMoveShouldSetResponder={() => true}
+        onResponderGrant={(e) => handleTouch(e.nativeEvent.locationX)}
+        onResponderMove={(e) => handleTouch(e.nativeEvent.locationX)}
+        onResponderRelease={() => setTouchIdx(null)}
+      >
+        <Svg width="100%" height={height} viewBox={`0 0 ${width} ${height}`}>
+          <SvgLine x1={0} x2={plotW} y1={yFor(100)} y2={yFor(100)} stroke={colors.border} strokeWidth={1} strokeDasharray="3,4" />
+          {touchIdx !== null && (
+            <SvgLine x1={(touchIdx / (n - 1)) * plotW} x2={(touchIdx / (n - 1)) * plotW} y1={topMargin} y2={topMargin + plotH} stroke={colors.textMuted} strokeWidth={1} strokeDasharray="2,3" />
+          )}
+          {usable.map((s) => {
+            const pts = s.values.map((v, i) => `${(i / (s.values.length - 1)) * plotW},${yFor(v)}`).join(" ");
+            const endY = yFor(s.values[s.values.length - 1]);
+            return (
+              <React.Fragment key={s.label}>
+                <Polyline points={pts} fill="none" stroke={s.color} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" />
+                <SvgText x={plotW + 4} y={endY + 3} fontSize={8.5} fontWeight="700" fill={s.color}>{s.label}</SvgText>
+              </React.Fragment>
+            );
+          })}
+        </Svg>
+      </View>
+      {touchIdx !== null && dates[touchIdx] && (
+        <View style={{ marginTop: 6, padding: 8, borderRadius: 8, backgroundColor: colors.cardElevated, borderWidth: 1, borderColor: colors.border }}>
+          <Text style={{ fontSize: 10, fontFamily: "DMSans_700Bold", color: colors.textMuted, marginBottom: 3 }}>{dates[touchIdx]}</Text>
+          {usable.map((s) => (
+            <Text key={s.label} style={{ fontSize: 11, fontFamily: "DMSans_700Bold", color: s.color }}>{s.label}: {s.values[touchIdx].toFixed(1)}</Text>
+          ))}
+        </View>
+      )}
+    </View>
   );
 }
 
@@ -263,16 +296,33 @@ function StatCard({ label, value, color, explanation, vsLabel, vsBetter, colors 
 }) {
   return (
     <Tile tint={colors.accent} border={colors.border}>
-      <Text style={tileLabel(colors.textMuted)}>{label}</Text>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 3, marginBottom: 3 }}>
+        <Text style={tileLabel(colors.textMuted)}>{label}</Text>
+        <InfoTooltip colors={colors} text={explanation} iconSize={11} />
+      </View>
       <Text style={[st.tileValue, { color }]}>{value}</Text>
       {vsLabel && vsBetter !== null && vsBetter !== undefined && (
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 3, marginTop: 2, marginBottom: 2 }}>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 3, marginTop: 2 }}>
           <Ionicons name={vsBetter ? "trending-up" : "trending-down"} size={10} color={vsBetter ? GREEN : RED} />
           <Text style={{ fontSize: 9.5, fontFamily: "DMSans_700Bold", color: vsBetter ? GREEN : RED }}>{vsLabel}</Text>
         </View>
       )}
-      <Text style={{ fontSize: 9.5, lineHeight: 12.5, color: colors.textDim, marginTop: 2 }}>{explanation}</Text>
     </Tile>
+  );
+}
+
+// Jerarquía de resultados (§2.B del brief): crecimiento, riesgo y peor
+// caída son los tres indicadores con prioridad visual — más grandes que
+// las métricas complementarias de abajo, nunca solo otra fila igual.
+function PrimaryTile({ label, value, color, explanation, colors }: { label: string; value: string; color: string; explanation: string; colors: Colors }) {
+  return (
+    <View style={{ flex: 1, minWidth: 100, borderWidth: 1, borderRadius: 14, borderColor: colors.border, backgroundColor: `${colors.accent}0d`, padding: 12 }}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 4, marginBottom: 5 }}>
+        <Text style={{ fontSize: 10.5, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 0.3, color: colors.textMuted }}>{label}</Text>
+        <InfoTooltip colors={colors} text={explanation} iconSize={12} />
+      </View>
+      <Text style={{ fontSize: 21, fontFamily: "DMSans_800ExtraBold", color }}>{value}</Text>
+    </View>
   );
 }
 
@@ -403,6 +453,16 @@ export default function PortfolioSimulatorScreen() {
     return series;
   }, [result, t]);
 
+  const comparisonDates = useMemo(() => result?.twrr?.index?.map((p) => p.date) ?? [], [result]);
+
+  // §2.A: frase que describe la estrategia construida, se recalcula sola
+  // cuando cambian activos/pesos — ningún paso nuevo para el usuario.
+  const strategyExplanation = useMemo(() => {
+    if (portfolio.positions.length === 0) return null;
+    const list = portfolio.positions.map((p) => `${p.weightPct.toFixed(0)}% ${p.ticker}`).join(", ");
+    return t("plus.simulator.strategyExplanation", { list });
+  }, [portfolio.positions, t]);
+
   const narrative = useMemo(() => (result?.status === "ok" ? buildNarrative(result, t) : []), [result, t]);
 
   // Histogramas de distribución mensual — derivados de las MISMAS series
@@ -462,6 +522,9 @@ export default function PortfolioSimulatorScreen() {
             <Text style={{ fontSize: 11.5, marginTop: 8, color: Math.abs(sum - 100) <= 0.5 ? colors.textSub : RED }}>
               {t("plus.simulator.weightSum", { sum: sum.toFixed(1) })}
             </Text>
+          )}
+          {strategyExplanation && (
+            <Text style={{ fontSize: 11.5, lineHeight: 16, marginTop: 8, color: colors.textSub }}>{strategyExplanation}</Text>
           )}
         </GlowCard>
 
@@ -538,13 +601,47 @@ export default function PortfolioSimulatorScreen() {
             {comparisonSeries.length > 1 && (
               <GlowCard colors={colors} tint={colors.accent} style={{ marginBottom: 14 }}>
                 <Text style={sectionLabel(colors.textMuted)}>{t("plus.simulator.chart.title")}</Text>
-                <Text style={{ fontSize: 10.5, lineHeight: 14, color: colors.textDim, marginBottom: 10 }}>{t("plus.simulator.chart.subtitle")}</Text>
-                <ComparisonChart series={comparisonSeries} colors={colors} />
+                <Text style={{ fontSize: 10.5, lineHeight: 14, color: colors.textDim, marginBottom: 2 }}>{t("plus.simulator.chart.subtitle")}</Text>
+                <Text style={{ fontSize: 10, lineHeight: 13, color: colors.textDim, marginBottom: 10, fontStyle: "italic" }}>{t("plus.simulator.chartTooltipHint")}</Text>
+                <ComparisonChart series={comparisonSeries} dates={comparisonDates} colors={colors} />
               </GlowCard>
             )}
 
+            <GlowCard colors={colors} tint={colors.accent} strong style={{ marginBottom: 14 }}>
+              <Text style={sectionLabel(colors.textMuted)}>{t("plus.simulator.primary.title")}</Text>
+              <View style={{ flexDirection: "row", gap: 10 }}>
+                <PrimaryTile
+                  colors={colors}
+                  label={t("plus.simulator.primary.growth")}
+                  value={fmtPct(result.money_weighted.total_growth_pct, 1)}
+                  color={pctColor(result.money_weighted.total_growth_pct, colors.textMuted)}
+                  explanation={t("plus.simulator.explain.growth")}
+                />
+                <PrimaryTile
+                  colors={colors}
+                  label={t("plus.simulator.primary.risk")}
+                  value={fmtPct(result.twrr.annualized_volatility_pct)}
+                  color={colors.text}
+                  explanation={t("plus.simulator.explain.volatility")}
+                />
+                <PrimaryTile
+                  colors={colors}
+                  label={t("plus.simulator.primary.worstDrawdown")}
+                  value={fmtPct(result.twrr.maximum_drawdown_pct)}
+                  color={pctColor(result.twrr.maximum_drawdown_pct, colors.textMuted)}
+                  explanation={t("plus.simulator.explain.maxDrawdown")}
+                />
+              </View>
+            </GlowCard>
+
+            <HowToInterpretPanel
+              colors={colors}
+              title={t("plus.simulator.howToInterpret.title")}
+              body={t("plus.simulator.howToInterpret.body")}
+            />
+
             <GlowCard colors={colors} tint={colors.accent} style={{ marginBottom: 14 }}>
-              <Text style={sectionLabel(colors.textMuted)}>{t("plus.simulator.twrrTitle")}</Text>
+              <Text style={sectionLabel(colors.textMuted)}>{t("plus.simulator.secondaryTitle")}</Text>
               <View style={{ flexDirection: "row", gap: 10, flexWrap: "wrap" }}>
                 <StatCard
                   colors={colors}
@@ -557,8 +654,6 @@ export default function PortfolioSimulatorScreen() {
                   vsBetter={result.benchmarks?.sp500.status === "ok" && result.benchmarks.sp500.cagr_pct != null && result.twrr.cagr_pct != null
                     ? result.twrr.cagr_pct >= result.benchmarks.sp500.cagr_pct : null}
                 />
-                <StatCard colors={colors} label={t("plus.simulator.volatility")} value={fmtPct(result.twrr.annualized_volatility_pct)} color={colors.text} explanation={t("plus.simulator.explain.volatility")} />
-                <StatCard colors={colors} label={t("plus.simulator.maxDrawdown")} value={fmtPct(result.twrr.maximum_drawdown_pct)} color={pctColor(result.twrr.maximum_drawdown_pct, colors.textMuted)} explanation={t("plus.simulator.explain.maxDrawdown")} />
                 <StatCard colors={colors} label={t("plus.simulator.sharpe")} value={result.twrr.sharpe_ratio != null ? result.twrr.sharpe_ratio.toFixed(2) : "—"} color={colors.text} explanation={t("plus.simulator.explain.sharpe")} />
               </View>
               {result.twrr.sharpe_ratio != null && (

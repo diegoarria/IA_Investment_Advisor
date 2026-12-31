@@ -7,6 +7,7 @@
       "addEtfPlaceholder": "Add ticker...",
       "maxPositionsReached": "You can combine up to {{max}} instruments.",
       "weightSum": "Weight sum: {{sum}}%",
+      "strategyExplanation": "You're evaluating a strategy made up of: {{list}}. Your capital will be split according to these weights.",
       "initialCapital": "Initial capital",
       "monthlyContribution": "Monthly contribution (optional)",
       "period": "Period",
@@ -42,11 +43,24 @@
         "yourStrategy": "Your strategy"
       },
       "explain": {
-        "cagr": "How much your strategy grew per year, on average, over the whole period.",
-        "volatility": "How much your strategy's value swung up and down — higher means a bumpier ride, not necessarily a worse outcome.",
-        "maxDrawdown": "The largest drop your strategy suffered from a peak, within the analyzed period.",
-        "sharpe": "Return earned per unit of risk taken — higher is better, but it depends on the risk-free rate assumption below."
+        "cagr": "Represents the average annual return of your investment over the analyzed period, accounting for compounding.",
+        "volatility": "Measures how much your strategy's returns have varied. Higher volatility means more pronounced swings.",
+        "maxDrawdown": "Shows the largest drop your investment would have experienced from a peak to a later low.",
+        "sharpe": "Compares the return obtained with the level of risk taken. Helps evaluate how much return was generated per unit of risk.",
+        "growth": "How much your money would have grown in total over the analyzed period, including your contributions — before fees or taxes."
       },
+      "primary": {
+        "title": "What matters most",
+        "growth": "Growth",
+        "risk": "Risk",
+        "worstDrawdown": "Worst drop"
+      },
+      "secondaryTitle": "Additional metrics",
+      "howToInterpret": {
+        "title": "How to interpret this analysis?",
+        "body": "Growth, risk, and worst drop give you the main picture: how much you gained, how bumpy the ride was, and the worst stretch you would have endured. CAGR and Sharpe refine that picture by comparing your result against the risk taken and against the market. The monthly return distribution shows whether those results came from stable months or a few extreme ones. None of this predicts the future — it's a read of how this strategy would have behaved in the past."
+      },
+      "chartTooltipHint": "Tap the chart to see the exact value on a date.",
       "riskProfile": {
         "title": "Your declared profile: {{cohort}}",
         "cohort": { "conservative": "conservative", "moderate": "moderate", "aggressive": "aggressive" },

@@ -5,7 +5,7 @@
 // la fórmula — la fórmula vive solo en el doc de metodología.
 import React from "react";
 import { View, Text } from "react-native";
-import { DemoBadge, InsufficientDataNote } from "./DemoBadge";
+import { InsufficientDataNote } from "./DemoBadge";
 import type { CorrelationPair } from "./CorrelationList";
 import type { Colors } from "../../lib/ThemeContext";
 
@@ -36,12 +36,9 @@ function Bar({ label, value, highlight, colors }: { label: string; value: number
 export function DownsideCorrelationBars({ pairs, average, colors }: { pairs: CorrelationPair[]; average: number | null; colors: Colors }) {
   return (
     <View>
-      <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 6 }}>
-        <Text style={{ fontSize: 12.5, fontFamily: "DMSans_800ExtraBold", color: colors.text, flex: 1, marginRight: 8 }}>
-          Correlación en caídas
-        </Text>
-        <DemoBadge colors={colors} />
-      </View>
+      <Text style={{ fontSize: 12.5, fontFamily: "DMSans_800ExtraBold", color: colors.text, marginBottom: 6 }}>
+        Correlación en caídas
+      </Text>
       <Text style={{ fontSize: 11, lineHeight: 16, color: colors.textSub, marginBottom: 12 }}>
         Mide si tus activos tienden a caer juntos específicamente en los meses en que
         el mercado estuvo a la baja — aunque en promedio no parezcan muy correlacionados.

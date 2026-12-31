@@ -7,6 +7,7 @@
       "addEtfPlaceholder": "Agregar ticker...",
       "maxPositionsReached": "Puedes combinar hasta {{max}} instrumentos.",
       "weightSum": "Suma de ponderaciones: {{sum}}%",
+      "strategyExplanation": "Estás evaluando una estrategia compuesta por: {{list}}. Tu capital se distribuirá de acuerdo con estas ponderaciones.",
       "initialCapital": "Capital inicial",
       "monthlyContribution": "Aportación mensual (opcional)",
       "period": "Periodo",
@@ -42,11 +43,24 @@
         "yourStrategy": "Tu estrategia"
       },
       "explain": {
-        "cagr": "Cuánto creció tu estrategia por año, en promedio, durante todo el periodo.",
-        "volatility": "Qué tanto subió y bajó el valor de tu estrategia — más alto significa un camino más agitado, no necesariamente peor resultado.",
-        "maxDrawdown": "La caída más grande que sufrió tu estrategia desde un máximo, en el periodo analizado.",
-        "sharpe": "Retorno obtenido por cada unidad de riesgo asumido — más alto es mejor, pero depende del supuesto de tasa libre de riesgo de abajo."
+        "cagr": "Representa el rendimiento anual promedio de tu inversión durante el periodo analizado, considerando el efecto compuesto.",
+        "volatility": "Mide cuánto han variado los rendimientos de tu estrategia. Una volatilidad mayor implica fluctuaciones más pronunciadas.",
+        "maxDrawdown": "Muestra la mayor caída que habría experimentado tu inversión desde un punto máximo hasta un mínimo posterior.",
+        "sharpe": "Compara el rendimiento obtenido con el nivel de riesgo asumido. Ayuda a evaluar cuánto rendimiento se generó por cada unidad de riesgo.",
+        "growth": "Cuánto habría crecido tu dinero en total durante el periodo analizado, incluyendo tus aportaciones — antes de comisiones o impuestos."
       },
+      "primary": {
+        "title": "Lo más importante",
+        "growth": "Crecimiento",
+        "risk": "Riesgo",
+        "worstDrawdown": "Peor caída"
+      },
+      "secondaryTitle": "Métricas complementarias",
+      "howToInterpret": {
+        "title": "¿Cómo interpretar este análisis?",
+        "body": "Crecimiento, riesgo y peor caída te dan la foto principal: cuánto ganaste, qué tan agitado fue el camino, y la peor racha que habrías tolerado. El CAGR y el Sharpe afinan esa foto comparando tu resultado contra el riesgo asumido y contra el mercado. La distribución de retornos mensuales te muestra si esos resultados vinieron de meses estables o de pocos meses extremos. Nada de esto predice el futuro — es una lectura de cómo se habría comportado esta estrategia en el pasado."
+      },
+      "chartTooltipHint": "Toca la gráfica para ver el valor exacto en una fecha.",
       "riskProfile": {
         "title": "Tu perfil declarado: {{cohort}}",
         "cohort": { "conservative": "conservador", "moderate": "moderado", "aggressive": "agresivo" },
