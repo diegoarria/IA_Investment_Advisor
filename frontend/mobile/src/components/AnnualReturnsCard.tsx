@@ -39,6 +39,34 @@ function Tile({ tint, border, children }: { tint: string; border: string; childr
   );
 }
 
+function TileHeader({ icon, color, label, colors }: { icon: any; color: string; label: string; colors: any }) {
+  return (
+    <View style={st.tileHeader}>
+      <View style={[st.tileIconBadge, { backgroundColor: `${color}1a` }]}>
+        <Ionicons name={icon} size={13} color={color} />
+      </View>
+      <Text style={[st.tileLabel, { color: colors.textMuted }]} numberOfLines={1}>{label}</Text>
+    </View>
+  );
+}
+
+// Race-bar comparison row: bar width is proportional to the larger of the
+// two values being compared (you vs. benchmark), so the stronger CAGR reads
+// as a visibly longer bar instead of two bare numbers side by side.
+function CompareRow({ label, value, widthPct, color, colors, highlight }: {
+  label: string; value: number | null | undefined; widthPct: number; color: string; colors: any; highlight?: boolean;
+}) {
+  return (
+    <View style={st.compareRow}>
+      <Text style={[st.compareLabel, { color: highlight ? colors.text : colors.textMuted }]} numberOfLines={1}>{label}</Text>
+      <View style={[st.compareTrack, { backgroundColor: colors.border }]}>
+        <View style={[st.compareFill, { width: `${widthPct}%`, backgroundColor: color }]} />
+      </View>
+      <Text style={[st.compareValue, { color }]}>{fmtPct(value)}</Text>
+    </View>
+  );
+}
+
 export default function AnnualReturnsCard() {
   const { colors } = useTheme();
   const { t } = useTranslation();
@@ -195,73 +223,82 @@ export default function AnnualReturnsCard() {
             {/* Hero: CAGR */}
             <View style={st.heroWrap}>
               <Text style={[st.heroLabel, { color: colors.textMuted }]}>{t("profile.annualReturns.annualizedAvg")}</Text>
-              <View style={st.heroRow}>
+              <View style={st.heroValueRow}>
                 {cagrAvailable && (
-                  <Ionicons name={cagr! >= 0 ? "trending-up" : "trending-down"} size={22} color={cagr! >= 0 ? GREEN : RED} />
+                  <View style={[st.heroIconBadge, { backgroundColor: `${cagr! >= 0 ? GREEN : RED}1a` }]}>
+                    <Ionicons name={cagr! >= 0 ? "trending-up" : "trending-down"} size={20} color={cagr! >= 0 ? GREEN : RED} />
+                  </View>
                 )}
                 <Text style={[st.heroValue, { color: cagrAvailable ? pctColor(cagr, colors.textMuted) : colors.textMuted }]}>
                   {cagrAvailable ? fmtPct(cagr) : "—"}
                 </Text>
               </View>
-              <Text style={[st.heroSub, { color: colors.textMuted }]}>
-                {t("profile.annualReturns.simpleAvg")}: <Text style={{ fontWeight: "700", color: pctColor(stats?.simple_average_pct, colors.textMuted) }}>{fmtPct(stats?.simple_average_pct)}</Text>
-              </Text>
-            </View>
-
-            <View style={[st.noteBox, { backgroundColor: colors.cardElevated }]}>
-              <Ionicons name="information-circle-outline" size={14} color={colors.textDim} style={{ marginTop: 1 }} />
-              <Text style={[st.noteText, { color: colors.textMuted }]}>{t("profile.annualReturns.geometricNote")}</Text>
-            </View>
-
-            {benchmark && (benchmark.stats.geometric_average_pct !== null || benchmark.stats.simple_average_pct !== null) && (
-              <Tile tint={accent} border={colors.border}>
-                <Text style={[st.benchTitle, { color: colors.textDim }]}>
-                  {t("profile.annualReturns.vsBenchmarkTitle", { label: benchmark.label })}
+              <View style={[st.simplePill, { backgroundColor: colors.cardElevated, borderColor: colors.border }]}>
+                <Text style={[st.simplePillText, { color: colors.textMuted }]}>{t("profile.annualReturns.simpleAvg")}</Text>
+                <Text style={[st.simplePillValue, { color: pctColor(stats?.simple_average_pct, colors.textMuted) }]}>
+                  {fmtPct(stats?.simple_average_pct)}
                 </Text>
-                <View style={st.benchRow}>
-                  <View style={st.benchCol}>
-                    <Text style={[st.benchColLabel, { color: colors.textMuted }]}>{t("profile.annualReturns.you")}</Text>
-                    <Text style={[st.benchColValue, { color: cagrAvailable ? pctColor(cagr, colors.textMuted) : colors.textMuted }]}>
-                      {cagrAvailable ? fmtPct(cagr) : "—"}
-                    </Text>
-                  </View>
-                  <View style={st.benchCol}>
-                    <Text style={[st.benchColLabel, { color: colors.textMuted }]} numberOfLines={1}>{benchmark.label}</Text>
-                    <Text style={[st.benchColValue, { color: pctColor(benchmark.stats.geometric_average_pct, colors.textMuted) }]}>
-                      {fmtPct(benchmark.stats.geometric_average_pct)}
-                    </Text>
-                  </View>
+              </View>
+              <Text style={[st.heroNote, { color: colors.textDim }]}>{t("profile.annualReturns.geometricNote")}</Text>
+            </View>
+
+            {benchmark && (benchmark.stats.geometric_average_pct !== null || benchmark.stats.simple_average_pct !== null) && (() => {
+              const benchGeo = benchmark.stats.geometric_average_pct;
+              const maxAbs = Math.max(Math.abs(cagr ?? 0), Math.abs(benchGeo ?? 0), 1);
+              const youPct = cagrAvailable ? Math.max(4, (Math.abs(cagr!) / maxAbs) * 100) : 0;
+              const benchPct = benchGeo !== null ? Math.max(4, (Math.abs(benchGeo) / maxAbs) * 100) : 0;
+              const alpha = cagrAvailable && benchGeo !== null ? cagr! - benchGeo : null;
+              return (
+                <View style={[st.compareCard, { borderColor: colors.border, backgroundColor: colors.cardElevated }]}>
+                  <Text style={[st.benchTitle, { color: colors.textDim }]}>
+                    {t("profile.annualReturns.vsBenchmarkTitle", { label: benchmark.label })}
+                  </Text>
+                  <CompareRow
+                    label={t("profile.annualReturns.you")}
+                    value={cagr}
+                    widthPct={youPct}
+                    color={cagrAvailable ? pctColor(cagr, colors.textMuted) : colors.textMuted}
+                    colors={colors}
+                    highlight
+                  />
+                  <CompareRow
+                    label={benchmark.label}
+                    value={benchGeo}
+                    widthPct={benchPct}
+                    color={pctColor(benchGeo, colors.textMuted)}
+                    colors={colors}
+                  />
+                  {alpha !== null && (
+                    <View style={[st.alphaPill, { backgroundColor: `${alpha >= 0 ? GREEN : RED}17` }]}>
+                      <Ionicons name={alpha >= 0 ? "arrow-up" : "arrow-down"} size={12} color={alpha >= 0 ? GREEN : RED} />
+                      <Text style={[st.alphaPillText, { color: alpha >= 0 ? GREEN : RED }]}>
+                        {alpha >= 0
+                          ? t("profile.annualReturns.beatingBenchmark", { pts: alpha.toFixed(2), label: benchmark.label })
+                          : t("profile.annualReturns.laggingBenchmark", { pts: Math.abs(alpha).toFixed(2), label: benchmark.label })}
+                      </Text>
+                    </View>
+                  )}
                 </View>
-                {cagrAvailable && benchmark.stats.geometric_average_pct !== null && (() => {
-                  const alpha = cagr! - benchmark.stats.geometric_average_pct!;
-                  return (
-                    <Text style={[st.benchAlpha, { borderTopColor: colors.border, color: alpha >= 0 ? GREEN : RED }]}>
-                      {alpha >= 0
-                        ? t("profile.annualReturns.beatingBenchmark", { pts: alpha.toFixed(2), label: benchmark.label })
-                        : t("profile.annualReturns.laggingBenchmark", { pts: Math.abs(alpha).toFixed(2), label: benchmark.label })}
-                    </Text>
-                  );
-                })()}
-              </Tile>
-            )}
+              );
+            })()}
 
             {/* Stat grid */}
             <View style={st.grid}>
               <Tile tint={accent} border={colors.border}>
-                <Text style={[st.tileLabel, { color: colors.textMuted }]}>{t("profile.annualReturns.yearsTracked")}</Text>
+                <TileHeader icon="calendar-outline" color={accent} label={t("profile.annualReturns.yearsTracked")} colors={colors} />
                 <Text style={[st.tileValue, { color: colors.text }]}>{stats?.count ?? 0}</Text>
                 {!!stats?.first_year && !!stats?.last_year && (
                   <Text style={[st.tileSub, { color: colors.textDim }]}>{stats.first_year}–{stats.last_year}</Text>
                 )}
               </Tile>
               <Tile tint={accent} border={colors.border}>
-                <Text style={[st.tileLabel, { color: colors.textMuted }]}>{t("profile.annualReturns.totalGrowth")}</Text>
+                <TileHeader icon="stats-chart-outline" color={accent} label={t("profile.annualReturns.totalGrowth")} colors={colors} />
                 <Text style={[st.tileValue, { color: pctColor(stats?.total_compounded_growth_pct, colors.textMuted) }]}>
                   {fmtPct(stats?.total_compounded_growth_pct, 1)}
                 </Text>
               </Tile>
               <Tile tint={GREEN} border={colors.border}>
-                <Text style={[st.tileLabel, { color: colors.textMuted }]}>{t("profile.annualReturns.bestYear")}</Text>
+                <TileHeader icon="trophy-outline" color={GREEN} label={t("profile.annualReturns.bestYear")} colors={colors} />
                 {stats?.best_year ? (
                   <Text style={[st.tileValueSm, { color: GREEN }]}>
                     {fmtPct(stats.best_year.return_pct)} <Text style={{ fontSize: 11, fontWeight: "600", color: colors.textMuted }}>· {stats.best_year.year}</Text>
@@ -269,7 +306,7 @@ export default function AnnualReturnsCard() {
                 ) : <Text style={{ color: colors.textMuted, fontSize: 13 }}>—</Text>}
               </Tile>
               <Tile tint={RED} border={colors.border}>
-                <Text style={[st.tileLabel, { color: colors.textMuted }]}>{t("profile.annualReturns.worstYear")}</Text>
+                <TileHeader icon="trending-down-outline" color={RED} label={t("profile.annualReturns.worstYear")} colors={colors} />
                 {stats?.worst_year ? (
                   <Text style={[st.tileValueSm, { color: RED }]}>
                     {fmtPct(stats.worst_year.return_pct)} <Text style={{ fontSize: 11, fontWeight: "600", color: colors.textMuted }}>· {stats.worst_year.year}</Text>
@@ -459,25 +496,32 @@ const st = StyleSheet.create({
   emptyAddBtn: { flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 16, paddingVertical: 11, borderRadius: 14, marginTop: 2 },
   emptyAddBtnText: { fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: "#06120D" },
   heroWrap: { alignItems: "center", paddingVertical: 4 },
-  heroLabel: { fontSize: 11, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 6 },
-  heroRow: { flexDirection: "row", alignItems: "center", gap: 8 },
-  heroValue: { fontSize: 36, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.5 },
-  heroSub: { fontSize: 12, marginTop: 8 },
-  noteBox: { flexDirection: "row", gap: 8, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 10, marginTop: 14 },
-  noteText: { flex: 1, fontSize: 11, lineHeight: 15 },
-  grid: { flexDirection: "row", flexWrap: "wrap", gap: 10, marginTop: 14 },
+  heroLabel: { fontSize: 11, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 10 },
+  heroValueRow: { flexDirection: "row", alignItems: "center", gap: 10 },
+  heroIconBadge: { width: 36, height: 36, borderRadius: 12, alignItems: "center", justifyContent: "center" },
+  heroValue: { fontSize: 42, fontFamily: "DMSans_800ExtraBold", letterSpacing: -1 },
+  simplePill: { flexDirection: "row", alignItems: "center", gap: 6, borderWidth: 1, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 7, marginTop: 14 },
+  simplePillText: { fontSize: 11, fontFamily: "DMSans_700Bold" },
+  simplePillValue: { fontSize: 12, fontFamily: "DMSans_800ExtraBold" },
+  heroNote: { fontSize: 11, lineHeight: 15, textAlign: "center", marginTop: 12, maxWidth: 280 },
+  grid: { flexDirection: "row", flexWrap: "wrap", gap: 10, marginTop: 16 },
   tile: { borderWidth: 1, borderRadius: 16, padding: 12, width: "47.5%" },
-  tileLabel: { fontSize: 10, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 0.3, marginBottom: 4 },
-  tileValue: { fontSize: 18, fontFamily: "DMSans_800ExtraBold" },
+  tileHeader: { flexDirection: "row", alignItems: "center", gap: 6, marginBottom: 8 },
+  tileIconBadge: { width: 22, height: 22, borderRadius: 7, alignItems: "center", justifyContent: "center" },
+  tileLabel: { flex: 1, fontSize: 10, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 0.3 },
+  tileValue: { fontSize: 20, fontFamily: "DMSans_800ExtraBold" },
   tileValueSm: { fontSize: 14, fontFamily: "DMSans_800ExtraBold" },
   tileSub: { fontSize: 10, marginTop: 2 },
-  benchTitle: { fontSize: 10, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 0.3, textAlign: "center", marginBottom: 10 },
-  benchRow: { flexDirection: "row" },
-  benchCol: { flex: 1, alignItems: "center" },
-  benchColLabel: { fontSize: 10, fontFamily: "DMSans_700Bold", textTransform: "uppercase", marginBottom: 4 },
-  benchColValue: { fontSize: 19, fontFamily: "DMSans_800ExtraBold" },
-  benchAlpha: { textAlign: "center", fontSize: 12, fontFamily: "DMSans_700Bold", marginTop: 10, paddingTop: 10, borderTopWidth: StyleSheet.hairlineWidth },
-  editHint: { fontSize: 10, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 0.3, marginTop: 16, marginBottom: 6 },
+  compareCard: { borderWidth: 1, borderRadius: 18, padding: 16, marginTop: 16, gap: 12 },
+  benchTitle: { fontSize: 10, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 0.5, textAlign: "center", marginBottom: 2 },
+  compareRow: { flexDirection: "row", alignItems: "center", gap: 10 },
+  compareLabel: { width: 64, fontSize: 11, fontFamily: "DMSans_700Bold" },
+  compareTrack: { flex: 1, height: 8, borderRadius: 999, overflow: "hidden" },
+  compareFill: { height: "100%", borderRadius: 999 },
+  compareValue: { width: 56, textAlign: "right", fontSize: 13, fontFamily: "DMSans_800ExtraBold" },
+  alphaPill: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, borderRadius: 999, paddingVertical: 8, paddingHorizontal: 12 },
+  alphaPillText: { fontSize: 11, fontFamily: "DMSans_700Bold", textAlign: "center", flexShrink: 1 },
+  editHint: { fontSize: 10, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 0.3, marginTop: 20, marginBottom: 6 },
   listWrap: { borderWidth: 1, borderRadius: 16, overflow: "hidden" },
   listRow: { flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 14, paddingVertical: 12 },
   yearBadge: { width: 44, height: 44, borderRadius: 12, alignItems: "center", justifyContent: "center" },
