@@ -9,7 +9,7 @@ import { InsufficientDataNote } from "./DemoBadge";
 import type { CorrelationPair } from "./CorrelationList";
 import type { Colors } from "../../lib/ThemeContext";
 
-function Bar({ label, value, highlight, colors }: { label: string; value: number | null; highlight?: boolean; colors: Colors }) {
+function Bar({ label, value, highlight, lowConfidence, colors }: { label: string; value: number | null; highlight?: boolean; lowConfidence?: boolean; colors: Colors }) {
   if (value === null) {
     return (
       <View style={{ marginBottom: 10 }}>
@@ -27,13 +27,15 @@ function Bar({ label, value, highlight, colors }: { label: string; value: number
         <Text style={{ fontSize: 11.5, fontFamily: "DMSans_800ExtraBold", color: barColor }}>{value.toFixed(2)}</Text>
       </View>
       <View style={{ height: 8, borderRadius: 4, backgroundColor: colors.cardElevated, overflow: "hidden" }}>
-        <View style={{ width: `${widthPct}%`, height: "100%", borderRadius: 4, backgroundColor: highlight ? colors.accent : barColor }} />
+        <View style={{ width: `${widthPct}%`, height: "100%", borderRadius: 4, backgroundColor: highlight ? colors.accent : barColor, opacity: lowConfidence ? 0.55 : 1 }} />
       </View>
     </View>
   );
 }
 
-export function DownsideCorrelationBars({ pairs, average, colors }: { pairs: CorrelationPair[]; average: number | null; colors: Colors }) {
+type DownsidePairWithConfidence = CorrelationPair & { lowConfidence?: boolean };
+
+export function DownsideCorrelationBars({ pairs, average, preliminary, colors }: { pairs: DownsidePairWithConfidence[]; average: number | null; preliminary?: boolean; colors: Colors }) {
   return (
     <View>
       <Text style={{ fontSize: 12.5, fontFamily: "DMSans_800ExtraBold", color: colors.text, marginBottom: 6 }}>
@@ -44,9 +46,14 @@ export function DownsideCorrelationBars({ pairs, average, colors }: { pairs: Cor
         el mercado estuvo a la baja — aunque en promedio no parezcan muy correlacionados.
         Un valor alto aquí significa menos protección real en una crisis.
       </Text>
-      {pairs.map((p) => <Bar key={`${p.a}-${p.b}`} label={`${p.a} · ${p.b}`} value={p.value} colors={colors} />)}
+      {pairs.map((p) => <Bar key={`${p.a}-${p.b}`} label={`${p.a} · ${p.b}`} value={p.value} lowConfidence={p.lowConfidence} colors={colors} />)}
       <View style={{ height: 1, backgroundColor: colors.border, marginVertical: 6 }} />
       <Bar label="Promedio del portafolio" value={average} highlight colors={colors} />
+      {preliminary && average !== null && (
+        <Text style={{ fontSize: 10, lineHeight: 14, color: colors.textDim, marginTop: 4 }}>
+          Preliminar: calculado con menos meses de caída de los ideales para máxima confianza. Mejora conforme se acumule más historial.
+        </Text>
+      )}
     </View>
   );
 }

@@ -47,7 +47,7 @@ type Position = {
   unverifiable_reason: string | null;
 };
 
-type DownsideAPIPair = { a: string; b: string; value: number | null; insufficient_data: boolean; n_months: number };
+type DownsideAPIPair = { a: string; b: string; value: number | null; insufficient_data: boolean; low_confidence?: boolean; n_months: number };
 type CorrelationResponse = {
   status: "ok" | "insufficient_assets";
   positions: Position[];
@@ -57,7 +57,7 @@ type CorrelationResponse = {
   weights: Record<string, number>;
   correlation_status?: "ok" | "insufficient_data";
   full_correlation: Record<string, Record<string, number | null>>;
-  downside_correlation: { pairs: DownsideAPIPair[]; average: number | null; insufficient_data: boolean };
+  downside_correlation: { pairs: DownsideAPIPair[]; average: number | null; insufficient_data: boolean; preliminary?: boolean };
   diagnosis: { finding: string; evidence: string; interpretation: string; implication: string } | null;
   risk: {
     status: "ok" | "insufficient_data";
@@ -238,7 +238,12 @@ export default function PortfolioXRayScreen() {
                 </PlusCard>
 
                 <PlusCard colors={colors}>
-                  <DownsideCorrelationBars pairs={data.downside_correlation.pairs} average={data.downside_correlation.average} colors={colors} />
+                  <DownsideCorrelationBars
+                    pairs={data.downside_correlation.pairs.map((p) => ({ a: p.a, b: p.b, value: p.value, lowConfidence: p.low_confidence }))}
+                    average={data.downside_correlation.average}
+                    preliminary={data.downside_correlation.preliminary}
+                    colors={colors}
+                  />
                 </PlusCard>
 
                 {data.diagnosis && (
