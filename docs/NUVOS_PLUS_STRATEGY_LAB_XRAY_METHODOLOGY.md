@@ -68,11 +68,19 @@ entre Web y Mobile — ningún cliente debe recalcular estas métricas por su cu
     mercado (no "ambos activos negativos a la vez", que es una variante distinta y
     más frágil con pocos datos — descartada por reducir demasiado el tamaño de
     muestra en portafolios con pocos años de historia).
-  - **Tamaño mínimo de muestra**: si hay menos de 6 meses con retorno de mercado
-    negativo en el periodo disponible, el indicador se marca como
-    "datos insuficientes para este par" en vez de mostrar un número poco confiable.
-  - **Promedio general**: promedio simple de todas las correlaciones en caídas
-    par a par, mismo criterio de "insuficiente" si no hay suficientes pares válidos.
+  - **Tamaño mínimo de muestra (actualizado 2026-12-31, Diego: "el promedio debe
+    salir sí o sí, analizando el portafolio real")**: un par solo queda
+    "datos insuficientes" cuando matemáticamente no se puede calcular un Pearson
+    (menos de 2 meses con retorno de mercado negativo en común — límite real, no
+    arbitrario). Un par con 2+ meses pero menos de 6 SÍ se calcula y se muestra,
+    marcado `low_confidence: true` (confianza baja, no inválido).
+  - **Promedio general**: se calcula sobre todos los pares con un valor real,
+    priorizando los que alcanzan los 6 meses de confianza alta si existe al menos
+    uno; si ninguno los alcanza, se promedia igual con los pares de muestra corta
+    y la respuesta queda marcada `preliminary: true` (nunca oculto). Solo queda
+    `insufficient_data` si NINGÚN par del portafolio tiene ni siquiera 2 meses de
+    mercado negativo en común — el único caso en que de verdad no hay nada que
+    analizar.
 
 - **Diagnóstico de diversificación**: texto generado combinando correlación
   completa promedio vs. correlación en caídas promedio (ej. "en promedio tus

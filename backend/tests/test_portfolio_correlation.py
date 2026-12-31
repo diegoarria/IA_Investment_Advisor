@@ -130,31 +130,60 @@ def test_downside_correlation_filters_by_reference_negative_months_only():
     assert pair["value"] == pytest.approx(1.0, abs=1e-6)
 
 
-def test_downside_correlation_insufficient_sample_is_flagged_not_computed():
+def test_downside_correlation_fewer_than_two_negative_months_is_truly_insufficient():
+    # A Pearson correlation needs at least 2 paired observations to be
+    # mathematically defined at all — this is a real limit, not an
+    # arbitrary one, and is the ONLY case where a pair (and, if it's the
+    # only pair, the overall average) stays `insufficient_data`.
+    monthly = {
+        "A": {"2024-01": -0.05},
+        "B": {"2024-01": -0.04},
+    }
+    reference = {"2024-01": -0.03}  # only 1 negative month total
+    result = corr.compute_downside_correlation(monthly, reference, min_months=6)
+    assert result["pairs"][0]["insufficient_data"] is True
+    assert result["pairs"][0]["value"] is None
+    assert result["average"] is None
+    assert result["insufficient_data"] is True
+    assert result["preliminary"] is False
+
+
+def test_downside_correlation_always_shows_an_average_when_any_pair_is_computable():
+    # REGRESSION (Diego, 2026-12-31): "Promedio" must never stay blank
+    # just because the sample is shorter than the 6-month confidence bar
+    # — it must always analyze the user's REAL portfolio whenever at
+    # least one pair has a mathematically valid (>= 2 observations)
+    # correlation. `min_months` only controls whether that average is
+    # flagged `preliminary`, never whether it exists at all.
     monthly = {
         "A": {"2024-01": -0.05, "2024-02": -0.01},
         "B": {"2024-01": -0.04, "2024-02": -0.02},
     }
     reference = {"2024-01": -0.03, "2024-02": -0.01}
     result = corr.compute_downside_correlation(monthly, reference, min_months=6)
-    assert result["pairs"][0]["insufficient_data"] is True
-    assert result["pairs"][0]["value"] is None
-    assert result["average"] is None
-    assert result["insufficient_data"] is True
+    pair = result["pairs"][0]
+    assert pair["n_months"] == 2
+    assert pair["insufficient_data"] is False
+    assert pair["low_confidence"] is True
+    assert pair["value"] is not None
+    assert result["average"] is not None
+    assert result["insufficient_data"] is False
+    assert result["preliminary"] is True
 
 
-def test_downside_correlation_average_only_over_valid_pairs():
+def test_downside_correlation_average_prioritizes_reliable_pairs_when_available():
     monthly = {
         "A": {f"2024-{m:02d}": -0.01 * m for m in range(1, 8)},
         "B": {f"2024-{m:02d}": -0.02 * m for m in range(1, 8)},
-        "C": {"2024-01": -0.01, "2024-02": -0.02},  # too short — its pairs stay insufficient
+        "C": {"2024-01": -0.01, "2024-02": -0.02},  # short history — low_confidence, not insufficient
     }
     reference = {f"2024-{m:02d}": -0.01 for m in range(1, 8)}
     result = corr.compute_downside_correlation(monthly, reference, min_months=6)
-    valid = [p for p in result["pairs"] if not p["insufficient_data"]]
+    valid = [p for p in result["pairs"] if p["value"] is not None and not p["low_confidence"]]
     assert len(valid) == 1  # only A-B has >= 6 negative-benchmark months in common
     assert result["average"] == pytest.approx(valid[0]["value"])
     assert result["insufficient_data"] is False
+    assert result["preliminary"] is False  # a reliable pair exists — no need to caveat the average
 
 
 # ─── compute_weighted_beta: solo cubre activos con beta real, nunca asume 1.0 ──

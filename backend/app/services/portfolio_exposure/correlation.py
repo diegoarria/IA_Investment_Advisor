@@ -167,34 +167,56 @@ def compute_downside_correlation(
     min_months: int = _MIN_DOWNSIDE_MONTHS,
 ) -> dict:
     """Pearson par a par restringido a los meses donde
-    `reference_monthly_returns` (S&P 500) fue negativo. Cada par exige
-    `min_months` observaciones calificadas; si no las alcanza, se marca
-    `insufficient_data` en vez de devolver un valor con una muestra
-    frágil. El promedio general solo se calcula sobre los pares SIN
-    `insufficient_data`; si ninguno califica, el promedio también queda
-    `insufficient_data`."""
+    `reference_monthly_returns` (S&P 500) fue negativo.
+
+    Diego, 2026-12-31 (tras ver "Promedio" en blanco con un portafolio
+    real): el promedio SIEMPRE debe analizar el portafolio real del
+    usuario, nunca quedar vacío solo porque la muestra es más corta que
+    un umbral arbitrario. `min_months` (histórico: 6) ya NO es una
+    compuerta de todo-o-nada — es solo el límite de "confianza alta":
+    - Un par con MENOS de 2 meses negativos en común no tiene un Pearson
+      matemáticamente definido → `value: None`, `insufficient_data: True`
+      (esto sigue siendo un límite real, no uno inventado).
+    - Un par con 2+ meses pero menos de `min_months` SÍ se calcula y se
+      muestra (`insufficient_data: False`), marcado `low_confidence: True`
+      para que el frontend pueda señalar que la muestra es más corta de
+      lo ideal, sin ocultar el número.
+    - El promedio general se calcula sobre TODOS los pares con un valor
+      real, priorizando los de confianza alta si existen; si ninguno
+      llega a `min_months`, se promedia igual con los de muestra corta y
+      se marca `preliminary: True` — nunca `insufficient_data` mientras
+      exista al menos un par calculable. Solo queda `insufficient_data`
+      si NINGÚN par del portafolio tiene ni siquiera 2 meses negativos en
+      común (el único caso en que de verdad no hay nada que analizar)."""
     negative_months = {m for m, r in reference_monthly_returns.items() if r < 0}
     tickers = sorted(monthly_returns)
     pairs = []
-    valid_values = []
+    all_values = []
+    reliable_values = []
     for i, a in enumerate(tickers):
         for b in tickers[i + 1:]:
             common = sorted((set(monthly_returns[a]) & set(monthly_returns[b])) & negative_months)
             n = len(common)
-            if n < min_months:
-                pairs.append({"a": a, "b": b, "value": None, "insufficient_data": True, "n_months": n})
+            if n < 2:
+                pairs.append({"a": a, "b": b, "value": None, "insufficient_data": True, "low_confidence": False, "n_months": n})
                 continue
             xs = [monthly_returns[a][m] for m in common]
             ys = [monthly_returns[b][m] for m in common]
             value = _pearson(xs, ys)
-            pairs.append({"a": a, "b": b, "value": value, "insufficient_data": value is None, "n_months": n})
+            low_confidence = n < min_months
+            pairs.append({"a": a, "b": b, "value": value, "insufficient_data": value is None, "low_confidence": low_confidence, "n_months": n})
             if value is not None:
-                valid_values.append(value)
+                all_values.append(value)
+                if not low_confidence:
+                    reliable_values.append(value)
 
-    if valid_values:
-        average = round(sum(valid_values) / len(valid_values), 4)
-        return {"pairs": pairs, "average": average, "insufficient_data": False}
-    return {"pairs": pairs, "average": None, "insufficient_data": True}
+    if reliable_values:
+        average = round(sum(reliable_values) / len(reliable_values), 4)
+        return {"pairs": pairs, "average": average, "insufficient_data": False, "preliminary": False}
+    if all_values:
+        average = round(sum(all_values) / len(all_values), 4)
+        return {"pairs": pairs, "average": average, "insufficient_data": False, "preliminary": True}
+    return {"pairs": pairs, "average": None, "insufficient_data": True, "preliminary": False}
 
 
 def compute_weighted_beta(weights: dict[str, float], betas: dict[str, float | None]) -> dict:
@@ -389,7 +411,7 @@ async def compute_portfolio_correlation(weights: dict[str, float]) -> dict:
             "data_coverage": {},
             "full_correlation": {},
             "full_correlation_coverage": {},
-            "downside_correlation": {"pairs": [], "average": None, "insufficient_data": True},
+            "downside_correlation": {"pairs": [], "average": None, "insufficient_data": True, "preliminary": False},
             "diagnosis": None,
             "risk": _empty_risk(),
             "reference_index": _REFERENCE_INDEX,
@@ -440,7 +462,7 @@ async def compute_portfolio_correlation(weights: dict[str, float]) -> dict:
             "data_coverage": data_coverage,
             "full_correlation": {},
             "full_correlation_coverage": {},
-            "downside_correlation": {"pairs": [], "average": None, "insufficient_data": True},
+            "downside_correlation": {"pairs": [], "average": None, "insufficient_data": True, "preliminary": False},
             "diagnosis": None,
             "risk": risk,
             "reference_index": _REFERENCE_INDEX,
@@ -454,7 +476,7 @@ async def compute_portfolio_correlation(weights: dict[str, float]) -> dict:
     downside_correlation = (
         compute_downside_correlation(monthly_returns, reference_monthly)
         if reference_monthly
-        else {"pairs": [], "average": None, "insufficient_data": True}
+        else {"pairs": [], "average": None, "insufficient_data": True, "preliminary": False}
     )
 
     full_values = [v for row in full_correlation.values() for v in row.values() if v is not None]
