@@ -263,8 +263,8 @@ export function EntenderIndustriaPreview({
     return (
       <GlowCard>
         <p className="text-[17px] italic" style={{ color: "var(--sub)" }}>
-          Todavía no hay contenido investigado y verificado sobre la industria y competencia de {data.ticker} — esta
-          fase depende de esa investigación real y no puede construirse sin inventar información.
+          Todavía no tenemos información verificada sobre la industria y la competencia de {data.ticker}. Esta parte
+          solo se puede mostrar con datos reales, así que no inventamos nada aquí.
         </p>
       </GlowCard>
     );
@@ -284,7 +284,7 @@ export function EntenderIndustriaPreview({
           className="rounded-xl px-3.5 py-2.5 mb-4 text-[13.5px] font-bold text-center"
           style={{ background: `${ACCENT}1f`, border: `1px dashed ${ACCENT}80`, color: ACCENT }}
         >
-          Prototipo interno — Radar 2.0, Fase 4 de 7, no visible para usuarios reales.
+          Prueba interna — Radar 2.0, Fase 4 de 7. Los usuarios reales no la ven.
         </div>
       )}
 
@@ -314,7 +314,7 @@ export function EntenderIndustriaPreview({
           <Nivel1Block
             icon={<Swords className="w-4 h-4" style={{ color: ACCENT }} />}
             title="¿Contra quién compite?"
-            idea="Alphabet participa en varios negocios distintos, y tiene competidores diferentes según el producto."
+            idea="Alphabet tiene varios negocios distintos, y la competencia cambia según el producto."
             visual={<CompetitorRows rows={industry.competitors} marketShare={industry.market_share} />}
             expand={
               <div className="space-y-3">
@@ -392,7 +392,7 @@ export function EntenderIndustriaPreview({
               icon={<Shield className="w-4 h-4" style={{ color: ACCENT }} />}
               iconColor={ACCENT}
               title="¿Qué tan fuerte es frente a sus competidores?"
-              idea="Sus ventajas no se entienden en abstracto — se entienden frente a rivales concretos."
+              idea="No basta con hablar de sus ventajas en general — hay que verlas frente a rivales reales."
               visual={<RivalEvidenceBox rival={mainRival.rival} evidence={mainRival.evidence} caveat={mainRival.caveat} />}
               expand={
                 <div className="space-y-3">
@@ -416,7 +416,7 @@ export function EntenderIndustriaPreview({
               icon={<Sparkles className="w-4 h-4" style={{ color: ACCENT }} />}
               iconColor={ACCENT}
               title="¿Qué podría cambiar su industria?"
-              idea={shift.is_prediction ? "Esto es un cambio en desarrollo — no una certeza ya confirmada." : "Esto ya es un hecho, no una hipótesis futura."}
+              idea={shift.is_prediction ? "Esto todavía está pasando — no es algo seguro ni confirmado." : "Esto ya pasó, no es algo que podría pasar en el futuro."}
               visual={<ChangeEffectSteps change={shift.change} meaning={shift.what_it_means} effect={shift.effect_on_company} />}
               expand={
                 <div className="space-y-2">
@@ -439,7 +439,7 @@ export function EntenderIndustriaPreview({
           <Nivel1Block
             icon={<Eye className="w-4 h-4" style={{ color: ACCENT }} />}
             title="¿Qué deberíamos vigilar?"
-            idea="Esto es un resumen para recordar lo que viste arriba — no repite todos los riesgos de la pestaña Riesgos."
+            idea="Este es un resumen rápido de lo que viste arriba — no repite todos los riesgos de la pestaña Riesgos."
             visual={
               <ul className="space-y-1.5">
                 {industry.watch.slice(0, 3).map((item, i) => (

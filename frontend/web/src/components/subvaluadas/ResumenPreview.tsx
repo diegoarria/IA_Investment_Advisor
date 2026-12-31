@@ -551,7 +551,7 @@ function MiniMarketShareBars({ scope, rows }: {
   return (
     <div className="rounded-xl px-3 py-2.5 mt-2.5" style={{ background: "rgba(127,127,127,0.05)", border: "1px solid var(--border)" }}>
       <p className="text-[10px] font-black uppercase tracking-wide mb-2" style={{ color: "var(--sub)" }}>
-        Participación de mercado{scope ? ` (${scope})` : ""}
+        Parte del mercado{scope ? ` (${scope})` : ""}
       </p>
       <div className="space-y-1.5">
         {real.slice(0, 4).map((row) => (
@@ -802,7 +802,7 @@ function JourneyTeaserGrid({
             </p>
             {sortedRevenue.length > 0 && (
               <div className="mt-4 pt-4" style={{ borderTop: "1px solid var(--border)" }}>
-                <p className={`${T_MICRO} mb-2.5`} style={{ color: "var(--sub)" }}>Fuentes principales de ingresos</p>
+                <p className={`${T_MICRO} mb-2.5`} style={{ color: "var(--sub)" }}>De dónde viene el dinero</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-3">
                   {sortedRevenue.slice(0, 4).map((row) => (
                     <div key={row.category}>
@@ -895,7 +895,7 @@ function JourneyTeaserGrid({
               {leadership?.ceo?.name && <CeoAvatar name={leadership.ceo.name} photoUrl={leadership.ceo.photo_url} />}
               <div className="pt-1">
                 <p className={T_PRIMARY} style={{ color: "var(--text)" }}>
-                  {leadership?.ceo?.name ? `${leadership.ceo.name} dirige la empresa y sus decisiones de capital.` : "Quién dirige la empresa y qué hace con el dinero."}
+                  {leadership?.ceo?.name ? `${leadership.ceo.name} dirige la empresa y decide en qué gastar el dinero.` : "Quién dirige la empresa y qué hace con el dinero."}
                 </p>
                 {leadership?.ceo?.since && (
                   <p className="text-[12.5px] mt-0.5" style={{ color: "var(--sub)" }}>CEO desde {formatLeaderSinceDate(leadership.ceo.since)}</p>
@@ -1005,7 +1005,7 @@ function JourneyTeaserGrid({
             </div>
             {validationStatus === "under_review" && (
               <p className={`${T_MICRO} normal-case`} style={{ color: "#ef4444" }}>
-                Valoración en revisión — números reales, aún sin validar.
+                En revisión: son datos reales, pero todavía no los confirmamos.
               </p>
             )}
           </GlowCard>
@@ -1323,7 +1323,7 @@ export function ResumenPreview({ data, editorial, leadership = null, industry = 
                   className="rounded-full px-3 py-1.5 text-[12px] font-black"
                   style={{ background: `${_VERDICT_COLOR[status.verdict]}26`, color: _VERDICT_COLOR[status.verdict] }}
                 >
-                  {status.verdict === "overvalued" ? "Sobrevalorada" : status.verdict === "undervalued" ? "Subvalorada" : "Cerca del valor estimado"}
+                  {status.verdict === "overvalued" ? "Más cara de lo que vale" : status.verdict === "undervalued" ? "Más barata de lo que vale" : "Cerca de lo que vale"}
                 </span>
               </div>
               {currentPrice != null && baseFairValue != null && (
@@ -1342,7 +1342,7 @@ export function ResumenPreview({ data, editorial, leadership = null, industry = 
             <div className="min-w-0">
               <p className="text-[17px] font-black tracking-tight" style={{ color: "var(--text)" }}>Score Nuvos</p>
               <p className="text-[11.5px] font-black uppercase tracking-wider mt-0.5" style={{ color: GOLD }}>Calidad empresarial</p>
-              <p className="text-[12.5px] mt-1.5 leading-snug" style={{ color: "var(--sub)" }}>Evaluación del negocio y sus fundamentos.</p>
+              <p className="text-[12.5px] mt-1.5 leading-snug" style={{ color: "var(--sub)" }}>Qué tan buena es la empresa en general.</p>
               <a
                 href={`${basePath}/${data.ticker}/entender-valuacion`}
                 className="text-[12.5px] font-black mt-2 inline-flex items-center gap-1 group"

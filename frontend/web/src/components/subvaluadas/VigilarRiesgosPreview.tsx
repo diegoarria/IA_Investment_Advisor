@@ -181,7 +181,7 @@ function RiskCard({ risk }: { risk: QualitativeRisk }) {
                   <span className="font-bold" style={{ color: "var(--text)" }}>Qué vigilar: </span>
                   {risk.watch_indicator}
                   <span className="block mt-0.5 text-[12.5px] italic" style={{ color: "var(--sub)" }}>
-                    Esto describe algo a futuro — tiene menos certeza que el resto de esta tarjeta.
+                    Esto es algo que podría pasar en el futuro, por eso es menos seguro que el resto de esta tarjeta.
                   </span>
                 </p>
               )}
@@ -214,7 +214,7 @@ function RiesgosAVigilar({ ticker, risks }: { ticker: string; risks: Qualitative
         icon={<AlertTriangle className="w-4 h-4" style={{ color: ACCENT }} />}
         iconColor={ACCENT}
         title="¿Qué deberíamos vigilar?"
-        idea="Todavía no hay riesgos editoriales publicados para esta empresa."
+        idea="Todavía no hemos publicado un análisis de riesgos para esta empresa."
       />
     );
   }
@@ -292,7 +292,7 @@ export function VigilarRiesgosPreview({
 
       <p className="text-[13.5px] text-center mt-6" style={{ color: "var(--sub)" }}>
         <AlertTriangle className="inline w-3 h-3 mr-1 -mt-0.5" />
-        Esta información es educativa y no constituye una recomendación de compra o venta.
+        Esta información es educativa y no es una recomendación de compra o venta.
       </p>
 
       <JourneyBottomNav ticker={data.ticker} phase={6} basePath={basePath} />

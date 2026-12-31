@@ -401,7 +401,7 @@ function DebtVsCash({ debt, cash }: { debt: number; cash: number }) {
         <p className="text-[18px] font-black" style={{ color: "var(--text)" }}>{fmtMoney(debt)}</p>
       </div>
       <div className="rounded-2xl p-3.5" style={{ background: `${ACCENT}1a`, border: `1px solid ${ACCENT}66` }}>
-        <p className="text-[12px] font-black uppercase tracking-wide mb-1" style={{ color: ACCENT }}>Efectivo y equivalentes</p>
+        <p className="text-[12px] font-black uppercase tracking-wide mb-1" style={{ color: ACCENT }}>Efectivo disponible</p>
         <p className="text-[18px] font-black" style={{ color: "var(--text)" }}>{fmtMoney(cash)}</p>
       </div>
     </div>
@@ -414,7 +414,7 @@ function DebtVsCash({ debt, cash }: { debt: number; cash: number }) {
 function NotApplicableForSector({ reason }: { reason: string }) {
   return (
     <p className="text-[14.5px] leading-5 italic" style={{ color: "var(--sub)" }}>
-      No disponible de forma comparable para este tipo de negocio — {reason}
+      No se puede comparar igual para este tipo de negocio — {reason}
     </p>
   );
 }
@@ -427,8 +427,8 @@ export function EntenderFinanzasPreview({ data, basePath = "/subvaluadas/resumen
     return (
       <GlowCard>
         <p className="text-[17px] italic" style={{ color: "var(--sub)" }}>
-          Todavía no hay suficientes estados financieros anuales reales para {data.ticker} — esta fase depende de
-          ese histórico y no puede construirse sin inventar cifras.
+          Todavía no hay suficientes años de datos financieros reales de {data.ticker} — esta fase necesita ese
+          historial y no podemos inventar cifras para completarla.
         </p>
       </GlowCard>
     );
@@ -526,11 +526,11 @@ export function EntenderFinanzasPreview({ data, basePath = "/subvaluadas/resumen
             expand={
               <div className="space-y-2">
                 <p className="text-[14.5px] leading-5" style={{ color: "var(--sub)" }}>
-                  Los ingresos son todo el dinero real que entra por vender productos o servicios, antes de restar
-                  ningún costo. Cifras anuales reales por año fiscal, {ft.years[0]}–{ft.years[ft.years.length - 1]}, en dólares.
+                  Los ingresos son todo el dinero que entra cuando la empresa vende sus productos o servicios, antes
+                  de restar ningún gasto. Cifras reales de cada año fiscal, {ft.years[0]}–{ft.years[ft.years.length - 1]}, en dólares.
                 </p>
                 <p className="text-[12px]" style={{ color: "var(--sub)" }}>
-                  Fuente: estados financieros anuales reportados (FMP), sección de ingresos del estado de resultados.
+                  Fuente: los reportes financieros anuales de la empresa (FMP), en la parte de ingresos.
                 </p>
               </div>
             }
@@ -555,14 +555,14 @@ export function EntenderFinanzasPreview({ data, basePath = "/subvaluadas/resumen
                 )}
                 {latestOperatingMargin && (
                   <p className="text-[14.5px] leading-5" style={{ color: "var(--sub)" }}>
-                    Margen operativo real (antes de impuestos e intereses) en {latestOperatingMargin.year}:{" "}
-                    <strong style={{ color: "var(--text)" }}>{latestOperatingMargin.value.toFixed(1)}%</strong> — distinto del margen
-                    neto de arriba, que ya incluye esos costos.
+                    Margen operativo real (lo que queda antes de pagar impuestos e intereses) en{" "}
+                    {latestOperatingMargin.year}: <strong style={{ color: "var(--text)" }}>{latestOperatingMargin.value.toFixed(1)}%</strong> —
+                    es distinto del margen neto de arriba, que ya incluye esos pagos.
                   </p>
                 )}
                 <p className="text-[12px]" style={{ color: "var(--sub)" }}>
-                  Cifras anuales reales (no se mezclan con datos trimestrales). Fuente: estados financieros anuales
-                  reportados (FMP).
+                  Cifras reales de todo el año (no se mezclan con datos de un solo trimestre). Fuente: los reportes
+                  financieros anuales de la empresa (FMP).
                 </p>
               </div>
             }
@@ -583,13 +583,13 @@ export function EntenderFinanzasPreview({ data, basePath = "/subvaluadas/resumen
             }
             visual={
               isBank ? (
-                <NotApplicableForSector reason="gran parte de su flujo de caja 'operativo' refleja depósitos y préstamos, no la operación del negocio en el sentido convencional." />
+                <NotApplicableForSector reason="gran parte de ese dinero viene de depósitos y préstamos, no de operar el negocio como lo haría una empresa normal." />
               ) : latestOcf && latestCapex && latestFcfReported ? (
                 <CashFlowSteps
                   steps={[
-                    { label: "Efectivo de operaciones", value: fmtMoney(latestOcf.value) },
-                    { label: "Inversiones de capital (CapEx)", value: `-${fmtMoney(latestCapex.value)}` },
-                    { label: "Efectivo restante (FCF reportado)", value: fmtMoney(latestFcfReported.value) },
+                    { label: "Dinero que entra de operar el negocio", value: fmtMoney(latestOcf.value) },
+                    { label: "Dinero invertido en el negocio (CapEx)", value: `-${fmtMoney(latestCapex.value)}` },
+                    { label: "Dinero que le queda (FCF reportado)", value: fmtMoney(latestFcfReported.value) },
                   ]}
                 />
               ) : undefined
@@ -598,19 +598,20 @@ export function EntenderFinanzasPreview({ data, basePath = "/subvaluadas/resumen
               !isBank ? (
                 <div className="space-y-2">
                   <p className="text-[14.5px] leading-5" style={{ color: "var(--sub)" }}>
-                    Declarar ganancias (arriba) no es lo mismo que generar efectivo: una empresa puede ser rentable en
-                    el papel y aun así necesitar mucho dinero real para operar e invertir.
+                    Tener ganancias (arriba) no es lo mismo que tener efectivo en mano: una empresa puede ganar
+                    dinero "en papel" y aun así necesitar mucho efectivo real para seguir operando e invirtiendo.
                   </p>
                   {latestFcfNormalized && (
                     <p className="text-[14.5px] leading-5" style={{ color: "var(--sub)" }}>
-                      Ajuste propio de Nuvos (no es el flujo de caja realmente reportado): separando la inversión de
-                      mantenimiento de la de crecimiento, el flujo de caja "normalizado" en {latestFcfNormalized.year}{" "}
-                      sería de <strong style={{ color: "var(--text)" }}>{fmtMoney(latestFcfNormalized.value)}</strong>.
+                      Este es un cálculo propio de Nuvos, no el flujo de caja que la empresa reportó: separamos el
+                      dinero usado para mantener el negocio del dinero usado para crecer. Con ese ajuste, el flujo de
+                      caja "normalizado" en {latestFcfNormalized.year} sería de{" "}
+                      <strong style={{ color: "var(--text)" }}>{fmtMoney(latestFcfNormalized.value)}</strong>.
                     </p>
                   )}
                   <p className="text-[12px]" style={{ color: "var(--sub)" }}>
-                    Cifras anuales reales reportadas (FMP) — Efectivo de operaciones e Inversiones de capital, sin
-                    ajustar.
+                    Cifras reales reportadas por la empresa (FMP) — dinero de operar el negocio y dinero invertido en
+                    él, sin ningún ajuste.
                   </p>
                 </div>
               ) : undefined
@@ -632,7 +633,7 @@ export function EntenderFinanzasPreview({ data, basePath = "/subvaluadas/resumen
             }
             visual={
               isBank ? (
-                <NotApplicableForSector reason="su 'deuda' incluye los depósitos de clientes, que no son una obligación comparable a la deuda de una empresa operativa." />
+                <NotApplicableForSector reason="su 'deuda' incluye el dinero de los depósitos de sus clientes, que no es lo mismo que la deuda de una empresa normal." />
               ) : ft.totalDebt != null && ft.netCash != null ? (
                 <DebtVsCash debt={ft.totalDebt} cash={ft.totalDebt + ft.netCash} />
               ) : undefined
@@ -642,17 +643,17 @@ export function EntenderFinanzasPreview({ data, basePath = "/subvaluadas/resumen
                 <div className="space-y-2">
                   {latestOcf && (
                     <p className="text-[14.5px] leading-5" style={{ color: "var(--sub)" }}>
-                      Capacidad de generar efectivo: en {latestOcf.year}, el efectivo real de sus operaciones fue de{" "}
-                      <strong style={{ color: "var(--text)" }}>{fmtMoney(latestOcf.value)}</strong>.
+                      Capacidad de generar efectivo: en {latestOcf.year}, el dinero real que entró de operar el
+                      negocio fue de <strong style={{ color: "var(--text)" }}>{fmtMoney(latestOcf.value)}</strong>.
                     </p>
                   )}
                   <p className="text-[14.5px] leading-5" style={{ color: "var(--sub)" }}>
-                    Esta comparación por sí sola no basta para concluir si puede cubrir todas sus obligaciones —
-                    no incluye compromisos como arrendamientos u otras obligaciones que podrían no estar reflejados
-                    aquí.
+                    Esta comparación sola no alcanza para saber si la empresa puede pagar todo lo que debe — no
+                    incluye otros compromisos, como contratos de renta a largo plazo, que podrían no estar aquí.
                   </p>
                   <p className="text-[12px]" style={{ color: "var(--sub)" }}>
-                    Cifras reales más recientes reportadas (FMP) — deuda financiera y efectivo/equivalentes.
+                    Cifras reales más recientes reportadas por la empresa (FMP) — deuda financiera y efectivo
+                    disponible.
                   </p>
                 </div>
               ) : undefined

@@ -243,7 +243,7 @@ function DecisionOutcomeSteps({ decision, outcome, uncertainty }: { decision: st
 function OwnershipBox({ pct, note }: { pct: number; note: string }) {
   return (
     <div className="rounded-2xl p-3.5" style={{ background: "rgba(127,127,127,0.06)", border: "1px solid var(--border)" }}>
-      <p className="text-[12px] font-black uppercase tracking-wide mb-1" style={{ color: "var(--sub)" }}>Tenencia directa de acciones</p>
+      <p className="text-[12px] font-black uppercase tracking-wide mb-1" style={{ color: "var(--sub)" }}>Acciones que tiene a su nombre</p>
       <p className="text-[18px] font-black" style={{ color: "var(--text)" }}>~{pct}% del total en circulación</p>
       <p className="text-[12px] leading-4 mt-1" style={{ color: "var(--sub)" }}>{note}</p>
     </div>
@@ -286,8 +286,8 @@ export function ConocerLiderazgoPreview({
     return (
       <GlowCard>
         <p className="text-[17px] italic" style={{ color: "var(--sub)" }}>
-          Todavía no hay contenido investigado y verificado sobre el liderazgo de {data.ticker} — esta fase depende
-          de esa investigación real y no puede construirse sin inventar información.
+          Todavía no tenemos información investigada y verificada sobre el liderazgo de {data.ticker} — esta parte
+          necesita esa investigación real, y no podemos inventarla.
         </p>
       </GlowCard>
     );
@@ -373,8 +373,8 @@ export function ConocerLiderazgoPreview({
             expand={
               <div className="space-y-2">
                 <p className="text-[14.5px] leading-5" style={{ color: "var(--sub)" }}>
-                  El CEO no toma todas las decisiones operativas por sí solo, pero sí coordina la estrategia general y
-                  responde directamente ante el consejo de administración y los accionistas.
+                  El CEO no toma solo todas las decisiones del día a día, pero sí guía la estrategia general de la
+                  empresa y le responde directamente a la junta directiva y a los accionistas.
                 </p>
                 <SourceLinks raw={leadership.ceo.source_name} />
               </div>
@@ -392,7 +392,7 @@ export function ConocerLiderazgoPreview({
             idea={
               hasCapexFlow
                 ? `En el año fiscal ${ca.fiscal_year}, reinvirtió en el negocio, recompró acciones y pagó dividendos${ca.debt_direction ? ` — pero su deuda de largo plazo ${ca.debt_direction}, no bajó` : ""}.`
-                : ca.sector_note ?? caNote ?? "Esta empresa asigna su capital de forma distinta a una empresa industrial — ver detalle."
+                : ca.sector_note ?? caNote ?? "Esta empresa usa su dinero de una forma distinta a una empresa industrial — mira el detalle."
             }
             visual={
               hasCapexFlow ? (
@@ -448,7 +448,7 @@ export function ConocerLiderazgoPreview({
               icon={<TrendingUp className="w-4 h-4" style={{ color: ACCENT }} />}
               iconColor={ACCENT}
               title="¿Sus decisiones han funcionado?"
-              idea="Una decisión importante de inversión, y lo que se observó después — sin afirmar causalidad que la evidencia no respalda."
+              idea="Una decisión importante que tomó la empresa, y lo que pasó después — sin decir que una cosa causó la otra, porque no hay pruebas suficientes de eso."
               visual={
                 <DecisionOutcomeSteps
                   decision={leadership.decisions[0].decision}
@@ -459,8 +459,8 @@ export function ConocerLiderazgoPreview({
               expand={
                 <div className="space-y-2">
                   <p className="text-[13px] leading-5" style={{ color: "var(--sub)" }}>
-                    Esto no es una calificación del CEO ni una conclusión definitiva — es una observación de dos hechos
-                    reales ocurridos en el mismo período, no una prueba de que uno causó el otro.
+                    Esto no es una calificación del CEO ni una conclusión final — es solo ver dos hechos reales que
+                    pasaron en el mismo período, no una prueba de que uno causó el otro.
                   </p>
                   <SourceLinks raw={leadership.decisions[0].source_name} />
                 </div>
@@ -478,14 +478,14 @@ export function ConocerLiderazgoPreview({
             title="¿Sus intereses se parecen a los de los accionistas?"
             idea={
               ownership
-                ? "Una parte real de su compensación depende de qué tan bien le vaya a la acción frente a sus pares — pero su tenencia directa de acciones es pequeña."
-                : "Una parte real de su compensación depende de qué tan bien le vaya a la acción frente a sus pares — su tenencia directa de acciones no pudo confirmarse en esta investigación."
+                ? "Una parte real de lo que gana depende de qué tan bien le vaya a la acción comparada con empresas similares — pero las acciones que tiene a su nombre son pocas."
+                : "Una parte real de lo que gana depende de qué tan bien le vaya a la acción comparada con empresas similares — pero no pudimos confirmar cuántas acciones tiene a su nombre en esta investigación."
             }
             visual={
               ownership && ownershipShares != null ? (
                 <OwnershipBox
                   pct={ownership.ownership_pct_approx}
-                  note={`${ownershipShares.toLocaleString("en-US")} acciones directas (Form 4, SEC) — no basta por sí sola para concluir alineación.`}
+                  note={`${ownershipShares.toLocaleString("en-US")} acciones a su nombre (Form 4, SEC) — esto solo no alcanza para saber si sus intereses están alineados con los accionistas.`}
                 />
               ) : undefined
             }
@@ -512,7 +512,7 @@ export function ConocerLiderazgoPreview({
                 )}
                 {incentive.pay_ratio && (
                   <p className="text-[13px] leading-5" style={{ color: "var(--sub)" }}>
-                    Proporción CEO-empleado mediano: {incentive.pay_ratio.ceo_to_median_employee}.
+                    Cuánto gana el CEO comparado con un empleado típico: {incentive.pay_ratio.ceo_to_median_employee}.
                   </p>
                 )}
                 <ParagraphText text={(ownership ? ownership.note : incentive.direct_ownership_note) ?? ""} className="text-[13px] leading-5" style={{ color: "var(--sub)" }} />

@@ -145,7 +145,7 @@ export function RevenueBars({ rows }: { rows: { category: string; percentage: nu
         </div>
       ))}
       <p className="text-[11.5px] mt-1" style={{ color: "var(--sub)" }}>
-        % del ingreso total más reciente reportado, por línea de negocio. Clasificación propia de Nuvos, no idéntica a los segmentos exactos del reporte oficial.
+        % del ingreso total más reciente, por línea de negocio. Este agrupamiento es de Nuvos y puede no coincidir exactamente con los segmentos del reporte oficial.
       </p>
     </div>
   );
@@ -157,11 +157,11 @@ function AdModelDetail() {
   return (
     <div className="space-y-2.5">
       <p className="text-[14.5px] leading-5" style={{ color: "var(--sub)" }}>
-        La persona que busca en Google no es quien le paga — Alphabet no le cobra por usar el buscador. Quien
-        paga directamente es el anunciante, por el espacio publicitario. Por separado, una empresa que usa
-        Google Cloud paga directamente por el cómputo que consume — un negocio distinto al de publicidad.
-        Una porción menor de ingresos sí viene de una persona pagando directamente, como YouTube Premium o
-        un teléfono Pixel.
+        Quien busca en Google no le paga a Alphabet — usar el buscador es gratis. Quien sí paga es el
+        anunciante, por el espacio publicitario. Aparte, las empresas que usan Google Cloud pagan
+        directamente por el servicio de cómputo que usan — un negocio distinto al de la publicidad.
+        Una parte más pequeña de los ingresos sí viene de personas que pagan directamente, como con
+        YouTube Premium o un teléfono Pixel.
       </p>
     </div>
   );
@@ -203,8 +203,8 @@ export function EntenderNegocioPreview({
     return (
       <GlowCard>
         <p className="text-[17px] italic" style={{ color: "var(--sub)" }}>
-          Todavía no hay contenido editorial (publicado o en vista previa) para {data.ticker} — esta fase depende de ese
-          contenido y no puede construirse sin inventar información.
+          Todavía no hay contenido para {data.ticker}. Esta parte necesita esa información real,
+          así que no podemos mostrarla sin inventar datos.
         </p>
       </GlowCard>
     );
@@ -322,7 +322,7 @@ export function EntenderNegocioPreview({
               key="como-gana"
               icon={<DollarSign className="w-4 h-4" style={{ color: ACCENT }} />}
               title={isGoogleAdModel ? "¿Cómo gana dinero Google?" : "¿Cómo gana dinero?"}
-              idea={isGoogleAdModel ? "Su principal negocio es la publicidad." : "Cobra directamente a sus clientes, línea de negocio por línea de negocio."}
+              idea={isGoogleAdModel ? "Su principal negocio es la publicidad." : "Le cobra directamente a sus clientes, en cada una de sus líneas de negocio."}
               visual={
                 isGoogleAdModel
                   ? <FlowSteps steps={[{ text: "Personas usan Google" }, { text: "Empresas anuncian" }, { text: "Google cobra" }]} accent={ACCENT} />
@@ -354,16 +354,16 @@ export function EntenderNegocioPreview({
               key="clientes"
               icon={<Users className="w-4 h-4" style={{ color: ACCENT }} />}
               title="¿Quiénes son sus clientes?"
-              idea="No todas las personas que usan un producto de Alphabet son, en sentido estricto, sus clientes."
+              idea="No todas las personas que usan un producto de Alphabet son, en realidad, sus clientes."
               visual={
                 <div className="grid sm:grid-cols-2 gap-3">
                   <div className="rounded-2xl p-3.5" style={{ background: "rgba(127,127,127,0.06)", border: "1px solid var(--border)" }}>
                     <p className="text-[12px] font-black uppercase tracking-wide mb-1.5" style={{ color: "var(--sub)" }}>No le pagan directamente</p>
-                    <p className="text-[14.5px] leading-5" style={{ color: "var(--text)" }}>Personas que usan Google Search o YouTube de forma gratuita.</p>
+                    <p className="text-[14.5px] leading-5" style={{ color: "var(--text)" }}>Personas que usan Google Search o YouTube de forma gratis.</p>
                   </div>
                   <div className="rounded-2xl p-3.5" style={{ background: `${ACCENT}1a`, border: `1px solid ${ACCENT}66` }}>
                     <p className="text-[12px] font-black uppercase tracking-wide mb-1.5" style={{ color: ACCENT }}>Sí le pagan directamente</p>
-                    <p className="text-[14.5px] leading-5" style={{ color: "var(--text)" }}>Anunciantes, empresas clientes de Google Cloud, y personas con una suscripción (YouTube Premium) o un dispositivo (Pixel).</p>
+                    <p className="text-[14.5px] leading-5" style={{ color: "var(--text)" }}>Los anunciantes, las empresas que usan Google Cloud, y las personas que pagan una suscripción (como YouTube Premium) o compran un dispositivo (como Pixel).</p>
                   </div>
                 </div>
               }
@@ -451,7 +451,7 @@ export function EntenderNegocioPreview({
               key="por-que"
               icon={<Shield className="w-4 h-4" style={{ color: ACCENT }} />}
               title="¿Por qué la eligen?"
-              idea="Ventajas competitivas no disponibles todavía para esta empresa."
+              idea="Todavía no tenemos esta información para esta empresa."
             />
           );
 
@@ -487,16 +487,16 @@ export function EntenderNegocioPreview({
           <Nivel1Block
             icon={<Server className="w-4 h-4" style={{ color: ACCENT }} />}
             title="¿Qué necesita para operar?"
-            idea="Un negocio de esta escala requiere una inversión constante en infraestructura."
+            idea="Un negocio de este tamaño necesita invertir todo el tiempo en infraestructura."
             visual={
               <div>
                 <p className="text-[28px] font-black tracking-tight" style={{ color: ACCENT }}>$195–205 mil millones</p>
-                <p className="text-[13.5px] mt-1" style={{ color: "var(--sub)" }}>guía de inversión de capital (capex) para 2026, principalmente en centros de datos y cómputo</p>
+                <p className="text-[13.5px] mt-1" style={{ color: "var(--sub)" }}>lo que planea invertir en infraestructura (capex) en 2026, sobre todo en centros de datos y cómputo</p>
               </div>
             }
             expand={
               <p className="text-[13.5px] leading-5" style={{ color: "var(--sub)" }}>
-                El detalle completo de este tema — incluyendo por qué importa y qué vigilar — vive en la pestaña Riesgos, no se repite aquí.
+                Puedes ver todo el detalle de este tema — por qué importa y qué vigilar — en la pestaña Riesgos.
               </p>
             }
           />

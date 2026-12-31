@@ -220,7 +220,7 @@ function WhyThisValueSimple({ data, selected }: { data: FullCompanyDiagnosticDat
 
   const idea = hasDcfDetail
     ? "Nuvos estima el valor de la empresa analizando sus ganancias, el dinero que genera y los supuestos sobre su futuro."
-    : "Nuvos usa un modelo distinto para empresas del sector financiero: estima cuánto vale su capital propio a partir de su rentabilidad frente a su costo, en vez de proyectar flujo de caja libre.";
+    : "Para los bancos y otras empresas financieras, Nuvos usa un modelo diferente: en vez de calcular el flujo de caja libre (el dinero que le sobra a la empresa), mide cuánto vale el dinero de los dueños comparando cuánto gana la empresa con cuánto le cuesta ese dinero.";
 
   const finalValues: Record<ScenarioKey, number | null> = {
     conservative: data.valuation.conservative, base: data.valuation.baseFairValue, optimistic: data.valuation.optimistic,
@@ -241,7 +241,7 @@ function WhyThisValueSimple({ data, selected }: { data: FullCompanyDiagnosticDat
             <DetailRow label="Ganancia por acción usada" value={`$${scenData.eps!.toFixed(2)}`} />
             <DetailRow label="Múltiplo justo aplicado" value={`${scenData.fair_pe.toFixed(1)}x`} />
             {wacc?.wacc_pct != null && <DetailRow label="Tasa de descuento (WACC)" value={`${wacc.wacc_pct.toFixed(1)}%`} />}
-            {fairPe?.primary_anchor && <DetailRow label="Ancla del múltiplo justo" value={fairPe.primary_anchor} />}
+            {fairPe?.primary_anchor && <DetailRow label="Referencia usada para el múltiplo" value={fairPe.primary_anchor} />}
             {hasRealFcfTrack && (
               <>
                 <DetailRow label="Peso — enfoque de ganancias" value={`${dualTrack!.earnings_track_weight_pct!.toFixed(0)}%`} />
@@ -250,8 +250,8 @@ function WhyThisValueSimple({ data, selected }: { data: FullCompanyDiagnosticDat
             )}
             {finalValue != null && <DetailRow label="Valor combinado (real)" value={fmtPrice(finalValue)} />}
             <p className="text-[11px] leading-[16px] pt-2" style={{ color: "var(--dim)" }}>
-              Esta es una síntesis — el desglose completo (metodología, ponderaciones, fuentes y limitaciones) está
-              disponible en la pestaña Valuación completa.
+              Esto es un resumen. Puedes ver todos los detalles (cómo se calculó, qué peso tuvo cada parte, de dónde
+              vienen los datos y sus límites) en la pestaña Valuación completa.
             </p>
             <a
               href={`/subvaluadas/resumen-preview/${data.ticker}/valuacion`}
@@ -263,10 +263,10 @@ function WhyThisValueSimple({ data, selected }: { data: FullCompanyDiagnosticDat
           </div>
         ) : (
           <p className="text-[12.5px] leading-[19px]" style={{ color: "var(--sub)" }}>
-            Los supuestos detallados de este modelo sectorial específico todavía no están disponibles en esta vista
-            simplificada —{" "}
+            Todavía no tenemos los detalles de este modelo especial para este tipo de empresa en esta vista simple
+            —{" "}
             <a href={`/subvaluadas/resumen-preview/${data.ticker}/valuacion`} className="font-bold" style={{ color: ACCENT }}>
-              revísalos en la pestaña Valuación completa
+              puedes verlos en la pestaña Valuación completa
             </a>.
           </p>
         )
@@ -288,7 +288,7 @@ function HistoricalChartSection({ data, t, lang }: { data: FullCompanyDiagnostic
       icon={<LineChartIcon className="w-4 h-4" style={{ color: ACCENT }} />}
       iconColor={ACCENT}
       title="¿Cómo ha variado esto en el tiempo?"
-      idea="El precio real de la acción y el valor estimado por Nuvos no siempre se han movido igual — aquí puedes ver esa relación a lo largo de los años."
+      idea="El precio real de la acción y el valor que calcula Nuvos no siempre suben y bajan igual — aquí puedes ver cómo se compararon a lo largo de los años."
       visual={<HistoryTab data={data} t={t} lang={lang} />}
       expand={
         <a
@@ -352,7 +352,7 @@ export function EntenderValuacionPreview({
           className="rounded-xl px-3.5 py-2.5 mb-4 text-[13.5px] font-bold text-center"
           style={{ background: `${ACCENT}1f`, border: `1px dashed ${ACCENT}80`, color: ACCENT }}
         >
-          Prototipo interno — Radar 2.0, Fase 5 de 7, no visible para usuarios reales.
+          Prototipo interno — Fase 5 de 7 del Radar, los usuarios reales todavía no la ven.
         </div>
       )}
 
@@ -380,7 +380,7 @@ export function EntenderValuacionPreview({
         <div className="rounded-[14px] px-3.5 py-3 mb-6" style={{ background: "rgba(239,68,68,0.08)", borderLeft: "3px solid #ef4444" }}>
           <p className="text-[10px] font-extrabold uppercase mb-1" style={{ color: "#ef4444" }}>Valoración en revisión</p>
           <p className="text-[12px] leading-relaxed" style={{ color: "var(--sub)" }}>
-            Estos números son reales y trazables, pero todavía no deben leerse como una conclusión validada.
+            Estos números son reales y se pueden comprobar, pero todavía no debes tomarlos como una conclusión final.
             {reviewReason ? ` ${reviewReason}` : ""}
           </p>
         </div>
@@ -393,7 +393,7 @@ export function EntenderValuacionPreview({
         <Nivel1Block
           icon={<Target className="w-4 h-4" style={{ color: ACCENT }} />}
           title="¿Cuánto cuesta y cuánto podría valer?"
-          idea="El precio es lo que el mercado paga hoy; el valor estimado es lo que el modelo de Nuvos calcula que podría valer el negocio. No es una recomendación de compra o venta."
+          idea="El precio es lo que la gente paga hoy por la acción. El valor estimado es lo que el modelo de Nuvos calcula que debería valer el negocio. Esto no es un consejo para comprar o vender."
           visual={<PriceVsValue data={data} selected={selected} onSelect={setSelected} />}
         />
 
@@ -406,7 +406,7 @@ export function EntenderValuacionPreview({
 
       <p className="text-[10.5px] text-center mt-6" style={{ color: "var(--sub)" }}>
         <LineChartIcon className="inline w-3 h-3 mr-1 -mt-0.5" />
-        Esta información es educativa y no constituye una recomendación de compra o venta.
+        Esta información es educativa. No es un consejo para comprar o vender.
       </p>
 
       <JourneyBottomNav ticker={data.ticker} phase={5} basePath={basePath} />
