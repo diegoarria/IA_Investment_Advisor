@@ -92,3 +92,41 @@ Clasificación de bonos/commodities/índices como clases de activo propias (hoy 
 alcanzables como proxies ETF), y la tasa libre de riesgo "oficial" de producción,
 quedan pendientes de una decisión de producto aparte antes de la implementación
 financiera definitiva — no bloquean el prototipo visual.
+
+## Addendum (2026-12-31) — implementación real de Portfolio X-Ray
+
+El cálculo de correlación/correlación en caídas descrito arriba ya está
+implementado (`backend/app/services/portfolio_exposure/correlation.py`,
+endpoint `GET /api/portfolio-exposure/correlation/{portfolio_id}`), reemplazando
+el prototipo 100% de demostración que existía en el frontend. Esta sección
+documenta las decisiones concretas tomadas al implementarlo:
+
+- **Índice de referencia para "mercado en caída"**: S&P 500 (`^GSPC`) — el mismo
+  benchmark por defecto que ya usa Strategy Lab. Una sola convención en toda la
+  app; ningún otro índice se usa para definir "mes negativo".
+- **Retorno mensual**: se toma el último cierre real (ajustado por splits y
+  dividendos) de cada mes calendario dentro de la ventana alineada — nunca un
+  promedio del mes ni un valor sintético. Un mes con una sola observación en la
+  ventana no puede producir un "cierre de fin de mes" real y se omite.
+- **Correlación completa**: Pearson estándar por par, sobre la intersección de
+  meses que ambos activos tienen en común (nunca forward-fill entre activos
+  distintos). La diagonal es `None`, no una celda con valor fabricado.
+- **Correlación en caídas**: ya descrita arriba (condicionada a que el S&P 500
+  haya sido negativo ese mes), con el mínimo de 6 meses por par ya fijado.
+- **Beta ponderado**: `SUM(peso_i × beta_i)` solo sobre los activos que tienen
+  un beta real de FMP (reutilizado del pipeline DCF/WACC existente,
+  `financial_data_service.get_beta`) — un activo sin beta reduce el peso
+  cubierto (`coverage_pct` en la respuesta), nunca se le asume beta=1.0.
+- **Diagnóstico de diversificación**: función real de 3 insumos (correlación
+  promedio completa, correlación promedio en caídas, concentración de la
+  posición más grande), con 3 ramas según el tamaño de la brecha entre
+  correlación completa y en caídas — nunca una plantilla fija sin relación con
+  los números reales. Devuelve `None` (nunca un diagnóstico fabricado) si no
+  hay al menos 2 activos con correlación calculable. Esta lógica vive
+  EXCLUSIVAMENTE en el backend — ni web ni mobile deben reimplementarla.
+- **Portafolios de 0-1 activos verificables**: `status: "insufficient_assets"`,
+  nunca una matriz o un diagnóstico inventados.
+- **Riesgo general**: volatilidad anualizada y máximo drawdown sobre la curva
+  combinada del portafolio real (pesos fijos en t0, compra y retención —
+  mismo principio que `build_normalized_index`), reutilizando
+  `compute_annualized_volatility`/`compute_max_drawdown` sin modificarlos.

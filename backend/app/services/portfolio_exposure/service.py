@@ -403,3 +403,57 @@ async def simulate_etf_addition(user_id: str, portfolio_id: str, ticker: str, am
             "fractional-share availability."
         ),
     }
+
+
+async def get_portfolio_correlation(user_id: str, portfolio_id: str = "default", use_cache: bool = True) -> dict:
+    """Portfolio X-Ray — correlación + correlación en caídas REALES
+    (2026-12-31), reemplazando el prototipo de demostración. Misma fuente
+    de posiciones/pesos que get_portfolio_exposure (_build_valued_positions
+    + combiner.compute_full_exposure, nunca una segunda implementación de
+    pesos) — solo los activos VERIFICABLES entran al cálculo de
+    correlación, igual que historical.py._weights_from_positions ya exige
+    para la comparación histórica. Menos de 2 activos verificables
+    devuelve `status: "insufficient_assets"` desde correlation.py, nunca
+    un número fabricado."""
+    cache_key = f"portfolio_correlation:{user_id}:{portfolio_id}"
+    if use_cache:
+        cached = cache_get(cache_key)
+        if cached is not None:
+            return cached
+
+    from app.services.portfolio_exposure.correlation import compute_portfolio_correlation
+    from app.services.portfolio_exposure.historical import _weights_from_positions
+
+    valued, portfolio_currency, portfolio = await _build_valued_positions(user_id, portfolio_id, use_cache)
+    if not valued:
+        result = {
+            "portfolio_id": portfolio_id,
+            "portfolio_name": portfolio.get("portfolio_name"),
+            "currency": portfolio_currency,
+            "generated_at": time.time(),
+            "status": "insufficient_assets",
+            "tickers": [],
+            "weights": {},
+            "full_correlation": {},
+            "downside_correlation": {"pairs": [], "average": None, "insufficient_data": True},
+            "diagnosis": None,
+            "risk": {"annualized_volatility_pct": None, "max_drawdown_pct": None, "weighted_beta": None, "status": "insufficient_data"},
+        }
+        return result
+
+    exposure = combiner.compute_full_exposure(valued)
+    weights = _weights_from_positions(exposure["positions"])
+
+    correlation = await compute_portfolio_correlation(weights)
+
+    result = {
+        "portfolio_id": portfolio_id,
+        "portfolio_name": portfolio.get("portfolio_name"),
+        "currency": portfolio_currency,
+        "generated_at": time.time(),
+        **correlation,
+    }
+
+    if correlation["status"] == "ok":
+        cache_set(cache_key, result, ttl=_TTL_RESPONSE_S)
+    return result

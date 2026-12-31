@@ -24,11 +24,13 @@ class TestNoCommercialGateRemains:
 
     def test_every_route_still_depends_on_get_current_user(self):
         # The one thing that must NOT be removed: real authentication.
-        # 9, not 7: Nuvos Plus (2026-12-30) added the ETF X-Ray routes
-        # (/etf-xray/{portfolio_id} GET + .../simulate POST) alongside the
-        # existing routes, each with the same dependency.
+        # 10, not 7: Nuvos Plus (2026-12-30) added the ETF X-Ray routes
+        # (/etf-xray/{portfolio_id} GET + .../simulate POST), and the
+        # Strategy Lab/X-Ray UX pass (2026-12-31) added the real portfolio
+        # correlation route (/correlation/{portfolio_id} GET) — each with
+        # the same dependency.
         text = ROUTE_FILE.read_text(encoding="utf-8")
-        assert text.count("user: dict = Depends(get_current_user)") == 9
+        assert text.count("user: dict = Depends(get_current_user)") == 10
 
     def test_pulse_route_cache_key_is_scoped_per_user(self):
         # Two different users must never read each other's cached Pulse

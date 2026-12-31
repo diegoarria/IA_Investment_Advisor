@@ -23,6 +23,7 @@ from app.services.portfolio_exposure.pulse_compare import compare_latest_for_por
 from app.services.portfolio_exposure.service import (
     PortfolioNotFoundError,
     get_etf_only_exposure,
+    get_portfolio_correlation,
     get_portfolio_exposure,
     simulate_etf_addition,
     simulate_portfolio_addition,
@@ -135,6 +136,24 @@ async def simulate_portfolio_addition_route(request: Request, portfolio_id: str,
     except Exception:
         logger.exception("portfolio_exposure route: simulate_portfolio_addition(%s, %s) raised unexpectedly", portfolio_id, ticker)
         raise HTTPException(status_code=503, detail="No pudimos generar la simulación en este momento. Intenta de nuevo en unos segundos.")
+
+
+@router.get("/correlation/{portfolio_id}")
+@limiter.limit("20/minute")
+async def get_portfolio_correlation_route(request: Request, portfolio_id: str = "default", user: dict = Depends(get_current_user)):
+    """Portfolio X-Ray (2026-12-31) — correlación + correlación en caídas
+    REALES del portafolio del usuario. Reemplaza el prototipo de
+    demostración; misma convención de ownership/errores que el resto de
+    este router (404 si el portafolio no existe o no es del usuario, 503
+    si el cálculo falla de forma inesperada — nunca un dato fabricado en
+    ninguno de los dos casos)."""
+    try:
+        return await get_portfolio_correlation(user["id"], portfolio_id)
+    except PortfolioNotFoundError:
+        raise HTTPException(status_code=404, detail=f"No encontramos el portafolio '{portfolio_id}'.")
+    except Exception:
+        logger.exception("portfolio_exposure route: get_portfolio_correlation(%s) raised unexpectedly", portfolio_id)
+        raise HTTPException(status_code=503, detail="No pudimos calcular la correlación de tu portafolio en este momento. Intenta de nuevo en unos segundos.")
 
 
 @router.get("/etf-xray/{portfolio_id}")
