@@ -135,7 +135,7 @@ export default function NotificationsScreen() {
   const markdownStyles = useMemo(() => ({
     body: { color: colors.textSub, fontSize: 13, lineHeight: 20 },
     paragraph: { marginVertical: 2 },
-    strong: { color: colors.text, fontWeight: "700" as const },
+    strong: { color: colors.text, fontFamily: "DMSans_700Bold" },
     bullet_list: { marginVertical: 3 },
     list_item: { color: colors.textSub, fontSize: 13, lineHeight: 20 },
   }), [colors]);
@@ -537,7 +537,7 @@ export default function NotificationsScreen() {
           !isPremiumAccess ? (
             <View style={{ alignItems: "center", paddingVertical: 40, paddingHorizontal: 28, gap: 12 }}>
               <Text style={{ fontSize: 40 }}>💼</Text>
-              <Text style={{ fontSize: 15, fontWeight: "900", color: colors.text, textAlign: "center" }}>
+              <Text style={{ fontSize: 15, fontFamily: "DMSans_800ExtraBold", color: colors.text, textAlign: "center" }}>
                 {t("notifications.news.portfolioTitle")}
               </Text>
               <Text style={{ fontSize: 13, color: colors.textMuted, textAlign: "center", lineHeight: 20 }}>
@@ -548,7 +548,7 @@ export default function NotificationsScreen() {
                 style={{ marginTop: 8, paddingHorizontal: 24, paddingVertical: 12, borderRadius: 20, backgroundColor: colors.accent }}
                 activeOpacity={0.85}
               >
-                <Text style={{ fontSize: 14, fontWeight: "900", color: "#fff" }}>{t("notifications.news.unlockPremium")}</Text>
+                <Text style={{ fontSize: 14, fontFamily: "DMSans_800ExtraBold", color: "#fff" }}>{t("notifications.news.unlockPremium")}</Text>
               </TouchableOpacity>
             </View>
           ) : portfolioBody()
@@ -688,9 +688,9 @@ export default function NotificationsScreen() {
               const renderPlain = (text: string, pfx: string) =>
                 text.split(/(\$[\d,.]+[BMK]?|[+-]?\d+\.?\d*%|[A-Z]{2,5}(?=[\s,.]|$))/g).map((p, j) => {
                   if (/^\$[\d,.]+/.test(p) || /[+-]?\d+\.?\d*%/.test(p))
-                    return <Text key={`${pfx}-${j}`} style={{ fontWeight: "700", color: /^[-−]/.test(p) ? "#f87171" : "#4ade80" }}>{p}</Text>;
+                    return <Text key={`${pfx}-${j}`} style={{ fontFamily: "DMSans_700Bold", color: /^[-−]/.test(p) ? "#f87171" : "#4ade80" }}>{p}</Text>;
                   if (/^[A-Z]{2,5}$/.test(p) && !SKIP.has(p))
-                    return <Text key={`${pfx}-${j}`} style={{ fontWeight: "700", color: "#c084fc" }}>{p}</Text>;
+                    return <Text key={`${pfx}-${j}`} style={{ fontFamily: "DMSans_700Bold", color: "#c084fc" }}>{p}</Text>;
                   return <Text key={`${pfx}-${j}`}>{p}</Text>;
                 });
               const paragraphs = newsSummary.split(/\n+/).filter(p => p.trim().length > 0);
@@ -724,7 +724,7 @@ export default function NotificationsScreen() {
                           return (
                             <View key={idx}>
                               {!!title && (
-                                <Text style={{ fontWeight: "800", color: colors.text, fontSize: 13, marginBottom: 4 }}>
+                                <Text style={{ fontFamily: "DMSans_800ExtraBold", color: colors.text, fontSize: 13, marginBottom: 4 }}>
                                   {prefix ? `${prefix} ` : ""}{title}
                                 </Text>
                               )}
@@ -812,7 +812,7 @@ function makeStyles(c: Colors) {
       borderWidth: 1, borderColor: c.accentLight + "40",
       borderRadius: 12, paddingVertical: 11,
     },
-    markAllText: { color: c.accentLight, fontSize: 13, fontWeight: "600", letterSpacing: 0.1 },
+    markAllText: { color: c.accentLight, fontSize: 13, fontFamily: "DMSans_600SemiBold", letterSpacing: 0.1 },
 
     // Sections
     section: {
@@ -822,7 +822,7 @@ function makeStyles(c: Colors) {
       flexDirection: "row", alignItems: "center", gap: 7,
       paddingHorizontal: 14, paddingVertical: 12,
     },
-    sectionTitle: { fontSize: 13, fontWeight: "700", letterSpacing: 0.2 },
+    sectionTitle: { fontSize: 13, fontFamily: "DMSans_700Bold", letterSpacing: 0.2 },
     sectionSubtitle: { fontSize: 11, letterSpacing: 0.2 },
 
     // Sort buttons (for Hoy en tu portafolio)
@@ -832,7 +832,7 @@ function makeStyles(c: Colors) {
       borderRadius: 8, backgroundColor: "transparent",
     },
     sortBtnActive: { backgroundColor: c.accent },
-    sortBtnText: { fontSize: 9, fontWeight: "600", color: c.textMuted },
+    sortBtnText: { fontSize: 9, fontFamily: "DMSans_600SemiBold", color: c.textMuted },
     sortBtnTextActive: { color: "#fff" },
 
     // Portfolio today rows
@@ -841,12 +841,12 @@ function makeStyles(c: Colors) {
       paddingHorizontal: 14, paddingVertical: 12,
       borderTopWidth: StyleSheet.hairlineWidth,
     },
-    portTodayTicker: { fontSize: 14, fontWeight: "800", letterSpacing: -0.2 },
+    portTodayTicker: { fontSize: 14, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.2 },
     portTodayName:   { fontSize: 10, marginTop: 2, letterSpacing: 0.1 },
     portTodayRight:  { flexDirection: "row", alignItems: "center", gap: 8 },
-    portTodayPrice:  { fontSize: 13, fontWeight: "600" },
+    portTodayPrice:  { fontSize: 13, fontFamily: "DMSans_600SemiBold" },
     portTodayBadge:  { borderRadius: 20, paddingHorizontal: 8, paddingVertical: 3, minWidth: 62, alignItems: "center" },
-    portTodayBadgeText: { fontSize: 11, fontWeight: "700" },
+    portTodayBadgeText: { fontSize: 11, fontFamily: "DMSans_700Bold" },
 
     // News filter chips
     chipScroll: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.border },
@@ -857,7 +857,7 @@ function makeStyles(c: Colors) {
       borderColor: c.border, backgroundColor: "transparent",
     },
     chipActive: { backgroundColor: c.accent, borderColor: c.accent },
-    chipText:       { fontSize: 10, fontWeight: "700", color: c.textMuted },
+    chipText:       { fontSize: 10, fontFamily: "DMSans_700Bold", color: c.textMuted },
     chipTextActive: { color: "#fff" },
 
     // Portfolio news
@@ -869,9 +869,9 @@ function makeStyles(c: Colors) {
     newsThumbnail: { width: 60, height: 60, borderRadius: 10, flexShrink: 0 },
     newsTickerRow: { flexDirection: "row", alignItems: "center", gap: 6, marginBottom: 4 },
     newsTickerBadge: { borderRadius: 5, paddingHorizontal: 6, paddingVertical: 2 },
-    newsTickerText: { fontSize: 10, fontWeight: "800", letterSpacing: 0.4 },
+    newsTickerText: { fontSize: 10, fontFamily: "DMSans_800ExtraBold", letterSpacing: 0.4 },
     newsDate:      { fontSize: 10 },
-    newsTitle:     { fontSize: 13, fontWeight: "600", lineHeight: 18, marginBottom: 4 },
+    newsTitle:     { fontSize: 13, fontFamily: "DMSans_600SemiBold", lineHeight: 18, marginBottom: 4 },
     newsPublisher: { fontSize: 11 },
     newsEmptyState: {
       alignItems: "center" as const, gap: 10,
@@ -883,11 +883,11 @@ function makeStyles(c: Colors) {
       paddingVertical: 14,
       alignItems: "center",
     },
-    newsShowMoreText: { fontSize: 12, fontWeight: "600" },
+    newsShowMoreText: { fontSize: 12, fontFamily: "DMSans_600SemiBold" },
 
     // News summary modal — new design
     nsTickerBadge: { borderRadius: 20, borderWidth: 1, paddingHorizontal: 7, paddingVertical: 2 },
-    nsTickerText: { fontSize: 10, fontWeight: "800", letterSpacing: 0.3 },
+    nsTickerText: { fontSize: 10, fontFamily: "DMSans_800ExtraBold", letterSpacing: 0.3 },
     nsPublisher: { fontSize: 10 },
     nsDivider: { height: StyleSheet.hairlineWidth, marginVertical: 14 },
 
@@ -898,10 +898,10 @@ function makeStyles(c: Colors) {
       width: 52, height: 52, borderRadius: 14, borderWidth: 1,
       alignItems: "center", justifyContent: "center",
     },
-    nsHeroTitle: { fontSize: 16, fontWeight: "800", color: "#c084fc" },
+    nsHeroTitle: { fontSize: 16, fontFamily: "DMSans_800ExtraBold", color: "#c084fc" },
     nsHeroSub: { fontSize: 12, marginTop: 2 },
     nsPremiumBadge: { borderRadius: 20, borderWidth: 1, paddingHorizontal: 7, paddingVertical: 2, alignSelf: "flex-start" },
-    nsPremiumText: { fontSize: 9, fontWeight: "800", color: "#c084fc", letterSpacing: 0.3 },
+    nsPremiumText: { fontSize: 9, fontFamily: "DMSans_800ExtraBold", color: "#c084fc", letterSpacing: 0.3 },
     nsSecondaryBtn: {
       flexDirection: "row", alignItems: "center", gap: 12,
       borderRadius: 14, borderWidth: 1, padding: 12,
@@ -910,7 +910,7 @@ function makeStyles(c: Colors) {
       width: 42, height: 42, borderRadius: 10, borderWidth: 1,
       alignItems: "center", justifyContent: "center",
     },
-    nsSecondaryTitle: { fontSize: 14, fontWeight: "700" },
+    nsSecondaryTitle: { fontSize: 14, fontFamily: "DMSans_700Bold" },
     nsSecondarySub: { fontSize: 11, marginTop: 2 },
 
     // Loading state
@@ -919,7 +919,7 @@ function makeStyles(c: Colors) {
       width: 60, height: 60, borderRadius: 18, borderWidth: 1,
       alignItems: "center", justifyContent: "center", marginBottom: 4,
     },
-    nsLoadingTitle: { fontSize: 14, fontWeight: "700" },
+    nsLoadingTitle: { fontSize: 14, fontFamily: "DMSans_700Bold" },
     nsLoadingSub: { fontSize: 12, marginBottom: 8 },
     nsSkeletonLine: {
       height: 10, borderRadius: 6, backgroundColor: "rgba(168,85,247,0.1)",
@@ -934,7 +934,7 @@ function makeStyles(c: Colors) {
       width: 38, height: 38, borderRadius: 11, borderWidth: 1,
       alignItems: "center", justifyContent: "center",
     },
-    nsSummaryTitle: { fontSize: 11, fontWeight: "800", letterSpacing: 1.4, color: "#c084fc", textTransform: "uppercase" },
+    nsSummaryTitle: { fontSize: 11, fontFamily: "DMSans_800ExtraBold", letterSpacing: 1.4, color: "#c084fc", textTransform: "uppercase" },
     nsSummarySub: { fontSize: 9, marginTop: 1 },
     nsParagraphRow: { flexDirection: "row", gap: 10, alignItems: "stretch" },
     nsAccentBar: { width: 2, borderRadius: 2, backgroundColor: "rgba(168,85,247,0.6)" },
@@ -946,7 +946,7 @@ function makeStyles(c: Colors) {
       flex: 1, alignItems: "center", justifyContent: "center",
       borderWidth: 1, borderRadius: 10, paddingVertical: 10,
     },
-    newsSummaryBtnText: { fontSize: 12, fontWeight: "600" },
+    newsSummaryBtnText: { fontSize: 12, fontFamily: "DMSans_600SemiBold" },
 
     // News tabs
     newsTabs: {
@@ -956,7 +956,7 @@ function makeStyles(c: Colors) {
       flex: 1, borderRadius: 8, paddingVertical: 7, alignItems: "center",
       borderWidth: 1, borderColor: "transparent",
     },
-    newsTabText: { fontSize: 12, fontWeight: "700" },
+    newsTabText: { fontSize: 12, fontFamily: "DMSans_700Bold" },
 
     // Notification cards
     card: {
@@ -975,7 +975,7 @@ function makeStyles(c: Colors) {
       flexShrink: 0, marginTop: 1,
     },
     cardBody: { flex: 1 },
-    cardTitle: { color: c.textSub, fontWeight: "600", fontSize: 14, marginBottom: 4, lineHeight: 20 },
+    cardTitle: { color: c.textSub, fontFamily: "DMSans_600SemiBold", fontSize: 14, marginBottom: 4, lineHeight: 20 },
     cardMessage: { color: c.textMuted, fontSize: 13, lineHeight: 19 },
     cardDate: { color: c.textDim, fontSize: 10, marginTop: 7, letterSpacing: 0.2 },
     unreadDot: {
@@ -986,7 +986,7 @@ function makeStyles(c: Colors) {
 
     // Empty state
     empty: { alignItems: "center", paddingTop: 56, paddingHorizontal: 32 },
-    emptyText: { color: c.textMuted, fontSize: 17, fontWeight: "700", letterSpacing: -0.3, marginTop: 16 },
+    emptyText: { color: c.textMuted, fontSize: 17, fontFamily: "DMSans_700Bold", letterSpacing: -0.3, marginTop: 16 },
     emptySubtext: { color: c.textDim, fontSize: 13, textAlign: "center", marginTop: 8, lineHeight: 20 },
 
     // Alert modal
@@ -999,6 +999,6 @@ function makeStyles(c: Colors) {
     },
     modalHandle: { width: 36, height: 4, borderRadius: 2, backgroundColor: c.borderStrong, alignSelf: "center", marginBottom: 18 },
     modalHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 16 },
-    modalTitle: { fontSize: 15, fontWeight: "700", flex: 1, letterSpacing: -0.2 },
+    modalTitle: { fontSize: 15, fontFamily: "DMSans_700Bold", flex: 1, letterSpacing: -0.2 },
   });
 }

@@ -82,14 +82,14 @@ function DecisionThesisNote({
   return (
     <View style={{ marginTop: 6 }}>
       <TouchableOpacity onPress={() => setOpen((v) => !v)} style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
-        <Text style={{ fontSize: 10.5, fontWeight: "700", color: colors.accentLight }}>{t("vault.decisions.reasoning.toggle")}</Text>
+        <Text style={{ fontSize: 10.5, fontFamily: "DMSans_700Bold", color: colors.accentLight }}>{t("vault.decisions.reasoning.toggle")}</Text>
         <Ionicons name={open ? "chevron-up" : "chevron-down"} size={11} color={colors.accentLight} />
       </TouchableOpacity>
       {open && (
         <View style={{ marginTop: 6, paddingLeft: 10, borderLeftWidth: 2, borderLeftColor: colors.border, gap: 4 }}>
           {entries.map(([key, value]) => (
             <Text key={key} style={{ fontSize: 11.5, color: colors.textMuted, lineHeight: 16 }}>
-              <Text style={{ fontWeight: "700", color: colors.textMuted }}>{t(`vault.decisions.reasoning.${key}`)}: </Text>
+              <Text style={{ fontFamily: "DMSans_700Bold", color: colors.textMuted }}>{t(`vault.decisions.reasoning.${key}`)}: </Text>
               {value}
             </Text>
           ))}
@@ -248,26 +248,26 @@ const st = StyleSheet.create({
   container: { flex: 1 },
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 16, paddingVertical: 10 },
   backBtn: { width: 30, height: 30, alignItems: "flex-start", justifyContent: "center" },
-  headerTitle: { fontSize: 16, fontWeight: "900", flex: 1, textAlign: "center" },
+  headerTitle: { fontSize: 16, fontFamily: "DMSans_800ExtraBold", flex: 1, textAlign: "center" },
   content: { paddingHorizontal: 20, paddingTop: 4 },
   subtitle: { fontSize: 12.5, lineHeight: 17, marginBottom: 14 },
   stateBox: { alignItems: "center", paddingTop: 40, gap: 12 },
   emptyText: { fontSize: 12.5, lineHeight: 18, textAlign: "center" },
   retryBtn: { borderRadius: 10, paddingHorizontal: 18, paddingVertical: 10 },
-  retryBtnText: { color: "#fff", fontWeight: "800", fontSize: 13 },
+  retryBtnText: { color: "#fff", fontFamily: "DMSans_800ExtraBold", fontSize: 13 },
   card: { borderRadius: 14, borderWidth: 1, padding: 14 },
   cardTop: { flexDirection: "row", alignItems: "flex-start", justifyContent: "space-between", gap: 10 },
   pillRow: { flexDirection: "row", alignItems: "center", gap: 6, flexWrap: "wrap", marginBottom: 6 },
   pill: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 7, paddingVertical: 2 },
-  pillText: { fontSize: 9.5, fontWeight: "800" },
+  pillText: { fontSize: 9.5, fontFamily: "DMSans_800ExtraBold" },
   metaRow: { flexDirection: "row", alignItems: "center", gap: 10, flexWrap: "wrap" },
-  priceText: { fontSize: 12.5, fontWeight: "700" },
+  priceText: { fontSize: 12.5, fontFamily: "DMSans_700Bold" },
   metaText: { fontSize: 11 },
   notesText: { fontSize: 12, fontStyle: "italic", lineHeight: 17, marginTop: 6 },
   linkRow: { flexDirection: "row", alignItems: "center", marginTop: 8, flexWrap: "wrap" },
   linkRowInner: { flexDirection: "row", alignItems: "center", gap: 4 },
-  linkText: { fontSize: 10.5, fontWeight: "700" },
+  linkText: { fontSize: 10.5, fontFamily: "DMSans_700Bold" },
   dateText: { fontSize: 10.5, flexShrink: 0 },
   loadMoreBtn: { alignItems: "center", paddingTop: 10 },
-  loadMoreText: { fontSize: 12.5, fontWeight: "700" },
+  loadMoreText: { fontSize: 12.5, fontFamily: "DMSans_700Bold" },
 });

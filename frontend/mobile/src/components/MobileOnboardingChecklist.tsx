@@ -149,7 +149,7 @@ const s = StyleSheet.create({
   },
   headerLeft: { flexDirection: "row", alignItems: "center", gap: 10 },
   rocketEmoji: { fontSize: 22 },
-  headerTitle: { fontSize: 13, fontWeight: "800" },
+  headerTitle: { fontSize: 13, fontFamily: "DMSans_800ExtraBold" },
   headerSub: { fontSize: 11, marginTop: 1 },
   dots: { flexDirection: "row", gap: 4 },
   dot: { width: 8, height: 8, borderRadius: 4 },
@@ -183,7 +183,7 @@ const s = StyleSheet.create({
   },
   stepEmoji: { fontSize: 14, lineHeight: 18 },
   stepText: { flex: 1 },
-  stepTitle: { fontSize: 13, fontWeight: "700", lineHeight: 17 },
+  stepTitle: { fontSize: 13, fontFamily: "DMSans_700Bold", lineHeight: 17 },
   stepDesc: { fontSize: 11, marginTop: 1, lineHeight: 15 },
-  stepSecondary: { fontSize: 11, fontWeight: "800", marginTop: 4, textDecorationLine: "underline" },
+  stepSecondary: { fontSize: 11, fontFamily: "DMSans_800ExtraBold", marginTop: 4, textDecorationLine: "underline" },
 });

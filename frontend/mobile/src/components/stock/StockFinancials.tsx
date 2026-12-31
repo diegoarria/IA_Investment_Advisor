@@ -196,11 +196,11 @@ const mr = StyleSheet.create({
   row:       { flexDirection: "row", alignItems: "center", paddingVertical: 14, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: "#1f2330", gap: 10 },
   indented:  { paddingLeft: 16 },
   indentBar: { width: 2, height: 18, borderRadius: 1, backgroundColor: "#2a3040", marginRight: 2 },
-  label:     { flex: 1, fontWeight: "500" },
+  label:     { flex: 1, fontFamily: "DMSans_500Medium" },
   right:     { flexDirection: "row", alignItems: "center", gap: 8 },
-  value:     { fontWeight: "800" },
+  value:     { fontFamily: "DMSans_800ExtraBold" },
   pill:      { paddingHorizontal: 8, paddingVertical: 4, borderRadius: 8 },
-  pillText:  { fontSize: 11.5, fontWeight: "700" },
+  pillText:  { fontSize: 11.5, fontFamily: "DMSans_700Bold" },
 });
 
 // ─── AI Analysis ──────────────────────────────────────────────────────────────

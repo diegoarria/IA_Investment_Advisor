@@ -100,7 +100,7 @@ export function BeatMissBadge({ actual, estimate, colors: _colors }: { actual: n
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 3, backgroundColor: beat ? "rgba(34,197,94,0.14)" : "rgba(239,68,68,0.12)", borderRadius: 12, paddingHorizontal: 7, paddingVertical: 2 }}>
       <Ionicons name={beat ? "trending-up" : "trending-down"} size={11} color={beat ? UP : DOWN} />
-      <Text style={{ fontSize: 10, fontWeight: "800", color: beat ? UP : DOWN }}>{beat ? t("earnings.beat") : t("earnings.miss")}</Text>
+      <Text style={{ fontSize: 10, fontFamily: "DMSans_800ExtraBold", color: beat ? UP : DOWN }}>{beat ? t("earnings.beat") : t("earnings.miss")}</Text>
     </View>
   );
 }
@@ -131,11 +131,11 @@ export function RatingBadge({ rating, colors }: { rating: number | null; colors:
                   strokeDasharray={`${(n / 10) * C} ${C}`} rotation={-90} origin="35, 35" />
         </Svg>
         <View style={[StyleSheet.absoluteFill, { alignItems: "center", justifyContent: "center" }]}>
-          <Text style={{ fontSize: 20, fontWeight: "900", color: colors.text }}>{n.toFixed(1)}</Text>
-          <Text style={{ fontSize: 9, fontWeight: "700", color: colors.textMuted, marginTop: -2 }}>/10</Text>
+          <Text style={{ fontSize: 20, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>{n.toFixed(1)}</Text>
+          <Text style={{ fontSize: 9, fontFamily: "DMSans_700Bold", color: colors.textMuted, marginTop: -2 }}>/10</Text>
         </View>
       </View>
-      <Text style={{ fontSize: 10, fontWeight: "900", color: tone.color, marginTop: 4, letterSpacing: 0.6, textTransform: "uppercase" }}>
+      <Text style={{ fontSize: 10, fontFamily: "DMSans_800ExtraBold", color: tone.color, marginTop: 4, letterSpacing: 0.6, textTransform: "uppercase" }}>
         {t(`earnings.rating.${tone.key}`)}
       </Text>
     </View>
@@ -156,15 +156,15 @@ export function MetricTile({ label, actual, estimate, format, colors, compact }:
       backgroundColor: compact ? colors.bgRaised : colors.card, borderWidth: compact ? 0 : 1, borderColor: colors.border,
     }}>
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 4 }}>
-        <Text style={{ flex: 1, fontSize: 9, fontWeight: "900", letterSpacing: 0.8, textTransform: "uppercase", color: colors.textMuted }} numberOfLines={1}>{label}</Text>
+        <Text style={{ flex: 1, fontSize: 9, fontFamily: "DMSans_800ExtraBold", letterSpacing: 0.8, textTransform: "uppercase", color: colors.textMuted }} numberOfLines={1}>{label}</Text>
         <BeatMissBadge actual={actual} estimate={estimate} />
       </View>
-      <Text style={{ fontSize: compact ? 16 : 22, fontWeight: "900", color: colors.text, marginTop: compact ? 4 : 8, letterSpacing: -0.4 }} numberOfLines={1} adjustsFontSizeToFit>
+      <Text style={{ fontSize: compact ? 16 : 22, fontFamily: "DMSans_800ExtraBold", color: colors.text, marginTop: compact ? 4 : 8, letterSpacing: -0.4 }} numberOfLines={1} adjustsFontSizeToFit>
         {format(actual)}
       </Text>
       <Text style={{ fontSize: 11, color: colors.textMuted, marginTop: 2 }} numberOfLines={1}>
         {t("earnings.metrics.estimate", { value: format(estimate) })}
-        {s !== null && <Text style={{ fontWeight: "800", color: beat ? UP : DOWN }}>{`  ${s >= 0 ? "+" : ""}${s.toFixed(1)}%`}</Text>}
+        {s !== null && <Text style={{ fontFamily: "DMSans_800ExtraBold", color: beat ? UP : DOWN }}>{`  ${s >= 0 ? "+" : ""}${s.toFixed(1)}%`}</Text>}
       </Text>
       {!compact && actual !== null && estimate !== null && (
         <View style={{ marginTop: 10, gap: 6 }}>
@@ -173,7 +173,7 @@ export function MetricTile({ label, actual, estimate, format, colors, compact }:
             { k: "estimate", v: estimate, c: colors.textDim },
           ].map((row) => (
             <View key={row.k} style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-              <Text style={{ width: 52, fontSize: 9, fontWeight: "800", textTransform: "uppercase", color: colors.textMuted }}>{t(`earnings.metrics.${row.k}Short`)}</Text>
+              <Text style={{ width: 52, fontSize: 9, fontFamily: "DMSans_800ExtraBold", textTransform: "uppercase", color: colors.textMuted }}>{t(`earnings.metrics.${row.k}Short`)}</Text>
               <View style={{ flex: 1, height: 6, borderRadius: 3, overflow: "hidden", backgroundColor: colors.bgRaised }}>
                 <View style={{ height: 6, borderRadius: 3, width: `${Math.max(4, (Math.abs(row.v) / max) * 100)}%`, backgroundColor: row.c }} />
               </View>
@@ -189,7 +189,7 @@ function SectionLabel({ icon, label, color, colors }: { icon: keyof typeof Ionic
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 7, marginBottom: 10 }}>
       <Ionicons name={icon} size={15} color={color ?? EARNINGS_COLOR} />
-      <Text style={{ fontSize: 11, fontWeight: "900", letterSpacing: 0.8, textTransform: "uppercase", color: colors.textMuted }}>{label}</Text>
+      <Text style={{ fontSize: 11, fontFamily: "DMSans_800ExtraBold", letterSpacing: 0.8, textTransform: "uppercase", color: colors.textMuted }}>{label}</Text>
     </View>
   );
 }
@@ -208,11 +208,11 @@ export function GuidanceCallout({ g, colors }: { g: GuidanceChange | null; color
           <Ionicons name={icon as any} size={19} color={color} />
         </View>
         <View style={{ flex: 1 }}>
-          <Text style={{ fontSize: 15, fontWeight: "800", color }}>{t(`earnings.guidance.${g.status}`)}</Text>
+          <Text style={{ fontSize: 15, fontFamily: "DMSans_800ExtraBold", color }}>{t(`earnings.guidance.${g.status}`)}</Text>
           {(g.old_range || g.new_range) && (
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 3 }}>
               {g.old_range && <Text style={{ fontSize: 13, color: colors.textMuted, textDecorationLine: "line-through" }}>{g.old_range}</Text>}
-              {g.new_range && <Text style={{ fontSize: 13, fontWeight: "800", color: colors.textSub }}>{g.new_range}</Text>}
+              {g.new_range && <Text style={{ fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: colors.textSub }}>{g.new_range}</Text>}
             </View>
           )}
           {g.note && <Text style={[cs.body, { color: colors.textSub, marginTop: 5 }]}>{g.note}</Text>}
@@ -237,12 +237,12 @@ export function SegmentsList({ segments, colors }: { segments: EarningsSegment[]
           borderTopWidth: i ? 1 : 0, borderTopColor: colors.border,
         }}>
           <View style={{ flex: 1 }}>
-            <Text style={{ fontSize: 13, fontWeight: "700", color: colors.text }} numberOfLines={1}>{s.name}</Text>
+            <Text style={{ fontSize: 13, fontFamily: "DMSans_700Bold", color: colors.text }} numberOfLines={1}>{s.name}</Text>
             {s.note && <Text style={{ fontSize: 11, lineHeight: 15, color: colors.textMuted, marginTop: 2 }}>{s.note}</Text>}
           </View>
           <View style={{ alignItems: "flex-end" }}>
-            <Text style={{ fontSize: 14, fontWeight: "900", color: colors.text }}>{s.value}</Text>
-            <Text style={{ fontSize: 10, fontWeight: "600", color: colors.textMuted }}>{s.metric}</Text>
+            <Text style={{ fontSize: 14, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>{s.value}</Text>
+            <Text style={{ fontSize: 10, fontFamily: "DMSans_600SemiBold", color: colors.textMuted }}>{s.metric}</Text>
           </View>
         </View>
       ))}
@@ -288,8 +288,8 @@ export function EarningsAnalysisCard({ result, colors }: { result: EarningsAnaly
             <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
               <StockAvatar ticker={d.symbol} size={42} />
               <View style={{ flex: 1 }}>
-                <Text style={{ fontSize: 20, fontWeight: "900", letterSpacing: -0.5, color: colors.text }} numberOfLines={2}>{d.name || d.symbol}</Text>
-                <Text style={{ fontSize: 12, fontWeight: "700", color: colors.textMuted, marginTop: 1 }}>{d.symbol}</Text>
+                <Text style={{ fontSize: 20, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.5, color: colors.text }} numberOfLines={2}>{d.name || d.symbol}</Text>
+                <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: colors.textMuted, marginTop: 1 }}>{d.symbol}</Text>
               </View>
             </View>
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: 12 }}>
@@ -308,7 +308,7 @@ export function EarningsAnalysisCard({ result, colors }: { result: EarningsAnaly
           {rating !== null && <RatingBadge rating={rating} colors={colors} />}
         </View>
         {!!a.headline && (
-          <Text style={{ fontSize: 15, fontWeight: "600", lineHeight: 22, color: colors.text, marginTop: 14, paddingTop: 14, borderTopWidth: 1, borderTopColor: EARNINGS_COLOR + "33" }}>
+          <Text style={{ fontSize: 15, fontFamily: "DMSans_600SemiBold", lineHeight: 22, color: colors.text, marginTop: 14, paddingTop: 14, borderTopWidth: 1, borderTopColor: EARNINGS_COLOR + "33" }}>
             {a.headline}
           </Text>
         )}
@@ -390,10 +390,10 @@ const cs = StyleSheet.create({
     backgroundColor: EARNINGS_COLOR + "14", borderWidth: 1, borderColor: EARNINGS_COLOR + "33",
   },
   heroGlow: { position: "absolute", width: 220, height: 220, borderRadius: 110, top: -110, right: -70, backgroundColor: EARNINGS_COLOR + "22" },
-  eyebrow: { fontSize: 10, fontWeight: "900", letterSpacing: 1.4, color: EARNINGS_COLOR, marginBottom: 10 },
+  eyebrow: { fontSize: 10, fontFamily: "DMSans_800ExtraBold", letterSpacing: 1.4, color: EARNINGS_COLOR, marginBottom: 10 },
   pill: { borderRadius: 20, paddingHorizontal: 10, paddingVertical: 4, borderWidth: 1 },
-  pillText: { fontSize: 11, fontWeight: "700" },
-  sectionTitle: { fontSize: 12, fontWeight: "900", letterSpacing: 0.6, textTransform: "uppercase", marginTop: 4 },
+  pillText: { fontSize: 11, fontFamily: "DMSans_700Bold" },
+  sectionTitle: { fontSize: 12, fontFamily: "DMSans_800ExtraBold", letterSpacing: 0.6, textTransform: "uppercase", marginTop: 4 },
   card: { borderRadius: 18, padding: 16, borderWidth: 1 },
   body: { fontSize: 14, lineHeight: 21 },
 });

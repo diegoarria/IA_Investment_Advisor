@@ -98,3 +98,19 @@ export function countBySector(entries: RadarDirectoryEntry[]): Record<string, nu
   }
   return counts;
 }
+
+// Spotlight carousel (Radar landing screen, 2026-12-30) — the real
+// margin-of-safety leaders, never random/rotating/personalized. Same
+// discipline as pickRadarExploreEntries: deterministic, honest, and the
+// section is omitted entirely rather than padded with entries that
+// don't meet the bar (see RADAR_SPOTLIGHT_MIN_RESULTS below).
+export const RADAR_SPOTLIGHT_COUNT = 6;
+export const RADAR_SPOTLIGHT_MIN_RESULTS = 3;
+
+export function pickRadarSpotlightEntries(entries: RadarDirectoryEntry[], count = RADAR_SPOTLIGHT_COUNT): RadarDirectoryEntry[] {
+  const eligible = entries
+    .filter((e) => isUndervalued(e) && e.score_nuvos !== null && e.mos_pct !== null)
+    .sort((a, b) => (b.mos_pct as number) - (a.mos_pct as number));
+  if (eligible.length < RADAR_SPOTLIGHT_MIN_RESULTS) return [];
+  return eligible.slice(0, count);
+}

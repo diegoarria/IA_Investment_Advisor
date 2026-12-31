@@ -304,7 +304,7 @@ function VerdictSection({ ticker, price, currency, companyName }: {
 
       {/* ── Category grid ── */}
       <View style={vd.catGrid}>
-        {data.categories.map((cat) => {
+        {(data.categories ?? []).map((cat) => {
           const c = cat.score >= 75 ? "#22c55e" : cat.score >= 55 ? D.amber : D.red;
           return (
             <View key={cat.key} style={[vd.catTile, { borderColor: c + "28" }]}>

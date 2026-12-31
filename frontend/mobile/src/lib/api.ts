@@ -5,6 +5,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { qualitativeContentTickerForFetch } from "./qualitativeContentPath";
 import { clearAllCachedDiagnostics } from "./radarDiagnosticCache";
 import type { RadarDirectoryEntry } from "./radarDirectoryChips";
+import type { QuoteDetail } from "./quoteDetailsFormat";
 
 
 export const BASE_URL =
@@ -295,6 +296,13 @@ export const marketApi = {
   // mirrors Web's market.radarDirectory() exactly, same real endpoint
   // (radar_directory_service.py), same RadarDirectoryEntry[] payload.
   radarDirectory: () => getWithRetry<{ results: RadarDirectoryEntry[] }>("/api/market/radar-directory"),
+  // Paridad Web (lib/api.ts's market.getQuoteDetails): volumen, market cap,
+  // P/E, fecha de earnings y rango 52 semanas — el mismo snapshot cacheado
+  // (TTL en backend, no WebSocket) que Web usa en AdvancedStockTable.
+  // Watchlist/Portafolio en mobile no tenían ni este endpoint ni estos
+  // campos en ningún lado, ni siquiera en la ficha individual del stock.
+  getQuoteDetails: (symbols: string[]) =>
+    api.get<Record<string, QuoteDetail>>("/api/market/quote-details", { params: { symbols: symbols.join(",") } }),
   analyzeScreenshot: (base64: string, mimeType: string) =>
     api.post("/api/market/portfolio/from-screenshot", { image: base64, type: mimeType }),
   getIndices: () => api.get("/api/market/indices"),
@@ -715,6 +723,36 @@ export const portfolioExposureApi = {
     postWithRetry(`/api/portfolio-exposure/${portfolioId}/simulate`, { ticker, amount }, { timeout: 25000 }),
   simulateHistory: (portfolioId: string, ticker: string, amount: number, period: "1y" | "3y" | "5y") =>
     postWithRetry(`/api/portfolio-exposure/${portfolioId}/simulate-history`, { ticker, amount, period }, { timeout: 30000 }),
+  // Fase 9 (paridad Web) — "¿Qué habría pasado si hubieras invertido?".
+  // Ticker aislado, SIN portfolioId: a diferencia de simulate/
+  // simulateHistory, no hay "antes/después" de una composición real.
+  buyAndHoldSimulation: (ticker: string, amount: number) =>
+    postWithRetry(`/api/portfolio-exposure/buy-and-hold-simulation`, { ticker, amount }, { timeout: 30000 }),
+  // Fase 10 (paridad Web) — misma sección, con la posición REAL del
+  // usuario: sin monto ni periodo, el backend lee las compras reales ya
+  // guardadas en Portafolio para este ticker.
+  buyAndHoldRealPosition: (portfolioId: string, ticker: string) =>
+    postWithRetry(`/api/portfolio-exposure/${portfolioId}/buy-and-hold-simulation/real-position`, { ticker }, { timeout: 30000 }),
+  // Nuvos Plus — Portfolio Simulator ("Strategy Builder", 2026-12-30),
+  // paridad Web (lib/api.ts's portfolioExposureApi.strategySimulation).
+  strategySimulation: (
+    allocations: Record<string, number>,
+    initialCapital: number,
+    monthlyContribution: number,
+    period: "1y" | "3y" | "5y" | "10y",
+    rebalanceFrequency: "none" | "monthly" | "quarterly" | "annual" = "none"
+  ) =>
+    postWithRetry(
+      `/api/portfolio-exposure/strategy-simulation`,
+      { allocations, initial_capital: initialCapital, monthly_contribution: monthlyContribution, period, rebalance_frequency: rebalanceFrequency },
+      { timeout: 30000 }
+    ),
+  // ETF X-Ray (2026-12-30) — same exposure math as .get/.simulate, scoped
+  // to only the user's ETF holdings (equity positions excluded from the
+  // input entirely). Lives inside Explorar ETFs, not Distribución.
+  getEtfOnly: (portfolioId: string = "default") => getWithRetry(`/api/portfolio-exposure/etf-xray/${portfolioId}`, { timeout: 25000 }),
+  simulateEtfAddition: (portfolioId: string, ticker: string, amount: number) =>
+    postWithRetry(`/api/portfolio-exposure/etf-xray/${portfolioId}/simulate`, { ticker, amount }, { timeout: 25000 }),
 };
 
 // Fase 9C §3: Explorador y Comparador de ETFs en mobile — mismos 5
@@ -812,6 +850,48 @@ export const brokerageApi = {
 
 export const benchmarkApi = {
   getMine: () => api.get("/api/benchmark/me"),
+};
+
+// Paridad Web (lib/api.ts's annualReturnsApi): mismos endpoints que
+// backend/app/api/routes/annual_returns.py — "Mis rendimientos anuales"
+// en Perfil debe estar sincronizado con Web, no ser una copia mobile-only.
+export interface AnnualReturnRow {
+  year: number;
+  return_pct: number;
+  note: string | null;
+  updated_at: string | null;
+  source?: "live" | "manual";
+  benchmark_return_pct?: number | null;
+}
+export interface AnnualReturnStats {
+  count: number;
+  first_year: number | null;
+  last_year: number | null;
+  years_span: number;
+  simple_average_pct: number | null;
+  geometric_average_pct: number | null;
+  best_year: { year: number; return_pct: number } | null;
+  worst_year: { year: number; return_pct: number } | null;
+  total_compounded_growth_pct: number | null;
+  positive_years: number;
+  negative_years: number;
+}
+export interface AnnualReturnBenchmarkInfo {
+  ticker: string;
+  label: string;
+  stats: AnnualReturnStats;
+}
+export interface AnnualReturnsResponse {
+  returns: AnnualReturnRow[];
+  stats: AnnualReturnStats;
+  benchmark: AnnualReturnBenchmarkInfo | null;
+}
+
+export const annualReturnsApi = {
+  list: () => api.get<AnnualReturnsResponse>("/api/annual-returns"),
+  save: (year: number, return_pct: number, note?: string | null) =>
+    api.put<AnnualReturnsResponse>(`/api/annual-returns/${year}`, { return_pct, note: note ?? null }),
+  remove: (year: number) => api.delete<AnnualReturnsResponse>(`/api/annual-returns/${year}`),
 };
 
 export const financialProfileApi = {

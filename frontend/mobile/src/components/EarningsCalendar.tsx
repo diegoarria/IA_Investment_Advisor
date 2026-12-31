@@ -105,7 +105,7 @@ export default function EarningsCalendar({ positions, isPremium, onUpgrade }: Pr
   const s = StyleSheet.create({
     card:    { borderRadius: 18, borderWidth: 1, overflow: "hidden", marginBottom: 12 },
     header:  { flexDirection: "row", alignItems: "center", justifyContent: "space-between", padding: 14 },
-    title:   { fontSize: 14, fontWeight: "800", marginBottom: 2 },
+    title:   { fontSize: 14, fontFamily: "DMSans_800ExtraBold", marginBottom: 2 },
     sub:     { fontSize: 11 },
     row:     { flexDirection: "row", alignItems: "center", gap: 10, padding: 14, borderTopWidth: StyleSheet.hairlineWidth },
     badge:   { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8, alignSelf: "flex-start" },
@@ -126,7 +126,7 @@ export default function EarningsCalendar({ positions, isPremium, onUpgrade }: Pr
               <Text style={{ fontSize: 16 }}>📅</Text>
               <Text style={[s.title, { color: colors.text }]}>{t("earningsCalendar.title")}</Text>
               <View style={{ backgroundColor: "#f59e0b22", borderWidth: 1, borderColor: "#f59e0b44", borderRadius: 6, paddingHorizontal: 6, paddingVertical: 2 }}>
-                <Text style={{ fontSize: 9, fontWeight: "800", color: "#f59e0b" }}>PREMIUM</Text>
+                <Text style={{ fontSize: 9, fontFamily: "DMSans_800ExtraBold", color: "#f59e0b" }}>PREMIUM</Text>
               </View>
             </View>
             <Text style={[s.sub, { color: colors.textMuted }]}>
@@ -176,7 +176,7 @@ export default function EarningsCalendar({ positions, isPremium, onUpgrade }: Pr
       {/* ── Section divider ── */}
       {past.length > 0 && (
         <View style={{ paddingHorizontal: 14, paddingVertical: 8, backgroundColor: colors.bgRaised, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border }}>
-          <Text style={{ fontSize: 10, fontWeight: "800", color: colors.textDim, textTransform: "uppercase", letterSpacing: 1 }}>{t("earningsCalendar.recentReports")}</Text>
+          <Text style={{ fontSize: 10, fontFamily: "DMSans_800ExtraBold", color: colors.textDim, textTransform: "uppercase", letterSpacing: 1 }}>{t("earningsCalendar.recentReports")}</Text>
         </View>
       )}
       {past.map((entry) => (
@@ -189,16 +189,16 @@ export default function EarningsCalendar({ positions, isPremium, onUpgrade }: Pr
         <View>
           {(upcoming.length > 0 || past.length > 0) && (
             <View style={{ paddingHorizontal: 14, paddingVertical: 8, backgroundColor: colors.bgRaised, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border }}>
-              <Text style={{ fontSize: 10, fontWeight: "800", color: colors.textDim, textTransform: "uppercase", letterSpacing: 1 }}>{t("earningsCalendar.dateTbd")}</Text>
+              <Text style={{ fontSize: 10, fontFamily: "DMSans_800ExtraBold", color: colors.textDim, textTransform: "uppercase", letterSpacing: 1 }}>{t("earningsCalendar.dateTbd")}</Text>
             </View>
           )}
           {unknown.map((entry) => (
             <View key={entry.ticker} style={[s.row, { borderTopColor: colors.border }]}>
               <View style={[s.badge, { backgroundColor: colors.border }]}>
-                <Text style={{ fontSize: 11, fontWeight: "800", color: colors.textMuted }}>{entry.ticker}</Text>
+                <Text style={{ fontSize: 11, fontFamily: "DMSans_800ExtraBold", color: colors.textMuted }}>{entry.ticker}</Text>
               </View>
               <View style={{ flex: 1 }}>
-                <Text style={{ fontSize: 13, fontWeight: "700", color: colors.text }}>{entry.ticker}</Text>
+                <Text style={{ fontSize: 13, fontFamily: "DMSans_700Bold", color: colors.text }}>{entry.ticker}</Text>
                 <Text style={{ fontSize: 11, color: colors.textDim }}>{t("earningsCalendar.dateTbd")}</Text>
               </View>
               <Ionicons name="help-circle-outline" size={16} color={colors.textDim} />
@@ -225,19 +225,19 @@ function EntryRow({ entry, expanded, onExpand, analysis, analyzing, colors, s }:
     <View>
       <TouchableOpacity style={[s.row, { borderTopColor: colors.border }]} onPress={() => onExpand(entry)} activeOpacity={0.7}>
         <View style={[s.badge, { backgroundColor: isUpcoming ? accent + "18" : colors.border }]}>
-          <Text style={{ fontSize: 11, fontWeight: "800", color: isUpcoming ? accent : colors.textMuted }}>{entry.ticker}</Text>
+          <Text style={{ fontSize: 11, fontFamily: "DMSans_800ExtraBold", color: isUpcoming ? accent : colors.textMuted }}>{entry.ticker}</Text>
         </View>
 
         <View style={{ flex: 1 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
-            <Text style={{ fontSize: 13, fontWeight: "700", color: colors.text }}>
+            <Text style={{ fontSize: 13, fontFamily: "DMSans_700Bold", color: colors.text }}>
               {daysLabel(t, entry.event_date, entry.status)}
             </Text>
             {entry.event_date && (
               <Text style={{ fontSize: 11, color: colors.textDim }}>{formatDate(entry.event_date)}</Text>
             )}
-            {beat && <View style={{ backgroundColor: accent + "20", borderRadius: 6, paddingHorizontal: 5, paddingVertical: 1 }}><Text style={{ fontSize: 9, fontWeight: "800", color: accent }}>✓ Beat</Text></View>}
-            {miss && <View style={{ backgroundColor: "#ef444420", borderRadius: 6, paddingHorizontal: 5, paddingVertical: 1 }}><Text style={{ fontSize: 9, fontWeight: "800", color: "#f87171" }}>✗ Miss</Text></View>}
+            {beat && <View style={{ backgroundColor: accent + "20", borderRadius: 6, paddingHorizontal: 5, paddingVertical: 1 }}><Text style={{ fontSize: 9, fontFamily: "DMSans_800ExtraBold", color: accent }}>✓ Beat</Text></View>}
+            {miss && <View style={{ backgroundColor: "#ef444420", borderRadius: 6, paddingHorizontal: 5, paddingVertical: 1 }}><Text style={{ fontSize: 9, fontFamily: "DMSans_800ExtraBold", color: "#f87171" }}>✗ Miss</Text></View>}
           </View>
           <View style={{ flexDirection: "row", gap: 8, marginTop: 2, flexWrap: "wrap" }}>
             {entry.eps_estimate != null && (
@@ -262,17 +262,17 @@ function EntryRow({ entry, expanded, onExpand, analysis, analyzing, colors, s }:
             <View style={{ flexDirection: "row", flexWrap: "wrap", marginBottom: 8 }}>
               {entry.eps_range && (
                 <View style={[s.chip, { backgroundColor: "rgba(0,212,126,0.08)", borderWidth: 1, borderColor: "rgba(0,212,126,0.2)" }]}>
-                  <Text style={{ fontSize: 10, color: "#00d47e", fontWeight: "700" }}>EPS {entry.eps_range}</Text>
+                  <Text style={{ fontSize: 10, color: "#00d47e", fontFamily: "DMSans_700Bold" }}>EPS {entry.eps_range}</Text>
                 </View>
               )}
               {entry.revenue_estimate && (
                 <View style={[s.chip, { backgroundColor: "rgba(99,102,241,0.08)", borderWidth: 1, borderColor: "rgba(99,102,241,0.2)" }]}>
-                  <Text style={{ fontSize: 10, color: "#818cf8", fontWeight: "700" }}>Rev. est. {entry.revenue_estimate}</Text>
+                  <Text style={{ fontSize: 10, color: "#818cf8", fontFamily: "DMSans_700Bold" }}>Rev. est. {entry.revenue_estimate}</Text>
                 </View>
               )}
               {entry.revenue_actual && (
                 <View style={[s.chip, { backgroundColor: "rgba(99,102,241,0.08)", borderWidth: 1, borderColor: "rgba(99,102,241,0.2)" }]}>
-                  <Text style={{ fontSize: 10, color: "#818cf8", fontWeight: "700" }}>{t("earningsCalendar.revActual", { value: entry.revenue_actual })}</Text>
+                  <Text style={{ fontSize: 10, color: "#818cf8", fontFamily: "DMSans_700Bold" }}>{t("earningsCalendar.revActual", { value: entry.revenue_actual })}</Text>
                 </View>
               )}
             </View>
@@ -286,7 +286,7 @@ function EntryRow({ entry, expanded, onExpand, analysis, analyzing, colors, s }:
           ) : analysis ? (
             <Markdown style={{
               body: { color: colors.textSub, fontSize: 13, lineHeight: 20 },
-              strong: { color: colors.text, fontWeight: "800" },
+              strong: { color: colors.text, fontFamily: "DMSans_800ExtraBold" },
               bullet_list_icon: { color: colors.accent },
             }}>
               {analysis}

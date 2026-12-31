@@ -66,7 +66,7 @@ function AddEtfSearch({ tickers, onAdd, colors, t }: { tickers: string[]; onAdd:
             style={[st.resultRow, { borderColor: colors.border, opacity: already ? 0.4 : 1 }]}
           >
             <StockAvatar ticker={r.symbol} size={24} />
-            <Text style={{ fontSize: 13, fontWeight: "800", color: colors.text, marginLeft: 8 }}>{r.symbol}</Text>
+            <Text style={{ fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: colors.text, marginLeft: 8 }}>{r.symbol}</Text>
             <Text numberOfLines={1} style={{ fontSize: 12, color: colors.textSub, marginLeft: 8, flex: 1 }}>{r.name}</Text>
           </TouchableOpacity>
         );
@@ -139,7 +139,7 @@ export default function TotalOwnershipScreen() {
             {tickers.map((ticker: string, i: number) => (
               <View key={ticker} style={[st.chip, { borderColor: TICKER_COLORS[i % TICKER_COLORS.length] + "66", backgroundColor: colors.bgRaised }]}>
                 <StockAvatar ticker={ticker} size={20} />
-                <Text style={{ fontSize: 12, fontWeight: "800", color: colors.text, marginLeft: 6, marginRight: 6 }}>{ticker}</Text>
+                <Text style={{ fontSize: 12, fontFamily: "DMSans_800ExtraBold", color: colors.text, marginLeft: 6, marginRight: 6 }}>{ticker}</Text>
                 <TouchableOpacity onPress={() => setTickers((prev) => removeTicker(prev, ticker))}>
                   <Ionicons name="close" size={13} color={colors.textMuted} />
                 </TouchableOpacity>
@@ -179,7 +179,7 @@ export default function TotalOwnershipScreen() {
             <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: 14, marginBottom: 10 }}>
               {HORIZONS_YEARS.map((y) => (
                 <TouchableOpacity key={y} onPress={() => setHorizonYears(y)} style={[st.tab, { backgroundColor: y === horizonYears ? GREEN : colors.bgRaised, marginRight: 8 }]}>
-                  <Text style={{ fontSize: 12, fontWeight: "700", color: y === horizonYears ? "#06160c" : colors.textSub }}>{t("etf.ownership.yearsLabel", { n: y })}</Text>
+                  <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: y === horizonYears ? "#06160c" : colors.textSub }}>{t("etf.ownership.yearsLabel", { n: y })}</Text>
                 </TouchableOpacity>
               ))}
             </ScrollView>
@@ -189,7 +189,7 @@ export default function TotalOwnershipScreen() {
               {rows.map((row: any) => (
                 <View key={row.ticker} style={{ marginBottom: 12 }}>
                   <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 4 }}>
-                    <Text style={{ fontSize: 12, fontWeight: "700", color: colors.text }}>
+                    <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: colors.text }}>
                       {row.ticker}{row.available ? ` · ${t("etf.ownership.expenseRatioInline", { pct: row.expense_ratio_pct.toFixed(2) })}` : ""}
                     </Text>
                     {row.horizon && <Text style={{ fontSize: 12, color: colors.textSub }}>{fmtMoney(row.horizon.final_value_with_fee)}</Text>}
@@ -210,6 +210,39 @@ export default function TotalOwnershipScreen() {
               ))}
             </View>
 
+            {/* Tabla comparativa por horizonte — paridad Web
+                (TotalOwnershipScreen.tsx's <table>): cada ETF es una fila
+                desplazable horizontalmente con una columna por horizonte
+                de HORIZONS_YEARS, nunca solo el horizonte seleccionado
+                arriba. */}
+            <View style={[st.card, { backgroundColor: colors.card, borderColor: colors.border, marginTop: 10 }]}>
+              <Text style={[st.cardTitle, { color: colors.text, marginBottom: 10 }]}>{t("etf.ownership.tableTitle")}</Text>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+                <View>
+                  <View style={{ flexDirection: "row", borderBottomWidth: 1, borderBottomColor: colors.border, paddingBottom: 6 }}>
+                    <Text style={[st.tableCell, { width: 64, color: colors.textMuted, fontFamily: "DMSans_700Bold" }]}>{t("etf.ownership.colEtf")}</Text>
+                    {HORIZONS_YEARS.map((y) => (
+                      <Text key={y} style={[st.tableCell, { width: 72, color: colors.textMuted, fontFamily: "DMSans_700Bold", textAlign: "right" }]}>{t("etf.ownership.yearsShort", { n: y })}</Text>
+                    ))}
+                  </View>
+                  {rows.map((row: any) => (
+                    <View key={row.ticker} style={{ flexDirection: "row", borderBottomWidth: 1, borderBottomColor: colors.border, paddingVertical: 8 }}>
+                      <Text style={[st.tableCell, { width: 64, color: colors.text, fontFamily: "DMSans_800ExtraBold" }]}>{row.ticker}</Text>
+                      {HORIZONS_YEARS.map((y) => {
+                        const h = row.horizons?.find((x: any) => x.years === y);
+                        return (
+                          <Text key={y} style={[st.tableCell, { width: 72, color: colors.textSub, textAlign: "right" }]}>
+                            {h ? fmtMoney(h.cost_impact) : "—"}
+                          </Text>
+                        );
+                      })}
+                    </View>
+                  ))}
+                </View>
+              </ScrollView>
+              <Text style={{ fontSize: 11, color: colors.textMuted, marginTop: 10, lineHeight: 15 }}>{t("etf.ownership.tableNote")}</Text>
+            </View>
+
             <Text style={{ fontSize: 11, color: colors.textMuted, marginTop: 12, lineHeight: 15 }}>{result.assumptions.methodology_es}</Text>
           </>
         )}
@@ -224,17 +257,18 @@ const st = StyleSheet.create({
   container: { flex: 1 },
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 12, paddingVertical: 8 },
   backBtn: { width: 30, height: 30, alignItems: "center", justifyContent: "center" },
-  headerTitle: { fontSize: 15, fontWeight: "800", flex: 1, textAlign: "center" },
+  headerTitle: { fontSize: 15, fontFamily: "DMSans_800ExtraBold", flex: 1, textAlign: "center" },
   content: { padding: 14, paddingBottom: 40 },
   card: { borderRadius: 18, borderWidth: 1, padding: 14 },
-  cardTitle: { fontSize: 13.5, fontWeight: "800" },
+  cardTitle: { fontSize: 13.5, fontFamily: "DMSans_800ExtraBold" },
   chip: { flexDirection: "row", alignItems: "center", borderRadius: 999, borderWidth: 1, paddingHorizontal: 8, paddingVertical: 5 },
   searchRow: { flexDirection: "row", alignItems: "center", borderWidth: 1, borderRadius: 12, paddingHorizontal: 10, paddingVertical: 8 },
   resultRow: { flexDirection: "row", alignItems: "center", borderBottomWidth: 1, paddingVertical: 8, paddingHorizontal: 4 },
-  inputLabel: { fontSize: 10.5, fontWeight: "700", textTransform: "uppercase" },
+  inputLabel: { fontSize: 10.5, fontFamily: "DMSans_700Bold", textTransform: "uppercase" },
   input: { borderWidth: 1, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 8, fontSize: 13.5, marginTop: 4 },
   errorBox: { flexDirection: "row", alignItems: "center", backgroundColor: "rgba(248,113,113,0.1)", borderColor: "rgba(248,113,113,0.3)", borderWidth: 1, borderRadius: 12, padding: 10, marginTop: 14 },
   tab: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999 },
   barTrack: { height: 6, borderRadius: 3, overflow: "hidden" },
   barFill: { height: "100%", borderRadius: 3 },
+  tableCell: { fontSize: 11.5, paddingRight: 8 },
 });

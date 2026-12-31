@@ -127,7 +127,7 @@ const s = StyleSheet.create({
   },
   badgeText: {
     fontSize: 10,
-    fontWeight: "800",
+    fontFamily: "DMSans_800ExtraBold",
     letterSpacing: 1.5,
   },
   iconOuter: {
@@ -153,14 +153,14 @@ const s = StyleSheet.create({
   },
   title: {
     fontSize: 22,
-    fontWeight: "900",
+    fontFamily: "DMSans_800ExtraBold",
     letterSpacing: -0.5,
     marginBottom: 4,
     textAlign: "center",
   },
   tagline: {
     fontSize: 13,
-    fontWeight: "700",
+    fontFamily: "DMSans_700Bold",
     textAlign: "center",
     marginBottom: 12,
     letterSpacing: 0.2,
@@ -201,7 +201,7 @@ const s = StyleSheet.create({
     fontSize: 13,
     flex: 1,
     lineHeight: 18,
-    fontWeight: "500",
+    fontFamily: "DMSans_500Medium",
   },
 
   // CTA
@@ -224,7 +224,7 @@ const s = StyleSheet.create({
   },
   btnText: {
     color: "white",
-    fontWeight: "800",
+    fontFamily: "DMSans_800ExtraBold",
     fontSize: 15,
     letterSpacing: 0.3,
   },

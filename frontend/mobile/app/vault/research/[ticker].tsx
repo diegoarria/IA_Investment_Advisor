@@ -114,7 +114,7 @@ export default function VaultResearchDetailScreen() {
                     style={{ flexDirection: "row", alignItems: "center", gap: 4 }}
                   >
                     <Ionicons name="link" size={12} color={colors.accentLight} />
-                    <Text style={{ fontSize: 10.5, fontWeight: "700", color: colors.accentLight }}>
+                    <Text style={{ fontSize: 10.5, fontFamily: "DMSans_700Bold", color: colors.accentLight }}>
                       {t("vault.research.detail.myThesis.viewConnections")}
                     </Text>
                   </TouchableOpacity>
@@ -274,31 +274,31 @@ const st = StyleSheet.create({
   container: { flex: 1 },
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 16, paddingVertical: 10 },
   backBtn: { width: 30, height: 30, alignItems: "flex-start", justifyContent: "center" },
-  headerTitle: { fontSize: 16, fontWeight: "900", flex: 1, textAlign: "center" },
+  headerTitle: { fontSize: 16, fontFamily: "DMSans_800ExtraBold", flex: 1, textAlign: "center" },
   content: { paddingHorizontal: 20, paddingTop: 4 },
   stateBox: { alignItems: "center", paddingTop: 40, gap: 12 },
   emptyText: { fontSize: 12.5, lineHeight: 18, textAlign: "center" },
   retryBtn: { borderRadius: 10, paddingHorizontal: 18, paddingVertical: 10 },
-  retryBtnText: { color: "#fff", fontWeight: "800", fontSize: 13 },
+  retryBtnText: { color: "#fff", fontFamily: "DMSans_800ExtraBold", fontSize: 13 },
   card: { borderRadius: 14, borderWidth: 1, padding: 14, marginBottom: 12 },
-  cardTitle: { fontSize: 13.5, fontWeight: "800" },
+  cardTitle: { fontSize: 13.5, fontFamily: "DMSans_800ExtraBold" },
   cardTitleRow: { flexDirection: "row", alignItems: "center", gap: 6, marginBottom: 6 },
   disclaimer: { fontSize: 11, fontStyle: "italic" },
   bodyText: { fontSize: 13, lineHeight: 19 },
   metaText: { fontSize: 10.5 },
   pillRow: { flexDirection: "row", alignItems: "center", gap: 6, flexWrap: "wrap" },
   pill: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 7, paddingVertical: 2 },
-  pillText: { fontSize: 9.5, fontWeight: "800" },
-  claimsLabel: { fontSize: 10.5, fontWeight: "800", textTransform: "uppercase", letterSpacing: 0.3, marginBottom: 5 },
+  pillText: { fontSize: 9.5, fontFamily: "DMSans_800ExtraBold" },
+  claimsLabel: { fontSize: 10.5, fontFamily: "DMSans_800ExtraBold", textTransform: "uppercase", letterSpacing: 0.3, marginBottom: 5 },
   historySection: { marginTop: 10, paddingTop: 10, borderTopWidth: 1 },
   historyToggle: { flexDirection: "row", alignItems: "center", gap: 4 },
-  historyToggleText: { fontSize: 11.5, fontWeight: "700" },
+  historyToggleText: { fontSize: 11.5, fontFamily: "DMSans_700Bold" },
   historyRow: { borderRadius: 10, padding: 9 },
   cardDesc: { fontSize: 12, lineHeight: 16, marginTop: 4 },
   raisedBox: { borderRadius: 10, padding: 10 },
-  valuationValue: { fontSize: 17, fontWeight: "900" },
+  valuationValue: { fontSize: 17, fontFamily: "DMSans_800ExtraBold" },
   manageBtn: { flexDirection: "row", alignItems: "center", gap: 4, flexShrink: 0 },
-  manageBtnText: { fontSize: 11.5, fontWeight: "700" },
+  manageBtnText: { fontSize: 11.5, fontFamily: "DMSans_700Bold" },
   savedRow: { flexDirection: "row", alignItems: "center", gap: 8, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 8 },
   savedTitle: { fontSize: 12.5, flex: 1 },
 });

@@ -199,7 +199,7 @@ export default function ProductsScreen() {
                   activeOpacity={0.85}
                   style={[ss.infoBox, { backgroundColor: "#00D47E", borderColor: "#00D47E" }]}
                 >
-                  <Text style={[ss.infoText, { color: "#06120D", fontWeight: "900" }]}>
+                  <Text style={[ss.infoText, { color: "#06120D", fontFamily: "DMSans_800ExtraBold" }]}>
                     {t("pricingModal.subscribeNow")}
                   </Text>
                 </TouchableOpacity>
@@ -272,7 +272,7 @@ export default function ProductsScreen() {
               activeOpacity={0.85}
               style={[ss.infoBox, { backgroundColor: "#818CF8", borderColor: "#818CF8" }]}
             >
-              <Text style={[ss.infoText, { color: "#0B0E22", fontWeight: "900" }]}>
+              <Text style={[ss.infoText, { color: "#0B0E22", fontFamily: "DMSans_800ExtraBold" }]}>
                 {t("pricingModal.subscribeNow")}
               </Text>
             </TouchableOpacity>
@@ -320,7 +320,7 @@ export default function ProductsScreen() {
                   )}
                   {p.priceFree && (
                     <Text style={{ fontSize: 12, color: colors.textMuted }}>
-                      {t("products.oneTime.freeLabel")} <Text style={{ fontWeight: "800", color: colors.textSub }}>{p.priceFree}</Text>
+                      {t("products.oneTime.freeLabel")} <Text style={{ fontFamily: "DMSans_800ExtraBold", color: colors.textSub }}>{p.priceFree}</Text>
                     </Text>
                   )}
                   {p.note && (
@@ -346,7 +346,7 @@ export default function ProductsScreen() {
                 </View>
                 <View style={{ flex: 1 }}>
                   <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 4, flexWrap: "wrap" }}>
-                    <Text style={{ fontSize: 15, fontWeight: "800", color: colors.text, letterSpacing: -0.2 }}>{p.title}</Text>
+                    <Text style={{ fontSize: 15, fontFamily: "DMSans_800ExtraBold", color: colors.text, letterSpacing: -0.2 }}>{p.title}</Text>
                     <View style={[ss.pill, { backgroundColor: "rgba(129,140,248,0.12)", borderColor: "rgba(129,140,248,0.35)" }]}>
                       <Text style={[ss.pillText, { color: "#818CF8" }]}>{t("products.comingSoon.soon")}</Text>
                     </View>
@@ -377,12 +377,12 @@ const ss = StyleSheet.create({
   hero: { borderRadius: 24, borderWidth: 1, padding: 22, overflow: "hidden" },
   glow: { position: "absolute", top: -90, right: -70, width: 220, height: 220, borderRadius: 110 },
   heroIcon: { width: 42, height: 42, borderRadius: 13, alignItems: "center", justifyContent: "center", marginBottom: 14 },
-  heroTitle: { fontSize: 24, fontWeight: "800", letterSpacing: -0.6, lineHeight: 29 },
+  heroTitle: { fontSize: 24, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.6, lineHeight: 29 },
   heroSub: { fontSize: 14, lineHeight: 20, marginTop: 6 },
 
   sectionRow: { flexDirection: "row", alignItems: "center", gap: 9, marginBottom: 14 },
   sectionIcon: { width: 28, height: 28, borderRadius: 9, alignItems: "center", justifyContent: "center" },
-  sectionTitle: { fontSize: 19, fontWeight: "800", letterSpacing: -0.4 },
+  sectionTitle: { fontSize: 19, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.4 },
 
   planCard: { borderRadius: 24, borderWidth: 1, padding: 20, overflow: "hidden" },
   premiumCard: {
@@ -391,18 +391,18 @@ const ss = StyleSheet.create({
   },
   planTop: { flexDirection: "row", alignItems: "center", gap: 11 },
   planIcon: { width: 38, height: 38, borderRadius: 12, alignItems: "center", justifyContent: "center" },
-  planName: { fontSize: 18, fontWeight: "800", letterSpacing: -0.3 },
+  planName: { fontSize: 18, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.3 },
   pill: { flexDirection: "row", alignItems: "center", gap: 4, borderWidth: 1, borderRadius: 999, paddingHorizontal: 9, paddingVertical: 3 },
-  pillText: { fontSize: 10.5, fontWeight: "800", letterSpacing: 0.4 },
+  pillText: { fontSize: 10.5, fontFamily: "DMSans_800ExtraBold", letterSpacing: 0.4 },
   priceRow: { flexDirection: "row", alignItems: "baseline", gap: 6, marginTop: 18 },
-  price: { fontSize: 38, fontWeight: "800", letterSpacing: -1.3 },
-  priceUnit: { fontSize: 13, fontWeight: "600" },
+  price: { fontSize: 38, fontFamily: "DMSans_800ExtraBold", letterSpacing: -1.3 },
+  priceUnit: { fontSize: 13, fontFamily: "DMSans_600SemiBold" },
   priceNote: { fontSize: 12, lineHeight: 17, marginTop: 4 },
   infoBox: {
     flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 7,
     borderRadius: 14, borderWidth: 1, paddingVertical: 12, paddingHorizontal: 12, marginTop: 16,
   },
-  infoText: { fontSize: 13, fontWeight: "700", textAlign: "center", flexShrink: 1 },
+  infoText: { fontSize: 13, fontFamily: "DMSans_700Bold", textAlign: "center", flexShrink: 1 },
   divider: { height: StyleSheet.hairlineWidth, marginVertical: 18 },
   feature: { flexDirection: "row", alignItems: "flex-start", gap: 10, marginBottom: 11 },
   featureCheck: { width: 19, height: 19, borderRadius: 10, borderWidth: 1, alignItems: "center", justifyContent: "center", marginTop: 0.5 },
@@ -410,14 +410,14 @@ const ss = StyleSheet.create({
 
   otCard: { borderRadius: 20, borderWidth: 1, padding: 16, overflow: "hidden" },
   otIcon: { width: 46, height: 46, borderRadius: 14, borderWidth: 1, alignItems: "center", justifyContent: "center" },
-  otTitle: { fontSize: 16, fontWeight: "800", letterSpacing: -0.3 },
+  otTitle: { fontSize: 16, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.3 },
   otTeaser: { fontSize: 12.5, marginTop: 3 },
   otChevron: { width: 32, height: 32, borderRadius: 16, alignItems: "center", justifyContent: "center" },
   otPriceRow: {
     flexDirection: "row", alignItems: "baseline", flexWrap: "wrap", gap: 10,
     marginTop: 14, paddingTop: 14, borderTopWidth: StyleSheet.hairlineWidth,
   },
-  otPrice: { fontSize: 24, fontWeight: "800", letterSpacing: -0.6 },
+  otPrice: { fontSize: 24, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.6 },
 
   soonCard: {
     flexDirection: "row", alignItems: "flex-start", gap: 13,

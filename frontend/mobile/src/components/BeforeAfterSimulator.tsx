@@ -17,7 +17,8 @@ import HistoryComparisonChart from "./HistoryComparisonChart";
 import type { HistoryPoint } from "../lib/historyChartDownsample";
 import { createRequestGuard } from "../lib/requestGuard";
 import { shouldSilentlyRefresh } from "../lib/appResumeRefreshGuard";
-import { buildSimulationInsights, type SimulationResult } from "../lib/simulationInsights";
+import { buildSimulationInsights, type SimulationResult, type SimulationInsight } from "../lib/simulationInsights";
+import WhatIfInvestedSection from "./WhatIfInvestedSection";
 
 const GOLD = "#00e887";
 const DEBOUNCE_MS = 350;
@@ -69,6 +70,11 @@ function fmtPct(n: number | null | undefined, na: string): string {
 function fmtMoney(n: number | null | undefined, currency: string, na: string): string {
   if (n === null || n === undefined || !Number.isFinite(n)) return na;
   return `${currency} $${n.toLocaleString(undefined, { maximumFractionDigits: 0 })}`;
+}
+
+function fmtPctPlain(n: number | null | undefined, na: string): string {
+  if (n === null || n === undefined || !Number.isFinite(n)) return na;
+  return `${n.toFixed(1)}%`;
 }
 
 export default function BeforeAfterSimulator({ portfolioId, currency }: { portfolioId: string; currency: string }) {
@@ -274,7 +280,7 @@ export default function BeforeAfterSimulator({ portfolioId, currency }: { portfo
   return (
     <ScrollView contentContainerStyle={{ gap: 12, paddingBottom: 24 }}>
       <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
-        <Text style={{ fontSize: 14, fontWeight: "800", color: colors.text, marginBottom: 4 }}>
+        <Text style={{ fontSize: 14, fontFamily: "DMSans_800ExtraBold", color: colors.text, marginBottom: 4 }}>
           {t("portfolio.distribution.simulate.title")}
         </Text>
         <Text style={{ fontSize: 12, color: colors.textSub, marginBottom: 10 }}>
@@ -306,7 +312,7 @@ export default function BeforeAfterSimulator({ portfolioId, currency }: { portfo
                   >
                     <StockAvatar ticker={r.ticker} size={24} />
                     <View style={{ flex: 1 }}>
-                      <Text style={{ fontSize: 13, fontWeight: "700", color: colors.text }}>{r.ticker}</Text>
+                      <Text style={{ fontSize: 13, fontFamily: "DMSans_700Bold", color: colors.text }}>{r.ticker}</Text>
                       {!!r.name && <Text style={{ fontSize: 11, color: colors.textMuted }} numberOfLines={1}>{r.name}</Text>}
                     </View>
                   </TouchableOpacity>
@@ -319,7 +325,7 @@ export default function BeforeAfterSimulator({ portfolioId, currency }: { portfo
             <View style={[styles.row, { justifyContent: "space-between" }]}>
               <View style={[styles.row, { gap: 8 }]}>
                 <StockAvatar ticker={selected.ticker} size={28} />
-                <Text style={{ fontSize: 14, fontWeight: "800", color: colors.text }}>{selected.ticker}</Text>
+                <Text style={{ fontSize: 14, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>{selected.ticker}</Text>
               </View>
               <TouchableOpacity onPress={discard}>
                 <Ionicons name="close-circle" size={20} color={colors.textMuted} />
@@ -343,7 +349,7 @@ export default function BeforeAfterSimulator({ portfolioId, currency }: { portfo
               activeOpacity={0.85}
             >
               {simLoading ? <ActivityIndicator size="small" color="#04211a" /> : (
-                <Text style={{ fontSize: 13, fontWeight: "800", color: amountValid ? "#04211a" : colors.textMuted }}>
+                <Text style={{ fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: amountValid ? "#04211a" : colors.textMuted }}>
                   {t("portfolio.distribution.simulate.run")}
                 </Text>
               )}
@@ -366,11 +372,26 @@ export default function BeforeAfterSimulator({ portfolioId, currency }: { portfo
         const insights = buildSimulationInsights(simResult, simulatedFor.ticker, lang, simResult.amount);
         const primaryInsight = insights[0] ?? null;
         const secondaryInsights = primaryInsight ? insights.slice(1) : insights;
+        // Paridad Web (BeforeAfterSimulator.tsx): "position_weight" ya se
+        // muestra siempre arriba — repetirlo en la pestaña Exposición sería
+        // la misma duplicación que el slice(1) de abajo ya evita.
+        const exposurePrimaryInsight = primaryInsight?.category === "position_weight" ? (insights[1] ?? null) : primaryInsight;
+        const exposureSecondaryInsights = primaryInsight?.category === "position_weight" ? insights.slice(2) : secondaryInsights;
         const beforeTickerWeight = simResult.before.positions.find((p) => p.ticker === simulatedFor.ticker)?.weight_pct ?? 0;
         const afterTickerWeight = simResult.after.positions.find((p) => p.ticker === simulatedFor.ticker)?.weight_pct ?? null;
         const meaning = primaryInsight?.category === "position_weight" && typeof primaryInsight.supporting_data.meaning === "string"
           ? primaryInsight.supporting_data.meaning as string
           : null;
+        // Paridad Web: "Distribución" muestra el cambio de concentración
+        // (posición top antes/después); "Exposición" muestra sectores +
+        // geografía + insights + cobertura — nunca al revés (bug previo).
+        const topSectorDeltas = simResult.sector_deltas.slice(0, 4);
+        const mostRelevantSectorDelta = topSectorDeltas[0] ?? null;
+        const beforeTop = simResult.before.concentration.top_positions[0] ?? null;
+        const afterTop = simResult.after.concentration.top_positions[0] ?? null;
+        const simulatedPosition = simResult.after.positions.find((p) => p.ticker === simulatedFor.ticker);
+        const simulatedName = simulatedPosition?.name ?? selected?.name ?? null;
+        const simulatedEtfCompany = simulatedPosition?.etf_company ?? null;
 
         return (
         <View style={{ gap: 10 }}>
@@ -383,12 +404,22 @@ export default function BeforeAfterSimulator({ portfolioId, currency }: { portfo
 
           {/* 1-3: inversión hipotética + cambio principal antes/después + pp */}
           <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
-            <Text style={{ fontSize: 13, fontWeight: "700", color: colors.text, marginBottom: 8 }}>
+            <Text style={{ fontSize: 13, fontFamily: "DMSans_700Bold", color: colors.text, marginBottom: 8 }}>
               {t("portfolio.distribution.simulate.resultIntro", { amount: fmtMoney(simulatedFor.amount, currency, na) })}
             </Text>
             <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 10 }}>
               <StockAvatar ticker={simulatedFor.ticker} size={28} />
-              <Text style={{ fontSize: 14, fontWeight: "800", color: colors.text }}>{simulatedFor.ticker}</Text>
+              <View>
+                <Text style={{ fontSize: 14, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>{simulatedFor.ticker}</Text>
+                {/* Paridad Web (AssetIdentity.tsx): el nombre verificado por el
+                    backend (de after.positions, no el de la búsqueda) — mismo
+                    dato que `selected.name`, pero ya resuelto por la simulación. */}
+                {!!simulatedName && (
+                  <Text style={{ fontSize: 11.5, color: colors.textSub }} numberOfLines={1}>
+                    {simulatedEtfCompany ? `${simulatedEtfCompany} · ${simulatedName}` : simulatedName}
+                  </Text>
+                )}
+              </View>
             </View>
             {afterTickerWeight !== null && (
               <DeltaRow
@@ -408,12 +439,12 @@ export default function BeforeAfterSimulator({ portfolioId, currency }: { portfo
               agregado en la simulación, nunca un rendimiento. */}
           <View style={{ flexDirection: "row", gap: 8 }}>
             <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border, flex: 1 }]}>
-              <Text style={{ fontSize: 10.5, color: colors.textMuted, textTransform: "uppercase", fontWeight: "800" }}>{t("portfolio.distribution.simulate.valueBefore")}</Text>
-              <Text style={{ fontSize: 14, fontWeight: "900", color: colors.text, marginTop: 4 }}>{fmtMoney(simResult.before.valuation.total_value_verified, currency, na)}</Text>
+              <Text style={{ fontSize: 10.5, color: colors.textMuted, textTransform: "uppercase", fontFamily: "DMSans_800ExtraBold" }}>{t("portfolio.distribution.simulate.valueBefore")}</Text>
+              <Text style={{ fontSize: 14, fontFamily: "DMSans_800ExtraBold", color: colors.text, marginTop: 4 }}>{fmtMoney(simResult.before.valuation.total_value_verified, currency, na)}</Text>
             </View>
             <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border, flex: 1 }]}>
-              <Text style={{ fontSize: 10.5, color: colors.textMuted, textTransform: "uppercase", fontWeight: "800" }}>{t("portfolio.distribution.simulate.valueAfter")}</Text>
-              <Text style={{ fontSize: 14, fontWeight: "900", color: colors.text, marginTop: 4 }}>{fmtMoney(simResult.after.valuation.total_value_verified, currency, na)}</Text>
+              <Text style={{ fontSize: 10.5, color: colors.textMuted, textTransform: "uppercase", fontFamily: "DMSans_800ExtraBold" }}>{t("portfolio.distribution.simulate.valueAfter")}</Text>
+              <Text style={{ fontSize: 14, fontFamily: "DMSans_800ExtraBold", color: colors.text, marginTop: 4 }}>{fmtMoney(simResult.after.valuation.total_value_verified, currency, na)}</Text>
             </View>
           </View>
           <Text style={{ fontSize: 10.5, color: colors.textMuted, flexDirection: "row" }}>
@@ -432,32 +463,92 @@ export default function BeforeAfterSimulator({ portfolioId, currency }: { portfo
                 style={[styles.segment, perspective === o.key && { backgroundColor: GOLD }]}
                 activeOpacity={0.8}
               >
-                <Text style={{ fontSize: 12, fontWeight: "800", color: perspective === o.key ? "#04211a" : colors.textMuted }}>{o.label}</Text>
+                <Text style={{ fontSize: 12, fontFamily: "DMSans_800ExtraBold", color: perspective === o.key ? "#04211a" : colors.textMuted }}>{o.label}</Text>
               </TouchableOpacity>
             ))}
           </View>
 
           {perspective === "distribution" && (
             <View style={{ gap: 8 }}>
-              {simResult.sector_deltas.length === 0 ? (
+              {afterTop ? (
+                <View style={{ gap: 6 }}>
+                  <Text style={[styles.sectionLabel, { color: colors.textMuted }]}>
+                    {t("portfolio.distribution.simulate.concentrationTitle", { ticker: afterTop.ticker })}
+                  </Text>
+                  <DeltaRow
+                    label={t("portfolio.distribution.simulate.concentrationChangeLabel")}
+                    before={beforeTop ? beforeTop.weight_pct : 0}
+                    after={afterTop.weight_pct}
+                    delta={Math.round(((afterTop.weight_pct) - (beforeTop ? beforeTop.weight_pct : 0)) * 10) / 10}
+                    colors={colors} na={na}
+                  />
+                </View>
+              ) : (
                 <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
                   <Text style={{ color: colors.textMuted, fontSize: 12.5 }}>{t("portfolio.distribution.sectors.empty")}</Text>
                 </View>
-              ) : simResult.sector_deltas.slice(0, 8).map((row) => (
-                <DeltaRow key={row.sector} label={row.sector} before={row.pct_before} after={row.pct_after} delta={row.delta_pct_points} colors={colors} na={na} />
-              ))}
+              )}
             </View>
           )}
 
           {perspective === "exposure" && (
-            <View style={{ gap: 8 }}>
-              {simResult.country_deltas.length === 0 ? (
+            <View style={{ gap: 10 }}>
+              {mostRelevantSectorDelta && (
                 <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
-                  <Text style={{ color: colors.textMuted, fontSize: 12.5 }}>{t("portfolio.distribution.geography.empty")}</Text>
+                  <Text style={{ fontSize: 10.5, fontFamily: "DMSans_600SemiBold", color: colors.textSub, marginBottom: 4 }}>
+                    {t("portfolio.distribution.simulate.mostRelevantChange")}
+                  </Text>
+                  <DeltaRow label={mostRelevantSectorDelta.sector} before={mostRelevantSectorDelta.pct_before} after={mostRelevantSectorDelta.pct_after} delta={mostRelevantSectorDelta.delta_pct_points} colors={colors} na={na} neutral />
                 </View>
-              ) : simResult.country_deltas.slice(0, 8).map((row, i) => (
-                <DeltaRow key={`${row.country}-${row.methodology}-${i}`} label={`${row.country} (${row.methodology === "etf_underlying" ? t("portfolio.distribution.geography.etfUnderlying") : t("portfolio.distribution.geography.equityDomicile")})`} before={row.pct_before} after={row.pct_after} delta={row.delta_pct_points} colors={colors} na={na} />
-              ))}
+              )}
+
+              {exposurePrimaryInsight && (
+                <SimInsightCard insight={exposurePrimaryInsight} t={t} colors={colors} />
+              )}
+              {!exposurePrimaryInsight && (
+                <Text style={{ fontSize: 12.5, color: colors.textSub }}>{t("portfolio.distribution.simulate.understand.empty")}</Text>
+              )}
+
+              {topSectorDeltas.slice(1).length > 0 && (
+                <View style={{ gap: 6 }}>
+                  <Text style={[styles.sectionLabel, { color: colors.textMuted }]}>{t("portfolio.distribution.simulate.sectorTitle")}</Text>
+                  {topSectorDeltas.slice(1).map((d) => (
+                    <DeltaRow key={d.sector} label={d.sector} before={d.pct_before} after={d.pct_after} delta={d.delta_pct_points} colors={colors} na={na} />
+                  ))}
+                </View>
+              )}
+
+              {simResult.country_deltas.length > 0 && (
+                <View style={{ gap: 6 }}>
+                  <Text style={[styles.sectionLabel, { color: colors.textMuted }]}>{t("portfolio.distribution.simulate.geographyTitle")}</Text>
+                  {simResult.country_deltas.slice(0, 3).map((row, i) => (
+                    <DeltaRow
+                      key={`${row.country}-${row.methodology}-${i}`}
+                      label={`${row.country} (${row.methodology === "etf_underlying" ? t("portfolio.distribution.geography.etfUnderlying") : t("portfolio.distribution.geography.equityDomicile")})`}
+                      before={row.pct_before} after={row.pct_after} delta={row.delta_pct_points} colors={colors} na={na}
+                    />
+                  ))}
+                </View>
+              )}
+
+              <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+                <Text style={[styles.sectionLabel, { color: colors.textMuted, marginBottom: 4 }]}>{t("portfolio.distribution.simulate.coverageTitle")}</Text>
+                <Text style={{ fontSize: 12.5, color: colors.text }}>
+                  {t("portfolio.distribution.simulate.coverageNote", {
+                    before: fmtPctPlain(simResult.before.sector_exposure.coverage_pct, na),
+                    after: fmtPctPlain(simResult.after.sector_exposure.coverage_pct, na),
+                  })}
+                </Text>
+              </View>
+
+              {exposureSecondaryInsights.length > 0 && (
+                <View style={{ gap: 8 }}>
+                  <Text style={[styles.sectionLabel, { color: colors.textMuted }]}>{t("portfolio.distribution.simulate.otherChanges")}</Text>
+                  {exposureSecondaryInsights.map((insight, i) => (
+                    <SimInsightCard key={i} insight={insight} t={t} colors={colors} />
+                  ))}
+                </View>
+              )}
             </View>
           )}
 
@@ -471,7 +562,7 @@ export default function BeforeAfterSimulator({ portfolioId, currency }: { portfo
                     style={[styles.segment, historyPeriod === p && { backgroundColor: GOLD }]}
                     activeOpacity={0.8}
                   >
-                    <Text style={{ fontSize: 12, fontWeight: "800", color: historyPeriod === p ? "#04211a" : colors.textMuted }}>{p}</Text>
+                    <Text style={{ fontSize: 12, fontFamily: "DMSans_800ExtraBold", color: historyPeriod === p ? "#04211a" : colors.textMuted }}>{p}</Text>
                   </TouchableOpacity>
                 ))}
               </View>
@@ -517,18 +608,23 @@ export default function BeforeAfterSimulator({ portfolioId, currency }: { portfo
             </View>
           )}
 
-          {/* 6: otros cambios — expandible, nunca repite el cambio
-              principal de arriba (secondaryInsights ya excluye
-              position_weight). */}
-          {secondaryInsights.length > 0 && (
-            <Expandable title={t("portfolio.distribution.simulate.otherChanges")} colors={colors}>
-              {secondaryInsights.map((insight, i) => (
-                <Text key={i} style={{ fontSize: 12.5, color: colors.text, lineHeight: 18 }}>{insight.text}</Text>
-              ))}
-            </Expandable>
-          )}
+          {/* Paridad Web: "Otros cambios" vive SOLO dentro de la pestaña
+              Exposición (exposureSecondaryInsights, arriba) — repetirlo
+              aquí abajo, fuera de las pestañas, sería la misma
+              duplicación que Web nunca tuvo. */}
 
           <Text style={{ fontSize: 10.5, color: colors.textMuted, lineHeight: 15 }}>{t("portfolio.distribution.simulate.disclaimer")}</Text>
+
+          <WhatIfInvestedSection
+            ticker={simulatedFor.ticker}
+            amount={simulatedFor.amount}
+            portfolioCurrency={currency}
+            na={na}
+            t={t}
+            portfolioId={portfolioId || "default"}
+            hasRealPosition={simResult.before.positions.some((p) => p.ticker === simulatedFor.ticker)}
+            colors={colors}
+          />
         </View>
         );
       })()}
@@ -544,11 +640,37 @@ export default function BeforeAfterSimulator({ portfolioId, currency }: { portfo
 function DeltaRow({ label, before, after, delta, colors, na, neutral }: { label: string; before: number; after: number; delta: number; colors: Colors; na: string; neutral?: boolean }) {
   return (
     <View style={neutral ? undefined : [styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
-      {!neutral && <Text style={{ fontSize: 12.5, fontWeight: "700", color: colors.text }} numberOfLines={1}>{label}</Text>}
+      {!neutral && <Text style={{ fontSize: 12.5, fontFamily: "DMSans_700Bold", color: colors.text }} numberOfLines={1}>{label}</Text>}
       <View style={{ flexDirection: "row", alignItems: "center", gap: 6, marginTop: neutral ? 0 : 4 }}>
         <Text style={{ fontSize: 11.5, color: colors.textSub }}>{before.toFixed(1)}% → {after.toFixed(1)}%</Text>
-        <Text style={{ fontSize: 11.5, fontWeight: "700", color: colors.text }}>{fmtPct(delta, na)}</Text>
+        <Text style={{ fontSize: 11.5, fontFamily: "DMSans_700Bold", color: colors.text }}>{fmtPct(delta, na)}</Text>
       </View>
+    </View>
+  );
+}
+
+// Paridad Web (BeforeAfterSimulator.tsx's SimInsightCard): título de
+// categoría + texto + detalle expandible con el mismo supporting_data,
+// nunca solo texto plano como antes.
+function SimInsightCard({ insight, t, colors }: { insight: SimulationInsight; t: (key: string, options?: Record<string, unknown>) => string; colors: Colors }) {
+  const detailEntries = Object.entries(insight.supporting_data ?? {}).filter(([k]) => k !== "meaning");
+  return (
+    <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+      <Text style={{ fontSize: 10.5, fontFamily: "DMSans_800ExtraBold", color: GOLD, textTransform: "uppercase", letterSpacing: 0.3 }}>
+        {t(`portfolio.distribution.simulate.understand.categoryTitles.${insight.category}`)}
+      </Text>
+      <Text style={{ fontSize: 12.5, color: colors.text, marginTop: 4, lineHeight: 18 }}>{insight.text}</Text>
+      {detailEntries.length > 0 && (
+        <View style={{ marginTop: 8 }}>
+          <Expandable title={t("etf.detail.understand.seeData")} colors={colors}>
+            {detailEntries.map(([k, v]) => (
+              <Text key={k} style={{ fontSize: 11, color: colors.textSub, fontFamily: "DMSans_500Medium" }}>
+                {k}: {typeof v === "object" ? JSON.stringify(v) : String(v)}
+              </Text>
+            ))}
+          </Expandable>
+        </View>
+      )}
     </View>
   );
 }
@@ -559,7 +681,7 @@ function Expandable({ title, colors, children }: { title: string; colors: Colors
     <View>
       <TouchableOpacity onPress={() => setOpen((v) => !v)} style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
         <Ionicons name={open ? "chevron-down" : "chevron-forward"} size={13} color={colors.textMuted} />
-        <Text style={{ fontSize: 12.5, fontWeight: "700", color: colors.textMuted }}>{title}</Text>
+        <Text style={{ fontSize: 12.5, fontFamily: "DMSans_700Bold", color: colors.textMuted }}>{title}</Text>
       </TouchableOpacity>
       {open && <View style={{ marginTop: 8, gap: 6 }}>{children}</View>}
     </View>
@@ -569,7 +691,7 @@ function Expandable({ title, colors, children }: { title: string; colors: Colors
 function MetricCard({ label, before, after, colors, na }: { label: string; before: number | null; after: number | null; colors: Colors; na: string }) {
   return (
     <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border, flex: 1 }]}>
-      <Text style={{ fontSize: 10.5, color: colors.textMuted, textTransform: "uppercase", fontWeight: "800" }}>{label}</Text>
+      <Text style={{ fontSize: 10.5, color: colors.textMuted, textTransform: "uppercase", fontFamily: "DMSans_800ExtraBold" }}>{label}</Text>
       <Text style={{ fontSize: 12, color: colors.textSub, marginTop: 4 }}>
         {before !== null ? `${before.toFixed(1)}%` : na} → {after !== null ? `${after.toFixed(1)}%` : na}
       </Text>
@@ -585,4 +707,5 @@ const styles = StyleSheet.create({
   simulateButton: { borderRadius: 12, paddingVertical: 11, alignItems: "center" },
   segmented: { flexDirection: "row", borderRadius: 12, padding: 3, borderWidth: 1, gap: 2 },
   segment: { flex: 1, paddingVertical: 8, borderRadius: 9, alignItems: "center" },
+  sectionLabel: { fontSize: 11, fontFamily: "DMSans_800ExtraBold", textTransform: "uppercase" },
 });

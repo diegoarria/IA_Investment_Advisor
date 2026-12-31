@@ -181,7 +181,7 @@ export default function ProgressModal({ visible, onClose }: Props) {
               <ProgressBar current={maturityScore - 65} max={15} color="#16a34a" label={t("progressModal.expert")} colors={colors} t={t} />
             )}
             {maturityScore >= 80 && (
-              <Text style={{ color: "#16a34a", fontWeight: "700", fontSize: 14, marginTop: 4 }}>
+              <Text style={{ color: "#16a34a", fontFamily: "DMSans_700Bold", fontSize: 14, marginTop: 4 }}>
                 {t("progressModal.expertBanner")}
               </Text>
             )}
@@ -202,7 +202,7 @@ function ProgressBar({
     <View style={{ marginTop: 8, gap: 6 }}>
       <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
         <Text style={{ color: colors.textMuted, fontSize: 12 }}>{t("progressModal.towards", { label })}</Text>
-        <Text style={{ color, fontSize: 12, fontWeight: "700" }}>{Math.round(pct * 100)}%</Text>
+        <Text style={{ color, fontSize: 12, fontFamily: "DMSans_700Bold" }}>{Math.round(pct * 100)}%</Text>
       </View>
       <View style={{ height: 6, backgroundColor: colors.border, borderRadius: 3, overflow: "hidden" }}>
         <View style={{ height: 6, borderRadius: 3, backgroundColor: color, width: `${pct * 100}%` as any }} />
@@ -217,18 +217,18 @@ const s = StyleSheet.create({
     flexDirection: "row", alignItems: "center", justifyContent: "space-between",
     paddingHorizontal: 20, paddingVertical: 14, borderBottomWidth: 1,
   },
-  headerTitle: { fontSize: 16, fontWeight: "700" },
+  headerTitle: { fontSize: 16, fontFamily: "DMSans_700Bold" },
   content: { padding: 16, gap: 8 },
-  sectionTitle: { fontSize: 9, fontWeight: "800", letterSpacing: 1.5, marginTop: 12, marginBottom: 4, marginLeft: 2 },
+  sectionTitle: { fontSize: 9, fontFamily: "DMSans_800ExtraBold", letterSpacing: 1.5, marginTop: 12, marginBottom: 4, marginLeft: 2 },
 
   heroCard: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", borderRadius: 18, borderWidth: 1, padding: 18 },
   heroLeft: { gap: 6 },
-  heroLabel: { fontSize: 8, fontWeight: "900", letterSpacing: 1.5 },
+  heroLabel: { fontSize: 8, fontFamily: "DMSans_800ExtraBold", letterSpacing: 1.5 },
   heroNumRow: { flexDirection: "row", alignItems: "baseline", gap: 3 },
-  heroNum: { fontSize: 56, fontWeight: "900", letterSpacing: -2, lineHeight: 60 },
-  heroDenom: { fontSize: 16, fontWeight: "700" },
+  heroNum: { fontSize: 56, fontFamily: "DMSans_800ExtraBold", letterSpacing: -2, lineHeight: 60 },
+  heroDenom: { fontSize: 16, fontFamily: "DMSans_700Bold" },
   heroBadge: { borderRadius: 8, borderWidth: 1, paddingHorizontal: 10, paddingVertical: 4, alignSelf: "flex-start" },
-  heroBadgeText: { fontSize: 9, fontWeight: "900", letterSpacing: 0.8 },
+  heroBadgeText: { fontSize: 9, fontFamily: "DMSans_800ExtraBold", letterSpacing: 0.8 },
   heroIcon: { width: 64, height: 64, borderRadius: 20, alignItems: "center", justifyContent: "center" },
 
   graphCard: { borderRadius: 16, borderWidth: 1, padding: 16 },
@@ -237,7 +237,7 @@ const s = StyleSheet.create({
   graphArea: { flexDirection: "row", alignItems: "flex-end", gap: 6, height: 140, paddingBottom: 4 },
   barWrap: { flex: 1, alignItems: "center", justifyContent: "flex-end", gap: 4 },
   bar: { width: "100%", borderRadius: 4, minHeight: 4 },
-  barValue: { fontSize: 10, fontWeight: "800" },
+  barValue: { fontSize: 10, fontFamily: "DMSans_800ExtraBold" },
   graphBaseline: { height: 1, marginTop: 4, marginBottom: 6 },
   graphCaption: { fontSize: 10, textAlign: "center" },
 
@@ -247,16 +247,16 @@ const s = StyleSheet.create({
     padding: 14, alignItems: "center", gap: 6,
   },
   statIcon: { width: 40, height: 40, borderRadius: 12, alignItems: "center", justifyContent: "center" },
-  statValue: { fontSize: 24, fontWeight: "900", letterSpacing: -0.5 },
-  statLabel: { fontSize: 10, fontWeight: "600", textAlign: "center" },
+  statValue: { fontSize: 24, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.5 },
+  statLabel: { fontSize: 10, fontFamily: "DMSans_600SemiBold", textAlign: "center" },
 
   signalsCard: { borderRadius: 14, borderWidth: 1, overflow: "hidden" },
   signalRow: { flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 14, paddingVertical: 11 },
   signalDot: { width: 7, height: 7, borderRadius: 4 },
   signalText: { flex: 1, fontSize: 12 },
-  signalDelta: { fontSize: 12, fontWeight: "700" },
+  signalDelta: { fontSize: 12, fontFamily: "DMSans_700Bold" },
   signalScore: { fontSize: 11, width: 26, textAlign: "right" },
 
   nextLevelCard: { borderRadius: 16, borderWidth: 1, padding: 16, marginTop: 4 },
-  nextLevelTitle: { fontSize: 14, fontWeight: "700" },
+  nextLevelTitle: { fontSize: 14, fontFamily: "DMSans_700Bold" },
 });

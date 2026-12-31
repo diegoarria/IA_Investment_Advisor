@@ -13,6 +13,7 @@ import { etfApi } from "../../src/lib/api";
 import { createRequestGuard } from "../../src/lib/requestGuard";
 import { ticketsToFetch, hasMoreToLoad, visibleSlice } from "../../src/lib/etfCardBatching";
 import EtfCard, { EtfCardSkeleton, type EtfCardData } from "../../src/components/EtfCard";
+import { GlowCard, DiagEyebrow, DiagIconDot } from "../../src/components/subvaluadas/companyDiagnosticShared";
 import { useAppStore } from "../../src/lib/profileStore";
 import { saveOnboardingGoal } from "../../src/lib/onboardingAnalytics";
 
@@ -189,7 +190,7 @@ export default function EtfExplorerScreen() {
           }}>
             <Ionicons name="pie-chart-outline" size={26} color={GOLD} />
           </View>
-          <Text style={{ fontSize: 19, fontWeight: "900", color: colors.text, textAlign: "center", marginBottom: 8 }}>
+          <Text style={{ fontSize: 19, fontFamily: "DMSans_800ExtraBold", color: colors.text, textAlign: "center", marginBottom: 8 }}>
             {t("etf.explorer.guestTitle")}
           </Text>
           <Text style={{ fontSize: 13.5, color: colors.textSub, textAlign: "center", lineHeight: 19, marginBottom: 24 }}>
@@ -199,7 +200,7 @@ export default function EtfExplorerScreen() {
             onPress={() => { saveOnboardingGoal("etf"); router.push("/"); }}
             style={{ backgroundColor: GOLD, paddingVertical: 14, paddingHorizontal: 28, borderRadius: 16 }}
           >
-            <Text style={{ color: "#000", fontWeight: "900", fontSize: 14.5 }}>{t("etf.explorer.guestCta")}</Text>
+            <Text style={{ color: "#000", fontFamily: "DMSans_800ExtraBold", fontSize: 14.5 }}>{t("etf.explorer.guestCta")}</Text>
           </TouchableOpacity>
         </View>
       </SafeAreaView>
@@ -213,21 +214,54 @@ export default function EtfExplorerScreen() {
           <Ionicons name="chevron-back" size={22} color={colors.text} />
         </TouchableOpacity>
         <Text style={st.headerTitle}>{t("etf.explorer.title")}</Text>
-        <View style={{ flexDirection: "row", gap: 6 }}>
-          <TouchableOpacity onPress={() => router.push("/etf/ownership" as any)} style={st.compareBtnIconOnly}>
-            <Ionicons name="wallet-outline" size={14} color="#04211a" />
-          </TouchableOpacity>
-          <TouchableOpacity onPress={() => router.push("/etf/lab" as any)} style={st.compareBtnIconOnly}>
-            <Ionicons name="flask-outline" size={14} color="#04211a" />
-          </TouchableOpacity>
-          <TouchableOpacity onPress={openCompare} style={st.compareBtn}>
-            <Ionicons name="git-compare-outline" size={14} color="#04211a" />
-            <Text style={st.compareBtnText}>{t("etf.explorer.compareCta")}</Text>
-          </TouchableOpacity>
-        </View>
+        <View style={{ width: 30 }} />
       </View>
 
       <ScrollView contentContainerStyle={st.content} keyboardShouldPersistTaps="handled">
+        {/* Paridad Web (app/etf/page.tsx's hero <section>): eyebrow + título +
+            subtítulo + 3 CTAs (Lab/Comparar/Costo real) + 3 "propuestas de
+            valor" numeradas — antes mobile solo tenía 3 botones de icono
+            sueltos en el header, sin el resto de esta sección. */}
+        <GlowCard colors={colors} tint={GOLD} strong style={{ marginBottom: 22 }}>
+          <DiagEyebrow colors={colors} color={GOLD}>{t("etf.explorer.heroEyebrow")}</DiagEyebrow>
+          <Text style={st.heroTitle}>{t("etf.explorer.heroTitle")}</Text>
+          <Text style={st.heroSubtitle}>{t("etf.explorer.heroSubtitle")}</Text>
+
+          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 16 }}>
+            <TouchableOpacity onPress={() => router.push("/etf/lab" as any)} style={st.heroCta} activeOpacity={0.85}>
+              <Ionicons name="flask-outline" size={14} color={GOLD} />
+              <Text style={st.heroCtaText}>{t("etf.explorer.labCta")}</Text>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={openCompare} style={st.heroCta} activeOpacity={0.85}>
+              <Ionicons name="git-compare-outline" size={14} color={GOLD} />
+              <Text style={st.heroCtaText}>{t("etf.explorer.compareCta")}</Text>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={() => router.push("/etf/ownership" as any)} style={st.heroCta} activeOpacity={0.85}>
+              <Ionicons name="wallet-outline" size={14} color={GOLD} />
+              <Text style={st.heroCtaText}>{t("etf.explorer.ownershipCta")}</Text>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={() => router.push("/plus/simulator" as any)} style={st.heroCta} activeOpacity={0.85}>
+              <Ionicons name="trending-up-outline" size={14} color={GOLD} />
+              <Text style={st.heroCtaText}>{t("etf.explorer.simulatorCta")}</Text>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={() => router.push("/etf/xray" as any)} style={st.heroCta} activeOpacity={0.85}>
+              <Ionicons name="pie-chart-outline" size={14} color={GOLD} />
+              <Text style={st.heroCtaText}>{t("etf.explorer.xrayCta")}</Text>
+            </TouchableOpacity>
+          </View>
+
+          <View style={{ gap: 8, marginTop: 16 }}>
+            {(["costs", "exposure", "risk"] as const).map((key, i) => (
+              <View key={key} style={st.valueRow}>
+                <View style={st.valuePill}>
+                  <Text style={st.valuePillText}>{i + 1}</Text>
+                </View>
+                <Text style={st.valueText}>{t(`etf.explorer.value.${key}`)}</Text>
+              </View>
+            ))}
+          </View>
+        </GlowCard>
+
         <Text style={st.subtitle}>{t("etf.explorer.subtitle")}</Text>
 
         <View style={[st.searchRow, { borderColor: colors.border, backgroundColor: colors.bgRaised ?? colors.card }]}>
@@ -261,19 +295,29 @@ export default function EtfExplorerScreen() {
               <View style={{ gap: 8 }}>
                 <Text style={st.sectionTitle}>{t("etf.explorer.categoriesTitle")}</Text>
                 <Text style={st.noteText}>{t("etf.explorer.categoriesEducationalNote")}</Text>
-                {categoriesLoading && <ActivityIndicator color={GOLD} />}
+                {categoriesLoading && (
+                  <View style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 10 }}>
+                    <ActivityIndicator color={GOLD} />
+                    <Text style={st.mutedText}>{t("etf.explorer.categoriesLoading")}</Text>
+                  </View>
+                )}
                 {categoriesError && <Text style={st.errorText}>{t("etf.explorer.categoriesError")}</Text>}
-                <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-                  {categories?.map((cat) => (
-                    <TouchableOpacity
-                      key={cat.key}
-                      onPress={() => setSelectedCategory(cat)}
-                      activeOpacity={0.85}
-                      style={[st.categoryTile, { backgroundColor: colors.card, borderColor: colors.border }]}
-                    >
-                      <Ionicons name={CATEGORY_ICON[cat.key] ?? "pie-chart-outline"} size={18} color={GOLD} />
-                      <Text style={st.categoryLabel} numberOfLines={2}>{cat.label ?? t(`etf.explorer.categories.${cat.key}`)}</Text>
-                      <Text style={st.categoryCount}>{t("etf.explorer.resultsTitle")}: {cat.etfs.length}</Text>
+                {/* Paridad Web (page.tsx's GlowCard+IconSquare grid): antes
+                    mobile usaba una caja plana sin la superficie "glow" ni
+                    el icono dentro de un cuadro con tinte. */}
+                <View style={{ gap: 8 }}>
+                  {categories?.filter((cat) => cat.etfs.length > 0).map((cat) => (
+                    <TouchableOpacity key={cat.key} onPress={() => setSelectedCategory(cat)} activeOpacity={0.85}>
+                      <GlowCard colors={colors} tint={GOLD}>
+                        <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+                          <DiagIconDot name={CATEGORY_ICON[cat.key] ?? "pie-chart-outline"} color={GOLD} size={40} />
+                          <View style={{ flex: 1 }}>
+                            <Text style={st.categoryLabel} numberOfLines={2}>{cat.label ?? t(`etf.explorer.categories.${cat.key}`)}</Text>
+                            <Text style={st.categoryCount}>{cat.etfs.length} {t("etf.explorer.resultsTitle").toLowerCase()}</Text>
+                          </View>
+                          <Ionicons name="chevron-forward" size={16} color={colors.textMuted} />
+                        </View>
+                      </GlowCard>
                     </TouchableOpacity>
                   ))}
                 </View>
@@ -323,7 +367,7 @@ export default function EtfExplorerScreen() {
           >
             {(cardsLoading || loadingSearchMore)
               ? <ActivityIndicator size="small" color={GOLD} />
-              : <Text style={{ color: colors.text, fontSize: 12.5, fontWeight: "700" }}>{t("etf.explorer.loadMore")}</Text>}
+              : <Text style={{ color: colors.text, fontSize: 12.5, fontFamily: "DMSans_700Bold" }}>{t("etf.explorer.loadMore")}</Text>}
           </TouchableOpacity>
         )}
       </ScrollView>
@@ -335,19 +379,23 @@ const styles = (c: Colors) => StyleSheet.create({
   container: { flex: 1, backgroundColor: c.bg },
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 12, paddingVertical: 8 },
   backBtn: { width: 30, height: 30, alignItems: "center", justifyContent: "center" },
-  headerTitle: { fontSize: 15, fontWeight: "800", color: c.text },
-  compareBtn: { flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: GOLD, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 6 },
-  compareBtnIconOnly: { alignItems: "center", justifyContent: "center", backgroundColor: GOLD, borderRadius: 10, width: 30, height: 30 },
-  compareBtnText: { fontSize: 11.5, fontWeight: "800", color: "#04211a" },
+  headerTitle: { fontSize: 15, fontFamily: "DMSans_800ExtraBold", color: c.text },
   content: { padding: 14, paddingBottom: 40 },
+  heroTitle: { fontSize: 21, fontFamily: "DMSans_800ExtraBold", color: c.text, lineHeight: 26, marginBottom: 8 },
+  heroSubtitle: { fontSize: 13, color: c.textSub, lineHeight: 19 },
+  heroCta: { flexDirection: "row", alignItems: "center", gap: 6, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 9, backgroundColor: `${GOLD}1f`, borderWidth: 1, borderColor: `${GOLD}66` },
+  heroCtaText: { fontSize: 12, fontFamily: "DMSans_800ExtraBold", color: GOLD },
+  valueRow: { flexDirection: "row", alignItems: "center", gap: 10, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 9, backgroundColor: "rgba(4,10,20,0.24)" },
+  valuePill: { width: 20, height: 20, borderRadius: 10, alignItems: "center", justifyContent: "center", backgroundColor: `${GOLD}1f` },
+  valuePillText: { fontSize: 10, fontFamily: "DMSans_800ExtraBold", color: GOLD },
+  valueText: { fontSize: 12, fontFamily: "DMSans_600SemiBold", color: c.text, flex: 1 },
   subtitle: { fontSize: 12.5, color: c.textSub, marginBottom: 10 },
   searchRow: { flexDirection: "row", alignItems: "center", gap: 8, borderWidth: 1, borderRadius: 12, paddingHorizontal: 10 },
-  sectionTitle: { fontSize: 14, fontWeight: "800", color: c.text },
+  sectionTitle: { fontSize: 14, fontFamily: "DMSans_800ExtraBold", color: c.text },
   noteText: { fontSize: 11, color: c.textMuted },
   mutedText: { fontSize: 12, color: c.textMuted },
   errorText: { fontSize: 12, color: "#E0A030" },
-  categoryTile: { width: "47%", borderRadius: 14, borderWidth: 1, padding: 12, gap: 4 },
-  categoryLabel: { fontSize: 12.5, fontWeight: "700", color: c.text },
-  categoryCount: { fontSize: 10.5, color: c.textMuted },
+  categoryLabel: { fontSize: 13, fontFamily: "DMSans_700Bold", color: c.text },
+  categoryCount: { fontSize: 10.5, color: c.textMuted, marginTop: 2 },
   loadMoreBtn: { marginTop: 14, borderWidth: 1, borderRadius: 12, paddingVertical: 10, alignItems: "center" },
 });

@@ -65,6 +65,6 @@ export default function ShareIntentHandler() {
 const s = StyleSheet.create({
   overlay: { flex: 1, backgroundColor: "rgba(0,0,0,0.6)", alignItems: "center", justifyContent: "center", padding: 32 },
   card: { borderRadius: 22, borderWidth: 1, padding: 24, alignItems: "center", width: "100%", gap: 10 },
-  title: { fontSize: 16, fontWeight: "800", textAlign: "center" },
+  title: { fontSize: 16, fontFamily: "DMSans_800ExtraBold", textAlign: "center" },
   sub: { fontSize: 13, textAlign: "center", lineHeight: 19 },
 });

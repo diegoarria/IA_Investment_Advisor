@@ -135,7 +135,7 @@ function PortafolioTab({ prices, loading, colors }: { prices: PriceMap; loading:
           <View style={{ flexDirection: "row", alignItems: "center", gap: 5 }}>
             <Text style={[ss.statLabel, { color: colors.textMuted }]}>{t("patrimonio.common.totalValue")}</Text>
             <View style={{ backgroundColor: colors.bgRaised ?? colors.card, paddingHorizontal: 5, paddingVertical: 1, borderRadius: 4, borderWidth: 1, borderColor: colors.border }}>
-              <Text style={{ fontSize: 9, fontWeight: "900", color: colors.textMuted, letterSpacing: 0.5 }}>{portfolioCurrency}</Text>
+              <Text style={{ fontSize: 9, fontFamily: "DMSans_800ExtraBold", color: colors.textMuted, letterSpacing: 0.5 }}>{portfolioCurrency}</Text>
             </View>
             <BalanceVisibilityToggle color={colors.textMuted} size={13} />
           </View>
@@ -151,7 +151,7 @@ function PortafolioTab({ prices, loading, colors }: { prices: PriceMap; loading:
           >
             {mask(fmtMoney(dayGain * fxRate, portfolioCurrency))}
           </Text>
-          <Text style={{ fontSize: 11, fontWeight: "600", color: dayGain >= 0 ? colors.up ?? "#10b981" : colors.down ?? "#ef4444", marginTop: 2 }}>
+          <Text style={{ fontSize: 11, fontFamily: "DMSans_600SemiBold", color: dayGain >= 0 ? colors.up ?? "#10b981" : colors.down ?? "#ef4444", marginTop: 2 }}>
             {fmtPct(dayGainPct)}
           </Text>
         </View>
@@ -570,14 +570,14 @@ const ss = StyleSheet.create({
   },
   headerSub: {
     fontSize: 11,
-    fontWeight: "600",
+    fontFamily: "DMSans_600SemiBold",
     textTransform: "uppercase",
     letterSpacing: 1,
     marginBottom: 2,
   },
   headerTitle: {
     fontSize: 26,
-    fontWeight: "900",
+    fontFamily: "DMSans_800ExtraBold",
     letterSpacing: -0.5,
   },
   tabBar: {
@@ -594,7 +594,7 @@ const ss = StyleSheet.create({
   },
   tabBtnText: {
     fontSize: 13,
-    fontWeight: "600",
+    fontFamily: "DMSans_600SemiBold",
   },
   statCard: {
     borderRadius: 16,
@@ -603,19 +603,19 @@ const ss = StyleSheet.create({
   },
   statLabel: {
     fontSize: 11,
-    fontWeight: "600",
+    fontFamily: "DMSans_600SemiBold",
     textTransform: "uppercase",
     letterSpacing: 0.5,
     marginBottom: 4,
   },
   statValue: {
     fontSize: 20,
-    fontWeight: "900",
+    fontFamily: "DMSans_800ExtraBold",
     letterSpacing: -0.3,
   },
   statSubValue: {
     fontSize: 14,
-    fontWeight: "600",
+    fontFamily: "DMSans_600SemiBold",
   },
   card: {
     borderRadius: 16,
@@ -632,7 +632,7 @@ const ss = StyleSheet.create({
   },
   cardTitle: {
     fontSize: 14,
-    fontWeight: "700",
+    fontFamily: "DMSans_700Bold",
   },
   emptyState: {
     alignItems: "center",
@@ -655,7 +655,7 @@ const ss = StyleSheet.create({
   },
   rowTicker: {
     fontSize: 14,
-    fontWeight: "700",
+    fontFamily: "DMSans_700Bold",
   },
   rowSub: {
     fontSize: 11,
@@ -666,7 +666,7 @@ const ss = StyleSheet.create({
   },
   rowValue: {
     fontSize: 14,
-    fontWeight: "700",
+    fontFamily: "DMSans_700Bold",
   },
   rowBadgeRow: {
     flexDirection: "row",
@@ -675,7 +675,7 @@ const ss = StyleSheet.create({
   },
   rowBadge: {
     fontSize: 12,
-    fontWeight: "600",
+    fontFamily: "DMSans_600SemiBold",
     marginTop: 2,
   },
   btn: {
@@ -686,6 +686,6 @@ const ss = StyleSheet.create({
   btnText: {
     color: "#fff",
     fontSize: 14,
-    fontWeight: "700",
+    fontFamily: "DMSans_700Bold",
   },
 });

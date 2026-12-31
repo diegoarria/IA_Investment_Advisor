@@ -264,11 +264,11 @@ export default function StockAnalysts({
             </View>
 
             <View style={s.barsSection}>
-              <RatingRow label={t("stockAnalysts.consensus.strongBuy")}  count={ratings.strong_buy}  total={total} color={D.green} />
-              <RatingRow label={t("stockAnalysts.consensus.buy")}        count={ratings.buy}         total={total} color="#22c55e" />
-              <RatingRow label={t("stockAnalysts.consensus.neutral")}    count={ratings.hold}        total={total} color={D.amber} />
-              <RatingRow label={t("stockAnalysts.consensus.sell")}       count={ratings.sell}        total={total} color="#f97316" />
-              <RatingRow label={t("stockAnalysts.consensus.strongSell")} count={ratings.strong_sell} total={total} color={D.red} />
+              <RatingRow label={t("stockAnalysts.consensus.strongBuy")}  count={ratings.strong_buy ?? 0}  total={total} color={D.green} />
+              <RatingRow label={t("stockAnalysts.consensus.buy")}        count={ratings.buy ?? 0}         total={total} color="#22c55e" />
+              <RatingRow label={t("stockAnalysts.consensus.neutral")}    count={ratings.hold ?? 0}        total={total} color={D.amber} />
+              <RatingRow label={t("stockAnalysts.consensus.sell")}       count={ratings.sell ?? 0}        total={total} color="#f97316" />
+              <RatingRow label={t("stockAnalysts.consensus.strongSell")} count={ratings.strong_sell ?? 0} total={total} color={D.red} />
             </View>
           </>
         )}

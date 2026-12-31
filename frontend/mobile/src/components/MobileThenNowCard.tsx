@@ -42,14 +42,14 @@ export default function MobileThenNowCard({ data, style }: { data: ThenNowData; 
 
   return (
     <View style={[{ borderRadius: 16, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card, padding: 16 }, style]}>
-      <Text style={{ fontSize: 10.5, fontWeight: "800", letterSpacing: 1, textTransform: "uppercase", color: colors.textMuted, marginBottom: 12 }}>
+      <Text style={{ fontSize: 10.5, fontFamily: "DMSans_800ExtraBold", letterSpacing: 1, textTransform: "uppercase", color: colors.textMuted, marginBottom: 12 }}>
         {t("thenNow.title")}
       </Text>
 
       <View style={{ flexDirection: "row", gap: 10, marginBottom: 12 }}>
         <View style={{ width: 8, height: 8, borderRadius: 4, marginTop: 6, backgroundColor: "#f59e0b" }} />
         <View style={{ flex: 1 }}>
-          <Text style={{ fontSize: 10.5, fontWeight: "700", color: colors.textDim }}>
+          <Text style={{ fontSize: 10.5, fontFamily: "DMSans_700Bold", color: colors.textDim }}>
             {fmtDate(data.then.occurred_at, i18n.language)} · {t("thenNow.then")}
           </Text>
           <Text style={{ fontSize: 13, marginTop: 2, color: colors.textSub }}>{nodeText(data.then, t)}</Text>
@@ -61,7 +61,7 @@ export default function MobileThenNowCard({ data, style }: { data: ThenNowData; 
       <View style={{ flexDirection: "row", gap: 10, marginBottom: 14 }}>
         <View style={{ width: 8, height: 8, borderRadius: 4, marginTop: 6, backgroundColor: colors.accent }} />
         <View style={{ flex: 1 }}>
-          <Text style={{ fontSize: 10.5, fontWeight: "700", color: colors.textDim }}>
+          <Text style={{ fontSize: 10.5, fontFamily: "DMSans_700Bold", color: colors.textDim }}>
             {fmtDate(data.now.occurred_at, i18n.language)} · {t("thenNow.now")}
           </Text>
           <Text style={{ fontSize: 13, marginTop: 2, color: colors.textSub }}>{nodeText(data.now, t)}</Text>
@@ -71,14 +71,14 @@ export default function MobileThenNowCard({ data, style }: { data: ThenNowData; 
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
         {data.reversal_detected && (
           <View style={{ paddingHorizontal: 10, paddingVertical: 5, borderRadius: 20, backgroundColor: "rgba(245,158,11,0.1)", borderWidth: 1, borderColor: "rgba(245,158,11,0.35)" }}>
-            <Text style={{ fontSize: 11, fontWeight: "700", color: "#f59e0b" }}>
+            <Text style={{ fontSize: 11, fontFamily: "DMSans_700Bold", color: "#f59e0b" }}>
               ⚠ {data.reversal_reason === "sign_flip" ? t("thenNow.reversalSignFlip") : t("thenNow.reversalNoNewThesis")}
             </Text>
           </View>
         )}
         {data.days_holding != null && (
           <View style={{ paddingHorizontal: 10, paddingVertical: 5, borderRadius: 20, backgroundColor: colors.bgRaised, borderWidth: 1, borderColor: colors.border }}>
-            <Text style={{ fontSize: 11, fontWeight: "700", color: colors.textSub }}>
+            <Text style={{ fontSize: 11, fontFamily: "DMSans_700Bold", color: colors.textSub }}>
               {t("thenNow.daysHolding", { count: data.days_holding })}
             </Text>
           </View>

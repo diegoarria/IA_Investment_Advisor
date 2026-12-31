@@ -639,7 +639,7 @@ export default function AuthScreen() {
                   onPress={() => setMode("login")}
                   style={{ marginTop: 12, paddingVertical: 14, borderRadius: 16, alignItems: "center", backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border }}
                 >
-                  <Text style={{ color: colors.text, fontSize: 14, fontWeight: "700" }}>{t("index.welcomeCtaLogin")}</Text>
+                  <Text style={{ color: colors.text, fontSize: 14, fontFamily: "DMSans_700Bold" }}>{t("index.welcomeCtaLogin")}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   onPress={() => router.replace("/(tabs)/home")}
@@ -670,7 +670,7 @@ export default function AuthScreen() {
                     <View style={{ width: 36, height: 36, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(0,168,94,0.12)" }}>
                       <Ionicons name={icon} size={18} color={colors.accentLight} />
                     </View>
-                    <Text style={{ color: colors.text, fontSize: 14, fontWeight: "700", flex: 1 }}>{label}</Text>
+                    <Text style={{ color: colors.text, fontSize: 14, fontFamily: "DMSans_700Bold", flex: 1 }}>{label}</Text>
                   </TouchableOpacity>
                 ))}
               </View>
@@ -699,7 +699,7 @@ export default function AuthScreen() {
                       style={{ flexDirection: "row", alignItems: "center", gap: 6, marginBottom: 28 }}
                     >
                       <Ionicons name="arrow-back" size={18} color={colors.accentLight} />
-                      <Text style={{ color: colors.accentLight, fontSize: 14, fontWeight: "600" }}>{t("index.backToLogin")}</Text>
+                      <Text style={{ color: colors.accentLight, fontSize: 14, fontFamily: "DMSans_600SemiBold" }}>{t("index.backToLogin")}</Text>
                     </TouchableOpacity>
 
                     <Text style={S.sectionTitle}>
@@ -729,7 +729,7 @@ export default function AuthScreen() {
                     {forgotStep === "code" && (
                       <>
                         <TextInput
-                          style={[S.input, { textAlign: "center", fontSize: 32, fontWeight: "900", letterSpacing: 14 }]}
+                          style={[S.input, { textAlign: "center", fontSize: 32, fontFamily: "DMSans_800ExtraBold", letterSpacing: 14 }]}
                           value={forgotCode}
                           onChangeText={(v) => setForgotCode(v.replace(/\D/g, "").slice(0, 6))}
                           placeholder="000000" placeholderTextColor={colors.placeholder}
@@ -738,7 +738,7 @@ export default function AuthScreen() {
                         <View style={{ alignItems: "center", marginTop: 16 }}>
                           {resendCooldown > 0 ? (
                             <Text style={{ color: colors.textMuted, fontSize: 13 }}>
-                              {t("index.resendIn")} <Text style={{ color: colors.accentLight, fontWeight: "700" }}>{resendCooldown}s</Text>
+                              {t("index.resendIn")} <Text style={{ color: colors.accentLight, fontFamily: "DMSans_700Bold" }}>{resendCooldown}s</Text>
                             </Text>
                           ) : (
                             <TouchableOpacity
@@ -752,7 +752,7 @@ export default function AuthScreen() {
                                 setLoading(false);
                               }}
                             >
-                              <Text style={{ color: colors.accentLight, fontWeight: "700", fontSize: 13 }}>{t("index.resendCode")}</Text>
+                              <Text style={{ color: colors.accentLight, fontFamily: "DMSans_700Bold", fontSize: 13 }}>{t("index.resendCode")}</Text>
                             </TouchableOpacity>
                           )}
                         </View>
@@ -822,7 +822,7 @@ export default function AuthScreen() {
                     <Text style={S.inputLabel}>{t("index.passwordLabel")}</Text>
                     {mode === "login" && (
                       <TouchableOpacity onPress={() => { setMode("forgot"); setForgotEmail(email); setForgotStep("email"); }}>
-                        <Text style={{ color: colors.accentLight, fontSize: 13, fontWeight: "600" }}>{t("index.forgot")}</Text>
+                        <Text style={{ color: colors.accentLight, fontSize: 13, fontFamily: "DMSans_600SemiBold" }}>{t("index.forgot")}</Text>
                       </TouchableOpacity>
                     )}
                   </View>
@@ -873,7 +873,7 @@ export default function AuthScreen() {
                 >
                   <Text style={{ color: colors.textMuted, fontSize: 14, textAlign: "center" }}>
                     {mode === "login" ? t("index.noAccount") : t("index.hasAccount")}
-                    <Text style={{ color: colors.accentLight, fontWeight: "700" }}>
+                    <Text style={{ color: colors.accentLight, fontFamily: "DMSans_700Bold" }}>
                       {mode === "login" ? t("index.createOne") : t("index.login")}
                     </Text>
                   </Text>
@@ -919,7 +919,7 @@ const S = StyleSheet.create({
   },
   langBtn: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: 9 },
   langBtnActive: { backgroundColor: colors.accentLight },
-  langBtnText: { fontSize: 11, fontWeight: "700", color: colors.textSub },
+  langBtnText: { fontSize: 11, fontFamily: "DMSans_700Bold", color: colors.textSub },
   langBtnTextActive: { color: colors.bg },
 
   // ── Splash / loading ──
@@ -936,8 +936,8 @@ const S = StyleSheet.create({
     shadowOffset: { width: 0, height: 0 }, marginBottom: 22,
   },
   logo: { width: 88, height: 88, borderRadius: 22 },
-  brandName: { fontSize: 38, fontWeight: "900", color: colors.text, letterSpacing: -1.2, marginBottom: 10 },
-  tagline: { fontSize: 17, fontWeight: "800", color: colors.text, textAlign: "center", lineHeight: 24, marginBottom: 12 },
+  brandName: { fontSize: 38, fontFamily: "DMSans_800ExtraBold", color: colors.text, letterSpacing: -1.2, marginBottom: 10 },
+  tagline: { fontSize: 17, fontFamily: "DMSans_800ExtraBold", color: colors.text, textAlign: "center", lineHeight: 24, marginBottom: 12 },
   pillText: { color: colors.textSub, fontSize: 13, lineHeight: 20, textAlign: "center", paddingHorizontal: 12 },
 
   // ── Face ID card ──
@@ -952,17 +952,17 @@ const S = StyleSheet.create({
     backgroundColor: "rgba(0,212,126,0.1)",
     alignItems: "center", justifyContent: "center",
   },
-  biometricTitle: { color: colors.text, fontSize: 15, fontWeight: "700", marginBottom: 3 },
+  biometricTitle: { color: colors.text, fontSize: 15, fontFamily: "DMSans_700Bold", marginBottom: 3 },
   biometricSub: { color: colors.textMuted, fontSize: 12 },
 
   // ── Divider ──
   divider: { flexDirection: "row", alignItems: "center", gap: 14, marginBottom: 26 },
   dividerLine: { flex: 1, height: StyleSheet.hairlineWidth, backgroundColor: colors.borderStrong },
-  dividerLabel: { color: colors.placeholder, fontSize: 12, fontWeight: "500" },
+  dividerLabel: { color: colors.placeholder, fontSize: 12, fontFamily: "DMSans_500Medium" },
 
   // ── Form ──
   inputGroup: { marginBottom: 16 },
-  inputLabel: { color: colors.textSub, fontSize: 13, fontWeight: "600", letterSpacing: 0.2, marginBottom: 9 },
+  inputLabel: { color: colors.textSub, fontSize: 13, fontFamily: "DMSans_600SemiBold", letterSpacing: 0.2, marginBottom: 9 },
   input: {
     backgroundColor: colors.bgRaised, borderWidth: 1, borderColor: colors.border,
     borderRadius: 14, paddingHorizontal: 18, paddingVertical: 16,
@@ -986,17 +986,17 @@ const S = StyleSheet.create({
     shadowColor: colors.accentLight, shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.28, shadowRadius: 18, elevation: 8,
   },
-  submitText: { color: "#000", fontSize: 16, fontWeight: "900", letterSpacing: 0.2 },
+  submitText: { color: "#000", fontSize: 16, fontFamily: "DMSans_800ExtraBold", letterSpacing: 0.2 },
 
   // ── Ghost CTA ──
   guestBtn: {
     marginTop: 14, alignItems: "center", paddingVertical: 16,
     borderWidth: 1, borderColor: colors.border, borderRadius: 16,
   },
-  guestText: { color: colors.placeholder, fontSize: 14, fontWeight: "600" },
+  guestText: { color: colors.placeholder, fontSize: 14, fontFamily: "DMSans_600SemiBold" },
 
   // ── Forgot flow ──
-  sectionTitle: { fontSize: 24, fontWeight: "900", color: colors.text, letterSpacing: -0.5, marginBottom: 6 },
+  sectionTitle: { fontSize: 24, fontFamily: "DMSans_800ExtraBold", color: colors.text, letterSpacing: -0.5, marginBottom: 6 },
   sectionSub: { color: colors.textMuted, fontSize: 14, lineHeight: 20 },
   successIcon: {
     width: 72, height: 72, borderRadius: 36,

@@ -221,12 +221,12 @@ function makeStyles(c: Colors) {
   return StyleSheet.create({
     container: { flex: 1 },
     content: { padding: 16, gap: 8 },
-    section: { fontSize: 10, fontWeight: "700", letterSpacing: 1, textTransform: "uppercase", marginTop: 8, marginLeft: 2, marginBottom: 4 },
+    section: { fontSize: 10, fontFamily: "DMSans_700Bold", letterSpacing: 1, textTransform: "uppercase", marginTop: 8, marginLeft: 2, marginBottom: 4 },
     card: { borderRadius: 16, borderWidth: StyleSheet.hairlineWidth, overflow: "hidden" },
 
     faqRow: { flexDirection: "row", alignItems: "center", padding: 14, gap: 8 },
     faqDivider: { borderTopWidth: StyleSheet.hairlineWidth },
-    faqQ: { fontSize: 13, fontWeight: "600" },
+    faqQ: { fontSize: 13, fontFamily: "DMSans_600SemiBold" },
     faqA: { fontSize: 12, lineHeight: 18, paddingHorizontal: 14, paddingBottom: 12 },
 
     chatMessages: { padding: 12, gap: 8 },
@@ -242,9 +242,9 @@ function makeStyles(c: Colors) {
     ticketCta: { padding: 16, alignItems: "center", gap: 12 },
     ticketCtaText: { fontSize: 13, textAlign: "center", lineHeight: 18 },
     ticketBtn: { borderRadius: 12, paddingVertical: 12, paddingHorizontal: 16, alignItems: "center" },
-    ticketBtnText: { color: "white", fontWeight: "700", fontSize: 14 },
+    ticketBtnText: { color: "white", fontFamily: "DMSans_700Bold", fontSize: 14 },
     ticketSent: { padding: 24, alignItems: "center", gap: 8 },
-    ticketSentTitle: { fontSize: 16, fontWeight: "700" },
+    ticketSentTitle: { fontSize: 16, fontFamily: "DMSans_700Bold" },
     ticketSentSub: { fontSize: 13, textAlign: "center" },
     ticketSentLink: { fontSize: 12, textDecorationLine: "underline", marginTop: 4 },
   });

@@ -16,7 +16,7 @@ import { useTheme, type Colors } from "../../src/lib/ThemeContext";
 import { etfApi } from "../../src/lib/api";
 import { captureFirstEtfViewed } from "../../src/lib/onboardingAnalytics";
 import StockAvatar from "../../src/components/StockAvatar";
-import { formatWeightPct, costTierColor, formatUnixTimestamp } from "../../src/lib/etfFormat";
+import { formatWeightPct, formatExpenseRatioPct, costTierColor, formatUnixTimestamp, formatUsdCompact } from "../../src/lib/etfFormat";
 import {
   selectPrimaryObservation, anchorForInsight, primaryObservationIntro, describeSectorConcentration,
   describeGeographyNote, describeHoldingsCaveat, describeHoldingsUnavailableNote, type Insight,
@@ -62,19 +62,19 @@ function WeightList({ rows, limit, na, colors }: { rows: WeightRow[]; limit: num
       {visible.map((r, i) => (
         <View key={`${r.name}-${i}`} style={{ flexDirection: "row", justifyContent: "space-between" }}>
           <Text style={{ fontSize: 12, color: colors.text, flex: 1 }} numberOfLines={1}>{r.name}</Text>
-          <Text style={{ fontSize: 12, color: colors.textSub, fontWeight: "700" }}>{formatWeightPct(r.weight_pct, na)}</Text>
+          <Text style={{ fontSize: 12, color: colors.textSub, fontFamily: "DMSans_700Bold" }}>{formatWeightPct(r.weight_pct, na)}</Text>
         </View>
       ))}
       {!expanded && restCount > 0 && (
         <TouchableOpacity onPress={() => setExpanded(true)}>
-          <Text style={{ fontSize: 11.5, color: GOLD, fontWeight: "700" }}>
+          <Text style={{ fontSize: 11.5, color: GOLD, fontFamily: "DMSans_700Bold" }}>
             {t("etf.detail.invests.others", { count: restCount })}{restSum !== null ? ` (${restSum.toFixed(1)}%)` : ""}
           </Text>
         </TouchableOpacity>
       )}
       {expanded && rows.length > limit && (
         <TouchableOpacity onPress={() => setExpanded(false)}>
-          <Text style={{ fontSize: 11.5, color: GOLD, fontWeight: "700" }}>{t("etf.detail.invests.seeLess")}</Text>
+          <Text style={{ fontSize: 11.5, color: GOLD, fontFamily: "DMSans_700Bold" }}>{t("etf.detail.invests.seeLess")}</Text>
         </TouchableOpacity>
       )}
     </View>
@@ -182,9 +182,9 @@ export default function EtfDetailScreen() {
             <StockAvatar ticker={data.ticker} size={44} />
             <View style={{ flex: 1 }}>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-                <Text style={{ fontSize: 16, fontWeight: "900", color: colors.text }}>{data.ticker}</Text>
+                <Text style={{ fontSize: 16, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>{data.ticker}</Text>
                 <View style={{ paddingHorizontal: 6, paddingVertical: 1, borderRadius: 6, backgroundColor: `${GOLD}22` }}>
-                  <Text style={{ fontSize: 9.5, fontWeight: "800", color: GOLD }}>{t("etf.detail.etfBadge")}</Text>
+                  <Text style={{ fontSize: 9.5, fontFamily: "DMSans_800ExtraBold", color: GOLD }}>{t("etf.detail.etfBadge")}</Text>
                 </View>
               </View>
               {!!data.identification.name && <Text style={{ fontSize: 12.5, color: colors.textSub }} numberOfLines={2}>{data.identification.name}</Text>}
@@ -207,16 +207,16 @@ export default function EtfDetailScreen() {
             style={st.compareCta}
           >
             <Ionicons name="git-compare-outline" size={14} color="#04211a" />
-            <Text style={{ fontSize: 12, fontWeight: "800", color: "#04211a" }}>{t("etf.compare.ctaFromDetail")}</Text>
+            <Text style={{ fontSize: 12, fontFamily: "DMSans_800ExtraBold", color: "#04211a" }}>{t("etf.compare.ctaFromDetail")}</Text>
           </TouchableOpacity>
 
           {/* Métricas principales — AUM en vez de país dominante (el país
               dominante vive solo en Geografía, nunca repetido aquí). */}
           <View style={{ flexDirection: "row", gap: 8, marginTop: 14, flexWrap: "wrap" }}>
-            <MetricTile label={t("etf.detail.metrics.expenseRatio")} value={formatWeightPct(data.costs.expense_ratio_pct, na)} colors={colors} />
+            <MetricTile label={t("etf.detail.metrics.expenseRatio")} value={formatExpenseRatioPct(data.costs.expense_ratio_pct, na)} colors={colors} />
             <MetricTile label={t("etf.detail.metrics.holdingsCount")} value={data.exposure.holdings_count != null ? String(data.exposure.holdings_count) : na} colors={colors} />
             <MetricTile label={t("etf.detail.metrics.dominantSector")} value={data.diversification.by_sector.top1_name ?? na} colors={colors} />
-            <MetricTile label={t("etf.detail.metrics.aum")} value={data.costs.aum_usd != null ? `$${(data.costs.aum_usd / 1e9).toFixed(1)}B` : na} colors={colors} />
+            <MetricTile label={t("etf.detail.metrics.aum")} value={formatUsdCompact(data.costs.aum_usd, na)} colors={colors} />
           </View>
 
           {/* Observación principal — UNA sola, sin números (el dato real
@@ -224,15 +224,15 @@ export default function EtfDetailScreen() {
               backend. */}
           {primaryObservation && (
             <View style={[st.card, { marginTop: 14, borderColor: GOLD }]}>
-              <Text style={{ fontSize: 10.5, fontWeight: "900", color: GOLD, textTransform: "uppercase", letterSpacing: 0.3 }}>
+              <Text style={{ fontSize: 10.5, fontFamily: "DMSans_800ExtraBold", color: GOLD, textTransform: "uppercase", letterSpacing: 0.3 }}>
                 {t("etf.detail.understand.title")}
               </Text>
-              <Text style={{ fontSize: 14, fontWeight: "700", color: colors.text, lineHeight: 19, marginTop: 4 }}>
+              <Text style={{ fontSize: 14, fontFamily: "DMSans_700Bold", color: colors.text, lineHeight: 19, marginTop: 4 }}>
                 {primaryObservationIntro(primaryObservation, lang)}
               </Text>
               {!!primaryAnchor && (
                 <TouchableOpacity onPress={() => scrollToAnchor(primaryAnchor)} style={{ flexDirection: "row", alignItems: "center", gap: 4, marginTop: 8 }}>
-                  <Text style={{ fontSize: 12, fontWeight: "700", color: GOLD }}>{t("etf.detail.understand.seeData")}</Text>
+                  <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: GOLD }}>{t("etf.detail.understand.seeData")}</Text>
                   <Ionicons name="arrow-forward" size={12} color={GOLD} />
                 </TouchableOpacity>
               )}
@@ -273,9 +273,9 @@ export default function EtfDetailScreen() {
               <View style={st.card}>
                 <Text style={st.subhead}>{t("etf.detail.costs.expenseRatio")}</Text>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginTop: 2 }}>
-                  <Text style={{ fontSize: 16, fontWeight: "900", color: colors.text }}>{formatWeightPct(data.costs.expense_ratio_pct, na)}</Text>
+                  <Text style={{ fontSize: 16, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>{formatExpenseRatioPct(data.costs.expense_ratio_pct, na)}</Text>
                   {!!data.costs.cost_tier && (
-                    <Text style={{ fontSize: 11, fontWeight: "700", color: costTierColor(data.costs.cost_tier) }}>
+                    <Text style={{ fontSize: 11, fontFamily: "DMSans_700Bold", color: costTierColor(data.costs.cost_tier) }}>
                       {t(`etf.detail.costs.tier.${data.costs.cost_tier}`)}
                     </Text>
                   )}
@@ -300,8 +300,8 @@ export default function EtfDetailScreen() {
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 6 }}>
                 {returnTiles.map((w) => (
                   <View key={w.key} style={{ flexBasis: "47%" }}>
-                    <Text style={{ fontSize: 10.5, color: colors.textMuted, fontWeight: "700" }} numberOfLines={1}>{w.label}</Text>
-                    <Text style={{ fontSize: 15, fontWeight: "900", color: (w.pct ?? 0) >= 0 ? "#4CAF50" : "#E05252" }}>
+                    <Text style={{ fontSize: 10.5, color: colors.textMuted, fontFamily: "DMSans_700Bold" }} numberOfLines={1}>{w.label}</Text>
+                    <Text style={{ fontSize: 15, fontFamily: "DMSans_800ExtraBold", color: (w.pct ?? 0) >= 0 ? "#4CAF50" : "#E05252" }}>
                       {formatWeightPct(w.pct, na)}
                     </Text>
                     <Text style={{ fontSize: 9, color: colors.textMuted, marginTop: 2 }}>{w.start && w.end ? `${w.start} – ${w.end} · ${data.identification.quote_currency || na}` : na}</Text>
@@ -314,7 +314,7 @@ export default function EtfDetailScreen() {
                   <Text style={st.subhead}>{t("etf.detail.risk.title")}</Text>
                   <Text style={st.mutedText}>{t("etf.detail.risk.volatility")}: {formatWeightPct(data.price.risk.annualized_volatility_pct, na)}</Text>
                   <Text style={st.mutedText}>{t("etf.detail.risk.drawdown")}: {formatWeightPct(data.price.risk.maximum_drawdown_pct, na)}</Text>
-                  <Text style={st.disclaimerText}>{t("etf.detail.risk.method", { start: data.price.risk.period_start, end: data.price.risk.period_end, observations: data.price.risk.observations, currency: data.price.risk.currency || na, updated: data.price.risk.updated_at ? new Date(data.price.risk.updated_at * 1000).toLocaleDateString() : na })}</Text>
+                  <Text style={st.disclaimerText}>{t("etf.detail.risk.method", { start: data.price.risk.period_start, end: data.price.risk.period_end, observations: data.price.risk.observations, currency: data.price.risk.currency || na, updated: formatUnixTimestamp(data.price.risk.updated_at, i18n.language === "en" ? "en" : "es") ?? na })}</Text>
                 </View>
               )}
               {data.dividends.recent.length > 0 && (
@@ -355,7 +355,7 @@ export default function EtfDetailScreen() {
             )}
             {!!data.horizon_note_extended && (
               <TouchableOpacity onPress={() => setHorizonExpanded((v) => !v)} style={{ marginTop: 6 }}>
-                <Text style={{ fontSize: 12, fontWeight: "700", color: GOLD }}>
+                <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: GOLD }}>
                   {horizonExpanded ? t("etf.detail.horizon.seeLess") : t("etf.detail.horizon.seeMore")}
                 </Text>
               </TouchableOpacity>
@@ -384,7 +384,7 @@ export default function EtfDetailScreen() {
 function Section({ title, colors, children }: { title: string; colors: Colors; children: React.ReactNode }) {
   return (
     <View style={{ marginTop: 18, gap: 8 }}>
-      <Text style={{ fontSize: 14, fontWeight: "800", color: colors.text }}>{title}</Text>
+      <Text style={{ fontSize: 14, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>{title}</Text>
       {children}
     </View>
   );
@@ -393,8 +393,8 @@ function Section({ title, colors, children }: { title: string; colors: Colors; c
 function MetricTile({ label, value, colors }: { label: string; value: string; colors: Colors }) {
   return (
     <View style={{ flexBasis: "47%", borderRadius: 12, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card, padding: 10 }}>
-      <Text style={{ fontSize: 10, color: colors.textMuted, textTransform: "uppercase", fontWeight: "800" }} numberOfLines={1}>{label}</Text>
-      <Text style={{ fontSize: 13, color: colors.text, fontWeight: "800", marginTop: 3 }} numberOfLines={1}>{value}</Text>
+      <Text style={{ fontSize: 10, color: colors.textMuted, textTransform: "uppercase", fontFamily: "DMSans_800ExtraBold" }} numberOfLines={1}>{label}</Text>
+      <Text style={{ fontSize: 13, color: colors.text, fontFamily: "DMSans_800ExtraBold", marginTop: 3 }} numberOfLines={1}>{value}</Text>
     </View>
   );
 }
@@ -403,11 +403,11 @@ const styles = (c: Colors) => StyleSheet.create({
   container: { flex: 1, backgroundColor: c.bg },
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 12, paddingVertical: 8 },
   backBtn: { width: 30, height: 30, alignItems: "center", justifyContent: "center" },
-  headerTitle: { fontSize: 15, fontWeight: "800", color: c.text },
+  headerTitle: { fontSize: 15, fontFamily: "DMSans_800ExtraBold", color: c.text },
   content: { padding: 14, paddingBottom: 40 },
   metaText: { fontSize: 11, color: c.textMuted },
   card: { borderRadius: 14, borderWidth: 1, borderColor: c.border, backgroundColor: c.card, padding: 12, gap: 4 },
-  subhead: { fontSize: 11.5, fontWeight: "800", color: c.textSub, textTransform: "uppercase" },
+  subhead: { fontSize: 11.5, fontFamily: "DMSans_800ExtraBold", color: c.textSub, textTransform: "uppercase" },
   mutedText: { fontSize: 12, color: c.textSub, lineHeight: 17 },
   disclaimerText: { fontSize: 10.5, color: c.textMuted, fontStyle: "italic" },
   footerText: { fontSize: 10, color: c.textDim, marginTop: 4 },

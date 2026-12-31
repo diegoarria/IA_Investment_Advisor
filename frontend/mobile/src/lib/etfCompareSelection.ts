@@ -1,10 +1,10 @@
 // Fase 9C §5: lógica pura de selección para el Comparador de ETFs —
 // mismos límites que el backend (backend/app/services/etf/comparison.py:
-// MIN_COMPARE=2, MAX_COMPARE=3). Nunca permite duplicados ni exceder el
+// MIN_COMPARE=2, MAX_COMPARE=5). Nunca permite duplicados ni exceder el
 // máximo; el componente solo le pasa el estado actual y el ticker que
-// el usuario intentó agregar.
+// el usuario intentó agregar. Nuvos Plus (2026-12-30): subido de 3 a 5.
 export const MIN_COMPARE = 2;
-export const MAX_COMPARE = 3;
+export const MAX_COMPARE = 5;
 
 export type AddToCompareResult = {
   selected: string[];

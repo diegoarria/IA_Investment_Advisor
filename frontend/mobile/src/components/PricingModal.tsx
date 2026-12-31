@@ -109,7 +109,7 @@ export default function PricingModal({ visible, onClose }: Props) {
               ambiguity. */}
           <ScrollView style={{ flexShrink: 1 }} contentContainerStyle={{ padding: 20, paddingBottom: 40 }} showsVerticalScrollIndicator={false}>
 
-            <Text style={{ fontSize: 20, fontWeight: "900", textAlign: "center", marginBottom: 4, color: colors.text }}>
+            <Text style={{ fontSize: 20, fontFamily: "DMSans_800ExtraBold", textAlign: "center", marginBottom: 4, color: colors.text }}>
               {t("pricingModal.title")}
             </Text>
             <Text style={{ fontSize: 12, textAlign: "center", marginBottom: 20, color: colors.textMuted }}>
@@ -130,7 +130,7 @@ export default function PricingModal({ visible, onClose }: Props) {
                   }}
                   activeOpacity={0.8}
                 >
-                  <Text style={{ fontSize: 11, fontWeight: "800", color: plan === p ? "#000" : colors.textMuted }}>
+                  <Text style={{ fontSize: 11, fontFamily: "DMSans_800ExtraBold", color: plan === p ? "#000" : colors.textMuted }}>
                     {p === "monthly" ? t("pricingModal.monthly") : t("pricingModal.yearlyDiscount")}
                   </Text>
                 </TouchableOpacity>
@@ -142,14 +142,14 @@ export default function PricingModal({ visible, onClose }: Props) {
 
               {/* Free card */}
               <View style={{ borderRadius: 20, borderWidth: 1, padding: 16, backgroundColor: colors.card, borderColor: colors.border }}>
-                <Text style={{ fontSize: 16, fontWeight: "900", marginBottom: 2, color: colors.text }}>{t("pricingModal.free")}</Text>
+                <Text style={{ fontSize: 16, fontFamily: "DMSans_800ExtraBold", marginBottom: 2, color: colors.text }}>{t("pricingModal.free")}</Text>
                 <View style={{ flexDirection: "row", alignItems: "baseline", gap: 4, marginBottom: 4 }}>
-                  <Text style={{ fontSize: 28, fontWeight: "900", color: colors.text }}>$0</Text>
+                  <Text style={{ fontSize: 28, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>$0</Text>
                   <Text style={{ fontSize: 12, color: colors.textMuted }}>{t("pricingModal.perMonth")}</Text>
                 </View>
                 {!isPremium && (
                 <View style={{ borderRadius: 12, paddingVertical: 8, alignItems: "center", marginBottom: 14, backgroundColor: colors.bg, borderWidth: 1, borderColor: colors.border }}>
-                  <Text style={{ fontSize: 12, fontWeight: "700", color: colors.textMuted }}>{t("pricingModal.currentPlan")}</Text>
+                  <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: colors.textMuted }}>{t("pricingModal.currentPlan")}</Text>
                 </View>
                 )}
                 {FREE_FEATURES.map((f, i) => (
@@ -162,10 +162,10 @@ export default function PricingModal({ visible, onClose }: Props) {
 
               {/* Premium card */}
               <View style={{ borderRadius: 20, borderWidth: 1.5, padding: 16, borderColor: "rgba(0,212,126,0.4)", backgroundColor: "#0a1a10", overflow: "hidden" }}>
-                <Text style={{ fontSize: 16, fontWeight: "900", color: "#fff", marginBottom: 2 }}>{t("pricingModal.premium")}</Text>
+                <Text style={{ fontSize: 16, fontFamily: "DMSans_800ExtraBold", color: "#fff", marginBottom: 2 }}>{t("pricingModal.premium")}</Text>
 
                 <View style={{ flexDirection: "row", alignItems: "baseline", gap: 6, marginBottom: 2 }}>
-                  <Text style={{ fontSize: 28, fontWeight: "900", color: "#fff" }}>{regularPrice}</Text>
+                  <Text style={{ fontSize: 28, fontFamily: "DMSans_800ExtraBold", color: "#fff" }}>{regularPrice}</Text>
                   <Text style={{ fontSize: 12, color: "rgba(255,255,255,0.5)" }}>{priceUnit}</Text>
                 </View>
                 {plan === "yearly" ? (
@@ -183,7 +183,7 @@ export default function PricingModal({ visible, onClose }: Props) {
 
                 {isPremium ? (
                   <View style={{ borderRadius: 14, paddingVertical: 12, alignItems: "center", marginBottom: 14, backgroundColor: "rgba(0,212,126,0.12)", borderWidth: 1, borderColor: "rgba(0,212,126,0.35)" }}>
-                    <Text style={{ fontSize: 14, fontWeight: "900", color: "#00d47e" }}>{t("pricingModal.currentPlan")}</Text>
+                    <Text style={{ fontSize: 14, fontFamily: "DMSans_800ExtraBold", color: "#00d47e" }}>{t("pricingModal.currentPlan")}</Text>
                   </View>
                 ) : (
                   <TouchableOpacity
@@ -193,7 +193,7 @@ export default function PricingModal({ visible, onClose }: Props) {
                     style={{ borderRadius: 14, paddingVertical: 12, paddingHorizontal: 10, alignItems: "center", marginBottom: 14, backgroundColor: "#00d47e", flexDirection: "row", justifyContent: "center", gap: 8, opacity: subscribing ? 0.7 : 1 }}
                   >
                     {subscribing === plan && <ActivityIndicator size="small" color="#06120D" />}
-                    <Text style={{ fontSize: 14, fontWeight: "900", color: "#06120D" }}>
+                    <Text style={{ fontSize: 14, fontFamily: "DMSans_800ExtraBold", color: "#06120D" }}>
                       {subscribing === plan ? t("pricingModal.opening") : t("pricingModal.subscribeNow")}
                     </Text>
                   </TouchableOpacity>
@@ -211,14 +211,14 @@ export default function PricingModal({ visible, onClose }: Props) {
               <View style={{ borderRadius: 20, borderWidth: 1.5, padding: 16, borderColor: "rgba(99,102,241,0.4)", backgroundColor: "#0d1020", overflow: "hidden" }}>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 2 }}>
                   <Text style={{ fontSize: 18 }}>👫</Text>
-                  <Text style={{ fontSize: 16, fontWeight: "900", color: "#fff" }}>{t("pricingModal.duoPlan")}</Text>
+                  <Text style={{ fontSize: 16, fontFamily: "DMSans_800ExtraBold", color: "#fff" }}>{t("pricingModal.duoPlan")}</Text>
                   <View style={{ backgroundColor: "rgba(99,102,241,0.2)", borderRadius: 8, paddingHorizontal: 8, paddingVertical: 2 }}>
-                    <Text style={{ fontSize: 9, fontWeight: "900", color: "#818cf8" }}>{t("pricingModal.new")}</Text>
+                    <Text style={{ fontSize: 9, fontFamily: "DMSans_800ExtraBold", color: "#818cf8" }}>{t("pricingModal.new")}</Text>
                   </View>
                 </View>
 
                 <View style={{ flexDirection: "row", alignItems: "baseline", gap: 4, marginBottom: 2 }}>
-                  <Text style={{ fontSize: 28, fontWeight: "900", color: "#fff" }}>{duoPrice}</Text>
+                  <Text style={{ fontSize: 28, fontFamily: "DMSans_800ExtraBold", color: "#fff" }}>{duoPrice}</Text>
                   <Text style={{ fontSize: 12, color: "rgba(255,255,255,0.5)" }}>{t("pricingModal.usdPeriod", { period: priceUnit })}</Text>
                 </View>
                 {plan === "yearly" ? (
@@ -241,7 +241,7 @@ export default function PricingModal({ visible, onClose }: Props) {
                   style={{ borderRadius: 14, paddingVertical: 12, paddingHorizontal: 10, alignItems: "center", marginBottom: 14, backgroundColor: "#818cf8", flexDirection: "row", justifyContent: "center", gap: 8, opacity: subscribingDuo ? 0.7 : 1 }}
                 >
                   {subscribingDuo === plan && <ActivityIndicator size="small" color="#0B0E22" />}
-                  <Text style={{ fontSize: 14, fontWeight: "900", color: "#0B0E22" }}>
+                  <Text style={{ fontSize: 14, fontFamily: "DMSans_800ExtraBold", color: "#0B0E22" }}>
                     {subscribingDuo === plan ? t("pricingModal.opening") : t("pricingModal.subscribeNow")}
                   </Text>
                 </TouchableOpacity>
@@ -257,7 +257,7 @@ export default function PricingModal({ visible, onClose }: Props) {
 
             {isRevenueCatSupported() && (
               <TouchableOpacity onPress={handleRestore} disabled={restoring} style={{ marginTop: 14, alignItems: "center", paddingVertical: 8 }}>
-                <Text style={{ fontSize: 12, fontWeight: "700", color: colors.textSub, textDecorationLine: "underline" }}>
+                <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: colors.textSub, textDecorationLine: "underline" }}>
                   {restoring ? t("pricingModal.restoring") : t("pricingModal.restorePurchases")}
                 </Text>
               </TouchableOpacity>

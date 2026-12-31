@@ -347,11 +347,11 @@ const s = StyleSheet.create({
   },
   headerLeft:  { flex: 1, minWidth: 0 },
   headerRight: { alignItems: "flex-end" },
-  ticker: { fontSize: 16, fontWeight: "800" },
+  ticker: { fontSize: 16, fontFamily: "DMSans_800ExtraBold" },
   name:   { fontSize: 11, marginTop: 2 },
-  price:  { fontSize: 22, fontWeight: "700", letterSpacing: -0.5 },
+  price:  { fontSize: 22, fontFamily: "DMSans_700Bold", letterSpacing: -0.5 },
   changeRow: { flexDirection: "row", alignItems: "center", marginTop: 2 },
-  changeText: { fontSize: 13, fontWeight: "600" },
+  changeText: { fontSize: 13, fontFamily: "DMSans_600SemiBold" },
   dateLabel:  { fontSize: 11, marginTop: 2 },
   chartWrap: {
     paddingHorizontal: H_PAD,
@@ -372,7 +372,7 @@ const s = StyleSheet.create({
     shadowRadius: 5,
     elevation: 7,
   },
-  tooltipPrice: { color: "#ffffff", fontSize: 13, fontWeight: "700" },
+  tooltipPrice: { color: "#ffffff", fontSize: 13, fontFamily: "DMSans_700Bold" },
   tooltipDate:  { color: "#9ca3af", fontSize: 11, marginTop: 1 },
   periodRow: {
     flexDirection: "row",
@@ -383,5 +383,5 @@ const s = StyleSheet.create({
     borderTopWidth: StyleSheet.hairlineWidth,
   },
   periodBtn:  { flex: 1, alignItems: "center", paddingVertical: 6, borderRadius: 8 },
-  periodText: { fontSize: 11, fontWeight: "700", letterSpacing: 0.2 },
+  periodText: { fontSize: 11, fontFamily: "DMSans_700Bold", letterSpacing: 0.2 },
 });

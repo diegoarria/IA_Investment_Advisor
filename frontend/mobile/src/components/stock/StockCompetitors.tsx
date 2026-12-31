@@ -109,9 +109,9 @@ const s = StyleSheet.create({
     gap: 12,
   },
   info: { flex: 1, minWidth: 0 },
-  tickerText: { fontSize: 14, fontWeight: "800" },
+  tickerText: { fontSize: 14, fontFamily: "DMSans_800ExtraBold" },
   nameText:   { fontSize: 12, marginTop: 1 },
   priceBlock: { alignItems: "flex-end" },
-  price:  { fontSize: 14, fontWeight: "700" },
-  change: { fontSize: 12, fontWeight: "600", marginTop: 2 },
+  price:  { fontSize: 14, fontFamily: "DMSans_700Bold" },
+  change: { fontSize: 12, fontFamily: "DMSans_600SemiBold", marginTop: 2 },
 });

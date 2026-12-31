@@ -283,7 +283,7 @@ function ConnectionLinkRow({ link, colors, t }: { link: AnyLink; colors: ReturnT
 function LinkOutRow({ label, onPress, colors }: { label: string; onPress: () => void; colors: ReturnType<typeof useTheme>["colors"] }) {
   return (
     <TouchableOpacity onPress={onPress} style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingTop: 2 }}>
-      <Text style={{ fontSize: 11.5, fontWeight: "700", color: colors.accentLight }}>{label}</Text>
+      <Text style={{ fontSize: 11.5, fontFamily: "DMSans_700Bold", color: colors.accentLight }}>{label}</Text>
       <Ionicons name="open-outline" size={13} color={colors.accentLight} />
     </TouchableOpacity>
   );
@@ -302,21 +302,21 @@ const st = StyleSheet.create({
   container: { flex: 1 },
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 16, paddingVertical: 10 },
   backBtn: { width: 30, height: 30, alignItems: "flex-start", justifyContent: "center" },
-  headerTitle: { fontSize: 16, fontWeight: "900", flex: 1, textAlign: "center" },
+  headerTitle: { fontSize: 16, fontFamily: "DMSans_800ExtraBold", flex: 1, textAlign: "center" },
   content: { paddingHorizontal: 20, paddingTop: 4 },
   subtitleRow: { flexDirection: "row", alignItems: "flex-start", gap: 8, marginBottom: 16 },
   subtitle: { fontSize: 12.5, lineHeight: 17, flex: 1 },
   stateBox: { alignItems: "center", paddingTop: 30, gap: 10 },
-  emptyTitleText: { fontSize: 14, fontWeight: "800", textAlign: "center" },
+  emptyTitleText: { fontSize: 14, fontFamily: "DMSans_800ExtraBold", textAlign: "center" },
   emptyText: { fontSize: 12.5, lineHeight: 18, textAlign: "center" },
   retryBtn: { borderRadius: 10, paddingHorizontal: 18, paddingVertical: 10 },
-  retryBtnText: { color: "#fff", fontWeight: "800", fontSize: 13 },
+  retryBtnText: { color: "#fff", fontFamily: "DMSans_800ExtraBold", fontSize: 13 },
   card: { borderRadius: 14, borderWidth: 1, padding: 14, marginBottom: 12 },
-  cardTitle: { fontSize: 13.5, fontWeight: "800" },
+  cardTitle: { fontSize: 13.5, fontFamily: "DMSans_800ExtraBold" },
   pillRow: { flexDirection: "row", alignItems: "center", gap: 6, flexWrap: "wrap" },
   pill: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 7, paddingVertical: 2, alignSelf: "flex-start" },
-  pillText: { fontSize: 9.5, fontWeight: "800" },
-  entityTitle: { fontSize: 14, fontWeight: "700" },
+  pillText: { fontSize: 9.5, fontFamily: "DMSans_800ExtraBold" },
+  entityTitle: { fontSize: 14, fontFamily: "DMSans_700Bold" },
   bodyText: { fontSize: 13, lineHeight: 19 },
   metaText: { fontSize: 10.5 },
   linkRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 9 },

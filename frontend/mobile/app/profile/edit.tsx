@@ -273,7 +273,7 @@ export default function EditProfileScreen() {
                         </View>
                       )}
                     </View>
-                    <Text style={{ fontSize: 11, fontWeight: "700",
+                    <Text style={{ fontSize: 11, fontFamily: "DMSans_700Bold",
                                    color: active ? colors.accentLight : colors.textSub, lineHeight: 15 }}>
                       {g.label}
                     </Text>
@@ -299,7 +299,7 @@ export default function EditProfileScreen() {
                   <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
                     <Text style={{ fontSize: 22 }}>{lvl.emoji}</Text>
                     <View style={{ flex: 1 }}>
-                      <Text style={{ fontSize: 14, fontWeight: "800", color: active ? lvl.color : colors.text }}>
+                      <Text style={{ fontSize: 14, fontFamily: "DMSans_800ExtraBold", color: active ? lvl.color : colors.text }}>
                         {lvl.label}
                       </Text>
                       <Text style={{ fontSize: 11, color: colors.textSub, marginTop: 2, lineHeight: 15 }}>
@@ -394,12 +394,12 @@ function makeStyles(c: Colors) {
     cardHeader: {
       flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 14,
     },
-    cardTitle: { fontSize: 15, fontWeight: "700", color: c.text },
+    cardTitle: { fontSize: 15, fontFamily: "DMSans_700Bold", color: c.text },
     cardIconChip: {
       width: 30, height: 30, borderRadius: 15, alignItems: "center", justifyContent: "center",
     },
     row2:         { flexDirection: "row", gap: 10 },
-    label:        { color: c.textSub, fontSize: 12.5, fontWeight: "600", marginBottom: 6 },
+    label:        { color: c.textSub, fontSize: 12.5, fontFamily: "DMSans_600SemiBold", marginBottom: 6 },
     prefixWrap:   { flexDirection: "row", alignItems: "center", backgroundColor: c.bgRaised,
                     borderWidth: 1, borderColor: c.border, borderRadius: 12 },
     prefix:       { paddingLeft: 14, fontSize: 15, color: c.textMuted },
@@ -413,8 +413,8 @@ function makeStyles(c: Colors) {
       borderWidth: 1.5, borderRadius: 14, padding: 13, marginBottom: 8,
     },
     quizBlock:    { marginBottom: 22 },
-    quizNum:      { fontSize: 11, fontWeight: "700", letterSpacing: 0.8, marginBottom: 6 },
-    questionText: { fontSize: 14, fontWeight: "600", lineHeight: 20, marginBottom: 10 },
+    quizNum:      { fontSize: 11, fontFamily: "DMSans_700Bold", letterSpacing: 0.8, marginBottom: 6 },
+    questionText: { fontSize: 14, fontFamily: "DMSans_600SemiBold", lineHeight: 20, marginBottom: 10 },
     option: {
       flexDirection: "row", alignItems: "center", gap: 12,
       backgroundColor: c.bgRaised, borderWidth: 1.5, borderColor: c.border,
@@ -422,10 +422,10 @@ function makeStyles(c: Colors) {
     },
     letterBadge:   { width: 28, height: 28, borderRadius: 14,
                      backgroundColor: c.border, alignItems: "center", justifyContent: "center" },
-    letterText:    { fontSize: 12.5, fontWeight: "700", color: c.textMuted },
+    letterText:    { fontSize: 12.5, fontFamily: "DMSans_700Bold", color: c.textMuted },
     optionLabel:   { flex: 1, fontSize: 13, lineHeight: 18 },
     profileRow:    { flexDirection: "row", alignItems: "center" },
-    profileType:   { fontSize: 15, fontWeight: "700", marginBottom: 4 },
+    profileType:   { fontSize: 15, fontFamily: "DMSans_700Bold", marginBottom: 4 },
     profileDesc:   { fontSize: 12, lineHeight: 17 },
     barTrack:      { height: 7, borderRadius: 4, overflow: "hidden", flexDirection: "row", marginBottom: 5 },
     barFill:       { height: "100%", borderRadius: 4 },
@@ -438,6 +438,6 @@ function makeStyles(c: Colors) {
     saveBtn:       { backgroundColor: c.accent, borderRadius: 14, paddingVertical: 16,
                      alignItems: "center" },
     saveBtnDisabled: { opacity: 0.4 },
-    saveBtnText:   { color: "white", fontWeight: "700", fontSize: 15.5 },
+    saveBtnText:   { color: "white", fontFamily: "DMSans_700Bold", fontSize: 15.5 },
   });
 }

@@ -14,18 +14,18 @@ import { etfApi, portfolioExposureApi } from "../../src/lib/api";
 import { usePortfolioStore } from "../../src/lib/portfolioStore";
 import { createRequestGuard } from "../../src/lib/requestGuard";
 import { addToCompareSelection, removeFromCompareSelection, canCompare, MAX_COMPARE } from "../../src/lib/etfCompareSelection";
-import { formatWeightPct, costTierColor } from "../../src/lib/etfFormat";
+import { formatWeightPct, formatExpenseRatioPct, costTierColor, formatUsdCompact } from "../../src/lib/etfFormat";
 import StockAvatar from "../../src/components/StockAvatar";
 
 const GOLD = "#00e887";
 const DEBOUNCE_MS = 350;
-const TICKER_COLORS = [GOLD, "#60a5fa", "#f0b429"];
+const TICKER_COLORS = [GOLD, "#60a5fa", "#f0b429", "#8fd7c4", "#f87171"]; // 5 colores — paridad con MAX_COMPARE=5
 
 type Insight = { category: string; text: string; supporting_data: Record<string, unknown> };
 type EtfSummary = {
   ticker: string;
   identification: { name?: string | null; etf_company?: string | null; exchange?: string | null; domicile?: string | null; quote_currency?: string | null };
-  costs: { expense_ratio_pct: number | null; cost_tier: string | null; nav_currency?: string | null };
+  costs: { expense_ratio_pct: number | null; cost_tier: string | null; nav_currency?: string | null; aum_usd?: number | null };
   exposure: { holdings_count: number | null };
   diversification: { by_sector: { top1_name: string | null }; by_country: { top1_name: string | null } };
   performance: {
@@ -127,6 +127,14 @@ export default function EtfCompareScreen() {
 
   const colorFor = (ticker: string) => TICKER_COLORS[selected.indexOf(ticker)] ?? colors.textMuted;
 
+  // Paridad Web (page.tsx's comparableFeeDifference): solo se calcula si
+  // el backend reportó la comisión de TODOS los ETFs comparados — nunca
+  // una diferencia parcial a partir de los que sí tienen dato.
+  const feeValues = result?.etfs.map((etf) => etf.costs.expense_ratio_pct) ?? [];
+  const comparableFeeDifference = feeValues.length >= 2 && feeValues.every((v) => v != null)
+    ? Math.max(...(feeValues as number[])) - Math.min(...(feeValues as number[]))
+    : null;
+
   const runPortfolioSimulations = async () => {
     const amount = Number(simAmount);
     if (!result || !Number.isFinite(amount) || amount <= 0) return;
@@ -160,7 +168,7 @@ export default function EtfCompareScreen() {
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: 6 }}>
           {selected.map((tk) => (
             <View key={tk} style={[st.chip, { borderColor: colorFor(tk) }]}>
-              <Text style={{ fontSize: 12, fontWeight: "800", color: colorFor(tk) }}>{tk}</Text>
+              <Text style={{ fontSize: 12, fontFamily: "DMSans_800ExtraBold", color: colorFor(tk) }}>{tk}</Text>
               <TouchableOpacity onPress={() => removeTicker(tk)} accessibilityLabel={t("etf.compare.remove", { ticker: tk })}>
                 <Ionicons name="close-circle" size={15} color={colors.textMuted} />
               </TouchableOpacity>
@@ -191,7 +199,7 @@ export default function EtfCompareScreen() {
             {searchResults.map((r) => (
               <TouchableOpacity key={r.symbol} onPress={() => addTicker(r.symbol)} style={[st.resultRow, { borderColor: colors.border }]} activeOpacity={0.8}>
                 <StockAvatar ticker={r.symbol} size={22} />
-                <Text style={{ fontSize: 12.5, fontWeight: "700", color: colors.text }}>{r.symbol}</Text>
+                <Text style={{ fontSize: 12.5, fontFamily: "DMSans_700Bold", color: colors.text }}>{r.symbol}</Text>
                 {!!r.name && <Text style={{ fontSize: 11, color: colors.textMuted, flex: 1 }} numberOfLines={1}>{r.name}</Text>}
               </TouchableOpacity>
             ))}
@@ -207,7 +215,7 @@ export default function EtfCompareScreen() {
           activeOpacity={0.85}
         >
           {loading ? <ActivityIndicator size="small" color="#04211a" /> : (
-            <Text style={{ fontSize: 13, fontWeight: "800", color: canCompare(selected) ? "#04211a" : colors.textMuted }}>
+            <Text style={{ fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: canCompare(selected) ? "#04211a" : colors.textMuted }}>
               {t("etf.compare.compareButton")}
             </Text>
           )}
@@ -217,7 +225,7 @@ export default function EtfCompareScreen() {
 
         {!loading && result && !result.comparison_ready && (
           <View style={[st.card, { marginTop: 14 }]}>
-            <Text style={{ fontSize: 13, fontWeight: "800", color: colors.text }}>{t("etf.compare.notReadyTitle")}</Text>
+            <Text style={{ fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>{t("etf.compare.notReadyTitle")}</Text>
             <Text style={st.mutedText}>{t("etf.compare.notReadyBody")}</Text>
           </View>
         )}
@@ -235,7 +243,7 @@ export default function EtfCompareScreen() {
         {!loading && result && result.comparison_ready && (
           <View style={{ gap: 16, marginTop: 14 }}>
             {!!result.comparison_summary && (
-              <Text style={{ fontSize: 13, color: colors.text, fontWeight: "700", lineHeight: 19 }}>{result.comparison_summary}</Text>
+              <Text style={{ fontSize: 13, color: colors.text, fontFamily: "DMSans_700Bold", lineHeight: 19 }}>{result.comparison_summary}</Text>
             )}
 
             {/* Resumen por ETF */}
@@ -244,14 +252,15 @@ export default function EtfCompareScreen() {
                 <View key={etf.ticker} style={[st.card, { borderColor: colorFor(etf.ticker) }]}>
                   <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
                     <StockAvatar ticker={etf.ticker} size={28} />
-                    <Text style={{ fontSize: 13, fontWeight: "800", color: colors.text }}>{etf.ticker}</Text>
+                    <Text style={{ fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>{etf.ticker}</Text>
                     {!!etf.identification.name && <Text style={{ fontSize: 11, color: colors.textMuted, flex: 1 }} numberOfLines={1}>{etf.identification.name}</Text>}
                   </View>
                   <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: 6 }}>
-                    <Text style={st.metaText}>{t("etf.detail.metrics.expenseRatio")}: {formatWeightPct(etf.costs.expense_ratio_pct, na)}</Text>
+                    <Text style={st.metaText}>{t("etf.detail.metrics.expenseRatio")}: {formatExpenseRatioPct(etf.costs.expense_ratio_pct, na)}</Text>
                     <Text style={st.metaText}>{t("etf.compare.annualCostExample", { amount: "10,000" })}: {etf.costs.expense_ratio_pct == null ? na : `${portfolioCurrency} ${(10000 * etf.costs.expense_ratio_pct / 100).toFixed(2)}`}</Text>
                     <Text style={st.metaText}>{t("etf.detail.metrics.holdingsCount")}: {etf.exposure.holdings_count ?? na}</Text>
                     <Text style={st.metaText}>{t("etf.detail.metrics.dominantSector")}: {etf.diversification.by_sector.top1_name ?? na}</Text>
+                    <Text style={st.metaText}>{t("etf.detail.metrics.dominantCountry")}: {etf.diversification.by_country.top1_name ?? na}</Text>
                   </View>
                   <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: 6 }}>
                     {!!etf.identification.exchange && <Text style={st.metaText}>{t("etf.detail.summary.exchange")}: {etf.identification.exchange}</Text>}
@@ -259,7 +268,7 @@ export default function EtfCompareScreen() {
                     {!!etf.costs.nav_currency && <Text style={st.metaText}>{t("etf.detail.summary.navCurrency")}: {etf.costs.nav_currency}</Text>}
                   </View>
                   <TouchableOpacity onPress={() => router.push(`/etf/${encodeURIComponent(etf.ticker)}` as any)}>
-                    <Text style={{ fontSize: 11, color: GOLD, fontWeight: "700", marginTop: 6 }}>{t("etf.compare.viewFicha")}</Text>
+                    <Text style={{ fontSize: 11, color: GOLD, fontFamily: "DMSans_700Bold", marginTop: 6 }}>{t("etf.compare.viewFicha")}</Text>
                   </TouchableOpacity>
                 </View>
               ))}
@@ -306,7 +315,7 @@ export default function EtfCompareScreen() {
                 const comparison = result.performance_comparisons[key];
                 return <View key={key} style={[st.card, { gap: 4 }]}>
                   <Text style={st.subhead}>{label} · {comparison?.comparable && comparison.spread_pct_points != null ? t("etf.compare.performance.range", { spread: comparison.spread_pct_points.toFixed(2), currency: comparison.currency, start: comparison.start_date, end: comparison.end_date }) : t(`etf.compare.performance.reason.${comparison?.reason || "insufficient_history"}`)}</Text>
-                  {result.etfs.map((etf, i) => <Text key={etf.ticker} style={{ fontSize: 12, color: colorFor(etf.ticker), fontWeight: "700" }}>{etf.ticker}: {formatWeightPct(values[i], na)} · {etf.performance.currency || na} · {etf.performance[startKey] || na} – {etf.performance[endKey] || na}</Text>)}
+                  {result.etfs.map((etf, i) => <Text key={etf.ticker} style={{ fontSize: 12, color: colorFor(etf.ticker), fontFamily: "DMSans_700Bold" }}>{etf.ticker}: {formatWeightPct(values[i], na)} · {etf.performance.currency || na} · {etf.performance[startKey] || na} – {etf.performance[endKey] || na}</Text>)}
                 </View>;
               })}
             </Section>
@@ -314,7 +323,7 @@ export default function EtfCompareScreen() {
             <Section title={t("etf.compare.risk.title")} colors={colors}>
               <Text style={st.disclaimerText}>{t("etf.compare.risk.note")}</Text>
               {result.etfs.map((etf) => <View key={etf.ticker} style={st.card}>
-                <Text style={{ fontSize: 12, color: colorFor(etf.ticker), fontWeight: "800" }}>{etf.ticker}</Text>
+                <Text style={{ fontSize: 12, color: colorFor(etf.ticker), fontFamily: "DMSans_800ExtraBold" }}>{etf.ticker}</Text>
                 {etf.risk?.sufficient_history ? <>
                   <Text style={st.mutedText}>{t("etf.detail.risk.volatility")}: {formatWeightPct(etf.risk.annualized_volatility_pct, na)} · {etf.risk.currency || na}</Text>
                   <Text style={st.mutedText}>{t("etf.detail.risk.drawdown")}: {formatWeightPct(etf.risk.maximum_drawdown_pct, na)} · {etf.risk.currency || na}</Text>
@@ -323,17 +332,54 @@ export default function EtfCompareScreen() {
               </View>)}
             </Section>
 
+            {/* Costos y posiciones — AUM y comisión por ETF + diferencia
+                de comisión resumida (nunca repite el expenseRatio/
+                annualCostExample ya mostrados en la tarjeta resumen de
+                arriba, solo agrega AUM y el spread agregado). */}
+            <Section title={t("etf.compare.costsAndPositions.title")} colors={colors}>
+              {result.etfs.map((etf) => (
+                <View key={etf.ticker} style={st.card}>
+                  <Text style={{ fontSize: 12, color: colorFor(etf.ticker), fontFamily: "DMSans_800ExtraBold" }}>{etf.ticker}</Text>
+                  <View style={{ gap: 3, marginTop: 4 }}>
+                    <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
+                      <Text style={st.mutedText}>{t("etf.detail.costs.expenseRatio")}</Text>
+                      <Text style={{ fontSize: 12, color: colors.text, fontFamily: "DMSans_700Bold" }}>{formatExpenseRatioPct(etf.costs.expense_ratio_pct, na)}</Text>
+                    </View>
+                    <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
+                      <Text style={st.mutedText}>{t("etf.compare.annualCostExample", { amount: "10,000" })}</Text>
+                      <Text style={{ fontSize: 12, color: colors.text, fontFamily: "DMSans_700Bold" }}>
+                        {etf.costs.expense_ratio_pct == null ? na : `${portfolioCurrency} ${(10000 * etf.costs.expense_ratio_pct / 100).toFixed(2)}`}
+                      </Text>
+                    </View>
+                    <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
+                      <Text style={st.mutedText}>{t("etf.detail.costs.aum")}</Text>
+                      <Text style={{ fontSize: 12, color: colors.text, fontFamily: "DMSans_700Bold" }}>{formatUsdCompact(etf.costs.aum_usd, na)}</Text>
+                    </View>
+                    <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
+                      <Text style={st.mutedText}>{t("etf.detail.metrics.holdingsCount")}</Text>
+                      <Text style={{ fontSize: 12, color: colors.text, fontFamily: "DMSans_700Bold" }}>{etf.exposure.holdings_count ?? na}</Text>
+                    </View>
+                  </View>
+                </View>
+              ))}
+              <Text style={st.disclaimerText}>
+                {comparableFeeDifference == null
+                  ? t("etf.compare.costsAndPositions.incomplete")
+                  : t("etf.compare.costsAndPositions.spread", { percentagePoints: comparableFeeDifference.toFixed(2), amount: (10000 * comparableFeeDifference / 100).toFixed(2), currency: portfolioCurrency })}
+              </Text>
+            </Section>
+
             <Section title={t("etf.compare.portfolio.title")} colors={colors}>
               <Text style={st.disclaimerText}>{t("etf.compare.portfolio.description", { portfolio: portfolioId || "default", currency: portfolioCurrency })}</Text>
               <TextInput keyboardType="decimal-pad" value={simAmount} onChangeText={setSimAmount} placeholder={t("etf.compare.portfolio.amount")} placeholderTextColor={colors.textMuted} style={{ borderWidth: 1, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 8, color: colors.text, borderColor: colors.border, marginTop: 8 }} />
               <TouchableOpacity onPress={runPortfolioSimulations} disabled={simLoading || !Number.isFinite(Number(simAmount)) || Number(simAmount) <= 0} style={[st.compareBtn, { backgroundColor: GOLD, marginTop: 6 }]}>
-                {simLoading ? <ActivityIndicator size="small" color="#04211a" /> : <Text style={{ color: "#04211a", fontWeight: "800", textAlign: "center" }}>{t("etf.compare.portfolio.run")}</Text>}
+                {simLoading ? <ActivityIndicator size="small" color="#04211a" /> : <Text style={{ color: "#04211a", fontFamily: "DMSans_800ExtraBold", textAlign: "center" }}>{t("etf.compare.portfolio.run")}</Text>}
               </TouchableOpacity>
               {simFailed.length > 0 && <Text accessibilityRole="alert" style={[st.disclaimerText, { color: "#E05252" }]}>{t("etf.compare.portfolio.partialError", { tickers: simFailed.join(", ") })}</Text>}
               {result.etfs.map((etf) => {
                 const sim = simResults[etf.ticker];
                 return <View key={etf.ticker} style={st.card}>
-                  <Text style={{ fontSize: 12, color: colorFor(etf.ticker), fontWeight: "800" }}>{etf.ticker}</Text>
+                  <Text style={{ fontSize: 12, color: colorFor(etf.ticker), fontFamily: "DMSans_800ExtraBold" }}>{etf.ticker}</Text>
                   {sim ? <>
                     {[...(sim.sector_deltas ?? []).slice(0, 3).map((row: any) => ({ name: row.sector, before: row.pct_before, after: row.pct_after, delta: row.delta_pct_points, comparable: row.comparable, source: t("etf.compare.sectors.title") })), ...(sim.country_deltas ?? []).slice(0, 3).map((row: any) => ({ name: row.country, before: row.pct_before, after: row.pct_after, delta: row.delta_pct_points, comparable: row.comparable, source: row.methodology === "etf_underlying" ? t("etf.compare.portfolio.underlyingCountry") : t("etf.compare.portfolio.equityDomicile") }))].map((row: any, i: number) => <Text key={`${row.name}-${i}`} style={st.mutedText}>{row.name} ({row.source}) · {t("etf.compare.portfolio.beforeAfter", { before: row.before == null ? na : `${row.before.toFixed(1)}%`, after: row.after == null ? na : `${row.after.toFixed(1)}%` })} · {row.comparable && row.delta != null ? `${row.delta >= 0 ? "+" : ""}${row.delta.toFixed(1)} pp` : t("etf.compare.portfolio.deltaUnavailable")}</Text>)}
                     <Text style={st.disclaimerText}>{t("etf.compare.portfolio.coverage", {
@@ -355,7 +401,7 @@ export default function EtfCompareScreen() {
             <View>
               <TouchableOpacity onPress={() => setPerfOpen((v) => !v)} style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
                 <Ionicons name={perfOpen ? "chevron-down" : "chevron-forward"} size={14} color={colors.textMuted} />
-                <Text style={{ fontSize: 14, fontWeight: "800", color: colors.text }}>{t("etf.compare.performance.title")}</Text>
+                <Text style={{ fontSize: 14, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>{t("etf.compare.performance.title")}</Text>
               </TouchableOpacity>
               {perfOpen && (
                 <View style={{ gap: 6, marginTop: 8 }}>
@@ -380,10 +426,10 @@ export default function EtfCompareScreen() {
 function CompareRow({ row, tickers, colorFor, na, colors }: { row: WeightRow; tickers: string[]; colorFor: (t: string) => string; na: string; colors: Colors }) {
   return (
     <View style={{ marginBottom: 6 }}>
-      <Text style={{ fontSize: 12, fontWeight: "700", color: colors.text }} numberOfLines={1}>{row.name}</Text>
+      <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: colors.text }} numberOfLines={1}>{row.name}</Text>
       <View style={{ flexDirection: "row", gap: 10, marginTop: 2 }}>
         {tickers.map((tk) => (
-          <Text key={tk} style={{ fontSize: 11, color: colorFor(tk), fontWeight: "700" }}>
+          <Text key={tk} style={{ fontSize: 11, color: colorFor(tk), fontFamily: "DMSans_700Bold" }}>
             {tk}: {formatWeightPct(typeof row[tk] === "number" ? (row[tk] as number) : null, na)}
           </Text>
         ))}
@@ -395,7 +441,7 @@ function CompareRow({ row, tickers, colorFor, na, colors }: { row: WeightRow; ti
 function Section({ title, colors, children }: { title: string; colors: Colors; children: React.ReactNode }) {
   return (
     <View style={{ gap: 8 }}>
-      <Text style={{ fontSize: 14, fontWeight: "800", color: colors.text }}>{title}</Text>
+      <Text style={{ fontSize: 14, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>{title}</Text>
       {children}
     </View>
   );
@@ -405,10 +451,10 @@ const styles = (c: Colors) => StyleSheet.create({
   container: { flex: 1, backgroundColor: c.bg },
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 12, paddingVertical: 8 },
   backBtn: { width: 30, height: 30, alignItems: "center", justifyContent: "center" },
-  headerTitle: { fontSize: 15, fontWeight: "800", color: c.text },
+  headerTitle: { fontSize: 15, fontFamily: "DMSans_800ExtraBold", color: c.text },
   content: { padding: 14, paddingBottom: 40 },
   subtitle: { fontSize: 12.5, color: c.textSub, marginBottom: 10 },
-  subhead: { fontSize: 11.5, fontWeight: "800", color: c.textSub, textTransform: "uppercase" },
+  subhead: { fontSize: 11.5, fontFamily: "DMSans_800ExtraBold", color: c.textSub, textTransform: "uppercase" },
   chip: { flexDirection: "row", alignItems: "center", gap: 6, borderWidth: 1.5, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 5 },
   searchRow: { flexDirection: "row", alignItems: "center", gap: 8, borderWidth: 1, borderRadius: 12, paddingHorizontal: 10, marginTop: 10 },
   resultRow: { flexDirection: "row", alignItems: "center", gap: 8, borderWidth: 1, borderRadius: 10, padding: 8 },

@@ -282,7 +282,7 @@ export default function OnboardingQuickScreen() {
 
                 {connectedCount > 0 && (
                   <View style={S.importedBox}>
-                    <Text style={{ color: "#00d47e", fontSize: 13, fontWeight: "700" }}>
+                    <Text style={{ color: "#00d47e", fontSize: 13, fontFamily: "DMSans_700Bold" }}>
                       ✓ {t("onboardingQuick.importedCount", { count: connectedCount })}
                     </Text>
                   </View>
@@ -290,7 +290,7 @@ export default function OnboardingQuickScreen() {
 
                 {screenshotPreview ? (
                   <View style={[S.legalBox, { marginTop: 18, borderColor: "#1a1d27", backgroundColor: "#111318" }]}>
-                    <Text style={{ color: "#fff", fontWeight: "700", fontSize: 13, marginBottom: 10 }}>
+                    <Text style={{ color: "#fff", fontFamily: "DMSans_700Bold", fontSize: 13, marginBottom: 10 }}>
                       {t("onboardingQuick.importFoundCount", { count: screenshotPreview.length })}
                     </Text>
                     {screenshotPreview.map((p, i) => (
@@ -326,7 +326,7 @@ export default function OnboardingQuickScreen() {
                       activeOpacity={0.7}
                     >
                       <Ionicons name="play-circle-outline" size={16} color="#00d47e" />
-                      <Text style={{ fontSize: 12, fontWeight: "700", color: "#00d47e" }}>{t("portfolio.buttons.watchTutorial")}</Text>
+                      <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: "#00d47e" }}>{t("portfolio.buttons.watchTutorial")}</Text>
                     </TouchableOpacity>
 
                     <EmailImportCard />
@@ -338,13 +338,13 @@ export default function OnboardingQuickScreen() {
                       activeOpacity={0.8}
                     >
                       <Text style={{ fontSize: 16 }}>🔗</Text>
-                      <Text style={{ fontSize: 13, fontWeight: "700", color: "#fff" }}>{t("portfolio.buttons.connectBroker")}</Text>
+                      <Text style={{ fontSize: 13, fontFamily: "DMSans_700Bold", color: "#fff" }}>{t("portfolio.buttons.connectBroker")}</Text>
                     </TouchableOpacity>
                   </>
                 )}
 
                 <TouchableOpacity style={{ paddingVertical: 14, alignItems: "center" }} onPress={() => setSub("horizonQ")}>
-                  <Text style={{ color: "#4b5563", fontSize: 12, fontWeight: "600" }}>{t("onboardingQuick.skipForNow")}</Text>
+                  <Text style={{ color: "#4b5563", fontSize: 12, fontFamily: "DMSans_600SemiBold" }}>{t("onboardingQuick.skipForNow")}</Text>
                 </TouchableOpacity>
               </>
             )}
@@ -375,14 +375,14 @@ export default function OnboardingQuickScreen() {
                   <Text style={S.legalBadge}>{t("onboarding.step9.legalBadge")}</Text>
                   <Text style={S.legalBody}>
                     {t("onboarding.step9.legalBodyPart1")}{" "}
-                    <Text style={{ color: "#fff", fontWeight: "700" }}>{t("onboarding.step9.legalBodyBold1")}</Text>.
+                    <Text style={{ color: "#fff", fontFamily: "DMSans_700Bold" }}>{t("onboarding.step9.legalBodyBold1")}</Text>.
                     {" "}{t("onboarding.step9.legalBodyPart2")}{" "}
-                    <Text style={{ color: "#fff", fontWeight: "700" }}>{t("onboarding.step9.legalBodyBold2")}</Text>{" "}
+                    <Text style={{ color: "#fff", fontFamily: "DMSans_700Bold" }}>{t("onboarding.step9.legalBodyBold2")}</Text>{" "}
                     {t("onboarding.step9.legalBodyPart3")}
                   </Text>
                   <Text style={[S.legalBody, { marginTop: 8 }]}>
                     {t("onboarding.step9.legalBodyPart4")}{" "}
-                    <Text style={{ color: "#fff", fontWeight: "700" }}>{t("onboarding.step9.legalBodyBold3")}</Text>
+                    <Text style={{ color: "#fff", fontFamily: "DMSans_700Bold" }}>{t("onboarding.step9.legalBodyBold3")}</Text>
                   </Text>
                 </View>
 
@@ -410,7 +410,7 @@ export default function OnboardingQuickScreen() {
                   </View>
                   <Text style={S.checkLabel}>
                     {t("onboarding.step9.understandPrefix")}{" "}
-                    <Text style={{ color: "#fff", fontWeight: "700" }}>{t("onboarding.step9.understandBold")}</Text>.
+                    <Text style={{ color: "#fff", fontFamily: "DMSans_700Bold" }}>{t("onboarding.step9.understandBold")}</Text>.
                     {" "}{t("onboarding.step9.understandSuffix")}
                   </Text>
                 </TouchableOpacity>
@@ -454,12 +454,12 @@ export default function OnboardingQuickScreen() {
 
 const S = StyleSheet.create({
   screen: { flex: 1, backgroundColor: "#0a0d12" },
-  title: { fontSize: 26, fontWeight: "900", color: "#fff", letterSpacing: -0.6, lineHeight: 32, marginBottom: 8 },
+  title: { fontSize: 26, fontFamily: "DMSans_800ExtraBold", color: "#fff", letterSpacing: -0.6, lineHeight: 32, marginBottom: 8 },
   subtitle: { fontSize: 14, color: "#6b7280", lineHeight: 21 },
-  label: { color: "#9ca3af", fontSize: 13, fontWeight: "600", letterSpacing: 0.2, marginBottom: 9 },
+  label: { color: "#9ca3af", fontSize: 13, fontFamily: "DMSans_600SemiBold", letterSpacing: 0.2, marginBottom: 9 },
   hint: { color: "#4b5563", fontSize: 11, marginTop: 6, lineHeight: 16 },
-  backLink: { color: "#9ca3af", fontSize: 12, fontWeight: "700", marginBottom: 14 },
-  orLabel: { color: "#4b5563", fontSize: 11, fontWeight: "700", letterSpacing: 0.5, textTransform: "uppercase", marginTop: 18, marginBottom: 10 },
+  backLink: { color: "#9ca3af", fontSize: 12, fontFamily: "DMSans_700Bold", marginBottom: 14 },
+  orLabel: { color: "#4b5563", fontSize: 11, fontFamily: "DMSans_700Bold", letterSpacing: 0.5, textTransform: "uppercase", marginTop: 18, marginBottom: 10 },
   input: {
     backgroundColor: "#111318", borderWidth: 1, borderColor: "#1a1d27",
     borderRadius: 14, paddingHorizontal: 18, paddingVertical: 16,
@@ -469,14 +469,14 @@ const S = StyleSheet.create({
     backgroundColor: "#111318", borderWidth: 1, borderColor: "#1a1d27",
     borderRadius: 16, padding: 16,
   },
-  choiceTitle: { color: "#fff", fontSize: 14, fontWeight: "700" },
+  choiceTitle: { color: "#fff", fontSize: 14, fontFamily: "DMSans_700Bold" },
   choiceHint: { color: "#9ca3af", fontSize: 12, marginTop: 3 },
   importedBox: {
     marginTop: 14, borderWidth: 1, borderColor: "rgba(0,212,126,0.25)",
     backgroundColor: "rgba(0,212,126,0.08)", borderRadius: 14, padding: 12,
   },
   legalBox: { borderWidth: 1, borderColor: "rgba(245,158,11,0.3)", backgroundColor: "rgba(245,158,11,0.06)", borderRadius: 16, padding: 18 },
-  legalBadge: { fontSize: 11, fontWeight: "700", letterSpacing: 0.5, color: "#f59e0b", marginBottom: 10 },
+  legalBadge: { fontSize: 11, fontFamily: "DMSans_700Bold", letterSpacing: 0.5, color: "#f59e0b", marginBottom: 10 },
   legalBody: { fontSize: 12, color: "#9ca3af", lineHeight: 19 },
   checkRow: { flexDirection: "row", alignItems: "flex-start", gap: 14 },
   checkbox: {
@@ -491,5 +491,5 @@ const S = StyleSheet.create({
     shadowColor: "#00d47e", shadowOpacity: 0.28, shadowRadius: 16, shadowOffset: { width: 0, height: 5 }, elevation: 8,
   },
   submitBtnDisabled: { opacity: 0.35 },
-  submitText: { color: "#000", fontWeight: "900", fontSize: 16, letterSpacing: 0.1 },
+  submitText: { color: "#000", fontFamily: "DMSans_800ExtraBold", fontSize: 16, letterSpacing: 0.1 },
 });

@@ -38,7 +38,7 @@ export default function WeeklyRitualSaturdayHistoryScreen() {
         ) : (
           reflections.map((r) => (
             <View key={r.week_start_date} style={[st.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
-              <Text style={{ fontSize: 11, fontWeight: "800", color: colors.accentLight, marginBottom: 8 }}>{r.week_start_date}</Text>
+              <Text style={{ fontSize: 11, fontFamily: "DMSans_800ExtraBold", color: colors.accentLight, marginBottom: 8 }}>{r.week_start_date}</Text>
               {!!r.went_well && <Text style={{ fontSize: 12, color: colors.textSub, marginBottom: 6 }}>✅ {r.went_well}</Text>}
               {!!r.learned && <Text style={{ fontSize: 12, color: colors.textSub, marginBottom: 6 }}>🧠 {r.learned}</Text>}
               {!!r.would_do_differently && <Text style={{ fontSize: 12, color: colors.textSub }}>🔁 {r.would_do_differently}</Text>}
@@ -53,7 +53,7 @@ export default function WeeklyRitualSaturdayHistoryScreen() {
 const st = StyleSheet.create({
   container: { flex: 1 },
   content: { paddingHorizontal: 20, paddingTop: 4, paddingBottom: 32 },
-  title: { fontSize: 20, fontWeight: "800", marginBottom: 16 },
+  title: { fontSize: 20, fontFamily: "DMSans_800ExtraBold", marginBottom: 16 },
   emptyCard: { borderRadius: 20, borderWidth: 1, padding: 32, alignItems: "center" },
   card: { borderRadius: 16, borderWidth: 1, padding: 14, marginBottom: 10 },
 });

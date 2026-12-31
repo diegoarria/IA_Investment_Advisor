@@ -59,19 +59,19 @@ export default function WeeklyRitualPortfolioReviewScreen() {
                 style={[st.premiumCta, { backgroundColor: colors.bgRaised, flexDirection: "row", justifyContent: "center", gap: 6, marginBottom: 14 }]}
               >
                 <Ionicons name="lock-closed" size={14} color={colors.textMuted} />
-                <Text style={{ color: colors.textMuted, fontWeight: "800", fontSize: 13 }}>{t("weeklyRitual.portfolioReview.premiumCta")}</Text>
+                <Text style={{ color: colors.textMuted, fontFamily: "DMSans_800ExtraBold", fontSize: 13 }}>{t("weeklyRitual.portfolioReview.premiumCta")}</Text>
               </TouchableOpacity>
             ) : null}
 
             <View style={[st.valueCard, { backgroundColor: colors.bgRaised, borderColor: colors.border }]}>
-              <Text style={{ fontSize: 10, fontWeight: "800", letterSpacing: 0.5, color: colors.textMuted, marginBottom: 4 }}>
+              <Text style={{ fontSize: 10, fontFamily: "DMSans_800ExtraBold", letterSpacing: 0.5, color: colors.textMuted, marginBottom: 4 }}>
                 {t("weeklyRitual.portfolioReview.totalValueLabel").toUpperCase()}
               </Text>
-              <Text style={{ fontSize: 26, fontWeight: "900", color: colors.text }}>{fmtUsd(data.total_value)}</Text>
+              <Text style={{ fontSize: 26, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>{fmtUsd(data.total_value)}</Text>
               {data.change_usd !== null && data.change_pct !== null && (
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 6, marginTop: 6 }}>
                   <Ionicons name={isUp ? "trending-up" : "trending-down"} size={14} color={isUp ? "#00d47e" : "#ef4444"} />
-                  <Text style={{ fontSize: 12, fontWeight: "800", color: isUp ? "#00d47e" : "#ef4444" }}>
+                  <Text style={{ fontSize: 12, fontFamily: "DMSans_800ExtraBold", color: isUp ? "#00d47e" : "#ef4444" }}>
                     {isUp ? "+" : ""}{fmtUsd(data.change_usd)} ({isUp ? "+" : ""}{data.change_pct}%)
                   </Text>
                   <Text style={{ fontSize: 10.5, color: colors.textMuted }}>{t("weeklyRitual.portfolioReview.vsLastWeek")}</Text>
@@ -83,7 +83,7 @@ export default function WeeklyRitualPortfolioReviewScreen() {
               <View style={[st.sectorCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
                 <Ionicons name="pie-chart-outline" size={18} color={colors.accentLight} />
                 <View style={{ marginLeft: 10 }}>
-                  <Text style={{ fontSize: 14, fontWeight: "700", color: colors.text }}>{data.top_sector}</Text>
+                  <Text style={{ fontSize: 14, fontFamily: "DMSans_700Bold", color: colors.text }}>{data.top_sector}</Text>
                   <Text style={{ fontSize: 10, color: colors.textMuted }}>{t("weeklyRitual.portfolioReview.topSectorLabel")}</Text>
                 </View>
               </View>
@@ -93,7 +93,7 @@ export default function WeeklyRitualPortfolioReviewScreen() {
               onPress={() => router.navigate("/(tabs)/portfolio")}
               style={{ backgroundColor: "#00d47e", borderRadius: 16, paddingVertical: 14, alignItems: "center", marginTop: 8 }}
             >
-              <Text style={{ color: "#000", fontWeight: "900", fontSize: 14 }}>{t("weeklyRitual.portfolioReview.seeFullPortfolio")}</Text>
+              <Text style={{ color: "#000", fontFamily: "DMSans_800ExtraBold", fontSize: 14 }}>{t("weeklyRitual.portfolioReview.seeFullPortfolio")}</Text>
             </TouchableOpacity>
           </>
         )}
@@ -112,7 +112,7 @@ export default function WeeklyRitualPortfolioReviewScreen() {
 const st = StyleSheet.create({
   container: { flex: 1 },
   content: { paddingHorizontal: 20, paddingTop: 4, paddingBottom: 32 },
-  title: { fontSize: 20, fontWeight: "800", marginBottom: 16 },
+  title: { fontSize: 20, fontFamily: "DMSans_800ExtraBold", marginBottom: 16 },
   emptyCard: { borderRadius: 20, borderWidth: 1, padding: 32, alignItems: "center" },
   valueCard: { borderRadius: 16, borderWidth: 1, padding: 14, marginBottom: 12 },
   sectorCard: { borderRadius: 16, borderWidth: 1, padding: 14, flexDirection: "row", alignItems: "center", marginBottom: 16 },

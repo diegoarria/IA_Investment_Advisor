@@ -93,7 +93,7 @@ function TrialExpiredModal() {
               style={[s.btn, { backgroundColor: "#f59e0b" }]}
               onPress={() => { setVisible(false); setPaywallOpen(true); }}
             >
-              <Text style={{ color: "white", fontWeight: "800", fontSize: 15 }}>Activar Premium</Text>
+              <Text style={{ color: "white", fontFamily: "DMSans_800ExtraBold", fontSize: 15 }}>Activar Premium</Text>
             </TouchableOpacity>
             <TouchableOpacity onPress={() => setVisible(false)} style={{ marginTop: 12 }}>
               <Text style={{ color: colors.textDim, fontSize: 13 }}>Ahora no</Text>
@@ -113,7 +113,7 @@ function TrialExpiredModal() {
 const s = StyleSheet.create({
   overlay: { flex: 1, backgroundColor: "rgba(0,0,0,0.65)", alignItems: "center", justifyContent: "center", padding: 28 },
   card: { borderRadius: 20, borderWidth: 1, padding: 24, width: "100%", alignItems: "center" },
-  title: { fontSize: 20, fontWeight: "800", textAlign: "center", marginBottom: 10 },
+  title: { fontSize: 20, fontFamily: "DMSans_800ExtraBold", textAlign: "center", marginBottom: 10 },
   body: { fontSize: 14, textAlign: "center", lineHeight: 21, marginBottom: 20 },
   btn: { borderRadius: 14, paddingHorizontal: 32, paddingVertical: 14, width: "100%", alignItems: "center" },
 });
@@ -289,6 +289,7 @@ function AppStack() {
           outer stack's default header would show above it. Completing the
           Ruta ETF wiring (onboarding Stage E), not a new screen. */}
       <Stack.Screen name="etf" options={{ headerShown: false }} />
+      <Stack.Screen name="plus" options={{ headerShown: false }} />
       <Stack.Screen name="morning-brief" options={{ headerShown: false }} />
       {/* Own header with a real back button (RitualHeader) — the default one showed raw route names. */}
       <Stack.Screen name="weekly-ritual" options={{ headerShown: false }} />
@@ -382,7 +383,7 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, { hasError: bo
     if (this.state.hasError) {
       return (
         <View style={{ flex: 1, backgroundColor: "#0f1117", alignItems: "center", justifyContent: "center", gap: 16, padding: 24 }}>
-          <Text style={{ color: "#fff", fontSize: 20, fontWeight: "800", textAlign: "center" }}>Algo salió mal</Text>
+          <Text style={{ color: "#fff", fontSize: 20, fontFamily: "DMSans_800ExtraBold", textAlign: "center" }}>Algo salió mal</Text>
           <Text style={{ color: "rgba(255,255,255,0.7)", fontSize: 14, textAlign: "center", lineHeight: 20 }}>
             Nuvos tuvo un error inesperado. Puedes intentar de nuevo o cerrar y volver a abrir la app.
           </Text>
@@ -390,7 +391,7 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, { hasError: bo
             onPress={() => this.setState({ hasError: false })}
             style={{ backgroundColor: "#00d47e", borderRadius: 14, paddingHorizontal: 28, paddingVertical: 14 }}
           >
-            <Text style={{ color: "#000", fontWeight: "800", fontSize: 15 }}>Reintentar</Text>
+            <Text style={{ color: "#000", fontFamily: "DMSans_800ExtraBold", fontSize: 15 }}>Reintentar</Text>
           </TouchableOpacity>
         </View>
       );
@@ -424,8 +425,8 @@ export default function RootLayout() {
   if (!fontsLoaded) {
     return (
       <View style={{ flex: 1, backgroundColor: "#0f1117", alignItems: "center", justifyContent: "center", gap: 16 }}>
-        <Text style={{ color: "#fff", fontSize: 26, fontWeight: "900", letterSpacing: -0.5 }}>Nuvos AI</Text>
-        <Text style={{ color: "#00d47e", fontSize: 14, fontWeight: "600", letterSpacing: 0.3 }}>
+        <Text style={{ color: "#fff", fontSize: 26, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.5 }}>Nuvos AI</Text>
+        <Text style={{ color: "#00d47e", fontSize: 14, fontFamily: "DMSans_600SemiBold", letterSpacing: 0.3 }}>
           Con Nuvos, invierte sin miedo.
         </Text>
       </View>

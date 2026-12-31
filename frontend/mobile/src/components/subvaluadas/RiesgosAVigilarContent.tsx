@@ -1,9 +1,7 @@
-// Nuvos Radar Mobile — Riesgos a vigilar (Fase 6, parity audit,
-// 2026-12-09; rediseño visual Fase 12, 2026-12-10; rediseño visual
-// profundo, 2026-12-15 — imagen de referencia de Diego: fondo
-// #020C06, verde #16A34A dominante). Reference: frontend/web/src/
-// components/subvaluadas/VigilarRiesgosPreview.tsx — the REAL
-// production component for this phase. Deliberately NOT
+// Nuvos Radar Mobile — Riesgos a vigilar. Rediseño "Institutional
+// Luxury" (2026-12-30, rollout por etapas tras Resumen). Reference:
+// frontend/web/src/components/subvaluadas/VigilarRiesgosPreview.tsx —
+// the REAL production component for this phase. Deliberately NOT
 // RiesgosPreview.tsx (dev-only/orphaned, confirmed in the Fase-0 parity
 // audit and explicitly excluded by this phase's own instruction).
 //
@@ -25,18 +23,14 @@
 // {ticker}'s `risks` field, via the SAME useRadarEditorialContent hook
 // already used by Resumen/Modelo de negocio/Industria. No new fetch.
 //
-// Visual rediseño (2026-12-15): replaces the local gold/decorative-red
-// scheme (BLOCK_RED tinted every risk card's category icon the SAME
-// way regardless of actual severity — purely decorative, not driven by
-// a real field) with the new monochrome-green accent. The ONE place
-// color still carries real meaning here is RISK_FACT_TYPE_BADGE
-// (hecho/interpretación/escenario hipotético ARE the real backend
-// `fact_type` field) — that stays untouched, per the new direction's
-// own rule that real semantic colors are the only non-green source.
-// No RadarImpactBadge here: the real `QualitativeRisk` shape has no
-// alto/medio/bajo impact/materiality field to show honestly — inventing
-// one would violate the "never invent data" rule this session follows
-// everywhere else, so this phase stays without that badge.
+// The ONE place color still carries real meaning here is
+// RISK_FACT_TYPE_BADGE (hecho/interpretación/escenario hipotético ARE
+// the real backend `fact_type` field) — real semantic colors are the
+// only non-accent source on this screen, same rule as before this
+// visual pass. No impact badge here: the real `QualitativeRisk` shape
+// has no alto/medio/bajo impact/materiality field to show honestly —
+// inventing one would violate the "never invent data" rule this
+// session follows everywhere else.
 import React from "react";
 import { Text, TouchableOpacity, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -46,16 +40,15 @@ import { useRadarEditorialContent } from "../../lib/useRadarEditorialContent";
 import { risksForSummary, riskCategoryLabel } from "../../lib/radarEditorialFormat";
 import { splitExplanation } from "../../lib/radarRiesgosFormat";
 import type { QualitativeRisk, FactType } from "../../lib/types/qualitativeContent";
-import { RadarCard, RadarExpandRow, RadarSourceChips, RadarLoadingSkeleton, RadarParagraphText } from "./design/RadarPrimitives";
-import { radarColorsFor, hexToRgba, type RadarColors } from "./design/radarTheme";
+import { LuxCard, LuxExpandRow, LuxSourceChips, LuxLoadingSkeleton } from "./luxproto/LuxPrimitives";
+import { RadarParagraphText } from "./design/RadarPrimitives";
+import { luxColorsFor, luxRgba, LUX_FONT, LUX_SPACE, type LuxColors } from "./luxproto/luxTheme";
 
 // Same real fact_type badge Resumen's own teaser uses (ResumenContent.tsx's
 // RISK_FACT_TYPE_COLOR) — duplicated locally per this session's own
 // established convention (every phase file duplicates small shared visual
 // bits rather than cross-importing between phase files, never touching an
-// already-approved phase's file to extract a shared one). Real, backend-
-// driven semantic colors — the one place this phase doesn't use the green
-// accent, per the new design direction's own rule.
+// already-approved phase's file to extract a shared one).
 const RISK_FACT_TYPE_BADGE: Record<FactType, { label: string; color: string; bg: string }> = {
   hecho: { label: "Hecho confirmado", color: "#ef4444", bg: "rgba(239,68,68,0.12)" },
   interpretacion: { label: "Interpretación", color: "#f59e0b", bg: "rgba(245,158,11,0.12)" },
@@ -86,50 +79,50 @@ function categoryIcon(category: string): keyof typeof Ionicons.glyphMap {
  * port of Web's RiskCard. Never omitted just because detail/
  * watch_indicator/uncertainty/source_name are individually absent —
  * only the expand control itself is hidden when NONE of those exist. */
-function RiskCard({ risk, colors }: { risk: QualitativeRisk; colors: RadarColors }) {
+function RiskCard({ risk, colors }: { risk: QualitativeRisk; colors: LuxColors }) {
   const { headline, summary, detail } = splitExplanation(risk.explanation);
   const hasExpand = Boolean(detail || risk.watch_indicator || risk.uncertainty || risk.source_name);
   const badge = RISK_FACT_TYPE_BADGE[risk.fact_type];
   return (
-    <View style={{ borderRadius: 14, padding: 12, backgroundColor: colors.raised, marginBottom: 10 }}>
+    <View style={{ borderRadius: 14, padding: 12, backgroundColor: colors.surface3, marginBottom: 10 }}>
       <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 10 }}>
-        <View style={{ width: 28, height: 28, borderRadius: 8, backgroundColor: hexToRgba(colors.accent, 0.14), alignItems: "center", justifyContent: "center" }}>
+        <View style={{ width: 28, height: 28, borderRadius: 8, backgroundColor: luxRgba(colors.accent, 0.14), alignItems: "center", justifyContent: "center" }}>
           <Ionicons name={categoryIcon(risk.category)} size={14} color={colors.accent} />
         </View>
         <View style={{ flex: 1, minWidth: 0 }}>
           <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
-            <Text style={{ fontSize: 10.5, fontWeight: "900", color: colors.sub, textTransform: "uppercase", flex: 1 }} numberOfLines={1}>
+            <Text style={{ fontFamily: LUX_FONT.caption, fontSize: 10.5, color: colors.textSub, textTransform: "uppercase", flex: 1 }} numberOfLines={1}>
               {riskCategoryLabel(risk.category)}
             </Text>
             <View style={{ paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999, backgroundColor: badge.bg }}>
-              <Text style={{ fontSize: 10, fontWeight: "800", color: badge.color }}>{badge.label}</Text>
+              <Text style={{ fontFamily: LUX_FONT.caption, fontSize: 10, color: badge.color }}>{badge.label}</Text>
             </View>
           </View>
-          <Text style={{ fontSize: 14, fontWeight: "800", color: colors.text, marginTop: 4, lineHeight: 19 }}>{headline}</Text>
-          {!!summary && <Text style={{ fontSize: 12.5, lineHeight: 18, color: colors.sub, marginTop: 4 }}>{summary}</Text>}
+          <Text style={{ fontFamily: LUX_FONT.title, fontSize: 14, color: colors.text, marginTop: 4, lineHeight: 19 }}>{headline}</Text>
+          {!!summary && <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 12.5, lineHeight: 18, color: colors.textSub, marginTop: 4 }}>{summary}</Text>}
         </View>
       </View>
       {hasExpand && (
-        <RadarExpandRow colors={colors} label="Ver detalle y fuentes">
-          {!!detail && <RadarParagraphText text={detail} style={{ fontSize: 12.5, lineHeight: 18, color: colors.sub }} />}
+        <LuxExpandRow colors={colors} label="Ver detalle y fuentes">
+          {!!detail && <RadarParagraphText text={detail} style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 12.5, lineHeight: 18, color: colors.textSub }} />}
           {!!risk.watch_indicator && (
             <View style={{ marginTop: detail ? 8 : 0 }}>
-              <Text style={{ fontSize: 12.5, lineHeight: 18 }}>
-                <Text style={{ fontWeight: "800", color: colors.text }}>Qué vigilar: </Text>
-                <Text style={{ color: colors.sub }}>{risk.watch_indicator}</Text>
+              <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 12.5, lineHeight: 18 }}>
+                <Text style={{ fontFamily: LUX_FONT.title, color: colors.text }}>Qué vigilar: </Text>
+                <Text style={{ color: colors.textSub }}>{risk.watch_indicator}</Text>
               </Text>
-              <Text style={{ fontSize: 10.5, fontStyle: "italic", color: colors.muted, marginTop: 2 }}>
+              <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 10.5, fontStyle: "italic", color: colors.textMuted, marginTop: 2 }}>
                 Esto describe algo a futuro — tiene menos certeza que el resto de esta tarjeta.
               </Text>
             </View>
           )}
           {!!risk.uncertainty && (
             <View style={{ marginTop: 8 }}>
-              <RadarParagraphText text={risk.uncertainty} style={{ fontSize: 11.5, fontStyle: "italic", color: colors.sub, lineHeight: 16 }} />
+              <RadarParagraphText text={risk.uncertainty} style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 11.5, fontStyle: "italic", color: colors.textSub, lineHeight: 16 }} />
             </View>
           )}
-          <RadarSourceChips raw={risk.source_name} colors={colors} />
-        </RadarExpandRow>
+          <LuxSourceChips raw={risk.source_name} colors={colors} />
+        </LuxExpandRow>
       )}
     </View>
   );
@@ -137,21 +130,21 @@ function RiskCard({ risk, colors }: { risk: QualitativeRisk; colors: RadarColors
 
 export function RiesgosAVigilarContent({ data }: { data: CompanyDiagnosticData }) {
   const { isDark } = useTheme();
-  const colors = radarColorsFor(isDark);
+  const colors = luxColorsFor(isDark);
   const { state, retry } = useRadarEditorialContent(data.ticker);
 
   if (state.kind === "loading") {
-    return <RadarLoadingSkeleton colors={colors} />;
+    return <LuxLoadingSkeleton colors={colors} />;
   }
 
   if (state.kind === "unavailable") {
     return (
-      <View style={{ marginHorizontal: 16, marginTop: 16, padding: 16, borderRadius: 16, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-        <Text style={{ fontSize: 12.5, color: colors.sub, flex: 1, marginRight: 10 }}>
+      <View style={{ marginHorizontal: LUX_SPACE.lg, marginTop: LUX_SPACE.lg, padding: 16, borderRadius: 16, backgroundColor: colors.surface1, borderWidth: 1, borderColor: colors.border, flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+        <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 12.5, color: colors.textSub, flex: 1, marginRight: 10 }}>
           No pudimos cargar los riesgos editoriales por ahora.
         </Text>
         <TouchableOpacity onPress={retry}>
-          <Text style={{ fontSize: 12.5, fontWeight: "900", color: colors.accent }}>Reintentar</Text>
+          <Text style={{ fontFamily: LUX_FONT.title, fontSize: 12.5, color: colors.accent }}>Reintentar</Text>
         </TouchableOpacity>
       </View>
     );
@@ -161,11 +154,11 @@ export function RiesgosAVigilarContent({ data }: { data: CompanyDiagnosticData }
 
   if (risks.length === 0) {
     return (
-      <RadarCard colors={colors} tint={colors.accent}>
-        <Text style={{ fontSize: 14, lineHeight: 20, color: colors.sub, fontStyle: "italic" }}>
+      <LuxCard colors={colors} tint={colors.accent}>
+        <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 14, lineHeight: 20, color: colors.textSub, fontStyle: "italic" }}>
           Todavía no hay riesgos editoriales publicados para esta empresa.
         </Text>
-      </RadarCard>
+      </LuxCard>
     );
   }
 
@@ -173,26 +166,26 @@ export function RiesgosAVigilarContent({ data }: { data: CompanyDiagnosticData }
 
   return (
     <View>
-      <RadarCard colors={colors} tint={colors.accent} strong>
+      <LuxCard colors={colors} elevated tint={colors.accent}>
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-            <View style={{ width: 36, height: 36, borderRadius: Math.round(36 * 0.32), alignItems: "center", justifyContent: "center", backgroundColor: hexToRgba(colors.accent, 0.14) }}>
+            <View style={{ width: 36, height: 36, borderRadius: Math.round(36 * 0.32), alignItems: "center", justifyContent: "center", backgroundColor: luxRgba(colors.accent, 0.14) }}>
               <Ionicons name="alert-circle-outline" size={17} color={colors.accent} />
             </View>
-            <Text style={{ fontSize: 17, fontWeight: "800", color: colors.text, letterSpacing: -0.2 }}>¿Qué deberíamos vigilar?</Text>
+            <Text style={{ fontFamily: LUX_FONT.headline, fontSize: 17, color: colors.text, letterSpacing: -0.2 }}>¿Qué deberíamos vigilar?</Text>
           </View>
-          <View style={{ paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, backgroundColor: hexToRgba(colors.accent, 0.14) }}>
-            <Text style={{ fontSize: 11.5, fontWeight: "800", color: colors.accent }}>
+          <View style={{ paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, backgroundColor: luxRgba(colors.accent, 0.14) }}>
+            <Text style={{ fontFamily: LUX_FONT.title, fontSize: 11.5, color: colors.accent }}>
               {risks.length} identificado{risks.length === 1 ? "" : "s"}
             </Text>
           </View>
         </View>
         {shown.map(({ risk }, i) => <RiskCard key={i} risk={risk} colors={colors} />)}
-      </RadarCard>
+      </LuxCard>
 
-      <View style={{ marginHorizontal: 16, marginTop: 14, flexDirection: "row", alignItems: "center", gap: 6, justifyContent: "center" }}>
-        <Ionicons name="alert-circle-outline" size={13} color={colors.muted} />
-        <Text style={{ fontSize: 11.5, color: colors.sub, textAlign: "center" }}>
+      <View style={{ marginHorizontal: LUX_SPACE.lg, marginTop: 14, flexDirection: "row", alignItems: "center", gap: 6, justifyContent: "center" }}>
+        <Ionicons name="alert-circle-outline" size={13} color={colors.textMuted} />
+        <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 11.5, color: colors.textSub, textAlign: "center" }}>
           Esta información es educativa y no constituye una recomendación de compra o venta.
         </Text>
       </View>

@@ -117,9 +117,9 @@ export default function InvestmentGraphTimeline({ events, loading, showTicker, e
 const s = StyleSheet.create({
   row:   { flexDirection: "row", alignItems: "flex-start", gap: 10, paddingVertical: 12, borderBottomWidth: StyleSheet.hairlineWidth },
   iconBox: { width: 30, height: 30, borderRadius: 9, alignItems: "center", justifyContent: "center", flexShrink: 0, marginTop: 1 },
-  title: { fontSize: 13, fontWeight: "700" },
+  title: { fontSize: 13, fontFamily: "DMSans_700Bold" },
   tickerBadge: { borderRadius: 6, paddingHorizontal: 6, paddingVertical: 2 },
-  tickerBadgeText: { fontSize: 9, fontWeight: "700" },
+  tickerBadgeText: { fontSize: 9, fontFamily: "DMSans_700Bold" },
   detail: { fontSize: 11, marginTop: 2 },
   date:  { fontSize: 10, flexShrink: 0 },
 });

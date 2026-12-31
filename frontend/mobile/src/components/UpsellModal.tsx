@@ -270,8 +270,8 @@ const s = StyleSheet.create({
   emojiBox:       { width: 48, height: 48, borderRadius: 16, alignItems: "center", justifyContent: "center", flexShrink: 0 },
   emoji:          { fontSize: 24 },
   badge:          { alignSelf: "flex-start", paddingHorizontal: 8, paddingVertical: 2, borderRadius: 20, marginBottom: 4 },
-  badgeText:      { fontSize: 10, fontWeight: "800" },
-  title:          { fontSize: 15, fontWeight: "900", lineHeight: 20 },
+  badgeText:      { fontSize: 10, fontFamily: "DMSans_800ExtraBold" },
+  title:          { fontSize: 15, fontFamily: "DMSans_800ExtraBold", lineHeight: 20 },
   subtitle:       { fontSize: 12, marginTop: 2 },
   closeBtn:       { padding: 6, borderRadius: 10, marginTop: 2 },
 
@@ -284,26 +284,26 @@ const s = StyleSheet.create({
   // Pickers
   picker:         { flexDirection: "row", borderRadius: 14, padding: 4, gap: 4 },
   pickerOption:   { flex: 1, borderRadius: 10, paddingVertical: 10, paddingHorizontal: 8, alignItems: "center" },
-  pickerLabel:    { fontSize: 12, fontWeight: "700" },
-  pickerPrice:    { fontSize: 14, fontWeight: "900", marginTop: 2 },
+  pickerLabel:    { fontSize: 12, fontFamily: "DMSans_700Bold" },
+  pickerPrice:    { fontSize: 14, fontFamily: "DMSans_800ExtraBold", marginTop: 2 },
   pickerSave:     { fontSize: 10, marginTop: 2 },
 
   // Price callout
   priceCallout:   { borderRadius: 14, borderWidth: 1, padding: 14 },
   priceRow:       { flexDirection: "row", alignItems: "baseline", gap: 6 },
-  priceMain:      { fontSize: 26, fontWeight: "900" },
+  priceMain:      { fontSize: 26, fontFamily: "DMSans_800ExtraBold" },
   priceSub:       { fontSize: 12 },
   premiumBadgeRow:{ flexDirection: "row", alignItems: "center", gap: 4, marginTop: 4 },
-  premiumBadgeText:{ fontSize: 12, fontWeight: "600" },
+  premiumBadgeText:{ fontSize: 12, fontFamily: "DMSans_600SemiBold" },
 
   nudge:          { fontSize: 12, textAlign: "center" },
 
   // Footer
   footer:         { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 32, borderTopWidth: 1, gap: 8 },
   ctaBtn:         { borderRadius: 18, paddingVertical: 15, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, shadowOpacity: 0.35, shadowRadius: 12, shadowOffset: { width: 0, height: 4 } },
-  ctaText:        { color: "#fff", fontSize: 15, fontWeight: "900" },
+  ctaText:        { color: "#fff", fontSize: 15, fontFamily: "DMSans_800ExtraBold" },
   ctaInfo:        { borderRadius: 18, borderWidth: 1, paddingVertical: 13, paddingHorizontal: 12, alignItems: "center" },
-  ctaInfoText:    { fontSize: 13, fontWeight: "700", textAlign: "center" },
+  ctaInfoText:    { fontSize: 13, fontFamily: "DMSans_700Bold", textAlign: "center" },
   laterBtn:       { alignItems: "center", paddingVertical: 6 },
   laterText:      { fontSize: 13 },
 });

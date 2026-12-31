@@ -233,7 +233,7 @@ export default function VaultTimelineScreen() {
 
           {hasFilters && (
             <TouchableOpacity onPress={clearFilters} style={{ alignSelf: "flex-end", marginTop: 4 }}>
-              <Text style={{ fontSize: 11, fontWeight: "700", color: colors.accentLight }}>{t("vault.filters.clear")}</Text>
+              <Text style={{ fontSize: 11, fontFamily: "DMSans_700Bold", color: colors.accentLight }}>{t("vault.filters.clear")}</Text>
             </TouchableOpacity>
           )}
         </View>
@@ -332,7 +332,7 @@ function FilterChip({ label, active, onPress, colors }: { label: string; active:
           : { backgroundColor: "transparent", borderColor: colors.border },
       ]}
     >
-      <Text style={{ fontSize: 11, fontWeight: "700", color: active ? "#04140c" : colors.textMuted }} numberOfLines={1}>{label}</Text>
+      <Text style={{ fontSize: 11, fontFamily: "DMSans_700Bold", color: active ? "#04140c" : colors.textMuted }} numberOfLines={1}>{label}</Text>
     </TouchableOpacity>
   );
 }
@@ -350,29 +350,29 @@ const st = StyleSheet.create({
   container: { flex: 1 },
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 16, paddingVertical: 10 },
   backBtn: { width: 30, height: 30, alignItems: "flex-start", justifyContent: "center" },
-  headerTitle: { fontSize: 16, fontWeight: "900", flex: 1, textAlign: "center" },
+  headerTitle: { fontSize: 16, fontFamily: "DMSans_800ExtraBold", flex: 1, textAlign: "center" },
   content: { paddingHorizontal: 20, paddingTop: 4 },
   subtitle: { fontSize: 12.5, lineHeight: 17, marginBottom: 14 },
   filtersCard: { borderRadius: 14, borderWidth: 1, padding: 12, marginBottom: 16, gap: 10 },
   tickerInput: { fontSize: 13, borderWidth: 1, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 8 },
   chipRow: { gap: 6, paddingRight: 4 },
   filterChip: { borderWidth: 1, borderRadius: 8, paddingHorizontal: 9, paddingVertical: 5 },
-  filterLabel: { fontSize: 11, fontWeight: "700" },
+  filterLabel: { fontSize: 11, fontFamily: "DMSans_700Bold" },
   stateBox: { alignItems: "center", paddingTop: 30, gap: 12 },
   emptyText: { fontSize: 12.5, lineHeight: 18, textAlign: "center" },
   retryBtn: { borderRadius: 10, paddingHorizontal: 18, paddingVertical: 10 },
-  retryBtnText: { color: "#fff", fontWeight: "800", fontSize: 13 },
-  dayLabel: { fontSize: 11, fontWeight: "800", textTransform: "uppercase", letterSpacing: 0.3 },
+  retryBtnText: { color: "#fff", fontFamily: "DMSans_800ExtraBold", fontSize: 13 },
+  dayLabel: { fontSize: 11, fontFamily: "DMSans_800ExtraBold", textTransform: "uppercase", letterSpacing: 0.3 },
   eventCard: { borderRadius: 14, borderWidth: 1, padding: 12 },
   iconSquare: { width: 28, height: 28, borderRadius: 9, alignItems: "center", justifyContent: "center", flexShrink: 0 },
-  eventTitle: { fontSize: 13, fontWeight: "700", lineHeight: 18, flex: 1 },
+  eventTitle: { fontSize: 13, fontFamily: "DMSans_700Bold", lineHeight: 18, flex: 1 },
   eventTime: { fontSize: 10.5, flexShrink: 0 },
   eventDesc: { fontSize: 12, lineHeight: 17, marginTop: 4 },
   pillRow: { flexDirection: "row", alignItems: "center", gap: 6, marginTop: 6, flexWrap: "wrap" },
   pill: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 7, paddingVertical: 2 },
-  pillText: { fontSize: 9.5, fontWeight: "800" },
+  pillText: { fontSize: 9.5, fontFamily: "DMSans_800ExtraBold" },
   crossNavRow: { flexDirection: "row", alignItems: "center", gap: 4, marginTop: 8 },
-  crossNavText: { fontSize: 11, fontWeight: "600" },
+  crossNavText: { fontSize: 11, fontFamily: "DMSans_600SemiBold" },
   loadMoreBtn: { alignItems: "center", paddingTop: 10 },
-  loadMoreText: { fontSize: 12.5, fontWeight: "700" },
+  loadMoreText: { fontSize: 12.5, fontFamily: "DMSans_700Bold" },
 });

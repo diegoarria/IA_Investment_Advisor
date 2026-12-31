@@ -207,29 +207,29 @@ function MobileHeader({ title }: { title: string }) {
       {!profile ? (
         <TouchableOpacity onPress={() => router.navigate("/")} activeOpacity={0.7}
           style={{ height: 24, backgroundColor: "rgba(99,102,241,0.06)", borderBottomWidth: 0.5, borderBottomColor: "rgba(99,102,241,0.2)", flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 4 }}>
-          <Text style={{ color: "#818cf8", fontSize: 10, fontWeight: "700" }}>{t("tabsLayout.createAccountLogin")}</Text>
+          <Text style={{ color: "#818cf8", fontSize: 10, fontFamily: "DMSans_700Bold" }}>{t("tabsLayout.createAccountLogin")}</Text>
           <Text style={{ color: "#818cf8", fontSize: 10 }}>→</Text>
         </TouchableOpacity>
       ) : isPremium && isTrialPremium ? (
         <View style={{ height: 24, backgroundColor: "rgba(0,212,126,0.08)", borderBottomWidth: 0.5, borderBottomColor: "rgba(0,212,126,0.25)", flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6 }}>
-          <Text style={{ color: "#00d47e", fontSize: 10, fontWeight: "700" }}>✦ {t("tabsLayout.premiumFree")}</Text>
+          <Text style={{ color: "#00d47e", fontSize: 10, fontFamily: "DMSans_700Bold" }}>✦ {t("tabsLayout.premiumFree")}</Text>
           <Text style={{ color: "#00d47e", fontSize: 10 }}>·</Text>
-          <Text style={{ color: "#00d47e", fontSize: 10, fontWeight: "600" }}>{t("tabsLayout.daysLeft", { days: trialDaysLeft })}</Text>
+          <Text style={{ color: "#00d47e", fontSize: 10, fontFamily: "DMSans_600SemiBold" }}>{t("tabsLayout.daysLeft", { days: trialDaysLeft })}</Text>
         </View>
       ) : !isPremium ? (
         <View style={{ height: 24, backgroundColor: "rgba(245,158,11,0.06)", borderBottomWidth: 0.5, borderBottomColor: "rgba(245,158,11,0.2)", flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 4 }}>
-          <Text style={{ color: "#f59e0b", fontSize: 10, fontWeight: "700" }}>{t("tabsLayout.activatePremium")}</Text>
+          <Text style={{ color: "#f59e0b", fontSize: 10, fontFamily: "DMSans_700Bold" }}>{t("tabsLayout.activatePremium")}</Text>
           <Text style={{ color: "#f59e0b", fontSize: 10 }}>→</Text>
         </View>
       ) : profile.investment_goal ? (
         /* Premium non-trial: show the user's permanent financial goal */
         <View style={{ height: 26, backgroundColor: "rgba(0,212,126,0.06)", borderBottomWidth: 0.5, borderBottomColor: "rgba(0,212,126,0.18)", flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 5 }}>
           <Text style={{ fontSize: 12 }}>{GOAL_MAP[profile.investment_goal]?.emoji ?? "🎯"}</Text>
-          <Text style={{ color: "#00d47e", fontSize: 10, fontWeight: "700" }}>
+          <Text style={{ color: "#00d47e", fontSize: 10, fontFamily: "DMSans_700Bold" }}>
             {GOAL_MAP[profile.investment_goal]?.label ?? t("tabsLayout.myGoal")}
           </Text>
           {!!profile.investment_goal_amount && (
-            <Text style={{ color: "#00d47e", fontSize: 10, fontWeight: "600" }}>
+            <Text style={{ color: "#00d47e", fontSize: 10, fontFamily: "DMSans_600SemiBold" }}>
               · ${Number(profile.investment_goal_amount).toLocaleString("en-US")} USD
             </Text>
           )}
@@ -289,7 +289,7 @@ function MobileHeader({ title }: { title: string }) {
             style={{ paddingHorizontal: 8, paddingVertical: 4, borderRadius: 8, borderWidth: 1, borderColor: "rgba(99,102,241,0.3)", backgroundColor: "rgba(99,102,241,0.08)" }}
             activeOpacity={0.7}
           >
-            <Text style={{ fontSize: 11, fontWeight: "700", color: "#818cf8" }}>{t("tabsLayout.login")}</Text>
+            <Text style={{ fontSize: 11, fontFamily: "DMSans_700Bold", color: "#818cf8" }}>{t("tabsLayout.login")}</Text>
           </TouchableOpacity>
         )}
       </View>
@@ -455,13 +455,13 @@ export default function TabsLayout() {
       <Tabs.Screen name="academy"    options={{ headerShown: false }} />
       <Tabs.Screen name="portfolio"     options={{ title: t("tabsLayout.tabs.portfolio"),    header: () => <MobileHeader title={t("tabsLayout.myPortfolio")} /> }} />
       <Tabs.Screen name="watchlist"     options={{ title: t("tabsLayout.tabs.watchlist"),     header: () => <MobileHeader title={t("tabsLayout.tabs.watchlist")} /> }} />
-      <Tabs.Screen name="paper"         options={{ href: null, title: t("tabsLayout.simulator"), header: () => <MobileHeader title={t("tabsLayout.simulator")} /> }} />
+      <Tabs.Screen name="paper"         options={{ title: t("tabsLayout.simulator"), header: () => <MobileHeader title={t("tabsLayout.simulator")} /> }} />
       <Tabs.Screen name="learn"         options={{ title: t("tabsLayout.tabs.learn"),   header: () => <MobileHeader title={t("tabsLayout.tabs.learn")} /> }} />
       <Tabs.Screen name="notifications" options={{ title: t("tabsLayout.tabs.notifications"), header: () => <MobileHeader title={t("tabsLayout.tabs.notifications")} /> }} />
       <Tabs.Screen name="profile"       options={{ title: t("tabsLayout.tabs.profile"),        header: () => <MobileHeader title={t("tabsLayout.myProfile")} /> }} />
       <Tabs.Screen name="products"      options={{ title: t("tabsLayout.tabs.products"),     header: () => <MobileHeader title={t("tabsLayout.productsAndServices")} /> }} />
       <Tabs.Screen name="support"       options={{ title: t("tabsLayout.tabs.support"),       header: () => <MobileHeader title={t("tabsLayout.tabs.support")} /> }} />
-      <Tabs.Screen name="explore"       options={{ href: null, title: t("common.nav.patrimonioSub.screener"), header: () => <MobileHeader title={t("common.nav.patrimonioSub.screener")} /> }} />
+      <Tabs.Screen name="explore"       options={{ title: t("common.nav.patrimonioSub.screener"), header: () => <MobileHeader title={t("common.nav.patrimonioSub.screener")} /> }} />
     </Tabs>
   );
 }

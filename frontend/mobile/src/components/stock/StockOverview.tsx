@@ -61,8 +61,8 @@ const sr = StyleSheet.create({
     alignItems: "center",
     paddingVertical: 9,
   },
-  label: { fontSize: 13, fontWeight: "500" },
-  value: { fontSize: 13, fontWeight: "700", textAlign: "right", maxWidth: "55%" },
+  label: { fontSize: 13, fontFamily: "DMSans_500Medium" },
+  value: { fontSize: 13, fontFamily: "DMSans_700Bold", textAlign: "right", maxWidth: "55%" },
 });
 
 // ─── Section Card ─────────────────────────────────────────────────────────────
@@ -92,7 +92,7 @@ const sc = StyleSheet.create({
   },
   title: {
     fontSize: 10,
-    fontWeight: "700",
+    fontFamily: "DMSans_700Bold",
     letterSpacing: 1,
     textTransform: "uppercase",
     marginBottom: 4,
@@ -242,7 +242,7 @@ const s = StyleSheet.create({
   },
   seeMoreText: {
     fontSize: 12,
-    fontWeight: "600",
+    fontFamily: "DMSans_600SemiBold",
   },
   webLink: {
     flexDirection: "row",
@@ -252,6 +252,6 @@ const s = StyleSheet.create({
   },
   webText: {
     fontSize: 12,
-    fontWeight: "500",
+    fontFamily: "DMSans_500Medium",
   },
 });

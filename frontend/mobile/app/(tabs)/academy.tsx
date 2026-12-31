@@ -42,8 +42,8 @@ function ProgressRing({ streak, target, colors, label }: { streak: number; targe
           strokeLinecap="round" strokeDasharray={`${c * pct} ${c}`} transform={`rotate(-90 ${size / 2} ${size / 2})`}
         />
       </Svg>
-      <Text style={{ fontSize: 26, fontWeight: "800", color: colors.text, letterSpacing: -0.5 }}>{streak}</Text>
-      <Text style={{ fontSize: 10, fontWeight: "700", color: colors.textMuted, marginTop: -2, textTransform: "uppercase", letterSpacing: 0.8 }}>
+      <Text style={{ fontSize: 26, fontFamily: "DMSans_800ExtraBold", color: colors.text, letterSpacing: -0.5 }}>{streak}</Text>
+      <Text style={{ fontSize: 10, fontFamily: "DMSans_700Bold", color: colors.textMuted, marginTop: -2, textTransform: "uppercase", letterSpacing: 0.8 }}>
         {label}
       </Text>
     </View>
@@ -152,25 +152,25 @@ const ss = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
   menuBtn: { width: 36, height: 36, justifyContent: "center", gap: 6 },
-  eyebrow: { fontSize: 11, fontWeight: "700", textTransform: "uppercase", letterSpacing: 1.2 },
-  headerTitle: { fontSize: 28, fontWeight: "800", letterSpacing: -0.6, marginTop: 2 },
+  eyebrow: { fontSize: 11, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 1.2 },
+  headerTitle: { fontSize: 28, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.6, marginTop: 2 },
   content: { padding: 20, paddingBottom: 40, gap: 12 },
 
   card: { borderRadius: 20, borderWidth: 1, padding: 20 },
-  progressTitle: { fontSize: 18, fontWeight: "800", letterSpacing: -0.3 },
+  progressTitle: { fontSize: 18, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.3 },
   progressSub: { fontSize: 13, lineHeight: 19, marginTop: 4 },
   statsRow: { flexDirection: "row", alignItems: "center", marginTop: 18, paddingTop: 16, borderTopWidth: StyleSheet.hairlineWidth },
   stat: { flex: 1, alignItems: "center" },
-  statValue: { fontSize: 20, fontWeight: "800", letterSpacing: -0.4 },
-  statLabel: { fontSize: 11, fontWeight: "600", marginTop: 2, textAlign: "center" },
+  statValue: { fontSize: 20, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.4 },
+  statLabel: { fontSize: 11, fontFamily: "DMSans_600SemiBold", marginTop: 2, textAlign: "center" },
   statDivider: { width: StyleSheet.hairlineWidth, alignSelf: "stretch" },
 
   list: { borderRadius: 20, borderWidth: 1, overflow: "hidden" },
   row: { flexDirection: "row", alignItems: "center", gap: 14, paddingHorizontal: 16, paddingVertical: 14 },
   rowIcon: { width: 40, height: 40, borderRadius: 12, alignItems: "center", justifyContent: "center" },
-  rowTitle: { fontSize: 15, fontWeight: "700", letterSpacing: -0.2 },
+  rowTitle: { fontSize: 15, fontFamily: "DMSans_700Bold", letterSpacing: -0.2 },
   rowHint: { fontSize: 12.5, marginTop: 2 },
 
   cta: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 15, marginTop: 8 },
-  ctaText: { color: "#fff", fontSize: 15, fontWeight: "700" },
+  ctaText: { color: "#fff", fontSize: 15, fontFamily: "DMSans_700Bold" },
 });

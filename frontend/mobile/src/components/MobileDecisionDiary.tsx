@@ -232,7 +232,7 @@ export default function MobileDecisionDiary({ isPremium, onUpgrade }: Props) {
                               style={{ flexDirection: "row", alignItems: "center", gap: 4 }}
                             >
                               <Ionicons name={expandedQuiz === d.id ? "chevron-up" : "chevron-down"} size={11} color={TOOL_COLOR} />
-                              <Text style={{ fontSize: 10, fontWeight: "600", color: TOOL_COLOR }}>
+                              <Text style={{ fontSize: 10, fontFamily: "DMSans_600SemiBold", color: TOOL_COLOR }}>
                                 {t("mobileDecisionDiary.viewQuizAnswers", { count: d.quiz_answers.length })}
                               </Text>
                             </TouchableOpacity>
@@ -240,7 +240,7 @@ export default function MobileDecisionDiary({ isPremium, onUpgrade }: Props) {
                               <View style={{ marginTop: 6, gap: 6 }}>
                                 {d.quiz_answers.map((qa: { question: string; answer: string }, qi: number) => (
                                   <View key={qi}>
-                                    <Text style={{ fontSize: 11, fontWeight: "600", color: colors.text }}>{qa.question}</Text>
+                                    <Text style={{ fontSize: 11, fontFamily: "DMSans_600SemiBold", color: colors.text }}>{qa.question}</Text>
                                     <Text style={{ fontSize: 11, color: colors.textSub }}>{qa.answer}</Text>
                                   </View>
                                 ))}
@@ -410,19 +410,19 @@ const styles = (_c: any) => StyleSheet.create({
   // Header
   inlineHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   headerIconBox:{ width: 34, height: 34, borderRadius: 10, alignItems: "center", justifyContent: "center" },
-  inlineTitle:  { fontSize: 14, fontWeight: "800" },
+  inlineTitle:  { fontSize: 14, fontFamily: "DMSans_800ExtraBold" },
   inlineSub:    { fontSize: 11, marginTop: 1 },
 
   // Tabs
   tabRow:    { flexDirection: "row", borderRadius: 12, padding: 3, gap: 2 },
   tabBtn:    { flex: 1, paddingVertical: 8, borderRadius: 10, alignItems: "center" },
-  tabText:   { fontSize: 12, fontWeight: "600" },
+  tabText:   { fontSize: 12, fontFamily: "DMSans_600SemiBold" },
 
   // Tab content
   tabContent:  { gap: 10 },
   centered:    { alignItems: "center", paddingVertical: 24 },
   emptyWrap:   { alignItems: "center", paddingVertical: 24, gap: 8 },
-  emptyTitle:  { fontSize: 13, fontWeight: "600", textAlign: "center" },
+  emptyTitle:  { fontSize: 13, fontFamily: "DMSans_600SemiBold", textAlign: "center" },
   emptySub:    { fontSize: 11, textAlign: "center" },
 
   // Refresh
@@ -432,50 +432,50 @@ const styles = (_c: any) => StyleSheet.create({
   // Decision rows
   decisionRow: { flexDirection: "row", alignItems: "flex-start", gap: 10, borderRadius: 12, borderWidth: StyleSheet.hairlineWidth, padding: 10 },
   decIcon:     { width: 30, height: 30, borderRadius: 9, alignItems: "center", justifyContent: "center", flexShrink: 0, marginTop: 1 },
-  decTicker:   { fontSize: 13, fontWeight: "800" },
+  decTicker:   { fontSize: 13, fontFamily: "DMSans_800ExtraBold" },
   decBadge:    { borderRadius: 6, paddingHorizontal: 6, paddingVertical: 2 },
-  decBadgeText:{ fontSize: 9, fontWeight: "600" },
+  decBadgeText:{ fontSize: 9, fontFamily: "DMSans_600SemiBold" },
   decTrigger:  { fontSize: 10, marginTop: 2 },
   decNotes:    { fontSize: 11, marginTop: 3 },
   decDate:     { fontSize: 10, flexShrink: 0 },
   clearAllBtn: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, paddingVertical: 10, marginTop: 2 },
-  clearAllText:{ fontSize: 11, fontWeight: "700", color: "#ef4444" },
+  clearAllText:{ fontSize: 11, fontFamily: "DMSans_700Bold", color: "#ef4444" },
 
   // Score
   scoreCard:   { borderRadius: 14, borderWidth: StyleSheet.hairlineWidth, padding: 16, alignItems: "center" },
-  scoreLabel:  { fontSize: 9, fontWeight: "700", textTransform: "uppercase", letterSpacing: 0.8, marginBottom: 8 },
-  scoreNum:    { fontSize: 44, fontWeight: "900", letterSpacing: -2 },
-  scoreTitle:  { fontSize: 14, fontWeight: "700", marginTop: 4 },
+  scoreLabel:  { fontSize: 9, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 0.8, marginBottom: 8 },
+  scoreNum:    { fontSize: 44, fontFamily: "DMSans_800ExtraBold", letterSpacing: -2 },
+  scoreTitle:  { fontSize: 14, fontFamily: "DMSans_700Bold", marginTop: 4 },
   scoreSub:    { fontSize: 10, marginTop: 4 },
 
   // Section labels
-  sectionLabel:{ fontSize: 10, fontWeight: "700", textTransform: "uppercase", letterSpacing: 0.5 },
+  sectionLabel:{ fontSize: 10, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 0.5 },
 
   // Biases
   biasCard:      { borderRadius: 14, borderWidth: 1, padding: 14, gap: 8 },
-  biasName:      { fontSize: 14, fontWeight: "700", flex: 1 },
+  biasName:      { fontSize: 14, fontFamily: "DMSans_700Bold", flex: 1 },
   biasDesc:      { fontSize: 12, lineHeight: 18 },
   severityBadge: { borderRadius: 20, paddingHorizontal: 8, paddingVertical: 2 },
-  severityText:  { fontSize: 9, fontWeight: "800" },
+  severityText:  { fontSize: 9, fontFamily: "DMSans_800ExtraBold" },
   biasGrid:      { flexDirection: "row", gap: 8 },
   biasGridCell:  { flex: 1, borderRadius: 10, padding: 10 },
-  biasGridLabel: { fontSize: 9, fontWeight: "700", textTransform: "uppercase", marginBottom: 4, letterSpacing: 0.3 },
-  biasGridVal:   { fontSize: 14, fontWeight: "800" },
+  biasGridLabel: { fontSize: 9, fontFamily: "DMSans_700Bold", textTransform: "uppercase", marginBottom: 4, letterSpacing: 0.3 },
+  biasGridVal:   { fontSize: 14, fontFamily: "DMSans_800ExtraBold" },
   exampleBox:    { borderRadius: 10, borderWidth: 1, padding: 10 },
-  exampleLabel:  { fontSize: 9, fontWeight: "800", marginBottom: 4 },
+  exampleLabel:  { fontSize: 9, fontFamily: "DMSans_800ExtraBold", marginBottom: 4 },
   exampleText:   { fontSize: 11, lineHeight: 16 },
   fixBox:        { borderRadius: 10, borderWidth: 1, padding: 10 },
-  fixLabel:      { fontSize: 9, fontWeight: "800", marginBottom: 4 },
+  fixLabel:      { fontSize: 9, fontFamily: "DMSans_800ExtraBold", marginBottom: 4 },
   fixText:       { fontSize: 11, lineHeight: 16 },
 
   // Strengths
   strengthRow:  { flexDirection: "row", alignItems: "flex-start", gap: 10, borderRadius: 12, borderWidth: 1, padding: 12 },
-  strengthName: { fontSize: 12, fontWeight: "700", marginBottom: 2 },
+  strengthName: { fontSize: 12, fontFamily: "DMSans_700Bold", marginBottom: 2 },
   strengthDesc: { fontSize: 11, lineHeight: 16 },
 
   // Mentor / challenge
   mentorBox:   { borderRadius: 14, borderWidth: 1, padding: 14 },
-  mentorLabel: { fontSize: 9, fontWeight: "800", marginBottom: 6, letterSpacing: 0.5 },
+  mentorLabel: { fontSize: 9, fontFamily: "DMSans_800ExtraBold", marginBottom: 6, letterSpacing: 0.5 },
   mentorText:  { fontSize: 12, lineHeight: 18 },
 
   // ── Non-premium hero card ──────────────────────────────────────────────
@@ -485,13 +485,13 @@ const styles = (_c: any) => StyleSheet.create({
   iconOuter:   { width: 80, height: 80, borderRadius: 24, borderWidth: 2, alignItems: "center", justifyContent: "center" },
   iconInner:   { width: 64, height: 64, borderRadius: 20, alignItems: "center", justifyContent: "center" },
   heroContent: { padding: 20, paddingTop: 16 },
-  heroTitle:   { fontSize: 20, fontWeight: "900", letterSpacing: -0.5, marginBottom: 4, textAlign: "center" },
-  heroTagline: { fontSize: 12, fontWeight: "700", textAlign: "center", marginBottom: 16, letterSpacing: 0.2 },
+  heroTitle:   { fontSize: 20, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.5, marginBottom: 4, textAlign: "center" },
+  heroTagline: { fontSize: 12, fontFamily: "DMSans_700Bold", textAlign: "center", marginBottom: 16, letterSpacing: 0.2 },
   featureList: { borderRadius: 14, borderWidth: StyleSheet.hairlineWidth, overflow: "hidden", marginBottom: 18 },
   featureRow:  { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 11, paddingHorizontal: 14 },
   featureIconBox: { width: 32, height: 32, borderRadius: 9, alignItems: "center", justifyContent: "center", flexShrink: 0 },
-  featureText: { fontSize: 13, flex: 1, lineHeight: 18, fontWeight: "500" },
+  featureText: { fontSize: 13, flex: 1, lineHeight: 18, fontFamily: "DMSans_500Medium" },
   cta:         { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 15, overflow: "hidden" },
   ctaGlow:     { position: "absolute", top: 0, left: 0, right: 0, height: "50%", backgroundColor: "rgba(255,255,255,0.12)" },
-  ctaText:     { color: "white", fontWeight: "800", fontSize: 15, letterSpacing: 0.2 },
+  ctaText:     { color: "white", fontFamily: "DMSans_800ExtraBold", fontSize: 15, letterSpacing: 0.2 },
 });

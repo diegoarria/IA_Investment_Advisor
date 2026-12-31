@@ -9,7 +9,7 @@ import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 import StockAvatar from "./StockAvatar";
-import { costTierColor, formatWeightPct } from "../lib/etfFormat";
+import { costTierColor, formatExpenseRatioPct } from "../lib/etfFormat";
 import { useTheme, type Colors } from "../lib/ThemeContext";
 
 export type EtfCardData = {
@@ -51,7 +51,7 @@ export default function EtfCard({ card, onPress }: { card: EtfCardData; onPress:
         <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
           <StockAvatar ticker={card.ticker} size={36} />
           <View style={{ flex: 1 }}>
-            <Text style={{ fontSize: 13.5, fontWeight: "800", color: colors.text }}>{card.ticker}</Text>
+            <Text style={{ fontSize: 13.5, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>{card.ticker}</Text>
             <Text style={{ fontSize: 11.5, color: colors.textMuted }} numberOfLines={2}>
               {t("etf.explorer.cardUnavailable")}
             </Text>
@@ -67,10 +67,10 @@ export default function EtfCard({ card, onPress }: { card: EtfCardData; onPress:
         <StockAvatar ticker={card.ticker} size={36} />
         <View style={{ flex: 1 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-            <Text style={{ fontSize: 13.5, fontWeight: "800", color: colors.text }}>{card.ticker}</Text>
+            <Text style={{ fontSize: 13.5, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>{card.ticker}</Text>
             {!!card.cost_tier && (
               <View style={{ paddingHorizontal: 6, paddingVertical: 1, borderRadius: 6, backgroundColor: `${costTierColor(card.cost_tier)}22` }}>
-                <Text style={{ fontSize: 9.5, fontWeight: "700", color: costTierColor(card.cost_tier) }}>
+                <Text style={{ fontSize: 9.5, fontFamily: "DMSans_700Bold", color: costTierColor(card.cost_tier) }}>
                   {t(`etf.detail.costs.tier.${card.cost_tier}`)}
                 </Text>
               </View>
@@ -88,7 +88,9 @@ export default function EtfCard({ card, onPress }: { card: EtfCardData; onPress:
               {t("etf.explorer.dominantSectorLabel")}: {card.dominant_sector ?? na}
             </Text>
             <Text style={{ fontSize: 10.5, color: colors.textMuted }}>
-              {t("etf.explorer.expenseRatioLabel")}: {formatWeightPct(card.expense_ratio_pct, na)}
+              {card.expense_ratio_pct != null
+                ? `${formatExpenseRatioPct(card.expense_ratio_pct, na)} ${t("etf.explorer.expenseRatioLabel").toLowerCase()}`
+                : `${t("etf.explorer.expenseRatioLabel")}: ${na}`}
             </Text>
           </View>
         </View>

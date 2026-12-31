@@ -1,4 +1,80 @@
 {
+  "plus": {
+    "simulator": {
+      "eyebrow": "Nuvos Plus",
+      "title": "Strategy Lab",
+      "subtitle": "Real backtesting with market data: compare your strategy against the S&P 500 and a classic 60/40, stress-test it against real historical crises, and see whether its risk is typical for your profile — not a generic projection.",
+      "addEtfPlaceholder": "Add ticker...",
+      "maxPositionsReached": "You can combine up to {{max}} instruments.",
+      "weightSum": "Weight sum: {{sum}}%",
+      "initialCapital": "Initial capital",
+      "monthlyContribution": "Monthly contribution (optional)",
+      "period": "Period",
+      "periodOptions": { "1y": "1 year", "3y": "3 years", "5y": "5 years", "10y": "10 years" },
+      "rebalanceFrequency": "Rebalancing",
+      "rebalanceOptions": { "none": "No rebalancing", "monthly": "Monthly", "quarterly": "Quarterly", "annual": "Annual" },
+      "run": "Simulate",
+      "running": "Simulating…",
+      "resultTitle": "Result",
+      "finalValue": "Final value",
+      "totalContributed": "Total contributed",
+      "totalGrowth": "Growth",
+      "moneyWeightedNote": "The real value of the money, with contributions and rebalancing applied — not an annualized rate.",
+      "twrrTitle": "The strategy itself (no contributions)",
+      "cagr": "CAGR",
+      "volatility": "Annualized volatility",
+      "maxDrawdown": "Maximum drawdown",
+      "sharpe": "Sharpe",
+      "sharpeAssumption": "Assumes a {{rate}}% risk-free rate — not a live real rate.",
+      "twrrNote": "Buy-and-hold with fixed weights, to measure the strategy itself without the timing of contributions distorting it.",
+      "unavailable": "We couldn't simulate with the data available.",
+      "unavailableReason": {
+        "no_price_data": "There's no price history for {{ticker}}.",
+        "insufficient_coverage": "At least one instrument doesn't have enough history for the full chosen period."
+      },
+      "error": "Couldn't generate the simulation. Please try again.",
+      "retry": "Retry",
+      "disclaimer": "Educational simulation using real historical data (daily prices adjusted for dividends/splits). Doesn't include broker fees or taxes, doesn't predict future returns, and isn't investment advice.",
+      "vsSp500": "{{diff}}pp vs. S&P 500",
+      "chart": {
+        "title": "Your strategy vs. the market",
+        "subtitle": "Same period, same $100 starting point normalized — a direct comparison, not two separate charts.",
+        "yourStrategy": "Your strategy"
+      },
+      "explain": {
+        "cagr": "How much your strategy grew per year, on average, over the whole period.",
+        "volatility": "How much your strategy's value swung up and down — higher means a bumpier ride, not necessarily a worse outcome.",
+        "maxDrawdown": "The largest drop your strategy suffered from a peak, within the analyzed period.",
+        "sharpe": "Return earned per unit of risk taken — higher is better, but it depends on the risk-free rate assumption below."
+      },
+      "riskProfile": {
+        "title": "Your declared profile: {{cohort}}",
+        "cohort": { "conservative": "conservative", "moderate": "moderate", "aggressive": "aggressive" },
+        "status": {
+          "typical": "This strategy's volatility is typical for your profile.",
+          "higher_than_typical": "This strategy had more volatility than typical for your profile.",
+          "lower_than_typical": "This strategy had less volatility than typical for your profile.",
+          "unknown": "We don't have your declared risk profile yet."
+        },
+        "bandText": "For a profile like yours, typical annualized volatility is between {{low}}% and {{high}}%."
+      },
+      "stressTests": {
+        "title": "Stress tests: real crises from the past",
+        "subtitle": "How YOUR allocation would have done during two real market crashes — historical facts, never a projection.",
+        "maxDrawdown": "max drawdown {{pct}}%",
+        "unavailable": "Not enough history for this window with your current ETFs."
+      },
+      "narrative": {
+        "title": "What this means for you",
+        "beatSp500": "Your strategy beat the S&P 500 by {{diff}} percentage points of CAGR over this period.",
+        "behindSp500": "Your strategy fell {{diff}} percentage points of CAGR short of the S&P 500 over this period.",
+        "moreVolatileThanSp500": "It had {{diff}} points more annualized volatility than the S&P 500 — a bumpier ride to get there.",
+        "lessVolatileThanSp500": "It had {{diff}} points less annualized volatility than the S&P 500 — a steadier ride.",
+        "bearMarketFact": "During the 2022 bear market, this exact allocation would have dropped {{pct}}%.",
+        "riskAboveProfile": "The resulting volatility is above what's typical for your declared risk profile — worth checking whether this mix really matches how much risk you want to take."
+      }
+    }
+  },
   "common": {
     "userLevel": {
       "basico": "Basic",
@@ -352,6 +428,47 @@
   "profile": {
     "viewDetails": "View details",
     "hideDetails": "Hide",
+    "annualReturns": {
+      "title": "My Annual Returns",
+      "subtitle": "Log the return of every year you've invested and see your real average",
+      "addYear": "Add year",
+      "empty": "You haven't logged any year yet. Add your first one to start seeing your average return.",
+      "annualizedAvg": "Annualized average (CAGR)",
+      "simpleAvg": "Simple average",
+      "yearsTracked": "Years tracked",
+      "bestYear": "Best year",
+      "worstYear": "Worst year",
+      "totalGrowth": "Compounded growth",
+      "positiveYears": "Positive years",
+      "negativeYears": "Negative years",
+      "modalTitleAdd": "Add annual return",
+      "modalTitleEdit": "Edit {{year}}'s return",
+      "yearLabel": "Year",
+      "returnLabel": "Return for the year (%)",
+      "returnPlaceholder": "E.g. 12.5 or -8.3",
+      "noteLabel": "Note (optional)",
+      "notePlaceholder": "E.g. extra contributions, broker switch...",
+      "save": "Save",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "confirmDelete": "Delete the return for {{year}}?",
+      "yearInUse": "That year is already logged — its value will be updated. Continue?",
+      "invalidYear": "Year must be between 1950 and {{maxYear}}",
+      "invalidReturn": "Enter a valid number for the return",
+      "saveError": "Couldn't save. Please try again.",
+      "loadError": "Couldn't load your annual returns.",
+      "geometricNote": "CAGR is what you actually earned per year compounded — almost always lower than the simple average when your returns vary year to year.",
+      "editHint": "Tap a year to edit or delete it",
+      "liveBadge": "Live YTD",
+      "liveInfoBody": "This is your real return for the current year (YTD), computed from your portfolio's real prices — the same number you see on Portfolio and in your annual Wrapped. It updates itself day by day as the year goes on: it can't be edited or deleted by hand.",
+      "liveInfoClose": "Got it",
+      "liveYearBlocked": "The current year updates automatically with your real return — it can't be edited by hand.",
+      "vsBenchmarkTitle": "You vs {{label}} (CAGR)",
+      "you": "You",
+      "sp500Short": "S&P 500",
+      "beatingBenchmark": "+{{pts}} pts ahead of the {{label}}",
+      "laggingBenchmark": "-{{pts}} pts behind the {{label}}"
+    },
     "marketNews": "Market news",
     "notificationsSubtitle": "Price alerts and activity",
     "supportSubtitle": "Help and direct contact",
@@ -662,7 +779,13 @@
       "regShort": "Reg.",
       "close": "Close",
       "prePrefix": "Pre",
-      "postPrefix": "Post"
+      "postPrefix": "Post",
+      "metrics": {
+        "volume": "Volume",
+        "marketCap": "Cap.",
+        "pe": "P/E",
+        "earnings": "Earnings"
+      }
     },
     "search": {
       "placeholder": "Search ticker: NVDA, AAPL, TSLA…"
@@ -929,6 +1052,10 @@
       "button": "Search",
       "error": "Couldn't calculate the intrinsic value for that search."
     },
+    "catalogSearch": {
+      "noMatch": "No published company matches \"{{query}}\".",
+      "quickAnalysisCta": "See a quick analysis of \"{{query}}\""
+    },
     "stats": {
       "price": "Price",
       "intrinsicValue": "Intrinsic value",
@@ -1164,8 +1291,8 @@
       "examplesLabel": "Try:"
     },
     "featured": {
-      "undervaluedTitle": "Undervalued companies",
-      "undervaluedDesc": "Current price below the fair value Nuvos calculates.",
+      "undervaluedTitle": "Companies at a good price",
+      "undervaluedDesc": "They cost less today than what Nuvos calculates they're really worth.",
       "highQualityTitle": "High-quality companies",
       "highQualityDesc": "Businesses with the highest Score Nuvos, regardless of today's price.",
       "count": "{{count}} companies"
@@ -1175,7 +1302,7 @@
       "count": "{{count}} companies"
     },
     "chips": {
-      "criterionUndervalued": "Undervalued",
+      "criterionUndervalued": "Good price",
       "criterionHighQuality": "High quality",
       "activeFilters": "Active filters:",
       "clearFilters": "Clear filters",
@@ -1481,8 +1608,10 @@
       "premium": "Premium"
     },
     "cash": {
-      "title": "💵 Available cash to invest",
-      "addCta": "+ Add cash",
+      "title": "Available cash to invest",
+      "description": "Your money in CETES, bank, or other instruments — counts toward your total.",
+      "totalLabel": "Total balance available",
+      "addCashCta": "Add cash",
       "amountPlaceholder": "Amount ({{currency}})",
       "labelPlaceholder": "Note (optional)",
       "cancel": "Cancel",
@@ -1588,13 +1717,22 @@
     },
     "goal": {
       "title": "FINANCIAL GOAL",
+      "label": "Financial goal",
+      "description": "Your target and how far you have left to go.",
       "reachedBadge": "Reached!",
+      "reached": "Reached!",
       "completed": "completed",
       "accumulated": "accumulated",
+      "accumulatedLabel": "Accumulated capital",
+      "remainingLabel": "Remaining capital",
       "reachedFull": "Goal reached 🎉",
+      "goalReached": "Goal reached! 🎉",
       "remaining": "Remaining",
       "target": "Goal:",
+      "goalPrefix": "Goal:",
       "rateNote": "At a {{rate}}/year rate (historical), you'll get there in {{time}}",
+      "rateLabel": "If you keep a {{rate}} annual return, you'd get there in {{time}}",
+      "rateDisclaimer": "This is your own assumption for estimating the time — it's not a prediction or a guarantee from Nuvos about your real return.",
       "timeMonths": "{{count}} months",
       "timeYearHalf": "~1.5 years",
       "timeYears": "~{{count}} years"
@@ -1766,10 +1904,29 @@
       },
       "summary": {
         "emptyPortfolio": "Add positions to see your distribution.",
+        "noVerifiedValue": "We couldn't verify the market value of any position — check the positions below.",
         "positionsCount": "{{count}} positions",
         "unverifiableNote": "{{count}} position(s) couldn't be verified — this may limit what we show in sectors and geography.",
-        "actionUnderstand": "Understand my distribution"
+        "actionUnderstand": "Understand my distribution",
+        "actionUnderstandHint": "Review positions, sectors, and geography in as much detail as you want.",
+        "actionSimulate": "Before investing",
+        "actionSimulateHint": "Simulate a hypothetical investment before deciding.",
+        "seeBreakdown": "See the breakdown and how we calculated it",
+        "pulse": {
+          "title": "What changed since your last comparison",
+          "before": "Before",
+          "after": "Now",
+          "seeDates": "See dates and coverage",
+          "comparedDates": "Comparison between {{before}} and {{after}}.",
+          "partialCoverage": "This comparison has partial coverage in some dimension — some of the difference could be due to that, not a real economic change.",
+          "exploreSectors": "Explore sectors",
+          "explorePositions": "Explore positions"
+        }
       },
+      "understand": {
+        "exploreTitle": "Explore your portfolio"
+      },
+      "detailsToggle": "View coverage, sources, and excluded data",
       "nav": {
         "backToSummary": "Summary"
       },
@@ -1860,13 +2017,30 @@
         "otherChanges": "Other changes",
         "disclaimer": "These observations are generated with fixed rules over the real before/after data — never by artificial intelligence, risk scores, or buy/sell recommendations.",
         "noBeforeVerified": "We couldn't verify any real position before this simulation — the \"before\" state starts from zero.",
+        "mostRelevantChange": "Most relevant exposure change",
+        "sectorTitle": "Sector distribution",
+        "concentrationTitle": "Position with the largest weight: {{ticker}}",
+        "geographyTitle": "Geographic exposure",
+        "coverageTitle": "Data coverage",
+        "coverageNote": "Sector coverage: {{before}} before → {{after}} after.",
+        "concentrationChangeLabel": "Weight before and after",
+        "understand": {
+          "title": "What you should understand about this simulation",
+          "empty": "There isn't enough data to generate observations about this simulation.",
+          "categoryTitles": {
+            "position_weight": "Your investment's weight",
+            "sector_shift": "Sector shift",
+            "concentration_change": "Concentration change",
+            "coverage_gap": "Data not included"
+          }
+        },
         "error": {
           "invalid": "We couldn't simulate this investment.",
           "generic": "We couldn't generate the simulation right now."
         },
         "perspective": {
-          "distribution": "Sectors",
-          "exposure": "Geography",
+          "distribution": "Distribution",
+          "exposure": "Exposure",
           "history": "History"
         },
         "history": {
@@ -1878,6 +2052,45 @@
           "partialWindow": "partial window — not every instrument has full history",
           "warnings": "Some data has warnings — see the web for full detail.",
           "errorGeneric": "We couldn't generate the historical comparison right now."
+        },
+        "whatIf": {
+          "title": "What would have happened if you had invested?",
+          "subtitle": "Find out how much your investment would be worth today if you had bought this asset in the past and held it.",
+          "period": {
+            "ytd": "Year to date",
+            "1y": "1 year",
+            "3y": "3 years",
+            "5y": "5 years",
+            "real": "Your real position"
+          },
+          "loading": "Calculating the historical simulation…",
+          "errorGeneric": "We couldn't calculate this simulation right now. Try again in a few seconds.",
+          "finalValue": "Hypothetical current value",
+          "initialAmount": "Initial capital",
+          "cagr": "Annualized return (CAGR)",
+          "cagrNotAvailable": "The period is too short to calculate an annualized rate.",
+          "dateRange": "From {{start}} to {{end}} ({{observations}} trading sessions).",
+          "windowPartial": "Partial history: the earliest available data for this asset is {{start}} — it doesn't go back further.",
+          "nativeCurrencyNote": "This result is in {{currency}}, the currency this asset trades in — it was not converted to {{portfolioCurrency}}, your portfolio's currency.",
+          "fetchWarningsNote": "We found a minor inconsistency in this asset's price history; the first real value seen for each date was used.",
+          "methodologyToggle": "See methodology and sources",
+          "sourcesTitle": "Sources",
+          "periodUnavailable": {
+            "insufficient_history": "There isn't enough price history for this asset for this period.",
+            "window_too_short": "The available history for this period is too short for a reliable simulation.",
+            "no_price_history": "We couldn't find price history for this asset.",
+            "no_valid_lots_with_price": "We couldn't value your purchases of this asset with the available price information.",
+            "no_real_position": "You don't have an open position in this asset in this portfolio.",
+            "generic": "We couldn't calculate this simulation for the selected period with the available information."
+          },
+          "realPosition": {
+            "note": "Calculated with the real purchases you already have recorded in Portfolio for {{ticker}} — not an amount or period chosen here.",
+            "cagrApprox": "Approximate: a weighted average of the amount and age of each purchase — not an exact internal rate of return (IRR).",
+            "lotsToggle": "See the detail of your purchases",
+            "lotPurchaseDate": "Purchase date",
+            "lotAmount": "Amount invested",
+            "lotCurrentValue": "Value today"
+          }
         }
       }
     },
@@ -2636,6 +2849,8 @@
     "loadMore": "Load more"
   },
   "vault": {
+    "profileLinkTitle": "Nuvos Vault",
+    "profileLinkSubtitle": "Your saved analyses, notes, and theses, all in one place",
     "overview": {
       "title": "Nuvos Vault",
       "subtitle": "The personal financial memory of your analyses, theses, and decisions",
@@ -4904,6 +5119,23 @@
       "noDescription": "We don't have a simplified, validated English description for this fund yet.",
       "ctaFromDetail": "Compare with another ETF"
     },
+    "xray": {
+      "title": "Your ETF X-Ray",
+      "subtitle": "Only your ETFs: sector and geographic exposure, concentration, and what would happen if you added another ETF from a different sector or index.",
+      "loadError": "We couldn't load your ETF X-Ray.",
+      "simError": "We couldn't simulate this addition.",
+      "emptyHasOtherAssets": "Your portfolio has positions, but no ETFs yet — this X-Ray only covers ETFs.",
+      "emptyNoPortfolio": "You don't have any ETFs in your portfolio yet.",
+      "goToPortfolio": "Go to your Portfolio →",
+      "scopeNote": "Only your ETFs are shown — your individual stocks aren't part of these calculations.",
+      "simTitle": "What would happen if you added another ETF?",
+      "simSubtitle": "Simulate adding an ETF from another sector, region, or index to your current X-Ray — ETFs only, never individual stocks.",
+      "tickerPlaceholder": "ETF ticker",
+      "simRun": "Simulate",
+      "simResultTitle": "With {{ticker}} ({{amount}})",
+      "sectorDeltaTitle": "Sector change",
+      "countryDeltaTitle": "Geographic change"
+    },
     "explorer": {
       "title": "Explore ETFs",
       "subtitle": "Find exchange-traded funds by name, ticker, or category.",
@@ -4913,8 +5145,17 @@
       "searchPlaceholder": "Search by name or ticker (e.g. Vanguard, Technology, VOO)",
       "searchEmpty": "We couldn't find any ETFs matching \"{{query}}\".",
       "searchError": "We couldn't search right now. Try again.",
+      "heroEyebrow": "INVEST WITH UNDERSTANDING",
+      "heroTitle": "Know what you're buying before choosing an ETF",
+      "heroSubtitle": "Compare costs, concentration, and exposure in plain language. Rule out what doesn't fit, then dig deeper into the funds you want to understand.",
+      "value": {
+        "costs": "What it may cost you",
+        "exposure": "What you're investing in",
+        "risk": "How concentrated it is"
+      },
       "categoriesTitle": "Categories",
       "categoriesEducationalNote": "These categories are curated groupings for exploring, not a formal GICS sector classification.",
+      "categoriesLoading": "Loading categories…",
       "categoriesError": "We couldn't load categories right now.",
       "categories": {
         "mercado_amplio": "Broad market",
@@ -4925,8 +5166,13 @@
         "consumo_e_industria": "Consumer and industrial"
       },
       "resultsTitle": "Results",
+      "searchLoading": "Searching…",
+      "loadingMore": "Loading more…",
+      "moreSearchResults": "See more ETFs",
+      "loadingSearchResults": "Loading more ETFs…",
       "cardUnavailable": "We couldn't load this ETF's data right now.",
       "expenseRatioLabel": "Annual fee",
+      "expenseRatioExplainer": "What the fund charges every year, automatically, on the money you have invested in it.",
       "discoveryTitle": "Start by getting to know these funds",
       "discoveryNote": "These are educational examples of different kinds of exposure — not a recommendation, and not necessarily the best options available.",
       "categoryCuratedNote": "A curated selection of well-known examples — not an exhaustive list of every ETF in this category.",
@@ -4934,7 +5180,10 @@
       "loadMore": "Load more",
       "dominantSectorLabel": "Dominant sector",
       "compareCta": "Compare",
-      "labCta": "Lab"
+      "ownershipCta": "Real cost",
+      "labCta": "Portfolio Lab",
+      "simulatorCta": "Strategy Simulator",
+      "xrayCta": "X-Ray your portfolio"
     },
     "lab": {
       "title": "Portfolio Lab",
@@ -4958,6 +5207,10 @@
       "historicalNotComparable": "These ETFs quote in different currencies — their returns aren't directly comparable.",
       "oneYearReturn": "{{pct}}% over 1 year",
       "historicalUnavailable": "Not enough data",
+      "hideCompare": "Hide comparison",
+      "showCompare": "Compare with another portfolio",
+      "compareTitle": "Compare hypothetical portfolios",
+      "selectPortfolioToCompare": "Select a portfolio to compare",
       "disclaimer": "Portfolio Lab is an educational experimentation tool. Nuvos never recommends which ETF to buy, sell, or what weight to use — it only helps you understand what you'd be building. Exposure is computed at the fund's aggregate level, not per individual company, because individual holdings data isn't currently available."
     },
     "ownership": {
@@ -4978,6 +5231,10 @@
       "expenseRatioInline": "annual fee {{pct}}%",
       "expenseRatioUnavailable": "We couldn't confirm this ETF's real fee — it isn't included in the simulation.",
       "costImpactLine": "The accumulated cost takes {{impact}} ({{pct}}%) off a zero-fee scenario.",
+      "tableTitle": "Cost impact by horizon",
+      "colEtf": "ETF",
+      "yearsShort": "{{n}}y",
+      "tableNote": "Each cell shows how much capital you lose purely from the fund's fee, compared to an identical zero-cost scenario with the same contribution and the same hypothetical return.",
       "disclaimer": "This simulation is a deterministic educational tool, not a prediction. It doesn't include tracking difference, bid-ask spread, liquidity, or taxes — reliable data for those isn't available yet. Nuvos never recommends which ETF to buy or sell."
     },
     "compare": {
@@ -5026,6 +5283,11 @@
         "insufficient": "There isn't enough history to calculate these measures reliably."
       },
       "annualCostExample": "Approx. annual cost on {{amount}}",
+      "costsAndPositions": {
+        "title": "Costs and positions",
+        "incomplete": "Annual fees are missing for at least one fund, so no estimated difference is calculated.",
+        "spread": "Difference between the highest and lowest expense ratio: {{percentagePoints}} percentage points, equal to {{currency}} {{amount}} per year for every 10,000 invested. This is a proportional example and excludes broker costs."
+      },
       "portfolio": {
         "title": "How could this change my portfolio?",
         "description": "Simulate the same hypothetical contribution to each ETF in the active portfolio ({{portfolio}}), in {{currency}}. Only verified sector and country exposures are used.",

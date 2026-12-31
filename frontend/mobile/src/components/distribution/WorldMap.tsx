@@ -80,7 +80,7 @@ export default function WorldMap({ rows, currency, na, colors }: { rows: Row[]; 
       <View style={styles.detailSlot}>
         {selected ? (
           <View style={[styles.detail, { backgroundColor: colors.card }]}>
-            <Text style={{ color: colors.text, fontSize: 13, fontWeight: "700" }}>{selected.country}</Text>
+            <Text style={{ color: colors.text, fontSize: 13, fontFamily: "DMSans_700Bold" }}>{selected.country}</Text>
             <Text style={{ color: colors.textSub, fontSize: 12.5, marginTop: 2 }}>{fmtPct(selected.pct, na)} · {fmtMoney(selected.value, currency, na)}</Text>
           </View>
         ) : (

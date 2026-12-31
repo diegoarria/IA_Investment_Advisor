@@ -69,6 +69,6 @@ const s = StyleSheet.create({
   },
   initials: {
     color: "#00d47e",
-    fontWeight: "800",
+    fontFamily: "DMSans_800ExtraBold",
   },
 });

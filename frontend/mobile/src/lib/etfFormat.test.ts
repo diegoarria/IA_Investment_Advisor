@@ -27,12 +27,17 @@ describe("isValidEtfTicker", () => {
     expect(isValidEtfTicker("BRK.B")).toBe(true);
   });
 
+  it("accepts international listings with numeric symbols and exchange suffixes", () => {
+    expect(isValidEtfTicker("2800.HK")).toBe(true);
+    expect(isValidEtfTicker("1234.TW")).toBe(true);
+  });
+
   it("accepts lowercase input by normalizing before validating", () => {
     expect(isValidEtfTicker("voo")).toBe(true);
   });
 
-  it("rejects a ticker longer than 6 letters before the suffix", () => {
-    expect(isValidEtfTicker("TOOLONGTICKER")).toBe(false);
+  it("rejects a ticker longer than the supported global symbol length", () => {
+    expect(isValidEtfTicker("TOOLONGTICKER123456")).toBe(false);
   });
 
   it("rejects an empty string", () => {

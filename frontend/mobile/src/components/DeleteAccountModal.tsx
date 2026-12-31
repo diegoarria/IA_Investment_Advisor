@@ -99,7 +99,7 @@ export default function DeleteAccountModal() {
         <View style={{ width: "100%", maxWidth: 420, borderRadius: 20, borderWidth: 1, padding: 24, backgroundColor: colors.card, borderColor: colors.border }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 12 }}>
             <Ionicons name="warning" size={22} color="#ef4444" />
-            <Text style={{ fontSize: 18, fontWeight: "900", color: colors.text, flex: 1 }}>
+            <Text style={{ fontSize: 18, fontFamily: "DMSans_800ExtraBold", color: colors.text, flex: 1 }}>
               {t("profile.deleteAccountTitle")}
             </Text>
           </View>
@@ -119,14 +119,14 @@ export default function DeleteAccountModal() {
                 {t("profile.deleteAccountSubscriptionNote")}
               </Text>
               <TouchableOpacity onPress={() => Linking.openURL("https://apps.apple.com/account/subscriptions")}>
-                <Text style={{ fontSize: 12, fontWeight: "800", color: colors.accentLight ?? "#00d47e" }}>
+                <Text style={{ fontSize: 12, fontFamily: "DMSans_800ExtraBold", color: colors.accentLight ?? "#00d47e" }}>
                   {t("profile.deleteAccountManageSubscription")}
                 </Text>
               </TouchableOpacity>
             </View>
           )}
 
-          <Text style={{ fontSize: 12, fontWeight: "700", color: colors.textSub, marginBottom: 8 }}>
+          <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: colors.textSub, marginBottom: 8 }}>
             {t("profile.deleteAccountTypeInstruction", { word: confirmWord })}
           </Text>
 
@@ -145,7 +145,7 @@ export default function DeleteAccountModal() {
               paddingHorizontal: 14,
               paddingVertical: Platform.OS === "ios" ? 12 : 8,
               fontSize: 16,
-              fontWeight: "700",
+              fontFamily: "DMSans_700Bold",
               color: colors.text,
               marginBottom: 14,
             }}
@@ -174,13 +174,13 @@ export default function DeleteAccountModal() {
             }}
           >
             {deleting && <ActivityIndicator size="small" color="#fff" />}
-            <Text style={{ color: "#fff", fontWeight: "900", fontSize: 15 }}>
+            <Text style={{ color: "#fff", fontFamily: "DMSans_800ExtraBold", fontSize: 15 }}>
               {deleting ? t("profile.deleteAccountDeleting") : t("profile.deleteAccountYes")}
             </Text>
           </TouchableOpacity>
 
           <TouchableOpacity onPress={handleClose} disabled={deleting} style={{ paddingVertical: 10, alignItems: "center" }}>
-            <Text style={{ color: colors.textDim, fontSize: 13, fontWeight: "600" }}>
+            <Text style={{ color: colors.textDim, fontSize: 13, fontFamily: "DMSans_600SemiBold" }}>
               {t("common.cancel")}
             </Text>
           </TouchableOpacity>

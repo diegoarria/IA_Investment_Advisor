@@ -31,15 +31,21 @@ export interface RadarColors {
   down: string;
 }
 
+// Diego, 2026-12-30: el fondo de pantalla de Radar pasa a ser el mismo
+// estándar oscuro/claro de toda la app (ThemeContext.tsx `dark.bg`/
+// `light.bg`) — el resto de la paleta (tarjetas, acento verde, bordes,
+// texto) permanece exactamente como quedó en la decisión del 2026-12-15,
+// sin revertirla; solo el `bg` deja de ser el casi-negro-verde propio de
+// Radar para alinear la pantalla de fondo con el resto de Nuvos.
 export const RADAR_DARK: RadarColors = {
-  bg: "#020C06", raised: "#071A0F", card: "#0A2213", card2: "#0D2817",
+  bg: "#03060e", raised: "#071A0F", card: "#0A2213", card2: "#0D2817",
   border: "rgba(22,163,74,0.16)", borderStrong: "rgba(22,163,74,0.32)",
   text: "#F3F7F4", sub: "#9CB3A3", muted: "#5E7868", dim: "#3A4A40",
   accent: "#16A34A", accentLight: "#4ADE80", up: "#4ADE80", down: "#F87171",
 };
 
 export const RADAR_LIGHT: RadarColors = {
-  bg: "#F4F9F5", raised: "#E9F3EB", card: "#FFFFFF", card2: "#F3FAF4",
+  bg: "#f4f7fb", raised: "#E9F3EB", card: "#FFFFFF", card2: "#F3FAF4",
   border: "rgba(22,163,74,0.18)", borderStrong: "rgba(22,163,74,0.32)",
   text: "#071A0F", sub: "#355645", muted: "#5B7A68", dim: "#9BB8A7",
   accent: "#16A34A", accentLight: "#15803D", up: "#15803D", down: "#DC2626",

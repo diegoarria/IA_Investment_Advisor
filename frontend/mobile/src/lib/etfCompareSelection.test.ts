@@ -12,16 +12,16 @@ describe("addToCompareSelection", () => {
     expect(result.selected).toEqual(["VOO", "QQQ"]);
   });
 
-  it("rejects a 4th ticker — mirrors backend MAX_COMPARE=3", () => {
-    const result = addToCompareSelection(["VOO", "QQQ", "VXUS"], "SPY", MAX_COMPARE);
+  it("rejects a 6th ticker — mirrors backend MAX_COMPARE=5", () => {
+    const result = addToCompareSelection(["VOO", "QQQ", "VXUS", "SPY", "VTI"], "IWM", MAX_COMPARE);
     expect(result.error).toBe("max_reached");
-    expect(result.selected).toEqual(["VOO", "QQQ", "VXUS"]);
+    expect(result.selected).toEqual(["VOO", "QQQ", "VXUS", "SPY", "VTI"]);
   });
 
-  it("allows exactly 3 tickers total", () => {
-    const result = addToCompareSelection(["VOO", "QQQ"], "VXUS", MAX_COMPARE);
+  it("allows exactly 5 tickers total", () => {
+    const result = addToCompareSelection(["VOO", "QQQ", "VXUS", "SPY"], "VTI", MAX_COMPARE);
     expect(result.error).toBeNull();
-    expect(result.selected).toHaveLength(3);
+    expect(result.selected).toHaveLength(5);
   });
 });
 

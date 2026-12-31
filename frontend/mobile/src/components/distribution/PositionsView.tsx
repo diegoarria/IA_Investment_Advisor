@@ -106,7 +106,7 @@ export default function PositionsView({ positions, topPositions, largestPct, tot
                 style={[styles.sortChip, { backgroundColor: sort === o.key ? colors.accentLight : colors.bgRaised }]}
                 activeOpacity={0.8}
               >
-                <Text style={{ fontSize: 11, fontWeight: "800", color: sort === o.key ? "#04140c" : colors.textSub }}>
+                <Text style={{ fontSize: 11, fontFamily: "DMSans_800ExtraBold", color: sort === o.key ? "#04140c" : colors.textSub }}>
                   {t(`portfolio.distribution.positions.${o.i18nKey}`)}
                 </Text>
               </TouchableOpacity>
@@ -190,14 +190,14 @@ export default function PositionsView({ positions, topPositions, largestPct, tot
 const styles = StyleSheet.create({
   sortRow: { flexDirection: "row", flexWrap: "wrap", gap: 6, marginBottom: 10 },
   sortChip: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: 8 },
-  sectionLabel: { fontSize: 11, fontWeight: "800", textTransform: "uppercase", marginBottom: 10 },
+  sectionLabel: { fontSize: 11, fontFamily: "DMSans_800ExtraBold", textTransform: "uppercase", marginBottom: 10 },
   statsRow: { flexDirection: "row", borderRadius: 14, borderWidth: StyleSheet.hairlineWidth, overflow: "hidden", marginBottom: 12 },
   statCell: { flex: 1, paddingHorizontal: 12, paddingVertical: 10, borderRightWidth: StyleSheet.hairlineWidth },
-  statValue: { fontSize: 18, fontWeight: "900", letterSpacing: -0.3 },
-  statLabel: { fontSize: 10.5, fontWeight: "700", marginTop: 2 },
+  statValue: { fontSize: 18, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.3 },
+  statLabel: { fontSize: 10.5, fontFamily: "DMSans_700Bold", marginTop: 2 },
   segmentedBar: { flexDirection: "row", alignItems: "center", gap: 2 },
   barRow: { flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 6 },
-  barTicker: { fontSize: 12, fontWeight: "700", width: 46 },
+  barTicker: { fontSize: 12, fontFamily: "DMSans_700Bold", width: 46 },
   barTrack: { flex: 1, height: 6, borderRadius: 3, overflow: "hidden" },
-  barPct: { fontSize: 11.5, fontWeight: "700", width: 42, textAlign: "right" },
+  barPct: { fontSize: 11.5, fontFamily: "DMSans_700Bold", width: 42, textAlign: "right" },
 });

@@ -108,10 +108,10 @@ const s = StyleSheet.create({
   card:        { borderRadius: 20, overflow: "hidden", borderWidth: 1, shadowColor: "#000", shadowOffset: { width: 0, height: 3 }, shadowOpacity: 0.12, shadowRadius: 8, elevation: 4 },
   accentBar:   { height: 4, backgroundColor: TOOL_COLOR },
   headerIconBox: { width: 34, height: 34, borderRadius: 10, alignItems: "center", justifyContent: "center" },
-  title:       { fontSize: 14, fontWeight: "800" },
+  title:       { fontSize: 14, fontFamily: "DMSans_800ExtraBold" },
   sub:         { fontSize: 11, marginTop: 1 },
   metricsGrid: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   metricCell:  { width: "31%", borderRadius: 10, padding: 10 },
-  metricLabel: { fontSize: 9, fontWeight: "700", textTransform: "uppercase", marginBottom: 4 },
-  metricValue: { fontSize: 15, fontWeight: "800" },
+  metricLabel: { fontSize: 9, fontFamily: "DMSans_700Bold", textTransform: "uppercase", marginBottom: 4 },
+  metricValue: { fontSize: 15, fontFamily: "DMSans_800ExtraBold" },
 });

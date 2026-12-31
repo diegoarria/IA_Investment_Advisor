@@ -149,13 +149,13 @@ export default function WeeklyRitualQuestionScreen() {
           <View style={{ alignItems: "center", gap: 14 }}>
             <Text style={{ color: colors.textMuted, fontSize: 13, textAlign: "center" }}>{t("weeklyRitual.question.error")}</Text>
             <TouchableOpacity onPress={load} style={[st.cta, { backgroundColor: GREEN, paddingHorizontal: 28 }]}>
-              <Text style={{ color: "#000", fontWeight: "900", fontSize: 13 }}>{t("weeklyRitual.question.retry")}</Text>
+              <Text style={{ color: "#000", fontFamily: "DMSans_800ExtraBold", fontSize: 13 }}>{t("weeklyRitual.question.retry")}</Text>
             </TouchableOpacity>
           </View>
         ) : (
           <View style={[st.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
             <View style={[st.headerRow, { borderColor: colors.border }]}>
-              <Text style={{ fontSize: 12, fontWeight: "900", color: GREEN }}>🎯 {t("weeklyRitual.question.title")}</Text>
+              <Text style={{ fontSize: 12, fontFamily: "DMSans_800ExtraBold", color: GREEN }}>🎯 {t("weeklyRitual.question.title")}</Text>
             </View>
 
             <View style={st.body}>
@@ -175,9 +175,9 @@ export default function WeeklyRitualQuestionScreen() {
                     disabled={data.voted || voting}
                     style={[st.option, { backgroundColor: bg, borderColor: border }]}
                   >
-                    <Text style={{ color: textColor, fontSize: 14, fontWeight: "600", flex: 1 }}>{label}</Text>
+                    <Text style={{ color: textColor, fontSize: 14, fontFamily: "DMSans_600SemiBold", flex: 1 }}>{label}</Text>
                     {data.voted && pctVal !== null && pctVal !== undefined && (
-                      <Text style={{ color: textColor, fontSize: 13, fontWeight: "900" }}>{pctVal}%</Text>
+                      <Text style={{ color: textColor, fontSize: 13, fontFamily: "DMSans_800ExtraBold" }}>{pctVal}%</Text>
                     )}
                   </TouchableOpacity>
                 );
@@ -202,15 +202,15 @@ export default function WeeklyRitualQuestionScreen() {
                 {!isPremium ? (
                   <TouchableOpacity onPress={() => setPaywallOpen(true)} style={[st.cta, { backgroundColor: colors.bgRaised, flexDirection: "row", justifyContent: "center", gap: 6 }]}>
                     <Ionicons name="lock-closed" size={14} color={colors.textMuted} />
-                    <Text style={{ color: colors.textMuted, fontWeight: "800", fontSize: 13 }}>{t("weeklyRitual.question.premiumCta")}</Text>
+                    <Text style={{ color: colors.textMuted, fontFamily: "DMSans_800ExtraBold", fontSize: 13 }}>{t("weeklyRitual.question.premiumCta")}</Text>
                   </TouchableOpacity>
                 ) : !revealNuvos ? (
                   <TouchableOpacity onPress={() => setRevealNuvos(true)} style={[st.cta, { backgroundColor: GREEN }]}>
-                    <Text style={{ color: "#000", fontWeight: "900", fontSize: 13, textAlign: "center" }}>{t("weeklyRitual.question.revealCta")}</Text>
+                    <Text style={{ color: "#000", fontFamily: "DMSans_800ExtraBold", fontSize: 13, textAlign: "center" }}>{t("weeklyRitual.question.revealCta")}</Text>
                   </TouchableOpacity>
                 ) : (
                   <View style={[st.reveal, { backgroundColor: "rgba(0,212,126,0.06)", borderColor: "rgba(0,212,126,0.2)" }]}>
-                    <Text style={{ fontSize: 12, fontWeight: "900", color: GREEN, marginBottom: 6 }}>
+                    <Text style={{ fontSize: 12, fontFamily: "DMSans_800ExtraBold", color: GREEN, marginBottom: 6 }}>
                       {t("weeklyRitual.question.nuvosChoiceLabel", { option: data.nuvos_choice === "a" ? data.option_a : data.option_b })}
                     </Text>
                     <Text style={{ fontSize: 12, lineHeight: 18, color: colors.textSub }}>{data.nuvos_explanation}</Text>
@@ -232,7 +232,7 @@ const st = StyleSheet.create({
   card: { width: "100%", maxWidth: 420, borderRadius: 24, borderWidth: 1, overflow: "hidden" },
   headerRow: { paddingHorizontal: 20, paddingTop: 20, paddingBottom: 12, borderBottomWidth: 1 },
   body: { padding: 20 },
-  question: { fontSize: 14, fontWeight: "900", marginBottom: 16, lineHeight: 20 },
+  question: { fontSize: 14, fontFamily: "DMSans_800ExtraBold", marginBottom: 16, lineHeight: 20 },
   option: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 16, paddingVertical: 12, borderRadius: 16, borderWidth: 1, marginBottom: 8 },
   footer: { paddingHorizontal: 20, paddingBottom: 20 },
   cta: { paddingVertical: 12, borderRadius: 16 },

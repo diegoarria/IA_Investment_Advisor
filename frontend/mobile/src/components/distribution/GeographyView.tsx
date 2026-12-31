@@ -112,7 +112,7 @@ export default function GeographyView({ byCountry, etfCoveragePct, equityCoverag
 }
 
 const styles = StyleSheet.create({
-  subheading: { fontSize: 11, fontWeight: "800", textTransform: "uppercase", marginBottom: 10 },
+  subheading: { fontSize: 11, fontFamily: "DMSans_800ExtraBold", textTransform: "uppercase", marginBottom: 10 },
   mapHeader: { marginBottom: 10 },
   noteRow: { flexDirection: "row", alignItems: "flex-start", marginTop: 4, marginBottom: 14 },
 });

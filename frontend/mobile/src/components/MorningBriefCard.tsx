@@ -45,7 +45,7 @@ export default function MorningBriefCard({ style }: { style?: StyleProp<ViewStyl
   return (
     <View style={[{ padding: 14, borderRadius: 16, borderWidth: 1, backgroundColor: "rgba(0,168,94,0.06)", borderColor: "rgba(0,168,94,0.2)" }, style]}>
       <View style={{ flexDirection: "row", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 8, gap: 10 }}>
-        <Text style={{ flex: 1, fontSize: 14.5, fontWeight: "700", color: colors.text }}>{brief.title}</Text>
+        <Text style={{ flex: 1, fontSize: 14.5, fontFamily: "DMSans_700Bold", color: colors.text }}>{brief.title}</Text>
         <TouchableOpacity onPress={close} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
           <Ionicons name="close" size={16} color={colors.textMuted} />
         </TouchableOpacity>
@@ -62,7 +62,7 @@ export default function MorningBriefCard({ style }: { style?: StyleProp<ViewStyl
         onPress={close}
         style={{ alignSelf: "flex-start", paddingHorizontal: 12, paddingVertical: 6, borderRadius: 10, backgroundColor: colors.accent }}
       >
-        <Text style={{ fontSize: 12, fontWeight: "800", color: "#fff" }}>{t("morningBrief.read")}</Text>
+        <Text style={{ fontSize: 12, fontFamily: "DMSans_800ExtraBold", color: "#fff" }}>{t("morningBrief.read")}</Text>
       </TouchableOpacity>
     </View>
   );

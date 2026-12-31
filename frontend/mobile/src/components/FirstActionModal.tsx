@@ -136,7 +136,7 @@ const s = StyleSheet.create({
   },
   header:   { alignItems: "center", gap: 6 },
   emoji:    { fontSize: 40 },
-  title:    { fontSize: 24, fontWeight: "800", letterSpacing: -0.5 },
+  title:    { fontSize: 24, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.5 },
   subtitle: { fontSize: 14, textAlign: "center" },
 
   actions: { gap: 10 },
@@ -154,7 +154,7 @@ const s = StyleSheet.create({
     flexShrink: 0,
   },
   actionText: { flex: 1, gap: 2 },
-  actionTitle: { fontSize: 14, fontWeight: "700" },
+  actionTitle: { fontSize: 14, fontFamily: "DMSans_700Bold" },
   actionDesc:  { fontSize: 12, lineHeight: 17 },
 
   skip:     { alignItems: "center", paddingTop: 4 },

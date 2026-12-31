@@ -488,7 +488,7 @@ export default function MobileEarningsCalendar({
                     {entry.why_it_matters && (
                       <View style={[s.analysisBox, { backgroundColor: colors.bgRaised }]}>
                         <Text style={[s.analysisText, { color: colors.textSub }]}>
-                          <Text style={{ fontWeight: "700", color: colors.text }}>{t("mobileEarningsCalendar.macro.whyItMatters")}: </Text>
+                          <Text style={{ fontFamily: "DMSans_700Bold", color: colors.text }}>{t("mobileEarningsCalendar.macro.whyItMatters")}: </Text>
                           {entry.why_it_matters}
                         </Text>
                       </View>
@@ -499,7 +499,7 @@ export default function MobileEarningsCalendar({
                       macroImpact[entry.event_id] ? (
                         <View style={[s.analysisBox, { backgroundColor: "rgba(0,168,94,0.10)", marginTop: 6 }]}>
                           <Text style={[s.analysisText, { color: colors.text }]}>
-                            <Text style={{ fontWeight: "700", color: colors.accentLight }}>{t("mobileEarningsCalendar.macro.yourPortfolio")}: </Text>
+                            <Text style={{ fontFamily: "DMSans_700Bold", color: colors.accentLight }}>{t("mobileEarningsCalendar.macro.yourPortfolio")}: </Text>
                             {macroImpact[entry.event_id]}
                           </Text>
                         </View>
@@ -722,7 +722,7 @@ function makeStyles(_colors: unknown) {
     },
     navBtn: { padding: 4 },
     monthCenter: { flexDirection: "row", alignItems: "center", gap: 6 },
-    monthTitle: { fontSize: 14, fontWeight: "800" },
+    monthTitle: { fontSize: 14, fontFamily: "DMSans_800ExtraBold" },
 
     dowRow: {
       flexDirection: "row",
@@ -730,7 +730,7 @@ function makeStyles(_colors: unknown) {
     },
     dowLabel: {
       flex: 1, textAlign: "center",
-      fontSize: 10, fontWeight: "700",
+      fontSize: 10, fontFamily: "DMSans_700Bold",
       paddingVertical: 6,
       textTransform: "uppercase" as const,
     },
@@ -752,14 +752,14 @@ function makeStyles(_colors: unknown) {
       alignItems: "center", justifyContent: "center",
       marginBottom: 2,
     },
-    dayNum: { fontSize: 11, fontWeight: "700" },
+    dayNum: { fontSize: 11, fontFamily: "DMSans_700Bold" },
     tickerBadge: {
       borderRadius: 4,
       paddingHorizontal: 3, paddingVertical: 1,
       marginTop: 1,
       maxWidth: "100%",
     },
-    tickerBadgeText: { fontSize: 8, fontWeight: "800" },
+    tickerBadgeText: { fontSize: 8, fontFamily: "DMSans_800ExtraBold" },
     eventDot: { width: 5, height: 5, borderRadius: 2.5, marginTop: 2 },
     macroDot: {
       width: 14, height: 14, borderRadius: 7,
@@ -773,7 +773,7 @@ function makeStyles(_colors: unknown) {
       gap: 0,
     },
     detailTitle: {
-      fontSize: 12, fontWeight: "800",
+      fontSize: 12, fontFamily: "DMSans_800ExtraBold",
       marginBottom: 10,
       textTransform: "capitalize",
     },
@@ -792,26 +792,26 @@ function makeStyles(_colors: unknown) {
     detailHeader: {
       flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 5, marginBottom: 6,
     },
-    detailTicker: { fontSize: 14, fontWeight: "900", letterSpacing: -0.3 },
+    detailTicker: { fontSize: 14, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.3 },
     eventTypeBadge: {
       flexDirection: "row", alignItems: "center", gap: 3,
       borderRadius: 5, paddingHorizontal: 6, paddingVertical: 2,
     },
-    eventTypeText: { fontSize: 9, fontWeight: "800" },
+    eventTypeText: { fontSize: 9, fontFamily: "DMSans_800ExtraBold" },
     badge: {
       flexDirection: "row", alignItems: "center", gap: 3,
       borderRadius: 5, paddingHorizontal: 6, paddingVertical: 2,
     },
-    badgeText: { fontSize: 9, fontWeight: "700" },
-    statusText: { fontSize: 10, fontWeight: "700", marginLeft: "auto" },
+    badgeText: { fontSize: 9, fontFamily: "DMSans_700Bold" },
+    statusText: { fontSize: 10, fontFamily: "DMSans_700Bold", marginLeft: "auto" },
 
     metaRow: { flexDirection: "row", gap: 6, flexWrap: "wrap", marginBottom: 8 },
     metaChip: {
       borderRadius: 8, paddingHorizontal: 8, paddingVertical: 5,
       alignItems: "center",
     },
-    metaChipLabel: { fontSize: 8, fontWeight: "700", textTransform: "uppercase", letterSpacing: 0.4, marginBottom: 2 },
-    metaChipVal: { fontSize: 12, fontWeight: "800" },
+    metaChipLabel: { fontSize: 8, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 0.4, marginBottom: 2 },
+    metaChipVal: { fontSize: 12, fontFamily: "DMSans_800ExtraBold" },
 
     analysisBox: {
       borderRadius: 10, padding: 10, marginTop: 4,
@@ -825,7 +825,7 @@ function makeStyles(_colors: unknown) {
       alignSelf: "flex-start", marginTop: 6,
       backgroundColor: "rgba(0,168,94,0.10)",
     },
-    aiBtnText: { fontSize: 11, fontWeight: "700" },
+    aiBtnText: { fontSize: 11, fontFamily: "DMSans_700Bold" },
 
     legend: {
       flexDirection: "row", alignItems: "center", gap: 12,
@@ -835,7 +835,7 @@ function makeStyles(_colors: unknown) {
     },
     legendItem: { flexDirection: "row", alignItems: "center", gap: 5 },
     legendDot: { width: 7, height: 7, borderRadius: 3.5 },
-    legendText: { fontSize: 10, fontWeight: "600" },
+    legendText: { fontSize: 10, fontFamily: "DMSans_600SemiBold" },
     legendCount: { fontSize: 10, marginLeft: "auto" },
   });
 }

@@ -44,14 +44,18 @@ export function RadarJourneyNav({
     <ScrollView
       horizontal
       showsHorizontalScrollIndicator={false}
-      contentContainerStyle={{ paddingHorizontal: 16, gap: 8, paddingVertical: 10 }}
+      style={{ flexGrow: 0, flexShrink: 0 }}
+      contentContainerStyle={{ paddingHorizontal: 16, gap: 8, paddingVertical: 10, alignItems: "center" }}
     >
       {RADAR_PHASES.map((phase) => {
         const active = phase === activePhase;
         const pill = (
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 14, paddingVertical: 9, borderRadius: RADAR_RADIUS.pill }}>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 14, paddingVertical: 10, borderRadius: RADAR_RADIUS.pill }}>
             <Ionicons name={PHASE_ICON[phase]} size={14} color={active ? "#04140c" : colors.sub} />
-            <Text style={{ fontSize: 12.5, fontWeight: active ? "800" : "600", color: active ? "#04140c" : colors.sub }}>
+            <Text
+              numberOfLines={1}
+              style={{ fontSize: 12.5, lineHeight: 16, fontWeight: active ? "800" : "600", color: active ? "#04140c" : colors.sub }}
+            >
               {RADAR_PHASE_LABELS[phase]}
             </Text>
           </View>
@@ -61,6 +65,7 @@ export function RadarJourneyNav({
             key={phase}
             onPress={() => { if (!active) router.replace(radarPhasePath(ticker, phase) as any); }}
             activeOpacity={0.85}
+            style={{ flexShrink: 0 }}
           >
             {active ? (
               <LinearGradient colors={[colors.accent, colors.accentLight]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: RADAR_RADIUS.pill }}>

@@ -63,7 +63,7 @@ function ThesisVsRealityPanel({ data, locale, colors }: { data: ThesisVsReality;
   const claimList = (label: string, claims?: { text: string }[]) =>
     !!claims?.length && (
       <View style={{ marginTop: 8 }}>
-        <Text style={{ fontSize: 9.5, fontWeight: "800", textTransform: "uppercase", color: colors.textMuted }}>{label}</Text>
+        <Text style={{ fontSize: 9.5, fontFamily: "DMSans_800ExtraBold", textTransform: "uppercase", color: colors.textMuted }}>{label}</Text>
         {claims.map((c, i) => (
           <Text key={i} style={{ fontSize: 12, lineHeight: 17, color: colors.textSub, marginTop: 2 }}>· {c.text}</Text>
         ))}
@@ -74,7 +74,7 @@ function ThesisVsRealityPanel({ data, locale, colors }: { data: ThesisVsReality;
     <View style={{ marginTop: 10, paddingTop: 10, borderTopWidth: 1, borderTopColor: colors.border, gap: 14 }}>
       {/* Banda cuantitativa */}
       <View>
-        <Text style={{ fontSize: 9.5, fontWeight: "800", textTransform: "uppercase", color: colors.textMuted }}>
+        <Text style={{ fontSize: 9.5, fontFamily: "DMSans_800ExtraBold", textTransform: "uppercase", color: colors.textMuted }}>
           {t("investmentJournal.theses.vsReality.quantitativeTitle")}
         </Text>
         {!q.available ? (
@@ -90,13 +90,13 @@ function ThesisVsRealityPanel({ data, locale, colors }: { data: ThesisVsReality;
               <Text style={{ fontSize: 11, color: colors.textMuted, flexShrink: 1 }}>
                 {t("investmentJournal.theses.vsReality.quantitativeThen", { date: formatDate(q.historical!.computed_at || data.thesis_created_at, locale) })}
               </Text>
-              <Text style={{ fontSize: 13, fontWeight: "800", color: colors.text }}>
+              <Text style={{ fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>
                 {q.historical!.intrinsic_value_usd != null ? `$${q.historical!.intrinsic_value_usd.toFixed(2)}` : "—"}
               </Text>
             </View>
             <View style={{ flexDirection: "row", justifyContent: "space-between", gap: 10 }}>
               <Text style={{ fontSize: 11, color: colors.textMuted }}>{t("investmentJournal.theses.vsReality.quantitativeNow")}</Text>
-              <Text style={{ fontSize: 13, fontWeight: "800", color: colors.accentLight }}>
+              <Text style={{ fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: colors.accentLight }}>
                 {q.current!.intrinsic_value_usd != null ? `$${q.current!.intrinsic_value_usd.toFixed(2)}` : "—"}
               </Text>
             </View>
@@ -106,7 +106,7 @@ function ThesisVsRealityPanel({ data, locale, colors }: { data: ThesisVsReality;
 
       {/* Banda de riesgos */}
       <View>
-        <Text style={{ fontSize: 9.5, fontWeight: "800", textTransform: "uppercase", color: colors.textMuted }}>
+        <Text style={{ fontSize: 9.5, fontFamily: "DMSans_800ExtraBold", textTransform: "uppercase", color: colors.textMuted }}>
           {t("investmentJournal.theses.vsReality.riskBandTitle")}
         </Text>
         {!r.available ? (
@@ -119,7 +119,7 @@ function ThesisVsRealityPanel({ data, locale, colors }: { data: ThesisVsReality;
           <View style={{ marginTop: 4, gap: 8 }}>
             {!!r.added?.length && (
               <View>
-                <Text style={{ fontSize: 11, fontWeight: "700", color: "#f59e0b" }}>{t("investmentJournal.theses.vsReality.riskAdded")}</Text>
+                <Text style={{ fontSize: 11, fontFamily: "DMSans_700Bold", color: "#f59e0b" }}>{t("investmentJournal.theses.vsReality.riskAdded")}</Text>
                 {r.added.map((risk, i) => (
                   <Text key={i} style={{ fontSize: 12, lineHeight: 17, color: colors.textSub, marginTop: 2 }}>· {risk.explanation}</Text>
                 ))}
@@ -127,7 +127,7 @@ function ThesisVsRealityPanel({ data, locale, colors }: { data: ThesisVsReality;
             )}
             {!!r.removed?.length && (
               <View>
-                <Text style={{ fontSize: 11, fontWeight: "700", color: colors.accentLight }}>{t("investmentJournal.theses.vsReality.riskRemoved")}</Text>
+                <Text style={{ fontSize: 11, fontFamily: "DMSans_700Bold", color: colors.accentLight }}>{t("investmentJournal.theses.vsReality.riskRemoved")}</Text>
                 {r.removed.map((risk, i) => (
                   <Text key={i} style={{ fontSize: 12, lineHeight: 17, color: colors.textSub, marginTop: 2 }}>· {risk.explanation}</Text>
                 ))}
@@ -139,7 +139,7 @@ function ThesisVsRealityPanel({ data, locale, colors }: { data: ThesisVsReality;
 
       {/* Banda cualitativa (reutiliza el motor existente de Thesis Tracker) */}
       <View>
-        <Text style={{ fontSize: 9.5, fontWeight: "800", textTransform: "uppercase", color: colors.textMuted }}>
+        <Text style={{ fontSize: 9.5, fontFamily: "DMSans_800ExtraBold", textTransform: "uppercase", color: colors.textMuted }}>
           {t("investmentJournal.theses.vsReality.qualitativeTitle")}
         </Text>
         {!ql.available ? (
@@ -292,7 +292,7 @@ export default function JournalThesisDetailScreen() {
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 16, paddingTop: 12, paddingBottom: 14 }}>
         <TouchableOpacity onPress={() => router.back()}><Ionicons name="chevron-back" size={22} color={colors.text} /></TouchableOpacity>
-        <Text style={{ fontSize: 17, fontWeight: "900", color: colors.text }}>{ticker}</Text>
+        <Text style={{ fontSize: 17, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>{ticker}</Text>
       </View>
 
       {loading ? (
@@ -309,7 +309,7 @@ export default function JournalThesisDetailScreen() {
             <View style={{ flexDirection: "row", alignItems: "flex-start", justifyContent: "space-between", gap: 10, marginBottom: 8 }}>
               <View style={{ flex: 1, minWidth: 0 }}>
                 <TouchableOpacity onPress={() => router.push(`/subvaluadas?ticker=${ticker}` as any)}>
-                  <Text style={{ fontSize: 11, fontWeight: "700", color: colors.accentLight }}>{t("investmentJournal.theses.accessDetail")}</Text>
+                  <Text style={{ fontSize: 11, fontFamily: "DMSans_700Bold", color: colors.accentLight }}>{t("investmentJournal.theses.accessDetail")}</Text>
                 </TouchableOpacity>
                 <Text style={{ fontSize: 10, color: colors.textMuted, marginTop: 3 }}>
                   {t("investmentJournal.theses.version", { version: thesis.version })}
@@ -319,12 +319,12 @@ export default function JournalThesisDetailScreen() {
               </View>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 12, shrink: 0 } as any}>
                 <TouchableOpacity onPress={() => setEditing((v) => !v)}>
-                  <Text style={{ fontSize: 11.5, fontWeight: "700", color: colors.accentLight }}>
+                  <Text style={{ fontSize: 11.5, fontFamily: "DMSans_700Bold", color: colors.accentLight }}>
                     {editing ? t("investmentJournal.theses.cancel") : t("investmentJournal.theses.edit")}
                   </Text>
                 </TouchableOpacity>
                 <TouchableOpacity onPress={handleReview} disabled={reviewing}>
-                  <Text style={{ fontSize: 11.5, fontWeight: "700", color: colors.accentLight, opacity: reviewing ? 0.4 : 1 }}>
+                  <Text style={{ fontSize: 11.5, fontFamily: "DMSans_700Bold", color: colors.accentLight, opacity: reviewing ? 0.4 : 1 }}>
                     {reviewing ? t("investmentJournal.theses.reviewing") : t("investmentJournal.theses.review")}
                   </Text>
                 </TouchableOpacity>
@@ -343,7 +343,7 @@ export default function JournalThesisDetailScreen() {
                   disabled={saving || !summary.trim()}
                   style={{ alignSelf: "flex-start", borderRadius: 10, paddingHorizontal: 14, paddingVertical: 9, backgroundColor: colors.accentLight, opacity: saving || !summary.trim() ? 0.4 : 1 }}
                 >
-                  <Text style={{ fontSize: 12, fontWeight: "800", color: "#0a0a0a" }}>
+                  <Text style={{ fontSize: 12, fontFamily: "DMSans_800ExtraBold", color: "#0a0a0a" }}>
                     {saving ? t("investmentJournal.theses.saving") : t("investmentJournal.theses.save")}
                   </Text>
                 </TouchableOpacity>
@@ -355,7 +355,7 @@ export default function JournalThesisDetailScreen() {
             {reviewError && <Text style={{ fontSize: 11, marginTop: 8, color: colors.down }}>{reviewError}</Text>}
             {review && (
               <View style={{ marginTop: 10, paddingTop: 10, borderTopWidth: 1, borderTopColor: colors.border, gap: 5 }}>
-                <Text style={{ fontSize: 9.5, fontWeight: "800", textTransform: "uppercase", color: colors.textMuted }}>
+                <Text style={{ fontSize: 9.5, fontFamily: "DMSans_800ExtraBold", textTransform: "uppercase", color: colors.textMuted }}>
                   {t("investmentJournal.theses.reviewResultTitle")}
                 </Text>
                 {review.what_changed ? (
@@ -378,7 +378,7 @@ export default function JournalThesisDetailScreen() {
 
             {/* Historial de versiones */}
             <TouchableOpacity onPress={handleToggleHistory} style={{ marginTop: 10, paddingTop: 10, borderTopWidth: 1, borderTopColor: colors.border }}>
-              <Text style={{ fontSize: 11, fontWeight: "700", color: colors.accentLight }}>
+              <Text style={{ fontSize: 11, fontFamily: "DMSans_700Bold", color: colors.accentLight }}>
                 {historyOpen ? t("investmentJournal.theses.hideHistory") : t("investmentJournal.theses.versionHistory")}
               </Text>
             </TouchableOpacity>
@@ -394,7 +394,7 @@ export default function JournalThesisDetailScreen() {
                 <View style={{ marginTop: 6, gap: 8 }}>
                   {history.map((v) => (
                     <View key={v.version} style={{ borderLeftWidth: 2, borderLeftColor: colors.border, paddingLeft: 8 }}>
-                      <Text style={{ fontSize: 10.5, fontWeight: "700", color: colors.textMuted }}>
+                      <Text style={{ fontSize: 10.5, fontFamily: "DMSans_700Bold", color: colors.textMuted }}>
                         {t("investmentJournal.theses.version", { version: v.version })} · {formatDate(v.created_at, i18n.language)}
                       </Text>
                       <Text style={{ fontSize: 12, lineHeight: 17, color: colors.textSub, marginTop: 2 }}>{v.thesis_summary}</Text>
@@ -406,7 +406,7 @@ export default function JournalThesisDetailScreen() {
 
             {/* Ver Tesis vs. Reality */}
             <TouchableOpacity onPress={handleToggleVsReality} style={{ marginTop: 10, paddingTop: 10, borderTopWidth: 1, borderTopColor: colors.border }}>
-              <Text style={{ fontSize: 11, fontWeight: "700", color: colors.accentLight }}>
+              <Text style={{ fontSize: 11, fontFamily: "DMSans_700Bold", color: colors.accentLight }}>
                 {vsRealityOpen ? t("investmentJournal.theses.vsReality.hide") : t("investmentJournal.theses.vsReality.toggle")}
               </Text>
             </TouchableOpacity>

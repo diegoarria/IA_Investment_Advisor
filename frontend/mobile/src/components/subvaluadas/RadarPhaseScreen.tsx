@@ -9,6 +9,7 @@ import { ScrollView, Text, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheme } from "../../lib/ThemeContext";
 import { useRadarDiagnostic } from "../../lib/useRadarDiagnostic";
 import { useRadarEditorialContent } from "../../lib/useRadarEditorialContent";
@@ -215,6 +216,7 @@ export function RadarPhaseScreen({
   const ticker = (params.ticker || "").toUpperCase();
   const { isDark } = useTheme();
   const colors = radarColorsFor(isDark);
+  const insets = useSafeAreaInsets();
   const { state, retry } = useRadarDiagnostic(ticker);
   const data = state.kind === "full" || state.kind === "degraded" ? state.data : null;
 
@@ -229,7 +231,7 @@ export function RadarPhaseScreen({
   const { state: editorialState } = useRadarEditorialContent(isEditorialPhase ? ticker : "");
 
   return (
-    <View style={{ flex: 1, backgroundColor: colors.bg }}>
+    <View style={{ flex: 1, backgroundColor: colors.bg, paddingTop: insets.top }}>
       <RadarHeader
         ticker={ticker}
         data={data}

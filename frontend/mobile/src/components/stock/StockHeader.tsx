@@ -148,18 +148,18 @@ const s = StyleSheet.create({
   },
   badgeText: {
     fontSize: 10,
-    fontWeight: "700",
+    fontFamily: "DMSans_700Bold",
     letterSpacing: 0.3,
   },
   ticker: {
     fontSize: 28,
-    fontWeight: "900",
+    fontFamily: "DMSans_800ExtraBold",
     letterSpacing: -0.5,
     lineHeight: 32,
   },
   name: {
     fontSize: 14,
-    fontWeight: "500",
+    fontFamily: "DMSans_500Medium",
     marginTop: 2,
   },
   priceBlock: {
@@ -167,7 +167,7 @@ const s = StyleSheet.create({
   },
   price: {
     fontSize: 36,
-    fontWeight: "800",
+    fontFamily: "DMSans_800ExtraBold",
     letterSpacing: -1,
     lineHeight: 40,
   },
@@ -179,11 +179,11 @@ const s = StyleSheet.create({
   },
   changeAbs: {
     fontSize: 15,
-    fontWeight: "600",
+    fontFamily: "DMSans_600SemiBold",
   },
   changePct: {
     fontSize: 15,
-    fontWeight: "600",
+    fontFamily: "DMSans_600SemiBold",
   },
   rangeWrap: {
     flexDirection: "row",
@@ -193,7 +193,7 @@ const s = StyleSheet.create({
   },
   rangeLabel: {
     fontSize: 10,
-    fontWeight: "600",
+    fontFamily: "DMSans_600SemiBold",
     minWidth: 36,
   },
   rangeTrack: {

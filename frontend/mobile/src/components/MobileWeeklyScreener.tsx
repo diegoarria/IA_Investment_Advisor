@@ -188,10 +188,10 @@ const styles = () => StyleSheet.create({
   circle2:     { position: "absolute", width: 100, height: 100, borderRadius: 50, bottom: -25, left: -15 },
   iconOuter:   { width: 80, height: 80, borderRadius: 24, borderWidth: 2, alignItems: "center", justifyContent: "center", marginBottom: 12 },
   iconInner:   { width: 64, height: 64, borderRadius: 20, alignItems: "center", justifyContent: "center" },
-  heroTitle:   { fontSize: 20, fontWeight: "900", letterSpacing: -0.5, marginBottom: 2, textAlign: "center" },
-  heroTagline: { fontSize: 12, fontWeight: "700", textAlign: "center", letterSpacing: 0.2 },
+  heroTitle:   { fontSize: 20, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.5, marginBottom: 2, textAlign: "center" },
+  heroTagline: { fontSize: 12, fontFamily: "DMSans_700Bold", textAlign: "center", letterSpacing: 0.2 },
   themeBadge:  { marginTop: 10, borderRadius: 20, borderWidth: 1, paddingHorizontal: 12, paddingVertical: 4 },
-  themeBadgeText: { fontSize: 11, fontWeight: "700" },
+  themeBadgeText: { fontSize: 11, fontFamily: "DMSans_700Bold" },
 
   // Content
   content:    { paddingHorizontal: 16, paddingBottom: 16 },
@@ -200,24 +200,24 @@ const styles = () => StyleSheet.create({
   emptyWrap:  { alignItems: "center", paddingVertical: 20, gap: 8 },
   emptyText:  { fontSize: 13, textAlign: "center" },
   retryBtn:   { flexDirection: "row", alignItems: "center", gap: 6, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 7, marginTop: 2 },
-  retryText:  { fontSize: 11, fontWeight: "700" },
+  retryText:  { fontSize: 11, fontFamily: "DMSans_700Bold" },
 
   // Locked preview (Free tier)
   lockedPreview: { position: "relative", borderRadius: 16, borderWidth: StyleSheet.hairlineWidth, overflow: "hidden", marginBottom: 14 },
   skeletonBar:   { borderRadius: 4 },
   lockOverlay:   { position: "absolute", top: 0, left: 0, right: 0, bottom: 0, alignItems: "center", justifyContent: "center", gap: 6, backgroundColor: "rgba(0,0,0,0.45)" },
-  lockText:      { fontSize: 12, fontWeight: "800", color: "#fff", textAlign: "center", paddingHorizontal: 16 },
+  lockText:      { fontSize: 12, fontFamily: "DMSans_800ExtraBold", color: "#fff", textAlign: "center", paddingHorizontal: 16 },
   unlockBtn:     { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 14, paddingVertical: 13 },
-  unlockBtnText: { fontSize: 14, fontWeight: "800", color: "#fff" },
+  unlockBtnText: { fontSize: 14, fontFamily: "DMSans_800ExtraBold", color: "#fff" },
 
   // Locked preview rows (Free tier skeleton — Premium rows are WeeklyOpportunityCard)
   pickRow:    { flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 11 },
   rankBox:    { width: 28, height: 28, borderRadius: 8, alignItems: "center", justifyContent: "center", flexShrink: 0 },
-  rank:       { fontSize: 12, fontWeight: "900" },
-  ticker:     { fontSize: 14, fontWeight: "800" },
+  rank:       { fontSize: 12, fontFamily: "DMSans_800ExtraBold" },
+  ticker:     { fontSize: 14, fontFamily: "DMSans_800ExtraBold" },
   sectorBadge:{ borderRadius: 6, paddingHorizontal: 6, paddingVertical: 2 },
-  sector:     { fontSize: 10, fontWeight: "600" },
-  price:      { fontSize: 13, fontWeight: "700" },
+  sector:     { fontSize: 10, fontFamily: "DMSans_600SemiBold" },
+  price:      { fontSize: 13, fontFamily: "DMSans_700Bold" },
 
   // Disclaimer
   disclaimerRow:  { flexDirection: "row", alignItems: "flex-start", gap: 6, paddingTop: 12, marginTop: 4, borderTopWidth: StyleSheet.hairlineWidth },

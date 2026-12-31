@@ -264,7 +264,7 @@ export default function OnboardingScreen() {
                   }}
                 >
                   <Text style={{ fontSize: 14 }}>{d.emoji}</Text>
-                  <Text style={{ fontSize: 12, fontWeight: "600", color: active ? "#00d47e" : "#9ca3af" }}>{d.code}</Text>
+                  <Text style={{ fontSize: 12, fontFamily: "DMSans_600SemiBold", color: active ? "#00d47e" : "#9ca3af" }}>{d.code}</Text>
                 </TouchableOpacity>
               );
             })}
@@ -367,14 +367,14 @@ export default function OnboardingScreen() {
             <Text style={S.legalBadge}>{t("onboarding.step9.legalBadge")}</Text>
             <Text style={S.legalBody}>
               {t("onboarding.step9.legalBodyPart1")}{" "}
-              <Text style={{ color: "#fff", fontWeight: "700" }}>{t("onboarding.step9.legalBodyBold1")}</Text>.
+              <Text style={{ color: "#fff", fontFamily: "DMSans_700Bold" }}>{t("onboarding.step9.legalBodyBold1")}</Text>.
               {" "}{t("onboarding.step9.legalBodyPart2")}{" "}
-              <Text style={{ color: "#fff", fontWeight: "700" }}>{t("onboarding.step9.legalBodyBold2")}</Text>{" "}
+              <Text style={{ color: "#fff", fontFamily: "DMSans_700Bold" }}>{t("onboarding.step9.legalBodyBold2")}</Text>{" "}
               {t("onboarding.step9.legalBodyPart3")}
             </Text>
             <Text style={[S.legalBody, { marginTop: 8 }]}>
               {t("onboarding.step9.legalBodyPart4")}{" "}
-              <Text style={{ color: "#fff", fontWeight: "700" }}>{t("onboarding.step9.legalBodyBold3")}</Text>
+              <Text style={{ color: "#fff", fontFamily: "DMSans_700Bold" }}>{t("onboarding.step9.legalBodyBold3")}</Text>
             </Text>
           </View>
 
@@ -412,7 +412,7 @@ export default function OnboardingScreen() {
             </View>
             <Text style={S.checkLabel}>
               {t("onboarding.step9.understandPrefix")}{" "}
-              <Text style={{ color: "#fff", fontWeight: "700" }}>{t("onboarding.step9.understandBold")}</Text>.
+              <Text style={{ color: "#fff", fontFamily: "DMSans_700Bold" }}>{t("onboarding.step9.understandBold")}</Text>.
               {" "}{t("onboarding.step9.understandSuffix")}
             </Text>
           </TouchableOpacity>
@@ -681,12 +681,12 @@ const S = StyleSheet.create({
     borderWidth: 1, borderColor: "#1f2330",
     alignItems: "center", justifyContent: "center", marginBottom: 16,
   },
-  stepCounter: { color: "#00d47e", fontSize: 11, fontWeight: "700", letterSpacing: 1.5, textTransform: "uppercase", marginBottom: 8 },
-  stepTitle:   { fontSize: 26, fontWeight: "900", color: "#fff", letterSpacing: -0.6, lineHeight: 32, marginBottom: 8 },
+  stepCounter: { color: "#00d47e", fontSize: 11, fontFamily: "DMSans_700Bold", letterSpacing: 1.5, textTransform: "uppercase", marginBottom: 8 },
+  stepTitle:   { fontSize: 26, fontFamily: "DMSans_800ExtraBold", color: "#fff", letterSpacing: -0.6, lineHeight: 32, marginBottom: 8 },
   stepSub:     { fontSize: 14, color: "#6b7280", lineHeight: 21 },
 
   // ── Inputs ──
-  label: { color: "#9ca3af", fontSize: 13, fontWeight: "600", letterSpacing: 0.2, marginBottom: 9 },
+  label: { color: "#9ca3af", fontSize: 13, fontFamily: "DMSans_600SemiBold", letterSpacing: 0.2, marginBottom: 9 },
   hint:  { color: "#4b5563", fontSize: 11, marginTop: 6, lineHeight: 16 },
   input: {
     backgroundColor: "#111318", borderWidth: 1, borderColor: "#1a1d27",
@@ -700,7 +700,7 @@ const S = StyleSheet.create({
     width: "47%", borderWidth: 1.5, borderColor: "#1f2330",
     borderRadius: 18, padding: 16, backgroundColor: "#111318",
   },
-  goalLabel: { fontSize: 12, fontWeight: "700", color: "#9ca3af", lineHeight: 17 },
+  goalLabel: { fontSize: 12, fontFamily: "DMSans_700Bold", color: "#9ca3af", lineHeight: 17 },
 
   // ── Market perception (multi-select) ──
   quizOption: {
@@ -719,7 +719,7 @@ const S = StyleSheet.create({
 
   // ── Legal ──
   legalBox:   { borderWidth: 1, borderColor: "rgba(245,158,11,0.3)", backgroundColor: "rgba(245,158,11,0.06)", borderRadius: 16, padding: 18 },
-  legalBadge: { fontSize: 11, fontWeight: "700", letterSpacing: 0.5, color: "#f59e0b", marginBottom: 10 },
+  legalBadge: { fontSize: 11, fontFamily: "DMSans_700Bold", letterSpacing: 0.5, color: "#f59e0b", marginBottom: 10 },
   legalBody:  { fontSize: 12, color: "#9ca3af", lineHeight: 19 },
   checkRow:   { flexDirection: "row", alignItems: "flex-start", gap: 14 },
   checkbox:   { width: 22, height: 22, borderRadius: 6, borderWidth: 2, borderColor: "#2a2d3a",
@@ -737,7 +737,7 @@ const S = StyleSheet.create({
     paddingVertical: 17, paddingHorizontal: 22, alignItems: "center",
     backgroundColor: "#111318",
   },
-  footerBackText: { color: "#6b7280", fontWeight: "600", fontSize: 15 },
+  footerBackText: { color: "#6b7280", fontFamily: "DMSans_600SemiBold", fontSize: 15 },
   footerNext: {
     flex: 1, backgroundColor: "#00d47e", borderRadius: 16,
     paddingVertical: 17, alignItems: "center", justifyContent: "center",
@@ -745,7 +745,7 @@ const S = StyleSheet.create({
     shadowColor: "#00d47e", shadowOpacity: 0.28, shadowRadius: 16, shadowOffset: { width: 0, height: 5 }, elevation: 8,
   },
   footerNextDisabled: { opacity: 0.35 },
-  footerNextText:     { color: "#000", fontWeight: "900", fontSize: 16, letterSpacing: 0.1 },
+  footerNextText:     { color: "#000", fontFamily: "DMSans_800ExtraBold", fontSize: 16, letterSpacing: 0.1 },
 
   // ── Error ──
   errorBox: { marginTop: 16, borderWidth: 1, borderColor: "rgba(239,68,68,0.3)", backgroundColor: "rgba(239,68,68,0.08)", borderRadius: 14, padding: 14 },

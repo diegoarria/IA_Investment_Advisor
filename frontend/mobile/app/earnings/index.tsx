@@ -209,7 +209,7 @@ function styles(c: Colors) {
     container: { flex: 1, backgroundColor: c.bg },
     header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 12, paddingVertical: 8 },
     backBtn: { width: 30, height: 30, alignItems: "center", justifyContent: "center" },
-    headerTitle: { fontSize: 15, fontWeight: "800", color: c.text },
+    headerTitle: { fontSize: 15, fontFamily: "DMSans_800ExtraBold", color: c.text },
     content: { padding: 16, paddingBottom: 48, gap: 14 },
 
     hero: {
@@ -218,37 +218,37 @@ function styles(c: Colors) {
     },
     heroGlow: { position: "absolute", width: 220, height: 220, borderRadius: 110, top: -110, right: -70, backgroundColor: EARNINGS_COLOR + "22" },
     heroIcon: { width: 44, height: 44, borderRadius: 14, backgroundColor: EARNINGS_COLOR, alignItems: "center", justifyContent: "center", marginBottom: 14 },
-    heroEyebrow: { fontSize: 10, fontWeight: "900", letterSpacing: 1.4, color: EARNINGS_COLOR, marginBottom: 4 },
-    heroTitle: { fontSize: 22, fontWeight: "900", letterSpacing: -0.5, color: c.text, lineHeight: 27 },
+    heroEyebrow: { fontSize: 10, fontFamily: "DMSans_800ExtraBold", letterSpacing: 1.4, color: EARNINGS_COLOR, marginBottom: 4 },
+    heroTitle: { fontSize: 22, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.5, color: c.text, lineHeight: 27 },
     heroSubtitle: { fontSize: 13, lineHeight: 19, color: c.textSub, marginTop: 6 },
     heroMeta: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 14 },
     metaPill: {
       flexDirection: "row", alignItems: "center", gap: 5, borderRadius: 20,
       paddingHorizontal: 10, paddingVertical: 5, backgroundColor: c.card, borderWidth: 1, borderColor: c.border,
     },
-    metaText: { fontSize: 11, fontWeight: "700", color: c.textSub },
+    metaText: { fontSize: 11, fontFamily: "DMSans_700Bold", color: c.textSub },
 
     stats: { flexDirection: "row", gap: 10 },
     stat: { flex: 1, borderRadius: 16, paddingVertical: 12, paddingHorizontal: 4, alignItems: "center", backgroundColor: c.card, borderWidth: 1, borderColor: c.border },
-    statValue: { fontSize: 20, fontWeight: "900", color: c.text },
-    statLabel: { fontSize: 10, fontWeight: "700", color: c.textMuted, marginTop: 2, textAlign: "center" },
+    statValue: { fontSize: 20, fontFamily: "DMSans_800ExtraBold", color: c.text },
+    statLabel: { fontSize: 10, fontFamily: "DMSans_700Bold", color: c.textMuted, marginTop: 2, textAlign: "center" },
 
-    sectionTitle: { fontSize: 12, fontWeight: "900", letterSpacing: 0.6, color: c.textMuted, textTransform: "uppercase", marginTop: 4 },
+    sectionTitle: { fontSize: 12, fontFamily: "DMSans_800ExtraBold", letterSpacing: 0.6, color: c.textMuted, textTransform: "uppercase", marginTop: 4 },
 
     card: { borderRadius: 20, padding: 14, gap: 12, backgroundColor: c.card, borderWidth: 1, borderColor: c.border },
-    ticker: { fontSize: 17, fontWeight: "900", color: c.text, letterSpacing: -0.3 },
+    ticker: { fontSize: 17, fontFamily: "DMSans_800ExtraBold", color: c.text, letterSpacing: -0.3 },
     date: { fontSize: 12, color: c.textMuted },
     ownedPill: { flexDirection: "row", alignItems: "center", gap: 3, borderRadius: 10, paddingHorizontal: 7, paddingVertical: 2, backgroundColor: "rgba(0,168,94,0.12)" },
-    ownedText: { fontSize: 10, fontWeight: "700" },
+    ownedText: { fontSize: 10, fontFamily: "DMSans_700Bold" },
     footer: { flexDirection: "row", alignItems: "center", justifyContent: "flex-end", gap: 2, paddingTop: 10, borderTopWidth: 1, borderTopColor: c.border },
-    footerText: { fontSize: 12, fontWeight: "800", color: EARNINGS_COLOR },
+    footerText: { fontSize: 12, fontFamily: "DMSans_800ExtraBold", color: EARNINGS_COLOR },
 
     stateCard: { borderRadius: 20, padding: 28, alignItems: "center", gap: 12, backgroundColor: c.card, borderWidth: 1, borderColor: c.border },
     stateText: { fontSize: 13, lineHeight: 19, color: c.textMuted, textAlign: "center" },
     lockIcon: { width: 56, height: 56, borderRadius: 18, alignItems: "center", justifyContent: "center", backgroundColor: EARNINGS_COLOR + "1A" },
-    lockTitle: { fontSize: 17, fontWeight: "900", color: c.text },
+    lockTitle: { fontSize: 17, fontFamily: "DMSans_800ExtraBold", color: c.text },
     ctaBtn: { paddingHorizontal: 24, paddingVertical: 12, borderRadius: 14, backgroundColor: "#00a85e" },
-    ctaText: { fontSize: 13, fontWeight: "800", color: "#fff" },
+    ctaText: { fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: "#fff" },
     retryBtn: { flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: EARNINGS_COLOR, borderRadius: 14, paddingHorizontal: 18, paddingVertical: 10 },
   });
 }

@@ -205,7 +205,7 @@ const styles = StyleSheet.create({
     flexDirection: "row", alignItems: "center", justifyContent: "space-between",
     paddingHorizontal: 20, paddingTop: 16, paddingBottom: 8,
   },
-  stepLabel: { fontSize: 11, fontWeight: "700", letterSpacing: 1, textTransform: "uppercase" },
+  stepLabel: { fontSize: 11, fontFamily: "DMSans_700Bold", letterSpacing: 1, textTransform: "uppercase" },
   emojiWrap: { alignItems: "center", marginVertical: 16 },
   emojiBox: {
     width: 80, height: 80, borderRadius: 24,
@@ -214,11 +214,11 @@ const styles = StyleSheet.create({
   },
   emoji: { fontSize: 38 },
   title: {
-    fontSize: 20, fontWeight: "900", textAlign: "center",
+    fontSize: 20, fontFamily: "DMSans_800ExtraBold", textAlign: "center",
     marginBottom: 4, paddingHorizontal: 20, letterSpacing: -0.5,
   },
   subtitle: {
-    fontSize: 11, fontWeight: "700", textAlign: "center",
+    fontSize: 11, fontFamily: "DMSans_700Bold", textAlign: "center",
     textTransform: "uppercase", letterSpacing: 0.8,
     marginBottom: 14, paddingHorizontal: 20,
   },
@@ -240,14 +240,14 @@ const styles = StyleSheet.create({
     borderWidth: 1, borderRadius: 18,
     paddingHorizontal: 16, paddingVertical: 12,
   },
-  btnBackText: { fontSize: 13, fontWeight: "600" },
+  btnBackText: { fontSize: 13, fontFamily: "DMSans_600SemiBold" },
   btnNext: {
     flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center",
     gap: 6, borderRadius: 18, paddingVertical: 12,
     shadowOpacity: 0.35, shadowRadius: 10, shadowOffset: { width: 0, height: 4 },
     elevation: 4,
   },
-  btnNextText: { color: "white", fontWeight: "700", fontSize: 14 },
+  btnNextText: { color: "white", fontFamily: "DMSans_700Bold", fontSize: 14 },
   dots: {
     flexDirection: "row", justifyContent: "center",
     gap: 6, paddingBottom: 20,

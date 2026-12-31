@@ -12,6 +12,8 @@ import { useSubscriptionStore, hasPremiumAccess } from "../../src/lib/subscripti
 import { usePortfolioStore } from "../../src/lib/portfolioStore";
 import { useFxRate } from "../../src/lib/useFxRate";
 import { marketApi, watchlistExtApi, priceAlertsApi } from "../../src/lib/api";
+import type { QuoteDetail } from "../../src/lib/quoteDetailsFormat";
+import { fmtVolume, fmtMarketCap, fmtEarningsDate, fmtPE } from "../../src/lib/quoteDetailsFormat";
 import { posthog } from "../../src/config/posthog";
 import StockAvatar from "../../src/components/StockAvatar";
 import PaywallModal from "../../src/components/PaywallModal";
@@ -99,7 +101,7 @@ function MarketStateBadge({ state }: { state: string }) {
 const badge = StyleSheet.create({
   wrap: { flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 20 },
   dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: "#00d47e" },
-  text: { fontSize: 10, fontWeight: "700", letterSpacing: 0.2 },
+  text: { fontSize: 10, fontFamily: "DMSans_700Bold", letterSpacing: 0.2 },
 });
 
 // ─── Watchlist Row ────────────────────────────────────────────────────────────
@@ -109,6 +111,7 @@ interface RowProps {
   index: number;
   itemCount: number;
   prices: Record<string, ExtPrice>;
+  quoteDetails: Record<string, QuoteDetail>;
   fxRate: number;
   displayCurrency: string;
   editMode: boolean;
@@ -121,8 +124,9 @@ interface RowProps {
   colors: Colors;
 }
 
-function WatchlistRow({ item, index, itemCount, prices, fxRate, displayCurrency, editMode, advanced, onRemove, onMoveUp, onMoveDown, onAlert, hasAlert, colors }: RowProps) {
-  const { t } = useTranslation();
+function WatchlistRow({ item, index, itemCount, prices, quoteDetails, fxRate, displayCurrency, editMode, advanced, onRemove, onMoveUp, onMoveDown, onAlert, hasAlert, colors }: RowProps) {
+  const { t, i18n } = useTranslation();
+  const qd = quoteDetails[item.ticker] as QuoteDetail | undefined;
   const p = prices[item.ticker] as ExtPrice | undefined;
   const conv = (price: number | null | undefined) => price == null ? null : price * fxRate;
   const dayUp  = (p?.change_pct ?? 0) >= 0;
@@ -145,7 +149,8 @@ function WatchlistRow({ item, index, itemCount, prices, fxRate, displayCurrency,
   const primaryPctColor = showPre ? "#f59e0b" : showPost ? "#818cf8" : dayCol;
 
   return (
-    <View style={[rw.row, { backgroundColor: colors.card, borderColor: colors.border }]}>
+    <View style={[rw.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+    <View style={rw.row}>
       {editMode ? (
         <View style={rw.reorderCol}>
           <TouchableOpacity
@@ -229,7 +234,7 @@ function WatchlistRow({ item, index, itemCount, prices, fxRate, displayCurrency,
                 <Ionicons name="moon" size={8} color="#7dd3fc" />
               </View>
               {p?.post_market_change_pct != null && (
-                <Text style={{ fontSize: 12, fontWeight: "700", color: p.post_market_change_pct >= 0 ? "#00d47e" : "#ff5c5c", fontVariant: ["tabular-nums"] }}>
+                <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: p.post_market_change_pct >= 0 ? "#00d47e" : "#ff5c5c", fontVariant: ["tabular-nums"] }}>
                   {p.post_market_change_pct >= 0 ? "+" : ""}{p.post_market_change_pct.toFixed(2)}%
                 </Text>
               )}
@@ -261,14 +266,48 @@ function WatchlistRow({ item, index, itemCount, prices, fxRate, displayCurrency,
         </View>
       )}
     </View>
+
+    {/* Paridad Web (AdvancedStockTable.tsx): volumen, market cap, P/E y
+        fecha de earnings — siempre visibles en Web (showVol/showCap/
+        showPE/showEarnings hardcodeados a `true`), antes ausentes por
+        completo en mobile. Atados a `advanced` igual que el resto de
+        este row (pre/post-market), no al modo "básico". El rango 52
+        semanas de Web (show52W) se omitió aquí a propósito, 2026-12-30:
+        Diego decidió que se veía mal en una tarjeta de este ancho. */}
+    {advanced && !editMode && (
+      <View style={[rw.metricsRow, { borderTopColor: colors.border }]}>
+        <View style={rw.metricItem}>
+          <Text style={[rw.metricLabel, { color: colors.textMuted }]}>{t("watchlist.row.metrics.volume")}</Text>
+          <Text style={[rw.metricValue, { color: colors.textSub }]}>{fmtVolume(qd?.volume)}</Text>
+        </View>
+        <View style={rw.metricItem}>
+          <Text style={[rw.metricLabel, { color: colors.textMuted }]}>{t("watchlist.row.metrics.marketCap")}</Text>
+          <Text style={[rw.metricValue, { color: colors.textSub }]}>{fmtMarketCap(qd?.marketCap)}</Text>
+        </View>
+        <View style={rw.metricItem}>
+          <Text style={[rw.metricLabel, { color: colors.textMuted }]}>{t("watchlist.row.metrics.pe")}</Text>
+          <Text style={[rw.metricValue, { color: colors.textSub }]}>{fmtPE(qd?.pe)}</Text>
+        </View>
+        <View style={rw.metricItem}>
+          <Text style={[rw.metricLabel, { color: colors.textMuted }]}>{t("watchlist.row.metrics.earnings")}</Text>
+          <Text style={[rw.metricValue, { color: colors.textSub }]}>{fmtEarningsDate(qd?.earningsDate, i18n.language === "en" ? "en" : "es")}</Text>
+        </View>
+      </View>
+    )}
+    </View>
   );
 }
 
 const rw = StyleSheet.create({
-  row: {
-    flexDirection: "row", alignItems: "center", minHeight: 80, borderWidth: 1, borderRadius: 20, paddingLeft: 14, overflow: "hidden",
+  card: {
+    borderWidth: 1, borderRadius: 20, overflow: "hidden",
     shadowColor: "#000", shadowOpacity: 0.12, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 2,
   },
+  row: { flexDirection: "row", alignItems: "center", minHeight: 80, paddingLeft: 14 },
+  metricsRow: { flexDirection: "row", flexWrap: "wrap", gap: 14, paddingHorizontal: 14, paddingBottom: 12, paddingTop: 2, borderTopWidth: StyleSheet.hairlineWidth },
+  metricItem: { minWidth: 70 },
+  metricLabel: { fontSize: 9, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 0.3, marginBottom: 1 },
+  metricValue: { fontSize: 12, fontFamily: "DMSans_700Bold", fontVariant: ["tabular-nums"] },
   reorderCol: { width: 32, alignItems: "center", justifyContent: "center", gap: 0 },
   arrowBtn: { paddingVertical: 4, paddingHorizontal: 4 },
   inner: { flex: 1, flexDirection: "row", alignItems: "center", paddingRight: 8, paddingVertical: 12 },
@@ -276,11 +315,11 @@ const rw = StyleSheet.create({
   ticker: { fontSize: 16, fontFamily: "DMSans_700Bold", letterSpacing: -0.1 },
   name: { fontSize: 12, marginBottom: 1 },
   dayChangeRow: { flexDirection: "row", alignItems: "center", gap: 3, marginTop: 2 },
-  dayChangeText: { fontSize: 10, fontWeight: "600" },
+  dayChangeText: { fontSize: 10, fontFamily: "DMSans_600SemiBold" },
   rightCol: { alignItems: "flex-end", gap: 2, marginLeft: 8 },
   price: { fontSize: 16, fontFamily: "DMSans_700Bold", letterSpacing: -0.2 },
   pctRow: { flexDirection: "row", alignItems: "center", gap: 3, marginTop: 4, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 10 },
-  changePct: { fontSize: 12.5, fontWeight: "700" },
+  changePct: { fontSize: 12.5, fontFamily: "DMSans_700Bold" },
   closeLabel: { fontSize: 10, marginTop: 1 },
 });
 
@@ -304,6 +343,11 @@ export default function WatchlistScreen() {
 
   const [prices, setPrices]               = useState<Record<string, ExtPrice>>({});
   const [pricesLoading, setPricesLoading] = useState(false);
+  // Paridad Web (AdvancedStockTable.tsx): volumen, market cap, P/E y
+  // fecha de earnings — snapshot cacheado aparte de `prices` (que viene de
+  // watchlistExtApi.batchPrices, un endpoint más liviano sin estos campos).
+  // Nunca bloquea el render del precio si falla/tarda.
+  const [quoteDetails, setQuoteDetails] = useState<Record<string, QuoteDetail>>({});
   const [query, setQuery]                 = useState("");
   const [suggestions, setSuggestions]     = useState<SearchResult[]>([]);
   const [searching, setSearching]         = useState(false);
@@ -396,6 +440,18 @@ export default function WatchlistScreen() {
   }, [items.length]);
 
   useEffect(() => { loadPrices(); }, [items.length]);
+
+  // Volumen/cap/P-E/earnings/52W cambian poco dentro de una sesión — se
+  // piden una vez por cambio del set de tickers, no en el polling de 60s
+  // de `prices` (ese sí necesita refrescar seguido por el precio en vivo).
+  useEffect(() => {
+    if (items.length === 0) { setQuoteDetails({}); return; }
+    let cancelled = false;
+    marketApi.getQuoteDetails(items.map((i) => i.ticker))
+      .then((res) => { if (!cancelled) setQuoteDetails(res.data ?? {}); })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [items.length]);
 
   useEffect(() => {
     setSecondsLeft(60);
@@ -659,6 +715,7 @@ export default function WatchlistScreen() {
                   index={pageStart + i}
                   itemCount={items.length}
                   prices={prices}
+                  quoteDetails={quoteDetails}
                   fxRate={fxRate}
                   displayCurrency={portfolioCurrency}
                   editMode={editMode && sortMode === "default"}
@@ -735,8 +792,8 @@ export default function WatchlistScreen() {
             style={{ width: "100%", borderRadius: 22, padding: 20, gap: 16, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border }}>
             <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
               <View>
-                <Text style={{ fontSize: 10, fontWeight: "700", color: colors.textMuted, textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 2 }}>{t("watchlist.alertModal.title")}</Text>
-                <Text style={{ fontSize: 18, fontWeight: "900", color: colors.text }}>{alertModal?.ticker}</Text>
+                <Text style={{ fontSize: 10, fontFamily: "DMSans_700Bold", color: colors.textMuted, textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 2 }}>{t("watchlist.alertModal.title")}</Text>
+                <Text style={{ fontSize: 18, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>{alertModal?.ticker}</Text>
               </View>
               <TouchableOpacity onPress={() => setAlertModal(null)} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
                 <Ionicons name="close" size={20} color={colors.textMuted} />
@@ -745,7 +802,7 @@ export default function WatchlistScreen() {
 
             {alertModal?.currentPrice != null && (
               <Text style={{ fontSize: 12, color: colors.textMuted }}>
-                {t("watchlist.alertModal.currentPrice")} <Text style={{ fontWeight: "700", color: colors.text }}>${alertModal.currentPrice.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</Text>
+                {t("watchlist.alertModal.currentPrice")} <Text style={{ fontFamily: "DMSans_700Bold", color: colors.text }}>${alertModal.currentPrice.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</Text>
               </Text>
             )}
 
@@ -753,7 +810,7 @@ export default function WatchlistScreen() {
               {(["below", "above"] as const).map((c) => (
                 <TouchableOpacity key={c} onPress={() => setAlertCondition(c)} activeOpacity={0.8}
                   style={{ flex: 1, paddingVertical: 10, alignItems: "center", backgroundColor: alertCondition === c ? "#00d47e" : colors.bgRaised }}>
-                  <Text style={{ fontSize: 12, fontWeight: "700", color: alertCondition === c ? "#000" : colors.textMuted }}>
+                  <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: alertCondition === c ? "#000" : colors.textMuted }}>
                     {c === "below" ? t("watchlist.alertModal.below") : t("watchlist.alertModal.above")}
                   </Text>
                 </TouchableOpacity>
@@ -766,21 +823,21 @@ export default function WatchlistScreen() {
               keyboardType="numeric"
               value={alertPrice}
               onChangeText={setAlertPrice}
-              style={{ backgroundColor: colors.bgRaised, borderRadius: 14, paddingHorizontal: 16, paddingVertical: 14, fontSize: 15, fontWeight: "600", color: colors.text, borderWidth: 1, borderColor: colors.border }}
+              style={{ backgroundColor: colors.bgRaised, borderRadius: 14, paddingHorizontal: 16, paddingVertical: 14, fontSize: 15, fontFamily: "DMSans_600SemiBold", color: colors.text, borderWidth: 1, borderColor: colors.border }}
             />
 
             <View style={{ flexDirection: "row", gap: 10 }}>
               {alertModal && alerts[alertModal.ticker] && (
                 <TouchableOpacity onPress={() => deleteAlert(alertModal.ticker)} activeOpacity={0.8}
                   style={{ flex: 1, paddingVertical: 14, borderRadius: 14, alignItems: "center", borderWidth: 1, borderColor: "#ff5c5c" }}>
-                  <Text style={{ fontSize: 14, fontWeight: "700", color: "#ff5c5c" }}>{t("common.delete")}</Text>
+                  <Text style={{ fontSize: 14, fontFamily: "DMSans_700Bold", color: "#ff5c5c" }}>{t("common.delete")}</Text>
                 </TouchableOpacity>
               )}
               <TouchableOpacity onPress={saveAlert} activeOpacity={0.8} disabled={savingAlert || !alertPrice}
                 style={{ flex: 1, paddingVertical: 14, borderRadius: 14, alignItems: "center", backgroundColor: "#00d47e", opacity: (!alertPrice || savingAlert) ? 0.5 : 1,
                   shadowColor: "#00d47e", shadowOpacity: 0.25, shadowRadius: 12, shadowOffset: { width: 0, height: 4 }, elevation: 6,
                 }}>
-                <Text style={{ fontSize: 14, fontWeight: "900", color: "#000" }}>{savingAlert ? t("common.saving2") : t("watchlist.alertModal.save")}</Text>
+                <Text style={{ fontSize: 14, fontFamily: "DMSans_800ExtraBold", color: "#000" }}>{savingAlert ? t("common.saving2") : t("watchlist.alertModal.save")}</Text>
               </TouchableOpacity>
             </View>
           </TouchableOpacity>
@@ -794,7 +851,7 @@ export default function WatchlistScreen() {
 const s = StyleSheet.create({
   pager:       { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, marginTop: 14, flexWrap: "wrap" },
   pageBtn:     { minWidth: 34, height: 34, paddingHorizontal: 8, borderRadius: 10, borderWidth: 1, alignItems: "center", justifyContent: "center" },
-  pageBtnText: { fontSize: 12, fontWeight: "800" },
+  pageBtnText: { fontSize: 12, fontFamily: "DMSans_800ExtraBold" },
   pagerInfo:   { fontSize: 11, textAlign: "center", marginTop: 8 },
   container: { flex: 1 },
   scroll: { padding: 16, gap: 12, paddingBottom: 40 },
@@ -805,43 +862,43 @@ const s = StyleSheet.create({
     paddingHorizontal: 14, paddingVertical: 12,
     borderRadius: 18,
   },
-  searchInput: { flex: 1, fontSize: 14, fontWeight: "500" },
+  searchInput: { flex: 1, fontSize: 14, fontFamily: "DMSans_500Medium" },
 
   // Suggestions
   suggestionsCard: { borderRadius: 16, borderWidth: 1, borderColor: "rgba(0,212,126,0.2)", overflow: "hidden" },
   suggRow: { flexDirection: "row", alignItems: "center", paddingHorizontal: 14, paddingVertical: 12, borderTopWidth: StyleSheet.hairlineWidth },
-  suggTicker: { fontSize: 13, fontWeight: "700", letterSpacing: -0.2, color: "#00d47e" },
+  suggTicker: { fontSize: 13, fontFamily: "DMSans_700Bold", letterSpacing: -0.2, color: "#00d47e" },
   suggName: { fontSize: 11, marginTop: 1 },
 
   // Tier bar
   tierBar: { padding: 14, borderRadius: 14, borderWidth: 1, gap: 8 },
   tierTop: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-  tierLabel: { fontSize: 12, fontWeight: "600" },
-  tierUpgrade: { fontSize: 12, fontWeight: "700", color: "#00d47e" },
+  tierLabel: { fontSize: 12, fontFamily: "DMSans_600SemiBold" },
+  tierUpgrade: { fontSize: 12, fontFamily: "DMSans_700Bold", color: "#00d47e" },
   tierTrack: { height: 4, borderRadius: 2 },
   tierFill: { height: 4, borderRadius: 2 },
 
   // Empty state
   emptyCard: { alignItems: "center", padding: 40, borderRadius: 20, borderWidth: 1, borderStyle: "dashed" },
   emptyIcon: { width: 56, height: 56, borderRadius: 16, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(0,212,126,0.1)", borderWidth: 1, borderColor: "rgba(0,212,126,0.2)", marginBottom: 14 },
-  emptyTitle: { fontSize: 15, fontWeight: "800", marginBottom: 8 },
+  emptyTitle: { fontSize: 15, fontFamily: "DMSans_800ExtraBold", marginBottom: 8 },
   emptySub: { fontSize: 13, textAlign: "center", lineHeight: 20 },
 
   // List card
   heroCard: { borderRadius: 24, borderWidth: 1, padding: 18, overflow: "hidden" },
   heroGlow: { position: "absolute", top: -60, right: -40, width: 180, height: 180, borderRadius: 90 },
-  heroLabel: { fontSize: 10, fontWeight: "800", letterSpacing: 0.8, marginBottom: 6 },
+  heroLabel: { fontSize: 10, fontFamily: "DMSans_800ExtraBold", letterSpacing: 0.8, marginBottom: 6 },
   heroValue: { fontSize: 32, fontFamily: "DMSans_700Bold", letterSpacing: -0.8 },
   heroChip: { flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 20 },
-  heroChipText: { fontSize: 11, fontWeight: "700" },
+  heroChipText: { fontSize: 11, fontFamily: "DMSans_700Bold" },
   listHeader: { flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 2, marginTop: 4 },
   listHeaderText: { fontSize: 18, fontFamily: "DMSans_700Bold", letterSpacing: -0.3 },
   refreshPill: { flexDirection: "row", alignItems: "center", gap: 5, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 20, borderWidth: 1 },
   liveDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: "#00d47e" },
   editBtn: { flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 20, borderWidth: 1 },
-  editBtnText: { fontSize: 11, fontWeight: "700" },
+  editBtnText: { fontSize: 11, fontFamily: "DMSans_700Bold" },
   counterText: { fontSize: 11 },
   sortRow: { flexDirection: "row", alignItems: "center", gap: 4 },
   sortBtn: { flexDirection: "row", alignItems: "center", gap: 3, paddingHorizontal: 9, paddingVertical: 5, borderRadius: 20, borderWidth: 1 },
-  sortBtnText: { fontSize: 10, fontWeight: "700" },
+  sortBtnText: { fontSize: 10, fontFamily: "DMSans_700Bold" },
 });

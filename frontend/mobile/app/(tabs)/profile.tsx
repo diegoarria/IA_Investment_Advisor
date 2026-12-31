@@ -17,6 +17,7 @@ import TutorialModal from "../../src/components/TutorialModal";
 import PaywallModal from "../../src/components/PaywallModal";
 import UsageMeterCard from "../../src/components/UsageMeterCard";
 import EmailImportCard from "../../src/components/EmailImportCard";
+import AnnualReturnsCard from "../../src/components/AnnualReturnsCard";
 import { insightsApi, mentorLetterApi, profileApi, referralApi, syncApi, billingApi, voiceCallsApi, wrappedApi } from "../../src/lib/api";
 import { posthog } from "../../src/config/posthog";
 import { resetOnboardingAnalytics } from "../../src/lib/onboardingAnalytics";
@@ -111,7 +112,7 @@ function MentorLetterCard({ mentor, colors }: { mentor: ReturnType<typeof getMen
           <Ionicons name="mail-outline" size={20} color={mc} />
         </View>
         <View style={{ flex: 1 }}>
-          <Text style={{ color: colors.text, fontSize: 14, fontWeight: "700" }}>{t("profile.mentor.letterTitle", { name: mentor.name.split(" ")[0] })}</Text>
+          <Text style={{ color: colors.text, fontSize: 14, fontFamily: "DMSans_700Bold" }}>{t("profile.mentor.letterTitle", { name: mentor.name.split(" ")[0] })}</Text>
           <Text style={{ color: colors.textMuted, fontSize: 12, marginTop: 2 }}>{t("profile.mentor.letterSubtitle")}</Text>
         </View>
         {loading
@@ -125,7 +126,7 @@ function MentorLetterCard({ mentor, colors }: { mentor: ReturnType<typeof getMen
         <View style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.7)", alignItems: "center", justifyContent: "center", padding: 24 }}>
           <View style={{ backgroundColor: mc + "0f", borderColor: mc + "40", borderWidth: 1, borderRadius: 24, padding: 24, width: "100%", gap: 16 }}>
             <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-              <Text style={{ color: mc, fontSize: 13, fontWeight: "800", letterSpacing: 0.5 }}>{mentor.name.toUpperCase()}</Text>
+              <Text style={{ color: mc, fontSize: 13, fontFamily: "DMSans_800ExtraBold", letterSpacing: 0.5 }}>{mentor.name.toUpperCase()}</Text>
               <TouchableOpacity onPress={() => setOpen(false)}>
                 <Ionicons name="close" size={20} color={mc} />
               </TouchableOpacity>
@@ -630,7 +631,7 @@ if (!profile) {
             </View>
             {insights.risk_match === false && insights.risk_note && (
               <View style={{ backgroundColor: "#f59e0b10", borderRadius: 12, padding: 10, marginBottom: 10, borderWidth: 1, borderColor: "#f59e0b28" }}>
-                <Text style={{ color: "#f59e0b", fontSize: 12, fontWeight: "700", marginBottom: 3 }}>{t("profile.insights.mismatch")}</Text>
+                <Text style={{ color: "#f59e0b", fontSize: 12, fontFamily: "DMSans_700Bold", marginBottom: 3 }}>{t("profile.insights.mismatch")}</Text>
                 <Text style={{ color: colors.textSub, fontSize: 12, lineHeight: 18 }}>{insights.risk_note}</Text>
               </View>
             )}
@@ -641,7 +642,7 @@ if (!profile) {
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
                 {insights.topics.map((topic) => (
                   <View key={topic} style={{ backgroundColor: "#22c55e10", borderRadius: 20, paddingHorizontal: 10, paddingVertical: 4, borderWidth: 1, borderColor: "#22c55e28" }}>
-                    <Text style={{ color: "#22c55e", fontSize: 11, fontWeight: "600" }}>{topic}</Text>
+                    <Text style={{ color: "#22c55e", fontSize: 11, fontFamily: "DMSans_600SemiBold" }}>{topic}</Text>
                   </View>
                 ))}
               </View>
@@ -691,7 +692,7 @@ if (!profile) {
                 return (
                   <Text key={level.key} style={[s.riskSegmentLabel, {
                     color: isActive ? level.color : colors.textDim,
-                    fontWeight: isActive ? "700" : "400",
+                    fontFamily: isActive ? "DMSans_700Bold" : "DMSans_400Regular",
                   }]}>
                     {level.label}
                   </Text>
@@ -711,7 +712,7 @@ if (!profile) {
                     <View key={item.label}>
                       <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 3 }}>
                         <Text style={{ color: colors.textSub, fontSize: 11 }}>{item.label}</Text>
-                        <Text style={{ color: item.color, fontSize: 11, fontWeight: "700" }}>{item.pct}%</Text>
+                        <Text style={{ color: item.color, fontSize: 11, fontFamily: "DMSans_700Bold" }}>{item.pct}%</Text>
                       </View>
                       <View style={{ height: 4, backgroundColor: colors.border, borderRadius: 2 }}>
                         <View style={{ width: `${item.pct}%` as any, height: 4, backgroundColor: item.color, borderRadius: 2 }} />
@@ -726,13 +727,13 @@ if (!profile) {
                     { label: t("profile.risk.metricsLabels.idealHorizon"), val: t(`profile.risk.metrics.${profile.risk_tolerance}.idealHorizon`) },
                   ].map((item) => (
                     <View key={item.label} style={{ flex: 1, backgroundColor: riskCfg.color + "0e", borderRadius: 10, padding: 8, alignItems: "center" }}>
-                      <Text style={{ color: colors.textMuted, fontSize: 9, fontWeight: "600", textAlign: "center" }}>{item.label}</Text>
-                      <Text style={{ color: riskCfg.color, fontSize: 12, fontWeight: "800", marginTop: 2, textAlign: "center" }}>{item.val}</Text>
+                      <Text style={{ color: colors.textMuted, fontSize: 9, fontFamily: "DMSans_600SemiBold", textAlign: "center" }}>{item.label}</Text>
+                      <Text style={{ color: riskCfg.color, fontSize: 12, fontFamily: "DMSans_800ExtraBold", marginTop: 2, textAlign: "center" }}>{item.val}</Text>
                     </View>
                   ))}
                 </View>
                 <Text style={{ color: colors.textMuted, fontSize: 10 }}>
-                  <Text style={{ fontWeight: "700", color: colors.textSub }}>{t("profile.risk.etfsLabel")}</Text>
+                  <Text style={{ fontFamily: "DMSans_700Bold", color: colors.textSub }}>{t("profile.risk.etfsLabel")}</Text>
                   {profile.risk_tolerance === "conservative"
                     ? "BND, AGG, SCHD, VTIP, SGOV, GLD"
                     : profile.risk_tolerance === "moderate"
@@ -806,6 +807,35 @@ if (!profile) {
             )}
           </TouchableOpacity>
         </View>
+
+        {/* Mis rendimientos anuales — paridad Web (Diego, 2026-12-30: pidió
+            esto y Nuvos Vault aquí en Perfil, sincronizados igual que en
+            Web). Mismo componente/backend que Web, ver
+            AnnualReturnsCard.tsx. */}
+        <View style={{ marginTop: 28, marginHorizontal: 16 }}>
+          <AnnualReturnsCard />
+        </View>
+
+        {/* Nuvos Vault — ya existía un ícono-link en el header (línea ~476),
+            pero sin título/subtítulo era fácil de pasar por alto; esta es
+            la misma tarjeta de discoverability-link que Web usa en su
+            página de perfil (profile/page.tsx:889-907), 2026-12-30. */}
+        <TouchableOpacity
+          onPress={() => router.push("/vault" as any)}
+          activeOpacity={0.7}
+          style={{ marginTop: 10, marginHorizontal: 16, flexDirection: "row", alignItems: "center", justifyContent: "space-between", padding: 16, borderRadius: 20, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card }}
+        >
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 14, flex: 1, minWidth: 0 }}>
+            <View style={{ width: 44, height: 44, borderRadius: 14, backgroundColor: colors.accent + "1A", alignItems: "center", justifyContent: "center" }}>
+              <Ionicons name="archive-outline" size={21} color={colors.accentLight} />
+            </View>
+            <View style={{ flex: 1, minWidth: 0 }}>
+              <Text style={[s.linkTitle, { color: colors.text }]}>{t("vault.profileLinkTitle")}</Text>
+              <Text style={[s.linkSub, { color: colors.textMuted }]} numberOfLines={1}>{t("vault.profileLinkSubtitle")}</Text>
+            </View>
+          </View>
+          <Ionicons name="chevron-forward" size={16} color={colors.textMuted} />
+        </TouchableOpacity>
 
         {/* Fortalezas y Puntos Ciegos + Tu Bitácora (Investment Graph) + Tus
             tesis moved out of these collapsibles into their own dedicated
@@ -892,12 +922,12 @@ if (!profile) {
                   {label ? (
                     <TouchableOpacity onPress={() => setPsyEditField("q2")}
                       style={{ backgroundColor: "rgba(34,197,94,0.12)", borderRadius: 20, paddingHorizontal: 10, paddingVertical: 4, borderWidth: 1, borderColor: "rgba(34,197,94,0.3)" }}>
-                      <Text style={{ color: "#22c55e", fontSize: 11, fontWeight: "700" }}>{label}</Text>
+                      <Text style={{ color: "#22c55e", fontSize: 11, fontFamily: "DMSans_700Bold" }}>{label}</Text>
                     </TouchableOpacity>
                   ) : (
                     <TouchableOpacity onPress={() => setPsyEditField("q2")}
                       style={{ backgroundColor: "rgba(251,191,36,0.12)", borderRadius: 20, paddingHorizontal: 10, paddingVertical: 4, borderWidth: 1, borderColor: "rgba(251,191,36,0.3)" }}>
-                      <Text style={{ color: "#fbbf24", fontSize: 11, fontWeight: "700" }}>{t("profile.psych.complete")}</Text>
+                      <Text style={{ color: "#fbbf24", fontSize: 11, fontFamily: "DMSans_700Bold" }}>{t("profile.psych.complete")}</Text>
                     </TouchableOpacity>
                   )}
                 </View>
@@ -920,7 +950,7 @@ if (!profile) {
                   </View>
                   <TouchableOpacity onPress={() => setPsyEditField("risk_tolerance")}
                     style={{ backgroundColor: compColor + "18", borderRadius: 20, paddingHorizontal: 10, paddingVertical: 4, borderWidth: 1, borderColor: compColor + "44" }}>
-                    <Text style={{ color: compColor, fontSize: 11, fontWeight: "700" }}>{compLabel}</Text>
+                    <Text style={{ color: compColor, fontSize: 11, fontFamily: "DMSans_700Bold" }}>{compLabel}</Text>
                   </TouchableOpacity>
                 </View>
               );
@@ -944,12 +974,12 @@ if (!profile) {
                   {label ? (
                     <TouchableOpacity onPress={() => setPsyEditField("q1")}
                       style={{ backgroundColor: "rgba(239,68,68,0.10)", borderRadius: 20, paddingHorizontal: 10, paddingVertical: 4, borderWidth: 1, borderColor: "rgba(239,68,68,0.25)" }}>
-                      <Text style={{ color: "#ef4444", fontSize: 11, fontWeight: "700" }}>{label}</Text>
+                      <Text style={{ color: "#ef4444", fontSize: 11, fontFamily: "DMSans_700Bold" }}>{label}</Text>
                     </TouchableOpacity>
                   ) : (
                     <TouchableOpacity onPress={() => setPsyEditField("q1")}
                       style={{ backgroundColor: "rgba(251,191,36,0.12)", borderRadius: 20, paddingHorizontal: 10, paddingVertical: 4, borderWidth: 1, borderColor: "rgba(251,191,36,0.3)" }}>
-                      <Text style={{ color: "#fbbf24", fontSize: 11, fontWeight: "700" }}>{t("profile.psych.complete")}</Text>
+                      <Text style={{ color: "#fbbf24", fontSize: 11, fontFamily: "DMSans_700Bold" }}>{t("profile.psych.complete")}</Text>
                     </TouchableOpacity>
                   )}
                 </View>
@@ -974,12 +1004,12 @@ if (!profile) {
                   {label ? (
                     <TouchableOpacity onPress={() => setPsyEditField("q5")}
                       style={{ backgroundColor: "rgba(59,130,246,0.10)", borderRadius: 20, paddingHorizontal: 10, paddingVertical: 4, borderWidth: 1, borderColor: "rgba(59,130,246,0.25)" }}>
-                      <Text style={{ color: "#3b82f6", fontSize: 11, fontWeight: "700" }}>{label}</Text>
+                      <Text style={{ color: "#3b82f6", fontSize: 11, fontFamily: "DMSans_700Bold" }}>{label}</Text>
                     </TouchableOpacity>
                   ) : (
                     <TouchableOpacity onPress={() => setPsyEditField("q5")}
                       style={{ backgroundColor: "rgba(251,191,36,0.12)", borderRadius: 20, paddingHorizontal: 10, paddingVertical: 4, borderWidth: 1, borderColor: "rgba(251,191,36,0.3)" }}>
-                      <Text style={{ color: "#fbbf24", fontSize: 11, fontWeight: "700" }}>{t("profile.psych.complete")}</Text>
+                      <Text style={{ color: "#fbbf24", fontSize: 11, fontFamily: "DMSans_700Bold" }}>{t("profile.psych.complete")}</Text>
                     </TouchableOpacity>
                   )}
                 </View>
@@ -1004,7 +1034,7 @@ if (!profile) {
               onStartShouldSetResponder={() => true}>
               {/* Header */}
               <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 4 }}>
-                <Text style={{ color: colors.text, fontSize: 16, fontWeight: "800" }}>
+                <Text style={{ color: colors.text, fontSize: 16, fontFamily: "DMSans_800ExtraBold" }}>
                   {psyEditField === "q2" ? t("profile.psych.questions.q2") :
                    psyEditField === "risk_tolerance" ? t("profile.psych.questions.risk_tolerance") :
                    psyEditField === "q1" ? t("profile.psych.questions.q1") :
@@ -1028,9 +1058,9 @@ if (!profile) {
                       borderWidth: 1.5, borderColor: active ? "#22c55e" : colors.border }}>
                     <View style={{ width: 28, height: 28, borderRadius: 8, backgroundColor: active ? "#22c55e" : colors.border + "60",
                       alignItems: "center", justifyContent: "center" }}>
-                      <Text style={{ fontSize: 11, fontWeight: "800", color: active ? "#fff" : colors.textMuted }}>{key}</Text>
+                      <Text style={{ fontSize: 11, fontFamily: "DMSans_800ExtraBold", color: active ? "#fff" : colors.textMuted }}>{key}</Text>
                     </View>
-                    <Text style={{ flex: 1, fontSize: 14, fontWeight: active ? "700" : "500", color: active ? colors.text : colors.textSub }}>{text}</Text>
+                    <Text style={{ flex: 1, fontSize: 14, fontFamily: active ? "DMSans_700Bold" : "DMSans_500Medium", color: active ? colors.text : colors.textSub }}>{text}</Text>
                     {active && <Ionicons name="checkmark-circle" size={20} color="#22c55e" />}
                   </TouchableOpacity>
                 );
@@ -1049,12 +1079,12 @@ if (!profile) {
                       borderWidth: 1.5, borderColor: active ? color : colors.border }}>
                     <View style={{ width: 28, height: 28, borderRadius: 8, backgroundColor: active ? color : color + "30",
                       alignItems: "center", justifyContent: "center" }}>
-                      <Text style={{ fontSize: 14, fontWeight: "800", color: active ? "#fff" : color }}>
+                      <Text style={{ fontSize: 14, fontFamily: "DMSans_800ExtraBold", color: active ? "#fff" : color }}>
                         {key === "conservative" ? "C" : key === "moderate" ? "M" : "A"}
                       </Text>
                     </View>
                     <View style={{ flex: 1 }}>
-                      <Text style={{ fontSize: 14, fontWeight: "700", color: active ? color : colors.text }}>{label}</Text>
+                      <Text style={{ fontSize: 14, fontFamily: "DMSans_700Bold", color: active ? color : colors.text }}>{label}</Text>
                       <Text style={{ fontSize: 11, color: colors.textMuted, marginTop: 1 }}>{desc}</Text>
                     </View>
                     {active && <Ionicons name="checkmark-circle" size={20} color={color} />}
@@ -1072,9 +1102,9 @@ if (!profile) {
                       borderWidth: 1.5, borderColor: active ? color : colors.border }}>
                     <View style={{ width: 28, height: 28, borderRadius: 8, backgroundColor: active ? color : color + "30",
                       alignItems: "center", justifyContent: "center" }}>
-                      <Text style={{ fontSize: 11, fontWeight: "800", color: active ? "#fff" : color }}>{key}</Text>
+                      <Text style={{ fontSize: 11, fontFamily: "DMSans_800ExtraBold", color: active ? "#fff" : color }}>{key}</Text>
                     </View>
-                    <Text style={{ flex: 1, fontSize: 14, fontWeight: active ? "700" : "500", color: active ? colors.text : colors.textSub }}>{text}</Text>
+                    <Text style={{ flex: 1, fontSize: 14, fontFamily: active ? "DMSans_700Bold" : "DMSans_500Medium", color: active ? colors.text : colors.textSub }}>{text}</Text>
                     {active && <Ionicons name="checkmark-circle" size={20} color={color} />}
                   </TouchableOpacity>
                 );
@@ -1089,9 +1119,9 @@ if (!profile) {
                       borderWidth: 1.5, borderColor: active ? "#3b82f6" : colors.border }}>
                     <View style={{ width: 28, height: 28, borderRadius: 8, backgroundColor: active ? "#3b82f6" : colors.border + "60",
                       alignItems: "center", justifyContent: "center" }}>
-                      <Text style={{ fontSize: 11, fontWeight: "800", color: active ? "#fff" : colors.textMuted }}>{key}</Text>
+                      <Text style={{ fontSize: 11, fontFamily: "DMSans_800ExtraBold", color: active ? "#fff" : colors.textMuted }}>{key}</Text>
                     </View>
-                    <Text style={{ flex: 1, fontSize: 14, fontWeight: active ? "700" : "500", color: active ? colors.text : colors.textSub }}>{text}</Text>
+                    <Text style={{ flex: 1, fontSize: 14, fontFamily: active ? "DMSans_700Bold" : "DMSans_500Medium", color: active ? colors.text : colors.textSub }}>{text}</Text>
                     {active && <Ionicons name="checkmark-circle" size={20} color="#3b82f6" />}
                   </TouchableOpacity>
                 );
@@ -1184,7 +1214,7 @@ if (!profile) {
                       <Ionicons name={done ? "checkmark" : "lock-closed"} size={done ? 14 : 11} color={done ? "#fff" : colors.textMuted} />
                     </View>
                     <View style={{ flex: 1 }}>
-                      <Text style={{ fontSize: 12, fontWeight: "700", color: colors.text }}>
+                      <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: colors.text }}>
                         {t("profile.referral.tierN", { count: tier.friends })}
                       </Text>
                       <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
@@ -1215,7 +1245,7 @@ if (!profile) {
                     style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, paddingVertical: 11, borderRadius: 12, backgroundColor: "#6366f11f", borderWidth: 1, borderColor: "#6366f14d", opacity: redeemingSession ? 0.6 : 1 }}
                   >
                     <Ionicons name="videocam-outline" size={15} color="#6366f1" />
-                    <Text style={{ fontSize: 12, fontWeight: "700", color: "#6366f1" }}>
+                    <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: "#6366f1" }}>
                       {t("profile.referral.redeemSession", { count: referralStats.free_1on1_sessions })}
                     </Text>
                   </TouchableOpacity>
@@ -1384,14 +1414,14 @@ if (!profile) {
               <View style={{ width: 56, height: 56, borderRadius: 18, backgroundColor: colors.accent, alignItems: "center", justifyContent: "center", marginBottom: 12 }}>
                 <Ionicons name="sparkles" size={26} color="#fff" />
               </View>
-              <Text style={{ fontSize: 17, fontWeight: "900", color: colors.text, textAlign: "center", marginBottom: 8 }}>
+              <Text style={{ fontSize: 17, fontFamily: "DMSans_800ExtraBold", color: colors.text, textAlign: "center", marginBottom: 8 }}>
                 {t("profile.wrappedLocked.title", { year: new Date().getFullYear() })}
               </Text>
               <Text style={{ fontSize: 13.5, color: colors.textMuted, textAlign: "center", lineHeight: 19, marginBottom: 20 }}>
                 {t("profile.wrappedLocked.body")}
               </Text>
               {wrappedNotifyRequested ? (
-                <Text style={{ fontSize: 13.5, fontWeight: "800", color: "#00d47e" }}>{t("profile.wrappedLocked.confirmed")}</Text>
+                <Text style={{ fontSize: 13.5, fontFamily: "DMSans_800ExtraBold", color: "#00d47e" }}>{t("profile.wrappedLocked.confirmed")}</Text>
               ) : (
                 <TouchableOpacity
                   onPress={async () => {
@@ -1401,7 +1431,7 @@ if (!profile) {
                   style={{ width: "100%", flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 16, paddingVertical: 14, backgroundColor: "#00d47e" }}
                 >
                   <Ionicons name="notifications" size={16} color="#04140c" />
-                  <Text style={{ fontSize: 14, fontWeight: "900", color: "#04140c" }}>{t("profile.wrappedLocked.notifyMe")}</Text>
+                  <Text style={{ fontSize: 14, fontFamily: "DMSans_800ExtraBold", color: "#04140c" }}>{t("profile.wrappedLocked.notifyMe")}</Text>
                 </TouchableOpacity>
               )}
             </View>
@@ -1451,7 +1481,7 @@ if (!profile) {
                   activeOpacity={0.8}
                   style={{ flex: 1, paddingVertical: 12, borderRadius: 14, alignItems: "center", backgroundColor: colors.bgRaised, borderWidth: 1, borderColor: colors.border }}
                 >
-                  <Text style={{ fontWeight: "900", fontSize: 14, color: colors.textMuted }}>{t("profile.duo.decline")}</Text>
+                  <Text style={{ fontFamily: "DMSans_800ExtraBold", fontSize: 14, color: colors.textMuted }}>{t("profile.duo.decline")}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   disabled={duoResponding}
@@ -1459,7 +1489,7 @@ if (!profile) {
                   activeOpacity={0.8}
                   style={{ flex: 1, paddingVertical: 12, borderRadius: 14, alignItems: "center", backgroundColor: duoResponding ? "rgba(245,158,11,0.4)" : "#f59e0b" }}
                 >
-                  <Text style={{ fontWeight: "900", fontSize: 14, color: "#fff" }}>
+                  <Text style={{ fontFamily: "DMSans_800ExtraBold", fontSize: 14, color: "#fff" }}>
                     {duoResponding ? t("profile.duo.saving") : t("profile.duo.accept")}
                   </Text>
                 </TouchableOpacity>
@@ -1494,7 +1524,7 @@ if (!profile) {
                     activeOpacity={0.8}
                     style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 12, backgroundColor: "rgba(59,130,246,0.14)", borderWidth: 1, borderColor: "rgba(59,130,246,0.3)" }}
                   >
-                    <Text style={{ fontSize: 12, fontWeight: "700", color: "#3b82f6" }}>{t("profile.duo.edit")}</Text>
+                    <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: "#3b82f6" }}>{t("profile.duo.edit")}</Text>
                   </TouchableOpacity>
                 )}
               </View>
@@ -1529,7 +1559,7 @@ if (!profile) {
                         activeOpacity={0.8}
                         style={{ flex: 1, paddingVertical: 12, borderRadius: 14, alignItems: "center", backgroundColor: colors.bgRaised, borderWidth: 1, borderColor: colors.border }}
                       >
-                        <Text style={{ fontWeight: "700", fontSize: 14, color: colors.textMuted }}>{t("common.cancel")}</Text>
+                        <Text style={{ fontFamily: "DMSans_700Bold", fontSize: 14, color: colors.textMuted }}>{t("common.cancel")}</Text>
                       </TouchableOpacity>
                     )}
                     <TouchableOpacity
@@ -1549,7 +1579,7 @@ if (!profile) {
                       activeOpacity={0.8}
                       style={{ flex: 1, paddingVertical: 12, borderRadius: 14, alignItems: "center", backgroundColor: duoSaving || !duoInput.includes("@") ? "rgba(59,130,246,0.2)" : "#3b82f6" }}
                     >
-                      <Text style={{ fontWeight: "900", fontSize: 14, color: duoSaving || !duoInput.includes("@") ? colors.textMuted : "#fff" }}>
+                      <Text style={{ fontFamily: "DMSans_800ExtraBold", fontSize: 14, color: duoSaving || !duoInput.includes("@") ? colors.textMuted : "#fff" }}>
                         {duoSaving ? t("profile.duo.saving") : t("common.save")}
                       </Text>
                     </TouchableOpacity>
@@ -1560,12 +1590,12 @@ if (!profile) {
               {/* Comparación de progreso con la pareja */}
               {duoPartner?.paired && (
                 <View style={{ paddingTop: 12, marginTop: 4, borderTopWidth: 1, borderTopColor: "rgba(59,130,246,0.2)" }}>
-                  <Text style={{ fontSize: 12, fontWeight: "900", color: colors.text, marginBottom: 8 }}>
+                  <Text style={{ fontSize: 12, fontFamily: "DMSans_800ExtraBold", color: colors.text, marginBottom: 8 }}>
                     {t("profile.duo.compareWith", { name: duoPartner.partner_name })}
                   </Text>
                   <View style={{ flexDirection: "row", gap: 8, marginBottom: 6 }}>
-                    <Text style={{ flex: 1, fontSize: 10, fontWeight: "800", textTransform: "uppercase", color: colors.textMuted }}>{t("profile.duo.you")}</Text>
-                    <Text style={{ flex: 1, fontSize: 10, fontWeight: "800", textTransform: "uppercase", color: colors.textMuted }}>{duoPartner.partner_name}</Text>
+                    <Text style={{ flex: 1, fontSize: 10, fontFamily: "DMSans_800ExtraBold", textTransform: "uppercase", color: colors.textMuted }}>{t("profile.duo.you")}</Text>
+                    <Text style={{ flex: 1, fontSize: 10, fontFamily: "DMSans_800ExtraBold", textTransform: "uppercase", color: colors.textMuted }}>{duoPartner.partner_name}</Text>
                   </View>
                   {DUO_METRIC_DEFS.map((m) => {
                     const mine = duoPartner!.my_summary?.[m.key];
@@ -1575,13 +1605,13 @@ if (!profile) {
                       <View key={m.key} style={{ flexDirection: "row", gap: 8, marginBottom: 6 }}>
                         <View style={{ flex: 1, backgroundColor: colors.bgRaised, borderRadius: 12, padding: 8 }}>
                           <Text style={{ fontSize: 9, color: colors.textMuted }}>{m.label}</Text>
-                          <Text style={{ fontSize: 13, fontWeight: "900", color: colors.text }}>
+                          <Text style={{ fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>
                             {mine !== undefined ? m.format(mine) : "—"}
                           </Text>
                         </View>
                         <View style={{ flex: 1, backgroundColor: colors.bgRaised, borderRadius: 12, padding: 8 }}>
                           <Text style={{ fontSize: 9, color: colors.textMuted }}>{m.label}</Text>
-                          <Text style={{ fontSize: 13, fontWeight: "900", color: colors.text }}>
+                          <Text style={{ fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>
                             {theirs !== undefined ? m.format(theirs) : "—"}
                           </Text>
                         </View>
@@ -1623,7 +1653,7 @@ if (!profile) {
                           <Ionicons name="call-outline" size={16} color={colors.accent} />
                         </View>
                         <View style={{ flex: 1 }}>
-                          <Text style={{ fontSize: 13, fontWeight: "700", color: colors.text }}>{dateStr} · {timeStr}</Text>
+                          <Text style={{ fontSize: 13, fontFamily: "DMSans_700Bold", color: colors.text }}>{dateStr} · {timeStr}</Text>
                           <Text style={{ fontSize: 11, color: colors.textMuted, marginTop: 1 }}>{mins}:{String(secs).padStart(2, "0")} min</Text>
                         </View>
                         <TouchableOpacity onPress={() => handleDeleteCall(call.id)} style={{ padding: 6 }}>
@@ -1675,7 +1705,7 @@ if (!profile) {
               <View style={{ width: 38, height: 38, borderRadius: 12, backgroundColor: "rgba(0,212,126,0.15)", alignItems: "center", justifyContent: "center" }}>
                 <Ionicons name="notifications-outline" size={18} color="#00d47e" />
               </View>
-              <Text style={{ fontSize: 14, fontWeight: "900", color: colors.text, marginTop: 10 }}>{t("profile.marketNews")}</Text>
+              <Text style={{ fontSize: 14, fontFamily: "DMSans_800ExtraBold", color: colors.text, marginTop: 10 }}>{t("profile.marketNews")}</Text>
               <Text style={{ fontSize: 11, color: colors.textMuted, marginTop: 2 }}>{t("profile.notificationsSubtitle")}</Text>
             </TouchableOpacity>
 
@@ -1687,7 +1717,7 @@ if (!profile) {
               <View style={{ width: 38, height: 38, borderRadius: 12, backgroundColor: "rgba(59,130,246,0.15)", alignItems: "center", justifyContent: "center" }}>
                 <Ionicons name="headset-outline" size={18} color="#3b82f6" />
               </View>
-              <Text style={{ fontSize: 14, fontWeight: "900", color: colors.text, marginTop: 10 }}>{t("common.nav.support")}</Text>
+              <Text style={{ fontSize: 14, fontFamily: "DMSans_800ExtraBold", color: colors.text, marginTop: 10 }}>{t("common.nav.support")}</Text>
               <Text style={{ fontSize: 11, color: colors.textMuted, marginTop: 2 }}>{t("profile.supportSubtitle")}</Text>
             </TouchableOpacity>
           </View>
@@ -1726,7 +1756,7 @@ if (!profile) {
               section with a full solid-red button, heavier than Logout's
               own outline style since this is the more severe action.
               Same confirm flow, same real DELETE /api/auth/account call. */}
-          <Text style={{ color: colors.textDim, fontSize: 11, fontWeight: "700", textTransform: "uppercase", letterSpacing: 0.5, textAlign: "center", marginTop: 8 }}>
+          <Text style={{ color: colors.textDim, fontSize: 11, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 0.5, textAlign: "center", marginTop: 8 }}>
             {t("profile.bottom.accountSectionTitle", "Cuenta")}
           </Text>
           <TouchableOpacity
@@ -1748,7 +1778,7 @@ if (!profile) {
       <Modal visible={startScreenPickerOpen} transparent animationType="slide" onRequestClose={() => setStartScreenPickerOpen(false)}>
         <View style={{ flex: 1, justifyContent: "flex-end", backgroundColor: "rgba(0,0,0,0.6)" }}>
           <View style={{ backgroundColor: colors.card, borderTopLeftRadius: 28, borderTopRightRadius: 28, padding: 24, paddingBottom: 40, gap: 12 }}>
-            <Text style={{ fontSize: 17, fontWeight: "900", color: colors.text, marginBottom: 4 }}>{t("profile.startScreen.modalTitle")}</Text>
+            <Text style={{ fontSize: 17, fontFamily: "DMSans_800ExtraBold", color: colors.text, marginBottom: 4 }}>{t("profile.startScreen.modalTitle")}</Text>
             <Text style={{ fontSize: 13, color: colors.textMuted, marginBottom: 8 }}>{t("profile.startScreen.modalSubtitle")}</Text>
             {START_SCREEN_OPTIONS.map((opt) => {
               const active = (startScreen ?? "home") === opt.key;
@@ -1766,7 +1796,7 @@ if (!profile) {
                   <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: active ? opt.color + "22" : colors.border, alignItems: "center", justifyContent: "center" }}>
                     <Ionicons name={opt.icon as any} size={20} color={active ? opt.color : colors.textMuted} />
                   </View>
-                  <Text style={{ flex: 1, fontSize: 15, fontWeight: "700", color: active ? opt.color : colors.text }}>{opt.label}</Text>
+                  <Text style={{ flex: 1, fontSize: 15, fontFamily: "DMSans_700Bold", color: active ? opt.color : colors.text }}>{opt.label}</Text>
                   {active && <View style={{ width: 20, height: 20, borderRadius: 10, backgroundColor: opt.color, alignItems: "center", justifyContent: "center" }}><View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: "#fff" }} /></View>}
                 </TouchableOpacity>
               );
@@ -1779,7 +1809,7 @@ if (!profile) {
       <Modal visible={languagePickerOpen} transparent animationType="slide" onRequestClose={() => setLanguagePickerOpen(false)}>
         <View style={{ flex: 1, justifyContent: "flex-end", backgroundColor: "rgba(0,0,0,0.6)" }}>
           <View style={{ backgroundColor: colors.card, borderTopLeftRadius: 28, borderTopRightRadius: 28, padding: 24, paddingBottom: 40, gap: 12 }}>
-            <Text style={{ fontSize: 17, fontWeight: "900", color: colors.text, marginBottom: 4 }}>{t("profile.languagePickerTitle")}</Text>
+            <Text style={{ fontSize: 17, fontFamily: "DMSans_800ExtraBold", color: colors.text, marginBottom: 4 }}>{t("profile.languagePickerTitle")}</Text>
             <Text style={{ fontSize: 13, color: colors.textMuted, marginBottom: 8 }}>{t("profile.languagePickerSubtitle")}</Text>
             {LANGUAGE_OPTIONS.map((opt) => {
               const active = language === opt.key;
@@ -1796,7 +1826,7 @@ if (!profile) {
                   <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: active ? opt.color + "22" : colors.border, alignItems: "center", justifyContent: "center" }}>
                     <Ionicons name={opt.icon as any} size={20} color={active ? opt.color : colors.textMuted} />
                   </View>
-                  <Text style={{ flex: 1, fontSize: 15, fontWeight: "700", color: active ? opt.color : colors.text }}>{opt.label}</Text>
+                  <Text style={{ flex: 1, fontSize: 15, fontFamily: "DMSans_700Bold", color: active ? opt.color : colors.text }}>{opt.label}</Text>
                   {active && <View style={{ width: 20, height: 20, borderRadius: 10, backgroundColor: opt.color, alignItems: "center", justifyContent: "center" }}><View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: "#fff" }} /></View>}
                 </TouchableOpacity>
               );
@@ -1822,8 +1852,8 @@ function makeStyles(c: Colors) {
       paddingHorizontal: 20, paddingTop: 6, paddingBottom: 12,
       borderBottomWidth: StyleSheet.hairlineWidth,
     },
-    headerGreet: { fontSize: 11, fontWeight: "700", letterSpacing: 1.1, textTransform: "uppercase", marginBottom: 2 },
-    headerName: { fontSize: 22, fontWeight: "800", letterSpacing: -0.5 },
+    headerGreet: { fontSize: 11, fontFamily: "DMSans_700Bold", letterSpacing: 1.1, textTransform: "uppercase", marginBottom: 2 },
+    headerName: { fontSize: 22, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.5 },
     iconBtn: {
       width: 38, height: 38, borderRadius: 19, borderWidth: 1,
       alignItems: "center", justifyContent: "center",
@@ -1832,8 +1862,8 @@ function makeStyles(c: Colors) {
     // ── Sections ──
     section: { marginTop: 28, paddingHorizontal: 16 },
     sectionHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 12 },
-    sectionTitle: { fontSize: 18, fontWeight: "800", letterSpacing: -0.4 },
-    sectionLink: { fontSize: 13, fontWeight: "600" },
+    sectionTitle: { fontSize: 18, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.4 },
+    sectionLink: { fontSize: 13, fontFamily: "DMSans_600SemiBold" },
 
     // ── Hero card ──
     heroCard: {
@@ -1850,24 +1880,24 @@ function makeStyles(c: Colors) {
       backgroundColor: c.bg,
     },
     heroAvatar: { width: 90, height: 90, borderRadius: 45, alignItems: "center", justifyContent: "center" },
-    heroAvatarLetter: { color: "white", fontSize: 34, fontWeight: "900", letterSpacing: -1 },
+    heroAvatarLetter: { color: "white", fontSize: 34, fontFamily: "DMSans_800ExtraBold", letterSpacing: -1 },
     cameraBtn: {
       position: "absolute", bottom: 2, right: 2,
       width: 30, height: 30, borderRadius: 15, borderWidth: 3,
       alignItems: "center", justifyContent: "center",
     },
     heroBody: { alignItems: "center", paddingHorizontal: 16, paddingTop: 10, paddingBottom: 16 },
-    heroName: { fontSize: 24, fontWeight: "800", letterSpacing: -0.6, marginBottom: 10 },
+    heroName: { fontSize: 24, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.6, marginBottom: 10 },
     heroTags: { flexDirection: "row", gap: 7, flexWrap: "wrap", justifyContent: "center", marginBottom: 4 },
     heroTag: { flexDirection: "row", alignItems: "center", gap: 5, borderWidth: 1, borderRadius: 20, paddingHorizontal: 11, paddingVertical: 6 },
-    heroTagText: { fontSize: 12, fontWeight: "700" },
+    heroTagText: { fontSize: 12, fontFamily: "DMSans_700Bold" },
     heroStats: {
       flexDirection: "row", width: "100%",
       borderWidth: 1, borderRadius: 16, paddingVertical: 14, marginTop: 16,
     },
     heroStat: { flex: 1, alignItems: "center" },
-    heroStatVal: { fontSize: 17, fontWeight: "800", letterSpacing: -0.4, marginBottom: 3 },
-    heroStatLabel: { fontSize: 10, fontWeight: "700", textTransform: "uppercase", letterSpacing: 0.7 },
+    heroStatVal: { fontSize: 17, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.4, marginBottom: 3 },
+    heroStatLabel: { fontSize: 10, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 0.7 },
     heroDivider: { width: StyleSheet.hairlineWidth, marginVertical: 2 },
 
     // ── Meta card ──
@@ -1883,17 +1913,17 @@ function makeStyles(c: Colors) {
       backgroundColor: "#00b96d",
       alignItems: "center", justifyContent: "center",
     },
-    metaCaption: { fontSize: 10, fontWeight: "700", letterSpacing: 1.2, textTransform: "uppercase", color: "rgba(0,212,126,0.55)", marginBottom: 2 },
-    metaLabel: { fontSize: 17, fontWeight: "800", color: "#00d47e", letterSpacing: -0.3 },
-    metaAmount: { fontSize: 13, fontWeight: "600", marginTop: 2 },
+    metaCaption: { fontSize: 10, fontFamily: "DMSans_700Bold", letterSpacing: 1.2, textTransform: "uppercase", color: "rgba(0,212,126,0.55)", marginBottom: 2 },
+    metaLabel: { fontSize: 17, fontFamily: "DMSans_800ExtraBold", color: "#00d47e", letterSpacing: -0.3 },
+    metaAmount: { fontSize: 13, fontFamily: "DMSans_600SemiBold", marginTop: 2 },
     metaHorizonBadge: {
       alignItems: "center", justifyContent: "center",
       backgroundColor: "rgba(0,212,126,0.12)", borderRadius: 12,
       paddingHorizontal: 10, paddingVertical: 7, borderWidth: 1, borderColor: "rgba(0,212,126,0.28)",
       minWidth: 50,
     },
-    metaHorizonVal: { color: "#00d47e", fontSize: 16, fontWeight: "900", lineHeight: 18 },
-    metaHorizonUnit: { color: "rgba(0,212,126,0.65)", fontSize: 9, fontWeight: "600", marginTop: 1 },
+    metaHorizonVal: { color: "#00d47e", fontSize: 16, fontFamily: "DMSans_800ExtraBold", lineHeight: 18 },
+    metaHorizonUnit: { color: "rgba(0,212,126,0.65)", fontSize: 9, fontFamily: "DMSans_600SemiBold", marginTop: 1 },
 
     // ── Insight card ──
     insightCard: {
@@ -1909,7 +1939,7 @@ function makeStyles(c: Colors) {
     },
     riskTopRow: { flexDirection: "row", alignItems: "flex-start", gap: 14, marginBottom: 18 },
     riskIconBox: { width: 52, height: 52, borderRadius: 16, alignItems: "center", justifyContent: "center" },
-    riskLabel: { fontSize: 17, fontWeight: "800", letterSpacing: -0.3, marginBottom: 4 },
+    riskLabel: { fontSize: 17, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.3, marginBottom: 4 },
     riskDesc: { fontSize: 12, lineHeight: 17 },
     riskSegments: { flexDirection: "row", gap: 5, marginBottom: 7, alignItems: "center" },
     riskSegment: { flex: 1, borderRadius: 4 },
@@ -1923,21 +1953,21 @@ function makeStyles(c: Colors) {
     },
     maturityRow: { flexDirection: "row", alignItems: "center", gap: 14, marginBottom: 16 },
     maturityCircle: { width: 56, height: 56, borderRadius: 28, borderWidth: 1.5, alignItems: "center", justifyContent: "center" },
-    maturityNum: { fontSize: 42, fontWeight: "900", letterSpacing: -2, lineHeight: 46 },
-    maturitySlash: { fontSize: 18, fontWeight: "400" },
+    maturityNum: { fontSize: 42, fontFamily: "DMSans_800ExtraBold", letterSpacing: -2, lineHeight: 46 },
+    maturitySlash: { fontSize: 18, fontFamily: "DMSans_400Regular" },
     maturityBadge: { alignSelf: "flex-start", borderWidth: 1, borderRadius: 20, paddingHorizontal: 10, paddingVertical: 4, marginTop: 6 },
-    maturityBadgeText: { fontSize: 11, fontWeight: "700" },
+    maturityBadgeText: { fontSize: 11, fontFamily: "DMSans_700Bold" },
     progressTrack: { height: 6, borderRadius: 3, overflow: "hidden", marginBottom: 6 },
     progressFill: { height: "100%", borderRadius: 3 },
     progressLabels: { flexDirection: "row", justifyContent: "space-between" },
     progressLabel: { fontSize: 10.5, letterSpacing: 0.3 },
     divider: { borderTopWidth: StyleSheet.hairlineWidth, marginTop: 14, marginBottom: 10 },
-    histTitle: { fontSize: 10, fontWeight: "700", letterSpacing: 0.8, textTransform: "uppercase", marginBottom: 6 },
+    histTitle: { fontSize: 10, fontFamily: "DMSans_700Bold", letterSpacing: 0.8, textTransform: "uppercase", marginBottom: 6 },
     histRow: { flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 7 },
     histDelta: { borderRadius: 8, paddingHorizontal: 8, paddingVertical: 3, minWidth: 42, alignItems: "center" },
-    histDeltaText: { fontSize: 12, fontWeight: "800" },
+    histDeltaText: { fontSize: 12, fontFamily: "DMSans_800ExtraBold" },
     histSig: { flex: 1, fontSize: 11 },
-    histScore: { fontSize: 12, fontWeight: "600" },
+    histScore: { fontSize: 12, fontFamily: "DMSans_600SemiBold" },
 
     // ── Mentor card ──
     mentorCard: { borderRadius: 20, borderWidth: 1, overflow: "hidden" },
@@ -1946,10 +1976,10 @@ function makeStyles(c: Colors) {
     mentorEmojiBox: { width: 70, height: 70, borderRadius: 35, alignItems: "center", justifyContent: "center" },
     mentorEmoji: { fontSize: 34 },
     mentorInfo: { flex: 1, gap: 5 },
-    mentorName: { fontSize: 17, fontWeight: "800", letterSpacing: -0.3 },
+    mentorName: { fontSize: 17, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.3 },
     mentorTitle: { fontSize: 12 },
     mentorBadgeWrap: { alignSelf: "flex-start", borderWidth: 1, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 3 },
-    mentorBadgeText: { fontSize: 10, fontWeight: "700" },
+    mentorBadgeText: { fontSize: 10, fontFamily: "DMSans_700Bold" },
     mentorPrinciples: { padding: 14, gap: 8 },
     principlePill: { flexDirection: "row", alignItems: "center", gap: 10, borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 9 },
     principleDot: { width: 6, height: 6, borderRadius: 3, flexShrink: 0 },
@@ -1959,29 +1989,29 @@ function makeStyles(c: Colors) {
     psyTwoCard: { borderRadius: 20, borderWidth: 1, overflow: "hidden" },
     psyRow: { flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 14, paddingVertical: 14, borderBottomWidth: StyleSheet.hairlineWidth },
     psyRowIcon: { width: 40, height: 40, borderRadius: 12, alignItems: "center", justifyContent: "center" },
-    psyRowCat: { fontSize: 10.5, fontWeight: "700", letterSpacing: 0.8, textTransform: "uppercase", marginBottom: 3 },
-    psyRowVal: { fontSize: 15, fontWeight: "700" },
+    psyRowCat: { fontSize: 10.5, fontFamily: "DMSans_700Bold", letterSpacing: 0.8, textTransform: "uppercase", marginBottom: 3 },
+    psyRowVal: { fontSize: 15, fontFamily: "DMSans_700Bold" },
 
     // ── Knowledge level ──
     levelCard: { borderWidth: 1, borderRadius: 20, padding: 12, flexDirection: "row", flexWrap: "wrap", gap: 0 },
     levelOption: { width: "48%", borderWidth: 1.5, borderRadius: 14, padding: 12, marginBottom: 8, alignItems: "flex-start", position: "relative" },
-    levelOptLabel: { fontSize: 13, fontWeight: "700", marginBottom: 2 },
+    levelOptLabel: { fontSize: 13, fontFamily: "DMSans_700Bold", marginBottom: 2 },
     levelOptDesc: { fontSize: 11, lineHeight: 15 },
 
     // ── Referral ──
     referralCard: { borderRadius: 20, borderWidth: 1, overflow: "hidden" },
     referralHeader: { flexDirection: "row", alignItems: "center", gap: 12, padding: 14, borderBottomWidth: StyleSheet.hairlineWidth },
     referralIconBox: { width: 44, height: 44, borderRadius: 12, alignItems: "center", justifyContent: "center", flexShrink: 0 },
-    referralTitle: { fontSize: 16, fontWeight: "800", letterSpacing: -0.2, marginBottom: 2 },
+    referralTitle: { fontSize: 16, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.2, marginBottom: 2 },
     referralSub: { fontSize: 12.5, lineHeight: 17 },
     referralStats: { flexDirection: "row", borderBottomWidth: StyleSheet.hairlineWidth },
     referralStat: { flex: 1, alignItems: "center", paddingVertical: 12 },
-    referralStatNum: { fontSize: 22, fontWeight: "800", marginBottom: 2 },
+    referralStatNum: { fontSize: 22, fontFamily: "DMSans_800ExtraBold", marginBottom: 2 },
     referralStatLabel: { fontSize: 10 },
     referralLinkRow: { flexDirection: "row", alignItems: "center", borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, gap: 8 },
     referralLink: { flex: 1, fontSize: 12, fontFamily: "monospace" },
     referralShareBtn: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderWidth: 1, borderRadius: 14, paddingVertical: 14 },
-    referralShareText: { fontSize: 14, fontWeight: "800" },
+    referralShareText: { fontSize: 14, fontFamily: "DMSans_800ExtraBold" },
     referralNote: { fontSize: 10, textAlign: "center", lineHeight: 15 },
 
     // ── Liked video cards ──
@@ -1996,20 +2026,20 @@ function makeStyles(c: Colors) {
       backgroundColor: "rgba(0,0,0,0.65)", borderRadius: 6,
       paddingHorizontal: 6, paddingVertical: 2,
     },
-    likedDurationText: { color: "#fff", fontSize: 10, fontWeight: "700" },
+    likedDurationText: { color: "#fff", fontSize: 10, fontFamily: "DMSans_700Bold" },
     likedInfo: { padding: 10, gap: 3 },
-    likedTitle: { fontSize: 12, fontWeight: "700", lineHeight: 16 },
+    likedTitle: { fontSize: 12, fontFamily: "DMSans_700Bold", lineHeight: 16 },
     likedSpeaker: { fontSize: 10 },
 
     // ── Action buttons ──
     actionBtn: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderWidth: 1, borderRadius: 14, paddingVertical: 14 },
-    actionBtnText: { fontWeight: "600", fontSize: 14 },
-    legalLink: { fontSize: 11.5, fontWeight: "500" },
+    actionBtnText: { fontFamily: "DMSans_600SemiBold", fontSize: 14 },
+    legalLink: { fontSize: 11.5, fontFamily: "DMSans_500Medium" },
     linkRow: { flexDirection: "row", alignItems: "center", gap: 14, padding: 16, borderRadius: 20, borderWidth: 1 },
-    linkTitle: { fontSize: 15.5, fontWeight: "800", letterSpacing: -0.2 },
+    linkTitle: { fontSize: 15.5, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.2 },
     linkSub: { fontSize: 12.5, marginTop: 2 },
     linkCta: { borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6 },
-    linkCtaText: { fontSize: 12.5, fontWeight: "800" },
+    linkCtaText: { fontSize: 12.5, fontFamily: "DMSans_800ExtraBold" },
 
     // ── Modal ──
     modalOverlay: {
@@ -2023,12 +2053,12 @@ function makeStyles(c: Colors) {
       backgroundColor: "rgba(0,0,0,0.55)", borderWidth: 1, borderColor: "rgba(255,255,255,0.2)",
       alignItems: "center", justifyContent: "center", zIndex: 10,
     },
-    modalHint: { color: "rgba(255,255,255,0.35)", fontSize: 11, fontWeight: "500" },
+    modalHint: { color: "rgba(255,255,255,0.35)", fontSize: 11, fontFamily: "DMSans_500Medium" },
     modalShareBtn: {
       flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8,
       backgroundColor: "#16a34a", borderRadius: 14, paddingVertical: 15, width: 320,
     },
-    modalShareText: { color: "white", fontWeight: "700", fontSize: 15 },
-    plansSectionLabel: { fontSize: 11, fontWeight: "900", letterSpacing: 0.8, textTransform: "uppercase", marginBottom: 10, paddingHorizontal: 2 },
+    modalShareText: { color: "white", fontFamily: "DMSans_700Bold", fontSize: 15 },
+    plansSectionLabel: { fontSize: 11, fontFamily: "DMSans_800ExtraBold", letterSpacing: 0.8, textTransform: "uppercase", marginBottom: 10, paddingHorizontal: 2 },
   });
 }

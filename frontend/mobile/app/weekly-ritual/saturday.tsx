@@ -97,16 +97,16 @@ export default function WeeklyRitualSaturdayScreen() {
           {done ? (
             <View style={{ padding: 24, alignItems: "center" }}>
               <Text style={{ fontSize: 36, marginBottom: 10 }}>🪞</Text>
-              <Text style={{ fontSize: 17, fontWeight: "900", color: colors.text, marginBottom: 4 }}>{t("weeklyRitual.saturday.doneTitle")}</Text>
+              <Text style={{ fontSize: 17, fontFamily: "DMSans_800ExtraBold", color: colors.text, marginBottom: 4 }}>{t("weeklyRitual.saturday.doneTitle")}</Text>
               <Text style={{ fontSize: 13, color: colors.textMuted, marginBottom: 16, textAlign: "center" }}>{t("weeklyRitual.saturday.doneSubtitle")}</Text>
               <TouchableOpacity onPress={() => router.push("/weekly-ritual/saturday-history" as any)}>
-                <Text style={{ fontSize: 13, fontWeight: "800", color: GREEN }}>{t("weeklyRitual.saturday.seeHistory")} →</Text>
+                <Text style={{ fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: GREEN }}>{t("weeklyRitual.saturday.seeHistory")} →</Text>
               </TouchableOpacity>
             </View>
           ) : (
             <>
               <View style={[st.headerRow, { borderColor: colors.border }]}>
-                <Text style={{ fontSize: 12, fontWeight: "900", color: GREEN, marginBottom: 8 }}>🪞 {t("weeklyRitual.saturday.title")}</Text>
+                <Text style={{ fontSize: 12, fontFamily: "DMSans_800ExtraBold", color: GREEN, marginBottom: 8 }}>🪞 {t("weeklyRitual.saturday.title")}</Text>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
                   <View style={{ flex: 1, height: 6, borderRadius: 3, overflow: "hidden", backgroundColor: colors.border }}>
                     <View style={{ height: "100%", borderRadius: 3, width: `${(step / total) * 100}%`, backgroundColor: GREEN }} />
@@ -116,7 +116,7 @@ export default function WeeklyRitualSaturdayScreen() {
               </View>
 
               <View style={{ padding: 20 }}>
-                <Text style={{ fontSize: 14, fontWeight: "900", color: colors.text, marginBottom: 12 }}>
+                <Text style={{ fontSize: 14, fontFamily: "DMSans_800ExtraBold", color: colors.text, marginBottom: 12 }}>
                   {current.emoji} {t(`weeklyRitual.saturday.prompts.${current.key}`)}
                 </Text>
                 <TextInput
@@ -136,7 +136,7 @@ export default function WeeklyRitualSaturdayScreen() {
                 )}
                 <TouchableOpacity onPress={next} disabled={saving} style={{ backgroundColor: GREEN, borderRadius: 16, paddingVertical: 12, flexDirection: "row", justifyContent: "center", gap: 8 }}>
                   {saving && <ActivityIndicator size="small" color="#000" />}
-                  <Text style={{ color: "#000", fontWeight: "900", fontSize: 14 }}>
+                  <Text style={{ color: "#000", fontFamily: "DMSans_800ExtraBold", fontSize: 14 }}>
                     {step + 1 >= total ? t("weeklyRitual.saturday.finish") : t("weeklyRitual.saturday.next")}
                   </Text>
                 </TouchableOpacity>

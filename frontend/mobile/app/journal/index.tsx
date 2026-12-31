@@ -45,7 +45,7 @@ function ThesisListRow({ thesis, locale, colors }: { thesis: MyThesisRow; locale
       }}
     >
       <View style={{ flex: 1, minWidth: 0 }}>
-        <Text style={{ fontSize: 14, fontWeight: "800", color: colors.text }}>{thesis.ticker}</Text>
+        <Text style={{ fontSize: 14, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>{thesis.ticker}</Text>
         <Text style={{ fontSize: 10, color: colors.textMuted, marginTop: 1 }}>
           {t("investmentJournal.theses.version", { version: thesis.version })}
           {"  ·  "}
@@ -84,7 +84,7 @@ export default function JournalListScreen() {
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
           <Ionicons name="create-outline" size={18} color={colors.accentLight} />
           <View>
-            <Text style={{ fontSize: 17, fontWeight: "900", color: colors.text }}>{t("investmentJournal.title")}</Text>
+            <Text style={{ fontSize: 17, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>{t("investmentJournal.title")}</Text>
             <Text style={{ fontSize: 11, color: colors.textMuted, marginTop: 1 }}>{t("investmentJournal.subtitle")}</Text>
           </View>
         </View>
@@ -93,12 +93,12 @@ export default function JournalListScreen() {
       <ScrollView contentContainerStyle={{ padding: 16, paddingTop: 4, gap: 16 }}>
         {/* Tus tesis */}
         <View style={{ borderRadius: 16, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card, padding: 14 }}>
-          <Text style={{ fontSize: 14, fontWeight: "800", color: colors.text }}>{t("investmentJournal.theses.title")}</Text>
+          <Text style={{ fontSize: 14, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>{t("investmentJournal.theses.title")}</Text>
           <Text style={{ fontSize: 11, color: colors.textMuted, marginTop: 2, marginBottom: 12 }}>{t("investmentJournal.theses.subtitle")}</Text>
 
           {!isPremium ? (
             <TouchableOpacity onPress={() => setPaywallOpen(true)}>
-              <Text style={{ fontSize: 12.5, fontWeight: "700", color: colors.accentLight }}>
+              <Text style={{ fontSize: 12.5, fontFamily: "DMSans_700Bold", color: colors.accentLight }}>
                 {t("investmentJournal.theses.premiumRequired")}
               </Text>
             </TouchableOpacity>
@@ -111,7 +111,7 @@ export default function JournalListScreen() {
             <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
               <Text style={{ flex: 1, fontSize: 12.5, color: colors.textMuted }}>{t("investmentJournal.theses.empty")}</Text>
               <TouchableOpacity onPress={() => router.push("/subvaluadas" as any)} style={{ flexDirection: "row", alignItems: "center", gap: 3 }}>
-                <Text style={{ fontSize: 12, fontWeight: "700", color: colors.accentLight }}>{t("investmentJournal.theses.goResearch")}</Text>
+                <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: colors.accentLight }}>{t("investmentJournal.theses.goResearch")}</Text>
                 <Ionicons name="chevron-forward" size={13} color={colors.accentLight} />
               </TouchableOpacity>
             </View>

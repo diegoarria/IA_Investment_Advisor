@@ -101,7 +101,7 @@ function TickerLogo({ ticker, size }: { ticker: string; size: number }) {
   if (failed) {
     return (
       <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: WT.card2, borderWidth: 1, borderColor: WT.border, alignItems: "center", justifyContent: "center" }}>
-        <Text style={{ fontWeight: "800", fontSize: size * 0.34, color: WT.sub }}>{ticker.slice(0, 2)}</Text>
+        <Text style={{ fontFamily: "DMSans_800ExtraBold", fontSize: size * 0.34, color: WT.sub }}>{ticker.slice(0, 2)}</Text>
       </View>
     );
   }
@@ -182,17 +182,17 @@ function ScreenPersonalidad({ data, total, page, nextLabel }: ScreenProps) {
             <Image source={{ uri: data.avatar_url as string }} onError={() => setAvatarFailed(true)} style={st.avatarImg} />
           ) : (
             <View style={[st.avatarImg, { alignItems: "center", justifyContent: "center", backgroundColor: WT.card2 }]}>
-              <Text style={{ fontWeight: "800", fontSize: 24, color: WT.text }}>{initials(data.user_name)}</Text>
+              <Text style={{ fontFamily: "DMSans_800ExtraBold", fontSize: 24, color: WT.text }}>{initials(data.user_name)}</Text>
             </View>
           )}
         </FadeIn>
-        <FadeIn style={{ marginTop: 14 }}><Text style={{ fontWeight: "700", fontSize: 15, color: WT.text }}>{data.user_name}</Text></FadeIn>
+        <FadeIn style={{ marginTop: 14 }}><Text style={{ fontFamily: "DMSans_700Bold", fontSize: 15, color: WT.text }}>{data.user_name}</Text></FadeIn>
         <FadeIn style={{ marginTop: 4 }}><Text style={c.eyebrow}>Tu {data.year} como inversionista</Text></FadeIn>
         <FadeIn style={{ marginTop: 4, marginBottom: 22 }}><Text style={[c.h1, { fontSize: 20 }]}>Este año fuiste...</Text></FadeIn>
 
         {a ? (
           <FadeIn style={[c.card, { width: "100%", padding: 24, backgroundColor: "rgba(0,185,109,0.10)", borderColor: "rgba(0,185,109,0.32)" }]}>
-            <Text style={{ fontWeight: "900", fontSize: 24, color: WT.accentL, marginBottom: 10 }}>{a.name}</Text>
+            <Text style={{ fontFamily: "DMSans_800ExtraBold", fontSize: 24, color: WT.accentL, marginBottom: 10 }}>{a.name}</Text>
             <Text style={c.body}>&ldquo;{a.tagline}&rdquo;</Text>
           </FadeIn>
         ) : (
@@ -245,7 +245,7 @@ function ScreenNumeros({ data, total, page, nextLabel }: ScreenProps) {
             <View style={secondaryIcon(m.accent)}><Text style={{ fontSize: 15 }}>{m.emoji}</Text></View>
             <View style={{ flex: 1 }}>
               <Text style={{ fontSize: 11, color: WT.sub }}>{m.label}</Text>
-              <Text style={{ fontWeight: "800", fontSize: 16, color: WT.text }}>{m.value}</Text>
+              <Text style={{ fontFamily: "DMSans_800ExtraBold", fontSize: 16, color: WT.text }}>{m.value}</Text>
             </View>
           </FadeIn>
         ))}
@@ -263,11 +263,11 @@ function ScreenPercentil({ data, total, page, nextLabel }: ScreenProps) {
       <Text style={c.eyebrow}>Tu posición dentro de Nuvos</Text>
       {p ? (
         <View style={{ alignItems: "center", marginTop: 8 }}>
-          <FadeIn><Text style={{ fontWeight: "900", fontSize: 52, color: WT.accentL, marginVertical: 6 }}>TOP {animatedTop}%</Text></FadeIn>
-          <FadeIn><Text style={{ fontWeight: "700", fontSize: 13, color: WT.text, letterSpacing: 1, marginBottom: 18 }}>NUVOS INVESTOR</Text></FadeIn>
+          <FadeIn><Text style={{ fontFamily: "DMSans_800ExtraBold", fontSize: 52, color: WT.accentL, marginVertical: 6 }}>TOP {animatedTop}%</Text></FadeIn>
+          <FadeIn><Text style={{ fontFamily: "DMSans_700Bold", fontSize: 13, color: WT.text, letterSpacing: 1, marginBottom: 18 }}>NUVOS INVESTOR</Text></FadeIn>
           <FadeIn style={[c.card, { padding: 16 }]}>
             <Text style={c.emptyText}>
-              Estuviste entre el <Text style={{ color: WT.accentL, fontWeight: "800" }}>{topPct}%</Text> de usuarios más activos de Nuvos este año, entre {p.cohort_size} inversionistas con tu mismo perfil de riesgo.
+              Estuviste entre el <Text style={{ color: WT.accentL, fontFamily: "DMSans_800ExtraBold" }}>{topPct}%</Text> de usuarios más activos de Nuvos este año, entre {p.cohort_size} inversionistas con tu mismo perfil de riesgo.
             </Text>
           </FadeIn>
         </View>
@@ -291,11 +291,11 @@ function ScreenEmpresaFavorita({ data, total, page, nextLabel }: ScreenProps) {
           <FadeIn style={[c.card, { flexDirection: "row", alignItems: "center", gap: 14, padding: 16, marginTop: 14, backgroundColor: "rgba(212,162,76,0.10)", borderColor: "rgba(212,162,76,0.32)" }]}>
             <TickerLogo ticker={first.ticker} size={50} />
             <View style={{ flex: 1 }}>
-              <Text style={{ fontWeight: "900", fontSize: 17, color: WT.text }}>{first.company_name || first.ticker}</Text>
+              <Text style={{ fontFamily: "DMSans_800ExtraBold", fontSize: 17, color: WT.text }}>{first.company_name || first.ticker}</Text>
               <Text style={{ fontSize: 12, color: WT.sub }}>{first.ticker}{first.in_portfolio ? " · en tu portafolio" : ""}</Text>
             </View>
             <View style={{ alignItems: "flex-end" }}>
-              <Text style={{ fontWeight: "800", fontSize: 20, color: WT.accentL }}>{animatedTimes}×</Text>
+              <Text style={{ fontFamily: "DMSans_800ExtraBold", fontSize: 20, color: WT.accentL }}>{animatedTimes}×</Text>
               <Text style={{ fontSize: 9, color: WT.muted }}>analizada</Text>
             </View>
           </FadeIn>
@@ -307,11 +307,11 @@ function ScreenEmpresaFavorita({ data, total, page, nextLabel }: ScreenProps) {
               {rest.map((f, i) => (
                 <FadeIn key={f.ticker} style={[c.card, { flexDirection: "row", alignItems: "center", gap: 10, padding: 12 }]}>
                   <View style={{ width: 20, height: 20, borderRadius: 10, backgroundColor: medals[i], alignItems: "center", justifyContent: "center" }}>
-                    <Text style={{ color: "#1a1206", fontWeight: "800", fontSize: 10 }}>{i + 2}º</Text>
+                    <Text style={{ color: "#1a1206", fontFamily: "DMSans_800ExtraBold", fontSize: 10 }}>{i + 2}º</Text>
                   </View>
                   <TickerLogo ticker={f.ticker} size={26} />
-                  <Text style={{ flex: 1, fontWeight: "700", fontSize: 13, color: WT.text }}>{f.company_name || f.ticker}</Text>
-                  <Text style={{ fontWeight: "800", fontSize: 13, color: WT.accentL }}>{f.times_analyzed}×</Text>
+                  <Text style={{ flex: 1, fontFamily: "DMSans_700Bold", fontSize: 13, color: WT.text }}>{f.company_name || f.ticker}</Text>
+                  <Text style={{ fontFamily: "DMSans_800ExtraBold", fontSize: 13, color: WT.accentL }}>{f.times_analyzed}×</Text>
                 </FadeIn>
               ))}
             </View>
@@ -337,10 +337,10 @@ function ScreenTopPosiciones({ data, total, page, nextLabel }: ScreenProps) {
               <Text style={{ fontSize: 20 }}>{medals[i]}</Text>
               <TickerLogo ticker={p.ticker} size={36} />
               <View style={{ flex: 1 }}>
-                <Text style={{ fontWeight: "800", fontSize: 15, color: WT.text }}>{p.company_name || p.ticker}</Text>
+                <Text style={{ fontFamily: "DMSans_800ExtraBold", fontSize: 15, color: WT.text }}>{p.company_name || p.ticker}</Text>
                 <Text style={{ fontSize: 11, color: WT.muted }}>{p.ticker}</Text>
               </View>
-              <Text style={{ fontWeight: "900", fontSize: 19, color: WT.accentL }}>{fmtPct(p.return_pct)}</Text>
+              <Text style={{ fontFamily: "DMSans_800ExtraBold", fontSize: 19, color: WT.accentL }}>{fmtPct(p.return_pct)}</Text>
             </FadeIn>
           ))}
         </View>
@@ -362,15 +362,15 @@ function ScreenPeorDecision({ data, total, page, nextLabel }: ScreenProps) {
         <FadeIn style={[c.card, { padding: 20, alignItems: "center" }]}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 14 }}>
             <TickerLogo ticker={w.ticker} size={32} />
-            <Text style={{ fontWeight: "800", fontSize: 16, color: WT.text }}>{w.company_name || w.ticker}</Text>
+            <Text style={{ fontFamily: "DMSans_800ExtraBold", fontSize: 16, color: WT.text }}>{w.company_name || w.ticker}</Text>
           </View>
-          <Text style={{ fontWeight: "900", fontSize: 30, color: WT.coral }}>{fmtUsd(animatedPnl)}</Text>
+          <Text style={{ fontFamily: "DMSans_800ExtraBold", fontSize: 30, color: WT.coral }}>{fmtUsd(animatedPnl)}</Text>
           <Text style={{ fontSize: 12, color: WT.sub, marginTop: 4 }}>
             {fmtPct(w.pnl_pct)} {w.realized ? "· posición cerrada" : "· todavía sin vender"}
           </Text>
           <View style={{ marginTop: 18, paddingTop: 14, borderTopWidth: 1, borderTopColor: WT.border, alignItems: "center" }}>
             <Text style={{ fontSize: 10, color: WT.muted, textTransform: "uppercase", letterSpacing: 1 }}>Valor de la lección</Text>
-            <Text style={{ fontWeight: "900", fontSize: 24, color: WT.accentL }}>∞</Text>
+            <Text style={{ fontFamily: "DMSans_800ExtraBold", fontSize: 24, color: WT.accentL }}>∞</Text>
           </View>
         </FadeIn>
       ) : (
@@ -388,7 +388,7 @@ function ScreenTipoInversionista({ data, total, page, nextLabel }: ScreenProps) 
       {t ? (
         <FadeIn style={[c.card, { padding: 28, alignItems: "center", marginTop: 8, backgroundColor: "rgba(0,185,109,0.10)", borderColor: "rgba(0,185,109,0.3)" }]}>
           <Text style={{ fontSize: 44, marginBottom: 12 }}>{t.emoji}</Text>
-          <Text style={{ fontWeight: "900", fontSize: 22, color: WT.text, marginBottom: 10 }}>{t.name}</Text>
+          <Text style={{ fontFamily: "DMSans_800ExtraBold", fontSize: 22, color: WT.text, marginBottom: 10 }}>{t.name}</Text>
           <Text style={c.body}>&ldquo;{t.tagline}&rdquo;</Text>
         </FadeIn>
       ) : (
@@ -408,13 +408,13 @@ function ScreenCompartir({ data }: { data: WrappedData }) {
     <Stage page={8} total={8} noChrome>
       <View style={{ borderRadius: 26, borderWidth: 1.5, borderColor: "rgba(0,232,135,0.18)", backgroundColor: "rgba(9,15,31,0.65)", alignItems: "center", padding: 18 }}>
         <Image source={LOGO} style={{ width: 54, height: 54, borderRadius: 15, marginBottom: 10 }} />
-        <Text style={{ fontWeight: "700", fontSize: 10, color: WT.accentL, letterSpacing: 1.5, textTransform: "uppercase" }}>Nuvos Wrapped {data.year}</Text>
+        <Text style={{ fontFamily: "DMSans_700Bold", fontSize: 10, color: WT.accentL, letterSpacing: 1.5, textTransform: "uppercase" }}>Nuvos Wrapped {data.year}</Text>
 
-        {data.archetype && <Text style={{ fontWeight: "900", fontSize: 21, color: WT.text, marginTop: 10, textAlign: "center" }}>{data.archetype.name}</Text>}
+        {data.archetype && <Text style={{ fontFamily: "DMSans_800ExtraBold", fontSize: 21, color: WT.text, marginTop: 10, textAlign: "center" }}>{data.archetype.name}</Text>}
         {data.growth_pct != null && (
           <>
             <Text style={{ fontSize: 11, color: WT.muted, textTransform: "uppercase", letterSpacing: 1, marginTop: 8 }}>Rendimiento de tu portafolio {data.year}</Text>
-            <Text style={{ fontWeight: "900", fontSize: 38, color: growthColor, marginVertical: 2 }}>{fmtPct(animatedGrowth)}</Text>
+            <Text style={{ fontFamily: "DMSans_800ExtraBold", fontSize: 38, color: growthColor, marginVertical: 2 }}>{fmtPct(animatedGrowth)}</Text>
           </>
         )}
 
@@ -436,8 +436,8 @@ function ScreenCompartir({ data }: { data: WrappedData }) {
           {topGrower && (
             <View style={[shareStat(growerColor), { flex: 1 }]}>
               <TickerLogo ticker={topGrower.ticker} size={28} />
-              <Text style={{ fontWeight: "800", fontSize: 10, color: WT.text, marginTop: 8, textAlign: "center" }}>{topGrower.company_name || topGrower.ticker}</Text>
-              <Text style={{ fontWeight: "800", fontSize: 13, color: growerColor, marginTop: 2 }}>{fmtPct(topGrower.return_pct)}</Text>
+              <Text style={{ fontFamily: "DMSans_800ExtraBold", fontSize: 10, color: WT.text, marginTop: 8, textAlign: "center" }}>{topGrower.company_name || topGrower.ticker}</Text>
+              <Text style={{ fontFamily: "DMSans_800ExtraBold", fontSize: 13, color: growerColor, marginTop: 2 }}>{fmtPct(topGrower.return_pct)}</Text>
             </View>
           )}
         </View>
@@ -445,12 +445,12 @@ function ScreenCompartir({ data }: { data: WrappedData }) {
         {strength && (
           <View style={{ marginTop: 14, paddingHorizontal: 20, paddingVertical: 9, borderRadius: 100, backgroundColor: `${WT.gold}1f`, borderWidth: 1, borderColor: `${WT.gold}55`, alignItems: "center" }}>
             <Text style={{ fontSize: 9, color: WT.muted, textTransform: "uppercase", letterSpacing: 1 }}>Tu mayor fortaleza</Text>
-            <Text style={{ fontWeight: "900", fontSize: 16, color: WT.gold }}>{strength.toUpperCase()}</Text>
+            <Text style={{ fontFamily: "DMSans_800ExtraBold", fontSize: 16, color: WT.gold }}>{strength.toUpperCase()}</Text>
           </View>
         )}
 
-        <Text style={{ fontWeight: "800", fontSize: 14, color: WT.text, marginTop: 18, textAlign: "center" }}>¿Cuál eres tú?</Text>
-        <Text style={{ fontWeight: "800", fontSize: 13, color: WT.text, marginTop: 2 }}>NUVOS <Text style={{ color: WT.accentL }}>AI</Text></Text>
+        <Text style={{ fontFamily: "DMSans_800ExtraBold", fontSize: 14, color: WT.text, marginTop: 18, textAlign: "center" }}>¿Cuál eres tú?</Text>
+        <Text style={{ fontFamily: "DMSans_800ExtraBold", fontSize: 13, color: WT.text, marginTop: 2 }}>NUVOS <Text style={{ color: WT.accentL }}>AI</Text></Text>
       </View>
     </Stage>
   );
@@ -578,8 +578,8 @@ export default function WrappedScreen() {
 }
 
 const c = StyleSheet.create({
-  eyebrow: { fontWeight: "700", fontSize: 11, letterSpacing: 1.4, textTransform: "uppercase", color: WT.accentL, textAlign: "center" },
-  h1: { fontWeight: "900", color: WT.text, textAlign: "center" },
+  eyebrow: { fontFamily: "DMSans_700Bold", fontSize: 11, letterSpacing: 1.4, textTransform: "uppercase", color: WT.accentL, textAlign: "center" },
+  h1: { fontFamily: "DMSans_800ExtraBold", color: WT.text, textAlign: "center" },
   body: { fontSize: 14, color: WT.text, lineHeight: 20 },
   emptyText: { fontSize: 13, color: WT.sub, textAlign: "center", lineHeight: 19 },
   card: { backgroundColor: WT.card, borderWidth: 1, borderColor: WT.border, borderRadius: 20 },
@@ -589,24 +589,24 @@ const st = StyleSheet.create({
   glow: { position: "absolute", width: 340, height: 340, borderRadius: 170, backgroundColor: "rgba(0,185,109,0.10)" },
   brandRow: { position: "absolute", top: 54, left: 20, flexDirection: "row", alignItems: "center", gap: 8, zIndex: 5 },
   brandLogo: { width: 26, height: 26, borderRadius: 8 },
-  brandName: { color: WT.text, fontWeight: "800", fontSize: 13 },
-  pageCounter: { position: "absolute", top: 58, right: 20, color: WT.muted, fontWeight: "600", fontSize: 12, zIndex: 5 },
+  brandName: { color: WT.text, fontFamily: "DMSans_800ExtraBold", fontSize: 13 },
+  pageCounter: { position: "absolute", top: 58, right: 20, color: WT.muted, fontFamily: "DMSans_600SemiBold", fontSize: 12, zIndex: 5 },
   content: { flex: 1, justifyContent: "center", paddingHorizontal: 20, paddingTop: 96, paddingBottom: 90 },
   nextWrap: { position: "absolute", bottom: 44, left: 0, right: 0, alignItems: "center" },
-  nextLabel: { color: WT.accentL, fontWeight: "700", fontSize: 10, letterSpacing: 1, textTransform: "uppercase" },
-  nextText: { color: WT.sub, fontWeight: "600", fontSize: 12, marginTop: 2 },
-  footer: { position: "absolute", bottom: 20, left: 0, right: 0, textAlign: "center", color: WT.dim, fontWeight: "600", fontSize: 10, letterSpacing: 1 },
+  nextLabel: { color: WT.accentL, fontFamily: "DMSans_700Bold", fontSize: 10, letterSpacing: 1, textTransform: "uppercase" },
+  nextText: { color: WT.sub, fontFamily: "DMSans_600SemiBold", fontSize: 12, marginTop: 2 },
+  footer: { position: "absolute", bottom: 20, left: 0, right: 0, textAlign: "center", color: WT.dim, fontFamily: "DMSans_600SemiBold", fontSize: 10, letterSpacing: 1 },
 
   avatarRing: { width: 72, height: 72, borderRadius: 36, backgroundColor: WT.accentL, padding: 3 },
   avatarImg: { width: "100%", height: "100%", borderRadius: 33 },
 
-  heroLabel: { fontWeight: "700", fontSize: 11, color: WT.sub, marginBottom: 3 },
-  heroValue: { fontWeight: "900", fontSize: 20 },
+  heroLabel: { fontFamily: "DMSans_700Bold", fontSize: 11, color: WT.sub, marginBottom: 3 },
+  heroValue: { fontFamily: "DMSans_800ExtraBold", fontSize: 20 },
 
   secondaryCard: { backgroundColor: WT.card, borderWidth: 1, borderColor: WT.border, borderRadius: 20, flexDirection: "row", alignItems: "center", gap: 12, padding: 13 },
 
-  shareValue: { fontWeight: "900", fontSize: 18, color: WT.text, marginTop: 6 },
-  shareLabel: { fontWeight: "700", fontSize: 9, color: WT.muted, textTransform: "uppercase", letterSpacing: 0.5, marginTop: 2 },
+  shareValue: { fontFamily: "DMSans_800ExtraBold", fontSize: 18, color: WT.text, marginTop: 6 },
+  shareLabel: { fontFamily: "DMSans_700Bold", fontSize: 9, color: WT.muted, textTransform: "uppercase", letterSpacing: 0.5, marginTop: 2 },
 });
 
 // Color-parameterized styles — kept as plain functions, not StyleSheet.create
@@ -630,9 +630,9 @@ const root = StyleSheet.create({
   progressRow: { flexDirection: "row", gap: 4, paddingHorizontal: 16, paddingTop: 30 },
   progressBar: { flex: 1, height: 3, borderRadius: 2 },
   closeBtn: { position: "absolute", top: 56, right: 16, zIndex: 30, backgroundColor: "rgba(0,0,0,0.5)", borderRadius: 10, width: 30, height: 30, alignItems: "center", justifyContent: "center" },
-  closeTxt: { color: "#fff", fontSize: 14, fontWeight: "700" },
+  closeTxt: { color: "#fff", fontSize: 14, fontFamily: "DMSans_700Bold" },
   shareRow: { position: "absolute", bottom: 24, left: 20, right: 20, zIndex: 20 },
   shareBtn: { paddingVertical: 15, borderRadius: 100, backgroundColor: WT.accentL, alignItems: "center", justifyContent: "center" },
-  shareBtnText: { color: "#062a1a", fontWeight: "900", fontSize: 14 },
+  shareBtnText: { color: "#062a1a", fontFamily: "DMSans_800ExtraBold", fontSize: 14 },
   tapZones: { position: "absolute", top: 90, bottom: 90, left: 0, right: 0, flexDirection: "row" },
 });

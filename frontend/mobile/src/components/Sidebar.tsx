@@ -180,9 +180,9 @@ const goalStyles = StyleSheet.create({
     borderWidth: 1, borderColor: "rgba(0,212,126,0.3)",
   },
   emoji: { fontSize: 17 },
-  label: { fontSize: 8, fontWeight: "700", letterSpacing: 0.8, textTransform: "uppercase", color: "rgba(0,212,126,0.65)" },
-  name:  { fontSize: 12.5, fontWeight: "800", letterSpacing: -0.1 },
-  amount: { fontSize: 11, fontWeight: "700", marginTop: 1 },
+  label: { fontSize: 8, fontFamily: "DMSans_700Bold", letterSpacing: 0.8, textTransform: "uppercase", color: "rgba(0,212,126,0.65)" },
+  name:  { fontSize: 12.5, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.1 },
+  amount: { fontSize: 11, fontFamily: "DMSans_700Bold", marginTop: 1 },
 });
 
 // ─── Fixed nav items ──────────────────────────────────────────────────────────
@@ -792,11 +792,11 @@ const styles = StyleSheet.create({
   // Maturity
   maturitySection: { borderTopWidth: 1, paddingTop: 10, marginTop: 2 },
   maturityRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 6 },
-  maturityLabel: { fontSize: 10, fontWeight: "600", textTransform: "uppercase", letterSpacing: 0.4 },
-  maturityTrend: { fontSize: 10, fontWeight: "600" },
+  maturityLabel: { fontSize: 10, fontFamily: "DMSans_600SemiBold", textTransform: "uppercase", letterSpacing: 0.4 },
+  maturityTrend: { fontSize: 10, fontFamily: "DMSans_600SemiBold" },
   maturityBadge: { borderWidth: 1, borderRadius: 5, paddingHorizontal: 5, paddingVertical: 1 },
-  maturityBadgeText: { fontSize: 9, fontWeight: "700" },
+  maturityBadgeText: { fontSize: 9, fontFamily: "DMSans_700Bold" },
   maturityScoreRow: { flexDirection: "row", alignItems: "baseline", marginTop: 4 },
-  maturityScore: { fontSize: 20, fontWeight: "800" },
+  maturityScore: { fontSize: 20, fontFamily: "DMSans_800ExtraBold" },
   maturityScoreMax: { fontSize: 11, marginLeft: 2 },
 });

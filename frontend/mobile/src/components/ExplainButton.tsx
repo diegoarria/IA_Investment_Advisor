@@ -185,7 +185,7 @@ export default function ExplainButton({
         ) : (
           <Text style={{ fontSize: 13 }}>{mentor?.emoji ?? "🎙️"}</Text>
         )}
-        <Text style={{ fontSize: 12, fontWeight: "800", color: "#000" }}>
+        <Text style={{ fontSize: 12, fontFamily: "DMSans_800ExtraBold", color: "#000" }}>
           {state === "loading" ? t("explainButton.loading") : state === "playing" ? t("explainButton.stop") : t("explainButton.cta")}
         </Text>
       </TouchableOpacity>

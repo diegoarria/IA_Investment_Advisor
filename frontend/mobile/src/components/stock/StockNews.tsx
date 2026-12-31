@@ -109,11 +109,11 @@ const s = StyleSheet.create({
     gap: 4,
     marginBottom: 5,
   },
-  source: { fontSize: 11, fontWeight: "700" },
+  source: { fontSize: 11, fontFamily: "DMSans_700Bold" },
   time:   { fontSize: 11 },
   headline: {
     fontSize: 14,
-    fontWeight: "600",
+    fontFamily: "DMSans_600SemiBold",
     lineHeight: 20,
     paddingRight: 20,
   },

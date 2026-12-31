@@ -138,8 +138,8 @@ export default function PositionsTreemap({ positions, currency, na, colors }: {
 const styles = StyleSheet.create({
   mapBox: { borderRadius: 14, overflow: "hidden" },
   detail: { flexDirection: "row", alignItems: "center", marginTop: 10, padding: 12, borderRadius: 14, borderWidth: StyleSheet.hairlineWidth },
-  detailName: { fontSize: 13.5, fontWeight: "700" },
+  detailName: { fontSize: 13.5, fontFamily: "DMSans_700Bold" },
   detailTicker: { fontSize: 12, marginTop: 1 },
-  detailPct: { fontSize: 14, fontWeight: "800" },
+  detailPct: { fontSize: 14, fontFamily: "DMSans_800ExtraBold" },
   detailValue: { fontSize: 12, marginTop: 1 },
 });

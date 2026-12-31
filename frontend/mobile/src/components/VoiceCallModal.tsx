@@ -510,7 +510,7 @@ const styles = StyleSheet.create({
     width: 144, height: 144, borderRadius: 72, borderWidth: 2,
     backgroundColor: "#1c1c1e", alignItems: "center", justifyContent: "center",
   },
-  name: { fontSize: 22, fontWeight: "800", color: "#fff" },
+  name: { fontSize: 22, fontFamily: "DMSans_800ExtraBold", color: "#fff" },
   subLabel: { fontSize: 14, marginTop: -8 },
   controls: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 40, paddingBottom: 64 },
   controlBtn: { width: 56, height: 56, borderRadius: 28, alignItems: "center", justifyContent: "center" },

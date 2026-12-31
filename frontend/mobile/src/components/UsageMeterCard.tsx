@@ -57,7 +57,7 @@ export default function UsageMeterCard({ variant = "card", refreshKey }: { varia
             <Text style={[s.optionTitle, { color: colors.accentLight }]}>{t("usage.optionOverage")}</Text>
           </View>
           <Text style={[s.optionDesc, { color: colors.textSub }]}>{t("usage.optionOverageDesc", { price, cap: u.cap_blocks })}</Text>
-          <Text style={[s.optionDesc, { color: colors.text, fontWeight: "700", marginTop: 6 }]}>{t("usage.activateOnWeb")}</Text>
+          <Text style={[s.optionDesc, { color: colors.text, fontFamily: "DMSans_700Bold", marginTop: 6 }]}>{t("usage.activateOnWeb")}</Text>
         </View>
       )}
       {saving && <ActivityIndicator size="small" color={colors.accentLight} />}
@@ -121,7 +121,7 @@ export default function UsageMeterCard({ variant = "card", refreshKey }: { varia
             <Text style={[s.optionTitle, { color: colors.text }]}>{t("usage.economyActive")}</Text>
           </View>
           <Text style={[s.optionDesc, { color: colors.textSub }]}>{t("usage.economyDesc", { date })}</Text>
-          {u.can_opt_in && <Text style={[s.optionDesc, { color: colors.text, fontWeight: "700", marginTop: 6 }]}>{t("usage.activateOnWeb")}</Text>}
+          {u.can_opt_in && <Text style={[s.optionDesc, { color: colors.text, fontFamily: "DMSans_700Bold", marginTop: 6 }]}>{t("usage.activateOnWeb")}</Text>}
         </View>
       )}
     </View>
@@ -132,13 +132,13 @@ const s = StyleSheet.create({
   card: { borderRadius: 20, borderWidth: 1, padding: 18 },
   banner: { borderRadius: 20, borderWidth: 1, padding: 16, marginHorizontal: 12, marginBottom: 8 },
   icon: { width: 40, height: 40, borderRadius: 12, alignItems: "center", justifyContent: "center" },
-  title: { fontSize: 15.5, fontWeight: "800", letterSpacing: -0.2 },
+  title: { fontSize: 15.5, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.2 },
   small: { fontSize: 12, marginTop: 2 },
   desc: { fontSize: 13, lineHeight: 19, marginTop: 4 },
   track: { height: 10, borderRadius: 5, overflow: "hidden", marginTop: 14 },
   option: { borderRadius: 16, borderWidth: 1, padding: 14 },
   optionTitleRow: { flexDirection: "row", alignItems: "center", gap: 6 },
-  optionTitle: { fontSize: 14, fontWeight: "800" },
+  optionTitle: { fontSize: 14, fontFamily: "DMSans_800ExtraBold" },
   optionDesc: { fontSize: 12.5, lineHeight: 18, marginTop: 4 },
   status: { borderRadius: 14, borderWidth: 1, padding: 14, marginTop: 14 },
 });

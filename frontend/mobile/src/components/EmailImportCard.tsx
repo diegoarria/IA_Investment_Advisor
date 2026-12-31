@@ -52,13 +52,13 @@ export default function EmailImportCard() {
       {[t("emailImport.step1"), t("emailImport.step2"), t("emailImport.step3")].map((step, i) => (
         <View key={i} style={s.step}>
           <View style={[s.num, { backgroundColor: colors.accent + "24" }]}>
-            <Text style={{ fontSize: 11, fontWeight: "800", color: colors.accentLight }}>{i + 1}</Text>
+            <Text style={{ fontSize: 11, fontFamily: "DMSans_800ExtraBold", color: colors.accentLight }}>{i + 1}</Text>
           </View>
           <Text style={[s.stepText, { color: colors.textSub }]}>{step}</Text>
         </View>
       ))}
       <TouchableOpacity onPress={() => Linking.openURL("https://support.google.com/mail/answer/6579")}>
-        <Text style={{ fontSize: 12.5, fontWeight: "700", color: colors.accentLight, marginTop: 10 }}>{t("emailImport.gmailHelp")} →</Text>
+        <Text style={{ fontSize: 12.5, fontFamily: "DMSans_700Bold", color: colors.accentLight, marginTop: 10 }}>{t("emailImport.gmailHelp")} →</Text>
       </TouchableOpacity>
       <View style={{ flexDirection: "row", gap: 6, marginTop: 10 }}>
         <Ionicons name="shield-checkmark-outline" size={14} color={colors.textMuted} />
@@ -71,13 +71,13 @@ export default function EmailImportCard() {
 const s = StyleSheet.create({
   card: { borderRadius: 20, borderWidth: 1, padding: 18 },
   icon: { width: 40, height: 40, borderRadius: 12, alignItems: "center", justifyContent: "center" },
-  title: { fontSize: 15.5, fontWeight: "800", letterSpacing: -0.2 },
+  title: { fontSize: 15.5, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.2 },
   sub: { fontSize: 12, marginTop: 2 },
-  label: { fontSize: 11, fontWeight: "700", textTransform: "uppercase", letterSpacing: 1, marginTop: 16, marginBottom: 6 },
+  label: { fontSize: 11, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 1, marginTop: 16, marginBottom: 6 },
   addr: { flexDirection: "row", alignItems: "center", gap: 8, borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10 },
   addrText: { flex: 1, fontSize: 13.5, fontFamily: "Menlo" },
   copyBtn: { flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: "#00D47E", borderRadius: 999, paddingHorizontal: 11, paddingVertical: 6 },
-  copyText: { fontSize: 12, fontWeight: "800", color: "#06120D" },
+  copyText: { fontSize: 12, fontFamily: "DMSans_800ExtraBold", color: "#06120D" },
   step: { flexDirection: "row", gap: 10, marginTop: 12 },
   num: { width: 20, height: 20, borderRadius: 10, alignItems: "center", justifyContent: "center", marginTop: 1 },
   stepText: { flex: 1, fontSize: 13, lineHeight: 19 },

@@ -285,7 +285,7 @@ export default function MarketTicker() {
                     <Text style={[styles.modalPrice, { color: colors.textMuted }]}>
                       {fmtPrice(modalIdx.price, modalIdx.symbol)}
                     </Text>
-                    <Text style={{ fontSize: 12, fontWeight: "700", color: modalIdx.change_pct >= 0 ? "#22c55e" : "#ef4444" }}>
+                    <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: modalIdx.change_pct >= 0 ? "#22c55e" : "#ef4444" }}>
                       {modalIdx.change_pct >= 0 ? "▲" : "▼"} {Math.abs(modalIdx.change_pct).toFixed(2)}%
                     </Text>
                   </View>
@@ -370,7 +370,7 @@ const styles = StyleSheet.create({
   },
   liveText: {
     fontSize: 9,
-    fontWeight: "700",
+    fontFamily: "DMSans_700Bold",
     letterSpacing: 0.6,
   },
   scroll: {
@@ -386,11 +386,11 @@ const styles = StyleSheet.create({
   },
   itemName: {
     fontSize: 10,
-    fontWeight: "600",
+    fontFamily: "DMSans_600SemiBold",
   },
   sessionBadge: {
     fontSize: 7.5,
-    fontWeight: "700",
+    fontFamily: "DMSans_700Bold",
     color: "#f59e0b",
     backgroundColor: "rgba(245, 158, 11, 0.15)",
     borderRadius: 4,
@@ -401,15 +401,15 @@ const styles = StyleSheet.create({
   },
   itemPrice: {
     fontSize: 10.5,
-    fontWeight: "700",
+    fontFamily: "DMSans_700Bold",
   },
   itemPct: {
     fontSize: 9.5,
-    fontWeight: "700",
+    fontFamily: "DMSans_700Bold",
   },
   itemAbs: {
     fontSize: 9,
-    fontWeight: "500",
+    fontFamily: "DMSans_500Medium",
     opacity: 0.65,
   },
   placeholder: {
@@ -442,7 +442,7 @@ const styles = StyleSheet.create({
   },
   modalTitle: {
     fontSize: 14,
-    fontWeight: "800",
+    fontFamily: "DMSans_800ExtraBold",
     letterSpacing: -0.2,
   },
   modalPriceLine: {
@@ -480,14 +480,14 @@ const styles = StyleSheet.create({
   },
   newsNum: {
     fontSize: 12,
-    fontWeight: "800",
+    fontFamily: "DMSans_800ExtraBold",
     marginTop: 1,
     flexShrink: 0,
   },
   newsTitle: {
     flex: 1,
     fontSize: 13,
-    fontWeight: "600",
+    fontFamily: "DMSans_600SemiBold",
     lineHeight: 18,
     letterSpacing: -0.1,
   },
@@ -496,7 +496,7 @@ const styles = StyleSheet.create({
   },
   readMore: {
     fontSize: 12,
-    fontWeight: "700",
+    fontFamily: "DMSans_700Bold",
     marginTop: 2,
   },
   thumbnail: {

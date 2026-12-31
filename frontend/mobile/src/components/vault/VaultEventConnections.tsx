@@ -58,7 +58,7 @@ export default function VaultEventConnections({
     <View style={{ marginTop: 6 }}>
       <TouchableOpacity onPress={handleToggle} style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
         <Ionicons name="link" size={11} color={colors.accentLight} />
-        <Text style={{ fontSize: 10.5, fontWeight: "700", color: colors.accentLight }}>{t("vault.timeline.connections.toggle")}</Text>
+        <Text style={{ fontSize: 10.5, fontFamily: "DMSans_700Bold", color: colors.accentLight }}>{t("vault.timeline.connections.toggle")}</Text>
         <Ionicons name={open ? "chevron-up" : "chevron-down"} size={11} color={colors.accentLight} />
       </TouchableOpacity>
 
@@ -83,7 +83,7 @@ export default function VaultEventConnections({
               style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingTop: 2 }}
             >
               <Ionicons name="open-outline" size={11} color={colors.accentLight} />
-              <Text style={{ fontSize: 10.5, fontWeight: "700", color: colors.accentLight }}>{t("vault.timeline.connections.viewFull")}</Text>
+              <Text style={{ fontSize: 10.5, fontFamily: "DMSans_700Bold", color: colors.accentLight }}>{t("vault.timeline.connections.viewFull")}</Text>
             </TouchableOpacity>
           )}
         </View>

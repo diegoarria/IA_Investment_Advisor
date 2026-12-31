@@ -16,7 +16,10 @@ import * as ImagePicker from "expo-image-picker";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import { marketApi } from "../../src/lib/api";
+import type { QuoteDetail } from "../../src/lib/quoteDetailsFormat";
+import { fmtVolume, fmtMarketCap, fmtEarningsDate, fmtPE } from "../../src/lib/quoteDetailsFormat";
 import { useCashDividends, type CashHolding } from "../../src/lib/cashDividendsStore";
+import { GlowCard, RingGauge } from "../../src/components/subvaluadas/companyDiagnosticShared";
 import { useFxRate } from "../../src/lib/useFxRate";
 import { posthog } from "../../src/config/posthog";
 import { useTheme } from "../../src/lib/ThemeContext";
@@ -861,7 +864,7 @@ function PortfolioHistoryChart({
             {yTicks.map((g, i) => (
               <Text key={i} pointerEvents="none" style={{
                 position: "absolute", left: 6, top: g.y - 7,
-                fontSize: 9, fontWeight: "600", color: colors.textMuted, opacity: 0.65,
+                fontSize: 9, fontFamily: "DMSans_600SemiBold", color: colors.textMuted, opacity: 0.65,
               }}>
                 {currencySymbol}{fmtY(g.v)}
               </Text>
@@ -918,7 +921,7 @@ function PortfolioHistoryChart({
                 position: "absolute", bottom: 4,
                 left: Math.min(Math.max(hovX - 40, 0), W - 90),
               }}>
-                <Text style={{ fontSize: 9, fontWeight: "600", color: colors.textMuted,
+                <Text style={{ fontSize: 9, fontFamily: "DMSans_600SemiBold", color: colors.textMuted,
                   backgroundColor: colors.bgRaised, borderRadius: 4, paddingHorizontal: 5, paddingVertical: 2 }}>
                   {fmtChartDate(hovPt.date, true)}
                 </Text>
@@ -929,7 +932,7 @@ function PortfolioHistoryChart({
           {/* X-axis date labels */}
           <View style={{ flexDirection: "row", justifyContent: "space-between", marginTop: 2, paddingHorizontal: 2 }}>
             {xIdxs.map(idx => (
-              <Text key={idx} style={{ fontSize: 9, fontWeight: "500", color: colors.textMuted }}>
+              <Text key={idx} style={{ fontSize: 9, fontFamily: "DMSans_500Medium", color: colors.textMuted }}>
                 {fmtChartDate(history[idx].date)}
               </Text>
             ))}
@@ -1037,6 +1040,13 @@ export default function PortfolioScreen() {
   const [loadingPrices, setLoadingPrices] = useState(false);
   const [priceError, setPriceError] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
+  // Paridad Web (AdvancedStockTable.tsx mode="portfolio"): volumen, market
+  // cap, P/E y fecha de earnings — snapshot cacheado aparte del precio en
+  // vivo/cache de `prices`, igual que en Watchlist (app/(tabs)/watchlist.tsx).
+  // Se pide una vez por cambio del set de posiciones, no en el polling de
+  // 30s de `fetchPrices`. (El rango 52 semanas de Web se omitió a
+  // propósito, 2026-12-30: Diego decidió que se veía mal en esta tarjeta.)
+  const [quoteDetails, setQuoteDetails] = useState<Record<string, QuoteDetail>>({});
   const fxRate = useFxRate(portfolioCurrency);
 
   // Currency symbol for display
@@ -1103,6 +1113,248 @@ export default function PortfolioScreen() {
   const handleRemoveCash = (id: string) => {
     if (cashEditingId === id) { setCashEditingId(null); setCashFormOpen(false); setCashForm({ amount: "", instrument: "bank", label: "", rate: "" }); }
     removeCashHolding(id);
+  };
+
+  // Rediseño premium (Diego, 2026-12-30: "pon Portafolio de mobile como en
+  // web app") — mismo patrón visual que Web's CashCard/GoalCard
+  // (frontend/web/src/components/portfolio/CashCard.tsx + GoalCard.tsx,
+  // 2026-12-18), reusando Mobile's propio GlowCard/RingGauge (web es el
+  // "twin" de estos, ver companyDiagnosticShared.tsx). Un solo renderer
+  // cada uno — antes la tarjeta de efectivo estaba duplicada en las dos
+  // ramas (sin posiciones / con posiciones) y la meta solo existía en la
+  // rama "con posiciones", dejando a los usuarios solo-efectivo sin ver
+  // su meta (gap real vs. Web, donde GoalCard es independiente de
+  // positions.length). Cero cambio a la lógica de guardado/edición real.
+  const renderCashCard = () => (
+    <GlowCard colors={colors} tint="#16A34A" style={{ marginBottom: 10 }}>
+      <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 10, marginBottom: 16 }}>
+        <View style={{ width: 36, height: 36, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(22,163,74,0.14)" }}>
+          <Ionicons name="wallet-outline" size={18} color="#16A34A" />
+        </View>
+        <View style={{ flex: 1 }}>
+          <Text style={{ fontSize: 15, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>{t("portfolio.cash.title")}</Text>
+          <Text style={{ fontSize: 11.5, color: colors.textMuted, marginTop: 2, lineHeight: 15 }}>{t("portfolio.cash.description")}</Text>
+        </View>
+      </View>
+
+      <View style={{ marginBottom: 14 }}>
+        <Text style={{ fontSize: 10.5, fontFamily: "DMSans_800ExtraBold", letterSpacing: 0.8, textTransform: "uppercase", color: colors.textMuted, marginBottom: 4 }}>
+          {t("portfolio.cash.totalLabel")}
+        </Text>
+        <Text style={{ fontSize: 30, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>
+          {currencySymbol}{cashTotal.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+        </Text>
+      </View>
+
+      {cashList.length > 0 && (
+        <View style={{ gap: 6, marginBottom: 12 }}>
+          {cashList.map((c) => (
+            <TouchableOpacity
+              key={c.id}
+              onPress={() => handleEditCash(c)}
+              activeOpacity={0.7}
+              style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", backgroundColor: colors.bgRaised, borderWidth: 1, borderColor: colors.border, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 10 }}
+            >
+              <View style={{ flex: 1, minWidth: 0 }}>
+                <Text style={{ fontSize: 13, fontFamily: "DMSans_700Bold", color: colors.text }} numberOfLines={1}>
+                  {t(`portfolio.cash.instrument${c.instrument.charAt(0).toUpperCase()}${c.instrument.slice(1)}`)}{c.label ? ` · ${c.label}` : ""}
+                </Text>
+                {c.rate_pct ? (
+                  <Text style={{ fontSize: 11, fontFamily: "DMSans_700Bold", color: "#16A34A", marginTop: 2 }}>
+                    {c.rate_pct.toFixed(2)}% {t("portfolio.cash.annual")}
+                  </Text>
+                ) : null}
+              </View>
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+                <Text style={{ fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>
+                  {currencySymbol}{convertHolding(c).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                </Text>
+                <Ionicons name="pencil" size={13} color={colors.textDim} />
+                <TouchableOpacity onPress={() => handleRemoveCash(c.id)} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
+                  <Ionicons name="close" size={15} color={colors.textDim} />
+                </TouchableOpacity>
+              </View>
+            </TouchableOpacity>
+          ))}
+        </View>
+      )}
+
+      {cashFormOpen ? (
+        <View style={{ gap: 8 }}>
+          <View style={{ flexDirection: "row", gap: 8 }}>
+            <TextInput
+              style={{ flex: 1, backgroundColor: colors.bgRaised, borderWidth: 1, borderColor: colors.border, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 8, color: colors.text, fontSize: 13 }}
+              keyboardType="decimal-pad"
+              placeholder={t("portfolio.cash.amountPlaceholder", { currency: portfolioCurrency })}
+              placeholderTextColor={colors.textDim}
+              value={cashForm.amount}
+              onChangeText={(v) => setCashForm((f) => ({ ...f, amount: v }))}
+            />
+          </View>
+          <View style={{ flexDirection: "row", gap: 6 }}>
+            {(["cetes", "bank", "bonds", "other"] as const).map((inst) => (
+              <TouchableOpacity
+                key={inst}
+                onPress={() => setCashForm((f) => ({ ...f, instrument: inst }))}
+                style={{ flex: 1, paddingVertical: 7, borderRadius: 8, alignItems: "center", backgroundColor: cashForm.instrument === inst ? colors.accent : colors.bgRaised, borderWidth: 1, borderColor: cashForm.instrument === inst ? colors.accent : colors.border }}
+              >
+                <Text style={{ fontSize: 11, fontFamily: "DMSans_700Bold", color: cashForm.instrument === inst ? "#fff" : colors.textMuted }}>
+                  {t(`portfolio.cash.instrument${inst.charAt(0).toUpperCase()}${inst.slice(1)}`)}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+          <TextInput
+            style={{ backgroundColor: colors.bgRaised, borderWidth: 1, borderColor: colors.border, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 8, color: colors.text, fontSize: 13 }}
+            placeholder={t("portfolio.cash.labelPlaceholder")}
+            placeholderTextColor={colors.textDim}
+            value={cashForm.label}
+            onChangeText={(v) => setCashForm((f) => ({ ...f, label: v }))}
+          />
+          <View>
+            <TextInput
+              style={{ backgroundColor: colors.bgRaised, borderWidth: 1, borderColor: colors.border, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 8, color: colors.text, fontSize: 13 }}
+              keyboardType="decimal-pad"
+              placeholder={t("portfolio.cash.ratePlaceholder")}
+              placeholderTextColor={colors.textDim}
+              value={cashForm.rate}
+              onChangeText={(v) => setCashForm((f) => ({ ...f, rate: v }))}
+            />
+            <Text style={{ fontSize: 10, color: colors.textDim, marginTop: 4 }}>
+              {cashForm.instrument === "cetes" || cashForm.instrument === "bonds"
+                ? t("portfolio.cash.rateAutoHint")
+                : t("portfolio.cash.rateManualHint")}
+            </Text>
+          </View>
+          <View style={{ flexDirection: "row", gap: 8 }}>
+            <TouchableOpacity
+              onPress={() => { setCashFormOpen(false); setCashEditingId(null); setCashForm({ amount: "", instrument: "bank", label: "", rate: "" }); }}
+              style={{ flex: 1, paddingVertical: 9, borderRadius: 10, alignItems: "center", borderWidth: 1, borderColor: colors.border }}
+            >
+              <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: colors.textMuted }}>{t("portfolio.cash.cancel")}</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={handleSaveCash}
+              disabled={!cashForm.amount}
+              style={{ flex: 2, paddingVertical: 9, borderRadius: 10, alignItems: "center", backgroundColor: colors.accent, opacity: !cashForm.amount ? 0.5 : 1 }}
+            >
+              <Text style={{ fontSize: 12, fontFamily: "DMSans_800ExtraBold", color: "#fff" }}>
+                {cashEditingId ? t("portfolio.cash.saveChanges") : t("portfolio.cash.save")}
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      ) : (
+        <TouchableOpacity
+          onPress={() => setCashFormOpen(true)}
+          activeOpacity={0.85}
+          style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, paddingVertical: 12, borderRadius: 14, backgroundColor: "rgba(22,163,74,0.12)", borderWidth: 1, borderColor: "rgba(22,163,74,0.3)" }}
+        >
+          <Ionicons name="add" size={16} color="#16A34A" />
+          <Text style={{ fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: "#16A34A" }}>{t("portfolio.cash.addCashCta")}</Text>
+        </TouchableOpacity>
+      )}
+    </GlowCard>
+  );
+
+  const renderGoalCard = () => {
+    const goalAmt = parseFloat(profile?.investment_goal_amount ?? "0");
+    if (!goalAmt || goalAmt <= 0) return null;
+    // Cash cuenta hacia la meta igual que en Web (Diego, 2026-12-18).
+    const accumulated = totals.current + cashTotal;
+    const progressPct = Math.min((accumulated / goalAmt) * 100, 100);
+    const remaining = Math.max(goalAmt - accumulated, 0);
+    const reached = progressPct >= 100;
+    const goalLabel = GOAL_LABELS[profile?.investment_goal ?? ""] ?? t("portfolio.goalLabels.default");
+    const annualRatePct = (profile?.risk_tolerance ?? "").startsWith("conservative") ? 7
+                         : (profile?.risk_tolerance ?? "").startsWith("aggressive") ? 12 : 10;
+    const r = annualRatePct / 100 / 12;
+    const monthsToGoal = accumulated > 0 && goalAmt > accumulated
+      ? Math.log(goalAmt / accumulated) / Math.log(1 + r) : null;
+    const timeLabel = monthsToGoal === null || reached ? null : (() => {
+      const years = monthsToGoal / 12;
+      return years < 1
+        ? t("portfolio.goal.timeMonths", { count: Math.ceil(monthsToGoal) })
+        : years < 1.83
+        ? t("portfolio.goal.timeYearHalf")
+        : t("portfolio.goal.timeYears", { count: Math.round(years) });
+    })();
+    const ringColor = reached ? "#22c55e" : "#16A34A";
+    const barWidthPct = progressPct > 0 ? Math.max(progressPct, 2) : 0;
+
+    return (
+      <GlowCard colors={colors} tint={ringColor} style={{ marginBottom: 20 }}>
+        <View style={{ flexDirection: "row", alignItems: "flex-start", justifyContent: "space-between", gap: 10, marginBottom: 16 }}>
+          <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 10, flex: 1 }}>
+            <View style={{ width: 36, height: 36, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: `${ringColor}24` }}>
+              <Ionicons name="locate-outline" size={18} color={ringColor} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={{ fontSize: 15, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>{t("portfolio.goal.label")}</Text>
+              <Text style={{ fontSize: 11.5, color: colors.textMuted, marginTop: 2, lineHeight: 15 }}>{t("portfolio.goal.description")}</Text>
+            </View>
+          </View>
+          <TouchableOpacity
+            onPress={() => router.push("/profile/edit" as any)}
+            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+            style={{ width: 30, height: 30, borderRadius: 15, alignItems: "center", justifyContent: "center", backgroundColor: colors.bgRaised, borderWidth: 1, borderColor: colors.border }}
+          >
+            <Ionicons name="pencil" size={13} color={colors.textSub} />
+          </TouchableOpacity>
+        </View>
+
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 16, marginBottom: 14 }}>
+          <RingGauge score={progressPct} size={84} stroke={8} from="#4ADE80" to={ringColor} track="rgba(127,127,127,0.18)">
+            <Text style={{ fontSize: 17, fontFamily: "DMSans_800ExtraBold", color: reached ? "#22c55e" : colors.text }}>
+              {progressPct.toFixed(1)}%
+            </Text>
+            <Text style={{ fontSize: 8.5, fontFamily: "DMSans_700Bold", color: colors.textMuted, marginTop: 1 }}>
+              {reached ? t("portfolio.goal.reached") : t("portfolio.goal.completed")}
+            </Text>
+          </RingGauge>
+
+          <View style={{ flex: 1, minWidth: 0 }}>
+            <Text style={{ fontSize: 13, fontFamily: "DMSans_700Bold", color: colors.text, marginBottom: 8 }} numberOfLines={1}>{goalLabel}</Text>
+            <View style={{ flexDirection: "row", gap: 8 }}>
+              <View style={{ flex: 1, backgroundColor: colors.bgRaised, borderWidth: 1, borderColor: colors.border, borderRadius: 12, padding: 9 }}>
+                <Text style={{ fontSize: 9, fontFamily: "DMSans_800ExtraBold", letterSpacing: 0.4, textTransform: "uppercase", color: colors.textMuted }}>
+                  {t("portfolio.goal.accumulatedLabel")}
+                </Text>
+                <Text style={{ fontSize: 13.5, fontFamily: "DMSans_800ExtraBold", color: colors.text, marginTop: 2 }}>
+                  {currencySymbol}{accumulated.toLocaleString("en-US", { maximumFractionDigits: 0 })}
+                </Text>
+              </View>
+              <View style={{ flex: 1, backgroundColor: colors.bgRaised, borderWidth: 1, borderColor: colors.border, borderRadius: 12, padding: 9 }}>
+                <Text style={{ fontSize: 9, fontFamily: "DMSans_800ExtraBold", letterSpacing: 0.4, textTransform: "uppercase", color: colors.textMuted }}>
+                  {t("portfolio.goal.remainingLabel")}
+                </Text>
+                <Text style={{ fontSize: 13.5, fontFamily: "DMSans_800ExtraBold", color: reached ? "#22c55e" : colors.text, marginTop: 2 }} numberOfLines={1}>
+                  {reached ? t("portfolio.goal.goalReached") : `${currencySymbol}${remaining.toLocaleString("en-US", { maximumFractionDigits: 0 })}`}
+                </Text>
+              </View>
+            </View>
+          </View>
+        </View>
+
+        <View style={{ height: 8, borderRadius: 4, backgroundColor: colors.bgRaised, overflow: "hidden", marginBottom: 6 }}>
+          <View style={{ height: 8, borderRadius: 4, width: `${barWidthPct}%`, backgroundColor: reached ? "#22c55e" : "#4ADE80" }} />
+        </View>
+        <Text style={{ fontSize: 10.5, color: colors.textDim }}>
+          {t("portfolio.goal.goalPrefix")} {currencySymbol}{goalAmt.toLocaleString("en-US", { maximumFractionDigits: 0 })}
+        </Text>
+
+        {!reached && timeLabel && (
+          <View style={{ borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border, paddingTop: 10, marginTop: 10, gap: 3 }}>
+            <Text style={{ fontSize: 11, color: colors.textSub }}>
+              {t("portfolio.goal.rateLabel", { rate: `${annualRatePct}%`, time: timeLabel })}
+            </Text>
+            <Text style={{ fontSize: 9.5, color: colors.textDim }}>
+              {t("portfolio.goal.rateDisclaimer")}
+            </Text>
+          </View>
+        )}
+      </GlowCard>
+    );
   };
 
   // Sort
@@ -1278,6 +1530,15 @@ export default function PortfolioScreen() {
   useEffect(() => {
     if (positions.length > 0) fetchPrices(true);
   }, [positions.length, priceCacheLoaded]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (positions.length === 0) { setQuoteDetails({}); return; }
+    let cancelled = false;
+    marketApi.getQuoteDetails(positions.map((p) => p.ticker))
+      .then((res) => { if (!cancelled) setQuoteDetails(res.data ?? {}); })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [positions.length]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Cargar portafolio del servidor al montar Y cada vez que el tab recibe foco.
   // Esto garantiza que los cambios hechos en web (u otro dispositivo) siempre
@@ -1976,7 +2237,7 @@ export default function PortfolioScreen() {
             </View>
 
             <View style={{ backgroundColor: "#f59e0b18", borderRadius: 8, padding: 10, marginBottom: 12 }}>
-              <Text style={{ color: "#f59e0b", fontSize: 11, fontWeight: "600" }}>
+              <Text style={{ color: "#f59e0b", fontSize: 11, fontFamily: "DMSans_600SemiBold" }}>
                 {t("portfolio.preview.warning")}
               </Text>
             </View>
@@ -1996,17 +2257,17 @@ export default function PortfolioScreen() {
                     removeExtracted(p.id);
                     setScreenshotPriceInputs((prev) => { const n = { ...prev }; delete n[p.id]; return n; });
                   }} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-                    <Text style={{ color: "#ef4444", fontSize: 18, fontWeight: "600" }}>×</Text>
+                    <Text style={{ color: "#ef4444", fontSize: 18, fontFamily: "DMSans_600SemiBold" }}>×</Text>
                   </TouchableOpacity>
                 </View>
                 {sharesInvalid && (
                   <View style={{ backgroundColor: "#ef444415", borderRadius: 8, padding: 8, marginBottom: 8 }}>
-                    <Text style={{ color: "#ef4444", fontSize: 11, fontWeight: "600" }}>{t("portfolio.preview.missingSharesWarning")}</Text>
+                    <Text style={{ color: "#ef4444", fontSize: 11, fontFamily: "DMSans_600SemiBold" }}>{t("portfolio.preview.missingSharesWarning")}</Text>
                   </View>
                 )}
                 <View style={{ flexDirection: "row", gap: 8 }}>
                   <View style={{ width: 84 }}>
-                    <Text style={{ color: sharesInvalid ? "#ef4444" : colors.textMuted, fontSize: 10, fontWeight: "700", textTransform: "uppercase", marginBottom: 4 }}>
+                    <Text style={{ color: sharesInvalid ? "#ef4444" : colors.textMuted, fontSize: 10, fontFamily: "DMSans_700Bold", textTransform: "uppercase", marginBottom: 4 }}>
                       {t("portfolio.preview.sharesLabel")}
                     </Text>
                     <TextInput
@@ -2019,7 +2280,7 @@ export default function PortfolioScreen() {
                     />
                   </View>
                   <View style={{ flex: 1 }}>
-                    <Text style={{ color: colors.textMuted, fontSize: 10, fontWeight: "700", textTransform: "uppercase", marginBottom: 4 }}>
+                    <Text style={{ color: colors.textMuted, fontSize: 10, fontFamily: "DMSans_700Bold", textTransform: "uppercase", marginBottom: 4 }}>
                       {t("portfolio.preview.avgPriceLabel", { currency: portfolioCurrency })}
                     </Text>
                     <TextInput
@@ -2033,8 +2294,8 @@ export default function PortfolioScreen() {
                   </View>
                 </View>
                 <View style={{ marginTop: 8 }}>
-                  <Text style={{ color: colors.textMuted, fontSize: 10, fontWeight: "700", textTransform: "uppercase", marginBottom: 4 }}>
-                    {t("portfolio.preview.purchaseDateLabel")} <Text style={{ fontWeight: "400" }}>{t("portfolio.preview.optional")}</Text>
+                  <Text style={{ color: colors.textMuted, fontSize: 10, fontFamily: "DMSans_700Bold", textTransform: "uppercase", marginBottom: 4 }}>
+                    {t("portfolio.preview.purchaseDateLabel")} <Text style={{ fontFamily: "DMSans_400Regular" }}>{t("portfolio.preview.optional")}</Text>
                   </Text>
                   <TextInput
                     style={{ backgroundColor: colors.bgRaised, borderWidth: 1, borderColor: colors.border, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 7, color: colors.text, fontSize: 13 }}
@@ -2143,7 +2404,7 @@ export default function PortfolioScreen() {
               t("portfolio.clear.message", { count: positions.length }),
               [{ text: t("common.cancel"), style: "cancel" }, { text: t("portfolio.clear.confirm"), style: "destructive", onPress: () => clearPortfolio() }]
             )}>
-            <Text style={{ fontSize: 11, fontWeight: "700", color: "#ef4444" }}>{t("portfolio.clear.title")}</Text>
+            <Text style={{ fontSize: 11, fontFamily: "DMSans_700Bold", color: "#ef4444" }}>{t("portfolio.clear.title")}</Text>
           </TouchableOpacity>
         </View>
 
@@ -2166,7 +2427,7 @@ export default function PortfolioScreen() {
               onLongPress={() => { if (isPremiumAccess) { setRenamingPortfolioId(p.id); setRenameValue(p.name); setShowRenameModal(true); } }}
               style={{ paddingHorizontal: 14, paddingVertical: 7, borderRadius: 20, borderWidth: 1, borderColor: p.id === activePortfolioId ? "#00d47e" : colors.border, backgroundColor: p.id === activePortfolioId ? "#00d47e" + "1f" : colors.card, flexDirection: "row", alignItems: "center", gap: 7 }}
             >
-              <Text style={{ fontSize: 12, fontWeight: "700", color: p.id === activePortfolioId ? "#00d47e" : colors.textMuted }}>{p.name}</Text>
+              <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: p.id === activePortfolioId ? "#00d47e" : colors.textMuted }}>{p.name}</Text>
               {isPremiumAccess && (
                 <TouchableOpacity
                   onPress={() => { setRenamingPortfolioId(p.id); setRenameValue(p.name); setShowRenameModal(true); }}
@@ -2212,12 +2473,12 @@ export default function PortfolioScreen() {
               onPress={() => setShowNewPortfolioModal(true)}
               style={{ paddingHorizontal: 12, paddingVertical: 5, borderRadius: 20, borderWidth: 1.5, borderColor: colors.border, borderStyle: "dashed" }}
             >
-              <Text style={{ fontSize: 12, fontWeight: "700", color: colors.textMuted }}>{t("portfolio.switcher.newPortfolio")}</Text>
+              <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: colors.textMuted }}>{t("portfolio.switcher.newPortfolio")}</Text>
             </TouchableOpacity>
           )}
           {!isPremiumAccess && (
             <TouchableOpacity onPress={() => setPaywallOpen(true)} style={{ paddingHorizontal: 12, paddingVertical: 5, borderRadius: 20, borderWidth: 1.5, borderColor: colors.border, borderStyle: "dashed", opacity: 0.6 }}>
-              <Text style={{ fontSize: 12, fontWeight: "700", color: colors.textMuted }}>{t("portfolio.switcher.lockedPortfolio")}</Text>
+              <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: colors.textMuted }}>{t("portfolio.switcher.lockedPortfolio")}</Text>
             </TouchableOpacity>
           )}
           {/* Cloud sync status — small, next to "+ Nuevo" (Diego, 2026-09-27). */}
@@ -2227,7 +2488,7 @@ export default function PortfolioScreen() {
               size={13}
               color={syncStatus === "error" ? "#ef4444" : "#22c55e"}
             />
-            <Text style={{ fontSize: 10.5, fontWeight: "600", color: syncStatus === "error" ? "#ef4444" : colors.textMuted }} numberOfLines={1}>
+            <Text style={{ fontSize: 10.5, fontFamily: "DMSans_600SemiBold", color: syncStatus === "error" ? "#ef4444" : colors.textMuted }} numberOfLines={1}>
               {syncStatus === "syncing"
                 ? t("portfolio.sync.saving")
                 : syncStatus === "error"
@@ -2244,7 +2505,7 @@ export default function PortfolioScreen() {
           <View style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.75)", justifyContent: "center", alignItems: "center", padding: 20 }}>
             <View style={{ backgroundColor: colors.card, borderRadius: 20, width: "100%", overflow: "hidden" }}>
               <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 14, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: colors.border }}>
-                <Text style={{ color: colors.text, fontSize: 14, fontWeight: "800", flex: 1 }}>{t("portfolio.buttons.watchTutorial")}</Text>
+                <Text style={{ color: colors.text, fontSize: 14, fontFamily: "DMSans_800ExtraBold", flex: 1 }}>{t("portfolio.buttons.watchTutorial")}</Text>
                 <TouchableOpacity onPress={() => setTutorialVideoOpen(false)} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
                   <Ionicons name="close" size={20} color={colors.textMuted} />
                 </TouchableOpacity>
@@ -2253,7 +2514,7 @@ export default function PortfolioScreen() {
                   handleWatchTutorial opens the link externally and this modal never opens. */}
               <View style={{ width: "100%", aspectRatio: 16 / 9, backgroundColor: colors.bgRaised, alignItems: "center", justifyContent: "center", gap: 8, paddingHorizontal: 24 }}>
                 <Ionicons name="play-circle-outline" size={40} color={colors.textMuted} />
-                <Text style={{ color: colors.textSub, fontSize: 13, fontWeight: "700", textAlign: "center" }}>{t("portfolio.buttons.tutorialComingSoonTitle")}</Text>
+                <Text style={{ color: colors.textSub, fontSize: 13, fontFamily: "DMSans_700Bold", textAlign: "center" }}>{t("portfolio.buttons.tutorialComingSoonTitle")}</Text>
                 <Text style={{ color: colors.textMuted, fontSize: 11, textAlign: "center" }}>{t("portfolio.buttons.tutorialComingSoonBody")}</Text>
               </View>
             </View>
@@ -2263,7 +2524,7 @@ export default function PortfolioScreen() {
         <Modal visible={showNewPortfolioModal} transparent animationType="fade" onRequestClose={() => setShowNewPortfolioModal(false)}>
           <View style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.6)", justifyContent: "center", alignItems: "center", padding: 24 }}>
             <View style={{ backgroundColor: colors.card, borderRadius: 20, padding: 24, width: "100%", gap: 16 }}>
-              <Text style={{ color: colors.text, fontSize: 17, fontWeight: "800" }}>{t("portfolio.modals.newPortfolio.title")}</Text>
+              <Text style={{ color: colors.text, fontSize: 17, fontFamily: "DMSans_800ExtraBold" }}>{t("portfolio.modals.newPortfolio.title")}</Text>
               <TextInput
                 autoFocus placeholder={t("portfolio.modals.newPortfolio.namePlaceholder")} placeholderTextColor={colors.textMuted}
                 value={newPortfolioName} onChangeText={setNewPortfolioName}
@@ -2271,14 +2532,14 @@ export default function PortfolioScreen() {
               />
               <View style={{ flexDirection: "row", gap: 10 }}>
                 <TouchableOpacity onPress={() => setShowNewPortfolioModal(false)} style={{ flex: 1, padding: 14, borderRadius: 12, backgroundColor: colors.bgRaised, alignItems: "center" }}>
-                  <Text style={{ color: colors.textMuted, fontWeight: "700" }}>{t("common.cancel")}</Text>
+                  <Text style={{ color: colors.textMuted, fontFamily: "DMSans_700Bold" }}>{t("common.cancel")}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   disabled={portfolioCreating || !newPortfolioName.trim()}
                   onPress={async () => { if (!newPortfolioName.trim()) return; setPortfolioCreating(true); try { await createPortfolio(newPortfolioName.trim()); setShowNewPortfolioModal(false); setNewPortfolioName(""); } catch { Alert.alert(t("portfolio.modals.newPortfolio.errorTitle"), t("portfolio.modals.newPortfolio.errorMsg")); } finally { setPortfolioCreating(false); } }}
                   style={{ flex: 1, padding: 14, borderRadius: 12, backgroundColor: "#00d47e", alignItems: "center", opacity: portfolioCreating || !newPortfolioName.trim() ? 0.5 : 1 }}
                 >
-                  <Text style={{ color: "#000", fontWeight: "800" }}>{portfolioCreating ? t("portfolio.modals.newPortfolio.creating") : t("portfolio.modals.newPortfolio.create")}</Text>
+                  <Text style={{ color: "#000", fontFamily: "DMSans_800ExtraBold" }}>{portfolioCreating ? t("portfolio.modals.newPortfolio.creating") : t("portfolio.modals.newPortfolio.create")}</Text>
                 </TouchableOpacity>
               </View>
             </View>
@@ -2289,7 +2550,7 @@ export default function PortfolioScreen() {
         <Modal visible={showRenameModal} transparent animationType="fade" onRequestClose={() => setShowRenameModal(false)}>
           <View style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.6)", justifyContent: "center", alignItems: "center", padding: 24 }}>
             <View style={{ backgroundColor: colors.card, borderRadius: 20, padding: 24, width: "100%", gap: 16 }}>
-              <Text style={{ color: colors.text, fontSize: 17, fontWeight: "800" }}>{t("portfolio.modals.renamePortfolio.title")}</Text>
+              <Text style={{ color: colors.text, fontSize: 17, fontFamily: "DMSans_800ExtraBold" }}>{t("portfolio.modals.renamePortfolio.title")}</Text>
               <TextInput
                 autoFocus placeholder={t("portfolio.modals.renamePortfolio.namePlaceholder")} placeholderTextColor={colors.textMuted}
                 value={renameValue} onChangeText={setRenameValue}
@@ -2297,7 +2558,7 @@ export default function PortfolioScreen() {
               />
               <View style={{ flexDirection: "row", gap: 10 }}>
                 <TouchableOpacity onPress={() => setShowRenameModal(false)} style={{ flex: 1, padding: 14, borderRadius: 12, backgroundColor: colors.bgRaised, alignItems: "center" }}>
-                  <Text style={{ color: colors.textMuted, fontWeight: "700" }}>{t("common.cancel")}</Text>
+                  <Text style={{ color: colors.textMuted, fontFamily: "DMSans_700Bold" }}>{t("common.cancel")}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   disabled={renameSaving || !renameValue.trim()}
@@ -2319,7 +2580,7 @@ export default function PortfolioScreen() {
                   }}
                   style={{ flex: 1, padding: 14, borderRadius: 12, backgroundColor: "#00d47e", alignItems: "center", opacity: renameSaving || !renameValue.trim() ? 0.5 : 1 }}
                 >
-                  <Text style={{ color: "#000", fontWeight: "800" }}>{renameSaving ? t("portfolio.modals.newPortfolio.creating") : t("common.save")}</Text>
+                  <Text style={{ color: "#000", fontFamily: "DMSans_800ExtraBold" }}>{renameSaving ? t("portfolio.modals.newPortfolio.creating") : t("common.save")}</Text>
                 </TouchableOpacity>
               </View>
             </View>
@@ -2368,7 +2629,10 @@ export default function PortfolioScreen() {
 
         {activeSection === "distribucion" && (
           <View style={{ paddingBottom: 32 }}>
-            <PortfolioDistribution portfolioId={activePortfolioId} />
+            <PortfolioDistribution
+              portfolioId={activePortfolioId}
+              onNavigateToSimulate={() => setActiveSection("antes_de_invertir")}
+            />
           </View>
         )}
 
@@ -2401,8 +2665,8 @@ export default function PortfolioScreen() {
             disabled={screenshotAnalyzing}
             activeOpacity={0.8}>
             {screenshotAnalyzing
-              ? <><ActivityIndicator size="small" color="white" /><Text style={{ fontSize: 13, fontWeight: "800", color: "white" }}>{screenshotProgress || t("portfolio.buttons.analyzing")}</Text></>
-              : <><Ionicons name="images-outline" size={18} color="white" /><Text style={{ fontSize: 13, fontWeight: "800", color: "white" }}>{t("portfolio.buttons.importScreenshot")}</Text></>
+              ? <><ActivityIndicator size="small" color="white" /><Text style={{ fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: "white" }}>{screenshotProgress || t("portfolio.buttons.analyzing")}</Text></>
+              : <><Ionicons name="images-outline" size={18} color="white" /><Text style={{ fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: "white" }}>{t("portfolio.buttons.importScreenshot")}</Text></>
             }
           </TouchableOpacity>
 
@@ -2412,7 +2676,7 @@ export default function PortfolioScreen() {
             onPress={() => { setShowForm(!showForm); setScreenshotPreview(null); }}
             activeOpacity={0.8}>
             <Ionicons name="add-circle-outline" size={18} color={colors.textMuted} />
-            <Text style={{ fontSize: 13, fontWeight: "700", color: colors.textMuted }}>{t("portfolio.buttons.addPosition")}</Text>
+            <Text style={{ fontSize: 13, fontFamily: "DMSans_700Bold", color: colors.textMuted }}>{t("portfolio.buttons.addPosition")}</Text>
           </TouchableOpacity>
         </View>
 
@@ -2422,7 +2686,7 @@ export default function PortfolioScreen() {
           onPress={handleWatchTutorial}
           activeOpacity={0.7}>
           <Ionicons name="play-circle-outline" size={16} color={colors.accentLight} />
-          <Text style={{ fontSize: 12, fontWeight: "700", color: colors.accentLight }}>{t("portfolio.buttons.watchTutorial")}</Text>
+          <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: colors.accentLight }}>{t("portfolio.buttons.watchTutorial")}</Text>
         </TouchableOpacity>
 
         {/* Importación automática por correo (GBM, Actinver…) */}
@@ -2435,120 +2699,24 @@ export default function PortfolioScreen() {
           activeOpacity={0.8}
         >
           <Text style={{ fontSize: 16 }}>🔗</Text>
-          <Text style={{ fontSize: 13, fontWeight: "700", color: colors.textMuted }}>{t("portfolio.buttons.connectBroker")}</Text>
+          <Text style={{ fontSize: 13, fontFamily: "DMSans_700Bold", color: colors.textMuted }}>{t("portfolio.buttons.connectBroker")}</Text>
           {isPremiumAccess ? (
             <View style={{ backgroundColor: "rgba(0,168,94,0.12)", borderRadius: 20, paddingHorizontal: 8, paddingVertical: 2 }}>
-              <Text style={{ fontSize: 10, fontWeight: "700", color: "#00a85e" }}>{t("portfolio.buttons.brokerBadgeConnected")}</Text>
+              <Text style={{ fontSize: 10, fontFamily: "DMSans_700Bold", color: "#00a85e" }}>{t("portfolio.buttons.brokerBadgeConnected")}</Text>
             </View>
           ) : (
             <View style={{ backgroundColor: "rgba(168,85,247,0.12)", borderRadius: 20, paddingHorizontal: 8, paddingVertical: 2 }}>
-              <Text style={{ fontSize: 10, fontWeight: "700", color: "#a855f7" }}>{t("portfolio.buttons.premium")}</Text>
+              <Text style={{ fontSize: 10, fontFamily: "DMSans_700Bold", color: "#a855f7" }}>{t("portfolio.buttons.premium")}</Text>
             </View>
           )}
         </TouchableOpacity>
 
-        {/* Efectivo disponible — CETES, banco, bonos, etc. — cuenta hacia el total */}
-        <View style={{ borderRadius: 16, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card, padding: 14, marginBottom: 10 }}>
-          <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
-            <Text style={{ fontSize: 13, fontWeight: "700", color: colors.text }}>{t("portfolio.cash.title")}</Text>
-          </View>
-          {cashList.length > 0 && (
-            <View style={{ gap: 6, marginBottom: 8 }}>
-              {cashList.map((c) => (
-                <TouchableOpacity
-                  key={c.id}
-                  onPress={() => handleEditCash(c)}
-                  activeOpacity={0.7}
-                  style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", backgroundColor: colors.bgRaised, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 8 }}
-                >
-                  <Text style={{ fontSize: 12, color: colors.textSub }}>
-                    {t(`portfolio.cash.instrument${c.instrument.charAt(0).toUpperCase()}${c.instrument.slice(1)}`)}{c.label ? ` · ${c.label}` : ""}
-                    {c.rate_pct ? <Text style={{ fontWeight: "700", color: "#22c55e" }}> · {c.rate_pct.toFixed(2)}% {t("portfolio.cash.annual")}</Text> : null}
-                  </Text>
-                  <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-                    <Text style={{ fontSize: 12, fontWeight: "700", color: colors.text }}>
-                      {currencySymbol}{convertHolding(c).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                    </Text>
-                    <Ionicons name="pencil" size={12} color={colors.textDim} />
-                    <TouchableOpacity onPress={() => handleRemoveCash(c.id)} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-                      <Text style={{ color: colors.textDim, fontWeight: "700" }}>×</Text>
-                    </TouchableOpacity>
-                  </View>
-                </TouchableOpacity>
-              ))}
-            </View>
-          )}
-          {cashFormOpen ? (
-            <View style={{ gap: 8 }}>
-              <View style={{ flexDirection: "row", gap: 8 }}>
-                <TextInput
-                  style={{ flex: 1, backgroundColor: colors.bgRaised, borderWidth: 1, borderColor: colors.border, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 8, color: colors.text, fontSize: 13 }}
-                  keyboardType="decimal-pad"
-                  placeholder={t("portfolio.cash.amountPlaceholder", { currency: portfolioCurrency })}
-                  placeholderTextColor={colors.textDim}
-                  value={cashForm.amount}
-                  onChangeText={(v) => setCashForm((f) => ({ ...f, amount: v }))}
-                />
-              </View>
-              <View style={{ flexDirection: "row", gap: 6 }}>
-                {(["cetes", "bank", "bonds", "other"] as const).map((inst) => (
-                  <TouchableOpacity
-                    key={inst}
-                    onPress={() => setCashForm((f) => ({ ...f, instrument: inst }))}
-                    style={{ flex: 1, paddingVertical: 7, borderRadius: 8, alignItems: "center", backgroundColor: cashForm.instrument === inst ? colors.accent : colors.bgRaised, borderWidth: 1, borderColor: cashForm.instrument === inst ? colors.accent : colors.border }}
-                  >
-                    <Text style={{ fontSize: 11, fontWeight: "700", color: cashForm.instrument === inst ? "#fff" : colors.textMuted }}>
-                      {t(`portfolio.cash.instrument${inst.charAt(0).toUpperCase()}${inst.slice(1)}`)}
-                    </Text>
-                  </TouchableOpacity>
-                ))}
-              </View>
-              <TextInput
-                style={{ backgroundColor: colors.bgRaised, borderWidth: 1, borderColor: colors.border, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 8, color: colors.text, fontSize: 13 }}
-                placeholder={t("portfolio.cash.labelPlaceholder")}
-                placeholderTextColor={colors.textDim}
-                value={cashForm.label}
-                onChangeText={(v) => setCashForm((f) => ({ ...f, label: v }))}
-              />
-              <View>
-                <TextInput
-                  style={{ backgroundColor: colors.bgRaised, borderWidth: 1, borderColor: colors.border, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 8, color: colors.text, fontSize: 13 }}
-                  keyboardType="decimal-pad"
-                  placeholder={t("portfolio.cash.ratePlaceholder")}
-                  placeholderTextColor={colors.textDim}
-                  value={cashForm.rate}
-                  onChangeText={(v) => setCashForm((f) => ({ ...f, rate: v }))}
-                />
-                <Text style={{ fontSize: 10, color: colors.textDim, marginTop: 4 }}>
-                  {cashForm.instrument === "cetes" || cashForm.instrument === "bonds"
-                    ? t("portfolio.cash.rateAutoHint")
-                    : t("portfolio.cash.rateManualHint")}
-                </Text>
-              </View>
-              <View style={{ flexDirection: "row", gap: 8 }}>
-                <TouchableOpacity
-                  onPress={() => { setCashFormOpen(false); setCashEditingId(null); setCashForm({ amount: "", instrument: "bank", label: "", rate: "" }); }}
-                  style={{ flex: 1, paddingVertical: 9, borderRadius: 10, alignItems: "center", borderWidth: 1, borderColor: colors.border }}
-                >
-                  <Text style={{ fontSize: 12, fontWeight: "700", color: colors.textMuted }}>{t("portfolio.cash.cancel")}</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  onPress={handleSaveCash}
-                  disabled={!cashForm.amount}
-                  style={{ flex: 2, paddingVertical: 9, borderRadius: 10, alignItems: "center", backgroundColor: colors.accent, opacity: !cashForm.amount ? 0.5 : 1 }}
-                >
-                  <Text style={{ fontSize: 12, fontWeight: "800", color: "#fff" }}>
-                    {cashEditingId ? t("portfolio.cash.saveChanges") : t("portfolio.cash.save")}
-                  </Text>
-                </TouchableOpacity>
-              </View>
-            </View>
-          ) : (
-            <TouchableOpacity onPress={() => setCashFormOpen(true)}>
-              <Text style={{ fontSize: 12, fontWeight: "700", color: colors.accentLight }}>{t("portfolio.cash.addCta")}</Text>
-            </TouchableOpacity>
-          )}
-        </View>
+        {/* Efectivo disponible — CETES, banco, bonos, etc. — cuenta hacia el total.
+            Meta financiera también va aquí (Diego, 2026-12-30: pon Portafolio
+            de mobile como en Web) — antes solo aparecía en la rama "con
+            posiciones", dejando a un usuario solo-efectivo sin ver su meta. */}
+        {renderCashCard()}
+        {renderGoalCard()}
 
           </>
         )}
@@ -2565,8 +2733,8 @@ export default function PortfolioScreen() {
                   <Text style={{ fontSize: 16 }}>📈</Text>
                 </View>
                 <View style={{ flex: 1 }}>
-                  <Text style={{ color: "#22c55e", fontSize: 10, fontWeight: "800", textTransform: "uppercase", letterSpacing: 1, marginBottom: 4 }}>{t("portfolio.demo.badge")}</Text>
-                  <Text style={{ color: colors.text, fontSize: 14, fontWeight: "700", marginBottom: 4 }}>
+                  <Text style={{ color: "#22c55e", fontSize: 10, fontFamily: "DMSans_800ExtraBold", textTransform: "uppercase", letterSpacing: 1, marginBottom: 4 }}>{t("portfolio.demo.badge")}</Text>
+                  <Text style={{ color: colors.text, fontSize: 14, fontFamily: "DMSans_700Bold", marginBottom: 4 }}>
                     {t("portfolio.demo.notifPrefix")}{" "}<Text style={{ color: "#22c55e" }}>+$1,847</Text>{" "}{t("portfolio.demo.notifSuffix")}
                   </Text>
                   <Text style={{ color: colors.textMuted, fontSize: 12, lineHeight: 17 }}>
@@ -2578,7 +2746,7 @@ export default function PortfolioScreen() {
 
             {/* Demo positions */}
             <View style={{ backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, borderRadius: 16, padding: 14 }}>
-              <Text style={{ color: colors.textMuted, fontSize: 10, fontWeight: "800", textTransform: "uppercase", letterSpacing: 1, marginBottom: 12 }}>{t("portfolio.demo.samplePortfolio")}</Text>
+              <Text style={{ color: colors.textMuted, fontSize: 10, fontFamily: "DMSans_800ExtraBold", textTransform: "uppercase", letterSpacing: 1, marginBottom: 12 }}>{t("portfolio.demo.samplePortfolio")}</Text>
               {[
                 { ticker: "NVDA", shares: 3.2, buy: 580, price: 538, gain: 31.2 },
                 { ticker: "AAPL", shares: 8, buy: 156, price: 198.45, gain: 27.2 },
@@ -2589,25 +2757,25 @@ export default function PortfolioScreen() {
                 return (
                   <View key={p.ticker} style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingVertical: 10, borderBottomWidth: i < 2 ? 1 : 0, borderBottomColor: colors.border }}>
                     <View>
-                      <Text style={{ color: colors.text, fontWeight: "800", fontSize: 14 }}>{p.ticker}</Text>
+                      <Text style={{ color: colors.text, fontFamily: "DMSans_800ExtraBold", fontSize: 14 }}>{p.ticker}</Text>
                       <Text style={{ color: colors.textMuted, fontSize: 11 }}>{p.shares} {t("portfolio.demo.sharesAbbrev")}</Text>
                     </View>
                     <View style={{ alignItems: "flex-end" }}>
-                      <Text style={{ color: colors.text, fontWeight: "700", fontSize: 14 }}>${val.toLocaleString("en-US", { maximumFractionDigits: 0 })}</Text>
-                      <Text style={{ color: "#22c55e", fontWeight: "600", fontSize: 12 }}>+${gainAmt.toLocaleString("en-US", { maximumFractionDigits: 0 })} ({p.gain}%)</Text>
+                      <Text style={{ color: colors.text, fontFamily: "DMSans_700Bold", fontSize: 14 }}>${val.toLocaleString("en-US", { maximumFractionDigits: 0 })}</Text>
+                      <Text style={{ color: "#22c55e", fontFamily: "DMSans_600SemiBold", fontSize: 12 }}>+${gainAmt.toLocaleString("en-US", { maximumFractionDigits: 0 })} ({p.gain}%)</Text>
                     </View>
                   </View>
                 );
               })}
               <View style={{ flexDirection: "row", justifyContent: "space-between", marginTop: 10, paddingTop: 10, borderTopWidth: 1, borderTopColor: colors.border }}>
-                <Text style={{ color: colors.textMuted, fontSize: 12, fontWeight: "700" }}>{t("portfolio.demo.total")}</Text>
-                <Text style={{ color: "#22c55e", fontSize: 14, fontWeight: "800" }}>+$2,451 · +28.6%</Text>
+                <Text style={{ color: colors.textMuted, fontSize: 12, fontFamily: "DMSans_700Bold" }}>{t("portfolio.demo.total")}</Text>
+                <Text style={{ color: "#22c55e", fontSize: 14, fontFamily: "DMSans_800ExtraBold" }}>+$2,451 · +28.6%</Text>
               </View>
             </View>
 
             {/* Magic question */}
             <View style={{ backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, borderRadius: 16, padding: 14 }}>
-              <Text style={{ color: colors.text, fontSize: 15, fontWeight: "700", marginBottom: 4 }}>{t("portfolio.demo.question")}</Text>
+              <Text style={{ color: colors.text, fontSize: 15, fontFamily: "DMSans_700Bold", marginBottom: 4 }}>{t("portfolio.demo.question")}</Text>
               <Text style={{ color: colors.textMuted, fontSize: 12, marginBottom: 14 }}>{t("portfolio.demo.questionSub")}</Text>
               {[
                 { choice: "has_portfolio" as const, emoji: "📊", title: t("portfolio.demo.options.hasPortfolio.title"), sub: t("portfolio.demo.options.hasPortfolio.sub"), accent: true },
@@ -2621,7 +2789,7 @@ export default function PortfolioScreen() {
                 >
                   <Text style={{ fontSize: 20 }}>{opt.emoji}</Text>
                   <View style={{ flex: 1 }}>
-                    <Text style={{ color: colors.text, fontSize: 13, fontWeight: "700" }}>{opt.title}</Text>
+                    <Text style={{ color: colors.text, fontSize: 13, fontFamily: "DMSans_700Bold" }}>{opt.title}</Text>
                     <Text style={{ color: colors.textMuted, fontSize: 11, marginTop: 1 }}>{opt.sub}</Text>
                   </View>
                 </TouchableOpacity>
@@ -2641,7 +2809,7 @@ export default function PortfolioScreen() {
             {priceError && (
               <View style={{ backgroundColor: "#f5931510", borderColor: "#f5931530", borderWidth: 1, borderRadius: 10, padding: 10, marginBottom: 8, flexDirection: "row", alignItems: "center", gap: 8 }}>
                 <Ionicons name="cloud-offline-outline" size={15} color="#f59315" />
-                <Text style={{ color: "#f59315", fontSize: 12, fontWeight: "600" }}>{t("portfolio.priceErrorBanner")}</Text>
+                <Text style={{ color: "#f59315", fontSize: 12, fontFamily: "DMSans_600SemiBold" }}>{t("portfolio.priceErrorBanner")}</Text>
               </View>
             )}
             {/* Totals card — arriba del rendimiento histórico */}
@@ -2659,7 +2827,7 @@ export default function PortfolioScreen() {
                   ) : (
                     <>
                       <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-                        <Text style={{ fontSize: 11, fontWeight: "800", color: colors.textMuted, letterSpacing: 0.8, textTransform: "uppercase" }}>{t("portfolio.totals.label")}</Text>
+                        <Text style={{ fontSize: 11, fontFamily: "DMSans_800ExtraBold", color: colors.textMuted, letterSpacing: 0.8, textTransform: "uppercase" }}>{t("portfolio.totals.label")}</Text>
                         <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
                           <TouchableOpacity
                             onPress={() => {
@@ -2676,7 +2844,7 @@ export default function PortfolioScreen() {
                             onPress={() => setShowCurrencyPicker(true)}
                             style={{ flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: colors.bgRaised, borderRadius: 20, paddingHorizontal: 10, paddingVertical: 5, borderWidth: 1, borderColor: colors.borderStrong }}
                             activeOpacity={0.7}>
-                            <Text style={{ fontSize: 11, fontWeight: "800", color: colors.text }}>{portfolioCurrency}</Text>
+                            <Text style={{ fontSize: 11, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>{portfolioCurrency}</Text>
                             <Ionicons name="chevron-down" size={10} color={colors.textMuted} />
                           </TouchableOpacity>
                           <BalanceVisibilityToggle color={colors.textMuted} size={16} />
@@ -2695,12 +2863,12 @@ export default function PortfolioScreen() {
                           <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
                             <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
                               <Ionicons name={up ? "caret-up" : "caret-down"} size={11} color={color} />
-                              <Text style={{ fontSize: 16, fontWeight: "800", color, fontVariant: ["tabular-nums"] }}>
+                              <Text style={{ fontSize: 16, fontFamily: "DMSans_800ExtraBold", color, fontVariant: ["tabular-nums"] }}>
                                 {histPct.toFixed(2)}%
                               </Text>
                             </View>
                             {histAmt !== undefined && (
-                              <Text style={{ fontSize: 14, fontWeight: "700", color, fontVariant: ["tabular-nums"] }}>
+                              <Text style={{ fontSize: 14, fontFamily: "DMSans_700Bold", color, fontVariant: ["tabular-nums"] }}>
                                 {mask(`${up ? "+" : "-"}${currencySymbol}${Math.abs(histAmt).toLocaleString("en-US", { minimumFractionDigits: 2 })}`)}
                               </Text>
                             )}
@@ -2708,7 +2876,7 @@ export default function PortfolioScreen() {
                         ) : (
                           <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
                             <Ionicons name={totals.diff >= 0 ? "caret-up" : "caret-down"} size={11} color={totals.diff >= 0 ? "#00d47e" : "#ff5c5c"} />
-                            <Text style={{ fontSize: 16, fontWeight: "800", color: totals.diff >= 0 ? "#00d47e" : "#ff5c5c", fontVariant: ["tabular-nums"] }}>
+                            <Text style={{ fontSize: 16, fontFamily: "DMSans_800ExtraBold", color: totals.diff >= 0 ? "#00d47e" : "#ff5c5c", fontVariant: ["tabular-nums"] }}>
                               {totals.pct.toFixed(2)}%
                             </Text>
                           </View>
@@ -2717,7 +2885,7 @@ export default function PortfolioScreen() {
                       <View style={{ paddingTop: 12, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
                         <Text style={{ fontSize: 11.5, color: colors.textMuted, flexShrink: 1 }}>
                           {t("portfolio.totals.invested")}{" "}
-                          <Text style={{ fontWeight: "700", color: colors.textMuted }}>{mask(`${currencySymbol}${totals.invested.toLocaleString("en-US", { minimumFractionDigits: 2 })}`)}</Text>
+                          <Text style={{ fontFamily: "DMSans_700Bold", color: colors.textMuted }}>{mask(`${currencySymbol}${totals.invested.toLocaleString("en-US", { minimumFractionDigits: 2 })}`)}</Text>
                           {histDate ? `  ·  ${t("portfolio.totals.since", { date: histDate })}` : ""}
                         </Text>
                         {/* vs S&P 500 — was missing here on mobile (web shows
@@ -2730,11 +2898,11 @@ export default function PortfolioScreen() {
                           return (
                             <View style={{ flexDirection: "row", alignItems: "center", gap: 5, flexShrink: 0 }}>
                               <Text style={{ fontSize: 9.5, color: colors.textDim }}>{t("portfolio.chart.vsSp500")}</Text>
-                              <Text style={{ fontSize: 10.5, fontWeight: "800", color: sp.spy_pct >= 0 ? "#00d47e" : "#ff5c5c" }}>
+                              <Text style={{ fontSize: 10.5, fontFamily: "DMSans_800ExtraBold", color: sp.spy_pct >= 0 ? "#00d47e" : "#ff5c5c" }}>
                                 {sp.spy_pct >= 0 ? "+" : ""}{sp.spy_pct.toFixed(2)}%
                               </Text>
                               <View style={{ flexDirection: "row", alignItems: "center", backgroundColor: beats ? "rgba(0,212,126,0.12)" : "rgba(255,92,92,0.12)", borderRadius: 20, paddingHorizontal: 6, paddingVertical: 2 }}>
-                                <Text style={{ fontSize: 9.5, fontWeight: "800", color: beats ? "#00d47e" : "#ff5c5c" }}>
+                                <Text style={{ fontSize: 9.5, fontFamily: "DMSans_800ExtraBold", color: beats ? "#00d47e" : "#ff5c5c" }}>
                                   {beats ? "▲" : "▼"} {Math.abs(diff).toFixed(2)}%
                                 </Text>
                               </View>
@@ -2782,7 +2950,7 @@ export default function PortfolioScreen() {
                       </View>
                     )}
                   </View>
-                  <Text style={{ fontSize: 11.5, fontWeight: "700", color: colors.textSub }} numberOfLines={1}>{a.label}</Text>
+                  <Text style={{ fontSize: 11.5, fontFamily: "DMSans_700Bold", color: colors.textSub }} numberOfLines={1}>{a.label}</Text>
                 </TouchableOpacity>
               ))}
             </View>
@@ -2803,7 +2971,7 @@ export default function PortfolioScreen() {
                   <View style={{ paddingHorizontal: 18, paddingTop: 16, paddingBottom: 10 }}>
                     <View style={{ flexDirection: "row", alignItems: "flex-start", justifyContent: "space-between" }}>
                       <View>
-                        <Text style={{ fontSize: 10, fontWeight: "800", color: colors.textMuted, letterSpacing: 1, textTransform: "uppercase", marginBottom: 4 }}>
+                        <Text style={{ fontSize: 10, fontFamily: "DMSans_800ExtraBold", color: colors.textMuted, letterSpacing: 1, textTransform: "uppercase", marginBottom: 4 }}>
                           {hovData ? t("portfolio.chart.onThisDate") : t("portfolio.chart.historical")}
                         </Text>
                         {hovData ? (
@@ -2820,7 +2988,7 @@ export default function PortfolioScreen() {
                             </Text>
                             <View style={{ flexDirection: "row", alignItems: "center", gap: 3, marginTop: 3 }}>
                               <Ionicons name={hovData.isUp ? "caret-up" : "caret-down"} size={10} color={hovData.isUp ? "#00d47e" : "#ff5c5c"} />
-                              <Text style={{ fontSize: 13, fontWeight: "800", color: hovData.isUp ? "#00d47e" : "#ff5c5c", fontVariant: ["tabular-nums"] }}>
+                              <Text style={{ fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: hovData.isUp ? "#00d47e" : "#ff5c5c", fontVariant: ["tabular-nums"] }}>
                                 {hovData.chgP.toFixed(2)}%
                               </Text>
                             </View>
@@ -2834,7 +3002,7 @@ export default function PortfolioScreen() {
                               </Text>
                             </View>
                             {displayAmt !== undefined && (
-                              <Text style={{ fontSize: 12.5, fontWeight: "700", color: mutedGain, marginTop: 2, fontVariant: ["tabular-nums"] }}>
+                              <Text style={{ fontSize: 12.5, fontFamily: "DMSans_700Bold", color: mutedGain, marginTop: 2, fontVariant: ["tabular-nums"] }}>
                                 {up ? "+" : "-"}{currencySymbol}{Math.abs(displayAmt).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                               </Text>
                             )}
@@ -2848,8 +3016,8 @@ export default function PortfolioScreen() {
                     {/* vs S&P 500 */}
                     {r?.spy_pct !== undefined && displayPct !== undefined && (
                       <View style={{ flexDirection: "row", alignItems: "center", gap: 7, marginTop: 10 }}>
-                        <Text style={{ fontSize: 10.5, fontWeight: "600", color: colors.textMuted }}>{t("portfolio.chart.vsSp500")}</Text>
-                        <Text style={{ fontSize: 11, fontWeight: "800", color: r.spy_pct >= 0 ? "#00d47e" : "#ff5c5c" }}>
+                        <Text style={{ fontSize: 10.5, fontFamily: "DMSans_600SemiBold", color: colors.textMuted }}>{t("portfolio.chart.vsSp500")}</Text>
+                        <Text style={{ fontSize: 11, fontFamily: "DMSans_800ExtraBold", color: r.spy_pct >= 0 ? "#00d47e" : "#ff5c5c" }}>
                           {r.spy_pct >= 0 ? "+" : ""}{r.spy_pct.toFixed(2)}%
                         </Text>
                         {(() => {
@@ -2858,7 +3026,7 @@ export default function PortfolioScreen() {
                           return (
                             <View style={{ flexDirection: "row", alignItems: "center", gap: 3, backgroundColor: beats ? "rgba(0,212,126,0.10)" : "rgba(255,92,92,0.10)", borderRadius: 20, paddingHorizontal: 8, paddingVertical: 3 }}>
                               <Ionicons name={beats ? "caret-up" : "caret-down"} size={9} color={beats ? "#00d47e" : "#ff5c5c"} />
-                              <Text style={{ fontSize: 10, fontWeight: "800", color: beats ? "#00d47e" : "#ff5c5c" }}>
+                              <Text style={{ fontSize: 10, fontFamily: "DMSans_800ExtraBold", color: beats ? "#00d47e" : "#ff5c5c" }}>
                                 {Math.abs(diff).toFixed(2)}% {beats ? t("portfolio.chart.better") : t("portfolio.chart.worse")}
                               </Text>
                             </View>
@@ -2910,15 +3078,15 @@ export default function PortfolioScreen() {
                               borderColor: locked ? colors.borderStrong : isSel ? pillColor : colors.borderStrong,
                               opacity: locked ? 0.75 : 1,
                             }}>
-                            <Text style={{ fontSize: 12, fontWeight: isSel ? "800" : "600", color: locked ? colors.textMuted : isSel ? "#04150e" : colors.textMuted }}>
+                            <Text style={{ fontSize: 12, fontFamily: isSel ? "DMSans_800ExtraBold" : "DMSans_600SemiBold", color: locked ? colors.textMuted : isSel ? "#04150e" : colors.textMuted }}>
                               {locked ? `🔒 ${label}` : label}
                             </Text>
                             {locked ? (
-                              <Text style={{ fontSize: 9, fontWeight: "700", color: "#00d47e", marginTop: 1, opacity: 0.15 }}>
+                              <Text style={{ fontSize: 9, fontFamily: "DMSans_700Bold", color: "#00d47e", marginTop: 1, opacity: 0.15 }}>
                                 +9.9%
                               </Text>
                             ) : ret && !loadingReturns ? (
-                              <Text style={{ fontSize: 9, fontWeight: "700", color: isSel ? "#04150e" : (isUp ? "#00d47e" : "#ff5c5c"), marginTop: 1, opacity: isSel ? 0.75 : 1 }}>
+                              <Text style={{ fontSize: 9, fontFamily: "DMSans_700Bold", color: isSel ? "#04150e" : (isUp ? "#00d47e" : "#ff5c5c"), marginTop: 1, opacity: isSel ? 0.75 : 1 }}>
                                 {isUp ? "+" : ""}{ret.pct.toFixed(2)}%
                               </Text>
                             ) : loadingReturns ? (
@@ -2948,7 +3116,7 @@ export default function PortfolioScreen() {
                 <Text style={{ fontSize: 17, fontFamily: "DMSans_800ExtraBold", color: colors.text, letterSpacing: -0.2 }}>
                   {t("portfolio.table.holdingsTitle")}
                 </Text>
-                <Text style={{ fontSize: 12, fontWeight: "600", color: colors.textMuted }}>
+                <Text style={{ fontSize: 12, fontFamily: "DMSans_600SemiBold", color: colors.textMuted }}>
                   {sortedPositions.length} {sortedPositions.length !== 1 ? t("portfolio.table.positionsPlural") : t("portfolio.table.position")}
                 </Text>
               </View>
@@ -2968,7 +3136,7 @@ export default function PortfolioScreen() {
                           paddingHorizontal: 12, paddingVertical: 6, borderRadius: 20,
                           backgroundColor: active ? "#00d47e" : colors.bgRaised,
                           borderWidth: 1, borderColor: active ? "#00d47e" : colors.borderStrong }}>
-                        <Text style={{ fontSize: 11.5, fontWeight: "800", color: active ? "#04150e" : colors.textMuted }}>
+                        <Text style={{ fontSize: 11.5, fontFamily: "DMSans_800ExtraBold", color: active ? "#04150e" : colors.textMuted }}>
                           {label}
                         </Text>
                         {active && (
@@ -2984,6 +3152,7 @@ export default function PortfolioScreen() {
               <View style={{ borderRadius: 22, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border }}>
                 {sortedPositions.map((pos, idx) => {
                   const pd = prices[pos.ticker];
+                  const qd = quoteDetails[pos.ticker];
                   const cpUSD = pd?.price;
                   const cp = cpUSD ? cpUSD * fxRate : null;
                   // Same PRE/PREPRE vs POST/POSTPOST session read as
@@ -3045,7 +3214,7 @@ export default function PortfolioScreen() {
                           {pct !== null && diff !== null ? (
                             <View style={{ flexDirection: "row", alignItems: "center", gap: 3, marginTop: 3 }}>
                               <Ionicons name={isUp ? "caret-up" : "caret-down"} size={9} color={gainColor} />
-                              <Text style={{ fontSize: 12.5, fontWeight: "700", color: gainColor, fontVariant: ["tabular-nums"] }}>
+                              <Text style={{ fontSize: 12.5, fontFamily: "DMSans_700Bold", color: gainColor, fontVariant: ["tabular-nums"] }}>
                                 {Math.abs(pct).toFixed(2)}%
                               </Text>
                             </View>
@@ -3062,7 +3231,7 @@ export default function PortfolioScreen() {
                               <View style={{ width: 15, height: 15, borderRadius: 7.5, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(125,211,252,0.16)" }}>
                                 <Ionicons name="moon" size={8} color="#7dd3fc" />
                               </View>
-                              <Text style={{ fontSize: 12, fontWeight: "700", color: extPct >= 0 ? "#00d47e" : "#ff5c5c", fontVariant: ["tabular-nums"] }} numberOfLines={1}>
+                              <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: extPct >= 0 ? "#00d47e" : "#ff5c5c", fontVariant: ["tabular-nums"] }} numberOfLines={1}>
                                 {extPct >= 0 ? "+" : ""}{extPct.toFixed(2)}%
                               </Text>
                             </View>
@@ -3091,12 +3260,38 @@ export default function PortfolioScreen() {
                             activeOpacity={0.75}
                             style={{ flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, paddingVertical: 9, borderRadius: 12, backgroundColor: colors.bgRaised, borderWidth: 1, borderColor: colors.borderStrong }}>
                             <Ionicons name="pencil-outline" size={13} color={colors.textSub} />
-                            <Text style={{ fontSize: 12.5, fontWeight: "700", color: colors.textSub }}>
+                            <Text style={{ fontSize: 12.5, fontFamily: "DMSans_700Bold", color: colors.textSub }}>
                               {pos.lots.length > 1 ? `${pos.lots.length} ${t("common.purchases") || "compras"}` : (t("common.edit") || "Editar")}
                             </Text>
                           </TouchableOpacity>
                         </View>
                       )}
+
+                      {/* Paridad Web (AdvancedStockTable.tsx mode="portfolio"):
+                          volumen, market cap, P/E y fecha de earnings —
+                          siempre visibles en Web junto a Valor/G-P, antes
+                          ausentes por completo en mobile (ni siquiera en la
+                          ficha individual del stock). Rango 52 semanas
+                          omitido a propósito, 2026-12-30 (Diego: se veía
+                          mal en esta tarjeta). */}
+                      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 14, paddingHorizontal: 14, paddingBottom: 12, paddingTop: 2 }}>
+                        <View style={{ minWidth: 60 }}>
+                          <Text style={{ fontSize: 9, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 0.3, color: colors.textMuted }}>{t("watchlist.row.metrics.volume")}</Text>
+                          <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: colors.textSub, fontVariant: ["tabular-nums"] }}>{fmtVolume(qd?.volume)}</Text>
+                        </View>
+                        <View style={{ minWidth: 60 }}>
+                          <Text style={{ fontSize: 9, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 0.3, color: colors.textMuted }}>{t("watchlist.row.metrics.marketCap")}</Text>
+                          <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: colors.textSub, fontVariant: ["tabular-nums"] }}>{fmtMarketCap(qd?.marketCap)}</Text>
+                        </View>
+                        <View style={{ minWidth: 40 }}>
+                          <Text style={{ fontSize: 9, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 0.3, color: colors.textMuted }}>{t("watchlist.row.metrics.pe")}</Text>
+                          <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: colors.textSub, fontVariant: ["tabular-nums"] }}>{fmtPE(qd?.pe)}</Text>
+                        </View>
+                        <View style={{ minWidth: 60 }}>
+                          <Text style={{ fontSize: 9, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 0.3, color: colors.textMuted }}>{t("watchlist.row.metrics.earnings")}</Text>
+                          <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: colors.textSub, fontVariant: ["tabular-nums"] }}>{fmtEarningsDate(qd?.earningsDate, i18n.language === "en" ? "en" : "es")}</Text>
+                        </View>
+                      </View>
 
                       {idx < sortedPositions.length - 1 && (
                         <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: colors.border, marginLeft: 68 }} />
@@ -3107,207 +3302,9 @@ export default function PortfolioScreen() {
               </View>
             </View>
             <View style={{ marginBottom: 8 }}>
-              {/* Efectivo disponible — CETES, banco, bonos, etc. — cuenta hacia el total */}
-              <View style={{ borderRadius: 16, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card, padding: 14, marginBottom: 10 }}>
-                <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
-                  <Text style={{ fontSize: 13, fontWeight: "700", color: colors.text }}>{t("portfolio.cash.title")}</Text>
-                </View>
-                {cashList.length > 0 && (
-                  <View style={{ gap: 6, marginBottom: 8 }}>
-                    {cashList.map((c) => (
-                      <TouchableOpacity
-                        key={c.id}
-                        onPress={() => handleEditCash(c)}
-                        activeOpacity={0.7}
-                        style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", backgroundColor: colors.bgRaised, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 8 }}
-                      >
-                        <Text style={{ fontSize: 12, color: colors.textSub }}>
-                          {t(`portfolio.cash.instrument${c.instrument.charAt(0).toUpperCase()}${c.instrument.slice(1)}`)}{c.label ? ` · ${c.label}` : ""}
-                          {c.rate_pct ? <Text style={{ fontWeight: "700", color: "#22c55e" }}> · {c.rate_pct.toFixed(2)}% {t("portfolio.cash.annual")}</Text> : null}
-                        </Text>
-                        <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-                          <Text style={{ fontSize: 12, fontWeight: "700", color: colors.text }}>
-                            {currencySymbol}{convertHolding(c).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                          </Text>
-                          <Ionicons name="pencil" size={12} color={colors.textDim} />
-                          <TouchableOpacity onPress={() => handleRemoveCash(c.id)} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-                            <Text style={{ color: colors.textDim, fontWeight: "700" }}>×</Text>
-                          </TouchableOpacity>
-                        </View>
-                      </TouchableOpacity>
-                    ))}
-                  </View>
-                )}
-                {cashFormOpen ? (
-                  <View style={{ gap: 8 }}>
-                    <View style={{ flexDirection: "row", gap: 8 }}>
-                      <TextInput
-                        style={{ flex: 1, backgroundColor: colors.bgRaised, borderWidth: 1, borderColor: colors.border, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 8, color: colors.text, fontSize: 13 }}
-                        keyboardType="decimal-pad"
-                        placeholder={t("portfolio.cash.amountPlaceholder", { currency: portfolioCurrency })}
-                        placeholderTextColor={colors.textDim}
-                        value={cashForm.amount}
-                        onChangeText={(v) => setCashForm((f) => ({ ...f, amount: v }))}
-                      />
-                    </View>
-                    <View style={{ flexDirection: "row", gap: 6 }}>
-                      {(["cetes", "bank", "bonds", "other"] as const).map((inst) => (
-                        <TouchableOpacity
-                          key={inst}
-                          onPress={() => setCashForm((f) => ({ ...f, instrument: inst }))}
-                          style={{ flex: 1, paddingVertical: 7, borderRadius: 8, alignItems: "center", backgroundColor: cashForm.instrument === inst ? colors.accent : colors.bgRaised, borderWidth: 1, borderColor: cashForm.instrument === inst ? colors.accent : colors.border }}
-                        >
-                          <Text style={{ fontSize: 11, fontWeight: "700", color: cashForm.instrument === inst ? "#fff" : colors.textMuted }}>
-                            {t(`portfolio.cash.instrument${inst.charAt(0).toUpperCase()}${inst.slice(1)}`)}
-                          </Text>
-                        </TouchableOpacity>
-                      ))}
-                    </View>
-                    <TextInput
-                      style={{ backgroundColor: colors.bgRaised, borderWidth: 1, borderColor: colors.border, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 8, color: colors.text, fontSize: 13 }}
-                      placeholder={t("portfolio.cash.labelPlaceholder")}
-                      placeholderTextColor={colors.textDim}
-                      value={cashForm.label}
-                      onChangeText={(v) => setCashForm((f) => ({ ...f, label: v }))}
-                    />
-                    <View>
-                      <TextInput
-                        style={{ backgroundColor: colors.bgRaised, borderWidth: 1, borderColor: colors.border, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 8, color: colors.text, fontSize: 13 }}
-                        keyboardType="decimal-pad"
-                        placeholder={t("portfolio.cash.ratePlaceholder")}
-                        placeholderTextColor={colors.textDim}
-                        value={cashForm.rate}
-                        onChangeText={(v) => setCashForm((f) => ({ ...f, rate: v }))}
-                      />
-                      <Text style={{ fontSize: 10, color: colors.textDim, marginTop: 4 }}>
-                        {cashForm.instrument === "cetes" || cashForm.instrument === "bonds"
-                          ? t("portfolio.cash.rateAutoHint")
-                          : t("portfolio.cash.rateManualHint")}
-                      </Text>
-                    </View>
-                    <View style={{ flexDirection: "row", gap: 8 }}>
-                      <TouchableOpacity
-                        onPress={() => { setCashFormOpen(false); setCashEditingId(null); setCashForm({ amount: "", instrument: "bank", label: "", rate: "" }); }}
-                        style={{ flex: 1, paddingVertical: 9, borderRadius: 10, alignItems: "center", borderWidth: 1, borderColor: colors.border }}
-                      >
-                        <Text style={{ fontSize: 12, fontWeight: "700", color: colors.textMuted }}>{t("portfolio.cash.cancel")}</Text>
-                      </TouchableOpacity>
-                      <TouchableOpacity
-                        onPress={handleSaveCash}
-                        disabled={!cashForm.amount}
-                        style={{ flex: 2, paddingVertical: 9, borderRadius: 10, alignItems: "center", backgroundColor: colors.accent, opacity: !cashForm.amount ? 0.5 : 1 }}
-                      >
-                        <Text style={{ fontSize: 12, fontWeight: "800", color: "#fff" }}>
-                          {cashEditingId ? t("portfolio.cash.saveChanges") : t("portfolio.cash.save")}
-                        </Text>
-                      </TouchableOpacity>
-                    </View>
-                  </View>
-                ) : (
-                  <TouchableOpacity onPress={() => setCashFormOpen(true)}>
-                    <Text style={{ fontSize: 12, fontWeight: "700", color: colors.accentLight }}>{t("portfolio.cash.addCta")}</Text>
-                  </TouchableOpacity>
-                )}
-              </View>
-
+              {renderCashCard()}
+              {renderGoalCard()}
             </View>
-            {/* ── META FINANCIERA ── */}
-            {(() => {
-              const goalAmt = parseFloat(profile?.investment_goal_amount ?? "0");
-              if (!goalAmt || goalAmt <= 0) return null;
-              const progressPct = Math.min((totals.current / goalAmt) * 100, 100);
-              const remaining = Math.max(goalAmt - totals.current, 0);
-              const reached = progressPct >= 100;
-              const goalLabel = GOAL_LABELS[profile?.investment_goal ?? ""] ?? t("portfolio.goalLabels.default");
-              const annualRate = (profile?.risk_tolerance ?? "").startsWith("conservative") ? 0.07
-                               : (profile?.risk_tolerance ?? "").startsWith("aggressive") ? 0.12 : 0.10;
-              const rateLabel = (profile?.risk_tolerance ?? "").startsWith("conservative") ? "7%"
-                              : (profile?.risk_tolerance ?? "").startsWith("aggressive") ? "12%" : "10%";
-              const r = annualRate / 12;
-              const monthsToGoal = totals.current > 0 && goalAmt > totals.current
-                ? Math.log(goalAmt / totals.current) / Math.log(1 + r) : null;
-              const timeLabel = monthsToGoal !== null
-                ? monthsToGoal / 12 < 1
-                  ? t("portfolio.goal.timeMonths", { count: Math.ceil(monthsToGoal) })
-                  : monthsToGoal / 12 < 1.83
-                    ? t("portfolio.goal.timeYearHalf")
-                    : t("portfolio.goal.timeYears", { count: Math.round(monthsToGoal / 12) })
-                : null;
-
-              return (
-                <View style={{
-                  borderRadius: 20, borderWidth: 1, padding: 18, marginBottom: 20,
-                  backgroundColor: colors.card,
-                  borderColor: reached ? "rgba(34,197,94,0.35)" : colors.border,
-                }}>
-                  {/* Header row */}
-                  <View style={{ flexDirection: "row", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 14 }}>
-                    <View style={{ flex: 1 }}>
-                      <Text style={{ fontSize: 10, fontWeight: "800", letterSpacing: 1.2, textTransform: "uppercase", color: "#00d47e", marginBottom: 3 }}>
-                        {t("portfolio.goal.title")}
-                      </Text>
-                      <Text style={{ fontSize: 15, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>
-                        {goalLabel}
-                      </Text>
-                    </View>
-                    <View style={{ alignItems: "flex-end" }}>
-                      <Text style={{ fontSize: 26, fontFamily: "DMSans_800ExtraBold", lineHeight: 28, color: reached ? "#22c55e" : colors.text }}>
-                        {progressPct.toFixed(1)}%
-                      </Text>
-                      <Text style={{ fontSize: 10, color: colors.textMuted, marginTop: 2 }}>
-                        {reached ? t("portfolio.goal.reachedBadge") : t("portfolio.goal.completed")}
-                      </Text>
-                    </View>
-                  </View>
-
-                  {/* Progress bar */}
-                  <View style={{ height: 8, borderRadius: 4, backgroundColor: colors.bgRaised, overflow: "hidden", marginBottom: 12 }}>
-                    <View style={{
-                      height: 8, borderRadius: 4,
-                      width: `${progressPct}%`,
-                      backgroundColor: reached ? "#22c55e" : "#00d47e",
-                    }} />
-                  </View>
-
-                  {/* Amount row */}
-                  <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-                    <Text style={{ fontSize: 12, color: colors.textMuted }}>
-                      <Text style={{ fontFamily: "DMSans_600SemiBold", color: colors.textMuted }}>
-                        {currencySymbol}{totals.current.toLocaleString("en-US", { maximumFractionDigits: 0 })}
-                      </Text>
-                      {" "}{t("portfolio.goal.accumulated")}
-                    </Text>
-                    {reached ? (
-                      <Text style={{ fontSize: 12, fontFamily: "DMSans_800ExtraBold", color: "#22c55e" }}>
-                        {t("portfolio.goal.reachedFull")}
-                      </Text>
-                    ) : (
-                      <Text style={{ fontSize: 12, color: colors.textMuted }}>
-                        {t("portfolio.goal.remaining")}{" "}
-                        <Text style={{ fontFamily: "DMSans_600SemiBold", color: colors.textMuted }}>
-                          {currencySymbol}{remaining.toLocaleString("en-US", { maximumFractionDigits: 0 })}
-                        </Text>
-                      </Text>
-                    )}
-                  </View>
-
-                  {/* Footer */}
-                  <View style={{ borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border, paddingTop: 10, gap: 3 }}>
-                    <Text style={{ fontSize: 10, color: colors.textDim }}>
-                      {t("portfolio.goal.target")}{" "}
-                      <Text style={{ fontFamily: "DMSans_600SemiBold" }}>
-                        {currencySymbol}{goalAmt.toLocaleString("en-US", { maximumFractionDigits: 0 })}
-                      </Text>
-                    </Text>
-                    {timeLabel && !reached && (
-                      <Text style={{ fontSize: 10, color: colors.textDim }}>
-                        {t("portfolio.goal.rateNote", { rate: rateLabel, time: timeLabel })}
-                      </Text>
-                    )}
-                  </View>
-                </View>
-              );
-            })()}
 
           </>
         ) : null}
@@ -3326,7 +3323,7 @@ export default function PortfolioScreen() {
                   {!isPremiumAccess && (
                     <View style={{ flexDirection: "row", alignItems: "center", gap: 3, backgroundColor: "#f59e0b18", borderWidth: 1, borderColor: "#f59e0b40", borderRadius: 6, paddingHorizontal: 6, paddingVertical: 2 }}>
                       <Ionicons name="star" size={9} color="#f59e0b" />
-                      <Text style={{ fontSize: 9, fontWeight: "700", color: "#f59e0b", letterSpacing: 0.3 }}>PREMIUM</Text>
+                      <Text style={{ fontSize: 9, fontFamily: "DMSans_700Bold", color: "#f59e0b", letterSpacing: 0.3 }}>PREMIUM</Text>
                     </View>
                   )}
                 </View>
@@ -3357,7 +3354,7 @@ export default function PortfolioScreen() {
                       marginBottom: -1,
                     }}
                   >
-                    <Text style={{ fontSize: 13, fontWeight: "700", color: active ? colors.text : colors.textMuted }}>{m.label}</Text>
+                    <Text style={{ fontSize: 13, fontFamily: "DMSans_700Bold", color: active ? colors.text : colors.textMuted }}>{m.label}</Text>
                   </TouchableOpacity>
                 );
               })}
@@ -3391,19 +3388,19 @@ export default function PortfolioScreen() {
                               }}
                             >
                               <View style={{ flexDirection: "row", alignItems: "center", gap: 5 }}>
-                                <Text style={{ color: colors.text, fontSize: 14, fontWeight: "800" }}>{row.year}</Text>
+                                <Text style={{ color: colors.text, fontSize: 14, fontFamily: "DMSans_800ExtraBold" }}>{row.year}</Text>
                                 {row.substituted && <Ionicons name="alert-circle-outline" size={13} color="#f59e0b" />}
                               </View>
                               <View style={{ flexDirection: "row", alignItems: "center", gap: 16 }}>
                                 <View style={{ alignItems: "flex-end" }}>
                                   <Text style={{ color: colors.textDim, fontSize: 9 }}>{t("portfolio.stressTest.yourPortfolio")}</Text>
-                                  <Text style={{ color: row.portfolio_return_pct >= 0 ? "#22c55e" : "#ef4444", fontSize: 13, fontWeight: "800" }}>
+                                  <Text style={{ color: row.portfolio_return_pct >= 0 ? "#22c55e" : "#ef4444", fontSize: 13, fontFamily: "DMSans_800ExtraBold" }}>
                                     {row.portfolio_return_pct >= 0 ? "+" : ""}{row.portfolio_return_pct.toFixed(1)}%
                                   </Text>
                                 </View>
                                 <View style={{ alignItems: "flex-end" }}>
                                   <Text style={{ color: colors.textDim, fontSize: 9 }}>S&P 500</Text>
-                                  <Text style={{ color: row.sp500_return_pct >= 0 ? "#22c55e" : "#ef4444", fontSize: 13, fontWeight: "700" }}>
+                                  <Text style={{ color: row.sp500_return_pct >= 0 ? "#22c55e" : "#ef4444", fontSize: 13, fontFamily: "DMSans_700Bold" }}>
                                     {row.sp500_return_pct >= 0 ? "+" : ""}{row.sp500_return_pct.toFixed(1)}%
                                   </Text>
                                 </View>
@@ -3443,7 +3440,7 @@ export default function PortfolioScreen() {
                           onPress={() => { setStressEra(era.id); setShowAllScenarios(false); }}
                           style={{ paddingHorizontal: 12 }}
                         >
-                          <Text style={{ fontSize: 12.5, fontWeight: active ? "700" : "500", color: active ? "#00e887" : colors.textMuted }}>
+                          <Text style={{ fontSize: 12.5, fontFamily: active ? "DMSans_700Bold" : "DMSans_500Medium", color: active ? "#00e887" : colors.textMuted }}>
                             {era.label}
                           </Text>
                         </TouchableOpacity>
@@ -3477,17 +3474,17 @@ export default function PortfolioScreen() {
                               <View style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 3, backgroundColor: severityColor }} />
                               <Text style={{ fontSize: 18, marginLeft: 4 }}>{sc.icon}</Text>
                               <View style={{ flex: 1 }}>
-                                <Text style={{ fontSize: 14, fontWeight: "700", color: colors.text }}>{sc.name}</Text>
+                                <Text style={{ fontSize: 14, fontFamily: "DMSans_700Bold", color: colors.text }}>{sc.name}</Text>
                                 <Text style={{ fontSize: 11.5, color: colors.textMuted, marginTop: 2 }}>{sc.year}</Text>
                               </View>
-                              <Text style={{ fontSize: 14.5, fontWeight: "700", color: severityColor }}>{sc.default}%</Text>
+                              <Text style={{ fontSize: 14.5, fontFamily: "DMSans_700Bold", color: severityColor }}>{sc.default}%</Text>
                             </TouchableOpacity>
                           );
                         })}
                       </View>
                       {filteredScenarios.length > 2 && (
                         <TouchableOpacity onPress={() => setShowAllScenarios((s) => !s)} style={{ marginTop: -8, marginBottom: 12 }}>
-                          <Text style={{ fontSize: 11, fontWeight: "700", color: "#00e887", textDecorationLine: "underline" }}>
+                          <Text style={{ fontSize: 11, fontFamily: "DMSans_700Bold", color: "#00e887", textDecorationLine: "underline" }}>
                             {showAllScenarios ? t("portfolio.stressTest.showLess") : t("portfolio.stressTest.showAll", { count: filteredScenarios.length })}
                           </Text>
                         </TouchableOpacity>
@@ -3569,7 +3566,7 @@ export default function PortfolioScreen() {
                   alignItems: "center", justifyContent: "center", gap: 10, padding: 20,
                 }}>
                   <Text style={{ fontSize: 32 }}>🛡️</Text>
-                  <Text style={{ fontSize: 15, fontWeight: "900", color: colors.text, textAlign: "center" }}>{t("portfolio.stressTest.unlockTitle")}</Text>
+                  <Text style={{ fontSize: 15, fontFamily: "DMSans_800ExtraBold", color: colors.text, textAlign: "center" }}>{t("portfolio.stressTest.unlockTitle")}</Text>
                   <Text style={{ fontSize: 12, color: "rgba(255,255,255,0.65)", textAlign: "center" }}>
                     {t("portfolio.stressTest.unlockDesc")}
                   </Text>
@@ -3578,7 +3575,7 @@ export default function PortfolioScreen() {
                     style={{ paddingHorizontal: 22, paddingVertical: 11, borderRadius: 18, backgroundColor: "#f59e0b", marginTop: 4 }}
                     activeOpacity={0.85}
                   >
-                    <Text style={{ fontSize: 13, fontWeight: "900", color: "#000" }}>{t("portfolio.stressTest.unlockBtn")}</Text>
+                    <Text style={{ fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: "#000" }}>{t("portfolio.stressTest.unlockBtn")}</Text>
                   </TouchableOpacity>
                 </View>
               )}
@@ -3601,7 +3598,7 @@ export default function PortfolioScreen() {
               {!isPremiumAccess && (
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 3, backgroundColor: "#f59e0b18", borderWidth: 1, borderColor: "#f59e0b40", borderRadius: 6, paddingHorizontal: 6, paddingVertical: 2 }}>
                   <Ionicons name="star" size={9} color="#f59e0b" />
-                  <Text style={{ fontSize: 9, fontWeight: "700", color: "#f59e0b", letterSpacing: 0.3 }}>PREMIUM</Text>
+                  <Text style={{ fontSize: 9, fontFamily: "DMSans_700Bold", color: "#f59e0b", letterSpacing: 0.3 }}>PREMIUM</Text>
                 </View>
               )}
             </View>
@@ -3664,12 +3661,12 @@ export default function PortfolioScreen() {
                     />
                   </Svg>
                   <View style={{ position: "absolute", alignItems: "center" }}>
-                    <Text style={{ color: scoreCol, fontSize: 22, fontWeight: "900", lineHeight: 26 }}>{portfolioAnalysis.score}</Text>
-                    <Text style={{ color: colors.textMuted, fontSize: 9, fontWeight: "700" }}>/ 100</Text>
+                    <Text style={{ color: scoreCol, fontSize: 22, fontFamily: "DMSans_800ExtraBold", lineHeight: 26 }}>{portfolioAnalysis.score}</Text>
+                    <Text style={{ color: colors.textMuted, fontSize: 9, fontFamily: "DMSans_700Bold" }}>/ 100</Text>
                   </View>
                 </View>
                 <View style={{ flex: 1 }}>
-                  <Text style={{ color: scoreCol, fontSize: 16, fontWeight: "900", marginBottom: 4 }}>{portfolioAnalysis.score_label}</Text>
+                  <Text style={{ color: scoreCol, fontSize: 16, fontFamily: "DMSans_800ExtraBold", marginBottom: 4 }}>{portfolioAnalysis.score_label}</Text>
                   <Text style={{ color: colors.textMuted, fontSize: 11, lineHeight: 17 }}>{portfolioAnalysis.summary}</Text>
                 </View>
               </View>
@@ -3681,8 +3678,8 @@ export default function PortfolioScreen() {
                   return (
                     <View key={sec.title} style={{ paddingHorizontal: 16, paddingVertical: 12, borderTopWidth: i > 0 ? StyleSheet.hairlineWidth : 0, borderTopColor: colors.border }}>
                       <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 6 }}>
-                        <Text style={{ color: colors.text, fontSize: 12, fontWeight: "700" }}>{sec.title}</Text>
-                        <Text style={{ color: barCol, fontSize: 12, fontWeight: "900" }}>{sec.score}/100</Text>
+                        <Text style={{ color: colors.text, fontSize: 12, fontFamily: "DMSans_700Bold" }}>{sec.title}</Text>
+                        <Text style={{ color: barCol, fontSize: 12, fontFamily: "DMSans_800ExtraBold" }}>{sec.score}/100</Text>
                       </View>
                       <View style={{ height: 5, backgroundColor: colors.border, borderRadius: 3 }}>
                         <View style={{ width: `${sec.score}%` as any, height: 5, backgroundColor: barCol, borderRadius: 3 }} />
@@ -3696,7 +3693,7 @@ export default function PortfolioScreen() {
               {/* Strengths & Weaknesses */}
               <View style={{ flexDirection: "row", gap: 10 }}>
                 <View style={{ flex: 1, borderRadius: 16, borderWidth: 1, borderColor: "rgba(34,197,94,0.25)", backgroundColor: "rgba(34,197,94,0.05)", padding: 12 }}>
-                  <Text style={{ color: "#22c55e", fontSize: 10, fontWeight: "800", letterSpacing: 0.5, marginBottom: 8 }}>FORTALEZAS</Text>
+                  <Text style={{ color: "#22c55e", fontSize: 10, fontFamily: "DMSans_800ExtraBold", letterSpacing: 0.5, marginBottom: 8 }}>FORTALEZAS</Text>
                   {portfolioAnalysis.strengths.map((str, i) => (
                     <View key={i} style={{ flexDirection: "row", gap: 6, marginBottom: 5 }}>
                       <Text style={{ color: "#22c55e", fontSize: 10, marginTop: 1 }}>✓</Text>
@@ -3705,7 +3702,7 @@ export default function PortfolioScreen() {
                   ))}
                 </View>
                 <View style={{ flex: 1, borderRadius: 16, borderWidth: 1, borderColor: "rgba(239,68,68,0.25)", backgroundColor: "rgba(239,68,68,0.05)", padding: 12 }}>
-                  <Text style={{ color: "#ef4444", fontSize: 10, fontWeight: "800", letterSpacing: 0.5, marginBottom: 8 }}>A MEJORAR</Text>
+                  <Text style={{ color: "#ef4444", fontSize: 10, fontFamily: "DMSans_800ExtraBold", letterSpacing: 0.5, marginBottom: 8 }}>A MEJORAR</Text>
                   {portfolioAnalysis.weaknesses.map((w, i) => (
                     <View key={i} style={{ flexDirection: "row", gap: 6, marginBottom: 5 }}>
                       <Text style={{ color: "#ef4444", fontSize: 10, marginTop: 1 }}>!</Text>
@@ -3719,15 +3716,15 @@ export default function PortfolioScreen() {
               <View style={{ borderRadius: 20, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card, overflow: "hidden" }}>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 8, padding: 14, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border }}>
                   <Ionicons name="bulb-outline" size={15} color="#6366f1" />
-                  <Text style={{ color: colors.text, fontSize: 13, fontWeight: "800" }}>Recomendaciones</Text>
+                  <Text style={{ color: colors.text, fontSize: 13, fontFamily: "DMSans_800ExtraBold" }}>Recomendaciones</Text>
                 </View>
                 {portfolioAnalysis.recommendations.map((rec, i) => (
                   <View key={i} style={{ flexDirection: "row", gap: 12, padding: 14, borderTopWidth: i > 0 ? StyleSheet.hairlineWidth : 0, borderTopColor: colors.border }}>
                     <View style={{ width: 22, height: 22, borderRadius: 11, backgroundColor: "rgba(99,102,241,0.15)", alignItems: "center", justifyContent: "center", flexShrink: 0, marginTop: 1 }}>
-                      <Text style={{ color: "#818cf8", fontSize: 10, fontWeight: "900" }}>{i + 1}</Text>
+                      <Text style={{ color: "#818cf8", fontSize: 10, fontFamily: "DMSans_800ExtraBold" }}>{i + 1}</Text>
                     </View>
                     <View style={{ flex: 1 }}>
-                      <Text style={{ color: colors.text, fontSize: 12, fontWeight: "700", marginBottom: 3 }}>{rec.title}</Text>
+                      <Text style={{ color: colors.text, fontSize: 12, fontFamily: "DMSans_700Bold", marginBottom: 3 }}>{rec.title}</Text>
                       <Text style={{ color: colors.textMuted, fontSize: 11, lineHeight: 16 }}>{rec.detail}</Text>
                     </View>
                   </View>
@@ -3762,11 +3759,11 @@ export default function PortfolioScreen() {
 
         <View style={{ borderWidth: 1, borderColor: colors.border, borderRadius: 16, backgroundColor: colors.card, overflow: "hidden", marginBottom: 16 }}>
           <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 18, paddingVertical: 15, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border }}>
-            <Text style={{ fontSize: 13, fontWeight: "600", color: colors.textMuted }}>{t("portfolio.calculator.initialCapital")}</Text>
+            <Text style={{ fontSize: 13, fontFamily: "DMSans_600SemiBold", color: colors.textMuted }}>{t("portfolio.calculator.initialCapital")}</Text>
             <View style={{ flexDirection: "row", alignItems: "center" }}>
-              <Text style={{ fontSize: 17, fontWeight: "700", color: colors.textMuted }}>$</Text>
+              <Text style={{ fontSize: 17, fontFamily: "DMSans_700Bold", color: colors.textMuted }}>$</Text>
               <TextInput
-                style={{ fontSize: 17, fontWeight: "700", color: colors.text, textAlign: "right", minWidth: 90, padding: 0 }}
+                style={{ fontSize: 17, fontFamily: "DMSans_700Bold", color: colors.text, textAlign: "right", minWidth: 90, padding: 0 }}
                 value={formatWithCommas(calcCapital)}
                 onChangeText={(v) => { const raw = v.replace(/,/g, ""); if (raw === "" || /^\d*\.?\d*$/.test(raw)) setCalcCapital(raw); }}
                 placeholder="10,000" placeholderTextColor={colors.textDim}
@@ -3775,11 +3772,11 @@ export default function PortfolioScreen() {
             </View>
           </View>
           <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 18, paddingVertical: 15, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border }}>
-            <Text style={{ fontSize: 13, fontWeight: "600", color: colors.textMuted }}>{t("portfolio.calculator.monthlyContribution")}</Text>
+            <Text style={{ fontSize: 13, fontFamily: "DMSans_600SemiBold", color: colors.textMuted }}>{t("portfolio.calculator.monthlyContribution")}</Text>
             <View style={{ flexDirection: "row", alignItems: "center" }}>
-              <Text style={{ fontSize: 17, fontWeight: "700", color: colors.textMuted }}>$</Text>
+              <Text style={{ fontSize: 17, fontFamily: "DMSans_700Bold", color: colors.textMuted }}>$</Text>
               <TextInput
-                style={{ fontSize: 17, fontWeight: "700", color: colors.text, textAlign: "right", minWidth: 70, padding: 0 }}
+                style={{ fontSize: 17, fontFamily: "DMSans_700Bold", color: colors.text, textAlign: "right", minWidth: 70, padding: 0 }}
                 value={formatWithCommas(calcMonthly)}
                 onChangeText={(v) => { const raw = v.replace(/,/g, ""); if (raw === "" || /^\d*\.?\d*$/.test(raw)) setCalcMonthly(raw); }}
                 placeholder={t("portfolio.calculator.monthlyPlaceholder") ?? undefined} placeholderTextColor={colors.textDim}
@@ -3788,21 +3785,21 @@ export default function PortfolioScreen() {
             </View>
           </View>
           <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 18, paddingVertical: 15, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border }}>
-            <Text style={{ fontSize: 13, fontWeight: "600", color: colors.textMuted }}>{t("portfolio.calculator.annualReturn")}</Text>
+            <Text style={{ fontSize: 13, fontFamily: "DMSans_600SemiBold", color: colors.textMuted }}>{t("portfolio.calculator.annualReturn")}</Text>
             <View style={{ flexDirection: "row", alignItems: "center" }}>
               <TextInput
-                style={{ fontSize: 17, fontWeight: "700", color: colors.text, textAlign: "right", minWidth: 40, padding: 0 }}
+                style={{ fontSize: 17, fontFamily: "DMSans_700Bold", color: colors.text, textAlign: "right", minWidth: 40, padding: 0 }}
                 value={calcReturn} onChangeText={setCalcReturn}
                 placeholder="10" placeholderTextColor={colors.textDim}
                 keyboardType="numeric"
               />
-              <Text style={{ fontSize: 17, fontWeight: "700", color: colors.textMuted }}>%</Text>
+              <Text style={{ fontSize: 17, fontFamily: "DMSans_700Bold", color: colors.textMuted }}>%</Text>
             </View>
           </View>
           <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 18, paddingVertical: 15 }}>
-            <Text style={{ fontSize: 13, fontWeight: "600", color: colors.textMuted }}>{t("portfolio.calculator.term")}</Text>
+            <Text style={{ fontSize: 13, fontFamily: "DMSans_600SemiBold", color: colors.textMuted }}>{t("portfolio.calculator.term")}</Text>
             <TextInput
-              style={{ fontSize: 17, fontWeight: "700", color: colors.text, textAlign: "right", minWidth: 40, padding: 0 }}
+              style={{ fontSize: 17, fontFamily: "DMSans_700Bold", color: colors.text, textAlign: "right", minWidth: 40, padding: 0 }}
               value={calcYears} onChangeText={setCalcYears}
               placeholder="20" placeholderTextColor={colors.textDim}
               keyboardType="numeric"
@@ -3962,7 +3959,7 @@ export default function PortfolioScreen() {
             <View style={{ height: 4, backgroundColor: "#00d47e" }} />
             <View style={{ padding: 20 }}>
               <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
-                <Text style={{ color: colors.text, fontWeight: "800", fontSize: 15 }}>Tus compras de {lotsTicker}</Text>
+                <Text style={{ color: colors.text, fontFamily: "DMSans_800ExtraBold", fontSize: 15 }}>Tus compras de {lotsTicker}</Text>
                 <TouchableOpacity onPress={() => { setLotsTicker(null); setAddingLot(false); setLotForm({ amount: "", avgPrice: "", purchaseDate: new Date().toISOString().split("T")[0] }); resetAdjustState(); }}>
                   <Ionicons name="close" size={20} color={colors.textMuted} />
                 </TouchableOpacity>
@@ -3980,7 +3977,7 @@ export default function PortfolioScreen() {
                     return (
                       <View key={lot.id} style={{ flexDirection: "row", alignItems: "center", gap: 8, borderRadius: 12, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.bgRaised, paddingHorizontal: 12, paddingVertical: 10, marginBottom: 8 }}>
                         <View style={{ flex: 1 }}>
-                          <Text style={{ fontSize: 12.5, fontWeight: "700", color: colors.text }}>
+                          <Text style={{ fontSize: 12.5, fontFamily: "DMSans_700Bold", color: colors.text }}>
                             {lot.purchaseDate ? new Date(lot.purchaseDate + "T12:00:00").toLocaleDateString("es", { day: "numeric", month: "short", year: "numeric" }) : "Sin fecha"}
                           </Text>
                           <Text style={{ fontSize: 11, color: colors.textMuted, marginTop: 1 }}>
@@ -4046,13 +4043,13 @@ export default function PortfolioScreen() {
                     <TouchableOpacity
                       onPress={() => { setAddingLot(false); setLotForm({ amount: "", avgPrice: "", purchaseDate: new Date().toISOString().split("T")[0] }); }}
                       style={{ flex: 1, paddingVertical: 9, borderRadius: 10, borderWidth: 1, borderColor: colors.borderStrong, alignItems: "center" }}>
-                      <Text style={{ fontSize: 12, fontWeight: "700", color: colors.textMuted }}>{t("common.cancel")}</Text>
+                      <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: colors.textMuted }}>{t("common.cancel")}</Text>
                     </TouchableOpacity>
                     <TouchableOpacity
                       onPress={() => lotsTicker && handleAddLot(lotsTicker)}
                       disabled={lotAddLoading}
                       style={{ flex: 2, paddingVertical: 9, borderRadius: 10, backgroundColor: "#00d47e", alignItems: "center", justifyContent: "center", opacity: lotAddLoading ? 0.6 : 1 }}>
-                      {lotAddLoading ? <ActivityIndicator color="#04150e" size="small" /> : <Text style={{ fontSize: 12, fontWeight: "800", color: "#04150e" }}>Guardar compra</Text>}
+                      {lotAddLoading ? <ActivityIndicator color="#04150e" size="small" /> : <Text style={{ fontSize: 12, fontFamily: "DMSans_800ExtraBold", color: "#04150e" }}>Guardar compra</Text>}
                     </TouchableOpacity>
                   </View>
                 </View>
@@ -4076,13 +4073,13 @@ export default function PortfolioScreen() {
                       <TouchableOpacity
                         onPress={resetAdjustState}
                         style={{ flex: 1, paddingVertical: 9, borderRadius: 10, borderWidth: 1, borderColor: colors.borderStrong, alignItems: "center" }}>
-                        <Text style={{ fontSize: 12, fontWeight: "700", color: colors.textMuted }}>{t("common.cancel")}</Text>
+                        <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: colors.textMuted }}>{t("common.cancel")}</Text>
                       </TouchableOpacity>
                       <TouchableOpacity
                         onPress={() => lotsTicker && handleAdjustAverage(lotsTicker)}
                         disabled={adjustLoading || !hasAvg}
                         style={{ flex: 2, paddingVertical: 9, borderRadius: 10, backgroundColor: "#00d47e", alignItems: "center", justifyContent: "center", opacity: (adjustLoading || !hasAvg) ? 0.6 : 1 }}>
-                        {adjustLoading ? <ActivityIndicator color="#04150e" size="small" /> : <Text style={{ fontSize: 12, fontWeight: "800", color: "#04150e" }}>Guardar promedio</Text>}
+                        {adjustLoading ? <ActivityIndicator color="#04150e" size="small" /> : <Text style={{ fontSize: 12, fontFamily: "DMSans_800ExtraBold", color: "#04150e" }}>Guardar promedio</Text>}
                       </TouchableOpacity>
                     </View>
                   </View>
@@ -4093,13 +4090,13 @@ export default function PortfolioScreen() {
                     onPress={() => setAddingLot(true)}
                     style={{ paddingVertical: 12, borderRadius: 12, backgroundColor: "#00d47e", flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6 }}>
                     <Ionicons name="add" size={16} color="#04150e" />
-                    <Text style={{ fontSize: 13, fontWeight: "800", color: "#04150e" }}>Agregar otra compra</Text>
+                    <Text style={{ fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: "#04150e" }}>Agregar otra compra</Text>
                   </TouchableOpacity>
                   <TouchableOpacity
                     onPress={() => lotsTicker && openAdjustAverage(lotsTicker)}
                     style={{ paddingVertical: 12, borderRadius: 12, borderWidth: 1, borderColor: colors.borderStrong, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6 }}>
                     <Ionicons name="calculator-outline" size={16} color={colors.textSub} />
-                    <Text style={{ fontSize: 13, fontWeight: "800", color: colors.textSub }}>Ajustar promedio (fusionar todo en uno)</Text>
+                    <Text style={{ fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: colors.textSub }}>Ajustar promedio (fusionar todo en uno)</Text>
                   </TouchableOpacity>
                 </View>
               )}
@@ -4115,12 +4112,12 @@ export default function PortfolioScreen() {
             <View style={{ height: 4, backgroundColor: "#00a85e" }} />
             <View style={{ padding: 20 }}>
               <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-                <Text style={{ color: colors.text, fontWeight: "800", fontSize: 15 }}>Editar posición</Text>
+                <Text style={{ color: colors.text, fontFamily: "DMSans_800ExtraBold", fontSize: 15 }}>Editar posición</Text>
                 <TouchableOpacity onPress={() => { setEditingPos(null); setEditSaleChoice(null); setEditSalePrice(""); }}>
                   <Ionicons name="close" size={20} color={colors.textMuted} />
                 </TouchableOpacity>
               </View>
-              <Text style={{ fontSize: 10, color: colors.textMuted, fontWeight: "700", textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 6 }}>Acciones / unidades</Text>
+              <Text style={{ fontSize: 10, color: colors.textMuted, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 6 }}>Acciones / unidades</Text>
               <TextInput
                 style={{ backgroundColor: colors.bgRaised, borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, fontSize: 14, color: colors.text, marginBottom: 12 }}
                 keyboardType="decimal-pad"
@@ -4129,7 +4126,7 @@ export default function PortfolioScreen() {
                 placeholderTextColor={colors.textDim}
                 placeholder="Ej: 10"
               />
-              <Text style={{ fontSize: 10, color: colors.textMuted, fontWeight: "700", textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 6 }}>Precio promedio de compra ({portfolioCurrency})</Text>
+              <Text style={{ fontSize: 10, color: colors.textMuted, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 6 }}>Precio promedio de compra ({portfolioCurrency})</Text>
               <TextInput
                 style={{ backgroundColor: colors.bgRaised, borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, fontSize: 14, color: colors.text, marginBottom: portfolioCurrency !== "USD" ? 4 : 12 }}
                 keyboardType="decimal-pad"
@@ -4143,7 +4140,7 @@ export default function PortfolioScreen() {
                   ≈ ${(parseFloat(editingPos.avgPrice) / fxRate).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD
                 </Text>
               )}
-              <Text style={{ fontSize: 10, color: colors.textMuted, fontWeight: "700", textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 6 }}>Fecha de compra (YYYY-MM-DD)</Text>
+              <Text style={{ fontSize: 10, color: colors.textMuted, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 6 }}>Fecha de compra (YYYY-MM-DD)</Text>
               <TextInput
                 style={{ backgroundColor: colors.bgRaised, borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, fontSize: 14, color: colors.text, marginBottom: 16 }}
                 keyboardType="default"
@@ -4154,7 +4151,7 @@ export default function PortfolioScreen() {
               />
               {editSaleChoice === "sale" && (
                 <>
-                  <Text style={{ fontSize: 10, color: colors.textMuted, fontWeight: "700", textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 6 }}>
+                  <Text style={{ fontSize: 10, color: colors.textMuted, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 6 }}>
                     Precio de venta ({portfolioCurrency})
                   </Text>
                   <TextInput
@@ -4199,7 +4196,7 @@ export default function PortfolioScreen() {
                   }
                   confirmEditSave(shares);
                 }}>
-                <Text style={{ color: "white", fontWeight: "800", fontSize: 14 }}>Guardar cambios</Text>
+                <Text style={{ color: "white", fontFamily: "DMSans_800ExtraBold", fontSize: 14 }}>Guardar cambios</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -4213,7 +4210,7 @@ export default function PortfolioScreen() {
             <View style={{ height: 4, backgroundColor: "#ef4444" }} />
             <View style={{ padding: 20 }}>
               <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-                <Text style={{ color: colors.text, fontWeight: "800", fontSize: 15 }}>Vender {sellConfirm?.ticker}</Text>
+                <Text style={{ color: colors.text, fontFamily: "DMSans_800ExtraBold", fontSize: 15 }}>Vender {sellConfirm?.ticker}</Text>
                 <TouchableOpacity onPress={() => setSellConfirm(null)}>
                   <Ionicons name="close" size={20} color={colors.textMuted} />
                 </TouchableOpacity>
@@ -4221,7 +4218,7 @@ export default function PortfolioScreen() {
               <Text style={{ fontSize: 12, color: colors.textMuted, marginBottom: 12 }}>
                 Vas a eliminar tus {sellConfirm?.shares.toLocaleString()} acciones de {sellConfirm?.ticker}. ¿A qué precio las vendiste?
               </Text>
-              <Text style={{ fontSize: 10, color: colors.textMuted, fontWeight: "700", textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 6 }}>
+              <Text style={{ fontSize: 10, color: colors.textMuted, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 6 }}>
                 Precio de venta ({portfolioCurrency})
               </Text>
               <TextInput
@@ -4247,7 +4244,7 @@ export default function PortfolioScreen() {
               <View style={{ flexDirection: "row", gap: 8, marginTop: sellConfirm && prices[sellConfirm.ticker]?.price != null ? 0 : 8 }}>
                 <TouchableOpacity onPress={() => setSellConfirm(null)}
                                   style={{ flex: 1, borderRadius: 14, paddingVertical: 12, alignItems: "center", borderWidth: 1, borderColor: colors.border }}>
-                  <Text style={{ color: colors.textMuted, fontWeight: "700", fontSize: 13 }}>Cancelar</Text>
+                  <Text style={{ color: colors.textMuted, fontFamily: "DMSans_700Bold", fontSize: 13 }}>Cancelar</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   disabled={sellSaving || !sellPrice || isNaN(parseFloat(sellPrice)) || parseFloat(sellPrice) < 0}
@@ -4274,7 +4271,7 @@ export default function PortfolioScreen() {
                       setSellSaving(false);
                     }
                   }}>
-                  <Text style={{ color: "white", fontWeight: "800", fontSize: 13 }}>{sellSaving ? "Guardando..." : "Confirmar venta"}</Text>
+                  <Text style={{ color: "white", fontFamily: "DMSans_800ExtraBold", fontSize: 13 }}>{sellSaving ? "Guardando..." : "Confirmar venta"}</Text>
                 </TouchableOpacity>
               </View>
             </View>
@@ -4287,7 +4284,7 @@ export default function PortfolioScreen() {
         <View style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.6)", justifyContent: "flex-end" }}>
           <View style={{ backgroundColor: colors.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, paddingBottom: 36 }}>
             <View style={{ width: 36, height: 4, borderRadius: 2, backgroundColor: colors.border, alignSelf: "center", marginBottom: 16 }} />
-            <Text style={{ color: colors.text, fontWeight: "800", fontSize: 16, marginBottom: 4 }}>{t("portfolio.currencyModal.title")}</Text>
+            <Text style={{ color: colors.text, fontFamily: "DMSans_800ExtraBold", fontSize: 16, marginBottom: 4 }}>{t("portfolio.currencyModal.title")}</Text>
             <Text style={{ color: colors.textMuted, fontSize: 12, marginBottom: 20 }}>
               {t("portfolio.currencyModal.subtitle")}
             </Text>
@@ -4319,7 +4316,7 @@ export default function PortfolioScreen() {
                     }}
                     activeOpacity={0.75}>
                     <Text style={{ fontSize: 20, marginBottom: 2 }}>{flag}</Text>
-                    <Text style={{ fontSize: 11, fontWeight: "800", color: active ? "#00d47e" : colors.text }}>{code}</Text>
+                    <Text style={{ fontSize: 11, fontFamily: "DMSans_800ExtraBold", color: active ? "#00d47e" : colors.text }}>{code}</Text>
                     <Text style={{ fontSize: 9, color: colors.textMuted, textAlign: "center" }}>{name}</Text>
                   </TouchableOpacity>
                 );
@@ -4329,7 +4326,7 @@ export default function PortfolioScreen() {
               onPress={() => setShowCurrencyPicker(false)}
               style={{ borderWidth: 1, borderColor: colors.border, borderRadius: 14, paddingVertical: 13, alignItems: "center" }}
               activeOpacity={0.7}>
-              <Text style={{ color: colors.textMuted, fontWeight: "700", fontSize: 14 }}>{t("common.close")}</Text>
+              <Text style={{ color: colors.textMuted, fontFamily: "DMSans_700Bold", fontSize: 14 }}>{t("common.close")}</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -4339,7 +4336,7 @@ export default function PortfolioScreen() {
       <Modal visible={!!pendingImport} transparent animationType="fade" onRequestClose={() => setPendingImport(null)}>
         <View style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.6)", justifyContent: "center", alignItems: "center", padding: 20 }}>
           <View style={{ backgroundColor: colors.card, borderRadius: 24, padding: 20, width: "100%", maxWidth: 400 }}>
-            <Text style={{ color: colors.text, fontWeight: "800", fontSize: 16, marginBottom: 4 }}>
+            <Text style={{ color: colors.text, fontFamily: "DMSans_800ExtraBold", fontSize: 16, marginBottom: 4 }}>
               {t("portfolio.importCurrencyModal.title")}
             </Text>
             <Text style={{ color: colors.textMuted, fontSize: 12, marginBottom: 16 }}>
@@ -4377,7 +4374,7 @@ export default function PortfolioScreen() {
                     }}
                   >
                     <Text style={{ fontSize: 20 }}>{flag}</Text>
-                    <Text style={{ color: active ? "#00d47e" : colors.text, fontSize: 11, fontWeight: "700" }}>{code}</Text>
+                    <Text style={{ color: active ? "#00d47e" : colors.text, fontSize: 11, fontFamily: "DMSans_700Bold" }}>{code}</Text>
                     <Text style={{ color: colors.textDim, fontSize: 9 }}>{cname}</Text>
                   </TouchableOpacity>
                 );
@@ -4389,14 +4386,14 @@ export default function PortfolioScreen() {
                 onPress={() => setPendingImport(null)}
                 style={{ flex: 1, paddingVertical: 12, borderRadius: 14, borderWidth: 1, borderColor: colors.border, alignItems: "center" }}
               >
-                <Text style={{ color: colors.textMuted, fontWeight: "600" }}>{t("common.cancel")}</Text>
+                <Text style={{ color: colors.textMuted, fontFamily: "DMSans_600SemiBold" }}>{t("common.cancel")}</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 onPress={() => applyImport(importCurrency)}
                 disabled={convertingCurrency}
                 style={{ flex: 2, paddingVertical: 12, borderRadius: 14, backgroundColor: "#00d47e", alignItems: "center", opacity: convertingCurrency ? 0.6 : 1 }}
               >
-                <Text style={{ color: colors.text, fontWeight: "700" }}>
+                <Text style={{ color: colors.text, fontFamily: "DMSans_700Bold" }}>
                   {convertingCurrency ? t("portfolio.importCurrencyModal.converting") : t("portfolio.importCurrencyModal.importIn", { currency: importCurrency })}
                 </Text>
               </TouchableOpacity>
@@ -4448,24 +4445,24 @@ const portfolioStyles = StyleSheet.create({
       backgroundColor: "#00d47e",
       shadowColor: "#00d47e", shadowOffset: { width: 0, height: 3 }, shadowOpacity: 0.35, shadowRadius: 8, elevation: 4,
     },
-    subTabText: { fontSize: 13.5, fontWeight: "800", letterSpacing: -0.1 },
+    subTabText: { fontSize: 13.5, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.1 },
     premiumToolCard: { borderRadius: 18, borderWidth: 1, padding: 16 },
     premiumToolHeader: { flexDirection: "row", alignItems: "center", gap: 12, marginBottom: 10 },
     premiumToolIcon: { width: 44, height: 44, borderRadius: 13, alignItems: "center", justifyContent: "center" },
-    premiumToolTitle: { fontSize: 15, fontWeight: "800", letterSpacing: -0.3 },
+    premiumToolTitle: { fontSize: 15, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.3 },
     premiumToolSub: { fontSize: 11, marginTop: 1 },
     premiumToolDesc: { fontSize: 12, lineHeight: 18 },
     premiumBenefit: { fontSize: 12, lineHeight: 18 },
     lockBadge: { width: 28, height: 28, borderRadius: 9, alignItems: "center", justifyContent: "center" },
     unlockBtn: { borderRadius: 13, paddingVertical: 12, alignItems: "center", marginTop: 14 },
-    unlockBtnText: { color: "white", fontWeight: "800", fontSize: 14 },
+    unlockBtnText: { color: "white", fontFamily: "DMSans_800ExtraBold", fontSize: 14 },
     content: { padding: 16, paddingBottom: 48 },
     sectionHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 12 },
-    sectionTitle: { fontSize: 17, fontWeight: "800", marginBottom: 12, letterSpacing: -0.3 },
+    sectionTitle: { fontSize: 17, fontFamily: "DMSans_800ExtraBold", marginBottom: 12, letterSpacing: -0.3 },
     headerButtons: { flexDirection: "row", gap: 8 },
     btnSmall: { borderRadius: 10, paddingHorizontal: 13, paddingVertical: 7 },
 
-    btnSmallText: { color: "white", fontSize: 12, fontWeight: "700", letterSpacing: 0.1 },
+    btnSmallText: { color: "white", fontSize: 12, fontFamily: "DMSans_700Bold", letterSpacing: 0.1 },
     // Screenshot primary button
     screenshotBtn: {
       backgroundColor: "#00d47e", borderRadius: 18, padding: 18,
@@ -4473,23 +4470,23 @@ const portfolioStyles = StyleSheet.create({
       shadowColor: "#00d47e", shadowOpacity: 0.35, shadowRadius: 12, shadowOffset: { width: 0, height: 4 },
     },
     screenshotBtnInner: { flexDirection: "row", alignItems: "center", gap: 16 },
-    screenshotBtnText: { color: "white", fontSize: 16, fontWeight: "800", letterSpacing: -0.2 },
+    screenshotBtnText: { color: "white", fontSize: 16, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.2 },
     screenshotBtnSub: { color: "rgba(255,255,255,0.72)", fontSize: 12, marginTop: 3, letterSpacing: 0.1 },
     // Screenshot preview card
     previewCard: { borderRadius: 18, borderWidth: 1.5, padding: 16, marginBottom: 14 },
     previewHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 14 },
-    previewTitle: { fontSize: 15, fontWeight: "800", letterSpacing: -0.2 },
+    previewTitle: { fontSize: 15, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.2 },
     previewSub: { fontSize: 12, marginTop: 3, lineHeight: 17 },
     previewThumbs: { flexDirection: "row", alignItems: "center", marginLeft: 8 },
     previewThumb: { width: 44, height: 78, borderRadius: 8, resizeMode: "cover", borderWidth: 2, borderColor: "transparent" },
     previewThumbMore: { width: 44, height: 78, borderRadius: 8, borderWidth: 1, alignItems: "center", justifyContent: "center", marginLeft: -12 },
-    previewThumbMoreText: { fontSize: 12, fontWeight: "700" },
+    previewThumbMoreText: { fontSize: 12, fontFamily: "DMSans_700Bold" },
     previewRow: {
       flexDirection: "row", alignItems: "center", paddingVertical: 11,
       borderBottomWidth: StyleSheet.hairlineWidth, gap: 10,
     },
     previewRowLeft: { flex: 1 },
-    previewTicker: { fontSize: 14, fontWeight: "800" },
+    previewTicker: { fontSize: 14, fontFamily: "DMSans_800ExtraBold" },
     previewName: { fontSize: 11, marginTop: 2 },
     previewRowMid: { alignItems: "flex-end", marginRight: 4 },
     previewDetail: { fontSize: 12, lineHeight: 18 },
@@ -4498,24 +4495,24 @@ const portfolioStyles = StyleSheet.create({
       flex: 1, borderWidth: 1, borderRadius: 12,
       paddingVertical: 13, alignItems: "center",
     },
-    previewCancelText: { fontWeight: "600", fontSize: 14 },
+    previewCancelText: { fontFamily: "DMSans_600SemiBold", fontSize: 14 },
     previewConfirm: {
       flex: 2, backgroundColor: "#00d47e", borderRadius: 12,
       paddingVertical: 13, alignItems: "center",
     },
-    previewConfirmText: { color: "white", fontWeight: "700", fontSize: 14 },
+    previewConfirmText: { color: "white", fontFamily: "DMSans_700Bold", fontSize: 14 },
     // Manual form
     formCard: { borderRadius: 16, borderWidth: 1, padding: 16, marginBottom: 14 },
-    formTitle: { fontSize: 14, fontWeight: "700", marginBottom: 12, letterSpacing: -0.1 },
+    formTitle: { fontSize: 14, fontFamily: "DMSans_700Bold", marginBottom: 12, letterSpacing: -0.1 },
     formRow: { flexDirection: "row", marginBottom: 8 },
     formInput: { borderWidth: 1, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 12, fontSize: 14, marginBottom: 10, width: "100%" },
     cancelBtn: { flex: 1, borderRadius: 12, paddingVertical: 13, alignItems: "center", borderWidth: 1 },
-    cancelBtnText: { fontWeight: "600", fontSize: 14 },
+    cancelBtnText: { fontFamily: "DMSans_600SemiBold", fontSize: 14 },
     addBtn: { flex: 1, backgroundColor: "#00d47e", borderRadius: 12, paddingVertical: 13, alignItems: "center", marginLeft: 8 },
-    addBtnText: { color: "white", fontWeight: "700", fontSize: 14 },
+    addBtnText: { color: "white", fontFamily: "DMSans_700Bold", fontSize: 14 },
     // Empty
     emptyCard: { borderRadius: 18, borderWidth: 1, padding: 32, alignItems: "center", marginBottom: 16 },
-    emptyTitle: { fontSize: 16, fontWeight: "700", marginBottom: 8, letterSpacing: -0.2 },
+    emptyTitle: { fontSize: 16, fontFamily: "DMSans_700Bold", marginBottom: 8, letterSpacing: -0.2 },
     emptyDesc: { fontSize: 13, textAlign: "center", lineHeight: 19 },
     // Totals
     totalsCard: {
@@ -4524,22 +4521,22 @@ const portfolioStyles = StyleSheet.create({
       shadowColor: "#000", shadowOffset: { width: 0, height: 4 },
       shadowOpacity: 0.1, shadowRadius: 10, elevation: 4,
     },
-    totalsLabel: { fontSize: 10, fontWeight: "600", letterSpacing: 0.6, textTransform: "uppercase", marginBottom: 6 },
-    totalsValue: { fontSize: 28, fontWeight: "700", marginBottom: 6, letterSpacing: -0.8 },
+    totalsLabel: { fontSize: 10, fontFamily: "DMSans_600SemiBold", letterSpacing: 0.6, textTransform: "uppercase", marginBottom: 6 },
+    totalsValue: { fontSize: 28, fontFamily: "DMSans_700Bold", marginBottom: 6, letterSpacing: -0.8 },
     totalsRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
     totalsInvested: { fontSize: 12, letterSpacing: 0.1 },
-    totalsDiff: { fontSize: 15, fontWeight: "900" },
+    totalsDiff: { fontSize: 15, fontFamily: "DMSans_800ExtraBold" },
     // Position card
     posCardWrapper: { borderRadius: 18, borderWidth: 1, marginBottom: 8, overflow: "hidden" },
     posCardAccent: { height: 3 },
     posCard: { padding: 14 },
     posHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 10 },
-    posTicker: { fontSize: 16, fontWeight: "800", letterSpacing: -0.3 },
+    posTicker: { fontSize: 16, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.3 },
     posName: { fontSize: 11, marginTop: 2, letterSpacing: 0.1 },
     posBody: { flexDirection: "row", justifyContent: "space-between" },
     posDetail: { fontSize: 12, lineHeight: 19 },
-    posCurrentVal: { fontSize: 15, fontWeight: "700" },
-    posPct: { fontSize: 12, fontWeight: "700", marginTop: 2 },
+    posCurrentVal: { fontSize: 15, fontFamily: "DMSans_700Bold" },
+    posPct: { fontSize: 12, fontFamily: "DMSans_700Bold", marginTop: 2 },
     posPrice: { fontSize: 11, marginTop: 8, letterSpacing: 0.1 },
     // Divider
     divider: { borderTopWidth: StyleSheet.hairlineWidth, marginVertical: 24 },
@@ -4547,7 +4544,7 @@ const portfolioStyles = StyleSheet.create({
     scenarioRow: { flexDirection: "row", gap: 8, marginBottom: 14 },
     scenarioCard: { flex: 1, borderWidth: 1, borderRadius: 14, padding: 12, alignItems: "center", gap: 4 },
     scenarioActive: { borderColor: "#00d47e", backgroundColor: "#00d47e" + "12" },
-    scenarioLabel: { fontSize: 12, fontWeight: "700", letterSpacing: 0.1 },
+    scenarioLabel: { fontSize: 12, fontFamily: "DMSans_700Bold", letterSpacing: 0.1 },
     simInput: { borderWidth: 1, borderRadius: 14, paddingHorizontal: 16, paddingVertical: 13, fontSize: 14, marginBottom: 14 },
     simBtn: {
       backgroundColor: "#00d47e", borderRadius: 16, paddingVertical: 16,
@@ -4555,7 +4552,7 @@ const portfolioStyles = StyleSheet.create({
       shadowColor: "#00d47e", shadowOpacity: 0.3, shadowRadius: 10, shadowOffset: { width: 0, height: 4 },
     },
     btnDisabled: { opacity: 0.45 },
-    simBtnText: { color: "white", fontWeight: "700", fontSize: 15, letterSpacing: 0.1 },
+    simBtnText: { color: "white", fontFamily: "DMSans_700Bold", fontSize: 15, letterSpacing: 0.1 },
     simHeader: { flexDirection: "row", alignItems: "flex-start", gap: 10, marginBottom: 14 },
     simSubtitle: { fontSize: 12, lineHeight: 18 },
     resultCard: { borderRadius: 16, borderWidth: 1, padding: 18, marginBottom: 4 },
@@ -4566,43 +4563,43 @@ const portfolioStyles = StyleSheet.create({
     calcCard:          { borderRadius: 20, borderWidth: 1, padding: 18, marginBottom: 14 },
     calcRow:           { flexDirection: "row", gap: 10, marginBottom: 14 },
     calcField:         { flex: 1 },
-    calcLabel:         { fontSize: 10, fontWeight: "700", marginBottom: 6, textTransform: "uppercase", letterSpacing: 0.5 },
+    calcLabel:         { fontSize: 10, fontFamily: "DMSans_700Bold", marginBottom: 6, textTransform: "uppercase", letterSpacing: 0.5 },
     calcInput:         { borderWidth: 1, borderRadius: 12, paddingHorizontal: 13, paddingVertical: 12, fontSize: 15 },
     calcInputWrap:     { flexDirection: "row", alignItems: "center", borderWidth: 1, borderRadius: 12, paddingHorizontal: 13, paddingVertical: 12 },
-    calcInputPrefix:   { fontSize: 15, fontWeight: "800", marginRight: 4 },
+    calcInputPrefix:   { fontSize: 15, fontFamily: "DMSans_800ExtraBold", marginRight: 4 },
     calcInputInner:    { flex: 1, fontSize: 15, padding: 0 },
     calcBtn:           { backgroundColor: "#6366f1", borderRadius: 14, paddingVertical: 16, alignItems: "center", marginTop: 4,
                          shadowColor: "#6366f1", shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.35, shadowRadius: 10, elevation: 6 },
-    calcBtnText:       { color: "white", fontWeight: "800", fontSize: 16, letterSpacing: 0.2 },
+    calcBtnText:       { color: "white", fontFamily: "DMSans_800ExtraBold", fontSize: 16, letterSpacing: 0.2 },
     // Result card
     calcResultCard:    { borderRadius: 20, borderWidth: 1, overflow: "hidden", marginBottom: 4 },
     calcHero:          { padding: 20, alignItems: "center", gap: 6 },
-    calcHeroLabel:     { fontSize: 11, fontWeight: "700", textTransform: "uppercase", letterSpacing: 0.8 },
-    calcHeroValue:     { fontSize: 40, fontWeight: "900", letterSpacing: -1.5 },
+    calcHeroLabel:     { fontSize: 11, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 0.8 },
+    calcHeroValue:     { fontSize: 40, fontFamily: "DMSans_800ExtraBold", letterSpacing: -1.5 },
     calcHeroRow:       { flexDirection: "row", gap: 8, marginTop: 4 },
     calcHeroBadge:     { borderRadius: 20, paddingHorizontal: 12, paddingVertical: 5 },
-    calcHeroBadgeText: { fontSize: 12, fontWeight: "800" },
+    calcHeroBadgeText: { fontSize: 12, fontFamily: "DMSans_800ExtraBold" },
     // Stats
     calcStatsRow:      { flexDirection: "row", borderTopWidth: StyleSheet.hairlineWidth, borderBottomWidth: StyleSheet.hairlineWidth },
     calcStatItem:      { flex: 1, alignItems: "center", paddingVertical: 14 },
-    calcStatLabel:     { fontSize: 9, fontWeight: "700", textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 5 },
-    calcStatVal:       { fontSize: 13, fontWeight: "800" },
+    calcStatLabel:     { fontSize: 9, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 5 },
+    calcStatVal:       { fontSize: 13, fontFamily: "DMSans_800ExtraBold" },
     // Chart
     chartSection:      { padding: 16, paddingBottom: 12 },
-    chartTitle:        { fontSize: 10, fontWeight: "700", textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 14 },
+    chartTitle:        { fontSize: 10, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 14 },
     chartBars:         { flexDirection: "row", alignItems: "flex-end", gap: 6 },
     barCol:            { flex: 1, alignItems: "center" },
-    barTopLabel:       { fontSize: 9, fontWeight: "700", marginBottom: 4, textAlign: "center" },
+    barTopLabel:       { fontSize: 9, fontFamily: "DMSans_700Bold", marginBottom: 4, textAlign: "center" },
     barContainer:      { justifyContent: "flex-end", width: "100%" },
     barStack:          { width: "100%", borderRadius: 6, overflow: "hidden" },
     barSegReturns:     { width: "100%", backgroundColor: "#22c55e" },
     barSegInvested:    { width: "100%", backgroundColor: "#6366f1" },
-    barYearLabel:      { fontSize: 10, fontWeight: "700", marginTop: 6 },
+    barYearLabel:      { fontSize: 10, fontFamily: "DMSans_700Bold", marginTop: 6 },
     // Legend
     chartLegend:       { flexDirection: "row", gap: 12, marginTop: 12, flexWrap: "wrap" },
     legendItem:        { flexDirection: "row", alignItems: "center", gap: 5 },
     legendDot:         { width: 8, height: 8, borderRadius: 4 },
-    legendText:        { fontSize: 10, fontWeight: "600" },
+    legendText:        { fontSize: 10, fontFamily: "DMSans_600SemiBold" },
     // Disclaimer
     calcDisclaimer:    { flexDirection: "row", alignItems: "flex-start", gap: 6, margin: 14, marginTop: 0, borderWidth: 1, borderRadius: 10, padding: 10 },
     calcDisclaimerText:{ fontSize: 10, flex: 1, lineHeight: 15 },
@@ -4612,68 +4609,68 @@ const portfolioStyles = StyleSheet.create({
       borderWidth: 1, borderRadius: 12, paddingHorizontal: 13, paddingVertical: 9,
     },
     stressChipIcon: { fontSize: 17 },
-    stressChipName: { fontSize: 12, fontWeight: "700", letterSpacing: -0.1 },
+    stressChipName: { fontSize: 12, fontFamily: "DMSans_700Bold", letterSpacing: -0.1 },
     stressChipYear: { fontSize: 10, marginTop: 2 },
     stressResultCard: { borderRadius: 18, borderWidth: 1, padding: 16, marginBottom: 4 },
-    stressResultTitle: { fontSize: 14, fontWeight: "700", marginBottom: 12, letterSpacing: -0.2 },
+    stressResultTitle: { fontSize: 14, fontFamily: "DMSans_700Bold", marginBottom: 12, letterSpacing: -0.2 },
     stressSummary: { borderRadius: 12, padding: 14, marginBottom: 12 },
     stressSummaryLabel: { fontSize: 11, marginBottom: 4, letterSpacing: 0.1 },
-    stressSummaryVal: { fontSize: 22, fontWeight: "900", letterSpacing: -0.5 },
+    stressSummaryVal: { fontSize: 22, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.5 },
     stressRow: {
       flexDirection: "row", alignItems: "center",
       paddingVertical: 11, borderTopWidth: StyleSheet.hairlineWidth,
     },
-    stressRowTicker: { fontSize: 14, fontWeight: "800", letterSpacing: -0.2 },
+    stressRowTicker: { fontSize: 14, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.2 },
     stressRowSector: { fontSize: 11, marginTop: 2 },
-    stressRowPct: { fontSize: 15, fontWeight: "800" },
-    stressRowDiff: { fontSize: 11, fontWeight: "600", marginTop: 2 },
+    stressRowPct: { fontSize: 15, fontFamily: "DMSans_800ExtraBold" },
+    stressRowDiff: { fontSize: 11, fontFamily: "DMSans_600SemiBold", marginTop: 2 },
     // Paper Trading
     paperBalance: {
       flexDirection: "row", alignItems: "center",
       borderRadius: 18, borderWidth: 1, padding: 16, marginBottom: 12,
     },
-    paperBalanceLabel: { fontSize: 10, fontWeight: "700", textTransform: "uppercase", letterSpacing: 0.4, marginBottom: 3 },
-    paperBalanceVal: { fontSize: 24, fontWeight: "900", letterSpacing: -0.5 },
-    paperBalanceReturn: { fontSize: 12, fontWeight: "700", marginTop: 3 },
-    paperCash: { fontSize: 20, fontWeight: "800" },
+    paperBalanceLabel: { fontSize: 10, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 0.4, marginBottom: 3 },
+    paperBalanceVal: { fontSize: 24, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.5 },
+    paperBalanceReturn: { fontSize: 12, fontFamily: "DMSans_700Bold", marginTop: 3 },
+    paperCash: { fontSize: 20, fontFamily: "DMSans_800ExtraBold" },
     paperForm: { borderRadius: 16, borderWidth: 1, padding: 16, marginBottom: 12 },
-    paperFormTitle: { fontSize: 14, fontWeight: "700", marginBottom: 12 },
+    paperFormTitle: { fontSize: 14, fontFamily: "DMSans_700Bold", marginBottom: 12 },
     paperInput: { borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, fontSize: 14 },
     paperBuyBtn: { backgroundColor: "#8b5cf6", borderRadius: 12, paddingHorizontal: 16, paddingVertical: 10 },
-    paperBuyBtnText: { color: "white", fontWeight: "700", fontSize: 13 },
+    paperBuyBtnText: { color: "white", fontFamily: "DMSans_700Bold", fontSize: 13 },
     paperPositionsList: { borderRadius: 16, borderWidth: 1, padding: 14, marginBottom: 4 },
     paperPosRow: {
       flexDirection: "row", alignItems: "center",
       paddingVertical: 11, borderBottomWidth: StyleSheet.hairlineWidth,
     },
-    paperPosTicker: { fontSize: 14, fontWeight: "800", letterSpacing: -0.2 },
+    paperPosTicker: { fontSize: 14, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.2 },
     paperPosDetail: { fontSize: 11, marginTop: 2 },
-    paperPosVal: { fontSize: 14, fontWeight: "700" },
-    paperPosPct: { fontSize: 11, fontWeight: "700" },
+    paperPosVal: { fontSize: 14, fontFamily: "DMSans_700Bold" },
+    paperPosPct: { fontSize: 11, fontFamily: "DMSans_700Bold" },
     paperSellBtn: {
       borderWidth: 1, borderColor: "#ef4444", borderRadius: 9,
       paddingHorizontal: 10, paddingVertical: 5,
     },
-    paperSellBtnText: { color: "#ef4444", fontSize: 11, fontWeight: "700" },
+    paperSellBtnText: { color: "#ef4444", fontSize: 11, fontFamily: "DMSans_700Bold" },
     paperHistoryBtn: {
       flexDirection: "row", alignItems: "center", gap: 5,
       borderWidth: 1, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 10,
     },
-    paperHistoryBtnText: { fontSize: 12, fontWeight: "600" },
+    paperHistoryBtnText: { fontSize: 12, fontFamily: "DMSans_600SemiBold" },
     paperResetBtn: {
       flexDirection: "row", alignItems: "center", gap: 5,
       borderWidth: 1, borderColor: "#ef4444" + "60", borderRadius: 12,
       paddingHorizontal: 14, paddingVertical: 10,
     },
-    paperResetBtnText: { color: "#ef4444", fontSize: 12, fontWeight: "600" },
+    paperResetBtnText: { color: "#ef4444", fontSize: 12, fontFamily: "DMSans_600SemiBold" },
     paperHistoryCard: { borderRadius: 14, borderWidth: 1, padding: 12, marginTop: 10 },
     paperTradeRow: {
       flexDirection: "row", alignItems: "center", gap: 8,
       paddingVertical: 9, borderBottomWidth: StyleSheet.hairlineWidth,
     },
     paperTradeBadge: { width: 22, height: 22, borderRadius: 6, alignItems: "center", justifyContent: "center" },
-    paperTradeBadgeText: { fontSize: 10, fontWeight: "800" },
-    paperTradeTicker: { fontSize: 13, fontWeight: "800", width: 46, letterSpacing: -0.2 },
+    paperTradeBadgeText: { fontSize: 10, fontFamily: "DMSans_800ExtraBold" },
+    paperTradeTicker: { fontSize: 13, fontFamily: "DMSans_800ExtraBold", width: 46, letterSpacing: -0.2 },
     paperTradeDetail: { fontSize: 12 },
-    paperTradeTotal: { fontSize: 12, fontWeight: "700" },
+    paperTradeTotal: { fontSize: 12, fontFamily: "DMSans_700Bold" },
 });

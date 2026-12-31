@@ -64,7 +64,7 @@ function BrokerLogo({ domain, fallback, color }: { domain: string; fallback: str
   if (error) {
     return (
       <View style={{ width: 38, height: 38, borderRadius: 10, backgroundColor: color, alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-        <Text style={{ color: "white", fontWeight: "800", fontSize: 11 }}>{fallback}</Text>
+        <Text style={{ color: "white", fontFamily: "DMSans_800ExtraBold", fontSize: 11 }}>{fallback}</Text>
       </View>
     );
   }
@@ -253,28 +253,28 @@ const m = StyleSheet.create({
   },
   headerLeft: { flexDirection: "row", alignItems: "center", gap: 8 },
   headerEmoji: { fontSize: 20 },
-  headerTitle: { fontSize: 17, fontWeight: "800", letterSpacing: -0.3 },
+  headerTitle: { fontSize: 17, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.3 },
   body: { padding: 20, paddingBottom: 48 },
   section: { marginBottom: 20 },
-  sectionLabel: { fontSize: 10, fontWeight: "700", letterSpacing: 0.8, marginBottom: 8, marginTop: 4 },
+  sectionLabel: { fontSize: 10, fontFamily: "DMSans_700Bold", letterSpacing: 0.8, marginBottom: 8, marginTop: 4 },
   connRow: {
     flexDirection: "row", alignItems: "center",
     padding: 14, borderRadius: 14, borderWidth: StyleSheet.hairlineWidth, marginBottom: 8,
   },
-  connName: { fontSize: 13, fontWeight: "700" },
+  connName: { fontSize: 13, fontFamily: "DMSans_700Bold" },
   connDate: { fontSize: 11, marginTop: 2 },
   syncAllBtn: {
     flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6,
     paddingVertical: 11, borderRadius: 12, borderWidth: 1, marginTop: 4,
   },
-  syncAllText: { fontSize: 13, fontWeight: "700" },
+  syncAllText: { fontSize: 13, fontFamily: "DMSans_700Bold" },
   brokerRow: {
     flexDirection: "row", alignItems: "center",
     padding: 14, borderRadius: 16, borderWidth: StyleSheet.hairlineWidth, marginBottom: 10,
   },
   comingSoonBadge: { borderRadius: 20, borderWidth: 1, borderColor: "rgba(0,168,94,0.3)", backgroundColor: "rgba(0,168,94,0.08)", paddingHorizontal: 9, paddingVertical: 3 },
-  brokerName: { fontSize: 14, fontWeight: "700" },
+  brokerName: { fontSize: 14, fontFamily: "DMSans_700Bold" },
   brokerDesc: { fontSize: 12, marginTop: 1 },
-  comingSoon: { fontSize: 11, fontWeight: "600" },
+  comingSoon: { fontSize: 11, fontFamily: "DMSans_600SemiBold" },
   disclaimer: { fontSize: 10, textAlign: "center", lineHeight: 16, marginTop: 8 },
 });

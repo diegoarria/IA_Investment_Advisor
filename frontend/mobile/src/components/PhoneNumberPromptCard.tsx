@@ -112,7 +112,7 @@ export default function PhoneNumberPromptCard() {
                     ]}
                   >
                     <Text style={{ fontSize: 14 }}>{d.emoji}</Text>
-                    <Text style={{ fontSize: 12, fontWeight: "600", color: active ? colors.accentLight : colors.textSub }}>{d.code}</Text>
+                    <Text style={{ fontSize: 12, fontFamily: "DMSans_600SemiBold", color: active ? colors.accentLight : colors.textSub }}>{d.code}</Text>
                   </TouchableOpacity>
                 );
               })}
@@ -150,14 +150,14 @@ const s = StyleSheet.create({
   scroll: { paddingHorizontal: 22, paddingTop: 24, paddingBottom: 32 },
   header: { alignItems: "center", gap: 6, marginBottom: 20 },
   iconBox: { width: 56, height: 56, borderRadius: 18, alignItems: "center", justifyContent: "center", shadowOpacity: 0.35, shadowRadius: 16, shadowOffset: { width: 0, height: 0 }, marginBottom: 4 },
-  title: { fontWeight: "900", fontSize: 19, textAlign: "center", letterSpacing: -0.3 },
+  title: { fontFamily: "DMSans_800ExtraBold", fontSize: 19, textAlign: "center", letterSpacing: -0.3 },
   subtitle: { fontSize: 13.5, textAlign: "center", lineHeight: 19, maxWidth: 300 },
-  label: { fontSize: 11, fontWeight: "700", textTransform: "uppercase", letterSpacing: 0.4, marginBottom: 8 },
+  label: { fontSize: 11, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 0.4, marginBottom: 8 },
   dialRow: { flexDirection: "row", flexWrap: "wrap", gap: 6, marginBottom: 8 },
   dialChip: { flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 10, paddingVertical: 8, borderRadius: 10, borderWidth: 1 },
   input: { borderWidth: 1, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 12, fontSize: 15 },
   cta: { width: "100%", paddingVertical: 15, borderRadius: 16, alignItems: "center", marginTop: 20, shadowOpacity: 0.35, shadowRadius: 16, shadowOffset: { width: 0, height: 4 } },
-  ctaText: { fontWeight: "900", fontSize: 15 },
+  ctaText: { fontFamily: "DMSans_800ExtraBold", fontSize: 15 },
   skipBtn: { paddingVertical: 10, alignItems: "center" },
-  skipText: { fontSize: 12.5, fontWeight: "600" },
+  skipText: { fontSize: 12.5, fontFamily: "DMSans_600SemiBold" },
 });

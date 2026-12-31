@@ -63,7 +63,7 @@ function SellModal({
           <View style={SM.handle} />
           <Text style={SM.title}>{t("paper.sellModal.title", { ticker })}</Text>
           <Text style={SM.sub}>
-            {t("paper.sellModal.currentPrice")} <Text style={{ color: "#fff", fontWeight: "700" }}>${price.toLocaleString("en-US", { minimumFractionDigits: 2 })}</Text>
+            {t("paper.sellModal.currentPrice")} <Text style={{ color: "#fff", fontFamily: "DMSans_700Bold" }}>${price.toLocaleString("en-US", { minimumFractionDigits: 2 })}</Text>
             {"  ·  "}{t("paper.sellModal.youHave", { count: maxShares })}
           </Text>
           <View style={SM.inputWrap}>
@@ -77,7 +77,7 @@ function SellModal({
           {parsed > 0 && (
             <Text style={SM.proceeds}>
               {t("paper.sellModal.proceeds")}{" "}
-              <Text style={{ color: "#00d47e", fontWeight: "800" }}>{fmtMoney(parsed * price)}</Text>
+              <Text style={{ color: "#00d47e", fontFamily: "DMSans_800ExtraBold" }}>{fmtMoney(parsed * price)}</Text>
             </Text>
           )}
           <View style={SM.actions}>
@@ -102,22 +102,22 @@ const SM = StyleSheet.create({
     padding: 24, paddingTop: 12,
   },
   handle: { width: 36, height: 4, borderRadius: 2, backgroundColor: "#3b3f4a", alignSelf: "center", marginBottom: 20 },
-  title: { fontSize: 20, fontWeight: "800", color: "#fff", marginBottom: 6 },
+  title: { fontSize: 20, fontFamily: "DMSans_800ExtraBold", color: "#fff", marginBottom: 6 },
   sub: { fontSize: 13, color: "#5b6270", marginBottom: 18 },
   inputWrap: {
     flexDirection: "row", alignItems: "center", borderWidth: 1,
     borderColor: "#181b24", backgroundColor: "#0a0d12",
     borderRadius: 14, paddingHorizontal: 14, marginBottom: 10,
   },
-  input: { flex: 1, fontSize: 18, fontWeight: "700", paddingVertical: 14, color: "#fff" },
+  input: { flex: 1, fontSize: 18, fontFamily: "DMSans_700Bold", paddingVertical: 14, color: "#fff" },
   maxBtn: { backgroundColor: "rgba(0,212,126,0.15)", borderRadius: 8, paddingHorizontal: 10, paddingVertical: 5 },
-  maxBtnText: { color: "#00d47e", fontSize: 11, fontWeight: "800" },
+  maxBtnText: { color: "#00d47e", fontSize: 11, fontFamily: "DMSans_800ExtraBold" },
   proceeds: { fontSize: 14, color: "#8b93a3", marginBottom: 18 },
   actions: { flexDirection: "row", gap: 10 },
   cancelBtn: { flex: 1, borderWidth: 1, borderColor: "#181b24", borderRadius: 14, paddingVertical: 14, alignItems: "center" },
-  cancelText: { fontWeight: "600", fontSize: 14, color: "#5b6270" },
+  cancelText: { fontFamily: "DMSans_600SemiBold", fontSize: 14, color: "#5b6270" },
   sellBtn: { flex: 2, backgroundColor: "#ff5c5c", borderRadius: 14, paddingVertical: 14, alignItems: "center" },
-  sellBtnText: { color: "white", fontWeight: "700", fontSize: 14 },
+  sellBtnText: { color: "white", fontFamily: "DMSans_700Bold", fontSize: 14 },
 });
 
 // ─── Main Screen ──────────────────────────────────────────────────────────────
@@ -380,7 +380,7 @@ export default function PaperScreen() {
                 <View style={{ flex: 1 }}>
                   {buyQty && parseFloat(buyQty) > 0 && (
                     <Text style={s.totalCost}>
-                      {t("paper.total")} <Text style={{ color: "#fff", fontWeight: "700" }}>{fmtMoney(tickerInfo.price * parseFloat(buyQty))}</Text>
+                      {t("paper.total")} <Text style={{ color: "#fff", fontFamily: "DMSans_700Bold" }}>{fmtMoney(tickerInfo.price * parseFloat(buyQty))}</Text>
                     </Text>
                   )}
                   <TouchableOpacity style={[s.buyBtn, (!buyQty || parseFloat(buyQty) <= 0 || buyLoading) && s.buyBtnDisabled]}
@@ -644,37 +644,37 @@ const darkStyles = StyleSheet.create({
   },
   balanceCardInner: { padding: 18 },
   balanceRow: { flexDirection: "row", alignItems: "flex-start", marginBottom: 16 },
-  balanceLabel: { fontSize: 12, fontWeight: "700", letterSpacing: 0.3, marginBottom: 8, color: "#5b6270" },
+  balanceLabel: { fontSize: 12, fontFamily: "DMSans_700Bold", letterSpacing: 0.3, marginBottom: 8, color: "#5b6270" },
   balanceTotal: { fontSize: 34, fontFamily: "DMSans_800ExtraBold", marginBottom: 8, letterSpacing: -0.5, color: "#fff", fontVariant: ["tabular-nums"] },
   balanceReturnRow: { flexDirection: "row", alignItems: "center", gap: 4 },
-  returnBadgeText: { fontSize: 14, fontWeight: "800", fontVariant: ["tabular-nums"] },
+  returnBadgeText: { fontSize: 14, fontFamily: "DMSans_800ExtraBold", fontVariant: ["tabular-nums"] },
   actionBtns: { flexDirection: "column", gap: 7, alignItems: "flex-end" },
   topUpBtn: { flexDirection: "row", alignItems: "center", gap: 5, borderWidth: 1, borderColor: "#20242f", backgroundColor: "#161a22", borderRadius: 20, paddingHorizontal: 10, paddingVertical: 7 },
-  topUpBtnText: { fontSize: 11, fontWeight: "700", color: "#00d47e" },
+  topUpBtnText: { fontSize: 11, fontFamily: "DMSans_700Bold", color: "#00d47e" },
   resetBtn: { flexDirection: "row", alignItems: "center", gap: 5, borderWidth: 1, borderColor: "#181b24", borderRadius: 20, paddingHorizontal: 10, paddingVertical: 7 },
-  resetBtnText: { fontSize: 11, fontWeight: "600", color: "#ff5c5c" },
+  resetBtnText: { fontSize: 11, fontFamily: "DMSans_600SemiBold", color: "#ff5c5c" },
   balanceSplit: { flexDirection: "row", borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: "#181b24", paddingTop: 14, marginTop: 2 },
   balanceSplitItem: { flex: 1, alignItems: "center", gap: 4 },
-  balanceSplitLabel: { fontSize: 9, fontWeight: "600", textTransform: "uppercase", letterSpacing: 0.5, color: "#5b6270" },
-  balanceSplitVal: { fontSize: 15, fontWeight: "900" },
+  balanceSplitLabel: { fontSize: 9, fontFamily: "DMSans_600SemiBold", textTransform: "uppercase", letterSpacing: 0.5, color: "#5b6270" },
+  balanceSplitVal: { fontSize: 15, fontFamily: "DMSans_800ExtraBold" },
   balanceSplitDivider: { width: StyleSheet.hairlineWidth, marginVertical: 2, backgroundColor: "#181b24" },
 
   // Buy card
   buyCard: { borderRadius: 20, borderWidth: 1, borderColor: "#181b24", backgroundColor: "#0d0f14", padding: 16 },
   buyCardHeader: { flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 12 },
   buyCardIcon: { width: 28, height: 28, borderRadius: 8, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(0,212,126,0.12)" },
-  buyCardTitle: { fontSize: 14, fontWeight: "700", color: "#fff" },
+  buyCardTitle: { fontSize: 14, fontFamily: "DMSans_700Bold", color: "#fff" },
   searchBar: {
     flexDirection: "row", alignItems: "center", gap: 10, borderWidth: 1,
     borderColor: "#181b24", backgroundColor: "#0a0d12",
     borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, marginBottom: 10,
   },
-  searchInput: { flex: 1, fontSize: 15, fontWeight: "600", letterSpacing: 0.3, color: "#fff" },
+  searchInput: { flex: 1, fontSize: 15, fontFamily: "DMSans_600SemiBold", letterSpacing: 0.3, color: "#fff" },
   searchState: { flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 8, paddingHorizontal: 4 },
   searchStateText: { fontSize: 13, color: "#5b6270" },
   suggestionsBox: { borderRadius: 14, borderWidth: 1, borderColor: "rgba(0,212,126,0.25)", marginBottom: 8, overflow: "hidden", backgroundColor: "#0d0f14" },
   suggestionRow: { paddingHorizontal: 14, paddingVertical: 11 },
-  suggestionTicker: { fontSize: 13, fontWeight: "700", color: "#00d47e" },
+  suggestionTicker: { fontSize: 13, fontFamily: "DMSans_700Bold", color: "#00d47e" },
   suggestionName: { fontSize: 11, marginTop: 1, color: "#5b6270" },
   tickerResult: {
     flexDirection: "row", alignItems: "center", borderWidth: 1,
@@ -687,11 +687,11 @@ const darkStyles = StyleSheet.create({
   tickerResultRight: { alignItems: "flex-end", gap: 4 },
   tickerPrice: { fontSize: 20, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.3, color: "#fff", fontVariant: ["tabular-nums"] },
   tickerChangeBadge: { flexDirection: "row", alignItems: "center", gap: 3 },
-  tickerChangePct: { fontSize: 12.5, fontWeight: "700", fontVariant: ["tabular-nums"] },
+  tickerChangePct: { fontSize: 12.5, fontFamily: "DMSans_700Bold", fontVariant: ["tabular-nums"] },
   buyForm: { flexDirection: "row", gap: 10, alignItems: "flex-end" },
   qtyWrap: { borderWidth: 1, borderColor: "#181b24", backgroundColor: "#0a0d12", borderRadius: 14, padding: 12, width: 110 },
-  qtyLabel: { fontSize: 9, fontWeight: "700", textTransform: "uppercase", letterSpacing: 0.8, marginBottom: 4, color: "#5b6270" },
-  qtyInput: { fontSize: 22, fontWeight: "900", padding: 0, letterSpacing: -0.5, color: "#fff" },
+  qtyLabel: { fontSize: 9, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 0.8, marginBottom: 4, color: "#5b6270" },
+  qtyInput: { fontSize: 22, fontFamily: "DMSans_800ExtraBold", padding: 0, letterSpacing: -0.5, color: "#fff" },
   totalCost: { fontSize: 12, marginBottom: 7, color: "#8b93a3" },
   buyBtn: {
     backgroundColor: "#00d47e", borderRadius: 14, paddingVertical: 14,
@@ -699,10 +699,10 @@ const darkStyles = StyleSheet.create({
     shadowColor: "#00d47e", shadowOpacity: 0.28, shadowRadius: 14, shadowOffset: { width: 0, height: 4 }, elevation: 6,
   },
   buyBtnDisabled: { opacity: 0.35 },
-  buyBtnText: { color: "#000", fontWeight: "900", fontSize: 14, letterSpacing: 0.1 },
+  buyBtnText: { color: "#000", fontFamily: "DMSans_800ExtraBold", fontSize: 14, letterSpacing: 0.1 },
 
   sectionRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 8, marginTop: 4 },
-  sectionTitle: { fontSize: 11, fontWeight: "700", textTransform: "uppercase", letterSpacing: 1, color: "#5b6270" },
+  sectionTitle: { fontSize: 11, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 1, color: "#5b6270" },
 
   posCardWrapper: { borderRadius: 20, overflow: "hidden", borderWidth: 1, borderColor: "#181b24", backgroundColor: "#0d0f14" },
   posCard: { padding: 15 },
@@ -711,57 +711,57 @@ const darkStyles = StyleSheet.create({
   posName: { fontSize: 12, marginTop: 2, color: "#5b6270" },
   posValue: { fontSize: 17, fontFamily: "DMSans_700Bold", color: "#fff", fontVariant: ["tabular-nums"] },
   posChangeBadge: { flexDirection: "row", alignItems: "center", gap: 3, marginTop: 4 },
-  posChangePct: { fontSize: 12.5, fontWeight: "700", fontVariant: ["tabular-nums"] },
+  posChangePct: { fontSize: 12.5, fontFamily: "DMSans_700Bold", fontVariant: ["tabular-nums"] },
   posBottom: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: "#181b24", paddingTop: 12 },
   posDetail: { fontSize: 11, flex: 1, marginRight: 10, lineHeight: 17, color: "#5b6270" },
   sellBtn: { borderWidth: 1, borderColor: "rgba(255,92,92,0.25)", borderRadius: 20, paddingHorizontal: 14, paddingVertical: 8, backgroundColor: "rgba(255,92,92,0.08)" },
-  sellBtnText: { color: "#ff5c5c", fontSize: 12, fontWeight: "700" },
+  sellBtnText: { color: "#ff5c5c", fontSize: 12, fontFamily: "DMSans_700Bold" },
 
   emptyState: { alignItems: "center", paddingTop: 56, paddingHorizontal: 32 },
   emptyIcon: { width: 64, height: 64, borderRadius: 20, alignItems: "center", justifyContent: "center", marginBottom: 16, backgroundColor: "rgba(0,212,126,0.1)", borderWidth: 1, borderColor: "rgba(0,212,126,0.2)" },
-  emptyTitle: { fontSize: 18, fontWeight: "700", marginBottom: 8, letterSpacing: -0.3, color: "#8b93a3" },
+  emptyTitle: { fontSize: 18, fontFamily: "DMSans_700Bold", marginBottom: 8, letterSpacing: -0.3, color: "#8b93a3" },
   emptySub: { fontSize: 13, textAlign: "center", lineHeight: 21, color: "#5b6270" },
 
   historyCard: { borderRadius: 18, borderWidth: 1, borderColor: "#181b24", overflow: "hidden", backgroundColor: "#0d0f14" },
   tradeRow: { flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 14, paddingVertical: 13, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: "#181b24" },
   tradeBadge: { width: 34, height: 34, borderRadius: 10, alignItems: "center", justifyContent: "center", flexShrink: 0 },
-  tradeBadgeText: { fontSize: 13, fontWeight: "900" },
-  tradeTicker: { fontSize: 14, fontWeight: "700", letterSpacing: -0.1, color: "#fff" },
+  tradeBadgeText: { fontSize: 13, fontFamily: "DMSans_800ExtraBold" },
+  tradeTicker: { fontSize: 14, fontFamily: "DMSans_700Bold", letterSpacing: -0.1, color: "#fff" },
   tradeDetail: { fontSize: 11, marginTop: 2, letterSpacing: 0.1, color: "#3b3f4a" },
-  tradeTotal: { fontSize: 14, fontWeight: "800" },
+  tradeTotal: { fontSize: 14, fontFamily: "DMSans_800ExtraBold" },
   tradeDate: { fontSize: 10, marginTop: 3, color: "#3b3f4a" },
 
   analysisCard: { borderRadius: 20, borderWidth: 1, borderColor: "#181b24", overflow: "hidden", backgroundColor: "#0d0f14" },
   analysisHeader: { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 16, paddingVertical: 14, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: "#181b24" },
   analysisIcon: { width: 28, height: 28, borderRadius: 8, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(168,85,247,0.12)" },
-  analysisTitle: { fontSize: 14, fontWeight: "700", flex: 1, color: "#fff" },
+  analysisTitle: { fontSize: 14, fontFamily: "DMSans_700Bold", flex: 1, color: "#fff" },
   premiumBadge: { backgroundColor: "rgba(168,85,247,0.12)", borderRadius: 20, paddingHorizontal: 8, paddingVertical: 3 },
-  premiumBadgeText: { fontSize: 9, fontWeight: "800", color: "#a855f7" },
+  premiumBadgeText: { fontSize: 9, fontFamily: "DMSans_800ExtraBold", color: "#a855f7" },
   lockedBody: { alignItems: "center", paddingHorizontal: 24, paddingVertical: 28, gap: 10 },
   lockIcon: { width: 52, height: 52, borderRadius: 16, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: "rgba(168,85,247,0.2)", backgroundColor: "rgba(168,85,247,0.08)", marginBottom: 4 },
-  lockTitle: { fontSize: 14, fontWeight: "700", textAlign: "center", lineHeight: 20, color: "#fff" },
+  lockTitle: { fontSize: 14, fontFamily: "DMSans_700Bold", textAlign: "center", lineHeight: 20, color: "#fff" },
   lockSub: { fontSize: 12, textAlign: "center", lineHeight: 18, color: "#5b6270" },
   unlockBtn: { paddingHorizontal: 20, paddingVertical: 12, borderRadius: 14, marginTop: 4, backgroundColor: "#a855f7" },
-  unlockBtnText: { color: "white", fontWeight: "700", fontSize: 13 },
+  unlockBtnText: { color: "white", fontFamily: "DMSans_700Bold", fontSize: 13 },
   analysisBody: { padding: 16, gap: 14 },
   verdictRow: { flexDirection: "row", alignItems: "flex-start", gap: 12 },
-  verdictHeadline: { fontSize: 16, fontWeight: "900", lineHeight: 20, marginBottom: 5 },
+  verdictHeadline: { fontSize: 16, fontFamily: "DMSans_800ExtraBold", lineHeight: 20, marginBottom: 5 },
   verdictBadge: { alignSelf: "flex-start", borderRadius: 20, paddingHorizontal: 9, paddingVertical: 3 },
-  verdictBadgeText: { fontSize: 10, fontWeight: "700" },
+  verdictBadgeText: { fontSize: 10, fontFamily: "DMSans_700Bold" },
   analysisFeedback: { fontSize: 13, lineHeight: 20, color: "#8b93a3" },
   analysisSection: { gap: 6 },
-  analysisSectionLabel: { fontSize: 9, fontWeight: "800", letterSpacing: 0.8 },
+  analysisSectionLabel: { fontSize: 9, fontFamily: "DMSans_800ExtraBold", letterSpacing: 0.8 },
   analysisItem: { flexDirection: "row", gap: 8, alignItems: "flex-start" },
   analysisItemText: { fontSize: 12, lineHeight: 18, flex: 1, color: "#8b93a3" },
   disclaimer: { borderRadius: 12, borderWidth: 1, borderColor: "#181b24", backgroundColor: "#161a22", padding: 12 },
   disclaimerText: { fontSize: 11, lineHeight: 17, color: "#3b3f4a" },
   reanalyzeBtn: { borderWidth: 1, borderColor: "rgba(168,85,247,0.3)", backgroundColor: "rgba(168,85,247,0.06)", borderRadius: 14, paddingVertical: 12, alignItems: "center" },
-  reanalyzeBtnText: { fontSize: 12, fontWeight: "600", color: "#a855f7" },
+  reanalyzeBtnText: { fontSize: 12, fontFamily: "DMSans_600SemiBold", color: "#a855f7" },
   analysisCta: { fontSize: 12, lineHeight: 19, color: "#5b6270" },
   analyzeBtn: {
     flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8,
     paddingVertical: 14, borderRadius: 14, backgroundColor: "#a855f7",
     shadowColor: "#a855f7", shadowOpacity: 0.22, shadowRadius: 12, shadowOffset: { width: 0, height: 4 }, elevation: 6,
   },
-  analyzeBtnText: { color: "white", fontWeight: "700", fontSize: 14 },
+  analyzeBtnText: { color: "white", fontFamily: "DMSans_700Bold", fontSize: 14 },
 });

@@ -83,7 +83,7 @@ export default function OneTimeProductModal({ visible, onClose, product }: Props
                 </View>
                 {product.priceFree && (
                   <Text style={s.priceFree}>
-                    {t("products.oneTime.freeLabel")} <Text style={{ fontWeight: "800", color: "#fff" }}>{product.priceFree}</Text>
+                    {t("products.oneTime.freeLabel")} <Text style={{ fontFamily: "DMSans_800ExtraBold", color: "#fff" }}>{product.priceFree}</Text>
                   </Text>
                 )}
                 {product.note && (
@@ -153,16 +153,16 @@ const s = StyleSheet.create({
     backgroundColor: "#00D47E", marginTop: 14, marginBottom: 14,
     shadowColor: "#00D47E", shadowOpacity: 0.5, shadowRadius: 16, shadowOffset: { width: 0, height: 6 },
   },
-  title: { fontSize: 22, fontWeight: "800", letterSpacing: -0.5, textAlign: "center", color: "#fff" },
+  title: { fontSize: 22, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.5, textAlign: "center", color: "#fff" },
   priceRow: { flexDirection: "row", alignItems: "baseline", gap: 8, marginTop: 12 },
-  price: { fontSize: 38, fontWeight: "800", letterSpacing: -1.3, color: "#fff" },
+  price: { fontSize: 38, fontFamily: "DMSans_800ExtraBold", letterSpacing: -1.3, color: "#fff" },
   priceFree: { fontSize: 13, color: "rgba(255,255,255,0.65)", marginTop: 4 },
   noteBadge: {
     flexDirection: "row", alignItems: "center", gap: 5, marginTop: 12,
     borderRadius: 999, borderWidth: 1, paddingHorizontal: 11, paddingVertical: 5,
     backgroundColor: "rgba(0,212,126,0.14)", borderColor: "rgba(0,212,126,0.4)",
   },
-  noteBadgeText: { fontSize: 11.5, fontWeight: "800", color: "#00D47E" },
+  noteBadgeText: { fontSize: 11.5, fontFamily: "DMSans_800ExtraBold", color: "#00D47E" },
 
   featuresCard: { width: "100%", borderRadius: 20, borderWidth: 1, padding: 18, marginBottom: 14, gap: 13 },
   featRow: { flexDirection: "row", alignItems: "flex-start", gap: 11 },
@@ -174,7 +174,7 @@ const s = StyleSheet.create({
     borderRadius: 16, borderWidth: 1, padding: 14, marginBottom: 12,
   },
   ctaIcon: { width: 34, height: 34, borderRadius: 11, alignItems: "center", justifyContent: "center" },
-  ctaInfoText: { flex: 1, fontSize: 14, fontWeight: "700", lineHeight: 20 },
+  ctaInfoText: { flex: 1, fontSize: 14, fontFamily: "DMSans_700Bold", lineHeight: 20 },
 
   calendlyNote: { width: "100%", flexDirection: "row", alignItems: "flex-start", gap: 10, borderWidth: 1, borderRadius: 16, padding: 14 },
   calendlyNoteText: { flex: 1, fontSize: 13, lineHeight: 19 },

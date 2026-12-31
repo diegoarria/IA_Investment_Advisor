@@ -71,7 +71,7 @@ export default function EarningsTickerScreen() {
             <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
               <StockAvatar ticker={ticker} size={42} />
               <View style={{ flex: 1 }}>
-                <Text style={{ fontSize: 20, fontWeight: "900", color: colors.text }}>{ticker}</Text>
+                <Text style={{ fontSize: 20, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>{ticker}</Text>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 6, marginTop: 3 }}>
                   <ActivityIndicator size="small" color={EARNINGS_COLOR} />
                   <Text style={{ flex: 1, fontSize: 13, color: colors.textSub }}>{t("earnings.loading")}</Text>
@@ -102,7 +102,7 @@ function styles(c: Colors) {
     container: { flex: 1, backgroundColor: c.bg },
     header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 12, paddingVertical: 8 },
     backBtn: { width: 30, height: 30, alignItems: "center", justifyContent: "center" },
-    headerTitle: { fontSize: 15, fontWeight: "800", color: c.text },
+    headerTitle: { fontSize: 15, fontFamily: "DMSans_800ExtraBold", color: c.text },
     content: { padding: 16, paddingBottom: 48 },
     loadingHero: {
       borderRadius: 24, padding: 18, overflow: "hidden",
@@ -112,9 +112,9 @@ function styles(c: Colors) {
     stateCard: { borderRadius: 20, padding: 28, alignItems: "center", gap: 12, backgroundColor: c.card, borderWidth: 1, borderColor: c.border },
     stateText: { fontSize: 13, lineHeight: 19, color: c.textMuted, textAlign: "center" },
     lockIcon: { width: 56, height: 56, borderRadius: 18, alignItems: "center", justifyContent: "center", backgroundColor: EARNINGS_COLOR + "1A" },
-    lockTitle: { fontSize: 17, fontWeight: "900", color: c.text },
+    lockTitle: { fontSize: 17, fontFamily: "DMSans_800ExtraBold", color: c.text },
     ctaBtn: { paddingHorizontal: 24, paddingVertical: 12, borderRadius: 14, backgroundColor: "#00a85e" },
-    ctaText: { fontSize: 13, fontWeight: "800", color: "#fff" },
+    ctaText: { fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: "#fff" },
     retryBtn: { flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: EARNINGS_COLOR, borderRadius: 14, paddingHorizontal: 18, paddingVertical: 10 },
   });
 }

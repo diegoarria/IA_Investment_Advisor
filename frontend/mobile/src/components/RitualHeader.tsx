@@ -32,7 +32,7 @@ export default function RitualHeader({ title }: { title?: string }) {
       >
         <Ionicons name="chevron-back" size={20} color={colors.text} />
       </TouchableOpacity>
-      <Text numberOfLines={1} style={{ flex: 1, textAlign: "center", fontSize: 16, fontWeight: "800", color: colors.text, marginHorizontal: 8 }}>
+      <Text numberOfLines={1} style={{ flex: 1, textAlign: "center", fontSize: 16, fontFamily: "DMSans_800ExtraBold", color: colors.text, marginHorizontal: 8 }}>
         {title ?? ""}
       </Text>
       <View style={{ width: 38 }} />

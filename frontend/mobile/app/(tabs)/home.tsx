@@ -160,14 +160,14 @@ function IndexDetailModal({ idx, chartPrices, onClose, colors }: {
                 </Text>
                 {useFutures && sessionLabel && (
                   <Text style={{
-                    fontSize: 9, fontWeight: "700", color: "#f59e0b",
+                    fontSize: 9, fontFamily: "DMSans_700Bold", color: "#f59e0b",
                     backgroundColor: "rgba(245, 158, 11, 0.15)", borderRadius: 5,
                     paddingHorizontal: 5, paddingVertical: 1.5, marginLeft: 6, overflow: "hidden",
                   }}>{sessionLabel}</Text>
                 )}
               </View>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 10, marginTop: 4 }}>
-                <Text style={{ fontSize: 22, fontWeight: "800", color: colors.text }}>
+                <Text style={{ fontSize: 22, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>
                   {displayPrice != null
                     ? idx.symbol === "^VIX"
                       ? displayPrice.toFixed(2)
@@ -175,12 +175,12 @@ function IndexDetailModal({ idx, chartPrices, onClose, colors }: {
                     : "—"}
                 </Text>
                 <View style={[idxMStyles.changePill, { backgroundColor: col + "18" }]}>
-                  <Text style={{ fontSize: 13, fontWeight: "800", color: col }}>
+                  <Text style={{ fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: col }}>
                     {up ? "▲" : "▼"} {Math.abs(displayPct).toFixed(2)}%
                   </Text>
                 </View>
                 {isHistorical && (
-                  <Text style={{ fontSize: 10, color: colors.textDim, fontWeight: "600" }}>
+                  <Text style={{ fontSize: 10, color: colors.textDim, fontFamily: "DMSans_600SemiBold" }}>
                     {t(`home.idx.periods.${period}`)}
                   </Text>
                 )}
@@ -188,7 +188,7 @@ function IndexDetailModal({ idx, chartPrices, onClose, colors }: {
               {isHistorical && (
                 <Text style={{ fontSize: 11, color: colors.textDim, marginTop: 3 }}>
                   {t("home.idx.today")}{" "}
-                  <Text style={{ color: idx.change_pct >= 0 ? "#22c55e" : "#ef4444", fontWeight: "700" }}>
+                  <Text style={{ color: idx.change_pct >= 0 ? "#22c55e" : "#ef4444", fontFamily: "DMSans_700Bold" }}>
                     {idx.change_pct >= 0 ? "+" : ""}{idx.change_pct.toFixed(2)}%
                   </Text>
                 </Text>
@@ -206,7 +206,7 @@ function IndexDetailModal({ idx, chartPrices, onClose, colors }: {
               <TouchableOpacity key={key} onPress={() => loadPeriod(key)}
                                 style={[idxMStyles.periodBtn,
                                         period === key && { backgroundColor: col + "22", borderColor: col + "60" }]}>
-                <Text style={{ fontSize: 11, fontWeight: "700",
+                <Text style={{ fontSize: 11, fontFamily: "DMSans_700Bold",
                                color: period === key ? col : colors.textMuted }}>
                   {t(`home.idx.periods.${key}`)}
                 </Text>
@@ -234,7 +234,7 @@ function IndexDetailModal({ idx, chartPrices, onClose, colors }: {
 
           {/* News */}
           <View style={{ paddingHorizontal: 20, paddingTop: 14, paddingBottom: 20 }}>
-            <Text style={{ fontSize: 11, fontWeight: "700", color: colors.textMuted,
+            <Text style={{ fontSize: 11, fontFamily: "DMSans_700Bold", color: colors.textMuted,
                            letterSpacing: 0.6, textTransform: "uppercase", marginBottom: 10 }}>
               {t("home.idx.news")}
             </Text>
@@ -249,15 +249,15 @@ function IndexDetailModal({ idx, chartPrices, onClose, colors }: {
                                   style={[idxMStyles.newsRow, i > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border }]}>
                   <View style={{ flex: 1 }}>
                     <View style={{ flexDirection: "row", gap: 6, alignItems: "flex-start" }}>
-                      <Text style={{ fontSize: 12, fontWeight: "800", color: colors.accentLight, flexShrink: 0 }}>{i + 1}.</Text>
-                      <Text style={{ flex: 1, fontSize: 13, fontWeight: "600", color: colors.text, lineHeight: 18 }} numberOfLines={2}>
+                      <Text style={{ fontSize: 12, fontFamily: "DMSans_800ExtraBold", color: colors.accentLight, flexShrink: 0 }}>{i + 1}.</Text>
+                      <Text style={{ flex: 1, fontSize: 13, fontFamily: "DMSans_600SemiBold", color: colors.text, lineHeight: 18 }} numberOfLines={2}>
                         {item.title}
                       </Text>
                     </View>
                     <Text style={{ fontSize: 11, color: colors.textDim, marginTop: 4 }}>
                       {item.publisher} · {relTime(item.timestamp, t)}
                     </Text>
-                    <Text style={{ fontSize: 12, fontWeight: "700", color: colors.accentLight, marginTop: 4 }}>
+                    <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: colors.accentLight, marginTop: 4 }}>
                       {t("home.idx.readArticle")}
                     </Text>
                   </View>
@@ -280,7 +280,7 @@ const idxMStyles = StyleSheet.create({
                 maxHeight: "88%", borderBottomLeftRadius: 0, borderBottomRightRadius: 0 },
   header:     { flexDirection: "row", alignItems: "flex-start", justifyContent: "space-between",
                 paddingHorizontal: 20, paddingTop: 20, paddingBottom: 12 },
-  name:       { fontSize: 13, fontWeight: "600", letterSpacing: 0.3, textTransform: "uppercase", opacity: 0.6 },
+  name:       { fontSize: 13, fontFamily: "DMSans_600SemiBold", letterSpacing: 0.3, textTransform: "uppercase", opacity: 0.6 },
   changePill: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 20 },
   periods:    { flexDirection: "row", gap: 6, paddingHorizontal: 20, marginBottom: 4 },
   periodBtn:  { paddingHorizontal: 14, paddingVertical: 6, borderRadius: 20 },
@@ -1027,7 +1027,7 @@ export default function HomeScreen() {
                    onPress={() => setShowGoalModal(false)}>
           <Pressable onPress={e => e.stopPropagation()}
                      style={{ width: "100%", maxWidth: 400, backgroundColor: colors.card, borderRadius: 20, padding: 22, borderWidth: 1, borderColor: colors.border }}>
-            <Text style={{ fontSize: 16, fontWeight: "900", color: colors.text, marginBottom: 4 }}>{t("home.goalModal.title")}</Text>
+            <Text style={{ fontSize: 16, fontFamily: "DMSans_800ExtraBold", color: colors.text, marginBottom: 4 }}>{t("home.goalModal.title")}</Text>
             <Text style={{ fontSize: 12, color: colors.textMuted, marginBottom: 16 }}>{t("home.goalModal.subtitle")}</Text>
 
             {/* Goal options grid */}
@@ -1038,25 +1038,25 @@ export default function HomeScreen() {
                     backgroundColor: goalDraft === g.key ? "rgba(0,212,126,0.10)" : colors.bgRaised,
                     borderWidth: 1, borderColor: goalDraft === g.key ? "rgba(0,212,126,0.50)" : colors.border }}>
                   <Text style={{ fontSize: 20 }}>{g.emoji}</Text>
-                  <Text style={{ fontSize: 11, fontWeight: "600", color: goalDraft === g.key ? "#00d47e" : colors.textSub, flex: 1 }} numberOfLines={2}>{g.label}</Text>
+                  <Text style={{ fontSize: 11, fontFamily: "DMSans_600SemiBold", color: goalDraft === g.key ? "#00d47e" : colors.textSub, flex: 1 }} numberOfLines={2}>{g.label}</Text>
                 </TouchableOpacity>
               ))}
             </View>
 
             {/* Amount input */}
-            <Text style={{ fontSize: 10, fontWeight: "700", color: colors.textMuted, letterSpacing: 0.8, textTransform: "uppercase", marginBottom: 6 }}>
+            <Text style={{ fontSize: 10, fontFamily: "DMSans_700Bold", color: colors.textMuted, letterSpacing: 0.8, textTransform: "uppercase", marginBottom: 6 }}>
               {t("home.goalModal.amountLabel")}
             </Text>
             <View style={{ flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: colors.bgRaised, borderRadius: 12,
               borderWidth: 1, borderColor: colors.border, paddingHorizontal: 12, paddingVertical: 10, marginBottom: 18 }}>
-              <Text style={{ fontSize: 14, fontWeight: "700", color: colors.textDim }}>$</Text>
+              <Text style={{ fontSize: 14, fontFamily: "DMSans_700Bold", color: colors.textDim }}>$</Text>
               <TextInput
                 value={goalAmtDraft}
                 onChangeText={setGoalAmtDraft}
                 placeholder={t("home.goalModal.amountPlaceholder")}
                 placeholderTextColor={colors.textDim}
                 keyboardType="numeric"
-                style={{ flex: 1, fontSize: 14, fontWeight: "600", color: colors.text }}
+                style={{ flex: 1, fontSize: 14, fontFamily: "DMSans_600SemiBold", color: colors.text }}
               />
               <Text style={{ fontSize: 12, color: colors.textDim }}>USD</Text>
             </View>
@@ -1070,11 +1070,11 @@ export default function HomeScreen() {
             <View style={{ flexDirection: "row", gap: 10 }}>
               <TouchableOpacity onPress={() => setShowGoalModal(false)} activeOpacity={0.7}
                 style={{ flex: 1, paddingVertical: 12, borderRadius: 12, borderWidth: 1, borderColor: colors.border, alignItems: "center" }}>
-                <Text style={{ fontSize: 14, fontWeight: "700", color: colors.textSub }}>{t("common.cancel")}</Text>
+                <Text style={{ fontSize: 14, fontFamily: "DMSans_700Bold", color: colors.textSub }}>{t("common.cancel")}</Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={saveGoal} disabled={!goalDraft || savingGoal} activeOpacity={0.7}
                 style={{ flex: 1, paddingVertical: 12, borderRadius: 12, backgroundColor: goalDraft ? "#00d47e" : colors.border, alignItems: "center" }}>
-                <Text style={{ fontSize: 14, fontWeight: "900", color: goalDraft ? "#000" : colors.textDim }}>
+                <Text style={{ fontSize: 14, fontFamily: "DMSans_800ExtraBold", color: goalDraft ? "#000" : colors.textDim }}>
                   {savingGoal ? t("common.saving2") : t("common.save")}
                 </Text>
               </TouchableOpacity>
@@ -1179,14 +1179,14 @@ export default function HomeScreen() {
                 <Ionicons name="sparkles" size={17} color={colors.accentLight} />
               </View>
               <View style={{ flex: 1 }}>
-                <Text style={{ fontSize: 13.5, fontWeight: "800", color: colors.text, marginBottom: 2 }}>
+                <Text style={{ fontSize: 13.5, fontFamily: "DMSans_800ExtraBold", color: colors.text, marginBottom: 2 }}>
                   {t("home.welcomeCard.title")}
                 </Text>
                 <Text style={{ fontSize: 12, lineHeight: 17, color: colors.textSub, marginBottom: 8 }}>
                   {t("home.welcomeCard.body")}
                 </Text>
                 <TouchableOpacity onPress={() => router.push("/(tabs)/chat")}>
-                  <Text style={{ fontSize: 12.5, fontWeight: "800", color: colors.accentLight }}>
+                  <Text style={{ fontSize: 12.5, fontFamily: "DMSans_800ExtraBold", color: colors.accentLight }}>
                     {t("home.welcomeCard.cta")} →
                   </Text>
                 </TouchableOpacity>
@@ -1297,13 +1297,13 @@ export default function HomeScreen() {
               <View style={ss.heroExtraRow}>
                 <Ionicons name="wallet-outline" size={14} color={colors.accentLight} />
                 <Text style={[ss.heroExtraText, { color: colors.textSub }]} numberOfLines={1}>
-                  <Text style={{ color: colors.text, fontWeight: "700" }}>{fmt(cashTotal, portfolioCurrency)}</Text> en efectivo
+                  <Text style={{ color: colors.text, fontFamily: "DMSans_700Bold" }}>{fmt(cashTotal, portfolioCurrency)}</Text> en efectivo
                 </Text>
               </View>
               <View style={ss.heroExtraRow}>
                 <Ionicons name="cash-outline" size={14} color={colors.accentLight} />
                 <Text style={[ss.heroExtraText, { color: colors.textSub }]} numberOfLines={1}>
-                  <Text style={{ color: colors.text, fontWeight: "700" }}>{fmt(dividendTotal, portfolioCurrency)}</Text> en dividendos recibidos
+                  <Text style={{ color: colors.text, fontFamily: "DMSans_700Bold" }}>{fmt(dividendTotal, portfolioCurrency)}</Text> en dividendos recibidos
                 </Text>
               </View>
             </View>
@@ -1345,7 +1345,7 @@ export default function HomeScreen() {
 
           {!positions.length && !loading && (
             <View style={[ss.emptyPortfolio, { borderColor: colors.border, gap: 10 }]}>
-              <Text style={{ fontSize: 14, fontWeight: "800", color: colors.text }}>{t("home.portfolio.emptyTitle")}</Text>
+              <Text style={{ fontSize: 14, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>{t("home.portfolio.emptyTitle")}</Text>
               <Text style={{ fontSize: 12, color: colors.textMuted, lineHeight: 17 }}>
                 {t("home.portfolio.emptyBody")}
               </Text>
@@ -1365,7 +1365,7 @@ export default function HomeScreen() {
                 activeOpacity={0.8}
                 style={{ backgroundColor: colors.accent, borderRadius: 12, paddingVertical: 11, alignItems: "center" }}
               >
-                <Text style={{ fontSize: 13, fontWeight: "800", color: "#fff" }}>{t("home.portfolio.addPosition")}</Text>
+                <Text style={{ fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: "#fff" }}>{t("home.portfolio.addPosition")}</Text>
               </TouchableOpacity>
             </View>
           )}
@@ -1386,7 +1386,7 @@ export default function HomeScreen() {
                 color={dayGain >= 0 ? colors.up : colors.down} />
             </View>
             <View>
-              <Text style={{ fontSize: 13, fontWeight: "800", color: dayGain >= 0 ? colors.up : colors.down }}>
+              <Text style={{ fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: dayGain >= 0 ? colors.up : colors.down }}>
                 {fmtPct(dayGainPct)}
               </Text>
               <Text style={{ fontSize: 10, color: colors.textMuted }}>{t("home.stats.portfolioToday")}</Text>
@@ -1400,7 +1400,7 @@ export default function HomeScreen() {
               <Ionicons name="flame-outline" size={16} color="#f59e0b" />
             </View>
             <View>
-              <Text style={{ fontSize: 13, fontWeight: "800", color: colors.text }}>
+              <Text style={{ fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>
                 {t("home.stats.days", { count: streak })}
               </Text>
               <Text style={{ fontSize: 10, color: colors.textMuted }}>{t("home.stats.streak")}</Text>
@@ -1414,7 +1414,7 @@ export default function HomeScreen() {
               <Ionicons name="flag-outline" size={16} color={colors.accentLight} />
             </View>
             <View>
-              <Text style={{ fontSize: 13, fontWeight: "800", color: colors.text }} numberOfLines={1}>
+              <Text style={{ fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: colors.text }} numberOfLines={1}>
                 {goalName ? (GOAL_OPTIONS.find(g => g.key === goalName)?.label ?? goalName) : t("home.stats.noGoal")}
               </Text>
               <Text style={{ fontSize: 10, color: colors.textMuted }}>
@@ -1430,7 +1430,7 @@ export default function HomeScreen() {
               <Ionicons name="notifications-outline" size={16} color={unread > 0 ? "#ef4444" : colors.textSub} />
             </View>
             <View>
-              <Text style={{ fontSize: 13, fontWeight: "800", color: unread > 0 ? "#ef4444" : colors.text }}>
+              <Text style={{ fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: unread > 0 ? "#ef4444" : colors.text }}>
                 {unread > 0 ? t("home.stats.newAlerts", { count: unread }) : totalNotifs > 0 ? t("home.stats.alertsCount", { count: totalNotifs }) : t("home.stats.noAlerts")}
               </Text>
               <Text style={{ fontSize: 10, color: colors.textMuted }}>{t("home.stats.alerts")}</Text>
@@ -1463,7 +1463,7 @@ export default function HomeScreen() {
                 {updLabel && (
                   <View style={{ paddingHorizontal: 7, paddingVertical: 2, borderRadius: 10,
                                  backgroundColor: colors.bgRaised ?? colors.card }}>
-                    <Text style={{ fontSize: 9, color: colors.textDim, fontWeight: "600" }}>
+                    <Text style={{ fontSize: 9, color: colors.textDim, fontFamily: "DMSans_600SemiBold" }}>
                       {updLabel === t("home.idx.now") ? t("home.idx.now") : t("home.markets.updatedAgo", { time: updLabel })}
                     </Text>
                   </View>
@@ -1502,14 +1502,14 @@ export default function HomeScreen() {
                       {isBest && (
                         <View style={{ position: "absolute", top: 10, right: 10, borderRadius: 999,
                                        backgroundColor: "rgba(245,158,11,0.14)", paddingHorizontal: 6, paddingVertical: 2, zIndex: 1 }}>
-                          <Text style={{ fontSize: 8.5, fontWeight: "800", color: "#f59e0b", letterSpacing: 0.4 }}>{t("home.markets.best")}</Text>
+                          <Text style={{ fontSize: 8.5, fontFamily: "DMSans_800ExtraBold", color: "#f59e0b", letterSpacing: 0.4 }}>{t("home.markets.best")}</Text>
                         </View>
                       )}
                       <View style={{ flexDirection: "row", alignItems: "center" }}>
                         <Text style={[ss.idxName, { color: colors.textSub }]}>{idx.name}</Text>
                         {useFutures && sessionLabel && (
                           <Text style={{
-                            fontSize: 7.5, fontWeight: "700", color: "#f59e0b",
+                            fontSize: 7.5, fontFamily: "DMSans_700Bold", color: "#f59e0b",
                             backgroundColor: "rgba(245, 158, 11, 0.15)", borderRadius: 4,
                             paddingHorizontal: 4, paddingVertical: 1, marginLeft: 4, overflow: "hidden",
                           }}>{sessionLabel}</Text>
@@ -1547,12 +1547,12 @@ export default function HomeScreen() {
                                backgroundColor: colors.card,
                                borderWidth: 1, borderColor: colors.border }}>
                   <View style={{ flex: 1 }}>
-                    <Text style={{ fontSize: 10, fontWeight: "700", color: colors.textMuted,
+                    <Text style={{ fontSize: 10, fontFamily: "DMSans_700Bold", color: colors.textMuted,
                                    textTransform: "uppercase", letterSpacing: 0.8, marginBottom: 3 }}>
                       {t("home.markets.sentiment")}
                     </Text>
                     <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-                      <Text style={{ fontSize: 12, fontWeight: "800", color: sentiment.color }}>
+                      <Text style={{ fontSize: 12, fontFamily: "DMSans_800ExtraBold", color: sentiment.color }}>
                         {sentiment.label}
                       </Text>
                       <Text style={{ fontSize: 10, color: colors.textDim }}>
@@ -1594,11 +1594,11 @@ export default function HomeScreen() {
             <Ionicons name={completedToday ? "checkmark-circle-outline" : "school-outline"} size={22} color={completedToday ? "#22c55e" : colors.accentLight} />
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={{ fontSize: 11, fontWeight: "700", marginBottom: 3, textTransform: "uppercase", letterSpacing: 1,
+            <Text style={{ fontSize: 11, fontFamily: "DMSans_700Bold", marginBottom: 3, textTransform: "uppercase", letterSpacing: 1,
               color: completedToday ? "#22c55e" : colors.textMuted }}>
               {completedToday ? t("home.lessonCard.completedToday") : t("home.lessonCard.lessonOfDay")}
             </Text>
-            <Text style={{ fontSize: 15, fontWeight: "800", color: colors.text }}>{dailyLesson.title}</Text>
+            <Text style={{ fontSize: 15, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>{dailyLesson.title}</Text>
             {"body" in dailyLesson && !completedToday && (
               <Text style={{ fontSize: 11, color: colors.textMuted, marginTop: 4, lineHeight: 16 }} numberOfLines={2}>
                 {(dailyLesson as { body: string }).body}
@@ -1607,7 +1607,7 @@ export default function HomeScreen() {
             {"tip" in dailyLesson && !completedToday && (
               <View style={{ flexDirection: "row", alignItems: "center", gap: 5, marginTop: 5 }}>
                 <Ionicons name="bulb-outline" size={13} color={colors.accentLight} />
-                <Text style={{ flex: 1, fontSize: 11.5, color: colors.accentLight, fontWeight: "600" }} numberOfLines={1}>
+                <Text style={{ flex: 1, fontSize: 11.5, color: colors.accentLight, fontFamily: "DMSans_600SemiBold" }} numberOfLines={1}>
                   {(dailyLesson as { tip: string }).tip}
                 </Text>
               </View>
@@ -1736,7 +1736,7 @@ export default function HomeScreen() {
                       <Ionicons name={icon} size={18} color={colors.textSub} />
                     </View>
                     <View style={{ flex: 1 }}>
-                      <Text style={{ fontSize: 13, fontWeight: "700", color: colors.text }}
+                      <Text style={{ fontSize: 13, fontFamily: "DMSans_700Bold", color: colors.text }}
                             numberOfLines={1}>{n.title}</Text>
                       {n.body && (
                         <Text style={{ fontSize: 11, color: colors.textMuted, marginTop: 2 }}
@@ -1893,7 +1893,7 @@ export default function HomeScreen() {
         <View style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.65)", justifyContent: "center", alignItems: "center", padding: 20 }}>
           <View style={{ width: "100%", maxWidth: 400, backgroundColor: colors.card, borderRadius: 22, padding: 24, borderWidth: 1, borderColor: colors.border }}>
             <Text style={{ fontSize: 22, textAlign: "center", marginBottom: 4 }}>👫</Text>
-            <Text style={{ fontSize: 17, fontWeight: "900", color: colors.text, textAlign: "center", marginBottom: 6 }}>
+            <Text style={{ fontSize: 17, fontFamily: "DMSans_800ExtraBold", color: colors.text, textAlign: "center", marginBottom: 6 }}>
               {t("home.duo.modalTitle")}
             </Text>
             <Text style={{ fontSize: 12, color: colors.textMuted, textAlign: "center", marginBottom: 20 }}>
@@ -1901,7 +1901,7 @@ export default function HomeScreen() {
             </Text>
 
             {/* Account 1 */}
-            <Text style={{ fontSize: 11, fontWeight: "700", color: colors.textMuted, textTransform: "uppercase", letterSpacing: 0.6, marginBottom: 6 }}>
+            <Text style={{ fontSize: 11, fontFamily: "DMSans_700Bold", color: colors.textMuted, textTransform: "uppercase", letterSpacing: 0.6, marginBottom: 6 }}>
               {t("home.duo.account1")}
             </Text>
             <View style={{ padding: 13, backgroundColor: colors.bgRaised, borderRadius: 12, borderWidth: 1, borderColor: colors.border, marginBottom: 16 }}>
@@ -1911,7 +1911,7 @@ export default function HomeScreen() {
             </View>
 
             {/* Account 2 */}
-            <Text style={{ fontSize: 11, fontWeight: "700", color: colors.textMuted, textTransform: "uppercase", letterSpacing: 0.6, marginBottom: 6 }}>
+            <Text style={{ fontSize: 11, fontFamily: "DMSans_700Bold", color: colors.textMuted, textTransform: "uppercase", letterSpacing: 0.6, marginBottom: 6 }}>
               {t("home.duo.account2")}
             </Text>
             <TextInput
@@ -1945,7 +1945,7 @@ export default function HomeScreen() {
                 alignItems: "center",
               }}
             >
-              <Text style={{ color: "#fff", fontWeight: "900", fontSize: 15 }}>
+              <Text style={{ color: "#fff", fontFamily: "DMSans_800ExtraBold", fontSize: 15 }}>
                 {duoSaving ? t("home.duo.saving") : t("common.save")}
               </Text>
             </TouchableOpacity>
@@ -1999,7 +1999,7 @@ export default function HomeScreen() {
             {feedbackDone ? (
               <View style={{ alignItems: "center", paddingVertical: 8, gap: 10 }}>
                 <Text style={{ fontSize: 40 }}>🙌</Text>
-                <Text style={{ color: colors.text, fontWeight: "800", fontSize: 17, textAlign: "center" }}>{t("home.feedback.thanksTitle")}</Text>
+                <Text style={{ color: colors.text, fontFamily: "DMSans_800ExtraBold", fontSize: 17, textAlign: "center" }}>{t("home.feedback.thanksTitle")}</Text>
                 <Text style={{ color: colors.textSub, fontSize: 14, textAlign: "center" }}>{t("home.feedback.thanksBody")}</Text>
               </View>
             ) : (
@@ -2007,7 +2007,7 @@ export default function HomeScreen() {
                 {/* Header */}
                 <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start" }}>
                   <View style={{ flex: 1 }}>
-                    <Text style={{ color: colors.text, fontWeight: "800", fontSize: 17 }}>{t("home.feedback.title")}</Text>
+                    <Text style={{ color: colors.text, fontFamily: "DMSans_800ExtraBold", fontSize: 17 }}>{t("home.feedback.title")}</Text>
                     <Text style={{ color: colors.textSub, fontSize: 13, marginTop: 3 }}>{t("home.feedback.subtitle")}</Text>
                   </View>
                   <TouchableOpacity onPress={() => {
@@ -2057,7 +2057,7 @@ export default function HomeScreen() {
                     }}
                     style={{ flex: 1, paddingVertical: 12, borderRadius: 12, borderWidth: 1, borderColor: colors.border, alignItems: "center" }}
                   >
-                    <Text style={{ color: colors.textSub, fontWeight: "600", fontSize: 14 }}>{t("home.feedback.notNow")}</Text>
+                    <Text style={{ color: colors.textSub, fontFamily: "DMSans_600SemiBold", fontSize: 14 }}>{t("home.feedback.notNow")}</Text>
                   </TouchableOpacity>
                   <TouchableOpacity
                     disabled={!feedbackRating || feedbackSaving}
@@ -2075,7 +2075,7 @@ export default function HomeScreen() {
                       backgroundColor: feedbackRating ? "#00d47e" : "rgba(0,212,126,0.2)",
                     }}
                   >
-                    <Text style={{ color: feedbackRating ? "#fff" : colors.textSub, fontWeight: "800", fontSize: 14 }}>
+                    <Text style={{ color: feedbackRating ? "#fff" : colors.textSub, fontFamily: "DMSans_800ExtraBold", fontSize: 14 }}>
                       {feedbackSaving ? t("home.feedback.sending") : t("home.feedback.send")}
                     </Text>
                   </TouchableOpacity>
@@ -2115,8 +2115,8 @@ const ss = StyleSheet.create({
     paddingHorizontal: 20, paddingTop: 8, paddingBottom: 14,
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
-  greeting: { fontSize: 11, fontWeight: "700", textTransform: "uppercase", letterSpacing: 1.1 },
-  name:     { fontSize: 22, fontWeight: "800", letterSpacing: -0.5, marginTop: 1, maxWidth: 170 },
+  greeting: { fontSize: 11, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 1.1 },
+  name:     { fontSize: 22, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.5, marginTop: 1, maxWidth: 170 },
   headerRight: { flexDirection: "row", alignItems: "center", gap: 10 },
   iconBtn: {
     width: 38, height: 38, borderRadius: 19, borderWidth: 1,
@@ -2128,12 +2128,12 @@ const ss = StyleSheet.create({
     backgroundColor: "#ef4444", alignItems: "center", justifyContent: "center",
     paddingHorizontal: 3,
   },
-  badgeText: { color: "#fff", fontSize: 9, fontWeight: "800" },
+  badgeText: { color: "#fff", fontSize: 9, fontFamily: "DMSans_800ExtraBold" },
 
   // Market status dot
   marketDotWrap: { flexDirection: "row", alignItems: "center", gap: 6, borderRadius: 999, borderWidth: 1, paddingHorizontal: 9, paddingVertical: 5 },
   marketDot: { width: 6, height: 6, borderRadius: 3 },
-  marketDotLabel: { fontSize: 11, fontWeight: "700" },
+  marketDotLabel: { fontSize: 11, fontFamily: "DMSans_700Bold" },
 
   // Index chips
   idxChip: {
@@ -2141,16 +2141,16 @@ const ss = StyleSheet.create({
     paddingHorizontal: 14, paddingTop: 12, paddingBottom: 12,
     gap: 4, alignItems: "flex-start", minWidth: 124,
   },
-  idxName:   { fontSize: 10.5, fontWeight: "700", textTransform: "uppercase", letterSpacing: 0.6 },
-  idxPrice:  { fontSize: 16, fontWeight: "800", letterSpacing: -0.4 },
-  idxChange: { fontSize: 11, fontWeight: "700" },
+  idxName:   { fontSize: 10.5, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 0.6 },
+  idxPrice:  { fontSize: 16, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.4 },
+  idxChange: { fontSize: 11, fontFamily: "DMSans_700Bold" },
 
   avatar: {
     width: 38, height: 38, borderRadius: 19, borderWidth: 1.5,
     alignItems: "center", justifyContent: "center",
   },
   avatarImg:     { width: 38, height: 38, borderRadius: 19 },
-  avatarInitial: { fontSize: 16, fontWeight: "800" },
+  avatarInitial: { fontSize: 16, fontFamily: "DMSans_800ExtraBold" },
 
   scroll: { paddingBottom: 24 },
 
@@ -2164,39 +2164,39 @@ const ss = StyleSheet.create({
   heroGlow: { position: "absolute", top: -90, right: -70, width: 200, height: 200, borderRadius: 100 },
   heroTop: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start" },
   heroDot:      { width: 6, height: 6, borderRadius: 3 },
-  heroLabel:    { fontSize: 12, fontWeight: "700", textTransform: "uppercase", letterSpacing: 1 },
+  heroLabel:    { fontSize: 12, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 1 },
   heroCcy:      { flexDirection: "row", alignItems: "center", gap: 5, paddingLeft: 3, paddingRight: 8, paddingVertical: 3, borderRadius: 999, borderWidth: 1 },
   heroCcySym:   { minWidth: 16, height: 16, borderRadius: 8, paddingHorizontal: 3, alignItems: "center", justifyContent: "center" },
-  heroCcySymText: { fontSize: 10, fontWeight: "900" },
-  heroCcyText:  { fontSize: 11, fontWeight: "800", letterSpacing: 0.8 },
-  heroBalance:  { fontSize: 44, fontWeight: "800", letterSpacing: -1.5, marginTop: 14 },
+  heroCcySymText: { fontSize: 10, fontFamily: "DMSans_800ExtraBold" },
+  heroCcyText:  { fontSize: 11, fontFamily: "DMSans_800ExtraBold", letterSpacing: 0.8 },
+  heroBalance:  { fontSize: 44, fontFamily: "DMSans_800ExtraBold", letterSpacing: -1.5, marginTop: 14 },
   heroExtraRow: { flexDirection: "row", alignItems: "center", gap: 6 },
-  heroExtraText: { fontSize: 13, fontWeight: "500", flexShrink: 1 },
+  heroExtraText: { fontSize: 13, fontFamily: "DMSans_500Medium", flexShrink: 1 },
   heroGainBadge: {
     flexDirection: "row", alignItems: "center", gap: 4, borderWidth: 1,
     paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999,
   },
-  heroGainText: { fontSize: 13, fontWeight: "800" },
+  heroGainText: { fontSize: 13, fontFamily: "DMSans_800ExtraBold" },
   heroStats: {
     flexDirection: "row", marginTop: 18, paddingVertical: 14, paddingHorizontal: 14,
     borderRadius: 14, borderWidth: 1,
   },
   heroStat:      { flex: 1 },
-  heroStatLabel: { fontSize: 11.5, fontWeight: "700", marginBottom: 6, textTransform: "uppercase", letterSpacing: 0.8 },
-  heroStatPct:   { fontSize: 20, fontWeight: "800", letterSpacing: -0.4 },
-  heroStatVal:   { fontSize: 13.5, fontWeight: "600", marginTop: 3 },
+  heroStatLabel: { fontSize: 11.5, fontFamily: "DMSans_700Bold", marginBottom: 6, textTransform: "uppercase", letterSpacing: 0.8 },
+  heroStatPct:   { fontSize: 20, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.4 },
+  heroStatVal:   { fontSize: 13.5, fontFamily: "DMSans_600SemiBold", marginTop: 3 },
   heroDivider:   { width: StyleSheet.hairlineWidth, marginHorizontal: 12 },
   emptyPortfolio: {
     marginTop: 12, paddingVertical: 14, paddingHorizontal: 14,
     borderRadius: 12, borderWidth: 1, borderStyle: "dashed",
   },
-  emptyPortfolioText: { fontSize: 12, fontWeight: "500", marginBottom: 10 },
+  emptyPortfolioText: { fontSize: 12, fontFamily: "DMSans_500Medium", marginBottom: 10 },
   popularRow: { flexDirection: "row", flexWrap: "wrap", gap: 7 },
   popularChip: {
     borderRadius: 8, borderWidth: 1,
     paddingHorizontal: 11, paddingVertical: 5,
   },
-  popularChipText: { fontSize: 12, fontWeight: "700" },
+  popularChipText: { fontSize: 12, fontFamily: "DMSans_700Bold" },
 
   // Quick actions
   actions: {
@@ -2207,24 +2207,24 @@ const ss = StyleSheet.create({
     paddingVertical: 14, borderRadius: 18, borderWidth: 1,
   },
   chipIcon: { width: 40, height: 40, borderRadius: 13, alignItems: "center", justifyContent: "center" },
-  chipLabel: { fontSize: 12.5, fontWeight: "700" },
+  chipLabel: { fontSize: 12.5, fontFamily: "DMSans_700Bold" },
 
   // Sections
   section:       { marginTop: 28 },
   sectionHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingHorizontal: 16, marginBottom: 12 },
-  sectionTitle:  { fontSize: 17, fontWeight: "800", letterSpacing: -0.4 },
-  sectionLink:   { fontSize: 13, fontWeight: "700" },
+  sectionTitle:  { fontSize: 17, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.4 },
+  sectionLink:   { fontSize: 13, fontFamily: "DMSans_700Bold" },
 
   // Movers card
   moversCard: { marginHorizontal: 16, borderRadius: 20, borderWidth: 1, overflow: "hidden" },
   moverRow:   { flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 16, paddingVertical: 14 },
   moverDot:   { width: 38, height: 38, borderRadius: 10, alignItems: "center", justifyContent: "center" },
-  moverDotText:    { fontSize: 12, fontWeight: "800", color: "#fff" },
-  moverTicker:     { fontSize: 14, fontWeight: "700" },
-  moverName:       { fontSize: 12, fontWeight: "400", marginTop: 1 },
-  moverPrice:      { fontSize: 14, fontWeight: "600" },
+  moverDotText:    { fontSize: 12, fontFamily: "DMSans_800ExtraBold", color: "#fff" },
+  moverTicker:     { fontSize: 14, fontFamily: "DMSans_700Bold" },
+  moverName:       { fontSize: 12, fontFamily: "DMSans_400Regular", marginTop: 1 },
+  moverPrice:      { fontSize: 14, fontFamily: "DMSans_600SemiBold" },
   moverBadge:      { paddingHorizontal: 7, paddingVertical: 3, borderRadius: 6, marginTop: 3 },
-  moverBadgeText:  { fontSize: 11, fontWeight: "700" },
+  moverBadgeText:  { fontSize: 11, fontFamily: "DMSans_700Bold" },
 
   // Stats row
   statsRow: { flexDirection: "row", paddingHorizontal: 16, marginTop: 28, gap: 10 },
@@ -2232,8 +2232,8 @@ const ss = StyleSheet.create({
     flex: 1, borderRadius: 20, borderWidth: 1,
     alignItems: "center", paddingVertical: 18, paddingHorizontal: 8, gap: 7,
   },
-  statCardTitle: { fontSize: 13, fontWeight: "800", textAlign: "center", marginTop: 2 },
-  statCardSub:   { fontSize: 10, fontWeight: "500", textAlign: "center" },
+  statCardTitle: { fontSize: 13, fontFamily: "DMSans_800ExtraBold", textAlign: "center", marginTop: 2 },
+  statCardSub:   { fontSize: 10, fontFamily: "DMSans_500Medium", textAlign: "center" },
 
   // Streak ring
   streakRing: {
@@ -2241,15 +2241,15 @@ const ss = StyleSheet.create({
     alignItems: "center", justifyContent: "center", gap: 0,
   },
   streakEmoji: { fontSize: 18, lineHeight: 22 },
-  streakNum:   { fontSize: 18, fontWeight: "800" },
-  streakLabel: { fontSize: 9, fontWeight: "600" },
+  streakNum:   { fontSize: 18, fontFamily: "DMSans_800ExtraBold" },
+  streakLabel: { fontSize: 9, fontFamily: "DMSans_600SemiBold" },
 
   // Maturity ring
   maturityRing: {
     width: 56, height: 56, borderRadius: 28, borderWidth: 2,
     alignItems: "center", justifyContent: "center",
   },
-  maturityScore: { fontSize: 18, fontWeight: "800" },
+  maturityScore: { fontSize: 18, fontFamily: "DMSans_800ExtraBold" },
 
   // News
   newsScroll: { paddingLeft: 16 },
@@ -2259,9 +2259,9 @@ const ss = StyleSheet.create({
   },
   newsThumb:     { width: "100%", height: 110 },
   newsBody:      { padding: 12 },
-  newsTicker:    { fontSize: 11, fontWeight: "700", marginBottom: 4 },
-  newsTitle:     { fontSize: 13, fontWeight: "600", lineHeight: 18, marginBottom: 6 },
-  newsPublisher: { fontSize: 11, fontWeight: "400" },
+  newsTicker:    { fontSize: 11, fontFamily: "DMSans_700Bold", marginBottom: 4 },
+  newsTitle:     { fontSize: 13, fontFamily: "DMSans_600SemiBold", lineHeight: 18, marginBottom: 6 },
+  newsPublisher: { fontSize: 11, fontFamily: "DMSans_400Regular" },
 
   // Insight CTA
   insightCard: {
@@ -2270,8 +2270,8 @@ const ss = StyleSheet.create({
     borderRadius: 20, borderWidth: 1, padding: 18, overflow: "hidden",
   },
   insightIcon:  { width: 44, height: 44, borderRadius: 12, alignItems: "center", justifyContent: "center" },
-  insightTitle: { fontSize: 15, fontWeight: "700", marginBottom: 3 },
-  insightSub:   { fontSize: 12, fontWeight: "400", lineHeight: 17 },
+  insightTitle: { fontSize: 15, fontFamily: "DMSans_700Bold", marginBottom: 3 },
+  insightSub:   { fontSize: 12, fontFamily: "DMSans_400Regular", lineHeight: 17 },
 
   // Stat strip chips
   statChip: {

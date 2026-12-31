@@ -815,7 +815,7 @@ Instrucciones críticas:
             <Image source={ARTHUR_PHOTO} style={styles.aiAvatar} />
           ) : (
             <View style={[styles.aiAvatar, { backgroundColor: mentor.color + "22", alignItems: "center", justifyContent: "center" }]}>
-              <Text style={{ fontSize: 11, fontWeight: "800", color: mentor.color }}>{mentor.name.charAt(0)}</Text>
+              <Text style={{ fontSize: 11, fontFamily: "DMSans_800ExtraBold", color: mentor.color }}>{mentor.name.charAt(0)}</Text>
             </View>
           )}
           <Text style={[styles.senderName, { color: colors.text }]}>{mentor?.name ?? t("chat.mentorAiFallback")}</Text>
@@ -925,7 +925,7 @@ Instrucciones críticas:
                     size={13}
                     color={action.type === "decision" || action.type === "add_position" ? colors.accentLight : colors.textSub}
                   />
-                  <Text style={{ fontSize: 12, fontWeight: "600", color: action.type === "decision" || action.type === "add_position" ? colors.accentLight : colors.textSub }}>
+                  <Text style={{ fontSize: 12, fontFamily: "DMSans_600SemiBold", color: action.type === "decision" || action.type === "add_position" ? colors.accentLight : colors.textSub }}>
                     {action.label}
                   </Text>
                 </TouchableOpacity>
@@ -987,7 +987,7 @@ Instrucciones críticas:
               <Image source={mentorPhoto} style={styles.headerAvatar} />
             ) : mentor ? (
               <View style={[styles.headerAvatar, { backgroundColor: mentor.color + "22", alignItems: "center", justifyContent: "center" }]}>
-                <Text style={{ fontSize: 16, fontWeight: "800", color: mentor.color }}>{mentor.name.charAt(0)}</Text>
+                <Text style={{ fontSize: 16, fontFamily: "DMSans_800ExtraBold", color: mentor.color }}>{mentor.name.charAt(0)}</Text>
               </View>
             ) : (
               <Image source={ARTHUR_PHOTO} style={styles.headerAvatar} />
@@ -1052,7 +1052,7 @@ Instrucciones críticas:
                         <Image source={ARTHUR_PHOTO} style={styles.heroAvatar} />
                       ) : (
                         <View style={[styles.heroAvatar, { backgroundColor: mentor.color + "30", alignItems: "center", justifyContent: "center" }]}>
-                          <Text style={{ fontSize: 38, fontWeight: "800", color: "#fff" }}>{mentor.name.charAt(0)}</Text>
+                          <Text style={{ fontSize: 38, fontFamily: "DMSans_800ExtraBold", color: "#fff" }}>{mentor.name.charAt(0)}</Text>
                         </View>
                       )}
                     </View>
@@ -1134,7 +1134,7 @@ Instrucciones críticas:
                     <View style={[styles.suggestIcon, { backgroundColor: colors.accent + "1A" }]}>
                       <Ionicons name={SUGGESTION_ICONS[i % SUGGESTION_ICONS.length]} size={17} color={colors.accentLight} />
                     </View>
-                    <Text style={[styles.catLabel, { color: colors.text, flex: 1, fontWeight: "700" }]}>{q}</Text>
+                    <Text style={[styles.catLabel, { color: colors.text, flex: 1, fontFamily: "DMSans_700Bold" }]}>{q}</Text>
                     <Ionicons name="arrow-forward" size={15} color={colors.accentLight} />
                   </TouchableOpacity>
                 ))}
@@ -1376,7 +1376,7 @@ Instrucciones críticas:
 
           {/* Timer */}
           <Text style={{
-            fontSize: 54, fontWeight: "800", color: "white",
+            fontSize: 54, fontFamily: "DMSans_800ExtraBold", color: "white",
             letterSpacing: 2, marginBottom: 6,
             fontVariant: ["tabular-nums"],
           }}>
@@ -1405,7 +1405,7 @@ Instrucciones críticas:
 
           {/* Cancel */}
           <TouchableOpacity onPress={cancelRecording} activeOpacity={0.6}>
-            <Text style={{ fontSize: 14, fontWeight: "500", color: "rgba(255,255,255,0.38)" }}>
+            <Text style={{ fontSize: 14, fontFamily: "DMSans_500Medium", color: "rgba(255,255,255,0.38)" }}>
               {t("chat.cancel")}
             </Text>
           </TouchableOpacity>
@@ -1425,7 +1425,7 @@ function makeStyles(c: Colors) {
 
     // Profile banner (risk bar at top)
     profileBanner: { paddingHorizontal: 16, paddingVertical: 10, borderBottomWidth: StyleSheet.hairlineWidth },
-    profileType: { fontSize: 12, fontWeight: "700", letterSpacing: 0.6, textTransform: "uppercase", marginBottom: 8 },
+    profileType: { fontSize: 12, fontFamily: "DMSans_700Bold", letterSpacing: 0.6, textTransform: "uppercase", marginBottom: 8 },
     barTrack: { height: 5, borderRadius: 3, overflow: "hidden", flexDirection: "row", marginBottom: 4 },
     barFill: { height: "100%", borderRadius: 3 },
     barLabels: { flexDirection: "row", justifyContent: "space-between" },
@@ -1439,17 +1439,17 @@ function makeStyles(c: Colors) {
     },
     headerAvatar: { width: 40, height: 40, borderRadius: 20 },
     onlineDot: { position: "absolute", right: -1, bottom: -1, width: 13, height: 13, borderRadius: 7, backgroundColor: "#22c55e", borderWidth: 2.5 },
-    headerName: { fontSize: 16.5, fontWeight: "800", letterSpacing: -0.3 },
-    headerStatus: { fontSize: 12, fontWeight: "600", marginTop: 1 },
+    headerName: { fontSize: 16.5, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.3 },
+    headerStatus: { fontSize: 12, fontFamily: "DMSans_600SemiBold", marginTop: 1 },
     newChatBtn: {
       flexDirection: "row", alignItems: "center", gap: 5,
       borderWidth: 1, borderRadius: 20, paddingHorizontal: 13, paddingVertical: 8,
     },
-    newChatBtnText: { fontSize: 13, fontWeight: "700", letterSpacing: 0.1 },
+    newChatBtnText: { fontSize: 13, fontFamily: "DMSans_700Bold", letterSpacing: 0.1 },
 
     // Empty / welcome state
     empty: { flexGrow: 1, alignItems: "center", justifyContent: "flex-start", padding: 16, paddingTop: 16, paddingBottom: 24 },
-    emptyTitle: { fontSize: 22, fontWeight: "800", color: c.text, marginBottom: 6, letterSpacing: -0.5 },
+    emptyTitle: { fontSize: 22, fontFamily: "DMSans_800ExtraBold", color: c.text, marginBottom: 6, letterSpacing: -0.5 },
     emptySubtitle: { fontSize: 14, color: c.textMuted, textAlign: "center", marginBottom: 32, lineHeight: 21 },
     emptyIconBox: {
       width: 80, height: 80, borderRadius: 24,
@@ -1460,7 +1460,7 @@ function makeStyles(c: Colors) {
       borderRadius: 20, borderWidth: 1,
       paddingHorizontal: 14, paddingVertical: 7,
     },
-    quickChipText: { fontSize: 13, fontWeight: "500" },
+    quickChipText: { fontSize: 13, fontFamily: "DMSans_500Medium" },
     suggestions: { width: "100%", gap: 8 },
     suggestion: {
       backgroundColor: c.card,
@@ -1468,7 +1468,7 @@ function makeStyles(c: Colors) {
       borderRadius: 18, paddingHorizontal: 16, paddingVertical: 14,
       flexDirection: "column", gap: 4,
     },
-    suggestionBullet: { fontSize: 10, fontWeight: "700" as const },
+    suggestionBullet: { fontSize: 10, fontFamily: "DMSans_700Bold" },
     suggestionText: { color: c.textSub, fontSize: 13, lineHeight: 19 },
 
     // Message list
@@ -1492,7 +1492,7 @@ function makeStyles(c: Colors) {
 
     // Sender name
     senderName: {
-      fontSize: 13.5, fontWeight: "800" as const, color: c.text, letterSpacing: -0.1,
+      fontSize: 13.5, fontFamily: "DMSans_800ExtraBold", color: c.text, letterSpacing: -0.1,
     },
     mentorAvatar: { width: 96, height: 96, borderRadius: 24, marginBottom: 14 },
     mentorAvatarEmoji: {
@@ -1503,11 +1503,11 @@ function makeStyles(c: Colors) {
     principlePill: {
       borderWidth: 1, borderRadius: 20, paddingHorizontal: 11, paddingVertical: 5,
     },
-    principlePillText: { fontSize: 11, fontWeight: "600", letterSpacing: 0.2 },
+    principlePillText: { fontSize: 11, fontFamily: "DMSans_600SemiBold", letterSpacing: 0.2 },
 
     // Sender label above the user bubble (mirrors web's "You" label)
     senderNameUser: {
-      fontSize: 10, fontWeight: "600" as const, color: c.textDim,
+      fontSize: 10, color: c.textDim,
       marginBottom: 3, marginRight: 4, letterSpacing: 0.1,
       fontFamily: "Inter_400Regular",
     },
@@ -1558,13 +1558,13 @@ function makeStyles(c: Colors) {
       borderRadius: 999, borderWidth: 1,
       backgroundColor: "rgba(245,158,11,0.08)", borderColor: "rgba(245,158,11,0.25)",
     },
-    premiumBadgeText: { fontSize: 12, fontWeight: "700" as const, color: "#f59e0b" },
+    premiumBadgeText: { fontSize: 12, fontFamily: "DMSans_700Bold", color: "#f59e0b" },
     msgCounter: {
       flexDirection: "row" as const, alignItems: "center" as const, gap: 6,
       marginHorizontal: 12, marginBottom: 4,
       borderWidth: 1, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 6,
     },
-    msgCounterText: { fontSize: 11, fontWeight: "500" as const, flex: 1 },
+    msgCounterText: { fontSize: 11, fontFamily: "DMSans_500Medium", flex: 1 },
     editBtn: { alignSelf: "flex-end", marginBottom: 2, width: 26, height: 26, borderRadius: 13, borderWidth: 1, alignItems: "center", justifyContent: "center" },
     aiDisclaimer: { fontSize: 10, lineHeight: 14, color: c.textDim, fontFamily: "Inter_400Regular" },
     aiFooter: {
@@ -1587,8 +1587,8 @@ function makeStyles(c: Colors) {
       borderRadius: 20, borderWidth: 1,
       maxWidth: 180, flexShrink: 1,
     },
-    mentorPillName: { fontSize: 12, fontWeight: "700" as const, letterSpacing: -0.1 },
-    mentorPillBadge: { fontSize: 9, fontWeight: "600" as const, letterSpacing: 0.2 },
+    mentorPillName: { fontSize: 12, fontFamily: "DMSans_700Bold", letterSpacing: -0.1 },
+    mentorPillBadge: { fontSize: 9, fontFamily: "DMSans_600SemiBold", letterSpacing: 0.2 },
     iconBtn: {
       width: 36, height: 36, borderRadius: 18,
       alignItems: "center" as const, justifyContent: "center" as const,
@@ -1613,41 +1613,41 @@ function makeStyles(c: Colors) {
       paddingHorizontal: 9, paddingVertical: 3,
     },
     heroOnlineDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: "#22c55e" },
-    heroOnlineText: { fontSize: 10.5, fontWeight: "800" as const, color: "#86EFAC", letterSpacing: 0.3 },
+    heroOnlineText: { fontSize: 10.5, fontFamily: "DMSans_800ExtraBold", color: "#86EFAC", letterSpacing: 0.3 },
     heroTitle: {
-      fontSize: 28, fontWeight: "800" as const, letterSpacing: -0.8, color: "#fff",
+      fontSize: 28, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.8, color: "#fff",
       marginBottom: 6, textAlign: "center" as const,
     },
     heroSub: {
-      fontSize: 14.5, fontWeight: "700" as const, lineHeight: 20, color: "#00D47E",
+      fontSize: 14.5, fontFamily: "DMSans_700Bold", lineHeight: 20, color: "#00D47E",
       marginBottom: 10, textAlign: "center" as const, paddingHorizontal: 6,
     },
     heroDetail: {
       fontSize: 14, lineHeight: 21, textAlign: "center" as const, color: "rgba(255,255,255,0.72)",
       paddingHorizontal: 4,
     },
-    heroIam: { fontSize: 19, fontWeight: "800" as const, color: "#00D47E", letterSpacing: -0.3, textAlign: "center" as const, marginBottom: 6 },
-    heroTagline: { fontSize: 16, fontWeight: "800" as const, color: "#fff", lineHeight: 22, textAlign: "center" as const, marginBottom: 10, paddingHorizontal: 4 },
+    heroIam: { fontSize: 19, fontFamily: "DMSans_800ExtraBold", color: "#00D47E", letterSpacing: -0.3, textAlign: "center" as const, marginBottom: 6 },
+    heroTagline: { fontSize: 16, fontFamily: "DMSans_800ExtraBold", color: "#fff", lineHeight: 22, textAlign: "center" as const, marginBottom: 10, paddingHorizontal: 4 },
     heroPromise: {
       width: "100%" as const, marginTop: 16, borderRadius: 18, borderWidth: 1, padding: 16,
       backgroundColor: "rgba(255,255,255,0.06)", borderColor: "rgba(255,255,255,0.12)",
     },
-    heroPromiseTitle: { fontSize: 15, fontWeight: "800" as const, color: "#fff", marginBottom: 6 },
+    heroPromiseTitle: { fontSize: 15, fontFamily: "DMSans_800ExtraBold", color: "#fff", marginBottom: 6 },
     heroPromiseText: { fontSize: 14, lineHeight: 21, color: "rgba(255,255,255,0.75)" },
     heroDecision: {
       flexDirection: "row" as const, alignItems: "center" as const, gap: 6, marginTop: 16, alignSelf: "flex-start" as const,
       borderRadius: 999, paddingHorizontal: 11, paddingVertical: 6,
       backgroundColor: "rgba(0,212,126,0.14)", borderWidth: 1, borderColor: "rgba(0,212,126,0.4)",
     },
-    heroDecisionText: { fontSize: 13, fontWeight: "800" as const, color: "#00D47E" },
-    catLabel: { fontSize: 15, fontWeight: "800" as const, letterSpacing: -0.2 },
+    heroDecisionText: { fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: "#00D47E" },
+    catLabel: { fontSize: 15, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.2 },
     catPrompt: { fontSize: 13, lineHeight: 18, marginTop: 2 },
     glassChip: {
       flexDirection: "row" as const, alignItems: "center" as const, gap: 5,
       borderRadius: 999, borderWidth: 1, paddingHorizontal: 11, paddingVertical: 6,
       backgroundColor: "rgba(255,255,255,0.07)", borderColor: "rgba(255,255,255,0.14)",
     },
-    glassChipText: { fontSize: 12, fontWeight: "700" as const, color: "rgba(255,255,255,0.9)" },
+    glassChipText: { fontSize: 12, fontFamily: "DMSans_700Bold", color: "rgba(255,255,255,0.9)" },
     principlesRow: {
       flexDirection: "row" as const, flexWrap: "wrap" as const,
       gap: 6, justifyContent: "center" as const,
@@ -1662,7 +1662,7 @@ function makeStyles(c: Colors) {
       borderRadius: 20, borderWidth: 1,
       paddingHorizontal: 10, paddingVertical: 5,
     },
-    contextChipText: { fontSize: 11, fontWeight: "500" as const },
+    contextChipText: { fontSize: 11, fontFamily: "DMSans_500Medium" },
 
     // ── Suggestions ──────────────────────────────────────────────────────────────
     greetingText: {
@@ -1671,14 +1671,14 @@ function makeStyles(c: Colors) {
     },
     suggestHeader: { flexDirection: "row" as const, alignItems: "center" as const, gap: 8, alignSelf: "flex-start" as const, marginBottom: 12 },
     suggestHeaderIcon: { width: 26, height: 26, borderRadius: 8, alignItems: "center" as const, justifyContent: "center" as const },
-    suggestLabel: { fontSize: 17, fontWeight: "800" as const, letterSpacing: -0.3 },
+    suggestLabel: { fontSize: 17, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.3 },
     suggestGrid: { width: "100%" as const, gap: 10 },
     suggestCard: {
       flexDirection: "row" as const, alignItems: "center" as const, gap: 12,
       borderWidth: 1, borderRadius: 18, paddingHorizontal: 14, paddingVertical: 14,
     },
     suggestIcon: { width: 38, height: 38, borderRadius: 12, alignItems: "center" as const, justifyContent: "center" as const },
-    suggestCardText: { fontSize: 14.5, lineHeight: 20, fontWeight: "600" as const, flex: 1 },
+    suggestCardText: { fontSize: 14.5, lineHeight: 20, fontFamily: "DMSans_600SemiBold", flex: 1 },
 
     // ── Input card ───────────────────────────────────────────────────────────────
     inputCard: {
@@ -1700,7 +1700,7 @@ function makeStyles(c: Colors) {
       gap: 5, paddingHorizontal: 11, paddingVertical: 6,
       borderRadius: 999, borderWidth: 1,
     },
-    toolbarBtnText: { fontSize: 12, fontWeight: "700" as const },
+    toolbarBtnText: { fontSize: 12, fontFamily: "DMSans_700Bold" },
   });
 }
 
@@ -1718,18 +1718,18 @@ function makeMarkdownStyles(c: Colors) {
     },
     text: { flexShrink: 1, flexWrap: "wrap" as const, fontFamily: "Inter_400Regular" },
     heading1: {
-      color: c.text, fontSize: 17, fontWeight: "700" as const, letterSpacing: -0.4,
+      color: c.text, fontSize: 17, letterSpacing: -0.4,
       fontFamily: "Inter_700Bold",
       marginBottom: 8, marginTop: 14, paddingBottom: 6,
       borderBottomWidth: 1.5, borderBottomColor: c.accentLight,
     },
     heading2: {
-      color: c.text, fontSize: 15, fontWeight: "700" as const, letterSpacing: -0.2,
+      color: c.text, fontSize: 15, letterSpacing: -0.2,
       fontFamily: "Inter_700Bold",
       marginBottom: 6, marginTop: 12,
     },
     heading3: {
-      color: c.accentLight, fontSize: 12, fontWeight: "600" as const,
+      color: c.accentLight, fontSize: 12,
       fontFamily: "Inter_600SemiBold",
       marginBottom: 4, marginTop: 8, letterSpacing: 0.5, textTransform: "uppercase" as const,
     },
@@ -1740,7 +1740,7 @@ function makeMarkdownStyles(c: Colors) {
     list_item: { color: c.textSub, fontSize: 16, lineHeight: 26, flexShrink: 1, marginVertical: 2, fontFamily: "Inter_400Regular" },
     code_inline: {
       backgroundColor: c.accentLight + "1a", color: c.accentLight,
-      borderRadius: 5, paddingHorizontal: 6, fontSize: 12.5, fontWeight: "500" as const,
+      borderRadius: 5, paddingHorizontal: 6, fontSize: 12.5,
       fontFamily: Platform.OS === "ios" ? "Menlo" : "monospace",
     },
     fence: {
@@ -1755,7 +1755,7 @@ function makeMarkdownStyles(c: Colors) {
     table: { marginVertical: 0 },
     thead: { backgroundColor: c.accent + "28" },
     th: {
-      color: c.accentLight, fontWeight: "700" as const,
+      color: c.accentLight, fontFamily: "DMSans_700Bold",
       paddingHorizontal: 14, paddingVertical: 11,
       fontSize: 12, letterSpacing: 0.4,
       minWidth: 120,

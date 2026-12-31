@@ -1,4 +1,80 @@
 {
+  "plus": {
+    "simulator": {
+      "eyebrow": "Nuvos Plus",
+      "title": "Strategy Lab",
+      "subtitle": "Backtesting real con datos de mercado: compara tu estrategia contra el S&P 500 y un clásico 60/40, pruébala contra crisis históricas reales, y entiende si su riesgo es típico para tu perfil — no una proyección genérica.",
+      "addEtfPlaceholder": "Agregar ticker...",
+      "maxPositionsReached": "Puedes combinar hasta {{max}} instrumentos.",
+      "weightSum": "Suma de ponderaciones: {{sum}}%",
+      "initialCapital": "Capital inicial",
+      "monthlyContribution": "Aportación mensual (opcional)",
+      "period": "Periodo",
+      "periodOptions": { "1y": "1 año", "3y": "3 años", "5y": "5 años", "10y": "10 años" },
+      "rebalanceFrequency": "Rebalanceo",
+      "rebalanceOptions": { "none": "Sin rebalanceo", "monthly": "Mensual", "quarterly": "Trimestral", "annual": "Anual" },
+      "run": "Simular",
+      "running": "Simulando…",
+      "resultTitle": "Resultado",
+      "finalValue": "Valor final",
+      "totalContributed": "Total aportado",
+      "totalGrowth": "Crecimiento",
+      "moneyWeightedNote": "Valor real del dinero, con aportaciones y rebalanceo aplicados — no es una tasa anualizada.",
+      "twrrTitle": "La estrategia en sí (sin aportaciones)",
+      "cagr": "CAGR",
+      "volatility": "Volatilidad anualizada",
+      "maxDrawdown": "Caída máxima",
+      "sharpe": "Sharpe",
+      "sharpeAssumption": "Asume una tasa libre de riesgo de {{rate}}% — no es una tasa real en vivo.",
+      "twrrNote": "Compra-y-retención con pesos fijos, para medir la estrategia en sí sin que el momento de las aportaciones la distorsione.",
+      "unavailable": "No pudimos simular con los datos disponibles.",
+      "unavailableReason": {
+        "no_price_data": "No hay historial de precios para {{ticker}}.",
+        "insufficient_coverage": "Al menos uno de los instrumentos no tiene historial suficiente para todo el periodo elegido."
+      },
+      "error": "No se pudo generar la simulación. Intenta de nuevo.",
+      "retry": "Reintentar",
+      "disclaimer": "Simulación educativa con datos históricos reales (precios diarios ajustados por dividendos/splits). No incluye comisiones de bróker ni impuestos, no predice rendimientos futuros y no es una recomendación de inversión.",
+      "vsSp500": "{{diff}}pp vs. S&P 500",
+      "chart": {
+        "title": "Tu estrategia vs. el mercado",
+        "subtitle": "Mismo periodo, mismos $100 iniciales normalizados — comparación directa, no dos gráficas distintas.",
+        "yourStrategy": "Tu estrategia"
+      },
+      "explain": {
+        "cagr": "Cuánto creció tu estrategia por año, en promedio, durante todo el periodo.",
+        "volatility": "Qué tanto subió y bajó el valor de tu estrategia — más alto significa un camino más agitado, no necesariamente peor resultado.",
+        "maxDrawdown": "La caída más grande que sufrió tu estrategia desde un máximo, en el periodo analizado.",
+        "sharpe": "Retorno obtenido por cada unidad de riesgo asumido — más alto es mejor, pero depende del supuesto de tasa libre de riesgo de abajo."
+      },
+      "riskProfile": {
+        "title": "Tu perfil declarado: {{cohort}}",
+        "cohort": { "conservative": "conservador", "moderate": "moderado", "aggressive": "agresivo" },
+        "status": {
+          "typical": "La volatilidad de esta estrategia es típica para tu perfil.",
+          "higher_than_typical": "Esta estrategia tuvo más volatilidad de lo típico para tu perfil.",
+          "lower_than_typical": "Esta estrategia tuvo menos volatilidad de lo típico para tu perfil.",
+          "unknown": "No tenemos tu perfil de riesgo declarado todavía."
+        },
+        "bandText": "Para un perfil como el tuyo, lo típico es entre {{low}}% y {{high}}% de volatilidad anualizada."
+      },
+      "stressTests": {
+        "title": "Pruebas de estrés: crisis reales del pasado",
+        "subtitle": "Cómo le habría ido a TU asignación durante dos caídas reales del mercado — hechos históricos, nunca una proyección.",
+        "maxDrawdown": "caída máx. {{pct}}%",
+        "unavailable": "No hay historial suficiente para esta ventana con tus ETFs actuales."
+      },
+      "narrative": {
+        "title": "Lo que esto significa para ti",
+        "beatSp500": "Tu estrategia superó al S&P 500 por {{diff}} puntos porcentuales de CAGR en este periodo.",
+        "behindSp500": "Tu estrategia quedó {{diff}} puntos porcentuales de CAGR por debajo del S&P 500 en este periodo.",
+        "moreVolatileThanSp500": "Tuvo {{diff}} puntos más de volatilidad anualizada que el S&P 500 — un camino más agitado para llegar a ese resultado.",
+        "lessVolatileThanSp500": "Tuvo {{diff}} puntos menos de volatilidad anualizada que el S&P 500 — un camino más estable.",
+        "bearMarketFact": "Durante el mercado bajista de 2022, esta misma asignación habría caído {{pct}}%.",
+        "riskAboveProfile": "La volatilidad resultante está por encima de lo típico para tu perfil de riesgo declarado — vale la pena revisar si la mezcla refleja cuánto riesgo realmente quieres asumir."
+      }
+    }
+  },
   "common": {
     "userLevel": {
       "basico": "Básico",
@@ -352,6 +428,47 @@
   "profile": {
     "viewDetails": "Ver detalles",
     "hideDetails": "Ocultar",
+    "annualReturns": {
+      "title": "Mis rendimientos anuales",
+      "subtitle": "Registra el rendimiento de cada año que has invertido y mira tu promedio real",
+      "addYear": "Agregar año",
+      "empty": "Aún no has registrado ningún año. Agrega el primero para empezar a ver tu rendimiento promedio.",
+      "annualizedAvg": "Promedio anualizado (CAGR)",
+      "simpleAvg": "Promedio simple",
+      "yearsTracked": "Años registrados",
+      "bestYear": "Mejor año",
+      "worstYear": "Peor año",
+      "totalGrowth": "Crecimiento acumulado",
+      "positiveYears": "Años positivos",
+      "negativeYears": "Años negativos",
+      "modalTitleAdd": "Agregar rendimiento anual",
+      "modalTitleEdit": "Editar rendimiento de {{year}}",
+      "yearLabel": "Año",
+      "returnLabel": "Rendimiento del año (%)",
+      "returnPlaceholder": "Ej. 12.5 o -8.3",
+      "noteLabel": "Nota (opcional)",
+      "notePlaceholder": "Ej. aportaciones extra, cambio de bróker...",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "delete": "Eliminar",
+      "confirmDelete": "¿Eliminar el rendimiento de {{year}}?",
+      "yearInUse": "Ese año ya está registrado — se actualizará su valor. ¿Continuar?",
+      "invalidYear": "El año debe estar entre 1950 y {{maxYear}}",
+      "invalidReturn": "Ingresa un número válido para el rendimiento",
+      "saveError": "No se pudo guardar. Intenta de nuevo.",
+      "loadError": "No se pudieron cargar tus rendimientos anuales.",
+      "geometricNote": "El CAGR es lo que realmente ganaste cada año compuesto — casi siempre menor que el promedio simple cuando tus rendimientos varían de un año a otro.",
+      "editHint": "Toca un año para editarlo o eliminarlo",
+      "liveBadge": "YTD en vivo",
+      "liveInfoBody": "Este es tu rendimiento real del año en curso (YTD), calculado con los precios reales de tu portafolio — el mismo número que ves en Portafolio y en tu Wrapped anual. Se va actualizando solo, día a día, conforme avanza el año: no puedes editarlo ni borrarlo a mano.",
+      "liveInfoClose": "Entendido",
+      "liveYearBlocked": "El año en curso se actualiza automáticamente con tu rendimiento real — no se puede editar a mano.",
+      "vsBenchmarkTitle": "Tú vs {{label}} (CAGR)",
+      "you": "Tú",
+      "sp500Short": "S&P 500",
+      "beatingBenchmark": "+{{pts}} pts por encima del {{label}}",
+      "laggingBenchmark": "-{{pts}} pts por debajo del {{label}}"
+    },
     "marketNews": "Noticias del mercado",
     "notificationsSubtitle": "Alertas de precio y actividad",
     "supportSubtitle": "Ayuda y contacto directo",
@@ -662,7 +779,13 @@
       "regShort": "Reg.",
       "close": "Cierre",
       "prePrefix": "Pre",
-      "postPrefix": "Post"
+      "postPrefix": "Post",
+      "metrics": {
+        "volume": "Volumen",
+        "marketCap": "Cap.",
+        "pe": "P/E",
+        "earnings": "Earnings"
+      }
     },
     "search": {
       "placeholder": "Busca ticker: NVDA, AAPL, TSLA…"
@@ -929,6 +1052,10 @@
       "button": "Buscar",
       "error": "No se pudo calcular el valor intrínseco para esa búsqueda."
     },
+    "catalogSearch": {
+      "noMatch": "Ninguna empresa publicada coincide con \"{{query}}\".",
+      "quickAnalysisCta": "Ver análisis rápido de \"{{query}}\""
+    },
     "stats": {
       "price": "Precio",
       "intrinsicValue": "Valor intrínseco",
@@ -1164,8 +1291,8 @@
       "examplesLabel": "Prueba con:"
     },
     "featured": {
-      "undervaluedTitle": "Empresas infravaloradas",
-      "undervaluedDesc": "Precio actual por debajo del valor razonable que calcula Nuvos.",
+      "undervaluedTitle": "Empresas a buen precio",
+      "undervaluedDesc": "Hoy cuestan menos de lo que Nuvos calcula que realmente valen.",
       "highQualityTitle": "Empresas de alta calidad",
       "highQualityDesc": "Negocios con el Score Nuvos más alto, sin importar el precio de hoy.",
       "count": "{{count}} empresas"
@@ -1175,7 +1302,7 @@
       "count": "{{count}} empresas"
     },
     "chips": {
-      "criterionUndervalued": "Infravaloradas",
+      "criterionUndervalued": "A buen precio",
       "criterionHighQuality": "Alta calidad",
       "activeFilters": "Filtros activos:",
       "clearFilters": "Limpiar filtros",
@@ -1481,8 +1608,10 @@
       "premium": "Premium"
     },
     "cash": {
-      "title": "💵 Efectivo disponible para invertir",
-      "addCta": "+ Agregar efectivo",
+      "title": "Efectivo disponible para invertir",
+      "description": "Tu dinero en CETES, banco u otros instrumentos — cuenta hacia tu total.",
+      "totalLabel": "Saldo total disponible",
+      "addCashCta": "Agregar efectivo",
       "amountPlaceholder": "Monto ({{currency}})",
       "labelPlaceholder": "Nota (opcional)",
       "cancel": "Cancelar",
@@ -1588,13 +1717,22 @@
     },
     "goal": {
       "title": "META FINANCIERA",
+      "label": "Meta financiera",
+      "description": "Tu objetivo y cuánto te falta para llegar.",
       "reachedBadge": "¡Alcanzada!",
+      "reached": "¡Alcanzada!",
       "completed": "completado",
       "accumulated": "acumulados",
+      "accumulatedLabel": "Capital acumulado",
+      "remainingLabel": "Capital restante",
       "reachedFull": "Meta alcanzada 🎉",
+      "goalReached": "¡Meta alcanzada! 🎉",
       "remaining": "Faltan",
       "target": "Meta:",
+      "goalPrefix": "Meta:",
       "rateNote": "A tasa del {{rate}}/año (histórico), llegas en {{time}}",
+      "rateLabel": "Si mantienes un rendimiento del {{rate}} anual, llegarías en {{time}}",
+      "rateDisclaimer": "Es un supuesto tuyo para estimar el tiempo — no es una predicción ni una garantía de Nuvos sobre tu rendimiento real.",
       "timeMonths": "{{count}} meses",
       "timeYearHalf": "~1 año y medio",
       "timeYears": "~{{count}} años"
@@ -1766,10 +1904,29 @@
       },
       "summary": {
         "emptyPortfolio": "Agrega posiciones para ver tu distribución.",
+        "noVerifiedValue": "No pudimos verificar el valor de mercado de ninguna posición — revisa las posiciones abajo.",
         "positionsCount": "{{count}} posiciones",
         "unverifiableNote": "{{count}} posición(es) no se pudieron verificar — esto puede limitar lo que mostramos en sectores y geografía.",
-        "actionUnderstand": "Entender mi distribución"
+        "actionUnderstand": "Entender mi distribución",
+        "actionUnderstandHint": "Revisa posiciones, sectores y geografía con el detalle que quieras.",
+        "actionSimulate": "Antes de invertir",
+        "actionSimulateHint": "Simula una inversión hipotética antes de decidir.",
+        "seeBreakdown": "Ver desglose y cómo lo calculamos",
+        "pulse": {
+          "title": "Qué cambió desde tu última comparación",
+          "before": "Antes",
+          "after": "Ahora",
+          "seeDates": "Ver fechas y cobertura",
+          "comparedDates": "Comparación entre el {{before}} y el {{after}}.",
+          "partialCoverage": "Esta comparación tiene cobertura parcial en alguna dimensión — algunas diferencias podrían deberse a eso, no a un cambio económico real.",
+          "exploreSectors": "Explorar sectores",
+          "explorePositions": "Explorar posiciones"
+        }
       },
+      "understand": {
+        "exploreTitle": "Explora tu portafolio"
+      },
+      "detailsToggle": "Ver cobertura, fuentes y datos no incluidos",
       "nav": {
         "backToSummary": "Resumen"
       },
@@ -1860,13 +2017,30 @@
         "otherChanges": "Otros cambios",
         "disclaimer": "Estas observaciones se generan con reglas fijas sobre los datos reales de antes y después — nunca con inteligencia artificial, puntuaciones de riesgo ni recomendaciones de compra o venta.",
         "noBeforeVerified": "No pudimos verificar ninguna posición real antes de esta simulación — el \"antes\" parte de cero.",
+        "mostRelevantChange": "Cambio de exposición más relevante",
+        "sectorTitle": "Distribución sectorial",
+        "concentrationTitle": "Posición con mayor peso: {{ticker}}",
+        "geographyTitle": "Exposición geográfica",
+        "coverageTitle": "Cobertura de datos",
+        "coverageNote": "Cobertura sectorial: {{before}} antes → {{after}} después.",
+        "concentrationChangeLabel": "Peso antes y después",
+        "understand": {
+          "title": "Lo que debes entender de esta simulación",
+          "empty": "No hay suficientes datos para generar observaciones sobre esta simulación.",
+          "categoryTitles": {
+            "position_weight": "Peso de tu inversión",
+            "sector_shift": "Cambio sectorial",
+            "concentration_change": "Cambio de concentración",
+            "coverage_gap": "Datos no incluidos"
+          }
+        },
         "error": {
           "invalid": "No pudimos simular esta inversión.",
           "generic": "No pudimos generar la simulación en este momento."
         },
         "perspective": {
-          "distribution": "Sectores",
-          "exposure": "Geografía",
+          "distribution": "Distribución",
+          "exposure": "Exposición",
           "history": "Historia"
         },
         "history": {
@@ -1878,6 +2052,45 @@
           "partialWindow": "ventana parcial — no todos los instrumentos tienen historial completo",
           "warnings": "Algunos datos tienen advertencias — revisa en la web para el detalle completo.",
           "errorGeneric": "No pudimos generar la comparación histórica en este momento."
+        },
+        "whatIf": {
+          "title": "¿Qué habría pasado si hubieras invertido?",
+          "subtitle": "Descubre cuánto valdría hoy tu inversión si hubieras comprado este activo en el pasado y lo hubieras mantenido.",
+          "period": {
+            "ytd": "En lo que va del año",
+            "1y": "1 año",
+            "3y": "3 años",
+            "5y": "5 años",
+            "real": "Tu posición real"
+          },
+          "loading": "Calculando la simulación histórica…",
+          "errorGeneric": "No pudimos calcular esta simulación en este momento. Intenta de nuevo en unos segundos.",
+          "finalValue": "Valor hipotético actual",
+          "initialAmount": "Capital inicial",
+          "cagr": "Rentabilidad anualizada (CAGR)",
+          "cagrNotAvailable": "El periodo es demasiado corto para calcular una tasa anualizada.",
+          "dateRange": "Del {{start}} al {{end}} ({{observations}} sesiones de cotización).",
+          "windowPartial": "Historial parcial: el dato más antiguo disponible de este activo es el {{start}} — no se remonta más atrás.",
+          "nativeCurrencyNote": "Este resultado está en {{currency}}, la moneda en la que cotiza {{ticker}} — no se convirtió a {{portfolioCurrency}}, la moneda de tu portafolio.",
+          "fetchWarningsNote": "Encontramos alguna inconsistencia menor en el historial de precios de este activo; se usó el primer valor real visto en cada fecha.",
+          "methodologyToggle": "Ver metodología y fuentes",
+          "sourcesTitle": "Fuentes",
+          "periodUnavailable": {
+            "insufficient_history": "No hay suficiente historial de precios de este activo para este periodo.",
+            "window_too_short": "El historial disponible para este periodo es demasiado corto para una simulación confiable.",
+            "no_price_history": "No encontramos historial de precios para este activo.",
+            "no_valid_lots_with_price": "No pudimos valorar tus compras de este activo con la información de precios disponible.",
+            "no_real_position": "No tienes una posición abierta en este activo en este portafolio.",
+            "generic": "No pudimos calcular esta simulación para el periodo seleccionado con la información disponible."
+          },
+          "realPosition": {
+            "note": "Calculado con las compras reales que ya tienes registradas en Portafolio para {{ticker}} — no con un monto o periodo elegido aquí.",
+            "cagrApprox": "Aproximado: promedio ponderado por el monto y la antigüedad de cada compra — no es una tasa interna de retorno (TIR) exacta.",
+            "lotsToggle": "Ver el detalle de tus compras",
+            "lotPurchaseDate": "Fecha de compra",
+            "lotAmount": "Monto invertido",
+            "lotCurrentValue": "Valor hoy"
+          }
         }
       }
     },
@@ -2636,6 +2849,8 @@
     "loadMore": "Cargar más"
   },
   "vault": {
+    "profileLinkTitle": "Nuvos Vault",
+    "profileLinkSubtitle": "Tus análisis, notas y tesis guardadas, en un solo lugar",
     "overview": {
       "title": "Nuvos Vault",
       "subtitle": "La memoria financiera personal de tus análisis, tesis y decisiones",
@@ -4904,6 +5119,23 @@
       "noDescription": "No tenemos todavía una descripción simplificada y validada para este fondo en español.",
       "ctaFromDetail": "Comparar con otro ETF"
     },
+    "xray": {
+      "title": "Radiografía de tus ETFs",
+      "subtitle": "Solo tus ETFs: exposición sectorial y geográfica, concentración, y qué pasaría si agregas otro ETF de otro sector o índice.",
+      "loadError": "No pudimos cargar la radiografía de tus ETFs.",
+      "simError": "No pudimos simular esta adición.",
+      "emptyHasOtherAssets": "Tu portafolio tiene posiciones, pero ningún ETF todavía — esta radiografía solo cubre ETFs.",
+      "emptyNoPortfolio": "Todavía no tienes ETFs en tu portafolio.",
+      "goToPortfolio": "Ir a tu Portafolio →",
+      "scopeNote": "Solo se muestran tus ETFs — tus acciones individuales no entran en estos cálculos.",
+      "simTitle": "¿Qué pasaría si agregas otro ETF?",
+      "simSubtitle": "Simula sumar un ETF de otro sector, región o índice a tu radiografía actual — solo ETFs, nunca acciones individuales.",
+      "tickerPlaceholder": "Ticker del ETF",
+      "simRun": "Simular",
+      "simResultTitle": "Con {{ticker}} ({{amount}})",
+      "sectorDeltaTitle": "Cambio en sectores",
+      "countryDeltaTitle": "Cambio geográfico"
+    },
     "explorer": {
       "title": "Explorar ETFs",
       "subtitle": "Encuentra fondos cotizados por nombre, ticker o categoría.",
@@ -4913,8 +5145,17 @@
       "searchPlaceholder": "Busca por nombre o ticker (ej. Vanguard, Technology, VOO)",
       "searchEmpty": "No encontramos ETFs que coincidan con \"{{query}}\".",
       "searchError": "No pudimos buscar en este momento. Intenta de nuevo.",
+      "heroEyebrow": "INVIERTE CON CONOCIMIENTO",
+      "heroTitle": "Entiende qué estás comprando antes de elegir un ETF",
+      "heroSubtitle": "Compara costos, concentración y exposición con información clara. Así puedes descartar lo que no encaja y profundizar en lo que sí quieres entender.",
+      "value": {
+        "costs": "Cuánto puede costarte",
+        "exposure": "En qué estás invirtiendo",
+        "risk": "Qué tan concentrado está"
+      },
       "categoriesTitle": "Categorías",
       "categoriesEducationalNote": "Estas categorías son agrupaciones curadas para explorar, no una clasificación sectorial GICS formal.",
+      "categoriesLoading": "Cargando categorías…",
       "categoriesError": "No pudimos cargar las categorías en este momento.",
       "categories": {
         "mercado_amplio": "Mercado amplio",
@@ -4925,8 +5166,13 @@
         "consumo_e_industria": "Consumo e industria"
       },
       "resultsTitle": "Resultados",
+      "searchLoading": "Buscando…",
+      "loadingMore": "Cargando más…",
+      "moreSearchResults": "Ver más ETFs",
+      "loadingSearchResults": "Buscando más ETFs…",
       "cardUnavailable": "No pudimos cargar los datos de este ETF en este momento.",
       "expenseRatioLabel": "Comisión anual",
+      "expenseRatioExplainer": "Lo que el fondo cobra cada año, automáticamente, sobre el dinero que tienes invertido en él.",
       "discoveryTitle": "Empieza por conocer estos fondos",
       "discoveryNote": "Estos son ejemplos educativos de distintos tipos de exposición — no son una recomendación ni representan las mejores opciones disponibles.",
       "categoryCuratedNote": "Selección curada de ejemplos conocidos — no es una lista exhaustiva de todos los ETFs en esta categoría.",
@@ -4934,7 +5180,10 @@
       "loadMore": "Cargar más",
       "dominantSectorLabel": "Sector dominante",
       "compareCta": "Comparar",
-      "labCta": "Lab"
+      "ownershipCta": "Costo real",
+      "labCta": "Portfolio Lab",
+      "simulatorCta": "Simulador de estrategia",
+      "xrayCta": "Radiografía de tu portafolio"
     },
     "lab": {
       "title": "Portfolio Lab",
@@ -4958,6 +5207,10 @@
       "historicalNotComparable": "Estos ETFs cotizan en monedas distintas — los rendimientos no se comparan directamente entre sí.",
       "oneYearReturn": "{{pct}}% a 1 año",
       "historicalUnavailable": "Sin datos suficientes",
+      "hideCompare": "Ocultar comparación",
+      "showCompare": "Comparar con otra cartera",
+      "compareTitle": "Comparar carteras hipotéticas",
+      "selectPortfolioToCompare": "Selecciona una cartera para comparar",
       "disclaimer": "Portfolio Lab es una herramienta educativa de experimentación. Nuvos nunca recomienda qué ETF comprar, vender o qué ponderación usar — solo te ayuda a entender lo que estarías construyendo. La exposición se calcula a nivel agregado del fondo, no por empresa individual, porque los datos de holdings individuales no están disponibles actualmente."
     },
     "ownership": {
@@ -4978,6 +5231,10 @@
       "expenseRatioInline": "comisión anual {{pct}}%",
       "expenseRatioUnavailable": "No pudimos confirmar la comisión real de este ETF — no se incluye en la simulación.",
       "costImpactLine": "El costo acumulado te resta {{impact}} ({{pct}}%) frente a un escenario sin comisión.",
+      "tableTitle": "Impacto del costo por horizonte",
+      "colEtf": "ETF",
+      "yearsShort": "{{n}}a",
+      "tableNote": "Cada celda muestra cuánto capital pierdes solo por la comisión del fondo, comparado con un escenario idéntico sin ningún costo — con la misma aportación y el mismo rendimiento hipotético.",
       "disclaimer": "Esta simulación es una herramienta educativa determinista, no una predicción. No incluye diferencia de tracking, spread de compra-venta, liquidez ni impuestos — esos datos no están disponibles de forma confiable todavía. Nuvos nunca recomienda qué ETF comprar o vender."
     },
     "compare": {
@@ -5026,6 +5283,11 @@
         "insufficient": "Historial insuficiente para calcular estas métricas de forma fiable."
       },
       "annualCostExample": "Costo anual aprox. por {{amount}}",
+      "costsAndPositions": {
+        "title": "Costos y posiciones",
+        "incomplete": "No tenemos la comisión anual para todos los fondos; no calculamos una diferencia estimada.",
+        "spread": "Diferencia entre la comisión más alta y la más baja: {{percentagePoints}} puntos porcentuales, equivalente a {{currency}} {{amount}} al año por cada 10,000 invertidos. Es un ejemplo proporcional, no incluye costos del bróker."
+      },
       "portfolio": {
         "title": "¿Cómo cambiaría mi cartera?",
         "description": "Simula el mismo aporte hipotético en cada ETF sobre la cartera activa ({{portfolio}}), en {{currency}}. Solo se usan exposiciones verificadas por sector y país.",

@@ -120,7 +120,17 @@ export function CompanyDiagnosticBacktestPanel({ colors }: { colors: any }) {
     return () => { cancelled = true; };
   }, []);
 
-  if (!data || !data.months || data.months.length === 0) return null;
+  // A partially-populated worker cache write (one series empty while
+  // `months` isn't) made `rowPoints[i][rowPoints[i].length - 1].y` below
+  // throw on `undefined` — crashing this screen for every ticker lookup
+  // until the cache was overwritten. Require every series to actually
+  // match `months` in length, same as the already-checked months guard.
+  if (
+    !data || !data.months || data.months.length === 0 ||
+    data.undervalued_series?.length !== data.months.length ||
+    data.overvalued_series?.length !== data.months.length ||
+    data.sp500_series?.length !== data.months.length
+  ) return null;
 
   const all = [...data.undervalued_series, ...data.overvalued_series, ...data.sp500_series];
   const min = Math.min(...all) * 0.92;

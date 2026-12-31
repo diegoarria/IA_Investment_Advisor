@@ -284,7 +284,7 @@ function screenStyles(c: Colors) {
     content: { padding: 16, paddingBottom: 48, gap: 14 },
 
     etfBlock: { gap: 12 },
-    etfTitle: { fontSize: 18, fontWeight: "800", color: c.text },
+    etfTitle: { fontSize: 18, fontFamily: "DMSans_800ExtraBold", color: c.text },
     etfSubtitle: { fontSize: 12, color: c.textMuted, marginTop: 2 },
     etfExplainer: {
       flexDirection: "row", alignItems: "flex-start", gap: 10, borderRadius: 14,
@@ -296,8 +296,8 @@ function screenStyles(c: Colors) {
     etfCard: { borderRadius: 14, padding: 14, backgroundColor: c.card, borderWidth: 1, borderColor: c.border },
     etfCardHeader: { flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 6 },
     etfTickerPill: { borderRadius: 10, paddingHorizontal: 10, paddingVertical: 4 },
-    etfTickerText: { fontSize: 15, fontWeight: "900" },
-    etfName: { fontSize: 13, fontWeight: "600", color: c.text },
+    etfTickerText: { fontSize: 15, fontFamily: "DMSans_800ExtraBold" },
+    etfName: { fontSize: 13, fontFamily: "DMSans_600SemiBold", color: c.text },
     etfDesc: { fontSize: 11, lineHeight: 16, color: c.textMuted },
     etfLockedNotice: { fontSize: 10, textAlign: "center", color: c.textDim ?? c.textMuted },
 
@@ -307,25 +307,25 @@ function screenStyles(c: Colors) {
     },
     heroGlow: { position: "absolute", width: 220, height: 220, borderRadius: 110, top: -110, right: -70, backgroundColor: TOOL + "22" },
     heroIcon: { width: 44, height: 44, borderRadius: 14, backgroundColor: TOOL, alignItems: "center", justifyContent: "center", marginBottom: 14 },
-    heroEyebrow: { fontSize: 10, fontWeight: "900", letterSpacing: 1.4, color: TOOL, marginBottom: 4 },
-    heroTitle: { fontSize: 22, fontWeight: "900", letterSpacing: -0.5, color: c.text, lineHeight: 27 },
+    heroEyebrow: { fontSize: 10, fontFamily: "DMSans_800ExtraBold", letterSpacing: 1.4, color: TOOL, marginBottom: 4 },
+    heroTitle: { fontSize: 22, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.5, color: c.text, lineHeight: 27 },
     heroSubtitle: { fontSize: 13, lineHeight: 19, color: c.textSub, marginTop: 6 },
     heroMeta: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 14 },
     metaPill: {
       flexDirection: "row", alignItems: "center", gap: 5, borderRadius: 20,
       paddingHorizontal: 10, paddingVertical: 5, backgroundColor: c.card, borderWidth: 1, borderColor: c.border,
     },
-    metaText: { fontSize: 11, fontWeight: "700", color: c.textSub },
+    metaText: { fontSize: 11, fontFamily: "DMSans_700Bold", color: c.textSub },
 
     stats: { flexDirection: "row", gap: 10 },
     stat: {
       flex: 1, borderRadius: 16, paddingVertical: 12, alignItems: "center",
       backgroundColor: c.card, borderWidth: 1, borderColor: c.border,
     },
-    statValue: { fontSize: 20, fontWeight: "900", color: c.text },
-    statLabel: { fontSize: 10, fontWeight: "700", color: c.textMuted, marginTop: 2, textAlign: "center" },
+    statValue: { fontSize: 20, fontFamily: "DMSans_800ExtraBold", color: c.text },
+    statLabel: { fontSize: 10, fontFamily: "DMSans_700Bold", color: c.textMuted, marginTop: 2, textAlign: "center" },
 
-    sectionTitle: { fontSize: 12, fontWeight: "900", letterSpacing: 0.6, color: c.textMuted, textTransform: "uppercase", marginTop: 4 },
+    sectionTitle: { fontSize: 12, fontFamily: "DMSans_800ExtraBold", letterSpacing: 0.6, color: c.textMuted, textTransform: "uppercase", marginTop: 4 },
 
     stateCard: {
       borderRadius: 20, padding: 28, alignItems: "center", gap: 12,
@@ -333,7 +333,7 @@ function screenStyles(c: Colors) {
     },
     stateText: { fontSize: 13, lineHeight: 19, color: c.textMuted, textAlign: "center" },
     retryBtn: { flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: TOOL, borderRadius: 14, paddingHorizontal: 18, paddingVertical: 10 },
-    retryText: { color: "#fff", fontWeight: "800", fontSize: 13 },
+    retryText: { color: "#fff", fontFamily: "DMSans_800ExtraBold", fontSize: 13 },
 
     disclaimer: { flexDirection: "row", gap: 8, paddingHorizontal: 4, marginTop: 4 },
     disclaimerText: { flex: 1, fontSize: 11, lineHeight: 16, color: c.textMuted },
@@ -348,35 +348,35 @@ function cardStyles(c: Colors) {
     },
     topRow: { flexDirection: "row", alignItems: "center", gap: 10 },
     rank: { width: 22, height: 22, borderRadius: 11, alignItems: "center", justifyContent: "center", backgroundColor: TOOL + "22" },
-    rankText: { fontSize: 11, fontWeight: "900", color: TOOL },
-    ticker: { fontSize: 17, fontWeight: "900", color: c.text, letterSpacing: -0.3 },
+    rankText: { fontSize: 11, fontFamily: "DMSans_800ExtraBold", color: TOOL },
+    ticker: { fontSize: 17, fontFamily: "DMSans_800ExtraBold", color: c.text, letterSpacing: -0.3 },
     name: { fontSize: 12, color: c.textMuted, marginTop: 1 },
     mosPill: { alignItems: "center", borderRadius: 14, paddingHorizontal: 10, paddingVertical: 6, backgroundColor: "rgba(34,197,94,0.14)" },
-    mosValue: { fontSize: 15, fontWeight: "900", color: "#22c55e" },
-    mosLabel: { fontSize: 9, fontWeight: "700", color: "#22c55e", opacity: 0.85 },
+    mosValue: { fontSize: 15, fontFamily: "DMSans_800ExtraBold", color: "#22c55e" },
+    mosLabel: { fontSize: 9, fontFamily: "DMSans_700Bold", color: "#22c55e", opacity: 0.85 },
 
     chips: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
     chip: { flexDirection: "row", alignItems: "center", gap: 4, borderRadius: 20, paddingHorizontal: 9, paddingVertical: 4, backgroundColor: c.bgRaised },
-    chipText: { fontSize: 11, fontWeight: "600", color: c.textMuted },
+    chipText: { fontSize: 11, fontFamily: "DMSans_600SemiBold", color: c.textMuted },
 
     valueBlock: { gap: 8 },
     valueLabels: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-end" },
-    smallLabel: { fontSize: 10, fontWeight: "800", letterSpacing: 0.4, color: c.textMuted, textTransform: "uppercase" },
-    priceNow: { fontSize: 16, fontWeight: "900", color: c.text, marginTop: 2 },
-    baseValue: { fontSize: 16, fontWeight: "900", color: GREEN, marginTop: 2 },
+    smallLabel: { fontSize: 10, fontFamily: "DMSans_800ExtraBold", letterSpacing: 0.4, color: c.textMuted, textTransform: "uppercase" },
+    priceNow: { fontSize: 16, fontFamily: "DMSans_800ExtraBold", color: c.text, marginTop: 2 },
+    baseValue: { fontSize: 16, fontFamily: "DMSans_800ExtraBold", color: GREEN, marginTop: 2 },
     track: { height: 8, borderRadius: 4, backgroundColor: GREEN + "22", overflow: "hidden" },
     trackFill: { height: "100%", borderRadius: 4, backgroundColor: c.textSub },
 
     scenarios: { flexDirection: "row", gap: 8 },
     scenario: { flex: 1, alignItems: "center", borderRadius: 12, paddingVertical: 8, paddingHorizontal: 4, backgroundColor: c.bgRaised },
     scenarioBase: { backgroundColor: "rgba(0,168,94,0.1)", borderWidth: 1, borderColor: "rgba(0,168,94,0.3)" },
-    scenarioLabel: { fontSize: 9, fontWeight: "900", textTransform: "uppercase" },
-    scenarioValue: { fontSize: 13, fontWeight: "800", color: c.text, marginTop: 2 },
+    scenarioLabel: { fontSize: 9, fontFamily: "DMSans_800ExtraBold", textTransform: "uppercase" },
+    scenarioValue: { fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: c.text, marginTop: 2 },
 
     footer: {
       flexDirection: "row", alignItems: "center", justifyContent: "flex-end", gap: 2,
       borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.border, paddingTop: 10,
     },
-    footerText: { fontSize: 12, fontWeight: "800", color: TOOL },
+    footerText: { fontSize: 12, fontFamily: "DMSans_800ExtraBold", color: TOOL },
   });
 }

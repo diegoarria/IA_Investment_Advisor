@@ -116,7 +116,7 @@ export function Expandable({ title, colors, children }: { title: string; colors:
     <View>
       <TouchableOpacity onPress={() => setOpen((v) => !v)} style={{ flexDirection: "row", alignItems: "center", gap: 6 }} activeOpacity={0.7}>
         <Ionicons name={open ? "chevron-down" : "chevron-forward"} size={14} color={colors.textMuted} />
-        <Text style={{ fontSize: 13, fontWeight: "700", color: colors.textMuted }}>{title}</Text>
+        <Text style={{ fontSize: 13, fontFamily: "DMSans_700Bold", color: colors.textMuted }}>{title}</Text>
       </TouchableOpacity>
       {open && <View style={{ marginTop: 10 }}>{children}</View>}
     </View>
@@ -126,22 +126,22 @@ export function Expandable({ title, colors, children }: { title: string; colors:
 const styles = StyleSheet.create({
   indicatorGrid: { flexDirection: "row", flexWrap: "wrap", borderRadius: 16, overflow: "hidden", borderWidth: StyleSheet.hairlineWidth, marginBottom: 16 },
   indicatorCell: { width: "50%", paddingHorizontal: 14, paddingVertical: 12, borderWidth: StyleSheet.hairlineWidth },
-  indicatorValue: { fontSize: 19, fontWeight: "900", letterSpacing: -0.3 },
-  indicatorLabel: { fontSize: 11, fontWeight: "700", marginTop: 3 },
+  indicatorValue: { fontSize: 19, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.3 },
+  indicatorLabel: { fontSize: 11, fontFamily: "DMSans_700Bold", marginTop: 3 },
   indicatorSub: { fontSize: 10.5, marginTop: 1 },
   row: { paddingVertical: 10, minHeight: 52 },
   rowTop: { flexDirection: "row", alignItems: "center", marginBottom: 6 },
   rowTopInner: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline", gap: 8 },
-  rowLabel: { fontSize: 13.5, fontWeight: "700", flexShrink: 1 },
-  rowPct: { fontSize: 13.5, fontWeight: "800" },
+  rowLabel: { fontSize: 13.5, fontFamily: "DMSans_700Bold", flexShrink: 1 },
+  rowPct: { fontSize: 13.5, fontFamily: "DMSans_800ExtraBold" },
   rowSublabel: { fontSize: 11, marginTop: 1 },
   rowBottom: { flexDirection: "row", alignItems: "center", gap: 8 },
   barTrack: { flex: 1, height: 6, borderRadius: 3, overflow: "hidden" },
   barFill: { height: 6, borderRadius: 3 },
   rowValue: { fontSize: 11.5, fontVariant: ["tabular-nums"] },
-  sectionTitle: { fontSize: 16, fontWeight: "900", letterSpacing: -0.2 },
+  sectionTitle: { fontSize: 16, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.2 },
   sectionSubtitle: { fontSize: 12.5, marginTop: 4, lineHeight: 17 },
   modeSwitch: { flexDirection: "row", borderRadius: 12, padding: 3, gap: 2, alignSelf: "flex-start", marginBottom: 14 },
   modeSwitchBtn: { paddingHorizontal: 12, paddingVertical: 7, borderRadius: 9 },
-  modeSwitchLabel: { fontSize: 12, fontWeight: "800" },
+  modeSwitchLabel: { fontSize: 12, fontFamily: "DMSans_800ExtraBold" },
 });

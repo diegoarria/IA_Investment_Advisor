@@ -128,7 +128,7 @@ export function TargetPricePanel({ ticker, companyName, price, currency = "USD",
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12, marginBottom: 20 }}>
         <DiagIconDot name="locate" color={BRAND_GREEN} size={40} />
         <View style={{ flex: 1, minWidth: 0 }}>
-          <Text style={{ fontSize: 15, fontWeight: "800", color: colors.text }} numberOfLines={1}>
+          <Text style={{ fontSize: 15, fontFamily: "DMSans_800ExtraBold", color: colors.text }} numberOfLines={1}>
             {t("stockDetailScreen.targetPrice.title")}
           </Text>
           <Text style={{ fontSize: 12, color: colors.muted }} numberOfLines={1}>
@@ -137,7 +137,7 @@ export function TargetPricePanel({ ticker, companyName, price, currency = "USD",
         </View>
         {existing && !loadingExisting && (
           <View style={{ paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, backgroundColor: `${BRAND_GREEN}1f`, borderWidth: 1, borderColor: `${BRAND_GREEN}55` }}>
-            <Text style={{ fontSize: 9.5, fontWeight: "900", textTransform: "uppercase", letterSpacing: 0.4, color: BRAND_GREEN }}>
+            <Text style={{ fontSize: 9.5, fontFamily: "DMSans_800ExtraBold", textTransform: "uppercase", letterSpacing: 0.4, color: BRAND_GREEN }}>
               {t("stockDetailScreen.targetPrice.active")}
             </Text>
           </View>
@@ -147,18 +147,18 @@ export function TargetPricePanel({ ticker, companyName, price, currency = "USD",
       {/* Current price + saved target */}
       <View style={{ flexDirection: "row", gap: 10, marginBottom: 18 }}>
         <View style={{ flex: 1, borderRadius: 16, padding: 13, backgroundColor: `${BRAND_GREEN}14`, borderWidth: 1, borderColor: `${BRAND_GREEN}33` }}>
-          <Text style={{ fontSize: 10, fontWeight: "900", textTransform: "uppercase", letterSpacing: 0.4, color: colors.muted, marginBottom: 4 }} numberOfLines={1}>
+          <Text style={{ fontSize: 10, fontFamily: "DMSans_800ExtraBold", textTransform: "uppercase", letterSpacing: 0.4, color: colors.muted, marginBottom: 4 }} numberOfLines={1}>
             {t("stockDetailScreen.targetPrice.currentPrice")}
           </Text>
-          <Text style={{ fontSize: 17, fontWeight: "900", color: colors.text }} numberOfLines={1} adjustsFontSizeToFit>
+          <Text style={{ fontSize: 17, fontFamily: "DMSans_800ExtraBold", color: colors.text }} numberOfLines={1} adjustsFontSizeToFit>
             {fmtPrice(price, currency)}
           </Text>
         </View>
         <View style={{ flex: 1, borderRadius: 16, padding: 13, backgroundColor: existing ? `${BRAND_GREEN}14` : colors.raised, borderWidth: 1, borderColor: existing ? `${BRAND_GREEN}33` : colors.border }}>
-          <Text style={{ fontSize: 10, fontWeight: "900", textTransform: "uppercase", letterSpacing: 0.4, color: colors.muted, marginBottom: 4 }} numberOfLines={1}>
+          <Text style={{ fontSize: 10, fontFamily: "DMSans_800ExtraBold", textTransform: "uppercase", letterSpacing: 0.4, color: colors.muted, marginBottom: 4 }} numberOfLines={1}>
             {t("stockDetailScreen.targetPrice.yourTarget")}
           </Text>
-          <Text style={{ fontSize: 17, fontWeight: "900", color: existing ? BRAND_GREEN : colors.dim }} numberOfLines={1} adjustsFontSizeToFit>
+          <Text style={{ fontSize: 17, fontFamily: "DMSans_800ExtraBold", color: existing ? BRAND_GREEN : colors.dim }} numberOfLines={1} adjustsFontSizeToFit>
             {existing
               ? existing.condition === "range"
                 ? `${fmtPrice(existing.target_price, currency)}–${fmtPrice(existing.target_price_high!, currency)}`
@@ -184,7 +184,7 @@ export function TargetPricePanel({ ticker, companyName, price, currency = "USD",
                 start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
                 style={{ paddingVertical: 11, alignItems: "center" }}
               >
-                <Text style={{ fontSize: 11, fontWeight: "900", textTransform: "uppercase", letterSpacing: 0.5, color: active ? "#061308" : colors.sub }}>
+                <Text style={{ fontSize: 11, fontFamily: "DMSans_800ExtraBold", textTransform: "uppercase", letterSpacing: 0.5, color: active ? "#061308" : colors.sub }}>
                   {t(`stockDetailScreen.targetPrice.${m}Mode`)}
                 </Text>
               </LinearGradient>
@@ -197,7 +197,7 @@ export function TargetPricePanel({ ticker, companyName, price, currency = "USD",
       <View style={{ flexDirection: "row", gap: 10, marginBottom: 8 }}>
         <View style={{ flex: 1 }}>
           {mode === "range" && (
-            <Text style={{ fontSize: 10, fontWeight: "800", textTransform: "uppercase", letterSpacing: 0.4, color: colors.muted, marginBottom: 6 }}>
+            <Text style={{ fontSize: 10, fontFamily: "DMSans_800ExtraBold", textTransform: "uppercase", letterSpacing: 0.4, color: colors.muted, marginBottom: 6 }}>
               {t("stockDetailScreen.targetPrice.lowLabel")}
             </Text>
           )}
@@ -207,12 +207,12 @@ export function TargetPricePanel({ ticker, companyName, price, currency = "USD",
             onChangeText={(v) => { setLowInput(v); setJustSaved(false); setError(null); }}
             placeholder={t("stockDetailScreen.targetPrice.lowPlaceholder")}
             placeholderTextColor={colors.muted}
-            style={{ borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, fontSize: 15, fontWeight: "700", color: colors.text, backgroundColor: colors.raised, borderWidth: 1, borderColor: colors.border }}
+            style={{ borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, fontSize: 15, fontFamily: "DMSans_700Bold", color: colors.text, backgroundColor: colors.raised, borderWidth: 1, borderColor: colors.border }}
           />
         </View>
         {mode === "range" && (
           <View style={{ flex: 1 }}>
-            <Text style={{ fontSize: 10, fontWeight: "800", textTransform: "uppercase", letterSpacing: 0.4, color: colors.muted, marginBottom: 6 }}>
+            <Text style={{ fontSize: 10, fontFamily: "DMSans_800ExtraBold", textTransform: "uppercase", letterSpacing: 0.4, color: colors.muted, marginBottom: 6 }}>
               {t("stockDetailScreen.targetPrice.highLabel")}
             </Text>
             <TextInput
@@ -221,7 +221,7 @@ export function TargetPricePanel({ ticker, companyName, price, currency = "USD",
               onChangeText={(v) => { setHighInput(v); setJustSaved(false); setError(null); }}
               placeholder={t("stockDetailScreen.targetPrice.highPlaceholder")}
               placeholderTextColor={colors.muted}
-              style={{ borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, fontSize: 15, fontWeight: "700", color: colors.text, backgroundColor: colors.raised, borderWidth: 1, borderColor: colors.border }}
+              style={{ borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, fontSize: 15, fontFamily: "DMSans_700Bold", color: colors.text, backgroundColor: colors.raised, borderWidth: 1, borderColor: colors.border }}
             />
           </View>
         )}
@@ -230,7 +230,7 @@ export function TargetPricePanel({ ticker, companyName, price, currency = "USD",
       {mode === "single" && impliedCondition ? (
         <View style={{ flexDirection: "row", alignItems: "center", gap: 6, marginBottom: 16 }}>
           <Ionicons name={impliedCondition === "above" ? "arrow-up" : "arrow-down"} size={13} color={BRAND_GREEN} />
-          <Text style={{ fontSize: 12, fontWeight: "700", color: colors.sub }}>
+          <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: colors.sub }}>
             {t(`stockDetailScreen.targetPrice.condition.${impliedCondition}`)}
           </Text>
         </View>
@@ -240,7 +240,7 @@ export function TargetPricePanel({ ticker, companyName, price, currency = "USD",
 
       {error && (
         <View style={{ borderRadius: 14, paddingHorizontal: 14, paddingVertical: 11, marginBottom: 16, backgroundColor: "rgba(239,68,68,0.1)", borderWidth: 1, borderColor: "rgba(239,68,68,0.3)" }}>
-          <Text style={{ fontSize: 12.5, fontWeight: "600", color: "#f87171" }}>{error}</Text>
+          <Text style={{ fontSize: 12.5, fontFamily: "DMSans_600SemiBold", color: "#f87171" }}>{error}</Text>
         </View>
       )}
 
@@ -258,7 +258,7 @@ export function TargetPricePanel({ ticker, companyName, price, currency = "USD",
             ) : (
               <Ionicons name={justSaved ? "checkmark" : "notifications"} size={15} color="#061308" />
             )}
-            <Text style={{ fontSize: 13.5, fontWeight: "900", color: "#061308" }}>
+            <Text style={{ fontSize: 13.5, fontFamily: "DMSans_800ExtraBold", color: "#061308" }}>
               {saving
                 ? t("stockDetailScreen.targetPrice.creating")
                 : justSaved

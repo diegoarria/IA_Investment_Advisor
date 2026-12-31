@@ -19,6 +19,7 @@ import { shouldSilentlyRefresh } from "../lib/appResumeRefreshGuard";
 import PositionsView from "./distribution/PositionsView";
 import SectorsView from "./distribution/SectorsView";
 import GeographyView from "./distribution/GeographyView";
+import { Expandable } from "./distribution/shared";
 
 // P0 audit (2026-12-09): matches service.py's own 60s response cache TTL
 // (_TTL_RESPONSE_S) — no point refreshing more often than the backend
@@ -73,7 +74,7 @@ function fmtPct(n: number | null, na: string): string {
   return `${n.toFixed(1)}%`;
 }
 
-export default function PortfolioDistribution({ portfolioId }: { portfolioId: string }) {
+export default function PortfolioDistribution({ portfolioId, onNavigateToSimulate }: { portfolioId: string; onNavigateToSimulate?: () => void }) {
   const { t, i18n } = useTranslation();
   const { colors } = useTheme();
   const lang: "es" | "en" = i18n.language?.startsWith("en") ? "en" : "es";
@@ -212,12 +213,13 @@ export default function PortfolioDistribution({ portfolioId }: { portfolioId: st
   }
 
   const observation = selectResumenObservation(data.insights, pulseResult);
+  const topSector = data.sector_exposure.by_sector[0] ?? null;
 
   return (
     <ScrollView contentContainerStyle={{ gap: 12, paddingBottom: 24 }}>
       <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border, borderTopWidth: 3, borderTopColor: GOLD }]}>
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: 6 }}>
-          <Text style={{ fontSize: 24, fontWeight: "900", color: colors.text }}>
+          <Text style={{ fontSize: 24, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>
             {valuation.total_value_verified !== null ? fmtMoney(valuation.total_value_verified, currency, na) : na}
           </Text>
           <Text style={{ fontSize: 12.5, color: colors.textSub }}>
@@ -225,6 +227,14 @@ export default function PortfolioDistribution({ portfolioId }: { portfolioId: st
           </Text>
         </View>
 
+        {valuation.total_value_verified === null && (
+          <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 6, marginTop: 8 }}>
+            <Ionicons name="warning-outline" size={14} color="#E0A030" style={{ marginTop: 1 }} />
+            <Text style={{ fontSize: 12, color: "#E0A030", flex: 1 }}>
+              {t("portfolio.distribution.summary.noVerifiedValue")}
+            </Text>
+          </View>
+        )}
         {unverifiable_positions.length > 0 && (
           <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 6, marginTop: 8 }}>
             <Ionicons name="alert-circle-outline" size={14} color="#E0A030" style={{ marginTop: 1 }} />
@@ -237,60 +247,154 @@ export default function PortfolioDistribution({ portfolioId }: { portfolioId: st
 
       {/* Observación principal: Pulse si hay comparación válida y relevante, estática si no */}
       {observation.source === "pulse" && (
-        <PulseObservationCard pulse={observation.pulse} lang={lang} colors={colors} />
+        <PulseObservationCard
+          pulse={observation.pulse} lang={lang} colors={colors} t={t}
+          onExplore={(dim) => { setDimension(dim); setView("entender"); }}
+        />
       )}
       {observation.source === "static" && observation.insight && (
-        <StaticObservationCard insight={observation.insight} lang={lang} colors={colors} />
+        <StaticObservationCard
+          insight={observation.insight} lang={lang} colors={colors} t={t}
+          topSector={observation.insight.category === "dominant_sector" ? topSector : null}
+          currency={currency} na={na}
+        />
       )}
 
       <TouchableOpacity
         onPress={() => setView("entender")}
-        style={[styles.card, styles.row, { backgroundColor: colors.card, borderColor: colors.border, justifyContent: "space-between" }]}
+        style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}
         activeOpacity={0.8}
       >
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-          <View style={{ width: 34, height: 34, borderRadius: 11, backgroundColor: GOLD + "22", alignItems: "center", justifyContent: "center" }}>
-            <Ionicons name="pie-chart" size={16} color={GOLD} />
+        <View style={[styles.row, { justifyContent: "space-between" }]}>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+            <View style={{ width: 34, height: 34, borderRadius: 11, backgroundColor: GOLD + "22", alignItems: "center", justifyContent: "center" }}>
+              <Ionicons name="pie-chart" size={16} color={GOLD} />
+            </View>
+            <Text style={{ fontSize: 14, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>
+              {t("portfolio.distribution.summary.actionUnderstand")}
+            </Text>
           </View>
-          <Text style={{ fontSize: 14, fontWeight: "800", color: colors.text }}>
-            {t("portfolio.distribution.summary.actionUnderstand")}
-          </Text>
+          <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
         </View>
-        <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
+        <Text style={{ fontSize: 11.5, color: colors.textSub, marginTop: 4 }}>
+          {t("portfolio.distribution.summary.actionUnderstandHint")}
+        </Text>
       </TouchableOpacity>
+
+      {onNavigateToSimulate && (
+        <TouchableOpacity
+          onPress={onNavigateToSimulate}
+          style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}
+          activeOpacity={0.8}
+        >
+          <View style={[styles.row, { justifyContent: "space-between" }]}>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+              <View style={{ width: 34, height: 34, borderRadius: 11, backgroundColor: GOLD + "22", alignItems: "center", justifyContent: "center" }}>
+                <Ionicons name="trending-up" size={16} color={GOLD} />
+              </View>
+              <Text style={{ fontSize: 14, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>
+                {t("portfolio.distribution.summary.actionSimulate")}
+              </Text>
+            </View>
+            <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
+          </View>
+          <Text style={{ fontSize: 11.5, color: colors.textSub, marginTop: 4 }}>
+            {t("portfolio.distribution.summary.actionSimulateHint")}
+          </Text>
+        </TouchableOpacity>
+      )}
     </ScrollView>
   );
 }
 
-function PulseObservationCard({ pulse, lang, colors }: { pulse: Extract<PulseCompareResult, { available: true }>; lang: "es" | "en"; colors: Colors }) {
+function PulseObservationCard({ pulse, lang, colors, t, onExplore }: {
+  pulse: Extract<PulseCompareResult, { available: true }>; lang: "es" | "en"; colors: Colors; t: TFunc;
+  onExplore: (dimension: Dimension) => void;
+}) {
   const copy = buildPulseObservationCopy(pulse, lang);
-  if (!copy) return null;
+  if (!copy || !pulse.primary_change) return null;
   const up = copy.delta_pp >= 0;
+  const exploreDimension: Dimension = pulse.primary_change.category === "sector" ? "sectores" : "posiciones";
+  const exploreLabelKey = pulse.primary_change.category === "sector"
+    ? "portfolio.distribution.summary.pulse.exploreSectors"
+    : "portfolio.distribution.summary.pulse.explorePositions";
   return (
     <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 6, marginBottom: 4 }}>
         <Ionicons name="pulse" size={13} color={GOLD} />
-        <Text style={{ fontSize: 10.5, fontWeight: "800", color: GOLD, textTransform: "uppercase", letterSpacing: 0.3 }}>Nuvos Pulse</Text>
+        <Text style={{ fontSize: 10.5, fontFamily: "DMSans_800ExtraBold", color: GOLD, textTransform: "uppercase", letterSpacing: 0.3 }}>Nuvos Pulse</Text>
       </View>
-      <Text style={{ fontSize: 14, fontWeight: "700", color: colors.text }}>{copy.headline}</Text>
+      <Text style={{ fontSize: 14, fontFamily: "DMSans_700Bold", color: colors.text }}>{copy.headline}</Text>
       <Text style={{ fontSize: 12.5, color: colors.textSub, marginTop: 4 }}>{copy.explanation}</Text>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 6, marginTop: 8 }}>
         <Ionicons name={up ? "arrow-up" : "arrow-down"} size={13} color={up ? colors.up : colors.down} />
-        <Text style={{ fontSize: 12, fontWeight: "700", color: up ? colors.up : colors.down }}>
+        <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: up ? colors.up : colors.down }}>
           {fmtPct(copy.before_pct, "—")} → {fmtPct(copy.after_pct, "—")}
         </Text>
       </View>
       <Text style={{ fontSize: 11, color: colors.textMuted, marginTop: 6, fontStyle: "italic" }}>{copy.causalityNote}</Text>
+
+      <View style={{ marginTop: 8 }}>
+        <Expandable title={t("portfolio.distribution.summary.pulse.seeDates")} colors={colors}>
+          <Text style={{ fontSize: 12, color: colors.textSub }}>
+            {t("portfolio.distribution.summary.pulse.comparedDates", {
+              before: pulse.snapshot_before.observed_at.slice(0, 10), after: pulse.snapshot_after.observed_at.slice(0, 10),
+            })}
+          </Text>
+          {pulse.comparability.status === "partial" && (
+            <Text style={{ fontSize: 12, color: colors.textSub, marginTop: 4 }}>{t("portfolio.distribution.summary.pulse.partialCoverage")}</Text>
+          )}
+        </Expandable>
+      </View>
+
+      <TouchableOpacity onPress={() => onExplore(exploreDimension)} style={{ flexDirection: "row", alignItems: "center", gap: 4, marginTop: 10 }} activeOpacity={0.8}>
+        <Text style={{ fontSize: 12.5, fontFamily: "DMSans_700Bold", color: GOLD }}>{t(exploreLabelKey)}</Text>
+        <Ionicons name="arrow-forward" size={13} color={GOLD} />
+      </TouchableOpacity>
     </View>
   );
 }
 
-function StaticObservationCard({ insight, lang, colors }: { insight: PortfolioInsight; lang: "es" | "en"; colors: Colors }) {
+function StaticObservationCard({ insight, lang, colors, t, topSector, currency, na }: {
+  insight: PortfolioInsight; lang: "es" | "en"; colors: Colors; t: TFunc;
+  topSector: { sector: string; value: number; pct_of_verified_total: number | null } | null;
+  currency: string; na: string;
+}) {
   const copy = buildObservationCopy(insight, lang);
+  const detailEntries = Object.entries(insight.supporting_data ?? {});
+  const hasDetail = !!copy.detailText || detailEntries.length > 0;
+  const showSectorBar = insight.category === "dominant_sector" && !!topSector;
+  const barWidthPct = showSectorBar && topSector!.pct_of_verified_total !== null ? Math.max(2, topSector!.pct_of_verified_total) : 0;
   return (
     <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
-      <Text style={{ fontSize: 14, fontWeight: "700", color: colors.text }}>{copy.headline}</Text>
+      <Text style={{ fontSize: 14, fontFamily: "DMSans_700Bold", color: colors.text }}>{copy.headline}</Text>
       {!!copy.explanation && <Text style={{ fontSize: 12.5, color: colors.textSub, marginTop: 4 }}>{copy.explanation}</Text>}
+
+      {showSectorBar && (
+        <View style={{ marginTop: 10 }}>
+          <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 4 }}>
+            <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: colors.text }}>{topSector!.sector}</Text>
+            <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: colors.text }}>{fmtPct(topSector!.pct_of_verified_total, na)}</Text>
+          </View>
+          <View style={{ height: 7, borderRadius: 4, backgroundColor: colors.bgRaised ?? colors.border, overflow: "hidden" }}>
+            <View style={{ height: "100%", width: `${barWidthPct}%`, backgroundColor: GOLD, borderRadius: 4 }} />
+          </View>
+          <Text style={{ fontSize: 11, color: colors.textMuted, marginTop: 4 }}>{fmtMoney(topSector!.value, currency, na)}</Text>
+        </View>
+      )}
+
+      {hasDetail && (
+        <View style={{ marginTop: 8 }}>
+          <Expandable title={t("portfolio.distribution.summary.seeBreakdown")} colors={colors}>
+            {!!copy.detailText && <Text style={{ fontSize: 12.5, color: colors.text }}>{copy.detailText}</Text>}
+            {detailEntries.map(([k, v]) => (
+              <Text key={k} style={{ fontSize: 11, color: colors.textSub, fontFamily: "DMSans_500Medium" }}>
+                {k}: {typeof v === "object" ? JSON.stringify(v) : String(v)}
+              </Text>
+            ))}
+          </Expandable>
+        </View>
+      )}
     </View>
   );
 }
@@ -310,6 +414,10 @@ function EntenderView({ data, dimension, setDimension, onBack, colors, t, na, cu
         </TouchableOpacity>
       </View>
 
+      <Text style={{ fontSize: 16, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>
+        {t("portfolio.distribution.understand.exploreTitle")}
+      </Text>
+
       <View style={[styles.segmented, { backgroundColor: colors.bgRaised ?? colors.card, borderColor: colors.border }]}>
         {([
           { key: "posiciones" as const, label: t("portfolio.distribution.dimensionSelector.positions") },
@@ -322,7 +430,7 @@ function EntenderView({ data, dimension, setDimension, onBack, colors, t, na, cu
             style={[styles.segment, dimension === o.key && { backgroundColor: GOLD }]}
             activeOpacity={0.8}
           >
-            <Text style={{ fontSize: 12.5, fontWeight: "800", color: dimension === o.key ? "#04211a" : colors.textMuted }}>{o.label}</Text>
+            <Text style={{ fontSize: 12.5, fontFamily: "DMSans_800ExtraBold", color: dimension === o.key ? "#04211a" : colors.textMuted }}>{o.label}</Text>
           </TouchableOpacity>
         ))}
       </View>
@@ -369,16 +477,30 @@ function EntenderView({ data, dimension, setDimension, onBack, colors, t, na, cu
         />
       )}
 
-      {unverifiable_positions.length > 0 && (
-        <View style={{ gap: 4, marginTop: 4 }}>
-          <Text style={{ fontSize: 12.5, fontWeight: "800", color: colors.text }}>{t("portfolio.distribution.unverifiable.title")}</Text>
-          {unverifiable_positions.map((u) => (
-            <Text key={u.ticker} style={{ fontSize: 12, color: colors.textSub }}>
-              {u.ticker} — {t(`portfolio.distribution.unverifiable.reason.${u.reason}`)}
+      <View style={{ marginTop: 6 }}>
+        <Expandable title={t("portfolio.distribution.detailsToggle")} colors={colors}>
+          {sector_exposure.unclassified_value > 0 && (
+            <Text style={{ fontSize: 12, color: colors.textSub, marginBottom: 6 }}>
+              {t("portfolio.distribution.sectors.unclassifiedNote", { amount: fmtMoney(sector_exposure.unclassified_value, currency, na) })}
             </Text>
-          ))}
-        </View>
-      )}
+          )}
+          {sector_exposure.non_equity_style_value > 0 && (
+            <Text style={{ fontSize: 12, color: colors.textSub, marginBottom: 6 }}>
+              {t("portfolio.distribution.sectors.nonEquityStyleNote", { amount: fmtMoney(sector_exposure.non_equity_style_value, currency, na) })}
+            </Text>
+          )}
+          {unverifiable_positions.length > 0 && (
+            <View style={{ gap: 4 }}>
+              <Text style={{ fontSize: 12.5, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>{t("portfolio.distribution.unverifiable.title")}</Text>
+              {unverifiable_positions.map((u) => (
+                <Text key={u.ticker} style={{ fontSize: 12, color: colors.textSub }}>
+                  {u.ticker} — {t(`portfolio.distribution.unverifiable.reason.${u.reason}`)}
+                </Text>
+              ))}
+            </View>
+          )}
+        </Expandable>
+      </View>
     </ScrollView>
   );
 }

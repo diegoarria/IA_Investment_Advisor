@@ -64,7 +64,7 @@ export default function WeeklyRitualSundayScreen() {
             {!isPremium ? (
               <TouchableOpacity onPress={() => setPaywallOpen(true)} style={[st.premiumCta, { backgroundColor: colors.bgRaised, flexDirection: "row", justifyContent: "center", gap: 6 }]}>
                 <Ionicons name="lock-closed" size={14} color={colors.textMuted} />
-                <Text style={{ color: colors.textMuted, fontWeight: "800", fontSize: 13 }}>{t("weeklyRitual.sunday.premiumCta")}</Text>
+                <Text style={{ color: colors.textMuted, fontFamily: "DMSans_800ExtraBold", fontSize: 13 }}>{t("weeklyRitual.sunday.premiumCta")}</Text>
               </TouchableOpacity>
             ) : Object.keys(grouped).length > 0 ? (
               <View style={[st.list, { borderColor: colors.border }]}>
@@ -76,7 +76,7 @@ export default function WeeklyRitualSundayScreen() {
                   >
                     <StockAvatar ticker={ticker} size={32} />
                     <View style={{ flex: 1, marginLeft: 10 }}>
-                      <Text style={{ fontSize: 14, fontWeight: "700", color: colors.text }}>{ticker}</Text>
+                      <Text style={{ fontSize: 14, fontFamily: "DMSans_700Bold", color: colors.text }}>{ticker}</Text>
                       <Text style={{ fontSize: 10.5, color: colors.textMuted }}>
                         {events.map((e) => `${EVENT_LABEL[e.event_type] || "•"} ${e.event_date}`).join("  ·  ")}
                       </Text>
@@ -98,11 +98,11 @@ export default function WeeklyRitualSundayScreen() {
 const st = StyleSheet.create({
   container: { flex: 1 },
   content: { paddingHorizontal: 20, paddingTop: 4, paddingBottom: 32 },
-  title: { fontSize: 20, fontWeight: "800", marginBottom: 2 },
+  title: { fontSize: 20, fontFamily: "DMSans_800ExtraBold", marginBottom: 2 },
   emptyCard: { borderRadius: 20, borderWidth: 1, padding: 32, alignItems: "center" },
   statsRow: { flexDirection: "row", gap: 12, marginBottom: 16 },
   statCard: { flex: 1, borderRadius: 16, borderWidth: 1, padding: 14 },
-  statValue: { fontSize: 20, fontWeight: "900", marginTop: 6 },
+  statValue: { fontSize: 20, fontFamily: "DMSans_800ExtraBold", marginTop: 6 },
   statLabel: { fontSize: 10, marginTop: 2 },
   premiumCta: { paddingVertical: 12, borderRadius: 16 },
   list: { borderRadius: 16, borderWidth: 1, overflow: "hidden" },

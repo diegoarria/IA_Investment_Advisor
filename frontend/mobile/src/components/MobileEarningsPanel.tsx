@@ -181,14 +181,14 @@ const makeStyles = (colors: ReturnType<typeof useTheme>["colors"]) => StyleSheet
   circle2:    { position: "absolute", width: 100, height: 100, borderRadius: 50, bottom: -25, left: -15 },
   iconOuter:  { width: 80, height: 80, borderRadius: 24, borderWidth: 2, alignItems: "center", justifyContent: "center", marginBottom: 12 },
   iconInner:  { width: 64, height: 64, borderRadius: 20, alignItems: "center", justifyContent: "center" },
-  heroTitle:  { fontSize: 20, fontWeight: "900", letterSpacing: -0.5, marginBottom: 4, textAlign: "center", color: colors.text },
-  heroTagline:{ fontSize: 12, fontWeight: "700", textAlign: "center", letterSpacing: 0.2 },
+  heroTitle:  { fontSize: 20, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.5, marginBottom: 4, textAlign: "center", color: colors.text },
+  heroTagline:{ fontSize: 12, fontFamily: "DMSans_700Bold", textAlign: "center", letterSpacing: 0.2 },
   countBadge: {
     marginTop: 10,
     backgroundColor: "rgba(0,168,94,0.1)", borderRadius: 20,
     paddingHorizontal: 12, paddingVertical: 4,
   },
-  countText: { fontSize: 11, color: TOOL_COLOR, fontWeight: "600" },
+  countText: { fontSize: 11, color: TOOL_COLOR, fontFamily: "DMSans_600SemiBold" },
 
   // Content
   content:    { paddingHorizontal: 16, paddingBottom: 16 },
@@ -200,11 +200,11 @@ const makeStyles = (colors: ReturnType<typeof useTheme>["colors"]) => StyleSheet
   // Earnings rows
   earningsRow:  { flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 11, borderTopWidth: StyleSheet.hairlineWidth },
   tickerBox:    { width: 40, height: 40, borderRadius: 12, alignItems: "center", justifyContent: "center" },
-  tickerAbbr:   { fontSize: 10, fontWeight: "800" },
+  tickerAbbr:   { fontSize: 10, fontFamily: "DMSans_800ExtraBold" },
   tickerRow:    { flexDirection: "row", alignItems: "center", gap: 6 },
-  tickerFull:   { fontSize: 13, fontWeight: "700" },
+  tickerFull:   { fontSize: 13, fontFamily: "DMSans_700Bold" },
   badge:        { flexDirection: "row", alignItems: "center", gap: 3, borderRadius: 8, paddingHorizontal: 5, paddingVertical: 2 },
-  badgeText:    { fontSize: 9, fontWeight: "700" },
+  badgeText:    { fontSize: 9, fontFamily: "DMSans_700Bold" },
   earningsDate: { fontSize: 11 },
   analysisBox:  { borderRadius: 12, padding: 12, marginBottom: 8 },
   analyzeRow:   { flexDirection: "row", alignItems: "center", gap: 8 },

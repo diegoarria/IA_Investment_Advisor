@@ -71,7 +71,7 @@ function AddEtfSearch({ portfolio, onAdd, colors, t }: { portfolio: LabPortfolio
             style={[st.resultRow, { borderColor: colors.border, opacity: already ? 0.4 : 1 }]}
           >
             <StockAvatar ticker={r.symbol} size={24} />
-            <Text style={{ fontSize: 13, fontWeight: "800", color: colors.text, marginLeft: 8 }}>{r.symbol}</Text>
+            <Text style={{ fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: colors.text, marginLeft: 8 }}>{r.symbol}</Text>
             <Text numberOfLines={1} style={{ fontSize: 12, color: colors.textSub, marginLeft: 8, flex: 1 }}>{r.name}</Text>
           </TouchableOpacity>
         );
@@ -88,6 +88,8 @@ export default function PortfolioLabScreen() {
   const [results, setResults] = useState<Record<string, AnalyzeResult | null>>({});
   const [loadingId, setLoadingId] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [compareMode, setCompareMode] = useState(false);
+  const [compareWithId, setCompareWithId] = useState<string | null>(null);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const active = portfolios.find((p) => p.id === activeId) ?? portfolios[0];
@@ -138,6 +140,8 @@ export default function PortfolioLabScreen() {
 
   const result = results[active?.id];
   const sum = weightSum(active);
+  const compareResult = compareWithId ? results[compareWithId] : null;
+  const comparePortfolio = portfolios.find((p) => p.id === compareWithId);
 
   return (
     <SafeAreaView style={[st.container, { backgroundColor: colors.bg }]}>
@@ -161,7 +165,7 @@ export default function PortfolioLabScreen() {
               onPress={() => setActiveId(p.id)}
               style={[st.tab, { backgroundColor: p.id === activeId ? GREEN : colors.bgRaised, marginRight: 8 }]}
             >
-              <Text style={{ fontSize: 12, fontWeight: "700", color: p.id === activeId ? "#06160c" : colors.textSub }}>{p.name}</Text>
+              <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: p.id === activeId ? "#06160c" : colors.textSub }}>{p.name}</Text>
               {portfolios.length > 1 && (
                 <TouchableOpacity onPress={() => removePortfolioTab(p.id)} style={{ marginLeft: 6 }}>
                   <Ionicons name="close" size={13} color={p.id === activeId ? "#06160c" : colors.textSub} />
@@ -186,7 +190,7 @@ export default function PortfolioLabScreen() {
           {active.positions.map((pos) => (
             <View key={pos.ticker} style={st.weightRow}>
               <StockAvatar ticker={pos.ticker} size={28} />
-              <Text style={{ fontSize: 13, fontWeight: "800", color: colors.text, width: 56, marginLeft: 8 }}>{pos.ticker}</Text>
+              <Text style={{ fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: colors.text, width: 56, marginLeft: 8 }}>{pos.ticker}</Text>
               <Slider
                 style={{ flex: 1, height: 32 }}
                 minimumValue={0} maximumValue={100} step={0.5}
@@ -196,7 +200,7 @@ export default function PortfolioLabScreen() {
                 thumbTintColor={GREEN}
                 onValueChange={(w: number) => updateActive((p) => setWeight(p, pos.ticker, w))}
               />
-              <Text style={{ fontSize: 12.5, fontWeight: "700", color: GREEN, width: 48, textAlign: "right" }}>{pos.weightPct.toFixed(1)}%</Text>
+              <Text style={{ fontSize: 12.5, fontFamily: "DMSans_700Bold", color: GREEN, width: 48, textAlign: "right" }}>{pos.weightPct.toFixed(1)}%</Text>
               <TouchableOpacity onPress={() => updateActive((p) => removePosition(p, pos.ticker))} style={{ marginLeft: 6 }}>
                 <Ionicons name="trash-outline" size={15} color={colors.textMuted} />
               </TouchableOpacity>
@@ -274,7 +278,7 @@ export default function PortfolioLabScreen() {
                 <Text style={[st.cardTitle, { color: colors.text, marginBottom: 10 }]}>{t("etf.lab.overlapTitle")}</Text>
                 {result.overlap.pairs.map((pair: any, i: number) => (
                   <View key={i} style={{ marginBottom: 8 }}>
-                    <Text style={{ fontSize: 12.5, fontWeight: "700", color: colors.text }}>{pair.ticker_a} ↔ {pair.ticker_b}</Text>
+                    <Text style={{ fontSize: 12.5, fontFamily: "DMSans_700Bold", color: colors.text }}>{pair.ticker_a} ↔ {pair.ticker_b}</Text>
                     <Text style={{ fontSize: 12, color: colors.textSub }}>{t("etf.lab.sectorOverlapLine", { pct: pair.sector_overlap.computable ? pair.sector_overlap.overlap_pct.toFixed(1) : "—" })}</Text>
                     <Text style={{ fontSize: 12, color: colors.textSub }}>{t("etf.lab.countryOverlapLine", { pct: pair.country_overlap.computable ? pair.country_overlap.overlap_pct.toFixed(1) : "—" })}</Text>
                   </View>
@@ -299,6 +303,55 @@ export default function PortfolioLabScreen() {
           </>
         )}
 
+        {/* Comparar carteras hipotéticas — paridad Web
+            (PortfolioLabScreen.tsx's compareMode): solo visible con 2+
+            pestañas, nunca compara la cartera activa consigo misma. */}
+        {portfolios.length > 1 && (
+          <View style={{ marginTop: 20 }}>
+            <TouchableOpacity onPress={() => setCompareMode((v) => !v)}>
+              <Text style={{ fontSize: 12.5, fontFamily: "DMSans_700Bold", color: GREEN }}>
+                {compareMode ? t("etf.lab.hideCompare") : t("etf.lab.showCompare")}
+              </Text>
+            </TouchableOpacity>
+            {compareMode && (
+              <View style={[st.card, { backgroundColor: colors.card, borderColor: colors.border, marginTop: 10 }]}>
+                <Text style={[st.cardTitle, { color: colors.text, marginBottom: 10 }]}>{t("etf.lab.compareTitle")}</Text>
+                <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+                  {portfolios.filter((p) => p.id !== activeId).map((p) => (
+                    <TouchableOpacity
+                      key={p.id}
+                      onPress={() => {
+                        setCompareWithId(p.id);
+                        if (isReadyToAnalyze(p) && !results[p.id]) void analyze(p);
+                      }}
+                      style={[st.tab, { backgroundColor: p.id === compareWithId ? GREEN : colors.bgRaised }]}
+                    >
+                      <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: p.id === compareWithId ? "#06160c" : colors.textSub }}>{p.name}</Text>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+                {!compareWithId && (
+                  <Text style={{ fontSize: 12, color: colors.textMuted, marginTop: 10 }}>{t("etf.lab.selectPortfolioToCompare")}</Text>
+                )}
+                {comparePortfolio && compareResult && result && (
+                  <View style={{ flexDirection: "row", gap: 16, marginTop: 10 }}>
+                    <View style={{ flex: 1 }}>
+                      <Text style={{ fontSize: 12.5, fontFamily: "DMSans_800ExtraBold", color: colors.text, marginBottom: 2 }}>{active.name}</Text>
+                      <Text style={{ fontSize: 11.5, color: colors.textSub }}>{t("etf.lab.weightedCostLabel")}: {result.weighted_cost.weighted_expense_ratio_pct?.toFixed(2) ?? "—"}%</Text>
+                      <Text style={{ fontSize: 11.5, color: colors.textSub }}>{t("etf.lab.largestPositionLabel")}: {result.exposure.concentration.largest_single_position_pct?.toFixed(1) ?? "—"}%</Text>
+                    </View>
+                    <View style={{ flex: 1 }}>
+                      <Text style={{ fontSize: 12.5, fontFamily: "DMSans_800ExtraBold", color: colors.text, marginBottom: 2 }}>{comparePortfolio.name}</Text>
+                      <Text style={{ fontSize: 11.5, color: colors.textSub }}>{t("etf.lab.weightedCostLabel")}: {compareResult.weighted_cost.weighted_expense_ratio_pct?.toFixed(2) ?? "—"}%</Text>
+                      <Text style={{ fontSize: 11.5, color: colors.textSub }}>{t("etf.lab.largestPositionLabel")}: {compareResult.exposure.concentration.largest_single_position_pct?.toFixed(1) ?? "—"}%</Text>
+                    </View>
+                  </View>
+                )}
+              </View>
+            )}
+          </View>
+        )}
+
         <Text style={{ fontSize: 11, color: colors.textMuted, marginTop: 20, lineHeight: 15 }}>{t("etf.lab.disclaimer")}</Text>
       </ScrollView>
     </SafeAreaView>
@@ -309,20 +362,20 @@ const st = StyleSheet.create({
   container: { flex: 1 },
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 12, paddingVertical: 8 },
   backBtn: { width: 30, height: 30, alignItems: "center", justifyContent: "center" },
-  headerTitle: { fontSize: 15, fontWeight: "800" },
+  headerTitle: { fontSize: 15, fontFamily: "DMSans_800ExtraBold" },
   addPortfolioBtn: { width: 28, height: 28, borderRadius: 14, backgroundColor: GREEN, alignItems: "center", justifyContent: "center" },
   content: { padding: 14, paddingBottom: 40 },
   tab: { flexDirection: "row", alignItems: "center", borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6 },
   card: { borderRadius: 18, borderWidth: 1, padding: 14 },
   cardHeaderRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 10 },
-  cardTitle: { fontSize: 13.5, fontWeight: "800" },
+  cardTitle: { fontSize: 13.5, fontFamily: "DMSans_800ExtraBold" },
   weightRow: { flexDirection: "row", alignItems: "center", marginBottom: 2 },
   searchRow: { flexDirection: "row", alignItems: "center", borderWidth: 1, borderRadius: 12, paddingHorizontal: 10, paddingVertical: 8 },
   resultRow: { flexDirection: "row", alignItems: "center", borderBottomWidth: 1, paddingVertical: 8, paddingHorizontal: 4 },
   errorBox: { flexDirection: "row", alignItems: "center", backgroundColor: "rgba(248,113,113,0.1)", borderColor: "rgba(248,113,113,0.3)", borderWidth: 1, borderRadius: 12, padding: 10, marginBottom: 14 },
   statCard: { flex: 1, borderRadius: 16, borderWidth: 1, padding: 12 },
-  statLabel: { fontSize: 10.5, fontWeight: "700", textTransform: "uppercase", marginBottom: 4 },
-  statValue: { fontSize: 20, fontWeight: "900" },
+  statLabel: { fontSize: 10.5, fontFamily: "DMSans_700Bold", textTransform: "uppercase", marginBottom: 4 },
+  statValue: { fontSize: 20, fontFamily: "DMSans_800ExtraBold" },
   barTrack: { height: 6, borderRadius: 3, overflow: "hidden", marginTop: 3 },
   barFill: { height: "100%", borderRadius: 3 },
 });

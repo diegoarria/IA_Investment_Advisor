@@ -641,14 +641,14 @@ function makeStyles(c: Colors) {
     },
     streakLeft: { flexDirection: "row" as const, alignItems: "center" as const, gap: 10 },
     streakFire: { fontSize: 24 },
-    streakNum: { fontSize: 15, fontWeight: "800" as const },
+    streakNum: { fontSize: 15, fontFamily: "DMSans_800ExtraBold" },
     streakSub: { fontSize: 11, marginTop: 1 },
     streakGames: { flexDirection: "row" as const, gap: 8 },
     gameBtn: {
       flexDirection: "row" as const, alignItems: "center" as const, gap: 4,
       borderWidth: 1, borderRadius: 20, paddingHorizontal: 10, paddingVertical: 5,
     },
-    gameBtnText: { fontSize: 11, fontWeight: "700" as const },
+    gameBtnText: { fontSize: 11, fontFamily: "DMSans_700Bold" },
 
     // Search
     searchBar: {
@@ -658,7 +658,7 @@ function makeStyles(c: Colors) {
     },
     searchInput: { flex: 1, fontSize: 14.5, paddingVertical: 0 },
     searchBtn: { backgroundColor: c.accent, borderRadius: 18, paddingHorizontal: 14, height: 36, justifyContent: "center" },
-    searchBtnText: { color: "white", fontSize: 13, fontWeight: "700" },
+    searchBtnText: { color: "white", fontSize: 13, fontFamily: "DMSans_700Bold" },
 
     // Categories
     catsScroll: { flexShrink: 0 },
@@ -668,12 +668,12 @@ function makeStyles(c: Colors) {
       borderRadius: 18, borderWidth: 1, paddingHorizontal: 14, height: 36, flexShrink: 0,
     },
     catChipActive: {},
-    catText: { fontSize: 13, fontWeight: "600" },
+    catText: { fontSize: 13, fontFamily: "DMSans_600SemiBold" },
 
     // Topic grid
     listHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline", paddingHorizontal: 4, paddingTop: 10, paddingBottom: 12 },
-    eyebrow: { fontSize: 11, fontWeight: "700", textTransform: "uppercase", letterSpacing: 1.2 },
-    countText: { fontSize: 12, fontWeight: "600" },
+    eyebrow: { fontSize: 11, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 1.2 },
+    countText: { fontSize: 12, fontFamily: "DMSans_600SemiBold" },
     grid: { paddingHorizontal: 12, paddingBottom: 40 },
     gridRow: { gap: 10 },
     topicCard: { flex: 1, borderRadius: 18, borderWidth: 1, padding: 16, marginBottom: 10, minHeight: 138 },
@@ -682,39 +682,39 @@ function makeStyles(c: Colors) {
     doneBadge: { width: 22, height: 22, borderRadius: 11, alignItems: "center", justifyContent: "center" },
     topicEmoji: { fontSize: 26, marginBottom: 8 },
     companyLogo: { width: 40, height: 40, borderRadius: 10 },
-    topicTitle: { fontSize: 14.5, fontWeight: "700", letterSpacing: -0.2, lineHeight: 19, flex: 1 },
+    topicTitle: { fontSize: 14.5, fontFamily: "DMSans_700Bold", letterSpacing: -0.2, lineHeight: 19, flex: 1 },
     topicCatPill: {},
-    topicCat: { fontSize: 11, fontWeight: "600", marginTop: 10, textTransform: "uppercase", letterSpacing: 0.6 },
+    topicCat: { fontSize: 11, fontFamily: "DMSans_600SemiBold", marginTop: 10, textTransform: "uppercase", letterSpacing: 0.6 },
     aiCard: { flexDirection: "row", alignItems: "center", gap: 12, borderRadius: 18, borderWidth: 1, padding: 16, marginHorizontal: 4 },
-    aiTitle: { fontSize: 14.5, fontWeight: "700" },
-    aiSub: { fontSize: 12.5, fontWeight: "600", marginTop: 2 },
+    aiTitle: { fontSize: 14.5, fontFamily: "DMSans_700Bold" },
+    aiSub: { fontSize: 12.5, fontFamily: "DMSans_600SemiBold", marginTop: 2 },
 
     // 1:1 coaching
     coachingCard: { borderRadius: 18, borderWidth: 1, padding: 16, marginHorizontal: 4, marginBottom: 24, gap: 14 },
     coachingIconBox: {},
-    coachingCardTitle: { fontSize: 14.5, fontWeight: "700", marginBottom: 3 },
+    coachingCardTitle: { fontSize: 14.5, fontFamily: "DMSans_700Bold", marginBottom: 3 },
     coachingCardSub: { fontSize: 12.5, lineHeight: 18 },
     coachingReservarBtn: {},
     coachingReservarText: {},
     coachingBtn: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, borderWidth: 1, borderRadius: 14, paddingVertical: 11 },
-    coachingBtnText: { fontSize: 13.5, fontWeight: "700" },
+    coachingBtnText: { fontSize: 13.5, fontFamily: "DMSans_700Bold" },
 
     // Empty
     emptyState: { alignItems: "center", paddingTop: 48, paddingHorizontal: 32 },
     emptyIcon: { width: 56, height: 56, borderRadius: 18, borderWidth: 1, alignItems: "center", justifyContent: "center", marginBottom: 14 },
-    emptyTitle: { fontSize: 16, fontWeight: "700", marginBottom: 6, letterSpacing: -0.2 },
+    emptyTitle: { fontSize: 16, fontFamily: "DMSans_700Bold", marginBottom: 6, letterSpacing: -0.2 },
     emptyDesc: { fontSize: 13, textAlign: "center", lineHeight: 20 },
 
     // Flashcard
     overlay: { flex: 1, backgroundColor: "rgba(4,8,16,0.72)", alignItems: "center", justifyContent: "center", padding: 20 },
     flashcard: { width: "100%", maxWidth: 440, borderRadius: 22, overflow: "hidden", borderWidth: 1 },
     flashHeader: { flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 20, paddingVertical: 16, borderBottomWidth: StyleSheet.hairlineWidth },
-    flashTitle: { fontSize: 18, fontWeight: "800", letterSpacing: -0.3, marginTop: 2 },
+    flashTitle: { fontSize: 18, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.3, marginTop: 2 },
     closeBtn: { width: 32, height: 32, borderRadius: 16, borderWidth: 1, alignItems: "center", justifyContent: "center" },
     flashBody: { paddingHorizontal: 20, paddingVertical: 18 },
     flashFooter: { paddingHorizontal: 20, paddingVertical: 16, borderTopWidth: StyleSheet.hairlineWidth },
     primaryBtn: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 14, paddingVertical: 14 },
-    primaryBtnText: { color: "#fff", fontSize: 14.5, fontWeight: "700" },
+    primaryBtnText: { color: "#fff", fontSize: 14.5, fontFamily: "DMSans_700Bold" },
 
     // Learn modal
     modalContainer: { flex: 1 },
@@ -723,7 +723,7 @@ function makeStyles(c: Colors) {
       paddingHorizontal: 16, paddingVertical: 13,
       borderBottomWidth: StyleSheet.hairlineWidth,
     },
-    modalTitle: { fontSize: 16, fontWeight: "700", flex: 1, textAlign: "center", letterSpacing: -0.2 },
+    modalTitle: { fontSize: 16, fontFamily: "DMSans_700Bold", flex: 1, textAlign: "center", letterSpacing: -0.2 },
     modalContent: { padding: 20, paddingBottom: 48 },
     loadingState: { alignItems: "center", paddingTop: 72, gap: 16 },
     loadingText: { fontSize: 14 },
@@ -735,7 +735,7 @@ function makeStyles(c: Colors) {
       justifyContent: "center" as const, gap: 5, paddingVertical: 8, borderRadius: 11,
     },
     subTabActive: {},
-    subTabText:   { fontSize: 13, fontWeight: "600" as const },
+    subTabText:   { fontSize: 13, fontFamily: "DMSans_600SemiBold" },
     // Investor cards
     invCard: {
       flexDirection: "row" as const, alignItems: "center" as const,
@@ -746,36 +746,36 @@ function makeStyles(c: Colors) {
       alignItems: "center" as const, justifyContent: "center" as const,
     },
     invAvatarText: { fontSize: 22 },
-    invName:       { fontSize: 15, fontWeight: "700" as const },
+    invName:       { fontSize: 15, fontFamily: "DMSans_700Bold" },
     invFund:       { fontSize: 12, marginTop: 1 },
     invStylePill: {
       alignSelf: "flex-start" as const, marginTop: 4,
       paddingHorizontal: 8, paddingVertical: 2, borderRadius: 6,
     },
-    invStyleText:  { fontSize: 10, fontWeight: "600" as const },
+    invStyleText:  { fontSize: 10, fontFamily: "DMSans_600SemiBold" },
   });
 }
 
 function makeMarkdownStyles(c: Colors) {
   return {
     body: { color: c.textSub, fontSize: 15, lineHeight: 24 },
-    heading1: { color: c.text, fontSize: 19, fontWeight: "800" as const, letterSpacing: -0.3, marginTop: 4, marginBottom: 10 },
-    heading2: { color: c.text, fontSize: 16.5, fontWeight: "700" as const, letterSpacing: -0.2, marginTop: 14, marginBottom: 6 },
-    heading3: { color: c.textMuted, fontSize: 11.5, fontWeight: "700" as const, letterSpacing: 1, textTransform: "uppercase" as const, marginTop: 12, marginBottom: 6 },
+    heading1: { color: c.text, fontSize: 19, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.3, marginTop: 4, marginBottom: 10 },
+    heading2: { color: c.text, fontSize: 16.5, fontFamily: "DMSans_700Bold", letterSpacing: -0.2, marginTop: 14, marginBottom: 6 },
+    heading3: { color: c.textMuted, fontSize: 11.5, fontFamily: "DMSans_700Bold", letterSpacing: 1, textTransform: "uppercase" as const, marginTop: 12, marginBottom: 6 },
     paragraph: { marginTop: 0, marginBottom: 10 },
-    strong: { color: c.text, fontWeight: "700" as const },
+    strong: { color: c.text, fontFamily: "DMSans_700Bold" },
     em: { color: c.text, fontStyle: "italic" as const },
     bullet_list: { marginVertical: 4 },
     ordered_list: { marginVertical: 4 },
     list_item: { color: c.textSub, fontSize: 15, lineHeight: 23, marginVertical: 3 },
     bullet_list_icon: { color: c.accentLight, fontSize: 16, lineHeight: 23, marginRight: 8 },
-    code_inline: { backgroundColor: c.bgRaised ?? c.card, color: c.text, borderRadius: 5, paddingHorizontal: 5, fontSize: 13, fontWeight: "600" as const },
+    code_inline: { backgroundColor: c.bgRaised ?? c.card, color: c.text, borderRadius: 5, paddingHorizontal: 5, fontSize: 13, fontFamily: "DMSans_600SemiBold" },
     fence: { backgroundColor: c.bgRaised ?? c.card, borderRadius: 12, padding: 14, marginVertical: 8, borderWidth: 1, borderColor: c.border },
     code_block: { color: c.text, fontSize: 13, fontFamily: "monospace" as const },
     blockquote: { borderLeftWidth: 3, borderLeftColor: c.accentLight, backgroundColor: c.bgRaised ?? c.card, paddingLeft: 12, paddingVertical: 8, marginVertical: 8, borderRadius: 4 },
     table: { borderWidth: 1, borderColor: c.border, borderRadius: 10, marginVertical: 8, overflow: "hidden" as const },
     thead: { backgroundColor: c.bgRaised ?? c.card },
-    th: { color: c.text, fontWeight: "700" as const, padding: 9, fontSize: 12, letterSpacing: 0.4 },
+    th: { color: c.text, fontFamily: "DMSans_700Bold", padding: 9, fontSize: 12, letterSpacing: 0.4 },
     td: { color: c.textSub, padding: 9, fontSize: 13, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.border },
     hr: { borderColor: c.border, marginVertical: 14 },
     link: { color: c.accentLight, textDecorationLine: "underline" as const },

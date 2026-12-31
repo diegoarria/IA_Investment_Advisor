@@ -1,22 +1,27 @@
-// Nuvos Radar Mobile — catálogo de instrumentos publicados (Fase 11,
-// rediseño visual Fase 12, 2026-12-10). Search/filter screen parity fix
-// (2026-12-29): porting Web's Radar landing redesign (Fase 5,
-// 2026-12-29 — subvaluadas/page.tsx + RadarHero/RadarFeaturedCards/
-// RadarIndustryCards/RadarExploreGrid/RadarResultCard/RadarHowItWorks)
-// — the 2 featured-criterion cards, the 6-sector browse grid, the
-// active-filter chips row, the filtered result list, the "Empieza a
-// explorar" grid, and the static how-it-works steps. Same real data:
-// marketApi.radarDirectory()'s RadarDirectoryEntry[] (shared with the
-// name/ticker search above it), filtered via the exact same pure
-// predicates as Web (radarDirectoryChips.ts) — never re-derived.
+// Nuvos Radar Mobile — catálogo de instrumentos publicados. Migrado al
+// sistema visual Institutional Luxury (2026-12-30, Diego: "Migremos
+// todo lo existente a Lux", tras el carrusel Spotlight) — mismo patrón
+// que las 8 fases de la ficha y el propio Spotlight: capa visual
+// reemplazada, CERO cambio a los datos/lógica/predicados reales.
 //
-// The plain name/ticker search bar (fetchRadarCatalog/
-// filterCatalogEntries) stays exactly as it already worked — this adds
-// the discovery sections below it, shown only while the search box is
-// empty (same "search OR browse" split Web's page implicitly has via
-// its own query/searchTriggered state).
+// Historia funcional (se conserva íntegra): porting de Web's Radar
+// landing redesign (Fase 5, 2026-12-29 — subvaluadas/page.tsx +
+// RadarHero/RadarFeaturedCards/RadarIndustryCards/RadarExploreGrid/
+// RadarResultCard/RadarHowItWorks) — las 2 tarjetas de criterio
+// destacado, la grilla de 6 sectores, la fila de filtros activos, la
+// lista de resultados filtrados, la grilla "Empieza a explorar" y los
+// pasos estáticos de cómo funciona. Mismo dato real:
+// marketApi.radarDirectory()'s RadarDirectoryEntry[] (compartido con la
+// búsqueda por nombre/ticker de arriba), filtrado con los mismos
+// predicados puros que Web (radarDirectoryChips.ts) — nunca re-derivado.
+//
+// La búsqueda por nombre/ticker (fetchRadarCatalog/filterCatalogEntries)
+// sigue funcionando exactamente igual — las secciones de descubrimiento
+// debajo solo se muestran mientras el cuadro de búsqueda está vacío
+// (el mismo split "buscar O explorar" que Web tiene implícito vía su
+// propio estado query/searchTriggered).
 import React, { useEffect, useMemo, useState } from "react";
-import { ActivityIndicator, SafeAreaView, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, Dimensions, SafeAreaView, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 import { router } from "expo-router";
@@ -28,10 +33,10 @@ import { filterCatalogEntries } from "../../lib/radarCatalogParse";
 import { radarPhasePath } from "../../lib/radarPhaseRoutes";
 import {
   RADAR_CHIP_SECTORS, countBySector, filterRadarDirectoryByChips, isHighQuality, isUndervalued,
-  pickRadarExploreEntries, type RadarChipCriterion, type RadarDirectoryEntry, type RadarDirectoryPayload,
+  pickRadarExploreEntries, pickRadarSpotlightEntries, type RadarChipCriterion, type RadarDirectoryEntry, type RadarDirectoryPayload,
 } from "../../lib/radarDirectoryChips";
-import { RadarEmptyState, RadarSkeletonBlock } from "./design/RadarPrimitives";
-import { radarColorsFor, RADAR_RADIUS, RADAR_TYPE, type RadarColors } from "./design/radarTheme";
+import { LuxCard, LuxSectionLabel, LuxEmptyState, LuxSkeletonBlock, LuxBadge } from "./luxproto/LuxPrimitives";
+import { luxColorsFor, luxRgba, LUX_FONT, LUX_TYPE, LUX_SPACE, LUX_RADIUS, type LuxColors } from "./luxproto/luxTheme";
 
 const SECTOR_ICON: Record<string, keyof typeof Ionicons.glyphMap> = {
   Energy: "flash-outline",
@@ -42,46 +47,89 @@ const SECTOR_ICON: Record<string, keyof typeof Ionicons.glyphMap> = {
   Materials: "layers-outline",
 };
 
-function ResultCard({ entry, colors, t, onPress }: { entry: RadarDirectoryEntry; colors: RadarColors; t: (k: string, o?: Record<string, unknown>) => string; onPress: () => void }) {
+function ResultCard({ entry, colors, t, onPress }: { entry: RadarDirectoryEntry; colors: LuxColors; t: (k: string, o?: Record<string, unknown>) => string; onPress: () => void }) {
   return (
-    <TouchableOpacity
-      onPress={onPress}
-      activeOpacity={0.85}
-      style={{ borderRadius: RADAR_RADIUS.card, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card, padding: 14 }}
-    >
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-        <StockAvatar ticker={entry.ticker} size={38} />
-        <View style={{ flex: 1, minWidth: 0 }}>
-          <Text style={{ fontSize: RADAR_TYPE.body, fontWeight: "900", color: colors.text }} numberOfLines={1}>{entry.ticker}</Text>
-          <Text style={{ fontSize: 12, color: colors.muted }} numberOfLines={1}>{entry.name}</Text>
-        </View>
-        {entry.valuation_verdict === "undervalued" && entry.mos_pct !== null && (
-          <View style={{ borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4, backgroundColor: `${colors.up}22` }}>
-            <Text style={{ fontSize: 12, fontWeight: "900", color: colors.up }}>+{entry.mos_pct.toFixed(0)}%</Text>
+    <TouchableOpacity onPress={onPress} activeOpacity={0.85}>
+      <LuxCard colors={colors} style={{ marginHorizontal: 0, marginTop: 0 }}>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+          <StockAvatar ticker={entry.ticker} size={38} />
+          <View style={{ flex: 1, minWidth: 0 }}>
+            <Text style={{ fontFamily: LUX_FONT.title, fontSize: 15, color: colors.text }} numberOfLines={1}>{entry.ticker}</Text>
+            <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 12, color: colors.textSub }} numberOfLines={1}>{entry.name}</Text>
           </View>
-        )}
-      </View>
-      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderTopColor: colors.border }}>
-        <View>
-          <Text style={{ fontSize: 9.5, fontWeight: "800", textTransform: "uppercase", color: colors.dim }}>{t("subvaluadas.chips.priceLabel")}</Text>
-          <Text style={{ fontSize: 15, fontWeight: "900", color: colors.text, marginTop: 1 }}>
-            {entry.price !== null ? `$${entry.price.toFixed(2)}` : "—"}
-          </Text>
+          {entry.valuation_verdict === "undervalued" && entry.mos_pct !== null && (
+            <LuxBadge label={`+${entry.mos_pct.toFixed(0)}%`} color={colors.up} bg={luxRgba(colors.up, 0.14)} />
+          )}
         </View>
-        <View style={{ alignItems: "flex-end" }}>
-          <Text style={{ fontSize: 9.5, fontWeight: "800", textTransform: "uppercase", color: colors.dim }}>{t("subvaluadas.chips.scoreLabel")}</Text>
-          <Text style={{ fontSize: 15, fontWeight: "900", color: entry.score_nuvos !== null ? colors.accent : colors.muted, marginTop: 1 }}>
-            {entry.score_nuvos !== null ? entry.score_nuvos : "—"}
-          </Text>
+        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderTopColor: colors.border }}>
+          <View>
+            <Text style={{ fontFamily: LUX_FONT.caption, fontSize: 9.5, color: colors.textMuted, textTransform: "uppercase" }}>{t("subvaluadas.chips.priceLabel")}</Text>
+            <Text style={{ fontFamily: LUX_FONT.title, fontSize: 15, color: colors.text, marginTop: 1 }}>
+              {entry.price !== null ? `$${entry.price.toFixed(2)}` : "—"}
+            </Text>
+          </View>
+          <View style={{ alignItems: "flex-end" }}>
+            <Text style={{ fontFamily: LUX_FONT.caption, fontSize: 9.5, color: colors.textMuted, textTransform: "uppercase" }}>{t("subvaluadas.chips.scoreLabel")}</Text>
+            <Text style={{ fontFamily: LUX_FONT.title, fontSize: 15, color: entry.score_nuvos !== null ? colors.gold : colors.textMuted, marginTop: 1 }}>
+              {entry.score_nuvos !== null ? entry.score_nuvos : "—"}
+            </Text>
+          </View>
         </View>
-      </View>
+      </LuxCard>
+    </TouchableOpacity>
+  );
+}
+
+const SPOTLIGHT_CARD_WIDTH = Math.round(Dimensions.get("window").width * 0.74);
+const SPOTLIGHT_CARD_GAP = 12;
+
+/** Una empresa real con el mayor margen de seguridad confirmado —
+ * nunca rotación aleatoria ni personalización inventada (ver
+ * pickRadarSpotlightEntries). */
+function SpotlightCard({ entry, colors, onPress }: { entry: RadarDirectoryEntry; colors: LuxColors; onPress: () => void }) {
+  return (
+    <TouchableOpacity activeOpacity={0.88} onPress={onPress} style={{ width: SPOTLIGHT_CARD_WIDTH, marginRight: SPOTLIGHT_CARD_GAP }}>
+      <LuxCard colors={colors} elevated tint={colors.accent} style={{ marginHorizontal: 0, marginTop: 0 }}>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+          <StockAvatar ticker={entry.ticker} size={36} />
+          <View style={{ flex: 1, minWidth: 0 }}>
+            <Text style={{ fontFamily: LUX_FONT.title, fontSize: 15, color: colors.text }} numberOfLines={1}>{entry.ticker}</Text>
+            <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 11.5, color: colors.textSub }} numberOfLines={1}>{entry.name}</Text>
+          </View>
+          {entry.score_nuvos !== null && (
+            <View style={{ paddingHorizontal: 8, paddingVertical: 4, borderRadius: LUX_RADIUS.pill, backgroundColor: luxRgba(colors.gold, 0.16) }}>
+              <Text style={{ fontFamily: LUX_FONT.title, fontSize: 11, color: colors.gold }}>{entry.score_nuvos}</Text>
+            </View>
+          )}
+        </View>
+        <Text style={{ fontFamily: LUX_FONT.display, fontSize: LUX_TYPE.display - 4, color: colors.accent, marginTop: 14 }}>
+          +{(entry.mos_pct as number).toFixed(0)}%
+        </Text>
+        <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 12, color: colors.textSub, marginTop: 2 }}>
+          por debajo de su valor real
+        </Text>
+        <View style={{ flexDirection: "row", justifyContent: "space-between", marginTop: 14, paddingTop: 12, borderTopWidth: 1, borderTopColor: colors.border }}>
+          <View>
+            <Text style={{ fontFamily: LUX_FONT.caption, fontSize: 9.5, color: colors.textMuted, textTransform: "uppercase" }}>Precio</Text>
+            <Text style={{ fontFamily: LUX_FONT.title, fontSize: 14, color: colors.text, marginTop: 1 }}>
+              {entry.price !== null ? `$${entry.price.toFixed(2)}` : "—"}
+            </Text>
+          </View>
+          <View style={{ alignItems: "flex-end" }}>
+            <Text style={{ fontFamily: LUX_FONT.caption, fontSize: 9.5, color: colors.textMuted, textTransform: "uppercase" }}>Valor estimado</Text>
+            <Text style={{ fontFamily: LUX_FONT.title, fontSize: 14, color: colors.text, marginTop: 1 }}>
+              {entry.intrinsic_value_base !== null ? `$${entry.intrinsic_value_base.toFixed(2)}` : "—"}
+            </Text>
+          </View>
+        </View>
+      </LuxCard>
     </TouchableOpacity>
   );
 }
 
 export function RadarCatalogScreen() {
   const { isDark } = useTheme();
-  const colors = radarColorsFor(isDark);
+  const colors = luxColorsFor(isDark);
   const { t } = useTranslation();
   const [state, setState] = useState<RadarCatalogState>({ status: "loading" });
   const [query, setQuery] = useState("");
@@ -138,15 +186,9 @@ export function RadarCatalogScreen() {
     [entries, activeSector, activeCriteria],
   );
   const exploreEntries = useMemo(() => pickRadarExploreEntries(entries), [entries]);
+  const spotlightEntries = useMemo(() => pickRadarSpotlightEntries(entries), [entries]);
   const hasActiveFilters = !!activeSector || activeCriteria.size > 0;
 
-  const toggleCriterion = (c: RadarChipCriterion) => {
-    setActiveCriteria((cur) => {
-      const next = new Set(cur);
-      if (next.has(c)) next.delete(c); else next.add(c);
-      return next;
-    });
-  };
   const selectSector = (value: string) => setActiveSector((cur) => (cur === value ? null : value));
   const clearFilters = () => { setActiveSector(null); setActiveCriteria(new Set()); };
 
@@ -154,35 +196,35 @@ export function RadarCatalogScreen() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }}>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 16, paddingTop: 8, paddingBottom: 14 }}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: LUX_SPACE.lg, paddingTop: 8, paddingBottom: 14 }}>
         <TouchableOpacity
           onPress={() => (router.canGoBack() ? router.back() : router.replace("/(tabs)/home" as any))}
           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-          style={{ width: 36, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center", backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border }}
+          style={{ width: 36, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center", backgroundColor: colors.surface1, borderWidth: 1, borderColor: colors.border }}
         >
           <Ionicons name="chevron-back" size={18} color={colors.text} />
         </TouchableOpacity>
         <View>
-          <Text style={{ fontSize: RADAR_TYPE.h1, fontWeight: "900", color: colors.text, letterSpacing: -0.3 }}>Nuvos Radar</Text>
-          <Text style={{ fontSize: 11.5, color: colors.sub, marginTop: 1 }}>Análisis guiado por empresa</Text>
+          <Text style={{ fontFamily: LUX_FONT.headline, fontSize: 20, color: colors.text, letterSpacing: -0.3 }}>Nuvos Radar</Text>
+          <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 11.5, color: colors.textSub, marginTop: 1 }}>Análisis guiado por empresa</Text>
         </View>
       </View>
 
       {(state.status === "ready" || state.status === "empty") && (
-        <View style={{ paddingHorizontal: 16, marginBottom: 12 }}>
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 8, height: 46, borderRadius: RADAR_RADIUS.pill, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card, paddingHorizontal: 15 }}>
-            <Ionicons name="search" size={16} color={colors.muted} />
+        <View style={{ paddingHorizontal: LUX_SPACE.lg, marginBottom: 12 }}>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 8, height: 46, borderRadius: LUX_RADIUS.pill, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface1, paddingHorizontal: 15 }}>
+            <Ionicons name="search" size={16} color={colors.textMuted} />
             <TextInput
               value={query}
               onChangeText={setQuery}
               placeholder="Buscar empresa o ticker…"
-              placeholderTextColor={colors.muted}
+              placeholderTextColor={colors.textMuted}
               autoCorrect={false}
-              style={{ flex: 1, fontSize: RADAR_TYPE.bodySm, color: colors.text }}
+              style={{ flex: 1, fontFamily: LUX_FONT.bodyRegular, fontSize: 14, color: colors.text }}
             />
             {query.length > 0 && (
               <TouchableOpacity onPress={() => setQuery("")} hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
-                <Ionicons name="close-circle" size={16} color={colors.muted} />
+                <Ionicons name="close-circle" size={16} color={colors.textMuted} />
               </TouchableOpacity>
             )}
           </View>
@@ -190,13 +232,13 @@ export function RadarCatalogScreen() {
       )}
 
       {state.status === "loading" && (
-        <View style={{ paddingHorizontal: 16, gap: 10 }}>
+        <View style={{ paddingHorizontal: LUX_SPACE.lg, gap: 10 }}>
           {[0, 1, 2, 3, 4, 5].map((i) => (
             <View key={i} style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-              <RadarSkeletonBlock colors={colors} height={36} width={36} radius={18} />
+              <LuxSkeletonBlock colors={colors} height={36} width={36} radius={18} />
               <View style={{ flex: 1, gap: 6 }}>
-                <RadarSkeletonBlock colors={colors} height={13} width="40%" />
-                <RadarSkeletonBlock colors={colors} height={11} width="65%" />
+                <LuxSkeletonBlock colors={colors} height={13} width="40%" />
+                <LuxSkeletonBlock colors={colors} height={11} width="65%" />
               </View>
             </View>
           ))}
@@ -204,7 +246,7 @@ export function RadarCatalogScreen() {
       )}
 
       {state.status === "error" && (
-        <RadarEmptyState
+        <LuxEmptyState
           icon="cloud-offline-outline" tint={colors.down} colors={colors}
           title="No se pudo cargar el catálogo"
           subtitle={state.message}
@@ -213,7 +255,7 @@ export function RadarCatalogScreen() {
       )}
 
       {state.status === "empty" && (
-        <RadarEmptyState
+        <LuxEmptyState
           icon="telescope-outline" colors={colors}
           title="Catálogo no disponible"
           subtitle="No hay instrumentos publicados por ahora — vuelve a intentarlo en un momento."
@@ -222,11 +264,29 @@ export function RadarCatalogScreen() {
       )}
 
       {state.status === "ready" && showingSearch && (
-        <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 40 }}>
+        <ScrollView contentContainerStyle={{ paddingHorizontal: LUX_SPACE.lg, paddingBottom: 40 }}>
           {filtered.length === 0 ? (
-            <Text style={{ fontSize: RADAR_TYPE.bodySm, color: colors.muted, textAlign: "center", marginTop: 28 }}>
-              Ninguna empresa publicada coincide con "{query}".
-            </Text>
+            // Paridad Web (subvaluadas/page.tsx's handleSearch/
+            // resolveCompanyQuery): cuando el ticker/nombre no está en el
+            // catálogo curado, Web nunca deja la búsqueda en un callejón
+            // sin salida — cae al análisis rápido antiguo. Mobile ya tenía
+            // toda esa lógica de resolución (TickerEntryResolver en
+            // app/subvaluadas/index.tsx vía ?ticker=), solo le faltaba este
+            // botón para llegar a ella desde una búsqueda sin resultados.
+            <View style={{ alignItems: "center", marginTop: 28, gap: 14 }}>
+              <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 14, color: colors.textMuted, textAlign: "center" }}>
+                {t("subvaluadas.catalogSearch.noMatch", { query })}
+              </Text>
+              <TouchableOpacity
+                onPress={() => router.push(`/subvaluadas?ticker=${encodeURIComponent(query.trim())}` as any)}
+                activeOpacity={0.85}
+                style={{ borderRadius: LUX_RADIUS.pill, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface1, paddingHorizontal: 18, paddingVertical: 11 }}
+              >
+                <Text style={{ fontFamily: LUX_FONT.title, fontSize: 13, color: colors.text }}>
+                  {t("subvaluadas.catalogSearch.quickAnalysisCta", { query })}
+                </Text>
+              </TouchableOpacity>
+            </View>
           ) : (
             filtered.map((entry) => (
               <TouchableOpacity
@@ -237,10 +297,10 @@ export function RadarCatalogScreen() {
               >
                 <StockAvatar ticker={entry.ticker} size={38} />
                 <View style={{ flex: 1, minWidth: 0 }}>
-                  <Text style={{ fontSize: RADAR_TYPE.body, fontWeight: "800", color: colors.text }} numberOfLines={1}>{entry.ticker}</Text>
-                  <Text style={{ fontSize: 12, color: colors.sub, marginTop: 1 }} numberOfLines={1}>{entry.officialName}</Text>
+                  <Text style={{ fontFamily: LUX_FONT.title, fontSize: 15, color: colors.text }} numberOfLines={1}>{entry.ticker}</Text>
+                  <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 12, color: colors.textSub, marginTop: 1 }} numberOfLines={1}>{entry.officialName}</Text>
                 </View>
-                <Ionicons name="chevron-forward" size={17} color={colors.muted} />
+                <Ionicons name="chevron-forward" size={17} color={colors.textMuted} />
               </TouchableOpacity>
             ))
           )}
@@ -248,36 +308,67 @@ export function RadarCatalogScreen() {
       )}
 
       {state.status === "ready" && !showingSearch && (
-        <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 40 }} showsVerticalScrollIndicator={false}>
+        <ScrollView contentContainerStyle={{ paddingHorizontal: LUX_SPACE.lg, paddingBottom: 40 }} showsVerticalScrollIndicator={false}>
+          {/* Spotlight — el mayor margen de seguridad real confirmado,
+              nunca rotación aleatoria ni personalización inventada (ver
+              pickRadarSpotlightEntries). Omitido por completo si no hay
+              al menos 3 empresas que cumplan el criterio real. */}
+          {spotlightEntries.length > 0 && (
+            <View style={{ marginHorizontal: -LUX_SPACE.lg, marginBottom: 22 }}>
+              <View style={{ marginHorizontal: LUX_SPACE.lg, marginBottom: 12 }}>
+                <Text style={{ fontFamily: LUX_FONT.headline, fontSize: 16, color: colors.text }}>Las más baratas frente a su valor real</Text>
+                <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 12, color: colors.textSub, marginTop: 2 }}>
+                  Negocios sólidos que hoy cuestan mucho menos de lo que realmente valen.
+                </Text>
+              </View>
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={{ paddingHorizontal: LUX_SPACE.lg }}
+                decelerationRate="fast"
+                snapToInterval={SPOTLIGHT_CARD_WIDTH + SPOTLIGHT_CARD_GAP}
+                snapToAlignment="start"
+              >
+                {spotlightEntries.map((e) => (
+                  <SpotlightCard key={e.ticker} entry={e} colors={colors} onPress={() => openInstrument(e.ticker)} />
+                ))}
+              </ScrollView>
+            </View>
+          )}
+
           {/* Featured criterion cards — real counts, same predicates the
               chip filter below uses. */}
           <View style={{ flexDirection: "row", gap: 10, marginBottom: 22 }}>
             <TouchableOpacity
               onPress={() => { setActiveSector(null); setActiveCriteria(new Set(["undervalued"])); }}
-              style={{ flex: 1, borderRadius: RADAR_RADIUS.card, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card, padding: 14 }}
+              style={{ flex: 1 }}
             >
-              <View style={{ width: 36, height: 36, borderRadius: 11, alignItems: "center", justifyContent: "center", backgroundColor: `${colors.accent}24`, marginBottom: 10 }}>
-                <Ionicons name="trending-down" size={17} color={colors.accent} />
-              </View>
-              <Text style={{ fontSize: 14, fontWeight: "900", color: colors.text, marginBottom: 2 }}>{t("subvaluadas.featured.undervaluedTitle")}</Text>
-              <Text style={{ fontSize: 11.5, lineHeight: 15.5, color: colors.muted, marginBottom: 8 }}>{t("subvaluadas.featured.undervaluedDesc")}</Text>
-              <Text style={{ fontSize: 12.5, fontWeight: "900", color: colors.accent }}>{t("subvaluadas.featured.count", { count: undervaluedCount })}</Text>
+              <LuxCard colors={colors} style={{ marginHorizontal: 0, marginTop: 0 }}>
+                <View style={{ width: 36, height: 36, borderRadius: 11, alignItems: "center", justifyContent: "center", backgroundColor: luxRgba(colors.accent, 0.16), marginBottom: 10 }}>
+                  <Ionicons name="trending-down" size={17} color={colors.accent} />
+                </View>
+                <Text style={{ fontFamily: LUX_FONT.title, fontSize: 14, color: colors.text, marginBottom: 2 }}>{t("subvaluadas.featured.undervaluedTitle")}</Text>
+                <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 11.5, lineHeight: 15.5, color: colors.textMuted, marginBottom: 8 }}>{t("subvaluadas.featured.undervaluedDesc")}</Text>
+                <Text style={{ fontFamily: LUX_FONT.title, fontSize: 12.5, color: colors.accent }}>{t("subvaluadas.featured.count", { count: undervaluedCount })}</Text>
+              </LuxCard>
             </TouchableOpacity>
             <TouchableOpacity
               onPress={() => { setActiveSector(null); setActiveCriteria(new Set(["highQuality"])); }}
-              style={{ flex: 1, borderRadius: RADAR_RADIUS.card, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card, padding: 14 }}
+              style={{ flex: 1 }}
             >
-              <View style={{ width: 36, height: 36, borderRadius: 11, alignItems: "center", justifyContent: "center", backgroundColor: `${colors.accent}24`, marginBottom: 10 }}>
-                <Ionicons name="ribbon-outline" size={17} color={colors.accent} />
-              </View>
-              <Text style={{ fontSize: 14, fontWeight: "900", color: colors.text, marginBottom: 2 }}>{t("subvaluadas.featured.highQualityTitle")}</Text>
-              <Text style={{ fontSize: 11.5, lineHeight: 15.5, color: colors.muted, marginBottom: 8 }}>{t("subvaluadas.featured.highQualityDesc")}</Text>
-              <Text style={{ fontSize: 12.5, fontWeight: "900", color: colors.accent }}>{t("subvaluadas.featured.count", { count: highQualityCount })}</Text>
+              <LuxCard colors={colors} style={{ marginHorizontal: 0, marginTop: 0 }}>
+                <View style={{ width: 36, height: 36, borderRadius: 11, alignItems: "center", justifyContent: "center", backgroundColor: luxRgba(colors.accent, 0.16), marginBottom: 10 }}>
+                  <Ionicons name="ribbon-outline" size={17} color={colors.accent} />
+                </View>
+                <Text style={{ fontFamily: LUX_FONT.title, fontSize: 14, color: colors.text, marginBottom: 2 }}>{t("subvaluadas.featured.highQualityTitle")}</Text>
+                <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 11.5, lineHeight: 15.5, color: colors.textMuted, marginBottom: 8 }}>{t("subvaluadas.featured.highQualityDesc")}</Text>
+                <Text style={{ fontFamily: LUX_FONT.title, fontSize: 12.5, color: colors.accent }}>{t("subvaluadas.featured.count", { count: highQualityCount })}</Text>
+              </LuxCard>
             </TouchableOpacity>
           </View>
 
           {/* Sector browse grid */}
-          <Text style={{ fontSize: 13.5, fontWeight: "900", color: colors.text, marginBottom: 10 }}>{t("subvaluadas.industry.title")}</Text>
+          <Text style={{ fontFamily: LUX_FONT.headline, fontSize: 15, color: colors.text, marginBottom: 10 }}>{t("subvaluadas.industry.title")}</Text>
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10, marginBottom: 22 }}>
             {RADAR_CHIP_SECTORS.map((s) => {
               const active = activeSector === s.value;
@@ -287,14 +378,14 @@ export function RadarCatalogScreen() {
                   key={s.value}
                   onPress={() => selectSector(s.value)}
                   style={{
-                    width: "47.5%", borderRadius: RADAR_RADIUS.card, borderWidth: active ? 1.5 : 1, padding: 13,
+                    width: "47.5%", borderRadius: LUX_RADIUS.lg, borderWidth: active ? 1.5 : 1, padding: 13,
                     borderColor: active ? colors.accent : colors.border,
-                    backgroundColor: active ? `${colors.accent}14` : colors.card,
+                    backgroundColor: active ? luxRgba(colors.accent, 0.12) : colors.surface1,
                   }}
                 >
                   <Ionicons name={SECTOR_ICON[s.value]} size={18} color={colors.accent} style={{ marginBottom: 8 }} />
-                  <Text style={{ fontSize: 13, fontWeight: "900", color: colors.text }}>{t(`subvaluadas.radarSectors.${s.labelKey}`)}</Text>
-                  <Text style={{ fontSize: 11, color: colors.muted, marginTop: 1 }}>{t("subvaluadas.industry.count", { count })}</Text>
+                  <Text style={{ fontFamily: LUX_FONT.title, fontSize: 13, color: colors.text }}>{t(`subvaluadas.radarSectors.${s.labelKey}`)}</Text>
+                  <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 11, color: colors.textMuted, marginTop: 1 }}>{t("subvaluadas.industry.count", { count })}</Text>
                 </TouchableOpacity>
               );
             })}
@@ -303,23 +394,22 @@ export function RadarCatalogScreen() {
           {/* Active filters row */}
           {hasActiveFilters && (
             <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8, marginBottom: 14 }}>
-              <Text style={{ fontSize: 11.5, fontWeight: "800", color: colors.muted }}>{t("subvaluadas.chips.activeFilters")}</Text>
+              <Text style={{ fontFamily: LUX_FONT.title, fontSize: 11.5, color: colors.textMuted }}>{t("subvaluadas.chips.activeFilters")}</Text>
               {!!activeSector && (
-                <View style={{ borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4, backgroundColor: `${colors.up}1f` }}>
-                  <Text style={{ fontSize: 11.5, fontWeight: "800", color: colors.up }}>
-                    {t(`subvaluadas.radarSectors.${RADAR_CHIP_SECTORS.find((s) => s.value === activeSector)?.labelKey}`)}
-                  </Text>
-                </View>
+                <LuxBadge
+                  label={t(`subvaluadas.radarSectors.${RADAR_CHIP_SECTORS.find((s) => s.value === activeSector)?.labelKey}`)}
+                  color={colors.up} bg={luxRgba(colors.up, 0.12)}
+                />
               )}
               {Array.from(activeCriteria).map((c) => (
-                <View key={c} style={{ borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4, backgroundColor: `${colors.accent}1f` }}>
-                  <Text style={{ fontSize: 11.5, fontWeight: "800", color: colors.accent }}>
-                    {t(c === "undervalued" ? "subvaluadas.chips.criterionUndervalued" : "subvaluadas.chips.criterionHighQuality")}
-                  </Text>
-                </View>
+                <LuxBadge
+                  key={c}
+                  label={t(c === "undervalued" ? "subvaluadas.chips.criterionUndervalued" : "subvaluadas.chips.criterionHighQuality")}
+                  color={colors.accent} bg={luxRgba(colors.accent, 0.12)}
+                />
               ))}
               <TouchableOpacity onPress={clearFilters}>
-                <Text style={{ fontSize: 11.5, fontWeight: "800", color: colors.muted, textDecorationLine: "underline" }}>{t("subvaluadas.chips.clearFilters")}</Text>
+                <Text style={{ fontFamily: LUX_FONT.title, fontSize: 11.5, color: colors.textMuted, textDecorationLine: "underline" }}>{t("subvaluadas.chips.clearFilters")}</Text>
               </TouchableOpacity>
             </View>
           )}
@@ -329,17 +419,17 @@ export function RadarCatalogScreen() {
               {directoryLoading ? (
                 <ActivityIndicator style={{ marginTop: 24 }} color={colors.accent} />
               ) : directoryError ? (
-                <View style={{ borderRadius: RADAR_RADIUS.card, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card, padding: 20, alignItems: "center" }}>
-                  <Text style={{ fontSize: 12.5, color: colors.muted, textAlign: "center" }}>{t("subvaluadas.chips.loadError")}</Text>
-                </View>
+                <LuxCard colors={colors} style={{ marginHorizontal: 0, marginTop: 0, alignItems: "center" }}>
+                  <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 12.5, color: colors.textMuted, textAlign: "center" }}>{t("subvaluadas.chips.loadError")}</Text>
+                </LuxCard>
               ) : chipResults.length === 0 ? (
-                <View style={{ borderRadius: RADAR_RADIUS.card, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card, padding: 24, alignItems: "center" }}>
-                  <Text style={{ fontSize: 13, fontWeight: "700", color: colors.sub, textAlign: "center" }}>
+                <LuxCard colors={colors} style={{ marginHorizontal: 0, marginTop: 0, alignItems: "center" }}>
+                  <Text style={{ fontFamily: LUX_FONT.title, fontSize: 13, color: colors.textSub, textAlign: "center" }}>
                     {activeSector
                       ? t("subvaluadas.chips.empty", { sector: t(`subvaluadas.radarSectors.${RADAR_CHIP_SECTORS.find((s) => s.value === activeSector)?.labelKey}`) })
                       : t("subvaluadas.chips.emptyNoSector")}
                   </Text>
-                </View>
+                </LuxCard>
               ) : (
                 <View style={{ gap: 10 }}>
                   {chipResults.map((r) => (
@@ -352,7 +442,7 @@ export function RadarCatalogScreen() {
             <>
               {exploreEntries.length > 0 && (
                 <View style={{ marginBottom: 24 }}>
-                  <Text style={{ fontSize: 13.5, fontWeight: "900", color: colors.text, marginBottom: 10 }}>{t("subvaluadas.explore.title")}</Text>
+                  <Text style={{ fontFamily: LUX_FONT.headline, fontSize: 15, color: colors.text, marginBottom: 10 }}>{t("subvaluadas.explore.title")}</Text>
                   <View style={{ gap: 10 }}>
                     {exploreEntries.map((e) => (
                       <ResultCard key={e.ticker} entry={e} colors={colors} t={t} onPress={() => openInstrument(e.ticker)} />
@@ -368,16 +458,16 @@ export function RadarCatalogScreen() {
                   { icon: "trending-up-outline" as const, titleKey: "subvaluadas.howItWorks.analyzeTitle", descKey: "subvaluadas.howItWorks.analyzeDesc" },
                   { icon: "bulb-outline" as const, titleKey: "subvaluadas.howItWorks.understandTitle", descKey: "subvaluadas.howItWorks.understandDesc" },
                 ]).map((step, i) => (
-                  <View key={step.titleKey} style={{ borderRadius: RADAR_RADIUS.card, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card, padding: 14 }}>
+                  <LuxCard key={step.titleKey} colors={colors} style={{ marginHorizontal: 0, marginTop: 0 }}>
                     <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 8 }}>
-                      <View style={{ width: 30, height: 30, borderRadius: 10, alignItems: "center", justifyContent: "center", backgroundColor: `${colors.accent}24` }}>
+                      <View style={{ width: 30, height: 30, borderRadius: 10, alignItems: "center", justifyContent: "center", backgroundColor: luxRgba(colors.accent, 0.16) }}>
                         <Ionicons name={step.icon} size={15} color={colors.accent} />
                       </View>
-                      <Text style={{ fontSize: 10.5, fontWeight: "900", color: colors.dim }}>{String(i + 1).padStart(2, "0")}</Text>
+                      <Text style={{ fontFamily: LUX_FONT.title, fontSize: 10.5, color: colors.textDim }}>{String(i + 1).padStart(2, "0")}</Text>
                     </View>
-                    <Text style={{ fontSize: 13.5, fontWeight: "900", color: colors.text, marginBottom: 2 }}>{t(step.titleKey)}</Text>
-                    <Text style={{ fontSize: 12, lineHeight: 16.5, color: colors.muted }}>{t(step.descKey)}</Text>
-                  </View>
+                    <Text style={{ fontFamily: LUX_FONT.title, fontSize: 13.5, color: colors.text, marginBottom: 2 }}>{t(step.titleKey)}</Text>
+                    <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 12, lineHeight: 16.5, color: colors.textMuted }}>{t(step.descKey)}</Text>
+                  </LuxCard>
                 ))}
               </View>
             </>

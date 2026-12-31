@@ -10,6 +10,26 @@ export function formatWeightPct(value: number | null | undefined, na: string): s
   return `${value.toFixed(1)}%`;
 }
 
+// Comisión anual (expense ratio) — paridad Web (components/etf/EtfCard.tsx's
+// `.toFixed(2)`): la mayoría de ETFs reales tiene una comisión entre 0.03%
+// y 0.20%, así que 1 decimal (formatWeightPct, pensado para pesos
+// sectoriales/geográficos) la redondeaba a "0.0%" para casi todos — Diego,
+// 2026-12-30.
+export function formatExpenseRatioPct(value: number | null | undefined, na: string): string {
+  if (value === null || value === undefined || !Number.isFinite(value)) return na;
+  return `${value.toFixed(2)}%`;
+}
+
+// Paridad Web (frontend/web/src/app/etf/[ticker]/page.tsx's fmtUsd): AUM
+// bajo $1B (p.ej. $500M) debe mostrarse en millones, no "$0.5B" — antes
+// la ficha mobile solo dividía entre 1e9 sin este segundo umbral.
+export function formatUsdCompact(value: number | null | undefined, na: string): string {
+  if (value === null || value === undefined || !Number.isFinite(value)) return na;
+  if (value >= 1e9) return `$${(value / 1e9).toFixed(1)}B`;
+  if (value >= 1e6) return `$${(value / 1e6).toFixed(1)}M`;
+  return `$${value.toLocaleString()}`;
+}
+
 // Mismo regex que el backend (backend/app/api/routes/etf.py):
 // Global ETF listings may use digits, hyphens and exchange suffixes.
 // Validate before constructing the URL, while accepting symbols such as

@@ -38,11 +38,11 @@ export default function InsightCallout({
         <Ionicons name={icon} size={16} color={GOLD} />
       </View>
       <View style={{ flex: 1, paddingRight: onDismiss ? 16 : 0 }}>
-        <Text style={{ fontSize: 14, fontWeight: "700", color: colors.text, marginBottom: 3 }}>{title}</Text>
+        <Text style={{ fontSize: 14, fontFamily: "DMSans_700Bold", color: colors.text, marginBottom: 3 }}>{title}</Text>
         <Text style={{ fontSize: 12.5, lineHeight: 18, color: colors.textMuted }}>{body}</Text>
         {ctaLabel && (
           <TouchableOpacity onPress={onPressCta} style={{ flexDirection: "row", alignItems: "center", gap: 4, marginTop: 8 }}>
-            <Text style={{ fontSize: 12, fontWeight: "700", color: GOLD }}>{ctaLabel}</Text>
+            <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: GOLD }}>{ctaLabel}</Text>
             <Ionicons name="arrow-forward" size={12} color={GOLD} />
           </TouchableOpacity>
         )}

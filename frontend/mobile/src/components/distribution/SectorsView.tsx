@@ -50,7 +50,7 @@ export default function SectorsView({ bySector, coveragePct, positions, insights
       <View>
         <TouchableOpacity onPress={() => setDrillSector(null)} style={styles.backBtn} activeOpacity={0.7}>
           <Ionicons name="chevron-back" size={16} color={colors.textSub} />
-          <Text style={{ color: colors.textSub, fontSize: 13, fontWeight: "600" }}>{t("portfolio.distribution.sectors.backToSectors")}</Text>
+          <Text style={{ color: colors.textSub, fontSize: 13, fontFamily: "DMSans_600SemiBold" }}>{t("portfolio.distribution.sectors.backToSectors")}</Text>
         </TouchableOpacity>
         <SectionHeading
           colors={colors}
@@ -64,8 +64,8 @@ export default function SectorsView({ bySector, coveragePct, positions, insights
             {contributors.map((c) => (
               <View key={c.ticker} style={styles.contributorRow}>
                 <StockAvatar ticker={c.ticker} size={26} />
-                <Text style={{ flex: 1, marginLeft: 8, color: colors.text, fontSize: 13, fontWeight: "600" }} numberOfLines={1}>{c.name || c.ticker}</Text>
-                <Text style={{ color: colors.text, fontSize: 13, fontWeight: "800" }}>{c.contribution_pct_points.toFixed(1)}pp</Text>
+                <Text style={{ flex: 1, marginLeft: 8, color: colors.text, fontSize: 13, fontFamily: "DMSans_600SemiBold" }} numberOfLines={1}>{c.name || c.ticker}</Text>
+                <Text style={{ color: colors.text, fontSize: 13, fontFamily: "DMSans_800ExtraBold" }}>{c.contribution_pct_points.toFixed(1)}pp</Text>
               </View>
             ))}
             <Text style={{ color: colors.textMuted, fontSize: 11, marginTop: 6 }}>{t("portfolio.distribution.sectors.contributorsClarification")}</Text>

@@ -107,7 +107,7 @@ export default function QuizModal({ visible, topicId, topicTitle, topicEmoji, on
           <Circle cx={size / 2} cy={size / 2} r={r} stroke={col} strokeWidth={stroke} fill="none" strokeLinecap="round"
                   strokeDasharray={`${c * pct} ${c}`} transform={`rotate(-90 ${size / 2} ${size / 2})`} />
         </Svg>
-        <Text style={{ fontSize: 24, fontWeight: "800", color: colors.text }}>{score}/{total}</Text>
+        <Text style={{ fontSize: 24, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>{score}/{total}</Text>
       </View>
     );
   })();
@@ -127,7 +127,7 @@ export default function QuizModal({ visible, topicId, topicTitle, topicEmoji, on
                 <>
                   <View style={[st.notice, { backgroundColor: ACCENT + "12", borderColor: ACCENT + "40" }]}>
                     <Ionicons name="checkmark-circle" size={18} color={ACCENT} />
-                    <Text style={{ flex: 1, fontSize: 13.5, fontWeight: "600", color: colors.text }}>
+                    <Text style={{ flex: 1, fontSize: 13.5, fontFamily: "DMSans_600SemiBold", color: colors.text }}>
                       {t("quizModal.markedComplete", { emoji: "", title: topicTitle }).trim()}
                     </Text>
                   </View>
@@ -141,7 +141,7 @@ export default function QuizModal({ visible, topicId, topicTitle, topicEmoji, on
                     <View style={{ width: "100%", gap: 10, marginBottom: 16 }}>
                       {wrongAnswers.map((wa, i) => (
                         <View key={i} style={[st.review, { backgroundColor: colors.bg, borderColor: colors.border }]}>
-                          <Text style={{ fontSize: 13.5, fontWeight: "700", color: colors.text, marginBottom: 8, lineHeight: 19 }}>{wa.q.q}</Text>
+                          <Text style={{ fontSize: 13.5, fontFamily: "DMSans_700Bold", color: colors.text, marginBottom: 8, lineHeight: 19 }}>{wa.q.q}</Text>
                           <View style={st.reviewRow}>
                             <Ionicons name="close-circle" size={15} color={RED} />
                             <Text style={{ flex: 1, fontSize: 12.5, color: RED }}>{wa.q.options[wa.chosen]}</Text>
@@ -157,7 +157,7 @@ export default function QuizModal({ visible, topicId, topicTitle, topicEmoji, on
                   )}
                   <View style={{ flexDirection: "row", gap: 10, width: "100%" }}>
                     <TouchableOpacity style={[st.secondaryBtn, { borderColor: colors.border }]} onPress={onClose} activeOpacity={0.8}>
-                      <Text style={{ fontSize: 14, fontWeight: "700", color: colors.textSub }}>{t("quizModal.close")}</Text>
+                      <Text style={{ fontSize: 14, fontFamily: "DMSans_700Bold", color: colors.textSub }}>{t("quizModal.close")}</Text>
                     </TouchableOpacity>
                     <TouchableOpacity style={[st.primaryBtn, { flex: 1, marginTop: 0, backgroundColor: colors.accent }]} onPress={reset} activeOpacity={0.85}>
                       <Text style={st.primaryText}>{t("quizModal.retry")}</Text>
@@ -182,9 +182,9 @@ export default function QuizModal({ visible, topicId, topicTitle, topicEmoji, on
                       <View style={[st.letter, { borderColor: border, backgroundColor: isCorrect ? ACCENT : isWrong ? RED : "transparent" }]}>
                         {isCorrect ? <Ionicons name="checkmark" size={14} color="#fff" />
                           : isWrong ? <Ionicons name="close" size={14} color="#fff" />
-                          : <Text style={{ fontSize: 12, fontWeight: "800", color: colors.textSub }}>{String.fromCharCode(65 + i)}</Text>}
+                          : <Text style={{ fontSize: 12, fontFamily: "DMSans_800ExtraBold", color: colors.textSub }}>{String.fromCharCode(65 + i)}</Text>}
                       </View>
-                      <Text style={{ flex: 1, fontSize: 14, lineHeight: 20, fontWeight: "600", color: fg }}>{opt}</Text>
+                      <Text style={{ flex: 1, fontSize: 14, lineHeight: 20, fontFamily: "DMSans_600SemiBold", color: fg }}>{opt}</Text>
                     </TouchableOpacity>
                   );
                 })}
@@ -218,18 +218,18 @@ const st = StyleSheet.create({
   card: { width: "100%", maxWidth: 460, maxHeight: "90%", borderRadius: 22, overflow: "hidden", borderWidth: 1 },
   header: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 14, borderBottomWidth: StyleSheet.hairlineWidth },
   iconBox: { width: 40, height: 40, borderRadius: 12, alignItems: "center", justifyContent: "center" },
-  eyebrow: { fontSize: 11, fontWeight: "700", textTransform: "uppercase", letterSpacing: 1.1 },
-  title: { fontSize: 16.5, fontWeight: "800", letterSpacing: -0.3, marginTop: 2 },
+  eyebrow: { fontSize: 11, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 1.1 },
+  title: { fontSize: 16.5, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.3, marginTop: 2 },
   closeBtn: { width: 32, height: 32, borderRadius: 16, borderWidth: 1, alignItems: "center", justifyContent: "center" },
-  progressText: { fontSize: 12, fontWeight: "600", marginTop: 8 },
-  question: { fontSize: 17, fontWeight: "800", letterSpacing: -0.3, lineHeight: 24, marginBottom: 18 },
+  progressText: { fontSize: 12, fontFamily: "DMSans_600SemiBold", marginTop: 8 },
+  question: { fontSize: 17, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.3, lineHeight: 24, marginBottom: 18 },
   option: { flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 14, paddingVertical: 13, borderRadius: 14, borderWidth: 1 },
   letter: { width: 26, height: 26, borderRadius: 13, borderWidth: 1, alignItems: "center", justifyContent: "center" },
   explain: { borderRadius: 14, borderWidth: 1, padding: 14, marginTop: 14 },
   primaryBtn: { width: "100%", alignItems: "center", justifyContent: "center", borderRadius: 14, paddingVertical: 14, marginTop: 16 },
-  primaryText: { color: "#fff", fontSize: 14.5, fontWeight: "700" },
+  primaryText: { color: "#fff", fontSize: 14.5, fontFamily: "DMSans_700Bold" },
   secondaryBtn: { flex: 1, alignItems: "center", justifyContent: "center", borderRadius: 14, paddingVertical: 14, borderWidth: 1 },
-  resultTitle: { fontSize: 20, fontWeight: "800", letterSpacing: -0.3, marginBottom: 4 },
+  resultTitle: { fontSize: 20, fontFamily: "DMSans_800ExtraBold", letterSpacing: -0.3, marginBottom: 4 },
   resultSub: { fontSize: 13.5, marginBottom: 18, textAlign: "center" },
   notice: { width: "100%", flexDirection: "row", alignItems: "center", gap: 10, borderRadius: 14, borderWidth: 1, padding: 14 },
   review: { borderRadius: 14, borderWidth: 1, padding: 14 },
