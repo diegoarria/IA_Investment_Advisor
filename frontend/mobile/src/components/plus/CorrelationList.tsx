@@ -5,32 +5,33 @@
 // la identidad/magnitud nunca va solo en color).
 import React from "react";
 import { View, Text } from "react-native";
-import { PLUS, correlationColor } from "./theme";
+import { correlationColor } from "./theme";
 import { DemoBadge } from "./DemoBadge";
+import type { Colors } from "../../lib/ThemeContext";
 
 export type CorrelationPair = { a: string; b: string; value: number | null };
 
-export function CorrelationList({ pairs, title, helpText }: { pairs: CorrelationPair[]; title: string; helpText: string }) {
+export function CorrelationList({ pairs, title, helpText, colors }: { pairs: CorrelationPair[]; title: string; helpText: string; colors: Colors }) {
   return (
     <View>
       <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 6 }}>
-        <Text style={{ fontSize: 12.5, fontFamily: "DMSans_800ExtraBold", color: PLUS.text, flex: 1, marginRight: 8 }}>{title}</Text>
-        <DemoBadge />
+        <Text style={{ fontSize: 12.5, fontFamily: "DMSans_800ExtraBold", color: colors.text, flex: 1, marginRight: 8 }}>{title}</Text>
+        <DemoBadge colors={colors} />
       </View>
-      <Text style={{ fontSize: 11, lineHeight: 15, color: PLUS.sub, marginBottom: 10 }}>{helpText}</Text>
+      <Text style={{ fontSize: 11, lineHeight: 15, color: colors.textSub, marginBottom: 10 }}>{helpText}</Text>
       {pairs.map((p) => (
         <View
           key={`${p.a}-${p.b}`}
           style={{
             flexDirection: "row", alignItems: "center", justifyContent: "space-between",
             paddingVertical: 9, paddingHorizontal: 10, borderRadius: 10,
-            backgroundColor: PLUS.card2, borderWidth: 1, borderColor: PLUS.border, marginBottom: 6,
+            backgroundColor: colors.cardElevated, borderWidth: 1, borderColor: colors.border, marginBottom: 6,
           }}
         >
-          <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: PLUS.text }}>{p.a} · {p.b}</Text>
+          <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: colors.text }}>{p.a} · {p.b}</Text>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 7 }}>
-            <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: correlationColor(p.value) }} />
-            <Text style={{ fontSize: 12.5, fontFamily: "DMSans_800ExtraBold", color: PLUS.text, minWidth: 40, textAlign: "right" }}>
+            <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: correlationColor(p.value, colors.down, colors.textMuted) }} />
+            <Text style={{ fontSize: 12.5, fontFamily: "DMSans_800ExtraBold", color: colors.text, minWidth: 40, textAlign: "right" }}>
               {p.value === null ? "—" : p.value.toFixed(2)}
             </Text>
           </View>

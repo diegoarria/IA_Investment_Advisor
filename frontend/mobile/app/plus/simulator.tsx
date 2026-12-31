@@ -13,7 +13,7 @@ import Svg, { Polyline, Line as SvgLine, Text as SvgText } from "react-native-sv
 import Slider from "@react-native-community/slider";
 import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { type Colors } from "../../src/lib/ThemeContext";
+import { useTheme, type Colors } from "../../src/lib/ThemeContext";
 import { etfApi, portfolioExposureApi } from "../../src/lib/api";
 import StockAvatar from "../../src/components/StockAvatar";
 import { GlowCard, DiagIconDot } from "../../src/components/subvaluadas/companyDiagnosticShared";
@@ -21,16 +21,9 @@ import {
   addPosition, createEmptyPortfolio, isReadyToAnalyze, removePosition, setWeight,
   weightSum, MAX_LAB_POSITIONS, type LabPortfolio,
 } from "../../src/lib/portfolioLab";
-import { PLUS_COLORS, assetColor } from "../../src/components/plus/theme";
+import { assetColor } from "../../src/components/plus/theme";
 import { DemoBadge, PlusCard } from "../../src/components/plus/DemoBadge";
 import { ReturnHistogramSmallMultiples, type HistogramSeries } from "../../src/components/plus/ReturnHistogram";
-
-// Identidad visual "Institutional Intelligence" (Fase 3/4, 2026-12-31,
-// aprobada por Diego) — paleta fija, independiente del tema claro/oscuro
-// de la app. Todo el resto de este archivo (estado, llamada real a
-// POST /api/portfolio-exposure/strategy-simulation, lógica de simulación)
-// queda intacto; solo cambia de dónde viene `colors`.
-const colors: Colors = PLUS_COLORS;
 
 // Retornos mensuales derivados de la MISMA serie real que ya devuelve el
 // backend (twrr.index / benchmarks[...].index) — no son datos inventados,
@@ -356,6 +349,7 @@ function buildNarrative(result: SimResponse, t: (k: string, o?: any) => string):
 }
 
 export default function PortfolioSimulatorScreen() {
+  const { colors } = useTheme();
   const { t } = useTranslation();
   const [portfolio, setPortfolio] = useState<LabPortfolio>(() => createEmptyPortfolio("Estrategia"));
   const [initialCapital, setInitialCapital] = useState("10000");
@@ -611,7 +605,7 @@ export default function PortfolioSimulatorScreen() {
                 reales ya traídas arriba, no datos de demostración. */}
             {histogramSeries.length > 0 && (
               <GlowCard colors={colors} tint={colors.accent} style={{ marginBottom: 14 }}>
-                <ReturnHistogramSmallMultiples series={histogramSeries} periodLabel={t(`plus.simulator.periodOptions.${period}`)} />
+                <ReturnHistogramSmallMultiples series={histogramSeries} periodLabel={t(`plus.simulator.periodOptions.${period}`)} colors={colors} showDemoBadge={false} />
               </GlowCard>
             )}
 
@@ -620,26 +614,26 @@ export default function PortfolioSimulatorScreen() {
                 pero todavía no están conectadas a ningún cálculo nuevo;
                 marcadas explícitamente como demostración para no sugerir
                 que ya funcionan. */}
-            <PlusCard tint={colors.accent}>
+            <PlusCard tint={colors.accent} colors={colors}>
               <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
                   <DiagIconDot name="repeat-outline" color={colors.accent} size={26} />
                   <Text style={{ fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>Reinversión de dividendos</Text>
                 </View>
-                <DemoBadge label="Vista previa" />
+                <DemoBadge label="Vista previa" colors={colors} />
               </View>
               <Text style={{ fontSize: 11.5, lineHeight: 16, color: colors.textSub, marginLeft: 34 }}>
                 Próximamente podrás elegir si los dividendos de cada activo se reinvierten automáticamente dentro de la simulación o se contabilizan aparte.
               </Text>
             </PlusCard>
 
-            <PlusCard tint={colors.accent}>
+            <PlusCard tint={colors.accent} colors={colors}>
               <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
                   <DiagIconDot name="git-compare-outline" color={colors.accent} size={26} />
                   <Text style={{ fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>Comparar estrategias</Text>
                 </View>
-                <DemoBadge label="Vista previa" />
+                <DemoBadge label="Vista previa" colors={colors} />
               </View>
               <Text style={{ fontSize: 11.5, lineHeight: 16, color: colors.textSub, marginLeft: 34 }}>
                 Próximamente podrás guardar esta configuración y comparar dos o más estrategias lado a lado, con los mismos indicadores que ves arriba.
