@@ -303,8 +303,8 @@ def get_etf_overview(ticker: str, use_cache: bool = True, lang: str = "es") -> d
             "year_low": quote.get("year_low"),
             "year_high": quote.get("year_high"),
             "volume": quote.get("volume"),
-            "returns": price_returns(price_history, history_from, profile.get("currency")),
-            "risk": price_risk_metrics(price_history, price_data["fetched_at"], profile.get("currency")),
+            "returns": (_returns := price_returns(price_history, history_from, profile.get("currency"))),
+            "risk": price_risk_metrics(price_history, price_data["fetched_at"], profile.get("currency"), one_year_return_pct=_returns.get("one_year_pct")),
         },
         "dividends": {
             "recent": dividends,

@@ -97,6 +97,13 @@ class _FakeRpc:
             "assumptions": p["p_assumptions"],
             "validation_status": p["p_validation_status"],
             "is_current": True,
+            # Fase 12B, 2026-12-23: fundamentals persistence. .get() with a
+            # default (not p[...]) so any test/call site built before this
+            # phase, which never passes these params, keeps working.
+            "company_name": p.get("p_company_name"),
+            "fundamentals": p.get("p_fundamentals"),
+            "fundamentals_calculated": p.get("p_fundamentals_calculated"),
+            "fundamentals_fetched_at": p.get("p_fundamentals_fetched_at"),
         }
         current_count = sum(1 for r in self.db.rows if r["ticker"] == ticker and r.get("is_current"))
         assert current_count == 0, "at most one is_current row per ticker before the new insert"

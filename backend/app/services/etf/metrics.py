@@ -153,12 +153,24 @@ def price_returns(price_history: list[dict], requested_from_date: str | None, cu
     }
 
 
-def price_risk_metrics(price_history: list[dict], fetched_at: float | None = None, currency: str | None = None) -> dict:
+_SHARPE_ASSUMED_RISK_FREE_RATE_PCT = 0.0  # Nuvos Plus (2026-12-30): sin una
+# fuente de tasa libre de riesgo en vivo en el repo, se asume 0% en vez de
+# inventar/hardcodear una tasa de T-bill que luego quedaría desactualizada
+# — el valor de este supuesto se devuelve siempre junto al ratio para que
+# la UI lo muestre explícitamente, nunca como un "Sharpe real" sin contexto.
+
+
+def price_risk_metrics(price_history: list[dict], fetched_at: float | None = None, currency: str | None = None, one_year_return_pct: float | None = None) -> dict:
     """Price-only annualized volatility and maximum drawdown over a trailing
     year. Requires at least 200 valid daily closes spanning 300 calendar
     days. Dividends are excluded because this endpoint supplies closes, not
     a verified total-return series. The thresholds and methodology are
-    returned with the values so the UI can disclose exactly what it shows."""
+    returned with the values so the UI can disclose exactly what it shows.
+
+    `one_year_return_pct` (price.returns' own one_year_pct, same trailing
+    window) is used only to derive `sharpe_ratio_1y` here — never
+    recalculated from price_history a second time, avoiding a second
+    return-calculation implementation (Nuvos Plus, 2026-12-30)."""
     rows = sorted(
         (row for row in price_history if row.get("date") and row.get("price") and row["price"] > 0),
         key=lambda row: row["date"],
@@ -168,6 +180,8 @@ def price_risk_metrics(price_history: list[dict], fetched_at: float | None = Non
         "observations": len(rows),
         "annualized_volatility_pct": None,
         "maximum_drawdown_pct": None,
+        "sharpe_ratio_1y": None,
+        "assumed_risk_free_rate_pct": _SHARPE_ASSUMED_RISK_FREE_RATE_PCT,
         "methodology": "split-adjusted daily close-to-close returns; sample standard deviation × √252; peak-to-trough drawdown; price-only, dividends excluded",
         "period_start": None,
         "period_end": rows[-1]["date"] if rows else None,
@@ -215,9 +229,16 @@ def price_risk_metrics(price_history: list[dict], fetched_at: float | None = Non
         return result
     mean = sum(returns) / len(returns)
     variance = sum((value - mean) ** 2 for value in returns) / (len(returns) - 1)
+    annualized_volatility_pct = round(math.sqrt(variance) * math.sqrt(252) * 100, 2)
+    sharpe_ratio_1y = (
+        round((one_year_return_pct - _SHARPE_ASSUMED_RISK_FREE_RATE_PCT) / annualized_volatility_pct, 2)
+        if one_year_return_pct is not None and annualized_volatility_pct > 0
+        else None
+    )
     return {
         **result,
-        "annualized_volatility_pct": round(math.sqrt(variance) * math.sqrt(252) * 100, 2),
+        "annualized_volatility_pct": annualized_volatility_pct,
         "maximum_drawdown_pct": round(max_drawdown * 100, 2),
+        "sharpe_ratio_1y": sharpe_ratio_1y,
         "sufficient_history": True,
     }

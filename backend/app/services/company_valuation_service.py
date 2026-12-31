@@ -504,6 +504,79 @@ SELECTIVE_RECOVERY_SAFE_FIELDS = (
 )
 
 
+def _extract_fundamentals(data: dict) -> tuple[dict, dict]:
+    """Fase 12B, 2026-12-23: pulls the raw-fundamentals block get_fundamental_
+    analysis now exposes (book_value, shares_outstanding_latest, market_cap,
+    enterprise_value, total_debt, cash, ebitda, data_source, fiscal_period_dates
+    — all already fetched/computed for the DCF, zero new provider calls here)
+    into the two JSONB shapes company_valuations.fundamentals/
+    fundamentals_calculated expect. Returns (fundamentals, fundamentals_calculated),
+    each possibly containing None values for whatever wasn't available — never
+    fabricated.
+
+    Mirrors Fase 12A's sign-guard discipline for the DERIVED ratios (P/B null
+    when book_value <= 0, EV/EBITDA null when ebitda <= 0) — this is a
+    separate persisted record from market.py's score, but the same economic
+    rule applies: a ratio over non-positive book value/EBITDA is undefined,
+    not a real number to store as if it meant something.
+
+    reported_currency is recorded as "USD" because financial_data_service's
+    per-period converters (_income_period/_balance_period/_cashflow_period)
+    discard the original reported currency once a row is FX-converted — the
+    pipeline has no way to report the pre-conversion currency today (a known
+    gap, not silently assumed to not exist; see Fase 11B Frente 2's finding
+    on financial_data_service.py). provider_filing_date is omitted for the
+    same reason (fillingDate/acceptedDate aren't propagated from FMP's raw
+    response into these builders yet)."""
+    book_value = data.get("book_value")
+    shares_out = data.get("shares_outstanding_latest")
+    market_cap = data.get("market_cap")
+    enterprise_value = data.get("enterprise_value")
+    total_debt = data.get("total_debt")
+    ebitda = data.get("ebitda")
+    fiscal_dates = data.get("fiscal_period_dates") or []
+
+    fundamentals = {
+        "book_value_total": book_value,
+        "shares_outstanding": shares_out,
+        "ebitda": ebitda,
+        "enterprise_value": enterprise_value,
+        "total_debt": total_debt,
+        "total_equity": book_value,
+        "reported_currency": "USD",
+        "fiscal_period_end_date": fiscal_dates[-1] if fiscal_dates else None,
+        "provider_name": data.get("data_source"),
+        "provider_filing_date": None,
+    }
+
+    book_value_per_share = (
+        round(book_value / shares_out, 4) if book_value is not None and shares_out else None
+    )
+    price_to_book = (
+        round(data["current_price"] / book_value_per_share, 4)
+        if book_value_per_share and book_value_per_share > 0
+        and data.get("current_price") is not None
+        else None
+    )
+    ev_to_ebitda_computed = (
+        round(enterprise_value / ebitda, 4)
+        if enterprise_value is not None and ebitda and ebitda > 0
+        else None
+    )
+    debt_to_equity_computed = (
+        round(total_debt / book_value, 4) if total_debt is not None and book_value else None
+    )
+
+    fundamentals_calculated = {
+        "book_value_per_share": book_value_per_share,
+        "price_to_book": price_to_book,
+        "ev_to_ebitda": ev_to_ebitda_computed,
+        "debt_to_equity": debt_to_equity_computed,
+        "calc_version": "v1",
+    }
+    return fundamentals, fundamentals_calculated
+
+
 def scenarios_from_fetched_data(ticker: str, data: dict, scenarios_override: dict | None = None) -> dict:
     """Same result shape as compute_numeric_valuation, but takes a `data`
     dict the caller ALREADY fetched via get_fundamental_analysis — used by
@@ -532,7 +605,13 @@ def scenarios_from_fetched_data(ticker: str, data: dict, scenarios_override: dic
 
     dcf = data.get("dcf") or {}
     if not dcf:
-        return {"validation_status": "insufficient_data", "error_detail": "no dcf block on fundamental_analysis result"}
+        fundamentals, fundamentals_calculated = _extract_fundamentals(data)
+        return {
+            "validation_status": "insufficient_data",
+            "error_detail": "no dcf block on fundamental_analysis result",
+            "fundamentals": fundamentals,
+            "fundamentals_calculated": fundamentals_calculated,
+        }
 
     if scenarios_override is not None and scenarios_override.get("base") is not None:
         scenarios = scenarios_override
@@ -541,6 +620,7 @@ def scenarios_from_fetched_data(ticker: str, data: dict, scenarios_override: dic
         if not scenarios or scenarios.get("current_price") is None:
             scenarios = _fallback_relative_scenarios(dcf, data)
     if not scenarios or scenarios.get("base") is None:
+        fundamentals, fundamentals_calculated = _extract_fundamentals(data)
         return {
             "validation_status": "insufficient_data",
             "error_detail": (
@@ -549,6 +629,8 @@ def scenarios_from_fetched_data(ticker: str, data: dict, scenarios_override: dic
                 f"legacy_dcf_present={bool(dcf.get('scenarios'))}, "
                 f"relative_valuation_present={bool(dcf.get('relative_valuation'))})"
             ),
+            "fundamentals": fundamentals,
+            "fundamentals_calculated": fundamentals_calculated,
         }
 
     try:
@@ -559,12 +641,16 @@ def scenarios_from_fetched_data(ticker: str, data: dict, scenarios_override: dic
 
     review_reason = _anomaly_review_reason(scenarios, dcf, ticker=ticker)
     validation_status = "under_review" if review_reason else "valid"
+    fundamentals, fundamentals_calculated = _extract_fundamentals(data)
 
     return {
         "validation_status": validation_status,
         "error_detail": review_reason,
         "intrinsic_value_usd": scenarios["base"],
         "currency": "USD",
+        "company_name": data.get("company_name"),
+        "fundamentals": fundamentals,
+        "fundamentals_calculated": fundamentals_calculated,
         "methodology": _methodology_label(scenarios, dcf),
         "model_version": MODEL_VERSION,
         "financial_report_period": financial_report_period,
@@ -816,19 +902,41 @@ async def persist_valuation(
     # snapshot forward explicitly whenever this call doesn't have a newer
     # one of its own, so a plain numeric recompute never regresses a
     # ticker that already had a rich ficha.
+    # Fase 12B, 2026-12-23: fundamentals (book value, EBITDA, EV, etc.) follow
+    # the exact same carry-forward discipline as diagnostic_snapshot above —
+    # a recompute that genuinely didn't fetch fresh fundamentals this tick
+    # (e.g. a pure cache-hit re-validation) must never null out a real,
+    # previously-persisted fundamentals block. Read in the SAME query as the
+    # snapshot carry-forward (one round trip, not two).
     carried_snapshot, carried_schema_version = diagnostic_snapshot, snapshot_schema_version
-    if carried_snapshot is None:
+    carried_fundamentals = computed.get("fundamentals")
+    carried_fundamentals_calc = computed.get("fundamentals_calculated")
+    carried_company_name = computed.get("company_name")
+    # Fresh fundamentals this tick get "now" as their fetch timestamp; carried
+    # (not re-fetched) ones must carry their OWN original timestamp forward too
+    # — otherwise a plain cache-hit recompute would look like it re-fetched
+    # fundamentals it actually just inherited.
+    fundamentals_fetched_at = now_iso if carried_fundamentals is not None else None
+    if carried_snapshot is None or carried_fundamentals is None:
         try:
             prior = await run_query(
-                db.table("company_valuations").select("diagnostic_snapshot,snapshot_schema_version")
+                db.table("company_valuations")
+                .select("diagnostic_snapshot,snapshot_schema_version,fundamentals,fundamentals_calculated,company_name,fundamentals_fetched_at")
                 .eq("ticker", ticker).eq("is_current", True).limit(1)
             )
             prior_row = (prior.data or [None])[0]
-            if prior_row and prior_row.get("diagnostic_snapshot") is not None:
-                carried_snapshot = prior_row["diagnostic_snapshot"]
-                carried_schema_version = prior_row.get("snapshot_schema_version")
+            if prior_row:
+                if carried_snapshot is None and prior_row.get("diagnostic_snapshot") is not None:
+                    carried_snapshot = prior_row["diagnostic_snapshot"]
+                    carried_schema_version = prior_row.get("snapshot_schema_version")
+                if carried_fundamentals is None and prior_row.get("fundamentals") is not None:
+                    carried_fundamentals = prior_row["fundamentals"]
+                    carried_fundamentals_calc = prior_row.get("fundamentals_calculated")
+                    fundamentals_fetched_at = prior_row.get("fundamentals_fetched_at")
+                if carried_company_name is None and prior_row.get("company_name"):
+                    carried_company_name = prior_row["company_name"]
         except Exception as e:
-            logger.warning("persist_valuation(%s): couldn't read prior snapshot to carry forward (non-fatal): %s", ticker, e)
+            logger.warning("persist_valuation(%s): couldn't read prior snapshot/fundamentals to carry forward (non-fatal): %s", ticker, e)
 
     result = await run_query(
         db.rpc("set_current_company_valuation", {
@@ -840,6 +948,10 @@ async def persist_valuation(
             "p_financial_report_period": computed.get("financial_report_period"),
             "p_assumptions": computed.get("assumptions"),
             "p_validation_status": computed["validation_status"],
+            "p_company_name": carried_company_name,
+            "p_fundamentals": carried_fundamentals,
+            "p_fundamentals_calculated": carried_fundamentals_calc,
+            "p_fundamentals_fetched_at": fundamentals_fetched_at,
         })
     )
     row = (result.data or [{}])[0] if isinstance(result.data, list) else result.data
@@ -1091,6 +1203,321 @@ async def persist_financial_trends_only(ticker: str) -> dict:
         return {"ticker": ticker, "outcome": "lost_race_skipped"}
 
     return {"ticker": ticker, "outcome": "updated", "computedAt": trends.get("computedAt")}
+
+
+# 2026-12-09 Fase 2, Opción A (Diego: "sin recalcular, modificar ni mostrar
+# valoraciones no confirmadas"). Explicit allowlist — this mechanism must
+# NEVER silently reach any other `insufficient_data` ticker (SPG, OTIS,
+# EQIX, PANW, PLD, RNR, WY, NLY, MRSH remain exactly as they were). Adding
+# a ticker here is a deliberate, separate decision, never automatic.
+SELECTIVE_RECOVERY_TICKERS = frozenset({"LRCX", "BA", "DOW", "MRNA", "ROK"})
+
+# Explicit ALLOW-list (Diego: "lista blanca explícita, no lista negra") of
+# `build_company_diagnostic`'s own top-level keys that are safe to persist
+# through this path — each one verified by reading its own construction
+# code (company_diagnostic_service.py) before being added here:
+#   - "financialTrends": already the pre-existing persist_financial_
+#     trends_only precedent — pure historical revenue/margin/FCF arrays.
+#   - "revenueBreakdown": `[{"category": segment_name, "percentage": pct}]`
+#     — segment mix of REPORTED revenue, no price or fair value involved.
+#   - "financialHealth": long-term debt, net cash, ROIC%, operating/net
+#     margin, operating cash flow — all balance-sheet/profitability facts
+#     about the business itself, never a price multiple or a valuation
+#     conclusion.
+#   - "roicAdjustedForBuybacks": a bool methodology-disclosure flag (was a
+#     buyback-compressed-equity ROIC fallback used), not a number and not
+#     a conclusion about whether the stock is cheap or expensive.
+# Deliberately EXCLUDED, even though build_company_diagnostic also returns
+# them: "score"/"scoreLabel"/"pillarScores"/"badges"/"valuation" (explicit
+# per Diego's instructions), "sectorModelNote" (explicitly narrates HOW/
+# whether a Fair Value could be built — valuation-adjacent commentary),
+# and "moatPoints"/"competitorComparison"/"sectorComparison" (not expressly
+# authorized — "si aparece un campo nuevo que no esté expresamente
+# autorizado, no debe persistirse automáticamente"; competitor/sector
+# comparisons in particular are peer-multiple comparisons, exactly the
+# kind of valuation-adjacent signal this mechanism must not surface).
+SELECTIVE_RECOVERY_SAFE_FIELDS = (
+    "financialTrends", "revenueBreakdown", "financialHealth", "roicAdjustedForBuybacks",
+)
+
+# Fields that must NEVER appear in what this function persists, checked
+# defensively even though SELECTIVE_RECOVERY_SAFE_FIELDS is itself an
+# allow-list (belt-and-suspenders against a future edit widening the
+# allow-list by accident, or an old_snapshot that somehow already carried
+# one of these from a different code path).
+_SELECTIVE_RECOVERY_FORBIDDEN_FIELDS = (
+    "score", "scoreLabel", "pillarScores", "badges", "valuation", "baseFairValue",
+    "sectorModelNote", "moatPoints", "competitorComparison", "sectorComparison",
+    "investmentThesis", "noiseVsReality", "actionPlan",
+)
+
+_SELECTIVE_RECOVERY_BUILD_TIMEOUT_S = 15.0
+
+
+async def rebuild_diagnostic_snapshot_fields_only(ticker: str, lang: str = "es") -> dict:
+    """2026-12-09 Fase 2, Opción A — selective, allowlist-restricted
+    recovery for the 5 tickers in SELECTIVE_RECOVERY_TICKERS ONLY (hard
+    guard below; refuses outright for any other ticker, never silently).
+
+    Structurally CANNOT touch `intrinsic_value_usd`, `assumptions`,
+    `methodology`, `model_version`, `validation_status`, `attempt_count`,
+    `next_retry_at`, `last_attempt_at`, or `is_current` — exactly like its
+    sibling `persist_financial_trends_only` above, it never imports or
+    calls `persist_valuation`, `set_current_company_valuation`, or
+    `compute_numeric_valuation`/`compute_full_diagnostic_valuation`. Its
+    only write is `persist_diagnostic_snapshot_only`, whose own column
+    list is just `diagnostic_snapshot`/`snapshot_schema_version`.
+
+    Unlike `persist_financial_trends_only` (which calls the narrower
+    `get_historical_financials_only`), this needs the FULL `get_
+    fundamental_analysis` + `build_company_diagnostic` pair — revenue-
+    Breakdown/financialHealth/roicAdjustedForBuybacks all read from the
+    `dcf`/`segments` fields that only the full build computes. This is
+    real, but still read-only/pure-derivation: neither function writes to
+    Supabase on its own.
+
+    Passes the row's EXISTING `snapshot_schema_version` through UNCHANGED
+    (never bumps it to the "complete ficha" version) — a partial,
+    filtered snapshot must never be mistaken for a complete, validated
+    one; that's exactly what `_usable_snapshot`/`_is_presentable_
+    diagnostic_snapshot` (screener.py) use to decide whether to skip
+    ever building a real ficha, and this function has no business making
+    that claim on `validation_status`'s behalf.
+
+    Merges onto the EXISTING `diagnostic_snapshot` (never replaces it
+    wholesale) so a field this function doesn't touch — or a field some
+    other path already wrote (e.g. BA/DOW's existing `financialTrends`-
+    only shape) — is preserved, not silently dropped; `persist_
+    diagnostic_snapshot_only`'s own UPDATE is a full-column JSON replace,
+    so the caller (here) is responsible for building the complete merged
+    object before calling it, not Postgres."""
+    ticker = normalize_ticker_symbol(ticker)
+    if ticker not in SELECTIVE_RECOVERY_TICKERS:
+        logger.warning(
+            "rebuild_diagnostic_snapshot_fields_only(%s): not in the allowlist — refusing outright, "
+            "this mechanism must never reach an unauthorized ticker", ticker,
+        )
+        return {"ticker": ticker, "outcome": "refused_not_allowlisted"}
+
+    existing = await get_persisted_valuation(ticker, force_fresh=True)
+    if not existing or not existing.get("id"):
+        return {"ticker": ticker, "outcome": "skipped_no_row"}
+
+    row_id = existing["id"]
+    existing_snapshot = existing.get("diagnostic_snapshot") or {}
+    existing_schema_version = existing.get("snapshot_schema_version")
+
+    from app.services.fundamental_analysis_service import get_fundamental_analysis
+    from app.services.company_diagnostic_service import build_company_diagnostic
+    from app.core.fmp_budget import fmp_background
+
+    try:
+        with fmp_background():
+            # 2026-12-09 audit fix (Diego, pre-persistence review): this
+            # call was missing `_compute_peer_dependent_data=False` —
+            # without it, `get_fundamental_analysis` defaults to True and
+            # fans out into Consensus (Method 5), industry benchmarks, and
+            # relative/historical peer valuation, none of which this
+            # function ever reads (SELECTIVE_RECOVERY_SAFE_FIELDS pulls
+            # only own-company facts — segments/debt/cash/margins/ROIC,
+            # none of it peer-derived). Confirmed live during the Fase 2
+            # read-only diagnosis: the DEFAULT (peer-dependent ON) path
+            # measurably exhausted the shared FMP budget window for a
+            # single ticker. `compute_numeric_valuation` (this same file,
+            # line ~319) already established this exact pattern for the
+            # real valuation path — this just brings the diagnostic-only
+            # path in line with it. Own-company dcf/scenarios (what `build_
+            # company_diagnostic` actually needs to return non-None) are
+            # computed regardless of this flag; only the peer-fetching
+            # enrichment is skipped.
+            data = await asyncio.wait_for(
+                asyncio.to_thread(get_fundamental_analysis, ticker, _compute_peer_dependent_data=False),
+                timeout=_SELECTIVE_RECOVERY_BUILD_TIMEOUT_S,
+            )
+    except asyncio.TimeoutError:
+        logger.warning(
+            "rebuild_diagnostic_snapshot_fields_only(%s): get_fundamental_analysis exceeded %ss cap — "
+            "preserving existing snapshot untouched, nothing written", ticker, _SELECTIVE_RECOVERY_BUILD_TIMEOUT_S,
+        )
+        return {"ticker": ticker, "outcome": "failed_preserved_existing", "reason": "timeout"}
+    except Exception as e:
+        logger.warning(
+            "rebuild_diagnostic_snapshot_fields_only(%s): get_fundamental_analysis raised — "
+            "preserving existing snapshot untouched, nothing written: %s", ticker, e,
+        )
+        return {"ticker": ticker, "outcome": "failed_preserved_existing", "reason": str(e)}
+
+    if not data:
+        return {"ticker": ticker, "outcome": "failed_preserved_existing", "reason": "empty result"}
+
+    try:
+        # 2026-12-09 cost-audit fix (Diego, post-LRCX-persistence review):
+        # confirmed live that without `skip_comparables=True`, this call
+        # computed a full competitorComparison/sectorComparison/
+        # priceHistoryContext/fairValueChart — real Yahoo/FMP peer
+        # fetches (LRCX's own run hit Yahoo 429s for ADBE/PLTR/DDOG and
+        # others) — then threw all of it away before persisting, since
+        # none of SELECTIVE_RECOVERY_SAFE_FIELDS depends on any of it.
+        # `skip_comparables=True` (company_diagnostic_service.py) skips
+        # submitting those enrichment tasks at all, never just discarding
+        # their result afterward — zero comparable-provider calls from
+        # this path now.
+        fresh = await asyncio.to_thread(build_company_diagnostic, ticker, data, lang, skip_comparables=True)
+    except Exception as e:
+        logger.warning(
+            "rebuild_diagnostic_snapshot_fields_only(%s): build_company_diagnostic raised — "
+            "preserving existing snapshot untouched, nothing written: %s", ticker, e,
+        )
+        return {"ticker": ticker, "outcome": "failed_preserved_existing", "reason": str(e)}
+
+    if not fresh:
+        # Same honest outcome as today — the underlying data still can't
+        # support a diagnosis of any kind (no dcf, no pillar inputs, etc.).
+        # Never fabricated, nothing written.
+        return {"ticker": ticker, "outcome": "still_insufficient"}
+
+    merged = dict(existing_snapshot)
+    updated_fields = []
+    for field in SELECTIVE_RECOVERY_SAFE_FIELDS:
+        if field in fresh and fresh[field] is not None:
+            merged[field] = fresh[field]
+            updated_fields.append(field)
+
+    # Defensive strip — see _SELECTIVE_RECOVERY_FORBIDDEN_FIELDS' own
+    # comment. Should never actually remove anything given the loop above
+    # only ever ADDS from the allow-list, but a merge base (`existing_
+    # snapshot`) from some future/unexpected code path is not something
+    # this function controls, so it's verified rather than assumed.
+    leaked = [f for f in _SELECTIVE_RECOVERY_FORBIDDEN_FIELDS if f in merged]
+    for f in leaked:
+        del merged[f]
+    if leaked:
+        logger.error(
+            "rebuild_diagnostic_snapshot_fields_only(%s): stripped forbidden field(s) %s that should never "
+            "have reached this merge — investigate the source", ticker, leaked,
+        )
+
+    if not updated_fields:
+        return {"ticker": ticker, "outcome": "no_new_safe_fields"}
+
+    wrote = await persist_diagnostic_snapshot_only(
+        ticker, merged, existing_schema_version, expected_row_id=row_id,
+    )
+    if not wrote:
+        return {"ticker": ticker, "outcome": "lost_race_skipped"}
+
+    return {"ticker": ticker, "outcome": "updated", "fields": updated_fields}
+
+
+async def repair_financial_health_operating_cash_flow(ticker: str) -> dict:
+    """2026-12-09 — global data-quality fix (Diego, 105-instrument audit):
+    `financialHealth.operatingCashFlow` was mislabeled in `company_
+    diagnostic_service.py`'s `build_company_diagnostic` — it read `data[
+    "fcf_trend"]` (free cash flow) instead of `data["ocf_trend"]`
+    (operating cash flow), for every ticker whose full diagnostic was
+    built before that fix. Confirmed live via a read-only audit of all
+    105 published instruments' persisted `diagnostic_snapshot`: 86
+    tickers carry the wrong value today.
+
+    **NOT YET EXECUTED against Supabase for any ticker as of writing this
+    function** — this is the repair mechanism itself, prepared for review
+    and explicit per-ticker/per-batch authorization, same discipline as
+    `rebuild_diagnostic_snapshot_fields_only`.
+
+    Scope and safety, by construction (not by convention):
+    - Reads the CURRENT persisted row (`get_persisted_valuation`,
+      `force_fresh=True`) and its existing `diagnostic_snapshot` —
+      never a fresh provider fetch, never `get_fundamental_analysis`/
+      `build_company_diagnostic`. The correct OCF value already lives in
+      the SAME snapshot's `financialTrends.operatingCashFlow` — no new
+      external call of any kind.
+    - Modifies ONLY the single nested key `financialHealth.
+      operatingCashFlow` inside a shallow-copied snapshot dict — every
+      other key (financialTrends, revenueBreakdown, roicAdjustedForBuybacks,
+      score, valuation, competitorComparison, sectorModelNote, etc. — on
+      tickers that have them) is carried over completely untouched, not
+      regenerated.
+    - Writes through `persist_diagnostic_snapshot_only` — the same
+      narrow, two-column UPDATE used throughout this file. Never touches
+      `intrinsic_value_usd`, `assumptions`, `methodology`, `model_version`,
+      `validation_status`, `attempt_count`, `next_retry_at`,
+      `last_attempt_at`, or `is_current`. Passes the row's EXISTING
+      `snapshot_schema_version` through unchanged.
+    - Scoped to exactly ONE ticker's current row (`expected_row_id`) —
+      never touches any other ticker, same concurrency guard as every
+      other write in this module.
+    - Idempotent: computes the correct value fresh each call and compares
+      it against what's already persisted BEFORE writing; if they already
+      match, returns `"already_correct"` and writes nothing — running
+      this twice (or on a ticker the earlier read-only audit already
+      fixed, like LRCX) produces no second write and no drift.
+    - Never invents a number: if `financialTrends`/`fcfReported`/
+      `operatingCashFlow`/`years` are missing, mismatched in length, or
+      the latest index is null in either array, returns `"not_verifiable"`
+      and writes nothing — the exact same discipline the read-only audit
+      used to classify APO/ATO/BAC/DIS/QCOM/WFC/LRCX as not verifiable
+      rather than guessing.
+    """
+    from app.services.company_diagnostic_service import _fmt_money
+
+    existing = await get_persisted_valuation(ticker, force_fresh=True)
+    if not existing or not existing.get("id"):
+        return {"ticker": ticker, "outcome": "skipped_no_row"}
+
+    row_id = existing["id"]
+    snapshot = existing.get("diagnostic_snapshot")
+    schema_version = existing.get("snapshot_schema_version")
+
+    if not snapshot or not snapshot.get("financialHealth") or snapshot["financialHealth"].get("operatingCashFlow") is None:
+        return {"ticker": ticker, "outcome": "not_verifiable", "reason": "no financialHealth.operatingCashFlow persisted"}
+
+    trends = snapshot.get("financialTrends")
+    if not trends:
+        return {"ticker": ticker, "outcome": "not_verifiable", "reason": "financialHealth exists but financialTrends is absent"}
+
+    years = trends.get("years") or []
+    fcf = trends.get("fcfReported") or []
+    ocf = trends.get("operatingCashFlow") or []
+    if not (years and fcf and ocf) or not (len(years) == len(fcf) == len(ocf)):
+        return {
+            "ticker": ticker, "outcome": "not_verifiable",
+            "reason": f"missing or mismatched-length arrays (years={len(years)}, fcfReported={len(fcf)}, operatingCashFlow={len(ocf)})",
+        }
+
+    # Same exact index the live bug itself used — never a "last non-null"
+    # approximation, which could silently pick a different fiscal period
+    # than the one actually mislabeled.
+    fcf_raw, ocf_raw = fcf[-1], ocf[-1]
+    if fcf_raw is None or ocf_raw is None:
+        return {"ticker": ticker, "outcome": "not_verifiable", "reason": f"latest period ({years[-1]!r}) has a null fcfReported or operatingCashFlow value"}
+
+    current_value = snapshot["financialHealth"]["operatingCashFlow"]
+    fcf_formatted = _fmt_money(fcf_raw, "es")
+    ocf_formatted = _fmt_money(ocf_raw, "es")
+
+    if current_value == ocf_formatted:
+        return {"ticker": ticker, "outcome": "already_correct", "value": current_value}
+
+    if current_value != fcf_formatted:
+        # Doesn't match what the KNOWN bug would have produced for this
+        # exact period either — some other, unexplained discrepancy.
+        # Never guess; a human needs to look at this one specifically.
+        return {
+            "ticker": ticker, "outcome": "not_verifiable",
+            "reason": f"persisted value ({current_value!r}) matches neither fcfReported[-1] ({fcf_formatted!r}) nor operatingCashFlow[-1] ({ocf_formatted!r})",
+        }
+
+    repaired_snapshot = dict(snapshot)
+    repaired_snapshot["financialHealth"] = {**snapshot["financialHealth"], "operatingCashFlow": ocf_formatted}
+
+    wrote = await persist_diagnostic_snapshot_only(ticker, repaired_snapshot, schema_version, expected_row_id=row_id)
+    if not wrote:
+        return {"ticker": ticker, "outcome": "lost_race_skipped"}
+
+    return {
+        "ticker": ticker, "outcome": "repaired",
+        "period": years[-1], "old_value": current_value, "new_value": ocf_formatted,
+    }
 
 
 async def persist_financial_trends_only_batch(tickers: list[str], delay_s: float = 1.0) -> list[dict]:

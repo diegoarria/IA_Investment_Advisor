@@ -6322,3 +6322,110 @@ COMMENT ON TABLE vault_reconciliation_state IS
 -- source table from the beginning (idempotent via vault_events'
 -- dedup_key, just slower), never data loss or duplication.
 
+
+-- ===== 138_company_valuations_fundamentals.sql =====
+-- Migration 138: company_valuations.fundamentals / fundamentals_calculated
+--
+-- Fase 12B (2026-12-23): structural fix for the gap the Fase 12A universe
+-- sweep hit — bookValue/priceToBook/EBITDA/EV/debt-to-equity were never
+-- persisted anywhere (confirmed 0% coverage across all 927 UNIVERSE
+-- tickers, even the 633 with a current valuation row), because the only
+-- place these numbers ever existed was a live provider response, held in
+-- memory for the duration of one request/backfill tick, then discarded.
+--
+-- These columns are additive, nullable, no default — same discipline as
+-- migration 130 (sotp_estimate) and 128 (qualitative_content summary
+-- fields). They are written exclusively by company_valuation_service.py's
+-- persist_valuation(), as a byproduct of data it already fetches to
+-- compute Fair Value — no new provider calls.
+--
+-- `fundamentals` = raw values as reported by the provider (book_value_total,
+-- shares_outstanding, ebitda, enterprise_value, total_debt, total_equity,
+-- reported_currency, fiscal_period_end_date, provider_name,
+-- provider_filing_date). `fundamentals_calculated` = ratios Nuvos derives
+-- from those raw values (book_value_per_share, price_to_book, ev_to_ebitda,
+-- debt_to_equity, calc_version) — kept in a SEPARATE JSONB column
+-- specifically so "what the provider said" and "what Nuvos computed from
+-- it" are never ambiguous to a future reader of this table.
+--
+-- `company_name` is a plain column (not JSONB) because it's used in direct
+-- filters/joins (admin tooling, reports), not just display.
+--
+-- NOT APPLIED to production as part of this change — file only, pending
+-- Diego's explicit go-ahead to run it (same convention as migration 130).
+
+ALTER TABLE company_valuations
+  ADD COLUMN IF NOT EXISTS company_name TEXT,
+  ADD COLUMN IF NOT EXISTS fundamentals JSONB,
+  ADD COLUMN IF NOT EXISTS fundamentals_calculated JSONB,
+  ADD COLUMN IF NOT EXISTS fundamentals_fetched_at TIMESTAMPTZ;
+
+-- Extends set_current_company_valuation (migration 114, widened by
+-- migration 116 to add 'under_review') with the new, optional fundamentals
+-- params inside the SAME atomic transaction that already flips is_current —
+-- not a second, separate write, which would reopen the exact race window
+-- migration 114's own docstring explains this function exists to close.
+-- All four new params default to NULL so every existing caller (none of
+-- which pass them yet) keeps working unchanged.
+--
+-- Pre-migration review (Fase 12B) caught two bugs in an earlier draft of
+-- this file, fixed here:
+--
+-- 1. CREATE OR REPLACE FUNCTION does NOT replace a function whose parameter
+--    list differs in count/types — Postgres treats it as a new overload,
+--    leaving migration 116's 8-parameter version callable alongside this
+--    12-parameter one. Two functions sharing a name is a known PostgREST
+--    failure mode (PGRST203: "Could not choose the best candidate
+--    function") that could break EVERY call to this RPC through Supabase's
+--    REST layer, not just the new fundamentals path. The DROP FUNCTION
+--    below removes the old 8-parameter signature first, so CREATE OR
+--    REPLACE that follows is a true, unambiguous replacement.
+-- 2. The validation_status CHECK inside the function body must match
+--    migration 116's widened 3-value list ('valid', 'insufficient_data',
+--    'under_review'), not migration 114's original 2-value list —
+--    'under_review' is live in production (e.g. PLTR/F) and must keep
+--    working exactly as it does today.
+DROP FUNCTION IF EXISTS set_current_company_valuation(
+  TEXT, NUMERIC, TEXT, TEXT, TEXT, TEXT, JSONB, TEXT
+);
+
+CREATE OR REPLACE FUNCTION set_current_company_valuation(
+  p_ticker TEXT,
+  p_intrinsic_value_usd NUMERIC,
+  p_currency TEXT,
+  p_methodology TEXT,
+  p_model_version TEXT,
+  p_financial_report_period TEXT,
+  p_assumptions JSONB,
+  p_validation_status TEXT,
+  p_company_name TEXT DEFAULT NULL,
+  p_fundamentals JSONB DEFAULT NULL,
+  p_fundamentals_calculated JSONB DEFAULT NULL,
+  p_fundamentals_fetched_at TIMESTAMPTZ DEFAULT NULL
+) RETURNS company_valuations
+LANGUAGE plpgsql
+AS $$
+DECLARE
+  v_row company_valuations;
+BEGIN
+  IF p_validation_status NOT IN ('valid', 'insufficient_data', 'under_review') THEN
+    RAISE EXCEPTION 'set_current_company_valuation: validation_status must be valid, insufficient_data, or under_review, got %', p_validation_status;
+  END IF;
+
+  UPDATE company_valuations SET is_current = FALSE
+    WHERE ticker = p_ticker AND is_current = TRUE;
+
+  INSERT INTO company_valuations (
+    ticker, intrinsic_value_usd, currency, methodology, model_version,
+    financial_report_period, assumptions, validation_status, is_current,
+    company_name, fundamentals, fundamentals_calculated, fundamentals_fetched_at
+  ) VALUES (
+    p_ticker, p_intrinsic_value_usd, p_currency, p_methodology, p_model_version,
+    p_financial_report_period, p_assumptions, p_validation_status, TRUE,
+    p_company_name, p_fundamentals, p_fundamentals_calculated, p_fundamentals_fetched_at
+  ) RETURNING * INTO v_row;
+
+  RETURN v_row;
+END;
+$$;
+

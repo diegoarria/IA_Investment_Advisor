@@ -2534,6 +2534,39 @@ def _fmt_number(v) -> float | None:
         return None
 
 
+def _pb_ratio_guarded(info: dict) -> float | None:
+    """P/B is economically meaningless when book value isn't positive (e.g. MSCI's
+    negative book equity) — a negative ratio isn't a 'cheap' stock, it's undefined.
+    Only null it out when bookValue is confirmed <= 0; if bookValue itself is
+    missing/unparseable we can't verify the sign, so fall back to the raw value."""
+    book_value = info.get("bookValue")
+    try:
+        bv = float(book_value)
+    except (TypeError, ValueError):
+        return _fmt_number(info.get("priceToBook"))
+    if bv <= 0:
+        return None
+    return _fmt_number(info.get("priceToBook"))
+
+
+def _de_ratio_guarded(info: dict) -> float | None:
+    """Debt/Equity is economically meaningless when book value isn't positive
+    (e.g. YUM/PM's negative book equity from aggressive buybacks) — a negative
+    ratio there isn't low leverage, it's undefined. Same sign-check source
+    (bookValue) and same fallback discipline as _pb_ratio_guarded: only null it
+    out when bookValue is confirmed <= 0; if bookValue itself is missing/
+    unparseable we can't verify the sign, so fall back to the raw value rather
+    than assume either sign (Fase 13B)."""
+    book_value = info.get("bookValue")
+    try:
+        bv = float(book_value)
+    except (TypeError, ValueError):
+        return _fmt_number(info.get("debtToEquity"))
+    if bv <= 0:
+        return None
+    return _fmt_number(info.get("debtToEquity"))
+
+
 def _fmp_analyst(symbol: str) -> dict:
     """Analyst recommendations + price targets from FMP."""
     try:
@@ -2841,7 +2874,7 @@ def _fetch_stock_detail(symbol: str) -> dict:
         "forward_pe":      _fmt_number(info.get("forwardPE")),
         "peg_ratio":       _fmt_number(info.get("pegRatio")),
         "ps_ratio":        _fmt_number(info.get("priceToSalesTrailing12Months")),
-        "pb_ratio":        _fmt_number(info.get("priceToBook")),
+        "pb_ratio":        _pb_ratio_guarded(info),
         "ev_to_ebitda":    _fmt_number(info.get("enterpriseToEbitda")),
         "ev_to_revenue":   _fmt_number(info.get("enterpriseToRevenue")),
         "eps":             _fmt_number(info.get("trailingEps")),
@@ -2876,7 +2909,7 @@ def _fetch_stock_detail(symbol: str) -> dict:
         "ebitda_margins":  _fmt_number((info.get("ebitdaMargins") or 0) * 100),
         "return_on_assets": _fmt_number((info.get("returnOnAssets") or 0) * 100),
         "return_on_equity": _fmt_number((info.get("returnOnEquity") or 0) * 100),
-        "debt_to_equity":  _fmt_number(info.get("debtToEquity")),
+        "debt_to_equity":  _de_ratio_guarded(info),
         "current_ratio":   _fmt_number(info.get("currentRatio")),
         "quick_ratio":     _fmt_number(info.get("quickRatio")),
         "total_cash":      _fmt_number(info.get("totalCash")),
@@ -3272,6 +3305,17 @@ def _score_val(v, tiers):
     return tiers[-1][1]
 
 
+def _score_val_sign_guarded(v, tiers, negative_score: int = 20):
+    """Like _score_val, but for ratios that are economically meaningless at <= 0
+    (e.g. P/B with negative book equity, EV/EBITDA with negative EBITDA — see
+    MSCI, Fase 11B/12A). Plain _score_val's ascending tier scan would otherwise
+    read a negative ratio as "below the lowest threshold" and hand out the best
+    possible score. Penalizes instead, matching the existing pe_score<0 pattern."""
+    if v is not None and v <= 0:
+        return negative_score
+    return _score_val(v, tiers)
+
+
 def _parse_fin(val) -> float | None:
     """Parse formatted financial number (e.g. '$1.2B', '450M') to float."""
     if val is None:
@@ -3334,9 +3378,9 @@ def _compute_stock_score(detail: dict) -> dict:
     else:
         pe_score = _score_val(pe, pe_tiers)
     fpe_score = _score_val(fpe, pe_tiers) if fpe and fpe > 0 else pe_score
-    ev_score  = _score_val(ev_ebitda, [(8,95),(12,85),(16,75),(20,60),(25,45),(35,28),(999,15)])
+    ev_score  = _score_val_sign_guarded(ev_ebitda, [(8,95),(12,85),(16,75),(20,60),(25,45),(35,28),(999,15)])
     ps_score  = _score_val(ps,  [(1,95),(2,85),(4,70),(8,55),(15,35),(999,20)])
-    pb_score  = _score_val(pb,  [(1,90),(2,85),(3,75),(5,60),(10,40),(999,25)])
+    pb_score  = _score_val_sign_guarded(pb,  [(1,90),(2,85),(3,75),(5,60),(10,40),(999,25)])
 
     val_scores = [s for s in [pe_score, fpe_score, ev_score, ps_score, pb_score] if s is not None]
     val_score  = round(sum(val_scores) / len(val_scores)) if val_scores else 50
@@ -3498,6 +3542,12 @@ def _compute_stock_score(detail: dict) -> dict:
     cr   = p.get("current_ratio")
     fcf_val = p.get("free_cashflow")
 
+    # Fixed in Fase 13B (was an open issue from Fase 12A): when book equity is
+    # negative, `de` is already None here via _de_ratio_guarded (same bookValue
+    # sign-check source as the P/B guard), so it's excluded below rather than
+    # scored. Previously a negative D/E slipped through _score_val's ascending
+    # tier scan as "below the lowest threshold" and got de_score=100 — the best
+    # possible score — for a company with negative book equity (e.g. YUM, PM).
     de_score  = _score_val(de,  [(0,100),(20,95),(50,88),(100,75),(150,60),(200,45),(300,30),(999,15)]) if de is not None else None
     cr_score  = _score_val(cr,  [(0.5,20),(0.8,35),(1.0,50),(1.3,65),(1.5,75),(2.0,85),(3.0,92),(99,100)])
     fcf_score = 80 if fcf_val and fcf_val > 0 else (40 if fcf_val is not None else None)

@@ -24,10 +24,10 @@ class TestNoAdminGateRemains:
 
 
 class TestTickerValidation:
-    @pytest.mark.parametrize("ticker", ["SPY", "QQQ", "VOO", "BOTZ", "A", "BRK.B"])
+    @pytest.mark.parametrize("ticker", ["SPY", "QQQ", "VOO", "BOTZ", "A", "BRK.B", "2800.HK", "1234.TW", "DRAM"])
     def test_valid_tickers_match(self, ticker):
         assert _TICKER_RE.match(ticker)
 
-    @pytest.mark.parametrize("ticker", ["spy", "123", "DROP TABLE", "<script>", "", "TOOLONGTICKER"])
+    @pytest.mark.parametrize("ticker", ["spy", "DROP TABLE", "<script>", "", "TOOLONGTICKER123456"])
     def test_invalid_tickers_rejected(self, ticker):
         assert not _TICKER_RE.match(ticker)

@@ -94,9 +94,10 @@ class TestValidation:
         with pytest.raises(ComparisonValidationError):
             compare_etfs(["VOO"])
 
-    def test_rejects_more_than_three(self):
+    def test_rejects_more_than_five(self):
+        # Nuvos Plus (2026-12-30): MAX_COMPARE subido de 3 a 5.
         with pytest.raises(ComparisonValidationError):
-            compare_etfs(["VOO", "QQQ", "VXUS", "XLK"])
+            compare_etfs(["VOO", "QQQ", "VXUS", "XLK", "SPY", "VTI"])
 
     def test_rejects_duplicate_tickers(self):
         with pytest.raises(ComparisonValidationError):

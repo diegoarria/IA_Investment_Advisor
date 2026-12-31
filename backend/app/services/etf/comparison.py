@@ -51,7 +51,7 @@ from app.services.etf.service import NotAnETFError, get_etf_overview
 logger = logging.getLogger(__name__)
 
 MIN_COMPARE = 2
-MAX_COMPARE = 3
+MAX_COMPARE = 5  # Nuvos Plus (2026-12-30): el spec pide comparar hasta 5 ETFs, antes 3.
 
 # Minimum real gap before a difference is worth surfacing as an
 # observation — below this, two funds are close enough that calling out

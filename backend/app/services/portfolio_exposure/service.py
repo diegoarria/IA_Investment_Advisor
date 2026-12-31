@@ -30,6 +30,7 @@ import time
 from app.api.routes.sync import _parse_portfolio
 from app.core.cache import cache_get, cache_set
 from app.core.database import run_query_verified_nonempty
+from app.services.asset_classification import ETF
 from app.services.portfolio_exposure import combiner
 from app.services.portfolio_exposure.insights import build_insights
 
@@ -302,3 +303,103 @@ async def simulate_real_position_buy_and_hold(user_id: str, portfolio_id: str, t
         raise combiner.InvalidSimulationInputError("no_real_position")
 
     return await asyncio.to_thread(historical.simulate_real_position_buy_and_hold, ticker_norm, lots)
+
+
+async def get_etf_only_exposure(user_id: str, portfolio_id: str = "default", use_cache: bool = True) -> dict:
+    """ETF X-Ray (2026-12-30, Diego: 'que se hable SOLO de ETFs') — the
+    exact same exposure math as get_portfolio_exposure, but computed on
+    the subset of the user's REAL positions whose `asset_class == ETF`
+    (via combiner.aggregate_and_classify, same single
+    `_build_valued_positions` fetch, same prices/FX/classification
+    snapshot). Equity/unknown positions are excluded from the input
+    entirely — never shown, never counted in totals — rather than
+    labeled 'non-ETF' inside an otherwise-mixed view. Lives inside
+    Explorar ETFs, not the full-portfolio Distribución tab."""
+    cache_key = f"portfolio_exposure:etf_only:{user_id}:{portfolio_id}"
+    if use_cache:
+        cached = cache_get(cache_key)
+        if cached is not None:
+            return cached
+
+    valued, portfolio_currency, portfolio = await _build_valued_positions(user_id, portfolio_id, use_cache)
+    etf_only = [p for p in valued if p["asset_class"] == ETF]
+
+    if not etf_only:
+        result = {
+            "portfolio_id": portfolio_id,
+            "portfolio_name": portfolio.get("portfolio_name"),
+            "currency": portfolio_currency,
+            "generated_at": time.time(),
+            "has_other_assets": bool(valued),
+            "insights": [],
+            "unverifiable_positions": [],
+            **_EMPTY_EXPOSURE,
+        }
+        return result
+
+    exposure = combiner.compute_full_exposure(etf_only)
+    insights = build_insights(etf_only, exposure["sector_exposure"], exposure["concentration"], exposure["valuation"])
+    unverifiable_positions = [{"ticker": p["ticker"], "reason": p["unverifiable_reason"]} for p in etf_only if not p["verifiable"]]
+
+    result = {
+        "portfolio_id": portfolio_id,
+        "portfolio_name": portfolio.get("portfolio_name"),
+        "currency": portfolio_currency,
+        "generated_at": time.time(),
+        "has_other_assets": len(etf_only) < len(valued),
+        "valuation": exposure["valuation"],
+        "positions": [_strip_internal_fields(p) for p in exposure["positions"]],
+        "composition": exposure["composition"],
+        "sector_exposure": exposure["sector_exposure"],
+        "geographic_exposure": exposure["geographic_exposure"],
+        "concentration": exposure["concentration"],
+        "insights": insights,
+        "unverifiable_positions": unverifiable_positions,
+    }
+
+    if exposure["valuation"]["verified_position_count"] > 0:
+        cache_set(cache_key, result, ttl=_TTL_RESPONSE_S)
+    return result
+
+
+async def simulate_etf_addition(user_id: str, portfolio_id: str, ticker: str, amount, use_cache: bool = True) -> dict:
+    """'Antes de invertir' scoped to ETFs only (2026-12-30) — same
+    before/after math as simulate_portfolio_addition, but the 'before'
+    side is the user's ETF-only holdings (see get_etf_only_exposure), and
+    the hypothetical addition is REJECTED up front if it isn't itself a
+    real, classifiable ETF — this screen never lets a user simulate
+    adding an individual stock, since the whole point is 'qué pasaría si
+    agrego otro ETF, de otro sector o índice, a mi portafolio de ETFs'."""
+    valued, portfolio_currency, portfolio = await _build_valued_positions(user_id, portfolio_id, use_cache)
+    etf_only = [p for p in valued if p["asset_class"] == ETF]
+
+    hypothetical = await asyncio.to_thread(combiner.build_hypothetical_position, ticker, amount, portfolio_currency)
+    if hypothetical["asset_class"] != ETF:
+        raise combiner.InvalidSimulationInputError("ticker_not_an_etf")
+
+    sim = combiner.simulate_addition(etf_only, hypothetical)
+
+    return {
+        "portfolio_id": portfolio_id,
+        "portfolio_name": portfolio.get("portfolio_name"),
+        "currency": portfolio_currency,
+        "generated_at": time.time(),
+        "amount": sim["amount"],
+        "hypothetical_ticker": sim["hypothetical_ticker"],
+        "hypothetical_asset_class": sim["hypothetical_asset_class"],
+        "before_had_no_verified_positions": sim["before_had_no_verified_positions"],
+        "before": _serialize_exposure_block(sim["before"]),
+        "after": _serialize_exposure_block(sim["after"]),
+        "sector_deltas": sim["sector_deltas"],
+        "country_deltas": sim["country_deltas"],
+        "note_es": (
+            "Esta es una simulación por importe sobre tus ETFs — no representa una orden de compra, no ejecuta "
+            "ninguna transacción y no modifica tu portafolio real. No incluye comisiones, impuestos ni la "
+            "disponibilidad de compra de fracciones de título."
+        ),
+        "note_en": (
+            "This is an amount-based simulation over your ETF holdings — it is not a purchase order, executes no "
+            "transaction, and does not modify your real portfolio. It does not account for fees, taxes, or "
+            "fractional-share availability."
+        ),
+    }

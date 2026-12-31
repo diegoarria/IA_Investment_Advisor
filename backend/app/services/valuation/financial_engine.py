@@ -295,6 +295,44 @@ def _financial_scenario_deltas(predictability_score: Optional[float], business_q
 
 # ── 4. Real peer benchmarks (ROE / P-B / P-E) — none exist elsewhere in the codebase ──
 
+# Peer-selection audit, 2026-11-25: `_find_peers`' old sector fallback
+# handed BRK-B the raw first 10 "Financials"-sector tickers with no regard
+# for whether they're even valued by THIS engine — all 10 turned out to be
+# asset-light asset managers (AMP, APO, BLK, KKR, ...), which are valued by
+# the standard DCF engine and never populate `avg_roe_pct`, while the real
+# comparable banks/insurers (JPM, PGR, TRV, MET, AIG, ...) sat unreached
+# further down the same list. `_is_roe_peer_compatible` is the cheap
+# (industry-string-only, no extra fetch) filter passed into `_find_peers`
+# to fix that — same asset-light carve-out `fundamental_analysis_service.
+# _is_asset_light_financial_industry` already uses to decide whether a
+# ticker is routed to THIS engine in the first place, reused here (not
+# reimplemented) so the peer filter and the engine-routing decision can
+# never silently drift apart. Deliberately does NOT replicate that
+# function's leverage-ratio carve-out for "Investment Banking & Brokerage"
+# (real dealer bank vs. pure-advisory boutique) — that needs a candidate's
+# own balance-sheet data, which would mean fetching every candidate just to
+# decide if it's worth fetching. A pure-advisory peer that slips through
+# this filter simply won't have `avg_roe_pct` either, and the search below
+# just moves on to the next candidate — same as any other real data gap,
+# never a fabricated value.
+def _is_roe_peer_compatible(_peer_ticker: str, peer_industry: Optional[str]) -> bool:
+    from app.services.fundamental_analysis_service import _is_asset_light_financial_industry
+    return not _is_asset_light_financial_industry(peer_industry)
+
+
+# How many compatible candidates `compute_financial_peer_benchmarks` will
+# fetch at most while searching for `_MIN_PEERS_FOR_BENCHMARK` real
+# `avg_roe_pct` values — bounds real fetch cost (candidates are read from
+# `analysis_cache`/already-cached analyses whenever the caller supplies
+# one, same as before this search was extended) while still being large
+# enough to reach real compatible peers in any sub-industry seen in the
+# curated UNIVERSE to date. Exhausting this many compatible candidates
+# without `_MIN_PEERS_FOR_BENCHMARK` real ROE values is itself a real,
+# reportable data gap — never a reason to pad the sample with incompatible
+# peers.
+_MAX_ROE_PEER_CANDIDATES = 25
+
+
 @dataclass
 class FinancialPeerBenchmarks:
     peer_count: int
@@ -302,6 +340,7 @@ class FinancialPeerBenchmarks:
     median_roe_pct: Optional[float]
     median_pb: Optional[float]
     median_pe: Optional[float]
+    roe_peer_count: int = 0  # how many of peers_used actually had a real avg_roe_pct — the real ROE coverage number, as opposed to peer_count (any peer with ANY usable data)
 
 
 def compute_financial_peer_benchmarks(
@@ -315,28 +354,50 @@ def compute_financial_peer_benchmarks(
     same "no fabricated benchmark" convention as `industry_engine.
     compute_industry_benchmarks`, whose peer-fetch/analysis_cache pattern
     this mirrors exactly (nothing here duplicates ROIC/margin/FCF
-    benchmarks — those stay in industry_engine)."""
+    benchmarks — those stay in industry_engine).
+
+    Peer-selection audit, 2026-11-25: peers now come from `_find_peers`
+    filtered by `_is_roe_peer_compatible` (asset-light financial
+    sub-industries excluded BEFORE the peer-count cutoff, not after), and
+    the candidate list is widened up to `_MAX_ROE_PEER_CANDIDATES` — if the
+    first `_MIN_PEERS_FOR_BENCHMARK`-sized batch happens to have zero real
+    `avg_roe_pct` values (possible even among compatible peers, e.g. a
+    thin/stale analysis), the search keeps going through the wider
+    candidate list rather than stopping at an arbitrary first slice. The
+    returned object's `roe_peer_count` is the real, specific ROE coverage
+    number — NOT the same as `peer_count` (peers with any usable P/B or P/E
+    data), which is what previously let a peer group with real data but
+    zero real ROE values silently read as "benchmarked" to its caller."""
     from app.services.relative_valuation_service import _find_peers
     from app.services.fundamental_analysis_service import get_fundamental_analysis
 
-    peers = _find_peers(ticker, sector, industry)
+    # One call, the wider candidate list — `peers` (the standard-size
+    # first 10) is always an exact prefix of `all_peers` (filtering/order
+    # is deterministic), so a ticker whose standard slice already has
+    # `_MIN_PEERS_FOR_BENCHMARK` real ROE values below is processed
+    # identically to before this audit: same 10 candidates, in the same
+    # order, fully processed with no early exit — `all_peers[10:]` is
+    # simply never touched.
+    all_peers = _find_peers(ticker, sector, industry, limit=_MAX_ROE_PEER_CANDIDATES, compatible=_is_roe_peer_compatible)
+    peers = all_peers[:10]
     if len(peers) < _MIN_PEERS_FOR_BENCHMARK:
         return None
 
     roe_vals, pb_vals, pe_vals = [], [], []
     real_peers: list[str] = []
-    for peer_ticker in peers:
+
+    def _process(peer_ticker: str) -> None:
         if analysis_cache is not None and peer_ticker in analysis_cache:
             peer_data = analysis_cache[peer_ticker]
         else:
             try:
                 peer_data = get_fundamental_analysis(peer_ticker, _compute_peer_dependent_data=False)
             except Exception:
-                continue
+                return
             if analysis_cache is not None:
                 analysis_cache[peer_ticker] = peer_data
         if not peer_data:
-            continue
+            return
         real_peers.append(peer_ticker)
 
         peer_dcf = peer_data.get("dcf") or {}
@@ -349,6 +410,19 @@ def compute_financial_peer_benchmarks(
         if peer_data.get("pe_ratio") is not None:
             pe_vals.append(peer_data["pe_ratio"])
 
+    for peer_ticker in peers:
+        _process(peer_ticker)
+
+    # Extended search (2026-11-25): only reached when the standard slice's
+    # REAL roe coverage — not just "had peers" — fell short. A ticker that
+    # already works today never reaches this branch (see above), so its
+    # `peers_used`/`median_pb`/`median_pe` stay byte-identical to before.
+    if len(roe_vals) < _MIN_PEERS_FOR_BENCHMARK:
+        for peer_ticker in all_peers[10:]:
+            _process(peer_ticker)
+            if len(roe_vals) >= _MIN_PEERS_FOR_BENCHMARK:
+                break
+
     if len(real_peers) < _MIN_PEERS_FOR_BENCHMARK:
         return None
 
@@ -357,6 +431,73 @@ def compute_financial_peer_benchmarks(
         median_roe_pct=round(statistics.median(roe_vals), 1) if roe_vals else None,
         median_pb=round(statistics.median(pb_vals), 2) if pb_vals else None,
         median_pe=round(statistics.median(pe_vals), 1) if pe_vals else None,
+        roe_peer_count=len(roe_vals),
+    )
+
+
+# ── Coverage Gate — generalizes the old BRK-B/BRK-A hardcoded flag ──────────
+#
+# BRK-B audit, 2026-11-13 (narrow fix, superseded 2026-11-25): a hardcoded
+# `_CONGLOMERATE_ROE_REVIEW_TICKERS = {"BRK-B", "BRK-A"}` flagged exactly 2
+# tickers for `under_review` because of this exact mechanism, while a
+# follow-up peer-selection audit (2026-11-25) found >=19 other tickers in
+# the same real "no industry ROE benchmark" condition today (AFG, AIG,
+# AIZ, EG, ESNT confirmed `valid` in Supabase with this same gap, never
+# flagged, purely because the flag was a manual list rather than a rule).
+#
+# `_MIN_ROE_PEER_COVERAGE` reuses `_MIN_PEERS_FOR_BENCHMARK` (3) rather than
+# inventing a second threshold — that's this module's own, already-
+# established bar for "a peer median built from fewer real data points
+# than this isn't a real signal, it's noise with a label on it" (see
+# `compute_financial_peer_benchmarks`'s docstring). Below it, the ROE
+# blend's `industry` factor is correctly left out by `weighted_mean`
+# (never faked) — but leaving it out ALSO means its 25% nominal weight
+# silently flows onto whatever factors remain (historical 30%, quality
+# 20%), which for a ticker with no peer benchmark AND no Wall Street ROE
+# consensus (true for every financial ticker today — see `roe_result`'s
+# own `wall_street_value_pct=None`) means quality's real weight roughly
+# doubles, from a nominal 20% to an effective 40%, unlabeled.
+#
+# This gate doesn't change that renormalization (that's `weighted_mean`'s
+# own, shared, deliberate "never treat a missing signal as zero" behavior
+# — used by moat_engine/quality_engine too, and explicitly out of scope to
+# touch here). It only makes the resulting *limitation* visible and
+# attributable, the same way `operating_margin_anchor_reliable`/
+# `operating_margin_anchor_warning` already does for a different anchor
+# below — so `_anomaly_review_reason` can react to a real, current
+# coverage number instead of a ticker's name.
+_MIN_ROE_PEER_COVERAGE = _MIN_PEERS_FOR_BENCHMARK
+
+
+@dataclass
+class RoeCoverageGate:
+    sufficient: bool
+    roe_peer_count: int
+    min_required: int
+    reason: Optional[str]  # only set when sufficient=False — a structured, human-readable limitation, not a bare bool
+
+
+def _roe_coverage_gate(peer_benchmarks: Optional["FinancialPeerBenchmarks"]) -> RoeCoverageGate:
+    """Data-driven replacement for the old hardcoded ticker set. `sufficient
+    =False` means: real peer ROE coverage for this ticker fell below
+    `_MIN_ROE_PEER_COVERAGE` (0 when `peer_benchmarks` is None entirely,
+    i.e. this ticker's own industry/sector doesn't have `_MIN_PEERS_FOR_
+    BENCHMARK` compatible peers with ANY usable data at all), which is
+    exactly the condition that silently lets the quality factor's weight
+    roughly double in the ROE blend above. Applies identically to every
+    financial-sector ticker — no ticker-specific carve-out."""
+    roe_peer_count = peer_benchmarks.roe_peer_count if peer_benchmarks else 0
+    if roe_peer_count >= _MIN_ROE_PEER_COVERAGE:
+        return RoeCoverageGate(sufficient=True, roe_peer_count=roe_peer_count, min_required=_MIN_ROE_PEER_COVERAGE, reason=None)
+    return RoeCoverageGate(
+        sufficient=False, roe_peer_count=roe_peer_count, min_required=_MIN_ROE_PEER_COVERAGE,
+        reason=(
+            f"Cobertura de comparables insuficiente para el factor de calidad del ROE "
+            f"({roe_peer_count} de {_MIN_ROE_PEER_COVERAGE} peers reales con ROE comparable). "
+            "El ROE histórico puede estar distorsionado por partidas contables no operativas "
+            "(p. ej. ganancias/pérdidas no realizadas de una cartera de inversión) sin un "
+            "benchmark de industria real que lo contraste — valoración en revisión metodológica."
+        ),
     )
 
 
@@ -571,6 +712,7 @@ def build_financial_fair_value(
         business_quality_value_pct=quality_roe_view_pct,
     )
     roe_target_base = (roe_result.blended_value_pct / 100) if roe_result.blended_value_pct is not None else roe_initial
+    roe_coverage = _roe_coverage_gate(peer_benchmarks)
 
     book_value_windows = compute_cagr_windows(book_value_trend)
     # Base-scenario terminal growth: sustainable book-value growth at the
@@ -851,4 +993,16 @@ def build_financial_fair_value(
         "nuvos_fair_value": nuvos_fair_value,
         "sector_model_note": sector_model_note,
         "data_quality_flags": {"dividends_missing": dividends_missing},
+        # Coverage Gate (2026-11-25) — same `*_reliable`/`*_warning` pair
+        # convention `operating_margin_anchor_reliable`/`_warning` already
+        # uses for the standard DCF engine's own anchor-reliability flag;
+        # `_anomaly_review_reason` in company_valuation_service.py reads
+        # this generically, replacing the old hardcoded BRK-B/BRK-A ticker
+        # set. `None` (not False) when peer-dependent data was skipped
+        # entirely (`compute_peer_dependent_data=False`, the mutual-peer
+        # recursion guard) — that's a deliberate skip, not a real
+        # insufficient-coverage finding, so it must never read as a flag.
+        "roe_coverage_reliable": roe_coverage.sufficient if compute_peer_dependent_data else None,
+        "roe_coverage_warning": roe_coverage.reason if compute_peer_dependent_data else None,
+        "roe_peer_count": roe_coverage.roe_peer_count if compute_peer_dependent_data else None,
     }

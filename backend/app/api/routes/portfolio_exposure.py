@@ -16,23 +16,66 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 
 from app.api.deps import get_current_user
 from app.core.cache import cache_get, cache_set
+from app.core.database import get_supabase, run_query
 from app.core.limiter import limiter
 from app.services.portfolio_exposure.combiner import InvalidSimulationInputError
 from app.services.portfolio_exposure.pulse_compare import compare_latest_for_portfolio
 from app.services.portfolio_exposure.service import (
     PortfolioNotFoundError,
+    get_etf_only_exposure,
     get_portfolio_exposure,
+    simulate_etf_addition,
     simulate_portfolio_addition,
     simulate_portfolio_addition_with_history,
     simulate_real_position_buy_and_hold,
     simulate_single_asset_buy_and_hold,
+)
+from app.services.portfolio_exposure.strategy_simulator import (
+    StrategySimulationValidationError,
+    simulate_strategy,
 )
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/portfolio-exposure", tags=["portfolio-exposure"])
 
 _TICKER_RE = re.compile(r"^[A-Z]{1,6}([.\-][A-Z]{1,3})?$")
+# The ETF explorer's universe also contains international exchange suffixes
+# and numeric exchange symbols (for example 2800.HK). Keep the broader
+# acceptance local to the read-only ETF addition simulator; other portfolio
+# routes retain their existing validation contract.
+_ETF_SIMULATION_TICKER_RE = re.compile(r"^[A-Z0-9]{1,12}([.\-][A-Z0-9]{1,5})?$")
 _VALID_HISTORY_PERIODS = {"1y", "3y", "5y"}
+
+# Bandas de volatilidad anualizada "típica" por perfil de riesgo declarado
+# (Diego, 2026-12-30: ayudar al usuario a entender si SU estrategia
+# simulada quedó dentro de lo esperable para su propio perfil, o fuera de
+# él). Son bandas DESCRIPTIVAS, no un estándar regulatorio ni una promesa —
+# el texto que las acompaña en el frontend debe decir exactamente eso.
+_RISK_VOLATILITY_BANDS = {
+    "conservative": (0.0, 10.0),
+    "moderate": (8.0, 18.0),
+    "aggressive": (15.0, 100.0),
+}
+
+
+def _risk_cohort(risk_tolerance: str | None) -> str:
+    r = (risk_tolerance or "moderate").lower()
+    if "conserv" in r:
+        return "conservative"
+    if "agres" in r or "aggres" in r:
+        return "aggressive"
+    return "moderate"
+
+
+def _volatility_vs_profile(cohort: str, volatility_pct: float | None) -> str | None:
+    if volatility_pct is None:
+        return None
+    low, high = _RISK_VOLATILITY_BANDS[cohort]
+    if volatility_pct < low:
+        return "lower_than_typical"
+    if volatility_pct > high:
+        return "higher_than_typical"
+    return "typical"
 
 _SIMULATION_ERROR_MESSAGES_ES = {
     "ticker_required": "Escribe un ticker para simular.",
@@ -44,6 +87,7 @@ _SIMULATION_ERROR_MESSAGES_ES = {
     "portfolio_currency_unknown": "No pudimos confirmar la moneda base de tu portafolio.",
     "no_price": "No pudimos obtener el precio de '{ticker}' en este momento.",
     "no_real_position": "No tienes una posición abierta en '{ticker}' en este portafolio.",
+    "ticker_not_an_etf": "'{ticker}' no es un ETF — la radiografía de ETFs solo simula agregar otros ETFs.",
 }
 
 
@@ -78,7 +122,7 @@ async def simulate_portfolio_addition_route(request: Request, portfolio_id: str,
 
     if not ticker:
         raise HTTPException(status_code=422, detail=_SIMULATION_ERROR_MESSAGES_ES["ticker_required"])
-    if not _TICKER_RE.match(ticker):
+    if not (_TICKER_RE.match(ticker) or _ETF_SIMULATION_TICKER_RE.match(ticker)):
         raise HTTPException(status_code=422, detail=_SIMULATION_ERROR_MESSAGES_ES["ticker_invalid_format"].format(ticker=ticker))
 
     try:
@@ -90,6 +134,47 @@ async def simulate_portfolio_addition_route(request: Request, portfolio_id: str,
         raise HTTPException(status_code=422, detail=message)
     except Exception:
         logger.exception("portfolio_exposure route: simulate_portfolio_addition(%s, %s) raised unexpectedly", portfolio_id, ticker)
+        raise HTTPException(status_code=503, detail="No pudimos generar la simulación en este momento. Intenta de nuevo en unos segundos.")
+
+
+@router.get("/etf-xray/{portfolio_id}")
+@limiter.limit("20/minute")
+async def get_etf_only_exposure_route(request: Request, portfolio_id: str = "default", user: dict = Depends(get_current_user)):
+    """ETF X-Ray (2026-12-30) — same contract as
+    get_portfolio_exposure_route, but scoped to only the user's ETF
+    holdings. Lives inside Explorar ETFs."""
+    try:
+        return await get_etf_only_exposure(user["id"], portfolio_id)
+    except PortfolioNotFoundError:
+        raise HTTPException(status_code=404, detail=f"No encontramos el portafolio '{portfolio_id}'.")
+    except Exception:
+        logger.exception("portfolio_exposure route: get_etf_only_exposure(%s) raised unexpectedly", portfolio_id)
+        raise HTTPException(status_code=503, detail="No pudimos calcular la radiografía de tus ETFs en este momento. Intenta de nuevo en unos segundos.")
+
+
+@router.post("/etf-xray/{portfolio_id}/simulate")
+@limiter.limit("20/minute")
+async def simulate_etf_addition_route(request: Request, portfolio_id: str, body: dict, user: dict = Depends(get_current_user)):
+    """'Antes de invertir', scoped to ETFs only. Body: {"ticker": str, "amount": number}.
+    422 if the ticker isn't a real, classifiable ETF — this endpoint never
+    simulates adding an individual stock."""
+    ticker = (body.get("ticker") or "").strip().upper()
+    amount = body.get("amount")
+
+    if not ticker:
+        raise HTTPException(status_code=422, detail=_SIMULATION_ERROR_MESSAGES_ES["ticker_required"])
+    if not (_TICKER_RE.match(ticker) or _ETF_SIMULATION_TICKER_RE.match(ticker)):
+        raise HTTPException(status_code=422, detail=_SIMULATION_ERROR_MESSAGES_ES["ticker_invalid_format"].format(ticker=ticker))
+
+    try:
+        return await simulate_etf_addition(user["id"], portfolio_id, ticker, amount)
+    except PortfolioNotFoundError:
+        raise HTTPException(status_code=404, detail=f"No encontramos el portafolio '{portfolio_id}'.")
+    except InvalidSimulationInputError as exc:
+        message = _SIMULATION_ERROR_MESSAGES_ES.get(exc.reason, "No pudimos simular esta inversión.").format(ticker=ticker)
+        raise HTTPException(status_code=422, detail=message)
+    except Exception:
+        logger.exception("portfolio_exposure route: simulate_etf_addition(%s, %s) raised unexpectedly", portfolio_id, ticker)
         raise HTTPException(status_code=503, detail="No pudimos generar la simulación en este momento. Intenta de nuevo en unos segundos.")
 
 
@@ -170,6 +255,82 @@ async def buy_and_hold_simulation_route(request: Request, body: dict, user: dict
     except Exception:
         logger.exception("portfolio_exposure route: simulate_single_asset_buy_and_hold(%s) raised unexpectedly", ticker)
         raise HTTPException(status_code=503, detail="No pudimos generar la simulación histórica en este momento. Intenta de nuevo en unos segundos.")
+
+
+@router.post("/strategy-simulation")
+@limiter.limit("10/minute")
+async def strategy_simulation_route(request: Request, body: dict, user: dict = Depends(get_current_user)):
+    """Nuvos Plus — Portfolio Simulator ("Strategy Builder"). Body:
+    {"allocations": {ticker: weight_pct 0-100, ...}, "initial_capital":
+    number, "monthly_contribution": number (opcional, default 0),
+    "period": "1y"|"3y"|"5y"|"10y", "rebalance_frequency":
+    "none"|"monthly"|"quarterly"|"annual" (opcional, default "none")}.
+
+    Estrictamente de solo lectura y sin gate de suscripción (Fase 8C,
+    2026-11-12: "ship what's built as free"). Nunca gira por un
+    portafolio real — solo una asignación hipotética entre ETFs/acciones
+    que el usuario arma a mano. Un dato insuficiente (hueco de cobertura,
+    ticker sin historial) nunca es un error HTTP: viene como
+    {"status": "unavailable", "reason": ...} — solo una solicitud mal
+    formada da 422."""
+    allocations_pct = body.get("allocations")
+    if not isinstance(allocations_pct, dict) or not allocations_pct:
+        raise HTTPException(status_code=422, detail="Se requiere una asignación con al menos un ticker.")
+
+    allocations: dict[str, float] = {}
+    for raw_ticker, raw_weight in allocations_pct.items():
+        ticker = str(raw_ticker).strip().upper()
+        if not ticker or not _ETF_SIMULATION_TICKER_RE.match(ticker):
+            raise HTTPException(status_code=422, detail=f"'{raw_ticker}' no parece un símbolo de ticker válido.")
+        try:
+            allocations[ticker] = float(raw_weight) / 100.0
+        except (TypeError, ValueError):
+            raise HTTPException(status_code=422, detail=f"Peso inválido para '{ticker}'.")
+
+    try:
+        initial_capital = float(body.get("initial_capital"))
+    except (TypeError, ValueError):
+        raise HTTPException(status_code=422, detail="El capital inicial no es un número válido.")
+    try:
+        monthly_contribution = float(body.get("monthly_contribution") or 0)
+    except (TypeError, ValueError):
+        raise HTTPException(status_code=422, detail="La aportación mensual no es un número válido.")
+
+    period = str(body.get("period") or "")
+    rebalance_frequency = str(body.get("rebalance_frequency") or "none")
+
+    try:
+        result = simulate_strategy(allocations, initial_capital, monthly_contribution, period, rebalance_frequency)
+    except StrategySimulationValidationError as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    except Exception:
+        logger.exception("portfolio_exposure route: simulate_strategy raised unexpectedly")
+        raise HTTPException(status_code=503, detail="No pudimos generar la simulación en este momento. Intenta de nuevo en unos segundos.")
+
+    # Personalización por perfil de riesgo (2026-12-30) — una lectura extra,
+    # aparte: nunca bloquea la simulación si falla (el perfil es contexto
+    # adicional, no un requisito para ver el resultado).
+    risk_tolerance = None
+    try:
+        db = get_supabase()
+        profile_res = await run_query(db.table("user_profiles").select("risk_tolerance").eq("user_id", user["id"]))
+        if profile_res.data:
+            risk_tolerance = profile_res.data[0].get("risk_tolerance")
+    except Exception:
+        logger.exception("portfolio_exposure route: risk_tolerance lookup for strategy-simulation raised unexpectedly")
+
+    if result.get("status") == "ok":
+        cohort = _risk_cohort(risk_tolerance)
+        low, high = _RISK_VOLATILITY_BANDS[cohort]
+        result["risk_profile"] = {
+            "declared_risk_tolerance": risk_tolerance,
+            "cohort": cohort,
+            "typical_volatility_band_pct": {"low": low, "high": high},
+            "volatility_vs_profile": _volatility_vs_profile(cohort, result["twrr"]["annualized_volatility_pct"]),
+            "note_es": "Estas bandas son descriptivas, no un estándar regulatorio — una referencia de qué tan típica es esta volatilidad para alguien con tu perfil declarado, nunca una promesa ni un límite de riesgo real.",
+            "note_en": "These bands are descriptive, not a regulatory standard — a reference for how typical this volatility is for someone with your declared profile, never a promise or a real risk limit.",
+        }
+    return result
 
 
 @router.post("/{portfolio_id}/buy-and-hold-simulation/real-position")

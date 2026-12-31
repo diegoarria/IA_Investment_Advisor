@@ -287,7 +287,13 @@ async def test_old_schema_snapshot_still_attempts_live_build(monkeypatch):
     persisted = {
         "intrinsic_value_usd": 70.0, "computed_at": "2026-01-01T00:00:00+00:00",
         "validation_status": "valid", "assumptions": {},
-        "diagnostic_snapshot": {"companyName": "Old Co", "ticker": "AMZN", "score": 40},
+        # `valuation` included: a real persisted full-build snapshot ALWAYS
+        # has this key regardless of schema_version (2026-12-09,
+        # _is_presentable_diagnostic_snapshot widened to check for it
+        # specifically — see that function's own comment); a stub missing
+        # it would misrepresent what a genuinely stale-but-real snapshot
+        # looks like in production.
+        "diagnostic_snapshot": {"companyName": "Old Co", "ticker": "AMZN", "score": 40, "valuation": {"baseFairValue": 70.0}},
         "snapshot_schema_version": screener._DIAGNOSTIC_SHAPE_VERSION - 1,  # stale shape
     }
     _patch_common(monkeypatch, cached=None, persisted=persisted, earnings_period="2026-Q3")
