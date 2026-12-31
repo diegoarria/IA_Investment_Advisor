@@ -19,7 +19,7 @@ import { useLearnStore, getUnclaimedMilestones, type StreakMilestone, getNextMil
 import StreakMilestoneModal from "../../src/components/StreakMilestoneModal";
 import { useSubscriptionStore } from "../../src/lib/subscriptionStore";
 import { hasPremiumAccess } from "../../src/lib/subscriptionStore";
-import { marketApi, notificationsApi } from "../../src/lib/api";
+import { marketApi, notificationsApi, portfolioExposureApi } from "../../src/lib/api";
 import { useCashDividends } from "../../src/lib/cashDividendsStore";
 import { useChatStore } from "../../src/lib/chatStore";
 import { usePaperStore } from "../../src/lib/paperStore";
@@ -675,6 +675,30 @@ export default function HomeScreen() {
     });
   }, []);
 
+  // ETF sector-concentration nudge (Diego, 2026-12-30: "nudge de
+  // solapamiento" → pivoted to sector/geo concentration, since real
+  // holdings overlap needs FMP /etf/holdings access this plan doesn't
+  // have). Reuses the EXACT same insight the ETF X-Ray screen already
+  // computes (GET /etf-xray/{id}'s "dominant_sector" observation) — no
+  // new backend logic, and it never shows unless that real observation
+  // actually fired (>= 30% of the user's ETF-only value in one sector).
+  const [etfConcentrationInsight, setEtfConcentrationInsight] = React.useState<{ sector: string; pct: number } | null>(null);
+  const ETF_CONCENTRATION_INSIGHT_DISMISS_KEY = "nuvos_etf_concentration_insight_dismissed";
+  const [etfConcentrationDismissed, setEtfConcentrationDismissed] = React.useState(false);
+  React.useEffect(() => {
+    isDismissedToday(ETF_CONCENTRATION_INSIGHT_DISMISS_KEY).then((dismissed) => {
+      if (dismissed) setEtfConcentrationDismissed(true);
+    });
+    portfolioExposureApi.getEtfOnly()
+      .then((res: any) => {
+        const insight = (res.data?.insights ?? []).find((i: { category: string }) => i.category === "dominant_sector");
+        if (insight?.supporting_data?.sector && insight.supporting_data.total_pct_of_portfolio != null) {
+          setEtfConcentrationInsight({ sector: insight.supporting_data.sector, pct: insight.supporting_data.total_pct_of_portfolio });
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   // ── Data loading ──────────────────────────────────────────────────────────
   const loadData = useCallback(async (silent = false) => {
     if (!silent) setLoading(true);
@@ -1164,6 +1188,23 @@ export default function HomeScreen() {
               onDismiss={() => {
                 dismissToday(TOP_MOVER_INSIGHT_DISMISS_KEY);
                 setTopMoverDismissed(true);
+              }}
+            />
+          </View>
+        )}
+
+        {etfConcentrationInsight && !etfConcentrationDismissed && (
+          <View style={{ paddingHorizontal: 16, paddingTop: topMoverInsight && !topMoverDismissed ? 0 : 8, marginBottom: 12 }}>
+            <InsightCallout
+              colors={colors}
+              icon="briefcase"
+              title={t("home.etfConcentrationInsight.title", { sector: etfConcentrationInsight.sector })}
+              body={t("home.etfConcentrationInsight.body", { pct: Math.round(etfConcentrationInsight.pct), sector: etfConcentrationInsight.sector })}
+              ctaLabel={t("home.etfConcentrationInsight.cta")}
+              onPressCta={() => router.push("/etf/xray" as any)}
+              onDismiss={() => {
+                dismissToday(ETF_CONCENTRATION_INSIGHT_DISMISS_KEY);
+                setEtfConcentrationDismissed(true);
               }}
             />
           </View>
