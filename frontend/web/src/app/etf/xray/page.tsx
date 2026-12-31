@@ -5,16 +5,27 @@
 // diagnóstico cuantitativo: matriz de correlación completa + correlación en
 // caídas ("downside correlation") entre los activos REALES del usuario.
 //
-// 2026-12-31 (2a iteración): conectado al cálculo real
-// (GET /api/portfolio-exposure/correlation/{id}) — ya no es un prototipo de
-// demostración. El diagnóstico de diversificación se genera en el backend
+// REDISEÑO ARQUITECTÓNICO (2026-12-31, tercer incidente en producción):
+// antes, TODA la pantalla —incluida la sección "Tu portafolio"— dependía
+// de que el análisis cuantitativo de correlación tuviera éxito. Un
+// portafolio con pocas posiciones y una reciente mostraba "insufficient_data"
+// y el usuario literalmente no podía ver su propio portafolio. Diego:
+// "SIEMPRE SIEMPRE SIEMPRE DEBE PODER LEER EL PORTAFOLIO DEL USUARIO".
+//
+// Ahora la respuesta de GET /api/portfolio-exposure/correlation/{id} separa
+// dos capas con disponibilidad independiente:
+//   - `positions`/`total_value`/`position_count`: el portafolio real, SIEMPRE
+//     presente si el usuario tiene posiciones — nunca depende de historial
+//     de precios.
+//   - `full_correlation`/`downside_correlation`/`risk`: el análisis
+//     cuantitativo, con su propio estado (`status`/`correlation_status`/
+//     `risk.status`) — una métrica insuficiente nunca oculta a las demás
+//     ni al portafolio.
+// El diagnóstico de diversificación se genera en el backend
 // (correlation.py::build_diversification_diagnosis) y NUNCA se reimplementa
 // aquí (Diego: "no duplicar lógica financiera"). Ver docs/
 // NUVOS_PLUS_STRATEGY_LAB_XRAY_METHODOLOGY.md para la definición estadística
-// exacta de cada métrica. El endpoint sector/geografía
-// (GET /api/portfolio-exposure/etf-xray/{id}) y sus componentes
-// (PositionsView/SectorsView/GeographyView) NO se tocan ni se eliminan —
-// solo esta pantalla dejó de consumirlos.
+// exacta de cada métrica.
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Activity, Grid3x3, TrendingDown, ShieldAlert, Info, Loader2, AlertTriangle } from "lucide-react";
 import AppSidebar from "@/components/AppSidebar";
@@ -28,17 +39,45 @@ import InfoTooltip from "@/components/plus/InfoTooltip";
 import InterpretPanel from "@/components/plus/InterpretPanel";
 import { portfolioExposureApi } from "@/lib/api";
 
+type Position = {
+  ticker: string;
+  name: string | null;
+  shares: number | null;
+  market_value: number | null;
+  weight_pct: number | null;
+  verifiable: boolean;
+  unverifiable_reason: string | null;
+};
+
+type DataCoverage = { first_date: string | null; last_date: string | null; trading_days: number; monthly_returns: number };
+
 type CorrelationResponse = {
-  status: "ok" | "insufficient_assets" | "insufficient_data";
+  status: "ok" | "insufficient_assets";
+  positions: Position[];
+  total_value: number | null;
+  position_count: number;
   tickers: string[];
   weights: Record<string, number>;
+  data_coverage: Record<string, DataCoverage>;
+  correlation_status?: "ok" | "insufficient_data";
   full_correlation: Record<string, Record<string, number | null>>;
   downside_correlation: { pairs: { a: string; b: string; value: number | null; insufficient_data: boolean; n_months: number }[]; average: number | null; insufficient_data: boolean };
   diagnosis: { finding: string; evidence: string; interpretation: string; implication: string } | null;
-  risk: { annualized_volatility_pct: number | null; max_drawdown_pct: number | null; weighted_beta: number | null; weighted_beta_coverage_pct?: number | null; status: "ok" | "insufficient_data" };
+  risk: {
+    status: "ok" | "insufficient_data";
+    annualized_volatility_pct: number | null;
+    max_drawdown_pct: number | null;
+    weighted_beta: number | null;
+    weighted_beta_coverage_pct?: number | null;
+    excluded_tickers?: string[];
+  };
   reference_index?: string;
-  excluded_tickers?: string[];
 };
+
+function formatMoney(value: number | null): string {
+  if (value == null) return "—";
+  return value.toLocaleString("es-MX", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+}
 
 export default function PortfolioXRayPage() {
   const router = useRouter();
@@ -63,12 +102,12 @@ export default function PortfolioXRayPage() {
 
   useEffect(() => { load(); }, []);
 
-  const matrix = data?.tickers.map((a) => data.tickers.map((b) => data.full_correlation[a]?.[b] ?? null)) ?? [];
-  const downsidePairs: DownsidePair[] = (data?.downside_correlation.pairs ?? []).map((p) => ({
-    pairLabel: `${p.a} ↔ ${p.b}`,
-    value: p.value,
-    insufficientData: p.insufficient_data,
-  }));
+  const hasPositions = !!data && data.position_count > 0;
+  const canCorrelate = !!data && data.status === "ok"; // >= 2 activos verificables
+  const matrix = canCorrelate && data ? data.tickers.map((a) => data.tickers.map((b) => data.full_correlation[a]?.[b] ?? null)) : [];
+  const downsidePairs: DownsidePair[] = canCorrelate && data
+    ? data.downside_correlation.pairs.map((p) => ({ pairLabel: `${p.a} ↔ ${p.b}`, value: p.value, insufficientData: p.insufficient_data }))
+    : [];
 
   return (
     <div className="flex h-screen overflow-hidden" style={plusThemeStyle}>
@@ -104,137 +143,156 @@ export default function PortfolioXRayPage() {
               </GlowCard>
             )}
 
-            {!loading && !error && data?.status === "insufficient_assets" && (
+            {!loading && !error && data && !hasPositions && (
               <GlowCard tint={PLUS_ACCENT} className="mb-4">
                 <p className="text-[13px] leading-relaxed" style={{ color: "var(--sub)" }}>
-                  Necesitas al menos 2 posiciones reales en tu portafolio para poder diagnosticar correlación y diversificación. Agrega algunas posiciones en Patrimonio y vuelve aquí.
+                  Todavía no tienes posiciones registradas en tu portafolio. Agrega al menos una posición en Patrimonio y vuelve aquí para ver tu diagnóstico.
                 </p>
               </GlowCard>
             )}
 
-            {!loading && !error && data?.status === "insufficient_data" && (
-              <GlowCard tint={PLUS_ACCENT} className="mb-4">
-                <p className="text-[13px] leading-relaxed" style={{ color: "var(--sub)" }}>
-                  Tus posiciones no tienen suficiente historial de precios todavía para calcular correlación de forma confiable. Vuelve a intentarlo más adelante.
-                </p>
-              </GlowCard>
-            )}
-
-            {!loading && !error && data?.status === "ok" && (
+            {/* Tu portafolio — SIEMPRE visible si hay posiciones, sin importar
+                si el análisis cuantitativo de correlación pudo calcularse. */}
+            {!loading && !error && data && hasPositions && (
               <>
-                {data.excluded_tickers && data.excluded_tickers.length > 0 && (
-                  <GlowCard tint="#f59e0b" className="mb-4">
-                    <p className="text-[12.5px] leading-relaxed" style={{ color: "var(--sub)" }}>
-                      No incluimos {data.excluded_tickers.join(", ")} en este análisis — {data.excluded_tickers.length === 1 ? "fue agregado" : "fueron agregados"} hace poco y aún no {data.excluded_tickers.length === 1 ? "tiene" : "tienen"} suficiente historial de precios. El resto de tu portafolio sí se analizó.
-                    </p>
-                  </GlowCard>
-                )}
-                {/* Portafolio real del usuario */}
                 <GlowCard tint={PLUS_ACCENT} className="mb-4">
-                  <p className="text-[11px] font-bold uppercase tracking-wide mb-2" style={{ color: "var(--muted)" }}>Tu portafolio</p>
+                  <div className="flex items-baseline justify-between mb-2">
+                    <p className="text-[11px] font-bold uppercase tracking-wide" style={{ color: "var(--muted)" }}>Tu portafolio</p>
+                    <p className="text-[12px] font-bold" style={{ color: "var(--text)" }}>{formatMoney(data.total_value)}</p>
+                  </div>
                   <div className="flex flex-wrap gap-2">
-                    {data.tickers.map((t) => (
-                      <span key={t} className="text-[12px] font-bold px-2.5 py-1 rounded-lg" style={{ background: "var(--raised)", border: "1px solid var(--border)", color: "var(--text)" }}>
-                        {t} · {(data.weights[t] * 100).toFixed(0)}%
+                    {data.positions.map((p) => (
+                      <span key={p.ticker} className="text-[12px] font-bold px-2.5 py-1 rounded-lg" style={{ background: "var(--raised)", border: "1px solid var(--border)", color: "var(--text)" }}>
+                        {p.ticker}{p.weight_pct != null ? ` · ${p.weight_pct.toFixed(0)}%` : ""}
+                        {!p.verifiable && <span className="ml-1" style={{ color: "var(--dim)" }}>(sin verificar)</span>}
                       </span>
                     ))}
                   </div>
                 </GlowCard>
 
-                <InterpretPanel title="¿Cómo interpretar este análisis?" tint={PLUS_ACCENT}>
-                  La matriz de correlación te dice qué tan parecido se mueve cada par de activos en promedio. La correlación en caídas responde una pregunta más específica: si tus activos caen juntos justo cuando el mercado cae, aunque en promedio no parezcan muy relacionados. El diagnóstico de abajo combina ambas lecturas con la concentración de tu portafolio para darte una conclusión concreta, no genérica.
-                </InterpretPanel>
-
-                {/* Matriz de correlación completa */}
-                <GlowCard tint={PLUS_ACCENT} strong className="mb-4">
-                  <div className="flex items-center gap-2 mb-1">
-                    <IconSquare color={PLUS_ACCENT} size={28}><Grid3x3 className="w-3.5 h-3.5" style={{ color: PLUS_ACCENT }} /></IconSquare>
-                    <p className="font-extrabold text-sm" style={{ color: "var(--text)" }}>Matriz de correlación</p>
-                    <InfoTooltip text="Cercano a +1: los activos tienden a moverse en la misma dirección. Cercano a 0: existe poca relación lineal entre sus rendimientos. Cercano a -1: tienden a moverse en direcciones opuestas." />
-                  </div>
-                  <p className="text-[11.5px] leading-relaxed mb-2 ml-10" style={{ color: "var(--dim)" }}>
-                    Qué tan parecido se mueve cada par de activos entre sí, usando sus retornos mensuales de los últimos años. 1.00 significa que se mueven idénticos; 0 significa que no hay relación.
-                  </p>
-                  <div className="ml-10">
-                    <CorrelationLegend />
-                    <CorrelationHeatmap tickers={data.tickers} matrix={matrix} />
-                  </div>
-                  <p className="text-[10.5px] leading-relaxed mt-3 ml-10 flex items-start gap-1.5" style={{ color: "var(--dim)" }}>
-                    <Info className="w-3 h-3 shrink-0 mt-0.5" />
-                    La correlación no es una medida completa del riesgo ni garantiza que tu portafolio esté bien diversificado — es solo una de varias señales.
-                  </p>
-                </GlowCard>
-
-                {/* Correlación en caídas */}
-                <GlowCard tint={PLUS_ACCENT} className="mb-4">
-                  <div className="flex items-center gap-2 mb-1">
-                    <IconSquare color={PLUS_ACCENT} size={28}><TrendingDown className="w-3.5 h-3.5" style={{ color: PLUS_ACCENT }} /></IconSquare>
-                    <p className="font-extrabold text-sm" style={{ color: "var(--text)" }}>Correlación en caídas</p>
-                  </div>
-                  <p className="text-[11.5px] leading-relaxed mb-3 ml-10" style={{ color: "var(--dim)" }}>
-                    La correlación de arriba usa todos los meses disponibles. Esta otra mira solo los meses en que el {data.reference_index ?? "mercado"} cayó — y responde una pregunta distinta: <strong style={{ color: "var(--sub)" }}>¿tus activos caen juntos, aunque normalmente no estén muy correlacionados?</strong> Es una señal real de qué tan protegido estás cuando más importa.
-                  </p>
-                  <div className="ml-10">
-                    <DownsideCorrelationBars pairs={downsidePairs} average={data.downside_correlation.average} />
-                  </div>
-                  <p className="text-[10.5px] leading-relaxed mt-3 ml-10 flex items-start gap-1.5" style={{ color: "var(--dim)" }}>
-                    <Info className="w-3 h-3 shrink-0 mt-0.5" />
-                    Un par marcado "—" no tiene suficientes meses de caída del mercado en el periodo analizado para calcular una correlación confiable.
-                  </p>
-                </GlowCard>
-
-                {/* Diagnóstico de diversificación — generado por el backend,
-                    nunca reimplementado aquí. */}
-                {data.diagnosis && (
-                  <GlowCard tint={PLUS_ACCENT} strong className="mb-4">
-                    <div className="flex items-center gap-2 mb-3">
-                      <IconSquare color={PLUS_ACCENT} size={28}><Activity className="w-3.5 h-3.5" style={{ color: PLUS_ACCENT }} /></IconSquare>
-                      <p className="font-extrabold text-sm" style={{ color: "var(--text)" }}>Diagnóstico de diversificación</p>
-                    </div>
-                    <div className="ml-10 space-y-2.5">
-                      <p className="text-[13.5px] font-bold leading-snug" style={{ color: "var(--text)" }}>{data.diagnosis.finding}</p>
-                      <p className="text-[12px] leading-relaxed" style={{ color: "var(--sub)" }}><span className="font-bold" style={{ color: "var(--muted)" }}>Evidencia: </span>{data.diagnosis.evidence}</p>
-                      <p className="text-[12px] leading-relaxed" style={{ color: "var(--sub)" }}>{data.diagnosis.interpretation}</p>
-                      <p className="text-[12px] leading-relaxed font-semibold" style={{ color: PLUS_ACCENT }}>{data.diagnosis.implication}</p>
-                    </div>
+                {!canCorrelate && (
+                  <GlowCard tint={PLUS_ACCENT} className="mb-4">
+                    <p className="text-[13px] leading-relaxed" style={{ color: "var(--sub)" }}>
+                      Necesitas al menos 2 posiciones verificables para calcular correlación y diversificación.
+                      {data.risk.status === "ok" ? " Mientras tanto, abajo tienes el riesgo general de tu posición actual." : " Agrega otra posición verificable para desbloquear este análisis."}
+                    </p>
                   </GlowCard>
                 )}
 
-                {/* Riesgo general */}
+                {canCorrelate && (
+                  <>
+                    <InterpretPanel title="¿Cómo interpretar este análisis?" tint={PLUS_ACCENT}>
+                      La matriz de correlación te dice qué tan parecido se mueve cada par de activos en promedio. La correlación en caídas responde una pregunta más específica: si tus activos caen juntos justo cuando el mercado cae, aunque en promedio no parezcan muy relacionados. El diagnóstico de abajo combina ambas lecturas con la concentración de tu portafolio para darte una conclusión concreta, no genérica.
+                    </InterpretPanel>
+
+                    {data.correlation_status === "insufficient_data" && (
+                      <GlowCard tint="#f59e0b" className="mb-4">
+                        <p className="text-[12.5px] leading-relaxed" style={{ color: "var(--sub)" }}>
+                          Todavía no hay suficientes meses de historial compartido entre tus activos para calcular correlación de forma confiable. Esto mejora solo con el tiempo, conforme se acumule historial de precios.
+                        </p>
+                      </GlowCard>
+                    )}
+
+                    {/* Matriz de correlación completa */}
+                    <GlowCard tint={PLUS_ACCENT} strong className="mb-4">
+                      <div className="flex items-center gap-2 mb-1">
+                        <IconSquare color={PLUS_ACCENT} size={28}><Grid3x3 className="w-3.5 h-3.5" style={{ color: PLUS_ACCENT }} /></IconSquare>
+                        <p className="font-extrabold text-sm" style={{ color: "var(--text)" }}>Matriz de correlación</p>
+                        <InfoTooltip text="Cercano a +1: los activos tienden a moverse en la misma dirección. Cercano a 0: existe poca relación lineal entre sus rendimientos. Cercano a -1: tienden a moverse en direcciones opuestas." />
+                      </div>
+                      <p className="text-[11.5px] leading-relaxed mb-2 ml-10" style={{ color: "var(--dim)" }}>
+                        Qué tan parecido se mueve cada par de activos entre sí, usando sus retornos mensuales. 1.00 significa que se mueven idénticos; 0 significa que no hay relación. Una celda "—" significa que ese par todavía no tiene suficiente historial compartido.
+                      </p>
+                      <div className="ml-10">
+                        <CorrelationLegend />
+                        <CorrelationHeatmap tickers={data.tickers} matrix={matrix} />
+                      </div>
+                      <p className="text-[10.5px] leading-relaxed mt-3 ml-10 flex items-start gap-1.5" style={{ color: "var(--dim)" }}>
+                        <Info className="w-3 h-3 shrink-0 mt-0.5" />
+                        La correlación no es una medida completa del riesgo ni garantiza que tu portafolio esté bien diversificado — es solo una de varias señales.
+                      </p>
+                    </GlowCard>
+
+                    {/* Correlación en caídas */}
+                    <GlowCard tint={PLUS_ACCENT} className="mb-4">
+                      <div className="flex items-center gap-2 mb-1">
+                        <IconSquare color={PLUS_ACCENT} size={28}><TrendingDown className="w-3.5 h-3.5" style={{ color: PLUS_ACCENT }} /></IconSquare>
+                        <p className="font-extrabold text-sm" style={{ color: "var(--text)" }}>Correlación en caídas</p>
+                      </div>
+                      <p className="text-[11.5px] leading-relaxed mb-3 ml-10" style={{ color: "var(--dim)" }}>
+                        La correlación de arriba usa todos los meses disponibles. Esta otra mira solo los meses en que el {data.reference_index ?? "mercado"} cayó — y responde una pregunta distinta: <strong style={{ color: "var(--sub)" }}>¿tus activos caen juntos, aunque normalmente no estén muy correlacionados?</strong> Es una señal real de qué tan protegido estás cuando más importa.
+                      </p>
+                      <div className="ml-10">
+                        <DownsideCorrelationBars pairs={downsidePairs} average={data.downside_correlation.average} />
+                      </div>
+                      <p className="text-[10.5px] leading-relaxed mt-3 ml-10 flex items-start gap-1.5" style={{ color: "var(--dim)" }}>
+                        <Info className="w-3 h-3 shrink-0 mt-0.5" />
+                        Un par marcado "—" no tiene suficientes meses de caída del mercado en el periodo analizado para calcular una correlación confiable.
+                      </p>
+                    </GlowCard>
+
+                    {/* Diagnóstico de diversificación — generado por el backend,
+                        nunca reimplementado aquí. */}
+                    {data.diagnosis && (
+                      <GlowCard tint={PLUS_ACCENT} strong className="mb-4">
+                        <div className="flex items-center gap-2 mb-3">
+                          <IconSquare color={PLUS_ACCENT} size={28}><Activity className="w-3.5 h-3.5" style={{ color: PLUS_ACCENT }} /></IconSquare>
+                          <p className="font-extrabold text-sm" style={{ color: "var(--text)" }}>Diagnóstico de diversificación</p>
+                        </div>
+                        <div className="ml-10 space-y-2.5">
+                          <p className="text-[13.5px] font-bold leading-snug" style={{ color: "var(--text)" }}>{data.diagnosis.finding}</p>
+                          <p className="text-[12px] leading-relaxed" style={{ color: "var(--sub)" }}><span className="font-bold" style={{ color: "var(--muted)" }}>Evidencia: </span>{data.diagnosis.evidence}</p>
+                          <p className="text-[12px] leading-relaxed" style={{ color: "var(--sub)" }}>{data.diagnosis.interpretation}</p>
+                          <p className="text-[12px] leading-relaxed font-semibold" style={{ color: PLUS_ACCENT }}>{data.diagnosis.implication}</p>
+                        </div>
+                      </GlowCard>
+                    )}
+                  </>
+                )}
+
+                {/* Riesgo general — independiente de si la correlación pudo
+                    calcularse; funciona desde 1 solo activo verificable. */}
                 <GlowCard tint={PLUS_ACCENT} className="mb-4">
                   <div className="flex items-center gap-2 mb-3">
                     <IconSquare color={PLUS_ACCENT} size={28}><ShieldAlert className="w-3.5 h-3.5" style={{ color: PLUS_ACCENT }} /></IconSquare>
                     <p className="font-extrabold text-sm" style={{ color: "var(--text)" }}>Riesgo general del portafolio</p>
                   </div>
                   {data.risk.status === "ok" ? (
-                    <div className="grid grid-cols-3 gap-2.5 ml-10">
-                      <RaisedTile tint={PLUS_ACCENT}>
-                        <div className="flex items-center gap-1 mb-1">
-                          <p className="text-[10px] font-semibold uppercase" style={{ color: "var(--muted)" }}>Riesgo anualizado</p>
-                          <InfoTooltip text="Qué tanto ha subido y bajado el valor combinado de tu portafolio — más alto significa un camino más agitado." />
-                        </div>
-                        <p className="text-lg font-black" style={{ color: "var(--text)" }}>{data.risk.annualized_volatility_pct?.toFixed(1) ?? "—"}%</p>
-                      </RaisedTile>
-                      <RaisedTile tint={PLUS_ACCENT}>
-                        <div className="flex items-center gap-1 mb-1">
-                          <p className="text-[10px] font-semibold uppercase" style={{ color: "var(--muted)" }}>Máxima caída histórica</p>
-                          <InfoTooltip text="La mayor caída que habría sufrido tu portafolio combinado desde un máximo, en el periodo analizado." />
-                        </div>
-                        <p className="text-lg font-black" style={{ color: "#f43f5e" }}>{data.risk.max_drawdown_pct?.toFixed(1) ?? "—"}%</p>
-                      </RaisedTile>
-                      <RaisedTile tint={PLUS_ACCENT}>
-                        <div className="flex items-center gap-1 mb-1">
-                          <p className="text-[10px] font-semibold uppercase" style={{ color: "var(--muted)" }}>Beta ponderado</p>
-                          <InfoTooltip text="Qué tan sensible es tu portafolio a los movimientos del mercado en general — 1.0 significa que se mueve, en promedio, igual que el mercado." />
-                        </div>
-                        <p className="text-lg font-black" style={{ color: "var(--text)" }}>{data.risk.weighted_beta?.toFixed(2) ?? "—"}</p>
-                        {data.risk.weighted_beta_coverage_pct != null && data.risk.weighted_beta_coverage_pct < 100 && (
-                          <p className="text-[9.5px] mt-1" style={{ color: "var(--dim)" }}>Cubre {data.risk.weighted_beta_coverage_pct.toFixed(0)}% del portafolio</p>
-                        )}
-                      </RaisedTile>
-                    </div>
+                    <>
+                      <div className="grid grid-cols-3 gap-2.5 ml-10">
+                        <RaisedTile tint={PLUS_ACCENT}>
+                          <div className="flex items-center gap-1 mb-1">
+                            <p className="text-[10px] font-semibold uppercase" style={{ color: "var(--muted)" }}>Riesgo anualizado</p>
+                            <InfoTooltip text="Qué tanto ha subido y bajado el valor combinado de tu portafolio — más alto significa un camino más agitado. Necesita suficientes días de historial; si no, se muestra '—'." />
+                          </div>
+                          <p className="text-lg font-black" style={{ color: "var(--text)" }}>{data.risk.annualized_volatility_pct?.toFixed(1) ?? "—"}%</p>
+                        </RaisedTile>
+                        <RaisedTile tint={PLUS_ACCENT}>
+                          <div className="flex items-center gap-1 mb-1">
+                            <p className="text-[10px] font-semibold uppercase" style={{ color: "var(--muted)" }}>Máxima caída histórica</p>
+                            <InfoTooltip text="La mayor caída que habría sufrido tu portafolio combinado desde un máximo, en el periodo analizado." />
+                          </div>
+                          <p className="text-lg font-black" style={{ color: "#f43f5e" }}>{data.risk.max_drawdown_pct?.toFixed(1) ?? "—"}%</p>
+                        </RaisedTile>
+                        <RaisedTile tint={PLUS_ACCENT}>
+                          <div className="flex items-center gap-1 mb-1">
+                            <p className="text-[10px] font-semibold uppercase" style={{ color: "var(--muted)" }}>Beta ponderado</p>
+                            <InfoTooltip text="Qué tan sensible es tu portafolio a los movimientos del mercado en general — 1.0 significa que se mueve, en promedio, igual que el mercado." />
+                          </div>
+                          <p className="text-lg font-black" style={{ color: "var(--text)" }}>{data.risk.weighted_beta?.toFixed(2) ?? "—"}</p>
+                          {data.risk.weighted_beta_coverage_pct != null && data.risk.weighted_beta_coverage_pct < 100 && (
+                            <p className="text-[9.5px] mt-1" style={{ color: "var(--dim)" }}>Cubre {data.risk.weighted_beta_coverage_pct.toFixed(0)}% del portafolio</p>
+                          )}
+                        </RaisedTile>
+                      </div>
+                      {data.risk.excluded_tickers && data.risk.excluded_tickers.length > 0 && (
+                        <p className="text-[11px] leading-relaxed mt-3 ml-10" style={{ color: "var(--dim)" }}>
+                          {data.risk.excluded_tickers.join(", ")} {data.risk.excluded_tickers.length === 1 ? "no entra" : "no entran"} en este cálculo por un hueco en su historial de precios — el resto de tu portafolio sí se analizó.
+                        </p>
+                      )}
+                    </>
                   ) : (
-                    <p className="text-[12px] ml-10" style={{ color: "var(--muted)" }}>No hay suficiente historial para calcular el riesgo del portafolio todavía.</p>
+                    <p className="text-[12px] ml-10" style={{ color: "var(--muted)" }}>No hay suficiente historial todavía para calcular el riesgo del portafolio.</p>
                   )}
                 </GlowCard>
               </>
