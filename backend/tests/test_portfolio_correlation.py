@@ -213,7 +213,11 @@ class TestComputePortfolioCorrelation:
         assert result["risk"]["status"] == "ok"
         assert "AAPL" in result["full_correlation"] and "NEWCO" in result["full_correlation"]
 
-    def test_position_bought_days_ago_is_insufficient_not_a_fabricated_number(self):
+    def test_two_asset_portfolio_bought_days_ago_is_insufficient_not_fabricated(self):
+        # Only 2 assets total — there's no third, older holding to fall
+        # back on, so this really is "the whole portfolio is too new," not
+        # a single blocking position. Correctly distinct from the
+        # exclude-just-one-ticker case below.
         fetch_map = {
             "AAPL": _daily_series("2023-01-01", "2026-12-20", base=100.0, slope=0.01),
             "NEWCO": _daily_series("2026-12-10", "2026-12-20", base=50.0, slope=0.03),
@@ -221,8 +225,28 @@ class TestComputePortfolioCorrelation:
         }
         result = self._run({"AAPL": 0.5, "NEWCO": 0.5}, fetch_map)
         assert result["status"] == "insufficient_data"
-        assert result["detail"]["reason"] == "overlap_too_short"
+        assert result["detail"]["reason"] == "no_overlapping_history"
         assert result["detail"]["newest_ticker"] == "NEWCO"
+
+    def test_one_position_bought_days_ago_is_excluded_not_blocking_the_rest(self):
+        # REGRESSION — second production bug (Diego, 2026-12-31): even
+        # after fix #1 (real overlap instead of a fixed window), a single
+        # position bought DAYS ago still made the real overlap too short
+        # for the WHOLE portfolio, even though AAPL/MSFT alone share years
+        # of history. The engine must exclude only NEWCO and still show a
+        # real analysis for AAPL/MSFT — never an all-or-nothing failure.
+        fetch_map = {
+            "AAPL": _daily_series("2023-01-01", "2026-12-20", base=100.0, slope=0.01),
+            "MSFT": _daily_series("2023-01-01", "2026-12-20", base=200.0, slope=0.02),
+            "NEWCO": _daily_series("2026-12-10", "2026-12-20", base=50.0, slope=0.03),
+            "^GSPC": _daily_series("2021-12-20", "2026-12-20", base=4000.0, slope=0.5),
+        }
+        result = self._run({"AAPL": 0.4, "MSFT": 0.4, "NEWCO": 0.2}, fetch_map)
+        assert result["status"] == "ok"
+        assert result["excluded_tickers"] == ["NEWCO"]
+        assert "AAPL" in result["full_correlation"] and "MSFT" in result["full_correlation"]
+        assert "NEWCO" not in result["full_correlation"]
+        assert result["risk"]["status"] == "ok"
 
     def test_non_overlapping_histories_is_insufficient_not_a_crash(self):
         fetch_map = {

@@ -48,6 +48,7 @@ logger = logging.getLogger(__name__)
 _REFERENCE_INDEX = "^GSPC"  # S&P 500 — mismo benchmark por defecto que Strategy Lab
 _MIN_DOWNSIDE_MONTHS = 6
 _YEARS_HISTORY = 5  # ventana real disponible más larga que el repo ya pide en otros flujos de este motor
+_MIN_TRADING_DAYS = 60  # traslape mínimo para que una correlación signifique algo
 
 
 def _monthly_returns(dates: list[str], values: list[float]) -> list[tuple[str, float]]:
@@ -258,23 +259,54 @@ async def compute_portfolio_correlation(weights: dict[str, float]) -> dict:
 
     # Ventana de traslape REAL, no la ventana de 5 años solicitada: una
     # posición comprada/listada más recientemente (IPO reciente, activo
-    # agregado hace poco) simplemente tiene menos historial, nunca debería
-    # tumbar el cálculo para TODO el portafolio con "insufficient_data" —
-    # el portafolio real del usuario SIEMPRE debe poder leerse (Diego,
-    # 2026-12-31, bug en producción: el requested_start fijo de 5 años
-    # exigía que CADA ticker tuviera un precio real exactamente en ese
-    # ancla, y align_series nunca rellena los anclas — una sola posición
-    # más nueva que la ventana bastaba para marcar todo el portafolio como
-    # sin datos suficientes, aunque el resto sí tuviera años de traslape).
-    # Se recorta cada serie al traslape máximo realmente disponible entre
-    # TODOS los tickers del portafolio antes de alinear, en vez de exigir
-    # que todos alcancen el mismo inicio fijo.
+    # agregado hace poco) simplemente tiene menos historial. El portafolio
+    # real del usuario SIEMPRE debe poder leerse (Diego, 2026-12-31, dos
+    # bugs en producción seguidos):
+    #   1) el requested_start fijo de 5 años exigía que CADA ticker tuviera
+    #      un precio real exactamente en ese ancla (align_series nunca
+    #      rellena los anclas) — una sola posición más nueva que la ventana
+    #      bastaba para marcar TODO el portafolio como sin datos
+    #      suficientes. Primer fix: usar el traslape real en vez de un
+    #      inicio fijo.
+    #   2) ESE fix seguía fallando todo-o-nada: si DESPUÉS de usar el
+    #      traslape real este seguía siendo corto (p. ej. una posición
+    #      comprada hace unos días), el portafolio COMPLETO volvía a caer
+    #      en "insufficient_data" aunque el resto de las posiciones sí
+    #      tuvieran años de historia entre sí.
+    # Fix real: nunca todo-o-nada. Se excluye SOLO el/los ticker(s) más
+    # recientes, uno a la vez, hasta que el resto alcance un traslape
+    # suficiente — el usuario siempre ve el análisis de lo que SÍ se puede
+    # calcular, con una nota explícita de qué se excluyó y por qué, en vez
+    # de una pantalla en blanco por una sola posición nueva.
     first_dates = {t: fetched[t]["series"][0]["date"] for t in tickers}
     last_dates = {t: fetched[t]["series"][-1]["date"] for t in tickers}
-    effective_start = max(first_dates.values())
-    effective_end = min(last_dates.values())
 
-    if effective_start >= effective_end:
+    eligible = sorted(tickers, key=lambda t: first_dates[t])  # oldest history first
+    aligned = None
+    while len(eligible) >= 2:
+        effective_start = max(first_dates[t] for t in eligible)
+        effective_end = min(last_dates[t] for t in eligible)
+        if effective_start < effective_end:
+            series_map = {
+                t: [row for row in fetched[t]["series"] if effective_start <= row["date"] <= effective_end]
+                for t in eligible
+            }
+            candidate = align_series(series_map)
+            if candidate["ok"] and len(candidate["dates"]) >= _MIN_TRADING_DAYS:
+                aligned = candidate
+                break
+        # Drop the ticker with the single most recent first-available date
+        # (the one most likely to be the blocker) and try again with what
+        # remains — never the oldest/most-established holdings first.
+        newest = max(eligible, key=lambda t: first_dates[t])
+        eligible.remove(newest)
+
+    excluded = [t for t in tickers if t not in eligible]
+
+    if aligned is None:
+        # Not even the two longest-history tickers in the portfolio share
+        # 60 trading days together — a genuinely too-new/too-small
+        # portfolio, not a single blocking position.
         newest_ticker = max(first_dates, key=lambda t: first_dates[t])
         return {
             "status": "insufficient_data",
@@ -287,42 +319,8 @@ async def compute_portfolio_correlation(weights: dict[str, float]) -> dict:
             "detail": {"reason": "no_overlapping_history", "newest_ticker": newest_ticker},
         }
 
-    series_map = {
-        t: [row for row in fetched[t]["series"] if effective_start <= row["date"] <= effective_end]
-        for t in tickers
-    }
-    aligned = align_series(series_map)
-    if not aligned["ok"]:
-        return {
-            "status": "insufficient_data",
-            "tickers": tickers,
-            "weights": weights,
-            "full_correlation": {},
-            "downside_correlation": {"pairs": [], "average": None, "insufficient_data": True},
-            "diagnosis": None,
-            "risk": {"annualized_volatility_pct": None, "max_drawdown_pct": None, "weighted_beta": None, "status": "insufficient_data"},
-            "detail": {"reason": aligned["reason"]},
-        }
-
-    # Traslape real pero demasiado corto para que un retorno mensual o una
-    # correlación signifiquen algo (p. ej. una posición comprada hace 3
-    # semanas) — degradar con honestidad en vez de mostrar un número
-    # calculado sobre 1-2 observaciones.
-    if len(aligned["dates"]) < 60:
-        newest_ticker = max(first_dates, key=lambda t: first_dates[t])
-        return {
-            "status": "insufficient_data",
-            "tickers": tickers,
-            "weights": weights,
-            "full_correlation": {},
-            "downside_correlation": {"pairs": [], "average": None, "insufficient_data": True},
-            "diagnosis": None,
-            "risk": {"annualized_volatility_pct": None, "max_drawdown_pct": None, "weighted_beta": None, "status": "insufficient_data"},
-            "detail": {"reason": "overlap_too_short", "newest_ticker": newest_ticker, "trading_days": len(aligned["dates"])},
-        }
-
     dates = aligned["dates"]
-    monthly_returns = {t: dict(_monthly_returns(dates, aligned["aligned"][t])) for t in tickers}
+    monthly_returns = {t: dict(_monthly_returns(dates, aligned["aligned"][t])) for t in eligible}
 
     # El índice de referencia se alinea por separado con su propio
     # calendario — solo necesitamos SU serie de retornos mensuales, no
@@ -342,18 +340,19 @@ async def compute_portfolio_correlation(weights: dict[str, float]) -> dict:
     top_weight_pct = round(max(weights.values()) * 100, 2) if weights else None
     diagnosis = build_diversification_diagnosis(full_avg, downside_correlation["average"], top_weight_pct)
 
-    # Riesgo general: curva combinada del portafolio real (pesos fijos en
-    # t0, buy-and-hold — mismo principio que build_normalized_index en
-    # historical.py, pero aquí no se reimporta esa función porque ya
-    # tenemos `aligned` con el calendario correcto y queremos reutilizar
-    # exactamente los mismos pesos recibidos, no reconstruirlos).
-    t0_prices = {t: aligned["aligned"][t][0] for t in tickers}
+    # Riesgo general: curva combinada SOLO de los tickers elegibles, con
+    # sus pesos reales renormalizados sobre ese subconjunto (si se excluyó
+    # algo, los pesos originales ya no suman 1 sobre `eligible` — nunca se
+    # reutilizan sin renormalizar, eso fabricaría un índice que no
+    # representa ni el 100% original ni el subconjunto real).
+    eligible_weight_sum = sum(weights[t] for t in eligible)
+    t0_prices = {t: aligned["aligned"][t][0] for t in eligible}
     combined_index = [
-        100.0 * sum(weights[t] * (aligned["aligned"][t][i] / t0_prices[t]) for t in tickers)
+        100.0 * sum((weights[t] / eligible_weight_sum) * (aligned["aligned"][t][i] / t0_prices[t]) for t in eligible)
         for i in range(len(dates))
-    ]
-    volatility = compute_annualized_volatility(combined_index)
-    max_drawdown = compute_max_drawdown(combined_index, dates)
+    ] if eligible_weight_sum > 0 else []
+    volatility = compute_annualized_volatility(combined_index) if combined_index else {"value": None}
+    max_drawdown = compute_max_drawdown(combined_index, dates) if combined_index else {"value": None}
 
     from app.services.financial_data_service import get_beta
 
@@ -361,11 +360,11 @@ async def compute_portfolio_correlation(weights: dict[str, float]) -> dict:
         return t, await asyncio.to_thread(get_beta, t)
 
     betas = dict(await asyncio.gather(*(_beta(t) for t in tickers)))
-    weighted_beta = compute_weighted_beta(weights, betas)
+    weighted_beta = compute_weighted_beta(weights, betas)  # full portfolio — beta needs no price alignment
 
     risk_status = "ok" if volatility.get("value") is not None and max_drawdown.get("value") is not None else "insufficient_data"
 
-    return {
+    result = {
         "status": "ok",
         "tickers": tickers,
         "weights": weights,
@@ -384,3 +383,7 @@ async def compute_portfolio_correlation(weights: dict[str, float]) -> dict:
         "end_date": dates[-1],
         "observations": len(dates),
     }
+    if excluded:
+        result["excluded_tickers"] = excluded
+        result["detail"] = {"reason": "excluded_insufficient_history", "excluded_tickers": excluded}
+    return result
