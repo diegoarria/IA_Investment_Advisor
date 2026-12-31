@@ -23,7 +23,7 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
-import { Plus, Trash2, Loader2, AlertTriangle, Search, LineChart, Info, ArrowLeft, TrendingUp, TrendingDown, ShieldAlert, Sparkles } from "lucide-react";
+import { Plus, Trash2, Loader2, AlertTriangle, Search, LineChart, Info, ArrowLeft, TrendingUp, TrendingDown, ShieldAlert, Sparkles, BarChart3, GitCompare, Repeat } from "lucide-react";
 import AppSidebar from "@/components/AppSidebar";
 import MarketTickerBar from "@/components/MarketTickerBar";
 import { GlowCard, Eyebrow, IconSquare, RaisedTile } from "@/components/subvaluadas/radarUi";
@@ -33,6 +33,24 @@ import {
   addPosition, createEmptyPortfolio, isReadyToAnalyze, removePosition, setWeight,
   weightSum, MAX_LAB_POSITIONS, type LabPortfolio,
 } from "@/lib/portfolioLab";
+import { usePlusTheme, PLUS_CATEGORICAL } from "@/lib/plusTheme";
+import DemoBadge from "@/components/plus/DemoBadge";
+import ReturnHistogram from "@/components/plus/ReturnHistogram";
+
+// Retornos mensuales derivados de la serie YA real que devuelve el backend
+// (result.twrr.index / benchmarks[...].index) — no son datos inventados,
+// son el mismo índice normalizado real, solo re-expresado como variación
+// mes a mes para alimentar el histograma. Serie con menos de 2 puntos no
+// produce retornos (se maneja en ReturnHistogram).
+function monthlyReturnsFromIndex(index: { value: number }[] | undefined): number[] {
+  if (!index || index.length < 2) return [];
+  const out: number[] = [];
+  for (let i = 1; i < index.length; i++) {
+    const prev = index[i - 1].value;
+    if (prev) out.push(((index[i].value - prev) / prev) * 100);
+  }
+  return out;
+}
 
 const ACCENT = "#00e887";
 const SPY_COLOR = "#6EA8FE";
@@ -390,6 +408,7 @@ function buildNarrative(result: SimResponse, t: (k: string, o?: any) => string):
 export default function PortfolioSimulatorPage() {
   const router = useRouter();
   const { t } = useTranslation();
+  const plusThemeStyle = usePlusTheme();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [portfolio, setPortfolio] = useState<LabPortfolio>(() => createEmptyPortfolio("Estrategia"));
   const [initialCapital, setInitialCapital] = useState(10000);
@@ -445,8 +464,24 @@ export default function PortfolioSimulatorPage() {
 
   const narrative = useMemo(() => (result?.status === "ok" ? buildNarrative(result, t) : []), [result, t]);
 
+  // Histogramas de distribución mensual — derivados de las MISMAS series
+  // reales ya traídas para la comparación de arriba (no una llamada nueva,
+  // no datos inventados). "Tu estrategia" siempre entra si hay índice; los
+  // benchmarks solo si el backend los marcó "ok".
+  const histogramSeries = useMemo(() => {
+    if (!result?.twrr?.index) return [];
+    const out: { label: string; color: string; returns: number[] }[] = [
+      { label: t("plus.simulator.chart.yourStrategy"), color: ACCENT, returns: monthlyReturnsFromIndex(result.twrr.index) },
+    ];
+    const sp500 = result.benchmarks?.sp500;
+    if (sp500?.status === "ok" && sp500.index) out.push({ label: "S&P 500", color: PLUS_CATEGORICAL[0], returns: monthlyReturnsFromIndex(sp500.index) });
+    const blend = result.benchmarks?.classic_60_40;
+    if (blend?.status === "ok" && blend.index) out.push({ label: "60/40", color: PLUS_CATEGORICAL[1], returns: monthlyReturnsFromIndex(blend.index) });
+    return out;
+  }, [result, t]);
+
   return (
-    <div className="flex h-screen overflow-hidden" style={{ background: "var(--bg)" }}>
+    <div className="flex h-screen overflow-hidden" style={plusThemeStyle}>
       <AppSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} onOpen={() => setSidebarOpen(true)} />
       <div className="flex-1 flex flex-col overflow-hidden">
         <MarketTickerBar />
@@ -657,6 +692,56 @@ export default function PortfolioSimulatorPage() {
                     </RaisedTile>
                   </div>
                   <p className="text-[10.5px] leading-relaxed mt-3" style={{ color: "var(--dim)" }}>{t("plus.simulator.moneyWeightedNote")}</p>
+                </GlowCard>
+
+                {/* Distribución de retornos mensuales — derivada de las series
+                    reales ya traídas arriba, no datos de demostración. */}
+                {histogramSeries.length > 0 && (
+                  <GlowCard tint={ACCENT} className="mb-4">
+                    <div className="flex items-center gap-2 mb-1">
+                      <IconSquare color={ACCENT} size={28}><BarChart3 className="w-3.5 h-3.5" style={{ color: ACCENT }} /></IconSquare>
+                      <p className="font-extrabold text-sm" style={{ color: "var(--text)" }}>Distribución de retornos mensuales</p>
+                    </div>
+                    <p className="text-[11.5px] leading-relaxed mb-3 ml-10" style={{ color: "var(--dim)" }}>
+                      Qué tan dispersos fueron los retornos mes a mes en este mismo periodo — calculado sobre la misma serie de arriba.
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 ml-10">
+                      {histogramSeries.map((s) => (
+                        <ReturnHistogram key={s.label} label={s.label} color={s.color} monthlyReturnsPct={s.returns} />
+                      ))}
+                    </div>
+                  </GlowCard>
+                )}
+
+                {/* Vistas previas de Fase 4 — representan el alcance completo de
+                    Strategy Lab (reinversión de dividendos, comparar estrategias)
+                    pero todavía no están conectadas a ningún cálculo nuevo;
+                    marcadas explícitamente como demostración para no sugerir
+                    que ya funcionan. */}
+                <GlowCard tint={ACCENT} className="mb-4">
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-2">
+                      <IconSquare color={ACCENT} size={28}><Repeat className="w-3.5 h-3.5" style={{ color: ACCENT }} /></IconSquare>
+                      <p className="font-extrabold text-sm" style={{ color: "var(--text)" }}>Reinversión de dividendos</p>
+                    </div>
+                    <DemoBadge text="Vista previa" />
+                  </div>
+                  <p className="text-[11.5px] leading-relaxed ml-10" style={{ color: "var(--dim)" }}>
+                    Próximamente podrás elegir si los dividendos de cada activo se reinvierten automáticamente dentro de la simulación o se contabilizan aparte.
+                  </p>
+                </GlowCard>
+
+                <GlowCard tint={ACCENT} className="mb-4">
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-2">
+                      <IconSquare color={ACCENT} size={28}><GitCompare className="w-3.5 h-3.5" style={{ color: ACCENT }} /></IconSquare>
+                      <p className="font-extrabold text-sm" style={{ color: "var(--text)" }}>Comparar estrategias</p>
+                    </div>
+                    <DemoBadge text="Vista previa" />
+                  </div>
+                  <p className="text-[11.5px] leading-relaxed ml-10" style={{ color: "var(--dim)" }}>
+                    Próximamente podrás guardar esta configuración y comparar dos o más estrategias lado a lado, con los mismos indicadores que ves arriba.
+                  </p>
                 </GlowCard>
               </>
             )}

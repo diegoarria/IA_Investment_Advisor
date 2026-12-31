@@ -1,0 +1,94 @@
+# Nuvos Plus — Strategy Lab & Portfolio X-Ray: metodología de indicadores
+
+Este documento fija la definición estadística de cada indicador ANTES de implementar
+el cálculo real (Fase 4 del plan es solo prototipo con datos de demostración; el
+cálculo definitivo se conecta después, contra este documento). Ningún cálculo aquí
+descrito está implementado todavía contra datos reales — ver
+`docs/NUVOS_RADAR_FFO_AFFO_REIT_ENGINE_PLAN.md` y el resto de motores existentes para
+el patrón de "nunca falla / degrada con honestidad" que este motor también debe seguir
+cuando se implemente.
+
+Todos los cálculos (cuando se implementen) deben vivir en el backend, compartidos
+entre Web y Mobile — ningún cliente debe recalcular estas métricas por su cuenta
+(regla explícita de Diego, igual que el resto de métricas financieras de Nuvos).
+
+## Insumos comunes
+
+- **Serie de precios**: precios ajustados por dividendos, frecuencia mensual
+  (resample desde datos diarios si la fuente los da diarios), reutilizando
+  `fetch_adjusted_price_series`/`align_series`
+  (`backend/app/services/portfolio_exposure/historical.py`) — ya es agnóstico al
+  tipo de activo.
+- **Retorno mensual simple** de un activo en el mes _t_: `r_t = P_t / P_{t-1} - 1`.
+- **Tasa libre de riesgo (Rf)**: configurable por el usuario (valor por defecto =
+  el último dato publicado de la T-bill/Cetes a 3 meses según el mercado del
+  usuario — a confirmar con Diego cuál serie usar en producción; en el prototipo es
+  un input editable con un valor demo de referencia, nunca un valor inventado
+  presentado como real).
+
+## Métricas de Strategy Lab
+
+- **Retorno anualizado**: CAGR sobre el periodo seleccionado — reutiliza `_cagr`.
+- **Riesgo (desviación estándar anualizada)**: reutiliza
+  `compute_annualized_volatility` (stdev muestral de retornos mensuales × √12).
+- **Retorno ajustado a riesgo (estilo Sharpe)**:
+  `(Retorno anualizado − Rf) / Riesgo anualizado`. Nunca se le llama "Sharpe Ratio"
+  en la interfaz (todo el copy va en español simple), pero la fórmula es el Sharpe
+  ratio estándar.
+- **Beta**: beta ya provisto por FMP por activo individual (reutilizado del pipeline
+  DCF/WACC existente) frente al benchmark elegido. Para una estrategia combinada:
+  beta ponderado por peso de cada activo (suma de `peso_i × beta_i`).
+- **Retorno mínimo / máximo mensual**: mín. y máx. de la serie de retornos
+  mensuales en el periodo seleccionado.
+- **Comparación vs. benchmark ("X veces más fuerte")**:
+  `retorno_ajustado_a_riesgo(estrategia) / retorno_ajustado_a_riesgo(benchmark)`.
+  Se muestra solo si el denominador es positivo y no cercano a cero (si no, se
+  omite el dato en vez de mostrar un múltiplo absurdo — mismo principio de
+  "degradar con honestidad" que el resto del motor financiero).
+- **Distribución de retornos mensuales (histograma)**: binning estándar de los
+  retornos mensuales del periodo seleccionado, por activo y para el benchmark.
+
+## Métricas de Portfolio X-Ray
+
+- **Matriz de correlación completa**: correlación de Pearson estándar entre los
+  retornos mensuales de cada par de activos del portafolio, sobre todo el periodo
+  disponible (sin filtrar por signo).
+
+- **Correlación en caídas ("downside correlation") — definición estadística
+  explícita, fijada antes de implementar**:
+  Para cada par de activos (A, B):
+  1. Se define el **retorno del mercado de referencia** en el mes _t_ como el
+     retorno del benchmark elegido (o, si no hay benchmark explícito, el retorno
+     del portafolio combinado ponderado por pesos reales del usuario).
+  2. Se seleccionan únicamente los meses _t_ en los que ese retorno de referencia
+     fue **negativo** (`r_benchmark,t < 0`).
+  3. Sobre ese subconjunto de meses, se calcula la correlación de Pearson estándar
+     entre los retornos mensuales de A y B.
+  - Esta es la definición estándar de "downside correlation" condicionada al
+    mercado (no "ambos activos negativos a la vez", que es una variante distinta y
+    más frágil con pocos datos — descartada por reducir demasiado el tamaño de
+    muestra en portafolios con pocos años de historia).
+  - **Tamaño mínimo de muestra**: si hay menos de 6 meses con retorno de mercado
+    negativo en el periodo disponible, el indicador se marca como
+    "datos insuficientes para este par" en vez de mostrar un número poco confiable.
+  - **Promedio general**: promedio simple de todas las correlaciones en caídas
+    par a par, mismo criterio de "insuficiente" si no hay suficientes pares válidos.
+
+- **Diagnóstico de diversificación**: texto generado combinando correlación
+  completa promedio vs. correlación en caídas promedio (ej. "en promedio tus
+  activos no están muy correlacionados, pero tienden a moverse juntos en los
+  meses de caída del mercado"). Cuando se implemente, este texto debe seguir la
+  regla editorial existente: materialidad real, no plantilla fija por umbral
+  arbitrario sin evidencia.
+
+- **Riesgo general del portafolio**: volatilidad anualizada del portafolio
+  combinado (reutiliza `compute_annualized_volatility` sobre la serie combinada),
+  máximo drawdown histórico (reutiliza `compute_max_drawdown`), beta ponderado
+  (suma de `peso_i × beta_i`).
+
+## Fuera de alcance en esta fase
+
+Clasificación de bonos/commodities/índices como clases de activo propias (hoy solo
+alcanzables como proxies ETF), y la tasa libre de riesgo "oficial" de producción,
+quedan pendientes de una decisión de producto aparte antes de la implementación
+financiera definitiva — no bloquean el prototipo visual.

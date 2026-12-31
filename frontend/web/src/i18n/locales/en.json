@@ -5672,8 +5672,8 @@
       "compareCta": "Compare",
       "labCta": "Portfolio Lab",
       "ownershipCta": "Real cost",
-      "simulatorCta": "Strategy Simulator",
-      "xrayCta": "X-Ray your portfolio"
+      "simulatorCta": "Strategy Lab",
+      "xrayCta": "Portfolio X-Ray"
     },
     "lab": {
       "eyebrow": "EXPERIMENT RISK-FREE",
