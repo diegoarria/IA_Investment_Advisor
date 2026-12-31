@@ -1,16 +1,16 @@
 """
 Nuvos Plus — Portfolio X-Ray: motor REAL de correlación y correlación en
-caídas (2026-12-31). Reemplaza el prototipo 100% de demostración que
-existía en el frontend (web/mobile) hasta ahora — esta es la única
-implementación de este cálculo en todo el repo; los frontends consumen
-el resultado, nunca lo recalculan (Diego: "no duplicar lógica financiera",
-"no dejar diferencias de cálculo entre Web y Mobile").
+caídas. Esta es la única implementación de este cálculo en todo el repo;
+los frontends consumen el resultado, nunca lo recalculan (Diego: "no
+duplicar lógica financiera", "no dejar diferencias de cálculo entre Web y
+Mobile").
 
 Metodología fijada en docs/NUVOS_PLUS_STRATEGY_LAB_XRAY_METHODOLOGY.md —
 este módulo implementa exactamente esa definición, no una alternativa:
 
 - Correlación completa: Pearson estándar entre los retornos MENSUALES de
-  cada par de activos del portafolio, sobre todo el periodo disponible.
+  cada par de activos del portafolio, sobre la intersección de meses que
+  AMBOS activos del par tienen disponibles.
 - Correlación en caídas ("downside correlation"): Pearson entre los
   retornos mensuales de un par, restringido a los meses en que el
   retorno del ÍNDICE DE REFERENCIA (S&P 500, mismo benchmark que ya usa
@@ -20,10 +20,39 @@ este módulo implementa exactamente esa definición, no una alternativa:
   confiable. El promedio general exige al menos un par válido, si no
   también queda `insufficient_data`.
 
-Esta es la definición "condicionada al mercado", no "ambos activos
-negativos a la vez" — esa segunda variante fue descartada explícitamente
-en el documento de metodología por ser demasiado sensible al tamaño de
-muestra en portafolios con pocos años de historial.
+REDISEÑO ARQUITECTÓNICO (2026-12-31, segundo incidente en producción):
+los dos primeros intentos de corrección seguían exigiendo que TODOS los
+tickers del portafolio compartieran un único calendario diario alineado
+antes de calcular NADA — incluida la correlación, que matemáticamente no
+lo necesita. Un portafolio de solo 2 posiciones donde una es reciente
+volvía a caer en "insufficient_data" total, aunque la otra posición
+tuviera años de historial. Diego, 2026-12-31 (segundo incidente): "SIEMPRE
+SIEMPRE SIEMPRE TIENE QUE ABRIR BIEN" — el portafolio real del usuario
+nunca puede depender de la antigüedad de sus posiciones para mostrarse.
+
+Separación de responsabilidades, ahora real:
+
+1. Las posiciones/pesos del portafolio (qué tiene el usuario y cuánto
+   pesa cada cosa) NO viven en este módulo — las sirve
+   GET /api/portfolio-exposure/{portfolio_id} (service.get_portfolio_exposure),
+   que ya es independiente de cualquier historial de precios (solo
+   necesita una cotización ACTUAL). Los frontends cargan esa capa
+   SIEMPRE, sin esperar a este módulo.
+2. Correlación completa y correlación en caídas: cada PAR de activos usa
+   su propia intersección de meses — nunca un calendario diario
+   compartido entre todos los tickers. Un activo con 5 horas o 1 día de
+   historial simplemente no aporta ningún mes todavía; sus pares quedan
+   `insufficient_data` SIN bloquear los demás pares de la matriz.
+3. Riesgo general (volatilidad/drawdown de una curva combinada) SÍ
+   necesita una alineación diaria compartida — pero solo entre los
+   activos que puedan alinearse realmente, excluyendo uno a la vez (el de
+   historial más reciente primero) hasta encontrar un subconjunto
+   alineable, incluso si ese subconjunto es un solo activo. Sin un piso
+   arbitrario de días: el piso estadístico real (ej. 30 observaciones
+   para que la volatilidad anualizada tenga sentido) ya vive en
+   compute_annualized_volatility — este módulo no inventa un segundo.
+4. Beta ponderado no necesita alineación de precios en absoluto — se
+   mantiene igual, sobre el portafolio completo.
 
 Reutiliza SIN modificar: fetch_adjusted_price_series/align_series/
 compute_annualized_volatility/compute_max_drawdown (historical.py) para
@@ -31,6 +60,7 @@ precios, alineación y riesgo general; get_beta (financial_data_service.py)
 para el beta ponderado — ninguna fórmula se reimplementa aquí."""
 from __future__ import annotations
 
+import asyncio
 import logging
 import math
 import statistics
@@ -48,17 +78,17 @@ logger = logging.getLogger(__name__)
 _REFERENCE_INDEX = "^GSPC"  # S&P 500 — mismo benchmark por defecto que Strategy Lab
 _MIN_DOWNSIDE_MONTHS = 6
 _YEARS_HISTORY = 5  # ventana real disponible más larga que el repo ya pide en otros flujos de este motor
-_MIN_TRADING_DAYS = 60  # traslape mínimo para que una correlación signifique algo
 
 
 def _monthly_returns(dates: list[str], values: list[float]) -> list[tuple[str, float]]:
-    """Retorno simple mes a mes a partir de una serie diaria ya alineada:
-    toma el ÚLTIMO valor real de cada mes calendario (el cierre de fin de
-    mes, no un promedio ni un valor sintético) y calcula el retorno contra
-    el cierre de fin de mes anterior. Devuelve [(year_month, retorno), ...]
-    ascendente. Un mes con un solo día de datos dentro de la ventana no
-    puede producir el "cierre de fin de mes" real — se omite, nunca se
-    aproxima con el único dato disponible."""
+    """Retorno simple mes a mes a partir de una serie diaria de UN activo
+    (no requiere alineación con ningún otro): toma el ÚLTIMO valor real de
+    cada mes calendario (el cierre de fin de mes, no un promedio ni un
+    valor sintético) y calcula el retorno contra el cierre de fin de mes
+    anterior. Devuelve [(year_month, retorno), ...] ascendente. Un mes con
+    un solo día de datos dentro de la ventana no puede producir el "cierre
+    de fin de mes" real — se omite, nunca se aproxima con el único dato
+    disponible."""
     by_month: dict[str, tuple[str, float]] = {}
     for d, v in zip(dates, values):
         ym = d[:7]
@@ -94,9 +124,12 @@ def compute_full_correlation(monthly_returns: dict[str, dict[str, float]]) -> di
     """Matriz Pearson par a par sobre los meses que AMBOS activos del par
     tienen en común (intersección por `year_month`, nunca forward-fill
     entre activos distintos — eso sería inventar un retorno). `monthly_returns`:
-    {ticker: {year_month: retorno}}. Diagonal = None (la correlación de un
-    activo consigo mismo no aporta información y el frontend ya la trata
-    como celda vacía)."""
+    {ticker: {year_month: retorno}} — cada ticker aporta lo que tenga, SIN
+    exigir que todos compartan el mismo calendario. Un ticker sin ningún
+    mes todavía simplemente produce `None` en todos sus pares, nunca
+    bloquea los pares de los demás. `monthly_returns`: {ticker: {year_month:
+    retorno}}. Diagonal = None (la correlación de un activo consigo mismo
+    no aporta información y el frontend ya la trata como celda vacía)."""
     tickers = sorted(monthly_returns)
     matrix: dict[str, dict[str, float | None]] = {t: {} for t in tickers}
     for i, a in enumerate(tickers):
@@ -109,6 +142,23 @@ def compute_full_correlation(monthly_returns: dict[str, dict[str, float]]) -> di
             ys = [monthly_returns[b][m] for m in common]
             matrix[a][b] = _pearson(xs, ys)
     return matrix
+
+
+def compute_full_correlation_coverage(monthly_returns: dict[str, dict[str, float]]) -> dict[str, dict[str, int]]:
+    """Mismo recorrido par a par que compute_full_correlation, pero
+    reporta CUÁNTOS meses en común respalda cada celda — el indicador de
+    cobertura de datos que el frontend muestra junto a cada correlación
+    (Diego: "qué tan completo es su análisis"), nunca una segunda
+    implementación de la fórmula de correlación."""
+    tickers = sorted(monthly_returns)
+    coverage: dict[str, dict[str, int]] = {t: {} for t in tickers}
+    for a in tickers:
+        for b in tickers:
+            if a == b:
+                coverage[a][b] = 0
+                continue
+            coverage[a][b] = len(set(monthly_returns[a]) & set(monthly_returns[b]))
+    return coverage
 
 
 def compute_downside_correlation(
@@ -151,7 +201,9 @@ def compute_weighted_beta(weights: dict[str, float], betas: dict[str, float | No
     """Beta ponderado = SUM(peso_i × beta_i), solo sobre los activos que
     SÍ tienen un beta real de FMP — un activo sin beta reduce el peso
     cubierto, nunca se le asume beta=1.0 ni se descarta todo el cálculo.
-    `coverage_pct` deja explícito cuánto del portafolio entró al número."""
+    No requiere ninguna alineación de precios — funciona siempre, sin
+    importar la antigüedad de ninguna posición. `coverage_pct` deja
+    explícito cuánto del portafolio entró al número."""
     covered_weight = 0.0
     weighted_sum = 0.0
     for t, w in weights.items():
@@ -175,10 +227,7 @@ def build_diversification_diagnosis(
     """Genera las 4 partes que pide Diego (hallazgo, evidencia, interpretación,
     implicación) como una función REAL de los números recibidos — nunca una
     plantilla fija. None si no hay suficiente información (menos de 2
-    activos con correlación calculable) en vez de un diagnóstico fabricado.
-    Mismo criterio y mismos 3 tramos de brecha que la versión de demostración
-    que Diego ya vio y aprobó en el frontend (ahora retirada de ahí — esta es
-    la única copia de esta lógica)."""
+    activos con correlación calculable) en vez de un diagnóstico fabricado."""
     if full_avg is None or downside_avg is None:
         return None
     gap = downside_avg - full_avg
@@ -216,143 +265,143 @@ def build_diversification_diagnosis(
     return {"finding": finding, "evidence": evidence, "interpretation": interpretation, "implication": implication}
 
 
+def _empty_risk() -> dict:
+    return {
+        "status": "insufficient_data",
+        "annualized_volatility_pct": None,
+        "max_drawdown_pct": None,
+        "weighted_beta": None,
+        "weighted_beta_coverage_pct": None,
+    }
+
+
+def _compute_risk_block(tickers: list[str], weights: dict[str, float], fetched: dict[str, dict], betas: dict[str, float | None]) -> dict:
+    """Curva de riesgo combinada — el ÚNICO bloque que sigue necesitando un
+    calendario diario compartido (volatilidad/drawdown se miden sobre una
+    sola curva, no par a par). Usa, para cada activo, la ventana de
+    traslape REAL con el resto (nunca un piso de días propio — ni
+    siquiera un mínimo de observaciones: el único piso estadístico que se
+    respeta es el de compute_annualized_volatility, que ya existe y no se
+    duplica aquí). Un activo recién comprado participa normalmente — su
+    ventana de traslape es simplemente corta, no motivo de exclusión.
+
+    Solo se excluye un activo cuando `align_series` reporta un hueco REAL
+    e irrellenable dentro de esa ventana (más de `_MAX_FORWARD_FILL_DAYS`
+    días de negociación sin precio) — y en ese caso se excluye
+    EXACTAMENTE el/los ticker(s) que `align_series` señaló como
+    responsables, nunca una suposición de "el más nuevo". Si el traslape
+    entre TODOS los elegibles está vacío (dos activos sin ningún día en
+    común), se descarta el de historial disponible más reciente y se
+    reintenta, hasta quedar con un único activo si hace falta — la
+    volatilidad/drawdown de un solo activo son resultados válidos."""
+    weighted_beta = compute_weighted_beta(weights, betas)
+    if not tickers:
+        return {**_empty_risk(), "weighted_beta": weighted_beta.get("value"), "weighted_beta_coverage_pct": weighted_beta.get("coverage_pct")}
+
+    first_dates = {t: fetched[t]["series"][0]["date"] for t in tickers if fetched[t]["series"]}
+    last_dates = {t: fetched[t]["series"][-1]["date"] for t in tickers if fetched[t]["series"]}
+    eligible = sorted(first_dates, key=lambda t: first_dates[t])  # oldest history first
+
+    aligned = None
+    while eligible:
+        if len(eligible) == 1:
+            t = eligible[0]
+            series_map = {t: fetched[t]["series"]}
+        else:
+            effective_start = max(first_dates[t] for t in eligible)
+            effective_end = min(last_dates[t] for t in eligible)
+            series_map = {
+                t: [row for row in fetched[t]["series"] if effective_start <= row["date"] <= effective_end]
+                for t in eligible
+            }
+        candidate = align_series(series_map)
+        if candidate["ok"]:
+            aligned = candidate
+            break
+        blockers = [t for t in candidate.get("unavailable", {}) if t in eligible]
+        if blockers:
+            # align_series ya identificó EXACTAMENTE qué ticker(s) tienen
+            # un hueco real e irrellenable — se excluyen esos, nunca un
+            # tercero que sí tenía datos completos.
+            for t in blockers:
+                eligible.remove(t)
+        else:
+            # Traslape vacío entre todos los elegibles (ningún día en
+            # común) — el de historial disponible más reciente es el que
+            # menos aporta a un traslape más amplio; se descarta y se
+            # reintenta con el resto.
+            newest = max(eligible, key=lambda t: first_dates[t])
+            eligible.remove(newest)
+
+    if aligned is None:
+        return {**_empty_risk(), "weighted_beta": weighted_beta.get("value"), "weighted_beta_coverage_pct": weighted_beta.get("coverage_pct")}
+
+    excluded = [t for t in tickers if t not in eligible]
+    dates = aligned["dates"]
+    eligible_weight_sum = sum(weights.get(t, 0.0) for t in eligible)
+    if eligible_weight_sum <= 0:
+        return {**_empty_risk(), "weighted_beta": weighted_beta.get("value"), "weighted_beta_coverage_pct": weighted_beta.get("coverage_pct")}
+
+    t0_prices = {t: aligned["aligned"][t][0] for t in eligible}
+    combined_index = [
+        100.0 * sum((weights.get(t, 0.0) / eligible_weight_sum) * (aligned["aligned"][t][i] / t0_prices[t]) for t in eligible)
+        for i in range(len(dates))
+    ]
+    volatility = compute_annualized_volatility(combined_index)
+    max_drawdown = compute_max_drawdown(combined_index, dates)
+
+    # max_drawdown siempre produce un valor (hasta con 1 observación,
+    # donde la caída máxima observada es honestamente 0) — eso basta para
+    # marcar el bloque "ok"; volatilidad respeta su propio piso
+    # estadístico (30 observaciones) y puede quedar en None aun con
+    # risk.status == "ok".
+    result = {
+        "status": "ok" if max_drawdown.get("value") is not None else "insufficient_data",
+        "annualized_volatility_pct": volatility.get("value"),
+        "max_drawdown_pct": max_drawdown.get("value"),
+        "weighted_beta": weighted_beta.get("value"),
+        "weighted_beta_coverage_pct": weighted_beta.get("coverage_pct"),
+    }
+    if excluded:
+        result["excluded_tickers"] = excluded
+    return result
+
+
 async def compute_portfolio_correlation(weights: dict[str, float]) -> dict:
     """Punto de entrada. `weights`: {ticker: fracción}, ya calculados por
     combiner.compute_weights (mismo helper que historical.py reutiliza —
     nunca una segunda implementación de pesos). No lee Supabase ni conoce
-    `user_id`/`portfolio_id` — el llamador (service.py) ya resolvió eso,
-    igual que el resto de este motor."""
+    `user_id`/`portfolio_id` — el llamador (service.py) ya resolvió eso.
+
+    Nunca devuelve un fallo total por antigüedad de posiciones: cada
+    bloque (correlación completa, correlación en caídas, riesgo general)
+    tiene su propio estado de disponibilidad, y uno insuficiente nunca
+    bloquea a los demás. `status` en la raíz solo describe si HAY
+    suficientes activos verificables para intentar algo en absoluto
+    (0 o 1 → no hay par que correlacionar), no si el historial alcanza."""
     tickers = sorted(weights)
-    if len(tickers) < 2:
+
+    if len(tickers) == 0:
         return {
             "status": "insufficient_assets",
-            "tickers": tickers,
-            "weights": weights,
+            "tickers": [],
+            "weights": {},
+            "data_coverage": {},
             "full_correlation": {},
+            "full_correlation_coverage": {},
             "downside_correlation": {"pairs": [], "average": None, "insufficient_data": True},
             "diagnosis": None,
-            "risk": {"annualized_volatility_pct": None, "max_drawdown_pct": None, "weighted_beta": None, "status": "insufficient_data"},
+            "risk": _empty_risk(),
+            "reference_index": _REFERENCE_INDEX,
         }
 
     request_end = date.today() - timedelta(days=1)
     requested_start = request_end - timedelta(days=365 * _YEARS_HISTORY)
 
-    import asyncio
-
     async def _fetch(t: str) -> tuple[str, dict]:
         return t, await asyncio.to_thread(fetch_adjusted_price_series, t, requested_start.isoformat(), request_end.isoformat())
 
     fetched = dict(await asyncio.gather(*(_fetch(t) for t in tickers + [_REFERENCE_INDEX])))
-
-    missing = [t for t in tickers if not fetched[t]["series"]]
-    if missing or not fetched[_REFERENCE_INDEX]["series"]:
-        return {
-            "status": "insufficient_data",
-            "tickers": tickers,
-            "weights": weights,
-            "full_correlation": {},
-            "downside_correlation": {"pairs": [], "average": None, "insufficient_data": True},
-            "diagnosis": None,
-            "risk": {"annualized_volatility_pct": None, "max_drawdown_pct": None, "weighted_beta": None, "status": "insufficient_data"},
-            "detail": {"missing_price_history": missing},
-        }
-
-    # Ventana de traslape REAL, no la ventana de 5 años solicitada: una
-    # posición comprada/listada más recientemente (IPO reciente, activo
-    # agregado hace poco) simplemente tiene menos historial. El portafolio
-    # real del usuario SIEMPRE debe poder leerse (Diego, 2026-12-31, dos
-    # bugs en producción seguidos):
-    #   1) el requested_start fijo de 5 años exigía que CADA ticker tuviera
-    #      un precio real exactamente en ese ancla (align_series nunca
-    #      rellena los anclas) — una sola posición más nueva que la ventana
-    #      bastaba para marcar TODO el portafolio como sin datos
-    #      suficientes. Primer fix: usar el traslape real en vez de un
-    #      inicio fijo.
-    #   2) ESE fix seguía fallando todo-o-nada: si DESPUÉS de usar el
-    #      traslape real este seguía siendo corto (p. ej. una posición
-    #      comprada hace unos días), el portafolio COMPLETO volvía a caer
-    #      en "insufficient_data" aunque el resto de las posiciones sí
-    #      tuvieran años de historia entre sí.
-    # Fix real: nunca todo-o-nada. Se excluye SOLO el/los ticker(s) más
-    # recientes, uno a la vez, hasta que el resto alcance un traslape
-    # suficiente — el usuario siempre ve el análisis de lo que SÍ se puede
-    # calcular, con una nota explícita de qué se excluyó y por qué, en vez
-    # de una pantalla en blanco por una sola posición nueva.
-    first_dates = {t: fetched[t]["series"][0]["date"] for t in tickers}
-    last_dates = {t: fetched[t]["series"][-1]["date"] for t in tickers}
-
-    eligible = sorted(tickers, key=lambda t: first_dates[t])  # oldest history first
-    aligned = None
-    while len(eligible) >= 2:
-        effective_start = max(first_dates[t] for t in eligible)
-        effective_end = min(last_dates[t] for t in eligible)
-        if effective_start < effective_end:
-            series_map = {
-                t: [row for row in fetched[t]["series"] if effective_start <= row["date"] <= effective_end]
-                for t in eligible
-            }
-            candidate = align_series(series_map)
-            if candidate["ok"] and len(candidate["dates"]) >= _MIN_TRADING_DAYS:
-                aligned = candidate
-                break
-        # Drop the ticker with the single most recent first-available date
-        # (the one most likely to be the blocker) and try again with what
-        # remains — never the oldest/most-established holdings first.
-        newest = max(eligible, key=lambda t: first_dates[t])
-        eligible.remove(newest)
-
-    excluded = [t for t in tickers if t not in eligible]
-
-    if aligned is None:
-        # Not even the two longest-history tickers in the portfolio share
-        # 60 trading days together — a genuinely too-new/too-small
-        # portfolio, not a single blocking position.
-        newest_ticker = max(first_dates, key=lambda t: first_dates[t])
-        return {
-            "status": "insufficient_data",
-            "tickers": tickers,
-            "weights": weights,
-            "full_correlation": {},
-            "downside_correlation": {"pairs": [], "average": None, "insufficient_data": True},
-            "diagnosis": None,
-            "risk": {"annualized_volatility_pct": None, "max_drawdown_pct": None, "weighted_beta": None, "status": "insufficient_data"},
-            "detail": {"reason": "no_overlapping_history", "newest_ticker": newest_ticker},
-        }
-
-    dates = aligned["dates"]
-    monthly_returns = {t: dict(_monthly_returns(dates, aligned["aligned"][t])) for t in eligible}
-
-    # El índice de referencia se alinea por separado con su propio
-    # calendario — solo necesitamos SU serie de retornos mensuales, no
-    # forzarlo al mismo calendario recortado por huecos de los activos del
-    # usuario (eso podría descartar al S&P 500 solo por un hueco de un
-    # ticker del portafolio que no tiene nada que ver con el benchmark).
-    ref_dates = [row["date"] for row in fetched[_REFERENCE_INDEX]["series"]]
-    ref_values = [row["adj_close"] for row in fetched[_REFERENCE_INDEX]["series"]]
-    reference_monthly = dict(_monthly_returns(ref_dates, ref_values))
-
-    full_correlation = compute_full_correlation(monthly_returns)
-    downside_correlation = compute_downside_correlation(monthly_returns, reference_monthly)
-
-    full_values = [v for row in full_correlation.values() for v in row.values() if v is not None]
-    full_avg = round(sum(full_values) / len(full_values), 4) if full_values else None
-
-    top_weight_pct = round(max(weights.values()) * 100, 2) if weights else None
-    diagnosis = build_diversification_diagnosis(full_avg, downside_correlation["average"], top_weight_pct)
-
-    # Riesgo general: curva combinada SOLO de los tickers elegibles, con
-    # sus pesos reales renormalizados sobre ese subconjunto (si se excluyó
-    # algo, los pesos originales ya no suman 1 sobre `eligible` — nunca se
-    # reutilizan sin renormalizar, eso fabricaría un índice que no
-    # representa ni el 100% original ni el subconjunto real).
-    eligible_weight_sum = sum(weights[t] for t in eligible)
-    t0_prices = {t: aligned["aligned"][t][0] for t in eligible}
-    combined_index = [
-        100.0 * sum((weights[t] / eligible_weight_sum) * (aligned["aligned"][t][i] / t0_prices[t]) for t in eligible)
-        for i in range(len(dates))
-    ] if eligible_weight_sum > 0 else []
-    volatility = compute_annualized_volatility(combined_index) if combined_index else {"value": None}
-    max_drawdown = compute_max_drawdown(combined_index, dates) if combined_index else {"value": None}
 
     from app.services.financial_data_service import get_beta
 
@@ -360,30 +409,73 @@ async def compute_portfolio_correlation(weights: dict[str, float]) -> dict:
         return t, await asyncio.to_thread(get_beta, t)
 
     betas = dict(await asyncio.gather(*(_beta(t) for t in tickers)))
-    weighted_beta = compute_weighted_beta(weights, betas)  # full portfolio — beta needs no price alignment
 
-    risk_status = "ok" if volatility.get("value") is not None and max_drawdown.get("value") is not None else "insufficient_data"
+    # Cada ticker aporta sus PROPIOS retornos mensuales, calculados
+    # directamente de su propia serie — sin exigir un calendario diario
+    # compartido con nadie más. Un activo con 5 horas o 1 día de
+    # historial simplemente no produce ningún mes todavía (lista vacía),
+    # pero NO impide que los demás activos del portafolio se analicen
+    # entre sí, ni que este mismo activo aparezca en "Tu portafolio"
+    # (esa sección ya no depende de este módulo en absoluto).
+    monthly_returns = {
+        t: dict(_monthly_returns([row["date"] for row in fetched[t]["series"]], [row["adj_close"] for row in fetched[t]["series"]]))
+        for t in tickers
+    }
+    data_coverage = {
+        t: {
+            "first_date": fetched[t]["series"][0]["date"] if fetched[t]["series"] else None,
+            "last_date": fetched[t]["series"][-1]["date"] if fetched[t]["series"] else None,
+            "trading_days": len(fetched[t]["series"]),
+            "monthly_returns": len(monthly_returns[t]),
+        }
+        for t in tickers
+    }
 
-    result = {
+    if len(tickers) == 1:
+        risk = _compute_risk_block(tickers, weights, fetched, betas)
+        return {
+            "status": "insufficient_assets",  # la correlación necesita >=2 activos por definición
+            "tickers": tickers,
+            "weights": weights,
+            "data_coverage": data_coverage,
+            "full_correlation": {},
+            "full_correlation_coverage": {},
+            "downside_correlation": {"pairs": [], "average": None, "insufficient_data": True},
+            "diagnosis": None,
+            "risk": risk,
+            "reference_index": _REFERENCE_INDEX,
+        }
+
+    ref_series = fetched[_REFERENCE_INDEX]["series"]
+    reference_monthly = dict(_monthly_returns([row["date"] for row in ref_series], [row["adj_close"] for row in ref_series])) if ref_series else {}
+
+    full_correlation = compute_full_correlation(monthly_returns)
+    full_correlation_coverage = compute_full_correlation_coverage(monthly_returns)
+    downside_correlation = (
+        compute_downside_correlation(monthly_returns, reference_monthly)
+        if reference_monthly
+        else {"pairs": [], "average": None, "insufficient_data": True}
+    )
+
+    full_values = [v for row in full_correlation.values() for v in row.values() if v is not None]
+    full_avg = round(sum(full_values) / len(full_values), 4) if full_values else None
+    correlation_status = "ok" if full_values else "insufficient_data"
+
+    top_weight_pct = round(max(weights.values()) * 100, 2) if weights else None
+    diagnosis = build_diversification_diagnosis(full_avg, downside_correlation["average"], top_weight_pct)
+
+    risk = _compute_risk_block(tickers, weights, fetched, betas)
+
+    return {
         "status": "ok",
+        "correlation_status": correlation_status,
         "tickers": tickers,
         "weights": weights,
+        "data_coverage": data_coverage,
         "full_correlation": full_correlation,
+        "full_correlation_coverage": full_correlation_coverage,
         "downside_correlation": downside_correlation,
         "diagnosis": diagnosis,
-        "risk": {
-            "annualized_volatility_pct": volatility.get("value"),
-            "max_drawdown_pct": max_drawdown.get("value"),
-            "weighted_beta": weighted_beta.get("value"),
-            "weighted_beta_coverage_pct": weighted_beta.get("coverage_pct"),
-            "status": risk_status,
-        },
+        "risk": risk,
         "reference_index": _REFERENCE_INDEX,
-        "start_date": dates[0],
-        "end_date": dates[-1],
-        "observations": len(dates),
     }
-    if excluded:
-        result["excluded_tickers"] = excluded
-        result["detail"] = {"reason": "excluded_insufficient_history", "excluded_tickers": excluded}
-    return result

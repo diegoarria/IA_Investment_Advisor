@@ -406,15 +406,21 @@ async def simulate_etf_addition(user_id: str, portfolio_id: str, ticker: str, am
 
 
 async def get_portfolio_correlation(user_id: str, portfolio_id: str = "default", use_cache: bool = True) -> dict:
-    """Portfolio X-Ray — correlación + correlación en caídas REALES
-    (2026-12-31), reemplazando el prototipo de demostración. Misma fuente
-    de posiciones/pesos que get_portfolio_exposure (_build_valued_positions
-    + combiner.compute_full_exposure, nunca una segunda implementación de
-    pesos) — solo los activos VERIFICABLES entran al cálculo de
-    correlación, igual que historical.py._weights_from_positions ya exige
-    para la comparación histórica. Menos de 2 activos verificables
-    devuelve `status: "insufficient_assets"` desde correlation.py, nunca
-    un número fabricado."""
+    """Portfolio X-Ray — capa de portafolio SIEMPRE presente + análisis
+    cuantitativo con disponibilidad independiente por bloque (rediseño
+    2026-12-31, segundo incidente en producción). Diego: "Portfolio
+    X-Ray SIEMPRE debe mostrar el portafolio real del usuario,
+    independientemente de cuándo haya comprado sus activos" — por eso
+    `positions`/`total_value`/`position_count` en esta respuesta vienen
+    de la MISMA exposición ya calculada aquí (combiner.compute_full_exposure,
+    la misma que usa get_portfolio_exposure — nunca una segunda
+    implementación de valuación/pesos) y NUNCA dependen de que el
+    análisis de correlación/riesgo tenga suficiente historial. Solo los
+    activos VERIFICABLES entran al cálculo de correlación/riesgo, igual
+    que historical.py._weights_from_positions ya exige para la
+    comparación histórica — pero incluso 0 o 1 activo verificable sigue
+    devolviendo el portafolio completo, con `correlation`/`risk` en su
+    propio estado `insufficient_assets`, nunca bloqueando la página."""
     cache_key = f"portfolio_correlation:{user_id}:{portfolio_id}"
     if use_cache:
         cached = cache_get(cache_key)
@@ -431,13 +437,19 @@ async def get_portfolio_correlation(user_id: str, portfolio_id: str = "default",
             "portfolio_name": portfolio.get("portfolio_name"),
             "currency": portfolio_currency,
             "generated_at": time.time(),
+            "positions": [],
+            "total_value": None,
+            "position_count": 0,
             "status": "insufficient_assets",
             "tickers": [],
             "weights": {},
+            "data_coverage": {},
             "full_correlation": {},
+            "full_correlation_coverage": {},
             "downside_correlation": {"pairs": [], "average": None, "insufficient_data": True},
             "diagnosis": None,
-            "risk": {"annualized_volatility_pct": None, "max_drawdown_pct": None, "weighted_beta": None, "status": "insufficient_data"},
+            "risk": {"status": "insufficient_data", "annualized_volatility_pct": None, "max_drawdown_pct": None, "weighted_beta": None, "weighted_beta_coverage_pct": None},
+            "reference_index": "^GSPC",
         }
         return result
 
@@ -451,6 +463,9 @@ async def get_portfolio_correlation(user_id: str, portfolio_id: str = "default",
         "portfolio_name": portfolio.get("portfolio_name"),
         "currency": portfolio_currency,
         "generated_at": time.time(),
+        "positions": [_strip_internal_fields(p) for p in exposure["positions"]],
+        "total_value": exposure["valuation"]["total_value_verified"],
+        "position_count": exposure["valuation"]["position_count"],
         **correlation,
     }
 
