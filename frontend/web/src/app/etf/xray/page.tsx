@@ -37,6 +37,7 @@ type CorrelationResponse = {
   diagnosis: { finding: string; evidence: string; interpretation: string; implication: string } | null;
   risk: { annualized_volatility_pct: number | null; max_drawdown_pct: number | null; weighted_beta: number | null; weighted_beta_coverage_pct?: number | null; status: "ok" | "insufficient_data" };
   reference_index?: string;
+  excluded_tickers?: string[];
 };
 
 export default function PortfolioXRayPage() {
@@ -121,6 +122,13 @@ export default function PortfolioXRayPage() {
 
             {!loading && !error && data?.status === "ok" && (
               <>
+                {data.excluded_tickers && data.excluded_tickers.length > 0 && (
+                  <GlowCard tint="#f59e0b" className="mb-4">
+                    <p className="text-[12.5px] leading-relaxed" style={{ color: "var(--sub)" }}>
+                      No incluimos {data.excluded_tickers.join(", ")} en este análisis — {data.excluded_tickers.length === 1 ? "fue agregado" : "fueron agregados"} hace poco y aún no {data.excluded_tickers.length === 1 ? "tiene" : "tienen"} suficiente historial de precios. El resto de tu portafolio sí se analizó.
+                    </p>
+                  </GlowCard>
+                )}
                 {/* Portafolio real del usuario */}
                 <GlowCard tint={PLUS_ACCENT} className="mb-4">
                   <p className="text-[11px] font-bold uppercase tracking-wide mb-2" style={{ color: "var(--muted)" }}>Tu portafolio</p>
