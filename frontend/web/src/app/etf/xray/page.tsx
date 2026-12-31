@@ -61,7 +61,7 @@ type CorrelationResponse = {
   data_coverage: Record<string, DataCoverage>;
   correlation_status?: "ok" | "insufficient_data";
   full_correlation: Record<string, Record<string, number | null>>;
-  downside_correlation: { pairs: { a: string; b: string; value: number | null; insufficient_data: boolean; n_months: number }[]; average: number | null; insufficient_data: boolean };
+  downside_correlation: { pairs: { a: string; b: string; value: number | null; insufficient_data: boolean; low_confidence?: boolean; n_months: number }[]; average: number | null; insufficient_data: boolean; preliminary?: boolean };
   diagnosis: { finding: string; evidence: string; interpretation: string; implication: string } | null;
   risk: {
     status: "ok" | "insufficient_data";
@@ -106,7 +106,7 @@ export default function PortfolioXRayPage() {
   const canCorrelate = !!data && data.status === "ok"; // >= 2 activos verificables
   const matrix = canCorrelate && data ? data.tickers.map((a) => data.tickers.map((b) => data.full_correlation[a]?.[b] ?? null)) : [];
   const downsidePairs: DownsidePair[] = canCorrelate && data
-    ? data.downside_correlation.pairs.map((p) => ({ pairLabel: `${p.a} ↔ ${p.b}`, value: p.value, insufficientData: p.insufficient_data }))
+    ? data.downside_correlation.pairs.map((p) => ({ pairLabel: `${p.a} ↔ ${p.b}`, value: p.value, insufficientData: p.insufficient_data, lowConfidence: p.low_confidence }))
     : [];
 
   return (
@@ -223,7 +223,7 @@ export default function PortfolioXRayPage() {
                         La correlación de arriba usa todos los meses disponibles. Esta otra mira solo los meses en que el {data.reference_index ?? "mercado"} cayó — y responde una pregunta distinta: <strong style={{ color: "var(--sub)" }}>¿tus activos caen juntos, aunque normalmente no estén muy correlacionados?</strong> Es una señal real de qué tan protegido estás cuando más importa.
                       </p>
                       <div className="ml-10">
-                        <DownsideCorrelationBars pairs={downsidePairs} average={data.downside_correlation.average} />
+                        <DownsideCorrelationBars pairs={downsidePairs} average={data.downside_correlation.average} preliminary={data.downside_correlation.preliminary} />
                       </div>
                       <p className="text-[10.5px] leading-relaxed mt-3 ml-10 flex items-start gap-1.5" style={{ color: "var(--dim)" }}>
                         <Info className="w-3 h-3 shrink-0 mt-0.5" />
