@@ -256,7 +256,41 @@ async def compute_portfolio_correlation(weights: dict[str, float]) -> dict:
             "detail": {"missing_price_history": missing},
         }
 
-    series_map = {t: fetched[t]["series"] for t in tickers}
+    # Ventana de traslape REAL, no la ventana de 5 años solicitada: una
+    # posición comprada/listada más recientemente (IPO reciente, activo
+    # agregado hace poco) simplemente tiene menos historial, nunca debería
+    # tumbar el cálculo para TODO el portafolio con "insufficient_data" —
+    # el portafolio real del usuario SIEMPRE debe poder leerse (Diego,
+    # 2026-12-31, bug en producción: el requested_start fijo de 5 años
+    # exigía que CADA ticker tuviera un precio real exactamente en ese
+    # ancla, y align_series nunca rellena los anclas — una sola posición
+    # más nueva que la ventana bastaba para marcar todo el portafolio como
+    # sin datos suficientes, aunque el resto sí tuviera años de traslape).
+    # Se recorta cada serie al traslape máximo realmente disponible entre
+    # TODOS los tickers del portafolio antes de alinear, en vez de exigir
+    # que todos alcancen el mismo inicio fijo.
+    first_dates = {t: fetched[t]["series"][0]["date"] for t in tickers}
+    last_dates = {t: fetched[t]["series"][-1]["date"] for t in tickers}
+    effective_start = max(first_dates.values())
+    effective_end = min(last_dates.values())
+
+    if effective_start >= effective_end:
+        newest_ticker = max(first_dates, key=lambda t: first_dates[t])
+        return {
+            "status": "insufficient_data",
+            "tickers": tickers,
+            "weights": weights,
+            "full_correlation": {},
+            "downside_correlation": {"pairs": [], "average": None, "insufficient_data": True},
+            "diagnosis": None,
+            "risk": {"annualized_volatility_pct": None, "max_drawdown_pct": None, "weighted_beta": None, "status": "insufficient_data"},
+            "detail": {"reason": "no_overlapping_history", "newest_ticker": newest_ticker},
+        }
+
+    series_map = {
+        t: [row for row in fetched[t]["series"] if effective_start <= row["date"] <= effective_end]
+        for t in tickers
+    }
     aligned = align_series(series_map)
     if not aligned["ok"]:
         return {
@@ -268,6 +302,23 @@ async def compute_portfolio_correlation(weights: dict[str, float]) -> dict:
             "diagnosis": None,
             "risk": {"annualized_volatility_pct": None, "max_drawdown_pct": None, "weighted_beta": None, "status": "insufficient_data"},
             "detail": {"reason": aligned["reason"]},
+        }
+
+    # Traslape real pero demasiado corto para que un retorno mensual o una
+    # correlación signifiquen algo (p. ej. una posición comprada hace 3
+    # semanas) — degradar con honestidad en vez de mostrar un número
+    # calculado sobre 1-2 observaciones.
+    if len(aligned["dates"]) < 60:
+        newest_ticker = max(first_dates, key=lambda t: first_dates[t])
+        return {
+            "status": "insufficient_data",
+            "tickers": tickers,
+            "weights": weights,
+            "full_correlation": {},
+            "downside_correlation": {"pairs": [], "average": None, "insufficient_data": True},
+            "diagnosis": None,
+            "risk": {"annualized_volatility_pct": None, "max_drawdown_pct": None, "weighted_beta": None, "status": "insufficient_data"},
+            "detail": {"reason": "overlap_too_short", "newest_ticker": newest_ticker, "trading_days": len(aligned["dates"])},
         }
 
     dates = aligned["dates"]

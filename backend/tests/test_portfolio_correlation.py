@@ -1,8 +1,31 @@
 """Nuvos Plus — Portfolio X-Ray: motor real de correlación/correlación en
-caídas (2026-12-31). Pure-function tests only — no network, no Supabase."""
+caídas (2026-12-31). Pure-function tests only (except the
+TestComputePortfolioCorrelation class at the bottom, which exercises the
+async entry point with mocked price fetching — no network, no
+Supabase)."""
+import asyncio
+from datetime import date, timedelta
+from unittest.mock import patch
+
 import pytest
 
 from app.services.portfolio_exposure import correlation as corr
+
+
+def _daily_series(start: str, end: str, base: float, slope: float = 0.0) -> dict:
+    """Synthetic daily adjusted-close series, one row per calendar day in
+    [start, end] inclusive (weekends included — align_series only cares
+    about the union of dates actually present, this is fine for tests)."""
+    s = date.fromisoformat(start)
+    e = date.fromisoformat(end)
+    rows = []
+    d = s
+    i = 0
+    while d <= e:
+        rows.append({"date": d.isoformat(), "adj_close": base + slope * i})
+        d += timedelta(days=1)
+        i += 1
+    return {"series": rows, "warnings": []}
 
 
 # ─── _monthly_returns: toma el cierre de fin de mes real, nunca un sintético ──
@@ -152,3 +175,66 @@ def test_diagnosis_small_gap_branch_is_a_different_sentence():
     small_gap = corr.build_diversification_diagnosis(0.1, 0.14, None)
     stable = corr.build_diversification_diagnosis(0.1, 0.1, None)
     assert big_gap["finding"] != small_gap["finding"] != stable["finding"]
+
+
+# ─── compute_portfolio_correlation: REGRESSION — a shorter-history ticker
+# must use the real overlapping window, never fail the whole portfolio ──
+#
+# Production bug (2026-12-31, Diego): the engine fetched every ticker over
+# a fixed 5-year window and required each one to have a REAL price at that
+# exact anchor date (align_series never fills the anchors). A portfolio
+# holding even one recently-bought/recently-listed position always failed
+# with "insufficient_data" — even though the rest of the portfolio had
+# years of real overlapping history. Fixed by deriving the correlation
+# window from each ticker's own actual coverage instead of a fixed start.
+
+class TestComputePortfolioCorrelation:
+    @staticmethod
+    def _run(weights, fetch_map, betas=None):
+        betas = betas or {t: 1.0 for t in weights}
+        with patch.object(corr, "fetch_adjusted_price_series", side_effect=lambda t, start, end: fetch_map[t]), \
+             patch("app.services.financial_data_service.get_beta", side_effect=lambda t: betas.get(t)):
+            return asyncio.run(corr.compute_portfolio_correlation(weights))
+
+    def test_one_recently_bought_position_does_not_block_the_whole_portfolio(self):
+        # AAPL/MSFT have ~3 years of shared history; a position bought only
+        # 4 months ago (NEWCO) has much less — the old code marked the
+        # ENTIRE portfolio insufficient_data for this. It must now succeed,
+        # using the real overlap (NEWCO's own start date).
+        fetch_map = {
+            "AAPL": _daily_series("2023-01-01", "2026-12-20", base=100.0, slope=0.01),
+            "MSFT": _daily_series("2023-01-01", "2026-12-20", base=200.0, slope=0.02),
+            "NEWCO": _daily_series("2026-09-01", "2026-12-20", base=50.0, slope=0.03),
+            "^GSPC": _daily_series("2021-12-20", "2026-12-20", base=4000.0, slope=0.5),
+        }
+        result = self._run({"AAPL": 0.4, "MSFT": 0.4, "NEWCO": 0.2}, fetch_map)
+        assert result["status"] == "ok"
+        assert result["start_date"] == "2026-09-01"  # NEWCO's own first real date, not a fixed 5y anchor
+        assert result["risk"]["status"] == "ok"
+        assert "AAPL" in result["full_correlation"] and "NEWCO" in result["full_correlation"]
+
+    def test_position_bought_days_ago_is_insufficient_not_a_fabricated_number(self):
+        fetch_map = {
+            "AAPL": _daily_series("2023-01-01", "2026-12-20", base=100.0, slope=0.01),
+            "NEWCO": _daily_series("2026-12-10", "2026-12-20", base=50.0, slope=0.03),
+            "^GSPC": _daily_series("2021-12-20", "2026-12-20", base=4000.0, slope=0.5),
+        }
+        result = self._run({"AAPL": 0.5, "NEWCO": 0.5}, fetch_map)
+        assert result["status"] == "insufficient_data"
+        assert result["detail"]["reason"] == "overlap_too_short"
+        assert result["detail"]["newest_ticker"] == "NEWCO"
+
+    def test_non_overlapping_histories_is_insufficient_not_a_crash(self):
+        fetch_map = {
+            "DELISTED_ERA": _daily_series("2018-01-01", "2019-01-01", base=10.0),
+            "NEWCO": _daily_series("2026-01-01", "2026-12-20", base=50.0),
+            "^GSPC": _daily_series("2017-01-01", "2026-12-20", base=4000.0, slope=0.5),
+        }
+        result = self._run({"DELISTED_ERA": 0.5, "NEWCO": 0.5}, fetch_map)
+        assert result["status"] == "insufficient_data"
+        assert result["detail"]["reason"] == "no_overlapping_history"
+
+    def test_single_asset_is_insufficient_assets_not_a_fabricated_matrix(self):
+        result = self._run({"AAPL": 1.0}, {})
+        assert result["status"] == "insufficient_assets"
+        assert result["full_correlation"] == {}
