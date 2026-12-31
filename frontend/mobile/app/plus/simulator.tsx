@@ -13,7 +13,7 @@ import Svg, { Polyline, Line as SvgLine, Text as SvgText } from "react-native-sv
 import Slider from "@react-native-community/slider";
 import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { useTheme, type Colors } from "../../src/lib/ThemeContext";
+import { type Colors } from "../../src/lib/ThemeContext";
 import { etfApi, portfolioExposureApi } from "../../src/lib/api";
 import StockAvatar from "../../src/components/StockAvatar";
 import { GlowCard, DiagIconDot } from "../../src/components/subvaluadas/companyDiagnosticShared";
@@ -21,6 +21,47 @@ import {
   addPosition, createEmptyPortfolio, isReadyToAnalyze, removePosition, setWeight,
   weightSum, MAX_LAB_POSITIONS, type LabPortfolio,
 } from "../../src/lib/portfolioLab";
+import { PLUS_COLORS, assetColor } from "../../src/components/plus/theme";
+import { DemoBadge, PlusCard } from "../../src/components/plus/DemoBadge";
+import { ReturnHistogramSmallMultiples, type HistogramSeries } from "../../src/components/plus/ReturnHistogram";
+
+// Identidad visual "Institutional Intelligence" (Fase 3/4, 2026-12-31,
+// aprobada por Diego) — paleta fija, independiente del tema claro/oscuro
+// de la app. Todo el resto de este archivo (estado, llamada real a
+// POST /api/portfolio-exposure/strategy-simulation, lógica de simulación)
+// queda intacto; solo cambia de dónde viene `colors`.
+const colors: Colors = PLUS_COLORS;
+
+// Retornos mensuales derivados de la MISMA serie real que ya devuelve el
+// backend (twrr.index / benchmarks[...].index) — no son datos inventados,
+// es el mismo índice normalizado, solo reexpresado mes a mes para el
+// histograma. Luego se agrupan en buckets de ancho fijo (2 puntos
+// porcentuales) para el componente de small-multiples.
+function monthlyReturnsFromIndex(index: { value: number }[] | undefined): number[] {
+  if (!index || index.length < 2) return [];
+  const out: number[] = [];
+  for (let i = 1; i < index.length; i++) {
+    const prev = index[i - 1].value;
+    if (prev) out.push(((index[i].value - prev) / prev) * 100);
+  }
+  return out;
+}
+
+function bucketReturns(returns: number[]): { rangeLabel: string; count: number }[] | null {
+  if (returns.length < 2) return null;
+  const BUCKET_WIDTH = 2;
+  const min = Math.floor(Math.min(...returns) / BUCKET_WIDTH) * BUCKET_WIDTH;
+  const max = Math.ceil(Math.max(...returns) / BUCKET_WIDTH) * BUCKET_WIDTH;
+  const buckets: { rangeLabel: string; count: number }[] = [];
+  for (let start = min; start < max; start += BUCKET_WIDTH) {
+    buckets.push({ rangeLabel: `${start.toFixed(0)}`, count: 0 });
+  }
+  returns.forEach((r) => {
+    const idx = Math.min(buckets.length - 1, Math.max(0, Math.floor((r - min) / BUCKET_WIDTH)));
+    buckets[idx].count += 1;
+  });
+  return buckets;
+}
 
 const DEBOUNCE_MS = 350;
 const GREEN = "#22c55e";
@@ -315,7 +356,6 @@ function buildNarrative(result: SimResponse, t: (k: string, o?: any) => string):
 }
 
 export default function PortfolioSimulatorScreen() {
-  const { colors } = useTheme();
   const { t } = useTranslation();
   const [portfolio, setPortfolio] = useState<LabPortfolio>(() => createEmptyPortfolio("Estrategia"));
   const [initialCapital, setInitialCapital] = useState("10000");
@@ -370,6 +410,22 @@ export default function PortfolioSimulatorScreen() {
   }, [result, t]);
 
   const narrative = useMemo(() => (result?.status === "ok" ? buildNarrative(result, t) : []), [result, t]);
+
+  // Histogramas de distribución mensual — derivados de las MISMAS series
+  // reales ya traídas arriba para el comparativo (no una llamada nueva,
+  // no datos inventados). "Tu estrategia" siempre entra si hay índice;
+  // los benchmarks solo si el backend los marcó "ok".
+  const histogramSeries = useMemo((): HistogramSeries[] => {
+    if (!result?.twrr?.index) return [];
+    const out: HistogramSeries[] = [
+      { ticker: t("plus.simulator.chart.yourStrategy"), color: colors.accent, buckets: bucketReturns(monthlyReturnsFromIndex(result.twrr.index)) },
+    ];
+    const sp500 = result.benchmarks?.sp500;
+    if (sp500?.status === "ok" && sp500.index) out.push({ ticker: "S&P 500", color: assetColor(0), buckets: bucketReturns(monthlyReturnsFromIndex(sp500.index)) });
+    const blend = result.benchmarks?.classic_60_40;
+    if (blend?.status === "ok" && blend.index) out.push({ ticker: "60/40", color: assetColor(1), buckets: bucketReturns(monthlyReturnsFromIndex(blend.index)) });
+    return out;
+  }, [result, t]);
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }} edges={["top", "left", "right"]}>
@@ -550,6 +606,45 @@ export default function PortfolioSimulatorScreen() {
               </View>
               <Text style={{ fontSize: 10.5, lineHeight: 14, marginTop: 10, color: colors.textDim }}>{t("plus.simulator.moneyWeightedNote")}</Text>
             </GlowCard>
+
+            {/* Distribución de retornos mensuales — derivada de las series
+                reales ya traídas arriba, no datos de demostración. */}
+            {histogramSeries.length > 0 && (
+              <GlowCard colors={colors} tint={colors.accent} style={{ marginBottom: 14 }}>
+                <ReturnHistogramSmallMultiples series={histogramSeries} periodLabel={t(`plus.simulator.periodOptions.${period}`)} />
+              </GlowCard>
+            )}
+
+            {/* Vistas previas de Fase 4 — representan el alcance completo de
+                Strategy Lab (reinversión de dividendos, comparar estrategias)
+                pero todavía no están conectadas a ningún cálculo nuevo;
+                marcadas explícitamente como demostración para no sugerir
+                que ya funcionan. */}
+            <PlusCard tint={colors.accent}>
+              <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
+                <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+                  <DiagIconDot name="repeat-outline" color={colors.accent} size={26} />
+                  <Text style={{ fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>Reinversión de dividendos</Text>
+                </View>
+                <DemoBadge label="Vista previa" />
+              </View>
+              <Text style={{ fontSize: 11.5, lineHeight: 16, color: colors.textSub, marginLeft: 34 }}>
+                Próximamente podrás elegir si los dividendos de cada activo se reinvierten automáticamente dentro de la simulación o se contabilizan aparte.
+              </Text>
+            </PlusCard>
+
+            <PlusCard tint={colors.accent}>
+              <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
+                <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+                  <DiagIconDot name="git-compare-outline" color={colors.accent} size={26} />
+                  <Text style={{ fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>Comparar estrategias</Text>
+                </View>
+                <DemoBadge label="Vista previa" />
+              </View>
+              <Text style={{ fontSize: 11.5, lineHeight: 16, color: colors.textSub, marginLeft: 34 }}>
+                Próximamente podrás guardar esta configuración y comparar dos o más estrategias lado a lado, con los mismos indicadores que ves arriba.
+              </Text>
+            </PlusCard>
           </>
         )}
 
