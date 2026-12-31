@@ -104,7 +104,7 @@ function EditorialUnavailableNote({ colors, onRetry }: { colors: LuxColors; onRe
   return (
     <View style={{ marginHorizontal: LUX_SPACE.lg, marginTop: LUX_SPACE.md, padding: 10, borderRadius: 12, backgroundColor: colors.surface3, flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
       <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 11.5, color: colors.textSub, flex: 1, marginRight: 8 }}>
-        No pudimos cargar la investigación editorial (liderazgo, industria, riesgos con fuente) por ahora.
+        No pudimos cargar esta información (liderazgo, industria y riesgos con fuente) por ahora.
       </Text>
       <TouchableOpacity onPress={onRetry}>
         <Text style={{ fontFamily: LUX_FONT.title, fontSize: 11.5, color: colors.gold }}>Reintentar</Text>
@@ -163,7 +163,7 @@ export function ResumenContent({ data }: { data: CompanyDiagnosticData }) {
           </View>
         )}
         <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 12.5, lineHeight: 18, color: colors.textSub, marginTop: 6 }}>
-          Valoración, Score Nuvos, liderazgo, industria y riesgos — con acceso al análisis completo en cada sección.
+          Valoración, Score Nuvos, liderazgo, industria y riesgos — y puedes ver el análisis completo en cada sección.
         </Text>
       </View>
 
@@ -171,7 +171,7 @@ export function ResumenContent({ data }: { data: CompanyDiagnosticData }) {
       {data.stale && (
         <View style={{ marginHorizontal: LUX_SPACE.lg, marginTop: LUX_SPACE.md, padding: 10, borderRadius: 12, backgroundColor: luxRgba(colors.warning, 0.12) }}>
           <Text style={{ fontFamily: LUX_FONT.title, fontSize: 11.5, color: colors.warning }}>
-            Mostrando el último dato real disponible{data.staleAsOf ? ` (${data.staleAsOf})` : ""} — los proveedores en vivo no respondieron.
+            Mostrando el último dato disponible{data.staleAsOf ? ` (${data.staleAsOf})` : ""} — no pudimos conectar con la fuente en vivo.
           </Text>
         </View>
       )}
@@ -203,13 +203,13 @@ export function ResumenContent({ data }: { data: CompanyDiagnosticData }) {
           )}
           {valuation.validationStatus === "under_review" && (
             <Text style={{ fontFamily: LUX_FONT.title, fontSize: 11.5, color: colors.down, marginTop: 10 }}>
-              Valoración en revisión — números reales, aún sin validar.{valuation.reviewReason ? ` ${valuation.reviewReason}` : ""}
+              En revisión: son datos reales, pero todavía no los confirmamos.{valuation.reviewReason ? ` ${valuation.reviewReason}` : ""}
             </Text>
           )}
           <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 11, color: colors.textMuted, marginTop: 8 }}>
             {data.dataAvailability === "valuation_only" && data.valuationAsOf
               ? `Última valoración calculada: ${data.valuationAsOf}.`
-              : "El precio corresponde a una cotización de mercado en vivo; los escenarios, al modelo de valoración de Nuvos Radar."}
+              : "El precio es la cotización en vivo del mercado. Los escenarios vienen del modelo de valoración de Nuvos Radar."}
           </Text>
         </LuxCard>
       )}
@@ -231,7 +231,7 @@ export function ResumenContent({ data }: { data: CompanyDiagnosticData }) {
             <View style={{ flex: 1, minWidth: 0 }}>
               <Text style={{ fontFamily: LUX_FONT.title, fontSize: 15, color: colors.text }}>Score Nuvos</Text>
               {data.scoreLabel && <Text style={{ fontFamily: LUX_FONT.caption, fontSize: 11, color: colors.gold, marginTop: 2 }}>{data.scoreLabel}</Text>}
-              <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 12, color: colors.textSub, marginTop: 4 }}>Evaluación del negocio y sus fundamentos.</Text>
+              <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 12, color: colors.textSub, marginTop: 4 }}>Qué tan buena es la empresa en general.</Text>
               <TouchableOpacity onPress={() => router.push(radarPhasePath(data.ticker, "entender-valuacion") as any)} style={{ marginTop: 6 }}>
                 <Text style={{ fontFamily: LUX_FONT.title, fontSize: 12.5, color: colors.accent }}>Ver componentes →</Text>
               </TouchableOpacity>
@@ -380,7 +380,7 @@ export function ResumenContent({ data }: { data: CompanyDiagnosticData }) {
       {/* Desglose de ingresos */}
       {sortedRevenue.length > 0 && (
         <LuxCard colors={colors}>
-          <LuxSectionLabel icon="pie-chart-outline" tint={colors.gold} label="Fuentes principales de ingresos" colors={colors} />
+          <LuxSectionLabel icon="pie-chart-outline" tint={colors.gold} label="De dónde viene el dinero" colors={colors} />
           {sortedRevenue.slice(0, 5).map((row) => (
             <LuxBarRow key={row.category} label={row.category} value={row.percentage} color={colors.gold} colors={colors} />
           ))}
@@ -492,9 +492,9 @@ function phaseTeaser(
     case "riesgos-a-vigilar":
       return ctx.topRisksCount > 0 ? `${ctx.topRisksCount} riesgo${ctx.topRisksCount === 1 ? "" : "s"} identificado${ctx.topRisksCount === 1 ? "" : "s"}.` : "Qué podría salir mal y qué vigilar.";
     case "construir-tesis":
-      return "Construye y guarda tu propio razonamiento sobre esta empresa.";
+      return "Construye y guarda tus propias ideas sobre esta empresa.";
     case "entender-valuacion":
-      return "Precio vs. valor estimado, con los supuestos detrás.";
+      return "Precio vs. valor estimado, y por qué se calculó así.";
     default:
       return "";
   }

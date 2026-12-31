@@ -162,7 +162,7 @@ function WhyThisValue({ data, selected, colors }: { data: CompanyDiagnosticData;
 
   const idea = dcfDetail
     ? "Nuvos estima el valor de la empresa analizando sus ganancias, el dinero que genera y los supuestos sobre su futuro."
-    : "Nuvos usa un modelo distinto para empresas del sector financiero: estima cuánto vale su capital propio a partir de su rentabilidad frente a su costo, en vez de proyectar flujo de caja libre.";
+    : "Para los bancos y otras empresas financieras, Nuvos usa un modelo diferente: en vez de calcular el flujo de caja libre (el dinero que le sobra a la empresa), mide cuánto vale el dinero de los dueños comparando cuánto gana la empresa con cuánto le cuesta ese dinero.";
 
   return (
     <LuxCard colors={colors} tint={colors.accent}>
@@ -177,7 +177,7 @@ function WhyThisValue({ data, selected, colors }: { data: CompanyDiagnosticData;
             <DetailRow label="Ganancia por acción usada" value={`$${scenData.eps!.toFixed(2)}`} colors={colors} />
             <DetailRow label="Múltiplo justo aplicado" value={`${scenData.fair_pe.toFixed(1)}x`} colors={colors} />
             {wacc?.wacc_pct != null && <DetailRow label="Tasa de descuento (WACC)" value={`${wacc.wacc_pct.toFixed(1)}%`} colors={colors} />}
-            {!!fairPe?.primary_anchor && <DetailRow label="Ancla del múltiplo justo" value={fairPe.primary_anchor} colors={colors} />}
+            {!!fairPe?.primary_anchor && <DetailRow label="Referencia usada para el múltiplo" value={fairPe.primary_anchor} colors={colors} />}
             {fcfTrack && (
               <>
                 <DetailRow label="Peso — enfoque de ganancias" value={`${valuation.dualTrack!.earnings_track_weight_pct!.toFixed(0)}%`} colors={colors} />
@@ -186,12 +186,12 @@ function WhyThisValue({ data, selected, colors }: { data: CompanyDiagnosticData;
             )}
             {finalValue != null && <DetailRow label="Valor combinado (real)" value={fmtPrice(finalValue)} colors={colors} />}
             <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 11, lineHeight: 15, color: colors.textMuted, marginTop: 8 }}>
-              Esta es una síntesis — el desglose completo (metodología, ponderaciones, fuentes y limitaciones) vive en la pestaña Valuación completa de Web.
+              Esto es un resumen. Puedes ver todos los detalles (cómo se calculó, qué peso tuvo cada parte, de dónde vienen los datos y sus límites) en la pestaña Valuación completa de Web.
             </Text>
           </View>
         ) : (
           <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 12.5, lineHeight: 18, color: colors.textSub, marginTop: 10 }}>
-            Los supuestos detallados de este modelo sectorial específico todavía no están disponibles en esta vista simplificada.
+            Todavía no tenemos los detalles de este modelo especial para este tipo de empresa en esta vista simple.
           </Text>
         )
       )}
@@ -252,7 +252,7 @@ function HistoricalChartSection({ data, colors }: { data: CompanyDiagnosticData;
     <LuxCard colors={colors} tint={colors.accent}>
       <LuxSectionLabel icon="time-outline" tint={colors.accent} label="¿Cómo ha variado esto en el tiempo?" colors={colors} />
       <Text style={{ fontFamily: LUX_FONT.body, fontSize: 14, lineHeight: 20, color: colors.text }}>
-        El precio real de la acción y el valor estimado por Nuvos no siempre se han movido igual — aquí puedes ver esa relación a lo largo de los años.
+        El precio real de la acción y el valor que calcula Nuvos no siempre suben y bajan igual — aquí puedes ver cómo se compararon a lo largo de los años.
       </Text>
 
       <Text style={{ fontFamily: LUX_FONT.title, fontSize: 14, color: colors.text, marginTop: 12 }}>{priceHistoryHeadline(todayBucket, data.ticker)}</Text>
@@ -346,7 +346,7 @@ export function EntenderValuacionContent({ data }: { data: CompanyDiagnosticData
     return (
       <View style={{ marginHorizontal: LUX_SPACE.lg, marginTop: LUX_SPACE.lg, padding: 16, borderRadius: 16, backgroundColor: colors.surface1, borderWidth: 1, borderColor: colors.border }}>
         <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 13.5, lineHeight: 19, color: colors.textSub, fontStyle: "italic" }}>
-          Todavía no hay una valoración real calculada para {data.ticker}.
+          Todavía no tenemos una valoración real calculada para {data.ticker}.
         </Text>
       </View>
     );
@@ -363,7 +363,7 @@ export function EntenderValuacionContent({ data }: { data: CompanyDiagnosticData
         <View style={{ marginHorizontal: LUX_SPACE.lg, marginTop: LUX_SPACE.lg, padding: 14, borderRadius: 14, backgroundColor: "rgba(239,68,68,0.08)", borderLeftWidth: 3, borderLeftColor: colors.down }}>
           <Text style={{ fontFamily: LUX_FONT.caption, fontSize: 10, color: colors.down, textTransform: "uppercase", marginBottom: 4 }}>Valoración en revisión</Text>
           <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 12, lineHeight: 17, color: colors.textSub }}>
-            Estos números son reales y trazables, pero todavía no deben leerse como una conclusión validada.
+            Estos números son reales y se pueden comprobar, pero todavía no debes tomarlos como una conclusión final.
             {valuation.reviewReason ? ` ${valuation.reviewReason}` : ""}
           </Text>
         </View>
@@ -375,7 +375,7 @@ export function EntenderValuacionContent({ data }: { data: CompanyDiagnosticData
       <LuxCard colors={colors} elevated tint={colors.accent}>
         <LuxSectionLabel icon="analytics-outline" tint={colors.accent} label="¿Cuánto cuesta y cuánto podría valer?" colors={colors} />
         <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 13, lineHeight: 19, color: colors.textSub, marginBottom: 10 }}>
-          El precio es lo que el mercado paga hoy; el valor estimado es lo que el modelo de Nuvos calcula que podría valer el negocio. No es una recomendación de compra o venta.
+          El precio es lo que la gente paga hoy por la acción. El valor estimado es lo que el modelo de Nuvos calcula que debería valer el negocio. Esto no es un consejo para comprar o vender.
         </Text>
         <PriceVsValue data={data} selected={selected} onSelect={setSelected} colors={colors} />
       </LuxCard>
@@ -388,7 +388,7 @@ export function EntenderValuacionContent({ data }: { data: CompanyDiagnosticData
 
       <View style={{ marginHorizontal: LUX_SPACE.lg, marginTop: 14, flexDirection: "row", gap: 6, justifyContent: "center" }}>
         <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 11, color: colors.textSub, textAlign: "center" }}>
-          Esta información es educativa y no constituye una recomendación de compra o venta.
+          Esta información es educativa. No es un consejo para comprar o vender.
         </Text>
       </View>
     </View>

@@ -153,10 +153,10 @@ function NormalizedFcfNote({ year, value, colors }: { year: string; value: numbe
         <View style={{ paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999, backgroundColor: colors.border }}>
           <Text style={{ fontFamily: LUX_FONT.caption, fontSize: 9.5, color: colors.textSub, textTransform: "uppercase" }}>Ajuste Nuvos</Text>
         </View>
-        <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 10.5, color: colors.textMuted, flex: 1 }}>no es el flujo de caja realmente reportado</Text>
+        <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 10.5, color: colors.textMuted, flex: 1 }}>no es el flujo de caja que la empresa reportó</Text>
       </View>
       <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 12.5, lineHeight: 18, color: colors.textSub }}>
-        Separando la inversión de mantenimiento de la de crecimiento, el flujo de caja "normalizado" en {year}{" "}
+        Separamos el dinero usado para mantener el negocio del dinero usado para crecer. Con ese ajuste, el flujo de caja "normalizado" en {year}{" "}
         sería de <Text style={{ fontFamily: LUX_FONT.title, color: colors.text }}>{fmtMoney(value)}</Text>.
       </Text>
     </View>
@@ -171,7 +171,7 @@ function DebtVsCashView({ debt, cash, colors }: { debt: number; cash: number; co
         <Text style={{ fontFamily: LUX_FONT.title, fontSize: 15, color: colors.text }}>{fmtMoney(debt)}</Text>
       </View>
       <View style={{ flex: 1, borderRadius: 14, padding: 12, backgroundColor: luxRgba(colors.accent, 0.1), borderWidth: 1, borderColor: luxRgba(colors.accent, 0.4) }}>
-        <Text style={{ fontFamily: LUX_FONT.caption, fontSize: 10, color: colors.accent, textTransform: "uppercase", marginBottom: 4 }}>Efectivo y equivalentes</Text>
+        <Text style={{ fontFamily: LUX_FONT.caption, fontSize: 10, color: colors.accent, textTransform: "uppercase", marginBottom: 4 }}>Efectivo disponible</Text>
         <Text style={{ fontFamily: LUX_FONT.title, fontSize: 15, color: colors.text }}>{fmtMoney(cash)}</Text>
       </View>
     </View>
@@ -198,8 +198,8 @@ export function EntenderFinanzasContent({ data }: { data: CompanyDiagnosticData 
     return (
       <View style={{ marginHorizontal: LUX_SPACE.lg, marginTop: LUX_SPACE.lg, padding: 16, borderRadius: 16, backgroundColor: colors.surface1, borderWidth: 1, borderColor: colors.border }}>
         <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 13.5, lineHeight: 19, color: colors.textSub, fontStyle: "italic" }}>
-          Todavía no hay suficientes estados financieros anuales reales para {data.ticker} — esta fase depende de
-          ese histórico y no puede construirse sin inventar cifras.
+          Todavía no hay suficientes años de datos financieros reales de {data.ticker} — esta fase necesita ese
+          historial y no podemos inventar cifras para completarla.
         </Text>
       </View>
     );
@@ -249,7 +249,7 @@ export function EntenderFinanzasContent({ data }: { data: CompanyDiagnosticData 
         <Text style={{ fontFamily: LUX_FONT.body, fontSize: 14, lineHeight: 20, color: colors.text }}>{sellingMoreIdea(data.companyName, ft)}</Text>
         <RevenueBarChart years={ft.years} revenue={ft.revenue} colors={colors} />
         <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 11, lineHeight: 16, color: colors.textMuted, marginTop: 10 }}>
-          Cifras anuales reales por año fiscal, {ft.years[0]}–{ft.years[ft.years.length - 1]}, en dólares. Fuente: estados financieros anuales reportados (FMP).
+          Cifras reales de cada año fiscal, {ft.years[0]}–{ft.years[ft.years.length - 1]}, en dólares. Fuente: los reportes financieros anuales de la empresa (FMP).
         </Text>
       </LuxCard>
 
@@ -269,12 +269,12 @@ export function EntenderFinanzasContent({ data }: { data: CompanyDiagnosticData 
         )}
         {!!latestOperatingMargin && (
           <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 12.5, lineHeight: 18, color: colors.textSub, marginTop: 6 }}>
-            Margen operativo real (antes de impuestos e intereses) en {latestOperatingMargin.year}:{" "}
-            <Text style={{ fontFamily: LUX_FONT.title, color: colors.text }}>{latestOperatingMargin.value.toFixed(1)}%</Text> — distinto del margen neto de arriba, que ya incluye esos costos.
+            Margen operativo real (lo que queda antes de pagar impuestos e intereses) en {latestOperatingMargin.year}:{" "}
+            <Text style={{ fontFamily: LUX_FONT.title, color: colors.text }}>{latestOperatingMargin.value.toFixed(1)}%</Text> — es distinto del margen neto de arriba, que ya incluye esos pagos.
           </Text>
         )}
         <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 11, lineHeight: 16, color: colors.textMuted, marginTop: 10 }}>
-          Cifras anuales reales (no se mezclan con datos trimestrales). Fuente: estados financieros anuales reportados (FMP).
+          Cifras reales de todo el año (no se mezclan con datos de un solo trimestre). Fuente: los reportes financieros anuales de la empresa (FMP).
         </Text>
       </LuxCard>
 
@@ -292,27 +292,27 @@ export function EntenderFinanzasContent({ data }: { data: CompanyDiagnosticData 
             : "Flujo de caja real no disponible todavía para esta empresa."}
         </Text>
         {isBank ? (
-          <NotApplicableForSector reason="gran parte de su flujo de caja 'operativo' refleja depósitos y préstamos, no la operación del negocio en el sentido convencional." colors={colors} />
+          <NotApplicableForSector reason="gran parte de ese dinero viene de depósitos y préstamos, no de operar el negocio como lo haría una empresa normal." colors={colors} />
         ) : latestOcf && latestCapex && latestFcfReported ? (
           <CashFlowSteps
             colors={colors}
             steps={[
-              { label: "Efectivo de operaciones (OCF)", value: fmtMoney(latestOcf.value) },
-              { label: "Inversiones de capital (CapEx)", value: `-${fmtMoney(latestCapex.value)}` },
-              { label: "Efectivo restante (FCF reportado)", value: fmtMoney(latestFcfReported.value) },
+              { label: "Dinero que entra de operar el negocio (OCF)", value: fmtMoney(latestOcf.value) },
+              { label: "Dinero invertido en el negocio (CapEx)", value: `-${fmtMoney(latestCapex.value)}` },
+              { label: "Dinero que le queda (FCF reportado)", value: fmtMoney(latestFcfReported.value) },
             ]}
           />
         ) : null}
         {!isBank && (
           <>
             <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 12.5, lineHeight: 18, color: colors.textSub, marginTop: 10 }}>
-              Declarar ganancias (arriba) no es lo mismo que generar efectivo: una empresa puede ser rentable en el papel y aun así necesitar mucho dinero real para operar e invertir.
+              Tener ganancias (arriba) no es lo mismo que tener efectivo en mano: una empresa puede ganar dinero "en papel" y aun así necesitar mucho efectivo real para seguir operando e invirtiendo.
             </Text>
             {!!latestFcfNormalized && (
               <NormalizedFcfNote year={latestFcfNormalized.year} value={latestFcfNormalized.value} colors={colors} />
             )}
             <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 11, lineHeight: 16, color: colors.textMuted, marginTop: 10 }}>
-              Cifras anuales reales reportadas (FMP) — Efectivo de operaciones e Inversiones de capital, sin ajustar.
+              Cifras reales reportadas por la empresa (FMP) — dinero de operar el negocio y dinero invertido en él, sin ningún ajuste.
             </Text>
           </>
         )}
@@ -331,7 +331,7 @@ export function EntenderFinanzasContent({ data }: { data: CompanyDiagnosticData 
             : "Deuda y efectivo no disponibles todavía para esta empresa."}
         </Text>
         {isBank ? (
-          <NotApplicableForSector reason="su 'deuda' incluye los depósitos de clientes, que no son una obligación comparable a la deuda de una empresa operativa." colors={colors} />
+          <NotApplicableForSector reason="su 'deuda' incluye el dinero de los depósitos de sus clientes, que no es lo mismo que la deuda de una empresa normal." colors={colors} />
         ) : debtCash ? (
           <DebtVsCashView debt={debtCash.debt} cash={debtCash.cash} colors={colors} />
         ) : null}
@@ -339,15 +339,15 @@ export function EntenderFinanzasContent({ data }: { data: CompanyDiagnosticData 
           <>
             {!!latestOcf && (
               <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 12.5, lineHeight: 18, color: colors.textSub, marginTop: 10 }}>
-                Capacidad de generar efectivo: en {latestOcf.year}, el efectivo real de sus operaciones fue de{" "}
+                Capacidad de generar efectivo: en {latestOcf.year}, el dinero real que entró de operar el negocio fue de{" "}
                 <Text style={{ fontFamily: LUX_FONT.title, color: colors.text }}>{fmtMoney(latestOcf.value)}</Text>.
               </Text>
             )}
             <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 12.5, lineHeight: 18, color: colors.textSub, marginTop: 6 }}>
-              Esta comparación por sí sola no basta para concluir si puede cubrir todas sus obligaciones — no incluye compromisos como arrendamientos u otras obligaciones que podrían no estar reflejados aquí.
+              Esta comparación sola no alcanza para saber si la empresa puede pagar todo lo que debe — no incluye otros compromisos, como contratos de renta a largo plazo, que podrían no estar aquí.
             </Text>
             <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 11, lineHeight: 16, color: colors.textMuted, marginTop: 10 }}>
-              Cifras reales más recientes reportadas (FMP) — deuda financiera y efectivo/equivalentes.
+              Cifras reales más recientes reportadas por la empresa (FMP) — deuda financiera y efectivo disponible.
             </Text>
           </>
         )}

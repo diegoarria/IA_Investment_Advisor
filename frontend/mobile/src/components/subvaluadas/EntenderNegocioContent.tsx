@@ -71,7 +71,7 @@ function RevenueBarsDetail({ rows, colors }: { rows: { category: string; percent
         </View>
       ))}
       <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 10.5, color: colors.textMuted, marginTop: 2 }}>
-        % del ingreso total más reciente reportado, por línea de negocio. Clasificación propia de Nuvos, no idéntica a los segmentos exactos del reporte oficial.
+        % del ingreso total más reciente, por línea de negocio. Este agrupamiento es de Nuvos y puede no coincidir exactamente con los segmentos del reporte oficial.
       </Text>
     </View>
   );
@@ -99,11 +99,11 @@ function TopRevenueFactView({ top, others, colors }: { top: { category: string; 
 function AdModelDetail({ colors }: { colors: LuxColors }) {
   return (
     <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 12.5, lineHeight: 18, color: colors.textSub }}>
-      La persona que busca en Google no es quien le paga — Alphabet no le cobra por usar el buscador. Quien
-      paga directamente es el anunciante, por el espacio publicitario. Por separado, una empresa que usa
-      Google Cloud paga directamente por el cómputo que consume — un negocio distinto al de publicidad.
-      Una porción menor de ingresos sí viene de una persona pagando directamente, como YouTube Premium o
-      un teléfono Pixel.
+      Quien busca en Google no le paga a Alphabet — usar el buscador es gratis. Quien sí paga es el
+      anunciante, por el espacio publicitario. Aparte, las empresas que usan Google Cloud pagan
+      directamente por el servicio de cómputo que usan — un negocio distinto al de la publicidad.
+      Una parte más pequeña de los ingresos sí viene de personas que pagan directamente, como con
+      YouTube Premium o un teléfono Pixel.
     </Text>
   );
 }
@@ -146,7 +146,7 @@ export function EntenderNegocioContent({ data }: { data: CompanyDiagnosticData }
     return (
       <View style={{ marginHorizontal: LUX_SPACE.lg, marginTop: LUX_SPACE.lg, padding: 16, borderRadius: 16, backgroundColor: colors.surface1, borderWidth: 1, borderColor: colors.border, flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
         <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 12.5, color: colors.textSub, flex: 1, marginRight: 10 }}>
-          No pudimos cargar el contenido de Modelo de negocio por ahora.
+          No pudimos cargar esta sección por ahora.
         </Text>
         <TouchableOpacity onPress={retry}>
           <Text style={{ fontFamily: LUX_FONT.title, fontSize: 12.5, color: colors.accent }}>Reintentar</Text>
@@ -163,8 +163,8 @@ export function EntenderNegocioContent({ data }: { data: CompanyDiagnosticData }
     return (
       <View style={{ marginHorizontal: LUX_SPACE.lg, marginTop: LUX_SPACE.lg, padding: 16, borderRadius: 16, backgroundColor: colors.surface1, borderWidth: 1, borderColor: colors.border }}>
         <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 13.5, lineHeight: 19, color: colors.textSub, fontStyle: "italic" }}>
-          Todavía no hay contenido editorial (publicado o en vista previa) para {data.ticker} — esta fase depende de ese
-          contenido y no puede construirse sin inventar información.
+          Todavía no hay contenido para {data.ticker}. Esta parte necesita esa información real,
+          así que no podemos mostrarla sin inventar datos.
         </Text>
       </View>
     );
@@ -230,7 +230,7 @@ export function EntenderNegocioContent({ data }: { data: CompanyDiagnosticData }
       <LuxCard colors={colors}>
         <LuxSectionLabel icon="cash-outline" tint={colors.accent} label={isGoogleAdModel ? "¿Cómo gana dinero Google?" : "¿Cómo gana dinero?"} colors={colors} />
         <Text style={{ fontFamily: LUX_FONT.body, fontSize: 14, lineHeight: 20, color: colors.text }}>
-          {isGoogleAdModel ? "Su principal negocio es la publicidad." : "Cobra directamente a sus clientes, línea de negocio por línea de negocio."}
+          {isGoogleAdModel ? "Su principal negocio es la publicidad." : "Le cobra directamente a sus clientes, en cada una de sus líneas de negocio."}
         </Text>
         {isGoogleAdModel ? (
           <LuxFlowSteps
@@ -258,16 +258,16 @@ export function EntenderNegocioContent({ data }: { data: CompanyDiagnosticData }
         <LuxCard colors={colors}>
           <LuxSectionLabel icon="people-outline" tint={colors.accent} label="¿Quiénes son sus clientes?" colors={colors} />
           <Text style={{ fontFamily: LUX_FONT.body, fontSize: 14, lineHeight: 20, color: colors.text }}>
-            No todas las personas que usan un producto de Alphabet son, en sentido estricto, sus clientes.
+            No todas las personas que usan un producto de Alphabet son, en realidad, sus clientes.
           </Text>
           <View style={{ flexDirection: "row", gap: 8, marginTop: 10 }}>
             <View style={{ flex: 1, borderRadius: 14, padding: 12, backgroundColor: colors.surface3 }}>
               <Text style={{ fontFamily: LUX_FONT.caption, fontSize: 10.5, color: colors.textSub, textTransform: "uppercase", marginBottom: 4 }}>No le pagan directamente</Text>
-              <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 12.5, lineHeight: 17, color: colors.text }}>Personas que usan Google Search o YouTube de forma gratuita.</Text>
+              <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 12.5, lineHeight: 17, color: colors.text }}>Personas que usan Google Search o YouTube de forma gratis.</Text>
             </View>
             <View style={{ flex: 1, borderRadius: 14, padding: 12, backgroundColor: luxRgba(colors.accent, 0.1), borderWidth: 1, borderColor: luxRgba(colors.accent, 0.35) }}>
               <Text style={{ fontFamily: LUX_FONT.caption, fontSize: 10.5, color: colors.accent, textTransform: "uppercase", marginBottom: 4 }}>Sí le pagan directamente</Text>
-              <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 12.5, lineHeight: 17, color: colors.text }}>Anunciantes, empresas clientes de Google Cloud, y personas con una suscripción (YouTube Premium) o un dispositivo (Pixel).</Text>
+              <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 12.5, lineHeight: 17, color: colors.text }}>Los anunciantes, las empresas que usan Google Cloud, y las personas que pagan una suscripción (como YouTube Premium) o compran un dispositivo (como Pixel).</Text>
             </View>
           </View>
         </LuxCard>
@@ -294,7 +294,7 @@ export function EntenderNegocioContent({ data }: { data: CompanyDiagnosticData }
             </LuxExpandRow>
           </>
         ) : (
-          <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 14, lineHeight: 20, color: colors.textSub }}>Ventajas competitivas no disponibles todavía para esta empresa.</Text>
+          <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 14, lineHeight: 20, color: colors.textSub }}>Todavía no tenemos esta información para esta empresa.</Text>
         )}
       </LuxCard>
     </View>

@@ -115,8 +115,8 @@ export function ConocerLiderazgoContent({ data }: { data: CompanyDiagnosticData 
     return (
       <View style={{ marginHorizontal: LUX_SPACE.lg, marginTop: LUX_SPACE.lg, padding: 16, borderRadius: 16, backgroundColor: colors.surface1, borderWidth: 1, borderColor: colors.border }}>
         <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 13.5, lineHeight: 19, color: colors.textSub, fontStyle: "italic" }}>
-          Todavía no hay contenido investigado y verificado sobre el liderazgo de {data.ticker} — esta fase depende
-          de esa investigación real y no puede construirse sin inventar información.
+          Todavía no tenemos información investigada y verificada sobre el liderazgo de {data.ticker} — esta parte
+          necesita esa investigación real, y no podemos inventarla.
         </Text>
       </View>
     );
@@ -152,8 +152,8 @@ export function ConocerLiderazgoContent({ data }: { data: CompanyDiagnosticData 
         </View>
         <LuxExpandRow colors={colors}>
           <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 13, lineHeight: 19, color: colors.textSub }}>
-            El CEO no toma todas las decisiones operativas por sí solo, pero sí coordina la estrategia general y
-            responde directamente ante el consejo de administración y los accionistas.
+            El CEO no toma solo todas las decisiones del día a día, pero sí guía la estrategia general de la
+            empresa y le responde directamente a la junta directiva y a los accionistas.
           </Text>
           <LuxSourceChips raw={leadership.ceo.source_name} colors={colors} />
         </LuxExpandRow>
@@ -165,7 +165,7 @@ export function ConocerLiderazgoContent({ data }: { data: CompanyDiagnosticData 
         <Text style={{ fontFamily: LUX_FONT.body, fontSize: 14, lineHeight: 20, color: colors.text }}>
           {capexFlow
             ? `En el año fiscal ${ca.fiscal_year ?? ""}, reinvirtió en el negocio, recompró acciones y pagó dividendos${ca.debt_direction ? ` — pero su deuda de largo plazo ${ca.debt_direction}, no bajó` : ""}.`
-            : ca.sector_note ?? caNote ?? "Esta empresa asigna su capital de forma distinta a una empresa industrial — ver detalle."}
+            : ca.sector_note ?? caNote ?? "Esta empresa usa su dinero de una forma distinta a una empresa industrial — mira el detalle."}
         </Text>
         {capexFlow && (
           <CapitalAllocationFlow
@@ -211,7 +211,7 @@ export function ConocerLiderazgoContent({ data }: { data: CompanyDiagnosticData 
         <LuxCard colors={colors}>
           <LuxSectionLabel icon="checkmark-done-outline" tint={colors.accent} label="¿Sus decisiones han funcionado?" colors={colors} />
           <Text style={{ fontFamily: LUX_FONT.body, fontSize: 14, lineHeight: 20, color: colors.text }}>
-            Una decisión importante de inversión, y lo que se observó después — sin afirmar causalidad que la evidencia no respalda.
+            Una decisión importante que tomó la empresa, y lo que pasó después — sin decir que una cosa causó la otra, porque no hay pruebas suficientes de eso.
           </Text>
           <LuxFlowSteps
             colors={colors}
@@ -223,8 +223,8 @@ export function ConocerLiderazgoContent({ data }: { data: CompanyDiagnosticData 
           />
           <LuxExpandRow colors={colors}>
             <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 12.5, lineHeight: 18, color: colors.textSub }}>
-              Esto no es una calificación del CEO ni una conclusión definitiva — es una observación de dos hechos
-              reales ocurridos en el mismo período, no una prueba de que uno causó el otro.
+              Esto no es una calificación del CEO ni una conclusión final — es solo ver dos hechos reales que
+              pasaron en el mismo período, no una prueba de que uno causó el otro.
             </Text>
             <LuxSourceChips raw={decision.source_name} colors={colors} />
           </LuxExpandRow>
@@ -236,15 +236,15 @@ export function ConocerLiderazgoContent({ data }: { data: CompanyDiagnosticData 
         <LuxSectionLabel icon="people-circle-outline" tint={colors.accent} label="¿Sus intereses se parecen a los de los accionistas?" colors={colors} />
         <Text style={{ fontFamily: LUX_FONT.body, fontSize: 14, lineHeight: 20, color: colors.text }}>
           {ownership
-            ? "Una parte real de su compensación depende de qué tan bien le vaya a la acción frente a sus pares — pero su tenencia directa de acciones es pequeña."
-            : "Una parte real de su compensación depende de qué tan bien le vaya a la acción frente a sus pares — su tenencia directa de acciones no pudo confirmarse en esta investigación."}
+            ? "Una parte real de lo que gana depende de qué tan bien le vaya a la acción comparada con empresas similares — pero las acciones que tiene a su nombre son pocas."
+            : "Una parte real de lo que gana depende de qué tan bien le vaya a la acción comparada con empresas similares — pero no pudimos confirmar cuántas acciones tiene a su nombre en esta investigación."}
         </Text>
         {ownership && ownershipShares != null && (
           <View style={{ marginTop: 10, padding: 12, borderRadius: 14, backgroundColor: colors.surface3 }}>
-            <Text style={{ fontFamily: LUX_FONT.caption, fontSize: 11, color: colors.textSub, textTransform: "uppercase", marginBottom: 4 }}>Tenencia directa de acciones</Text>
+            <Text style={{ fontFamily: LUX_FONT.caption, fontSize: 11, color: colors.textSub, textTransform: "uppercase", marginBottom: 4 }}>Acciones que tiene a su nombre</Text>
             <Text style={{ fontFamily: LUX_FONT.title, fontSize: 16, color: colors.text }}>~{ownership.ownership_pct_approx}% del total en circulación</Text>
             <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 11.5, lineHeight: 16, color: colors.textSub, marginTop: 4 }}>
-              {ownershipShares.toLocaleString("en-US")} acciones directas (Form 4, SEC) — no basta por sí sola para concluir alineación.
+              {ownershipShares.toLocaleString("en-US")} acciones a su nombre (Form 4, SEC) — esto solo no alcanza para saber si sus intereses están alineados con los accionistas.
             </Text>
           </View>
         )}
@@ -278,7 +278,7 @@ export function ConocerLiderazgoContent({ data }: { data: CompanyDiagnosticData 
           )}
           {!!incentive.pay_ratio && (
             <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 12, lineHeight: 17, color: colors.textSub, marginTop: 6 }}>
-              Proporción CEO-empleado mediano: {incentive.pay_ratio.ceo_to_median_employee}.
+              Cuánto gana el CEO comparado con un empleado típico: {incentive.pay_ratio.ceo_to_median_employee}.
             </Text>
           )}
           <View style={{ marginTop: 6 }}>

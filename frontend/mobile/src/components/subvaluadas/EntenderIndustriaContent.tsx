@@ -84,8 +84,8 @@ export function EntenderIndustriaContent({ data }: { data: CompanyDiagnosticData
     return (
       <View style={{ marginHorizontal: LUX_SPACE.lg, marginTop: LUX_SPACE.lg, padding: 16, borderRadius: 16, backgroundColor: colors.surface1, borderWidth: 1, borderColor: colors.border }}>
         <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 13.5, lineHeight: 19, color: colors.textSub, fontStyle: "italic" }}>
-          Todavía no hay contenido investigado y verificado sobre la industria y competencia de {data.ticker} — esta
-          fase depende de esa investigación real y no puede construirse sin inventar información.
+          Todavía no tenemos información verificada sobre la industria y la competencia de {data.ticker}. Esta parte
+          solo se puede mostrar con datos reales, así que no inventamos nada aquí.
         </Text>
       </View>
     );
@@ -106,7 +106,7 @@ export function EntenderIndustriaContent({ data }: { data: CompanyDiagnosticData
         <LuxCard colors={colors} elevated tint={colors.accent}>
           <LuxSectionLabel icon="layers-outline" tint={colors.accent} label="¿Contra quién compite?" colors={colors} />
           <Text style={{ fontFamily: LUX_FONT.body, fontSize: 14, lineHeight: 20, color: colors.text }}>
-            Compite en varios negocios distintos, con rivales diferentes según el producto.
+            Tiene varios negocios distintos, y la competencia cambia según el producto.
           </Text>
           {competitors.map((row) => {
             const ms = row.segment ? findMarketShareForSegment(industry.market_share, row.segment) : undefined;
@@ -170,7 +170,7 @@ export function EntenderIndustriaContent({ data }: { data: CompanyDiagnosticData
         <LuxCard colors={colors}>
           <LuxSectionLabel icon="shield-half-outline" tint={colors.accent} label="¿Qué tan fuerte es frente a sus competidores?" colors={colors} />
           <Text style={{ fontFamily: LUX_FONT.body, fontSize: 14, lineHeight: 20, color: colors.text }}>
-            Sus ventajas no se entienden en abstracto — se entienden frente a rivales concretos.
+            No basta con hablar de sus ventajas en general — hay que verlas frente a rivales reales.
           </Text>
           <View style={{ marginTop: 10, padding: 12, borderRadius: 14, backgroundColor: colors.surface3 }}>
             <Text style={{ fontFamily: LUX_FONT.caption, fontSize: 11, color: colors.accent, textTransform: "uppercase", marginBottom: 4 }}>Frente a {mainRival.rival}</Text>
@@ -196,7 +196,7 @@ export function EntenderIndustriaContent({ data }: { data: CompanyDiagnosticData
         <LuxCard colors={colors}>
           <LuxSectionLabel icon="swap-horizontal-outline" tint={colors.accent} label="¿Qué podría cambiar su industria?" colors={colors} />
           <Text style={{ fontFamily: LUX_FONT.body, fontSize: 14, lineHeight: 20, color: colors.text }}>
-            {shift.is_prediction ? "Esto es un cambio en desarrollo — no una certeza ya confirmada." : "Esto ya es un hecho, no una hipótesis futura."}
+            {shift.is_prediction ? "Esto todavía está pasando — no es algo seguro ni confirmado." : "Esto ya pasó, no es algo que podría pasar en el futuro."}
           </Text>
           <LuxFlowSteps
             colors={colors}
@@ -224,7 +224,7 @@ export function EntenderIndustriaContent({ data }: { data: CompanyDiagnosticData
         <LuxCard colors={colors}>
           <LuxSectionLabel icon="eye-outline" tint={colors.accent} label="¿Qué deberíamos vigilar?" colors={colors} />
           <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 12.5, lineHeight: 18, color: colors.textSub, marginBottom: 8 }}>
-            Esto es un resumen para recordar lo que viste arriba — no repite todos los riesgos de la pestaña Riesgos.
+            Este es un resumen rápido de lo que viste arriba — no repite todos los riesgos de la pestaña Riesgos.
           </Text>
           {watch.map((item, i) => (
             <View key={i} style={{ flexDirection: "row", gap: 8, marginBottom: 6 }}>

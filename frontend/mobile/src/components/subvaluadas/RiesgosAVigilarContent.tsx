@@ -141,7 +141,7 @@ export function RiesgosAVigilarContent({ data }: { data: CompanyDiagnosticData }
     return (
       <View style={{ marginHorizontal: LUX_SPACE.lg, marginTop: LUX_SPACE.lg, padding: 16, borderRadius: 16, backgroundColor: colors.surface1, borderWidth: 1, borderColor: colors.border, flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
         <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 12.5, color: colors.textSub, flex: 1, marginRight: 10 }}>
-          No pudimos cargar los riesgos editoriales por ahora.
+          No pudimos cargar los riesgos por ahora.
         </Text>
         <TouchableOpacity onPress={retry}>
           <Text style={{ fontFamily: LUX_FONT.title, fontSize: 12.5, color: colors.accent }}>Reintentar</Text>
@@ -156,7 +156,7 @@ export function RiesgosAVigilarContent({ data }: { data: CompanyDiagnosticData }
     return (
       <LuxCard colors={colors} tint={colors.accent}>
         <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 14, lineHeight: 20, color: colors.textSub, fontStyle: "italic" }}>
-          Todavía no hay riesgos editoriales publicados para esta empresa.
+          Todavía no hemos publicado un análisis de riesgos para esta empresa.
         </Text>
       </LuxCard>
     );
@@ -186,7 +186,7 @@ export function RiesgosAVigilarContent({ data }: { data: CompanyDiagnosticData }
       <View style={{ marginHorizontal: LUX_SPACE.lg, marginTop: 14, flexDirection: "row", alignItems: "center", gap: 6, justifyContent: "center" }}>
         <Ionicons name="alert-circle-outline" size={13} color={colors.textMuted} />
         <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 11.5, color: colors.textSub, textAlign: "center" }}>
-          Esta información es educativa y no constituye una recomendación de compra o venta.
+          Esta información es educativa y no es una recomendación de compra o venta.
         </Text>
       </View>
     </View>
