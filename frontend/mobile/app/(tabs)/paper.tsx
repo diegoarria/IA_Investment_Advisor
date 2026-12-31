@@ -12,6 +12,7 @@ import { posthog } from "../../src/config/posthog";
 import { usePaperStore, PAPER_INITIAL_CASH } from "../../src/lib/paperStore";
 import { useSubscriptionStore, hasPremiumAccess } from "../../src/lib/subscriptionStore";
 import PaywallModal from "../../src/components/PaywallModal";
+import { useTheme } from "../../src/lib/ThemeContext";
 
 interface PaperAnalysis {
   verdict: "practice_more" | "promising" | "ready";
@@ -123,6 +124,7 @@ const SM = StyleSheet.create({
 // ─── Main Screen ──────────────────────────────────────────────────────────────
 export default function PaperScreen() {
   const { t, i18n } = useTranslation();
+  const { colors } = useTheme();
   const s = darkStyles;
   const subStore = useSubscriptionStore();
   const isPremiumAccess = hasPremiumAccess(subStore);
@@ -251,7 +253,7 @@ export default function PaperScreen() {
   const isUp = totalReturn >= 0;
 
   return (
-    <SafeAreaView style={s.container}>
+    <SafeAreaView style={[s.container, { backgroundColor: colors.bg }]}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
         <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
 
