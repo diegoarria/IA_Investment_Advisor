@@ -8,12 +8,17 @@
 // versión usaba sigue intacto y sin tocar, simplemente esta pantalla ya
 // no lo consume.
 //
-// 2026-12-31 (segunda pasada): conectado al motor REAL de correlación
-// (GET /api/portfolio-exposure/correlation/{id}) — ya no es un prototipo
-// de demostración. La correlación completa, la correlación en caídas, el
-// diagnóstico de diversificación y el riesgo general vienen TODOS del
-// backend; esta pantalla solo renderiza, nunca recalcula (Diego: "no
-// duplicar lógica financiera").
+// REDISEÑO ARQUITECTÓNICO (2026-12-31, tercer incidente en producción):
+// antes, "Tu portafolio" solo se mostraba cuando el análisis cuantitativo
+// de correlación tenía éxito — un portafolio con pocas posiciones y una
+// reciente mostraba "insufficient_data" y el usuario no podía ver NI
+// SIQUIERA su propio portafolio. Diego: "SIEMPRE SIEMPRE SIEMPRE DEBE
+// PODER LEER EL PORTAFOLIO DEL USUARIO". Ahora la respuesta separa dos
+// capas con disponibilidad independiente: `positions`/`total_value`
+// (SIEMPRE presente si hay posiciones, nunca depende de historial de
+// precios) y `full_correlation`/`downside_correlation`/`risk` (análisis
+// cuantitativo, cada bloque con su propio estado — uno insuficiente
+// nunca bloquea a los demás ni al portafolio).
 //
 // Usa el tema estándar de la app (useTheme) — Diego revirtió la identidad
 // "Institutional Intelligence" por consistencia visual (2026-12-31).
@@ -32,16 +37,35 @@ import { InfoTooltip } from "../../src/components/plus/InfoTooltip";
 import { HowToInterpretPanel } from "../../src/components/plus/HowToInterpretPanel";
 import { CORRELATION_RAMP } from "../../src/components/plus/theme";
 
+type Position = {
+  ticker: string;
+  name: string | null;
+  shares: number | null;
+  market_value: number | null;
+  weight_pct: number | null;
+  verifiable: boolean;
+  unverifiable_reason: string | null;
+};
+
 type DownsideAPIPair = { a: string; b: string; value: number | null; insufficient_data: boolean; n_months: number };
 type CorrelationResponse = {
-  status: "ok" | "insufficient_assets" | "insufficient_data";
+  status: "ok" | "insufficient_assets";
+  positions: Position[];
+  total_value: number | null;
+  position_count: number;
   tickers: string[];
   weights: Record<string, number>;
+  correlation_status?: "ok" | "insufficient_data";
   full_correlation: Record<string, Record<string, number | null>>;
   downside_correlation: { pairs: DownsideAPIPair[]; average: number | null; insufficient_data: boolean };
   diagnosis: { finding: string; evidence: string; interpretation: string; implication: string } | null;
-  risk: { annualized_volatility_pct: number | null; max_drawdown_pct: number | null; weighted_beta: number | null; status: string };
-  excluded_tickers?: string[];
+  risk: {
+    status: "ok" | "insufficient_data";
+    annualized_volatility_pct: number | null;
+    max_drawdown_pct: number | null;
+    weighted_beta: number | null;
+    excluded_tickers?: string[];
+  };
 };
 
 function toPairs(tickers: string[], matrix: Record<string, Record<string, number | null>>): CorrelationPair[] {
@@ -96,6 +120,11 @@ function DiagnosisCard({ diagnosis, colors }: { diagnosis: NonNullable<Correlati
   );
 }
 
+function formatMoney(value: number | null): string {
+  if (value == null) return "—";
+  return `$${value.toLocaleString("es-MX", { maximumFractionDigits: 0 })}`;
+}
+
 export default function PortfolioXRayScreen() {
   const { colors } = useTheme();
   const [loading, setLoading] = useState(true);
@@ -113,7 +142,8 @@ export default function PortfolioXRayScreen() {
 
   useEffect(() => { load(); }, [load]);
 
-  const positions = data ? data.tickers.map((t) => ({ ticker: t, weightPct: Math.round((data.weights[t] ?? 0) * 1000) / 10 })) : [];
+  const hasPositions = !!data && data.position_count > 0;
+  const canCorrelate = !!data && data.status === "ok"; // >= 2 activos verificables
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }} edges={["top", "left", "right"]}>
@@ -139,104 +169,129 @@ export default function PortfolioXRayScreen() {
 
         {!loading && error && (
           <PlusCard colors={colors}>
-            <Text style={{ fontSize: 12.5, color: colors.textSub, marginBottom: 8 }}>No pudimos calcular la correlación de tu portafolio en este momento.</Text>
+            <Text style={{ fontSize: 12.5, color: colors.textSub, marginBottom: 8 }}>No pudimos analizar tu portafolio en este momento.</Text>
             <TouchableOpacity onPress={load}>
               <Text style={{ fontSize: 12.5, fontFamily: "DMSans_700Bold", color: colors.accent }}>Reintentar</Text>
             </TouchableOpacity>
           </PlusCard>
         )}
 
-        {!loading && !error && data?.status === "insufficient_assets" && (
+        {!loading && !error && data && !hasPositions && (
           <PlusCard colors={colors}>
             <Text style={{ fontSize: 12.5, lineHeight: 18, color: colors.textSub }}>
-              Necesitas al menos 2 posiciones reales en tu portafolio para diagnosticar correlación. Agrega otra
-              posición en Patrimonio y vuelve aquí.
+              Todavía no tienes posiciones registradas en tu portafolio. Agrega al menos una posición en Patrimonio y
+              vuelve aquí para ver tu diagnóstico.
             </Text>
           </PlusCard>
         )}
 
-        {!loading && !error && data?.status === "insufficient_data" && (
-          <PlusCard colors={colors}>
-            <Text style={{ fontSize: 12.5, lineHeight: 18, color: colors.textSub }}>
-              Todavía no tenemos suficiente historial de precios para los activos de tu portafolio como para calcular
-              una correlación confiable.
-            </Text>
-          </PlusCard>
-        )}
-
-        {!loading && !error && data?.status === "ok" && (
+        {/* Tu portafolio — SIEMPRE visible si hay posiciones, sin importar si
+            el análisis cuantitativo de correlación pudo calcularse. */}
+        {!loading && !error && data && hasPositions && (
           <>
-            {data.excluded_tickers && data.excluded_tickers.length > 0 && (
-              <PlusCard colors={colors} tint="#f59e0b">
-                <Text style={{ fontSize: 12.5, lineHeight: 18, color: colors.textSub }}>
-                  No incluimos {data.excluded_tickers.join(", ")} en este análisis —{" "}
-                  {data.excluded_tickers.length === 1 ? "fue agregado" : "fueron agregados"} hace poco y aún no{" "}
-                  {data.excluded_tickers.length === 1 ? "tiene" : "tienen"} suficiente historial de precios. El resto
-                  de tu portafolio sí se analizó.
-                </Text>
-              </PlusCard>
-            )}
-
             <PlusCard colors={colors}>
-              <PlusSectionLabel colors={colors}>Tu portafolio</PlusSectionLabel>
+              <View style={{ flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", marginBottom: 8 }}>
+                <PlusSectionLabel colors={colors}>Tu portafolio</PlusSectionLabel>
+                <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: colors.text }}>{formatMoney(data.total_value)}</Text>
+              </View>
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
-                {positions.map((p) => (
+                {data.positions.map((p) => (
                   <View key={p.ticker} style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
                     <StockAvatar ticker={p.ticker} size={22} />
-                    <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: colors.text }}>{p.ticker} · {p.weightPct}%</Text>
+                    <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: colors.text }}>
+                      {p.ticker}{p.weight_pct != null ? ` · ${p.weight_pct.toFixed(0)}%` : ""}
+                    </Text>
                   </View>
                 ))}
               </View>
             </PlusCard>
 
-            <PlusCard colors={colors}>
-              <CorrelationLegend colors={colors} />
-              <CorrelationList
-                pairs={toPairs(data.tickers, data.full_correlation)}
-                title="Correlación completa"
-                helpText="Qué tanto se mueven juntos tus activos en promedio, usando todo el historial disponible."
-                colors={colors}
-              />
-            </PlusCard>
+            {!canCorrelate && (
+              <PlusCard colors={colors}>
+                <Text style={{ fontSize: 12.5, lineHeight: 18, color: colors.textSub }}>
+                  Necesitas al menos 2 posiciones verificables para calcular correlación y diversificación.
+                  {data.risk.status === "ok" ? " Mientras tanto, abajo tienes el riesgo general de tu posición actual." : " Agrega otra posición verificable para desbloquear este análisis."}
+                </Text>
+              </PlusCard>
+            )}
 
-            <PlusCard colors={colors}>
-              <DownsideCorrelationBars pairs={data.downside_correlation.pairs} average={data.downside_correlation.average} colors={colors} />
-            </PlusCard>
-
-            {data.diagnosis && (
+            {canCorrelate && (
               <>
-                <PlusSectionLabel colors={colors}>Diagnóstico de diversificación</PlusSectionLabel>
-                <DiagnosisCard diagnosis={data.diagnosis} colors={colors} />
+                {data.correlation_status === "insufficient_data" && (
+                  <PlusCard colors={colors} tint="#f59e0b">
+                    <Text style={{ fontSize: 12.5, lineHeight: 18, color: colors.textSub }}>
+                      Todavía no hay suficientes meses de historial compartido entre tus activos para calcular
+                      correlación de forma confiable. Esto mejora solo con el tiempo, conforme se acumule historial
+                      de precios.
+                    </Text>
+                  </PlusCard>
+                )}
+
+                <PlusCard colors={colors}>
+                  <CorrelationLegend colors={colors} />
+                  <CorrelationList
+                    pairs={toPairs(data.tickers, data.full_correlation)}
+                    title="Correlación completa"
+                    helpText="Qué tanto se mueven juntos tus activos en promedio, usando todo el historial disponible."
+                    colors={colors}
+                  />
+                </PlusCard>
+
+                <PlusCard colors={colors}>
+                  <DownsideCorrelationBars pairs={data.downside_correlation.pairs} average={data.downside_correlation.average} colors={colors} />
+                </PlusCard>
+
+                {data.diagnosis && (
+                  <>
+                    <PlusSectionLabel colors={colors}>Diagnóstico de diversificación</PlusSectionLabel>
+                    <DiagnosisCard diagnosis={data.diagnosis} colors={colors} />
+                  </>
+                )}
               </>
             )}
 
             <PlusSectionLabel colors={colors}>Riesgo general</PlusSectionLabel>
-            <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 16 }}>
-              <RiskTile
-                label="Volatilidad"
-                value={data.risk.annualized_volatility_pct != null ? `${data.risk.annualized_volatility_pct.toFixed(1)}%` : "—"}
-                explain="Mide cuánto han variado los rendimientos de tu portafolio combinado. Una volatilidad mayor implica fluctuaciones más pronunciadas."
-                colors={colors}
-              />
-              <RiskTile
-                label="Máx. caída histórica"
-                value={data.risk.max_drawdown_pct != null ? `${data.risk.max_drawdown_pct.toFixed(1)}%` : "—"}
-                color={colors.down}
-                explain="La mayor caída que habría sufrido tu portafolio combinado desde un máximo histórico hasta un mínimo posterior."
-                colors={colors}
-              />
-              <RiskTile
-                label="Beta ponderado"
-                value={data.risk.weighted_beta != null ? data.risk.weighted_beta.toFixed(2) : "—"}
-                explain="Qué tan sensible es tu portafolio a los movimientos del mercado en general. Por encima de 1 implica más sensibilidad; por debajo, menos."
-                colors={colors}
-              />
-            </View>
+            {data.risk.status === "ok" ? (
+              <>
+                <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 8 }}>
+                  <RiskTile
+                    label="Volatilidad"
+                    value={data.risk.annualized_volatility_pct != null ? `${data.risk.annualized_volatility_pct.toFixed(1)}%` : "—"}
+                    explain="Mide cuánto han variado los rendimientos de tu portafolio combinado. Una volatilidad mayor implica fluctuaciones más pronunciadas. Necesita suficientes días de historial; si no, se muestra '—'."
+                    colors={colors}
+                  />
+                  <RiskTile
+                    label="Máx. caída histórica"
+                    value={data.risk.max_drawdown_pct != null ? `${data.risk.max_drawdown_pct.toFixed(1)}%` : "—"}
+                    color={colors.down}
+                    explain="La mayor caída que habría sufrido tu portafolio combinado desde un máximo histórico hasta un mínimo posterior."
+                    colors={colors}
+                  />
+                  <RiskTile
+                    label="Beta ponderado"
+                    value={data.risk.weighted_beta != null ? data.risk.weighted_beta.toFixed(2) : "—"}
+                    explain="Qué tan sensible es tu portafolio a los movimientos del mercado en general. Por encima de 1 implica más sensibilidad; por debajo, menos."
+                    colors={colors}
+                  />
+                </View>
+                {data.risk.excluded_tickers && data.risk.excluded_tickers.length > 0 && (
+                  <Text style={{ fontSize: 11, lineHeight: 16, color: colors.textDim, marginBottom: 16 }}>
+                    {data.risk.excluded_tickers.join(", ")} {data.risk.excluded_tickers.length === 1 ? "no entra" : "no entran"} en este cálculo por un hueco en su historial de precios — el resto de tu portafolio sí se analizó.
+                  </Text>
+                )}
+              </>
+            ) : (
+              <Text style={{ fontSize: 12.5, lineHeight: 18, color: colors.textSub, marginBottom: 16 }}>
+                No hay suficiente historial todavía para calcular el riesgo del portafolio.
+              </Text>
+            )}
 
-            <HowToInterpretPanel
-              colors={colors}
-              body="La correlación completa te dice si tus activos suelen moverse juntos en general. La correlación en caídas te dice algo más importante: si se mueven juntos específicamente cuando el mercado está cayendo, que es cuando la diversificación realmente importa. El diagnóstico combina ambas lecturas, junto con qué tan concentrado está tu portafolio, para explicarte qué tan protegido estás realmente — no es una predicción de lo que pasará, sino una lectura de cómo se comportaron tus activos en el pasado."
-            />
+            {canCorrelate && (
+              <HowToInterpretPanel
+                colors={colors}
+                body="La correlación completa te dice si tus activos suelen moverse juntos en general. La correlación en caídas te dice algo más importante: si se mueven juntos específicamente cuando el mercado está cayendo, que es cuando la diversificación realmente importa. El diagnóstico combina ambas lecturas, junto con qué tan concentrado está tu portafolio, para explicarte qué tan protegido estás realmente — no es una predicción de lo que pasará, sino una lectura de cómo se comportaron tus activos en el pasado."
+              />
+            )}
           </>
         )}
 
