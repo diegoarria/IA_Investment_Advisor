@@ -41,6 +41,7 @@ type CorrelationResponse = {
   downside_correlation: { pairs: DownsideAPIPair[]; average: number | null; insufficient_data: boolean };
   diagnosis: { finding: string; evidence: string; interpretation: string; implication: string } | null;
   risk: { annualized_volatility_pct: number | null; max_drawdown_pct: number | null; weighted_beta: number | null; status: string };
+  excluded_tickers?: string[];
 };
 
 function toPairs(tickers: string[], matrix: Record<string, Record<string, number | null>>): CorrelationPair[] {
@@ -165,6 +166,17 @@ export default function PortfolioXRayScreen() {
 
         {!loading && !error && data?.status === "ok" && (
           <>
+            {data.excluded_tickers && data.excluded_tickers.length > 0 && (
+              <PlusCard colors={colors} tint="#f59e0b">
+                <Text style={{ fontSize: 12.5, lineHeight: 18, color: colors.textSub }}>
+                  No incluimos {data.excluded_tickers.join(", ")} en este análisis —{" "}
+                  {data.excluded_tickers.length === 1 ? "fue agregado" : "fueron agregados"} hace poco y aún no{" "}
+                  {data.excluded_tickers.length === 1 ? "tiene" : "tienen"} suficiente historial de precios. El resto
+                  de tu portafolio sí se analizó.
+                </Text>
+              </PlusCard>
+            )}
+
             <PlusCard colors={colors}>
               <PlusSectionLabel colors={colors}>Tu portafolio</PlusSectionLabel>
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
