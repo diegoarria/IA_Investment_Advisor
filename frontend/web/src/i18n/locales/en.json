@@ -42,10 +42,25 @@
         "yourStrategy": "Your strategy"
       },
       "explain": {
-        "cagr": "How much your strategy grew per year, on average, over the whole period.",
-        "volatility": "How much your strategy's value swung up and down — higher means a bumpier ride, not necessarily a worse outcome.",
-        "maxDrawdown": "The largest drop your strategy suffered from a peak, within the analyzed period.",
-        "sharpe": "Return earned per unit of risk taken — higher is better, but it depends on the risk-free rate assumption below."
+        "cagr": "Represents your investment's average annual return over the analyzed period, accounting for compounding.",
+        "volatility": "Measures how much your strategy's returns varied. Higher volatility means sharper swings.",
+        "maxDrawdown": "Shows the largest drop your investment would have experienced from a peak to a later low.",
+        "sharpe": "Compares the return obtained with the level of risk taken. Helps assess how much return was generated per unit of risk."
+      },
+      "headline": {
+        "title": "Key results",
+        "growth": "Growth",
+        "growthExplain": "How much your investment would have grown over the analyzed period, including your contributions.",
+        "risk": "Risk",
+        "worstDrawdown": "Worst drop"
+      },
+      "complementaryTitle": "Additional metrics",
+      "strategyExplanation": "You're evaluating a strategy made up of: {{list}}. Your capital will be distributed according to these weights.",
+      "histogramExplain": "This chart shows how your strategy's monthly returns were distributed. It lets you see whether results were relatively stable or whether some months had large swings. It is not a prediction of future returns.",
+      "histogramTooltip": "{{low}}% to {{high}}% · {{count}} months ({{pct}}%)",
+      "interpretPanel": {
+        "title": "How to interpret this analysis",
+        "body": "Growth and CAGR tell you how your strategy performed. Risk (volatility) and Worst drop tell you how bumpy the ride was to get there — a strategy can grow a lot and still be uncomfortable to hold. Sharpe combines both: how much return you got per unit of risk. The monthly return distribution shows whether those results came from steady months or a few extreme ones. None of this predicts the future — it's all calculated on real historical data."
       },
       "riskProfile": {
         "title": "Your declared profile: {{cohort}}",

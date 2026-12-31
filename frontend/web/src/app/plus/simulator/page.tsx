@@ -36,6 +36,8 @@ import {
 import { usePlusTheme, PLUS_CATEGORICAL } from "@/lib/plusTheme";
 import DemoBadge from "@/components/plus/DemoBadge";
 import ReturnHistogram from "@/components/plus/ReturnHistogram";
+import InfoTooltip from "@/components/plus/InfoTooltip";
+import InterpretPanel from "@/components/plus/InterpretPanel";
 
 // Retornos mensuales derivados de la serie YA real que devuelve el backend
 // (result.twrr.index / benchmarks[...].index) — no son datos inventados,
@@ -116,7 +118,12 @@ function fmtMoney(v: number): string {
 // huecos). Líneas de 2.5px, extremos redondeados, etiqueta directa al
 // final de cada línea en vez de leyenda aparte (dataviz: "identity never
 // by color alone" — el texto lleva el nombre, el color solo refuerza).
-function ComparisonChart({ series, w, h }: { series: { label: string; color: string; values: number[] }[]; w: number; h: number }) {
+// Interactivo (Diego, brief UX/financiero 2026-12-31, §2.C): crosshair +
+// tooltip con fecha y valor exacto de cada serie al pasar el mouse. Todas
+// las series comparten el mismo eje temporal (misma ventana [start,end] del
+// backend) — se usa la serie con más puntos como referencia del eje X.
+function ComparisonChart({ series, w, h }: { series: { label: string; color: string; values: number[]; dates?: string[] }[]; w: number; h: number }) {
+  const [hoverX, setHoverX] = useState<number | null>(null);
   const usable = series.filter((s) => s.values.length >= 2);
   if (usable.length === 0) return null;
   const allValues = usable.flatMap((s) => s.values);
@@ -125,19 +132,29 @@ function ComparisonChart({ series, w, h }: { series: { label: string; color: str
   const range = max - min || 1;
   const padTop = 18, padBottom = 4;
   const plotH = h - padTop - padBottom;
+  const reference = usable.reduce((a, b) => (b.values.length > a.values.length ? b : a));
 
-  function pathFor(values: number[]): { d: string; endY: number } {
+  function pathFor(values: number[]): { d: string; endY: number; pts: { x: number; y: number }[] } {
     const pts = values.map((v, i) => ({
       x: (i / (values.length - 1)) * w,
       y: padTop + plotH - ((v - min) / range) * plotH,
     }));
     let d = `M${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`;
     for (let i = 1; i < pts.length; i++) d += ` L${pts[i].x.toFixed(1)},${pts[i].y.toFixed(1)}`;
-    return { d, endY: pts[pts.length - 1].y };
+    return { d, endY: pts[pts.length - 1].y, pts };
   }
 
+  const hoverIdx = hoverX === null ? null : Math.round((hoverX / w) * (reference.values.length - 1));
+
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-auto" style={{ overflow: "visible" }}>
+    <svg
+      viewBox={`0 0 ${w} ${h}`} className="w-full h-auto" style={{ overflow: "visible" }}
+      onMouseMove={(e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        setHoverX(Math.max(0, Math.min(w, ((e.clientX - rect.left) / rect.width) * w)));
+      }}
+      onMouseLeave={() => setHoverX(null)}
+    >
       {/* Gridline recesiva en 100 (punto de partida normalizado) */}
       <line
         x1={0} x2={w}
@@ -154,6 +171,23 @@ function ComparisonChart({ series, w, h }: { series: { label: string; color: str
           </g>
         );
       })}
+      {hoverIdx !== null && (
+        <g style={{ pointerEvents: "none" }}>
+          <line x1={(hoverIdx / (reference.values.length - 1)) * w} x2={(hoverIdx / (reference.values.length - 1)) * w} y1={0} y2={plotH} stroke="var(--sub)" strokeWidth="1" strokeDasharray="2,3" />
+          <rect x={Math.min((hoverIdx / (reference.values.length - 1)) * w + 8, w - 150)} y={2} width={150} height={16 + usable.length * 13} rx={6} fill="var(--card)" stroke="var(--border-s)" strokeWidth={1} />
+          <text x={Math.min((hoverIdx / (reference.values.length - 1)) * w + 14, w - 144)} y={13} fontSize="9" fontWeight={700} fill="var(--sub)">
+            {reference.dates?.[hoverIdx] ?? ""}
+          </text>
+          {usable.map((s, si) => {
+            const idx = Math.round((hoverIdx / (reference.values.length - 1)) * (s.values.length - 1));
+            return (
+              <text key={s.label} x={Math.min((hoverIdx / (reference.values.length - 1)) * w + 14, w - 144)} y={27 + si * 13} fontSize="9.5" fontWeight={700} fill={s.color}>
+                {s.label}: {s.values[idx]?.toFixed(1)}
+              </text>
+            );
+          })}
+        </g>
+      )}
     </svg>
   );
 }
@@ -302,19 +336,21 @@ function WeightRow({ position, color, onWeightChange, onRemove }: { position: { 
   );
 }
 
-function StatCard({ label, value, color, explanation, vsLabel, vsBetter }: {
-  label: string; value: string; color: string; explanation: string; vsLabel?: string; vsBetter?: boolean | null;
+function StatCard({ label, value, color, explanation, vsLabel, vsBetter, big }: {
+  label: string; value: string; color: string; explanation: string; vsLabel?: string; vsBetter?: boolean | null; big?: boolean;
 }) {
   return (
     <RaisedTile tint={ACCENT}>
-      <p className="text-[10px] font-semibold uppercase mb-1" style={{ color: "var(--muted)" }}>{label}</p>
-      <p className="text-lg font-black mb-1" style={{ color }}>{value}</p>
+      <div className="flex items-center gap-1 mb-1">
+        <p className="text-[10px] font-semibold uppercase" style={{ color: "var(--muted)" }}>{label}</p>
+        <InfoTooltip text={explanation} />
+      </div>
+      <p className={big ? "text-2xl font-black mb-1" : "text-lg font-black mb-1"} style={{ color }}>{value}</p>
       {vsLabel && vsBetter !== null && vsBetter !== undefined && (
-        <p className="text-[10px] font-bold mb-1 flex items-center gap-1" style={{ color: vsBetter ? GREEN : RED }}>
+        <p className="text-[10px] font-bold flex items-center gap-1" style={{ color: vsBetter ? GREEN : RED }}>
           {vsBetter ? <TrendingUp className="w-2.5 h-2.5" /> : <TrendingDown className="w-2.5 h-2.5" />} {vsLabel}
         </p>
       )}
-      <p className="text-[10px] leading-snug" style={{ color: "var(--dim)" }}>{explanation}</p>
     </RaisedTile>
   );
 }
@@ -421,6 +457,14 @@ export default function PortfolioSimulatorPage() {
 
   const ready = isReadyToAnalyze(portfolio) && initialCapital > 0;
 
+  // §2.A — explicación contextual que se actualiza sola al cambiar activos/
+  // ponderaciones, sin agregar ningún paso al flujo existente.
+  const strategyExplanation = useMemo(() => {
+    if (portfolio.positions.length === 0) return null;
+    const list = portfolio.positions.map((p) => `${p.weightPct.toFixed(0)}% ${p.ticker}`).join(", ");
+    return t("plus.simulator.strategyExplanation", { list });
+  }, [portfolio, t]);
+
   async function runSimulation() {
     if (!ready) return;
     setLoading(true);
@@ -452,13 +496,13 @@ export default function PortfolioSimulatorPage() {
 
   const comparisonSeries = useMemo(() => {
     if (!result?.twrr?.index) return [];
-    const series: { label: string; color: string; values: number[] }[] = [
-      { label: t("plus.simulator.chart.yourStrategy"), color: ACCENT, values: result.twrr.index.map((p) => p.value) },
+    const series: { label: string; color: string; values: number[]; dates: string[] }[] = [
+      { label: t("plus.simulator.chart.yourStrategy"), color: ACCENT, values: result.twrr.index.map((p) => p.value), dates: result.twrr.index.map((p) => p.date) },
     ];
     const sp500 = result.benchmarks?.sp500;
-    if (sp500?.status === "ok" && sp500.index) series.push({ label: "S&P 500", color: SPY_COLOR, values: sp500.index.map((p) => p.value) });
+    if (sp500?.status === "ok" && sp500.index) series.push({ label: "S&P 500", color: SPY_COLOR, values: sp500.index.map((p) => p.value), dates: sp500.index.map((p) => p.date) });
     const blend = result.benchmarks?.classic_60_40;
-    if (blend?.status === "ok" && blend.index) series.push({ label: "60/40", color: BLEND_COLOR, values: blend.index.map((p) => p.value) });
+    if (blend?.status === "ok" && blend.index) series.push({ label: "60/40", color: BLEND_COLOR, values: blend.index.map((p) => p.value), dates: blend.index.map((p) => p.date) });
     return series;
   }, [result, t]);
 
@@ -496,6 +540,9 @@ export default function PortfolioSimulatorPage() {
 
             {/* Strategy Builder */}
             <GlowCard tint={ACCENT} strong className="mb-4">
+              {strategyExplanation && (
+                <p className="text-[12px] leading-relaxed mb-3" style={{ color: "var(--sub)" }}>{strategyExplanation}</p>
+              )}
               <AllocationDonut portfolio={portfolio} />
               <div className="space-y-1 mb-3">
                 {portfolio.positions.map((p, i) => (
@@ -602,6 +649,40 @@ export default function PortfolioSimulatorPage() {
                   </GlowCard>
                 )}
 
+                {/* §2.B — Resultados principales: Crecimiento / Riesgo / Peor
+                    caída reciben prioridad visual, antes que cualquier otra
+                    métrica (Diego, brief UX/financiero 2026-12-31). */}
+                <GlowCard tint={ACCENT} strong className="mb-4">
+                  <p className="text-[11px] font-bold uppercase tracking-wide mb-3" style={{ color: "var(--muted)" }}>{t("plus.simulator.headline.title")}</p>
+                  <div className="grid grid-cols-3 gap-2.5">
+                    <StatCard
+                      big
+                      label={t("plus.simulator.headline.growth")}
+                      value={fmtPct(result.money_weighted.total_growth_pct, 1)}
+                      color={pctColor(result.money_weighted.total_growth_pct)}
+                      explanation={t("plus.simulator.headline.growthExplain")}
+                    />
+                    <StatCard
+                      big
+                      label={t("plus.simulator.headline.risk")}
+                      value={fmtPct(result.twrr.annualized_volatility_pct)}
+                      color="var(--text)"
+                      explanation={t("plus.simulator.explain.volatility")}
+                    />
+                    <StatCard
+                      big
+                      label={t("plus.simulator.headline.worstDrawdown")}
+                      value={fmtPct(result.twrr.maximum_drawdown_pct)}
+                      color={pctColor(result.twrr.maximum_drawdown_pct)}
+                      explanation={t("plus.simulator.explain.maxDrawdown")}
+                    />
+                  </div>
+                </GlowCard>
+
+                <InterpretPanel title={t("plus.simulator.interpretPanel.title")} tint={ACCENT}>
+                  {t("plus.simulator.interpretPanel.body")}
+                </InterpretPanel>
+
                 {/* Comparación vs. mercado */}
                 {comparisonSeries.length > 1 && (
                   <GlowCard tint={ACCENT} className="mb-4">
@@ -613,9 +694,9 @@ export default function PortfolioSimulatorPage() {
                   </GlowCard>
                 )}
 
-                {/* Scorecards con explicación + comparación vs S&P 500 */}
+                {/* Métricas complementarias */}
                 <GlowCard tint={ACCENT} className="mb-4">
-                  <p className="text-[11px] font-bold uppercase tracking-wide mb-3" style={{ color: "var(--muted)" }}>{t("plus.simulator.twrrTitle")}</p>
+                  <p className="text-[11px] font-bold uppercase tracking-wide mb-3" style={{ color: "var(--muted)" }}>{t("plus.simulator.complementaryTitle")}</p>
                   <div className="grid grid-cols-2 gap-2.5 mb-3">
                     <StatCard
                       label={t("plus.simulator.cagr")}
@@ -703,7 +784,7 @@ export default function PortfolioSimulatorPage() {
                       <p className="font-extrabold text-sm" style={{ color: "var(--text)" }}>Distribución de retornos mensuales</p>
                     </div>
                     <p className="text-[11.5px] leading-relaxed mb-3 ml-10" style={{ color: "var(--dim)" }}>
-                      Qué tan dispersos fueron los retornos mes a mes en este mismo periodo — calculado sobre la misma serie de arriba.
+                      {t("plus.simulator.histogramExplain")}
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 ml-10">
                       {histogramSeries.map((s) => (

@@ -1534,6 +1534,10 @@ export const portfolioExposureApi = {
   getEtfOnly: (portfolioId: string = "default") => getWithRetry(`/api/portfolio-exposure/etf-xray/${portfolioId}`, { timeout: 25000 }),
   simulateEtfAddition: (portfolioId: string, ticker: string, amount: number) =>
     postWithRetry(`/api/portfolio-exposure/etf-xray/${portfolioId}/simulate`, { ticker, amount }, { timeout: 25000 }),
+  // Portfolio X-Ray — correlación + correlación en caídas REALES
+  // (2026-12-31), reemplazando el prototipo de demostración de Fase 4.
+  getCorrelation: (portfolioId: string = "default") =>
+    getWithRetry(`/api/portfolio-exposure/correlation/${portfolioId}`, { timeout: 25000 }),
 };
 
 export const voiceCallsApi = {

@@ -5,25 +5,37 @@
 // por celda mostrando el par exacto + valor — nunca solo color (dataviz:
 // "identity never by color alone"). Ver docs/
 // NUVOS_PLUS_STRATEGY_LAB_XRAY_METHODOLOGY.md para la definición de cada
-// métrica que esta matriz visualiza.
+// métrica que esta matriz visualiza. Celdas `null` (diagonal, o un par sin
+// suficientes meses en común) se muestran como "s/d", nunca como 0 — cero
+// sería una afirmación falsa de "sin relación".
 import { useState } from "react";
 import { PLUS_SEQUENTIAL_GREEN } from "@/lib/plusTheme";
 
-function colorFor(value: number): string {
+export function colorFor(value: number): string {
   // value in [-1, 1] → mapeado a los 7 pasos de la rampa secuencial.
-  // Para correlaciones negativas (poco frecuentes entre activos de una
-  // misma cartera) se usa el primer escalón, el más cercano a la
-  // superficie — no hay rampa divergente separada en este prototipo.
   const clamped = Math.max(-1, Math.min(1, value));
   const idx = Math.round(((clamped + 1) / 2) * (PLUS_SEQUENTIAL_GREEN.length - 1));
   return PLUS_SEQUENTIAL_GREEN[idx];
+}
+
+export function CorrelationLegend() {
+  return (
+    <div className="flex items-center gap-2 mb-3">
+      <span className="text-[10px] font-semibold" style={{ color: "var(--muted)" }}>-1.0</span>
+      <div
+        className="flex-1 h-2.5 rounded-full"
+        style={{ background: `linear-gradient(90deg, ${PLUS_SEQUENTIAL_GREEN.join(", ")})`, maxWidth: 180 }}
+      />
+      <span className="text-[10px] font-semibold" style={{ color: "var(--muted)" }}>+1.0</span>
+    </div>
+  );
 }
 
 export default function CorrelationHeatmap({
   tickers, matrix,
 }: {
   tickers: string[];
-  matrix: number[][]; // matrix[i][j] = correlación entre tickers[i] y tickers[j]
+  matrix: (number | null)[][]; // matrix[i][j] = correlación entre tickers[i] y tickers[j]; null = sin dato
 }) {
   const [hover, setHover] = useState<{ i: number; j: number } | null>(null);
   const cell = 44;
@@ -46,7 +58,8 @@ export default function CorrelationHeatmap({
               {rowTicker}
             </div>
             {tickers.map((colTicker, j) => {
-              const value = matrix[i][j];
+              const value = matrix[i]?.[j] ?? null;
+              const isDiagonal = i === j;
               const isHover = hover?.i === i && hover?.j === j;
               return (
                 <div
@@ -56,15 +69,15 @@ export default function CorrelationHeatmap({
                   className="flex items-center justify-center relative shrink-0"
                   style={{
                     width: cell, height: cell,
-                    background: i === j ? "var(--border)" : colorFor(value),
+                    background: isDiagonal ? "var(--border)" : value !== null ? colorFor(value) : "var(--raised)",
                     border: "2px solid var(--bg)",
                     cursor: "default",
                   }}
                 >
-                  <span className="text-[10.5px] font-bold" style={{ color: i === j ? "var(--muted)" : "#06120d" }}>
-                    {i === j ? "—" : value.toFixed(2)}
+                  <span className="text-[10.5px] font-bold" style={{ color: isDiagonal || value === null ? "var(--muted)" : "#06120d" }}>
+                    {isDiagonal ? "—" : value !== null ? value.toFixed(2) : "s/d"}
                   </span>
-                  {isHover && i !== j && (
+                  {isHover && !isDiagonal && (
                     <div
                       className="absolute z-10 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap"
                       style={{
@@ -73,7 +86,7 @@ export default function CorrelationHeatmap({
                         boxShadow: "var(--shadow-md)",
                       }}
                     >
-                      {rowTicker} ↔ {colTicker}: {value.toFixed(2)}
+                      {rowTicker} ↔ {colTicker}: {value !== null ? value.toFixed(2) : "sin datos suficientes"}
                     </div>
                   )}
                 </div>

@@ -42,10 +42,25 @@
         "yourStrategy": "Tu estrategia"
       },
       "explain": {
-        "cagr": "Cuánto creció tu estrategia por año, en promedio, durante todo el periodo.",
-        "volatility": "Qué tanto subió y bajó el valor de tu estrategia — más alto significa un camino más agitado, no necesariamente peor resultado.",
-        "maxDrawdown": "La caída más grande que sufrió tu estrategia desde un máximo, en el periodo analizado.",
-        "sharpe": "Retorno obtenido por cada unidad de riesgo asumido — más alto es mejor, pero depende del supuesto de tasa libre de riesgo de abajo."
+        "cagr": "Representa el rendimiento anual promedio de tu inversión durante el periodo analizado, considerando el efecto compuesto.",
+        "volatility": "Mide cuánto han variado los rendimientos de tu estrategia. Una volatilidad mayor implica fluctuaciones más pronunciadas.",
+        "maxDrawdown": "Muestra la mayor caída que habría experimentado tu inversión desde un punto máximo hasta un mínimo posterior.",
+        "sharpe": "Compara el rendimiento obtenido con el nivel de riesgo asumido. Ayuda a evaluar cuánto rendimiento se generó por cada unidad de riesgo."
+      },
+      "headline": {
+        "title": "Resultados principales",
+        "growth": "Crecimiento",
+        "growthExplain": "Cuánto habría crecido tu inversión durante el periodo analizado, incluyendo tus aportaciones.",
+        "risk": "Riesgo",
+        "worstDrawdown": "Peor caída"
+      },
+      "complementaryTitle": "Métricas complementarias",
+      "strategyExplanation": "Estás evaluando una estrategia compuesta por: {{list}}. Tu capital se distribuirá de acuerdo con estas ponderaciones.",
+      "histogramExplain": "Este gráfico muestra cómo se distribuyeron los rendimientos mensuales de tu estrategia. Permite observar si los resultados fueron relativamente estables o si hubo meses con variaciones importantes. No es una predicción de rendimientos futuros.",
+      "histogramTooltip": "{{low}}% a {{high}}% · {{count}} meses ({{pct}}%)",
+      "interpretPanel": {
+        "title": "¿Cómo interpretar este análisis?",
+        "body": "El Crecimiento y el CAGR te dicen cuánto rendimiento tuvo tu estrategia. El Riesgo (volatilidad) y la Peor caída te dicen qué tan agitado fue el camino para llegar ahí — una estrategia puede crecer mucho y aun así ser incómoda de sostener. El Sharpe combina ambas cosas: cuánto rendimiento obtuviste por cada unidad de riesgo. La distribución de retornos mensuales muestra si esos resultados vinieron de meses parejos o de unos pocos meses extremos. Nada de esto predice el futuro — todo se calcula sobre datos históricos reales."
       },
       "riskProfile": {
         "title": "Tu perfil declarado: {{cohort}}",
