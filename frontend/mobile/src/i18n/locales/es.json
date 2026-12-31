@@ -156,17 +156,6 @@
     "close": "Cerrar"
   },
   "home": {
-    "topMoverInsight": {
-      "title": "{{ticker}} fue tu movimiento más fuerte hoy",
-      "bodyPositive": "Te sumó {{amount}} hoy ({{pct}}) — antes de sentirte demasiado cómodo, vale la pena revisar si esto cambió algo real en tu tesis o fue solo ruido del mercado.",
-      "bodyNegative": "Te costó {{amount}} hoy ({{pct}}) — antes de reaccionar, revisa si esto es ruido de mercado o un cambio real en la empresa.",
-      "cta": "Ver {{ticker}}"
-    },
-    "etfConcentrationInsight": {
-      "title": "Tus ETFs están concentrados en {{sector}}",
-      "body": "El {{pct}}% del valor de tus ETFs está en el sector {{sector}} — vale la pena revisar qué tan diversificado está realmente tu portafolio de ETFs.",
-      "cta": "Ver radiografía de tus ETFs"
-    },
     "welcomeCard": {
       "title": "Decide mejor.",
       "body": "Nuvos existe para ayudarte a entender tu dinero, descubrir buenas oportunidades y elegir dónde ponerlo, con claridad y confianza.",

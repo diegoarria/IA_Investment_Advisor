@@ -156,17 +156,6 @@
     "close": "Close"
   },
   "home": {
-    "topMoverInsight": {
-      "title": "{{ticker}} was your biggest mover today",
-      "bodyPositive": "It added {{amount}} today ({{pct}}) — before you get too comfortable, it's worth checking whether this actually changed something in your thesis or was just market noise.",
-      "bodyNegative": "It cost you {{amount}} today ({{pct}}) — before reacting, check whether this is market noise or a real change in the company.",
-      "cta": "View {{ticker}}"
-    },
-    "etfConcentrationInsight": {
-      "title": "Your ETFs are concentrated in {{sector}}",
-      "body": "{{pct}}% of your ETF value sits in the {{sector}} sector — worth checking how diversified your ETF portfolio really is.",
-      "cta": "View your ETF X-Ray"
-    },
     "welcomeCard": {
       "title": "Decide better.",
       "body": "Nuvos exists to help you understand your money, discover good opportunities, and choose where to put it, with clarity and confidence.",

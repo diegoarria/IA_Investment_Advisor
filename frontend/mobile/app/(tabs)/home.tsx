@@ -19,12 +19,11 @@ import { useLearnStore, getUnclaimedMilestones, type StreakMilestone, getNextMil
 import StreakMilestoneModal from "../../src/components/StreakMilestoneModal";
 import { useSubscriptionStore } from "../../src/lib/subscriptionStore";
 import { hasPremiumAccess } from "../../src/lib/subscriptionStore";
-import { marketApi, notificationsApi, portfolioExposureApi } from "../../src/lib/api";
+import { marketApi, notificationsApi } from "../../src/lib/api";
 import { useCashDividends } from "../../src/lib/cashDividendsStore";
 import { useChatStore } from "../../src/lib/chatStore";
 import { usePaperStore } from "../../src/lib/paperStore";
 import StockAvatar from "../../src/components/StockAvatar";
-import InsightCallout from "../../src/components/InsightCallout";
 import MobileOnboardingChecklist, { type OnboardingStep } from "../../src/components/MobileOnboardingChecklist";
 import MobileHomeScreenPickerModal, { HOME_SCREEN_KEY } from "../../src/components/MobileHomeScreenPickerModal";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -643,62 +642,6 @@ export default function HomeScreen() {
       .slice(0, 4);
   }, [uniquePositionsByTicker, prices]);
 
-  // ── "Decide mejor" audit, 2026-09-11 — mirrors web's home/page.tsx:
-  // real, honest insight (which position moved the most $ today, never
-  // just biggest %) from data already loaded here — no new endpoint,
-  // never shown with nothing real to say. ──────────────────────────────
-  const topMoverInsight = React.useMemo(() => {
-    if (uniquePositionsByTicker.length < 2) return null;
-    let best: { ticker: string; dollarImpact: number; pct: number } | null = null;
-    for (const p of uniquePositionsByTicker) {
-      const px = prices[p.ticker];
-      const curr = px?.price ?? p.avgPrice;
-      const cp = px?.change_pct ?? 0;
-      if (!cp) continue;
-      const prev = cp !== -100 ? curr / (1 + cp / 100) : curr;
-      const dollarImpact = (curr - prev) * p.shares * fxRate;
-      if (!best || Math.abs(dollarImpact) > Math.abs(best.dollarImpact)) {
-        best = { ticker: p.ticker, dollarImpact, pct: cp };
-      }
-    }
-    return best;
-  }, [uniquePositionsByTicker, prices, fxRate]);
-
-  // Dismissible for the rest of today (Diego, 2026-09-12) — same
-  // daily-reset pattern as the Morning Brief flashcard below, own key so
-  // the two don't share state.
-  const TOP_MOVER_INSIGHT_DISMISS_KEY = "nuvos_top_mover_insight_dismissed";
-  const [topMoverDismissed, setTopMoverDismissed] = React.useState(false);
-  React.useEffect(() => {
-    isDismissedToday(TOP_MOVER_INSIGHT_DISMISS_KEY).then((dismissed) => {
-      if (dismissed) setTopMoverDismissed(true);
-    });
-  }, []);
-
-  // ETF sector-concentration nudge (Diego, 2026-12-30: "nudge de
-  // solapamiento" → pivoted to sector/geo concentration, since real
-  // holdings overlap needs FMP /etf/holdings access this plan doesn't
-  // have). Reuses the EXACT same insight the ETF X-Ray screen already
-  // computes (GET /etf-xray/{id}'s "dominant_sector" observation) — no
-  // new backend logic, and it never shows unless that real observation
-  // actually fired (>= 30% of the user's ETF-only value in one sector).
-  const [etfConcentrationInsight, setEtfConcentrationInsight] = React.useState<{ sector: string; pct: number } | null>(null);
-  const ETF_CONCENTRATION_INSIGHT_DISMISS_KEY = "nuvos_etf_concentration_insight_dismissed";
-  const [etfConcentrationDismissed, setEtfConcentrationDismissed] = React.useState(false);
-  React.useEffect(() => {
-    isDismissedToday(ETF_CONCENTRATION_INSIGHT_DISMISS_KEY).then((dismissed) => {
-      if (dismissed) setEtfConcentrationDismissed(true);
-    });
-    portfolioExposureApi.getEtfOnly()
-      .then((res: any) => {
-        const insight = (res.data?.insights ?? []).find((i: { category: string }) => i.category === "dominant_sector");
-        if (insight?.supporting_data?.sector && insight.supporting_data.total_pct_of_portfolio != null) {
-          setEtfConcentrationInsight({ sector: insight.supporting_data.sector, pct: insight.supporting_data.total_pct_of_portfolio });
-        }
-      })
-      .catch(() => {});
-  }, []);
-
   // ── Data loading ──────────────────────────────────────────────────────────
   const loadData = useCallback(async (silent = false) => {
     if (!silent) setLoading(true);
@@ -1164,52 +1107,6 @@ export default function HomeScreen() {
             tintColor={colors.accentLight} colors={[colors.accentLight]} />
         }
       >
-        {/* Moved to the very top of Home (Diego, 2026-09-23) — small gap under the
-            header. Diego, 2026-09-11 — "Decide mejor" audit: real decision-hook for
-            Home, mirroring web (frontend/web/src/app/home/page.tsx). Only
-            rendered when there's genuinely something real to say. */}
-        {topMoverInsight && !topMoverDismissed && (
-          <View style={{ paddingHorizontal: 16, paddingTop: 8, marginBottom: 12 }}>
-            <InsightCallout
-              colors={colors}
-              icon="flash"
-              title={t("home.topMoverInsight.title", { ticker: topMoverInsight.ticker })}
-              body={t(
-                topMoverInsight.dollarImpact >= 0
-                  ? "home.topMoverInsight.bodyPositive"
-                  : "home.topMoverInsight.bodyNegative",
-                {
-                  amount: balanceHidden ? "••••" : fmt(Math.abs(topMoverInsight.dollarImpact) * fxRate, portfolioCurrency),
-                  pct: fmtPct(topMoverInsight.pct),
-                },
-              )}
-              ctaLabel={t("home.topMoverInsight.cta", { ticker: topMoverInsight.ticker })}
-              onPressCta={() => router.push(`/subvaluadas?ticker=${topMoverInsight.ticker}` as any)}
-              onDismiss={() => {
-                dismissToday(TOP_MOVER_INSIGHT_DISMISS_KEY);
-                setTopMoverDismissed(true);
-              }}
-            />
-          </View>
-        )}
-
-        {etfConcentrationInsight && !etfConcentrationDismissed && (
-          <View style={{ paddingHorizontal: 16, paddingTop: topMoverInsight && !topMoverDismissed ? 0 : 8, marginBottom: 12 }}>
-            <InsightCallout
-              colors={colors}
-              icon="briefcase"
-              title={t("home.etfConcentrationInsight.title", { sector: etfConcentrationInsight.sector })}
-              body={t("home.etfConcentrationInsight.body", { pct: Math.round(etfConcentrationInsight.pct), sector: etfConcentrationInsight.sector })}
-              ctaLabel={t("home.etfConcentrationInsight.cta")}
-              onPressCta={() => router.push("/etf/xray" as any)}
-              onDismiss={() => {
-                dismissToday(ETF_CONCENTRATION_INSIGHT_DISMISS_KEY);
-                setEtfConcentrationDismissed(true);
-              }}
-            />
-          </View>
-        )}
-
         {!welcomeCardDismissed && (
           <View style={{
             marginHorizontal: 16, marginBottom: 12, borderRadius: 16, overflow: "hidden",
