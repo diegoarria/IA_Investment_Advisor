@@ -37,7 +37,6 @@ import { usePlusTheme, PLUS_ACCENT } from "@/lib/plusTheme";
 import CorrelationHeatmap, { CorrelationLegend } from "@/components/plus/CorrelationHeatmap";
 import DownsideCorrelationBars, { type DownsidePair } from "@/components/plus/DownsideCorrelationBars";
 import InfoTooltip from "@/components/plus/InfoTooltip";
-import InterpretPanel from "@/components/plus/InterpretPanel";
 import CorrelationPairPanel, { type PairInsight } from "@/components/plus/CorrelationPairPanel";
 import CorrelationSummary, { type CorrelationSummaryData } from "@/components/plus/CorrelationSummary";
 import CorrelationIntelligence, { type ReferenceScaleRow } from "@/components/plus/CorrelationIntelligence";
@@ -203,10 +202,6 @@ export default function PortfolioXRayPage() {
 
                 {canCorrelate && (
                   <>
-                    <InterpretPanel title="¿Cómo interpretar este análisis?" tint={PLUS_ACCENT}>
-                      La matriz de correlación te dice qué tan parecido se mueve cada par de activos en promedio. La correlación en caídas responde una pregunta más específica: si tus activos caen juntos justo cuando el mercado cae, aunque en promedio no parezcan muy relacionados. El diagnóstico de abajo combina ambas lecturas con la concentración de tu portafolio para darte una conclusión concreta, no genérica.
-                    </InterpretPanel>
-
                     <button
                       type="button"
                       onClick={() => { setCiModule(0); setCiPairKey(null); setCiOpen(true); }}
