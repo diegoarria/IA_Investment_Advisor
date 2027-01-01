@@ -5367,7 +5367,8 @@
   },
   "onboarding8": {
     "welcome": {
-      "title": "Welcome to Nuvos",
+      "title": "Understand the businesses.",
+      "titleAccent": "Learn to invest with judgment.",
       "subtitle": "Your copilot for understanding what you invest in — never a promise of returns or a buy/sell call.",
       "bullet1": "Analyze companies and ETFs with real data, not opinions",
       "bullet2": "Arthur explains the why, never tells you what to do",
@@ -5376,7 +5377,7 @@
       "skip": "I already know Nuvos, continue"
     },
     "personal": {
-      "title": "Personal information",
+      "title": "Let's start by getting to know you.",
       "subtitle": "Just the minimum to activate your account.",
       "nameLabel": "What should we call you?",
       "namePlaceholder": "Your name (optional)",
@@ -5438,6 +5439,7 @@
       }
     },
     "broker": {
+      "eyebrow": "Your whole financial world, in one place.",
       "title": "Do you have a broker?",
       "subtitle": "If you already invest, we can bring your real portfolio into Nuvos.",
       "yes": "Yes, I want to connect it",
@@ -5463,7 +5465,7 @@
       "viewPlans": "View plans and subscribe now"
     },
     "done": {
-      "title": "All set, {{name}}!",
+      "title": "Welcome to Nuvos, {{name}}!",
       "subtitle": "Your account is active. Arthur is already waiting for you.",
       "cta": "Start exploring Nuvos"
     },

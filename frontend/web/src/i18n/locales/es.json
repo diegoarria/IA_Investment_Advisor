@@ -5367,7 +5367,8 @@
   },
   "onboarding8": {
     "welcome": {
-      "title": "Bienvenido a Nuvos",
+      "title": "Entiende los negocios.",
+      "titleAccent": "Aprende a invertir con criterio.",
       "subtitle": "Tu copiloto para entender en qué inviertes, sin prometerte rendimientos ni decirte qué comprar.",
       "bullet1": "Analiza empresas y ETFs con datos reales, no opiniones",
       "bullet2": "Arthur te explica el porqué, nunca te dice qué hacer",
@@ -5376,7 +5377,7 @@
       "skip": "Ya conozco Nuvos, continuar"
     },
     "personal": {
-      "title": "Información personal",
+      "title": "Empecemos por conocerte.",
       "subtitle": "Lo mínimo para activar tu cuenta.",
       "nameLabel": "¿Cómo quieres que te llamemos?",
       "namePlaceholder": "Tu nombre (opcional)",
@@ -5388,7 +5389,7 @@
     },
     "goals": {
       "title": "Tus objetivos",
-      "subtitle": "¿Qué te gustaría lograr con Nuvos?",
+      "subtitle": "¿Qué quieres conseguir con Nuvos?",
       "learnAnalyze": "Aprender a analizar empresas",
       "learnAnalyzeHint": "Quiero entender cómo leer un negocio por mi cuenta",
       "improveDecisions": "Mejorar mis decisiones de inversión",
@@ -5438,6 +5439,7 @@
       }
     },
     "broker": {
+      "eyebrow": "Todo tu mundo financiero, en un solo lugar.",
       "title": "¿Tienes un broker?",
       "subtitle": "Si ya inviertes, podemos traer tu portafolio real a Nuvos.",
       "yes": "Sí, quiero conectarlo",
@@ -5463,7 +5465,7 @@
       "viewPlans": "Ver planes y suscribirme ahora"
     },
     "done": {
-      "title": "¡Todo listo, {{name}}!",
+      "title": "¡Bienvenido a Nuvos, {{name}}!",
       "subtitle": "Tu cuenta está activa. Arthur ya te está esperando.",
       "cta": "Comenzar a explorar Nuvos"
     },
