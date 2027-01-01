@@ -167,9 +167,20 @@ async def create_profile(
         # directly instead of adding it to that whitelist.
         db_data["preferred_language"] = data.language
 
-    existing = await run_query(
-        db.table("user_profiles").select("id, trial_started_at, subscription_tier, onboarding_completed_at").eq("user_id", user_id)
-    )
+    try:
+        existing = await run_query(
+            db.table("user_profiles").select("id, trial_started_at, subscription_tier, onboarding_completed_at").eq("user_id", user_id)
+        )
+    except Exception as exc:
+        # Found live 2027-01-01: this query was the one genuinely unguarded
+        # call in this handler — a real Postgrest error here (e.g. a
+        # migration that hadn't actually been applied to this DB yet, so a
+        # selected column didn't exist) propagated straight past FastAPI's
+        # default handler as a bare, undiagnosable "Internal Server Error"
+        # for every single new signup. Same log-and-degrade pattern as
+        # every other DB call in this handler.
+        logger.error("create_profile: existing-row lookup failed for user_id=%s: %s", user_id, exc)
+        raise HTTPException(status_code=503, detail="No se pudo verificar tu perfil. Intenta de nuevo en unos segundos.")
     now = datetime.now(timezone.utc).isoformat()
     if existing.data:
         # Diego, 2027-01 (8-step onboarding redesign): this used to

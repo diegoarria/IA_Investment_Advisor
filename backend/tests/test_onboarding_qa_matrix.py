@@ -21,7 +21,9 @@ from fastapi import HTTPException
 
 from app.api.routes.admin import ResetOnboardingRequest, admin_reset_onboarding
 from app.api.routes.billing import _get_status
-from app.api.routes.profile import complete_onboarding
+from app.api.routes.profile import complete_onboarding, create_profile
+from app.api.routes.sync import start_trial
+from app.models.user import UserProfileCreate
 
 
 class SimpleNamespaceResult:
@@ -237,3 +239,53 @@ class TestAdminResetOnboarding:
             mock_run_query.side_effect = [SimpleNamespaceResult(data=[row]), SimpleNamespaceResult(data=[])]
             result = await admin_reset_onboarding(payload, user={"email": "diego.arria19@gmail.com"})
         assert result["ok"] is True
+
+class MissingColumnError(Exception):
+    """Mirrors the real Postgrest shape of the 2027-01-01 production
+    incident: `create_profile` selected onboarding_completed_at before
+    migration 141 had actually been applied to the live DB, and Postgrest
+    rejected the query outright."""
+    def __init__(self):
+        super().__init__({"code": "42703", "message": "column user_profiles.onboarding_completed_at does not exist"})
+
+
+class TestStep02ProductionIncidentReproduction:
+    """Reproduces the exact live failure Diego reported 2027-01-01: a new
+    user on step 02 ("Información personal") tapped Continuar and got a
+    raw 'Internal server error'. Root cause: create_profile's
+    existing-row lookup (the `select(..., onboarding_completed_at)` call)
+    was the one query in this handler with no try/except around it, so a
+    real Postgrest error (the missing column) propagated straight past
+    FastAPI's default handler as an undiagnosable bare 500 instead of the
+    same graceful, translated 503 every other DB call in this file
+    already degrades to. Fixed by wrapping that one call the same way."""
+
+    @pytest.mark.asyncio
+    async def test_create_profile_degrades_gracefully_instead_of_raw_500(self):
+        mock_db = MagicMock()
+        payload = UserProfileCreate(birth_date="2005-04-19", country="mx")
+        with patch("app.api.routes.profile.get_supabase", return_value=mock_db), \
+             patch("app.api.routes.profile.run_query", new_callable=AsyncMock) as mock_run_query:
+            mock_run_query.side_effect = MissingColumnError()
+            with pytest.raises(HTTPException) as exc_info:
+                await create_profile(data=payload, user_id="u1")
+
+        # The whole point: a real DB error must come back as a clean,
+        # translated, retryable 503 — never an unhandled exception that
+        # FastAPI would otherwise turn into a bare "Internal Server Error".
+        assert exc_info.value.status_code == 503
+        assert "Internal Server Error" not in exc_info.value.detail
+        assert exc_info.value.detail  # non-empty, user-facing Spanish copy
+
+    @pytest.mark.asyncio
+    async def test_start_trial_degrades_gracefully_instead_of_raw_500(self):
+        mock_db = MagicMock()
+        with patch("app.api.routes.sync.get_supabase", return_value=mock_db), \
+             patch("app.api.routes.sync.run_query", new_callable=AsyncMock) as mock_run_query:
+            mock_run_query.side_effect = MissingColumnError()
+            with pytest.raises(HTTPException) as exc_info:
+                await start_trial(user_id="u1")
+
+        assert exc_info.value.status_code == 503
+        assert "Internal Server Error" not in exc_info.value.detail
+        assert exc_info.value.detail

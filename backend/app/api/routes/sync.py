@@ -729,11 +729,20 @@ async def start_trial(user_id: str = Depends(get_current_user_id)):
     POST /profile/complete-onboarding (step 08); this endpoint is purely
     a same-day safety net/mirror for accounts that already finished."""
     db = get_supabase()
-    result = await run_query(
-        db.table("user_profiles")
-        .select("trial_started_at, subscription_tier, onboarding_completed_at")
-        .eq("user_id", user_id)
-    )
+    try:
+        result = await run_query(
+            db.table("user_profiles")
+            .select("trial_started_at, subscription_tier, onboarding_completed_at")
+            .eq("user_id", user_id)
+        )
+    except Exception as exc:
+        # Found live 2027-01-01 alongside the same gap in create_profile —
+        # a real Postgrest error here (e.g. a migration not yet applied to
+        # this DB) propagated as a bare 500 instead of the same graceful
+        # degrade every other call in this router already gets.
+        import logging
+        logging.getLogger(__name__).error("start_trial: lookup failed for user_id=%s: %s", user_id, exc)
+        raise HTTPException(status_code=503, detail="No se pudo verificar tu estado de suscripción. Intenta de nuevo en unos segundos.")
     if not result.data:
         return {"ok": False, "reason": "profile_not_found"}
     row = result.data[0]

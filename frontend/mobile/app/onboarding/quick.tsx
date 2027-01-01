@@ -44,6 +44,24 @@ const DOT_STEPS: OnboardingStepKey[] = ["welcome", "personal", "goals", "tools",
 
 type ExtractedPos = { ticker: string; name: string; shares: number | null; avg_price: number };
 
+// Diego, 2027-01-01 (step 02 production incident) — see the web mirror's
+// identical comment for the full rationale: filters out the shapes a
+// real backend bug produces (bare platform default, stack trace,
+// exception repr) so the user never sees raw technical text, while a
+// legitimate translated backend message still displays normally.
+function isSafeUserFacingError(msg: string): boolean {
+  const m = msg.toLowerCase();
+  if (!m.trim()) return false;
+  if (m.length > 300) return false;
+  return !(
+    m.includes("internal server error") ||
+    m.includes("traceback") ||
+    m.includes("exception") ||
+    m.includes("stack trace") ||
+    /\.py["):]/.test(m)
+  );
+}
+
 export default function OnboardingQuickScreen() {
   const { t } = useTranslation();
   const { language } = useLanguage();
@@ -221,7 +239,7 @@ export default function OnboardingQuickScreen() {
       const msg = Array.isArray(detail)
         ? detail.map((d: { msg?: string }) => d?.msg ?? String(d)).join(", ")
         : typeof detail === "string" ? detail : null;
-      setError(msg || t("onboarding8.errorGeneric"));
+      setError(msg && isSafeUserFacingError(msg) ? msg : t("onboarding8.errorGeneric"));
     } finally {
       setLoading(false);
       submittingRef.current = false;

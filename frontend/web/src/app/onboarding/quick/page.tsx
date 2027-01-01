@@ -55,6 +55,28 @@ const DOT_STEPS: OnboardingStepKey[] = ["welcome", "personal", "goals", "tools",
 
 type ExtractedPos = { ticker: string; name: string; shares: number | null; avg_price: number };
 
+// Diego, 2027-01-01 (step 02 production incident): a raw, undiagnosable
+// "Internal Server Error" from an unguarded backend query reached the
+// user verbatim, because this screen trusted ANY string `detail` as
+// safe to show. A translated backend message is still a plain string —
+// this only filters out the shapes a real backend bug produces (the
+// bare platform default, a stack trace, an exception repr), so a
+// legitimate future backend message keeps working without a client
+// release. Defense in depth: the backend should never send these, but
+// the user must never see them even if some future code path slips.
+function isSafeUserFacingError(msg: string): boolean {
+  const m = msg.toLowerCase();
+  if (!m.trim()) return false;
+  if (m.length > 300) return false;
+  return !(
+    m.includes("internal server error") ||
+    m.includes("traceback") ||
+    m.includes("exception") ||
+    m.includes("stack trace") ||
+    /\.py["):]/.test(m)
+  );
+}
+
 export default function OnboardingQuickPage() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -245,7 +267,7 @@ export default function OnboardingQuickPage() {
     } catch (err: unknown) {
       const raw = (err as { response?: { data?: { detail?: unknown } } })?.response?.data?.detail;
       const msg = typeof raw === "string" ? raw : Array.isArray(raw) ? String(raw[0]?.msg ?? "") : "";
-      setError(msg || t("onboarding8.errorGeneric"));
+      setError(msg && isSafeUserFacingError(msg) ? msg : t("onboarding8.errorGeneric"));
     } finally {
       setLoading(false);
     }
