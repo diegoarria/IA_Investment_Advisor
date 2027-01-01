@@ -7,7 +7,7 @@ import { PLUS_ACCENT } from "@/lib/plusTheme";
 
 export type DownsidePair = { pairLabel: string; value: number | null; insufficientData?: boolean; lowConfidence?: boolean };
 
-export default function DownsideCorrelationBars({ pairs, average, preliminary }: { pairs: DownsidePair[]; average: number | null; preliminary?: boolean }) {
+export default function DownsideCorrelationBars({ pairs, average, preliminary, computedPairs, totalPairs }: { pairs: DownsidePair[]; average: number | null; preliminary?: boolean; computedPairs?: number; totalPairs?: number }) {
   const maxAbs = Math.max(0.1, ...pairs.map((p) => Math.abs(p.value ?? 0)), Math.abs(average ?? 0));
 
   function Row({ label, value, insufficient, lowConfidence, emphasized }: { label: string; value: number | null; insufficient?: boolean; lowConfidence?: boolean; emphasized?: boolean }) {
@@ -38,6 +38,13 @@ export default function DownsideCorrelationBars({ pairs, average, preliminary }:
       <div className="mt-1 pt-2" style={{ borderTop: "1px dashed var(--border-s)" }}>
         <Row label="Promedio" value={average} emphasized />
       </div>
+      {totalPairs !== undefined && totalPairs > 0 && (
+        <p className="text-[10px] leading-relaxed mt-1.5" style={{ color: "var(--dim)" }}>
+          {average !== null
+            ? `${computedPairs} de ${totalPairs} pares pudieron calcularse con suficiente historial de caídas.`
+            : `Ningún par tuvo al menos 2 meses de caída del mercado en común (0 de ${totalPairs}) — se necesita más historial compartido para mostrar un promedio.`}
+        </p>
+      )}
       {preliminary && average !== null && (
         <p className="text-[10px] leading-relaxed mt-1.5" style={{ color: "var(--dim)" }}>
           Preliminar: calculado con menos meses de caída de los ideales para máxima confianza. Mejora conforme se acumule más historial.

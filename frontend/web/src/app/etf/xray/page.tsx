@@ -61,7 +61,7 @@ type CorrelationResponse = {
   data_coverage: Record<string, DataCoverage>;
   correlation_status?: "ok" | "insufficient_data";
   full_correlation: Record<string, Record<string, number | null>>;
-  downside_correlation: { pairs: { a: string; b: string; value: number | null; insufficient_data: boolean; low_confidence?: boolean; n_months: number }[]; average: number | null; insufficient_data: boolean; preliminary?: boolean };
+  downside_correlation: { pairs: { a: string; b: string; value: number | null; insufficient_data: boolean; low_confidence?: boolean; n_months: number }[]; average: number | null; insufficient_data: boolean; preliminary?: boolean; computed_pairs?: number; total_pairs?: number; insufficient_pairs?: number };
   diagnosis: { finding: string; evidence: string; interpretation: string; implication: string } | null;
   risk: {
     status: "ok" | "insufficient_data";
@@ -220,10 +220,10 @@ export default function PortfolioXRayPage() {
                         <p className="font-extrabold text-sm" style={{ color: "var(--text)" }}>Correlación en caídas</p>
                       </div>
                       <p className="text-[11.5px] leading-relaxed mb-3 ml-10" style={{ color: "var(--dim)" }}>
-                        La correlación de arriba usa todos los meses disponibles. Esta otra mira solo los meses en que el {data.reference_index ?? "mercado"} cayó — y responde una pregunta distinta: <strong style={{ color: "var(--sub)" }}>¿tus activos caen juntos, aunque normalmente no estén muy correlacionados?</strong> Es una señal real de qué tan protegido estás cuando más importa.
+                        La correlación de arriba usa todos los meses disponibles. Esta otra mira solo los meses en que el {data.reference_index ? "S&P 500" : "mercado"} cayó — y responde una pregunta distinta: <strong style={{ color: "var(--sub)" }}>¿tus activos caen juntos, aunque normalmente no estén muy correlacionados?</strong> Es una señal real de qué tan protegido estás cuando más importa.
                       </p>
                       <div className="ml-10">
-                        <DownsideCorrelationBars pairs={downsidePairs} average={data.downside_correlation.average} preliminary={data.downside_correlation.preliminary} />
+                        <DownsideCorrelationBars pairs={downsidePairs} average={data.downside_correlation.average} preliminary={data.downside_correlation.preliminary} computedPairs={data.downside_correlation.computed_pairs} totalPairs={data.downside_correlation.total_pairs} />
                       </div>
                       <p className="text-[10.5px] leading-relaxed mt-3 ml-10 flex items-start gap-1.5" style={{ color: "var(--dim)" }}>
                         <Info className="w-3 h-3 shrink-0 mt-0.5" />
