@@ -481,3 +481,55 @@ async def get_portfolio_correlation(user_id: str, portfolio_id: str = "default",
     if correlation["status"] == "ok":
         cache_set(cache_key, result, ttl=_TTL_RESPONSE_S)
     return result
+
+
+async def get_hypothetical_portfolio_correlation(weights: dict[str, float], name: str | None = None) -> dict:
+    """Portfolio X-Ray — Fase 3 (2027-01-01): análisis de correlación/riesgo
+    para un portafolio HIPOTÉTICO (construido en Strategy Lab, guardado o
+    no). Nunca lee `user_portfolio` — no tiene ni necesita `user_id`, lo
+    que por construcción hace imposible que esta función devuelva o toque
+    datos del portafolio real de nadie.
+
+    Reutiliza `compute_portfolio_correlation(weights)` SIN cambios — la
+    misma función pura que ya usa `get_portfolio_correlation` arriba — así
+    que un activo con la misma correlación/peso produce exactamente el
+    mismo número sin importar si la canasta es real o hipotética. Lo único
+    que esta función agrega es una versión simplificada de `positions`
+    (solo nombre + peso; sin acciones/valor de mercado, que no existen
+    para una canasta que no es una tenencia real) y `total_value: None`
+    (nunca un número de patrimonio fabricado para una simulación)."""
+    from app.services.company_names import company_name
+    from app.services.portfolio_exposure.correlation import compute_portfolio_correlation
+
+    tickers = sorted(weights)
+
+    async def _name(ticker: str) -> tuple[str, str]:
+        return ticker, await asyncio.to_thread(company_name, ticker)
+
+    names = dict(await asyncio.gather(*(_name(t) for t in tickers))) if tickers else {}
+
+    correlation = await compute_portfolio_correlation(weights)
+
+    positions = [
+        {
+            "ticker": t,
+            "name": names.get(t, t),
+            "shares": None,
+            "market_value": None,
+            "weight_pct": round(weights[t] * 100, 4),
+            "verifiable": True,
+            "unverifiable_reason": None,
+        }
+        for t in tickers
+    ]
+
+    return {
+        "source": "hypothetical",
+        "portfolio_name": name,
+        "currency": "USD",
+        "generated_at": time.time(),
+        "positions": positions,
+        "total_value": None,
+        "position_count": len(tickers),
+        **correlation,
+    }

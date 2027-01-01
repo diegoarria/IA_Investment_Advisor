@@ -23,6 +23,7 @@ from app.services.portfolio_exposure.pulse_compare import compare_latest_for_por
 from app.services.portfolio_exposure.service import (
     PortfolioNotFoundError,
     get_etf_only_exposure,
+    get_hypothetical_portfolio_correlation,
     get_portfolio_correlation,
     get_portfolio_exposure,
     simulate_etf_addition,
@@ -154,6 +155,54 @@ async def get_portfolio_correlation_route(request: Request, portfolio_id: str = 
     except Exception:
         logger.exception("portfolio_exposure route: get_portfolio_correlation(%s) raised unexpectedly", portfolio_id)
         raise HTTPException(status_code=503, detail="No pudimos calcular la correlación de tu portafolio en este momento. Intenta de nuevo en unos segundos.")
+
+
+@router.post("/correlation/hypothetical")
+@limiter.limit("20/minute")
+async def get_hypothetical_portfolio_correlation_route(request: Request, body: dict, user: dict = Depends(get_current_user)):
+    """Portfolio X-Ray — Fase 3 (2027-01-01): el mismo diagnóstico de
+    correlación/riesgo/diversificación que `/correlation/{portfolio_id}`,
+    pero para un portafolio HIPOTÉTICO (armado en Strategy Lab, guardado o
+    no) en vez del portafolio real del usuario. Body: {"allocations":
+    {ticker: weight_pct 0-100, ...}, "name": str opcional}.
+
+    Nunca lee ni escribe `user_portfolio` — `get_hypothetical_portfolio_
+    correlation` no recibe ni `user_id` ni `portfolio_id`, así que es
+    estructuralmente imposible que esta ruta devuelva o modifique datos
+    del patrimonio real de nadie. `user` solo se usa para exigir una
+    sesión válida (mismo gate que el resto de este router), no para
+    resolver ningún dato.
+
+    Misma validación de forma que /strategy-simulation (regex de ticker,
+    conversión % -> fracción en el borde) — nunca una segunda
+    implementación de esa validación."""
+    allocations_pct = body.get("allocations")
+    if not isinstance(allocations_pct, dict) or not allocations_pct:
+        raise HTTPException(status_code=422, detail="Se requiere una asignación con al menos un ticker.")
+    if len(allocations_pct) > 10:
+        raise HTTPException(status_code=422, detail="Máximo 10 activos en un portafolio hipotético.")
+
+    weights: dict[str, float] = {}
+    for raw_ticker, raw_weight in allocations_pct.items():
+        ticker = str(raw_ticker).strip().upper()
+        if not ticker or not _ETF_SIMULATION_TICKER_RE.match(ticker):
+            raise HTTPException(status_code=422, detail=f"'{raw_ticker}' no parece un símbolo de ticker válido.")
+        try:
+            weights[ticker] = float(raw_weight) / 100.0
+        except (TypeError, ValueError):
+            raise HTTPException(status_code=422, detail=f"Peso inválido para '{ticker}'.")
+
+    if abs(sum(weights.values()) - 1.0) > 0.005:
+        raise HTTPException(status_code=422, detail="Las ponderaciones deben sumar 100%.")
+
+    name = body.get("name")
+    name = str(name).strip()[:50] if name else None
+
+    try:
+        return await get_hypothetical_portfolio_correlation(weights, name)
+    except Exception:
+        logger.exception("portfolio_exposure route: get_hypothetical_portfolio_correlation raised unexpectedly")
+        raise HTTPException(status_code=503, detail="No pudimos calcular la correlación de este portafolio en este momento. Intenta de nuevo en unos segundos.")
 
 
 @router.get("/etf-xray/{portfolio_id}")
