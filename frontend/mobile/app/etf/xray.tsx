@@ -60,7 +60,9 @@ type CorrelationResponse = {
   correlation_status?: "ok" | "insufficient_data";
   full_correlation: Record<string, Record<string, number | null>>;
   downside_correlation: { pairs: DownsideAPIPair[]; average: number | null; insufficient_data: boolean; preliminary?: boolean; computed_pairs?: number; total_pairs?: number; insufficient_pairs?: number };
-  diagnosis: { finding: string; evidence: string; interpretation: string; implication: string } | null;
+  diagnosis: { finding: string; evidence: string; interpretation: string; implication: string; limitations: string } | null;
+  concentrated_exposure?: { a: string; b: string; value: number; combined_weight_pct: number }[];
+  risk_contributions?: { contributions_pct: Record<string, number>; portfolio_monthly_volatility_pct: number; covered_pairs: number; total_pairs: number } | null;
   correlation_insights: { pairs: PairInsight[]; summary: CorrelationSummaryData | null; considerations: string } | null;
   analysis_period: { start: string; end: string } | null;
   risk: {
@@ -69,6 +71,9 @@ type CorrelationResponse = {
     max_drawdown_pct: number | null;
     weighted_beta: number | null;
     excluded_tickers?: string[];
+    volatility_explanation?: string;
+    drawdown_explanation?: string;
+    beta_explanation?: string;
   };
 };
 
@@ -113,13 +118,58 @@ function CorrelationLegend({ colors }: { colors: Colors }) {
   );
 }
 
-function DiagnosisCard({ diagnosis, colors }: { diagnosis: NonNullable<CorrelationResponse["diagnosis"]>; colors: Colors }) {
+function DiagnosisCard({
+  diagnosis, concentratedExposure, riskContributions, colors,
+}: {
+  diagnosis: NonNullable<CorrelationResponse["diagnosis"]>;
+  concentratedExposure?: NonNullable<CorrelationResponse["concentrated_exposure"]>;
+  riskContributions?: CorrelationResponse["risk_contributions"];
+  colors: Colors;
+}) {
   return (
     <PlusCard tint={colors.accent} colors={colors}>
-      <Text style={{ fontSize: 13, fontFamily: "DMSans_800ExtraBold", color: colors.text, marginBottom: 6 }}>{diagnosis.finding}</Text>
-      <Text style={{ fontSize: 11, fontFamily: "DMSans_700Bold", color: colors.accentLight, marginBottom: 4 }}>{diagnosis.evidence}</Text>
-      <Text style={{ fontSize: 12, lineHeight: 17, color: colors.textSub, marginBottom: 6 }}>{diagnosis.interpretation}</Text>
-      <Text style={{ fontSize: 11, lineHeight: 16, color: colors.textDim }}>{diagnosis.implication}</Text>
+      <Text style={{ fontSize: 9.5, fontFamily: "DMSans_700Bold", textTransform: "uppercase", letterSpacing: 0.3, color: colors.accent, marginBottom: 4 }}>
+        El diferenciador de Nuvos Plus
+      </Text>
+      <Text style={{ fontSize: 14, fontFamily: "DMSans_800ExtraBold", color: colors.text, marginBottom: 6 }}>{diagnosis.finding}</Text>
+      <Text style={{ fontSize: 11, lineHeight: 16, color: colors.accentLight, marginBottom: 6 }}><Text style={{ fontFamily: "DMSans_700Bold" }}>Datos que lo respaldan: </Text>{diagnosis.evidence}</Text>
+      <Text style={{ fontSize: 12, lineHeight: 17, color: colors.textSub, marginBottom: 8 }}><Text style={{ fontFamily: "DMSans_700Bold", color: colors.textMuted }}>Qué significa: </Text>{diagnosis.interpretation}</Text>
+      <Text style={{ fontSize: 11.5, lineHeight: 16, color: colors.accentLight, fontFamily: "DMSans_700Bold", marginBottom: 8 }}>{diagnosis.implication}</Text>
+
+      {concentratedExposure && concentratedExposure.length > 0 && (
+        <View style={{ backgroundColor: colors.cardElevated, borderRadius: 10, borderWidth: 1, borderColor: colors.border, padding: 9, marginBottom: 8 }}>
+          <Text style={{ fontSize: 9.5, fontFamily: "DMSans_700Bold", textTransform: "uppercase", color: colors.textMuted, marginBottom: 5 }}>Exposición conjunta a activos correlacionados</Text>
+          {concentratedExposure.map((p) => (
+            <Text key={`${p.a}-${p.b}`} style={{ fontSize: 11, lineHeight: 16, color: colors.textSub }}>
+              {p.a} ↔ {p.b}: {p.value.toFixed(2)} de correlación, {p.combined_weight_pct.toFixed(0)}% del portafolio combinado.
+            </Text>
+          ))}
+        </View>
+      )}
+
+      {riskContributions && (
+        <View style={{ backgroundColor: colors.cardElevated, borderRadius: 10, borderWidth: 1, borderColor: colors.border, padding: 9, marginBottom: 8 }}>
+          <Text style={{ fontSize: 9.5, fontFamily: "DMSans_700Bold", textTransform: "uppercase", color: colors.textMuted, marginBottom: 5 }}>
+            Contribución de riesgo estimada (no solo peso nominal)
+          </Text>
+          {Object.entries(riskContributions.contributions_pct).sort((a, b) => b[1] - a[1]).map(([ticker, pct]) => (
+            <View key={ticker} style={{ flexDirection: "row", alignItems: "center", gap: 6, marginBottom: 4 }}>
+              <Text style={{ fontSize: 10.5, fontFamily: "DMSans_700Bold", color: colors.textSub, width: 50 }}>{ticker}</Text>
+              <View style={{ flex: 1, height: 6, borderRadius: 3, backgroundColor: colors.border, overflow: "hidden" }}>
+                <View style={{ width: `${Math.max(0, Math.min(100, pct))}%`, height: "100%", backgroundColor: colors.accent }} />
+              </View>
+              <Text style={{ fontSize: 10.5, fontFamily: "DMSans_800ExtraBold", color: colors.text, width: 36, textAlign: "right" }}>{pct.toFixed(0)}%</Text>
+            </View>
+          ))}
+          {riskContributions.covered_pairs < riskContributions.total_pairs && (
+            <Text style={{ fontSize: 9.5, lineHeight: 13, color: colors.textDim, marginTop: 3 }}>
+              Calculado con {riskContributions.covered_pairs} de {riskContributions.total_pairs} pares con historial suficiente.
+            </Text>
+          )}
+        </View>
+      )}
+
+      <Text style={{ fontSize: 10.5, lineHeight: 15, color: colors.textDim }}><Text style={{ fontFamily: "DMSans_700Bold" }}>Limitaciones: </Text>{diagnosis.limitations}</Text>
     </PlusCard>
   );
 }
@@ -269,7 +319,7 @@ export default function PortfolioXRayScreen() {
 
                 <PlusCard colors={colors}>
                   <DownsideCorrelationBars
-                    pairs={data.downside_correlation.pairs.map((p) => ({ a: p.a, b: p.b, value: p.value, lowConfidence: p.low_confidence }))}
+                    pairs={data.downside_correlation.pairs.map((p) => ({ a: p.a, b: p.b, value: p.value, lowConfidence: p.low_confidence, insufficientData: p.insufficient_data }))}
                     average={data.downside_correlation.average}
                     preliminary={data.downside_correlation.preliminary}
                     computedPairs={data.downside_correlation.computed_pairs}
@@ -281,7 +331,12 @@ export default function PortfolioXRayScreen() {
                 {data.diagnosis && (
                   <>
                     <PlusSectionLabel colors={colors}>Diagnóstico de diversificación</PlusSectionLabel>
-                    <DiagnosisCard diagnosis={data.diagnosis} colors={colors} />
+                    <DiagnosisCard
+                      diagnosis={data.diagnosis}
+                      concentratedExposure={data.concentrated_exposure}
+                      riskContributions={data.risk_contributions}
+                      colors={colors}
+                    />
                   </>
                 )}
               </>
@@ -310,6 +365,11 @@ export default function PortfolioXRayScreen() {
                     explain="Qué tan sensible es tu portafolio a los movimientos del mercado en general. Por encima de 1 implica más sensibilidad; por debajo, menos."
                     colors={colors}
                   />
+                </View>
+                <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 10 }}>
+                  <Text style={{ width: "31%", fontSize: 9.5, lineHeight: 13, color: colors.textDim }}>{data.risk.volatility_explanation}</Text>
+                  <Text style={{ width: "31%", fontSize: 9.5, lineHeight: 13, color: colors.textDim }}>{data.risk.drawdown_explanation}</Text>
+                  <Text style={{ width: "31%", fontSize: 9.5, lineHeight: 13, color: colors.textDim }}>{data.risk.beta_explanation}</Text>
                 </View>
                 {data.risk.excluded_tickers && data.risk.excluded_tickers.length > 0 && (
                   <Text style={{ fontSize: 11, lineHeight: 16, color: colors.textDim, marginBottom: 16 }}>
