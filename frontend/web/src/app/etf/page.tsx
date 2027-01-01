@@ -222,7 +222,7 @@ export default function EtfExplorerPage() {
               </div>
               <div className="flex items-center gap-2 flex-wrap">
                 <button
-                  onClick={() => router.push("/etf/lab")}
+                  onClick={() => router.push("/etf/xray?tab=lab")}
                   className="flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-bold transition-transform hover:-translate-y-0.5"
                   style={{ background: "rgba(0,232,135,0.12)", border: `1px solid ${GOLD}66`, color: GOLD }}
                 >

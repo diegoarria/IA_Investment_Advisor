@@ -41,6 +41,7 @@ import CorrelationPairPanel, { type PairInsight } from "@/components/plus/Correl
 import CorrelationSummary, { type CorrelationSummaryData } from "@/components/plus/CorrelationSummary";
 import CorrelationIntelligence, { type ReferenceScaleRow } from "@/components/plus/CorrelationIntelligence";
 import { portfolioExposureApi, savedPortfoliosApi } from "@/lib/api";
+import PortfolioLabScreen from "@/components/etf/lab/PortfolioLabScreen";
 
 // "MODO HIPOTÉTICO" (Fase 3, 2027-01-01): acento ámbar, deliberadamente
 // distinto del verde de Nuvos Plus — nunca debe poder confundirse con un
@@ -133,6 +134,14 @@ function PortfolioXRayPageInner() {
   const [activeKey, setActiveKey] = useState<string | null>(null);
   const [sourceMenuOpen, setSourceMenuOpen] = useState(false);
 
+  // Fase 4 (2027-01-01) — Portfolio Lab (antes /etf/lab, independiente) se
+  // consolida como una segunda pestaña aquí, reutilizando PortfolioLabScreen
+  // sin cambios (misma lógica, ningún cálculo reimplementado). Deep-link
+  // desde /etf con ?tab=lab; /etf/lab ahora redirige aquí.
+  const [activeTab, setActiveTab] = useState<"correlacion" | "exposicion">(
+    searchParams.get("tab") === "lab" ? "exposicion" : "correlacion"
+  );
+
   useEffect(() => {
     savedPortfoliosApi.list().then((res) => setSavedPortfolios(res.data)).catch(() => {});
   }, []);
@@ -208,11 +217,38 @@ function PortfolioXRayPageInner() {
       <div className="flex-1 flex flex-col overflow-hidden">
         <MarketTickerBar />
         <div className="flex-1 overflow-y-auto scrollbar-thin">
-          <div className="max-w-3xl mx-auto px-4 py-6">
+          <div className="max-w-5xl mx-auto px-4 pt-6">
             <button onClick={() => router.push("/etf")} className="flex items-center gap-1.5 text-[12px] mb-3" style={{ color: "var(--muted)" }}>
               <ArrowLeft className="w-3.5 h-3.5" /> Explorar ETFs
             </button>
 
+            {/* Fase 4 — Portfolio Lab (antes /etf/lab) consolidado aquí como
+                una segunda pestaña, sin perder ninguna de sus funciones
+                (exposición sector/geografía, overlap ETF, comparación). */}
+            <div className="flex items-center gap-2 mb-2">
+              <button
+                type="button"
+                onClick={() => setActiveTab("correlacion")}
+                className="px-3 py-1.5 rounded-full text-[12px] font-bold"
+                style={{ background: activeTab === "correlacion" ? PLUS_ACCENT : "var(--raised)", color: activeTab === "correlacion" ? "#06120D" : "var(--sub)" }}
+              >
+                Correlación y riesgo
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab("exposicion")}
+                className="px-3 py-1.5 rounded-full text-[12px] font-bold"
+                style={{ background: activeTab === "exposicion" ? PLUS_ACCENT : "var(--raised)", color: activeTab === "exposicion" ? "#06120D" : "var(--sub)" }}
+              >
+                Exposición y costos (ETFs)
+              </button>
+            </div>
+          </div>
+
+          {activeTab === "exposicion" ? (
+            <PortfolioLabScreen />
+          ) : (
+          <div className="max-w-3xl mx-auto px-4 pb-6">
             <Eyebrow color={PLUS_ACCENT}>Nuvos Plus</Eyebrow>
             <h1 className="text-[26px] sm:text-3xl font-black mb-1.5 tracking-tight" style={{ color: "var(--text)" }}>Portfolio X-Ray</h1>
             <p className="text-[13.5px] leading-relaxed mb-4 max-w-xl" style={{ color: "var(--sub)" }}>
@@ -542,9 +578,10 @@ function PortfolioXRayPageInner() {
                 : "Calculado sobre datos históricos reales de tu portafolio. No es una predicción de rendimientos futuros ni una recomendación de inversión."}
             </p>
           </div>
+          )}
         </div>
       </div>
-      {data?.correlation_education && (
+      {activeTab === "correlacion" && data?.correlation_education && (
         <CorrelationIntelligence
           open={ciOpen}
           onClose={() => setCiOpen(false)}
