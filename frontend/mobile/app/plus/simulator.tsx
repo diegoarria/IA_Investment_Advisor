@@ -5,7 +5,7 @@
 // que ahora también devuelve benchmarks (SPY, 60/40), stress_tests (2
 // crisis históricas reales) y risk_profile (perfil de riesgo declarado
 // del usuario vs. la volatilidad resultante).
-import React, { useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { View, Text, TextInput, TouchableOpacity, ScrollView, ActivityIndicator, StyleSheet, Platform } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -14,13 +14,24 @@ import Slider from "@react-native-community/slider";
 import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { useTheme, type Colors } from "../../src/lib/ThemeContext";
-import { etfApi, portfolioExposureApi } from "../../src/lib/api";
+import { etfApi, portfolioExposureApi, savedPortfoliosApi } from "../../src/lib/api";
 import StockAvatar from "../../src/components/StockAvatar";
 import { GlowCard, DiagIconDot } from "../../src/components/subvaluadas/companyDiagnosticShared";
 import {
   addPosition, createEmptyPortfolio, isReadyToAnalyze, removePosition, setWeight,
   weightSum, MAX_LAB_POSITIONS, type LabPortfolio,
 } from "../../src/lib/portfolioLab";
+
+// Fase 5 (2027-01-01, paridad Web) — portafolios hipotéticos guardables.
+type SavedPortfolio = {
+  portfolio_key: string;
+  name: string;
+  allocations: { ticker: string; weight_pct: number }[];
+  initial_capital: number | null;
+  monthly_contribution: number | null;
+  period: Period | null;
+  rebalance_frequency: RebalanceFrequency | null;
+};
 import { assetColor } from "../../src/components/plus/theme";
 import { DemoBadge, PlusCard } from "../../src/components/plus/DemoBadge";
 import { ReturnHistogramSmallMultiples, type HistogramSeries } from "../../src/components/plus/ReturnHistogram";
@@ -410,9 +421,128 @@ export default function PortfolioSimulatorScreen() {
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<SimResponse | null>(null);
 
+  // Fase 5 (2027-01-01, paridad Web) — portafolios hipotéticos guardables.
+  // `loadedKey` null = estrategia nueva/sin guardar; con un guardado
+  // cargado, "Guardar" actualiza ese registro en vez de crear uno nuevo.
+  // Nunca toca el portafolio real del usuario.
+  const [savedPortfolios, setSavedPortfolios] = useState<SavedPortfolio[]>([]);
+  const [savedLoading, setSavedLoading] = useState(true);
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
+  const [saveBusy, setSaveBusy] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [realPortfolioBusy, setRealPortfolioBusy] = useState(false);
+
   const initialCapitalNum = parseFloat(initialCapital) || 0;
   const sum = weightSum(portfolio);
   const ready = isReadyToAnalyze(portfolio) && initialCapitalNum > 0;
+
+  useEffect(() => {
+    savedPortfoliosApi.list()
+      .then((res: any) => setSavedPortfolios(res.data))
+      .catch(() => {})
+      .finally(() => setSavedLoading(false));
+  }, []);
+
+  function loadSavedPortfolio(sp: SavedPortfolio) {
+    setPortfolio({
+      id: sp.portfolio_key,
+      name: sp.name,
+      positions: sp.allocations.map((a) => ({ ticker: a.ticker, weightPct: a.weight_pct })),
+    });
+    if (sp.initial_capital != null) setInitialCapital(String(sp.initial_capital));
+    if (sp.monthly_contribution != null) setMonthlyContribution(String(sp.monthly_contribution));
+    if (sp.period) setPeriod(sp.period);
+    if (sp.rebalance_frequency) setRebalanceFrequency(sp.rebalance_frequency);
+    setLoadedKey(sp.portfolio_key);
+    setResult(null);
+    setSaveError(null);
+  }
+
+  async function saveCurrentStrategy(asNew: boolean) {
+    if (!ready) return;
+    setSaveBusy(true);
+    setSaveError(null);
+    const name = portfolio.name.trim() || "Mi estrategia";
+    const body = {
+      name,
+      allocations: portfolio.positions.map((p) => ({ ticker: p.ticker, weight_pct: p.weightPct })),
+      initial_capital: initialCapitalNum,
+      monthly_contribution: parseFloat(monthlyContribution) || 0,
+      period,
+      rebalance_frequency: rebalanceFrequency,
+    };
+    try {
+      if (loadedKey && !asNew) {
+        const res = await savedPortfoliosApi.update(loadedKey, body);
+        setSavedPortfolios((prev) => prev.map((sp) => (sp.portfolio_key === loadedKey ? res.data : sp)));
+      } else {
+        const res = await savedPortfoliosApi.create(body);
+        setSavedPortfolios((prev) => [res.data, ...prev]);
+        setLoadedKey(res.data.portfolio_key);
+      }
+    } catch (err: any) {
+      setSaveError(err?.response?.data?.detail || "No se pudo guardar el portafolio. Intenta de nuevo.");
+    } finally {
+      setSaveBusy(false);
+    }
+  }
+
+  async function duplicateSavedPortfolio(key: string) {
+    try {
+      const res = await savedPortfoliosApi.duplicate(key);
+      setSavedPortfolios((prev) => [res.data, ...prev]);
+    } catch {
+      setSaveError("No se pudo duplicar el portafolio guardado.");
+    }
+  }
+
+  async function deleteSavedPortfolio(key: string) {
+    try {
+      await savedPortfoliosApi.remove(key);
+      setSavedPortfolios((prev) => prev.filter((sp) => sp.portfolio_key !== key));
+      if (loadedKey === key) setLoadedKey(null);
+    } catch {
+      setSaveError("No se pudo eliminar el portafolio guardado.");
+    }
+  }
+
+  // "Empezar desde mi portafolio real" — lee las posiciones ya calculadas
+  // por Portfolio X-Ray (mismo endpoint, ningún cálculo nuevo) y las copia
+  // a una canasta editable en memoria. Nunca escribe en user_portfolio ni
+  // en ningún portafolio guardado — es solo un punto de partida.
+  async function startFromRealPortfolio() {
+    setRealPortfolioBusy(true);
+    setSaveError(null);
+    try {
+      const res = await portfolioExposureApi.getCorrelation();
+      const real = (res.data?.positions ?? [])
+        .filter((p: { verifiable: boolean; weight_pct: number | null }) => p.verifiable && p.weight_pct != null)
+        .sort((a: { weight_pct: number }, b: { weight_pct: number }) => b.weight_pct - a.weight_pct)
+        .slice(0, MAX_LAB_POSITIONS);
+      if (real.length === 0) {
+        setSaveError("No encontramos posiciones verificables en tu portafolio real todavía.");
+        return;
+      }
+      const total = real.reduce((s: number, p: { weight_pct: number }) => s + p.weight_pct, 0);
+      const rescaled: { ticker: string; weightPct: number }[] = real.map((p: { ticker: string; weight_pct: number }) => ({
+        ticker: p.ticker,
+        weightPct: Math.round((p.weight_pct / total) * 100 * 10) / 10,
+      }));
+      const drift = Math.round((100 - rescaled.reduce((s: number, p: { weightPct: number }) => s + p.weightPct, 0)) * 10) / 10;
+      if (drift !== 0) {
+        let largest = 0;
+        for (let i = 1; i < rescaled.length; i++) if (rescaled[i].weightPct > rescaled[largest].weightPct) largest = i;
+        rescaled[largest].weightPct = Math.round((rescaled[largest].weightPct + drift) * 10) / 10;
+      }
+      setPortfolio({ id: `from-real-${Date.now()}`, name: "Desde mi portafolio real", positions: rescaled });
+      setLoadedKey(null);
+      setResult(null);
+    } catch {
+      setSaveError("No se pudo cargar tu portafolio real. Intenta de nuevo.");
+    } finally {
+      setRealPortfolioBusy(false);
+    }
+  }
 
   async function runSimulation() {
     if (!ready) return;
@@ -494,7 +624,58 @@ export default function PortfolioSimulatorScreen() {
       <ScrollView contentContainerStyle={{ padding: 16 }} keyboardShouldPersistTaps="handled">
         <Text style={{ fontSize: 13, color: colors.textSub, marginBottom: 14, lineHeight: 18 }}>{t("plus.simulator.subtitle")}</Text>
 
+        {/* Fase 5 (2027-01-01, paridad Web) — portafolios hipotéticos
+            guardados: cargar/duplicar/eliminar. Nunca toca el portafolio
+            real del usuario. */}
+        {(savedPortfolios.length > 0 || savedLoading) && (
+          <GlowCard colors={colors} tint={colors.accent} style={{ marginBottom: 14 }}>
+            <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
+              <Text style={sectionLabel(colors.textMuted)}>Mis portafolios guardados</Text>
+              <Text style={{ fontSize: 10.5, color: colors.textMuted }}>({savedPortfolios.length}/10)</Text>
+            </View>
+            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+              {savedPortfolios.map((sp) => {
+                const active = loadedKey === sp.portfolio_key;
+                return (
+                  <View
+                    key={sp.portfolio_key}
+                    style={{ flexDirection: "row", alignItems: "center", gap: 6, paddingLeft: 10, paddingRight: 6, paddingVertical: 6, borderRadius: 999, backgroundColor: active ? `${colors.accent}1F` : colors.cardElevated, borderWidth: 1, borderColor: active ? colors.accent : colors.border }}
+                  >
+                    <TouchableOpacity onPress={() => loadSavedPortfolio(sp)}>
+                      <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: colors.text }}>{sp.name}</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity onPress={() => duplicateSavedPortfolio(sp.portfolio_key)}>
+                      <Ionicons name="copy-outline" size={13} color={colors.textMuted} />
+                    </TouchableOpacity>
+                    <TouchableOpacity onPress={() => deleteSavedPortfolio(sp.portfolio_key)}>
+                      <Ionicons name="trash-outline" size={13} color={colors.textMuted} />
+                    </TouchableOpacity>
+                  </View>
+                );
+              })}
+            </View>
+          </GlowCard>
+        )}
+
         <GlowCard colors={colors} tint={colors.accent} style={{ marginBottom: 14 }}>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 10 }}>
+            <Ionicons name="pencil-outline" size={14} color={colors.textMuted} />
+            <TextInput
+              value={portfolio.name}
+              onChangeText={(v) => setPortfolio((p) => ({ ...p, name: v }))}
+              placeholder="Nombre de la estrategia"
+              placeholderTextColor={colors.textMuted}
+              style={{ flex: 1, fontSize: 13.5, fontFamily: "DMSans_700Bold", color: colors.text }}
+            />
+            <TouchableOpacity
+              onPress={startFromRealPortfolio}
+              disabled={realPortfolioBusy}
+              style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 8, paddingVertical: 6, borderRadius: 8, backgroundColor: colors.cardElevated }}
+            >
+              {realPortfolioBusy ? <ActivityIndicator size="small" color={colors.textMuted} /> : <Ionicons name="wallet-outline" size={13} color={colors.textMuted} />}
+              <Text style={{ fontSize: 10.5, fontFamily: "DMSans_700Bold", color: colors.textMuted }}>Desde mi real</Text>
+            </TouchableOpacity>
+          </View>
           <AllocationDonut portfolio={portfolio} />
           {portfolio.positions.map((pos, i) => (
             <View key={pos.ticker} style={st.weightRow}>
@@ -525,6 +706,42 @@ export default function PortfolioSimulatorScreen() {
           )}
           {strategyExplanation && (
             <Text style={{ fontSize: 11.5, lineHeight: 16, marginTop: 8, color: colors.textSub }}>{strategyExplanation}</Text>
+          )}
+
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderColor: colors.border }}>
+            <TouchableOpacity
+              onPress={() => saveCurrentStrategy(false)}
+              disabled={!ready || saveBusy}
+              style={{ flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10, backgroundColor: colors.accent, opacity: !ready || saveBusy ? 0.4 : 1 }}
+            >
+              {saveBusy ? <ActivityIndicator size="small" color="#06120D" /> : <Ionicons name="save-outline" size={14} color="#06120D" />}
+              <Text style={{ fontSize: 11.5, fontFamily: "DMSans_800ExtraBold", color: "#06120D" }}>{loadedKey ? "Guardar cambios" : "Guardar"}</Text>
+            </TouchableOpacity>
+            {loadedKey && (
+              <TouchableOpacity
+                onPress={() => saveCurrentStrategy(true)}
+                disabled={!ready || saveBusy}
+                style={{ flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10, backgroundColor: colors.cardElevated, borderWidth: 1, borderColor: colors.border, opacity: !ready || saveBusy ? 0.4 : 1 }}
+              >
+                <Ionicons name="copy-outline" size={14} color={colors.text} />
+                <Text style={{ fontSize: 11.5, fontFamily: "DMSans_800ExtraBold", color: colors.text }}>Guardar como nueva</Text>
+              </TouchableOpacity>
+            )}
+          </View>
+          {saveError && (
+            <Text style={{ fontSize: 11, color: RED, marginTop: 8 }}>{saveError}</Text>
+          )}
+          {loadedKey && (
+            <TouchableOpacity
+              onPress={() => router.push({ pathname: "/etf/xray", params: { source: "hypothetical", key: loadedKey } } as any)}
+              style={{ marginTop: 10, borderRadius: 12, borderWidth: 1, borderColor: "rgba(22,163,74,0.32)", backgroundColor: "#020c06", padding: 12 }}
+            >
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+                <Ionicons name="grid-outline" size={14} color="#4ADE80" />
+                <Text style={{ fontSize: 12, fontFamily: "DMSans_800ExtraBold", color: "#4ADE80" }}>Analizar diversificación y riesgo →</Text>
+              </View>
+              <Text style={{ fontSize: 10.5, color: "#9CB3A3", marginTop: 2 }}>Portfolio X-Ray</Text>
+            </TouchableOpacity>
           )}
         </GlowCard>
 

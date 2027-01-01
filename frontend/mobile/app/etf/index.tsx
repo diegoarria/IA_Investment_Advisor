@@ -228,7 +228,7 @@ export default function EtfExplorerScreen() {
           <Text style={st.heroSubtitle}>{t("etf.explorer.heroSubtitle")}</Text>
 
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 16 }}>
-            <TouchableOpacity onPress={() => router.push("/etf/lab" as any)} style={st.heroCta} activeOpacity={0.85}>
+            <TouchableOpacity onPress={() => router.push({ pathname: "/etf/xray", params: { tab: "lab" } } as any)} style={st.heroCta} activeOpacity={0.85}>
               <Ionicons name="flask-outline" size={14} color={GOLD} />
               <Text style={st.heroCtaText}>{t("etf.explorer.labCta")}</Text>
             </TouchableOpacity>

@@ -758,6 +758,40 @@ export const portfolioExposureApi = {
   // backend/app/services/portfolio_exposure/correlation.py para el
   // contrato exacto de la respuesta.
   getCorrelation: (portfolioId: string = "default") => getWithRetry(`/api/portfolio-exposure/correlation/${portfolioId}`, { timeout: 30000 }),
+  // Portfolio Builder Fase 5 (2027-01-01, paridad Web) — el mismo
+  // diagnóstico de correlación/riesgo, pero para un portafolio
+  // HIPOTÉTICO (armado en Strategy Lab, guardado o no). POST porque las
+  // asignaciones van en el body. Sin retry: el body cambia con cada
+  // portafolio elegido, no hay portfolioId que reintentar.
+  getHypotheticalCorrelation: (allocations: Record<string, number>, name?: string) =>
+    api.post("/api/portfolio-exposure/correlation/hypothetical", { allocations, name }, { timeout: 30000 }),
+};
+
+// Portfolio Builder Fase 5 (2027-01-01, paridad Web con
+// frontend/web/src/lib/api.ts's savedPortfoliosApi) — CRUD de portafolios
+// hipotéticos guardados. create/update/delete sin retry: una mutación
+// reintentada a ciegas podría duplicar o corromper el guardado.
+export const savedPortfoliosApi = {
+  list: () => api.get("/api/saved-portfolios"),
+  get: (portfolioKey: string) => api.get(`/api/saved-portfolios/${portfolioKey}`),
+  create: (body: {
+    name: string;
+    allocations: { ticker: string; weight_pct: number }[];
+    initial_capital?: number;
+    monthly_contribution?: number;
+    period?: string;
+    rebalance_frequency?: string;
+  }) => api.post("/api/saved-portfolios", body),
+  update: (portfolioKey: string, body: Partial<{
+    name: string;
+    allocations: { ticker: string; weight_pct: number }[];
+    initial_capital: number;
+    monthly_contribution: number;
+    period: string;
+    rebalance_frequency: string;
+  }>) => api.patch(`/api/saved-portfolios/${portfolioKey}`, body),
+  duplicate: (portfolioKey: string) => api.post(`/api/saved-portfolios/${portfolioKey}/duplicate`),
+  remove: (portfolioKey: string) => api.delete(`/api/saved-portfolios/${portfolioKey}`),
 };
 
 // Fase 9C §3: Explorador y Comparador de ETFs en mobile — mismos 5

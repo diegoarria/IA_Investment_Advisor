@@ -26,10 +26,10 @@ import React, { useCallback, useEffect, useState } from "react";
 import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import StockAvatar from "../../src/components/StockAvatar";
 import { useTheme, type Colors } from "../../src/lib/ThemeContext";
-import { portfolioExposureApi } from "../../src/lib/api";
+import { portfolioExposureApi, savedPortfoliosApi } from "../../src/lib/api";
 import { PlusCard, PlusSectionLabel } from "../../src/components/plus/DemoBadge";
 import { CorrelationList, type CorrelationPair } from "../../src/components/plus/CorrelationList";
 import { CorrelationPairDetails, type PairInsight } from "../../src/components/plus/CorrelationPairDetails";
@@ -38,6 +38,18 @@ import { DownsideCorrelationBars } from "../../src/components/plus/DownsideCorre
 import { InfoTooltip } from "../../src/components/plus/InfoTooltip";
 import { HowToInterpretPanel } from "../../src/components/plus/HowToInterpretPanel";
 import { CORRELATION_RAMP } from "../../src/components/plus/theme";
+import PortfolioLabBody from "../../src/components/etf/lab/PortfolioLabBody";
+
+// "MODO HIPOTÉTICO" (Fase 5, 2027-01-01, paridad Web) — acento ámbar,
+// deliberadamente distinto del verde de Nuvos Plus, para que nunca pueda
+// confundirse con un dato real del patrimonio del usuario.
+const HYPOTHETICAL_ACCENT = "#f59e0b";
+
+type SavedPortfolioSummary = {
+  portfolio_key: string;
+  name: string;
+  allocations: { ticker: string; weight_pct: number }[];
+};
 
 type Position = {
   ticker: string;
@@ -75,6 +87,8 @@ type CorrelationResponse = {
     drawdown_explanation?: string;
     beta_explanation?: string;
   };
+  source?: "real" | "hypothetical";
+  portfolio_name?: string | null;
 };
 
 function toPairs(tickers: string[], matrix: Record<string, Record<string, number | null>>): CorrelationPair[] {
@@ -181,21 +195,70 @@ function formatMoney(value: number | null): string {
 
 export default function PortfolioXRayScreen() {
   const { colors } = useTheme();
+  const params = useLocalSearchParams<{ tab?: string; source?: string; key?: string }>();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [data, setData] = useState<CorrelationResponse | null>(null);
   const [selectedPair, setSelectedPair] = useState<{ a: string; b: string } | null>(null);
 
-  const load = useCallback(() => {
+  // Fase 5 (2027-01-01, paridad Web) — pestañas: correlación/riesgo del
+  // portafolio (real o hipotético) vs. exposición y costos (ex-Portfolio
+  // Lab, consolidado aquí). `?tab=lab` deep-linkea directo a la segunda.
+  const [activeTab, setActiveTab] = useState<"correlacion" | "exposicion">(params.tab === "lab" ? "exposicion" : "correlacion");
+
+  // Selector de fuente — real vs. hipotético guardado en Strategy Lab.
+  // Nunca puede modificar el portafolio real: solo lee, nunca escribe.
+  const [savedPortfolios, setSavedPortfolios] = useState<SavedPortfolioSummary[]>([]);
+  const [source, setSource] = useState<"real" | "hypothetical">("real");
+  const [activeKey, setActiveKey] = useState<string | null>(null);
+  const [sourceMenuOpen, setSourceMenuOpen] = useState(false);
+
+  useEffect(() => {
+    savedPortfoliosApi.list().then((res: any) => setSavedPortfolios(res.data)).catch(() => {});
+  }, []);
+
+  const loadReal = useCallback(() => {
     setLoading(true);
     setError(false);
+    setSource("real");
+    setActiveKey(null);
     portfolioExposureApi.getCorrelation("default")
       .then((res: any) => setData(res.data))
       .catch(() => setError(true))
       .finally(() => setLoading(false));
   }, []);
 
-  useEffect(() => { load(); }, [load]);
+  const loadHypothetical = useCallback((sp: SavedPortfolioSummary) => {
+    setLoading(true);
+    setError(false);
+    setSource("hypothetical");
+    setActiveKey(sp.portfolio_key);
+    setSourceMenuOpen(false);
+    const allocations = Object.fromEntries(sp.allocations.map((a) => [a.ticker, a.weight_pct]));
+    portfolioExposureApi.getHypotheticalCorrelation(allocations, sp.name)
+      .then((res: any) => setData(res.data))
+      .catch(() => setError(true))
+      .finally(() => setLoading(false));
+  }, []);
+
+  const load = useCallback(() => {
+    if (source === "hypothetical" && activeKey) {
+      const sp = savedPortfolios.find((s) => s.portfolio_key === activeKey);
+      if (sp) { loadHypothetical(sp); return; }
+    }
+    loadReal();
+  }, [source, activeKey, savedPortfolios, loadHypothetical, loadReal]);
+
+  // Deep-link desde Strategy Lab (?source=hypothetical&key=...) — solo se
+  // resuelve una vez que la lista de guardados ya cargó.
+  useEffect(() => {
+    if (params.source === "hypothetical" && params.key && savedPortfolios.length > 0) {
+      const sp = savedPortfolios.find((s) => s.portfolio_key === params.key);
+      if (sp) { loadHypothetical(sp); return; }
+    }
+    if (data === null) loadReal();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [savedPortfolios]);
 
   const hasPositions = !!data && data.position_count > 0;
   const canCorrelate = !!data && data.status === "ok"; // >= 2 activos verificables
@@ -214,11 +277,70 @@ export default function PortfolioXRayScreen() {
         <View style={{ width: 36 }} />
       </View>
 
+      {/* Fase 5 — Portfolio Lab (antes /etf/lab) consolidado aquí como una
+          segunda pestaña, sin perder ninguna de sus funciones. */}
+      <View style={{ flexDirection: "row", gap: 8, paddingHorizontal: 16, paddingTop: 12 }}>
+        <TouchableOpacity
+          onPress={() => setActiveTab("correlacion")}
+          style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999, backgroundColor: activeTab === "correlacion" ? colors.accent : colors.bgRaised }}
+        >
+          <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: activeTab === "correlacion" ? "#06120D" : colors.textSub }}>Correlación y riesgo</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => setActiveTab("exposicion")}
+          style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999, backgroundColor: activeTab === "exposicion" ? colors.accent : colors.bgRaised }}
+        >
+          <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: activeTab === "exposicion" ? "#06120D" : colors.textSub }}>Exposición y costos</Text>
+        </TouchableOpacity>
+      </View>
+
+      {activeTab === "exposicion" ? (
+        <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
+          <PortfolioLabBody />
+        </ScrollView>
+      ) : (
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
-        <Text style={{ fontSize: 13, color: colors.textSub, lineHeight: 18, marginBottom: 14 }}>
-          Diagnóstico cuantitativo de tu portafolio real: qué tan relacionados están tus activos, especialmente
+        <Text style={{ fontSize: 13, color: colors.textSub, lineHeight: 18, marginBottom: 10 }}>
+          Diagnóstico cuantitativo de tu portafolio: qué tan relacionados están tus activos, especialmente
           cuando el mercado cae.
         </Text>
+
+        {/* Selector de fuente (Fase 5, paridad Web) — real vs. hipotético
+            guardado en Strategy Lab. */}
+        <TouchableOpacity
+          onPress={() => setSourceMenuOpen((v) => !v)}
+          style={{ flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "flex-start", paddingHorizontal: 10, paddingVertical: 8, borderRadius: 10, backgroundColor: colors.bgRaised, borderWidth: 1, borderColor: colors.border, marginBottom: 8 }}
+        >
+          {source === "hypothetical" && <Ionicons name="flask-outline" size={13} color={HYPOTHETICAL_ACCENT} />}
+          <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: colors.text }}>
+            {source === "real" ? "Mi portafolio real" : (data?.portfolio_name || "Portafolio hipotético")}
+          </Text>
+          <Ionicons name="chevron-down" size={13} color={colors.textMuted} />
+        </TouchableOpacity>
+        {sourceMenuOpen && (
+          <View style={{ borderRadius: 10, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.bgRaised, marginBottom: 10, overflow: "hidden" }}>
+            <TouchableOpacity onPress={() => { setSourceMenuOpen(false); loadReal(); }} style={{ paddingHorizontal: 12, paddingVertical: 10 }}>
+              <Text style={{ fontSize: 12.5, fontFamily: "DMSans_700Bold", color: source === "real" ? colors.accent : colors.text }}>Mi portafolio real</Text>
+            </TouchableOpacity>
+            {savedPortfolios.map((sp) => (
+              <TouchableOpacity key={sp.portfolio_key} onPress={() => loadHypothetical(sp)} style={{ paddingHorizontal: 12, paddingVertical: 10, borderTopWidth: 1, borderColor: colors.border }}>
+                <Text style={{ fontSize: 12.5, fontFamily: "DMSans_700Bold", color: source === "hypothetical" && activeKey === sp.portfolio_key ? HYPOTHETICAL_ACCENT : colors.text }}>{sp.name}</Text>
+              </TouchableOpacity>
+            ))}
+            <TouchableOpacity onPress={() => { setSourceMenuOpen(false); router.push("/plus/simulator" as any); }} style={{ paddingHorizontal: 12, paddingVertical: 10, borderTopWidth: 1, borderColor: colors.border }}>
+              <Text style={{ fontSize: 12.5, fontFamily: "DMSans_700Bold", color: colors.accent }}>+ Crear portafolio hipotético</Text>
+            </TouchableOpacity>
+          </View>
+        )}
+
+        {source === "hypothetical" && !loading && !error && (
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 6, padding: 10, borderRadius: 10, backgroundColor: `${HYPOTHETICAL_ACCENT}1A`, borderWidth: 1, borderColor: `${HYPOTHETICAL_ACCENT}55`, marginBottom: 14 }}>
+            <Ionicons name="flask-outline" size={14} color={HYPOTHETICAL_ACCENT} />
+            <Text style={{ fontSize: 11.5, fontFamily: "DMSans_700Bold", color: HYPOTHETICAL_ACCENT, flex: 1 }}>
+              MODO HIPOTÉTICO{data?.portfolio_name ? ` · ${data.portfolio_name}` : ""} — este análisis no es tu portafolio real, no puede modificarlo.
+            </Text>
+          </View>
+        )}
 
         {loading && (
           <View style={{ alignItems: "center", paddingVertical: 40 }}>
@@ -248,10 +370,10 @@ export default function PortfolioXRayScreen() {
             el análisis cuantitativo de correlación pudo calcularse. */}
         {!loading && !error && data && hasPositions && (
           <>
-            <PlusCard colors={colors}>
+            <PlusCard colors={colors} tint={source === "hypothetical" ? HYPOTHETICAL_ACCENT : undefined}>
               <View style={{ flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", marginBottom: 8 }}>
-                <PlusSectionLabel colors={colors}>Tu portafolio</PlusSectionLabel>
-                <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: colors.text }}>{formatMoney(data.total_value)}</Text>
+                <PlusSectionLabel colors={colors}>{source === "hypothetical" ? "Portafolio hipotético" : "Tu portafolio"}</PlusSectionLabel>
+                {source === "real" && <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: colors.text }}>{formatMoney(data.total_value)}</Text>}
               </View>
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
                 {data.positions.map((p) => (
@@ -402,10 +524,12 @@ export default function PortfolioXRayScreen() {
         )}
 
         <Text style={{ fontSize: 10, lineHeight: 14, color: colors.textDim, marginTop: 4 }}>
-          Basado en precios históricos reales ajustados por dividendos. No es una recomendación de inversión ni una
-          garantía de resultados futuros.
+          {source === "hypothetical"
+            ? "Basado en precios históricos reales, pero para una combinación hipotética de activos — no tu portafolio real. No es una recomendación de inversión ni una garantía de resultados futuros."
+            : "Basado en precios históricos reales ajustados por dividendos. No es una recomendación de inversión ni una garantía de resultados futuros."}
         </Text>
       </ScrollView>
+      )}
     </SafeAreaView>
   );
 }
