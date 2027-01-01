@@ -100,6 +100,38 @@ export default function OnboardingQuickPage() {
 
   useEffect(() => { if (!authRestoring && !isAuthenticated) router.push("/"); }, [isAuthenticated, authRestoring]);
 
+  // Must run on every render, before any early return below — a hook
+  // placed after a conditional `return` fires in some renders and not
+  // others, which React treats as "rendered fewer hooks than expected"
+  // and crashes the whole page (React error #310, found live 2027-01-01).
+  const preRegIntent = readOnboardingGoal();
+  const defaultDemoTab = useMemo(() => demoTabForGoal(preRegIntent), [preRegIntent]);
+
+  // step: broker — same hook-before-any-early-return reasoning as above.
+  const handleScreenshotFile = useCallback(async (file: File) => {
+    setScreenshotAnalyzing(true);
+    setScreenshotPreview(null);
+    setScreenshotMsg("");
+    try {
+      const base64 = await new Promise<string>((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve((reader.result as string).split(",")[1]);
+        reader.readAsDataURL(file);
+      });
+      const res = await marketApi.analyzeScreenshot(base64, file.type || "image/jpeg", "USD");
+      const positions: ExtractedPos[] = res.data.positions || [];
+      if (!positions.length) {
+        setScreenshotMsg(t("onboardingQuick.importNoneFound"));
+      } else {
+        setScreenshotPreview(positions);
+      }
+    } catch {
+      setScreenshotMsg(t("onboardingQuick.importScanError"));
+    } finally {
+      setScreenshotAnalyzing(false);
+    }
+  }, [t]);
+
   // Resolve where to resume exactly once, on mount — a completed account
   // (onboarding_completed_at set) bounces straight to Home instead of
   // ever rendering a step; this is a belt-and-suspenders guard alongside
@@ -147,8 +179,6 @@ export default function OnboardingQuickPage() {
   const birthDateStr = birthDateValid ? `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}` : "";
   const canSubmitPersonal = birthDateValid && !!country && acceptedTerms && acceptedDisclaimer && !loading;
 
-  const preRegIntent = readOnboardingGoal();
-  const defaultDemoTab = useMemo(() => demoTabForGoal(preRegIntent), [preRegIntent]);
   const activeDemoTab = demoTab ?? defaultDemoTab;
 
   async function savePatch(patch: Record<string, unknown>): Promise<UserProfile | null> {
@@ -234,30 +264,8 @@ export default function OnboardingQuickPage() {
   }
 
   // ── step: broker — same real import mechanisms as before, just grouped
-  const handleScreenshotFile = useCallback(async (file: File) => {
-    setScreenshotAnalyzing(true);
-    setScreenshotPreview(null);
-    setScreenshotMsg("");
-    try {
-      const base64 = await new Promise<string>((resolve) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve((reader.result as string).split(",")[1]);
-        reader.readAsDataURL(file);
-      });
-      const res = await marketApi.analyzeScreenshot(base64, file.type || "image/jpeg", "USD");
-      const positions: ExtractedPos[] = res.data.positions || [];
-      if (!positions.length) {
-        setScreenshotMsg(t("onboardingQuick.importNoneFound"));
-      } else {
-        setScreenshotPreview(positions);
-      }
-    } catch {
-      setScreenshotMsg(t("onboardingQuick.importScanError"));
-    } finally {
-      setScreenshotAnalyzing(false);
-    }
-  }, [t]);
-
+  // (handleScreenshotFile itself now declared above, before the early
+  // returns — see the hook-order comment near the top of this component)
   function confirmImportedPositions() {
     if (!screenshotPreview) return;
     screenshotPreview.forEach((p) => {

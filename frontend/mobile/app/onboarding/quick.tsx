@@ -104,6 +104,35 @@ export default function OnboardingQuickScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Must run on every render, before any early return below — a hook
+  // placed after a conditional `return` fires in some renders and not
+  // others, which React treats as a hook-order violation (the web
+  // mirror of this screen crashed live with this exact bug, 2027-01-01).
+  const handlePickScreenshot = useCallback(async () => {
+    const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (status !== "granted") return;
+    const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ["images"], base64: true, quality: 0.6 });
+    if (result.canceled || !result.assets?.length) return;
+    const asset = result.assets[0];
+    if (!asset.base64) return;
+    setScreenshotAnalyzing(true);
+    setScreenshotPreview(null);
+    setScreenshotMsg("");
+    try {
+      const res = await marketApi.analyzeScreenshot(asset.base64, asset.mimeType || "image/jpeg");
+      const positions: ExtractedPos[] = res.data.positions || [];
+      if (!positions.length) {
+        setScreenshotMsg(t("onboardingQuick.importNoneFound"));
+      } else {
+        setScreenshotPreview(positions);
+      }
+    } catch {
+      setScreenshotMsg(t("onboardingQuick.importScanError"));
+    } finally {
+      setScreenshotAnalyzing(false);
+    }
+  }, [t]);
+
   if (step === null) {
     return (
       <View style={[S.screen, { alignItems: "center", justifyContent: "center" }]}>
@@ -207,31 +236,6 @@ export default function OnboardingQuickScreen() {
     savePatch(withStepMarked(profile, "demo"));
     goTo("broker");
   }
-
-  const handlePickScreenshot = useCallback(async () => {
-    const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (status !== "granted") return;
-    const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ["images"], base64: true, quality: 0.6 });
-    if (result.canceled || !result.assets?.length) return;
-    const asset = result.assets[0];
-    if (!asset.base64) return;
-    setScreenshotAnalyzing(true);
-    setScreenshotPreview(null);
-    setScreenshotMsg("");
-    try {
-      const res = await marketApi.analyzeScreenshot(asset.base64, asset.mimeType || "image/jpeg");
-      const positions: ExtractedPos[] = res.data.positions || [];
-      if (!positions.length) {
-        setScreenshotMsg(t("onboardingQuick.importNoneFound"));
-      } else {
-        setScreenshotPreview(positions);
-      }
-    } catch {
-      setScreenshotMsg(t("onboardingQuick.importScanError"));
-    } finally {
-      setScreenshotAnalyzing(false);
-    }
-  }, [t]);
 
   function confirmImportedPositions() {
     if (!screenshotPreview) return;
