@@ -30,6 +30,7 @@ import { useRouter } from "next/navigation";
 import { ArrowLeft, Activity, Grid3x3, TrendingDown, ShieldAlert, Info, Loader2, AlertTriangle } from "lucide-react";
 import AppSidebar from "@/components/AppSidebar";
 import MarketTickerBar from "@/components/MarketTickerBar";
+import StockAvatar from "@/components/StockAvatar";
 import { useEffect, useState } from "react";
 import { GlowCard, Eyebrow, IconSquare, RaisedTile } from "@/components/subvaluadas/radarUi";
 import { usePlusTheme, PLUS_ACCENT } from "@/lib/plusTheme";
@@ -182,7 +183,8 @@ export default function PortfolioXRayPage() {
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {data.positions.map((p) => (
-                      <span key={p.ticker} className="text-[12px] font-bold px-2.5 py-1 rounded-lg" style={{ background: "var(--raised)", border: "1px solid var(--border)", color: "var(--text)" }}>
+                      <span key={p.ticker} className="flex items-center gap-1.5 text-[12px] font-bold pl-1.5 pr-2.5 py-1 rounded-lg" style={{ background: "var(--raised)", border: "1px solid var(--border)", color: "var(--text)" }}>
+                        <StockAvatar ticker={p.ticker} px={16} />
                         {p.ticker}{p.weight_pct != null ? ` · ${p.weight_pct.toFixed(0)}%` : ""}
                         {!p.verifiable && <span className="ml-1" style={{ color: "var(--dim)" }}>(sin verificar)</span>}
                       </span>
@@ -310,8 +312,12 @@ export default function PortfolioXRayPage() {
                             <div className="rounded-lg p-2.5" style={{ background: "var(--raised)", border: "1px solid var(--border)" }}>
                               <p className="text-[10px] font-bold uppercase tracking-wide mb-1.5" style={{ color: "var(--muted)" }}>Exposición conjunta a activos correlacionados</p>
                               {data.concentrated_exposure.map((p) => (
-                                <p key={`${p.a}-${p.b}`} className="text-[11.5px] leading-relaxed" style={{ color: "var(--sub)" }}>
-                                  {p.a} ↔ {p.b}: {p.value.toFixed(2)} de correlación, {p.combined_weight_pct.toFixed(0)}% del portafolio combinado.
+                                <p key={`${p.a}-${p.b}`} className="flex items-center gap-1.5 text-[11.5px] leading-relaxed" style={{ color: "var(--sub)" }}>
+                                  <StockAvatar ticker={p.a} px={15} />
+                                  {p.a}
+                                  <span style={{ color: "var(--dim)" }}>↔</span>
+                                  <StockAvatar ticker={p.b} px={15} />
+                                  {p.b}: {p.value.toFixed(2)} de correlación, {p.combined_weight_pct.toFixed(0)}% del portafolio combinado.
                                 </p>
                               ))}
                             </div>
@@ -324,7 +330,10 @@ export default function PortfolioXRayPage() {
                               </p>
                               {Object.entries(data.risk_contributions.contributions_pct).sort((a, b) => b[1] - a[1]).map(([ticker, pct]) => (
                                 <div key={ticker} className="flex items-center gap-2 mb-1">
-                                  <span className="text-[11px] font-semibold w-14 shrink-0" style={{ color: "var(--sub)" }}>{ticker}</span>
+                                  <span className="flex items-center gap-1.5 text-[11px] font-semibold w-20 shrink-0" style={{ color: "var(--sub)" }}>
+                                    <StockAvatar ticker={ticker} px={15} />
+                                    {ticker}
+                                  </span>
                                   <div className="flex-1 h-2 rounded-full overflow-hidden" style={{ background: "var(--border)" }}>
                                     <div className="h-full rounded-full" style={{ width: `${Math.max(0, Math.min(100, pct))}%`, background: PLUS_ACCENT }} />
                                   </div>

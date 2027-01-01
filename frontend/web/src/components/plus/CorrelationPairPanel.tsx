@@ -8,6 +8,7 @@
 // coeficiente por su cuenta.
 import { X } from "lucide-react";
 import { PLUS_ACCENT } from "@/lib/plusTheme";
+import StockAvatar from "@/components/StockAvatar";
 
 export type PairInsight = {
   a: string;
@@ -38,8 +39,12 @@ export default function CorrelationPairPanel({
   return (
     <div className="mb-4 rounded-xl p-4" style={{ border: "1px solid var(--border-s)", background: "var(--card)" }}>
       <div className="flex items-start justify-between mb-3">
-        <p className="text-[11px] font-bold uppercase tracking-wide" style={{ color: "var(--muted)" }}>
-          {insight.a} ↔ {insight.b}
+        <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide" style={{ color: "var(--muted)" }}>
+          <StockAvatar ticker={insight.a} px={18} />
+          {insight.a}
+          <span>↔</span>
+          <StockAvatar ticker={insight.b} px={18} />
+          {insight.b}
         </p>
         <button onClick={onClose} aria-label="Cerrar" className="shrink-0" style={{ color: "var(--muted)" }}>
           <X className="w-4 h-4" />

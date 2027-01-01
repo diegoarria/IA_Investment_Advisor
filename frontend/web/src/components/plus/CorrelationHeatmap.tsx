@@ -13,6 +13,7 @@
 // sería una afirmación falsa de "sin relación".
 import { useState } from "react";
 import { PLUS_SEQUENTIAL_GREEN, PLUS_SEQUENTIAL_RED } from "@/lib/plusTheme";
+import StockAvatar from "@/components/StockAvatar";
 
 export function colorFor(value: number): string {
   const clamped = Math.max(-1, Math.min(1, value));
@@ -46,7 +47,7 @@ export default function CorrelationHeatmap({
 }) {
   const [hover, setHover] = useState<{ i: number; j: number } | null>(null);
   const cell = 44;
-  const labelW = 56;
+  const labelW = 72;
 
   return (
     <div className="overflow-x-auto">
@@ -54,15 +55,17 @@ export default function CorrelationHeatmap({
         {/* Encabezados de columna */}
         <div className="flex" style={{ marginLeft: labelW }}>
           {tickers.map((t) => (
-            <div key={t} className="text-center text-[10px] font-bold pb-1" style={{ width: cell, color: "var(--sub)" }}>
-              {t}
+            <div key={t} className="flex flex-col items-center gap-0.5 text-center text-[9.5px] font-bold pb-1" style={{ width: cell, color: "var(--sub)" }}>
+              <StockAvatar ticker={t} px={16} />
+              <span className="truncate" style={{ maxWidth: cell - 4 }}>{t}</span>
             </div>
           ))}
         </div>
         {tickers.map((rowTicker, i) => (
           <div key={rowTicker} className="flex items-center">
-            <div className="text-[10px] font-bold text-right pr-2" style={{ width: labelW, color: "var(--sub)" }}>
-              {rowTicker}
+            <div className="flex items-center justify-end gap-1.5 text-[10px] font-bold pr-2" style={{ width: labelW, color: "var(--sub)" }}>
+              <StockAvatar ticker={rowTicker} px={16} />
+              <span className="truncate">{rowTicker}</span>
             </div>
             {tickers.map((colTicker, j) => {
               const value = matrix[i]?.[j] ?? null;
