@@ -32,10 +32,12 @@ export function CorrelationLegend() {
 }
 
 export default function CorrelationHeatmap({
-  tickers, matrix,
+  tickers, matrix, onCellClick, selected,
 }: {
   tickers: string[];
   matrix: (number | null)[][]; // matrix[i][j] = correlación entre tickers[i] y tickers[j]; null = sin dato
+  onCellClick?: (a: string, b: string) => void;
+  selected?: { a: string; b: string } | null;
 }) {
   const [hover, setHover] = useState<{ i: number; j: number } | null>(null);
   const cell = 44;
@@ -61,17 +63,21 @@ export default function CorrelationHeatmap({
               const value = matrix[i]?.[j] ?? null;
               const isDiagonal = i === j;
               const isHover = hover?.i === i && hover?.j === j;
+              const isSelected = !isDiagonal && !!selected && ((selected.a === rowTicker && selected.b === colTicker) || (selected.a === colTicker && selected.b === rowTicker));
               return (
                 <div
                   key={colTicker}
                   onMouseEnter={() => setHover({ i, j })}
                   onMouseLeave={() => setHover(null)}
+                  onClick={() => !isDiagonal && onCellClick?.(rowTicker, colTicker)}
+                  role={!isDiagonal && onCellClick ? "button" : undefined}
+                  tabIndex={!isDiagonal && onCellClick ? 0 : undefined}
                   className="flex items-center justify-center relative shrink-0"
                   style={{
                     width: cell, height: cell,
                     background: isDiagonal ? "var(--border)" : value !== null ? colorFor(value) : "var(--raised)",
-                    border: "2px solid var(--bg)",
-                    cursor: "default",
+                    border: isSelected ? "2px solid var(--text)" : "2px solid var(--bg)",
+                    cursor: !isDiagonal && onCellClick ? "pointer" : "default",
                   }}
                 >
                   <span className="text-[10.5px] font-bold" style={{ color: isDiagonal || value === null ? "var(--muted)" : "#06120d" }}>

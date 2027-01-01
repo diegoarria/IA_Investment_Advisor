@@ -37,6 +37,8 @@ import CorrelationHeatmap, { CorrelationLegend } from "@/components/plus/Correla
 import DownsideCorrelationBars, { type DownsidePair } from "@/components/plus/DownsideCorrelationBars";
 import InfoTooltip from "@/components/plus/InfoTooltip";
 import InterpretPanel from "@/components/plus/InterpretPanel";
+import CorrelationPairPanel, { type PairInsight } from "@/components/plus/CorrelationPairPanel";
+import CorrelationSummary, { type CorrelationSummaryData } from "@/components/plus/CorrelationSummary";
 import { portfolioExposureApi } from "@/lib/api";
 
 type Position = {
@@ -63,6 +65,8 @@ type CorrelationResponse = {
   full_correlation: Record<string, Record<string, number | null>>;
   downside_correlation: { pairs: { a: string; b: string; value: number | null; insufficient_data: boolean; low_confidence?: boolean; n_months: number }[]; average: number | null; insufficient_data: boolean; preliminary?: boolean; computed_pairs?: number; total_pairs?: number; insufficient_pairs?: number };
   diagnosis: { finding: string; evidence: string; interpretation: string; implication: string } | null;
+  correlation_insights: { pairs: PairInsight[]; summary: CorrelationSummaryData | null; considerations: string } | null;
+  analysis_period: { start: string; end: string } | null;
   risk: {
     status: "ok" | "insufficient_data";
     annualized_volatility_pct: number | null;
@@ -86,6 +90,7 @@ export default function PortfolioXRayPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [data, setData] = useState<CorrelationResponse | null>(null);
+  const [selectedPair, setSelectedPair] = useState<{ a: string; b: string } | null>(null);
 
   async function load() {
     setLoading(true);
@@ -108,6 +113,11 @@ export default function PortfolioXRayPage() {
   const downsidePairs: DownsidePair[] = canCorrelate && data
     ? data.downside_correlation.pairs.map((p) => ({ pairLabel: `${p.a} ↔ ${p.b}`, value: p.value, insufficientData: p.insufficient_data, lowConfidence: p.low_confidence }))
     : [];
+  const selectedInsight: PairInsight | null = selectedPair && data?.correlation_insights
+    ? data.correlation_insights.pairs.find((p) => (p.a === selectedPair.a && p.b === selectedPair.b) || (p.a === selectedPair.b && p.b === selectedPair.a)) ?? null
+    : null;
+  const positionNames: Record<string, string | null> = data ? Object.fromEntries(data.positions.map((p) => [p.ticker, p.name])) : {};
+  const topWeightPct = data && Object.keys(data.weights).length > 0 ? Math.max(...Object.values(data.weights)) * 100 : null;
 
   return (
     <div className="flex h-screen overflow-hidden" style={plusThemeStyle}>
@@ -185,6 +195,13 @@ export default function PortfolioXRayPage() {
                       La matriz de correlación te dice qué tan parecido se mueve cada par de activos en promedio. La correlación en caídas responde una pregunta más específica: si tus activos caen juntos justo cuando el mercado cae, aunque en promedio no parezcan muy relacionados. El diagnóstico de abajo combina ambas lecturas con la concentración de tu portafolio para darte una conclusión concreta, no genérica.
                     </InterpretPanel>
 
+                    <InterpretPanel title="¿Cómo interpretar la correlación?" tint={PLUS_ACCENT}>
+                      <p className="mb-2"><strong>Qué mide:</strong> qué tan parecido se han movido dos activos, históricamente, en un rango de -1.00 a +1.00. No mide precios, solo la relación entre sus retornos.</p>
+                      <p className="mb-2"><strong>Cómo interpretar sus valores:</strong> cercano a +1 significa que se movieron en la misma dirección de forma muy consistente; cercano a 0, que no hay una relación lineal apreciable; cercano a -1, que se movieron en direcciones opuestas. Estos rangos son orientativos, no un estándar universal.</p>
+                      <p className="mb-2"><strong>Por qué importa para la diversificación:</strong> tener activos con correlación baja o negativa puede suavizar el comportamiento conjunto de tu portafolio, aunque no lo garantiza.</p>
+                      <p><strong>Qué no puede decirnos:</strong> correlación no es causalidad, no mide el riesgo total de tu portafolio, y un valor histórico no asegura que la relación se mantenga igual en el futuro.</p>
+                    </InterpretPanel>
+
                     {data.correlation_status === "insufficient_data" && (
                       <GlowCard tint="#f59e0b" className="mb-4">
                         <p className="text-[12.5px] leading-relaxed" style={{ color: "var(--sub)" }}>
@@ -205,8 +222,30 @@ export default function PortfolioXRayPage() {
                       </p>
                       <div className="ml-10">
                         <CorrelationLegend />
-                        <CorrelationHeatmap tickers={data.tickers} matrix={matrix} />
+                        <CorrelationHeatmap
+                          tickers={data.tickers}
+                          matrix={matrix}
+                          selected={selectedPair}
+                          onCellClick={(a, b) => setSelectedPair((prev) => (prev && ((prev.a === a && prev.b === b) || (prev.a === b && prev.b === a)) ? null : { a, b }))}
+                        />
                       </div>
+                      <p className="text-[10px] leading-relaxed mt-2 ml-10" style={{ color: "var(--dim)" }}>
+                        Toca cualquier celda para ver qué significa esa correlación y cómo afecta a tu portafolio.
+                      </p>
+                      {selectedInsight && data.correlation_insights && (
+                        <div className="mt-3 ml-10">
+                          <CorrelationPairPanel
+                            insight={selectedInsight}
+                            names={positionNames}
+                            period={data.analysis_period}
+                            considerations={data.correlation_insights.considerations}
+                            onClose={() => setSelectedPair(null)}
+                          />
+                        </div>
+                      )}
+                      {data.correlation_insights?.summary && (
+                        <CorrelationSummary summary={data.correlation_insights.summary} topWeightPct={topWeightPct} />
+                      )}
                       <p className="text-[10.5px] leading-relaxed mt-3 ml-10 flex items-start gap-1.5" style={{ color: "var(--dim)" }}>
                         <Info className="w-3 h-3 shrink-0 mt-0.5" />
                         La correlación no es una medida completa del riesgo ni garantiza que tu portafolio esté bien diversificado — es solo una de varias señales.
