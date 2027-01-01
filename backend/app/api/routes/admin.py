@@ -1185,3 +1185,62 @@ async def invalidate_diagnostic_cache(ticker: str, user: dict = Depends(get_curr
     _invalidate_public_diagnostic_cache(ticker)
     _invalidate_public_quick_analysis_cache(ticker)
     return {"ticker": ticker.upper(), "invalidated": True}
+
+
+class ResetOnboardingRequest(BaseModel):
+    email: str
+    confirm: bool = False
+    force: bool = False
+
+
+@router.post("/reset-onboarding")
+async def admin_reset_onboarding(payload: ResetOnboardingRequest, user: dict = Depends(get_current_user)):
+    """2027-01: lets you (the owner) replay the full 8-step onboarding on
+    your own test account as many times as you want, instead of creating a
+    new account every time you want to see it from scratch. Clears exactly
+    the fields that gate re-entry into the flow — onboarding_completed_at,
+    trial_started_at, birth_date, and the onboarding_steps_done/
+    onboarding_goal markers inside quiz_answers (see
+    frontend/web/src/lib/onboardingProgress.ts for what each of those
+    does) — nothing else on the row (portfolio, watchlist, subscription
+    tier) is touched.
+
+    Two safety gates on top of admin-only auth: requires confirm=true, and
+    refuses any account with a real stripe_customer_id unless force=true
+    is also passed, since that almost always means real billing history
+    you don't want to disturb."""
+    await _require_admin(user)
+    if not payload.confirm:
+        raise HTTPException(status_code=400, detail="Pasa confirm=true para confirmar el reseteo")
+    db = get_supabase()
+    target = await _find_user_by_email(payload.email, db)
+    if not target:
+        raise HTTPException(status_code=404, detail="Usuario no encontrado")
+    existing = await run_query(db.table("user_profiles").select("*").eq("user_id", target["id"]))
+    if not existing.data:
+        raise HTTPException(status_code=404, detail="Ese usuario no tiene perfil todavía")
+    row = existing.data[0]
+    if row.get("stripe_customer_id") and not payload.force:
+        raise HTTPException(
+            status_code=400,
+            detail="Esta cuenta tiene un stripe_customer_id real — pasa force=true si estás seguro de que es segura de resetear",
+        )
+    quiz_answers = dict(row.get("quiz_answers") or {})
+    quiz_answers.pop("onboarding_steps_done", None)
+    quiz_answers.pop("onboarding_goal", None)
+    update_data = {
+        "onboarding_completed_at": None,
+        "trial_started_at": None,
+        "birth_date": None,
+        "quiz_answers": quiz_answers,
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+    }
+    await run_query(db.table("user_profiles").update(update_data).eq("user_id", target["id"]))
+    from app.core.cache import cache_delete
+    cache_delete(f"profile:{target['id']}")
+    cache_delete(f"sync:all:{target['id']}")
+    logger.info(
+        "admin_reset_onboarding: reset by admin=%s for email=%s user_id=%s",
+        user.get("email"), payload.email, target["id"],
+    )
+    return {"ok": True, "user_id": target["id"], "reset_fields": sorted(update_data.keys())}

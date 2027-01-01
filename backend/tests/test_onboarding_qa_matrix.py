@@ -17,6 +17,9 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
+from fastapi import HTTPException
+
+from app.api.routes.admin import ResetOnboardingRequest, admin_reset_onboarding
 from app.api.routes.billing import _get_status
 from app.api.routes.profile import complete_onboarding
 
@@ -158,3 +161,79 @@ class TestScenario14ExistingProfileEmptyOnboardingCompletedAt:
         assert result["trial_started_at"] is None
         # Exactly one read — the auto-start branch must never fire a write here.
         assert mock_run_query.call_count == 1
+
+class FakeAuthUser:
+    def __init__(self, id, email):
+        self.id = id
+        self.email = email
+
+
+class TestAdminResetOnboarding:
+    """The new /admin/reset-onboarding endpoint (2027-01) — lets Diego
+    replay the 8-step flow on his own test account instead of creating a
+    new account every time. Admin-gated, requires explicit confirm=true,
+    and refuses to touch an account with a real stripe_customer_id unless
+    force=true is also passed."""
+
+    @pytest.mark.asyncio
+    async def test_rejects_non_admin_caller(self):
+        payload = ResetOnboardingRequest(email="someone@example.com", confirm=True)
+        with pytest.raises(HTTPException) as exc_info:
+            await admin_reset_onboarding(payload, user={"email": "not-admin@example.com"})
+        assert exc_info.value.status_code == 403
+
+    @pytest.mark.asyncio
+    async def test_requires_explicit_confirm(self):
+        payload = ResetOnboardingRequest(email="diego.arria19@gmail.com", confirm=False)
+        with pytest.raises(HTTPException) as exc_info:
+            await admin_reset_onboarding(payload, user={"email": "diego.arria19@gmail.com"})
+        assert exc_info.value.status_code == 400
+
+    @pytest.mark.asyncio
+    async def test_clears_exactly_the_onboarding_gating_fields(self):
+        mock_db = MagicMock()
+        row = {
+            "quiz_answers": {"onboarding_steps_done": ["welcome", "personal"], "onboarding_goal": "learn_analyze", "q1": "yes"},
+            "stripe_customer_id": None,
+        }
+        payload = ResetOnboardingRequest(email="test@nuvosai.com", confirm=True)
+        with patch("app.api.routes.admin.get_supabase", return_value=mock_db), \
+             patch("app.core.database.find_auth_user", new_callable=AsyncMock, return_value=FakeAuthUser("u-test", "test@nuvosai.com")), \
+             patch("app.api.routes.admin.run_query", new_callable=AsyncMock) as mock_run_query, \
+             patch("app.core.cache.cache_delete") as mock_cache_delete:
+            mock_run_query.side_effect = [SimpleNamespaceResult(data=[row]), SimpleNamespaceResult(data=[])]
+            result = await admin_reset_onboarding(payload, user={"email": "diego.arria19@gmail.com"})
+
+        update_call_kwargs = mock_db.table.return_value.update.call_args[0][0]
+        assert update_call_kwargs["onboarding_completed_at"] is None
+        assert update_call_kwargs["trial_started_at"] is None
+        assert update_call_kwargs["birth_date"] is None
+        assert update_call_kwargs["quiz_answers"] == {"q1": "yes"}  # markers gone, unrelated key kept
+        assert result["ok"] is True
+        assert mock_cache_delete.call_count == 2
+
+    @pytest.mark.asyncio
+    async def test_refuses_real_stripe_customer_without_force(self):
+        mock_db = MagicMock()
+        row = {"quiz_answers": {}, "stripe_customer_id": "cus_real123"}
+        payload = ResetOnboardingRequest(email="test@nuvosai.com", confirm=True, force=False)
+        with patch("app.api.routes.admin.get_supabase", return_value=mock_db), \
+             patch("app.core.database.find_auth_user", new_callable=AsyncMock, return_value=FakeAuthUser("u-test", "test@nuvosai.com")), \
+             patch("app.api.routes.admin.run_query", new_callable=AsyncMock) as mock_run_query:
+            mock_run_query.return_value = SimpleNamespaceResult(data=[row])
+            with pytest.raises(HTTPException) as exc_info:
+                await admin_reset_onboarding(payload, user={"email": "diego.arria19@gmail.com"})
+        assert exc_info.value.status_code == 400
+
+    @pytest.mark.asyncio
+    async def test_allows_real_stripe_customer_with_force(self):
+        mock_db = MagicMock()
+        row = {"quiz_answers": {}, "stripe_customer_id": "cus_real123"}
+        payload = ResetOnboardingRequest(email="test@nuvosai.com", confirm=True, force=True)
+        with patch("app.api.routes.admin.get_supabase", return_value=mock_db), \
+             patch("app.core.database.find_auth_user", new_callable=AsyncMock, return_value=FakeAuthUser("u-test", "test@nuvosai.com")), \
+             patch("app.api.routes.admin.run_query", new_callable=AsyncMock) as mock_run_query, \
+             patch("app.core.cache.cache_delete"):
+            mock_run_query.side_effect = [SimpleNamespaceResult(data=[row]), SimpleNamespaceResult(data=[])]
+            result = await admin_reset_onboarding(payload, user={"email": "diego.arria19@gmail.com"})
+        assert result["ok"] is True
