@@ -38,6 +38,7 @@ import {
   resumeStep, withStepMarked, withOnboardingObjective,
 } from "@/lib/onboardingProgress";
 import { demoTabForGoal, destinationForGoal, type DemoTab } from "@/lib/onboardingGoalRouting";
+import { loadPersonalDraft, savePersonalDraft, clearPersonalDraft } from "@/lib/onboardingPersonalDraft";
 import type { UserProfile } from "@/lib/types";
 import BrokerConnectModal from "@/components/BrokerConnectModal";
 import EmailImportCard from "@/components/EmailImportCard";
@@ -169,17 +170,35 @@ export default function OnboardingQuickPage() {
           return;
         }
         setLocalProfile(p);
-        setName(p.name && p.name !== "Inversor" && p.name !== "Investor" ? p.name : "");
+        // A dropped step-02 submit (network blip, the 2027-01-01 missing-
+        // column incident, a closed tab) must never force retyping
+        // everything — fall back to the local draft for whatever the
+        // server doesn't already have, never overwrite what it does.
+        const draft = loadPersonalDraft(userId);
+        setName(p.name && p.name !== "Inversor" && p.name !== "Investor" ? p.name : draft?.name || "");
         if (p.birth_date) {
           const [y, m, d] = p.birth_date.split("-");
           setYear(y); setMonth(String(parseInt(m, 10))); setDay(String(parseInt(d, 10)));
+        } else if (draft?.day && draft?.month && draft?.year) {
+          setDay(draft.day); setMonth(draft.month); setYear(draft.year);
         }
         if (p.country) setCountry(p.country);
+        else if (draft?.country) setCountry(draft.country);
+        if (draft?.acceptedTerms) setAcceptedTerms(true);
+        if (draft?.acceptedDisclaimer) setAcceptedDisclaimer(true);
         setStep(resumeStep(p));
       })
       .catch(() => setStep("welcome"));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Autosave the step-02 draft as the user types — `step === null` guards
+  // against overwriting a real draft with blank initial state before the
+  // mount effect above has finished resolving it.
+  useEffect(() => {
+    if (step === null) return;
+    savePersonalDraft(userId, { name, day, month, year, country, acceptedTerms, acceptedDisclaimer });
+  }, [step, userId, name, day, month, year, country, acceptedTerms, acceptedDisclaimer]);
 
   if (authRestoring || step === null) {
     return (
@@ -251,8 +270,11 @@ export default function OnboardingQuickPage() {
         return await profileApi.create(payload);
       } catch (err: unknown) {
         const status = (err as { response?: { status?: number } })?.response?.status;
-        const isDefinitive = status !== undefined && status !== 503 && status !== 429;
-        if (!isDefinitive && n < 2) {
+        // Retryable: no response at all (network/timeout), or a transient
+        // upstream status — 429/502/503/504. Never retry a definitive
+        // validation/auth/4xx-other error.
+        const isTransient = status === undefined || status === 429 || status === 502 || status === 503 || status === 504;
+        if (isTransient && n < 2) {
           await new Promise((r) => setTimeout(r, 800 * (n + 1)));
           return attempt(n + 1);
         }
@@ -263,6 +285,7 @@ export default function OnboardingQuickPage() {
       const res = await attempt(0);
       setLocalProfile(res.data);
       setProfile(res.data);
+      clearPersonalDraft(userId);
       goTo("goals");
     } catch (err: unknown) {
       const raw = (err as { response?: { data?: { detail?: unknown } } })?.response?.data?.detail;

@@ -28,6 +28,8 @@ import {
   resumeStep, withStepMarked, withOnboardingObjective,
 } from "../../src/lib/onboardingProgress";
 import { demoTabForGoal, destinationForGoal, type DemoTab } from "../../src/lib/onboardingGoalRouting";
+import { loadPersonalDraft, savePersonalDraft, clearPersonalDraft } from "../../src/lib/onboardingPersonalDraft";
+import { supabase } from "../../src/lib/supabase";
 
 // 8-step onboarding redesign (2027-01) — mobile mirror of
 // frontend/web/src/app/onboarding/quick/page.tsx. Same route every signup
@@ -99,9 +101,16 @@ export default function OnboardingQuickScreen() {
   // step: plan
   const [pricingOpen, setPricingOpen] = useState(false);
 
+  const [userId, setUserId] = useState<string | null | undefined>(undefined);
+
   useEffect(() => {
+    supabase.auth.getUser().then(({ data }) => setUserId(data.user?.id ?? null)).catch(() => setUserId(null));
+  }, []);
+
+  useEffect(() => {
+    if (userId === undefined) return; // wait for the auth lookup above to resolve first
     profileApi.get()
-      .then((res) => {
+      .then(async (res) => {
         const p = res.data as UserProfile;
         if (p.onboarding_completed_at) {
           const destination = destinationForGoal(readOnboardingGoal());
@@ -110,17 +119,35 @@ export default function OnboardingQuickScreen() {
           return;
         }
         setLocalProfile(p);
-        setName(p.name && p.name !== "Inversor" && p.name !== "Investor" ? p.name : "");
+        // A dropped step-02 submit (network blip, a closed app) must never
+        // force retyping everything — fall back to the local draft for
+        // whatever the server doesn't already have, never overwrite what it
+        // does. Mirror of the web app's mount-effect draft merge.
+        const draft = await loadPersonalDraft(userId);
+        setName(p.name && p.name !== "Inversor" && p.name !== "Investor" ? p.name : draft?.name || "");
         if (p.birth_date) {
           const [y, m, d] = p.birth_date.split("-");
           setYear(y); setMonth(String(parseInt(m, 10))); setDay(String(parseInt(d, 10)));
+        } else if (draft?.day && draft?.month && draft?.year) {
+          setDay(draft.day); setMonth(draft.month); setYear(draft.year);
         }
         if (p.country) setCountry(p.country);
+        else if (draft?.country) setCountry(draft.country);
+        if (draft?.acceptedTerms) setAcceptedTerms(true);
+        if (draft?.acceptedDisclaimer) setAcceptedDisclaimer(true);
         setStep(resumeStep(p));
       })
       .catch(() => setStep("welcome"));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [userId]);
+
+  // Autosave the step-02 draft as the user types — `step === null` guards
+  // against overwriting a real draft with blank initial state before the
+  // mount effect above has finished resolving it.
+  useEffect(() => {
+    if (step === null) return;
+    savePersonalDraft(userId, { name, day, month, year, country, acceptedTerms, acceptedDisclaimer });
+  }, [step, userId, name, day, month, year, country, acceptedTerms, acceptedDisclaimer]);
 
   // Must run on every render, before any early return below — a hook
   // placed after a conditional `return` fires in some renders and not
@@ -220,8 +247,11 @@ export default function OnboardingQuickScreen() {
         return await profileApi.create(payload);
       } catch (err: unknown) {
         const status = (err as { response?: { status?: number } })?.response?.status;
-        const isDefinitive = status !== undefined && status !== 503 && status !== 429;
-        if (!isDefinitive && n < 2) {
+        // Retryable: no response at all (network/timeout), or a transient
+        // upstream status — 429/502/503/504. Never retry a definitive
+        // validation/auth/4xx-other error.
+        const isTransient = status === undefined || status === 429 || status === 502 || status === 503 || status === 504;
+        if (isTransient && n < 2) {
           await new Promise((r) => setTimeout(r, 800 * (n + 1)));
           return attempt(n + 1);
         }
@@ -233,6 +263,7 @@ export default function OnboardingQuickScreen() {
       const merged = res.data as UserProfile;
       setLocalProfile(merged);
       setProfile(merged);
+      clearPersonalDraft(userId);
       goTo("goals");
     } catch (err: unknown) {
       const detail = (err as { response?: { data?: { detail?: unknown } } })?.response?.data?.detail;
