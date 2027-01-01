@@ -1540,6 +1540,34 @@ export const portfolioExposureApi = {
     getWithRetry(`/api/portfolio-exposure/correlation/${portfolioId}`, { timeout: 25000 }),
 };
 
+// Nuvos Plus — saved hypothetical portfolios (Fase 2, 2027-01-01). Plain
+// api.* calls, no retry wrapper — same convention as `watchlist` above:
+// create/update/delete are not safe to blindly retry (a retried POST would
+// create a duplicate saved portfolio), so only reads would ever be
+// retry-safe, and this list is always small (capped at 10 server-side).
+export const savedPortfoliosApi = {
+  list: () => api.get("/api/saved-portfolios"),
+  get: (portfolioKey: string) => api.get(`/api/saved-portfolios/${portfolioKey}`),
+  create: (body: {
+    name: string;
+    allocations: { ticker: string; weight_pct: number }[];
+    initial_capital?: number;
+    monthly_contribution?: number;
+    period?: string;
+    rebalance_frequency?: string;
+  }) => api.post("/api/saved-portfolios", body),
+  update: (portfolioKey: string, body: Partial<{
+    name: string;
+    allocations: { ticker: string; weight_pct: number }[];
+    initial_capital: number;
+    monthly_contribution: number;
+    period: string;
+    rebalance_frequency: string;
+  }>) => api.patch(`/api/saved-portfolios/${portfolioKey}`, body),
+  duplicate: (portfolioKey: string) => api.post(`/api/saved-portfolios/${portfolioKey}/duplicate`),
+  remove: (portfolioKey: string) => api.delete(`/api/saved-portfolios/${portfolioKey}`),
+};
+
 export const voiceCallsApi = {
   list: () => api.get("/api/voice/calls"),
   get: (id: string) => api.get(`/api/voice/calls/${id}`),

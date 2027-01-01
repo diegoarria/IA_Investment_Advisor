@@ -20,15 +20,15 @@
 // un backtest real, contra benchmarks reales, sobre la composición EXACTA
 // que el usuario armó, leído junto a SU perfil — no un texto genérico.
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
-import { Plus, Trash2, Loader2, AlertTriangle, Search, LineChart, Info, ArrowLeft, TrendingUp, TrendingDown, ShieldAlert, Sparkles, BarChart3, GitCompare, Repeat } from "lucide-react";
+import { Plus, Trash2, Loader2, AlertTriangle, Search, LineChart, Info, ArrowLeft, TrendingUp, TrendingDown, ShieldAlert, Sparkles, BarChart3, GitCompare, Repeat, Save, Copy, FolderOpen, Wallet, Pencil } from "lucide-react";
 import AppSidebar from "@/components/AppSidebar";
 import MarketTickerBar from "@/components/MarketTickerBar";
 import { GlowCard, Eyebrow, IconSquare, RaisedTile } from "@/components/subvaluadas/radarUi";
 import StockAvatar from "@/components/StockAvatar";
-import { etfApi, portfolioExposureApi } from "@/lib/api";
+import { etfApi, portfolioExposureApi, savedPortfoliosApi } from "@/lib/api";
 import {
   addPosition, createEmptyPortfolio, isReadyToAnalyze, removePosition, setWeight,
   weightSum, MAX_LAB_POSITIONS, type LabPortfolio,
@@ -83,6 +83,17 @@ type RiskProfile = {
   typical_volatility_band_pct: { low: number; high: number };
   volatility_vs_profile: "lower_than_typical" | "typical" | "higher_than_typical" | null;
   note_es: string; note_en: string;
+};
+type SavedPortfolio = {
+  portfolio_key: string;
+  name: string;
+  allocations: { ticker: string; weight_pct: number }[];
+  initial_capital: number | null;
+  monthly_contribution: number | null;
+  period: Period | null;
+  rebalance_frequency: RebalanceFrequency | null;
+  created_at: string;
+  updated_at: string;
 };
 type SimResponse = {
   status: "ok" | "unavailable";
@@ -460,7 +471,127 @@ export default function PortfolioSimulatorPage() {
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<SimResponse | null>(null);
 
+  // Fase 2 (2027-01-01) — portafolios hipotéticos guardables. `loadedKey`
+  // es null mientras se edita una estrategia nueva/sin guardar; al cargar
+  // un guardado, "Guardar" actualiza ese registro en vez de crear uno
+  // nuevo. Nunca toca el portafolio real del usuario.
+  const [savedPortfolios, setSavedPortfolios] = useState<SavedPortfolio[]>([]);
+  const [savedLoading, setSavedLoading] = useState(true);
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
+  const [saveBusy, setSaveBusy] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [realPortfolioBusy, setRealPortfolioBusy] = useState(false);
+
   const ready = isReadyToAnalyze(portfolio) && initialCapital > 0;
+
+  useEffect(() => {
+    savedPortfoliosApi.list()
+      .then((res) => setSavedPortfolios(res.data))
+      .catch(() => {})
+      .finally(() => setSavedLoading(false));
+  }, []);
+
+  function loadSavedPortfolio(sp: SavedPortfolio) {
+    setPortfolio({
+      id: sp.portfolio_key,
+      name: sp.name,
+      positions: sp.allocations.map((a) => ({ ticker: a.ticker, weightPct: a.weight_pct })),
+    });
+    if (sp.initial_capital != null) setInitialCapital(sp.initial_capital);
+    if (sp.monthly_contribution != null) setMonthlyContribution(sp.monthly_contribution);
+    if (sp.period) setPeriod(sp.period);
+    if (sp.rebalance_frequency) setRebalanceFrequency(sp.rebalance_frequency);
+    setLoadedKey(sp.portfolio_key);
+    setResult(null);
+    setSaveError(null);
+  }
+
+  async function saveCurrentStrategy(asNew: boolean) {
+    if (!ready) return;
+    setSaveBusy(true);
+    setSaveError(null);
+    const name = portfolio.name.trim() || "Mi estrategia";
+    const body = {
+      name,
+      allocations: portfolio.positions.map((p) => ({ ticker: p.ticker, weight_pct: p.weightPct })),
+      initial_capital: initialCapital,
+      monthly_contribution: monthlyContribution,
+      period,
+      rebalance_frequency: rebalanceFrequency,
+    };
+    try {
+      if (loadedKey && !asNew) {
+        const res = await savedPortfoliosApi.update(loadedKey, body);
+        setSavedPortfolios((prev) => prev.map((sp) => (sp.portfolio_key === loadedKey ? res.data : sp)));
+      } else {
+        const res = await savedPortfoliosApi.create(body);
+        setSavedPortfolios((prev) => [res.data, ...prev]);
+        setLoadedKey(res.data.portfolio_key);
+      }
+    } catch (err: unknown) {
+      const detail = (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail;
+      setSaveError(detail || "No se pudo guardar el portafolio. Intenta de nuevo.");
+    } finally {
+      setSaveBusy(false);
+    }
+  }
+
+  async function duplicateSavedPortfolio(key: string) {
+    try {
+      const res = await savedPortfoliosApi.duplicate(key);
+      setSavedPortfolios((prev) => [res.data, ...prev]);
+    } catch {
+      setSaveError("No se pudo duplicar el portafolio guardado.");
+    }
+  }
+
+  async function deleteSavedPortfolio(key: string) {
+    try {
+      await savedPortfoliosApi.remove(key);
+      setSavedPortfolios((prev) => prev.filter((sp) => sp.portfolio_key !== key));
+      if (loadedKey === key) setLoadedKey(null);
+    } catch {
+      setSaveError("No se pudo eliminar el portafolio guardado.");
+    }
+  }
+
+  // "Empezar desde mi portafolio real" — lee las posiciones ya calculadas
+  // por Portfolio X-Ray (mismo endpoint, ningún cálculo nuevo) y las copia
+  // a una canasta editable en memoria. Nunca escribe en user_portfolio ni
+  // en ningún portafolio guardado — es solo un punto de partida.
+  async function startFromRealPortfolio() {
+    setRealPortfolioBusy(true);
+    setSaveError(null);
+    try {
+      const res = await portfolioExposureApi.getCorrelation();
+      const real = (res.data?.positions ?? [])
+        .filter((p: { verifiable: boolean; weight_pct: number | null }) => p.verifiable && p.weight_pct != null)
+        .sort((a: { weight_pct: number }, b: { weight_pct: number }) => b.weight_pct - a.weight_pct)
+        .slice(0, MAX_LAB_POSITIONS);
+      if (real.length === 0) {
+        setSaveError("No encontramos posiciones verificables en tu portafolio real todavía.");
+        return;
+      }
+      const total = real.reduce((s: number, p: { weight_pct: number }) => s + p.weight_pct, 0);
+      const rescaled: { ticker: string; weightPct: number }[] = real.map((p: { ticker: string; weight_pct: number }) => ({
+        ticker: p.ticker,
+        weightPct: Math.round((p.weight_pct / total) * 100 * 10) / 10,
+      }));
+      const drift = Math.round((100 - rescaled.reduce((s: number, p: { weightPct: number }) => s + p.weightPct, 0)) * 10) / 10;
+      if (drift !== 0) {
+        let largest = 0;
+        for (let i = 1; i < rescaled.length; i++) if (rescaled[i].weightPct > rescaled[largest].weightPct) largest = i;
+        rescaled[largest].weightPct = Math.round((rescaled[largest].weightPct + drift) * 10) / 10;
+      }
+      setPortfolio({ id: `from-real-${Date.now()}`, name: "Desde mi portafolio real", positions: rescaled });
+      setLoadedKey(null);
+      setResult(null);
+    } catch {
+      setSaveError("No se pudo cargar tu portafolio real. Intenta de nuevo.");
+    } finally {
+      setRealPortfolioBusy(false);
+    }
+  }
 
   // §2.A — explicación contextual que se actualiza sola al cambiar activos/
   // ponderaciones, sin agregar ningún paso al flujo existente.
@@ -543,8 +674,71 @@ export default function PortfolioSimulatorPage() {
             <h1 className="text-[26px] sm:text-3xl font-black mb-1.5 tracking-tight" style={{ color: "var(--text)" }}>{t("plus.simulator.title")}</h1>
             <p className="text-[13.5px] leading-relaxed mb-6 max-w-xl" style={{ color: "var(--sub)" }}>{t("plus.simulator.subtitle")}</p>
 
+            {/* Mis portafolios guardados — Fase 2 (2027-01-01). Lista plana,
+                sin carpetas ni etiquetas, tope de 10 (MAX_SAVED_PORTFOLIOS en
+                el backend) — decisión deliberada de no sobre-construir esto. */}
+            {(savedPortfolios.length > 0 || savedLoading) && (
+              <GlowCard tint={ACCENT} className="mb-4">
+                <div className="flex items-center gap-2 mb-2.5">
+                  <IconSquare color={ACCENT} size={26}><FolderOpen className="w-3.5 h-3.5" style={{ color: ACCENT }} /></IconSquare>
+                  <p className="font-extrabold text-[13px]" style={{ color: "var(--text)" }}>Mis portafolios guardados</p>
+                  <span className="text-[11px]" style={{ color: "var(--muted)" }}>({savedPortfolios.length}/10)</span>
+                </div>
+                {savedLoading ? (
+                  <p className="text-[11.5px]" style={{ color: "var(--muted)" }}>Cargando…</p>
+                ) : (
+                  <div className="flex flex-wrap gap-2">
+                    {savedPortfolios.map((sp) => {
+                      const active = loadedKey === sp.portfolio_key;
+                      return (
+                        <div
+                          key={sp.portfolio_key}
+                          className="flex items-center gap-1.5 rounded-xl pl-2.5 pr-1.5 py-1.5"
+                          style={{ background: active ? `${ACCENT}1F` : "var(--raised)", border: `1px solid ${active ? ACCENT : "var(--border)"}` }}
+                        >
+                          <button
+                            onClick={() => loadSavedPortfolio(sp)}
+                            className="text-[12px] font-bold"
+                            style={{ color: active ? ACCENT : "var(--text)" }}
+                          >
+                            {sp.name}
+                          </button>
+                          <button onClick={() => duplicateSavedPortfolio(sp.portfolio_key)} aria-label="Duplicar" title="Duplicar">
+                            <Copy className="w-3 h-3" style={{ color: "var(--muted)" }} />
+                          </button>
+                          <button onClick={() => deleteSavedPortfolio(sp.portfolio_key)} aria-label="Eliminar" title="Eliminar">
+                            <Trash2 className="w-3 h-3" style={{ color: "var(--muted)" }} />
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </GlowCard>
+            )}
+
             {/* Strategy Builder */}
             <GlowCard tint={ACCENT} strong className="mb-4">
+              <div className="flex items-center gap-2 mb-3">
+                <Pencil className="w-3.5 h-3.5 shrink-0" style={{ color: "var(--muted)" }} />
+                <input
+                  value={portfolio.name}
+                  onChange={(e) => setPortfolio((prev) => ({ ...prev, name: e.target.value.slice(0, 50) }))}
+                  placeholder="Nombre de tu estrategia"
+                  className="flex-1 bg-transparent text-sm font-bold outline-none"
+                  style={{ color: "var(--text)" }}
+                />
+                <button
+                  onClick={startFromRealPortfolio}
+                  disabled={realPortfolioBusy}
+                  className="flex items-center gap-1.5 text-[11px] font-bold shrink-0 disabled:opacity-50"
+                  style={{ color: "var(--muted)" }}
+                  title="Empezar desde mi portafolio real"
+                >
+                  {realPortfolioBusy ? <Loader2 className="w-3 h-3 animate-spin" /> : <Wallet className="w-3 h-3" />}
+                  Desde mi portafolio real
+                </button>
+              </div>
               {strategyExplanation && (
                 <p className="text-[12px] leading-relaxed mb-3" style={{ color: "var(--sub)" }}>{strategyExplanation}</p>
               )}
@@ -564,6 +758,33 @@ export default function PortfolioSimulatorPage() {
               {portfolio.positions.length > 0 && (
                 <p className="text-[11px] mt-2" style={{ color: Math.abs(weightSum(portfolio) - 100) <= 0.5 ? "var(--muted)" : RED }}>
                   {t("plus.simulator.weightSum", { sum: weightSum(portfolio).toFixed(1) })}
+                </p>
+              )}
+
+              <div className="flex items-center gap-2 mt-3 pt-3" style={{ borderTop: "1px solid var(--border)" }}>
+                <button
+                  onClick={() => saveCurrentStrategy(false)}
+                  disabled={!ready || saveBusy}
+                  className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-[11.5px] font-bold disabled:opacity-40"
+                  style={{ background: ACCENT, color: "#06120D" }}
+                >
+                  {saveBusy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
+                  {loadedKey ? "Guardar cambios" : "Guardar"}
+                </button>
+                {loadedKey && (
+                  <button
+                    onClick={() => saveCurrentStrategy(true)}
+                    disabled={!ready || saveBusy}
+                    className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-[11.5px] font-bold disabled:opacity-40"
+                    style={{ background: "var(--raised)", border: "1px solid var(--border)", color: "var(--text)" }}
+                  >
+                    <Copy className="w-3.5 h-3.5" /> Guardar como nueva
+                  </button>
+                )}
+              </div>
+              {saveError && (
+                <p className="text-[11px] mt-2 flex items-center gap-1.5" style={{ color: RED }}>
+                  <AlertTriangle className="w-3 h-3 shrink-0" /> {saveError}
                 </p>
               )}
             </GlowCard>
@@ -826,7 +1047,7 @@ export default function PortfolioSimulatorPage() {
                     <DemoBadge text="Vista previa" />
                   </div>
                   <p className="text-[11.5px] leading-relaxed ml-10" style={{ color: "var(--dim)" }}>
-                    Próximamente podrás guardar esta configuración y comparar dos o más estrategias lado a lado, con los mismos indicadores que ves arriba.
+                    Ya puedes guardar tus estrategias arriba. Próximamente podrás comparar dos o más lado a lado, con los mismos indicadores que ves arriba.
                   </p>
                 </GlowCard>
               </>
