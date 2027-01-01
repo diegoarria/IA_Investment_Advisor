@@ -57,7 +57,7 @@ type CorrelationResponse = {
   weights: Record<string, number>;
   correlation_status?: "ok" | "insufficient_data";
   full_correlation: Record<string, Record<string, number | null>>;
-  downside_correlation: { pairs: DownsideAPIPair[]; average: number | null; insufficient_data: boolean; preliminary?: boolean };
+  downside_correlation: { pairs: DownsideAPIPair[]; average: number | null; insufficient_data: boolean; preliminary?: boolean; computed_pairs?: number; total_pairs?: number; insufficient_pairs?: number };
   diagnosis: { finding: string; evidence: string; interpretation: string; implication: string } | null;
   risk: {
     status: "ok" | "insufficient_data";
@@ -242,6 +242,8 @@ export default function PortfolioXRayScreen() {
                     pairs={data.downside_correlation.pairs.map((p) => ({ a: p.a, b: p.b, value: p.value, lowConfidence: p.low_confidence }))}
                     average={data.downside_correlation.average}
                     preliminary={data.downside_correlation.preliminary}
+                    computedPairs={data.downside_correlation.computed_pairs}
+                    totalPairs={data.downside_correlation.total_pairs}
                     colors={colors}
                   />
                 </PlusCard>

@@ -35,7 +35,7 @@ function Bar({ label, value, highlight, lowConfidence, colors }: { label: string
 
 type DownsidePairWithConfidence = CorrelationPair & { lowConfidence?: boolean };
 
-export function DownsideCorrelationBars({ pairs, average, preliminary, colors }: { pairs: DownsidePairWithConfidence[]; average: number | null; preliminary?: boolean; colors: Colors }) {
+export function DownsideCorrelationBars({ pairs, average, preliminary, computedPairs, totalPairs, colors }: { pairs: DownsidePairWithConfidence[]; average: number | null; preliminary?: boolean; computedPairs?: number; totalPairs?: number; colors: Colors }) {
   return (
     <View>
       <Text style={{ fontSize: 12.5, fontFamily: "DMSans_800ExtraBold", color: colors.text, marginBottom: 6 }}>
@@ -49,6 +49,13 @@ export function DownsideCorrelationBars({ pairs, average, preliminary, colors }:
       {pairs.map((p) => <Bar key={`${p.a}-${p.b}`} label={`${p.a} · ${p.b}`} value={p.value} lowConfidence={p.lowConfidence} colors={colors} />)}
       <View style={{ height: 1, backgroundColor: colors.border, marginVertical: 6 }} />
       <Bar label="Promedio del portafolio" value={average} highlight colors={colors} />
+      {totalPairs !== undefined && totalPairs > 0 && (
+        <Text style={{ fontSize: 10, lineHeight: 14, color: colors.textDim, marginTop: 4 }}>
+          {average !== null
+            ? `${computedPairs} de ${totalPairs} pares pudieron calcularse con suficiente historial de caídas.`
+            : `Ningún par tuvo al menos 2 meses de caída del mercado en común (0 de ${totalPairs}) — se necesita más historial compartido para mostrar un promedio.`}
+        </Text>
+      )}
       {preliminary && average !== null && (
         <Text style={{ fontSize: 10, lineHeight: 14, color: colors.textDim, marginTop: 4 }}>
           Preliminar: calculado con menos meses de caída de los ideales para máxima confianza. Mejora conforme se acumule más historial.
