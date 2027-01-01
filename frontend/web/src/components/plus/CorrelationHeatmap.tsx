@@ -1,30 +1,35 @@
 "use client";
 
-// Nuvos Plus — matriz de correlación (Portfolio X-Ray). Heatmap NxN,
-// encoding secuencial de una sola gama (verde institucional), con tooltip
-// por celda mostrando el par exacto + valor — nunca solo color (dataviz:
-// "identity never by color alone"). Ver docs/
+// Nuvos Plus — matriz de correlación (Portfolio X-Ray). Heatmap NxN con
+// escala DIVERGING (rojo negativo → gris neutro en 0 → verde positivo,
+// 2027-01-01: el ramp secuencial de un solo hue no distinguía "muy
+// negativo" de "poco positivo" — ambos caían en tonos oscuros similares;
+// ahora cada signo tiene su propia rampa, con magnitud por intensidad),
+// con tooltip por celda mostrando el par exacto + valor — nunca solo
+// color (dataviz: "identity never by color alone"). Ver docs/
 // NUVOS_PLUS_STRATEGY_LAB_XRAY_METHODOLOGY.md para la definición de cada
 // métrica que esta matriz visualiza. Celdas `null` (diagonal, o un par sin
 // suficientes meses en común) se muestran como "s/d", nunca como 0 — cero
 // sería una afirmación falsa de "sin relación".
 import { useState } from "react";
-import { PLUS_SEQUENTIAL_GREEN } from "@/lib/plusTheme";
+import { PLUS_SEQUENTIAL_GREEN, PLUS_SEQUENTIAL_RED } from "@/lib/plusTheme";
 
 export function colorFor(value: number): string {
-  // value in [-1, 1] → mapeado a los 7 pasos de la rampa secuencial.
   const clamped = Math.max(-1, Math.min(1, value));
-  const idx = Math.round(((clamped + 1) / 2) * (PLUS_SEQUENTIAL_GREEN.length - 1));
-  return PLUS_SEQUENTIAL_GREEN[idx];
+  if (clamped === 0) return "var(--border)";
+  const ramp = clamped > 0 ? PLUS_SEQUENTIAL_GREEN : PLUS_SEQUENTIAL_RED;
+  const idx = Math.round(Math.abs(clamped) * (ramp.length - 1));
+  return ramp[idx];
 }
 
 export function CorrelationLegend() {
+  const reversedRed = [...PLUS_SEQUENTIAL_RED].reverse();
   return (
     <div className="flex items-center gap-2 mb-3">
       <span className="text-[10px] font-semibold" style={{ color: "var(--muted)" }}>-1.0</span>
       <div
         className="flex-1 h-2.5 rounded-full"
-        style={{ background: `linear-gradient(90deg, ${PLUS_SEQUENTIAL_GREEN.join(", ")})`, maxWidth: 180 }}
+        style={{ background: `linear-gradient(90deg, ${[...reversedRed, "var(--border)", ...PLUS_SEQUENTIAL_GREEN].join(", ")})`, maxWidth: 220 }}
       />
       <span className="text-[10px] font-semibold" style={{ color: "var(--muted)" }}>+1.0</span>
     </div>

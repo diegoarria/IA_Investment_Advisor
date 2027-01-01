@@ -45,3 +45,20 @@ export const PLUS_SEQUENTIAL_GREEN = [
   "#00b96d",
   "#00e887",
 ];
+
+// Sequential single-hue RED ramp (2027-01-01, refinamiento de Portfolio
+// X-Ray: la matriz de correlación usaba SOLO el ramp verde para todo el
+// rango -1..+1, lo que hacía indistinguibles "muy negativo" y "poco
+// positivo" — mismo problema que dataviz documenta como anti-patrón
+// "sequential hue para datos de polaridad". Mismos pasos de luminosidad
+// que PLUS_SEQUENTIAL_GREEN (de casi-fondo a `--down` real #f43f5e), para
+// que ambas mitades de la escala diverging tengan el mismo "peso" visual.
+export const PLUS_SEQUENTIAL_RED = [
+  "#1a0a0c",
+  "#330f14",
+  "#4d1118",
+  "#7a1420",
+  "#a01729",
+  "#c81f35",
+  "#f43f5e",
+];

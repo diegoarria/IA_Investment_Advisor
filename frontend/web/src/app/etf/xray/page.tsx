@@ -65,7 +65,9 @@ type CorrelationResponse = {
   correlation_status?: "ok" | "insufficient_data";
   full_correlation: Record<string, Record<string, number | null>>;
   downside_correlation: { pairs: { a: string; b: string; value: number | null; insufficient_data: boolean; low_confidence?: boolean; n_months: number }[]; average: number | null; insufficient_data: boolean; preliminary?: boolean; computed_pairs?: number; total_pairs?: number; insufficient_pairs?: number };
-  diagnosis: { finding: string; evidence: string; interpretation: string; implication: string } | null;
+  diagnosis: { finding: string; evidence: string; interpretation: string; implication: string; limitations: string } | null;
+  concentrated_exposure?: { a: string; b: string; value: number; combined_weight_pct: number }[];
+  risk_contributions?: { contributions_pct: Record<string, number>; portfolio_monthly_volatility_pct: number; covered_pairs: number; total_pairs: number } | null;
   correlation_insights: { pairs: PairInsight[]; summary: CorrelationSummaryData | null; considerations: string } | null;
   analysis_period: { start: string; end: string } | null;
   correlation_education: { reference_scale: ReferenceScaleRow[] } | null;
@@ -76,6 +78,9 @@ type CorrelationResponse = {
     weighted_beta: number | null;
     weighted_beta_coverage_pct?: number | null;
     excluded_tickers?: string[];
+    volatility_explanation?: string;
+    drawdown_explanation?: string;
+    beta_explanation?: string;
   };
   reference_index?: string;
 };
@@ -219,7 +224,7 @@ export default function PortfolioXRayPage() {
                     )}
 
                     {/* Matriz de correlación completa */}
-                    <GlowCard tint={PLUS_ACCENT} strong className="mb-4">
+                    <GlowCard tint={PLUS_ACCENT} className="mb-4">
                       <div className="flex items-center gap-2 mb-1">
                         <IconSquare color={PLUS_ACCENT} size={28}><Grid3x3 className="w-3.5 h-3.5" style={{ color: PLUS_ACCENT }} /></IconSquare>
                         <p className="font-extrabold text-sm" style={{ color: "var(--text)" }}>Matriz de correlación</p>
@@ -289,16 +294,52 @@ export default function PortfolioXRayPage() {
                     {/* Diagnóstico de diversificación — generado por el backend,
                         nunca reimplementado aquí. */}
                     {data.diagnosis && (
-                      <GlowCard tint={PLUS_ACCENT} strong className="mb-4">
-                        <div className="flex items-center gap-2 mb-3">
+                      <GlowCard tint={PLUS_ACCENT} strong className="mb-4" style={{ border: `1px solid ${PLUS_ACCENT}66` }}>
+                        <div className="flex items-center gap-2 mb-1">
                           <IconSquare color={PLUS_ACCENT} size={28}><Activity className="w-3.5 h-3.5" style={{ color: PLUS_ACCENT }} /></IconSquare>
                           <p className="font-extrabold text-sm" style={{ color: "var(--text)" }}>Diagnóstico de diversificación</p>
                         </div>
+                        <p className="text-[10px] font-bold uppercase tracking-wide mb-3 ml-10" style={{ color: PLUS_ACCENT }}>El diferenciador de Nuvos Plus</p>
                         <div className="ml-10 space-y-2.5">
-                          <p className="text-[13.5px] font-bold leading-snug" style={{ color: "var(--text)" }}>{data.diagnosis.finding}</p>
-                          <p className="text-[12px] leading-relaxed" style={{ color: "var(--sub)" }}><span className="font-bold" style={{ color: "var(--muted)" }}>Evidencia: </span>{data.diagnosis.evidence}</p>
-                          <p className="text-[12px] leading-relaxed" style={{ color: "var(--sub)" }}>{data.diagnosis.interpretation}</p>
+                          <p className="text-[15px] font-black leading-snug" style={{ color: "var(--text)" }}>{data.diagnosis.finding}</p>
+                          <p className="text-[12px] leading-relaxed" style={{ color: "var(--sub)" }}><span className="font-bold" style={{ color: "var(--muted)" }}>Datos que lo respaldan: </span>{data.diagnosis.evidence}</p>
+                          <p className="text-[12px] leading-relaxed" style={{ color: "var(--sub)" }}><span className="font-bold" style={{ color: "var(--muted)" }}>Qué significa: </span>{data.diagnosis.interpretation}</p>
                           <p className="text-[12px] leading-relaxed font-semibold" style={{ color: PLUS_ACCENT }}>{data.diagnosis.implication}</p>
+
+                          {data.concentrated_exposure && data.concentrated_exposure.length > 0 && (
+                            <div className="rounded-lg p-2.5" style={{ background: "var(--raised)", border: "1px solid var(--border)" }}>
+                              <p className="text-[10px] font-bold uppercase tracking-wide mb-1.5" style={{ color: "var(--muted)" }}>Exposición conjunta a activos correlacionados</p>
+                              {data.concentrated_exposure.map((p) => (
+                                <p key={`${p.a}-${p.b}`} className="text-[11.5px] leading-relaxed" style={{ color: "var(--sub)" }}>
+                                  {p.a} ↔ {p.b}: {p.value.toFixed(2)} de correlación, {p.combined_weight_pct.toFixed(0)}% del portafolio combinado.
+                                </p>
+                              ))}
+                            </div>
+                          )}
+
+                          {data.risk_contributions && (
+                            <div className="rounded-lg p-2.5" style={{ background: "var(--raised)", border: "1px solid var(--border)" }}>
+                              <p className="text-[10px] font-bold uppercase tracking-wide mb-1.5" style={{ color: "var(--muted)" }}>
+                                Contribución de riesgo estimada (matriz de covarianza, no solo peso nominal)
+                              </p>
+                              {Object.entries(data.risk_contributions.contributions_pct).sort((a, b) => b[1] - a[1]).map(([ticker, pct]) => (
+                                <div key={ticker} className="flex items-center gap-2 mb-1">
+                                  <span className="text-[11px] font-semibold w-14 shrink-0" style={{ color: "var(--sub)" }}>{ticker}</span>
+                                  <div className="flex-1 h-2 rounded-full overflow-hidden" style={{ background: "var(--border)" }}>
+                                    <div className="h-full rounded-full" style={{ width: `${Math.max(0, Math.min(100, pct))}%`, background: PLUS_ACCENT }} />
+                                  </div>
+                                  <span className="text-[11px] font-bold w-10 text-right shrink-0" style={{ color: "var(--text)" }}>{pct.toFixed(0)}%</span>
+                                </div>
+                              ))}
+                              {data.risk_contributions.covered_pairs < data.risk_contributions.total_pairs && (
+                                <p className="text-[10px] mt-1" style={{ color: "var(--dim)" }}>
+                                  Calculado con {data.risk_contributions.covered_pairs} de {data.risk_contributions.total_pairs} pares (el resto no tiene suficiente historial en común todavía).
+                                </p>
+                              )}
+                            </div>
+                          )}
+
+                          <p className="text-[11px] leading-relaxed" style={{ color: "var(--dim)" }}><span className="font-bold">Limitaciones: </span>{data.diagnosis.limitations}</p>
                         </div>
                       </GlowCard>
                     )}
@@ -318,27 +359,32 @@ export default function PortfolioXRayPage() {
                         <RaisedTile tint={PLUS_ACCENT}>
                           <div className="flex items-center gap-1 mb-1">
                             <p className="text-[10px] font-semibold uppercase" style={{ color: "var(--muted)" }}>Riesgo anualizado</p>
-                            <InfoTooltip text="Qué tanto ha subido y bajado el valor combinado de tu portafolio — más alto significa un camino más agitado. Necesita suficientes días de historial; si no, se muestra '—'." />
+                            <InfoTooltip text={`Qué tanto ha subido y bajado el valor combinado de tu portafolio — más alto significa un camino más agitado. Necesita suficientes días de historial; si no, se muestra '—'.${data.analysis_period ? ` Periodo: ${data.analysis_period.start} a ${data.analysis_period.end}.` : ""}`} />
                           </div>
                           <p className="text-lg font-black" style={{ color: "var(--text)" }}>{data.risk.annualized_volatility_pct?.toFixed(1) ?? "—"}%</p>
                         </RaisedTile>
                         <RaisedTile tint={PLUS_ACCENT}>
                           <div className="flex items-center gap-1 mb-1">
                             <p className="text-[10px] font-semibold uppercase" style={{ color: "var(--muted)" }}>Máxima caída histórica</p>
-                            <InfoTooltip text="La mayor caída que habría sufrido tu portafolio combinado desde un máximo, en el periodo analizado." />
+                            <InfoTooltip text={`La mayor caída que habría sufrido tu portafolio combinado desde un máximo, en el periodo analizado.${data.analysis_period ? ` Periodo: ${data.analysis_period.start} a ${data.analysis_period.end}.` : ""}`} />
                           </div>
                           <p className="text-lg font-black" style={{ color: "#f43f5e" }}>{data.risk.max_drawdown_pct?.toFixed(1) ?? "—"}%</p>
                         </RaisedTile>
                         <RaisedTile tint={PLUS_ACCENT}>
                           <div className="flex items-center gap-1 mb-1">
                             <p className="text-[10px] font-semibold uppercase" style={{ color: "var(--muted)" }}>Beta ponderado</p>
-                            <InfoTooltip text="Qué tan sensible es tu portafolio a los movimientos del mercado en general — 1.0 significa que se mueve, en promedio, igual que el mercado." />
+                            <InfoTooltip text={`Qué tan sensible es tu portafolio a los movimientos del mercado de referencia — 1.0 significa que se mueve, en promedio, igual que el mercado.${data.analysis_period ? ` Periodo: ${data.analysis_period.start} a ${data.analysis_period.end}.` : ""}`} />
                           </div>
                           <p className="text-lg font-black" style={{ color: "var(--text)" }}>{data.risk.weighted_beta?.toFixed(2) ?? "—"}</p>
                           {data.risk.weighted_beta_coverage_pct != null && data.risk.weighted_beta_coverage_pct < 100 && (
                             <p className="text-[9.5px] mt-1" style={{ color: "var(--dim)" }}>Cubre {data.risk.weighted_beta_coverage_pct.toFixed(0)}% del portafolio</p>
                           )}
                         </RaisedTile>
+                      </div>
+                      <div className="grid grid-cols-3 gap-2.5 ml-10 mt-2">
+                        {data.risk.volatility_explanation && <p className="text-[10.5px] leading-relaxed" style={{ color: "var(--dim)" }}>{data.risk.volatility_explanation}</p>}
+                        {data.risk.drawdown_explanation && <p className="text-[10.5px] leading-relaxed" style={{ color: "var(--dim)" }}>{data.risk.drawdown_explanation}</p>}
+                        {data.risk.beta_explanation && <p className="text-[10.5px] leading-relaxed" style={{ color: "var(--dim)" }}>{data.risk.beta_explanation}</p>}
                       </div>
                       {data.risk.excluded_tickers && data.risk.excluded_tickers.length > 0 && (
                         <p className="text-[11px] leading-relaxed mt-3 ml-10" style={{ color: "var(--dim)" }}>
