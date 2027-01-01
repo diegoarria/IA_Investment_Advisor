@@ -109,9 +109,22 @@ endpoint `GET /api/portfolio-exposure/correlation/{portfolio_id}`), reemplazando
 el prototipo 100% de demostración que existía en el frontend. Esta sección
 documenta las decisiones concretas tomadas al implementarlo:
 
-- **Índice de referencia para "mercado en caída"**: S&P 500 (`^GSPC`) — el mismo
-  benchmark por defecto que ya usa Strategy Lab. Una sola convención en toda la
-  app; ningún otro índice se usa para definir "mes negativo".
+- **Índice de referencia para "mercado en caída"**: S&P 500, vía el ETF `SPY`
+  — el mismo proxy que ya usa Strategy Lab (`_BENCHMARKS` en
+  `strategy_simulator.py`). Una sola convención en toda la app; ningún otro
+  índice se usa para definir "mes negativo".
+  - **Causa raíz del incidente #4 (2026-12-31)**: este campo estaba fijado al
+    símbolo de índice puro `^GSPC`. `fetch_adjusted_price_series` llama al
+    endpoint `dividend-adjusted` de FMP, que no tiene datos para índices puros
+    (solo para acciones/ETFs reales) — `^GSPC` devolvía siempre una serie
+    vacía, sin error. Sin datos del benchmark, `reference_monthly` quedaba
+    vacío y `compute_downside_correlation` nunca llegaba a ejecutarse,
+    independientemente de cuántos meses de historial real tuvieran los
+    activos del usuario entre sí. Por eso la matriz de correlación completa
+    (que no depende del benchmark) sí mostraba datos reales mientras
+    "Correlación en caídas → Promedio" quedaba siempre en blanco. Fix:
+    usar `SPY` (confirmado con datos reales vía el mismo endpoint) en vez
+    del símbolo de índice.
 - **Retorno mensual**: se toma el último cierre real (ajustado por splits y
   dividendos) de cada mes calendario dentro de la ventana alineada — nunca un
   promedio del mes ni un valor sintético. Un mes con una sola observación en la
@@ -121,6 +134,14 @@ documenta las decisiones concretas tomadas al implementarlo:
   distintos). La diagonal es `None`, no una celda con valor fabricado.
 - **Correlación en caídas**: ya descrita arriba (condicionada a que el S&P 500
   haya sido negativo ese mes), con el mínimo de 6 meses por par ya fijado.
+  El promedio nunca exige que TODOS los pares tengan datos suficientes: se
+  calcula sobre los pares con `n >= 6` meses si existe al menos uno
+  (`preliminary: false`); si ninguno llega a 6 pero sí existe algún par con
+  `n >= 2` (el mínimo matemático para un Pearson), el promedio se calcula
+  sobre esos pares y se marca `preliminary: true`; solo es `insufficient_data:
+  true` cuando CERO pares del portafolio tienen `n >= 2`. La respuesta
+  siempre incluye `computed_pairs`/`total_pairs`/`insufficient_pairs` para
+  que la UI muestre cuántos pares entraron al promedio y cuántos no.
 - **Beta ponderado**: `SUM(peso_i × beta_i)` solo sobre los activos que tienen
   un beta real de FMP (reutilizado del pipeline DCF/WACC existente,
   `financial_data_service.get_beta`) — un activo sin beta reduce el peso

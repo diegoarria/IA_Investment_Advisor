@@ -13,12 +13,30 @@ este módulo implementa exactamente esa definición, no una alternativa:
   AMBOS activos del par tienen disponibles.
 - Correlación en caídas ("downside correlation"): Pearson entre los
   retornos mensuales de un par, restringido a los meses en que el
-  retorno del ÍNDICE DE REFERENCIA (S&P 500, mismo benchmark que ya usa
-  Strategy Lab — una sola convención en toda la app, nunca una segunda)
-  fue negativo. Mínimo 6 meses calificados por par; por debajo de eso,
-  ese par se marca `insufficient_data` en vez de mostrar un número poco
-  confiable. El promedio general exige al menos un par válido, si no
-  también queda `insufficient_data`.
+  retorno del ÍNDICE DE REFERENCIA (S&P 500 vía SPY, mismo benchmark y
+  mismo ticker que ya usa Strategy Lab — una sola convención en toda la
+  app, nunca una segunda) fue negativo. Un par necesita al menos 2 meses
+  calificados para tener un Pearson matemáticamente definido; por debajo
+  de eso, `insufficient_data`. El promedio se calcula sobre TODOS los
+  pares con un valor real, priorizando los de 6+ meses (confianza alta)
+  si existen — ver `compute_downside_correlation` para el detalle
+  completo de esta regla (2026-12-31, ver incidente #4 abajo).
+
+CAUSA RAÍZ DEL INCIDENTE #4 (2026-12-31, "Promedio" siempre en blanco
+pese a que la matriz de correlación completa sí mostraba datos): el
+índice de referencia estaba fijado a `"^GSPC"` — el símbolo del índice
+puro del S&P 500. `fetch_adjusted_price_series` llama al endpoint
+`dividend-adjusted` de FMP, que NO tiene datos para índices puros (solo
+para acciones/ETFs reales) — `^GSPC` devolvía SIEMPRE una serie vacía,
+silenciosamente (nunca un error). Sin datos del benchmark,
+`reference_monthly` quedaba vacío y la correlación en caídas completa
+nunca llegaba a ejecutarse — independientemente de cuántos meses de
+historial real tuvieran los activos del usuario entre sí (por eso la
+matriz de correlación completa, que NO depende del benchmark, sí
+funcionaba). Ningún rediseño anterior de este módulo pudo arreglar esto
+porque el bug estaba upstream de toda esa lógica. Fix: usar `"SPY"` (el
+ETF real que Strategy Lab ya usa como proxy del S&P 500, confirmado con
+datos reales vía el mismo endpoint) en vez del símbolo de índice.
 
 REDISEÑO ARQUITECTÓNICO (2026-12-31, segundo incidente en producción):
 los dos primeros intentos de corrección seguían exigiendo que TODOS los
@@ -75,7 +93,7 @@ from app.services.portfolio_exposure.historical import (
 
 logger = logging.getLogger(__name__)
 
-_REFERENCE_INDEX = "^GSPC"  # S&P 500 — mismo benchmark por defecto que Strategy Lab
+_REFERENCE_INDEX = "SPY"  # S&P 500 vía SPY — mismo ticker-proxy que ya usa Strategy Lab; el símbolo de índice puro ("^GSPC") no tiene datos en el endpoint dividend-adjusted de FMP (ver incidente #4 arriba)
 _MIN_DOWNSIDE_MONTHS = 6
 _YEARS_HISTORY = 5  # ventana real disponible más larga que el repo ya pide en otros flujos de este motor
 
@@ -210,13 +228,17 @@ def compute_downside_correlation(
                 if not low_confidence:
                     reliable_values.append(value)
 
+    computed_pairs = len(all_values)
+    total_pairs = len(pairs)
+    insufficient_pairs = total_pairs - computed_pairs
+
     if reliable_values:
         average = round(sum(reliable_values) / len(reliable_values), 4)
-        return {"pairs": pairs, "average": average, "insufficient_data": False, "preliminary": False}
+        return {"pairs": pairs, "average": average, "insufficient_data": False, "preliminary": False, "computed_pairs": computed_pairs, "total_pairs": total_pairs, "insufficient_pairs": insufficient_pairs}
     if all_values:
         average = round(sum(all_values) / len(all_values), 4)
-        return {"pairs": pairs, "average": average, "insufficient_data": False, "preliminary": True}
-    return {"pairs": pairs, "average": None, "insufficient_data": True, "preliminary": False}
+        return {"pairs": pairs, "average": average, "insufficient_data": False, "preliminary": True, "computed_pairs": computed_pairs, "total_pairs": total_pairs, "insufficient_pairs": insufficient_pairs}
+    return {"pairs": pairs, "average": None, "insufficient_data": True, "preliminary": False, "computed_pairs": 0, "total_pairs": total_pairs, "insufficient_pairs": total_pairs}
 
 
 def compute_weighted_beta(weights: dict[str, float], betas: dict[str, float | None]) -> dict:
@@ -411,7 +433,7 @@ async def compute_portfolio_correlation(weights: dict[str, float]) -> dict:
             "data_coverage": {},
             "full_correlation": {},
             "full_correlation_coverage": {},
-            "downside_correlation": {"pairs": [], "average": None, "insufficient_data": True, "preliminary": False},
+            "downside_correlation": {"pairs": [], "average": None, "insufficient_data": True, "preliminary": False, "computed_pairs": 0, "total_pairs": 0, "insufficient_pairs": 0},
             "diagnosis": None,
             "risk": _empty_risk(),
             "reference_index": _REFERENCE_INDEX,
@@ -462,7 +484,7 @@ async def compute_portfolio_correlation(weights: dict[str, float]) -> dict:
             "data_coverage": data_coverage,
             "full_correlation": {},
             "full_correlation_coverage": {},
-            "downside_correlation": {"pairs": [], "average": None, "insufficient_data": True, "preliminary": False},
+            "downside_correlation": {"pairs": [], "average": None, "insufficient_data": True, "preliminary": False, "computed_pairs": 0, "total_pairs": 0, "insufficient_pairs": 0},
             "diagnosis": None,
             "risk": risk,
             "reference_index": _REFERENCE_INDEX,
@@ -476,7 +498,7 @@ async def compute_portfolio_correlation(weights: dict[str, float]) -> dict:
     downside_correlation = (
         compute_downside_correlation(monthly_returns, reference_monthly)
         if reference_monthly
-        else {"pairs": [], "average": None, "insufficient_data": True, "preliminary": False}
+        else {"pairs": [], "average": None, "insufficient_data": True, "preliminary": False, "computed_pairs": 0, "total_pairs": 0, "insufficient_pairs": 0}
     )
 
     full_values = [v for row in full_correlation.values() for v in row.values() if v is not None]

@@ -186,6 +186,61 @@ def test_downside_correlation_average_prioritizes_reliable_pairs_when_available(
     assert result["preliminary"] is False  # a reliable pair exists — no need to caveat the average
 
 
+def test_downside_correlation_reports_how_many_pairs_were_computed():
+    monthly = {
+        "A": {f"2024-{m:02d}": -0.01 * m for m in range(1, 8)},
+        "B": {f"2024-{m:02d}": -0.02 * m for m in range(1, 8)},
+        "C": {"2024-01": -0.01},  # 1 negative month shared with A/B — truly insufficient for C's pairs
+    }
+    reference = {f"2024-{m:02d}": -0.01 for m in range(1, 8)}
+    result = corr.compute_downside_correlation(monthly, reference, min_months=6)
+    # 3 total pairs: A-B (computable), A-C (insufficient), B-C (insufficient)
+    assert result["total_pairs"] == 3
+    assert result["computed_pairs"] == 1
+    assert result["insufficient_pairs"] == 2
+
+
+def test_downside_correlation_no_negative_benchmark_months_is_insufficient():
+    # El benchmark nunca cayó en el periodo disponible — no hay ningún
+    # mes calificado para ningún par, así que el promedio honestamente
+    # no puede calcularse (no es falta de historial, es falta de caídas).
+    monthly = {
+        "A": {f"2024-{m:02d}": 0.01 * m for m in range(1, 8)},
+        "B": {f"2024-{m:02d}": 0.02 * m for m in range(1, 8)},
+    }
+    reference = {f"2024-{m:02d}": 0.01 for m in range(1, 8)}  # siempre positivo
+    result = corr.compute_downside_correlation(monthly, reference, min_months=6)
+    assert result["pairs"][0]["n_months"] == 0
+    assert result["pairs"][0]["insufficient_data"] is True
+    assert result["average"] is None
+    assert result["insufficient_data"] is True
+    assert result["computed_pairs"] == 0
+    assert result["total_pairs"] == 1
+
+
+def test_downside_correlation_average_can_be_negative():
+    monthly = {
+        "A": {f"2024-{m:02d}": -0.01 * m for m in range(1, 8)},
+        "B": {f"2024-{m:02d}": 0.02 * m for m in range(1, 8)},  # moves opposite to A
+    }
+    reference = {f"2024-{m:02d}": -0.01 for m in range(1, 8)}
+    result = corr.compute_downside_correlation(monthly, reference, min_months=6)
+    assert result["average"] < 0
+    assert result["average"] == pytest.approx(-1.0, abs=1e-6)
+
+
+def test_downside_correlation_constant_series_pair_is_none_not_a_fabricated_zero():
+    monthly = {
+        "A": {f"2024-{m:02d}": 0.0 for m in range(1, 8)},  # zero variance — undefined correlation
+        "B": {f"2024-{m:02d}": -0.01 * m for m in range(1, 8)},
+    }
+    reference = {f"2024-{m:02d}": -0.01 for m in range(1, 8)}
+    result = corr.compute_downside_correlation(monthly, reference, min_months=6)
+    assert result["pairs"][0]["value"] is None
+    assert result["pairs"][0]["insufficient_data"] is True
+    assert result["average"] is None  # the only pair is undefined — nothing to average
+
+
 # ─── compute_weighted_beta: solo cubre activos con beta real, nunca asume 1.0 ──
 
 def test_weighted_beta_basic():
@@ -265,7 +320,7 @@ class TestComputePortfolioCorrelation:
             "AAPL": _daily_series("2023-01-01", "2026-12-20", base=100.0, slope=0.01),
             "MSFT": _daily_series("2023-01-01", "2026-12-20", base=200.0, slope=0.02),
             "NEWCO": _daily_series("2026-09-01", "2026-12-20", base=50.0, slope=0.03),
-            "^GSPC": _daily_series("2021-12-20", "2026-12-20", base=4000.0, slope=0.5),
+            "SPY": _daily_series("2021-12-20", "2026-12-20", base=4000.0, slope=0.5),
         }
         result = self._run({"AAPL": 0.4, "MSFT": 0.4, "NEWCO": 0.2}, fetch_map)
         assert result["status"] == "ok"
@@ -285,7 +340,7 @@ class TestComputePortfolioCorrelation:
         fetch_map = {
             "AAPL": _daily_series("2023-01-01", "2026-12-20", base=100.0, slope=0.01),
             "NEWCO": _daily_series("2026-12-10", "2026-12-20", base=50.0, slope=0.03),
-            "^GSPC": _daily_series("2021-12-20", "2026-12-20", base=4000.0, slope=0.5),
+            "SPY": _daily_series("2021-12-20", "2026-12-20", base=4000.0, slope=0.5),
         }
         result = self._run({"AAPL": 0.5, "NEWCO": 0.5}, fetch_map)
         assert result["status"] == "ok"
@@ -310,7 +365,7 @@ class TestComputePortfolioCorrelation:
             "AAPL": aapl,
             "MSFT": _daily_series("2023-01-01", "2026-12-20", base=200.0, slope=0.02),
             "GAPPY": gappy,
-            "^GSPC": _daily_series("2021-12-20", "2026-12-20", base=4000.0, slope=0.5),
+            "SPY": _daily_series("2021-12-20", "2026-12-20", base=4000.0, slope=0.5),
         }
         result = self._run({"AAPL": 0.4, "MSFT": 0.4, "GAPPY": 0.2}, fetch_map)
         assert result["status"] == "ok"
@@ -327,7 +382,7 @@ class TestComputePortfolioCorrelation:
         fetch_map = {
             "DELISTED_ERA": _daily_series("2018-01-01", "2019-01-01", base=10.0, slope=0.05),
             "NEWCO": _daily_series("2026-01-01", "2026-12-20", base=50.0, slope=0.05),
-            "^GSPC": _daily_series("2017-01-01", "2026-12-20", base=4000.0, slope=0.5),
+            "SPY": _daily_series("2017-01-01", "2026-12-20", base=4000.0, slope=0.5),
         }
         result = self._run({"DELISTED_ERA": 0.5, "NEWCO": 0.5}, fetch_map)
         assert result["status"] == "ok"
@@ -335,10 +390,33 @@ class TestComputePortfolioCorrelation:
         assert result["risk"]["status"] == "ok"
         assert result["risk"]["excluded_tickers"] == ["NEWCO"]
 
+    def test_empty_benchmark_fetch_leaves_the_full_matrix_untouched(self):
+        # REGRESSION — incidente #4 (2026-12-31): "^GSPC" no tiene datos en
+        # el endpoint dividend-adjusted de FMP y devolvía SIEMPRE una serie
+        # vacía para el benchmark, sin error. Esto nunca rompía la matriz de
+        # correlación completa (no depende del benchmark) pero dejaba la
+        # correlación en caídas sin poder ejecutarse jamás. Este test
+        # reproduce exactamente ese escenario end-to-end: el benchmark
+        # ("SPY") no devuelve ningún dato mientras los tickers reales del
+        # portafolio sí tienen historial completo.
+        fetch_map = {
+            "AAPL": _daily_series("2023-01-01", "2026-12-20", base=100.0, slope=0.01),
+            "MSFT": _daily_series("2023-01-01", "2026-12-20", base=200.0, slope=0.02),
+            "SPY": {"series": [], "warnings": ["no_data"]},
+        }
+        result = self._run({"AAPL": 0.5, "MSFT": 0.5}, fetch_map)
+        assert result["status"] == "ok"
+        assert result["full_correlation"]["AAPL"]["MSFT"] is not None  # la matriz general sigue intacta
+        downside = result["downside_correlation"]
+        assert downside["insufficient_data"] is True
+        assert downside["average"] is None
+        assert downside["computed_pairs"] == 0
+        assert downside["pairs"] == []  # benchmark vacío: ni siquiera se intenta calcular por par
+
     def test_single_asset_shows_its_own_risk_not_a_fabricated_correlation(self):
         fetch_map = {
             "AAPL": _daily_series("2023-01-01", "2026-12-20", base=100.0, slope=0.01),
-            "^GSPC": _daily_series("2021-12-20", "2026-12-20", base=4000.0, slope=0.5),
+            "SPY": _daily_series("2021-12-20", "2026-12-20", base=4000.0, slope=0.5),
         }
         result = self._run({"AAPL": 1.0}, fetch_map)
         assert result["status"] == "insufficient_assets"  # correlation needs >= 2 assets by definition
@@ -362,7 +440,7 @@ class TestComputePortfolioCorrelation:
             "AAPL": _daily_series("2023-01-01", "2026-12-20", base=100.0, slope=0.01),
             "MSFT": _daily_series("2023-01-01", "2026-12-20", base=200.0, slope=0.02),
             "BRAND_NEW": {"series": [{"date": "2026-12-20", "adj_close": 10.0}], "warnings": []},
-            "^GSPC": _daily_series("2021-12-20", "2026-12-20", base=4000.0, slope=0.5),
+            "SPY": _daily_series("2021-12-20", "2026-12-20", base=4000.0, slope=0.5),
         }
         result = self._run({"AAPL": 0.4, "MSFT": 0.4, "BRAND_NEW": 0.2}, fetch_map)
         assert result["status"] == "ok"
@@ -382,7 +460,7 @@ class TestComputePortfolioCorrelation:
             "AAPL": _daily_series("2023-01-01", "2026-12-20", base=100.0, slope=0.01),
             "MSFT": _daily_series("2023-01-01", "2026-12-20", base=200.0, slope=0.02),
             "NODATA": {"series": [], "warnings": ["no_data"]},
-            "^GSPC": _daily_series("2021-12-20", "2026-12-20", base=4000.0, slope=0.5),
+            "SPY": _daily_series("2021-12-20", "2026-12-20", base=4000.0, slope=0.5),
         }
         result = self._run({"AAPL": 0.4, "MSFT": 0.4, "NODATA": 0.2}, fetch_map)
         assert result["status"] == "ok"
