@@ -117,6 +117,12 @@ export default function OnboardingQuickPage() {
   const [screenshotMsg, setScreenshotMsg] = useState("");
   const [connectedCount, setConnectedCount] = useState(0);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  // Guards handlePersonalSubmit/handleFinish against a rapid double-tap
+  // firing two requests before the `loading` state re-render lands (the
+  // `!loading` check in canSubmitPersonal alone isn't enough — both clicks
+  // can read the same pre-render `loading=false` closure). Mirror of
+  // mobile's submittingRef.
+  const submittingRef = useRef(false);
 
   // step: plan
   const [pricingOpen, setPricingOpen] = useState(false);
@@ -255,7 +261,8 @@ export default function OnboardingQuickPage() {
 
   // ── step: personal — creates the profile row (no trial started here) ───
   async function handlePersonalSubmit() {
-    if (!canSubmitPersonal) return;
+    if (!canSubmitPersonal || submittingRef.current) return;
+    submittingRef.current = true;
     setLoading(true); setError("");
     const payload: Record<string, unknown> = {
       ...(name.trim() ? { name: name.trim() } : {}),
@@ -293,6 +300,7 @@ export default function OnboardingQuickPage() {
       setError(msg && isSafeUserFacingError(msg) ? msg : t("onboarding8.errorGeneric"));
     } finally {
       setLoading(false);
+      submittingRef.current = false;
     }
   }
 
@@ -359,6 +367,8 @@ export default function OnboardingQuickPage() {
 
   // ── step: done — the ONLY place the trial starts ─────────────────────
   async function handleFinish() {
+    if (submittingRef.current) return;
+    submittingRef.current = true;
     setLoading(true); setError("");
     // complete-onboarding is idempotent server-side (a no-op once
     // onboarding_completed_at is set — see its docstring), so retrying a
@@ -401,6 +411,7 @@ export default function OnboardingQuickPage() {
     } catch {
       setError(t("onboarding8.errorGeneric"));
       setLoading(false);
+      submittingRef.current = false;
     }
   }
 
