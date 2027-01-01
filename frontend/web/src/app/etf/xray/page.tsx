@@ -26,12 +26,12 @@
 // aquí (Diego: "no duplicar lógica financiera"). Ver docs/
 // NUVOS_PLUS_STRATEGY_LAB_XRAY_METHODOLOGY.md para la definición estadística
 // exacta de cada métrica.
-import { useRouter } from "next/navigation";
-import { ArrowLeft, Activity, Grid3x3, TrendingDown, ShieldAlert, Info, Loader2, AlertTriangle } from "lucide-react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { ArrowLeft, Activity, Grid3x3, TrendingDown, ShieldAlert, Info, Loader2, AlertTriangle, FlaskConical, ChevronDown } from "lucide-react";
 import AppSidebar from "@/components/AppSidebar";
 import MarketTickerBar from "@/components/MarketTickerBar";
 import StockAvatar from "@/components/StockAvatar";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { GlowCard, Eyebrow, IconSquare, RaisedTile } from "@/components/subvaluadas/radarUi";
 import { usePlusTheme, PLUS_ACCENT } from "@/lib/plusTheme";
 import CorrelationHeatmap, { CorrelationLegend } from "@/components/plus/CorrelationHeatmap";
@@ -40,7 +40,18 @@ import InfoTooltip from "@/components/plus/InfoTooltip";
 import CorrelationPairPanel, { type PairInsight } from "@/components/plus/CorrelationPairPanel";
 import CorrelationSummary, { type CorrelationSummaryData } from "@/components/plus/CorrelationSummary";
 import CorrelationIntelligence, { type ReferenceScaleRow } from "@/components/plus/CorrelationIntelligence";
-import { portfolioExposureApi } from "@/lib/api";
+import { portfolioExposureApi, savedPortfoliosApi } from "@/lib/api";
+
+// "MODO HIPOTÉTICO" (Fase 3, 2027-01-01): acento ámbar, deliberadamente
+// distinto del verde de Nuvos Plus — nunca debe poder confundirse con un
+// dato real del patrimonio del usuario.
+const HYPOTHETICAL_ACCENT = "#f59e0b";
+
+type SavedPortfolioSummary = {
+  portfolio_key: string;
+  name: string;
+  allocations: { ticker: string; weight_pct: number }[];
+};
 
 type Position = {
   ticker: string;
@@ -83,6 +94,8 @@ type CorrelationResponse = {
     beta_explanation?: string;
   };
   reference_index?: string;
+  source?: "real" | "hypothetical";
+  portfolio_name?: string | null;
 };
 
 function formatMoney(value: number | null): string {
@@ -91,7 +104,16 @@ function formatMoney(value: number | null): string {
 }
 
 export default function PortfolioXRayPage() {
+  return (
+    <Suspense fallback={null}>
+      <PortfolioXRayPageInner />
+    </Suspense>
+  );
+}
+
+function PortfolioXRayPageInner() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const plusThemeStyle = usePlusTheme();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -102,9 +124,24 @@ export default function PortfolioXRayPage() {
   const [ciModule, setCiModule] = useState(0);
   const [ciPairKey, setCiPairKey] = useState<string | null>(null);
 
-  async function load() {
+  // Fase 3 (2027-01-01) — selector de fuente: portafolio real o uno
+  // hipotético guardado en Strategy Lab. `source`/`activeKey` reflejan lo
+  // que se está mostrando AHORA MISMO (no solo lo seleccionado en el menú),
+  // para que el banner "MODO HIPOTÉTICO" nunca quede desincronizado.
+  const [savedPortfolios, setSavedPortfolios] = useState<SavedPortfolioSummary[]>([]);
+  const [source, setSource] = useState<"real" | "hypothetical">("real");
+  const [activeKey, setActiveKey] = useState<string | null>(null);
+  const [sourceMenuOpen, setSourceMenuOpen] = useState(false);
+
+  useEffect(() => {
+    savedPortfoliosApi.list().then((res) => setSavedPortfolios(res.data)).catch(() => {});
+  }, []);
+
+  async function loadReal() {
     setLoading(true);
     setError(false);
+    setSource("real");
+    setActiveKey(null);
     try {
       const res = await portfolioExposureApi.getCorrelation();
       setData(res.data);
@@ -115,7 +152,43 @@ export default function PortfolioXRayPage() {
     }
   }
 
-  useEffect(() => { load(); }, []);
+  async function loadHypothetical(sp: SavedPortfolioSummary) {
+    setLoading(true);
+    setError(false);
+    setSource("hypothetical");
+    setActiveKey(sp.portfolio_key);
+    setSourceMenuOpen(false);
+    try {
+      const allocations = Object.fromEntries(sp.allocations.map((a) => [a.ticker, a.weight_pct]));
+      const res = await portfolioExposureApi.getHypotheticalCorrelation(allocations, sp.name);
+      setData(res.data);
+    } catch {
+      setError(true);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function load() {
+    if (source === "hypothetical" && activeKey) {
+      const sp = savedPortfolios.find((s) => s.portfolio_key === activeKey);
+      if (sp) { loadHypothetical(sp); return; }
+    }
+    loadReal();
+  }
+
+  // Deep-link desde Strategy Lab (?source=hypothetical&key=...) — solo se
+  // resuelve una vez que la lista de guardados ya cargó, para encontrar el
+  // nombre/allocations del portafolio elegido.
+  useEffect(() => {
+    const wantedKey = searchParams.get("key");
+    if (searchParams.get("source") === "hypothetical" && wantedKey && savedPortfolios.length > 0) {
+      const sp = savedPortfolios.find((s) => s.portfolio_key === wantedKey);
+      if (sp) { loadHypothetical(sp); return; }
+    }
+    if (data === null) loadReal();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [savedPortfolios]);
 
   const hasPositions = !!data && data.position_count > 0;
   const canCorrelate = !!data && data.status === "ok"; // >= 2 activos verificables
@@ -142,9 +215,67 @@ export default function PortfolioXRayPage() {
 
             <Eyebrow color={PLUS_ACCENT}>Nuvos Plus</Eyebrow>
             <h1 className="text-[26px] sm:text-3xl font-black mb-1.5 tracking-tight" style={{ color: "var(--text)" }}>Portfolio X-Ray</h1>
-            <p className="text-[13.5px] leading-relaxed mb-6 max-w-xl" style={{ color: "var(--sub)" }}>
+            <p className="text-[13.5px] leading-relaxed mb-4 max-w-xl" style={{ color: "var(--sub)" }}>
               Un diagnóstico cuantitativo de qué tan diversificado está tu portafolio: cómo se mueven tus activos entre sí, y qué tanto se parecen justo cuando el mercado cae.
             </p>
+
+            {/* Selector de fuente (Fase 3) — real vs. hipotético guardado en
+                Strategy Lab. Nunca puede modificar el portafolio real desde
+                aquí: solo lee, nunca escribe. */}
+            <div className="relative mb-3">
+              <button
+                type="button"
+                onClick={() => setSourceMenuOpen((v) => !v)}
+                className="flex items-center gap-2 px-3 py-2 rounded-lg text-[12px] font-bold"
+                style={{ background: "var(--raised)", border: "1px solid var(--border)", color: "var(--text)" }}
+              >
+                {source === "hypothetical" ? <FlaskConical className="w-3.5 h-3.5" style={{ color: HYPOTHETICAL_ACCENT }} /> : null}
+                {source === "real" ? "Mi portafolio real" : (data?.portfolio_name || "Portafolio hipotético")}
+                <ChevronDown className="w-3.5 h-3.5" style={{ color: "var(--muted)" }} />
+              </button>
+              {sourceMenuOpen && (
+                <div className="absolute z-10 mt-1 w-64 rounded-lg overflow-hidden" style={{ background: "var(--raised)", border: "1px solid var(--border)" }}>
+                  <button
+                    type="button"
+                    onClick={() => { setSourceMenuOpen(false); loadReal(); }}
+                    className="w-full text-left px-3 py-2 text-[12px] font-semibold"
+                    style={{ color: source === "real" ? PLUS_ACCENT : "var(--text)" }}
+                  >
+                    Mi portafolio real
+                  </button>
+                  {savedPortfolios.length > 0 && <div style={{ borderTop: "1px solid var(--border)" }} />}
+                  {savedPortfolios.map((sp) => (
+                    <button
+                      key={sp.portfolio_key}
+                      type="button"
+                      onClick={() => loadHypothetical(sp)}
+                      className="w-full text-left px-3 py-2 text-[12px] font-semibold truncate"
+                      style={{ color: source === "hypothetical" && activeKey === sp.portfolio_key ? HYPOTHETICAL_ACCENT : "var(--text)" }}
+                    >
+                      {sp.name}
+                    </button>
+                  ))}
+                  <div style={{ borderTop: "1px solid var(--border)" }} />
+                  <button
+                    type="button"
+                    onClick={() => router.push("/plus/simulator")}
+                    className="w-full text-left px-3 py-2 text-[12px] font-semibold"
+                    style={{ color: PLUS_ACCENT }}
+                  >
+                    + Crear portafolio hipotético
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {source === "hypothetical" && !loading && !error && (
+              <div className="flex items-center gap-2 mb-4 px-3 py-2 rounded-lg" style={{ background: `${HYPOTHETICAL_ACCENT}1A`, border: `1px solid ${HYPOTHETICAL_ACCENT}55` }}>
+                <FlaskConical className="w-3.5 h-3.5 shrink-0" style={{ color: HYPOTHETICAL_ACCENT }} />
+                <p className="text-[11.5px] font-bold" style={{ color: HYPOTHETICAL_ACCENT }}>
+                  MODO HIPOTÉTICO{data?.portfolio_name ? ` · ${data.portfolio_name}` : ""} — este análisis no es tu portafolio real, no puede modificarlo.
+                </p>
+              </div>
+            )}
 
             {loading && (
               <GlowCard tint={PLUS_ACCENT} className="mb-4">
@@ -175,10 +306,12 @@ export default function PortfolioXRayPage() {
                 si el análisis cuantitativo de correlación pudo calcularse. */}
             {!loading && !error && data && hasPositions && (
               <>
-                <GlowCard tint={PLUS_ACCENT} className="mb-4">
+                <GlowCard tint={source === "hypothetical" ? HYPOTHETICAL_ACCENT : PLUS_ACCENT} className="mb-4">
                   <div className="flex items-baseline justify-between mb-2">
-                    <p className="text-[11px] font-bold uppercase tracking-wide" style={{ color: "var(--muted)" }}>Tu portafolio</p>
-                    <p className="text-[12px] font-bold" style={{ color: "var(--text)" }}>{formatMoney(data.total_value)}</p>
+                    <p className="text-[11px] font-bold uppercase tracking-wide" style={{ color: "var(--muted)" }}>
+                      {source === "hypothetical" ? "Portafolio hipotético" : "Tu portafolio"}
+                    </p>
+                    {source === "real" && <p className="text-[12px] font-bold" style={{ color: "var(--text)" }}>{formatMoney(data.total_value)}</p>}
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {data.positions.map((p) => (
@@ -404,7 +537,9 @@ export default function PortfolioXRayPage() {
             )}
 
             <p className="text-[10.5px] leading-relaxed mt-2" style={{ color: "var(--dim)" }}>
-              Calculado sobre datos históricos reales de tu portafolio. No es una predicción de rendimientos futuros ni una recomendación de inversión.
+              {source === "hypothetical"
+                ? "Calculado sobre datos históricos reales, pero para una combinación hipotética de activos — no tu portafolio real. No es una predicción de rendimientos futuros ni una recomendación de inversión."
+                : "Calculado sobre datos históricos reales de tu portafolio. No es una predicción de rendimientos futuros ni una recomendación de inversión."}
             </p>
           </div>
         </div>

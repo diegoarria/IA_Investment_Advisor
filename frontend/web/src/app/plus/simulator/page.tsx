@@ -23,7 +23,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
-import { Plus, Trash2, Loader2, AlertTriangle, Search, LineChart, Info, ArrowLeft, TrendingUp, TrendingDown, ShieldAlert, Sparkles, BarChart3, GitCompare, Repeat, Save, Copy, FolderOpen, Wallet, Pencil } from "lucide-react";
+import { Plus, Trash2, Loader2, AlertTriangle, Search, LineChart, Info, ArrowLeft, TrendingUp, TrendingDown, ShieldAlert, Sparkles, BarChart3, GitCompare, Repeat, Save, Copy, FolderOpen, Wallet, Pencil, Grid3x3 } from "lucide-react";
 import AppSidebar from "@/components/AppSidebar";
 import MarketTickerBar from "@/components/MarketTickerBar";
 import { GlowCard, Eyebrow, IconSquare, RaisedTile } from "@/components/subvaluadas/radarUi";
@@ -786,6 +786,18 @@ export default function PortfolioSimulatorPage() {
                 <p className="text-[11px] mt-2 flex items-center gap-1.5" style={{ color: RED }}>
                   <AlertTriangle className="w-3 h-3 shrink-0" /> {saveError}
                 </p>
+              )}
+              {loadedKey && (
+                <button
+                  onClick={() => router.push(`/etf/xray?source=hypothetical&key=${loadedKey}`)}
+                  className="w-full mt-3 flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl"
+                  style={{ background: "#020c06", border: "1px solid rgba(22,163,74,0.32)" }}
+                >
+                  <span className="flex items-center gap-1.5 text-[12px] font-bold" style={{ color: "#4ADE80" }}>
+                    <Grid3x3 className="w-3.5 h-3.5" /> Analizar diversificación y riesgo →
+                  </span>
+                  <span className="text-[10.5px]" style={{ color: "#9CB3A3" }}>Portfolio X-Ray</span>
+                </button>
               )}
             </GlowCard>
 

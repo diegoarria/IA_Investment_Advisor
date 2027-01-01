@@ -1538,6 +1538,13 @@ export const portfolioExposureApi = {
   // (2026-12-31), reemplazando el prototipo de demostración de Fase 4.
   getCorrelation: (portfolioId: string = "default") =>
     getWithRetry(`/api/portfolio-exposure/correlation/${portfolioId}`, { timeout: 25000 }),
+  // Portfolio Builder Fase 3 (2027-01-01) — el mismo diagnóstico de
+  // correlación/riesgo, pero para un portafolio HIPOTÉTICO (armado en
+  // Strategy Lab, guardado o no) en vez del real. POST porque las
+  // asignaciones van en el body, no en la URL. No usa getWithRetry: no hay
+  // portfolio_id que reintentar, el body cambia con cada portafolio elegido.
+  getHypotheticalCorrelation: (allocations: Record<string, number>, name?: string) =>
+    api.post("/api/portfolio-exposure/correlation/hypothetical", { allocations, name }, { timeout: 25000 }),
 };
 
 // Nuvos Plus — saved hypothetical portfolios (Fase 2, 2027-01-01). Plain
