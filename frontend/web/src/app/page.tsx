@@ -11,6 +11,7 @@ import { consumeReturnTo } from "@/lib/returnTo";
 import { getSupabaseClient } from "@/lib/supabase";
 import { useAuthStore, useProfileStore, useLanguageStore, enterGuestMode, isGuestUser, getGuestId } from "@/lib/store";
 import { Eye, EyeOff, ArrowRight, User, Send, PieChart, Search, ListChecks } from "lucide-react";
+import LandingPage from "@/components/marketing/LandingPage";
 import {
   captureOnboardingStarted,
   captureOnboardingGoalSelected,
@@ -436,6 +437,25 @@ function HomeContent() {
     );
   }
 
+  // Stage D (Bienvenida) is now the full marketing landing instead of a
+  // small two-button card — same trigger condition as before (a truly
+  // first-ever, unknown visitor; see the ?auth=1/WELCOME_SEEN_KEY gate in
+  // the effect above), same guest-first exits (Explorar sin cuenta still
+  // calls enterGuestMode() directly, never routes through a gate that
+  // could turn into a barrier). "Crear cuenta gratis" and "Iniciar sesión"
+  // both drop into the existing goal/login state machine unchanged.
+  if (mode === "welcome") {
+    return (
+      <LandingPage
+        language={language}
+        setLanguage={setLanguage}
+        onCreateAccount={() => setMode("goal")}
+        onLogin={() => setMode("login")}
+        onExplore={() => enterGuestMode().finally(() => router.push("/chat"))}
+      />
+    );
+  }
+
   return (
     <div className="min-h-screen flex relative" style={{ background: "var(--bg)" }}>
 
@@ -482,8 +502,12 @@ function HomeContent() {
 
         <div className="relative max-w-[600px] xl:max-w-[640px]">
 
-          {/* Logo */}
-          <div className="flex items-center gap-3 mb-5 animate-fade-in">
+          {/* Logo — clicking it returns to the marketing landing (re-shows
+              the same in-memory "welcome" screen, not a full navigation to
+              "/", which would instead drop a returning visitor straight
+              into guest mode per the guest-first gate above). */}
+          <button type="button" onClick={() => setMode("welcome")}
+                  className="flex items-center gap-3 mb-5 animate-fade-in transition-opacity hover:opacity-80">
             <div className="relative">
               <Image src="/logo.png" alt="Nuvos AI" width={40} height={40}
                      className="rounded-2xl object-cover" style={{ boxShadow: "var(--shadow-accent)" }} />
@@ -493,36 +517,18 @@ function HomeContent() {
             <div>
               <span className="text-base font-bold" style={{ color: "var(--text)" }}>Nuvos AI</span>
             </div>
-          </div>
+          </button>
 
           {/* Headline */}
           <div className="mb-5 animate-fade-in-up">
             <h1 className="text-[2.3rem] lg:text-[2.6rem] xl:text-[3.4rem] font-black leading-[1.08] tracking-[-0.02em] mb-3"
-                style={{ color: "var(--text)", fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                style={{ color: "var(--text)" }}>
               {t("landing.heroLine1")}<br />
               <span className="gradient-text">{t("landing.heroLine2")}</span>
             </h1>
             <p className="text-base leading-relaxed max-w-[480px]" style={{ color: "var(--muted)" }}>
               {t("landing.heroSubtitle")}
             </p>
-          </div>
-
-          {/* Social proof bar */}
-          <div className="flex items-center gap-0 mb-5 animate-fade-in-up stagger-1">
-            {[
-              { value: "2,847", label: t("landing.stats.activeInvestors") },
-              { value: "4.9 ★", label: t("landing.stats.rating") },
-              { value: "< 2 min", label: t("landing.stats.toStart") },
-            ].map((stat, i) => (
-              <div key={stat.label} className="flex items-center">
-                <div className="text-center px-5 first:pl-0">
-                  <div className="text-lg font-black tabular-nums"
-                       style={{ color: "var(--text)" }}>{stat.value}</div>
-                  <div className="text-[11px] mt-0.5" style={{ color: "var(--muted)" }}>{stat.label}</div>
-                </div>
-                {i < 2 && <div className="w-px h-7 shrink-0" style={{ background: "var(--border)" }} />}
-              </div>
-            ))}
           </div>
 
           {/* Instant Arthur demo — see askArthurPreview's own comment above
@@ -602,29 +608,6 @@ function HomeContent() {
             ))}
           </div>
 
-          {/* Testimonial */}
-          <div className="relative rounded-2xl p-4 pl-5 overflow-hidden animate-fade-in-up stagger-4"
-               style={{ background: "rgba(255,255,255,0.025)", border: "1px solid rgba(255,255,255,0.07)" }}>
-            <div className="absolute left-0 top-0 bottom-0 w-[3px]" style={{ background: "var(--grad-green)" }} />
-            <span className="absolute -top-2 left-4 text-5xl font-black leading-none select-none"
-                  style={{ color: "var(--accent)", opacity: 0.18, fontFamily: "Georgia, serif" }}>&ldquo;</span>
-            <div className="flex gap-1 mb-2">
-              {"★★★★★".split("").map((s, i) => (
-                <span key={i} className="text-xs" style={{ color: "#f59e0b" }}>{s}</span>
-              ))}
-            </div>
-            <p className="text-[13px] italic leading-relaxed mb-2.5" style={{ color: "var(--muted)" }}>
-              &quot;{t("landing.testimonial")}&quot;
-            </p>
-            <div className="flex items-center gap-2.5">
-              <div className="w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-black shrink-0"
-                   style={{ background: "rgba(0,168,94,0.2)", color: "var(--accent-l)" }}>D</div>
-              <span className="text-xs font-semibold" style={{ color: "rgba(255,255,255,0.35)" }}>
-                {t("landing.testimonialAuthor")}
-              </span>
-            </div>
-          </div>
-
         </div>
       </div>
 
@@ -639,17 +622,17 @@ function HomeContent() {
         <div className="w-full max-w-[400px] my-auto py-8 relative">
 
           {/* Mobile logo */}
-          <div className="lg:hidden flex items-center gap-3 mb-8 animate-fade-in">
+          <button type="button" onClick={() => setMode("welcome")}
+                  className="lg:hidden flex items-center gap-3 mb-8 animate-fade-in">
             <Image src="/logo.png" alt="Nuvos AI" width={38} height={38} className="rounded-xl object-cover" />
             <div>
               <span className="font-bold text-sm" style={{ color: "var(--text)" }}>Nuvos AI</span>
             </div>
-          </div>
+          </button>
 
           {/* Mobile value prop */}
           <div className="lg:hidden mb-8 animate-fade-in-up">
-            <h1 className="text-3xl font-black leading-tight tracking-tight mb-2"
-                style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+            <h1 className="text-3xl font-black leading-tight tracking-tight mb-2">
               <span style={{ color: "var(--text)" }}>{t("landing.heroLine1")}<br /></span>
               <span className="gradient-text">{t("landing.heroLine2")}</span>
             </h1>
@@ -685,35 +668,7 @@ function HomeContent() {
           <div className="glass rounded-3xl p-7 animate-fade-in-up"
                style={{ border: "1px solid rgba(255,255,255,0.07)" }}>
 
-            {mode === "welcome" ? (
-              /* ── BIENVENIDA (Stage D) — título + 3 acciones, sin formulario ── */
-              <div className="py-2">
-                <h1 className="text-2xl font-black tracking-tight mb-2"
-                    style={{ color: "var(--text)", fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                  {t("landing.welcomeTitle")}
-                </h1>
-                <p className="text-sm mb-7" style={{ color: "var(--muted)" }}>
-                  {t("landing.welcomeSubtitle")}
-                </p>
-                <div className="space-y-2.5">
-                  <button type="button" onClick={() => setMode("goal")}
-                          className="btn-primary w-full flex items-center justify-center gap-2">
-                    {t("landing.welcomeCtaStart")} <ArrowRight className="w-4 h-4" />
-                  </button>
-                  <button type="button" onClick={() => setMode("login")}
-                          className="w-full py-3 rounded-2xl text-sm font-bold transition-opacity hover:opacity-80"
-                          style={{ background: "rgba(255,255,255,0.04)", border: "1px solid var(--border)", color: "var(--text)" }}>
-                    {t("landing.welcomeCtaLogin")}
-                  </button>
-                  <button type="button"
-                          onClick={() => enterGuestMode().finally(() => router.push("/chat"))}
-                          className="w-full py-2.5 rounded-2xl text-xs font-semibold text-center transition-opacity hover:opacity-80"
-                          style={{ color: "var(--muted)" }}>
-                    {t("landing.welcomeCtaExplore")}
-                  </button>
-                </div>
-              </div>
-            ) : mode === "forgot" ? (
+            {mode === "forgot" ? (
               /* ── FORGOT PASSWORD ── */
               forgotDone ? (
                 <div className="text-center py-4 space-y-4">
@@ -732,7 +687,7 @@ function HomeContent() {
                           className="flex items-center gap-2 text-sm mb-6 transition-opacity hover:opacity-70"
                           style={{ color: "var(--muted)" }}>{t("landing.back")}</button>
                   <h2 className="text-xl font-black tracking-tight mb-1"
-                      style={{ color: "var(--text)", fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                      style={{ color: "var(--text)" }}>
                     {forgotStep === "email" ? t("landing.forgotPasswordTitle") : forgotStep === "code" ? t("landing.verifyYour", { channel: t("landing.email") }) : t("landing.newPassword")}
                   </h2>
                   <p className="text-sm mb-6" style={{ color: "var(--muted)" }}>
@@ -812,7 +767,7 @@ function HomeContent() {
                         className="flex items-center gap-2 text-sm mb-6 transition-opacity hover:opacity-70"
                         style={{ color: "var(--muted)" }}>{t("landing.goalBack")}</button>
                 <h2 className="text-xl font-black tracking-tight mb-5"
-                    style={{ color: "var(--text)", fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                    style={{ color: "var(--text)" }}>
                   {t("landing.goalTitle")}
                 </h2>
                 <div className="space-y-3">
@@ -918,7 +873,7 @@ function HomeContent() {
                     (Diego: "no te dice nada, solo te muestra la caja"). */}
                 <div className="mb-6">
                   <h2 className="text-xl font-black tracking-tight mb-1"
-                      style={{ color: "var(--text)", fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                      style={{ color: "var(--text)" }}>
                     {mode === "login" ? t("landing.welcomeBack") :
                      goal === "etf" ? t("landing.registerHeadingEtf") :
                      goal === "portfolio" ? t("landing.registerHeadingPortfolio") :
@@ -1027,9 +982,8 @@ function HomeContent() {
             )}
           </div>
 
-          {/* Low-friction entry points — not on "welcome", which already has
-              its own explore/login actions right above (no duplicates). */}
-          {mode !== "forgot" && mode !== "welcome" && mode !== "preview" && (
+          {/* Low-friction entry points */}
+          {mode !== "forgot" && mode !== "preview" && (
             <div className="grid grid-cols-2 gap-2 mt-3">
               <button onClick={() => { localStorage.setItem("nuvos_ob", "1"); setEmail("demo@nuvosai.app"); setPassword("demo1234"); setMode("login"); }}
                       className="text-xs py-2.5 rounded-xl text-center transition-all hover:opacity-80"

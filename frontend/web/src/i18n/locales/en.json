@@ -10,9 +10,19 @@
       "initialCapital": "Initial capital",
       "monthlyContribution": "Monthly contribution (optional)",
       "period": "Period",
-      "periodOptions": { "1y": "1 year", "3y": "3 years", "5y": "5 years", "10y": "10 years" },
+      "periodOptions": {
+        "1y": "1 year",
+        "3y": "3 years",
+        "5y": "5 years",
+        "10y": "10 years"
+      },
       "rebalanceFrequency": "Rebalancing",
-      "rebalanceOptions": { "none": "No rebalancing", "monthly": "Monthly", "quarterly": "Quarterly", "annual": "Annual" },
+      "rebalanceOptions": {
+        "none": "No rebalancing",
+        "monthly": "Monthly",
+        "quarterly": "Quarterly",
+        "annual": "Annual"
+      },
       "run": "Simulate",
       "running": "Simulating…",
       "resultTitle": "Result",
@@ -64,7 +74,11 @@
       },
       "riskProfile": {
         "title": "Your declared profile: {{cohort}}",
-        "cohort": { "conservative": "conservative", "moderate": "moderate", "aggressive": "aggressive" },
+        "cohort": {
+          "conservative": "conservative",
+          "moderate": "moderate",
+          "aggressive": "aggressive"
+        },
         "status": {
           "typical": "This strategy's volatility is typical for your profile.",
           "higher_than_typical": "This strategy had more volatility than typical for your profile.",
@@ -4896,14 +4910,7 @@
     "registerHeadingPortfolio": "Create your account to see your portfolio",
     "registerSubtitlePortfolio": "Your financial data is private — only you can see it, never without an account.",
     "startTodayFree": "Start today. It's free.",
-    "stats": {
-      "activeInvestors": "active investors",
-      "rating": "rating",
-      "toStart": "to get started"
-    },
     "terms": "Terms",
-    "testimonial": "For the first time I understand what's happening with my stocks. Nuvos explains everything without making me feel dumb.",
-    "testimonialAuthor": "Diego R. · Mexico City",
     "unknown": "unknown",
     "updatePassword": "Update password",
     "verificationCode": "Verification code",
@@ -6083,6 +6090,138 @@
       "editGoals": "Edit goals",
       "relatedTitle": "Related items",
       "noRelations": "No items are linked to this yet."
+    }
+  },
+  "landing2": {
+    "nav": {
+      "producto": "Product",
+      "aprende": "Learn",
+      "planes": "Plans",
+      "recursos": "Resources",
+      "login": "Log in",
+      "signup": "Create free account"
+    },
+    "hero": {
+      "badge": "Financial analysis and education platform",
+      "headline1": "Understand businesses.",
+      "headline2": "Learn to invest",
+      "headline3": "with judgment.",
+      "sub": "Nuvos helps you explore companies, understand their fundamentals, and develop your own investment judgment with intelligent tools and practical education.",
+      "ctaPrimary": "Create free account",
+      "ctaSecondary": "Explore without an account"
+    },
+    "benefits": {
+      "explore": {
+        "title": "Explore companies",
+        "desc": "with ease"
+      },
+      "analyze": {
+        "title": "Analyze their",
+        "desc": "fundamentals"
+      },
+      "learn": {
+        "title": "Learn and develop",
+        "desc": "your own judgment"
+      }
+    },
+    "why": {
+      "eyebrow": "Why Nuvos?",
+      "headline": "Turn information into understanding.",
+      "sub": "The tools, content, and guidance you need to analyze companies and make better investment decisions.",
+      "explore": {
+        "title": "Explore companies",
+        "desc": "Understand how businesses work, their industry, and revenue model."
+      },
+      "understand": {
+        "title": "Understand their numbers",
+        "desc": "Interpret their results, fundamentals, and performance with ease."
+      },
+      "arthur": {
+        "title": "Research with Arthur",
+        "desc": "Ask questions, resolve doubts, and learn with an assistant specialized in companies."
+      },
+      "radar": {
+        "title": "Analyze with Radar",
+        "desc": "Access data, comparisons, and tools that help you evaluate opportunities."
+      }
+    },
+    "ecosystem": {
+      "eyebrow": "Nuvos Ecosystem",
+      "headline": "Meet the Nuvos ecosystem",
+      "sub": "Four products, one purpose: helping you think through your investment decisions better.",
+      "arthur": {
+        "name": "Arthur",
+        "desc": "Your intelligent assistant to resolve doubts, research companies, understand concepts, and learn."
+      },
+      "radar": {
+        "name": "Nuvos Radar",
+        "desc": "Tools and data to explore companies, study their fundamentals, and analyze opportunities."
+      },
+      "academy": {
+        "name": "Nuvos Academy",
+        "desc": "Financial and investment education with practical content and methodology."
+      },
+      "plus": {
+        "name": "Nuvos Plus",
+        "desc": "Advanced tools for analysis, research, and portfolio construction."
+      }
+    },
+    "demo": {
+      "eyebrow": "Try it yourself",
+      "headline": "Experience the Nuvos ecosystem",
+      "sub": "An interactive sample, with real data — not a simulation of features that don't exist.",
+      "disclaimer": "Interactive demo with real sample data. Create your free account to explore any company.",
+      "tabArthur": "Arthur",
+      "tabFairValue": "Fair Value",
+      "tabWatchlist": "Watchlist"
+    },
+    "how": {
+      "eyebrow": "How Nuvos works",
+      "headline": "Your journey, step by step",
+      "step1": {
+        "title": "Explore a company",
+        "desc": "Search any company or ETF and understand how its business works."
+      },
+      "step2": {
+        "title": "Understand its fundamentals",
+        "desc": "Understand its numbers, valuation, and real performance."
+      },
+      "step3": {
+        "title": "Research with Arthur",
+        "desc": "Resolve your doubts by chatting with your investment assistant."
+      },
+      "step4": {
+        "title": "Develop your judgment",
+        "desc": "Learn to decide with your own reasoning, not recommendations."
+      }
+    },
+    "method": {
+      "eyebrow": "Education and methodology",
+      "headline": "We don't tell you what to buy. We teach you to think.",
+      "sub": "Arthur never prescribes an investment decision. Nuvos exists to help you understand businesses, interpret financial information, and develop your own judgment — confidence is built by understanding, not by following instructions."
+    },
+    "pricing": {
+      "eyebrow": "Plans",
+      "headline": "A plan for every way of investing",
+      "sub": "Start free. Upgrade when you want more analysis tools.",
+      "cta": "See all plans",
+      "perMonth": "/mo",
+      "ctaFree": "Create free account",
+      "ctaPremium": "Start with Premium"
+    },
+    "finalCta": {
+      "headline": "The next step to investing with judgment starts here.",
+      "cta": "Start free with Nuvos"
+    },
+    "footer": {
+      "product": "Product",
+      "learn": "Learn",
+      "resources": "Resources",
+      "plans": "Plans",
+      "legal": "Legal",
+      "terms": "Terms",
+      "privacy": "Privacy",
+      "rights": "All rights reserved."
     }
   }
 }

@@ -10,9 +10,19 @@
       "initialCapital": "Capital inicial",
       "monthlyContribution": "Aportación mensual (opcional)",
       "period": "Periodo",
-      "periodOptions": { "1y": "1 año", "3y": "3 años", "5y": "5 años", "10y": "10 años" },
+      "periodOptions": {
+        "1y": "1 año",
+        "3y": "3 años",
+        "5y": "5 años",
+        "10y": "10 años"
+      },
       "rebalanceFrequency": "Rebalanceo",
-      "rebalanceOptions": { "none": "Sin rebalanceo", "monthly": "Mensual", "quarterly": "Trimestral", "annual": "Anual" },
+      "rebalanceOptions": {
+        "none": "Sin rebalanceo",
+        "monthly": "Mensual",
+        "quarterly": "Trimestral",
+        "annual": "Anual"
+      },
       "run": "Simular",
       "running": "Simulando…",
       "resultTitle": "Resultado",
@@ -64,7 +74,11 @@
       },
       "riskProfile": {
         "title": "Tu perfil declarado: {{cohort}}",
-        "cohort": { "conservative": "conservador", "moderate": "moderado", "aggressive": "agresivo" },
+        "cohort": {
+          "conservative": "conservador",
+          "moderate": "moderado",
+          "aggressive": "agresivo"
+        },
         "status": {
           "typical": "La volatilidad de esta estrategia es típica para tu perfil.",
           "higher_than_typical": "Esta estrategia tuvo más volatilidad de lo típico para tu perfil.",
@@ -4896,14 +4910,7 @@
     "registerHeadingPortfolio": "Crea tu cuenta para ver tu portafolio",
     "registerSubtitlePortfolio": "Tus datos financieros son privados — solo tú puedes verlos, nunca sin cuenta.",
     "startTodayFree": "Empieza hoy. Es gratis.",
-    "stats": {
-      "activeInvestors": "inversores activos",
-      "rating": "calificación",
-      "toStart": "para empezar"
-    },
     "terms": "Términos",
-    "testimonial": "Por primera vez entiendo qué está pasando con mis acciones. Nuvos me explica todo sin hacerme sentir tonto.",
-    "testimonialAuthor": "Diego R. · Ciudad de México",
     "unknown": "desconocido",
     "updatePassword": "Actualizar contraseña",
     "verificationCode": "Código de verificación",
@@ -6083,6 +6090,138 @@
       "editGoals": "Editar metas",
       "relatedTitle": "Elementos relacionados",
       "noRelations": "Todavía no hay elementos vinculados a esto."
+    }
+  },
+  "landing2": {
+    "nav": {
+      "producto": "Producto",
+      "aprende": "Aprende",
+      "planes": "Planes",
+      "recursos": "Recursos",
+      "login": "Iniciar sesión",
+      "signup": "Crear cuenta gratis"
+    },
+    "hero": {
+      "badge": "Plataforma de análisis y educación financiera",
+      "headline1": "Entiende los negocios.",
+      "headline2": "Aprende a invertir",
+      "headline3": "con criterio.",
+      "sub": "Nuvos te ayuda a explorar empresas, comprender sus fundamentos y desarrollar tu propio criterio de inversión con herramientas inteligentes y educación práctica.",
+      "ctaPrimary": "Crear cuenta gratis",
+      "ctaSecondary": "Explorar sin cuenta"
+    },
+    "benefits": {
+      "explore": {
+        "title": "Explora empresas",
+        "desc": "con facilidad"
+      },
+      "analyze": {
+        "title": "Analiza sus",
+        "desc": "fundamentos"
+      },
+      "learn": {
+        "title": "Aprende y desarrolla",
+        "desc": "tu propio criterio"
+      }
+    },
+    "why": {
+      "eyebrow": "¿Por qué Nuvos?",
+      "headline": "Convierte la información en entendimiento.",
+      "sub": "Las herramientas, el contenido y la guía que necesitas para analizar empresas y tomar mejores decisiones de inversión.",
+      "explore": {
+        "title": "Explora empresas",
+        "desc": "Conoce cómo funcionan los negocios, su industria y modelo de ingreso."
+      },
+      "understand": {
+        "title": "Entiende sus números",
+        "desc": "Interpreta sus resultados, fundamentos y desempeño de forma sencilla."
+      },
+      "arthur": {
+        "title": "Investiga con Arthur",
+        "desc": "Haz preguntas, resuelve dudas y aprende con un asistente especializado en empresas."
+      },
+      "radar": {
+        "title": "Analiza con Radar",
+        "desc": "Accede a datos, comparativos y herramientas que te ayudan a evaluar oportunidades."
+      }
+    },
+    "ecosystem": {
+      "eyebrow": "Ecosistema Nuvos",
+      "headline": "Conoce el ecosistema Nuvos",
+      "sub": "Cuatro productos, un mismo propósito: ayudarte a pensar mejor tus decisiones de inversión.",
+      "arthur": {
+        "name": "Arthur",
+        "desc": "Tu asistente inteligente para resolver dudas, investigar empresas, comprender conceptos y aprender."
+      },
+      "radar": {
+        "name": "Nuvos Radar",
+        "desc": "Herramientas y datos para explorar empresas, estudiar sus fundamentos y analizar oportunidades."
+      },
+      "academy": {
+        "name": "Nuvos Academy",
+        "desc": "Educación financiera e inversión con contenido práctico y metodología."
+      },
+      "plus": {
+        "name": "Nuvos Plus",
+        "desc": "Herramientas avanzadas de análisis, investigación y construcción de portafolios."
+      }
+    },
+    "demo": {
+      "eyebrow": "Pruébalo tú mismo",
+      "headline": "Experimenta el ecosistema Nuvos",
+      "sub": "Una muestra interactiva, con datos reales — no una simulación de funciones que no existen.",
+      "disclaimer": "Demo interactiva con datos reales de ejemplo. Crea tu cuenta gratis para explorar cualquier empresa.",
+      "tabArthur": "Arthur",
+      "tabFairValue": "Fair Value",
+      "tabWatchlist": "Watchlist"
+    },
+    "how": {
+      "eyebrow": "Cómo funciona Nuvos",
+      "headline": "Tu recorrido, paso a paso",
+      "step1": {
+        "title": "Explora una empresa",
+        "desc": "Busca cualquier empresa o ETF y conoce cómo funciona su negocio."
+      },
+      "step2": {
+        "title": "Comprende sus fundamentos",
+        "desc": "Entiende sus números, su valuación y su desempeño real."
+      },
+      "step3": {
+        "title": "Investiga con Arthur",
+        "desc": "Resuelve tus dudas conversando con tu asistente de inversión."
+      },
+      "step4": {
+        "title": "Desarrolla tu criterio",
+        "desc": "Aprende a decidir con tu propio razonamiento, no con recomendaciones."
+      }
+    },
+    "method": {
+      "eyebrow": "Educación y metodología",
+      "headline": "No te decimos qué comprar. Te enseñamos a pensar.",
+      "sub": "Arthur nunca prescribe una decisión de inversión. Nuvos existe para ayudarte a comprender negocios, interpretar información financiera y desarrollar tu propio criterio — la confianza se construye entendiendo, no siguiendo instrucciones."
+    },
+    "pricing": {
+      "eyebrow": "Planes",
+      "headline": "Un plan para cada forma de invertir",
+      "sub": "Empieza gratis. Mejora cuando quieras más herramientas de análisis.",
+      "cta": "Ver todos los planes",
+      "perMonth": "/mes",
+      "ctaFree": "Crear cuenta gratis",
+      "ctaPremium": "Empezar con Premium"
+    },
+    "finalCta": {
+      "headline": "El siguiente paso para invertir con criterio comienza aquí.",
+      "cta": "Comienza gratis con Nuvos"
+    },
+    "footer": {
+      "product": "Producto",
+      "learn": "Aprende",
+      "resources": "Recursos",
+      "plans": "Planes",
+      "legal": "Legal",
+      "terms": "Términos",
+      "privacy": "Privacidad",
+      "rights": "Todos los derechos reservados."
     }
   }
 }
