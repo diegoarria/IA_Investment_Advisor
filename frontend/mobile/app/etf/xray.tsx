@@ -32,6 +32,8 @@ import { useTheme, type Colors } from "../../src/lib/ThemeContext";
 import { portfolioExposureApi } from "../../src/lib/api";
 import { PlusCard, PlusSectionLabel } from "../../src/components/plus/DemoBadge";
 import { CorrelationList, type CorrelationPair } from "../../src/components/plus/CorrelationList";
+import { CorrelationPairDetails, type PairInsight } from "../../src/components/plus/CorrelationPairDetails";
+import { CorrelationSummaryText, type CorrelationSummaryData } from "../../src/components/plus/CorrelationSummaryText";
 import { DownsideCorrelationBars } from "../../src/components/plus/DownsideCorrelationBars";
 import { InfoTooltip } from "../../src/components/plus/InfoTooltip";
 import { HowToInterpretPanel } from "../../src/components/plus/HowToInterpretPanel";
@@ -59,6 +61,8 @@ type CorrelationResponse = {
   full_correlation: Record<string, Record<string, number | null>>;
   downside_correlation: { pairs: DownsideAPIPair[]; average: number | null; insufficient_data: boolean; preliminary?: boolean; computed_pairs?: number; total_pairs?: number; insufficient_pairs?: number };
   diagnosis: { finding: string; evidence: string; interpretation: string; implication: string } | null;
+  correlation_insights: { pairs: PairInsight[]; summary: CorrelationSummaryData | null; considerations: string } | null;
+  analysis_period: { start: string; end: string } | null;
   risk: {
     status: "ok" | "insufficient_data";
     annualized_volatility_pct: number | null;
@@ -130,6 +134,7 @@ export default function PortfolioXRayScreen() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [data, setData] = useState<CorrelationResponse | null>(null);
+  const [selectedPair, setSelectedPair] = useState<{ a: string; b: string } | null>(null);
 
   const load = useCallback(() => {
     setLoading(true);
@@ -144,6 +149,10 @@ export default function PortfolioXRayScreen() {
 
   const hasPositions = !!data && data.position_count > 0;
   const canCorrelate = !!data && data.status === "ok"; // >= 2 activos verificables
+  const selectedInsight: PairInsight | null = selectedPair && data?.correlation_insights
+    ? data.correlation_insights.pairs.find((p) => (p.a === selectedPair.a && p.b === selectedPair.b) || (p.a === selectedPair.b && p.b === selectedPair.a)) ?? null
+    : null;
+  const topWeightPct = data && Object.keys(data.weights).length > 0 ? Math.max(...Object.values(data.weights)) * 100 : null;
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }} edges={["top", "left", "right"]}>
@@ -234,7 +243,20 @@ export default function PortfolioXRayScreen() {
                     title="Correlación completa"
                     helpText="Qué tanto se mueven juntos tus activos en promedio, usando todo el historial disponible."
                     colors={colors}
+                    selectedPair={selectedPair}
+                    onPairPress={(a, b) => setSelectedPair((prev) => (prev && ((prev.a === a && prev.b === b) || (prev.a === b && prev.b === a)) ? null : { a, b }))}
                   />
+                  {selectedInsight && data.correlation_insights && (
+                    <CorrelationPairDetails
+                      insight={selectedInsight}
+                      period={data.analysis_period}
+                      considerations={data.correlation_insights.considerations}
+                      colors={colors}
+                    />
+                  )}
+                  {data.correlation_insights?.summary && (
+                    <CorrelationSummaryText summary={data.correlation_insights.summary} topWeightPct={topWeightPct} colors={colors} />
+                  )}
                 </PlusCard>
 
                 <PlusCard colors={colors}>
@@ -294,10 +316,17 @@ export default function PortfolioXRayScreen() {
             )}
 
             {canCorrelate && (
-              <HowToInterpretPanel
-                colors={colors}
-                body="La correlación completa te dice si tus activos suelen moverse juntos en general. La correlación en caídas te dice algo más importante: si se mueven juntos específicamente cuando el mercado está cayendo, que es cuando la diversificación realmente importa. El diagnóstico combina ambas lecturas, junto con qué tan concentrado está tu portafolio, para explicarte qué tan protegido estás realmente — no es una predicción de lo que pasará, sino una lectura de cómo se comportaron tus activos en el pasado."
-              />
+              <>
+                <HowToInterpretPanel
+                  colors={colors}
+                  body="La correlación completa te dice si tus activos suelen moverse juntos en general. La correlación en caídas te dice algo más importante: si se mueven juntos específicamente cuando el mercado está cayendo, que es cuando la diversificación realmente importa. El diagnóstico combina ambas lecturas, junto con qué tan concentrado está tu portafolio, para explicarte qué tan protegido estás realmente — no es una predicción de lo que pasará, sino una lectura de cómo se comportaron tus activos en el pasado."
+                />
+                <HowToInterpretPanel
+                  title="¿Cómo interpretar la correlación?"
+                  colors={colors}
+                  body={"Qué mide: qué tan parecido se han movido dos activos, históricamente, en un rango de -1.00 a +1.00.\n\nCómo interpretar sus valores: cercano a +1 es muy consistente en la misma dirección; cercano a 0, poca relación lineal; cercano a -1, direcciones opuestas de forma consistente. Son rangos orientativos, no un estándar universal.\n\nPor qué importa: activos con correlación baja o negativa pueden suavizar el comportamiento conjunto de tu portafolio, aunque no lo garantizan.\n\nQué no puede decirnos: correlación no es causalidad, no mide el riesgo total de tu portafolio, y un valor histórico no asegura que la relación se mantenga igual en el futuro."}
+                />
+              </>
             )}
           </>
         )}
