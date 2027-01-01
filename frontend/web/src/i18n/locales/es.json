@@ -5365,6 +5365,111 @@
     "horizonMedium": "1 a 5 años",
     "horizonLong": "Más de 5 años"
   },
+  "onboarding8": {
+    "welcome": {
+      "title": "Bienvenido a Nuvos",
+      "subtitle": "Tu copiloto para entender en qué inviertes, sin prometerte rendimientos ni decirte qué comprar.",
+      "bullet1": "Analiza empresas y ETFs con datos reales, no opiniones",
+      "bullet2": "Arthur te explica el porqué, nunca te dice qué hacer",
+      "bullet3": "Todo en menos de 2 minutos — vamos a conocerte un poco",
+      "cta": "Comenzar",
+      "skip": "Ya conozco Nuvos, continuar"
+    },
+    "personal": {
+      "title": "Información personal",
+      "subtitle": "Lo mínimo para activar tu cuenta.",
+      "nameLabel": "¿Cómo quieres que te llamemos?",
+      "namePlaceholder": "Tu nombre (opcional)",
+      "birthDateLabel": "Fecha de nacimiento",
+      "birthDateHint": "Para confirmar que eres mayor de edad.",
+      "countryLabel": "País",
+      "countryPlaceholder": "Selecciona tu país",
+      "continueButton": "Continuar"
+    },
+    "goals": {
+      "title": "Tus objetivos",
+      "subtitle": "¿Qué te gustaría lograr con Nuvos?",
+      "learnAnalyze": "Aprender a analizar empresas",
+      "learnAnalyzeHint": "Quiero entender cómo leer un negocio por mi cuenta",
+      "improveDecisions": "Mejorar mis decisiones de inversión",
+      "improveDecisionsHint": "Ya invierto, quiero hacerlo con más criterio",
+      "deepenKnowledge": "Profundizar mis conocimientos",
+      "deepenKnowledgeHint": "Tengo experiencia, busco ir más a fondo"
+    },
+    "tools": {
+      "title": "Conoce tus herramientas",
+      "subtitle": "Esto es lo que vas a usar dentro de Nuvos.",
+      "arthur": "Arthur",
+      "arthurHint": "Tu mentor de IA — responde preguntas, nunca decide por ti",
+      "radar": "Radar",
+      "radarHint": "Empresas analizadas a fondo, listas para explorar",
+      "academy": "Academy",
+      "academyHint": "Lecciones cortas para entender los fundamentos",
+      "lists": "Listas y Portafolio",
+      "listsHint": "Sigue tus empresas favoritas y tu portafolio real",
+      "continueButton": "Continuar"
+    },
+    "demo": {
+      "title": "Un vistazo rápido a Nuvos",
+      "subtitle": "Así se ve lo que elegiste — con datos de ejemplo.",
+      "tabArthur": "Arthur",
+      "tabCompany": "Empresa",
+      "tabPortfolio": "Portafolio",
+      "tabEtf": "ETF",
+      "tabAcademy": "Academy",
+      "continueButton": "Continuar",
+      "xray": {
+        "title": "Portfolio X-Ray · ejemplo",
+        "insight": "34% del portafolio está en una sola posición (AAPL) — una concentración alta para la mayoría de los perfiles.",
+        "note": "Datos de ejemplo — no es tu portafolio real."
+      },
+      "etf": {
+        "fundLabel": "Ejemplo de ETF",
+        "topHoldings": "Principales posiciones (look-through)",
+        "insight": "Si ya tienes AAPL o MSFT por tu cuenta, este ETF duplica esa exposición.",
+        "note": "Datos de ejemplo — no es un ETF real analizado."
+      },
+      "academy": {
+        "title": "Academy · ejemplo",
+        "lesson1": "¿Qué es el margen de seguridad?",
+        "lesson2": "Cómo leer un balance general",
+        "lesson3": "Introducción al flujo de caja libre",
+        "note": "Progreso de ejemplo — no es tu progreso real."
+      }
+    },
+    "broker": {
+      "title": "¿Tienes un broker?",
+      "subtitle": "Si ya inviertes, podemos traer tu portafolio real a Nuvos.",
+      "yes": "Sí, quiero conectarlo",
+      "yesHint": "Captura, correo o conexión directa",
+      "no": "No tengo broker todavía",
+      "noHint": "Seguimos sin conectar nada",
+      "later": "Prefiero después",
+      "laterHint": "Puedes hacerlo en cualquier momento desde Portafolio",
+      "continueButton": "Continuar"
+    },
+    "plan": {
+      "title": "Elige tu plan",
+      "subtitle": "Sin tarjeta, sin cobros automáticos — tú decides cuándo.",
+      "freeTitle": "Free",
+      "freeBullet1": "Arthur con límite diario de mensajes",
+      "freeBullet2": "Análisis básico de empresas",
+      "premiumTitle": "Premium",
+      "premiumBullet1": "Arthur sin límites",
+      "premiumBullet2": "Radar, Portfolio X-Ray y alertas completas",
+      "premiumBullet3": "30 días gratis al activar tu cuenta — no se requiere tarjeta",
+      "trialNote": "Al terminar tus 30 días gratis, tu cuenta pasa automáticamente a Free — no se te cobra nada a menos que elijas suscribirte.",
+      "continueFree": "Continuar con 30 días Premium gratis",
+      "viewPlans": "Ver planes y suscribirme ahora"
+    },
+    "done": {
+      "title": "¡Todo listo, {{name}}!",
+      "subtitle": "Tu cuenta está activa. Arthur ya te está esperando.",
+      "cta": "Comenzar a explorar Nuvos"
+    },
+    "back": "Atrás",
+    "errorGeneric": "No se pudo guardar. Intenta de nuevo."
+  },
   "weeklyRitual": {
     "question": {
       "title": "Pregunta del Día",

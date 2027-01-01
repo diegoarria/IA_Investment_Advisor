@@ -1,0 +1,160 @@
+"""
+Priority 7 QA pass on the 8-step onboarding redesign (2027-01) — Diego's
+numbered scenario matrix. This file covers the scenarios that are real
+backend-logic questions, testable with mocks (no live DB/network): trial
+timing, idempotency, and the "profile exists but isn't done" gate. See the
+QA report delivered in chat for the full matrix including the scenarios
+that need a live environment instead (marked BLOCKED there, never PASS).
+
+Scenario numbering matches Diego's message verbatim:
+  4.  Usuario con trial Premium activo
+  5.  Usuario que ya pagó Premium
+  6.  Usuario que intenta repetir el onboarding
+  8.  Usuario que selecciona Gratis (documented as "by design", not a bug)
+  14. Usuario con perfil existente y onboarding_completed_at vacío
+"""
+from unittest.mock import AsyncMock, MagicMock, patch
+
+import pytest
+
+from app.api.routes.billing import _get_status
+from app.api.routes.profile import complete_onboarding
+
+
+class SimpleNamespaceResult:
+    def __init__(self, data):
+        self.data = data
+
+
+class TestScenario4ActiveTrialPreserved:
+    """An account already mid-trial must keep showing its real trial_started_at
+    and premium access through /billing/status — the new onboarding_completed_at
+    gate only blocks a NEW auto-start, it must never hide an existing one."""
+
+    @pytest.mark.asyncio
+    async def test_status_reports_active_trial_unaffected_by_onboarding_gate(self):
+        mock_db = MagicMock()
+        row = {
+            "subscription_tier": "free", "msg_count": 3, "msg_window_start": None,
+            "trial_started_at": "2027-01-01T00:00:00+00:00",  # started 0 days ago
+            "stripe_customer_id": None, "broker_offer_seen_at": None,
+            "duo_plan_purchased_at": None, "duo_secondary_email": None,
+            "duo_invite_status": None, "streak_bonus_premium_until": None,
+            "claimed_streak_milestones": None, "has_seen_welcome_card": True,
+            "premium_until": None, "subscription_source": None,
+            "onboarding_completed_at": "2027-01-01T00:00:00+00:00",
+        }
+        with patch("app.api.routes.billing.get_fresh_supabase", return_value=mock_db), \
+             patch("app.api.routes.billing.run_query", new_callable=AsyncMock) as mock_run_query:
+            mock_run_query.return_value = SimpleNamespaceResult(data=row)
+            result = await _get_status("u1")
+
+        assert result["tier"] == "premium"
+        assert result["is_trial"] is True
+        assert result["trial_started_at"] == "2027-01-01T00:00:00+00:00"
+        # Only ONE query (the read) — no auto-start write fired for an
+        # account that already has a real trial_started_at.
+        assert mock_run_query.call_count == 1
+
+
+class TestScenario5AlreadyPaidPremiumPreserved:
+    """A real paying subscriber must never be touched by any onboarding-
+    related trial logic — subscription_tier == 'premium' short-circuits
+    every trial-start check in create_profile/complete_onboarding/
+    sync.start_trial/billing.get_status alike."""
+
+    @pytest.mark.asyncio
+    async def test_status_reports_paid_premium_without_touching_trial_fields(self):
+        mock_db = MagicMock()
+        row = {
+            "subscription_tier": "premium", "msg_count": 0, "msg_window_start": None,
+            "trial_started_at": None, "stripe_customer_id": "cus_real123",
+            "broker_offer_seen_at": None, "duo_plan_purchased_at": None,
+            "duo_secondary_email": None, "duo_invite_status": None,
+            "streak_bonus_premium_until": None, "claimed_streak_milestones": None,
+            "has_seen_welcome_card": True, "premium_until": None,
+            "subscription_source": "stripe", "onboarding_completed_at": "2026-06-01T00:00:00+00:00",
+        }
+        with patch("app.api.routes.billing.get_fresh_supabase", return_value=mock_db), \
+             patch("app.api.routes.billing.run_query", new_callable=AsyncMock) as mock_run_query:
+            mock_run_query.return_value = SimpleNamespaceResult(data=row)
+            result = await _get_status("u1")
+
+        assert result["tier"] == "premium"
+        assert result["is_trial"] is False
+        assert result["trial_started_at"] is None
+        assert mock_run_query.call_count == 1
+
+    @pytest.mark.asyncio
+    async def test_complete_onboarding_never_grants_a_trial_to_a_paid_account(self):
+        mock_db = MagicMock()
+        row = {
+            "id": "row1", "user_id": "u1", "subscription_tier": "premium",
+            "trial_started_at": None, "onboarding_completed_at": None,
+            "risk_tolerance": "moderate", "name": "Diego",
+        }
+        updated = {**row, "onboarding_completed_at": "now"}
+        with patch("app.api.routes.profile.get_supabase", return_value=mock_db), \
+             patch("app.api.routes.profile.run_query", new_callable=AsyncMock) as mock_run_query, \
+             patch("app.api.routes.profile.cache_delete"):
+            mock_run_query.side_effect = [SimpleNamespaceResult(data=[row]), SimpleNamespaceResult(data=[updated])]
+            result = await complete_onboarding(user_id="u1")
+
+        assert result.trial_started_at is None
+        assert result.onboarding_completed_at == "now"
+
+
+class TestScenario6RepeatOnboardingAttempt:
+    """A completed account that somehow calls complete-onboarding again
+    (replayed request, user manually hitting the route) must be a pure
+    no-op — never a second trial, never a moved timestamp."""
+
+    @pytest.mark.asyncio
+    async def test_second_call_does_not_move_the_original_trial_start(self):
+        mock_db = MagicMock()
+        original_trial_start = "2027-01-01T08:00:00+00:00"
+        row = {
+            "id": "row1", "user_id": "u1", "subscription_tier": "free",
+            "trial_started_at": original_trial_start,
+            "onboarding_completed_at": "2027-01-01T08:00:05+00:00",
+            "risk_tolerance": "moderate", "name": "Diego",
+        }
+        with patch("app.api.routes.profile.get_supabase", return_value=mock_db), \
+             patch("app.api.routes.profile.run_query", new_callable=AsyncMock) as mock_run_query, \
+             patch("app.api.routes.profile.cache_delete"):
+            mock_run_query.side_effect = [SimpleNamespaceResult(data=[row])]
+            result = await complete_onboarding(user_id="u1")
+
+        assert result.trial_started_at == original_trial_start
+        assert mock_run_query.call_count == 1  # read-only no-op, no update issued
+
+
+class TestScenario14ExistingProfileEmptyOnboardingCompletedAt:
+    """A profile row that exists but has onboarding_completed_at = NULL
+    (either a brand-new step-02 row, or — hypothetically — a pre-migration
+    row the backfill missed) must be treated as NOT done everywhere: no
+    auto-started trial, and (at the frontend resume layer, covered in
+    onboardingProgress.test.ts) sent back into the flow, never to Home."""
+
+    @pytest.mark.asyncio
+    async def test_billing_status_never_auto_starts_trial_for_null_onboarding_completed_at(self):
+        mock_db = MagicMock()
+        row = {
+            "subscription_tier": "free", "msg_count": 0, "msg_window_start": None,
+            "trial_started_at": None, "stripe_customer_id": None,
+            "broker_offer_seen_at": None, "duo_plan_purchased_at": None,
+            "duo_secondary_email": None, "duo_invite_status": None,
+            "streak_bonus_premium_until": None, "claimed_streak_milestones": None,
+            "has_seen_welcome_card": False, "premium_until": None,
+            "subscription_source": None, "onboarding_completed_at": None,
+        }
+        with patch("app.api.routes.billing.get_fresh_supabase", return_value=mock_db), \
+             patch("app.api.routes.billing.run_query", new_callable=AsyncMock) as mock_run_query:
+            mock_run_query.return_value = SimpleNamespaceResult(data=row)
+            result = await _get_status("u1")
+
+        assert result["tier"] == "free"
+        assert result["is_trial"] is False
+        assert result["trial_started_at"] is None
+        # Exactly one read — the auto-start branch must never fire a write here.
+        assert mock_run_query.call_count == 1

@@ -3578,6 +3578,122 @@
     "horizonMedium": "1 to 5 years",
     "horizonLong": "More than 5 years"
   },
+  "onboarding8": {
+    "welcome": {
+      "title": "Welcome to Nuvos",
+      "subtitle": "Your copilot for understanding what you invest in — never a promise of returns or a buy/sell call.",
+      "bullet1": "Analyze companies and ETFs with real data, not opinions",
+      "bullet2": "Arthur explains the why, never tells you what to do",
+      "bullet3": "All in under 2 minutes — let's get to know you a bit",
+      "cta": "Get started",
+      "skip": "I already know Nuvos, continue"
+    },
+    "personal": {
+      "title": "Personal information",
+      "subtitle": "Just the minimum to activate your account.",
+      "nameLabel": "What should we call you?",
+      "namePlaceholder": "Your name (optional)",
+      "birthDateLabel": "Date of birth",
+      "birthDateHint": "To confirm you're an adult.",
+      "countryLabel": "Country",
+      "countryPlaceholder": "Select your country",
+      "continueButton": "Continue"
+    },
+    "goals": {
+      "title": "Your goals",
+      "subtitle": "What would you like to get out of Nuvos?",
+      "learnAnalyze": "Learn to analyze companies",
+      "learnAnalyzeHint": "I want to understand how to read a business on my own",
+      "improveDecisions": "Improve my investing decisions",
+      "improveDecisionsHint": "I already invest, I want to do it with more judgment",
+      "deepenKnowledge": "Deepen my knowledge",
+      "deepenKnowledgeHint": "I have experience, I want to go further"
+    },
+    "tools": {
+      "title": "Meet your tools",
+      "subtitle": "This is what you'll use inside Nuvos.",
+      "arthur": "Arthur",
+      "arthurHint": "Your AI mentor — answers questions, never decides for you",
+      "radar": "Radar",
+      "radarHint": "Deeply analyzed companies, ready to explore",
+      "academy": "Academy",
+      "academyHint": "Short lessons to understand the fundamentals",
+      "lists": "Lists & Portfolio",
+      "listsHint": "Track your favorite companies and your real portfolio",
+      "continueButton": "Continue"
+    },
+    "demo": {
+      "title": "A quick look at Nuvos",
+      "subtitle": "Here's what you picked — with example data.",
+      "tabArthur": "Arthur",
+      "tabCompany": "Company",
+      "tabPortfolio": "Portfolio",
+      "tabEtf": "ETF",
+      "tabAcademy": "Academy",
+      "continueButton": "Continue",
+      "arthurQuestion": "Why did AAPL drop 3% today?",
+      "arthurReply": "Apple fell along with the rest of tech after jobs data came in stronger than expected, which lowered rate-cut expectations. There's no company-specific news — it's a market move, not a business problem.",
+      "xray": {
+        "title": "Portfolio X-Ray · example",
+        "insight": "34% of the portfolio sits in a single position (AAPL) — a high concentration for most risk profiles.",
+        "note": "Example data — not your real portfolio."
+      },
+      "etf": {
+        "fundLabel": "Example ETF",
+        "topHoldings": "Top holdings (look-through)",
+        "insight": "If you already hold AAPL or MSFT on your own, this ETF duplicates that exposure.",
+        "note": "Example data — not a real analyzed ETF."
+      },
+      "academy": {
+        "title": "Academy · example",
+        "lesson1": "What is margin of safety?",
+        "lesson2": "How to read a balance sheet",
+        "lesson3": "Intro to free cash flow",
+        "note": "Example progress — not your real progress."
+      },
+      "fairValue": {
+        "conservative": "Conservative",
+        "base": "Base",
+        "optimistic": "Optimistic",
+        "price": "Price",
+        "fairValue": "Fair value",
+        "vsPrice": "vs. current price",
+        "note": "Illustrative example — not a real analysis."
+      }
+    },
+    "broker": {
+      "title": "Do you have a broker?",
+      "subtitle": "If you already invest, we can bring your real portfolio into Nuvos.",
+      "yes": "Yes, I want to connect it",
+      "yesHint": "Screenshot, email, or direct connection",
+      "no": "I don't have a broker yet",
+      "noHint": "We'll keep it disconnected for now",
+      "later": "I'd rather do it later",
+      "laterHint": "You can do this anytime from Portfolio",
+      "continueButton": "Continue"
+    },
+    "plan": {
+      "title": "Choose your plan",
+      "subtitle": "No card, no automatic charges — you decide when.",
+      "freeTitle": "Free",
+      "freeBullet1": "Arthur with a daily message limit",
+      "freeBullet2": "Basic company analysis",
+      "premiumTitle": "Premium",
+      "premiumBullet1": "Unlimited Arthur",
+      "premiumBullet2": "Radar, Portfolio X-Ray and full alerts",
+      "premiumBullet3": "30 days free when you activate your account — no card required",
+      "trialNote": "When your 30 free days end, your account automatically moves to Free — you're never charged unless you choose to subscribe.",
+      "continueFree": "Continue with 30 days of Premium, free",
+      "viewPlans": "View plans and subscribe now"
+    },
+    "done": {
+      "title": "All set, {{name}}!",
+      "subtitle": "Your account is active. Arthur is already waiting for you.",
+      "cta": "Start exploring Nuvos"
+    },
+    "back": "← Back",
+    "errorGeneric": "Couldn't save. Please try again."
+  },
   "streakMilestoneModal": {
     "daysStreak": "{{days}} day streak",
     "claiming": "Claiming...",

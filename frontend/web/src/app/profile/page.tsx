@@ -562,12 +562,12 @@ export default function ProfilePage() {
         {/* Main */}
         <main className="flex-1 overflow-y-auto scrollbar-thin px-4 py-6">
           <div className="max-w-2xl mx-auto space-y-7 pb-10">
-            {!profile ? (
+            {!profile || !profile.onboarding_completed_at ? (
               <div className="flex flex-col items-center justify-center h-64 gap-4">
                 <User className="w-16 h-16" style={{ color: "var(--dim)" }} />
                 <p style={{ color: "var(--muted)" }}>{t("profile.noProfile")}</p>
                 <button
-                  onClick={() => (isGuestUser() ? forceShowFlashcard() : router.push("/onboarding"))}
+                  onClick={() => (isGuestUser() ? forceShowFlashcard() : router.push("/onboarding/quick"))}
                   className="px-4 py-2 rounded-xl text-sm font-semibold text-white"
                   style={{ background: "var(--accent)" }}>
                   {t("profile.completeOnboarding")}

@@ -130,6 +130,16 @@ function HomeContent() {
       .then((res) => {
         clearTimeout(fallback);
         setAuth("", res.data.user_id);
+        // onboarding_completed_at is the single source of truth for "has
+        // this account actually finished onboarding" (8-step redesign,
+        // 2027-01) — a 200 here no longer means that by itself, since the
+        // profile row is now created at step 02. Without this check, a
+        // returning user who closed the tab mid-onboarding would be sent
+        // straight to /home instead of back to finish it.
+        if (!res.data.onboarding_completed_at) {
+          router.replace("/onboarding/quick");
+          return;
+        }
         setProfile(res.data);
         setExistingUserName(res.data.name || res.data.email || t("landing.yourAccount"));
         router.push(consumeReturnTo() ?? "/home");
@@ -318,6 +328,15 @@ function HomeContent() {
       }
       try {
         const p = await profileApi.get();
+        // onboarding_completed_at is the single source of truth — a 200
+        // here no longer means onboarding is done by itself (8-step
+        // redesign, 2027-01: the profile row is created at step 02, long
+        // before completion). A login for an account still mid-onboarding
+        // must resume there, not land on a half-initialized Home.
+        if (!p.data.onboarding_completed_at) {
+          window.location.href = "/onboarding/quick";
+          return;
+        }
         setProfile(p.data);
         window.location.href = consumeReturnTo() ?? "/home";
       } catch (err: any) {

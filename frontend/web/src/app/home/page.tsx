@@ -271,10 +271,20 @@ export default function HomePage() {
   useEffect(() => {
     if (authRestoring || !isAuthenticated || profile) return;
     profileApi.get()
-      .then((res) => setProfile(res.data))
+      .then((res) => {
+        // onboarding_completed_at is the single source of truth for "has
+        // this account actually finished onboarding" (8-step redesign,
+        // 2027-01) — a 200 here no longer means that by itself, since the
+        // profile row is now created at step 02, long before onboarding
+        // actually finishes. Without this check, a user who closed the
+        // app mid-onboarding and later opened /home directly would render
+        // Home permanently half-initialized instead of resuming.
+        if (!res.data.onboarding_completed_at) { router.replace("/onboarding/quick"); return; }
+        setProfile(res.data);
+      })
       .catch((err: unknown) => {
         const status = (err as { response?: { status?: number } })?.response?.status;
-        if (status === 404) router.replace("/onboarding");
+        if (status === 404) router.replace("/onboarding/quick");
       });
   }, [authRestoring, isAuthenticated, profile]);
 

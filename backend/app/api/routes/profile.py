@@ -168,19 +168,26 @@ async def create_profile(
         db_data["preferred_language"] = data.language
 
     existing = await run_query(
-        db.table("user_profiles").select("id, trial_started_at, subscription_tier").eq("user_id", user_id)
+        db.table("user_profiles").select("id, trial_started_at, subscription_tier, onboarding_completed_at").eq("user_id", user_id)
     )
     now = datetime.now(timezone.utc).isoformat()
     if existing.data:
-        # Guarantee the 30-day trial for every account, even one that reaches
-        # this UPDATE branch (double-submit, retry, a row created by another
-        # path — e.g. the Google OAuth email-migration branch below) without
-        # ever having trial_started_at set. Previously this only happened
-        # lazily on the user's first GET /billing/status call — real, but a
-        # second mechanism instead of a guarantee at the one place every
-        # account passes through (onboarding completion).
+        # Diego, 2027-01 (8-step onboarding redesign): this used to
+        # unconditionally backfill a missing trial_started_at on ANY update
+        # to an existing row. That's no longer safe — the new onboarding
+        # creates the profile row at step 02 and then calls PUT /profile
+        # repeatedly through steps 03-07 while onboarding is still in
+        # progress, and the trial must NOT start until the user explicitly
+        # finishes (step 08 -> POST /profile/complete-onboarding). Only
+        # backfill here for the true legacy-repair case: an account that
+        # has ALREADY finished onboarding (onboarding_completed_at set) but
+        # somehow never got a trial — never for one still mid-onboarding.
         existing_row = existing.data[0]
-        if existing_row.get("subscription_tier") != "premium" and not existing_row.get("trial_started_at"):
+        if (
+            existing_row.get("subscription_tier") != "premium"
+            and not existing_row.get("trial_started_at")
+            and existing_row.get("onboarding_completed_at")
+        ):
             db_data["trial_started_at"] = now
         try:
             result = await run_query(
@@ -243,15 +250,16 @@ async def create_profile(
         # "Inversor")` call sites to happen to agree.
         if not db_data.get("name"):
             db_data["name"] = "Investor" if data.language == "en" else "Inversor"
-        # Start the Premium trial the instant the profile row is created
-        # (onboarding completion) instead of waiting for the client to
-        # happen to call GET /billing/status afterwards. Previously the
-        # trial only ever started lazily on that endpoint — if the app
-        # navigated the user to any screen that doesn't mount AppSidebar
-        # (the only place that called it) before that first call landed,
-        # a brand-new user could see a paywall on their very first screen
-        # after finishing onboarding, having never had their 30 days start.
-        record = {"user_id": user_id, **db_data, "trial_started_at": now, "created_at": now, "updated_at": now}
+        # Diego, 2027-01 (8-step onboarding redesign): this used to start
+        # the Premium trial the instant the profile row was created, back
+        # when profile creation WAS onboarding completion. It no longer is
+        # — the new onboarding creates this row at step 02 (personal info)
+        # and only actually finishes several steps later at step 08. The
+        # trial now starts exactly once, idempotently, from
+        # POST /profile/complete-onboarding — never here. (The old
+        # lazy-start-on-GET-/billing/status fallback this comment used to
+        # reference is superseded by that same endpoint's guarantee.)
+        record = {"user_id": user_id, **db_data, "created_at": now, "updated_at": now}
         # upsert + ignore_duplicates instead of a plain insert: a double-tap
         # on a slow connection (button wasn't debounced client-side either)
         # or run_query's own transient-error retry (see database.py) could
@@ -348,6 +356,62 @@ async def create_profile(
         except Exception:
             pass
     cache_delete(f"profile:{user_id}")
+    return _to_user_profile(result.data[0])
+
+
+@router.post("/complete-onboarding", response_model=UserProfile)
+async def complete_onboarding(user_id: str = Depends(get_current_user_id)):
+    """Diego, 2027-01 (8-step onboarding redesign): the new single place
+    that (a) marks onboarding_completed_at — the one source of truth for
+    "has this account actually finished onboarding," since profile
+    creation now happens at step 02, long before onboarding is done — and
+    (b) starts the 30-day Premium trial, exactly once. Called from the
+    new step 08 "Comenzar a explorar Nuvos" button on web and mobile,
+    never earlier.
+
+    Idempotent by design, same upsert-races-are-normal posture as
+    create_profile above: a double-tap or a client retry after a dropped
+    response must never grant a second trial or stomp an
+    already-completed timestamp. If onboarding_completed_at is already
+    set, this is a pure no-op that just returns the current profile —
+    the trial (if any) keeps whatever start time it already had.
+
+    Respects the manual-comp exemption (subscription_tier == "premium"
+    accounts — e.g. Diego's own — never get an auto trial, same guard
+    create_profile's old trial-start logic always used)."""
+    db = get_supabase()
+    existing = await run_query(
+        db.table("user_profiles").select("*").eq("user_id", user_id)
+    )
+    if not existing.data:
+        raise HTTPException(status_code=404, detail="Profile not found. Complete onboarding first.", headers={"X-User-Id": user_id})
+    row = existing.data[0]
+    if row.get("onboarding_completed_at"):
+        # Already completed — never restart the trial or move the timestamp.
+        return _to_user_profile(row)
+
+    now = datetime.now(timezone.utc).isoformat()
+    update_data = {"onboarding_completed_at": now, "updated_at": now}
+    if row.get("subscription_tier") != "premium" and not row.get("trial_started_at"):
+        update_data["trial_started_at"] = now
+
+    try:
+        result = await run_query(
+            db.table("user_profiles").update(update_data).eq("user_id", user_id)
+        )
+    except Exception as exc:
+        logger.error("complete_onboarding: update failed for user_id=%s: %s", user_id, exc)
+        raise HTTPException(status_code=503, detail="No se pudo activar tu cuenta. Intenta de nuevo en unos segundos.")
+    if not result.data:
+        for _ in range(3):
+            result = await run_query(db.table("user_profiles").select("*").eq("user_id", user_id))
+            if result.data:
+                break
+            await asyncio.sleep(0.3)
+        if not result.data:
+            raise HTTPException(status_code=503, detail="No se pudo activar tu cuenta. Intenta de nuevo en unos segundos.")
+    cache_delete(f"profile:{user_id}")
+    cache_delete(f"sync:all:{user_id}")
     return _to_user_profile(result.data[0])
 
 

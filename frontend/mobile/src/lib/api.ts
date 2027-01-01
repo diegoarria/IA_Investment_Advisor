@@ -134,6 +134,11 @@ export const profileApi = {
   deleteAvatar: () => api.delete("/api/profile/avatar"),
   markWelcomeCardSeen: () => api.post("/api/profile/welcome-card-seen"),
   markPhonePromptSeen: () => api.post("/api/profile/phone-prompt-seen"),
+  // 8-step onboarding redesign (2027-01): the ONLY call that starts the
+  // 30-day Premium trial — see backend/app/api/routes/profile.py's
+  // complete_onboarding. Called once, from step 08's "Comenzar a
+  // explorar Nuvos" — never earlier. Idempotent server-side.
+  completeOnboarding: () => api.post("/api/profile/complete-onboarding"),
 };
 
 // Diego, 2026-09-29: "Arthur SIEMPRE tiene que contestar". A dropped

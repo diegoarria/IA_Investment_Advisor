@@ -1,4 +1,4 @@
-import React, { useState, useRef, useCallback } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   View, Text, TextInput, TouchableOpacity, ScrollView,
   StyleSheet, KeyboardAvoidingView, Platform, Linking, ActivityIndicator,
@@ -10,37 +10,37 @@ import * as ImagePicker from "expo-image-picker";
 import { profileApi, marketApi } from "../../src/lib/api";
 import { useTranslation } from "react-i18next";
 import { useLanguage } from "../../src/lib/LanguageContext";
-import { useAppStore } from "../../src/lib/profileStore";
+import { useAppStore, type UserProfile } from "../../src/lib/profileStore";
 import { useSubscriptionStore } from "../../src/lib/subscriptionStore";
 import { useChatStore } from "../../src/lib/chatStore";
 import { usePortfolioStore } from "../../src/lib/portfolioStore";
 import EmailImportCard from "../../src/components/EmailImportCard";
 import MobileBrokerConnectModal from "../../src/components/MobileBrokerConnectModal";
+import PricingModal from "../../src/components/PricingModal";
+import {
+  ArthurDemoRN, FairValueDemoRN, PortfolioXRayDemoRN, EtfLookThroughDemoRN, AcademyDemoRN,
+} from "../../src/components/OnboardingDemos";
 import {
   readOnboardingGoal, clearOnboardingGoal, checkOnboardingActivation,
 } from "../../src/lib/onboardingAnalytics";
+import {
+  type OnboardingStepKey, type OnboardingObjective,
+  resumeStep, withStepMarked, withOnboardingObjective,
+} from "../../src/lib/onboardingProgress";
+import { demoTabForGoal, destinationForGoal, type DemoTab } from "../../src/lib/onboardingGoalRouting";
 
-// Stage E (mobile parity, 2026-11): the one mandatory screen between
-// "account created" and the product — same scope cut Web's Stage C shipped:
-// name, phone, investment goal and market perception all become optional
-// personalization collected later, never part of the required path. Only
-// birth date (18+ gate) and the legal consent checkboxes stay mandatory.
-//
-// 2026-11-15 (Diego): added the same 3 sub-steps Web just shipped —
-// ¿tienes portafolio?, conectarlo (si aplica, reusing the exact real
-// mechanisms Portfolio already has: MobileBrokerConnectModal,
-// EmailImportCard, marketApi.analyzeScreenshot), horizonte de inversión.
-//
-// Backend caveat (documented, not fixed here): none of this is enforced
-// server-side. POST /profile accepts birth_date and
-// terms_accepted_at/terms_version as plain optional fields with no
-// validation at all. This screen is the only real gate today.
+// 8-step onboarding redesign (2027-01) — mobile mirror of
+// frontend/web/src/app/onboarding/quick/page.tsx. Same route every signup
+// path already lands a profile-less user on; same persistence layer
+// (onboardingProgress.ts) and backend contract (POST /profile,
+// PUT /profile, POST /profile/complete-onboarding — the ONLY call that
+// starts the 30-day trial). See that file's header comment for the full
+// design rationale; kept in lockstep here rather than re-derived.
 
-const TERMS_VERSION = "2026-11-quick-mobile";
+const TERMS_VERSION = "2027-01-onboarding8-mobile";
 const PORTFOLIO_TUTORIAL_VIDEO_URL = "https://youtu.be/IMVv5gdsdh4";
 
-type QuickSub = "basics" | "portfolioQ" | "brokerConnect" | "horizonQ" | "legal";
-const SUB_ORDER: QuickSub[] = ["basics", "portfolioQ", "brokerConnect", "horizonQ", "legal"];
+const DOT_STEPS: OnboardingStepKey[] = ["welcome", "personal", "goals", "tools", "demo", "broker", "plan"];
 
 type ExtractedPos = { ticker: string; name: string; shares: number | null; avg_price: number };
 
@@ -50,24 +50,67 @@ export default function OnboardingQuickScreen() {
   const setProfile = useAppStore((s) => s.setProfile);
   const addPosition = usePortfolioStore((s) => s.addPosition);
 
-  const [sub, setSub] = useState<QuickSub>("basics");
-  const [name, setName] = useState("");
-  const [day, setDay] = useState("");
-  const [month, setMonth] = useState("");
-  const [year, setYear] = useState("");
-  const [hasPortfolio, setHasPortfolio] = useState<boolean | null>(null);
-  const [horizon, setHorizon] = useState<string | null>(null);
-  const [acceptedTerms, setAcceptedTerms] = useState(false);
-  const [acceptedDisclaimer, setAcceptedDisclaimer] = useState(false);
+  const COUNTRIES = t("onboarding.countries", { returnObjects: true }) as Record<string, string>;
+
+  const [profile, setLocalProfile] = useState<UserProfile | null>(null);
+  const [step, setStep] = useState<OnboardingStepKey | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const submittingRef = useRef(false);
 
+  // step: personal
+  const [name, setName] = useState("");
+  const [day, setDay] = useState("");
+  const [month, setMonth] = useState("");
+  const [year, setYear] = useState("");
+  const [country, setCountry] = useState("");
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
+  const [acceptedDisclaimer, setAcceptedDisclaimer] = useState(false);
+
+  // step: demo
+  const [demoTab, setDemoTab] = useState<DemoTab | null>(null);
+
+  // step: broker
+  const [brokerChoice, setBrokerChoice] = useState<"yes" | "no" | "later" | null>(null);
   const [brokerModalOpen, setBrokerModalOpen] = useState(false);
   const [screenshotAnalyzing, setScreenshotAnalyzing] = useState(false);
   const [screenshotPreview, setScreenshotPreview] = useState<ExtractedPos[] | null>(null);
   const [screenshotMsg, setScreenshotMsg] = useState("");
   const [connectedCount, setConnectedCount] = useState(0);
+
+  // step: plan
+  const [pricingOpen, setPricingOpen] = useState(false);
+
+  useEffect(() => {
+    profileApi.get()
+      .then((res) => {
+        const p = res.data as UserProfile;
+        if (p.onboarding_completed_at) {
+          const destination = destinationForGoal(readOnboardingGoal());
+          clearOnboardingGoal();
+          router.replace(destination as any);
+          return;
+        }
+        setLocalProfile(p);
+        setName(p.name && p.name !== "Inversor" && p.name !== "Investor" ? p.name : "");
+        if (p.birth_date) {
+          const [y, m, d] = p.birth_date.split("-");
+          setYear(y); setMonth(String(parseInt(m, 10))); setDay(String(parseInt(d, 10)));
+        }
+        if (p.country) setCountry(p.country);
+        setStep(resumeStep(p));
+      })
+      .catch(() => setStep("welcome"));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  if (step === null) {
+    return (
+      <View style={[S.screen, { alignItems: "center", justifyContent: "center" }]}>
+        <ActivityIndicator color="#00d47e" />
+      </View>
+    );
+  }
 
   const birthDateValid = (() => {
     const d = parseInt(day), m = parseInt(month), y = parseInt(year);
@@ -77,24 +120,101 @@ export default function OnboardingQuickScreen() {
     return Date.now() - dt.getTime() >= 18 * 365.25 * 86_400_000;
   })();
   const birthDateStr = birthDateValid ? `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}` : "";
-  const canSubmit = birthDateValid && acceptedTerms && acceptedDisclaimer && !loading;
+  const canSubmitPersonal = birthDateValid && !!country && acceptedTerms && acceptedDisclaimer && !loading;
 
-  const destinationForGoal = (goal: ReturnType<typeof readOnboardingGoal>): string => {
-    if (goal === "company") return "/(tabs)/oportunidades";
-    if (goal === "etf") return "/etf";
-    if (goal === "portfolio") return "/(tabs)/patrimonio";
-    return "/(tabs)/home";
-  };
+  const preRegIntent = readOnboardingGoal();
+  const defaultDemoTab = demoTabForGoal(preRegIntent);
+  const activeDemoTab = demoTab ?? defaultDemoTab;
+
+  async function savePatch(patch: Record<string, unknown>): Promise<UserProfile | null> {
+    try {
+      const res = await profileApi.update(patch);
+      const merged = res.data as UserProfile;
+      setLocalProfile(merged);
+      return merged;
+    } catch {
+      return null;
+    }
+  }
+
+  function goTo(next: OnboardingStepKey) {
+    setError("");
+    setStep(next);
+  }
+
+  function handleWelcomeContinue() {
+    goTo("personal");
+  }
+
+  async function handlePersonalSubmit() {
+    if (!canSubmitPersonal || submittingRef.current) return;
+    submittingRef.current = true;
+    setLoading(true); setError("");
+    const payload: Record<string, unknown> = {
+      ...(name.trim() ? { name: name.trim() } : {}),
+      birth_date: birthDateStr,
+      country,
+      mentor: null,
+      language,
+      terms_accepted_at: new Date().toISOString(),
+      terms_version: TERMS_VERSION,
+    };
+    const attempt = async (n: number): Promise<any> => {
+      try {
+        return await profileApi.create(payload);
+      } catch (err: unknown) {
+        const status = (err as { response?: { status?: number } })?.response?.status;
+        const isDefinitive = status !== undefined && status !== 503 && status !== 429;
+        if (!isDefinitive && n < 2) {
+          await new Promise((r) => setTimeout(r, 800 * (n + 1)));
+          return attempt(n + 1);
+        }
+        throw err;
+      }
+    };
+    try {
+      const res = await attempt(0);
+      const merged = res.data as UserProfile;
+      setLocalProfile(merged);
+      setProfile(merged);
+      goTo("goals");
+    } catch (err: unknown) {
+      const detail = (err as { response?: { data?: { detail?: unknown } } })?.response?.data?.detail;
+      const msg = Array.isArray(detail)
+        ? detail.map((d: { msg?: string }) => d?.msg ?? String(d)).join(", ")
+        : typeof detail === "string" ? detail : null;
+      setError(msg || t("onboarding8.errorGeneric"));
+    } finally {
+      setLoading(false);
+      submittingRef.current = false;
+    }
+  }
+
+  async function handleGoalsSelect(objective: OnboardingObjective) {
+    setLoading(true);
+    const patched = await savePatch(withOnboardingObjective(profile, objective));
+    setLoading(false);
+    if (patched) setProfile(patched);
+    goTo("tools");
+  }
+
+  function handleToolsContinue() {
+    savePatch(withStepMarked(profile, "tools"));
+    goTo("demo");
+  }
+
+  function handleDemoContinue() {
+    savePatch(withStepMarked(profile, "demo"));
+    goTo("broker");
+  }
 
   const handlePickScreenshot = useCallback(async () => {
     const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (status !== "granted") return;
-
     const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ["images"], base64: true, quality: 0.6 });
     if (result.canceled || !result.assets?.length) return;
     const asset = result.assets[0];
     if (!asset.base64) return;
-
     setScreenshotAnalyzing(true);
     setScreenshotPreview(null);
     setScreenshotMsg("");
@@ -113,7 +233,7 @@ export default function OnboardingQuickScreen() {
     }
   }, [t]);
 
-  const confirmImportedPositions = () => {
+  function confirmImportedPositions() {
     if (!screenshotPreview) return;
     screenshotPreview.forEach((p) => {
       if (p.shares && p.shares > 0) {
@@ -122,76 +242,79 @@ export default function OnboardingQuickScreen() {
     });
     setConnectedCount((c) => c + screenshotPreview.length);
     setScreenshotPreview(null);
-    setHasPortfolio(true);
-  };
+    finishBrokerStep(true);
+  }
 
-  const handleSubmit = async () => {
-    if (!canSubmit || submittingRef.current) return;
+  async function finishBrokerStep(connected: boolean) {
+    const patch = withStepMarked(profile, "broker");
+    const extra = connected ? { has_broker: true, has_investments: true } : {};
+    const patched = await savePatch({ ...patch, ...extra });
+    if (patched) setProfile(patched);
+    goTo("plan");
+  }
+
+  function handleBrokerChoice(choice: "yes" | "no" | "later") {
+    setBrokerChoice(choice);
+    if (choice === "yes") return;
+    if (choice === "no") {
+      savePatch({ ...withStepMarked(profile, "broker"), has_broker: false, has_investments: false }).then((p) => { if (p) setProfile(p); });
+    } else {
+      savePatch(withStepMarked(profile, "broker")).then((p) => { if (p) setProfile(p); });
+    }
+    goTo("plan");
+  }
+
+  function handlePlanContinue() {
+    savePatch(withStepMarked(profile, "plan"));
+    goTo("done");
+  }
+
+  async function handleFinish() {
+    if (submittingRef.current) return;
     submittingRef.current = true;
     setLoading(true); setError("");
-
-    const payload: Record<string, unknown> = {
-      ...(name.trim() ? { name: name.trim() } : {}),
-      birth_date: birthDateStr,
-      mentor: null,
-      language,
-      terms_accepted_at: new Date().toISOString(),
-      terms_version: TERMS_VERSION,
-    };
-    if (horizon) payload.investment_horizon = horizon;
-    if (hasPortfolio) { payload.has_broker = true; payload.has_investments = true; }
-
-    const attempt = async (n: number): Promise<void> => {
-      try {
-        await profileApi.create(payload);
-      } catch (err: unknown) {
-        const status = (err as { response?: { status?: number } })?.response?.status;
-        const isDefinitive = status !== undefined && status !== 503 && status !== 429;
-        if (!isDefinitive && n < 2) {
-          await new Promise((r) => setTimeout(r, 800 * (n + 1)));
-          return attempt(n + 1);
-        }
-        throw err;
-      }
-    };
-
     try {
-      await attempt(0);
-      setProfile(payload as unknown as import("../../src/lib/profileStore").UserProfile);
+      const res = await profileApi.completeOnboarding();
+      const merged = res.data as UserProfile;
+      setLocalProfile(merged);
+      setProfile(merged);
       useSubscriptionStore.getState().fetchStatus().catch(() => {});
 
       const genericName = language === "en" ? "Investor" : "Inversor";
-      const welcomeMsg = t("onboarding.welcome.messageNoGoal", { name: name.trim() || genericName });
+      const welcomeMsg = t("onboarding.welcome.messageNoGoal", { name: (profile?.name && profile.name !== genericName ? profile.name : "") || genericName });
       const chat = useChatStore.getState();
       chat.createSession();
       chat.setMessages([{ role: "assistant", content: welcomeMsg, timestamp: Date.now() }]);
 
       checkOnboardingActivation();
-
       const goal = readOnboardingGoal();
       const destination = connectedCount > 0 ? "/(tabs)/patrimonio" : destinationForGoal(goal);
       clearOnboardingGoal();
       router.replace(destination as any);
-    } catch (err: unknown) {
-      const detail = (err as { response?: { data?: { detail?: unknown } } })?.response?.data?.detail;
-      const msg = Array.isArray(detail)
-        ? detail.map((d: { msg?: string }) => d?.msg ?? String(d)).join(", ")
-        : typeof detail === "string" ? detail : null;
-      setError(msg || t("onboarding.saveProfileError"));
+    } catch {
+      setError(t("onboarding8.errorGeneric"));
     } finally {
       setLoading(false);
       submittingRef.current = false;
     }
-  };
+  }
 
-  const subDots = (
+  const dotIdx = DOT_STEPS.indexOf(step);
+  const dots = dotIdx >= 0 && (
     <View style={{ flexDirection: "row", gap: 6, marginBottom: 20 }}>
-      {SUB_ORDER.map((s, i) => {
-        const curIdx = SUB_ORDER.indexOf(sub);
-        return <View key={s} style={{ height: 3, flex: 1, borderRadius: 2, backgroundColor: i === curIdx ? "#00d47e" : i < curIdx ? "rgba(0,212,126,0.35)" : "#1a1d27" }} />;
-      })}
+      {DOT_STEPS.map((s, i) => (
+        <View key={s} style={{ height: 3, flex: 1, borderRadius: 2, backgroundColor: i === dotIdx ? "#00d47e" : i < dotIdx ? "rgba(0,212,126,0.35)" : "#1a1d27" }} />
+      ))}
     </View>
   );
+
+  const DEMO_TABS: { key: DemoTab; labelKey: string; icon: keyof typeof Ionicons.glyphMap }[] = [
+    { key: "arthur", labelKey: "tabArthur", icon: "sparkles" },
+    { key: "company", labelKey: "tabCompany", icon: "trending-up" },
+    { key: "portfolio", labelKey: "tabPortfolio", icon: "pie-chart-outline" },
+    { key: "etf", labelKey: "tabEtf", icon: "bar-chart-outline" },
+    { key: "academy", labelKey: "tabAcademy", icon: "school-outline" },
+  ];
 
   return (
     <View style={S.screen}>
@@ -203,190 +326,72 @@ export default function OnboardingQuickScreen() {
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
           >
-            {subDots}
+            {dots}
 
-            {sub === "basics" && (
+            {step === "welcome" && (
+              <View style={{ alignItems: "center" }}>
+                <View style={S.heroIcon}><Ionicons name="sparkles" size={28} color="#03130b" /></View>
+                <Text style={[S.title, { textAlign: "center" }]}>{t("onboarding8.welcome.title")}</Text>
+                <Text style={[S.subtitle, { textAlign: "center" }]}>{t("onboarding8.welcome.subtitle")}</Text>
+                <View style={{ alignSelf: "stretch", marginTop: 18, marginBottom: 26, gap: 10 }}>
+                  {["bullet1", "bullet2", "bullet3"].map((k) => (
+                    <View key={k} style={{ flexDirection: "row", alignItems: "flex-start", gap: 9 }}>
+                      <View style={{ width: 5, height: 5, borderRadius: 3, backgroundColor: "#00d47e", marginTop: 7 }} />
+                      <Text style={{ flex: 1, fontSize: 13, color: "#9ca3af", lineHeight: 19 }}>{t(`onboarding8.welcome.${k}`)}</Text>
+                    </View>
+                  ))}
+                </View>
+                <TouchableOpacity style={[S.submitBtn, { alignSelf: "stretch" }]} onPress={handleWelcomeContinue} activeOpacity={0.85}>
+                  <Text style={S.submitText}>{t("onboarding8.welcome.cta")}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={{ paddingVertical: 12 }} onPress={handleWelcomeContinue}>
+                  <Text style={{ color: "#4b5563", fontSize: 12, fontFamily: "DMSans_600SemiBold" }}>{t("onboarding8.welcome.skip")}</Text>
+                </TouchableOpacity>
+              </View>
+            )}
+
+            {step === "personal" && (
               <>
-                <Text style={S.title}>{t("onboardingQuick.title")}</Text>
-                <Text style={S.subtitle}>{t("onboardingQuick.subtitle")}</Text>
+                <Text style={S.title}>{t("onboarding8.personal.title")}</Text>
+                <Text style={S.subtitle}>{t("onboarding8.personal.subtitle")}</Text>
 
                 <View style={{ marginTop: 24 }}>
-                  <Text style={S.label}>{t("onboardingQuick.nameLabel")}</Text>
+                  <Text style={S.label}>{t("onboarding8.personal.nameLabel")}</Text>
                   <TextInput
-                    style={S.input}
-                    value={name}
-                    onChangeText={setName}
-                    placeholder={t("onboardingQuick.namePlaceholder")}
-                    placeholderTextColor="#374151"
-                    autoCapitalize="words"
+                    style={S.input} value={name} onChangeText={setName}
+                    placeholder={t("onboarding8.personal.namePlaceholder")} placeholderTextColor="#374151" autoCapitalize="words"
                   />
                 </View>
 
                 <View style={{ marginTop: 20 }}>
-                  <Text style={S.label}>{t("onboarding.step0.birthDate")}</Text>
+                  <Text style={S.label}>{t("onboarding8.personal.birthDateLabel")}</Text>
                   <View style={{ flexDirection: "row", gap: 10 }}>
-                    <TextInput
-                      style={[S.input, { flex: 1, textAlign: "center" }]}
-                      value={day} onChangeText={(v) => setDay(v.replace(/[^0-9]/g, "").slice(0, 2))}
-                      placeholder="DD" placeholderTextColor="#374151" keyboardType="numeric" maxLength={2} autoFocus
-                    />
-                    <TextInput
-                      style={[S.input, { flex: 1, textAlign: "center" }]}
-                      value={month} onChangeText={(v) => setMonth(v.replace(/[^0-9]/g, "").slice(0, 2))}
-                      placeholder="MM" placeholderTextColor="#374151" keyboardType="numeric" maxLength={2}
-                    />
-                    <TextInput
-                      style={[S.input, { flex: 1.3, textAlign: "center" }]}
-                      value={year} onChangeText={(v) => setYear(v.replace(/[^0-9]/g, "").slice(0, 4))}
-                      placeholder="AAAA" placeholderTextColor="#374151" keyboardType="numeric" maxLength={4}
-                    />
+                    <TextInput style={[S.input, { flex: 1, textAlign: "center" }]} value={day}
+                               onChangeText={(v) => setDay(v.replace(/[^0-9]/g, "").slice(0, 2))}
+                               placeholder="DD" placeholderTextColor="#374151" keyboardType="numeric" maxLength={2} />
+                    <TextInput style={[S.input, { flex: 1, textAlign: "center" }]} value={month}
+                               onChangeText={(v) => setMonth(v.replace(/[^0-9]/g, "").slice(0, 2))}
+                               placeholder="MM" placeholderTextColor="#374151" keyboardType="numeric" maxLength={2} />
+                    <TextInput style={[S.input, { flex: 1.3, textAlign: "center" }]} value={year}
+                               onChangeText={(v) => setYear(v.replace(/[^0-9]/g, "").slice(0, 4))}
+                               placeholder="AAAA" placeholderTextColor="#374151" keyboardType="numeric" maxLength={4} />
                   </View>
-                  <Text style={S.hint}>{t("onboarding.step0.ageHint")}</Text>
+                  <Text style={S.hint}>{t("onboarding8.personal.birthDateHint")}</Text>
                 </View>
 
-                <TouchableOpacity
-                  style={[S.submitBtn, !birthDateValid && S.submitBtnDisabled]}
-                  onPress={() => setSub("portfolioQ")}
-                  disabled={!birthDateValid}
-                  activeOpacity={0.85}
-                >
-                  <Text style={S.submitText}>{t("onboardingQuick.continueButton")}</Text>
-                </TouchableOpacity>
-              </>
-            )}
-
-            {sub === "portfolioQ" && (
-              <>
-                <Text style={S.title}>{t("onboardingQuick.portfolioQTitle")}</Text>
-                <Text style={S.subtitle}>{t("onboardingQuick.portfolioQSubtitle")}</Text>
-                <View style={{ marginTop: 20, gap: 10 }}>
-                  <TouchableOpacity style={S.choiceCard} activeOpacity={0.8} onPress={() => { setHasPortfolio(true); setSub("brokerConnect"); }}>
-                    <Text style={S.choiceTitle}>{t("onboardingQuick.portfolioYes")}</Text>
-                    <Text style={S.choiceHint}>{t("onboardingQuick.portfolioYesHint")}</Text>
-                  </TouchableOpacity>
-                  <TouchableOpacity style={S.choiceCard} activeOpacity={0.8} onPress={() => { setHasPortfolio(false); setSub("horizonQ"); }}>
-                    <Text style={S.choiceTitle}>{t("onboardingQuick.portfolioNo")}</Text>
-                    <Text style={S.choiceHint}>{t("onboardingQuick.portfolioNoHint")}</Text>
-                  </TouchableOpacity>
-                </View>
-              </>
-            )}
-
-            {sub === "brokerConnect" && (
-              <>
-                <TouchableOpacity onPress={() => setSub("portfolioQ")}>
-                  <Text style={S.backLink}>{t("onboardingQuick.back")}</Text>
-                </TouchableOpacity>
-                <Text style={S.title}>{t("onboardingQuick.brokerConnectTitle")}</Text>
-                <Text style={S.subtitle}>{t("onboardingQuick.brokerConnectSubtitle")}</Text>
-
-                {connectedCount > 0 && (
-                  <View style={S.importedBox}>
-                    <Text style={{ color: "#00d47e", fontSize: 13, fontFamily: "DMSans_700Bold" }}>
-                      ✓ {t("onboardingQuick.importedCount", { count: connectedCount })}
-                    </Text>
-                  </View>
-                )}
-
-                {screenshotPreview ? (
-                  <View style={[S.legalBox, { marginTop: 18, borderColor: "#1a1d27", backgroundColor: "#111318" }]}>
-                    <Text style={{ color: "#fff", fontFamily: "DMSans_700Bold", fontSize: 13, marginBottom: 10 }}>
-                      {t("onboardingQuick.importFoundCount", { count: screenshotPreview.length })}
-                    </Text>
-                    {screenshotPreview.map((p, i) => (
-                      <View key={`${p.ticker}-${i}`} style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 6 }}>
-                        <Text style={{ color: "#fff", fontSize: 13 }}>{p.ticker} · {p.shares ?? "?"} acc.</Text>
-                        <Text style={{ color: "#9ca3af", fontSize: 13 }}>${(p.avg_price || 0).toFixed(2)}</Text>
-                      </View>
+                <View style={{ marginTop: 20 }}>
+                  <Text style={S.label}>{t("onboarding8.personal.countryLabel")}</Text>
+                  <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+                    {Object.entries(COUNTRIES).map(([code, label]) => (
+                      <TouchableOpacity key={code} onPress={() => setCountry(code)}
+                                         style={[S.countryPill, country === code && S.countryPillActive]}>
+                        <Text style={[S.countryPillText, country === code && { color: "#03130b" }]}>{label}</Text>
+                      </TouchableOpacity>
                     ))}
-                    <TouchableOpacity style={[S.submitBtn, { marginTop: 10 }]} onPress={confirmImportedPositions} activeOpacity={0.85}>
-                      <Text style={S.submitText}>{t("onboardingQuick.confirmImport", { count: screenshotPreview.length })}</Text>
-                    </TouchableOpacity>
                   </View>
-                ) : (
-                  <>
-                    <TouchableOpacity
-                      style={[S.submitBtn, { marginTop: 18, flexDirection: "row", justifyContent: "center", gap: 8 }]}
-                      onPress={handlePickScreenshot}
-                      disabled={screenshotAnalyzing}
-                      activeOpacity={0.85}
-                    >
-                      {screenshotAnalyzing ? <ActivityIndicator color="#000" /> : (
-                        <>
-                          <Ionicons name="cloud-upload-outline" size={18} color="#000" />
-                          <Text style={S.submitText}>{t("portfolio.buttons.importScreenshot")}</Text>
-                        </>
-                      )}
-                    </TouchableOpacity>
-                    {screenshotMsg && <Text style={{ color: "#f87171", fontSize: 12, marginTop: 8 }}>{screenshotMsg}</Text>}
-
-                    <TouchableOpacity
-                      style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, marginTop: 14, marginBottom: 18 }}
-                      onPress={() => Linking.openURL(PORTFOLIO_TUTORIAL_VIDEO_URL)}
-                      activeOpacity={0.7}
-                    >
-                      <Ionicons name="play-circle-outline" size={16} color="#00d47e" />
-                      <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: "#00d47e" }}>{t("portfolio.buttons.watchTutorial")}</Text>
-                    </TouchableOpacity>
-
-                    <EmailImportCard />
-
-                    <Text style={S.orLabel}>{t("onboardingQuick.orConnectDirect")}</Text>
-                    <TouchableOpacity
-                      style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, paddingVertical: 13, borderRadius: 16, backgroundColor: "#111318", borderWidth: 1, borderColor: "#1a1d27" }}
-                      onPress={() => setBrokerModalOpen(true)}
-                      activeOpacity={0.8}
-                    >
-                      <Text style={{ fontSize: 16 }}>🔗</Text>
-                      <Text style={{ fontSize: 13, fontFamily: "DMSans_700Bold", color: "#fff" }}>{t("portfolio.buttons.connectBroker")}</Text>
-                    </TouchableOpacity>
-                  </>
-                )}
-
-                <TouchableOpacity style={{ paddingVertical: 14, alignItems: "center" }} onPress={() => setSub("horizonQ")}>
-                  <Text style={{ color: "#4b5563", fontSize: 12, fontFamily: "DMSans_600SemiBold" }}>{t("onboardingQuick.skipForNow")}</Text>
-                </TouchableOpacity>
-              </>
-            )}
-
-            {sub === "horizonQ" && (
-              <>
-                <Text style={S.title}>{t("onboardingQuick.horizonTitle")}</Text>
-                <Text style={S.subtitle}>{t("onboardingQuick.horizonSubtitle")}</Text>
-                <View style={{ marginTop: 20, gap: 10 }}>
-                  {[
-                    { v: "0.5", label: t("onboardingQuick.horizonShort") },
-                    { v: "3", label: t("onboardingQuick.horizonMedium") },
-                    { v: "10", label: t("onboardingQuick.horizonLong") },
-                  ].map((o) => (
-                    <TouchableOpacity key={o.v} style={S.choiceCard} activeOpacity={0.8} onPress={() => { setHorizon(o.v); setSub("legal"); }}>
-                      <Text style={S.choiceTitle}>{o.label}</Text>
-                    </TouchableOpacity>
-                  ))}
-                </View>
-              </>
-            )}
-
-            {sub === "legal" && (
-              <>
-                <Text style={S.title}>{t("onboardingQuick.title")}</Text>
-
-                <View style={[S.legalBox, { marginTop: 20 }]}>
-                  <Text style={S.legalBadge}>{t("onboarding.step9.legalBadge")}</Text>
-                  <Text style={S.legalBody}>
-                    {t("onboarding.step9.legalBodyPart1")}{" "}
-                    <Text style={{ color: "#fff", fontFamily: "DMSans_700Bold" }}>{t("onboarding.step9.legalBodyBold1")}</Text>.
-                    {" "}{t("onboarding.step9.legalBodyPart2")}{" "}
-                    <Text style={{ color: "#fff", fontFamily: "DMSans_700Bold" }}>{t("onboarding.step9.legalBodyBold2")}</Text>{" "}
-                    {t("onboarding.step9.legalBodyPart3")}
-                  </Text>
-                  <Text style={[S.legalBody, { marginTop: 8 }]}>
-                    {t("onboarding.step9.legalBodyPart4")}{" "}
-                    <Text style={{ color: "#fff", fontFamily: "DMSans_700Bold" }}>{t("onboarding.step9.legalBodyBold3")}</Text>
-                  </Text>
                 </View>
 
-                <TouchableOpacity style={[S.checkRow, { marginTop: 16 }]} onPress={() => setAcceptedTerms((v) => !v)} activeOpacity={0.7}>
+                <TouchableOpacity style={[S.checkRow, { marginTop: 22 }]} onPress={() => setAcceptedTerms((v) => !v)} activeOpacity={0.7}>
                   <View style={[S.checkbox, acceptedTerms && { borderColor: "#00d47e", backgroundColor: "#00d47e" }]}>
                     {acceptedTerms && <Ionicons name="checkmark" size={12} color="white" />}
                   </View>
@@ -415,23 +420,209 @@ export default function OnboardingQuickScreen() {
                   </Text>
                 </TouchableOpacity>
 
-                {error && (
-                  <View style={S.errorBox}>
-                    <Text style={{ color: "#f87171", fontSize: 13 }}>{error}</Text>
+                {error && <View style={S.errorBox}><Text style={{ color: "#f87171", fontSize: 13 }}>{error}</Text></View>}
+
+                <TouchableOpacity style={[S.submitBtn, !canSubmitPersonal && S.submitBtnDisabled]}
+                                   onPress={handlePersonalSubmit} disabled={!canSubmitPersonal} activeOpacity={0.85}>
+                  {loading ? <ActivityIndicator color="#000" /> : <Text style={S.submitText}>{t("onboarding8.personal.continueButton")}</Text>}
+                </TouchableOpacity>
+              </>
+            )}
+
+            {step === "goals" && (
+              <>
+                <Text style={S.title}>{t("onboarding8.goals.title")}</Text>
+                <Text style={S.subtitle}>{t("onboarding8.goals.subtitle")}</Text>
+                <View style={{ marginTop: 20, gap: 10 }}>
+                  {([
+                    ["learn_analyze", "learnAnalyze", "learnAnalyzeHint"],
+                    ["improve_decisions", "improveDecisions", "improveDecisionsHint"],
+                    ["deepen_knowledge", "deepenKnowledge", "deepenKnowledgeHint"],
+                  ] as const).map(([key, labelKey, hintKey]) => (
+                    <TouchableOpacity key={key} style={S.choiceCard} activeOpacity={0.8} disabled={loading}
+                                       onPress={() => handleGoalsSelect(key)}>
+                      <Text style={S.choiceTitle}>{t(`onboarding8.goals.${labelKey}`)}</Text>
+                      <Text style={S.choiceHint}>{t(`onboarding8.goals.${hintKey}`)}</Text>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              </>
+            )}
+
+            {step === "tools" && (
+              <>
+                <Text style={S.title}>{t("onboarding8.tools.title")}</Text>
+                <Text style={S.subtitle}>{t("onboarding8.tools.subtitle")}</Text>
+                <View style={{ marginTop: 20, flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
+                  {([
+                    ["sparkles", "arthur", "arthurHint", "#a78bfa"],
+                    ["radio-outline", "radar", "radarHint", "#60a5fa"],
+                    ["school-outline", "academy", "academyHint", "#f59e0b"],
+                    ["list-outline", "lists", "listsHint", "#00d47e"],
+                  ] as const).map(([icon, labelKey, hintKey, color]) => (
+                    <View key={labelKey} style={[S.choiceCard, { width: "47%" }]}>
+                      <Ionicons name={icon} size={20} color={color} style={{ marginBottom: 8 }} />
+                      <Text style={S.choiceTitle}>{t(`onboarding8.tools.${labelKey}`)}</Text>
+                      <Text style={[S.choiceHint, { lineHeight: 16 }]}>{t(`onboarding8.tools.${hintKey}`)}</Text>
+                    </View>
+                  ))}
+                </View>
+                <TouchableOpacity style={S.submitBtn} onPress={handleToolsContinue} activeOpacity={0.85}>
+                  <Text style={S.submitText}>{t("onboarding8.tools.continueButton")}</Text>
+                </TouchableOpacity>
+              </>
+            )}
+
+            {step === "demo" && (
+              <>
+                <Text style={S.title}>{t("onboarding8.demo.title")}</Text>
+                <Text style={S.subtitle}>{t("onboarding8.demo.subtitle")}</Text>
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: 18, marginBottom: 16 }} contentContainerStyle={{ gap: 8 }}>
+                  {DEMO_TABS.map(({ key, labelKey, icon }) => (
+                    <TouchableOpacity key={key} onPress={() => setDemoTab(key)}
+                                       style={[S.demoTab, activeDemoTab === key && S.demoTabActive]}>
+                      <Ionicons name={icon} size={14} color={activeDemoTab === key ? "#00d47e" : "#9ca3af"} />
+                      <Text style={[S.demoTabText, activeDemoTab === key && { color: "#00d47e" }]}>{t(`onboarding8.demo.${labelKey}`)}</Text>
+                    </TouchableOpacity>
+                  ))}
+                </ScrollView>
+                <View style={S.demoCard}>
+                  {activeDemoTab === "arthur" && <ArthurDemoRN t={t} />}
+                  {activeDemoTab === "company" && <FairValueDemoRN t={t} />}
+                  {activeDemoTab === "portfolio" && <PortfolioXRayDemoRN t={t} />}
+                  {activeDemoTab === "etf" && <EtfLookThroughDemoRN t={t} />}
+                  {activeDemoTab === "academy" && <AcademyDemoRN t={t} />}
+                </View>
+                <TouchableOpacity style={S.submitBtn} onPress={handleDemoContinue} activeOpacity={0.85}>
+                  <Text style={S.submitText}>{t("onboarding8.demo.continueButton")}</Text>
+                </TouchableOpacity>
+              </>
+            )}
+
+            {step === "broker" && (
+              <>
+                {brokerChoice === "yes" && (
+                  <TouchableOpacity onPress={() => setBrokerChoice(null)}>
+                    <Text style={S.backLink}>{t("onboarding8.back")}</Text>
+                  </TouchableOpacity>
+                )}
+                <Text style={S.title}>{t("onboarding8.broker.title")}</Text>
+                <Text style={S.subtitle}>{t("onboarding8.broker.subtitle")}</Text>
+
+                {brokerChoice !== "yes" && (
+                  <View style={{ marginTop: 20, gap: 10 }}>
+                    <TouchableOpacity style={S.choiceCard} activeOpacity={0.8} onPress={() => handleBrokerChoice("yes")}>
+                      <Text style={S.choiceTitle}>{t("onboarding8.broker.yes")}</Text>
+                      <Text style={S.choiceHint}>{t("onboarding8.broker.yesHint")}</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity style={S.choiceCard} activeOpacity={0.8} onPress={() => handleBrokerChoice("no")}>
+                      <Text style={S.choiceTitle}>{t("onboarding8.broker.no")}</Text>
+                      <Text style={S.choiceHint}>{t("onboarding8.broker.noHint")}</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity style={S.choiceCard} activeOpacity={0.8} onPress={() => handleBrokerChoice("later")}>
+                      <Text style={S.choiceTitle}>{t("onboarding8.broker.later")}</Text>
+                      <Text style={S.choiceHint}>{t("onboarding8.broker.laterHint")}</Text>
+                    </TouchableOpacity>
                   </View>
                 )}
 
-                <TouchableOpacity
-                  style={[S.submitBtn, !canSubmit && S.submitBtnDisabled]}
-                  onPress={handleSubmit}
-                  disabled={!canSubmit}
-                  activeOpacity={0.85}
-                >
-                  {loading ? <ActivityIndicator color="#000" /> : (
-                    <Text style={S.submitText}>{t("onboardingQuick.continueButton")}</Text>
-                  )}
+                {brokerChoice === "yes" && (
+                  <>
+                    {connectedCount > 0 && (
+                      <View style={S.importedBox}>
+                        <Text style={{ color: "#00d47e", fontSize: 13, fontFamily: "DMSans_700Bold" }}>
+                          ✓ {t("onboardingQuick.importedCount", { count: connectedCount })}
+                        </Text>
+                      </View>
+                    )}
+                    {screenshotPreview ? (
+                      <View style={[S.legalBox, { marginTop: 18, borderColor: "#1a1d27", backgroundColor: "#111318" }]}>
+                        <Text style={{ color: "#fff", fontFamily: "DMSans_700Bold", fontSize: 13, marginBottom: 10 }}>
+                          {t("onboardingQuick.importFoundCount", { count: screenshotPreview.length })}
+                        </Text>
+                        {screenshotPreview.map((p, i) => (
+                          <View key={`${p.ticker}-${i}`} style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 6 }}>
+                            <Text style={{ color: "#fff", fontSize: 13 }}>{p.ticker} · {p.shares ?? "?"} acc.</Text>
+                            <Text style={{ color: "#9ca3af", fontSize: 13 }}>${(p.avg_price || 0).toFixed(2)}</Text>
+                          </View>
+                        ))}
+                        <TouchableOpacity style={[S.submitBtn, { marginTop: 10 }]} onPress={confirmImportedPositions} activeOpacity={0.85}>
+                          <Text style={S.submitText}>{t("onboardingQuick.confirmImport", { count: screenshotPreview.length })}</Text>
+                        </TouchableOpacity>
+                      </View>
+                    ) : (
+                      <>
+                        <TouchableOpacity style={[S.submitBtn, { marginTop: 18, flexDirection: "row", justifyContent: "center", gap: 8 }]}
+                                           onPress={handlePickScreenshot} disabled={screenshotAnalyzing} activeOpacity={0.85}>
+                          {screenshotAnalyzing ? <ActivityIndicator color="#000" /> : (
+                            <>
+                              <Ionicons name="cloud-upload-outline" size={18} color="#000" />
+                              <Text style={S.submitText}>{t("portfolio.buttons.importScreenshot")}</Text>
+                            </>
+                          )}
+                        </TouchableOpacity>
+                        {screenshotMsg && <Text style={{ color: "#f87171", fontSize: 12, marginTop: 8 }}>{screenshotMsg}</Text>}
+                        <TouchableOpacity style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, marginTop: 14, marginBottom: 18 }}
+                                           onPress={() => Linking.openURL(PORTFOLIO_TUTORIAL_VIDEO_URL)} activeOpacity={0.7}>
+                          <Ionicons name="play-circle-outline" size={16} color="#00d47e" />
+                          <Text style={{ fontSize: 12, fontFamily: "DMSans_700Bold", color: "#00d47e" }}>{t("portfolio.buttons.watchTutorial")}</Text>
+                        </TouchableOpacity>
+                        <EmailImportCard />
+                        <Text style={S.orLabel}>{t("onboardingQuick.orConnectDirect")}</Text>
+                        <TouchableOpacity style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, paddingVertical: 13, borderRadius: 16, backgroundColor: "#111318", borderWidth: 1, borderColor: "#1a1d27" }}
+                                           onPress={() => setBrokerModalOpen(true)} activeOpacity={0.8}>
+                          <Text style={{ fontSize: 16 }}>🔗</Text>
+                          <Text style={{ fontSize: 13, fontFamily: "DMSans_700Bold", color: "#fff" }}>{t("portfolio.buttons.connectBroker")}</Text>
+                        </TouchableOpacity>
+                      </>
+                    )}
+                    <TouchableOpacity style={{ paddingVertical: 14, alignItems: "center" }} onPress={() => finishBrokerStep(connectedCount > 0)}>
+                      <Text style={{ color: "#4b5563", fontSize: 12, fontFamily: "DMSans_600SemiBold" }}>{t("onboardingQuick.skipForNow")}</Text>
+                    </TouchableOpacity>
+                  </>
+                )}
+              </>
+            )}
+
+            {step === "plan" && (
+              <>
+                <Text style={S.title}>{t("onboarding8.plan.title")}</Text>
+                <Text style={S.subtitle}>{t("onboarding8.plan.subtitle")}</Text>
+                <View style={{ flexDirection: "row", gap: 10, marginTop: 20 }}>
+                  <View style={[S.planCard, { flex: 1 }]}>
+                    <Text style={S.planCardTitle}>{t("onboarding8.plan.freeTitle")}</Text>
+                    <Text style={S.planCardBullet}>{t("onboarding8.plan.freeBullet1")}</Text>
+                    <Text style={S.planCardBullet}>{t("onboarding8.plan.freeBullet2")}</Text>
+                  </View>
+                  <View style={[S.planCard, S.planCardPremium, { flex: 1 }]}>
+                    <Text style={[S.planCardTitle, { color: "#00d47e" }]}>{t("onboarding8.plan.premiumTitle")}</Text>
+                    <Text style={[S.planCardBullet, { color: "#d1d5db" }]}>{t("onboarding8.plan.premiumBullet1")}</Text>
+                    <Text style={[S.planCardBullet, { color: "#d1d5db" }]}>{t("onboarding8.plan.premiumBullet2")}</Text>
+                    <Text style={[S.planCardBullet, { color: "#00d47e", fontFamily: "DMSans_700Bold" }]}>{t("onboarding8.plan.premiumBullet3")}</Text>
+                  </View>
+                </View>
+                <Text style={{ color: "#4b5563", fontSize: 12, lineHeight: 18, marginTop: 16, marginBottom: 8 }}>{t("onboarding8.plan.trialNote")}</Text>
+                <TouchableOpacity style={S.submitBtn} onPress={handlePlanContinue} activeOpacity={0.85}>
+                  <Text style={S.submitText}>{t("onboarding8.plan.continueFree")}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={{ paddingVertical: 12, alignItems: "center" }} onPress={() => setPricingOpen(true)}>
+                  <Text style={{ color: "#00d47e", fontSize: 12, fontFamily: "DMSans_700Bold" }}>{t("onboarding8.plan.viewPlans")}</Text>
                 </TouchableOpacity>
               </>
+            )}
+
+            {step === "done" && (
+              <View style={{ alignItems: "center" }}>
+                <View style={S.heroIcon}><Ionicons name="sparkles" size={28} color="#03130b" /></View>
+                <Text style={[S.title, { textAlign: "center" }]}>
+                  {t("onboarding8.done.title", { name: name.trim() || (language === "en" ? "Investor" : "Inversor") })}
+                </Text>
+                <Text style={[S.subtitle, { textAlign: "center", marginBottom: 26 }]}>{t("onboarding8.done.subtitle")}</Text>
+                {error && <View style={[S.errorBox, { alignSelf: "stretch" }]}><Text style={{ color: "#f87171", fontSize: 13 }}>{error}</Text></View>}
+                <TouchableOpacity style={[S.submitBtn, { alignSelf: "stretch" }]} onPress={handleFinish} disabled={loading} activeOpacity={0.85}>
+                  {loading ? <ActivityIndicator color="#000" /> : <Text style={S.submitText}>{t("onboarding8.done.cta")}</Text>}
+                </TouchableOpacity>
+              </View>
             )}
           </ScrollView>
         </KeyboardAvoidingView>
@@ -448,6 +639,8 @@ export default function OnboardingQuickScreen() {
           setBrokerModalOpen(false);
         }}
       />
+
+      <PricingModal visible={pricingOpen} onClose={() => setPricingOpen(false)} />
     </View>
   );
 }
@@ -471,13 +664,17 @@ const S = StyleSheet.create({
   },
   choiceTitle: { color: "#fff", fontSize: 14, fontFamily: "DMSans_700Bold" },
   choiceHint: { color: "#9ca3af", fontSize: 12, marginTop: 3 },
+  countryPill: {
+    paddingHorizontal: 14, paddingVertical: 9, borderRadius: 20,
+    backgroundColor: "#111318", borderWidth: 1, borderColor: "#1a1d27",
+  },
+  countryPillActive: { backgroundColor: "#00d47e", borderColor: "#00d47e" },
+  countryPillText: { color: "#9ca3af", fontSize: 12, fontFamily: "DMSans_600SemiBold" },
   importedBox: {
     marginTop: 14, borderWidth: 1, borderColor: "rgba(0,212,126,0.25)",
     backgroundColor: "rgba(0,212,126,0.08)", borderRadius: 14, padding: 12,
   },
   legalBox: { borderWidth: 1, borderColor: "rgba(245,158,11,0.3)", backgroundColor: "rgba(245,158,11,0.06)", borderRadius: 16, padding: 18 },
-  legalBadge: { fontSize: 11, fontFamily: "DMSans_700Bold", letterSpacing: 0.5, color: "#f59e0b", marginBottom: 10 },
-  legalBody: { fontSize: 12, color: "#9ca3af", lineHeight: 19 },
   checkRow: { flexDirection: "row", alignItems: "flex-start", gap: 14 },
   checkbox: {
     width: 22, height: 22, borderRadius: 6, borderWidth: 2, borderColor: "#2a2d3a",
@@ -492,4 +689,19 @@ const S = StyleSheet.create({
   },
   submitBtnDisabled: { opacity: 0.35 },
   submitText: { color: "#000", fontFamily: "DMSans_800ExtraBold", fontSize: 16, letterSpacing: 0.1 },
+  heroIcon: {
+    width: 56, height: 56, borderRadius: 18, backgroundColor: "#00d47e",
+    alignItems: "center", justifyContent: "center", marginBottom: 16,
+  },
+  demoTab: {
+    flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 12, paddingVertical: 9,
+    borderRadius: 12, backgroundColor: "#111318", borderWidth: 1, borderColor: "#1a1d27",
+  },
+  demoTabActive: { backgroundColor: "rgba(0,212,126,0.12)", borderColor: "#00d47e" },
+  demoTabText: { color: "#9ca3af", fontSize: 12, fontFamily: "DMSans_700Bold" },
+  demoCard: { backgroundColor: "#111318", borderWidth: 1, borderColor: "#1a1d27", borderRadius: 18, padding: 16, marginBottom: 8 },
+  planCard: { backgroundColor: "#111318", borderWidth: 1, borderColor: "#1a1d27", borderRadius: 16, padding: 14, gap: 4 },
+  planCardPremium: { backgroundColor: "rgba(0,212,126,0.08)", borderColor: "#00d47e" },
+  planCardTitle: { color: "#fff", fontSize: 14, fontFamily: "DMSans_800ExtraBold", marginBottom: 4 },
+  planCardBullet: { color: "#9ca3af", fontSize: 11, lineHeight: 16 },
 });

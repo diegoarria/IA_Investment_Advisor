@@ -34,6 +34,15 @@ export default function AuthCallback() {
       identifyUser(session.user.id);
       try {
         const p = await profileApi.get();
+        // onboarding_completed_at is the single source of truth — a 200
+        // here no longer means onboarding is done by itself (8-step
+        // redesign, 2027-01). A Google sign-in for an account still
+        // mid-onboarding must resume there, not land on a half-
+        // initialized Home.
+        if (!p.data.onboarding_completed_at) {
+          window.location.href = "/onboarding/quick";
+          return;
+        }
         setProfile(p.data);
         window.location.href = "/home";
       } catch (err: any) {

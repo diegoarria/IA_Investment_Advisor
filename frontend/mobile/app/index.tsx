@@ -182,6 +182,8 @@ export default function AuthScreen() {
             // number was saved on web or another device.
             phone_number: p.phone_number ?? null,
             has_seen_phone_prompt: p.has_seen_phone_prompt ?? null,
+            onboarding_completed_at: p.onboarding_completed_at ?? null,
+            trial_started_at: p.trial_started_at ?? null,
           });
         }
         if (syncRes.status === "fulfilled") {
@@ -220,7 +222,15 @@ export default function AuthScreen() {
         useChatStore.getState().restoreFromServer().catch(() => {});
 
         if (profileRes.status === "fulfilled") {
-          router.replace(await getStartRoute() as any);
+          // onboarding_completed_at is the single source of truth for "has
+          // this account actually finished onboarding" (8-step redesign,
+          // 2027-01) — a successful profile fetch no longer means that by
+          // itself, since the profile row is now created at step 02. A
+          // cold start for an account still mid-onboarding (app was
+          // killed before finishing) must resume there, never land on
+          // Home's preferred screen.
+          const fetchedProfile = (profileRes as PromiseFulfilledResult<{ data: UserProfile & { onboarding_completed_at?: string | null } }>).value.data;
+          router.replace(fetchedProfile.onboarding_completed_at ? await getStartRoute() as any : "/onboarding/quick" as any);
         } else {
           // A 404 here means a VALID session with no profile row yet — e.g.
           // the app was killed mid-onboarding (very common: a phone call,
@@ -318,6 +328,8 @@ export default function AuthScreen() {
           avatarUri: p.avatar_url ?? useAppStore.getState().profile?.avatarUri ?? null,
           phone_number: p.phone_number ?? null,
           has_seen_phone_prompt: p.has_seen_phone_prompt ?? null,
+          onboarding_completed_at: p.onboarding_completed_at ?? null,
+          trial_started_at: p.trial_started_at ?? null,
         });
         posthog.identify(userId, {
           $set: { name: p.name, risk_tolerance: p.risk_tolerance as string, knowledge_level: (p.knowledge_level as string) ?? null },
@@ -351,7 +363,10 @@ export default function AuthScreen() {
       useChatStore.getState().restoreFromServer().catch(() => {});
       const hasLocalProfile = !!useAppStore.getState().profile?.name;
       if (profileRes.status === "fulfilled") {
-        router.replace(await getStartRoute() as any);
+        // onboarding_completed_at is the single source of truth — see the
+        // cold-start call site above in this file for the full rationale.
+        const fetchedProfile = (profileRes as PromiseFulfilledResult<{ data: UserProfile & { onboarding_completed_at?: string | null } }>).value.data;
+        router.replace(fetchedProfile.onboarding_completed_at ? await getStartRoute() as any : "/onboarding/quick" as any);
       } else {
         const status = (profileRes as PromiseRejectedResult).reason?.response?.status;
         const isNewUser = status === 404 && !hasLocalProfile;

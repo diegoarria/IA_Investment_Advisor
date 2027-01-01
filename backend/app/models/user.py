@@ -135,6 +135,13 @@ class UserProfile(BaseModel):
     has_debt: Optional[bool] = None
     debt_amount_usd: Optional[float] = None
     trial_started_at: Optional[str] = None
+    # migration 141, 2027-01 — single source of truth for "has this account
+    # actually finished onboarding." Set once, idempotently, by
+    # POST /profile/complete-onboarding (the new step 08 "Comenzar a
+    # explorar Nuvos" button) — never at profile creation time, since the
+    # 8-step onboarding (2027-01) creates the row at step 02, long before
+    # onboarding is actually done. See profile.py's complete_onboarding.
+    onboarding_completed_at: Optional[str] = None
     streak_bonus_premium_until: Optional[str] = None
     has_seen_welcome_card: bool = False
     created_at: Optional[str] = None

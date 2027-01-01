@@ -34,6 +34,10 @@ export interface UserProfile {
   // migration 106, 2026-09-24 — one-time phone-number prompt for existing
   // users. See PhoneNumberPromptCard.tsx.
   has_seen_phone_prompt?: boolean | null;
+  // migration 141, 2027-01 — single source of truth for "has this account
+  // actually finished onboarding." See onboardingProgress.ts.
+  onboarding_completed_at?: string | null;
+  trial_started_at?: string | null;
   created_at: string;
   updated_at: string;
 }

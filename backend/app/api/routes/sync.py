@@ -717,11 +717,21 @@ async def get_maturity(user_id: str = Depends(get_current_user_id)):
 
 @router.post("/trial/start")
 async def start_trial(user_id: str = Depends(get_current_user_id)):
-    """Record trial start date in the DB. Idempotent — only sets if not already set."""
+    """Record trial start date in the DB. Idempotent — only sets if not already set.
+
+    Diego, 2027-01 (8-step onboarding redesign): mobile's _layout.tsx calls
+    startTrialIfNeeded() on every app launch, including right after step
+    02 creates the profile row — long before the new onboarding actually
+    finishes. Without the onboarding_completed_at check below, THIS
+    endpoint would silently start the trial mid-onboarding even after
+    create_profile itself stopped doing so, defeating the whole point of
+    the change. The real start now only ever happens from
+    POST /profile/complete-onboarding (step 08); this endpoint is purely
+    a same-day safety net/mirror for accounts that already finished."""
     db = get_supabase()
     result = await run_query(
         db.table("user_profiles")
-        .select("trial_started_at, subscription_tier")
+        .select("trial_started_at, subscription_tier, onboarding_completed_at")
         .eq("user_id", user_id)
     )
     if not result.data:
@@ -731,6 +741,8 @@ async def start_trial(user_id: str = Depends(get_current_user_id)):
         return {"ok": False, "reason": "already_premium"}
     if row.get("trial_started_at"):
         return {"ok": True, "trial_started_at": row["trial_started_at"], "already_started": True}
+    if not row.get("onboarding_completed_at"):
+        return {"ok": False, "reason": "onboarding_incomplete"}
     now = _NOW()
     await run_query(
         db.table("user_profiles")

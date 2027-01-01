@@ -1174,7 +1174,7 @@ async def _get_status(user_id: str):
 
     def _query():
         return db.table("user_profiles").select(
-            "subscription_tier, msg_count, msg_window_start, trial_started_at, stripe_customer_id, broker_offer_seen_at, duo_plan_purchased_at, duo_secondary_email, duo_invite_status, streak_bonus_premium_until, claimed_streak_milestones, has_seen_welcome_card, premium_until, subscription_source"
+            "subscription_tier, msg_count, msg_window_start, trial_started_at, stripe_customer_id, broker_offer_seen_at, duo_plan_purchased_at, duo_secondary_email, duo_invite_status, streak_bonus_premium_until, claimed_streak_milestones, has_seen_welcome_card, premium_until, subscription_source, onboarding_completed_at"
         ).eq("user_id", user_id).maybe_single()
 
     result = await run_query(_query())
@@ -1274,8 +1274,17 @@ async def _get_status(user_id: str):
     trial_started   = data.get("trial_started_at")
     has_stripe      = bool(data.get("stripe_customer_id"))
 
-    # Auto-start 30-day promo for any non-premium user who hasn't started a trial yet
-    if tier not in ("premium", "pro") and not trial_started:
+    # Auto-start 30-day promo for any non-premium user who hasn't started a
+    # trial yet. Diego, 2027-01 (8-step onboarding redesign): gated on
+    # onboarding_completed_at — without this, this endpoint (the FIRST
+    # thing both web and mobile call to check subscription state, often
+    # moments after step 02 creates the profile row) would silently start
+    # the trial mid-onboarding on its very first call, defeating the same
+    # fix made in create_profile/complete_onboarding. The real start now
+    # only happens from POST /profile/complete-onboarding (step 08); a
+    # user who hasn't finished onboarding yet correctly shows "free" here
+    # until they do.
+    if tier not in ("premium", "pro") and not trial_started and data.get("onboarding_completed_at"):
         trial_started = datetime.now(timezone.utc).isoformat()
         await run_query(
             db.table("user_profiles")

@@ -9,7 +9,7 @@
 // a demo number for their own real data.
 
 import { useEffect, useRef, useState } from "react";
-import { Brain, Bell, RotateCcw } from "lucide-react";
+import { Brain, Bell, RotateCcw, PieChart, GraduationCap, CheckCircle2 } from "lucide-react";
 import StockAvatar from "@/components/StockAvatar";
 
 /** Fades/slides a block in the first time it scrolls into view. */
@@ -149,6 +149,118 @@ export function WatchlistDemo({ t }: { t: (k: string, o?: Record<string, unknown
           {t("join.demo.watch.alert", { name: rows[hot].name, pct: Math.abs(rows[hot].pct), dir: rows[hot].pct >= 0 ? t("join.demo.watch.up") : t("join.demo.watch.down") })}
         </span>
       </div>
+    </div>
+  );
+}
+
+// ─── demo 4: Portfolio X-Ray — concentration + correlation ─────────────────
+// Built for the 8-step onboarding redesign (2027-01), step 05 ("Un vistazo
+// rápido a Nuvos") — Diego's mapping: Portafolio → "demostración de
+// Portfolio X-Ray". Same posture as the three demos above: real-feeling UI,
+// fixed example data, explicitly labeled as illustrative (onboarding8.demo.*
+// i18n keys), never a live call.
+
+export function PortfolioXRayDemo({ t }: { t: (k: string) => string }) {
+  const rows = [
+    { ticker: "AAPL", pct: 34, color: "#00e887" },
+    { ticker: "MSFT", pct: 22, color: "#60a5fa" },
+    { ticker: "NVDA", pct: 18, color: "#a78bfa" },
+    { ticker: "GOOGL", pct: 14, color: "#f59e0b" },
+    { ticker: "Otros", pct: 12, color: "var(--border)" },
+  ];
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center gap-2">
+        <PieChart className="w-4 h-4" style={{ color: "var(--accent-l)" }} />
+        <span className="text-[12px] font-bold" style={{ color: "var(--text)" }}>{t("onboarding8.demo.xray.title")}</span>
+      </div>
+      <div className="flex h-3 rounded-full overflow-hidden" style={{ background: "var(--border)" }}>
+        {rows.map((r) => <div key={r.ticker} style={{ width: `${r.pct}%`, background: r.color }} />)}
+      </div>
+      <div className="space-y-2">
+        {rows.map((r) => (
+          <div key={r.ticker} className="flex items-center gap-2.5 text-[12px]">
+            <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: r.color }} />
+            <span className="flex-1 font-semibold" style={{ color: "var(--text)" }}>{r.ticker}</span>
+            <span className="font-black" style={{ color: "var(--sub)" }}>{r.pct}%</span>
+          </div>
+        ))}
+      </div>
+      <div className="rounded-xl px-4 py-3" style={{ background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.25)" }}>
+        <p className="text-[12px] leading-relaxed" style={{ color: "#f59e0b" }}>{t("onboarding8.demo.xray.insight")}</p>
+      </div>
+      <p className="text-[11px] text-center" style={{ color: "var(--muted)" }}>{t("onboarding8.demo.xray.note")}</p>
+    </div>
+  );
+}
+
+// ─── demo 5: ETF look-through — what you actually own ───────────────────────
+// Diego's mapping: ETF → "componentes existentes de análisis de ETFs". A
+// live EtfCard/ownership screen needs a real ticker + backend call (not
+// appropriate pre-onboarding); this mirrors that product's real visual
+// language (look-through holdings, overlap) with fixed example data
+// instead, same as every other demo here.
+
+export function EtfLookThroughDemo({ t }: { t: (k: string) => string }) {
+  const holdings = [
+    { ticker: "AAPL", pct: 7.1 },
+    { ticker: "MSFT", pct: 6.4 },
+    { ticker: "NVDA", pct: 5.8 },
+    { ticker: "AMZN", pct: 3.9 },
+  ];
+  return (
+    <div className="space-y-4">
+      <div className="rounded-xl px-4 py-3 text-center" style={{ background: "var(--card-2)", border: "1px solid var(--border)" }}>
+        <span className="text-[11px] font-bold uppercase tracking-wider" style={{ color: "var(--muted)" }}>{t("onboarding8.demo.etf.fundLabel")}</span>
+        <div className="text-lg font-black mt-0.5" style={{ color: "var(--text)" }}>SPY · S&P 500</div>
+      </div>
+      <p className="text-[11px] font-bold uppercase tracking-wider" style={{ color: "var(--muted)" }}>{t("onboarding8.demo.etf.topHoldings")}</p>
+      <div className="space-y-2">
+        {holdings.map((h) => (
+          <div key={h.ticker} className="flex items-center gap-3">
+            <StockAvatar ticker={h.ticker} size="sm" />
+            <span className="flex-1 text-[13px] font-semibold" style={{ color: "var(--text)" }}>{h.ticker}</span>
+            <div className="w-24 h-1.5 rounded-full overflow-hidden" style={{ background: "var(--border)" }}>
+              <div className="h-full rounded-full" style={{ width: `${(h.pct / 7.1) * 100}%`, background: "var(--accent)" }} />
+            </div>
+            <span className="w-10 text-right text-[12px] font-black" style={{ color: "var(--sub)" }}>{h.pct}%</span>
+          </div>
+        ))}
+      </div>
+      <div className="rounded-xl px-4 py-3" style={{ background: "rgba(96,165,250,0.08)", border: "1px solid rgba(96,165,250,0.25)" }}>
+        <p className="text-[12px] leading-relaxed" style={{ color: "#60a5fa" }}>{t("onboarding8.demo.etf.insight")}</p>
+      </div>
+      <p className="text-[11px] text-center" style={{ color: "var(--muted)" }}>{t("onboarding8.demo.etf.note")}</p>
+    </div>
+  );
+}
+
+// ─── demo 6: Academy — a bite-sized lesson ──────────────────────────────────
+
+export function AcademyDemo({ t }: { t: (k: string) => string }) {
+  const lessons = [
+    { done: true, label: t("onboarding8.demo.academy.lesson1") },
+    { done: true, label: t("onboarding8.demo.academy.lesson2") },
+    { done: false, label: t("onboarding8.demo.academy.lesson3") },
+  ];
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center gap-2">
+        <GraduationCap className="w-4 h-4" style={{ color: "var(--accent-l)" }} />
+        <span className="text-[12px] font-bold" style={{ color: "var(--text)" }}>{t("onboarding8.demo.academy.title")}</span>
+      </div>
+      <div className="space-y-2">
+        {lessons.map((l, i) => (
+          <div key={i} className="flex items-center gap-3 rounded-xl px-3.5 py-3" style={{ background: "var(--card-2)", border: "1px solid var(--border)" }}>
+            <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color: l.done ? "var(--accent-l)" : "var(--border)" }} />
+            <span className="flex-1 text-[13px] font-semibold" style={{ color: l.done ? "var(--text)" : "var(--muted)" }}>{l.label}</span>
+          </div>
+        ))}
+      </div>
+      <div className="h-2 rounded-full overflow-hidden" style={{ background: "var(--border)" }}>
+        <div className="h-full rounded-full" style={{ width: "66%", background: "var(--grad-green)" }} />
+      </div>
+      <p className="text-[11px] text-center" style={{ color: "var(--muted)" }}>{t("onboarding8.demo.academy.note")}</p>
     </div>
   );
 }

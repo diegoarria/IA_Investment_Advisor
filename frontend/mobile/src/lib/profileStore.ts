@@ -24,7 +24,11 @@ export interface UserProfile {
   investment_horizon?: string;
   knowledge_level?: QuizAnswer | "";
   risk_tolerance: RiskTolerance;
-  quiz_answers: Partial<QuizAnswers>;
+  // 8-step onboarding redesign (2027-01) stores two more keys here
+  // (onboarding_goal, onboarding_steps_done) alongside q1-q5 — see
+  // onboardingProgress.ts. Widened to allow them without losing the
+  // existing q1-q5 typing.
+  quiz_answers: Partial<QuizAnswers> & Record<string, unknown>;
   mentor?: string | null;
   avatarUri?: string | null;
   country?: string | null;
@@ -36,6 +40,10 @@ export interface UserProfile {
   // migration 106, 2026-09-24 — one-time phone-number prompt for existing
   // users. See PhoneNumberPromptCard.tsx.
   has_seen_phone_prompt?: boolean | null;
+  // migration 141, 2027-01 — single source of truth for "has this account
+  // actually finished onboarding." See onboardingProgress.ts.
+  onboarding_completed_at?: string | null;
+  trial_started_at?: string | null;
 }
 
 /** Scores: A=1, B=2, C=3, D=4. avg<=2→conservative, <=3→moderate, >3→aggressive */
