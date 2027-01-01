@@ -469,6 +469,38 @@ def build_correlation_insights(
     }
 
 
+_REFERENCE_SCALE_VALUES = [1.0, 0.80, 0.34, 0.0, -0.34, -0.80, -1.0]
+
+
+def describe_diversification_implication(value: float | None) -> str:
+    """Qué puede implicar un coeficiente de esta magnitud para la
+    diversificación — en lenguaje simple, nunca afirmando que una
+    correlación alta garantiza pérdidas conjuntas ni que una baja
+    garantiza protección (Diego: "no confundir correlación con
+    contribución al riesgo")."""
+    if value is None:
+        return "Sin suficientes datos, no es posible evaluar su efecto en la diversificación."
+    if value >= 0.60:
+        return "Una correlación de esta magnitud reduce el beneficio de diversificación entre el par: tienden a comportarse de forma parecida, sin que esto sea una garantía de pérdidas conjuntas."
+    if value <= -0.60:
+        return "Una correlación negativa de esta magnitud puede suavizar el comportamiento conjunto del par — no garantiza protección ante pérdidas."
+    if abs(value) < 0.30:
+        return "Una relación tan baja sugiere que estos activos aportan fuentes de riesgo distintas entre sí."
+    return "Una relación de esta magnitud es parcial: ni asegura que se muevan igual, ni que uno compense al otro."
+
+
+def build_reference_scale() -> list[dict]:
+    """Módulo 02 ("Interpreta los números") de Correlation Intelligence:
+    7 coeficientes de ejemplo ya interpretados por la misma función que
+    usa cada par real de la matriz — nunca una tabla estática
+    reimplementada en Web o Mobile. No depende del portafolio del
+    usuario (siempre disponible, incluso sin posiciones verificables)."""
+    return [
+        {"value": v, **interpret_correlation_value(v), "diversification_implication": describe_diversification_implication(v)}
+        for v in _REFERENCE_SCALE_VALUES
+    ]
+
+
 def _empty_risk() -> dict:
     return {
         "status": "insufficient_data",
@@ -597,6 +629,7 @@ async def compute_portfolio_correlation(weights: dict[str, float]) -> dict:
             "diagnosis": None,
             "correlation_insights": None,
             "analysis_period": None,
+            "correlation_education": {"reference_scale": build_reference_scale()},
             "risk": _empty_risk(),
             "reference_index": _REFERENCE_INDEX,
         }
@@ -650,6 +683,7 @@ async def compute_portfolio_correlation(weights: dict[str, float]) -> dict:
             "diagnosis": None,
             "correlation_insights": None,
             "analysis_period": {"start": requested_start.isoformat(), "end": request_end.isoformat()},
+            "correlation_education": {"reference_scale": build_reference_scale()},
             "risk": risk,
             "reference_index": _REFERENCE_INDEX,
         }
@@ -687,6 +721,7 @@ async def compute_portfolio_correlation(weights: dict[str, float]) -> dict:
         "diagnosis": diagnosis,
         "correlation_insights": correlation_insights,
         "analysis_period": {"start": requested_start.isoformat(), "end": request_end.isoformat()},
+        "correlation_education": {"reference_scale": build_reference_scale()},
         "risk": risk,
         "reference_index": _REFERENCE_INDEX,
     }

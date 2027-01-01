@@ -399,6 +399,34 @@ def test_build_correlation_insights_portfolio_impact_is_none_without_weight_data
     assert insights["pairs"][0]["portfolio_impact"] is None
 
 
+# ─── build_reference_scale / describe_diversification_implication:
+# Módulo 02 de "Correlation Intelligence" (2026-12-31) — una sola fuente de
+# verdad para los 7 coeficientes de ejemplo, nunca una tabla reimplementada
+# en Web/Mobile ──
+
+def test_build_reference_scale_covers_the_seven_example_values():
+    scale = corr.build_reference_scale()
+    assert [row["value"] for row in scale] == [1.0, 0.80, 0.34, 0.0, -0.34, -0.80, -1.0]
+    for row in scale:
+        assert row["label"]
+        assert row["explanation"]
+        assert row["diversification_implication"]
+
+
+def test_build_reference_scale_reuses_interpret_correlation_value_never_a_second_table():
+    scale = corr.build_reference_scale()
+    for row in scale:
+        interp = corr.interpret_correlation_value(row["value"])
+        assert row["bucket"] == interp["bucket"]
+        assert row["label"] == interp["label"]
+
+
+def test_describe_diversification_implication_never_guarantees_protection_or_loss():
+    for v in (0.95, 0.5, -0.5, -0.95, 0.1, None):
+        text = corr.describe_diversification_implication(v).lower()
+        assert "garantiza" not in text or "no garantiza" in text
+
+
 # ─── compute_portfolio_correlation: REGRESSION — the real portfolio must
 # ALWAYS be analyzable, no matter how recent any single position is ──
 #

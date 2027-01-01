@@ -156,6 +156,22 @@ documenta las decisiones concretas tomadas al implementarlo:
   cobertura — sin usar solo el promedio para calificar la diversificación.
   Todo esto vive EXCLUSIVAMENTE en el backend (`correlation_insights` en la
   respuesta); Web y Mobile solo lo presentan, nunca lo recalculan.
+- **"Correlation Intelligence"** (2026-12-31, experiencia educativa de 4
+  módulos): `build_reference_scale` expone 7 coeficientes de ejemplo
+  (1.0, 0.80, 0.34, 0.0, -0.34, -0.80, -1.0) ya interpretados por
+  `interpret_correlation_value` + `describe_diversification_implication`
+  — la misma función que interpreta cada par real de la matriz, nunca una
+  tabla estática duplicada en Web/Mobile. Vive en `correlation_education.
+  reference_scale`, disponible siempre (incluso con 0/1 activos
+  verificables, porque los módulos 01-03 son puramente educativos y no
+  dependen del portafolio del usuario). El módulo 04 ("¿Qué significa para
+  tu portafolio?") sí usa datos reales cuando existen (`correlation_insights.
+  pairs`); si el portafolio no tiene al menos 2 activos analizables, el
+  frontend muestra un ejemplo ilustrativo marcado como tal — nunca lo pide
+  al backend como si fuera real. El Módulo 03 (dispersión positiva/nula/
+  negativa) usa datos 100% sintéticos generados en el cliente, rotulados
+  "ilustrativos" en todo momento — no pasa por este motor porque no
+  describe ningún activo real.
 - **Beta ponderado**: `SUM(peso_i × beta_i)` solo sobre los activos que tienen
   un beta real de FMP (reutilizado del pipeline DCF/WACC existente,
   `financial_data_service.get_beta`) — un activo sin beta reduce el peso

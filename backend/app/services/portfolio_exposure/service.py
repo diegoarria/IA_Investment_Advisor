@@ -427,7 +427,7 @@ async def get_portfolio_correlation(user_id: str, portfolio_id: str = "default",
         if cached is not None:
             return cached
 
-    from app.services.portfolio_exposure.correlation import compute_portfolio_correlation
+    from app.services.portfolio_exposure.correlation import build_reference_scale, compute_portfolio_correlation
     from app.services.portfolio_exposure.historical import _weights_from_positions
 
     valued, portfolio_currency, portfolio = await _build_valued_positions(user_id, portfolio_id, use_cache)
@@ -450,6 +450,7 @@ async def get_portfolio_correlation(user_id: str, portfolio_id: str = "default",
             "diagnosis": None,
             "correlation_insights": None,
             "analysis_period": None,
+            "correlation_education": {"reference_scale": build_reference_scale()},
             "risk": {"status": "insufficient_data", "annualized_volatility_pct": None, "max_drawdown_pct": None, "weighted_beta": None, "weighted_beta_coverage_pct": None},
             "reference_index": "SPY",
         }
