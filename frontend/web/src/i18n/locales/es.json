@@ -5468,7 +5468,11 @@
       "cta": "Comenzar a explorar Nuvos"
     },
     "back": "Atrás",
-    "errorGeneric": "No se pudo guardar. Intenta de nuevo."
+    "errorGeneric": "No se pudo guardar. Intenta de nuevo.",
+    "saving": "Estamos guardando tu información...",
+    "retrying": "Hubo un problema temporal de conexión. Conservamos tus datos y volveremos a intentarlo.",
+    "errorTransientKeptLocally": "No pudimos conectar con el servidor. Tus datos quedaron guardados en este dispositivo — vuelve a intentarlo cuando tengas conexión.",
+    "errorValidation": "Revisa la información antes de continuar."
   },
   "weeklyRitual": {
     "question": {

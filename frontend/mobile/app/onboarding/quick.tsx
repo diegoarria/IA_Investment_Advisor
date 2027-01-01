@@ -76,6 +76,11 @@ export default function OnboardingQuickScreen() {
   const [step, setStep] = useState<OnboardingStepKey | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  // Fase 4 (2027-01-01): distinguishes *why* a save isn't done yet, so the
+  // UI can tell "saving", "retrying after a connection blip", "you need
+  // to fix something", and "we're out of retries but kept your data
+  // locally" apart instead of one undifferentiated spinner/error pair.
+  const [savePhase, setSavePhase] = useState<"idle" | "saving" | "retrying" | "error_transient" | "error_validation">("idle");
   const submittingRef = useRef(false);
 
   // step: personal
@@ -229,10 +234,16 @@ export default function OnboardingQuickScreen() {
     goTo("personal");
   }
 
+  // Fase 4 (2027-01-01 incident brief): every message here must reflect
+  // what's actually true. "Retrying" only shows once a real attempt has
+  // already failed — never invented busywork. The transient-failure copy
+  // can honestly say "your data is saved on this device" because the
+  // autosave effect above really does persist every field to AsyncStorage
+  // on every change, not just here.
   async function handlePersonalSubmit() {
     if (!canSubmitPersonal || submittingRef.current) return;
     submittingRef.current = true;
-    setLoading(true); setError("");
+    setLoading(true); setError(""); setSavePhase("saving");
     const payload: Record<string, unknown> = {
       ...(name.trim() ? { name: name.trim() } : {}),
       birth_date: birthDateStr,
@@ -252,6 +263,7 @@ export default function OnboardingQuickScreen() {
         // validation/auth/4xx-other error.
         const isTransient = status === undefined || status === 429 || status === 502 || status === 503 || status === 504;
         if (isTransient && n < 2) {
+          setSavePhase("retrying");
           await new Promise((r) => setTimeout(r, 800 * (n + 1)));
           return attempt(n + 1);
         }
@@ -264,13 +276,34 @@ export default function OnboardingQuickScreen() {
       setLocalProfile(merged);
       setProfile(merged);
       clearPersonalDraft(userId);
+      setSavePhase("idle");
       goTo("goals");
     } catch (err: unknown) {
-      const detail = (err as { response?: { data?: { detail?: unknown } } })?.response?.data?.detail;
-      const msg = Array.isArray(detail)
-        ? detail.map((d: { msg?: string }) => d?.msg ?? String(d)).join(", ")
-        : typeof detail === "string" ? detail : null;
-      setError(msg && isSafeUserFacingError(msg) ? msg : t("onboarding8.errorGeneric"));
+      const status = (err as { response?: { status?: number } })?.response?.status;
+      if (status === 401) {
+        // api.ts already clears tokens and router.replace("/") on a real
+        // 401/403 — a second, onboarding-specific error here would just
+        // be confusing noise on top of that redirect.
+        setSavePhase("idle");
+        return;
+      }
+      const wasTransient = status === undefined || status === 429 || status === 502 || status === 503 || status === 504;
+      if (wasTransient) {
+        setError(t("onboarding8.errorTransientKeptLocally"));
+        setSavePhase("error_transient");
+      } else {
+        const detail = (err as { response?: { data?: { detail?: unknown } } })?.response?.data?.detail;
+        const msg = Array.isArray(detail)
+          ? detail.map((d: { msg?: string }) => d?.msg ?? String(d)).join(", ")
+          : typeof detail === "string" ? detail : null;
+        const isValidationShape = Array.isArray(detail) || status === 422 || status === 400;
+        setError(
+          msg && isSafeUserFacingError(msg) ? msg
+            : isValidationShape ? t("onboarding8.errorValidation")
+            : t("onboarding8.errorGeneric")
+        );
+        setSavePhase("error_validation");
+      }
     } finally {
       setLoading(false);
       submittingRef.current = false;
@@ -334,7 +367,7 @@ export default function OnboardingQuickScreen() {
   async function handleFinish() {
     if (submittingRef.current) return;
     submittingRef.current = true;
-    setLoading(true); setError("");
+    setLoading(true); setError(""); setSavePhase("saving");
     // complete-onboarding is idempotent server-side (a no-op once
     // onboarding_completed_at is set — see its docstring), so retrying a
     // transient failure here is safe and never risks a second trial.
@@ -345,6 +378,7 @@ export default function OnboardingQuickScreen() {
         const status = (err as { response?: { status?: number } })?.response?.status;
         const isTransient = status === undefined || status === 429 || status === 502 || status === 503 || status === 504;
         if (isTransient && n < 2) {
+          setSavePhase("retrying");
           await new Promise((r) => setTimeout(r, 800 * (n + 1)));
           return attempt(n + 1);
         }
@@ -369,8 +403,17 @@ export default function OnboardingQuickScreen() {
       const destination = connectedCount > 0 ? "/(tabs)/patrimonio" : destinationForGoal(goal);
       clearOnboardingGoal();
       router.replace(destination as any);
-    } catch {
-      setError(t("onboarding8.errorGeneric"));
+    } catch (err: unknown) {
+      const status = (err as { response?: { status?: number } })?.response?.status;
+      if (status === 401) {
+        // api.ts already clears tokens and router.replace("/") on a real
+        // 401/403 — no extra local error needed on top of that redirect.
+        setSavePhase("idle");
+      } else {
+        const isTransient = status === undefined || status === 429 || status === 502 || status === 503 || status === 504;
+        setError(t("onboarding8.errorGeneric"));
+        setSavePhase(isTransient ? "error_transient" : "error_validation");
+      }
     } finally {
       setLoading(false);
       submittingRef.current = false;
@@ -505,11 +548,18 @@ export default function OnboardingQuickScreen() {
                   </Text>
                 </TouchableOpacity>
 
+                {savePhase === "retrying" && (
+                  <View style={[S.errorBox, { backgroundColor: "rgba(245,158,11,0.08)", borderColor: "rgba(245,158,11,0.25)" }]}>
+                    <Text style={{ color: "#fbbf24", fontSize: 13 }}>{t("onboarding8.retrying")}</Text>
+                  </View>
+                )}
                 {error && <View style={S.errorBox}><Text style={{ color: "#f87171", fontSize: 13 }}>{error}</Text></View>}
 
                 <TouchableOpacity style={[S.submitBtn, !canSubmitPersonal && S.submitBtnDisabled]}
                                    onPress={handlePersonalSubmit} disabled={!canSubmitPersonal} activeOpacity={0.85}>
-                  {loading ? <ActivityIndicator color="#000" /> : <Text style={S.submitText}>{t("onboarding8.personal.continueButton")}</Text>}
+                  {loading
+                    ? <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}><ActivityIndicator color="#000" /><Text style={S.submitText}>{t("onboarding8.saving")}</Text></View>
+                    : <Text style={S.submitText}>{t("onboarding8.personal.continueButton")}</Text>}
                 </TouchableOpacity>
               </>
             )}
@@ -703,9 +753,16 @@ export default function OnboardingQuickScreen() {
                   {t("onboarding8.done.title", { name: name.trim() || (language === "en" ? "Investor" : "Inversor") })}
                 </Text>
                 <Text style={[S.subtitle, { textAlign: "center", marginBottom: 26 }]}>{t("onboarding8.done.subtitle")}</Text>
+                {savePhase === "retrying" && (
+                  <View style={[S.errorBox, { alignSelf: "stretch", backgroundColor: "rgba(245,158,11,0.08)", borderColor: "rgba(245,158,11,0.25)" }]}>
+                    <Text style={{ color: "#fbbf24", fontSize: 13 }}>{t("onboarding8.retrying")}</Text>
+                  </View>
+                )}
                 {error && <View style={[S.errorBox, { alignSelf: "stretch" }]}><Text style={{ color: "#f87171", fontSize: 13 }}>{error}</Text></View>}
                 <TouchableOpacity style={[S.submitBtn, { alignSelf: "stretch" }]} onPress={handleFinish} disabled={loading} activeOpacity={0.85}>
-                  {loading ? <ActivityIndicator color="#000" /> : <Text style={S.submitText}>{t("onboarding8.done.cta")}</Text>}
+                  {loading
+                    ? <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}><ActivityIndicator color="#000" /><Text style={S.submitText}>{t("onboarding8.saving")}</Text></View>
+                    : <Text style={S.submitText}>{t("onboarding8.done.cta")}</Text>}
                 </TouchableOpacity>
               </View>
             )}

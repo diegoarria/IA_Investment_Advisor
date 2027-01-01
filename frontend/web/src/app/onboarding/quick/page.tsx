@@ -95,6 +95,11 @@ export default function OnboardingQuickPage() {
   const [step, setStep] = useState<OnboardingStepKey | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  // Fase 4 (2027-01-01): distinguishes *why* a save isn't done yet, so the
+  // UI can tell "saving", "retrying after a connection blip", "you need
+  // to fix something", and "we're out of retries but kept your data
+  // locally" apart instead of one undifferentiated spinner/error pair.
+  const [savePhase, setSavePhase] = useState<"idle" | "saving" | "retrying" | "error_transient" | "error_validation">("idle");
 
   // step: personal
   const [name, setName] = useState("");
@@ -260,10 +265,16 @@ export default function OnboardingQuickPage() {
   }
 
   // ── step: personal — creates the profile row (no trial started here) ───
+  // Fase 4 (2027-01-01 incident brief): every message here must reflect
+  // what's actually true. "Retrying" only shows once a real attempt has
+  // already failed — never invented busywork. The transient-failure copy
+  // can honestly say "your data is saved on this device" because the
+  // autosave effect above really does persist every field to localStorage
+  // on every change, not just here.
   async function handlePersonalSubmit() {
     if (!canSubmitPersonal || submittingRef.current) return;
     submittingRef.current = true;
-    setLoading(true); setError("");
+    setLoading(true); setError(""); setSavePhase("saving");
     const payload: Record<string, unknown> = {
       ...(name.trim() ? { name: name.trim() } : {}),
       birth_date: birthDateStr,
@@ -282,6 +293,7 @@ export default function OnboardingQuickPage() {
         // validation/auth/4xx-other error.
         const isTransient = status === undefined || status === 429 || status === 502 || status === 503 || status === 504;
         if (isTransient && n < 2) {
+          setSavePhase("retrying");
           await new Promise((r) => setTimeout(r, 800 * (n + 1)));
           return attempt(n + 1);
         }
@@ -293,11 +305,33 @@ export default function OnboardingQuickPage() {
       setLocalProfile(res.data);
       setProfile(res.data);
       clearPersonalDraft(userId);
+      setSavePhase("idle");
       goTo("goals");
     } catch (err: unknown) {
-      const raw = (err as { response?: { data?: { detail?: unknown } } })?.response?.data?.detail;
-      const msg = typeof raw === "string" ? raw : Array.isArray(raw) ? String(raw[0]?.msg ?? "") : "";
-      setError(msg && isSafeUserFacingError(msg) ? msg : t("onboarding8.errorGeneric"));
+      const status = (err as { response?: { status?: number } })?.response?.status;
+      if (status === 401) {
+        // The global session-expired banner + auth redirect (see the
+        // isAuthenticated effect above) already tell the user what
+        // happened — a second, onboarding-specific error here would just
+        // be confusing noise on top of that.
+        setSavePhase("idle");
+        return;
+      }
+      const wasTransient = status === undefined || status === 429 || status === 502 || status === 503 || status === 504;
+      if (wasTransient) {
+        setError(t("onboarding8.errorTransientKeptLocally"));
+        setSavePhase("error_transient");
+      } else {
+        const raw = (err as { response?: { data?: { detail?: unknown } } })?.response?.data?.detail;
+        const msg = typeof raw === "string" ? raw : Array.isArray(raw) ? String(raw[0]?.msg ?? "") : "";
+        const isValidationShape = Array.isArray(raw) || status === 422 || status === 400;
+        setError(
+          msg && isSafeUserFacingError(msg) ? msg
+            : isValidationShape ? t("onboarding8.errorValidation")
+            : t("onboarding8.errorGeneric")
+        );
+        setSavePhase("error_validation");
+      }
     } finally {
       setLoading(false);
       submittingRef.current = false;
@@ -369,7 +403,7 @@ export default function OnboardingQuickPage() {
   async function handleFinish() {
     if (submittingRef.current) return;
     submittingRef.current = true;
-    setLoading(true); setError("");
+    setLoading(true); setError(""); setSavePhase("saving");
     // complete-onboarding is idempotent server-side (a no-op once
     // onboarding_completed_at is set — see its docstring), so retrying a
     // transient failure here is safe and never risks a second trial.
@@ -380,6 +414,7 @@ export default function OnboardingQuickPage() {
         const status = (err as { response?: { status?: number } })?.response?.status;
         const isTransient = status === undefined || status === 429 || status === 502 || status === 503 || status === 504;
         if (isTransient && n < 2) {
+          setSavePhase("retrying");
           await new Promise((r) => setTimeout(r, 800 * (n + 1)));
           return attempt(n + 1);
         }
@@ -408,8 +443,16 @@ export default function OnboardingQuickPage() {
       const destination = connectedCount > 0 ? "/portfolio" : destinationForGoal(goal);
       clearOnboardingGoal();
       window.location.href = destination;
-    } catch {
-      setError(t("onboarding8.errorGeneric"));
+    } catch (err: unknown) {
+      const status = (err as { response?: { status?: number } })?.response?.status;
+      if (status === 401) {
+        // Global session-expired banner + auth redirect already cover this.
+        setSavePhase("idle");
+      } else {
+        const isTransient = status === undefined || status === 429 || status === 502 || status === 503 || status === 504;
+        setError(t("onboarding8.errorGeneric"));
+        setSavePhase(isTransient ? "error_transient" : "error_validation");
+      }
       setLoading(false);
       submittingRef.current = false;
     }
@@ -539,12 +582,17 @@ export default function OnboardingQuickPage() {
                 </span>
               </label>
 
+              {savePhase === "retrying" && (
+                <div className="rounded-xl px-4 py-3 text-sm" style={{ background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.25)", color: "#fbbf24" }}>{t("onboarding8.retrying")}</div>
+              )}
               {error && (
                 <div className="rounded-xl px-4 py-3 text-sm" style={{ background: "rgba(244,63,94,0.08)", border: "1px solid rgba(244,63,94,0.25)", color: "#f87171" }}>{error}</div>
               )}
 
               <button onClick={handlePersonalSubmit} disabled={!canSubmitPersonal} className="btn-primary w-full flex items-center justify-center gap-2">
-                {loading ? <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full" style={{ animation: "spin 0.7s linear infinite" }} /> : t("onboarding8.personal.continueButton")}
+                {loading
+                  ? <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full shrink-0" style={{ animation: "spin 0.7s linear infinite" }} />{t("onboarding8.saving")}</>
+                  : t("onboarding8.personal.continueButton")}
               </button>
             </div>
           </>
@@ -755,11 +803,16 @@ export default function OnboardingQuickPage() {
               {t("onboarding8.done.title", { name: name.trim() || (language === "en" ? "Investor" : "Inversor") })}
             </h1>
             <p className="text-sm mb-7" style={{ color: "var(--muted)" }}>{t("onboarding8.done.subtitle")}</p>
+            {savePhase === "retrying" && (
+              <div className="rounded-xl px-4 py-3 text-sm mb-4 text-left" style={{ background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.25)", color: "#fbbf24" }}>{t("onboarding8.retrying")}</div>
+            )}
             {error && (
               <div className="rounded-xl px-4 py-3 text-sm mb-4 text-left" style={{ background: "rgba(244,63,94,0.08)", border: "1px solid rgba(244,63,94,0.25)", color: "#f87171" }}>{error}</div>
             )}
             <button onClick={handleFinish} disabled={loading} className="btn-primary w-full flex items-center justify-center gap-2">
-              {loading ? <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full" style={{ animation: "spin 0.7s linear infinite" }} /> : t("onboarding8.done.cta")}
+              {loading
+                ? <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full shrink-0" style={{ animation: "spin 0.7s linear infinite" }} />{t("onboarding8.saving")}</>
+                : t("onboarding8.done.cta")}
             </button>
           </div>
         )}

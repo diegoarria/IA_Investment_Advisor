@@ -5468,7 +5468,11 @@
       "cta": "Start exploring Nuvos"
     },
     "back": "Back",
-    "errorGeneric": "Couldn't save. Please try again."
+    "errorGeneric": "Couldn't save. Please try again.",
+    "saving": "Saving your information...",
+    "retrying": "There was a temporary connection problem. We kept your data and will try again.",
+    "errorTransientKeptLocally": "We couldn't reach the server. Your data is saved on this device — try again once you're back online.",
+    "errorValidation": "Please check your information before continuing."
   },
   "weeklyRitual": {
     "question": {

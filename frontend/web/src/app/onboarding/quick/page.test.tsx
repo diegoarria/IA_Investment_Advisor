@@ -127,7 +127,7 @@ describe("Scenario 1 — normal signup", () => {
 });
 
 describe("Scenario 2 — backend 500/503 on submit", () => {
-  it("a persistent 503 shows the generic safe copy, never the raw backend error", async () => {
+  it("a persistent 503 honestly says the data is kept locally, never the raw backend error", async () => {
     getMock.mockRejectedValue(http(404));
     createMock.mockRejectedValue(http(503));
     const user = userEvent.setup();
@@ -138,7 +138,9 @@ describe("Scenario 2 — backend 500/503 on submit", () => {
     await fillValidPersonalForm(user, container);
     await user.click(screen.getByText("onboarding8.personal.continueButton"));
 
-    await waitFor(() => expect(screen.getByText("onboarding8.errorGeneric")).toBeInTheDocument(), { timeout: 5000 });
+    // Fase 4: a transient failure must say the data is kept, not the
+    // generic "couldn't save" — it genuinely is, via the autosave draft.
+    await waitFor(() => expect(screen.getByText("onboarding8.errorTransientKeptLocally")).toBeInTheDocument(), { timeout: 5000 });
     // Still on "personal" — a failed save never silently advances.
     expect(screen.getByText("onboarding8.personal.title")).toBeInTheDocument();
   }, 10000);
@@ -154,7 +156,9 @@ describe("Scenario 2 — backend 500/503 on submit", () => {
     await fillValidPersonalForm(user, container);
     await user.click(screen.getByText("onboarding8.personal.continueButton"));
 
-    await waitFor(() => expect(screen.getByText("onboarding8.errorGeneric")).toBeInTheDocument());
+    // A definitive, non-transient 4xx is a validation error, not a
+    // connection problem — distinct copy from the transient-retry case.
+    await waitFor(() => expect(screen.getByText("onboarding8.errorValidation")).toBeInTheDocument());
     expect(screen.queryByText("Internal Server Error")).not.toBeInTheDocument();
   });
 });
@@ -188,9 +192,46 @@ describe("Scenarios 3/4 — timeout / lost internet", () => {
     await fillValidPersonalForm(user, container);
     await user.click(screen.getByText("onboarding8.personal.continueButton"));
 
-    await waitFor(() => expect(screen.getByText("onboarding8.errorGeneric")).toBeInTheDocument(), { timeout: 5000 });
+    await waitFor(() => expect(screen.getByText("onboarding8.errorTransientKeptLocally")).toBeInTheDocument(), { timeout: 5000 });
     expect(createMock).toHaveBeenCalledTimes(3); // initial + 2 retries, then gives up
   }, 10000);
+});
+
+describe("Fase 4 — error-state machine", () => {
+  it("shows the honest 'retrying' banner while a transient failure is being retried, mid-flight", async () => {
+    getMock.mockRejectedValue(http(404));
+    createMock
+      .mockRejectedValueOnce(networkError())
+      .mockResolvedValueOnce({ data: baseProfile({ birth_date: "2000-04-19", country: "mx" }) });
+    const user = userEvent.setup();
+    const { container } = render(<OnboardingQuickPage />);
+
+    await waitFor(() => screen.getByText("onboarding8.welcome.title"));
+    await user.click(screen.getByText("onboarding8.welcome.cta"));
+    await fillValidPersonalForm(user, container);
+    await user.click(screen.getByText("onboarding8.personal.continueButton"));
+
+    // Between the first failed attempt and the (later) successful retry.
+    await waitFor(() => expect(screen.getByText("onboarding8.retrying")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("onboarding8.goals.title")).toBeInTheDocument(), { timeout: 5000 });
+  }, 10000);
+
+  it("a 401 never shows its own error — the global session-expired banner already covers it", async () => {
+    getMock.mockRejectedValue(http(404));
+    createMock.mockRejectedValue(http(401));
+    const user = userEvent.setup();
+    const { container } = render(<OnboardingQuickPage />);
+
+    await waitFor(() => screen.getByText("onboarding8.welcome.title"));
+    await user.click(screen.getByText("onboarding8.welcome.cta"));
+    await fillValidPersonalForm(user, container);
+    await user.click(screen.getByText("onboarding8.personal.continueButton"));
+
+    await waitFor(() => expect(createMock).toHaveBeenCalledTimes(1));
+    expect(screen.queryByText("onboarding8.errorGeneric")).not.toBeInTheDocument();
+    expect(screen.queryByText("onboarding8.errorTransientKeptLocally")).not.toBeInTheDocument();
+    expect(screen.queryByText("onboarding8.errorValidation")).not.toBeInTheDocument();
+  });
 });
 
 describe("Scenario 5 — repeated taps", () => {
