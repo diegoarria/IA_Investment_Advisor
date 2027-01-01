@@ -360,8 +360,24 @@ export default function OnboardingQuickPage() {
   // ── step: done — the ONLY place the trial starts ─────────────────────
   async function handleFinish() {
     setLoading(true); setError("");
+    // complete-onboarding is idempotent server-side (a no-op once
+    // onboarding_completed_at is set — see its docstring), so retrying a
+    // transient failure here is safe and never risks a second trial.
+    const attempt = async (n: number): ReturnType<typeof profileApi.completeOnboarding> => {
+      try {
+        return await profileApi.completeOnboarding();
+      } catch (err: unknown) {
+        const status = (err as { response?: { status?: number } })?.response?.status;
+        const isTransient = status === undefined || status === 429 || status === 502 || status === 503 || status === 504;
+        if (isTransient && n < 2) {
+          await new Promise((r) => setTimeout(r, 800 * (n + 1)));
+          return attempt(n + 1);
+        }
+        throw err;
+      }
+    };
     try {
-      const res = await profileApi.completeOnboarding();
+      const res = await attempt(0);
       setLocalProfile(res.data);
       setProfile(res.data);
       useSubscriptionStore.getState().fetchStatus();

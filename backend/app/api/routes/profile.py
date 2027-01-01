@@ -82,7 +82,16 @@ def _resize_avatar(image_bytes: bytes) -> bytes:
 
 async def _get_profile_or_404(user_id: str) -> dict:
     db = get_supabase()
-    result = await run_query(db.table("user_profiles").select("*").eq("user_id", user_id))
+    try:
+        result = await run_query(db.table("user_profiles").select("*").eq("user_id", user_id))
+    except Exception as exc:
+        # Found during the 2027-01-01 Fase 5 audit — this helper backs
+        # update_profile, called on almost every onboarding step (savePatch)
+        # for the "goals"/"tools"/"demo"/"broker"/"plan" markers, so a raw
+        # Postgrest error here must degrade the same way as every other DB
+        # call in this file, not surface as an unguarded 500.
+        logger.error("_get_profile_or_404: lookup failed for user_id=%s: %s", user_id, exc)
+        raise HTTPException(status_code=503, detail="No se pudo verificar tu perfil. Intenta de nuevo en unos segundos.")
     if not result.data:
         raise HTTPException(status_code=404, detail="Profile not found. Complete onboarding first.")
     return result.data[0]
@@ -391,9 +400,16 @@ async def complete_onboarding(user_id: str = Depends(get_current_user_id)):
     accounts — e.g. Diego's own — never get an auto trial, same guard
     create_profile's old trial-start logic always used)."""
     db = get_supabase()
-    existing = await run_query(
-        db.table("user_profiles").select("*").eq("user_id", user_id)
-    )
+    try:
+        existing = await run_query(
+            db.table("user_profiles").select("*").eq("user_id", user_id)
+        )
+    except Exception as exc:
+        # Found during the 2027-01-01 step-02 incident's Fase 5 audit —
+        # this is the trial-starting endpoint, so it must degrade the same
+        # way as every other DB call here, never leak a raw 500.
+        logger.error("complete_onboarding: existing-row lookup failed for user_id=%s: %s", user_id, exc)
+        raise HTTPException(status_code=503, detail="No se pudo activar tu cuenta. Intenta de nuevo en unos segundos.")
     if not existing.data:
         raise HTTPException(status_code=404, detail="Profile not found. Complete onboarding first.", headers={"X-User-Id": user_id})
     row = existing.data[0]
@@ -445,7 +461,14 @@ async def get_profile(current_user: dict = Depends(get_current_user)):
         return _to_user_profile(cached)
 
     db = get_supabase()
-    result = await run_query(db.table("user_profiles").select("*").eq("user_id", user_id))
+    try:
+        result = await run_query(db.table("user_profiles").select("*").eq("user_id", user_id))
+    except Exception as exc:
+        # Found during the 2027-01-01 Fase 5 audit — get_profile is called on
+        # every onboarding step's mount, so a raw Postgrest error here must
+        # degrade the same way as every other DB call in this file.
+        logger.error("get_profile: lookup failed for user_id=%s: %s", user_id, exc)
+        raise HTTPException(status_code=503, detail="No se pudo cargar tu perfil. Intenta de nuevo en unos segundos.")
     if result.data:
         data = result.data[0]
     elif email:
@@ -691,9 +714,13 @@ async def update_profile(
     db = get_supabase()
     updates = {k: v for k, v in data.model_dump(exclude_none=True).items()}
     updates["updated_at"] = datetime.now(timezone.utc).isoformat()
-    result = await run_query(
-        db.table("user_profiles").update(updates).eq("user_id", user_id)
-    )
+    try:
+        result = await run_query(
+            db.table("user_profiles").update(updates).eq("user_id", user_id)
+        )
+    except Exception as exc:
+        logger.error("update_profile: update failed for user_id=%s: %s", user_id, exc)
+        raise HTTPException(status_code=503, detail="No se pudieron guardar los cambios. Intenta de nuevo en unos segundos.")
     if not result.data:
         # Same class of bug create_profile's update branch was hardened
         # against (see that function's own comment): an update() that

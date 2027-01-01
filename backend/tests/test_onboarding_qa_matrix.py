@@ -21,9 +21,9 @@ from fastapi import HTTPException
 
 from app.api.routes.admin import ResetOnboardingRequest, admin_reset_onboarding
 from app.api.routes.billing import _get_status
-from app.api.routes.profile import complete_onboarding, create_profile
+from app.api.routes.profile import complete_onboarding, create_profile, get_profile, update_profile
 from app.api.routes.sync import start_trial
-from app.models.user import UserProfileCreate
+from app.models.user import UserProfileCreate, UserProfileUpdate
 
 
 class SimpleNamespaceResult:
@@ -285,6 +285,56 @@ class TestStep02ProductionIncidentReproduction:
             mock_run_query.side_effect = MissingColumnError()
             with pytest.raises(HTTPException) as exc_info:
                 await start_trial(user_id="u1")
+
+        assert exc_info.value.status_code == 503
+        assert "Internal Server Error" not in exc_info.value.detail
+        assert exc_info.value.detail
+
+
+class TestFase5CompletionAndReadPathsDegradeGracefully:
+    """Fase 5 audit (2027-01-01): a systematic pass over every DB call the
+    8-step onboarding flow actually hits, looking for the same unguarded-
+    query gap that caused the step-02 incident. Found and fixed three more:
+    complete_onboarding's existing-row lookup (the only place the trial
+    starts), get_profile's lookup (called on every step's mount), and
+    update_profile's (backing savePatch, called on almost every step's
+    marker write)."""
+
+    @pytest.mark.asyncio
+    async def test_complete_onboarding_degrades_gracefully_instead_of_raw_500(self):
+        mock_db = MagicMock()
+        with patch("app.api.routes.profile.get_supabase", return_value=mock_db), \
+             patch("app.api.routes.profile.run_query", new_callable=AsyncMock) as mock_run_query:
+            mock_run_query.side_effect = MissingColumnError()
+            with pytest.raises(HTTPException) as exc_info:
+                await complete_onboarding(user_id="u1")
+
+        assert exc_info.value.status_code == 503
+        assert "Internal Server Error" not in exc_info.value.detail
+        assert exc_info.value.detail
+
+    @pytest.mark.asyncio
+    async def test_get_profile_degrades_gracefully_instead_of_raw_500(self):
+        mock_db = MagicMock()
+        with patch("app.api.routes.profile.get_supabase", return_value=mock_db), \
+             patch("app.api.routes.profile.cache_get", return_value=None), \
+             patch("app.api.routes.profile.run_query", new_callable=AsyncMock) as mock_run_query:
+            mock_run_query.side_effect = MissingColumnError()
+            with pytest.raises(HTTPException) as exc_info:
+                await get_profile(current_user={"id": "u1", "email": "u1@example.com"})
+
+        assert exc_info.value.status_code == 503
+        assert "Internal Server Error" not in exc_info.value.detail
+        assert exc_info.value.detail
+
+    @pytest.mark.asyncio
+    async def test_update_profile_lookup_degrades_gracefully_instead_of_raw_500(self):
+        mock_db = MagicMock()
+        with patch("app.api.routes.profile.get_supabase", return_value=mock_db), \
+             patch("app.api.routes.profile.run_query", new_callable=AsyncMock) as mock_run_query:
+            mock_run_query.side_effect = MissingColumnError()
+            with pytest.raises(HTTPException) as exc_info:
+                await update_profile(data=UserProfileUpdate(), user_id="u1")
 
         assert exc_info.value.status_code == 503
         assert "Internal Server Error" not in exc_info.value.detail
