@@ -448,6 +448,8 @@ async def get_portfolio_correlation(user_id: str, portfolio_id: str = "default",
             "full_correlation_coverage": {},
             "downside_correlation": {"pairs": [], "average": None, "insufficient_data": True, "preliminary": False, "computed_pairs": 0, "total_pairs": 0, "insufficient_pairs": 0},
             "diagnosis": None,
+            "correlation_insights": None,
+            "analysis_period": None,
             "risk": {"status": "insufficient_data", "annualized_volatility_pct": None, "max_drawdown_pct": None, "weighted_beta": None, "weighted_beta_coverage_pct": None},
             "reference_index": "SPY",
         }

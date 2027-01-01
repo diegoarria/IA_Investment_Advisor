@@ -309,6 +309,166 @@ def build_diversification_diagnosis(
     return {"finding": finding, "evidence": evidence, "interpretation": interpretation, "implication": implication}
 
 
+_PAIR_CONSIDERATIONS_TEXT = (
+    "Esta correlación es histórica: describe cómo se han movido estos dos activos "
+    "en el pasado, no garantiza que mantengan la misma relación en el futuro. "
+    "Correlación no es lo mismo que causalidad — que dos activos se muevan juntos "
+    "no significa que uno cause los movimientos del otro, ni que estén protegidos "
+    "de pérdidas simultáneas."
+)
+
+
+def interpret_correlation_value(value: float | None) -> dict:
+    """Traduce un coeficiente de Pearson a una escala educativa (Diego,
+    2026-12-31: "el usuario ve +0.34, +0.80... pero no entiende qué
+    significan"). Los rangos son orientativos y viven en un solo lugar —
+    nunca se presentan como un estándar estadístico universal, y el
+    frontend nunca los reimplementa.
+
+    Umbrales (sobre el valor absoluto, el signo solo decide la dirección):
+    >=0.85 muy alta · >=0.60 alta · >=0.30 moderada · <0.30 poca o ninguna."""
+    if value is None:
+        return {
+            "bucket": "undefined",
+            "label": "Correlación no definida",
+            "explanation": "No hay suficientes meses de historial en común entre estos dos activos para calcular una correlación.",
+        }
+    abs_v = abs(value)
+    if abs_v >= 0.85:
+        strength = "muy alta"
+    elif abs_v >= 0.60:
+        strength = "alta"
+    elif abs_v >= 0.30:
+        strength = "moderada"
+    else:
+        strength = "poca o ninguna"
+
+    if strength == "poca o ninguna":
+        return {
+            "bucket": "low",
+            "label": "Poca o ninguna relación lineal",
+            "explanation": "No se observa una relación lineal apreciable entre los movimientos de estos dos activos.",
+        }
+
+    sign = "positiva" if value > 0 else "negativa"
+    direction = "en la misma dirección" if sign == "positiva" else "en direcciones opuestas"
+    bucket = f"{sign}_{strength.replace(' ', '_')}"
+    label = f"Correlación {sign} {strength}"
+    explanation = f"Los activos tienden a moverse {direction} de manera {strength}."
+    return {"bucket": bucket, "label": label, "explanation": explanation}
+
+
+def describe_pair_observation(ticker_a: str, ticker_b: str, value: float | None, n_months: int) -> str:
+    """Sección C ("¿Qué observamos?") — cómo se han relacionado
+    históricamente los movimientos de este par concreto, en lenguaje
+    simple, nunca una plantilla genérica sin los datos reales del par."""
+    if value is None:
+        return (
+            f"{ticker_a} y {ticker_b} no tienen suficientes meses de historial en común "
+            f"({n_months} de al menos 2 necesarios) para calcular cómo se han relacionado sus movimientos."
+        )
+    interp = interpret_correlation_value(value)
+    return (
+        f"En los últimos {n_months} meses con datos en común, {ticker_a} y {ticker_b} muestran una "
+        f"correlación de {value:+.2f}. {interp['explanation']}"
+    )
+
+
+def describe_pair_portfolio_impact(
+    ticker_a: str,
+    ticker_b: str,
+    value: float | None,
+    weight_a: float | None,
+    weight_b: float | None,
+) -> str | None:
+    """Sección D ("¿Cómo afecta a tu portafolio?") — usa las ponderaciones
+    REALES de ambas posiciones para contextualizar la relación. Diego:
+    "no mostrar diagnósticos personalizados si faltan datos necesarios" —
+    None (nunca un texto fabricado) si falta el valor o cualquiera de los
+    dos pesos. Nunca afirma que la correlación causa una pérdida conjunta
+    ni confunde correlación con contribución al riesgo (eso requiere
+    volatilidades/covarianzas, que este texto no calcula ni insinúa)."""
+    if value is None or weight_a is None or weight_b is None:
+        return None
+    wa_pct = round(weight_a * 100, 1)
+    wb_pct = round(weight_b * 100, 1)
+    combined_pct = round((weight_a + weight_b) * 100, 1)
+    interp = interpret_correlation_value(value)
+    if value >= 0.60:
+        tail = "por lo que parte de tu exposición podría comportarse de manera similar durante determinados periodos."
+    elif value <= -0.60:
+        tail = "por lo que, en algunos periodos, el movimiento de uno podría compensar parcialmente el del otro — sin que esto sea una garantía."
+    else:
+        tail = "una relación de esta magnitud no permite asumir que se mueven igual, ni que uno protege al otro frente a pérdidas."
+    return (
+        f"{ticker_a} representa {wa_pct}% de tu portafolio y {ticker_b} representa {wb_pct}% "
+        f"(juntos, {combined_pct}%). Su correlación histórica es de {value:+.2f} — {interp['label'].lower()} — {tail}"
+    )
+
+
+def summarize_correlation_matrix(tickers: list[str], full_correlation: dict[str, dict[str, float | None]]) -> dict | None:
+    """Sección 4 (interpretación del portafolio completo): pares con
+    mayor/menor correlación, pares negativos, promedio y cobertura —
+    SIEMPRE sobre pares únicos (a, b) una sola vez, nunca contando cada
+    par dos veces como hace la matriz simétrica. None (nunca un resumen
+    fabricado) si ningún par tiene un valor calculable."""
+    pairs = [
+        {"a": a, "b": b, "value": full_correlation.get(a, {}).get(b)}
+        for i, a in enumerate(tickers)
+        for b in tickers[i + 1:]
+    ]
+    total_pairs = len(pairs)
+    valid = [p for p in pairs if p["value"] is not None]
+    if not valid:
+        return None
+    average = round(sum(p["value"] for p in valid) / len(valid), 4)
+    highest = max(valid, key=lambda p: p["value"])
+    lowest = min(valid, key=lambda p: p["value"])
+    negative_pairs = sorted((p for p in valid if p["value"] < 0), key=lambda p: p["value"])
+    return {
+        "average": average,
+        "analyzed_pairs": len(valid),
+        "total_pairs": total_pairs,
+        "coverage_pct": round(len(valid) / total_pairs * 100, 1) if total_pairs else 0.0,
+        "highest_pair": dict(highest),
+        "lowest_pair": dict(lowest),
+        "negative_pairs": [dict(p) for p in negative_pairs],
+    }
+
+
+def build_correlation_insights(
+    tickers: list[str],
+    full_correlation: dict[str, dict[str, float | None]],
+    full_correlation_coverage: dict[str, dict[str, int]],
+    weights: dict[str, float],
+) -> dict | None:
+    """Ensambla, por cada par único (a, b), toda la interpretación que pide
+    Diego (escala educativa, observación histórica, impacto ponderado en
+    el portafolio real) — una sola vez aquí, nunca reimplementada en Web
+    o Mobile. None si no hay al menos 2 tickers (nada que interpretar)."""
+    if len(tickers) < 2:
+        return None
+    pairs = []
+    for i, a in enumerate(tickers):
+        for b in tickers[i + 1:]:
+            value = full_correlation.get(a, {}).get(b)
+            n_months = full_correlation_coverage.get(a, {}).get(b, 0)
+            pairs.append({
+                "a": a,
+                "b": b,
+                "value": value,
+                "n_months": n_months,
+                **interpret_correlation_value(value),
+                "observation": describe_pair_observation(a, b, value, n_months),
+                "portfolio_impact": describe_pair_portfolio_impact(a, b, value, weights.get(a), weights.get(b)),
+            })
+    return {
+        "pairs": pairs,
+        "summary": summarize_correlation_matrix(tickers, full_correlation),
+        "considerations": _PAIR_CONSIDERATIONS_TEXT,
+    }
+
+
 def _empty_risk() -> dict:
     return {
         "status": "insufficient_data",
@@ -435,6 +595,8 @@ async def compute_portfolio_correlation(weights: dict[str, float]) -> dict:
             "full_correlation_coverage": {},
             "downside_correlation": {"pairs": [], "average": None, "insufficient_data": True, "preliminary": False, "computed_pairs": 0, "total_pairs": 0, "insufficient_pairs": 0},
             "diagnosis": None,
+            "correlation_insights": None,
+            "analysis_period": None,
             "risk": _empty_risk(),
             "reference_index": _REFERENCE_INDEX,
         }
@@ -486,6 +648,8 @@ async def compute_portfolio_correlation(weights: dict[str, float]) -> dict:
             "full_correlation_coverage": {},
             "downside_correlation": {"pairs": [], "average": None, "insufficient_data": True, "preliminary": False, "computed_pairs": 0, "total_pairs": 0, "insufficient_pairs": 0},
             "diagnosis": None,
+            "correlation_insights": None,
+            "analysis_period": {"start": requested_start.isoformat(), "end": request_end.isoformat()},
             "risk": risk,
             "reference_index": _REFERENCE_INDEX,
         }
@@ -507,6 +671,7 @@ async def compute_portfolio_correlation(weights: dict[str, float]) -> dict:
 
     top_weight_pct = round(max(weights.values()) * 100, 2) if weights else None
     diagnosis = build_diversification_diagnosis(full_avg, downside_correlation["average"], top_weight_pct)
+    correlation_insights = build_correlation_insights(tickers, full_correlation, full_correlation_coverage, weights)
 
     risk = _compute_risk_block(tickers, weights, fetched, betas)
 
@@ -520,6 +685,8 @@ async def compute_portfolio_correlation(weights: dict[str, float]) -> dict:
         "full_correlation_coverage": full_correlation_coverage,
         "downside_correlation": downside_correlation,
         "diagnosis": diagnosis,
+        "correlation_insights": correlation_insights,
+        "analysis_period": {"start": requested_start.isoformat(), "end": request_end.isoformat()},
         "risk": risk,
         "reference_index": _REFERENCE_INDEX,
     }

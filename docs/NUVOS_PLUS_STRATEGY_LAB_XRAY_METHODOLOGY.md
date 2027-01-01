@@ -142,6 +142,20 @@ documenta las decisiones concretas tomadas al implementarlo:
   true` cuando CERO pares del portafolio tienen `n >= 2`. La respuesta
   siempre incluye `computed_pairs`/`total_pairs`/`insufficient_pairs` para
   que la UI muestre cuántos pares entraron al promedio y cuántos no.
+- **Interpretación educativa de la matriz** (2026-12-31, Diego: "el usuario ve
+  +0.34, +0.80... pero no entiende qué significan"): `build_correlation_insights`
+  genera, por cada par único, una escala orientativa (`interpret_correlation_value`
+  — `>=0.85` muy alta, `>=0.60` alta, `>=0.30` moderada, por debajo poca o
+  ninguna; nunca presentada como un estándar universal), una observación en
+  lenguaje simple (`describe_pair_observation`) y el impacto en el portafolio
+  REAL usando las ponderaciones de ambas posiciones (`describe_pair_portfolio_impact`
+  — `None`, nunca un texto fabricado, si falta el valor o cualquiera de los dos
+  pesos; nunca afirma que la correlación causa una pérdida conjunta ni la
+  confunde con contribución al riesgo). `summarize_correlation_matrix` agrega
+  el par con mayor/menor correlación, los pares negativos, el promedio y la
+  cobertura — sin usar solo el promedio para calificar la diversificación.
+  Todo esto vive EXCLUSIVAMENTE en el backend (`correlation_insights` en la
+  respuesta); Web y Mobile solo lo presentan, nunca lo recalculan.
 - **Beta ponderado**: `SUM(peso_i × beta_i)` solo sobre los activos que tienen
   un beta real de FMP (reutilizado del pipeline DCF/WACC existente,
   `financial_data_service.get_beta`) — un activo sin beta reduce el peso

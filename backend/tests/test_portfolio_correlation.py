@@ -287,6 +287,118 @@ def test_diagnosis_small_gap_branch_is_a_different_sentence():
     assert big_gap["finding"] != small_gap["finding"] != stable["finding"]
 
 
+# ─── interpret_correlation_value / describe_* / summarize_correlation_matrix:
+# interpretación educativa de la matriz de correlación (2026-12-31, Diego:
+# "el usuario ve +0.34, +0.80... pero no entiende qué significan") ──
+
+def test_interpret_correlation_value_none_is_undefined_not_fabricated():
+    result = corr.interpret_correlation_value(None)
+    assert result["bucket"] == "undefined"
+
+
+def test_interpret_correlation_value_buckets_by_magnitude_and_sign():
+    assert corr.interpret_correlation_value(0.95)["bucket"] == "positiva_muy_alta"
+    assert corr.interpret_correlation_value(0.80)["bucket"] == "positiva_alta"
+    assert corr.interpret_correlation_value(0.50)["bucket"] == "positiva_moderada"
+    assert corr.interpret_correlation_value(0.34)["bucket"] == "positiva_moderada"
+    assert corr.interpret_correlation_value(0.10)["bucket"] == "low"
+    assert corr.interpret_correlation_value(0.0)["bucket"] == "low"
+    assert corr.interpret_correlation_value(-0.50)["bucket"] == "negativa_moderada"
+    assert corr.interpret_correlation_value(-0.95)["bucket"] == "negativa_muy_alta"
+
+
+def test_interpret_correlation_value_never_claims_causation():
+    for v in (0.95, 0.5, -0.5, -0.95, 0.1, None):
+        result = corr.interpret_correlation_value(v)
+        assert "causa" not in result["explanation"].lower()
+
+
+def test_describe_pair_observation_insufficient_data_explains_why():
+    text = corr.describe_pair_observation("AAPL", "NEWCO", None, 1)
+    assert "AAPL" in text and "NEWCO" in text
+    assert "1" in text  # refleja el n_months real, no un texto genérico
+
+
+def test_describe_pair_observation_uses_the_real_value_and_n_months():
+    text = corr.describe_pair_observation("AAPL", "MSFT", 0.42, 48)
+    assert "48" in text
+    assert "0.42" in text
+
+
+def test_describe_pair_portfolio_impact_none_when_value_missing():
+    assert corr.describe_pair_portfolio_impact("AAPL", "MSFT", None, 0.2, 0.3) is None
+
+
+def test_describe_pair_portfolio_impact_none_when_weight_missing():
+    assert corr.describe_pair_portfolio_impact("AAPL", "MSFT", 0.5, None, 0.3) is None
+    assert corr.describe_pair_portfolio_impact("AAPL", "MSFT", 0.5, 0.2, None) is None
+
+
+def test_describe_pair_portfolio_impact_uses_real_weights_never_fabricates_joint_loss():
+    text = corr.describe_pair_portfolio_impact("NVDA", "VOO", 0.80, 0.20, 0.35)
+    assert "20.0%" in text and "35.0%" in text
+    assert "0.80" in text
+    assert "pérdida" not in text.lower()  # nunca afirma que correlación implica pérdida conjunta
+
+
+def test_summarize_correlation_matrix_none_when_no_pair_is_computable():
+    full = {"A": {"B": None}, "B": {"A": None}}
+    assert corr.summarize_correlation_matrix(["A", "B"], full) is None
+
+
+def test_summarize_correlation_matrix_reports_highest_lowest_and_negative_pairs():
+    full = {
+        "A": {"B": 0.8, "C": -0.3},
+        "B": {"A": 0.8, "C": 0.1},
+        "C": {"A": -0.3, "B": 0.1},
+    }
+    summary = corr.summarize_correlation_matrix(["A", "B", "C"], full)
+    assert summary["analyzed_pairs"] == 3
+    assert summary["total_pairs"] == 3
+    assert summary["coverage_pct"] == 100.0
+    assert summary["highest_pair"] == {"a": "A", "b": "B", "value": 0.8}
+    assert summary["lowest_pair"] == {"a": "A", "b": "C", "value": -0.3}
+    assert summary["negative_pairs"] == [{"a": "A", "b": "C", "value": -0.3}]
+    assert summary["average"] == pytest.approx((0.8 - 0.3 + 0.1) / 3, abs=1e-6)
+
+
+def test_summarize_correlation_matrix_excludes_uncomputable_pairs_from_coverage():
+    full = {
+        "A": {"B": 0.5, "C": None},
+        "B": {"A": 0.5, "C": None},
+        "C": {"A": None, "B": None},
+    }
+    summary = corr.summarize_correlation_matrix(["A", "B", "C"], full)
+    assert summary["analyzed_pairs"] == 1
+    assert summary["total_pairs"] == 3
+    assert summary["coverage_pct"] == pytest.approx(100 / 3, abs=0.1)
+
+
+def test_build_correlation_insights_none_with_fewer_than_two_tickers():
+    assert corr.build_correlation_insights(["A"], {}, {}, {"A": 1.0}) is None
+
+
+def test_build_correlation_insights_one_row_per_unique_pair_never_diagonal():
+    full = {"A": {"B": 0.5, "A": None}, "B": {"A": 0.5, "B": None}}
+    coverage = {"A": {"B": 12}, "B": {"A": 12}}
+    insights = corr.build_correlation_insights(["A", "B"], full, coverage, {"A": 0.4, "B": 0.6})
+    assert len(insights["pairs"]) == 1
+    pair = insights["pairs"][0]
+    assert pair["a"] == "A" and pair["b"] == "B"
+    assert pair["value"] == 0.5
+    assert pair["n_months"] == 12
+    assert pair["portfolio_impact"] is not None  # ambos pesos están disponibles
+    assert insights["summary"]["average"] == 0.5
+    assert insights["considerations"]  # texto de consideraciones siempre presente
+
+
+def test_build_correlation_insights_portfolio_impact_is_none_without_weight_data():
+    full = {"A": {"B": 0.5}, "B": {"A": 0.5}}
+    coverage = {"A": {"B": 12}, "B": {"A": 12}}
+    insights = corr.build_correlation_insights(["A", "B"], full, coverage, {})
+    assert insights["pairs"][0]["portfolio_impact"] is None
+
+
 # ─── compute_portfolio_correlation: REGRESSION — the real portfolio must
 # ALWAYS be analyzable, no matter how recent any single position is ──
 #
