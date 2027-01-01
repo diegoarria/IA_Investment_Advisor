@@ -247,12 +247,20 @@ export default function PortfolioXRayScreen() {
                     onPairPress={(a, b) => setSelectedPair((prev) => (prev && ((prev.a === a && prev.b === b) || (prev.a === b && prev.b === a)) ? null : { a, b }))}
                   />
                   {selectedInsight && data.correlation_insights && (
-                    <CorrelationPairDetails
-                      insight={selectedInsight}
-                      period={data.analysis_period}
-                      considerations={data.correlation_insights.considerations}
-                      colors={colors}
-                    />
+                    <>
+                      <CorrelationPairDetails
+                        insight={selectedInsight}
+                        period={data.analysis_period}
+                        considerations={data.correlation_insights.considerations}
+                        colors={colors}
+                      />
+                      <TouchableOpacity
+                        onPress={() => router.push({ pathname: "/etf/correlation-intelligence", params: { module: "3", pair: `${selectedInsight.a}-${selectedInsight.b}` } } as any)}
+                        style={{ marginTop: -4, marginBottom: 10 }}
+                      >
+                        <Text style={{ fontSize: 11.5, fontFamily: "DMSans_700Bold", color: colors.accent }}>Profundizar en Correlation Intelligence →</Text>
+                      </TouchableOpacity>
+                    </>
                   )}
                   {data.correlation_insights?.summary && (
                     <CorrelationSummaryText summary={data.correlation_insights.summary} topWeightPct={topWeightPct} colors={colors} />
@@ -321,11 +329,13 @@ export default function PortfolioXRayScreen() {
                   colors={colors}
                   body="La correlación completa te dice si tus activos suelen moverse juntos en general. La correlación en caídas te dice algo más importante: si se mueven juntos específicamente cuando el mercado está cayendo, que es cuando la diversificación realmente importa. El diagnóstico combina ambas lecturas, junto con qué tan concentrado está tu portafolio, para explicarte qué tan protegido estás realmente — no es una predicción de lo que pasará, sino una lectura de cómo se comportaron tus activos en el pasado."
                 />
-                <HowToInterpretPanel
-                  title="¿Cómo interpretar la correlación?"
-                  colors={colors}
-                  body={"Qué mide: qué tan parecido se han movido dos activos, históricamente, en un rango de -1.00 a +1.00.\n\nCómo interpretar sus valores: cercano a +1 es muy consistente en la misma dirección; cercano a 0, poca relación lineal; cercano a -1, direcciones opuestas de forma consistente. Son rangos orientativos, no un estándar universal.\n\nPor qué importa: activos con correlación baja o negativa pueden suavizar el comportamiento conjunto de tu portafolio, aunque no lo garantizan.\n\nQué no puede decirnos: correlación no es causalidad, no mide el riesgo total de tu portafolio, y un valor histórico no asegura que la relación se mantenga igual en el futuro."}
-                />
+                <TouchableOpacity
+                  onPress={() => router.push("/etf/correlation-intelligence" as any)}
+                  style={{ marginTop: 4, marginBottom: 14, borderRadius: 12, borderWidth: 1, borderColor: "rgba(22,163,74,0.32)", backgroundColor: "#020c06", padding: 12 }}
+                >
+                  <Text style={{ fontSize: 12.5, fontFamily: "DMSans_800ExtraBold", color: "#4ADE80", marginBottom: 2 }}>Correlation Intelligence →</Text>
+                  <Text style={{ fontSize: 10.5, color: "#9CB3A3" }}>Entiende cómo se relacionan tus inversiones en menos de 2 minutos</Text>
+                </TouchableOpacity>
               </>
             )}
           </>
