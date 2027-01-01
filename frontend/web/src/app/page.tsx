@@ -7,7 +7,7 @@ import { auth, profile as profileApi, screenerApi, etfApi } from "@/lib/api";
 import { applyPendingReferralIfAny } from "@/lib/referral";
 import { consumeReturnTo } from "@/lib/returnTo";
 import { getSupabaseClient } from "@/lib/supabase";
-import { useAuthStore, useProfileStore, useLanguageStore, enterGuestMode, isGuestUser, getGuestId } from "@/lib/store";
+import { useAuthStore, useProfileStore, useLanguageStore, enterGuestMode, getGuestId } from "@/lib/store";
 import { Eye, EyeOff, ArrowRight, User, PieChart, Search, ListChecks } from "lucide-react";
 import LandingPage from "@/components/marketing/LandingPage";
 import LandingNavbar from "@/components/marketing/LandingNavbar";
@@ -22,12 +22,6 @@ import {
   readOnboardingGoal,
   type OnboardingGoal,
 } from "@/lib/onboardingAnalytics";
-
-// Stage D: shown at most once, ever, per browser — a visitor who's already
-// seen the Bienvenida screen (whatever they did next) never sees it again,
-// same "no pantalla obligatoria cada vez que se abre Nuvos" rule the goal
-// screen already follows.
-const WELCOME_SEEN_KEY = "nuvos_seen_welcome";
 
 export default function Home() {
   return (
@@ -61,11 +55,10 @@ function HomeContent() {
   // already saved (e.g. a guest who explored Empresa/ETF via the Radar
   // public route and is now coming back to create an account) — Stage C:
   // never lose the intention the user already gave us.
-  // "welcome" = Stage D's Bienvenida screen (title + 3 actions, no form) —
-  // shown only to a truly first-ever, unknown visitor (see the ?auth=1
-  // catch-block below); every other entry point (?auth=1 explicitly,
-  // ?mode=register, a returning guest) is unaffected and starts at its
-  // existing mode exactly as before.
+  // "welcome" = the full marketing landing — the mandatory first screen for
+  // any visitor without a real session, every single visit (see the
+  // ?auth=1 catch-block below); ?auth=1/?mode=register are the only
+  // explicit escape hatches that skip straight to the login/register form.
   const [mode, setMode]             = useState<"login" | "register" | "forgot" | "goal" | "welcome" | "preview">(
     () => (searchParams.get("mode") === "register" ? (readOnboardingGoal() ? "register" : "goal") : "login")
   );
@@ -152,31 +145,19 @@ function HomeContent() {
           router.replace("/onboarding/quick");
           return;
         }
-        // No valid session (or profileApi itself failed) — send straight
-        // into guest exploration instead of showing the login form, unless
-        // ?auth=1 explicitly asked for it (see the comment on wantsAuthForm
-        // above). Mirrors exactly what the "Explorar sin cuenta" button
-        // below already sets. Chat with Arthur, not Home, is deliberately
-        // the first screen a stranger ever sees (Diego: "es la primera
-        // pantalla que quiero que vean") — it's the one screen that needs
-        // no portfolio, no positions, nothing personal to already feel like
-        // the real product.
+        // No valid session (or profileApi itself failed) — plain "/" always
+        // shows the marketing landing, no exceptions. Diego, 2027-01:
+        // "ESTO ES LO PRIMERO QUE VE UN USUARIO NUEVO, UN USUARIO GUEST, O
+        // CUALQUIER PERSONA QUE ENTRE POR PRIMERA VEZ... NADA DE LA CAJA DEL
+        // LOGIN, O LA PANTALLA DE ARTHUR EN SESIÓN DE GUEST" — overrides the
+        // previous once-ever Bienvenida + auto-guest-chat skip below
+        // (WELCOME_SEEN_KEY/isGuestUser), which used to drop a returning
+        // guest straight into /chat without this screen in the way. ?auth=1
+        // remains the one explicit escape hatch straight to the login/
+        // register form, for internal links whose real intent is signing
+        // in (PremiumBadge, AppSidebar's guest CTA, /join), not a plain "/"
+        // visit.
         if (!wantsAuthForm) {
-          // Stage D: a truly first-ever, unknown visitor (never seen the
-          // Bienvenida screen, never explored as a guest before) sees it
-          // once instead of silently dropping straight into guest chat.
-          // Anyone who's already been through it — or already explored as
-          // a guest via any other entry point — keeps the exact prior
-          // behavior (auto guest → /chat, no screen in the way at all).
-          let alreadySeenWelcome = false;
-          try {
-            alreadySeenWelcome = localStorage.getItem(WELCOME_SEEN_KEY) === "1" || isGuestUser();
-          } catch { /* Safari private mode — treat as never seen, harmless either way */ }
-          if (alreadySeenWelcome) {
-            enterGuestMode().finally(() => router.replace("/chat"));
-            return;
-          }
-          try { localStorage.setItem(WELCOME_SEEN_KEY, "1"); } catch { /* cosmetic only */ }
           setMode("welcome");
           setChecking(false);
           return;
@@ -371,13 +352,11 @@ function HomeContent() {
     );
   }
 
-  // Stage D (Bienvenida) is now the full marketing landing instead of a
-  // small two-button card — same trigger condition as before (a truly
-  // first-ever, unknown visitor; see the ?auth=1/WELCOME_SEEN_KEY gate in
-  // the effect above), same guest-first exits (Explorar sin cuenta still
-  // calls enterGuestMode() directly, never routes through a gate that
-  // could turn into a barrier). "Crear cuenta gratis" and "Iniciar sesión"
-  // both drop into the existing goal/login state machine unchanged.
+  // The full marketing landing — shown on every plain "/" visit without a
+  // real session (see the effect above), new visitor or returning guest
+  // alike. "Explorar sin cuenta" still calls enterGuestMode() directly
+  // (never a barrier); "Crear cuenta gratis" and "Iniciar sesión" both
+  // drop into the existing goal/login state machine unchanged.
   if (mode === "welcome") {
     return (
       <LandingPage

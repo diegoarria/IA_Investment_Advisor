@@ -1,11 +1,10 @@
 "use client";
 
 // Nuvos public marketing landing (2027-01) — replaces the old minimal
-// "Bienvenida" two-button card shown to a first-ever, unknown visitor
-// (see WELCOME_SEEN_KEY in app/page.tsx). Guest-first philosophy is fully
-// preserved by the caller: this component only ever renders for a visitor
-// who hasn't started exploring yet; a returning guest or a ?auth=1 deep
-// link never sees it (app/page.tsx decides that before rendering this).
+// "Bienvenida" two-button card. Mandatory first screen on every plain "/"
+// visit without a real session (app/page.tsx), new visitor or returning
+// guest alike — a ?auth=1 deep link is the only way to skip straight to
+// the login/register form instead.
 //
 // No fabricated stats, ratings, or testimonials — removed from the old
 // screen per Diego's explicit instruction (2027-01-01). Pricing reuses the
