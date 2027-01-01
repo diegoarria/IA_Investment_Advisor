@@ -39,6 +39,7 @@ import InfoTooltip from "@/components/plus/InfoTooltip";
 import InterpretPanel from "@/components/plus/InterpretPanel";
 import CorrelationPairPanel, { type PairInsight } from "@/components/plus/CorrelationPairPanel";
 import CorrelationSummary, { type CorrelationSummaryData } from "@/components/plus/CorrelationSummary";
+import CorrelationIntelligence, { type ReferenceScaleRow } from "@/components/plus/CorrelationIntelligence";
 import { portfolioExposureApi } from "@/lib/api";
 
 type Position = {
@@ -67,6 +68,7 @@ type CorrelationResponse = {
   diagnosis: { finding: string; evidence: string; interpretation: string; implication: string } | null;
   correlation_insights: { pairs: PairInsight[]; summary: CorrelationSummaryData | null; considerations: string } | null;
   analysis_period: { start: string; end: string } | null;
+  correlation_education: { reference_scale: ReferenceScaleRow[] } | null;
   risk: {
     status: "ok" | "insufficient_data";
     annualized_volatility_pct: number | null;
@@ -91,6 +93,9 @@ export default function PortfolioXRayPage() {
   const [error, setError] = useState(false);
   const [data, setData] = useState<CorrelationResponse | null>(null);
   const [selectedPair, setSelectedPair] = useState<{ a: string; b: string } | null>(null);
+  const [ciOpen, setCiOpen] = useState(false);
+  const [ciModule, setCiModule] = useState(0);
+  const [ciPairKey, setCiPairKey] = useState<string | null>(null);
 
   async function load() {
     setLoading(true);
@@ -195,12 +200,15 @@ export default function PortfolioXRayPage() {
                       La matriz de correlación te dice qué tan parecido se mueve cada par de activos en promedio. La correlación en caídas responde una pregunta más específica: si tus activos caen juntos justo cuando el mercado cae, aunque en promedio no parezcan muy relacionados. El diagnóstico de abajo combina ambas lecturas con la concentración de tu portafolio para darte una conclusión concreta, no genérica.
                     </InterpretPanel>
 
-                    <InterpretPanel title="¿Cómo interpretar la correlación?" tint={PLUS_ACCENT}>
-                      <p className="mb-2"><strong>Qué mide:</strong> qué tan parecido se han movido dos activos, históricamente, en un rango de -1.00 a +1.00. No mide precios, solo la relación entre sus retornos.</p>
-                      <p className="mb-2"><strong>Cómo interpretar sus valores:</strong> cercano a +1 significa que se movieron en la misma dirección de forma muy consistente; cercano a 0, que no hay una relación lineal apreciable; cercano a -1, que se movieron en direcciones opuestas. Estos rangos son orientativos, no un estándar universal.</p>
-                      <p className="mb-2"><strong>Por qué importa para la diversificación:</strong> tener activos con correlación baja o negativa puede suavizar el comportamiento conjunto de tu portafolio, aunque no lo garantiza.</p>
-                      <p><strong>Qué no puede decirnos:</strong> correlación no es causalidad, no mide el riesgo total de tu portafolio, y un valor histórico no asegura que la relación se mantenga igual en el futuro.</p>
-                    </InterpretPanel>
+                    <button
+                      type="button"
+                      onClick={() => { setCiModule(0); setCiPairKey(null); setCiOpen(true); }}
+                      className="w-full mb-4 flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl"
+                      style={{ background: "#020c06", border: "1px solid rgba(22,163,74,0.32)" }}
+                    >
+                      <span className="text-[12px] font-bold" style={{ color: "#4ADE80" }}>Correlation Intelligence →</span>
+                      <span className="text-[10.5px]" style={{ color: "#9CB3A3" }}>Entiende cómo se relacionan tus inversiones en menos de 2 minutos</span>
+                    </button>
 
                     {data.correlation_status === "insufficient_data" && (
                       <GlowCard tint="#f59e0b" className="mb-4">
@@ -241,6 +249,14 @@ export default function PortfolioXRayPage() {
                             considerations={data.correlation_insights.considerations}
                             onClose={() => setSelectedPair(null)}
                           />
+                          <button
+                            type="button"
+                            onClick={() => { setCiModule(3); setCiPairKey(`${selectedInsight.a}-${selectedInsight.b}`); setCiOpen(true); }}
+                            className="text-[11.5px] font-bold mt-1"
+                            style={{ color: PLUS_ACCENT }}
+                          >
+                            Profundizar en Correlation Intelligence →
+                          </button>
                         </div>
                       )}
                       {data.correlation_insights?.summary && (
@@ -343,6 +359,17 @@ export default function PortfolioXRayPage() {
           </div>
         </div>
       </div>
+      {data?.correlation_education && (
+        <CorrelationIntelligence
+          open={ciOpen}
+          onClose={() => setCiOpen(false)}
+          referenceScale={data.correlation_education.reference_scale}
+          pairs={data.correlation_insights?.pairs ?? []}
+          period={data.analysis_period}
+          initialModule={ciModule}
+          initialPairKey={ciPairKey}
+        />
+      )}
     </div>
   );
 }
