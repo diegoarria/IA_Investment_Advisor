@@ -69,6 +69,19 @@ async def list_returns(user_id: str) -> list[dict]:
     return res.data or []
 
 
+async def _open_positions(user_id: str) -> list:
+    from app.api.routes.sync import _parse_portfolio
+
+    db = get_fresh_supabase()
+    res = await run_query(
+        db.table("user_portfolio").select("portfolio_id, positions").eq("user_id", user_id)
+    )
+    positions: list = []
+    for row in (res.data or []):
+        positions.extend(_parse_portfolio(row["positions"])["positions"])
+    return positions
+
+
 async def get_live_ytd_return(user_id: str) -> float | None:
     """The user's real, market-price-based YTD return for the CURRENT
     calendar year — the exact same number /portfolio's "Rendimiento" stat
@@ -80,16 +93,9 @@ async def get_live_ytd_return(user_id: str) -> float | None:
     moving as the year goes on instead of freezing at whatever it was
     the first time the user opened this card. Returns None when the
     user has no open position yet (nothing to compute a return from)."""
-    from app.api.routes.sync import _parse_portfolio
     from app.api.routes.wrapped import _real_ytd_return
 
-    db = get_fresh_supabase()
-    res = await run_query(
-        db.table("user_portfolio").select("portfolio_id, positions").eq("user_id", user_id)
-    )
-    positions: list = []
-    for row in (res.data or []):
-        positions.extend(_parse_portfolio(row["positions"])["positions"])
+    positions = await _open_positions(user_id)
     if not positions:
         return None
     try:
@@ -98,13 +104,81 @@ async def get_live_ytd_return(user_id: str) -> float | None:
         return None
 
 
+async def _historical_year_return(positions: list, year: int) -> float | None:
+    """The user's real return for a FULLY ELAPSED past calendar year
+    (Jan 1 -> Dec 31 of `year`) that was never manually saved — used by
+    the automatic year-rollover in `list_returns_with_live` below, so a
+    year's value doesn't just vanish the instant the calendar flips
+    (Diego, 2027-01-01: "no se guardó el rendimiento YTD del 2026, cuando
+    cambie de año, debe guardarse aquí"). Reuses the exact same real-price
+    engine as `get_live_ytd_return` — market.py's `_compute_portfolio_chart`
+    — but with an explicit Jan 1 -> Dec 31 window instead of "today";
+    that function already supports this via custom_start/custom_end
+    (added for Monthly Report) and already avoids overwriting a closed
+    window's real closing value with a live quote.
+
+    Same known limitation as the live YTD: only currently-OPEN positions
+    are considered, so a position fully sold before `year` ended is
+    missing from the reconstruction — an honest approximation, not a
+    perfect one, consistent with the rest of this feature. Both
+    `custom_start`/`custom_end` must be naive datetimes (no tzinfo) —
+    `_compute_portfolio_chart` compares them against a naive
+    `datetime.now()` internally."""
+    from app.api.routes.market import _compute_portfolio_chart, _PortfolioReturnsItem
+
+    items = [
+        _PortfolioReturnsItem(
+            ticker=p.get("ticker", ""),
+            shares=float(p.get("shares", 0) or 0),
+            purchase_date=p.get("purchaseDate"),
+            avg_price=float(p.get("avgPrice", 0) or 0) or None,
+        )
+        for p in positions if p.get("ticker")
+    ]
+    if not items:
+        return None
+    try:
+        result = await asyncio.to_thread(
+            _compute_portfolio_chart, items, "ytd",
+            datetime(year, 1, 1), datetime(year, 12, 31, 23, 59, 59),
+        )
+        return result.get("period_pct")
+    except Exception:
+        return None
+
+
+async def _backfill_prior_year_if_missing(user_id: str, rows: list[dict]) -> list[dict]:
+    """Auto-saves the just-elapsed calendar year into `user_annual_returns`
+    the first time anyone asks for this user's returns after the year
+    flips — otherwise that year's live YTD (never persisted by design, see
+    `get_live_ytd_return`) simply disappears once it stops being "current".
+    Runs on every call when the prior year is still missing (cheap: a
+    no-op the instant the user has no open positions, and self-healing if
+    a price fetch fails — it'll just retry next call), but only ever
+    writes once a row actually exists for that year."""
+    prior_year = current_year() - 1
+    if any(int(r["year"]) == prior_year for r in rows):
+        return rows
+    positions = await _open_positions(user_id)
+    if not positions:
+        return rows
+    pct = await _historical_year_return(positions, prior_year)
+    if pct is None:
+        return rows
+    saved = await upsert_return(user_id, prior_year, pct, note=None)
+    return rows + [saved]
+
+
 async def list_returns_with_live(user_id: str) -> list[dict]:
     """What every route in this file actually returns: the user's manual
     past-year rows PLUS, when computable, a live auto-updating entry for
     the current year — never the manual row for the current year (see
     upsert_return's guard in annual_returns.py, which blocks saving one
-    once a live value exists, so the two can never silently disagree)."""
+    once a live value exists, so the two can never silently disagree).
+    Also backfills the prior year into the table the first time it's
+    asked for after the calendar flips — see `_backfill_prior_year_if_missing`."""
     rows = await list_returns(user_id)
+    rows = await _backfill_prior_year_if_missing(user_id, rows)
     year = current_year()
     rows = [r for r in rows if int(r["year"]) != year]
     live_pct = await get_live_ytd_return(user_id)
