@@ -427,7 +427,7 @@ async def get_portfolio_correlation(user_id: str, portfolio_id: str = "default",
         if cached is not None:
             return cached
 
-    from app.services.portfolio_exposure.correlation import build_reference_scale, compute_portfolio_correlation
+    from app.services.portfolio_exposure.correlation import build_reference_scale, compute_portfolio_correlation, describe_beta, describe_drawdown, describe_volatility
     from app.services.portfolio_exposure.historical import _weights_from_positions
 
     valued, portfolio_currency, portfolio = await _build_valued_positions(user_id, portfolio_id, use_cache)
@@ -448,10 +448,16 @@ async def get_portfolio_correlation(user_id: str, portfolio_id: str = "default",
             "full_correlation_coverage": {},
             "downside_correlation": {"pairs": [], "average": None, "insufficient_data": True, "preliminary": False, "computed_pairs": 0, "total_pairs": 0, "insufficient_pairs": 0},
             "diagnosis": None,
+            "concentrated_exposure": [],
+            "risk_contributions": None,
             "correlation_insights": None,
             "analysis_period": None,
             "correlation_education": {"reference_scale": build_reference_scale()},
-            "risk": {"status": "insufficient_data", "annualized_volatility_pct": None, "max_drawdown_pct": None, "weighted_beta": None, "weighted_beta_coverage_pct": None},
+            "risk": {
+                "status": "insufficient_data", "annualized_volatility_pct": None, "max_drawdown_pct": None,
+                "weighted_beta": None, "weighted_beta_coverage_pct": None,
+                "volatility_explanation": describe_volatility(None), "drawdown_explanation": describe_drawdown(None), "beta_explanation": describe_beta(None),
+            },
             "reference_index": "SPY",
         }
         return result

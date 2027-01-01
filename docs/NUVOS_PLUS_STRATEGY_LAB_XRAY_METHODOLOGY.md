@@ -189,3 +189,65 @@ documenta las decisiones concretas tomadas al implementarlo:
   combinada del portafolio real (pesos fijos en t0, compra y retención —
   mismo principio que `build_normalized_index`), reutilizando
   `compute_annualized_volatility`/`compute_max_drawdown` sin modificarlos.
+
+## Addendum (2027-01-01) — refinamiento final de Portfolio X-Ray
+
+- **Exposición conjunta a activos correlacionados**: `find_concentrated_correlated_exposure`
+  recorre la matriz completa y marca cada par con correlación `>= 0.70` Y peso
+  combinado `>= 0.25` (ambos umbrales explícitos, no mágicos, pasados como
+  parámetros con esos valores por defecto). Usa las ponderaciones reales del
+  usuario, nunca solo el ranking de correlación — un par muy correlacionado pero
+  con peso combinado bajo no se marca. Ordenado por peso combinado descendente.
+  Cuando hay al menos un par marcado, pasa a ser el hallazgo principal del
+  diagnóstico (más accionable que la brecha correlación completa vs. en caídas).
+
+- **Contribución de riesgo vía matriz de covarianza**: `compute_monthly_return_volatility`
+  calcula la desviación estándar de los retornos mensuales de cada activo
+  (`None` si tiene menos de 2 observaciones). `compute_risk_contributions` arma
+  la covarianza por par (`Cov(i,j) = corr(i,j) × σ(i) × σ(j)`), la varianza del
+  portafolio (`Σ w_i·w_j·Cov(i,j)` sobre todos los pares con covarianza
+  conocida) y el % de contribución de cada activo
+  (`Σ_j w_i·w_j·Cov(i,j) / varianza_portafolio`). Devuelve `None` si la
+  varianza resultante es `<= 0` (nunca un número de riesgo fabricado o
+  negativo). Reporta `covered_pairs`/`total_pairs` para transparencia sobre
+  cuánta de la matriz real se pudo usar — esto es lo que cumple el pedido de
+  Diego de "no usar solo el promedio simple de correlación para calificar la
+  diversificación" incorporando ponderaciones reales y riesgo agregado, sin
+  inventar un índice de diversificación propio presentado como métrica
+  validada.
+
+- **Diagnóstico de diversificación — `limitations` siempre presente**:
+  `build_diversification_diagnosis` ahora devuelve un cuarto campo constante
+  (`_DIAGNOSIS_LIMITATIONS_TEXT`) recordando que es una lectura histórica, no
+  una garantía futura. La evidencia (`evidence`) se enriquece con el % del
+  principal contribuyente de riesgo cuando `risk_contributions` está
+  disponible. La rama de 3 casos por brecha (correlación completa vs. en
+  caídas) se mantiene exactamente igual cuando no hay exposición concentrada
+  que reportar (compatibilidad hacia atrás verificada con test de regresión).
+
+- **Explicaciones adaptativas de riesgo general**: `describe_volatility`,
+  `describe_drawdown` y `describe_beta` generan un texto que se adapta a la
+  magnitud real de cada indicador (p. ej. beta 1.36 → "tu portafolio ha
+  mostrado una sensibilidad mayor... (~36% más). Esto no significa que
+  siempre vaya a subir o bajar un 36% más — es una tendencia histórica, no
+  una garantía."), nunca un texto genérico fijo. Expuestas como
+  `volatility_explanation`/`drawdown_explanation`/`beta_explanation` dentro de
+  `risk`, calculadas una sola vez en el backend y solo renderizadas en
+  Web/Mobile.
+
+- **Escala cromática divergente de la matriz (solo frontend)**: el mapa de
+  colores de la matriz de correlación pasó de una rampa secuencial única
+  (un solo tono para todo el rango -1..+1, que hacía ver igual de "oscuro" un
+  valor muy negativo y uno moderadamente positivo) a una escala divergente real
+  — rojo para negativos, verde para positivos, gris neutral exactamente en 0 —
+  sin tocar ningún cálculo backend, solo la función de color en Web/Mobile.
+
+- **Explorador de correlación en caídas (solo frontend)**: la lista ya no
+  muestra todos los pares sin jerarquía. Se muestra primero el promedio, la
+  cobertura (`computed_pairs`/`total_pairs`) y hasta 3 pares destacados (mayor
+  positiva, más negativa, más cercana a cero — elegidos por max/min simple
+  sobre los pares ya calculados, no es un cálculo financiero nuevo). El resto
+  queda disponible en un panel "Explorar todas las correlaciones" con
+  búsqueda por ticker, orden (mayor→menor / menor→mayor) y filtro
+  (positiva/negativa/cercana a cero) — los filtros solo cambian qué se
+  muestra, nunca eliminan pares del conjunto subyacente.

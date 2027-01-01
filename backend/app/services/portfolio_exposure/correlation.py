@@ -263,22 +263,155 @@ def compute_weighted_beta(weights: dict[str, float], betas: dict[str, float | No
     }
 
 
+_DIAGNOSIS_LIMITATIONS_TEXT = (
+    "Este diagnóstico se basa en datos históricos reales de tu portafolio — no garantiza que la misma relación se "
+    "mantenga en el futuro, no es una predicción de rendimiento, y una correlación alta entre dos activos no "
+    "implica necesariamente que vayan a generar una pérdida conjunta, ni una baja garantiza protección ante ella."
+)
+
+
+def find_concentrated_correlated_exposure(
+    full_correlation: dict[str, dict[str, float | None]],
+    weights: dict[str, float],
+    high_corr_threshold: float = 0.70,
+    combined_weight_threshold: float = 0.25,
+) -> list[dict]:
+    """Sección 3 (Diego, 2026-12-31): "exposición conjunta a activos
+    altamente correlacionados" — pares con una correlación real alta Y una
+    ponderación combinada relevante, usando los pesos REALES del
+    portafolio (nunca un ranking por correlación sola, que ignoraría si
+    esas posiciones en realidad pesan algo). Ordenado por peso combinado
+    descendente — el más relevante primero."""
+    tickers = sorted(weights)
+    flagged = []
+    for i, a in enumerate(tickers):
+        for b in tickers[i + 1:]:
+            value = full_correlation.get(a, {}).get(b)
+            if value is None or value < high_corr_threshold:
+                continue
+            combined = weights.get(a, 0.0) + weights.get(b, 0.0)
+            if combined < combined_weight_threshold:
+                continue
+            flagged.append({"a": a, "b": b, "value": value, "combined_weight_pct": round(combined * 100, 1)})
+    return sorted(flagged, key=lambda p: -p["combined_weight_pct"])
+
+
+def compute_monthly_return_volatility(monthly_returns: dict[str, dict[str, float]]) -> dict[str, float | None]:
+    """Desviación estándar de los retornos MENSUALES propios de cada
+    activo — insumo para aproximar su varianza/covarianza sin exigir un
+    calendario diario compartido con nadie más (mismo principio que el
+    resto de este módulo). `None` (nunca 0.0 fingido) si el activo tiene
+    menos de 2 meses de historial todavía."""
+    result = {}
+    for t, returns in monthly_returns.items():
+        values = list(returns.values())
+        result[t] = statistics.pstdev(values) if len(values) >= 2 else None
+    return result
+
+
+def compute_risk_contributions(
+    monthly_returns: dict[str, dict[str, float]],
+    weights: dict[str, float],
+    full_correlation: dict[str, dict[str, float | None]],
+) -> dict | None:
+    """Sección 3 (Diego, 2026-12-31): "incorporar medidas de riesgo
+    ponderadas mediante la matriz de covarianza y las ponderaciones
+    reales" — NO solo el promedio de correlaciones. Covarianza por par:
+    Cov(i,j) = correlación(i,j) × σ(i) × σ(j), con σ de
+    `compute_monthly_return_volatility` (cada una de su propia serie, sin
+    alineación compartida). Varianza del portafolio = Σ pesos_i × pesos_j ×
+    Cov(i,j) sobre TODOS los pares con covarianza conocida — un par sin
+    correlación o sin volatilidad calculable simplemente no aporta a la
+    suma (nunca se le asume covarianza 0 como si fuera un hecho, por eso
+    se reporta `covered_pairs`/`total_pairs`). Devuelve la contribución
+    porcentual de cada activo a esa varianza — una medida real de riesgo
+    agregado, distinta de su peso nominal y distinta de la correlación
+    promedio. `None` si la varianza resultante no es calculable o no es
+    positiva (nunca una contribución fabricada)."""
+    tickers = sorted(weights)
+    stdevs = compute_monthly_return_volatility(monthly_returns)
+
+    def covariance(a: str, b: str) -> float | None:
+        if a == b:
+            sa = stdevs.get(a)
+            return sa ** 2 if sa is not None else None
+        corr = full_correlation.get(a, {}).get(b)
+        sa, sb = stdevs.get(a), stdevs.get(b)
+        if corr is None or sa is None or sb is None:
+            return None
+        return corr * sa * sb
+
+    contributions: dict[str, float] = {}
+    covered_pairs = 0
+    total_pairs = 0
+    for i, a in enumerate(tickers):
+        acc = 0.0
+        for b in tickers:
+            if a < b:
+                total_pairs += 1
+            cov = covariance(a, b)
+            if cov is None:
+                continue
+            if a != b and a < b:
+                covered_pairs += 1
+            acc += weights.get(a, 0.0) * weights.get(b, 0.0) * cov
+        contributions[a] = acc
+
+    portfolio_variance = sum(contributions.values())
+    if portfolio_variance <= 0:
+        return None
+
+    return {
+        "contributions_pct": {t: round(v / portfolio_variance * 100, 2) for t, v in contributions.items()},
+        "portfolio_monthly_volatility_pct": round(math.sqrt(portfolio_variance) * 100, 2),
+        "covered_pairs": covered_pairs,
+        "total_pairs": total_pairs,
+    }
+
+
 def build_diversification_diagnosis(
     full_avg: float | None,
     downside_avg: float | None,
     concentration_top_pct: float | None,
+    concentrated_exposure: list[dict] | None = None,
+    risk_contributions: dict | None = None,
 ) -> dict | None:
-    """Genera las 4 partes que pide Diego (hallazgo, evidencia, interpretación,
-    implicación) como una función REAL de los números recibidos — nunca una
-    plantilla fija. None si no hay suficiente información (menos de 2
-    activos con correlación calculable) en vez de un diagnóstico fabricado."""
+    """Genera las 4 partes que pide Diego (hallazgo, evidencia,
+    interpretación/significado, limitaciones) como una función REAL de
+    los números recibidos — nunca una plantilla fija, y nunca un "score"
+    de diversificación inventado. None si no hay suficiente información
+    (menos de 2 activos con correlación calculable) en vez de un
+    diagnóstico fabricado.
+
+    Prioridad del hallazgo principal (Diego, 2026-12-31: "no utilizar
+    únicamente el promedio simple... distinguir correlación promedio de
+    concentración de posiciones y riesgo agregado"): si existe una
+    exposición conjunta real a activos altamente correlacionados Y con
+    peso relevante (`concentrated_exposure`), ESE es el hallazgo más
+    accionable — antes que la brecha promedio/en-caídas, que por sí sola
+    ignora si esas posiciones correlacionadas en realidad pesan algo en el
+    portafolio."""
     if full_avg is None or downside_avg is None:
         return None
     gap = downside_avg - full_avg
     full_txt = f"{full_avg:.2f}"
     down_txt = f"{downside_avg:.2f}"
+    concentrated_exposure = concentrated_exposure or []
 
-    if gap > 0.15:
+    if concentrated_exposure:
+        top = concentrated_exposure[0]
+        finding = (
+            f"{top['a']} y {top['b']} concentran {top['combined_weight_pct']:.0f}% de tu portafolio con una "
+            f"correlación de {top['value']:.2f} — una exposición conjunta relevante a activos que se mueven de "
+            "forma muy parecida."
+        )
+        interpretation = (
+            "Cuando dos posiciones que pesan mucho en tu portafolio están altamente correlacionadas, gran parte de "
+            "tu capital depende, en la práctica, de un solo factor de riesgo compartido — aunque en papel tengas "
+            "varias posiciones distintas."
+        )
+        implication = "Considera si esa concentración conjunta es intencional o si vale la pena diversificar hacia activos con menor relación entre sí."
+    elif gap > 0.15:
         finding = "Tus activos están más correlacionados durante las caídas del mercado que en promedio."
         interpretation = (
             "En promedio tus activos no están muy correlacionados, pero tienden a moverse juntos en los meses en "
@@ -305,8 +438,17 @@ def build_diversification_diagnosis(
     evidence = f"Correlación promedio: {full_txt}. Correlación promedio en caídas: {down_txt}."
     if concentration_top_pct is not None and concentration_top_pct >= 40:
         evidence += f" Tu posición más grande representa {concentration_top_pct:.0f}% del portafolio."
+    if risk_contributions:
+        top_contributor = max(risk_contributions["contributions_pct"].items(), key=lambda kv: kv[1])
+        evidence += f" {top_contributor[0]} aporta {top_contributor[1]:.0f}% del riesgo combinado estimado del portafolio — una medida distinta de su peso nominal."
 
-    return {"finding": finding, "evidence": evidence, "interpretation": interpretation, "implication": implication}
+    return {
+        "finding": finding,
+        "evidence": evidence,
+        "interpretation": interpretation,
+        "implication": implication,
+        "limitations": _DIAGNOSIS_LIMITATIONS_TEXT,
+    }
 
 
 _PAIR_CONSIDERATIONS_TEXT = (
@@ -501,6 +643,68 @@ def build_reference_scale() -> list[dict]:
     ]
 
 
+def describe_volatility(value_pct: float | None) -> str:
+    """Explicación adaptativa (Diego, 2026-12-31: "cada explicación debe
+    adaptarse al resultado real") para la tarjeta "Riesgo anualizado" —
+    nunca el mismo texto genérico sin importar el número."""
+    if value_pct is None:
+        return "No hay suficiente historial de precios todavía para calcular la volatilidad de tu portafolio combinado."
+    if value_pct < 10:
+        tier = "baja"
+    elif value_pct < 20:
+        tier = "moderada"
+    elif value_pct < 35:
+        tier = "alta"
+    else:
+        tier = "muy alta"
+    return (
+        f"Tu portafolio combinado ha tenido una volatilidad histórica {tier} ({value_pct:.1f}% anualizado). "
+        "Esto describe qué tanto ha fluctuado en el pasado, no cuánto va a subir o bajar en el futuro."
+    )
+
+
+def describe_drawdown(value_pct: float | None) -> str:
+    """Explicación adaptativa para "Máxima caída histórica". `value_pct`
+    llega como un número negativo (ej. -29.5)."""
+    if value_pct is None:
+        return "No hay suficiente historial de precios todavía para calcular la máxima caída de tu portafolio combinado."
+    magnitude = abs(value_pct)
+    if magnitude < 10:
+        tier = "leve"
+    elif magnitude < 25:
+        tier = "moderada"
+    elif magnitude < 45:
+        tier = "severa"
+    else:
+        tier = "extrema"
+    return (
+        f"En el periodo analizado, tu portafolio combinado llegó a caer {magnitude:.1f}% desde un máximo — una "
+        f"caída {tier}. Una caída futura podría ser distinta en magnitud y duración."
+    )
+
+
+def describe_beta(value: float | None) -> str:
+    """Explicación adaptativa para "Beta ponderado" — ejemplo exacto que
+    pidió Diego para 1.36 ("Esto no significa que siempre vaya a subir o
+    bajar un 36% más"), generalizado a cualquier valor real."""
+    if value is None:
+        return "No hay suficientes activos con beta disponible para estimar la sensibilidad de tu portafolio al mercado de referencia."
+    diff_pct = round(abs(value - 1) * 100)
+    if value > 1.05:
+        return (
+            f"Históricamente, tu portafolio ha mostrado una sensibilidad mayor a los movimientos del mercado de "
+            f"referencia (~{diff_pct}% más). Esto no significa que siempre vaya a subir o bajar un {diff_pct}% "
+            "más — es una tendencia histórica, no una garantía."
+        )
+    if value < 0.95:
+        return (
+            f"Históricamente, tu portafolio ha mostrado una sensibilidad menor a los movimientos del mercado de "
+            f"referencia (~{diff_pct}% menos). Esto no significa que siempre vaya a subir o bajar un {diff_pct}% "
+            "menos — es una tendencia histórica, no una garantía."
+        )
+    return "Tu portafolio se ha movido, históricamente, de forma muy similar al mercado de referencia."
+
+
 def _empty_risk() -> dict:
     return {
         "status": "insufficient_data",
@@ -508,6 +712,9 @@ def _empty_risk() -> dict:
         "max_drawdown_pct": None,
         "weighted_beta": None,
         "weighted_beta_coverage_pct": None,
+        "volatility_explanation": describe_volatility(None),
+        "drawdown_explanation": describe_drawdown(None),
+        "beta_explanation": describe_beta(None),
     }
 
 
@@ -532,7 +739,7 @@ def _compute_risk_block(tickers: list[str], weights: dict[str, float], fetched: 
     volatilidad/drawdown de un solo activo son resultados válidos."""
     weighted_beta = compute_weighted_beta(weights, betas)
     if not tickers:
-        return {**_empty_risk(), "weighted_beta": weighted_beta.get("value"), "weighted_beta_coverage_pct": weighted_beta.get("coverage_pct")}
+        return {**_empty_risk(), "weighted_beta": weighted_beta.get("value"), "weighted_beta_coverage_pct": weighted_beta.get("coverage_pct"), "beta_explanation": describe_beta(weighted_beta.get("value"))}
 
     first_dates = {t: fetched[t]["series"][0]["date"] for t in tickers if fetched[t]["series"]}
     last_dates = {t: fetched[t]["series"][-1]["date"] for t in tickers if fetched[t]["series"]}
@@ -570,13 +777,13 @@ def _compute_risk_block(tickers: list[str], weights: dict[str, float], fetched: 
             eligible.remove(newest)
 
     if aligned is None:
-        return {**_empty_risk(), "weighted_beta": weighted_beta.get("value"), "weighted_beta_coverage_pct": weighted_beta.get("coverage_pct")}
+        return {**_empty_risk(), "weighted_beta": weighted_beta.get("value"), "weighted_beta_coverage_pct": weighted_beta.get("coverage_pct"), "beta_explanation": describe_beta(weighted_beta.get("value"))}
 
     excluded = [t for t in tickers if t not in eligible]
     dates = aligned["dates"]
     eligible_weight_sum = sum(weights.get(t, 0.0) for t in eligible)
     if eligible_weight_sum <= 0:
-        return {**_empty_risk(), "weighted_beta": weighted_beta.get("value"), "weighted_beta_coverage_pct": weighted_beta.get("coverage_pct")}
+        return {**_empty_risk(), "weighted_beta": weighted_beta.get("value"), "weighted_beta_coverage_pct": weighted_beta.get("coverage_pct"), "beta_explanation": describe_beta(weighted_beta.get("value"))}
 
     t0_prices = {t: aligned["aligned"][t][0] for t in eligible}
     combined_index = [
@@ -597,6 +804,9 @@ def _compute_risk_block(tickers: list[str], weights: dict[str, float], fetched: 
         "max_drawdown_pct": max_drawdown.get("value"),
         "weighted_beta": weighted_beta.get("value"),
         "weighted_beta_coverage_pct": weighted_beta.get("coverage_pct"),
+        "volatility_explanation": describe_volatility(volatility.get("value")),
+        "drawdown_explanation": describe_drawdown(max_drawdown.get("value")),
+        "beta_explanation": describe_beta(weighted_beta.get("value")),
     }
     if excluded:
         result["excluded_tickers"] = excluded
@@ -627,6 +837,8 @@ async def compute_portfolio_correlation(weights: dict[str, float]) -> dict:
             "full_correlation_coverage": {},
             "downside_correlation": {"pairs": [], "average": None, "insufficient_data": True, "preliminary": False, "computed_pairs": 0, "total_pairs": 0, "insufficient_pairs": 0},
             "diagnosis": None,
+            "concentrated_exposure": [],
+            "risk_contributions": None,
             "correlation_insights": None,
             "analysis_period": None,
             "correlation_education": {"reference_scale": build_reference_scale()},
@@ -681,6 +893,8 @@ async def compute_portfolio_correlation(weights: dict[str, float]) -> dict:
             "full_correlation_coverage": {},
             "downside_correlation": {"pairs": [], "average": None, "insufficient_data": True, "preliminary": False, "computed_pairs": 0, "total_pairs": 0, "insufficient_pairs": 0},
             "diagnosis": None,
+            "concentrated_exposure": [],
+            "risk_contributions": None,
             "correlation_insights": None,
             "analysis_period": {"start": requested_start.isoformat(), "end": request_end.isoformat()},
             "correlation_education": {"reference_scale": build_reference_scale()},
@@ -704,7 +918,12 @@ async def compute_portfolio_correlation(weights: dict[str, float]) -> dict:
     correlation_status = "ok" if full_values else "insufficient_data"
 
     top_weight_pct = round(max(weights.values()) * 100, 2) if weights else None
-    diagnosis = build_diversification_diagnosis(full_avg, downside_correlation["average"], top_weight_pct)
+    concentrated_exposure = find_concentrated_correlated_exposure(full_correlation, weights)
+    risk_contributions = compute_risk_contributions(monthly_returns, weights, full_correlation)
+    diagnosis = build_diversification_diagnosis(
+        full_avg, downside_correlation["average"], top_weight_pct,
+        concentrated_exposure=concentrated_exposure, risk_contributions=risk_contributions,
+    )
     correlation_insights = build_correlation_insights(tickers, full_correlation, full_correlation_coverage, weights)
 
     risk = _compute_risk_block(tickers, weights, fetched, betas)
@@ -719,6 +938,8 @@ async def compute_portfolio_correlation(weights: dict[str, float]) -> dict:
         "full_correlation_coverage": full_correlation_coverage,
         "downside_correlation": downside_correlation,
         "diagnosis": diagnosis,
+        "concentrated_exposure": concentrated_exposure,
+        "risk_contributions": risk_contributions,
         "correlation_insights": correlation_insights,
         "analysis_period": {"start": requested_start.isoformat(), "end": request_end.isoformat()},
         "correlation_education": {"reference_scale": build_reference_scale()},

@@ -427,6 +427,112 @@ def test_describe_diversification_implication_never_guarantees_protection_or_los
         assert "garantiza" not in text or "no garantiza" in text
 
 
+# ─── find_concentrated_correlated_exposure / compute_risk_contributions /
+# describe_volatility / describe_drawdown / describe_beta — refinamiento
+# 2027-01-01: "no utilizar únicamente el promedio simple de correlaciones
+# para determinar si un portafolio está diversificado" ──
+
+def test_find_concentrated_correlated_exposure_flags_high_corr_and_weight():
+    full = {"A": {"B": 0.85, "C": 0.1}, "B": {"A": 0.85, "C": 0.1}, "C": {"A": 0.1, "B": 0.1}}
+    weights = {"A": 0.30, "B": 0.25, "C": 0.45}
+    flagged = corr.find_concentrated_correlated_exposure(full, weights)
+    assert len(flagged) == 1
+    assert flagged[0]["a"] == "A" and flagged[0]["b"] == "B"
+    assert flagged[0]["combined_weight_pct"] == 55.0
+
+
+def test_find_concentrated_correlated_exposure_ignores_high_corr_with_low_weight():
+    full = {"A": {"B": 0.9}, "B": {"A": 0.9}}
+    weights = {"A": 0.05, "B": 0.05}
+    assert corr.find_concentrated_correlated_exposure(full, weights) == []
+
+
+def test_find_concentrated_correlated_exposure_ignores_high_weight_with_low_corr():
+    full = {"A": {"B": 0.1}, "B": {"A": 0.1}}
+    weights = {"A": 0.5, "B": 0.4}
+    assert corr.find_concentrated_correlated_exposure(full, weights) == []
+
+
+def test_compute_monthly_return_volatility_none_with_fewer_than_two_months():
+    result = corr.compute_monthly_return_volatility({"A": {"2024-01": 0.1}, "B": {}})
+    assert result["A"] is None
+    assert result["B"] is None
+
+
+def test_compute_risk_contributions_none_when_perfect_anticorrelation_cancels_out_variance():
+    monthly = {
+        "A": {"2024-01": 0.02, "2024-02": -0.01, "2024-03": 0.03, "2024-04": -0.02},
+        "B": {"2024-01": -0.02, "2024-02": 0.01, "2024-03": -0.03, "2024-04": 0.02},
+    }
+    full = {"A": {"B": -1.0}, "B": {"A": -1.0}}  # mismo |retorno|, signo opuesto -> correlación perfecta negativa
+    weights = {"A": 0.5, "B": 0.5}
+    result = corr.compute_risk_contributions(monthly, weights, full)
+    # Perfecta anticorrelación con igual volatilidad y peso: el riesgo combinado cae a ~0 (None, nunca fabricado).
+    assert result is None
+
+
+def test_compute_risk_contributions_none_without_coverage():
+    assert corr.compute_risk_contributions({"A": {}, "B": {}}, {"A": 0.5, "B": 0.5}, {}) is None
+
+
+def test_compute_risk_contributions_reports_coverage_and_sums_to_100():
+    monthly = {
+        "A": {"2024-01": 0.02, "2024-02": -0.01, "2024-03": 0.03},
+        "B": {"2024-01": 0.01, "2024-02": 0.02, "2024-03": -0.01},
+    }
+    full = {"A": {"B": 0.3}, "B": {"A": 0.3}}
+    weights = {"A": 0.6, "B": 0.4}
+    result = corr.compute_risk_contributions(monthly, weights, full)
+    assert result is not None
+    assert result["covered_pairs"] == 1
+    assert result["total_pairs"] == 1
+    assert sum(result["contributions_pct"].values()) == pytest.approx(100.0, abs=0.01)
+    assert result["portfolio_monthly_volatility_pct"] > 0
+
+
+def test_describe_volatility_adapts_text_to_magnitude():
+    assert corr.describe_volatility(None) != corr.describe_volatility(5.0)
+    assert "baja" in corr.describe_volatility(5.0)
+    assert "muy alta" in corr.describe_volatility(50.0)
+
+
+def test_describe_drawdown_uses_absolute_magnitude_for_tiers():
+    text = corr.describe_drawdown(-29.5)
+    assert "29.5" in text
+    assert "severa" in text
+
+
+def test_describe_beta_matches_diegos_exact_example_for_136():
+    text = corr.describe_beta(1.36)
+    assert "36%" in text
+    assert "no significa que siempre vaya a subir o bajar" in text
+
+
+def test_describe_beta_close_to_one_is_a_third_sentence():
+    near_one = corr.describe_beta(1.0)
+    above = corr.describe_beta(1.36)
+    below = corr.describe_beta(0.6)
+    assert near_one != above != below
+
+
+def test_build_diversification_diagnosis_includes_limitations():
+    d = corr.build_diversification_diagnosis(0.1, 0.4, 50.0)
+    assert d["limitations"]
+
+
+def test_build_diversification_diagnosis_prioritizes_concentrated_exposure_over_gap():
+    concentrated = [{"a": "NVDA", "b": "VOO", "value": 0.8, "combined_weight_pct": 55.0}]
+    d = corr.build_diversification_diagnosis(0.1, 0.4, 55.0, concentrated_exposure=concentrated)
+    assert "NVDA" in d["finding"] and "VOO" in d["finding"]
+
+
+def test_build_diversification_diagnosis_without_concentrated_exposure_keeps_old_gap_behavior():
+    # No concentrated_exposure arg at all — exact same call shape as before this
+    # round, must produce the exact same gap-based finding (backward compatible).
+    d = corr.build_diversification_diagnosis(0.1, 0.4, 50.0)
+    assert "correlacionados durante las caídas" in d["finding"]
+
+
 # ─── compute_portfolio_correlation: REGRESSION — the real portfolio must
 # ALWAYS be analyzable, no matter how recent any single position is ──
 #
