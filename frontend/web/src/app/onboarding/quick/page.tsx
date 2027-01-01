@@ -198,6 +198,15 @@ export default function OnboardingQuickPage() {
     setStep(next);
   }
 
+  // Every step but "welcome" (nothing before it) and "done" (not in
+  // DOT_STEPS — a finished flow doesn't un-finish) can step back. Profile
+  // writes (handlePersonalSubmit, savePatch) are all upsert-safe, so
+  // re-visiting and re-submitting a prior step is never destructive.
+  function goBack() {
+    const idx = DOT_STEPS.indexOf(step as OnboardingStepKey);
+    if (idx > 0) goTo(DOT_STEPS[idx - 1]);
+  }
+
   // ── step: welcome ─────────────────────────────────────────────────────
   function handleWelcomeContinue() {
     goTo("personal");
@@ -342,10 +351,16 @@ export default function OnboardingQuickPage() {
       ))}
     </div>
   );
+  const backButton = dotIdx > 0 && (
+    <button onClick={goBack} className="flex items-center gap-1 text-xs font-bold mb-3 -mt-1" style={{ color: "var(--muted)" }}>
+      <ChevronLeft className="w-3.5 h-3.5" />{t("onboarding8.back")}
+    </button>
+  );
 
   return (
     <div className="h-screen overflow-y-auto flex items-start justify-center p-5 py-10" style={{ background: "var(--bg)" }}>
       <div className="glass w-full max-w-[480px] rounded-3xl p-7 my-auto" style={{ border: "1px solid rgba(255,255,255,0.07)" }}>
+        {backButton}
         {dots}
 
         {step === "welcome" && (

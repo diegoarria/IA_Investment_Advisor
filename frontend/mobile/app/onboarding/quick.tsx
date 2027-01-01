@@ -171,6 +171,15 @@ export default function OnboardingQuickScreen() {
     setStep(next);
   }
 
+  // Every step but "welcome" (nothing before it) and "done" (not in
+  // DOT_STEPS — a finished flow doesn't un-finish) can step back. Profile
+  // writes (handlePersonalSubmit, savePatch) are all upsert-safe, so
+  // re-visiting and re-submitting a prior step is never destructive.
+  function goBack() {
+    const idx = DOT_STEPS.indexOf(step as OnboardingStepKey);
+    if (idx > 0) goTo(DOT_STEPS[idx - 1]);
+  }
+
   function handleWelcomeContinue() {
     goTo("personal");
   }
@@ -311,6 +320,12 @@ export default function OnboardingQuickScreen() {
       ))}
     </View>
   );
+  const backButton = dotIdx > 0 && (
+    <TouchableOpacity onPress={goBack} style={{ flexDirection: "row", alignItems: "center", gap: 4, marginBottom: 10 }}>
+      <Ionicons name="chevron-back" size={14} color="#9ca3af" />
+      <Text style={S.backLink}>{t("onboarding8.back")}</Text>
+    </TouchableOpacity>
+  );
 
   const DEMO_TABS: { key: DemoTab; labelKey: string; icon: keyof typeof Ionicons.glyphMap }[] = [
     { key: "arthur", labelKey: "tabArthur", icon: "sparkles" },
@@ -330,6 +345,7 @@ export default function OnboardingQuickScreen() {
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
           >
+            {backButton}
             {dots}
 
             {step === "welcome" && (
