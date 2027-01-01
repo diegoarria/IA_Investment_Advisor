@@ -20,7 +20,7 @@
 // un backtest real, contra benchmarks reales, sobre la composición EXACTA
 // que el usuario armó, leído junto a SU perfil — no un texto genérico.
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import { Plus, Trash2, Loader2, AlertTriangle, Search, LineChart, Info, ArrowLeft, TrendingUp, TrendingDown, ShieldAlert, Sparkles, BarChart3, GitCompare, Repeat, Save, Copy, FolderOpen, Wallet, Pencil, Grid3x3 } from "lucide-react";
@@ -482,6 +482,18 @@ export default function PortfolioSimulatorPage() {
   const [saveError, setSaveError] = useState<string | null>(null);
   const [realPortfolioBusy, setRealPortfolioBusy] = useState(false);
 
+  // Fase 6 (2027-01-01) — comparación lado a lado de 2 portafolios
+  // guardados. Reutiliza strategySimulation sin cambios (cada portafolio
+  // corre su propia simulación independiente, mismo motor que "Correr
+  // simulación" arriba) — ningún cálculo nuevo, ninguna persistencia
+  // nueva: la arquitectura de Fase 1 ya soportaba esto sin rediseño.
+  const [compareAKey, setCompareAKey] = useState<string>("");
+  const [compareBKey, setCompareBKey] = useState<string>("");
+  const [compareAResult, setCompareAResult] = useState<SimResponse | null>(null);
+  const [compareBResult, setCompareBResult] = useState<SimResponse | null>(null);
+  const [compareLoading, setCompareLoading] = useState(false);
+  const [compareError, setCompareError] = useState<string | null>(null);
+
   const ready = isReadyToAnalyze(portfolio) && initialCapital > 0;
 
   useEffect(() => {
@@ -625,6 +637,39 @@ export default function PortfolioSimulatorPage() {
     }
   }
 
+  async function simulateSavedPortfolio(sp: SavedPortfolio): Promise<SimResponse> {
+    const allocations: Record<string, number> = {};
+    sp.allocations.forEach((a) => { allocations[a.ticker] = a.weight_pct; });
+    const cap = sp.initial_capital ?? 10000;
+    const contrib = sp.monthly_contribution ?? 0;
+    const per = sp.period ?? "5y";
+    const reb = sp.rebalance_frequency ?? "none";
+    let res = await portfolioExposureApi.strategySimulation(allocations, cap, contrib, per, reb);
+    if (res.data?.status === "unavailable") {
+      res = await portfolioExposureApi.strategySimulation(allocations, cap, contrib, per, reb);
+    }
+    return res.data;
+  }
+
+  async function runComparison() {
+    const a = savedPortfolios.find((sp) => sp.portfolio_key === compareAKey);
+    const b = savedPortfolios.find((sp) => sp.portfolio_key === compareBKey);
+    if (!a || !b) return;
+    setCompareLoading(true);
+    setCompareError(null);
+    setCompareAResult(null);
+    setCompareBResult(null);
+    try {
+      const [resA, resB] = await Promise.all([simulateSavedPortfolio(a), simulateSavedPortfolio(b)]);
+      setCompareAResult(resA);
+      setCompareBResult(resB);
+    } catch {
+      setCompareError("No se pudo comparar estos portafolios. Intenta de nuevo.");
+    } finally {
+      setCompareLoading(false);
+    }
+  }
+
   const moneyChartPath = useMemo(() => {
     if (!result?.money_weighted?.series?.length) return null;
     return _linePath(result.money_weighted.series.map((r) => r.value), 1000, 160);
@@ -714,6 +759,92 @@ export default function PortfolioSimulatorPage() {
                     })}
                   </div>
                 )}
+              </GlowCard>
+            )}
+
+            {/* Comparar portafolios guardados — Fase 6 (2027-01-01). Solo
+                visible con 2+ guardados (nunca se compara uno consigo
+                mismo). Cada lado corre su propia strategySimulation con
+                sus propios parámetros guardados — no una comparación
+                inventada. */}
+            {savedPortfolios.length >= 2 && (
+              <GlowCard tint={ACCENT} className="mb-4">
+                <div className="flex items-center gap-2 mb-3">
+                  <IconSquare color={ACCENT} size={26}><GitCompare className="w-3.5 h-3.5" style={{ color: ACCENT }} /></IconSquare>
+                  <p className="font-extrabold text-[13px]" style={{ color: "var(--text)" }}>Comparar portafolios guardados</p>
+                </div>
+                <div className="grid grid-cols-2 gap-3 mb-3">
+                  <select
+                    value={compareAKey}
+                    onChange={(e) => setCompareAKey(e.target.value)}
+                    className="w-full rounded-lg px-3 py-2 text-[12.5px]"
+                    style={{ background: "var(--raised)", border: "1px solid var(--border)", color: "var(--text)" }}
+                  >
+                    <option value="">Portafolio A…</option>
+                    {savedPortfolios.map((sp) => <option key={sp.portfolio_key} value={sp.portfolio_key}>{sp.name}</option>)}
+                  </select>
+                  <select
+                    value={compareBKey}
+                    onChange={(e) => setCompareBKey(e.target.value)}
+                    className="w-full rounded-lg px-3 py-2 text-[12.5px]"
+                    style={{ background: "var(--raised)", border: "1px solid var(--border)", color: "var(--text)" }}
+                  >
+                    <option value="">Portafolio B…</option>
+                    {savedPortfolios.map((sp) => <option key={sp.portfolio_key} value={sp.portfolio_key}>{sp.name}</option>)}
+                  </select>
+                </div>
+                <button
+                  onClick={runComparison}
+                  disabled={!compareAKey || !compareBKey || compareAKey === compareBKey || compareLoading}
+                  className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-[11.5px] font-bold disabled:opacity-40"
+                  style={{ background: ACCENT, color: "#06120D" }}
+                >
+                  {compareLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <GitCompare className="w-3.5 h-3.5" />}
+                  Comparar
+                </button>
+                {compareAKey && compareBKey && compareAKey === compareBKey && (
+                  <p className="text-[11px] mt-2" style={{ color: "var(--muted)" }}>Elige dos portafolios distintos para compararlos.</p>
+                )}
+                {compareError && (
+                  <p className="text-[11px] mt-2 flex items-center gap-1.5" style={{ color: RED }}>
+                    <AlertTriangle className="w-3 h-3 shrink-0" /> {compareError}
+                  </p>
+                )}
+                {compareAResult && compareBResult && (() => {
+                  const aName = savedPortfolios.find((sp) => sp.portfolio_key === compareAKey)?.name ?? "A";
+                  const bName = savedPortfolios.find((sp) => sp.portfolio_key === compareBKey)?.name ?? "B";
+                  const rows: { label: string; a: string; b: string; aVal: number | null; bVal: number | null; higherIsBetter: boolean }[] = [
+                    { label: "CAGR", a: fmtPct(compareAResult.twrr?.cagr_pct), b: fmtPct(compareBResult.twrr?.cagr_pct), aVal: compareAResult.twrr?.cagr_pct ?? null, bVal: compareBResult.twrr?.cagr_pct ?? null, higherIsBetter: true },
+                    { label: "Volatilidad anualizada", a: fmtPct(compareAResult.twrr?.annualized_volatility_pct), b: fmtPct(compareBResult.twrr?.annualized_volatility_pct), aVal: compareAResult.twrr?.annualized_volatility_pct ?? null, bVal: compareBResult.twrr?.annualized_volatility_pct ?? null, higherIsBetter: false },
+                    { label: "Máxima caída", a: fmtPct(compareAResult.twrr?.maximum_drawdown_pct), b: fmtPct(compareBResult.twrr?.maximum_drawdown_pct), aVal: compareAResult.twrr?.maximum_drawdown_pct ?? null, bVal: compareBResult.twrr?.maximum_drawdown_pct ?? null, higherIsBetter: true },
+                    { label: "Sharpe", a: compareAResult.twrr?.sharpe_ratio != null ? compareAResult.twrr.sharpe_ratio.toFixed(2) : "—", b: compareBResult.twrr?.sharpe_ratio != null ? compareBResult.twrr.sharpe_ratio.toFixed(2) : "—", aVal: compareAResult.twrr?.sharpe_ratio ?? null, bVal: compareBResult.twrr?.sharpe_ratio ?? null, higherIsBetter: true },
+                    { label: "Valor final", a: compareAResult.money_weighted ? fmtMoney(compareAResult.money_weighted.final_value) : "—", b: compareBResult.money_weighted ? fmtMoney(compareBResult.money_weighted.final_value) : "—", aVal: compareAResult.money_weighted?.final_value ?? null, bVal: compareBResult.money_weighted?.final_value ?? null, higherIsBetter: true },
+                    { label: "Crecimiento total", a: fmtPct(compareAResult.money_weighted?.total_growth_pct, 1), b: fmtPct(compareBResult.money_weighted?.total_growth_pct, 1), aVal: compareAResult.money_weighted?.total_growth_pct ?? null, bVal: compareBResult.money_weighted?.total_growth_pct ?? null, higherIsBetter: true },
+                  ];
+                  return (
+                    <div className="mt-4">
+                      {(compareAResult.status === "unavailable" || compareBResult.status === "unavailable") && (
+                        <p className="text-[11px] mb-3" style={{ color: "var(--muted)" }}>Uno de los dos portafolios no pudo simularse con datos suficientes — los valores faltantes se muestran como "—".</p>
+                      )}
+                      <div className="grid grid-cols-[1fr_auto_auto] gap-x-3 gap-y-2 items-center">
+                        <div />
+                        <p className="text-[11px] font-bold text-center truncate max-w-[100px]" style={{ color: "var(--text)" }}>{aName}</p>
+                        <p className="text-[11px] font-bold text-center truncate max-w-[100px]" style={{ color: "var(--text)" }}>{bName}</p>
+                        {rows.map((r) => {
+                          const aBetter = r.aVal != null && r.bVal != null && (r.higherIsBetter ? r.aVal > r.bVal : r.aVal < r.bVal);
+                          const bBetter = r.aVal != null && r.bVal != null && (r.higherIsBetter ? r.bVal > r.aVal : r.bVal < r.aVal);
+                          return (
+                            <Fragment key={r.label}>
+                              <p className="text-[11.5px]" style={{ color: "var(--sub)" }}>{r.label}</p>
+                              <p className="text-[12.5px] font-bold text-center" style={{ color: aBetter ? GREEN : "var(--text)" }}>{r.a}</p>
+                              <p className="text-[12.5px] font-bold text-center" style={{ color: bBetter ? GREEN : "var(--text)" }}>{r.b}</p>
+                            </Fragment>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                })()}
               </GlowCard>
             )}
 
@@ -1032,11 +1163,13 @@ export default function PortfolioSimulatorPage() {
                   </GlowCard>
                 )}
 
-                {/* Vistas previas de Fase 4 — representan el alcance completo de
-                    Strategy Lab (reinversión de dividendos, comparar estrategias)
-                    pero todavía no están conectadas a ningún cálculo nuevo;
-                    marcadas explícitamente como demostración para no sugerir
-                    que ya funcionan. */}
+                {/* Vista previa de Fase 4 — representa alcance todavía
+                    pendiente de Strategy Lab (reinversión de dividendos);
+                    no conectada a ningún cálculo nuevo, marcada
+                    explícitamente como demostración. La comparación de
+                    portafolios (la otra vista previa que vivía aquí) ya es
+                    real — ver la tarjeta "Comparar portafolios guardados"
+                    arriba, junto a "Mis portafolios guardados". */}
                 <GlowCard tint={ACCENT} className="mb-4">
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2">
@@ -1047,19 +1180,6 @@ export default function PortfolioSimulatorPage() {
                   </div>
                   <p className="text-[11.5px] leading-relaxed ml-10" style={{ color: "var(--dim)" }}>
                     Próximamente podrás elegir si los dividendos de cada activo se reinvierten automáticamente dentro de la simulación o se contabilizan aparte.
-                  </p>
-                </GlowCard>
-
-                <GlowCard tint={ACCENT} className="mb-4">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center gap-2">
-                      <IconSquare color={ACCENT} size={28}><GitCompare className="w-3.5 h-3.5" style={{ color: ACCENT }} /></IconSquare>
-                      <p className="font-extrabold text-sm" style={{ color: "var(--text)" }}>Comparar estrategias</p>
-                    </div>
-                    <DemoBadge text="Vista previa" />
-                  </div>
-                  <p className="text-[11.5px] leading-relaxed ml-10" style={{ color: "var(--dim)" }}>
-                    Ya puedes guardar tus estrategias arriba. Próximamente podrás comparar dos o más lado a lado, con los mismos indicadores que ves arriba.
                   </p>
                 </GlowCard>
               </>
