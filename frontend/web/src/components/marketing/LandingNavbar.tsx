@@ -11,6 +11,11 @@ interface Props {
   onSignup: () => void;
   language: "en" | "es";
   setLanguage: (l: "en" | "es") => void;
+  /** Overrides the logo's default `router.push("/")` — needed when this
+   * navbar is reused ON "/" itself (the login/register screen), where a
+   * real navigation to the same URL wouldn't remount the page and re-run
+   * its guest-first redirect logic the way a fresh visit would. */
+  onLogoClick?: () => void;
 }
 
 /** Premium minimal marketing navbar — new component, no pre-existing public
@@ -20,7 +25,7 @@ interface Props {
  * /planes) navigates to "/#id" and LandingPage's own hash-scroll effect
  * finishes the job. Planes is the one real standalone page, so it always
  * gets a normal navigation instead of an anchor. */
-export default function LandingNavbar({ onLogin, onSignup, language, setLanguage }: Props) {
+export default function LandingNavbar({ onLogin, onSignup, language, setLanguage, onLogoClick }: Props) {
   const { t } = useTranslation();
   const router = useRouter();
   const pathname = usePathname();
@@ -44,7 +49,7 @@ export default function LandingNavbar({ onLogin, onSignup, language, setLanguage
   return (
     <header className="sticky top-0 z-30 font-ui" style={{ background: "rgba(3,6,14,0.72)", backdropFilter: "blur(16px) saturate(160%)", borderBottom: "1px solid var(--border)" }}>
       <div className="max-w-7xl mx-auto px-5 lg:px-8 h-16 flex items-center justify-between">
-        <button onClick={() => router.push("/")} className="flex items-center gap-2.5 shrink-0">
+        <button onClick={() => (onLogoClick ? onLogoClick() : router.push("/"))} className="flex items-center gap-2.5 shrink-0">
           <Image src="/logo.png" alt="Nuvos" width={30} height={30} className="rounded-lg object-cover" />
           <span className="text-[15px] font-extrabold tracking-tight" style={{ color: "var(--text)" }}>nuvos<span style={{ color: "var(--accent-l)" }}>.</span></span>
         </button>

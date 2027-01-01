@@ -2,16 +2,16 @@
 export const dynamic = "force-dynamic";
 import { Suspense, useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import Image from "next/image";
 import { useTranslation } from "react-i18next";
-import type { TFunction } from "i18next";
 import { auth, profile as profileApi, screenerApi, etfApi } from "@/lib/api";
 import { applyPendingReferralIfAny } from "@/lib/referral";
 import { consumeReturnTo } from "@/lib/returnTo";
 import { getSupabaseClient } from "@/lib/supabase";
 import { useAuthStore, useProfileStore, useLanguageStore, enterGuestMode, isGuestUser, getGuestId } from "@/lib/store";
-import { Eye, EyeOff, ArrowRight, User, Send, PieChart, Search, ListChecks } from "lucide-react";
+import { Eye, EyeOff, ArrowRight, User, PieChart, Search, ListChecks } from "lucide-react";
 import LandingPage from "@/components/marketing/LandingPage";
+import LandingNavbar from "@/components/marketing/LandingNavbar";
+import LandingFooter from "@/components/marketing/LandingFooter";
 import {
   captureOnboardingStarted,
   captureOnboardingGoalSelected,
@@ -29,29 +29,6 @@ import {
 // screen already follows.
 const WELCOME_SEEN_KEY = "nuvos_seen_welcome";
 
-function getPillars(t: TFunction) {
-  return [
-    {
-      emoji: "🧠",
-      accent: "#a78bfa",
-      title: t("landing.pillars.mentor.title"),
-      desc: t("landing.pillars.mentor.desc"),
-    },
-    {
-      emoji: "🔔",
-      accent: "#f59e0b",
-      title: t("landing.pillars.alerts.title"),
-      desc: t("landing.pillars.alerts.desc"),
-    },
-    {
-      emoji: "⚡",
-      accent: "#34d399",
-      title: t("landing.pillars.action.title"),
-      desc: t("landing.pillars.action.desc"),
-    },
-  ];
-}
-
 export default function Home() {
   return (
     <Suspense>
@@ -63,7 +40,6 @@ export default function Home() {
 function HomeContent() {
   const { t } = useTranslation();
   const { language, setLanguage } = useLanguageStore();
-  const PILLARS = getPillars(t);
   // /?auth=1 is the one explicit "show me the login/register form" escape
   // hatch — every internal link whose real intent is signing in or creating
   // an account (the guest-mode "Crear cuenta gratis" card, PremiumBadge's
@@ -113,48 +89,6 @@ function HomeContent() {
   const [showPass, setShowPass]     = useState(false);
   const [loading, setLoading]       = useState(false);
   const [error, setError]           = useState("");
-
-  // Mini Arthur demo on the left panel — Diego, 2026-10-04: "añade la
-  // posibilidad de chatear con Arthur y probarlo levemente", then,
-  // 2026-10-04 follow-up: "respuesta inmediata, en menos de 1 segundo,
-  // que el usuario no espere nada". A real Claude call can't honestly be
-  // sub-second, so this no longer hits the backend at all — it answers
-  // the 3 suggested beginner questions (and simple keyword variations of
-  // them) instantly from real, pre-written, generic educational copy,
-  // same accuracy bar as the rest of this page's static copy. Never
-  // personalized, never a fabricated reply to a question it doesn't
-  // recognize — those get an honest "create your account to ask Arthur
-  // directly" instead of a fake answer. Single exchange shown at a time
-  // (not a growing thread) to keep this a quick taste, not a full
-  // conversation, on a screen whose real job is login.
-  const [previewUser, setPreviewUser]     = useState<string | null>(null);
-  const [previewReply, setPreviewReply]   = useState("");
-  const [previewTyping, setPreviewTyping] = useState(false);
-  const [previewInput, setPreviewInput]   = useState("");
-
-  const pickPreviewAnswer = (question: string): string => {
-    const q = question.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-    if (/riesgo|\brisk\b/.test(q)) return t("landing.preview.answer2");
-    if (/(cuanto|minimo|how much).*(invert|start)|start investing/.test(q)) return t("landing.preview.answer1");
-    if (/ganar dinero|hacer dinero|make money|dividend|bolsa|stock market/.test(q)) return t("landing.preview.answer3");
-    return t("landing.preview.answerFallback");
-  };
-
-  const askArthurPreview = (question: string) => {
-    const q = question.trim();
-    if (!q || previewTyping) return;
-    setPreviewInput("");
-    setPreviewUser(q);
-    setPreviewReply("");
-    setPreviewTyping(true);
-    const words = pickPreviewAnswer(q).split(" ");
-    let i = 0;
-    const id = setInterval(() => {
-      i += 1;
-      setPreviewReply(words.slice(0, i).join(" "));
-      if (i >= words.length) { clearInterval(id); setPreviewTyping(false); }
-    }, 9); // ~9ms/word — a ~40-word answer finishes well under half a second
-  };
 
   // Forgot password flow
   const [forgotStep, setForgotStep]         = useState<"email" | "code" | "newpass">("email");
@@ -456,190 +390,36 @@ function HomeContent() {
     );
   }
 
+  // Login/register now share the same shell as the rest of the public site
+  // (sticky LandingNavbar + LandingFooter) instead of the old bespoke
+  // two-column split-screen — Diego, 2027-01: "quiero que esta se elimine,
+  // y se reemplace por la nueva". onLogin/onSignup just switch `mode`
+  // locally (we're already on "/"); onLogoClick uses the same setMode
+  // trick the old logo buttons used, never a real navigation to "/" (that
+  // would re-run the guest-first redirect above and drop a returning
+  // visitor straight into guest mode instead of back to the landing).
   return (
-    <div className="min-h-screen flex relative" style={{ background: "var(--bg)" }}>
+    <div className="fixed inset-0 overflow-y-auto overflow-x-hidden" style={{ background: "var(--bg)" }}>
+      <LandingNavbar
+        onLogin={() => { setMode("login"); setError(""); }}
+        onSignup={() => { setMode("goal"); setError(""); }}
+        language={language}
+        setLanguage={setLanguage}
+        onLogoClick={() => setMode("welcome")}
+      />
 
-      {/* Language toggle */}
-      <div className="fixed top-4 right-4 z-20 flex items-center gap-1 rounded-xl border p-1"
-           style={{ borderColor: "var(--border)", background: "var(--raised)" }}>
-        <button onClick={() => setLanguage("en")}
-                className="h-8 px-2.5 flex items-center justify-center rounded-lg text-[11px] font-bold transition-colors"
-                style={{
-                  background: language === "en" ? "var(--accent)" : "transparent",
-                  color: language === "en" ? "#000" : "var(--sub)",
-                }}>
-          EN🇺🇸
-        </button>
-        <button onClick={() => setLanguage("es")}
-                className="h-8 px-2.5 flex items-center justify-center rounded-lg text-[11px] font-bold transition-colors"
-                style={{
-                  background: language === "es" ? "var(--accent)" : "transparent",
-                  color: language === "es" ? "#000" : "var(--sub)",
-                }}>
-          ES🇪🇸
-        </button>
-      </div>
+      <div className="relative flex items-center justify-center px-5 py-12 lg:py-16">
 
-      {/* Ambient background */}
-      <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="animate-orb absolute -top-40 -left-40 w-[600px] h-[600px] rounded-full opacity-[0.06]"
-             style={{ background: "radial-gradient(circle, #00e887 0%, transparent 70%)" }} />
-        <div className="animate-orb absolute -bottom-60 right-10 w-[700px] h-[700px] rounded-full opacity-[0.04]"
-             style={{ background: "radial-gradient(circle, #3b82f6 0%, transparent 70%)", animationDelay: "3s" }} />
-        <div className="animate-orb absolute top-1/2 left-1/3 w-[400px] h-[400px] rounded-full opacity-[0.03]"
-             style={{ background: "radial-gradient(circle, #a78bfa 0%, transparent 70%)", animationDelay: "5s" }} />
-        <div className="line-grid absolute inset-0 opacity-30" />
-      </div>
-
-      {/* ── LEFT PANEL — Value proposition ──────────────────────────────── */}
-      <div className="hidden lg:flex lg:w-[54%] flex-col justify-center px-12 xl:px-24 py-8 relative z-10 min-h-screen overflow-y-auto scrollbar-thin">
-
-        {/* Headline spotlight — a soft radial glow anchored behind the hero
-            text, independent of the ambient page-wide orbs above, so the
-            headline itself reads as the visual focal point of the screen. */}
-        <div className="pointer-events-none absolute -left-20 top-[8%] w-[720px] h-[720px] rounded-full opacity-[0.10] blur-[10px]"
-             style={{ background: "radial-gradient(circle, #00e887 0%, transparent 65%)" }} />
-
-        <div className="relative max-w-[600px] xl:max-w-[640px]">
-
-          {/* Logo — clicking it returns to the marketing landing (re-shows
-              the same in-memory "welcome" screen, not a full navigation to
-              "/", which would instead drop a returning visitor straight
-              into guest mode per the guest-first gate above). */}
-          <button type="button" onClick={() => setMode("welcome")}
-                  className="flex items-center gap-3 mb-5 animate-fade-in transition-opacity hover:opacity-80">
-            <div className="relative">
-              <Image src="/logo.png" alt="Nuvos AI" width={40} height={40}
-                     className="rounded-2xl object-cover" style={{ boxShadow: "var(--shadow-accent)" }} />
-              <div className="absolute -inset-1 rounded-2xl blur-md opacity-25"
-                   style={{ background: "var(--grad-green)" }} />
-            </div>
-            <div>
-              <span className="text-base font-bold" style={{ color: "var(--text)" }}>Nuvos AI</span>
-            </div>
-          </button>
-
-          {/* Headline */}
-          <div className="mb-5 animate-fade-in-up">
-            <h1 className="text-[2.3rem] lg:text-[2.6rem] xl:text-[3.4rem] font-black leading-[1.08] tracking-[-0.02em] mb-3"
-                style={{ color: "var(--text)" }}>
-              {t("landing.heroLine1")}<br />
-              <span className="gradient-text">{t("landing.heroLine2")}</span>
-            </h1>
-            <p className="text-base leading-relaxed max-w-[480px]" style={{ color: "var(--muted)" }}>
-              {t("landing.heroSubtitle")}
-            </p>
-          </div>
-
-          {/* Instant Arthur demo — see askArthurPreview's own comment above
-              for why this answers locally instead of calling the real
-              backend. Arthur explains, never prescribes a buy/sell — same
-              as everywhere else in the app. */}
-          <div className="relative rounded-2xl p-3.5 mb-5 overflow-hidden animate-fade-in-up stagger-2"
-               style={{ background: "rgba(255,255,255,0.025)", border: "1px solid rgba(255,255,255,0.07)" }}>
-            <div className="absolute -top-10 -right-10 w-28 h-28 rounded-full opacity-[0.12] blur-2xl"
-                 style={{ background: "var(--grad-green)" }} />
-            <div className="relative flex items-center gap-2 mb-2.5">
-              <div className="w-1.5 h-1.5 rounded-full" style={{ background: "var(--accent-l)" }} />
-              <span className="text-[10.5px] font-bold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
-                {t("landing.preview.label")}
-              </span>
-            </div>
-
-            {!previewUser ? (
-              <div className="relative flex flex-wrap gap-1.5 mb-1">
-                {[t("landing.preview.suggestion1"), t("landing.preview.suggestion2"), t("landing.preview.suggestion3")].map((s) => (
-                  <button key={s} type="button" onClick={() => askArthurPreview(s)}
-                          className="text-left rounded-xl px-2.5 py-1.5 text-[12px] transition-colors"
-                          style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)", color: "var(--sub)" }}>
-                    {s}
-                  </button>
-                ))}
-              </div>
-            ) : (
-              <>
-                <div className="relative flex justify-end mb-1.5">
-                  <div className="rounded-2xl rounded-tr-sm px-3 py-1.5 max-w-[75%] text-[12.5px] leading-snug"
-                       style={{ background: "rgba(255,255,255,0.05)", color: "var(--text)" }}>
-                    {previewUser}
-                  </div>
-                </div>
-                <div className="relative flex items-start gap-2 mb-1">
-                  <div className="w-6 h-6 rounded-full flex items-center justify-center text-xs shrink-0"
-                       style={{ background: "rgba(167,139,250,0.14)", border: "1px solid rgba(167,139,250,0.28)" }}>
-                    🧠
-                  </div>
-                  <div className="rounded-2xl rounded-tl-sm px-3 py-2 text-[12.5px] leading-snug min-h-[32px]"
-                       style={{ background: "rgba(0,185,109,0.08)", border: "1px solid rgba(0,185,109,0.16)", color: "var(--sub)" }}>
-                    {previewReply}
-                  </div>
-                </div>
-              </>
-            )}
-
-            <form className="relative flex items-center gap-1.5 mt-2.5"
-                  onSubmit={(e) => { e.preventDefault(); askArthurPreview(previewInput); }}>
-              <input value={previewInput} onChange={(e) => setPreviewInput(e.target.value)}
-                     placeholder={t("landing.preview.placeholder")} disabled={previewTyping}
-                     className="flex-1 min-w-0 rounded-xl px-3 py-2 text-[12.5px] outline-none disabled:opacity-50"
-                     style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", color: "var(--text)" }} />
-              <button type="submit" disabled={previewTyping || !previewInput.trim()}
-                      className="shrink-0 w-8 h-8 rounded-xl flex items-center justify-center disabled:opacity-40 transition-opacity"
-                      style={{ background: "var(--grad-green)" }}>
-                <Send className="w-3.5 h-3.5" style={{ color: "#06160f" }} />
-              </button>
-            </form>
-          </div>
-
-          {/* Three pillars — compact 3-up row (icon + title only, full
-              description on hover's not needed; the chat preview above
-              already demonstrates pillar #1 directly) */}
-          <div className="grid grid-cols-3 gap-2.5 mb-5">
-            {PILLARS.map((p, i) => (
-              <div key={p.title}
-                   className={`p-3 rounded-2xl animate-fade-in-up stagger-${i + 2}`}
-                   style={{ background: "rgba(255,255,255,0.015)", border: "1px solid rgba(255,255,255,0.05)" }}>
-                <div className="w-9 h-9 rounded-xl flex items-center justify-center text-base mb-2"
-                     style={{ background: p.accent + "1a", border: `1px solid ${p.accent}30` }}>
-                  {p.emoji}
-                </div>
-                <div className="text-[12.5px] font-bold leading-tight" style={{ color: "var(--text)" }}>{p.title}</div>
-              </div>
-            ))}
-          </div>
-
+        {/* Ambient background */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="animate-orb absolute -top-40 -left-40 w-[600px] h-[600px] rounded-full opacity-[0.06]"
+               style={{ background: "radial-gradient(circle, #00e887 0%, transparent 70%)" }} />
+          <div className="animate-orb absolute -bottom-60 right-10 w-[700px] h-[700px] rounded-full opacity-[0.04]"
+               style={{ background: "radial-gradient(circle, #3b82f6 0%, transparent 70%)", animationDelay: "3s" }} />
+          <div className="line-grid absolute inset-0 opacity-30" />
         </div>
-      </div>
 
-      {/* ── RIGHT PANEL — Auth form ──────────────────────────────────────── */}
-      <div className="w-full lg:w-[46%] flex items-start justify-center overflow-y-auto p-5 lg:p-12 min-h-screen relative z-10">
-        {/* Ambient halo behind the form card — purely decorative, sits behind
-            everything in this column and never affects the card's own
-            markup/classes/position below (kept exactly as-is per Diego's
-            brief). */}
-        <div className="hidden lg:block pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] h-[480px] rounded-full opacity-[0.07] blur-[60px]"
-             style={{ background: "var(--grad-green)" }} />
-        <div className="w-full max-w-[400px] my-auto py-8 relative">
-
-          {/* Mobile logo */}
-          <button type="button" onClick={() => setMode("welcome")}
-                  className="lg:hidden flex items-center gap-3 mb-8 animate-fade-in">
-            <Image src="/logo.png" alt="Nuvos AI" width={38} height={38} className="rounded-xl object-cover" />
-            <div>
-              <span className="font-bold text-sm" style={{ color: "var(--text)" }}>Nuvos AI</span>
-            </div>
-          </button>
-
-          {/* Mobile value prop */}
-          <div className="lg:hidden mb-8 animate-fade-in-up">
-            <h1 className="text-3xl font-black leading-tight tracking-tight mb-2">
-              <span style={{ color: "var(--text)" }}>{t("landing.heroLine1")}<br /></span>
-              <span className="gradient-text">{t("landing.heroLine2")}</span>
-            </h1>
-            <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-              {t("landing.heroSubtitle")}
-            </p>
-          </div>
+        <div className="w-full max-w-[440px] relative z-10">
 
           {/* Existing session banner */}
           {existingUserName && (
@@ -1009,6 +789,8 @@ function HomeContent() {
 
         </div>
       </div>
+
+      <LandingFooter onSignup={() => { setMode("goal"); setError(""); }} />
     </div>
   );
 }
