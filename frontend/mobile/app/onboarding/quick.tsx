@@ -1,10 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   View, Text, TextInput, TouchableOpacity, ScrollView,
-  StyleSheet, KeyboardAvoidingView, Platform, Linking, ActivityIndicator,
+  StyleSheet, KeyboardAvoidingView, Platform, Linking, ActivityIndicator, Image, Animated,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
+import Svg, { Rect, Line, Circle } from "react-native-svg";
 import { router } from "expo-router";
 import * as ImagePicker from "expo-image-picker";
 import { profileApi, marketApi } from "../../src/lib/api";
@@ -44,7 +46,56 @@ const PORTFOLIO_TUTORIAL_VIDEO_URL = "https://youtu.be/IMVv5gdsdh4";
 
 const DOT_STEPS: OnboardingStepKey[] = ["welcome", "personal", "goals", "tools", "demo", "broker", "plan"];
 
+// Same 5 broker logos the connect modal already uses — shown here only as
+// a trust/recognition row, not a functional picker (that stays the modal's job).
+const BROKER_LOGOS = [
+  require("../../assets/images/brokers/ibkr.png"),
+  require("../../assets/images/brokers/schwab.png"),
+  require("../../assets/images/brokers/robinhood.png"),
+  require("../../assets/images/brokers/gbm.png"),
+  require("../../assets/images/brokers/actinver.png"),
+];
+
 type ExtractedPos = { ticker: string; name: string; shares: number | null; avg_price: number };
+
+const CONFETTI_COLORS = ["#00e887", "#3b82f6", "#f59e0b", "#00b96d"];
+
+// Mirrors the web redesign's CSS confetti keyframe — RN has no CSS, so this
+// drives the same fall+rotate+fade with Animated, fired once on mount.
+function OnboardingConfetti() {
+  const pieces = useRef(
+    Array.from({ length: 8 }, () => new Animated.Value(0))
+  ).current;
+
+  useEffect(() => {
+    const animations = pieces.map((v, i) =>
+      Animated.timing(v, { toValue: 1, duration: 1400, delay: i * 90, useNativeDriver: true })
+    );
+    Animated.stagger(0, animations).start();
+  }, []);
+
+  return (
+    <View pointerEvents="none" style={{ position: "absolute", top: -10, left: 0, right: 0, height: 140, alignItems: "center" }}>
+      {pieces.map((v, i) => {
+        const left = (i - 3.5) * 20;
+        const translateY = v.interpolate({ inputRange: [0, 1], outputRange: [0, 140] });
+        const rotate = v.interpolate({ inputRange: [0, 1], outputRange: ["0deg", `${220 + i * 15}deg`] });
+        const opacity = v.interpolate({ inputRange: [0, 0.1, 1], outputRange: [0, 1, 0] });
+        return (
+          <Animated.View
+            key={i}
+            style={{
+              position: "absolute", left: `50%`, marginLeft: left,
+              width: 6, height: 10, borderRadius: 1,
+              backgroundColor: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
+              transform: [{ translateY }, { rotate }], opacity,
+            }}
+          />
+        );
+      })}
+    </View>
+  );
+}
 
 // Diego, 2027-01-01 (step 02 production incident) — see the web mirror's
 // identical comment for the full rationale: filters out the shapes a
@@ -203,7 +254,9 @@ export default function OnboardingQuickScreen() {
 
   const preRegIntent = readOnboardingGoal();
   const defaultDemoTab = demoTabForGoal(preRegIntent);
-  const activeDemoTab = demoTab ?? defaultDemoTab;
+  // Fall back to "arthur" (always relevant) rather than leaving no tab
+  // selected — mirrors the same fix on the web onboarding screen.
+  const activeDemoTab = demoTab ?? defaultDemoTab ?? "arthur";
 
   async function savePatch(patch: Record<string, unknown>): Promise<UserProfile | null> {
     try {
@@ -424,7 +477,17 @@ export default function OnboardingQuickScreen() {
   const dots = dotIdx >= 0 && (
     <View style={{ flexDirection: "row", gap: 6, marginBottom: 20 }}>
       {DOT_STEPS.map((s, i) => (
-        <View key={s} style={{ height: 3, flex: 1, borderRadius: 2, backgroundColor: i === dotIdx ? "#00d47e" : i < dotIdx ? "rgba(0,212,126,0.35)" : "#1a1d27" }} />
+        <View key={s} style={{ height: 3, flex: 1, borderRadius: 2, backgroundColor: "#1a1d27", overflow: "hidden" }}>
+          {i <= dotIdx && (
+            <LinearGradient
+              colors={["#00b96d", "#00e887"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}
+              style={[
+                { height: "100%", width: "100%", borderRadius: 2 },
+                i === dotIdx && { shadowColor: "#00e887", shadowOpacity: 0.8, shadowRadius: 5, shadowOffset: { width: 0, height: 0 } },
+              ]}
+            />
+          )}
+        </View>
       ))}
     </View>
   );
@@ -458,8 +521,33 @@ export default function OnboardingQuickScreen() {
 
             {step === "welcome" && (
               <View style={{ alignItems: "center" }}>
-                <View style={S.heroIcon}><Ionicons name="sparkles" size={28} color="#03130b" /></View>
-                <Text style={[S.title, { textAlign: "center" }]}>{t("onboarding8.welcome.title")}</Text>
+                {/* Abstract market+AI composition — code-drawn with react-native-svg,
+                    mirroring the web redesign's candlestick+node art exactly. */}
+                <Svg width={220} height={64} viewBox="0 0 280 80" style={{ marginBottom: 14 }}>
+                  {[
+                    { x: 20, h: 22, y: 50 }, { x: 42, h: 34, y: 38 }, { x: 64, h: 18, y: 54 },
+                    { x: 86, h: 44, y: 28 }, { x: 108, h: 30, y: 42 }, { x: 130, h: 52, y: 20 },
+                  ].map((bar, i) => (
+                    <Rect key={i} x={bar.x} y={bar.y} width={9} height={bar.h} rx={2.5}
+                          fill={i % 2 === 0 ? "#00b96d" : "#00e887"} opacity={0.35 + i * 0.09} />
+                  ))}
+                  <Line x1={150} y1={40} x2={230} y2={24} stroke="#00e887" strokeWidth={1.5} strokeDasharray="3 3" opacity={0.5} />
+                  <Line x1={150} y1={40} x2={220} y2={58} stroke="#00e887" strokeWidth={1.5} strokeDasharray="3 3" opacity={0.5} />
+                  <Circle cx={150} cy={40} r={15} fill="rgba(0,185,109,0.12)" stroke="#00b96d" strokeWidth={1.5} />
+                  <Circle cx={150} cy={40} r={5} fill="#00e887" />
+                  <Circle cx={230} cy={24} r={6} fill="#111318" stroke="#2a2d3a" strokeWidth={1.5} />
+                  <Circle cx={220} cy={58} r={4.5} fill="#111318" stroke="#2a2d3a" strokeWidth={1.5} />
+                </Svg>
+
+                <View style={S.brandBadge}>
+                  <Ionicons name="sparkles" size={11} color="#00e887" />
+                  <Text style={S.brandBadgeText}>NUVOS</Text>
+                </View>
+
+                <Text style={[S.title, { textAlign: "center" }]}>
+                  {t("onboarding8.welcome.title")}{"\n"}
+                  <Text style={{ color: "#00e887" }}>{t("onboarding8.welcome.titleAccent")}</Text>
+                </Text>
                 <Text style={[S.subtitle, { textAlign: "center" }]}>{t("onboarding8.welcome.subtitle")}</Text>
                 <View style={{ alignSelf: "stretch", marginTop: 18, marginBottom: 26, gap: 10 }}>
                   {["bullet1", "bullet2", "bullet3"].map((k) => (
@@ -532,8 +620,8 @@ export default function OnboardingQuickScreen() {
                     {" "}{t("onboarding.step9.and")}{" "}
                     <Text style={{ color: "#00d47e", textDecorationLine: "underline" }}
                           onPress={(e) => { e.stopPropagation(); Linking.openURL("https://nuvosai.com/privacy"); }}>
-                      {t("onboarding.step9.privacyPolicy")}
-                    </Text>.
+                      {t("onboarding.step9.privacyPolicy")}{"."}
+                    </Text>
                   </Text>
                 </TouchableOpacity>
 
@@ -543,7 +631,7 @@ export default function OnboardingQuickScreen() {
                   </View>
                   <Text style={S.checkLabel}>
                     {t("onboarding.step9.understandPrefix")}{" "}
-                    <Text style={{ color: "#fff", fontFamily: "DMSans_700Bold" }}>{t("onboarding.step9.understandBold")}</Text>.
+                    <Text style={{ color: "#fff", fontFamily: "DMSans_700Bold" }}>{t("onboarding.step9.understandBold")}{"."}</Text>
                     {" "}{t("onboarding.step9.understandSuffix")}
                   </Text>
                 </TouchableOpacity>
@@ -553,7 +641,7 @@ export default function OnboardingQuickScreen() {
                     <Text style={{ color: "#fbbf24", fontSize: 13 }}>{t("onboarding8.retrying")}</Text>
                   </View>
                 )}
-                {error && <View style={S.errorBox}><Text style={{ color: "#f87171", fontSize: 13 }}>{error}</Text></View>}
+                {!!error && <View style={S.errorBox}><Text style={{ color: "#f87171", fontSize: 13 }}>{error}</Text></View>}
 
                 <TouchableOpacity style={[S.submitBtn, !canSubmitPersonal && S.submitBtnDisabled]}
                                    onPress={handlePersonalSubmit} disabled={!canSubmitPersonal} activeOpacity={0.85}>
@@ -570,14 +658,19 @@ export default function OnboardingQuickScreen() {
                 <Text style={S.subtitle}>{t("onboarding8.goals.subtitle")}</Text>
                 <View style={{ marginTop: 20, gap: 10 }}>
                   {([
-                    ["learn_analyze", "learnAnalyze", "learnAnalyzeHint"],
-                    ["improve_decisions", "improveDecisions", "improveDecisionsHint"],
-                    ["deepen_knowledge", "deepenKnowledge", "deepenKnowledgeHint"],
-                  ] as const).map(([key, labelKey, hintKey]) => (
-                    <TouchableOpacity key={key} style={S.choiceCard} activeOpacity={0.8} disabled={loading}
+                    ["learn_analyze", "learnAnalyze", "learnAnalyzeHint", "school-outline", "#60a5fa"],
+                    ["improve_decisions", "improveDecisions", "improveDecisionsHint", "locate-outline", "#00e887"],
+                    ["deepen_knowledge", "deepenKnowledge", "deepenKnowledgeHint", "compass-outline", "#a78bfa"],
+                  ] as const).map(([key, labelKey, hintKey, icon, color]) => (
+                    <TouchableOpacity key={key} style={[S.choiceCard, { flexDirection: "row", alignItems: "center", gap: 12 }]} activeOpacity={0.8} disabled={loading}
                                        onPress={() => handleGoalsSelect(key)}>
-                      <Text style={S.choiceTitle}>{t(`onboarding8.goals.${labelKey}`)}</Text>
-                      <Text style={S.choiceHint}>{t(`onboarding8.goals.${hintKey}`)}</Text>
+                      <View style={[S.choiceIconChip, { backgroundColor: `${color}22` }]}>
+                        <Ionicons name={icon as any} size={18} color={color} />
+                      </View>
+                      <View style={{ flex: 1 }}>
+                        <Text style={S.choiceTitle}>{t(`onboarding8.goals.${labelKey}`)}</Text>
+                        <Text style={S.choiceHint}>{t(`onboarding8.goals.${hintKey}`)}</Text>
+                      </View>
                     </TouchableOpacity>
                   ))}
                 </View>
@@ -588,17 +681,23 @@ export default function OnboardingQuickScreen() {
               <>
                 <Text style={S.title}>{t("onboarding8.tools.title")}</Text>
                 <Text style={S.subtitle}>{t("onboarding8.tools.subtitle")}</Text>
-                <View style={{ marginTop: 20, flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
+                <View style={[S.choiceCard, S.arthurCard, { marginTop: 20 }]}>
+                  <View style={[S.choiceIconChip, { width: 40, height: 40, borderRadius: 12, backgroundColor: "#a78bfa22" }]}>
+                    <Ionicons name="sparkles" size={22} color="#a78bfa" />
+                  </View>
+                  <Text style={[S.choiceTitle, { fontSize: 15, marginTop: 10 }]}>{t("onboarding8.tools.arthur")}</Text>
+                  <Text style={[S.choiceHint, { marginTop: 2 }]}>{t("onboarding8.tools.arthurHint")}</Text>
+                </View>
+                <View style={{ marginTop: 10, flexDirection: "row", gap: 10 }}>
                   {([
-                    ["sparkles", "arthur", "arthurHint", "#a78bfa"],
                     ["radio-outline", "radar", "radarHint", "#60a5fa"],
                     ["school-outline", "academy", "academyHint", "#f59e0b"],
-                    ["list-outline", "lists", "listsHint", "#00d47e"],
+                    ["list-outline", "lists", "listsHint", "#00e887"],
                   ] as const).map(([icon, labelKey, hintKey, color]) => (
-                    <View key={labelKey} style={[S.choiceCard, { width: "47%" }]}>
-                      <Ionicons name={icon} size={20} color={color} style={{ marginBottom: 8 }} />
-                      <Text style={S.choiceTitle}>{t(`onboarding8.tools.${labelKey}`)}</Text>
-                      <Text style={[S.choiceHint, { lineHeight: 16 }]}>{t(`onboarding8.tools.${hintKey}`)}</Text>
+                    <View key={labelKey} style={[S.choiceCard, { flex: 1, padding: 12 }]}>
+                      <Ionicons name={icon} size={17} color={color} style={{ marginBottom: 7 }} />
+                      <Text style={[S.choiceTitle, { fontSize: 12 }]}>{t(`onboarding8.tools.${labelKey}`)}</Text>
+                      <Text style={[S.choiceHint, { fontSize: 10.5, lineHeight: 14, marginTop: 2 }]}>{t(`onboarding8.tools.${hintKey}`)}</Text>
                     </View>
                   ))}
                 </View>
@@ -622,11 +721,19 @@ export default function OnboardingQuickScreen() {
                   ))}
                 </ScrollView>
                 <View style={S.demoCard}>
-                  {activeDemoTab === "arthur" && <ArthurDemoRN t={t} />}
-                  {activeDemoTab === "company" && <FairValueDemoRN t={t} />}
-                  {activeDemoTab === "portfolio" && <PortfolioXRayDemoRN t={t} />}
-                  {activeDemoTab === "etf" && <EtfLookThroughDemoRN t={t} />}
-                  {activeDemoTab === "academy" && <AcademyDemoRN t={t} />}
+                  <View style={S.browserChromeBar}>
+                    <View style={[S.chromeDot, { backgroundColor: "#f43f5e" }]} />
+                    <View style={[S.chromeDot, { backgroundColor: "#f59e0b" }]} />
+                    <View style={[S.chromeDot, { backgroundColor: "#00e887" }]} />
+                    <Text style={S.chromeUrl}>app.nuvosai.com</Text>
+                  </View>
+                  <View style={{ padding: 14 }}>
+                    {activeDemoTab === "arthur" && <ArthurDemoRN t={t} />}
+                    {activeDemoTab === "company" && <FairValueDemoRN t={t} />}
+                    {activeDemoTab === "portfolio" && <PortfolioXRayDemoRN t={t} />}
+                    {activeDemoTab === "etf" && <EtfLookThroughDemoRN t={t} />}
+                    {activeDemoTab === "academy" && <AcademyDemoRN t={t} />}
+                  </View>
                 </View>
                 <TouchableOpacity style={S.submitBtn} onPress={handleDemoContinue} activeOpacity={0.85}>
                   <Text style={S.submitText}>{t("onboarding8.demo.continueButton")}</Text>
@@ -641,11 +748,20 @@ export default function OnboardingQuickScreen() {
                     <Text style={S.backLink}>{t("onboarding8.back")}</Text>
                   </TouchableOpacity>
                 )}
+                <Text style={S.eyebrow}>{t("onboarding8.broker.eyebrow")}</Text>
                 <Text style={S.title}>{t("onboarding8.broker.title")}</Text>
                 <Text style={S.subtitle}>{t("onboarding8.broker.subtitle")}</Text>
 
                 {brokerChoice !== "yes" && (
-                  <View style={{ marginTop: 20, gap: 10 }}>
+                  <View style={{ flexDirection: "row", gap: 14, marginTop: 16, opacity: 0.6 }}>
+                    {BROKER_LOGOS.map((src, i) => (
+                      <Image key={i} source={src} style={{ width: 28, height: 28, borderRadius: 6 }} resizeMode="contain" />
+                    ))}
+                  </View>
+                )}
+
+                {brokerChoice !== "yes" && (
+                  <View style={{ marginTop: 16, gap: 10 }}>
                     <TouchableOpacity style={S.choiceCard} activeOpacity={0.8} onPress={() => handleBrokerChoice("yes")}>
                       <Text style={S.choiceTitle}>{t("onboarding8.broker.yes")}</Text>
                       <Text style={S.choiceHint}>{t("onboarding8.broker.yesHint")}</Text>
@@ -696,7 +812,7 @@ export default function OnboardingQuickScreen() {
                             </>
                           )}
                         </TouchableOpacity>
-                        {screenshotMsg && <Text style={{ color: "#f87171", fontSize: 12, marginTop: 8 }}>{screenshotMsg}</Text>}
+                        {!!screenshotMsg && <Text style={{ color: "#f87171", fontSize: 12, marginTop: 8 }}>{screenshotMsg}</Text>}
                         <TouchableOpacity style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, marginTop: 14, marginBottom: 18 }}
                                            onPress={() => Linking.openURL(PORTFOLIO_TUTORIAL_VIDEO_URL)} activeOpacity={0.7}>
                           <Ionicons name="play-circle-outline" size={16} color="#00d47e" />
@@ -730,6 +846,9 @@ export default function OnboardingQuickScreen() {
                     <Text style={S.planCardBullet}>{t("onboarding8.plan.freeBullet2")}</Text>
                   </View>
                   <View style={[S.planCard, S.planCardPremium, { flex: 1 }]}>
+                    <View style={S.trialBadge}>
+                      <Text style={S.trialBadgeText}>{language === "en" ? "30 DAYS FREE" : "30 DÍAS GRATIS"}</Text>
+                    </View>
                     <Text style={[S.planCardTitle, { color: "#00d47e" }]}>{t("onboarding8.plan.premiumTitle")}</Text>
                     <Text style={[S.planCardBullet, { color: "#d1d5db" }]}>{t("onboarding8.plan.premiumBullet1")}</Text>
                     <Text style={[S.planCardBullet, { color: "#d1d5db" }]}>{t("onboarding8.plan.premiumBullet2")}</Text>
@@ -748,7 +867,11 @@ export default function OnboardingQuickScreen() {
 
             {step === "done" && (
               <View style={{ alignItems: "center" }}>
-                <View style={S.heroIcon}><Ionicons name="sparkles" size={28} color="#03130b" /></View>
+                <OnboardingConfetti />
+                <View style={{ width: 56, height: 56, marginBottom: 16 }}>
+                  <View style={[S.heroIcon, S.heroIconGlow]} />
+                  <View style={[S.heroIcon, { position: "absolute" }]}><Ionicons name="sparkles" size={28} color="#03130b" /></View>
+                </View>
                 <Text style={[S.title, { textAlign: "center" }]}>
                   {t("onboarding8.done.title", { name: name.trim() || (language === "en" ? "Investor" : "Inversor") })}
                 </Text>
@@ -758,7 +881,7 @@ export default function OnboardingQuickScreen() {
                     <Text style={{ color: "#fbbf24", fontSize: 13 }}>{t("onboarding8.retrying")}</Text>
                   </View>
                 )}
-                {error && <View style={[S.errorBox, { alignSelf: "stretch" }]}><Text style={{ color: "#f87171", fontSize: 13 }}>{error}</Text></View>}
+                {!!error && <View style={[S.errorBox, { alignSelf: "stretch" }]}><Text style={{ color: "#f87171", fontSize: 13 }}>{error}</Text></View>}
                 <TouchableOpacity style={[S.submitBtn, { alignSelf: "stretch" }]} onPress={handleFinish} disabled={loading} activeOpacity={0.85}>
                   {loading
                     ? <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}><ActivityIndicator color="#000" /><Text style={S.submitText}>{t("onboarding8.saving")}</Text></View>
@@ -833,7 +956,10 @@ const S = StyleSheet.create({
   submitText: { color: "#000", fontFamily: "DMSans_800ExtraBold", fontSize: 16, letterSpacing: 0.1 },
   heroIcon: {
     width: 56, height: 56, borderRadius: 18, backgroundColor: "#00d47e",
-    alignItems: "center", justifyContent: "center", marginBottom: 16,
+    alignItems: "center", justifyContent: "center",
+  },
+  heroIconGlow: {
+    shadowColor: "#00e887", shadowOpacity: 0.7, shadowRadius: 20, shadowOffset: { width: 0, height: 0 }, elevation: 10,
   },
   demoTab: {
     flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 12, paddingVertical: 9,
@@ -841,9 +967,31 @@ const S = StyleSheet.create({
   },
   demoTabActive: { backgroundColor: "rgba(0,212,126,0.12)", borderColor: "#00d47e" },
   demoTabText: { color: "#9ca3af", fontSize: 12, fontFamily: "DMSans_700Bold" },
-  demoCard: { backgroundColor: "#111318", borderWidth: 1, borderColor: "#1a1d27", borderRadius: 18, padding: 16, marginBottom: 8 },
+  demoCard: { backgroundColor: "#111318", borderWidth: 1, borderColor: "#1a1d27", borderRadius: 18, overflow: "hidden", marginBottom: 8 },
+  browserChromeBar: {
+    flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 14, paddingVertical: 10,
+    borderBottomWidth: 1, borderBottomColor: "#1a1d27", backgroundColor: "#0d0f14",
+  },
+  chromeDot: { width: 7, height: 7, borderRadius: 4 },
+  chromeUrl: { marginLeft: 6, color: "#4b5563", fontSize: 10, fontFamily: "DMSans_700Bold" },
   planCard: { backgroundColor: "#111318", borderWidth: 1, borderColor: "#1a1d27", borderRadius: 16, padding: 14, gap: 4 },
-  planCardPremium: { backgroundColor: "rgba(0,212,126,0.08)", borderColor: "#00d47e" },
+  planCardPremium: { backgroundColor: "rgba(0,212,126,0.08)", borderColor: "#00d47e", position: "relative" },
   planCardTitle: { color: "#fff", fontSize: 14, fontFamily: "DMSans_800ExtraBold", marginBottom: 4 },
   planCardBullet: { color: "#9ca3af", fontSize: 11, lineHeight: 16 },
+  trialBadge: {
+    position: "absolute", top: -10, right: 10, backgroundColor: "#00e887",
+    borderRadius: 20, paddingHorizontal: 8, paddingVertical: 3,
+  },
+  trialBadgeText: { color: "#03130b", fontSize: 8.5, fontFamily: "DMSans_800ExtraBold", letterSpacing: 0.3 },
+  brandBadge: {
+    flexDirection: "row", alignItems: "center", gap: 5, alignSelf: "center",
+    borderRadius: 20, paddingHorizontal: 12, paddingVertical: 5, marginBottom: 12,
+    backgroundColor: "rgba(0,185,109,0.1)", borderWidth: 1, borderColor: "rgba(0,185,109,0.25)",
+  },
+  brandBadgeText: { color: "#00e887", fontSize: 11, fontFamily: "DMSans_800ExtraBold", letterSpacing: 0.5 },
+  eyebrow: { color: "#00e887", fontSize: 11, fontFamily: "DMSans_800ExtraBold", letterSpacing: 0.5, textTransform: "uppercase", marginBottom: 4 },
+  choiceIconChip: {
+    width: 36, height: 36, borderRadius: 10, alignItems: "center", justifyContent: "center",
+  },
+  arthurCard: { borderColor: "rgba(167,139,250,0.3)", backgroundColor: "rgba(167,139,250,0.05)" },
 });
