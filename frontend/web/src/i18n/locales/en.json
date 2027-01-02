@@ -5467,7 +5467,8 @@
       "cardTrialHint": "Nothing is charged today. Once your trial ends, your card is charged automatically — cancel anytime before then.",
       "or": "or",
       "cardTrialTitle": "Activate your 30-day trial",
-      "cardTrialNote": "Nothing is charged today. We save your card only to activate your subscription automatically once your 30 free days end — you can cancel before then from your profile at no cost."
+      "cardTrialNote": "We save your card only to activate your subscription automatically once your 30 free days end — you can cancel before then from your profile at no cost.",
+      "cardTrialBanner": "NOTHING IS CHARGED TODAY"
     },
     "done": {
       "title": "Welcome to Nuvos, {{name}}!",

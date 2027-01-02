@@ -28,7 +28,7 @@ import { useTranslation } from "react-i18next";
 import {
   Upload, PlayCircle, X as XIcon, Brain, Radar as RadarIcon, GraduationCap,
   ListChecks, Sparkles, ChevronLeft, TrendingUp, PieChart as PieChartIcon, LineChart,
-  Target, Compass, Link2,
+  Target, Compass, Link2, ShieldCheck,
 } from "lucide-react";
 import { profile as profileApi, market as marketApi, billing as billingApi } from "@/lib/api";
 import { useProfileStore, useAuthStore, useChatStore, useLanguageStore, useSubscriptionStore } from "@/lib/store";
@@ -893,10 +893,14 @@ export default function OnboardingQuickPage() {
                 <button onClick={() => setCardTrialMode(false)} className="flex items-center gap-1 text-xs font-bold mb-4" style={{ color: "var(--muted)" }}>
                   <ChevronLeft className="w-3.5 h-3.5" />{t("onboarding8.back")}
                 </button>
-                <h1 className="text-xl font-black tracking-tight mb-1" style={{ color: "var(--text)", fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                <h1 className="text-xl font-black tracking-tight mb-3" style={{ color: "var(--text)", fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
                   {t("onboarding8.plan.cardTrialTitle")}
                 </h1>
-                <p className="text-sm mb-5" style={{ color: "var(--muted)" }}>{t("onboarding8.plan.cardTrialNote")}</p>
+                <div className="flex items-center gap-2.5 rounded-2xl px-4 py-3 mb-4" style={{ background: "rgba(0,185,109,0.1)", border: "1px solid rgba(0,185,109,0.3)" }}>
+                  <ShieldCheck className="w-5 h-5 shrink-0" style={{ color: "var(--accent-l)" }} />
+                  <span className="text-sm font-black tracking-tight" style={{ color: "var(--accent-l)" }}>{t("onboarding8.plan.cardTrialBanner")}</span>
+                </div>
+                <p className="text-xs mb-5" style={{ color: "var(--dim)" }}>{t("onboarding8.plan.cardTrialNote")}</p>
                 <div className="-mx-7">
                   <EmbeddedCheckout
                     mode="setup"
