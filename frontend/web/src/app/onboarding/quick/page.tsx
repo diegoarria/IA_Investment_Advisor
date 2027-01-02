@@ -936,17 +936,28 @@ export default function OnboardingQuickPage() {
                 </div>
 
                 {/* Card-on-file trial — primary, but opt-in: the no-card
-                    trial right below it is just as reachable with one tap. */}
-                <button onClick={() => setCardTrialMode(true)} className="btn-primary w-full mb-2">
-                  {t("onboarding8.plan.cardTrialCta")}
-                </button>
-                <p className="text-[11px] text-center leading-snug mb-4" style={{ color: "var(--dim)" }}>{t("onboarding8.plan.cardTrialHint")}</p>
+                    trial right below it is just as reachable with one tap.
+                    Only offered when the profile we already have in memory
+                    shows this account has never had a trial — the backend
+                    guard (one trial per account, same rule /billing/status
+                    already enforces for the no-card path) would otherwise
+                    reject it for a returning/lapsed-trial account, and a
+                    button that can fail is worse than one that's simply not
+                    shown: this CTA must always succeed when it's visible. */}
+                {!profile?.trial_started_at && (
+                  <>
+                    <button onClick={() => setCardTrialMode(true)} className="btn-primary w-full mb-2">
+                      {t("onboarding8.plan.cardTrialCta")}
+                    </button>
+                    <p className="text-[11px] text-center leading-snug mb-4" style={{ color: "var(--dim)" }}>{t("onboarding8.plan.cardTrialHint")}</p>
 
-                <div className="flex items-center gap-3 mb-4" aria-hidden="true">
-                  <div className="h-px flex-1" style={{ background: "var(--border)" }} />
-                  <span className="text-[10px] font-bold uppercase tracking-wider" style={{ color: "var(--dim)" }}>{t("onboarding8.plan.or")}</span>
-                  <div className="h-px flex-1" style={{ background: "var(--border)" }} />
-                </div>
+                    <div className="flex items-center gap-3 mb-4" aria-hidden="true">
+                      <div className="h-px flex-1" style={{ background: "var(--border)" }} />
+                      <span className="text-[10px] font-bold uppercase tracking-wider" style={{ color: "var(--dim)" }}>{t("onboarding8.plan.or")}</span>
+                      <div className="h-px flex-1" style={{ background: "var(--border)" }} />
+                    </div>
+                  </>
+                )}
 
                 <button onClick={handlePlanContinue} className="w-full rounded-xl py-3 text-sm font-bold mb-2" style={{ background: "rgba(255,255,255,0.03)", border: "1px solid var(--border)", color: "var(--text)" }}>
                   {t("onboarding8.plan.continueFree")}

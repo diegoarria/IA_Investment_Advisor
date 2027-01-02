@@ -251,7 +251,15 @@ export default function EmbeddedCheckout({
         if (res.client_secret) setClientSecret(res.client_secret);
         else setError(res.error || t("pricingModal.paymentError"));
       })
-      .catch(() => { if (!cancelled) setError(t("pricingModal.paymentError")); });
+      .catch((err: unknown) => {
+        if (cancelled) return;
+        // Surface the backend's actual reason (e.g. a 409 "ya usaste tu
+        // prueba") instead of always falling back to a generic, dead-end
+        // "couldn't open payment" message that gives no sign of what went
+        // wrong or what to do next.
+        const detail = (err as { response?: { data?: { detail?: unknown } } })?.response?.data?.detail;
+        setError(typeof detail === "string" ? detail : t("pricingModal.paymentError"));
+      });
     return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [useAdaptive]);
