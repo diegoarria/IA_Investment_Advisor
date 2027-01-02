@@ -487,7 +487,7 @@ export default function OnboardingQuickPage() {
   );
 
   return (
-    <div className="relative min-h-screen overflow-y-auto overflow-x-hidden flex items-start justify-center p-5 py-10" style={{ background: "var(--bg)" }}>
+    <div className="relative h-screen overflow-y-auto overflow-x-hidden flex items-start justify-center p-5 py-10" style={{ background: "var(--bg)" }}>
       {/* Ambient background — same orbs + line-grid language as the public
           landing page, kept subtle so it frames the card, not competes with it. */}
       <div className="pointer-events-none fixed inset-0">
