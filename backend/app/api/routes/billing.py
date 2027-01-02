@@ -25,6 +25,10 @@ class CheckoutRequest(BaseModel):
     # server-side profile lookup below hiccups (a silent USD fallback there is
     # exactly what charged a Mexican user $14.99 USD while the paywall said $259 MXN).
     currency: Literal["usd", "mxn"] | None = None
+    # 2027-01, Diego: card-on-file variant of the 30-day trial offered
+    # alongside (never instead of) the existing no-card trial in onboarding's
+    # plan step — see create_embedded_subscription's docstring.
+    trial: bool = False
 
 
 def _stripe():
@@ -266,14 +270,30 @@ async def create_embedded_subscription(body: CheckoutRequest, user: dict = Depen
     enters a card — the webhook's invoice.payment_succeeded (billing_reason
     == "subscription_create") grants premium by looking up this same
     customer_id, so it must already be linked by the time that event
-    arrives."""
+    arrives.
+
+    body.trial=True is the card-on-file variant of the onboarding trial —
+    the subscription is created with trial_period_days=30 instead of
+    charging today. Nothing is due now, so there's no PaymentIntent to
+    confirm; Stripe instead exposes a SetupIntent (pending_setup_intent)
+    to collect and save the card for the real charge it runs automatically
+    once the trial ends. The $0 trial invoice Stripe generates at creation
+    still fires invoice.payment_succeeded (billing_reason=subscription_create)
+    immediately, same as a real charge — so premium is granted and
+    premium_until is set to the trial's end by the exact same webhook path
+    below, no separate handling needed. Guarded to once per account (see
+    the trial_started_at/subscription_tier check right below) since this
+    bypasses the one-trial-per-account check /billing/status otherwise
+    enforces for the no-card trial."""
     s = _stripe()
     db = get_supabase()
     user_id = user["id"]
 
     try:
         result = await run_query(
-            db.table("user_profiles").select("stripe_customer_id, country, phone_number").eq("user_id", user_id).single()
+            db.table("user_profiles")
+            .select("stripe_customer_id, country, phone_number, trial_started_at, subscription_tier")
+            .eq("user_id", user_id).single()
         )
     except Exception as e:
         # Was unguarded — a real Postgrest error here (or `.single()`
@@ -293,6 +313,13 @@ async def create_embedded_subscription(body: CheckoutRequest, user: dict = Depen
     from app.core.pricing_region import is_mexico
     mexico = bool(result and result.data and is_mexico(result.data.get("country"), result.data.get("phone_number")))
     mexico = mexico or body.currency == "mxn"
+
+    if body.trial and result and result.data:
+        # One trial per account, same rule /billing/status already enforces
+        # for the no-card trial (gated on trial_started_at) — this path
+        # must not become a second, ungated way to re-grant it.
+        if result.data.get("trial_started_at") or result.data.get("subscription_tier") in ("premium", "pro"):
+            raise HTTPException(status_code=409, detail="Ya usaste tu prueba gratuita de 30 días.")
 
     if not customer_id:
         try:
@@ -320,18 +347,26 @@ async def create_embedded_subscription(body: CheckoutRequest, user: dict = Depen
 
     price_id = _price_id(body.plan, mexico)
     logger.info(
-        "create_embedded_subscription: user=%s plan=%s mexico=%s requested_currency=%s price=%s",
-        user_id, body.plan, mexico, body.currency, price_id,
+        "create_embedded_subscription: user=%s plan=%s mexico=%s requested_currency=%s price=%s trial=%s",
+        user_id, body.plan, mexico, body.currency, price_id, body.trial,
     )
+    sub_kwargs: dict = dict(
+        customer=customer_id,
+        items=[{"price": price_id}],
+        payment_behavior="default_incomplete",
+        payment_settings={"save_default_payment_method": "on_subscription"},
+    )
+    if body.trial:
+        # Nothing is due today (trial_period_days covers the whole first
+        # invoice) — Stripe has no PaymentIntent to expand, only a
+        # SetupIntent to collect/save the card for the real charge it runs
+        # automatically once the trial period ends.
+        sub_kwargs["trial_period_days"] = 30
+        sub_kwargs["expand"] = ["pending_setup_intent"]
+    else:
+        sub_kwargs["expand"] = ["latest_invoice.payment_intent"]
     try:
-        subscription = await _stripe_call(
-            s.Subscription.create,
-            customer=customer_id,
-            items=[{"price": price_id}],
-            payment_behavior="default_incomplete",
-            payment_settings={"save_default_payment_method": "on_subscription"},
-            expand=["latest_invoice.payment_intent"],
-        )
+        subscription = await _stripe_call(s.Subscription.create, **sub_kwargs)
     except Exception as e:
         # 2026-09-24, Diego: a real Premium checkout failed outright right
         # after the MXN price path started being selected for him (this
@@ -349,12 +384,7 @@ async def create_embedded_subscription(body: CheckoutRequest, user: dict = Depen
             try:
                 price_id = _price_id(body.plan, False)
                 subscription = await _stripe_call(
-                    s.Subscription.create,
-                    customer=customer_id,
-                    items=[{"price": price_id}],
-                    payment_behavior="default_incomplete",
-                    payment_settings={"save_default_payment_method": "on_subscription"},
-                    expand=["latest_invoice.payment_intent"],
+                    s.Subscription.create, **{**sub_kwargs, "items": [{"price": price_id}]},
                 )
             except Exception as e2:
                 logger.error("create_embedded_subscription: USD fallback also failed for user %s: %s", user_id, e2)
@@ -363,8 +393,18 @@ async def create_embedded_subscription(body: CheckoutRequest, user: dict = Depen
             logger.error("Stripe embedded subscription creation failed for user %s: %s", user_id, e)
             raise HTTPException(status_code=503, detail="Pagos temporalmente no disponibles. Intenta de nuevo en unos minutos.")
 
+    if body.trial:
+        if not subscription.get("pending_setup_intent"):
+            # Stripe didn't hand back a SetupIntent to collect the card —
+            # shouldn't happen given trial_period_days + default_incomplete
+            # above, but surfacing a clear error beats an AttributeError.
+            logger.error("create_embedded_subscription: trial subscription %s has no pending_setup_intent", subscription.id)
+            raise HTTPException(status_code=503, detail="Pagos temporalmente no disponibles. Intenta de nuevo en unos minutos.")
+        client_secret = subscription.pending_setup_intent.client_secret
+        return {"client_secret": client_secret, "subscription_id": subscription.id, "mode": "setup"}
+
     client_secret = subscription.latest_invoice.payment_intent.client_secret
-    return {"client_secret": client_secret, "subscription_id": subscription.id}
+    return {"client_secret": client_secret, "subscription_id": subscription.id, "mode": "payment"}
 
 
 @router.post("/create-portal-session")

@@ -130,8 +130,8 @@ export function getAppearance(theme: "dark" | "light") {
 }
 
 function CheckoutForm({
-  onBack, onSuccess, returnUrl, payCtaLabel,
-}: { onBack: () => void; onSuccess: (paymentIntentId?: string) => void; returnUrl: string; payCtaLabel?: string }) {
+  onBack, onSuccess, returnUrl, payCtaLabel, mode = "payment",
+}: { onBack: () => void; onSuccess: (paymentIntentId?: string) => void; returnUrl: string; payCtaLabel?: string; mode?: "payment" | "setup" }) {
   const { t } = useTranslation();
   const stripe = useStripe();
   const elements = useElements();
@@ -144,18 +144,27 @@ function CheckoutForm({
     setSubmitting(true);
     setError(null);
 
-    const { error: confirmError, paymentIntent } = await stripe.confirmPayment({
-      elements,
-      confirmParams: { return_url: returnUrl },
-      redirect: "if_required",
-    });
+    // "setup" = a card-on-file trial (nothing due today, see
+    // onboarding's plan step) — there's no PaymentIntent to confirm,
+    // only a SetupIntent that saves the card for the real charge Stripe
+    // runs automatically once the trial ends.
+    let confirmError, intentId: string | undefined;
+    if (mode === "setup") {
+      const result = await stripe.confirmSetup({ elements, confirmParams: { return_url: returnUrl }, redirect: "if_required" });
+      confirmError = result.error;
+      intentId = result.error ? undefined : result.setupIntent.id;
+    } else {
+      const result = await stripe.confirmPayment({ elements, confirmParams: { return_url: returnUrl }, redirect: "if_required" });
+      confirmError = result.error;
+      intentId = result.error ? undefined : result.paymentIntent.id;
+    }
 
     if (confirmError) {
       setError(confirmError.message ?? t("pricingModal.paymentError"));
       setSubmitting(false);
       return;
     }
-    onSuccess(paymentIntent?.id);
+    onSuccess(intentId);
   };
 
   return (
@@ -195,7 +204,7 @@ function CheckoutForm({
 }
 
 export default function EmbeddedCheckout({
-  createIntent, onBack, onSuccess, returnUrl, summary, payCtaLabel, adaptive,
+  createIntent, onBack, onSuccess, returnUrl, summary, payCtaLabel, adaptive, mode = "payment",
 }: {
   /** Fetches this product's client_secret — e.g.
    * `() => billing.createEmbeddedSubscription(plan).then(r => r.data)`. */
@@ -221,6 +230,10 @@ export default function EmbeddedCheckout({
    * any failure — including the server answering 404 because the feature is off or this
    * product has no MXN price — silently falls back to the regular flow below. */
   adaptive?: { createSession: () => Promise<{ client_secret: string }> };
+  /** "setup" collects and saves a card with nothing charged today (a
+   * card-on-file free trial) — confirms via stripe.confirmSetup instead
+   * of stripe.confirmPayment. Defaults to the normal "payment" flow. */
+  mode?: "payment" | "setup";
 }) {
   const { t } = useTranslation();
   const theme = useThemeStore((s) => s.theme);
@@ -270,7 +283,7 @@ export default function EmbeddedCheckout({
     const options: StripeElementsOptions = { clientSecret, appearance: getAppearance(theme) };
     body = (
       <Elements stripe={stripePromise} options={options}>
-        <CheckoutForm onBack={onBack} onSuccess={onSuccess} returnUrl={returnUrl} payCtaLabel={payCtaLabel} />
+        <CheckoutForm onBack={onBack} onSuccess={onSuccess} returnUrl={returnUrl} payCtaLabel={payCtaLabel} mode={mode} />
       </Elements>
     );
   }

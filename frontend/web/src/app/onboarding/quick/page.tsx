@@ -30,7 +30,7 @@ import {
   ListChecks, Sparkles, ChevronLeft, TrendingUp, PieChart as PieChartIcon, LineChart,
   Target, Compass, Link2,
 } from "lucide-react";
-import { profile as profileApi, market as marketApi } from "@/lib/api";
+import { profile as profileApi, market as marketApi, billing as billingApi } from "@/lib/api";
 import { useProfileStore, useAuthStore, useChatStore, useLanguageStore, useSubscriptionStore } from "@/lib/store";
 import { usePortfolioStore } from "@/lib/portfolioStore";
 import { readOnboardingGoal, clearOnboardingGoal, checkOnboardingActivation } from "@/lib/onboardingAnalytics";
@@ -43,6 +43,7 @@ import { loadPersonalDraft, savePersonalDraft, clearPersonalDraft } from "@/lib/
 import type { UserProfile } from "@/lib/types";
 import BrokerConnectModal from "@/components/BrokerConnectModal";
 import EmailImportCard from "@/components/EmailImportCard";
+import EmbeddedCheckout from "@/components/EmbeddedCheckout";
 import PricingModal from "@/components/PricingModal";
 import OnboardingLeftPanel from "@/components/onboarding/OnboardingLeftPanel";
 import {
@@ -133,6 +134,10 @@ export default function OnboardingQuickPage() {
 
   // step: plan
   const [pricingOpen, setPricingOpen] = useState(false);
+  // Card-on-file 30-day trial (opt-in, alongside — never instead of — the
+  // no-card trial below): true while the embedded Stripe SetupIntent form
+  // is shown in place of the two plan cards.
+  const [cardTrialMode, setCardTrialMode] = useState(false);
 
   useEffect(() => { if (!authRestoring && !isAuthenticated) router.push("/"); }, [isAuthenticated, authRestoring]);
 
@@ -402,6 +407,17 @@ export default function OnboardingQuickPage() {
   function handlePlanContinue() {
     savePatch(withStepMarked(profile, "plan"));
     goTo("done");
+  }
+
+  // Card saved (SetupIntent confirmed) — the trial itself already started
+  // in Stripe (trial_period_days=30) and premium is granted by the
+  // webhook's invoice.payment_succeeded for the $0 trial invoice.
+  // syncSubscription is a best-effort nudge in case that webhook hasn't
+  // landed yet by the time "done" calls /billing/status — same safety net
+  // already used after the regular (non-trial) checkout.
+  function handleCardTrialSuccess() {
+    billingApi.syncSubscription().catch(() => {});
+    handlePlanContinue();
   }
 
   // ── step: done — the ONLY place the trial starts ─────────────────────
@@ -872,31 +888,71 @@ export default function OnboardingQuickPage() {
 
         {step === "plan" && (
           <>
-            <h1 className="text-xl font-black tracking-tight mb-1" style={{ color: "var(--text)", fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-              {t("onboarding8.plan.title")}
-            </h1>
-            <p className="text-sm mb-6" style={{ color: "var(--muted)" }}>{t("onboarding8.plan.subtitle")}</p>
-            <div className="grid grid-cols-2 gap-2.5 mb-5 items-start">
-              <div className="rounded-2xl p-4" style={{ background: "var(--raised)", border: "1px solid var(--border)" }}>
-                <span className="block text-sm font-black mb-2" style={{ color: "var(--text)" }}>{t("onboarding8.plan.freeTitle")}</span>
-                <span className="block text-[11px] leading-snug mb-1" style={{ color: "var(--muted)" }}>{t("onboarding8.plan.freeBullet1")}</span>
-                <span className="block text-[11px] leading-snug" style={{ color: "var(--muted)" }}>{t("onboarding8.plan.freeBullet2")}</span>
-              </div>
-              <div className="relative rounded-2xl p-4" style={{ background: "linear-gradient(135deg, rgba(0,185,109,0.1) 0%, rgba(0,100,200,0.04) 100%)", border: "1px solid var(--accent)", boxShadow: "0 8px 30px -12px rgba(0,185,109,0.4)" }}>
-                <span className="absolute -top-2.5 right-3 rounded-full px-2 py-0.5 text-[9px] font-black uppercase tracking-wide animate-pulse-glow" style={{ background: "var(--grad-green)", color: "#03130b" }}>
-                  30 {language === "en" ? "days free" : "días gratis"}
-                </span>
-                <span className="block text-sm font-black mb-2" style={{ color: "var(--accent-l)" }}>{t("onboarding8.plan.premiumTitle")}</span>
-                <span className="block text-[11px] leading-snug mb-1" style={{ color: "var(--sub)" }}>{t("onboarding8.plan.premiumBullet1")}</span>
-                <span className="block text-[11px] leading-snug mb-1" style={{ color: "var(--sub)" }}>{t("onboarding8.plan.premiumBullet2")}</span>
-                <span className="block text-[11px] font-bold leading-snug" style={{ color: "var(--accent-l)" }}>{t("onboarding8.plan.premiumBullet3")}</span>
-              </div>
-            </div>
-            <p className="text-xs leading-relaxed mb-6" style={{ color: "var(--dim)" }}>{t("onboarding8.plan.trialNote")}</p>
-            <button onClick={handlePlanContinue} className="btn-primary w-full mb-3">{t("onboarding8.plan.continueFree")}</button>
-            <button onClick={() => setPricingOpen(true)} className="w-full text-center text-xs font-semibold py-1" style={{ color: "var(--accent-l)" }}>
-              {t("onboarding8.plan.viewPlans")}
-            </button>
+            {cardTrialMode ? (
+              <>
+                <button onClick={() => setCardTrialMode(false)} className="flex items-center gap-1 text-xs font-bold mb-4" style={{ color: "var(--muted)" }}>
+                  <ChevronLeft className="w-3.5 h-3.5" />{t("onboarding8.back")}
+                </button>
+                <h1 className="text-xl font-black tracking-tight mb-1" style={{ color: "var(--text)", fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                  {t("onboarding8.plan.cardTrialTitle")}
+                </h1>
+                <p className="text-sm mb-5" style={{ color: "var(--muted)" }}>{t("onboarding8.plan.cardTrialNote")}</p>
+                <div className="-mx-7">
+                  <EmbeddedCheckout
+                    mode="setup"
+                    createIntent={() => billingApi.createEmbeddedSubscription("monthly", undefined, true).then((r) => r.data)}
+                    returnUrl={`${window.location.origin}/onboarding/quick`}
+                    onBack={() => setCardTrialMode(false)}
+                    onSuccess={handleCardTrialSuccess}
+                    payCtaLabel={t("onboarding8.plan.cardTrialCta")}
+                  />
+                </div>
+              </>
+            ) : (
+              <>
+                <h1 className="text-xl font-black tracking-tight mb-1" style={{ color: "var(--text)", fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                  {t("onboarding8.plan.title")}
+                </h1>
+                <p className="text-sm mb-6" style={{ color: "var(--muted)" }}>{t("onboarding8.plan.subtitle")}</p>
+                <div className="grid grid-cols-2 gap-2.5 mb-5 items-start">
+                  <div className="rounded-2xl p-4" style={{ background: "var(--raised)", border: "1px solid var(--border)" }}>
+                    <span className="block text-sm font-black mb-2" style={{ color: "var(--text)" }}>{t("onboarding8.plan.freeTitle")}</span>
+                    <span className="block text-[11px] leading-snug mb-1" style={{ color: "var(--muted)" }}>{t("onboarding8.plan.freeBullet1")}</span>
+                    <span className="block text-[11px] leading-snug" style={{ color: "var(--muted)" }}>{t("onboarding8.plan.freeBullet2")}</span>
+                  </div>
+                  <div className="relative rounded-2xl p-4" style={{ background: "linear-gradient(135deg, rgba(0,185,109,0.1) 0%, rgba(0,100,200,0.04) 100%)", border: "1px solid var(--accent)", boxShadow: "0 8px 30px -12px rgba(0,185,109,0.4)" }}>
+                    <span className="absolute -top-2.5 right-3 rounded-full px-2 py-0.5 text-[9px] font-black uppercase tracking-wide animate-pulse-glow" style={{ background: "var(--grad-green)", color: "#03130b" }}>
+                      30 {language === "en" ? "days free" : "días gratis"}
+                    </span>
+                    <span className="block text-sm font-black mb-2" style={{ color: "var(--accent-l)" }}>{t("onboarding8.plan.premiumTitle")}</span>
+                    <span className="block text-[11px] leading-snug mb-1" style={{ color: "var(--sub)" }}>{t("onboarding8.plan.premiumBullet1")}</span>
+                    <span className="block text-[11px] leading-snug mb-1" style={{ color: "var(--sub)" }}>{t("onboarding8.plan.premiumBullet2")}</span>
+                    <span className="block text-[11px] font-bold leading-snug" style={{ color: "var(--accent-l)" }}>{t("onboarding8.plan.premiumBullet3")}</span>
+                  </div>
+                </div>
+
+                {/* Card-on-file trial — primary, but opt-in: the no-card
+                    trial right below it is just as reachable with one tap. */}
+                <button onClick={() => setCardTrialMode(true)} className="btn-primary w-full mb-2">
+                  {t("onboarding8.plan.cardTrialCta")}
+                </button>
+                <p className="text-[11px] text-center leading-snug mb-4" style={{ color: "var(--dim)" }}>{t("onboarding8.plan.cardTrialHint")}</p>
+
+                <div className="flex items-center gap-3 mb-4" aria-hidden="true">
+                  <div className="h-px flex-1" style={{ background: "var(--border)" }} />
+                  <span className="text-[10px] font-bold uppercase tracking-wider" style={{ color: "var(--dim)" }}>{t("onboarding8.plan.or")}</span>
+                  <div className="h-px flex-1" style={{ background: "var(--border)" }} />
+                </div>
+
+                <button onClick={handlePlanContinue} className="w-full rounded-xl py-3 text-sm font-bold mb-2" style={{ background: "rgba(255,255,255,0.03)", border: "1px solid var(--border)", color: "var(--text)" }}>
+                  {t("onboarding8.plan.continueFree")}
+                </button>
+                <p className="text-xs leading-relaxed mb-3" style={{ color: "var(--dim)" }}>{t("onboarding8.plan.trialNote")}</p>
+                <button onClick={() => setPricingOpen(true)} className="w-full text-center text-xs font-semibold py-1" style={{ color: "var(--accent-l)" }}>
+                  {t("onboarding8.plan.viewPlans")}
+                </button>
+              </>
+            )}
           </>
         )}
 

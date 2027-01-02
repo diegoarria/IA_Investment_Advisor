@@ -557,8 +557,14 @@ export const billing = {
   createCheckout: (plan: "monthly" | "yearly" = "monthly") =>
     api.post("/api/billing/create-checkout", { plan }),
   // `currency` = what the paywall displayed, so the charge always matches it.
-  createEmbeddedSubscription: (plan: "monthly" | "yearly" = "monthly", currency?: "usd" | "mxn") =>
-    api.post("/api/billing/create-embedded-subscription", { plan, ...(currency ? { currency } : {}) }),
+  // `trial` = card-on-file 30-day trial (nothing charged until it ends) —
+  // see onboarding's plan step. Response's `mode` is "setup" when trial is
+  // true (confirm with stripe.confirmSetup) or "payment" otherwise.
+  createEmbeddedSubscription: (plan: "monthly" | "yearly" = "monthly", currency?: "usd" | "mxn", trial?: boolean) =>
+    api.post<{ client_secret: string; subscription_id: string; mode: "payment" | "setup" }>(
+      "/api/billing/create-embedded-subscription",
+      { plan, ...(currency ? { currency } : {}), ...(trial ? { trial: true } : {}) },
+    ),
   // Adaptive Pricing checkout (Checkout Session, ui_mode="elements"); 404 when the feature is off.
   createAdaptiveCheckout: (plan: "monthly" | "yearly" = "monthly") =>
     api.post<{ client_secret: string; session_id: string }>("/api/billing/create-adaptive-checkout", { plan }),

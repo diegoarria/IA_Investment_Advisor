@@ -5389,7 +5389,7 @@
     },
     "goals": {
       "title": "Your goals",
-      "subtitle": "What would you like to get out of Nuvos?",
+      "subtitle": "What do you want to get out of Nuvos?",
       "learnAnalyze": "Learn to analyze companies",
       "learnAnalyzeHint": "I want to understand how to read a business on my own",
       "improveDecisions": "Improve my investing decisions",
@@ -5452,17 +5452,22 @@
     },
     "plan": {
       "title": "Choose your plan",
-      "subtitle": "No card, no automatic charges — you decide when.",
+      "subtitle": "Activate your 30 free days of Premium — you decide when, with or without a card.",
       "freeTitle": "Free",
       "freeBullet1": "Arthur with a daily message limit",
       "freeBullet2": "Basic company analysis",
       "premiumTitle": "Premium",
       "premiumBullet1": "Unlimited Arthur",
       "premiumBullet2": "Radar, Portfolio X-Ray and full alerts",
-      "premiumBullet3": "30 days free when you activate your account — no card required",
+      "premiumBullet3": "30 days free when you activate your account",
       "trialNote": "When your 30 free days end, your account automatically moves to Free — you're never charged unless you choose to subscribe.",
-      "continueFree": "Continue with 30 days of Premium, free",
-      "viewPlans": "View plans and subscribe now"
+      "continueFree": "Continue without a card",
+      "viewPlans": "View plans and subscribe now",
+      "cardTrialCta": "Activate 30 days of Premium with a card",
+      "cardTrialHint": "Nothing is charged today. Once your trial ends, your card is charged automatically — cancel anytime before then.",
+      "or": "or",
+      "cardTrialTitle": "Activate your 30-day trial",
+      "cardTrialNote": "Nothing is charged today. We save your card only to activate your subscription automatically once your 30 free days end — you can cancel before then from your profile at no cost."
     },
     "done": {
       "title": "Welcome to Nuvos, {{name}}!",

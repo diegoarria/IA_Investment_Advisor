@@ -5452,17 +5452,22 @@
     },
     "plan": {
       "title": "Elige tu plan",
-      "subtitle": "Sin tarjeta, sin cobros automáticos — tú decides cuándo.",
+      "subtitle": "Activa tus 30 días de Premium gratis — tú decides cuándo, con tarjeta o sin ella.",
       "freeTitle": "Free",
       "freeBullet1": "Arthur con límite diario de mensajes",
       "freeBullet2": "Análisis básico de empresas",
       "premiumTitle": "Premium",
       "premiumBullet1": "Arthur sin límites",
       "premiumBullet2": "Radar, Portfolio X-Ray y alertas completas",
-      "premiumBullet3": "30 días gratis al activar tu cuenta — no se requiere tarjeta",
+      "premiumBullet3": "30 días gratis al activar tu cuenta",
       "trialNote": "Al terminar tus 30 días gratis, tu cuenta pasa automáticamente a Free — no se te cobra nada a menos que elijas suscribirte.",
-      "continueFree": "Continuar con 30 días Premium gratis",
-      "viewPlans": "Ver planes y suscribirme ahora"
+      "continueFree": "Continuar sin tarjeta",
+      "viewPlans": "Ver planes y suscribirme ahora",
+      "cardTrialCta": "Activar 30 días Premium con tarjeta",
+      "cardTrialHint": "No se te cobra nada hoy. Al terminar tu prueba, tu tarjeta se carga automáticamente — cancela cuando quieras antes de esa fecha.",
+      "or": "o",
+      "cardTrialTitle": "Activa tu prueba de 30 días",
+      "cardTrialNote": "Hoy no se te cobra nada. Guardamos tu tarjeta solo para activar tu suscripción automáticamente al terminar tus 30 días gratis — puedes cancelar antes desde tu perfil sin costo."
     },
     "done": {
       "title": "¡Bienvenido a Nuvos, {{name}}!",
