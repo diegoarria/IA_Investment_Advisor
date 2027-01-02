@@ -24,6 +24,7 @@ import { riskCategoryLabel } from "../../lib/radarEditorialFormat";
 import { RadarCard, RadarIconSquare } from "./design/RadarPrimitives";
 import type { RadarColors } from "./design/radarTheme";
 import type { QualitativeContentDraft, LeadershipTeaserData, IndustryTeaserData } from "../../lib/types/qualitativeContent";
+import { flattenQualitativeText, type QualitativeSummaryValue } from "../../lib/radarParagraphFormat";
 
 function Eyebrow({ children, colors }: { children: string; colors: RadarColors }) {
   return (
@@ -33,12 +34,13 @@ function Eyebrow({ children, colors }: { children: string; colors: RadarColors }
   );
 }
 
-function TextSection({ label, text, colors }: { label: string; text?: string; colors: RadarColors }) {
-  if (!text?.trim()) return null;
+function TextSection({ label, text, colors }: { label: string; text?: QualitativeSummaryValue; colors: RadarColors }) {
+  const flat = flattenQualitativeText(text);
+  if (!flat) return null;
   return (
     <View style={{ marginBottom: 14 }}>
       <Eyebrow colors={colors}>{label}</Eyebrow>
-      <Text style={{ fontSize: 13.5, lineHeight: 20, color: colors.text }}>{text.trim()}</Text>
+      <Text style={{ fontSize: 13.5, lineHeight: 20, color: colors.text }}>{flat}</Text>
     </View>
   );
 }

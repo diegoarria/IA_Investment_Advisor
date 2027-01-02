@@ -257,19 +257,109 @@ def _validate_risk_entry(entry: dict, idx: int) -> list[str]:
     return errors
 
 
+def _validate_summary_section(entry: Any, field_name: str, idx: int) -> list[str]:
+    """Structural validation for one entry of the NEW structured-section
+    shape a summary field can hold (Radar editorial standard v1.0,
+    2027-01-01 — see audit/plan, prepared migration 142). Each entry:
+      { "heading": "...", "paragraphs": ["...", ...],
+        "sources": [{"source_name": "...", "source_document_date": "YYYY-MM-DD or null",
+                      "source_accessed_at": "YYYY-MM-DD or null"}] }   # sources optional
+    Mirrors the same discipline as _validate_moat_entry/_validate_risk_entry:
+    required fields, no invented-looking dates, no prescriptive language —
+    never a semantic/content-quality check (a short heading or a thin
+    paragraph is a human-review concern, not a structural rejection)."""
+    errors: list[str] = []
+    prefix = f"{field_name}[{idx}]"
+    if not isinstance(entry, dict):
+        return [f"{prefix} debe ser un objeto"]
+    heading = entry.get("heading")
+    if not isinstance(heading, str) or not heading.strip():
+        errors.append(f"{prefix}.heading ausente o vacío")
+    paragraphs = entry.get("paragraphs")
+    if not isinstance(paragraphs, list) or not paragraphs or not all(
+        isinstance(p, str) and p.strip() for p in paragraphs
+    ):
+        errors.append(f"{prefix}.paragraphs debe ser una lista no vacía de strings no vacíos")
+    else:
+        for p in paragraphs:
+            if _contains_prescriptive_language(p):
+                errors.append(f"{prefix}.paragraphs contiene lenguaje prescriptivo de compra/venta")
+    if _contains_prescriptive_language(heading if isinstance(heading, str) else None):
+        errors.append(f"{prefix}.heading contiene lenguaje prescriptivo de compra/venta")
+    sources = entry.get("sources")
+    if sources is not None:
+        if not isinstance(sources, list):
+            errors.append(f"{prefix}.sources debe ser una lista o ausente")
+        else:
+            for si, source in enumerate(sources):
+                if not isinstance(source, dict):
+                    errors.append(f"{prefix}.sources[{si}] debe ser un objeto")
+                    continue
+                if not _is_plausible_date(source.get("source_document_date")):
+                    errors.append(f"{prefix}.sources[{si}].source_document_date inválida")
+                if not _is_plausible_date(source.get("source_accessed_at")):
+                    errors.append(f"{prefix}.sources[{si}].source_accessed_at inválida")
+    return errors
+
+
+def _validate_summary_field(value: Any, field_name: str) -> list[str]:
+    """Structural validation for one of the 8 flat-prose summary fields,
+    which can hold EITHER shape (Radar editorial standard v1.0):
+      - the legacy flat TEXT prose (every row published/drafted before
+        the section schema) — same "optional, honestly absent as None"
+        discipline these fields have always had, only the prescriptive-
+        language denylist check.
+      - the new structured-section array (list[dict], see
+        _validate_summary_section) — must be non-empty when present (an
+        explicit `[]` is ambiguous between "no sections" and "not
+        researched yet"; `None` is the one honest way to say the latter).
+    Both shapes are accepted during the transition window; nothing about
+    this function requires migration 142 to be applied first — it simply
+    validates whichever shape a caller actually sends."""
+    if value is None:
+        return []
+    if isinstance(value, str):
+        if _contains_prescriptive_language(value):
+            return [f"{field_name} contiene lenguaje prescriptivo de compra/venta"]
+        return []
+    if isinstance(value, list):
+        if not value:
+            return [f"{field_name} no puede ser una lista vacía (usa null si aún no hay contenido)"]
+        errors: list[str] = []
+        for i, entry in enumerate(value):
+            errors.extend(_validate_summary_section(entry, field_name, i))
+        return errors
+    return [f"{field_name} debe ser texto, una lista de secciones, o null"]
+
+
+# Every flat-prose summary field this table has (migrations 123 + 128) —
+# the one list both validate_qualitative_entries and create_draft loop
+# over, so a future 9th field is added in exactly one place.
+_SUMMARY_FIELD_NAMES = (
+    "business_model_summary",
+    "business_model_summary_en",
+    "sells_summary",
+    "sells_summary_en",
+    "customers_summary",
+    "customers_summary_en",
+    "moat_summary",
+    "moat_summary_en",
+)
+
+
 def validate_qualitative_entries(
-    business_model_summary: str | None,
+    business_model_summary: str | list[dict] | None,
     moat: list[dict],
     risks: list[dict],
     leadership: dict | None = None,
     industry: dict | None = None,
-    business_model_summary_en: str | None = None,
-    sells_summary: str | None = None,
-    sells_summary_en: str | None = None,
-    customers_summary: str | None = None,
-    customers_summary_en: str | None = None,
-    moat_summary: str | None = None,
-    moat_summary_en: str | None = None,
+    business_model_summary_en: str | list[dict] | None = None,
+    sells_summary: str | list[dict] | None = None,
+    sells_summary_en: str | list[dict] | None = None,
+    customers_summary: str | list[dict] | None = None,
+    customers_summary_en: str | list[dict] | None = None,
+    moat_summary: str | list[dict] | None = None,
+    moat_summary_en: str | list[dict] | None = None,
 ) -> list[str]:
     """Structural/formal validation only — required fields, enum values,
     evidence for material claims, no invented-looking dates, no
@@ -282,14 +372,15 @@ def validate_qualitative_entries(
     research yet, same "null means honestly absent" discipline the
     columns themselves use.
 
-    The 7 summary fields (migration 128, carrying the ~80-ticker catalog's
-    full ES/EN prose — business_model_summary_en, sells_summary[_en],
-    customers_summary[_en], moat_summary[_en]) get the exact same
-    treatment business_model_summary already has: free-form prose, no
-    length/shape rule invented, only the same prescriptive-language denylist
-    check. Same "optional, honestly absent as None" discipline as
-    leadership/industry — a ticker can be fully valid with any subset of
-    these present."""
+    The 8 summary fields (business_model_summary from migration 123; the
+    other 7 from migration 128 — business_model_summary_en,
+    sells_summary[_en], customers_summary[_en], moat_summary[_en]) each
+    accept EITHER the legacy flat-prose TEXT shape every row has used
+    until now, or the new structured-section array shape (Radar editorial
+    standard v1.0, 2027-01-01 — see _validate_summary_field). Same
+    "optional, honestly absent as None" discipline as leadership/industry —
+    a ticker can be fully valid with any subset of these present, in
+    either shape, independently of each other."""
     errors: list[str] = []
     if not isinstance(moat, list) or not moat:
         errors.append("moat debe ser una lista no vacía")
@@ -297,19 +388,18 @@ def validate_qualitative_entries(
     if not isinstance(risks, list) or len(risks) < 3 or len(risks) > 5:
         errors.append("risks debe tener entre 3 y 5 elementos")
         risks = risks if isinstance(risks, list) else []
-    if _contains_prescriptive_language(business_model_summary):
-        errors.append("business_model_summary contiene lenguaje prescriptivo de compra/venta")
-    for field_name, value in (
-        ("business_model_summary_en", business_model_summary_en),
-        ("sells_summary", sells_summary),
-        ("sells_summary_en", sells_summary_en),
-        ("customers_summary", customers_summary),
-        ("customers_summary_en", customers_summary_en),
-        ("moat_summary", moat_summary),
-        ("moat_summary_en", moat_summary_en),
-    ):
-        if _contains_prescriptive_language(value):
-            errors.append(f"{field_name} contiene lenguaje prescriptivo de compra/venta")
+    summary_values = {
+        "business_model_summary": business_model_summary,
+        "business_model_summary_en": business_model_summary_en,
+        "sells_summary": sells_summary,
+        "sells_summary_en": sells_summary_en,
+        "customers_summary": customers_summary,
+        "customers_summary_en": customers_summary_en,
+        "moat_summary": moat_summary,
+        "moat_summary_en": moat_summary_en,
+    }
+    for field_name in _SUMMARY_FIELD_NAMES:
+        errors.extend(_validate_summary_field(summary_values[field_name], field_name))
     for i, entry in enumerate(moat):
         errors.extend(_validate_moat_entry(entry, i))
     for i, entry in enumerate(risks):
@@ -515,19 +605,19 @@ async def get_latest_version_for_admin(ticker: str) -> dict | None:
 
 async def create_draft(
     ticker: str,
-    business_model_summary: str,
+    business_model_summary: str | list[dict] | None,
     moat: list[dict],
     risks: list[dict],
     updated_by: str,
     leadership: dict | None = None,
     industry: dict | None = None,
-    business_model_summary_en: str | None = None,
-    sells_summary: str | None = None,
-    sells_summary_en: str | None = None,
-    customers_summary: str | None = None,
-    customers_summary_en: str | None = None,
-    moat_summary: str | None = None,
-    moat_summary_en: str | None = None,
+    business_model_summary_en: str | list[dict] | None = None,
+    sells_summary: str | list[dict] | None = None,
+    sells_summary_en: str | list[dict] | None = None,
+    customers_summary: str | list[dict] | None = None,
+    customers_summary_en: str | list[dict] | None = None,
+    moat_summary: str | list[dict] | None = None,
+    moat_summary_en: str | list[dict] | None = None,
 ) -> dict:
     """Insert a new draft row. is_current is left at its column default
     (FALSE, migration 125) — never set TRUE here, drafts are never live.

@@ -17,16 +17,23 @@
 // QualitativeContentDraft it always did, undefined fields and all.
 
 import { type QualitativeContentDraft } from "@/components/subvaluadas/ResumenPreview";
+import { type QualitativeSummaryValue } from "@/lib/radarParagraphFormat";
 
+// Each of the 8 summary fields can now carry EITHER the legacy flat-prose
+// string every row has today, or the new structured-section array (Radar
+// editorial standard v1.0, 2027-01-01 — see QualitativeSummaryValue). No
+// real row uses the new shape yet; this only makes the API client's type
+// match what the backend is now prepared to eventually send, so this map
+// doesn't need to change again once it does.
 type QualitativeContentApiBody = {
-  business_model_summary?: string | null;
-  business_model_summary_en?: string | null;
-  sells_summary?: string | null;
-  sells_summary_en?: string | null;
-  customers_summary?: string | null;
-  customers_summary_en?: string | null;
-  moat_summary?: string | null;
-  moat_summary_en?: string | null;
+  business_model_summary?: QualitativeSummaryValue;
+  business_model_summary_en?: QualitativeSummaryValue;
+  sells_summary?: QualitativeSummaryValue;
+  sells_summary_en?: QualitativeSummaryValue;
+  customers_summary?: QualitativeSummaryValue;
+  customers_summary_en?: QualitativeSummaryValue;
+  moat_summary?: QualitativeSummaryValue;
+  moat_summary_en?: QualitativeSummaryValue;
   moat?: unknown[] | null;
   risks?: unknown[] | null;
 } | null | undefined;

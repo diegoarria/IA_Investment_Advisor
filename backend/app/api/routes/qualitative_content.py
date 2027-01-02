@@ -45,22 +45,28 @@ class QualitativeContentResponse(BaseModel):
     for any ticker without that research yet — honest absence, never an
     empty object standing in for "researched but empty".
 
-    The 7 summary fields (migration 128) — business_model_summary_en,
-    sells_summary[_en], customers_summary[_en], moat_summary[_en]) — are
-    all `str | None = None` for the same reason: every row published
-    before migration 128 simply has none of them, and FastAPI's own
-    response_model would otherwise silently strip them from the JSON even
-    once the underlying row carries real values (that silent-drop was the
-    actual bug this field addition fixes)."""
+    The 8 summary fields (business_model_summary from migration 123; the
+    other 7 from migration 128 — business_model_summary_en,
+    sells_summary[_en], customers_summary[_en], moat_summary[_en]) are
+    `str | list[dict] | None = None`: either the legacy flat-prose TEXT
+    every row has used until now, or the new structured-section array
+    (Radar editorial standard v1.0, 2027-01-01 — each entry shaped like
+    `{"heading": str, "paragraphs": [str, ...], "sources": [...]}`, see
+    qualitative_content_service.py's _validate_summary_section). No real
+    row uses the new shape yet (migration 142, which would let the
+    column actually hold one, is prepared but not applied) — this only
+    makes the OTHER shape representable in the API contract, same
+    honest-absence discipline (`None`) as before for anything not yet
+    researched."""
     ticker: str
-    business_model_summary: str | None
-    business_model_summary_en: str | None = None
-    sells_summary: str | None = None
-    sells_summary_en: str | None = None
-    customers_summary: str | None = None
-    customers_summary_en: str | None = None
-    moat_summary: str | None = None
-    moat_summary_en: str | None = None
+    business_model_summary: str | list[dict] | None
+    business_model_summary_en: str | list[dict] | None = None
+    sells_summary: str | list[dict] | None = None
+    sells_summary_en: str | list[dict] | None = None
+    customers_summary: str | list[dict] | None = None
+    customers_summary_en: str | list[dict] | None = None
+    moat_summary: str | list[dict] | None = None
+    moat_summary_en: str | list[dict] | None = None
     moat: list[dict]
     risks: list[dict]
     leadership: dict | None = None
@@ -70,19 +76,23 @@ class QualitativeContentResponse(BaseModel):
 
 class DraftRequest(BaseModel):
     ticker: str
-    business_model_summary: str
+    # Either the legacy flat-prose TEXT shape or the new structured-
+    # section array shape — see QualitativeContentResponse's own doc
+    # comment. Both accepted during the transition window; validated
+    # structurally either way by qcs.validate_qualitative_entries.
+    business_model_summary: str | list[dict] | None
     moat: list[dict]
     risks: list[dict]
     updated_by: str  # human email, or "ai_draft:<model-id>" for an AI-generated draft
     leadership: dict | None = None
     industry: dict | None = None
-    business_model_summary_en: str | None = None
-    sells_summary: str | None = None
-    sells_summary_en: str | None = None
-    customers_summary: str | None = None
-    customers_summary_en: str | None = None
-    moat_summary: str | None = None
-    moat_summary_en: str | None = None
+    business_model_summary_en: str | list[dict] | None = None
+    sells_summary: str | list[dict] | None = None
+    sells_summary_en: str | list[dict] | None = None
+    customers_summary: str | list[dict] | None = None
+    customers_summary_en: str | list[dict] | None = None
+    moat_summary: str | list[dict] | None = None
+    moat_summary_en: str | list[dict] | None = None
 
 
 class VersionActionRequest(BaseModel):

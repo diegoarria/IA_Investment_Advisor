@@ -2,7 +2,7 @@
 
 import { Fragment, useState, type CSSProperties, type ReactNode } from "react";
 import { ChevronDown, ChevronUp, Info } from "lucide-react";
-import { splitIntoParagraphs } from "@/lib/radarParagraphFormat";
+import { parseQualitativeSections, type QualitativeSummaryValue } from "@/lib/radarParagraphFormat";
 
 // Nuvos Radar visual system — web twin of mobile's GlowCard / RingGauge /
 // DiagRaisedBlock / DiagEyebrow / DiagIconDot (frontend/mobile/src/
@@ -407,41 +407,59 @@ export function FlowSteps({ steps, accent = RADAR_GREEN }: { steps: { label?: st
  * does), just hiding the tail of the SAME real text behind one click.
  * Pass `maxTotalChars={null}` to disable truncation entirely for a short
  * field that should never need it. */
+// A flattened paragraph, tagged with which section it came from and (only
+// for that section's first paragraph) its real subtitle — `heading` is ""
+// for every legacy flat-string field (normalized to one headless section
+// above) and for every paragraph after a section's first, so existing
+// fields render byte-for-byte as before while a real structured section
+// gets a visible subtitle once, right above its own paragraphs.
+interface _ParagraphBlock { heading: string; paragraph: string }
+
+function _renderParagraphBlocks(blocks: _ParagraphBlock[], className?: string, style?: CSSProperties) {
+  return (
+    <>
+      {blocks.map((b, i) => (
+        <Fragment key={i}>
+          {b.heading && (
+            <p className={className} style={{ color: style?.color, fontWeight: 800, marginBottom: 4, marginTop: i > 0 ? 14 : 0 }}>
+              {b.heading}
+            </p>
+          )}
+          <p className={className} style={{ ...style, marginBottom: i < blocks.length - 1 ? 10 : style?.marginBottom }}>
+            {b.paragraph}
+          </p>
+        </Fragment>
+      ))}
+    </>
+  );
+}
+
 export function ParagraphText({
   text, className, style, maxCharsPerParagraph = 380, maxTotalChars = 1200,
-}: { text: string; className?: string; style?: CSSProperties; maxCharsPerParagraph?: number; maxTotalChars?: number | null }) {
-  const paragraphs = splitIntoParagraphs(text, maxCharsPerParagraph);
+}: { text: QualitativeSummaryValue; className?: string; style?: CSSProperties; maxCharsPerParagraph?: number; maxTotalChars?: number | null }) {
+  const sections = parseQualitativeSections(text, maxCharsPerParagraph);
+  const blocks: _ParagraphBlock[] = sections.flatMap((s) =>
+    s.paragraphs.map((p, pi) => ({ heading: pi === 0 ? s.heading : "", paragraph: p }))
+  );
   const [expanded, setExpanded] = useState(false);
 
-  if (maxTotalChars == null || paragraphs.length === 0) {
-    return (
-      <>
-        {paragraphs.map((p, i) => (
-          <p key={i} className={className} style={{ ...style, marginBottom: i < paragraphs.length - 1 ? 10 : style?.marginBottom }}>
-            {p}
-          </p>
-        ))}
-      </>
-    );
+  if (maxTotalChars == null || blocks.length === 0) {
+    return _renderParagraphBlocks(blocks, className, style);
   }
 
   let shownCount = 0;
   let total = 0;
-  for (const p of paragraphs) {
-    if (shownCount > 0 && total + p.length > maxTotalChars) break;
-    total += p.length;
+  for (const b of blocks) {
+    if (shownCount > 0 && total + b.paragraph.length > maxTotalChars) break;
+    total += b.paragraph.length;
     shownCount++;
   }
-  const truncated = shownCount < paragraphs.length;
-  const visible = expanded ? paragraphs : paragraphs.slice(0, shownCount);
+  const truncated = shownCount < blocks.length;
+  const visible = expanded ? blocks : blocks.slice(0, shownCount);
 
   return (
     <>
-      {visible.map((p, i) => (
-        <p key={i} className={className} style={{ ...style, marginBottom: i < visible.length - 1 ? 10 : style?.marginBottom }}>
-          {p}
-        </p>
-      ))}
+      {_renderParagraphBlocks(visible, className, style)}
       {truncated && (
         <button
           type="button"

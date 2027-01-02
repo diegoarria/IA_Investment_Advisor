@@ -121,3 +121,25 @@ class TestBuildRadarExportModel:
              patch("app.services.qualitative_content_service.get_published_qualitative_content", new=AsyncMock(return_value=dict(_EDITORIAL_BASE))) as ed_mock:
             await build_radar_export_model("GOOGL", "es", None, use_ai=False, thesis=None)
         ed_mock.assert_awaited_once_with("GOOGL")
+
+    async def test_section_array_summary_shape_flattens_to_plain_text(self):
+        """Migration 142 (2027-01) re-typed the 4 summary columns to
+        JSONB so they can hold `[{heading, paragraphs}]` instead of a
+        flat string — exports must keep rendering plain text either way."""
+        sectioned = dict(_EDITORIAL_BASE, business_model_summary=[
+            {"heading": "Hardware", "paragraphs": ["Vende iPhone y Mac.", "También Watch."]},
+            {"heading": "Servicios", "paragraphs": ["App Store e iCloud."]},
+        ])
+        diag_p, ed_p = _mock_calls(editorial=sectioned)
+        with diag_p, ed_p:
+            model = await build_radar_export_model("AAPL", "es", None, use_ai=False, thesis=None)
+        summary = model["sections"]["negocio"]["business_model_summary"]
+        assert isinstance(summary, str)
+        assert "Hardware" in summary and "Vende iPhone y Mac." in summary
+        assert "Servicios" in summary and "App Store e iCloud." in summary
+
+    async def test_legacy_string_summary_shape_is_unaffected(self):
+        diag_p, ed_p = _mock_calls(editorial=dict(_EDITORIAL_BASE))
+        with diag_p, ed_p:
+            model = await build_radar_export_model("AAPL", "es", None, use_ai=False, thesis=None)
+        assert model["sections"]["negocio"]["business_model_summary"] == _EDITORIAL_BASE["business_model_summary"]

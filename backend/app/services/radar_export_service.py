@@ -65,6 +65,30 @@ def _section(available: bool, note: str | None = None, **fields: Any) -> dict:
     return {"available": available, "note": note, **fields}
 
 
+def _flatten_summary(value: Any) -> str | None:
+    """`business_model_summary`/`sells_summary`/`customers_summary`/
+    `moat_summary` are mid-migration (2027-01) from a flat string to
+    `[{heading, paragraphs, sources?}]` (migration 142) — xlsx/pptx/Google
+    Sheets only know how to render plain text, so flatten the new shape
+    to a heading + paragraphs text blob here, once, rather than teaching
+    every export format's own renderer about both shapes."""
+    if value is None or isinstance(value, str):
+        return value
+    if isinstance(value, list):
+        blocks = []
+        for section in value:
+            if not isinstance(section, dict):
+                continue
+            heading = section.get("heading")
+            paragraphs = section.get("paragraphs") or []
+            block = "\n".join([heading] if heading else []) + ("\n" if heading else "")
+            block += "\n".join(p for p in paragraphs if p)
+            if block.strip():
+                blocks.append(block.strip())
+        return "\n\n".join(blocks) or None
+    return None
+
+
 def _moat_rows(moat: list[dict] | None) -> list[dict]:
     rows = []
     for m in moat or []:
@@ -193,10 +217,10 @@ async def build_radar_export_model(
     negocio = _section(
         bool(editorial and editorial.get("business_model_summary")),
         note=None if (editorial and editorial.get("business_model_summary")) else "Modelo de negocio todavía no tiene resumen editorial publicado para este instrumento.",
-        business_model_summary=(editorial or {}).get("business_model_summary"),
-        sells_summary=(editorial or {}).get("sells_summary"),
-        customers_summary=(editorial or {}).get("customers_summary"),
-        moat_summary=(editorial or {}).get("moat_summary"),
+        business_model_summary=_flatten_summary((editorial or {}).get("business_model_summary")),
+        sells_summary=_flatten_summary((editorial or {}).get("sells_summary")),
+        customers_summary=_flatten_summary((editorial or {}).get("customers_summary")),
+        moat_summary=_flatten_summary((editorial or {}).get("moat_summary")),
         moat=_moat_rows((editorial or {}).get("moat")),
         revenue_breakdown=diag.get("revenueBreakdown") or [],
     )

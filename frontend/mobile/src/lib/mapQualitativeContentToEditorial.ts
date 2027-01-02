@@ -4,16 +4,22 @@
 // predates the 7 summary-field migration maps identically on both
 // platforms. Zero React Native imports, stays unit-testable.
 import type { QualitativeContentDraft } from "./types/qualitativeContent";
+import type { QualitativeSummaryValue } from "./radarParagraphFormat";
 
+// Each of the 8 summary fields can now carry EITHER the legacy flat-prose
+// string every row has today, or the new structured-section array (Radar
+// editorial standard v1.0, 2027-01-01). No real row uses the new shape
+// yet — this only keeps the type in sync with what the backend is now
+// prepared to eventually send, exact mirror of Web's own widened type.
 type QualitativeContentApiBody = {
-  business_model_summary?: string | null;
-  business_model_summary_en?: string | null;
-  sells_summary?: string | null;
-  sells_summary_en?: string | null;
-  customers_summary?: string | null;
-  customers_summary_en?: string | null;
-  moat_summary?: string | null;
-  moat_summary_en?: string | null;
+  business_model_summary?: QualitativeSummaryValue;
+  business_model_summary_en?: QualitativeSummaryValue;
+  sells_summary?: QualitativeSummaryValue;
+  sells_summary_en?: QualitativeSummaryValue;
+  customers_summary?: QualitativeSummaryValue;
+  customers_summary_en?: QualitativeSummaryValue;
+  moat_summary?: QualitativeSummaryValue;
+  moat_summary_en?: QualitativeSummaryValue;
   moat?: unknown[] | null;
   risks?: unknown[] | null;
 } | null | undefined;

@@ -13,7 +13,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import Svg, { Circle, Polyline } from "react-native-svg";
 import { Ionicons } from "@expo/vector-icons";
 import { parseSources } from "../../../lib/radarEditorialFormat";
-import { splitIntoParagraphs } from "../../../lib/radarParagraphFormat";
+import { parseQualitativeSections, type QualitativeSummaryValue } from "../../../lib/radarParagraphFormat";
 import { RADAR_RADIUS, RADAR_TYPE, hexToRgba, type RadarColors } from "./radarTheme";
 
 /** Tarjeta con gradiente tintado — equivalente nativo de Web's
@@ -193,37 +193,56 @@ export function RadarEmptyState({
  * does), just hiding the tail of the SAME real text behind one tap. Pass
  * `maxTotalChars={null}` to disable truncation entirely for a short field
  * that should never need it. */
+// A flattened paragraph, tagged with its section's real subtitle (only on
+// that section's first paragraph) — see Web's radarUi.tsx _ParagraphBlock
+// for the identical web-side counterpart. `heading` is "" for every legacy
+// flat-string field and for every paragraph after a section's first, so
+// existing fields render exactly as before.
+interface _ParagraphBlock { heading: string; paragraph: string }
+
+function _renderParagraphBlocks(blocks: _ParagraphBlock[], style?: object) {
+  return (
+    <>
+      {blocks.map((b, i) => (
+        <React.Fragment key={i}>
+          {!!b.heading && (
+            <Text style={[style, { fontWeight: "800" as const, marginBottom: 4, marginTop: i > 0 ? 14 : 0 }]}>
+              {b.heading}
+            </Text>
+          )}
+          <Text style={[style, i < blocks.length - 1 ? { marginBottom: 10 } : undefined]}>{b.paragraph}</Text>
+        </React.Fragment>
+      ))}
+    </>
+  );
+}
+
 export function RadarParagraphText({ text, style, maxCharsPerParagraph = 260, maxTotalChars = 1200 }: {
-  text: string; style?: object; maxCharsPerParagraph?: number; maxTotalChars?: number | null;
+  text: QualitativeSummaryValue; style?: object; maxCharsPerParagraph?: number; maxTotalChars?: number | null;
 }) {
-  const paragraphs = splitIntoParagraphs(text, maxCharsPerParagraph);
+  const sections = parseQualitativeSections(text, maxCharsPerParagraph);
+  const blocks: _ParagraphBlock[] = sections.flatMap((s) =>
+    s.paragraphs.map((p, pi) => ({ heading: pi === 0 ? s.heading : "", paragraph: p }))
+  );
   const [expanded, setExpanded] = useState(false);
 
-  if (maxTotalChars == null || paragraphs.length === 0) {
-    return (
-      <>
-        {paragraphs.map((p, i) => (
-          <Text key={i} style={[style, i < paragraphs.length - 1 ? { marginBottom: 10 } : undefined]}>{p}</Text>
-        ))}
-      </>
-    );
+  if (maxTotalChars == null || blocks.length === 0) {
+    return _renderParagraphBlocks(blocks, style);
   }
 
   let shownCount = 0;
   let total = 0;
-  for (const p of paragraphs) {
-    if (shownCount > 0 && total + p.length > maxTotalChars) break;
-    total += p.length;
+  for (const b of blocks) {
+    if (shownCount > 0 && total + b.paragraph.length > maxTotalChars) break;
+    total += b.paragraph.length;
     shownCount++;
   }
-  const truncated = shownCount < paragraphs.length;
-  const visible = expanded ? paragraphs : paragraphs.slice(0, shownCount);
+  const truncated = shownCount < blocks.length;
+  const visible = expanded ? blocks : blocks.slice(0, shownCount);
 
   return (
     <>
-      {visible.map((p, i) => (
-        <Text key={i} style={[style, i < visible.length - 1 ? { marginBottom: 10 } : undefined]}>{p}</Text>
-      ))}
+      {_renderParagraphBlocks(visible, style)}
       {truncated && (
         <TouchableOpacity onPress={() => setExpanded((e) => !e)} activeOpacity={0.7} style={{ marginTop: 2 }}>
           <Text style={{ fontSize: RADAR_TYPE.bodySm, fontWeight: "800", color: "#16A34A" }}>

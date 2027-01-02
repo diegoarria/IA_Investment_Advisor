@@ -90,6 +90,7 @@ import StockAvatar from "@/components/StockAvatar";
 import { fmtPrice, fmtChange, fmtPct, changeColor } from "@/lib/types/stock";
 import { _valuationStatus, _VERDICT_COLOR } from "@/components/subvaluadas/shared";
 import type { FullCompanyDiagnosticData } from "@/lib/types/companyDiagnostic";
+import { splitQualitativeOpener, type QualitativeSummaryValue } from "@/lib/radarParagraphFormat";
 
 type FactType = "hecho" | "interpretacion" | "escenario_hipotetico";
 type Confidence = "alta" | "media" | "baja";
@@ -129,14 +130,22 @@ export interface QualitativeContentDraft {
   ticker: string;
   review_status: string;
   is_current: boolean;
-  business_model_summary: string;
-  business_model_summary_en?: string;
-  sells_summary?: string;
-  sells_summary_en?: string;
-  customers_summary?: string;
-  customers_summary_en?: string;
-  moat_summary?: string;
-  moat_summary_en?: string;
+  // Editorial standard v1.0 (2027-01-01): these 8 fields carry EITHER the
+  // legacy flat-prose TEXT shape (every row published/drafted before the
+  // section schema) or the new structured-section array shape — see
+  // QualitativeSummaryValue in radarParagraphFormat.ts. No current row
+  // uses the new shape yet (the backend migration that would let one
+  // exist is prepared but not applied), so every consumer must keep
+  // handling the legacy string the way it always did; this widened type
+  // only makes the OTHER shape representable, not the default.
+  business_model_summary: QualitativeSummaryValue;
+  business_model_summary_en?: QualitativeSummaryValue;
+  sells_summary?: QualitativeSummaryValue;
+  sells_summary_en?: QualitativeSummaryValue;
+  customers_summary?: QualitativeSummaryValue;
+  customers_summary_en?: QualitativeSummaryValue;
+  moat_summary?: QualitativeSummaryValue;
+  moat_summary_en?: QualitativeSummaryValue;
   moat: QualitativeMoat[];
   risks: QualitativeRisk[];
 }
@@ -302,12 +311,15 @@ export function riskTitleExcerpt(text: string, softMax = 70): string {
  * plain-language opener (derived, not invented — the summary's own first
  * sentence(s) before any period-specific figures start), and the full
  * financial-period detail (kept 100% verbatim, just moved behind an expand
- * instead of shown inline by default). */
-function splitBusinessSummary(raw: string): { opener: string; detail: string | null } {
-  if (!raw) return { opener: "", detail: null };
-  const marker = raw.indexOf("Dos referencias de período");
-  if (marker === -1) return { opener: raw.trim(), detail: null };
-  return { opener: raw.slice(0, marker).trim(), detail: raw.slice(marker).trim() };
+ * instead of shown inline by default). Thin wrapper over the shared,
+ * shape-aware splitQualitativeOpener (radarParagraphFormat.ts) — kept as
+ * its own named function (not inlined at the one call site) so the
+ * "opener"/"detail" naming this file already uses stays put. Handles
+ * BOTH the legacy flat-string shape (marker-based split, unchanged
+ * behavior) and the new structured-section shape (first-paragraph
+ * split) transparently. */
+function splitBusinessSummary(raw: QualitativeSummaryValue): { opener: string; detail: QualitativeSummaryValue } {
+  return splitQualitativeOpener(raw);
 }
 
 /** Picks the 3 most material risks for the Resumen summary (Diego, round 3:

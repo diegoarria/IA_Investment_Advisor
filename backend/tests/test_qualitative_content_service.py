@@ -712,3 +712,116 @@ def test_published_content_summary_fields_null_for_rows_predating_migration_128(
     assert result is not None
     for field in SUMMARY_FIELDS:
         assert result[field] is None
+
+
+# ── Radar editorial standard v1.0 (2027-01-01) — structured-section shape ──
+# Each of the 8 flat-prose summary fields can now carry EITHER the legacy
+# string shape (everything above this point) OR a list of real sections:
+# [{"heading": str, "paragraphs": [str, ...], "sources": [...]}]. No real
+# row uses the new shape yet (migration 142, prepared not applied) — these
+# tests only confirm validate_qualitative_entries/create_draft accept and
+# persist it correctly, same as the legacy shape, without requiring the
+# column type to actually be JSONB yet (the fake table stores whatever
+# Python value it's given either way).
+
+VALID_SECTION_SUMMARY = [
+    {
+        "heading": "Cómo genera ingresos",
+        "paragraphs": [
+            "Vende publicidad digital en sus plataformas de búsqueda y video.",
+            "También ofrece servicios de cómputo en la nube a empresas.",
+        ],
+        "sources": [{"source_name": "10-K más reciente disponible", "source_document_date": None}],
+    },
+    {
+        "heading": "Segmentos principales",
+        "paragraphs": ["Publicidad, Google Cloud, y Other Bets son sus tres segmentos reportados."],
+    },
+]
+
+
+def test_validate_accepts_structured_section_shape_for_any_summary_field():
+    for field in ("business_model_summary",) + tuple(SUMMARY_FIELDS):
+        kwargs = {f: None for f in SUMMARY_FIELDS}
+        business_model_summary = "x" * 25
+        if field == "business_model_summary":
+            business_model_summary = VALID_SECTION_SUMMARY
+        else:
+            kwargs[field] = VALID_SECTION_SUMMARY
+        errors = qcs.validate_qualitative_entries(business_model_summary, VALID_MOAT, VALID_RISKS, None, None, **kwargs)
+        assert errors == [], f"{field} structured shape should have been accepted: {errors}"
+
+
+def test_validate_rejects_empty_section_list():
+    errors = qcs.validate_qualitative_entries([], VALID_MOAT, VALID_RISKS)
+    assert any("business_model_summary" in e and "lista vacía" in e for e in errors)
+
+
+def test_validate_rejects_section_missing_heading():
+    bad = [{"paragraphs": ["Texto real."]}]
+    errors = qcs.validate_qualitative_entries(bad, VALID_MOAT, VALID_RISKS)
+    assert any("heading" in e for e in errors)
+
+
+def test_validate_rejects_section_missing_paragraphs():
+    bad = [{"heading": "Un título"}]
+    errors = qcs.validate_qualitative_entries(bad, VALID_MOAT, VALID_RISKS)
+    assert any("paragraphs" in e for e in errors)
+
+
+def test_validate_rejects_section_with_empty_string_paragraph():
+    bad = [{"heading": "Un título", "paragraphs": ["Real.", "   "]}]
+    errors = qcs.validate_qualitative_entries(bad, VALID_MOAT, VALID_RISKS)
+    assert any("paragraphs" in e for e in errors)
+
+
+def test_validate_rejects_prescriptive_language_inside_section_paragraph():
+    bad = [{"heading": "Un título", "paragraphs": ["Deberías comprar esta acción ahora mismo."]}]
+    errors = qcs.validate_qualitative_entries(bad, VALID_MOAT, VALID_RISKS)
+    assert any("prescriptivo" in e for e in errors)
+
+
+def test_validate_rejects_prescriptive_language_inside_section_heading():
+    bad = [{"heading": "Deberías comprar ahora", "paragraphs": ["Texto real."]}]
+    errors = qcs.validate_qualitative_entries(bad, VALID_MOAT, VALID_RISKS)
+    assert any("prescriptivo" in e for e in errors)
+
+
+def test_validate_rejects_invented_looking_date_inside_section_source():
+    bad = [{"heading": "Un título", "paragraphs": ["Texto real."], "sources": [{"source_document_date": "2099-01-01"}]}]
+    errors = qcs.validate_qualitative_entries(bad, VALID_MOAT, VALID_RISKS)
+    assert any("source_document_date" in e for e in errors)
+
+
+def test_validate_rejects_non_dict_entry_in_section_list():
+    errors = qcs.validate_qualitative_entries(["not a dict"], VALID_MOAT, VALID_RISKS)
+    assert any("debe ser un objeto" in e for e in errors)
+
+
+def test_create_draft_persists_structured_section_shape(monkeypatch):
+    db = _FakeDB()
+    monkeypatch.setattr(qcs, "get_supabase", lambda: db)
+    monkeypatch.setattr(qcs, "get_fresh_supabase", lambda: db)
+
+    row = _run(qcs.create_draft(
+        "GOOGL", VALID_SECTION_SUMMARY, VALID_MOAT, VALID_RISKS, "ai_draft:claude-sonnet-5",
+        None, None, moat_summary=VALID_SECTION_SUMMARY,
+    ))
+    assert row["business_model_summary"] == VALID_SECTION_SUMMARY
+    assert row["moat_summary"] == VALID_SECTION_SUMMARY
+
+
+def test_full_flow_publish_carries_structured_section_shape_through_the_rpc(monkeypatch):
+    db = _FakeDB()
+    monkeypatch.setattr(qcs, "get_supabase", lambda: db)
+    monkeypatch.setattr(qcs, "get_fresh_supabase", lambda: db)
+    _clear_cache()
+
+    _run(qcs.create_draft("GOOGL", VALID_SECTION_SUMMARY, VALID_MOAT, VALID_RISKS, "ai_draft:claude-sonnet-5"))
+    _run(qcs.mark_reviewed("GOOGL", 1, "diego@nuvosai.com"))
+    published = _run(qcs.publish_version("GOOGL", 1, "diego@nuvosai.com"))
+    assert published["business_model_summary"] == VALID_SECTION_SUMMARY
+
+    result = _run(qcs.get_published_qualitative_content("GOOGL"))
+    assert result is not None
+    assert result["business_model_summary"] == VALID_SECTION_SUMMARY

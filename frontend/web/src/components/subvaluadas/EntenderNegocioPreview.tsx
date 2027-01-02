@@ -44,16 +44,17 @@ import { PhaseJumpMenu, JourneyBottomNav } from "@/components/subvaluadas/Journe
 import { fmtPrice } from "@/lib/types/stock";
 import type { FullCompanyDiagnosticData } from "@/lib/types/companyDiagnostic";
 import { isAlphabetIssuer } from "@/lib/radarCompanyCatalog";
+import { splitQualitativeOpener, type QualitativeSummaryValue } from "@/lib/radarParagraphFormat";
 
 const ENTENDERLO_MEJOR = "Quiero entenderlo mejor";
 
 /** Same marker-based split used by ResumenPreview's own splitBusinessSummary
- * — duplicated locally (not exported there) rather than touching that file. */
-function splitOpener(raw: string): { opener: string; detail: string | null } {
-  if (!raw) return { opener: "", detail: null };
-  const marker = raw.indexOf("Dos referencias de período");
-  if (marker === -1) return { opener: raw.trim(), detail: null };
-  return { opener: raw.slice(0, marker).trim(), detail: raw.slice(marker).trim() };
+ * — duplicated locally (not exported there) rather than touching that file.
+ * Thin wrapper over the shared, shape-aware splitQualitativeOpener: handles
+ * both the legacy flat-string shape and the new structured-section shape
+ * (Radar editorial standard v1.0, 2027-01-01) transparently. */
+function splitOpener(raw: QualitativeSummaryValue): { opener: string; detail: QualitativeSummaryValue } {
+  return splitQualitativeOpener(raw);
 }
 
 /** One block = one icon+title, one short idea, one simple visual (children),
@@ -73,7 +74,7 @@ function splitOpener(raw: string): { opener: string; detail: string | null } {
 function Nivel1Block({
   icon, iconColor = ACCENT, title, idea, visual, expand,
 }: {
-  icon: ReactNode; iconColor?: string; title: string; idea: string; visual?: ReactNode; expand?: ReactNode;
+  icon: ReactNode; iconColor?: string; title: string; idea: QualitativeSummaryValue; visual?: ReactNode; expand?: ReactNode;
 }) {
   return (
     <GlowCard

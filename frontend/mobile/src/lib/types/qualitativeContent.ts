@@ -5,6 +5,8 @@
 // into. Separate module (not inlined into a component) so both
 // mapQualitativeContentToEditorial.ts and ResumenContent.tsx can share
 // it without a circular import.
+import type { QualitativeSummaryValue } from "../radarParagraphFormat";
+
 export type FactType = "hecho" | "interpretacion" | "escenario_hipotetico";
 export type Confidence = "alta" | "media" | "baja";
 
@@ -43,14 +45,19 @@ export interface QualitativeContentDraft {
   ticker: string;
   review_status: string;
   is_current: boolean;
-  business_model_summary: string;
-  business_model_summary_en?: string;
-  sells_summary?: string;
-  sells_summary_en?: string;
-  customers_summary?: string;
-  customers_summary_en?: string;
-  moat_summary?: string;
-  moat_summary_en?: string;
+  // Editorial standard v1.0 (2027-01-01): these 8 fields carry EITHER the
+  // legacy flat-prose TEXT shape (every row published/drafted before the
+  // section schema) or the new structured-section array shape — see
+  // QualitativeSummaryValue in radarParagraphFormat.ts. Exact mirror of
+  // Web's own widened QualitativeContentDraft.
+  business_model_summary: QualitativeSummaryValue;
+  business_model_summary_en?: QualitativeSummaryValue;
+  sells_summary?: QualitativeSummaryValue;
+  sells_summary_en?: QualitativeSummaryValue;
+  customers_summary?: QualitativeSummaryValue;
+  customers_summary_en?: QualitativeSummaryValue;
+  moat_summary?: QualitativeSummaryValue;
+  moat_summary_en?: QualitativeSummaryValue;
   moat: QualitativeMoat[];
   risks: QualitativeRisk[];
 }

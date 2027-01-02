@@ -9,6 +9,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { LuxColors, LUX_FONT, LUX_TYPE, LUX_SPACE, luxRgba } from "./luxTheme";
 import { LuxCard, LuxDonut } from "./LuxPrimitives";
 import { luxFixtureDiagnostic as d, luxFixtureEditorial } from "./luxFixture";
+import { flattenQualitativeText } from "../../../lib/radarParagraphFormat";
 
 const SEGMENT_COLOR = ["#16A34A", "#4ADE80", "#86EFAC", "#D4A24C", "#5E7868"];
 
@@ -25,7 +26,7 @@ export function LuxNegocio({ colors }: { colors: LuxColors }) {
           ¿Cómo gana dinero {d.companyName}?
         </Text>
         <Text style={{ fontFamily: LUX_FONT.bodyRegular, fontSize: 13, color: colors.textSub, marginTop: 8, lineHeight: 19 }}>
-          {luxFixtureEditorial.business_model_summary}
+          {flattenQualitativeText(luxFixtureEditorial.business_model_summary)}
         </Text>
       </LuxCard>
 

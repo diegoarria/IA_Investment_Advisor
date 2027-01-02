@@ -283,7 +283,7 @@ export function EntenderNegocioContent({ data }: { data: CompanyDiagnosticData }
         <LuxSectionLabel icon="shield-checkmark-outline" tint={colors.accent} label="¿Por qué la eligen?" colors={colors} />
         {topMoat ? (
           <>
-            <Text style={{ fontFamily: LUX_FONT.body, fontSize: 14, lineHeight: 20, color: colors.text }}>{moatSummary || topMoat.explanation}</Text>
+            <RadarParagraphText text={moatSummary || topMoat.explanation} style={{ fontFamily: LUX_FONT.body, fontSize: 14, lineHeight: 20, color: colors.text }} />
             <LuxExpandRow colors={colors}>
               <MoatDetail moat={topMoat} colors={colors} />
               {otherMoats.map((m, i) => (

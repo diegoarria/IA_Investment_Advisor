@@ -3,6 +3,7 @@
 // RadarEditorialOnlyFallback.tsx — same real rules, never re-derived.
 // Zero React Native imports, stays unit-testable.
 import type { QualitativeContentDraft, QualitativeRisk, FactType, Confidence } from "./types/qualitativeContent";
+import { hasQualitativeSummaryValue, splitQualitativeOpener, type QualitativeSummaryValue } from "./radarParagraphFormat";
 
 export const RISK_CATEGORY_LABEL: Record<string, string> = {
   competencia: "Competencia",
@@ -39,10 +40,10 @@ export function riskCategoryLabel(category: string): string {
 export function hasEditorialContent(editorial: QualitativeContentDraft | null | undefined): boolean {
   if (!editorial) return false;
   return !!(
-    editorial.business_model_summary?.trim() ||
-    editorial.sells_summary?.trim() ||
-    editorial.customers_summary?.trim() ||
-    editorial.moat_summary?.trim() ||
+    hasQualitativeSummaryValue(editorial.business_model_summary) ||
+    hasQualitativeSummaryValue(editorial.sells_summary) ||
+    hasQualitativeSummaryValue(editorial.customers_summary) ||
+    hasQualitativeSummaryValue(editorial.moat_summary) ||
     (editorial.moat?.length ?? 0) > 0 ||
     (editorial.risks?.length ?? 0) > 0
   );
@@ -51,12 +52,12 @@ export function hasEditorialContent(editorial: QualitativeContentDraft | null | 
 /** Splits the real business_model_summary into a short plain-language
  * opener and the full financial-period detail — exact port of Web's
  * splitBusinessSummary. A TRANSFORMATION of real stored text, never
- * invented prose. */
-export function splitBusinessSummary(raw: string): { opener: string; detail: string | null } {
-  if (!raw) return { opener: "", detail: null };
-  const marker = raw.indexOf("Dos referencias de período");
-  if (marker === -1) return { opener: raw.trim(), detail: null };
-  return { opener: raw.slice(0, marker).trim(), detail: raw.slice(marker).trim() };
+ * invented prose. Thin wrapper over the shared, shape-aware
+ * splitQualitativeOpener — handles both the legacy flat-string shape
+ * (marker-based split, unchanged behavior) and the new structured-
+ * section shape (Radar editorial standard v1.0, 2027-01-01). */
+export function splitBusinessSummary(raw: QualitativeSummaryValue): { opener: string; detail: QualitativeSummaryValue } {
+  return splitQualitativeOpener(raw);
 }
 
 function parensBalanced(s: string): boolean {

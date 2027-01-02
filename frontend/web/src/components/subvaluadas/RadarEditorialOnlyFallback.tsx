@@ -28,25 +28,31 @@
 
 import { GlowCard, IconSquare, Eyebrow } from "@/components/subvaluadas/radarUi";
 import { _RISK_CATEGORY_LABEL, TabNav, type QualitativeContentDraft } from "@/components/subvaluadas/ResumenPreview";
+import { hasQualitativeSummaryValue, flattenQualitativeText, type QualitativeSummaryValue } from "@/lib/radarParagraphFormat";
 
 export function hasEditorialContent(editorial: QualitativeContentDraft | null | undefined): boolean {
   if (!editorial) return false;
   return !!(
-    editorial.business_model_summary?.trim() ||
-    editorial.sells_summary?.trim() ||
-    editorial.customers_summary?.trim() ||
-    editorial.moat_summary?.trim() ||
+    hasQualitativeSummaryValue(editorial.business_model_summary) ||
+    hasQualitativeSummaryValue(editorial.sells_summary) ||
+    hasQualitativeSummaryValue(editorial.customers_summary) ||
+    hasQualitativeSummaryValue(editorial.moat_summary) ||
     (editorial.moat?.length ?? 0) > 0 ||
     (editorial.risks?.length ?? 0) > 0
   );
 }
 
-function TextSection({ label, text }: { label: string; text?: string }) {
-  if (!text?.trim()) return null;
+// This lightweight fallback shows the real prose flattened (headings
+// dropped) rather than ParagraphText's richer per-section treatment —
+// it's a minimal "something went wrong elsewhere, here's what we still
+// have" card, not one of the 6 real phase pages.
+function TextSection({ label, text }: { label: string; text?: QualitativeSummaryValue }) {
+  const flat = flattenQualitativeText(text);
+  if (!flat) return null;
   return (
     <div className="mb-4 last:mb-0">
       <Eyebrow>{label}</Eyebrow>
-      <p className="text-[13.5px] leading-6" style={{ color: "var(--text)" }}>{text.trim()}</p>
+      <p className="text-[13.5px] leading-6" style={{ color: "var(--text)" }}>{flat}</p>
     </div>
   );
 }
