@@ -19,7 +19,7 @@ import { useTranslation } from "react-i18next";
 import {
   ArrowRight, PlayCircle, Search, BarChart3, GraduationCap,
   Brain, Radar as RadarIcon, Layers, Wallet, Home as HomeIcon,
-  CheckCircle2, Sparkles,
+  CheckCircle2,
 } from "lucide-react";
 import LandingNavbar from "./LandingNavbar";
 import LandingFooter from "./LandingFooter";
@@ -87,17 +87,25 @@ export default function LandingPage({ onCreateAccount, onLogin, onExplore, langu
         <div className="relative max-w-7xl mx-auto px-5 lg:px-8 pt-14 lg:pt-20 pb-20 lg:pb-28">
           <div className="grid lg:grid-cols-2 gap-14 items-center">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 mb-6 animate-fade-in-up"
-                   style={{ background: "rgba(0,185,109,0.1)", border: "1px solid rgba(0,185,109,0.25)" }}>
-                <Sparkles className="w-3.5 h-3.5" style={{ color: "var(--accent-l)" }} />
-                <span className="text-[12.5px] font-bold" style={{ color: "var(--accent-l)" }}>{t("landing2.hero.badge")}</span>
+              <div className="flex items-center gap-2.5 mb-7 animate-fade-in-up">
+                <span className="w-5 h-[2px] rounded-full" style={{ background: "var(--accent-l)" }} />
+                <span className="text-[12px] font-bold uppercase tracking-[0.14em]" style={{ color: "var(--accent-l)" }}>{t("landing2.hero.badge")}</span>
               </div>
 
               <h1 className="text-[2.4rem] sm:text-[3rem] lg:text-[3.4rem] font-black leading-[1.05] tracking-[-0.02em] mb-5 animate-fade-in-up stagger-1"
                   style={{ color: "var(--text)" }}>
                 {t("landing2.hero.headline1")}<br />
                 {t("landing2.hero.headline2")}<br />
-                <span className="gradient-text">{t("landing2.hero.headline3")}</span>
+                <span className="relative inline-block" style={{ color: "var(--accent-l)" }}>
+                  {t("landing2.hero.headline3")}
+                  {/* A hand-drawn-feel underline mark, not a flat gradient
+                      clip — Diego, 2027-01: the gradient-text treatment read
+                      as too "AI-generic SaaS landing". */}
+                  <svg aria-hidden viewBox="0 0 300 16" preserveAspectRatio="none"
+                       className="absolute left-0 -bottom-2 w-full h-[10px] sm:h-[12px]">
+                    <path d="M3 9 C 55 2, 95 14, 150 7 S 245 1, 297 10" stroke="var(--accent-l)" strokeWidth="4" strokeLinecap="round" fill="none" opacity="0.5" />
+                  </svg>
+                </span>
               </h1>
 
               <p className="text-base lg:text-lg leading-relaxed max-w-[480px] mb-8 animate-fade-in-up stagger-2" style={{ color: "var(--muted)" }}>
@@ -138,13 +146,10 @@ export default function LandingPage({ onCreateAccount, onLogin, onExplore, langu
                 screenshot (none exist as static assets in the repo, see
                 audit), but every label/icon below matches the real,
                 current AppSidebar and chat experience, nothing invented. */}
-            <div className="relative animate-scale-in">
+            <div className="relative animate-scale-in lg:rotate-[0.5deg]">
               <div className="rounded-[20px] overflow-hidden shadow-2xl" style={{ border: "1px solid var(--border-s)", background: "var(--raised)", boxShadow: "0 40px 100px -30px rgba(0,0,0,0.6)" }}>
-                <div className="flex items-center gap-1.5 px-4 py-3" style={{ borderBottom: "1px solid var(--border)", background: "var(--card-2)" }}>
-                  <span className="w-2.5 h-2.5 rounded-full" style={{ background: "#f43f5e" }} />
-                  <span className="w-2.5 h-2.5 rounded-full" style={{ background: "#f59e0b" }} />
-                  <span className="w-2.5 h-2.5 rounded-full" style={{ background: "#00e887" }} />
-                  <span className="ml-3 text-[11px] font-semibold" style={{ color: "var(--dim)" }}>app.nuvosai.com</span>
+                <div className="flex items-center px-4 py-3" style={{ borderBottom: "1px solid var(--border)", background: "var(--card-2)" }}>
+                  <span className="text-[11px] font-semibold tracking-wide" style={{ color: "var(--dim)" }}>app.nuvosai.com</span>
                 </div>
                 <div className="flex" style={{ minHeight: 420 }}>
                   <div className="w-[120px] shrink-0 py-4 px-2 space-y-1" style={{ borderRight: "1px solid var(--border)" }}>
@@ -175,35 +180,39 @@ export default function LandingPage({ onCreateAccount, onLogin, onExplore, langu
         </div>
       </section>
 
-      {/* ── WHY NUVOS (light contrast section) ──────────────────────────── */}
+      {/* ── WHY NUVOS (light contrast section) ───────────────────────────
+          Asymmetric editorial layout — a left sidebar heading beside a
+          divided list, deliberately NOT another eyebrow-pill + centered-
+          headline + identical-card-grid section (every section below used
+          to repeat that exact recipe, which read as templated). */}
       <section id="producto" className="relative" style={{ background: "var(--card)" }}>
         <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
-          <Reveal>
-            <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="inline-block rounded-full px-3 py-1 text-[11.5px] font-bold mb-4"
-                    style={{ background: "var(--raised)", color: "var(--accent-l)", border: "1px solid var(--border)" }}>
-                {t("landing2.why.eyebrow")}
-              </span>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight mb-4" style={{ color: "var(--text)" }}>
-                {t("landing2.why.headline")}
-              </h2>
-              <p className="text-base leading-relaxed" style={{ color: "var(--muted)" }}>{t("landing2.why.sub")}</p>
-            </div>
-          </Reveal>
+          <div className="grid lg:grid-cols-[minmax(0,340px)_1fr] gap-10 lg:gap-16">
+            <Reveal>
+              <div className="lg:sticky lg:top-28">
+                <span className="block text-[12px] font-bold uppercase tracking-[0.14em] mb-4" style={{ color: "var(--accent-l)" }}>
+                  {t("landing2.why.eyebrow")}
+                </span>
+                <h2 className="text-2xl sm:text-3xl lg:text-[2.1rem] font-black tracking-tight mb-4" style={{ color: "var(--text)" }}>
+                  {t("landing2.why.headline")}
+                </h2>
+                <p className="text-base leading-relaxed" style={{ color: "var(--muted)" }}>{t("landing2.why.sub")}</p>
+              </div>
+            </Reveal>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {WHY_ITEMS.map(({ key, Icon }, i) => (
-              <Reveal key={key} delay={i * 80}>
-                <div className="h-full p-6 rounded-[20px] transition-transform hover:-translate-y-1"
-                     style={{ background: "var(--raised)", border: "1px solid var(--border)" }}>
-                  <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style={{ background: "rgba(0,185,109,0.1)" }}>
-                    <Icon className="w-5 h-5" style={{ color: "var(--accent-l)" }} />
+            <div>
+              {WHY_ITEMS.map(({ key, Icon }, i) => (
+                <Reveal key={key} delay={i * 80}>
+                  <div className="flex items-start gap-4 py-6" style={i > 0 ? { borderTop: "1px solid var(--border)" } : undefined}>
+                    <Icon className="w-5 h-5 shrink-0 mt-0.5" style={{ color: "var(--accent-l)" }} />
+                    <div>
+                      <h3 className="text-[15px] font-bold mb-1" style={{ color: "var(--text)" }}>{t(`landing2.why.${key}.title`)}</h3>
+                      <p className="text-[13.5px] leading-relaxed" style={{ color: "var(--muted)" }}>{t(`landing2.why.${key}.desc`)}</p>
+                    </div>
                   </div>
-                  <h3 className="text-[15px] font-bold mb-1.5" style={{ color: "var(--text)" }}>{t(`landing2.why.${key}.title`)}</h3>
-                  <p className="text-[13.5px] leading-relaxed" style={{ color: "var(--muted)" }}>{t(`landing2.why.${key}.desc`)}</p>
-                </div>
-              </Reveal>
-            ))}
+                </Reveal>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -213,8 +222,7 @@ export default function LandingPage({ onCreateAccount, onLogin, onExplore, langu
         <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
           <Reveal>
             <div className="max-w-2xl mb-14">
-              <span className="inline-block rounded-full px-3 py-1 text-[11.5px] font-bold mb-4"
-                    style={{ background: "rgba(0,185,109,0.1)", color: "var(--accent-l)", border: "1px solid rgba(0,185,109,0.25)" }}>
+              <span className="block text-[12px] font-bold uppercase tracking-[0.14em] mb-4" style={{ color: "var(--accent-l)" }}>
                 {t("landing2.ecosystem.eyebrow")}
               </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight mb-4" style={{ color: "var(--text)" }}>
@@ -251,8 +259,7 @@ export default function LandingPage({ onCreateAccount, onLogin, onExplore, langu
         <div className="max-w-5xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
           <Reveal>
             <div className="text-center max-w-xl mx-auto mb-10">
-              <span className="inline-block rounded-full px-3 py-1 text-[11.5px] font-bold mb-4"
-                    style={{ background: "var(--raised)", color: "var(--accent-l)", border: "1px solid var(--border)" }}>
+              <span className="block text-[12px] font-bold uppercase tracking-[0.14em] mb-4" style={{ color: "var(--accent-l)" }}>
                 {t("landing2.demo.eyebrow")}
               </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight mb-4" style={{ color: "var(--text)" }}>
@@ -293,8 +300,7 @@ export default function LandingPage({ onCreateAccount, onLogin, onExplore, langu
         <div className="max-w-6xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
           <Reveal>
             <div className="text-center max-w-xl mx-auto mb-14">
-              <span className="inline-block rounded-full px-3 py-1 text-[11.5px] font-bold mb-4"
-                    style={{ background: "rgba(0,185,109,0.1)", color: "var(--accent-l)", border: "1px solid rgba(0,185,109,0.25)" }}>
+              <span className="block text-[12px] font-bold uppercase tracking-[0.14em] mb-4" style={{ color: "var(--accent-l)" }}>
                 {t("landing2.how.eyebrow")}
               </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight" style={{ color: "var(--text)" }}>
@@ -320,18 +326,19 @@ export default function LandingPage({ onCreateAccount, onLogin, onExplore, langu
 
       {/* ── METHODOLOGY / DIFFERENTIATION ────────────────────────────────── */}
       <section className="relative" style={{ background: "var(--card)" }}>
-        <div className="max-w-4xl mx-auto px-5 lg:px-8 py-20 lg:py-24 text-center">
+        <div className="max-w-5xl mx-auto px-5 lg:px-8 py-20 lg:py-24">
           <Reveal>
-            <span className="inline-block rounded-full px-3 py-1 text-[11.5px] font-bold mb-5"
-                  style={{ background: "var(--raised)", color: "var(--accent-l)", border: "1px solid var(--border)" }}>
-              {t("landing2.method.eyebrow")}
-            </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight mb-5 max-w-2xl mx-auto" style={{ color: "var(--text)" }}>
-              {t("landing2.method.headline")}
-            </h2>
-            <p className="text-base leading-relaxed max-w-xl mx-auto" style={{ color: "var(--muted)" }}>
-              {t("landing2.method.sub")}
-            </p>
+            <div className="max-w-2xl">
+              <span className="block text-[12px] font-bold uppercase tracking-[0.14em] mb-5" style={{ color: "var(--accent-l)" }}>
+                {t("landing2.method.eyebrow")}
+              </span>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight mb-5" style={{ color: "var(--text)" }}>
+                {t("landing2.method.headline")}
+              </h2>
+              <p className="text-base leading-relaxed" style={{ color: "var(--muted)" }}>
+                {t("landing2.method.sub")}
+              </p>
+            </div>
           </Reveal>
         </div>
       </section>
@@ -346,8 +353,7 @@ export default function LandingPage({ onCreateAccount, onLogin, onExplore, langu
         <div className="max-w-6xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
           <Reveal>
             <div className="text-center max-w-xl mx-auto mb-14">
-              <span className="inline-block rounded-full px-3 py-1 text-[11.5px] font-bold mb-4"
-                    style={{ background: "rgba(0,185,109,0.1)", color: "var(--accent-l)", border: "1px solid rgba(0,185,109,0.25)" }}>
+              <span className="block text-[12px] font-bold uppercase tracking-[0.14em] mb-4" style={{ color: "var(--accent-l)" }}>
                 {t("landing2.pricing.eyebrow")}
               </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight mb-4" style={{ color: "var(--text)" }}>
